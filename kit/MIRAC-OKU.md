@@ -24,7 +24,7 @@ Gerekenler: Android Studio (güncel), Google Play Console geliştirici hesabı.
 
 ### Derleme
 1. Android Studio → **Open** → `kit/android` klasörünü seç. İlk açılışta Gradle kendini kurar (Gradle wrapper yoksa Android Studio önerince "OK" de).
-2. `app/build.gradle` içinde **`applicationId`**'yi kendi yayıncı adına göre belirle (ör. `com.pixelsius.aimasasi`). **Play'e ilk yüklemeden sonra bir daha değiştirilemez.**
+2. `app/build.gradle` içinde **`applicationId`**'yi kendi yayıncı adına göre belirle (ör. `com.vardan.aimasasi`). **Play'e ilk yüklemeden sonra bir daha değiştirilemez.**
 3. Derleme sırasında `syncWeb` görevi kökteki `index.html` ve kütüphaneleri otomatik olarak `assets/www` içine kopyalar ve web sürümüne özel satırları çıkarır. Elle kopyalamaya gerek yok.
 4. Önce telefonda dene: **Run ▶**.
 5. Mağaza paketi: **Build → Generate Signed App Bundle / APK → Android App Bundle (.aab)**.
