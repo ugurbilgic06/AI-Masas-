@@ -33,7 +33,7 @@ Gerekenler: Android Studio (güncel), Google Play Console geliştirici hesabı.
 
 ### Play Console'da
 - Uygulamayı oluştur → `.aab`'ı önce **Dahili test** kanalına yükle, telefonunda dene, sonra **Üretim**'e geçir.
-- **Gizlilik politikası:** yukarıdaki `gizlilik.html` linki. (İletişim e-postası sayfada `pixelsiusstudios@gmail.com`; farklı olacaksa `gizlilik.html`'i düzenle.)
+- **Gizlilik politikası:** yukarıdaki `gizlilik.html` linki. (İletişim e-postası sayfada `info@vardan.systems`; farklı olacaksa `gizlilik.html`'i düzenle.)
 - **Veri güvenliği formu:** Geliştirici veri **toplamaz** ve **paylaşmaz**. Kullanıcının mesajları, kullanıcının kendi API anahtarıyla doğrudan seçtiği yapay zeka sağlayıcısına gider; kayıtlar cihazda kalır.
 - **İzinler:** Mikrofon yalnızca sesle yazma için; ön plan hizmeti (dataSync) uzun araştırmalar ekran kapalıyken kesilmesin diye. Play bunun gerekçesini sorarsa: "Kullanıcının başlattığı uzun yapay zeka görevinin tamamlanması".
 - **Hedef kitle:** 13 yaş altına yönelik değil. İçerik derecelendirme anketini doldur.
