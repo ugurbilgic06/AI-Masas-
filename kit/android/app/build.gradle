@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// Uygulamanın kendisi deponun kök klasöründeki web dosyalarıdır (index.html + kütüphaneler).
+// Her derlemede oradan assets/www içine kopyalanır; yani uygulamayı değiştirmek için yalnızca index.html düzenlenir.
+def webRoot = rootProject.file('../..')
+tasks.register('syncWeb', Copy) {
+    from(webRoot) {
+        include 'index.html', '*.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'
+        exclude 'sw.js'
+    }
+    into "$projectDir/src/main/assets/www"
+    // Web sürümüne özel satırlar uygulamada kaldırılır (uygulama kendi yerel köprüsünü kullanır)
+    filesMatching('index.html') {
+        filter { String l -> l.contains('window.AIM_WEB=1') || l.contains('rel="manifest"') ? '' : l }
+    }
+}
+preBuild.dependsOn syncWeb
+
+android {
+    namespace 'com.aimasasi.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.aimasasi.app'   // Mağazada yayınlamadan önce kendi adınıza göre değiştirin (bkz. MIRAC-OKU.md)
+        minSdk 24
+        targetSdk 35
+        versionCode 31
+        versionName '3.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
