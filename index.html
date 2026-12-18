@@ -325,6 +325,17 @@ body.chatmode #jump{bottom:calc(92px + env(safe-area-inset-bottom))}
 .fsbar .fit{font-size:11.5px;color:var(--brand)}
 #newPick,#movePick,#ctxPick{position:fixed;inset:0;z-index:47;display:none;background:rgba(10,16,14,.45);align-items:flex-end;justify-content:center}
 #newPick.show,#movePick.show,#ctxPick.show{display:flex}
+.fastsw{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.fastsw input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+.fastsw .fsl{display:flex;flex-direction:column;gap:2px}.fastsw small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.fastsw:has(input:checked){border-color:var(--brand);background:var(--brand-l)}
+.fastnote{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;color:var(--mute)}
+#resCard.fast .fastnote{display:flex}
+#resCard.fast #tabs{display:none}
+#resCard.fast #panes>div{display:none!important}
+#resCard.fast #panes>#pane_fin{display:block!important}
+details.codehide{margin:8px 0;border:1px dashed var(--line);border-radius:10px;padding:6px 10px}
+details.codehide>summary{cursor:pointer;color:var(--mute);font-size:13px}
 #ctxPick .pk.on{border-color:var(--brand);background:var(--brand-l)}
 #contTxt{cursor:pointer}
 #contChip.off,#chatCtx.off{opacity:.65;border-style:dashed}
@@ -380,7 +391,7 @@ body.chatmode #jump{bottom:calc(92px + env(safe-area-inset-bottom))}
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#124a3e"/><stop offset="1" stop-color="#268c70"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g stroke="#cdece0" stroke-width="1.6"><path d="M32 17 19 39.5h26z" fill="none"/></g><g stroke="#fff" stroke-width="1.1"><path d="M32 17v15M19 39.5 32 32M45 39.5 32 32"/></g><circle cx="32" cy="32" r="6" fill="#124a3e"/><path d="M32 26.6 33.3 30.7 37.4 32 33.3 33.3 32 37.4 30.7 33.3 26.6 32 30.7 30.7z" fill="#fff"/><circle cx="32" cy="17" r="6.4" fill="#124a3e"/><circle cx="32" cy="17" r="5.4" fill="#fff"/><circle cx="19" cy="39.5" r="6.4" fill="#124a3e"/><circle cx="19" cy="39.5" r="5.4" fill="#96e0c8"/><circle cx="45" cy="39.5" r="6.4" fill="#124a3e"/><circle cx="45" cy="39.5" r="5.4" fill="#f4c44e"/></svg>
     <div>
       <h1>AI Masası</h1>
-      <p>Yapay zekalar tek ekip olarak çalışır · <span id="ver">v3.1</span></p>
+      <p>Yapay zekalar tek ekip olarak çalışır · <span id="ver">v3.2</span></p>
     </div>
     <button class="icon-btn" id="gear" aria-label="Ayarlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
@@ -402,10 +413,12 @@ body.chatmode #jump{bottom:calc(92px + env(safe-area-inset-bottom))}
     <div class="nochat" id="resCard" style="display:none">
     <div class="tq" id="resQ"></div>
     <div class="sec-h"><h2 style="font-size:14px;color:var(--mute);font-weight:600">Sonuç</h2><span class="fsbar"><button data-fs="-" aria-label="Yazıyı küçült">A−</button><button data-fs="+" aria-label="Yazıyı büyüt">A+</button><button data-fs="0" class="fit" aria-label="Ekrana sığdır">Sığdır</button></span></div>
+    <div class="fastnote" id="fastNote"><span>⚡ Hızlı mod — yalnızca sonuç</span><button class="sm" id="showDet">Ara adımları göster</button></div>
     <div class="tabs" id="tabs"></div>
     <div id="panes"></div>
     </div>
     <div id="taskView">
+    <label class="fastsw" id="fastRow"><input type="checkbox" id="fastT"><span class="fsl"><b>⚡ Hızlı mod</b><small>Ara adımlar, kodlar ve arama ayrıntıları gizli — ekip tek turda çalışır, yalnızca birleşik sonuç gelir</small></span></label>
     <div id="contChip"><span id="contTxt"></span><button id="contX" aria-label="Bağlamı kaldır">✕</button></div>
     <div class="composer">
       <textarea id="task" rows="5"></textarea>
@@ -1036,6 +1049,38 @@ const taskBlock=(task,otype)=>`${prevCtx?'## ÖNCEKİ ÇALIŞMA / KONUŞMA (deva
 let session=null;
 let tabKeys=[];
 // ----- Konular (araştırma/iş): devam eden adımlar aynı konuda birikir -----
+let fastMode=store.get('fast',true);
+// Zaman sınırı: bir model takılırsa bütün işi bekletmesin
+function callModelT(p,system,user,onText,signal,maxTok){const ms=fastMode?180000:600000;const c=new AbortController();const kill=()=>c.abort();
+  if(signal){if(signal.aborted)c.abort();else signal.addEventListener('abort',kill,{once:true})}
+  let to=false;const tm=setTimeout(()=>{to=true;c.abort()},ms);
+  return callModel(p,system,user,onText,c.signal,maxTok).catch(e=>{if(to&&!(signal&&signal.aborted))throw new Error(p.label+' '+Math.round(ms/60000)+' dakikada cevap veremedi — atlandı');throw e})
+    .finally(()=>{clearTimeout(tm);if(signal)signal.removeEventListener('abort',kill)})}
+// Hızlı modda kod bloklarını katla
+function hideCode(root){if(!root)return;root.querySelectorAll('pre').forEach(pre=>{if(pre.closest('details.codehide'))return;const d=document.createElement('details');d.className='codehide';
+  const n=(pre.textContent.match(/\n/g)||[]).length+1;d.innerHTML='<summary>&lt;/&gt; Kod gizlendi ('+n+' satır) — göster</summary>';pre.parentNode.insertBefore(d,pre);d.appendChild(pre)})}
+function webMini(w){if(!w)return '';const n=(w.r||[]).length+((w.sites||[]).filter(x=>!x.fail).length);return n?'\n\n_🌐 '+n+' web kaynağı kullanıldı._':''}
+function setFast(on){fastMode=!!on;store.set('fast',fastMode);const t=$('#fastT');if(t)t.checked=fastMode;document.body.classList.toggle('fastm',fastMode)}
+// Sohbette isimle hitap: "sadece GPT cevap versin", "GPT, ..." , "herkes cevap versin"
+function addressOf(text,team){const low=text.toLocaleLowerCase('tr');const W='a-z0-9çğıöşüâî';
+  const names=p=>{const l=String(p.label).toLocaleLowerCase('tr');const a=[l,l.split(/[\s\-—(\/]/)[0]];
+    [['gpt',/gpt|openai/],['chatgpt',/gpt|openai/],['claude',/claude|anthropic/],['gemini',/gemini/],['grok',/grok/],['deepseek',/deepseek/],['kimi',/kimi/],['mistral',/mistral/],['llama',/llama/],['qwen',/qwen/]].forEach(([n,r])=>{if(r.test(l+' '+(p.model||'')))a.push(n)});
+    return [...new Set(a)].filter(x=>x&&x.length>1)};
+  const esc2=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const find=seg=>team.filter(p=>names(p).some(n=>new RegExp('(^|[^'+W+'])'+esc2(n)+'(?=$|[^'+W+'])').test(seg)));
+  if(/^(herkes|hepiniz|tüm ekip|bütün ekip|hepsi)([^a-zçğıöşü]|$)/.test(low)||/(herkes|hepiniz|tüm ekip|bütün ekip|hepsi)\s+(cevap|yanıt|konuş|katıl|söyle|dönsün)/.test(low))return {all:true};
+  let m=low.match(/(?:sadece|yalnız(?:ca)?|bir tek|only)\s+([^.!?\n]{1,60})/);
+  if(m){const f=find(m[1]);if(f.length)return {members:f,sticky:true}}
+  m=low.match(/^([^.!?\n]{1,50}?)\s+(?:cevap\s*versin|cevaplasın|yanıtlasın|yanıt\s*versin|söylesin|konuşsun)/);
+  if(m){const f=find(m[1]);if(f.length)return {members:f,sticky:true}}
+  m=low.match(/^@?([^\s,:]+)\s*[,:]/)||low.match(/^@([^\s,:]+)/);
+  if(m){const f=find(m[1]);if(f.length===1)return {members:f,sticky:false}}
+  return null}
+let detOpen=false;
+function fastUI(on){const c=$('#resCard');if(c)c.classList.toggle('fast',!!on&&!detOpen);
+  if(on&&!detOpen)setTimeout(()=>{const el=document.getElementById('o_fin_lead');if(el&&!el.textContent.trim())paint('o_fin_lead','Sonuç','run','_⚡ Ekip çalışıyor…_')},0)}
+function fastTick(team,res){if(!$('#resCard').classList.contains('fast'))return;const n=Object.keys(res).length;
+  const el=document.getElementById('o_fin_lead');if(el&&!/Sonuç —|Teslim —/.test(el.textContent))paint('o_fin_lead','Sonuç','run','_⚡ '+n+' / '+team.length+' model cevap verdi… En iyisi birleştirilecek._')}
 function slimRun(x){const r=JSON.parse(JSON.stringify(x));if(r.answers&&typeof r.answers==='object'){const cut=o=>{for(const k in o){if(typeof o[k]==='string'&&o[k].length>9000)o[k]=o[k].slice(0,9000)+' …';else if(o[k]&&typeof o[k]==='object')cut(o[k])}};cut(r.answers)}delete r.web;return r}
 function migrateHist(h){const out=[];(h||[]).slice().reverse().forEach(s=>{if(!s||!s.task)return;s=slimRun(s);s.id=s.id||('h'+(Date.parse(s.date)||Date.now())+Math.random().toString(36).slice(2,5));const k=s.kind||'research',key=s.task.replace(/\s+/g,' ').trim().slice(0,60).toLocaleLowerCase('tr');
     let t=s.prev&&s.prev.src===k?out.find(x=>x.kind===k&&x.title.toLocaleLowerCase('tr').startsWith(String(s.prev.title||'').slice(0,40).toLocaleLowerCase('tr'))):null;
@@ -1081,7 +1126,7 @@ function runRounds(r){const a=r.answers||{},R=[];const mem=o=>o&&typeof o==='obj
 function showThread(t,quiet){clearThread();setCont(null);curThread=t;curTopic=t.tp||t.id;store.set('thrCur',t.id);
   const L=t.runs[t.runs.length-1];resRunId=L.id;finStats=L.stats||null;finClaims=L.claims||null;curFinal=L.final?{kind:L.kind,task:L.task,final:L.final}:null;
   showRunTabs(L);$('#task').value='';try{syncClear()}catch(e){}renderThr();if(!quiet)setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),120)}
-function showRunTabs(L){const R=runRounds(L),lab=runLabels(L);setupResults(R);$('#resQ').textContent=L.task;
+function showRunTabs(L){const R=runRounds(L),lab=runLabels(L);setupResults(R);detOpen=false;$('#resCard').classList.toggle('fast',!!L.fast);$('#resQ').textContent=L.task;
   R.forEach(r=>{if(r.key==='fin')paint('o_fin_lead',L.kind==='work'?'Teslim':'Özet rapor','ok',L.final||'(Bu adımda ortak rapor yok.)',!!L.final);
     else if(r.final)paint('o_'+r.key+'_lead',r.key==='pl'?'İş planı':r.title,'ok',r.text||'');
     else r.members.forEach(i=>paint('o_'+r.key+'_'+i,lab[i]||('Model '+i),'ok',String(r.obj[i]||'')))});
@@ -1116,13 +1161,15 @@ function paint(id,label,status,text,final){
     const fb=filesBox(text);if(fb)el.insertBefore(fb,el.querySelector('.md'));
     if(id==='o_fin_lead'){const mdEl=el.querySelector('.md');const [body]=claimsSplit(text);
       const hm=/(^|\n)##\s*[^\n]*(özet|Özet|ozet|Ozet)[^\n]*\n([\s\S]*?)(?=\n##\s|$)/.exec(body);
-      let html='';
+      let html='';const fastC=$('#resCard').classList.contains('fast');
+      if(fastC){mdEl.innerHTML=md(body)+contRow();bindContRow(mdEl);const tb=el.querySelector(':scope > .bar');if(tb){tb.style.marginTop='12px';el.appendChild(tb)}hideCode(el);return}
       if(hm){const head=body.slice(0,hm.index+hm[0].length),rest=body.slice(hm.index+hm[0].length);
         html=md(head)+(rest.trim()?`<details class="rest"><summary class="more">Raporun tamamını göster ▾</summary>${md(rest)}</details>`:'')}
       else html=md(body);
       mdEl.innerHTML=statsHtml(finStats)+html+contRow()+claimsHtml(finClaims);bindContRow(mdEl);
       const tb=el.querySelector(':scope > .bar');if(tb){tb.style.marginTop='12px';el.appendChild(tb)}}
   }
+  if(final&&status==='ok'&&$('#resCard').classList.contains('fast'))hideCode(el);
   if(!final&&status==='ok')clampify(el,1400);
 }
 async function exportFinal(a,text){
@@ -1212,7 +1259,9 @@ function ctxPick(){const m=tpCtxMode(),box=$('#ctxPick');
   box.querySelector('.ctxl').innerHTML=Object.keys(CTXM).map(k=>`<button class="pk${k===m?' on':''}" data-m="${k}"><span class="pi">${k==='sum'?'📄':k==='full'?'📚':'⛔'}</span><span><b>${CTXM[k]}</b><small>${k==='sum'?'Konudaki araştırma/iş özetleri ve sohbet eklenir (ucuz)':k==='full'?'Özetlere ek olarak her modelin ayrı cevapları da eklenir (daha çok jeton)':'Bu konudaki önceki adımlar gönderilmez'}</small></span></button>`).join('');
   box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{box.classList.remove('show');setTpCtxMode(b.dataset.m)});box.classList.add('show')}
 $('#contTxt').onclick=()=>{if(contFrom)return;ctxPick()};
-$('#chatCtx').onclick=ctxPick;$('#cpX').onclick=()=>$('#ctxPick').classList.remove('show');$('#ctxPick').addEventListener('click',e=>{if(e.target.id==='ctxPick')$('#ctxPick').classList.remove('show')});
+$('#chatCtx').onclick=ctxPick;
+setFast(fastMode);$('#fastT').onchange=e=>{setFast(e.target.checked);toast(fastMode?'⚡ Hızlı mod açık: yalnızca sonuç gösterilir':'Ayrıntılı mod: tüm turlar ve inceleme görünür')};
+$('#showDet').onclick=()=>{detOpen=true;$('#resCard').classList.remove('fast')};$('#cpX').onclick=()=>$('#ctxPick').classList.remove('show');$('#ctxPick').addEventListener('click',e=>{if(e.target.id==='ctxPick')$('#ctxPick').classList.remove('show')});
 $('#contX').onclick=()=>{if(contFrom){setCont(null);toast('Bağlam kaldırıldı')}else setTpCtxMode('off')};
 function contRow(){if(!curFinal)return '';const k=curFinal.kind;
   const b=[];b.push(`<button class="pri" data-go="${k}">↪ ${k==='work'?'İşe devam et':'Araştırmaya devam et'}</button>`);
@@ -1243,7 +1292,7 @@ function readCfg(){const task=$('#task').value.trim();if(!task){toast(contFrom?'
   const team=parts.map((p,i)=>({...p,i})).filter(p=>p.on);if(!team.length){toast('En az bir model seçin');return null}
   const li=+$('#lead').value;const lead=parts[li]&&parts[li].on?{...parts[li],i:li}:team[0];
   return {id:'j'+Date.now().toString(36),kind,task,team:JSON.parse(JSON.stringify(team)),lead:JSON.parse(JSON.stringify(lead)),lang:$('#lang').value,len:$('#len').value,otype:$('#otype').value,
-    rev:team.length>1?Math.min(2,+$('#rounds').value||0):0,cap:Math.min(5,+$('#cap').value||1),ctx:ctxText,t:Date.now(),
+    rev:team.length>1&&!fastMode?Math.min(2,+$('#rounds').value||0):0,fast:fastMode,cap:Math.min(5,+$('#cap').value||1),ctx:ctxText,t:Date.now(),
     thread:curThread&&curThread.kind===kind?curThread.id:null,tp:curTopic||(curTopic='p'+Date.now().toString(36)),
     prev:contFrom?{...contFrom}:(()=>{const x=topicCtx(kind);return x?{src:'topic',title:'Konu bağlamı ('+CTXM[tpCtxMode()]+')',text:x}:null})()}}
 function renderQueue(){const q=$('#queue');if(!q)return;
@@ -1255,7 +1304,7 @@ function nextJob(){if(running||!jobQ.length){renderQueue();return}const c=jobQ.s
 $('#run').onclick=()=>{if(docs.some(d=>d.busy)){toast('Belgeler okunuyor, birkaç saniye bekleyin…');return}const c=readCfg();if(!c)return;setCont(null);if(running){enqueue(c);return}$('#task').value='';try{syncClear();sessionStorage.removeItem('cam_draft')}catch(e){}startJob(c)};
 async function startJob(cfg){
   const {task,team,lead,lang,len,otype}=cfg;ctxText=cfg.ctx||'';prevCtx=cfg.prev?cfg.prev.text:'';
-  const doReview=cfg.rev>=1, doSecond=cfg.rev>=2, doSynth=true;
+  const doReview=cfg.rev>=1, doSecond=cfg.rev>=2, doSynth=true;const FAST=!!cfg.fast;fastUI(FAST);
   meterStart(cfg.cap);finStats=null;finClaims=null;const t0=Date.now();
   if(cfg.kind==='work'){try{await runWork(task,team,lead,lang,otype,cfg)}finally{setTimeout(nextJob,400)}return}
   const rounds=[{key:'r1',title:'1. Bağımsız cevaplar',members:team.map(p=>p.i)}];
@@ -1264,7 +1313,7 @@ async function startJob(cfg){
   if(doSynth)rounds.push({key:'fin',title:'★ Özet rapor',final:true});
   setupResults(rounds);
   setRun(true);redoFinal=null;abort=new AbortController();$('#stop').style.display='';
-  session={date:new Date().toISOString(),task,otype,team:team.map(p=>p.label),answers:{},labels:Object.fromEntries(team.map(p=>[p.i,p.label])),final:'',durum:'calisiyor',cap:cfg.cap,kind:'research',prev:cfg.prev?{src:cfg.prev.src,title:cfg.prev.title}:null};attachRun(cfg);
+  session={date:new Date().toISOString(),task,otype,team:team.map(p=>p.label),answers:{},labels:Object.fromEntries(team.map(p=>[p.i,p.label])),fast:!!cfg.fast,final:'',durum:'calisiyor',cap:cfg.cap,kind:'research',prev:cfg.prev?{src:cfg.prev.src,title:cfg.prev.title}:null};attachRun(cfg);
   const prog=m=>$('#prog').textContent=m;let capHit=false,lastRound=0;
 
   const runRound=async(key,makeUser,makeSys)=>{
@@ -1273,8 +1322,9 @@ async function startJob(cfg){
     const res={};
     await Promise.allSettled(team.map(async p=>{
       const id=`o_${key}_${p.i}`;paint(id,p.label,'run','');
-      try{const t=await callModel(p,makeSys(p),makeUser(p),x=>paint(id,p.label,'run',x),abort.signal);res[p.i]=t;paint(id,p.label,'ok',t)}
+      try{const t=await callModelT(p,makeSys(p),makeUser(p),x=>paint(id,p.label,'run',x),abort.signal);res[p.i]=t;paint(id,p.label,'ok',t)}
       catch(e){paint(id,p.label,'err',e.name==='AbortError'?'Durduruldu.':e.message)}
+      finally{fastTick(team,res)}
     }));
     lastRound=meter?meter.spent-s0:0;
     return res;
@@ -1284,7 +1334,7 @@ async function startJob(cfg){
     prog('1. tur: modeller bağımsız çalışıyor…');
     webNone=false;const web=await webForTask(task);const wb=web?webBlock(web.q,web.r,web.sites):(webNone?'\n\n(Not: Uygulama web\'de aradı ama sonuç bulamadı. Kullanıcıya "web açın" deme; mevcut bilginle cevap ver ve güncel olmayabilecek kısımları belirt.)':'');if(web)session.web=web;
     prog('1. tur: modeller bağımsız çalışıyor…'+(web?' (🌐 web verisiyle)':''));
-    let cur=await runRound('r1',()=>taskBlock(task,otype)+wb+'\n\nBu görevi kendi rolün açısından eksiksiz ele al.',p=>baseSystem(p,lang,len));
+    let cur=await runRound('r1',()=>taskBlock(task,otype)+wb+(FAST?'\n\nBu görevi kendi rolün açısından ele al. Kısa ve öz yaz; kullanıcı açıkça istemedikçe kod ve teknik ayrıntı yazma.':'\n\nBu görevi kendi rolün açısından eksiksiz ele al.'),p=>baseSystem(p,lang,len));
     session.answers.r1=cur;
     const ok=()=>Object.keys(cur).length;
     if(!ok())throw new Error('Hiçbir model cevap veremedi. Hata mesajlarına bakın.');
@@ -1324,11 +1374,12 @@ async function startJob(cfg){
 - İddia: ... | Kaynak: https://... | Alıntı: "kaynaktaki birebir 5-20 kelimelik parça"
 Kaynak ve alıntıyı YALNIZCA yukarıdaki SİTE İÇERİKLERİ / WEB ARAMA SONUÇLARI metinlerinden ya da ekip cevaplarındaki gerçek linklerden al; alıntıyı değiştirmeden kopyala. Kaynağın yoksa "Kaynak: yok" yaz. Asla link uydurma.)
 Toplam uzunluk: ${LENTXT[len]||''} Gereksiz giriş ve tekrar yazma.`;
+      const userF=`${taskBlock(task,otype)}${wb}\n\nEkibin (${team.map(t=>t.label).join(', ')}) cevapları aşağıda.\n\n${all}\n\nBunlardan EN İYİSİNİ çıkar: ortak noktaları ve en güçlü fikirleri tek, kısa ve net bir "${otype}" cevabında birleştir. Biçim:\n## Özet\n(en fazla 5 madde)\n## Sonuç\n(net cevap; gerekiyorsa öncelik sırasıyla en fazla 5 somut adım)\nKullanıcı açıkça istemedikçe kod, teknik ayrıntı, kaynak/arama dökümü, model adları ve süreç anlatımı YAZMA. ${LENTXT[len]||''}`;
       const order=[lead,...team.filter(o=>o.i!==lead.i)];let lastErr=null;
-      for(let k=0;k<order.length;k++){const m=order[k];const L='Özet rapor — '+m.label+(k?' (lider yazamadı)':'');
+      for(let k=0;k<order.length;k++){const m=order[k];const L=(FAST?'Sonuç — ':'Özet rapor — ')+m.label+(k?' (lider yazamadı)':'');
         paint('o_fin_lead',L,'run','');
-        try{const t=await callModel(m,sys,user,x=>paint('o_fin_lead',L,'run',x),abort.signal,Math.max(6000,Math.min(curTok()*3,12000)));session.final=t+webMd(web);lastErr=null;curFinal={kind:'research',task,final:session.final};
-          prog('İddialar kaynağında denetleniyor…');finClaims=await verifyClaims(parseClaims(t));
+        try{const t=await callModelT(m,sys,FAST?userF:user,x=>paint('o_fin_lead',L,'run',x),abort.signal,Math.max(6000,Math.min(curTok()*3,12000)));session.final=t+(FAST?webMini(web):webMd(web));lastErr=null;curFinal={kind:'research',task,final:session.final};
+          if(FAST)finClaims=[];else{prog('İddialar kaynağında denetleniyor…');finClaims=await verifyClaims(parseClaims(t))}
           finStats=mkStats(finClaims,t0,team,capHit);session.claims=finClaims;session.stats=finStats;
           paint('o_fin_lead',L,'ok',session.final,true);showKey('fin');setTimeout(()=>$('#resCard').scrollIntoView({behavior:'smooth',block:'start'}),80);break}
         catch(e){lastErr=e;if(e.name==='AbortError')break}}
@@ -1346,13 +1397,14 @@ Toplam uzunluk: ${LENTXT[len]||''} Gereksiz giriş ve tekrar yazma.`;
 
 // --- Ortak iş üretimi
 async function runWork(task,team,lead,lang,otype,cfg){
-  const doQC=((cfg&&cfg.rev)||0)>=1&&team.length>1;
-  const rounds=[{key:'pl',title:'1. İş planı',final:true},{key:'ex',title:'2. Üretim',members:team.map(p=>p.i)}];
+  const FAST=!!(cfg&&cfg.fast);fastUI(FAST);
+  const doQC=!FAST&&((cfg&&cfg.rev)||0)>=1&&team.length>1;
+  const rounds=FAST?[{key:'ex',title:'1. Üretim',members:team.map(p=>p.i)}]:[{key:'pl',title:'1. İş planı',final:true},{key:'ex',title:'2. Üretim',members:team.map(p=>p.i)}];
   if(doQC)rounds.push({key:'qc',title:'3. Kalite kontrol',members:team.map(p=>p.i)});
   rounds.push({key:'fin',title:'★ Teslim',final:true});
   setupResults(rounds);
   setRun(true);redoFinal=null;abort=new AbortController();$('#stop').style.display='';
-  session={date:new Date().toISOString(),task,otype,team:team.map(p=>p.label),answers:{},labels:Object.fromEntries(team.map(p=>[p.i,p.label])),final:'',kind:'work',prev:cfg&&cfg.prev?{src:cfg.prev.src,title:cfg.prev.title}:null};attachRun(cfg);
+  session={date:new Date().toISOString(),task,otype,team:team.map(p=>p.label),answers:{},labels:Object.fromEntries(team.map(p=>[p.i,p.label])),fast:!!cfg.fast,final:'',kind:'work',prev:cfg&&cfg.prev?{src:cfg.prev.src,title:cfg.prev.title}:null};attachRun(cfg);
   const prog=m=>$('#prog').textContent=m,sig=abort.signal;
   const stopIf=()=>{if(sig.aborted){const e=new Error('abort');e.name='AbortError';throw e}};
   const cell=x=>String(x==null?'':x).replace(/\|/g,'/').replace(/\n/g,' ');
@@ -1360,11 +1412,11 @@ async function runWork(task,team,lead,lang,otype,cfg){
   const WR=`Kurallar: ${lang} yaz. İşi ANLATMA, YAP: gerçek, kullanıma hazır çıktı üret. Yer tutucu, "TODO" veya "buraya gelecek" bırakma. Dosya niteliğindeki her çıktıyı ayrı ayrı şu biçimde ver: önce tek satır "### DOSYA: ad.uzanti", hemen altında içeriğin tamamı tek bir kod bloğunda. Bilmediğin gerçek verileri (telefon, fiyat, adres, kişi adı) uydurma; [DOLDURULACAK: ...] diye işaretle.`;
   try{
     web=await webForTask(task);if(web){TB=TB0+webBlock(web.q,web.r,web.sites);session.web=web}
-    prog('1/'+rounds.length+': lider model işi parçalara bölüyor…');
-    const PL='İş planı — '+lead.label;paint('o_pl_lead',PL,'run','');
-    let plan=null,planMd='';
-    try{
-      const t=await callModel(lead,`Sen çok-yapay-zekalı bir üretim ekibinin proje yöneticisisin (${lead.label}). Yalnızca geçerli JSON döndür; başka hiçbir şey yazma.`,
+    let plan=null,planMd='';const PL='İş planı — '+lead.label;
+    if(FAST)plan={hedef:task,teslimatlar:[],adimlar:team.map((p,n)=>({no:n+1,baslik:'İşin tamamı',aciklama:'İşi baştan sona, kendi en iyi hâlinle eksiksiz üret.',atanan:p.label}))};
+    else{prog('1/'+rounds.length+': lider model işi parçalara bölüyor…');paint('o_pl_lead',PL,'run','');}
+    if(!FAST)try{
+      const t=await callModelT(lead,`Sen çok-yapay-zekalı bir üretim ekibinin proje yöneticisisin (${lead.label}). Yalnızca geçerli JSON döndür; başka hiçbir şey yazma.`,
 `${TB}
 
 EKİP:
@@ -1384,17 +1436,18 @@ Kurallar: her ekip üyesine en az bir adım ver; adımlar araştırma değil som
     plan.adimlar.forEach(a=>{const m=team.find(p=>norm(p.label)===norm(a.atanan));if(m)a._i=m.i;else{const t=team[rr++%team.length];a._i=t.i;a.atanan=t.label}});
     team.forEach(p=>{if(!plan.adimlar.some(a=>a._i===p.i))plan.adimlar.push({no:plan.adimlar.length+1,baslik:'Tamamlayıcı parçalar',aciklama:'Planda eksik kalan noktaları kendi güçlü yönünle üret.',atanan:p.label,_i:p.i})});
     planMd+=`**Hedef:** ${plan.hedef||task}\n\n${(plan.teslimatlar||[]).length?'**Teslimatlar:** '+plan.teslimatlar.join(' · ')+'\n\n':''}| # | Adım | Ne üretilecek | Sorumlu |\n|---|---|---|---|\n${plan.adimlar.map(a=>`| ${cell(a.no)} | ${cell(a.baslik)} | ${cell(a.aciklama)} | ${cell(a.atanan)} |`).join('\n')}`;
-    paint('o_pl_lead',PL,'ok',planMd);session.answers.plan=planMd;stopIf();
+    if(!FAST){paint('o_pl_lead',PL,'ok',planMd);session.answers.plan=planMd}stopIf();
 
     showKey('ex');prog('2/'+rounds.length+': ekip parçaları aynı anda üretiyor…');
     const out={};team.forEach(p=>paint(`o_ex_${p.i}`,p.label,'wait',''));
     await Promise.allSettled(team.map(async p=>{
       const id=`o_ex_${p.i}`;paint(id,p.label,'run','');
       const mine=plan.adimlar.filter(a=>a._i===p.i).map(a=>`${a.no}. ${a.baslik}: ${a.aciklama}`).join('\n');
-      try{const t=await callModel(p,`Sen bir üretim ekibinin üyesisin. Adın: "${p.label}", güçlü yönün: ${p.role}. ${WR}`,
+      try{const t=await callModelT(p,`Sen bir üretim ekibinin üyesisin. Adın: "${p.label}", güçlü yönün: ${p.role}. ${WR}`,
 `${TB}\n\n## ORTAK PLAN\n${planMd}\n\n## SENİN ADIMLARIN\n${mine}\n\nYalnızca kendi adımlarını üret. Çıktın diğer üyelerin parçalarıyla birleştirilecek; plandaki ad, biçim ve üsluba uy.`,x=>paint(id,p.label,'run',x),sig,Math.min(curTok()*2,16000));
         out[p.i]=t;paint(id,p.label,'ok',t)}
       catch(e){paint(id,p.label,'err',e.name==='AbortError'?'Durduruldu.':e.message)}
+      finally{fastTick(team,out)}
     }));
     stopIf();session.answers.ex=out;TB=TB0;
     if(!Object.keys(out).length)throw new Error('Hiçbir model üretim yapamadı. Hata mesajlarına bakın.');
@@ -1409,7 +1462,7 @@ Kurallar: her ekip üyesine en az bir adım ver; adımlar araştırma değil som
         for(let k=1;k<=team.length;k++){const c=team[(idx+k)%team.length];if(c.i!==p.i&&out[c.i]){tg=c;break}}
         if(!tg){paint(id,p.label,'ok','_Denetlenecek başka çıktı yok._');return}
         const lab=p.label+' → '+tg.label+' denetimi';paint(id,lab,'run','');
-        try{const t=await callModel(p,`Sen bir üretim ekibinde kalite kontrol sorumlususun ("${p.label}"). ${lang} yaz. Kısa ve somut ol.`,
+        try{const t=await callModelT(p,`Sen bir üretim ekibinde kalite kontrol sorumlususun ("${p.label}"). ${lang} yaz. Kısa ve somut ol.`,
 `${TB}\n\n## PLAN\n${planMd}\n\n## DENETLENECEK ÇIKTI (${tg.label})\n${out[tg.i]}\n\nBu çıktıyı denetle: hatalar, çalışmayacak kod, yanlış veya uydurma bilgi, eksik parçalar, plana ve işin amacına uymayan yerler. Madde madde, her biri için net düzeltme ver. Küçük düzeltmelerde düzeltilmiş metni/kodu doğrudan yaz. Sorun yoksa bunu açıkça söyle.`,x=>paint(id,lab,'run',x),sig);
           qc[tg.i]=(qc[tg.i]||'')+`\n\n##### ${p.label} denetimi\n${t}`;paint(id,lab,'ok',t)}
         catch(e){paint(id,lab,'err',e.name==='AbortError'?'Durduruldu.':e.message)}
@@ -1421,7 +1474,7 @@ Kurallar: her ekip üyesine en az bir adım ver; adımlar araştırma değil som
     const all=team.filter(o=>out[o.i]).map(o=>`### ${o.label} ÜRETİMİ\n${out[o.i]}${qc[o.i]?'\n\n#### BU ÜRETİME GELEN DENETİM NOTLARI'+qc[o.i]:''}`).join('\n\n---\n\n');
     const sys=`Sen ekibin baş editörü ve birleştirme sorumlususun. ${WR}`;
     const user=`${TB}\n\n## PLAN\n${planMd}\n\n## EKİP ÇIKTILARI\n${all}\n\nBunları TEK, eksiksiz, kullanıma hazır teslimatta birleştir:\n1) "## Özet": en fazla 5 madde — ne üretildi, nasıl kullanılır.\n2) İşin kendisi: tüm parçalar birleştirilmiş, denetim notlarındaki haklı düzeltmeler uygulanmış, parçalar arası tutarsızlıklar giderilmiş halde. Dosyaları tam içerikleriyle DOSYA biçiminde ver; "yukarıdaki gibi" diye kısaltma yapma.\n3) "## Sizin yapmanız gerekenler": kullanıcının doldurması, kontrol etmesi veya yayınlaması gereken adımlar.`;
-    const tryLead=async(m,note)=>{const L='Teslim — '+m.label+(note||'');paint('o_fin_lead',L,'run','');const t=await callModel(m,sys,user,x=>paint('o_fin_lead',L,'run',x),abort.signal,Math.min(curTok()*3,16000));curFinal={kind:'work',task,final:t+webMd(web)};session.final=t+webMd(web);paint('o_fin_lead',L,'ok',session.final,true);showKey('fin');setTimeout(()=>$('#resCard').scrollIntoView({behavior:'smooth',block:'start'}),80)};
+    const tryLead=async(m,note)=>{const L='Teslim — '+m.label+(note||'');paint('o_fin_lead',L,'run','');const t=await callModelT(m,sys,FAST?user+'\n\nHIZLI MOD: Ekip üyelerinin her biri işin tamamını üretti; en iyisini seç ve diğerlerinin güçlü yanlarıyla tamamla. Özeti kısa tut, süreç ve model adı anlatma; kodu yalnızca iş gerçekten kod ise ve dosya olarak ver.':user,x=>paint('o_fin_lead',L,'run',x),abort.signal,Math.min(curTok()*3,16000));curFinal={kind:'work',task,final:t+webMd(web)};session.final=t+(FAST?webMini(web):webMd(web));paint('o_fin_lead',L,'ok',session.final,true);showKey('fin');setTimeout(()=>$('#resCard').scrollIntoView({behavior:'smooth',block:'start'}),80)};
     const deliver=async()=>{
     try{await tryLead(lead)}
     catch(e){
@@ -1723,6 +1776,8 @@ function renderWho(){
   const w=$('#who');if(!w)return;const cur=store.get('who','all');
   const on=parts.map((p,i)=>({p,i})).filter(x=>x.p.on);
   w.innerHTML=(on.length>1?'<option value="all">Tüm ekip — aynı anda</option><option value="seq">Tüm ekip — sırayla, birbirini duyarak</option>':'')+on.map(x=>`<option value="${x.i}">Yalnızca ${esc(x.p.label)}</option>`).join('');
+  if(String(cur).startsWith('m:')){const ids=String(cur).slice(2).split(',');const ls=on.filter(x=>ids.includes(String(x.i))).map(x=>x.p.label);
+    if(ls.length){const o=document.createElement('option');o.value=cur;o.textContent='Yalnızca '+ls.join(' + ');w.insertBefore(o,w.firstChild)}}
   if([...w.options].some(o=>o.value===String(cur)))w.value=String(cur);
 }
 $('#who').onchange=()=>store.set('who',$('#who').value);
@@ -1742,7 +1797,7 @@ function msgEl(m){
 function fillMsg(d,m,live){d._m=m;const b=d.querySelector('.bub');
   if(m.err){b.innerHTML='<div class="err">⚠ '+esc(m.err)+'</div>'}
   else if(!m.t&&live){b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>'}
-  else{b.innerHTML='<div class="md'+(live?' cursor':'')+'">'+md(m.t||'')+'</div>';if(!live){const fb=filesBox(m.t||'');if(fb)b.insertBefore(fb,b.firstChild);clampify(b,1100)}}
+  else{b.innerHTML='<div class="md'+(live?' cursor':'')+'">'+md(m.t||'')+'</div>';if(!live){const fb=filesBox(m.t||'');if(fb)b.insertBefore(fb,b.firstChild);if(fastMode)hideCode(b);clampify(b,1100)}}
   d.querySelector('.acts').style.display=!live&&m.t&&!m.err?'':'none';
 }
 const SUGG=['Geri dönüştürülmüş PP fiyatlarını ne etkiler?','Bana bir iş fikri bul ve tartışın','Bu hafta için içerik planı yapalım'];
@@ -1752,7 +1807,7 @@ function renderThread(){
     e.innerHTML='<b>Ekiple canlı sohbet</b>Soru sorun ya da iş verin; seçtiğiniz yapay zekalar yazarken cevaplar canlı akar. "Sırayla" seçeneğinde birbirlerini duyar, tartışır ve üzerine ekler.<div class="sugg">'+SUGG.map(x=>`<span>${esc(x)}</span>`).join('')+'</div>';
     e.querySelectorAll('.sugg span').forEach(s=>s.onclick=()=>{chatIn.value=s.textContent;autosize();chatIn.focus()});
     thread.appendChild(e);try{updChatCtx()}catch(x){}return}
-  chat.forEach(m=>{thread.appendChild(msgEl(m));if(m.r==='u'&&m.web&&m.web.r&&m.web.r.length)thread.appendChild(webEl(m.web))});
+  chat.forEach(m=>{thread.appendChild(msgEl(m));if(!fastMode&&m.r==='u'&&m.web&&m.web.r&&m.web.r.length)thread.appendChild(webEl(m.web))});
   try{updChatCtx()}catch(e){}
 }
 $('#newChat').onclick=newConv;
@@ -1869,19 +1924,25 @@ async function sendChat(textArg,voice){
     return}
   const team=parts.map((p,i)=>({...p,i})).filter(p=>p.on);
   if(!team.length){toast('Ekipten en az bir model seçin');return}
+  const adr=voice?null:addressOf(text,team);let adrNote='';
+  if(adr&&adr.all&&store.get('who','all')!=='all'){store.set('who','all');renderWho();adrNote='Tüm ekip yeniden cevap veriyor.'}
+  if(adr&&adr.sticky){const v=adr.members.length===1?String(adr.members[0].i):'m:'+adr.members.map(p=>p.i).join(',');store.set('who',v);renderWho();
+    adrNote='Bundan sonra yalnızca '+adr.members.map(p=>p.label).join(' ve ')+' cevap veriyor. Herkesi geri çağırmak için "herkes cevap versin" yazın.'}
   const who=$('#who').value||'all';
-  const members=voice?voiceMembers():(who==='all'||who==='seq')?team:team.filter(p=>String(p.i)===who);
+  const pick=w=>w==='all'||w==='seq'?team:w.startsWith('m:')?team.filter(p=>w.slice(2).split(',').includes(String(p.i))):team.filter(p=>String(p.i)===w);
+  const members=voice?voiceMembers():adr&&adr.members?adr.members:pick(who);
   if(!members.length){toast('Seçili model ekipte değil');return}
   if(!conv){conv={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:'',t:Date.now(),msgs:chat,tp:curTopic||(curTopic='p'+Date.now().toString(36))};convs.unshift(conv);store.set('convCur',conv.id)}
   if(!chat.length)thread.innerHTML='';
   const prevU=[...chat].reverse().find(m=>m.r==='u');
   const um={r:'u',t:text};chat.push(um);thread.appendChild(msgEl(um));saveConvs();
+  if(adrNote)sysNote(adrNote);
   if(textArg==null){chatIn.value='';autosize()}
   scrollBottom(true);
   setSending(true);abort=new AbortController();const sig=abort.signal;
   let wb='';
   if(webWanted(text)){if(voice)$('#vstate').textContent='Web\'de arıyor…';else toast('🌐 Web\'de aranıyor…');
-    try{const w=await gatherWeb(text,prevU&&prevU.t);if(w.r.length||w.sites.length){um.web=w;wb=webBlock(w.q,w.r,w.sites);thread.appendChild(webEl(w));saveConvs()}else{um.web=w;thread.appendChild(webEl(w));saveConvs();wb='\n\n(Not: Uygulama web\'de aradı ama sonuç bulamadı. Kullanıcıya "web açın" deme; mevcut bilginle cevap ver ve güncel olmayabilecek kısımları belirt.)';toast('🌐 Web araması sonuç vermedi')}}catch(e){}}
+    try{const w=await gatherWeb(text,prevU&&prevU.t);if(w.r.length||w.sites.length){um.web=w;wb=webBlock(w.q,w.r,w.sites);if(!fastMode)thread.appendChild(webEl(w));saveConvs()}else{um.web=w;if(!fastMode)thread.appendChild(webEl(w));saveConvs();wb='\n\n(Not: Uygulama web\'de aradı ama sonuç bulamadı. Kullanıcıya "web açın" deme; mevcut bilginle cevap ver ve güncel olmayabilecek kısımları belirt.)';toast('🌐 Web araması sonuç vermedi')}}catch(e){}}
   spokeAny=false;const myTok=++ttsTok;const tts=voice&&HAS_TTS;const multi=members.length>1;
   const runOne=async(p,snap,m,el)=>{
     const sp=tts?speaker(multi?p.label+'.':''):null;

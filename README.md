@@ -1,4 +1,4 @@
-# AI Masası v3.1
+# AI Masası v3.2
 
 Birden çok yapay zekanın birlikte çalıştığı kişisel masa: Sohbet, Araştır, İş yap — aynı konu içinde birbirine bağlı.
 
