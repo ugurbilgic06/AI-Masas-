@@ -1,5 +1,5 @@
 // Atölyem: canlı el işi hocası (web ve mağaza uygulaması aynı kodu kullanır)
-const SURUM = "0.1.0";
+const SURUM = "0.2.0";
 const SUNUCU = "atolyem.vardan.systems";
 // Sitede ve yerel deneme sunucusunda (127.0.0.1) aynı köken; mağaza uygulamasında tam adres.
 const YEREL = location.hostname === SUNUCU || location.hostname === "127.0.0.1";
@@ -62,7 +62,19 @@ function bildir(metin, sure = 3500) {
 function goster(ad) {
   $$(".ekran").forEach((e) => (e.hidden = e.id !== "ekran-" + ad));
   window.scrollTo(0, 0);
+  durumCubugu(ad === "canli");
   if (ad === "projeler") projeListesi();
+}
+// Canlı derste telefonun üst çubuğu da kamerayla aynı (siyah) olsun.
+function durumCubugu(koyu) {
+  document.body.classList.toggle("canli-acik", koyu);
+  const m = $('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", koyu ? "#000000" : "#FBF6EE");
+  const SB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
+  if (!SB || durumCubugu.son === koyu) return;
+  durumCubugu.son = koyu;
+  Promise.resolve().then(() => SB.setStyle({ style: koyu ? "DARK" : "LIGHT" })).catch(() => {});
+  Promise.resolve().then(() => SB.setBackgroundColor({ color: koyu ? "#000000" : "#FBF6EE" })).catch(() => {});
 }
 
 // ---------- sunucu ----------
@@ -101,19 +113,35 @@ function projeListesi() {
   const l = $("#proje-listesi");
   l.innerHTML = "";
   for (const p of PROJELER) {
+    if (p.id === "serbest") continue;
     const il = ilerlemeAl(p.id);
-    const yuzde = Math.round((il.tamam.length / p.adimlar.length) * 100);
     const b = document.createElement("button");
     b.className = "proje-kart";
-    b.innerHTML = `<div class="proje-simge" style="background:${p.renk}">${SIMGE[p.id] || "🧶"}</div>
-      <div><h3></h3><p></p><div class="etiketler"><span class="etiket"></span>${p.sure_dk ? `<span class="etiket yesil">~${p.sure_dk} dk</span>` : ""}${p.id !== "serbest" ? `<span class="etiket">${p.adimlar.length} adım</span>` : ""}</div>
-      ${yuzde > 0 && p.id !== "serbest" ? `<div class="ilerleme-cubuk"><i style="width:${yuzde}%"></i></div>` : ""}</div>`;
+    b.innerHTML = `<span class="proje-simge"></span><span class="proje-bilgi"><h3></h3><p></p></span><span class="proje-sag"></span>`;
+    const simge = b.querySelector(".proje-simge");
+    simge.textContent = SIMGE[p.id] || "🧶";
+    simge.style.background = p.renk || "#D9734E";
     b.querySelector("h3").textContent = p.baslik;
     b.querySelector("p").textContent = p.alt;
-    b.querySelector(".etiket").textContent = p.seviye;
+    const sag = b.querySelector(".proje-sag");
+    const n = il.tamam.length;
+    if (n >= p.adimlar.length) sag.textContent = "✓";
+    else if (n > 0) sag.textContent = `${n}/${p.adimlar.length}`;
+    else {
+      sag.textContent = "›";
+      sag.classList.add("ok");
+    }
     b.onclick = () => projeAc(p);
     l.appendChild(b);
   }
+}
+function serbestBaslat() {
+  const p = PROJELER.find((x) => x.id === "serbest");
+  if (!p) return PROJELER[0] && projeAc(PROJELER[0]);
+  D.ilerleme.serbest = { adim: 0, tamam: [] }; // her serbest ders baştan başlar
+  kaydet();
+  SECILI = p;
+  dersBaslat(p);
 }
 function projeAc(p) {
   SECILI = p;
@@ -132,13 +160,12 @@ function projeAc(p) {
     const li = document.createElement("li");
     if (il.tamam.includes(i)) li.classList.add("tamam");
     if (i === il.adim) li.classList.add("simdi");
-    li.innerHTML = "<b></b><span></span>";
-    li.querySelector("b").textContent = a.baslik + (a.hedef ? ` · ${a.hedef}` : "");
-    li.querySelector("span").textContent = a.anlatim;
+    li.textContent = a.baslik;
     ol.appendChild(li);
   });
+  alanYaz("adim-ozet", `${p.adimlar.length} adım${p.sure_dk ? ` · yaklaşık ${p.sure_dk} dk` : ""}`);
   $("#ilerleme-sifirla").hidden = il.adim === 0 && il.tamam.length === 0;
-  $("#canli-basla").textContent = il.adim > 0 ? `🎥 ${il.adim + 1}. adımdan devam et` : "🎥 Canlı dersi başlat";
+  $("#canli-basla").textContent = il.adim > 0 ? `${il.adim + 1}. adımdan devam et` : "Canlı derse başla";
   goster("proje");
 }
 
@@ -162,6 +189,7 @@ class Ders {
     this.taban = 0.01;
     this.basla = Date.now();
     this.zaman = [];
+    this.sayac = {};
   }
   get il() {
     return ilerlemeAl(this.proje.id);
@@ -170,15 +198,30 @@ class Ders {
     const p = $("#durum-pill");
     p.dataset.durum = d;
     p.querySelector("span").textContent =
-      { baglaniyor: "Bağlanıyor…", dinliyor: this.mikrofonAcik ? "Seni dinliyorum" : "Mikrofon kapalı", konusuyor: "Hoca konuşuyor · dokun, sustur", dusunuyor: "Hoca bakıyor…", kapali: "Bağlantı yok" }[d] || d;
+      { baglaniyor: "Bağlanıyor…", dinliyor: this.mikrofonAcik ? "Seni dinliyorum" : "Mikrofon kapalı", konusuyor: "Hoca konuşuyor · sustur", dusunuyor: "Hoca bakıyor…", kapali: "Bağlantı yok" }[d] || d;
   }
   adimYaz() {
-    const a = this.proje.adimlar[this.il.adim];
-    alanYaz("adim-no", `${this.il.adim + 1}/${this.proje.adimlar.length}`);
-    alanYaz("adim-baslik", a.baslik);
-    alanYaz("adim-anlatim", a.anlatim);
-    $("#adim-geri").disabled = this.il.adim === 0;
-    $("#adim-ileri").disabled = this.il.adim >= this.proje.adimlar.length - 1;
+    const p = this.proje;
+    const i = this.il.adim;
+    const a = p.adimlar[i];
+    const serbest = p.id === "serbest";
+    alanYaz("adim-no", serbest ? "" : `${i + 1}/${p.adimlar.length}`);
+    alanYaz("adim-baslik", serbest ? "Serbest ders" : a.baslik);
+    alanYaz("adim-panel-baslik", serbest ? "Serbest ders" : `${i + 1}. adım: ${a.baslik}`);
+    const h = $('[data-alan="adim-hedef"]');
+    h.textContent = a.hedef ? "Hedef: " + a.hedef : "";
+    h.hidden = serbest || !a.hedef;
+    alanYaz("adim-anlatim", serbest ? "Hocana ne ördüğünü ve nerede takıldığını anlat, işini kameraya göster. Bir yeri net göstermek için Yakından bak'a dokun." : a.anlatim);
+    $("#adim-gezinti").hidden = serbest;
+    $("#adim-geri").disabled = i === 0;
+    $("#adim-ileri").disabled = i >= p.adimlar.length - 1;
+  }
+  sayacYaz() {
+    const parca = [];
+    if (this.sayac.sira != null) parca.push(`Sıra ${this.sayac.sira}`);
+    if (this.sayac.ilmek != null) parca.push(`İlmek ${this.sayac.ilmek}`);
+    alanYaz("sayac-metin", parca.join(" · "));
+    $("#sayac-satir").hidden = !parca.length;
   }
 
   async baslat() {
@@ -190,8 +233,13 @@ class Ders {
     this.adimYaz();
     this.durum("baglaniyor");
     $("#not-kart").hidden = true;
-    $("#sayaclar").hidden = true;
+    $("#sayac-satir").hidden = true;
     $("#uyari-bant").hidden = true;
+    $("#adim-panel").hidden = true;
+    const mik = $("#mikrofon");
+    mik.classList.remove("kapali");
+    mik.setAttribute("aria-label", "Mikrofonu kapat");
+    mik.querySelector("small").textContent = "Mikrofon";
     alanYaz("kalan-sure", saat(this.kalanSn));
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("medya yok");
@@ -400,9 +448,9 @@ class Ders {
     else if (x.ad === "yaz") this.notGoster(x.metin);
     else if (x.ad === "yakin") this.yakindanBak();
     else if (x.ad === "sayac") {
-      $("#sayaclar").hidden = false;
-      if (x.sira != null) alanYaz("sira", x.sira);
-      if (x.ilmek != null) alanYaz("ilmek", x.ilmek);
+      if (x.sira != null) this.sayac.sira = x.sira;
+      if (x.ilmek != null) this.sayac.ilmek = x.ilmek;
+      this.sayacYaz();
     } else if (x.ad === "proje_bitti") {
       this.proje.adimlar.forEach((_, i) => this.il.tamam.includes(i) || this.il.tamam.push(i));
       kaydet();
@@ -425,7 +473,10 @@ class Ders {
       return;
     }
     if (hocadan) {
-      this.notGoster(`✓ ${eski + 1}. adım tamam`);
+      // Hoca az önce ekrana bir not yazdıysa (ör. "12 zincir ✓") onu silmeden altına ekle.
+      const ek = `✓ ${eski + 1}. adım tamam`;
+      const k = $("#not-kart");
+      this.notGoster(!k.hidden && Date.now() - (this.notT || 0) < 4000 ? `${k.textContent}\n${ek}` : ek);
       try { navigator.vibrate && navigator.vibrate(60); } catch {}
     } else this.gonder({ type: "adim", n });
   }
@@ -435,6 +486,7 @@ class Ders {
     const k = $("#not-kart");
     k.textContent = metin;
     k.hidden = false;
+    this.notT = Date.now();
     clearTimeout(this.notZ);
     this.notZ = setTimeout(() => (k.hidden = true), 30000);
   }
@@ -497,6 +549,7 @@ class Ders {
     try { this.ctx && this.ctx.close(); } catch {}
     try { this.kilit && this.kilit.release(); } catch {}
     $("#kamera").srcObject = null;
+    $("#adim-panel").hidden = true;
     DERS = null;
     const sure = Math.round((Date.now() - this.basla) / 60000);
     const tamam = this.il.tamam.length;
@@ -544,13 +597,11 @@ function bagla() {
       window.open("https://" + SUNUCU + "/" + dis.getAttribute("href").replace(".html", ""), "_blank", "noopener");
     }
   });
-  $("#ayarlar").addEventListener("click", (e) => {
-    if (e.target.id === "ayarlar") e.currentTarget.hidden = true;
-  });
+  // Alttan açılan paneller: boş alana dokununca kapanır.
+  $$(".perde").forEach((perde) => perde.addEventListener("click", (e) => {
+    if (e.target === perde) perde.hidden = true;
+  }));
   // Hocayı bildir: Google Play yapay zekâ içerik kuralı (uygulama içinden bildirim).
-  $("#bildir-panel").addEventListener("click", (e) => {
-    if (e.target.id === "bildir-panel") e.currentTarget.hidden = true;
-  });
   $$('input[name="bildir-neden"]').forEach((r) => (r.onchange = () => ($("#bildir-gonder").disabled = false)));
   $("#bildir-gonder").onclick = async (e) => {
     const neden = ($('input[name="bildir-neden"]:checked') || {}).value;
@@ -587,13 +638,21 @@ function bagla() {
   $("#durum-pill").onclick = () => DERS && DERS.hocaKonusuyor && DERS.sesiKes();
   $("#yakin-dugme").onclick = () => DERS && DERS.yakindanBak();
   $("#kamera-cevir").onclick = () => DERS && DERS.kameraCevir();
-  $("#adim-ileri").onclick = () => DERS && DERS.adimaGec(DERS.il.adim + 1, false);
-  $("#adim-geri").onclick = () => DERS && DERS.adimaGec(DERS.il.adim - 1, false);
+  const adimGit = (fark) => {
+    if (!DERS) return;
+    DERS.adimaGec(DERS.il.adim + fark, false);
+    $("#adim-panel").hidden = true;
+  };
+  $("#adim-ileri").onclick = () => adimGit(1);
+  $("#adim-geri").onclick = () => adimGit(-1);
+  $("#hemen-basla").onclick = serbestBaslat;
   $("#mikrofon").onclick = (e) => {
     if (!DERS) return;
     DERS.mikrofonAcik = !DERS.mikrofonAcik;
-    e.currentTarget.classList.toggle("kapali", !DERS.mikrofonAcik);
-    e.currentTarget.setAttribute("aria-label", DERS.mikrofonAcik ? "Mikrofonu kapat" : "Mikrofonu aç");
+    const d = e.currentTarget;
+    d.classList.toggle("kapali", !DERS.mikrofonAcik);
+    d.setAttribute("aria-label", DERS.mikrofonAcik ? "Mikrofonu kapat" : "Mikrofonu aç");
+    d.querySelector("small").textContent = DERS.mikrofonAcik ? "Mikrofon" : "Kapalı";
     if (!DERS.hocaKonusuyor) DERS.durum("dinliyor");
   };
   $("#ayar-kamera").value = D.ayar.kamera;
