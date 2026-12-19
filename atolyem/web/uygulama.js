@@ -93,9 +93,10 @@ async function projeleriYukle() {
     try { PROJELER = JSON.parse(localStorage.getItem("atolyem-projeler") || "[]"); } catch {}
   }
 }
-async function durumYenile() {
+async function durumYenile(yokla = false) {
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(D.cihaz)}`, { cache: "no-store" });
+    // yokla: sunucu planı RevenueCat'ten hemen yeniden okur (satın alma ve geri yüklemeden sonra).
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(D.cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
     const j = await r.json();
     if (j.ok) DURUM = j;
   } catch {}
@@ -708,9 +709,9 @@ async function abonelikAc() {
   paketSec(PAKETLER[0]);
 }
 async function planBekle() {
-  // Mağaza onayından sonra RevenueCat sunucuya birkaç saniye içinde haber verir.
+  // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt RevenueCat'e birkaç saniyede düşer.
   for (let i = 0; i < 12; i++) {
-    await durumYenile();
+    await durumYenile(true);
     if (aboneMi()) {
       bildir(`${planAdi(DURUM.plan)} aboneliğin etkin. İyi çalışmalar!`);
       goster("projeler");
@@ -904,11 +905,21 @@ function geriTusu() {
     .catch(() => {});
 }
 
+// Mağaza aboneliği etkin ama sunucu henüz bilmiyorsa (yenilenme bildirimi gecikti) sunucuya yeniden okutur.
+async function abonelikTazele() {
+  if (aboneMi() || !(await rcHazirla())) return;
+  try {
+    const r = await RC().getCustomerInfo();
+    if (Object.keys((r && r.customerInfo && r.customerInfo.entitlements && r.customerInfo.entitlements.active) || {}).length) await durumYenile(true);
+  } catch {}
+}
+
 async function basla() {
   alanYaz("surum", SURUM);
   bagla();
   geriTusu();
   await Promise.all([projeleriYukle(), durumYenile()]);
   goster(D.onay ? "projeler" : "karsilama");
+  abonelikTazele();
 }
 basla();

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.0";
+const SURUM = "0.3.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -200,10 +200,10 @@ const ana = {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     try {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
-      if (yol === "/api/durum") return await durum(req, env, url);
+      if (yol === "/api/durum") return await durum(req, env, url, ctx);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
-      if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env);
+      if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
@@ -373,10 +373,15 @@ async function ipKimligi(req, env) {
   return hex16((env.YONETIM_KODU || "atolyem") + "|" + ip + "|" + gun());
 }
 
-async function durum(req, env, url) {
+async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
-  const d = await merkez(env).cihazDurumu(cihaz);
+  // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
+  const yokla = url.searchParams.get("yokla") === "1";
+  if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
+  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
+  // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
+  if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   return json({ ok: true, surum: SURUM, ...d });
 }
 
@@ -410,12 +415,15 @@ async function verileriSil(req, env) {
   return json({ ok: true });
 }
 
-// ---------- abonelik: RevenueCat bildirimi ----------
-// RevenueCat her satın alma, yenileme, iptal ve bitişte buraya yazar. Uygulama RevenueCat'e cihaz kimliğiyle bağlanır
-// (appUserID = cihaz), plan doğrudan cihaz satırına işlenir. Worker gizlisi RC_WEBHOOK_KODU yoksa kapalıdır.
-const PLAN_VEREN = ["INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION", "NON_RENEWING_PURCHASE", "SUBSCRIPTION_EXTENDED", "TEMPORARY_ENTITLEMENT_GRANT"];
+// ---------- abonelik: RevenueCat ----------
+// Uygulama RevenueCat'e cihaz kimliğiyle bağlanır (appUserID = cihaz). Bildirimin içeriğine güvenilmez: bildirim
+// yalnız tetiktir. Sunucu müşteriyi RevenueCat'ten, uygulamanın kendi okuduğu yerden (genel SDK anahtarıyla) yeniden
+// okur ve planı oradaki etkin yetkiden kurar. Sahte bir bildirim kimseye abonelik açamaz; gizli kod gerekmez.
 const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
 const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const RC_API = "https://api.revenuecat.com/v1/subscribers/";
+const RC_ARALIK_MS = 3000; // aynı cihaz için RevenueCat'e en sık bu aralıkla sorulur
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
 function ayBasi(bas, simdi, ileri = 0) {
@@ -430,72 +438,103 @@ function ayBasi(bas, simdi, ileri = 0) {
   return ekle(Math.max(0, k) + ileri);
 }
 
-function urunPlani(ayar, urun) {
-  const eslem = {};
-  for (const p of String(ayar.urun_plan || "").split(",")) {
-    const [u, plan] = p.split("=").map((x) => x.trim());
-    if (u && (plan === "hoca" || plan === "usta")) eslem[u] = plan;
+async function rcMusteri(ayar, cihaz) {
+  const anahtar = ayar.rc_ios || ayar.rc_android;
+  if (!anahtar) return null;
+  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+  if (!r.ok) {
+    console.log("revenuecat", r.status);
+    return null;
   }
-  return eslem[urun] || eslem[String(urun || "").split(":")[0]] || null;
+  const j = await r.json().catch(() => null);
+  return j && j.subscriber ? j.subscriber : null;
 }
 
-async function esitMi(a, b) {
-  const [x, y] = await Promise.all([sha256(a), sha256(b)]);
-  return crypto.subtle.timingSafeEqual(x, y);
+// Etkin yetkiden plan: Usta, Hoca'dan önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
+function rcPlan(abone, simdi) {
+  const ms = (t) => (t ? Date.parse(t) || 0 : 0);
+  for (const plan of ["usta", "hoca"]) {
+    const y = abone.entitlements && abone.entitlements[plan];
+    if (!y) continue;
+    const suresiz = y.expires_date == null;
+    const bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
+    if (!suresiz && bitis <= simdi) continue;
+    const bas = ms(y.purchase_date) || simdi;
+    return { plan, bas, bitis: suresiz ? bas + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
+  }
+  return null;
 }
 
-async function revenuecatAl(req, env) {
-  if (!env.RC_WEBHOOK_KODU) return json({ ok: false, hata: "kapalı" }, 503);
-  const gelen = req.headers.get("Authorization") || "";
-  if (!(await esitMi(gelen, env.RC_WEBHOOK_KODU)) && !(await esitMi(gelen, "Bearer " + env.RC_WEBHOOK_KODU))) return json({ ok: false }, 401);
+// Cihazın planını RevenueCat'ten yeniden okuyup yazar; aynı cihaza sık sorulmaz. Henüz ders başlatmamış (satırı olmayan)
+// cihaz, "yeniOlabilir" iken ve RevenueCat'te etkin aboneliği varsa eklenir (ör. yeni telefonda geri yükleme).
+async function rcEsitle(env, cihaz, yeniOlabilir = false) {
+  if (!cihazMi(cihaz)) return null;
+  const simdi = Date.now();
+  // Sıklık sınırı önce yazılır: aynı anda gelen istekler RevenueCat'e ikinci kez sormaz.
+  const k = await env.DB.prepare("UPDATE cihaz SET plan_olay_ms = ? WHERE id = ? AND COALESCE(plan_olay_ms, 0) <= ? RETURNING plan")
+    .bind(simdi, cihaz, simdi - RC_ARALIK_MS).first();
+  if (!k) {
+    if (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(cihaz).first()) return { atlandi: true };
+    if (!yeniOlabilir || !(await merkez(env).rcIzin())) return null;
+  }
+  const abone = await rcMusteri(await merkez(env).ayarlar(), cihaz);
+  if (!abone) return { hata: true };
+  const p = rcPlan(abone, simdi);
+  if (p)
+    await env.DB.prepare(
+      "INSERT INTO cihaz (id, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun"
+    ).bind(cihaz, simdi, p.plan, p.bitis, p.bas, p.urun, simdi).run();
+  else if (k && k.plan !== "ucretsiz")
+    await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(simdi, simdi, cihaz).run();
+  return { plan: p ? p.plan : "ucretsiz", abone };
+}
+
+// Bildirimdeki ürün bu müşteride gerçekten var mı (Play'de "abonelik:temel plan" biçimi de olur)? Ortam RevenueCat'ten alınır.
+function rcUrun(abone, urun) {
+  if (!urun) return null;
+  const kok = String(urun).split(":")[0];
+  for (const grup of [abone.subscriptions || {}, abone.non_subscriptions || {}])
+    for (const [ad, v] of Object.entries(grup)) {
+      if (ad !== urun && ad.split(":")[0] !== kok) continue;
+      const kayit = Array.isArray(v) ? v.at(-1) : v;
+      return { sandbox: !!(kayit && kayit.is_sandbox) };
+    }
+  return null;
+}
+
+async function revenuecatAl(req, env, ctx) {
+  const ayar = await merkez(env).ayarlar();
+  if (!ayar.rc_ios && !ayar.rc_android) return json({ ok: false, hata: "kapalı" }, 503);
   const g = await req.json().catch(() => null);
   const e = g && g.event;
   if (!e || typeof e.id !== "string" || typeof e.type !== "string") return json({ ok: false }, 400);
-  // Yalnız gereken alanlar saklanır (gizlilik metni: ödeme kaydı).
-  const oz = {};
-  for (const k of ["period_type", "purchased_at_ms", "expiration_at_ms", "country_code", "cancel_reason", "expiration_reason", "is_trial_conversion", "transaction_id", "original_transaction_id", "takehome_percentage", "offer_code"]) if (e[k] != null) oz[k] = e[k];
-  const sonuc = await env.DB.prepare("INSERT OR IGNORE INTO odeme (id, zaman, cihaz, tur, urun, magaza, fiyat, para, fiyat_usd, ham, ortam) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(e.id.slice(0, 100), sayiMi(e.event_timestamp_ms) || Date.now(), String(e.app_user_id || "").slice(0, 100), e.type.slice(0, 40), String(e.new_product_id || e.product_id || "").slice(0, 100) || null, String(e.store || "").slice(0, 30) || null, sayiMi(e.price_in_purchased_currency), String(e.currency || "").slice(0, 8) || null, sayiMi(e.price), JSON.stringify(oz), e.environment === "SANDBOX" ? "SANDBOX" : "PRODUCTION")
-    .run();
-  if (!sonuc.meta?.changes) return json({ ok: true, tekrar: true });
-  await planIsle(env, e);
-  return json({ ok: true });
-}
-
-async function planIsle(env, e) {
-  const simdi = Date.now();
-  const olayMs = sayiMi(e.event_timestamp_ms) || simdi;
-  if (e.type === "TRANSFER") {
-    // Satın alımları geri yükleme: plan eski cihaz kimliğinden yenisine taşınır.
-    const kimden = (e.transferred_from || []).filter(cihazMi), kime = (e.transferred_to || []).filter(cihazMi);
-    if (!kimden.length || !kime.length) return;
-    const k = await env.DB.prepare(`SELECT plan, plan_bitis, plan_bas, plan_urun FROM cihaz WHERE id IN (${kimden.map(() => "?").join(", ")}) AND plan != 'ucretsiz' ORDER BY plan_bitis DESC LIMIT 1`).bind(...kimden).first();
-    if (!k) return;
-    await env.DB.batch([
-      ...kime.map((id) =>
-        env.DB.prepare("INSERT INTO cihaz (id, ilk, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun, plan_olay_ms = excluded.plan_olay_ms")
-          .bind(id, simdi, simdi, k.plan, k.plan_bitis, k.plan_bas, k.plan_urun, olayMs)
-      ),
-      ...kimden.map((id) => env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = NULL, plan_olay_ms = ? WHERE id = ?").bind(olayMs, id)),
-    ]);
-    return;
+  // Olaydaki bütün cihaz kimlikleri (geri yüklemede eski ve yeni cihaz) yeniden okunur; yalnız bilinen cihazlar.
+  const adaylar = [e.app_user_id, e.original_app_user_id, ...(e.aliases || []), ...(e.transferred_from || []), ...(e.transferred_to || [])];
+  const kimlikler = [...new Set(adaylar.filter(cihazMi))].slice(0, 6);
+  let asil = null, islenen = 0;
+  for (const id of kimlikler) {
+    const s = await rcEsitle(env, id, true);
+    if (!s) continue;
+    islenen++;
+    // Az önce başka bir istekle okunduysa, bildirimdeki değişiklik kaçmasın diye kısa süre sonra yeniden okunur.
+    if (s.atlandi) ctx.waitUntil(bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)).catch((x) => console.log("rc", String(x))));
+    if (id === e.app_user_id && s.abone) asil = s.abone;
   }
-  const cihaz = e.app_user_id;
-  if (!cihazMi(cihaz)) return;
-  // Geç gelen eski bildirimler yeni durumu bozmasın: yalnız son işlenenden yeni olaylar uygulanır.
-  if (PLAN_VEREN.includes(e.type)) {
-    const plan = urunPlani(await merkez(env).ayarlar(), e.product_id);
-    if (!plan) return;
-    const bas = sayiMi(e.purchased_at_ms) || simdi;
-    const bitis = sayiMi(e.expiration_at_ms) || bas + 31 * 86400e3; // süresiz alımda bir ay
-    await env.DB.prepare(
-      "INSERT INTO cihaz (id, ilk, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun, plan_olay_ms = excluded.plan_olay_ms WHERE COALESCE(cihaz.plan_olay_ms, 0) <= excluded.plan_olay_ms"
-    ).bind(cihaz, simdi, simdi, plan, bitis, bas, e.product_id, olayMs).run();
-  } else if (e.type === "EXPIRATION" || (e.type === "CANCELLATION" && e.cancel_reason === "CUSTOMER_SUPPORT")) {
-    // Süre bitti ya da para iade edildi: o ürünün planı biter (başka bir ürüne geçildiyse dokunulmaz).
-    await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = ?, plan_olay_ms = ? WHERE id = ? AND COALESCE(plan_olay_ms, 0) <= ? AND (plan_urun IS NULL OR plan_urun = ?)")
-      .bind(sayiMi(e.expiration_at_ms) || simdi, olayMs, cihaz, olayMs, e.product_id || "").run();
+  // Gelir monitörü için kayıt: yalnız ürünü RevenueCat'te doğrulanan bilinen cihaz. Ürünsüz olay (ör. TRANSFER) bilinen cihazla yazılır.
+  const bilinen = cihazMi(e.app_user_id) && (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(e.app_user_id).first());
+  if (bilinen) {
+    const urun = String(e.new_product_id || e.product_id || "").slice(0, 100) || null;
+    if (!asil) asil = await rcMusteri(ayar, e.app_user_id);
+    const dogru = urun ? asil && rcUrun(asil, urun) : { sandbox: e.environment === "SANDBOX" };
+    if (dogru) {
+      const oz = {};
+      for (const k of ["period_type", "purchased_at_ms", "expiration_at_ms", "country_code", "cancel_reason", "expiration_reason", "is_trial_conversion", "transaction_id", "original_transaction_id", "takehome_percentage", "offer_code"]) if (e[k] != null) oz[k] = e[k];
+      await env.DB.prepare("INSERT OR IGNORE INTO odeme (id, zaman, cihaz, tur, urun, magaza, fiyat, para, fiyat_usd, ham, ortam) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(e.id.slice(0, 100), sayiMi(e.event_timestamp_ms) || Date.now(), e.app_user_id, e.type.slice(0, 40), urun, String(e.store || "").slice(0, 30) || null, sayiMi(e.price_in_purchased_currency), String(e.currency || "").slice(0, 8) || null, sayiMi(e.price), JSON.stringify(oz), dogru.sandbox ? "SANDBOX" : "PRODUCTION")
+        .run();
+    }
   }
+  return json({ ok: true, cihaz: islenen });
 }
 
 async function canliBaglan(req, env, url) {
@@ -515,6 +554,12 @@ export class Merkez extends DurableObject {
   }
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
+  }
+  // Satırı olmayan cihaz için RevenueCat sorgusu: dakikada en çok 30 (uydurma kimliklerle RevenueCat'e yük bindirilmesin).
+  rcIzin() {
+    const dk = Math.floor(Date.now() / 60000);
+    if (this.rcDk !== dk) (this.rcDk = dk), (this.rcSay = 0);
+    return ++this.rcSay <= 30;
   }
   async ayarKaydet(yeni) {
     const a = await this.ayarlar();
@@ -620,6 +665,7 @@ export class Merkez extends DurableObject {
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
       servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
+      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
       ...ortak,
     };
   }
@@ -641,7 +687,7 @@ export class Merkez extends DurableObject {
       if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }
     this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
-    await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son").bind(cihaz, Date.now(), Date.now()).run();
+    await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
     return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, plan: d.plan };
   }
   async canliSinyal(cihaz) {
