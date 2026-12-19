@@ -76,6 +76,20 @@ async function kaydet(env, tur, veri) {
 }
 
 let projeOnbellek = null;
+let maliyetOrnekKaydedildi = false;
+
+// OpenRouter'ın "openrouter.session.cost" olayındaki ilk sayısal maliyet alanını bulur (USD).
+function maliyetBul(x, derinlik = 0) {
+  if (!x || typeof x !== "object" || derinlik > 3) return null;
+  for (const [k, v] of Object.entries(x)) {
+    if (typeof v === "number" && /cost/i.test(k)) return v;
+  }
+  for (const v of Object.values(x)) {
+    const c = maliyetBul(v, derinlik + 1);
+    if (c != null) return c;
+  }
+  return null;
+}
 async function projeler(env) {
   if (projeOnbellek && Date.now() - projeOnbellek.t < 120e3) return projeOnbellek.v;
   const r = await fetch(KAYNAK + "/web/projeler.json", { cf: { cacheTtl: 60, cacheEverything: true } });
@@ -662,6 +676,19 @@ export class Oturum extends DurableObject {
             gonder({ type: "atolyem.arac", ad: "sayac", sira: arg.sira, ilmek: arg.ilmek });
           }
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+          break;
+        }
+        case "openrouter.session.cost": {
+          // Gerçek ders maliyeti: hem son değeri hem toplamı tutarız (olayın birikimli mi tur başı mı olduğu ilk ölçümde anlaşılır).
+          const c = maliyetBul(x);
+          if (c != null) {
+            s.kullanim.maliyet_son = c;
+            s.kullanim.maliyet_toplam = +((s.kullanim.maliyet_toplam || 0) + c).toFixed(6);
+          }
+          if (!maliyetOrnekKaydedildi) {
+            maliyetOrnekKaydedildi = true;
+            kaydet(env, "maliyet_ornek", { olay: JSON.stringify(x).slice(0, 800), oturum: o.id });
+          }
           break;
         }
         case "error": {

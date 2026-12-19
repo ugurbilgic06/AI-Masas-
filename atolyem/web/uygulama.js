@@ -694,9 +694,30 @@ function bagla() {
   });
 }
 
+// Android geri tuşu: önce açık paneli kapatır, derste dersi bitirip özete geçer, alt ekranlardan ana sayfaya döner;
+// ana sayfada uygulamayı arka plana alır. (Dinleyici yokken Android geri tuşu uygulamayı kapatıp dersi kesiyordu.)
+function geriTusu() {
+  const AppP = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (!AppP || !AppP.addListener) return;
+  Promise.resolve()
+    .then(() =>
+      AppP.addListener("backButton", () => {
+        const perde = $$(".perde").find((x) => !x.hidden);
+        if (perde) return (perde.hidden = true);
+        if (DERS) return DERS.bitir(null, "kullanici");
+        const ekran = ($(".ekran:not([hidden])") || {}).id;
+        if (ekran === "ekran-izin") return goster("karsilama");
+        if (ekran === "ekran-proje" || ekran === "ekran-ozet") return goster("projeler");
+        Promise.resolve().then(() => AppP.minimizeApp()).catch(() => {});
+      })
+    )
+    .catch(() => {});
+}
+
 async function basla() {
   alanYaz("surum", SURUM);
   bagla();
+  geriTusu();
   await Promise.all([projeleriYukle(), durumYenile()]);
   goster(D.onay ? "projeler" : "karsilama");
 }
