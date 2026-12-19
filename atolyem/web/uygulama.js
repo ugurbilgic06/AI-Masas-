@@ -1,5 +1,5 @@
 // Atölyem: canlı el işi hocası (web ve mağaza uygulaması aynı kodu kullanır)
-const SURUM = "0.2.0";
+const SURUM = "0.3.0";
 const SUNUCU = "atolyem.vardan.systems";
 // Sitede ve yerel deneme sunucusunda (127.0.0.1) aynı köken; mağaza uygulamasında tam adres.
 const YEREL = location.hostname === SUNUCU || location.hostname === "127.0.0.1";
@@ -100,8 +100,15 @@ async function durumYenile() {
     if (j.ok) DURUM = j;
   } catch {}
   if (DURUM.kalan_sn != null) alanYaz("kalan", dk(DURUM.kalan_sn));
-  const onEk = DURUM.donem === "ay" ? "Her ay" : DURUM.donem === "gun" ? "Her gün" : "İlk";
-  alanYaz("ucretsiz-metin", `${onEk} ${Math.round((DURUM.hak_sn || 600) / 60)} dakika canlı ders ücretsiz. Hesap gerekmez.`);
+  const abone = aboneMi();
+  if (!abone) {
+    const onEk = DURUM.donem === "ay" ? "Her ay" : DURUM.donem === "gun" ? "Her gün" : "İlk";
+    alanYaz("ucretsiz-metin", `${onEk} ${Math.round((DURUM.hak_sn || 600) / 60)} dakika canlı ders ücretsiz. Hesap gerekmez.`);
+  }
+  alanYaz("kalan-etiket", abone ? "Bu ayki canlı ders süren:" : "Kalan ücretsiz süren:");
+  $("#abonelik-ac").hidden = abone || !satisMumkun();
+  $("#ayar-abonelik").hidden = !abone && !satisMumkun();
+  alanYaz("ayar-abonelik-not", abone ? `${planAdi(DURUM.plan)} · ${dk(DURUM.kalan_sn || 0)} kaldı${DURUM.yenilenme ? " · " + tarihYaz(DURUM.yenilenme) + " yenilenir" : ""}` : "Planları gör");
 }
 
 // ---------- ekranlar ----------
@@ -571,7 +578,7 @@ class Ders {
     const tamam = this.il.tamam.length;
     const bitti = tamam >= this.proje.adimlar.length && this.proje.id !== "serbest";
     alanYaz("ozet-simge", kod === "kota" ? "⏳" : bitti ? "🎉" : "🧶");
-    alanYaz("ozet-baslik", kod === "kota" ? "Ücretsiz süren doldu" : bitti ? "Tebrikler, proje bitti!" : neden && kod !== "kullanici" ? "Ders durdu" : "Güzel çalıştın!");
+    alanYaz("ozet-baslik", kod === "kota" ? kotaBasligi() : bitti ? "Tebrikler, proje bitti!" : neden && kod !== "kullanici" ? "Ders durdu" : "Güzel çalıştın!");
     alanYaz(
       "ozet-metin",
       kod === "kullanici" || !neden
@@ -579,6 +586,8 @@ class Ders {
         : neden
     );
     $("#ozet-devam").hidden = kod === "kota" || kod === "gunluk_tavan" || kod === "ip_tavan" || kod === "anahtar_yok";
+    $("#ozet-abonelik").hidden = !(kod === "kota" && satisMumkun() && !aboneMi());
+    if (kod === "kota" && satisMumkun() && !aboneMi()) alanYaz("ozet-metin", "Canlı ders için ücretsiz süren bitti. Devam etmek için bir abonelik seçebilirsin.");
     goster("ozet");
     setTimeout(durumYenile, 1500);
   }
@@ -588,14 +597,167 @@ function dersBaslat(p) {
   if (DERS) return;
   if (DURUM.kalan_sn != null && DURUM.kalan_sn < 15) {
     alanYaz("ozet-simge", "⏳");
-    alanYaz("ozet-baslik", "Ücretsiz süren doldu");
-    alanYaz("ozet-metin", DURUM.donem === "ay" ? "Bu ayki ücretsiz canlı ders süren bitti. Yeni ayda yenilenir." : DURUM.donem === "gun" ? "Bugünkü ücretsiz canlı ders süren bitti. Yarın yenilenir." : "Canlı ders için ücretsiz süren bitti. Abonelik seçenekleri yakında bu ekranda olacak.");
+    alanYaz("ozet-baslik", kotaBasligi());
+    alanYaz("ozet-metin", kotaMetni());
     $("#ozet-devam").hidden = true;
+    $("#ozet-abonelik").hidden = !(satisMumkun() && !aboneMi());
     goster("ozet");
     return;
   }
   DERS = new Ders(p);
   DERS.baslat();
+}
+
+// ---------- abonelik ----------
+// Mağaza uygulamasında RevenueCat ile satın alma. Sunucu satışı açmadıkça (DURUM.satis) hiçbir şey görünmez;
+// web sürümünde satın alma yoktur. Plan ve dakikalar sunucuda tutulur (RevenueCat bildirimi cihaz kimliğiyle gelir).
+const RC = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases;
+let RC_HAZIR = null;
+let PAKETLER = [];
+let SECILI_PAKET = null;
+const aboneMi = () => !!DURUM.plan && DURUM.plan !== "ucretsiz";
+const satisMumkun = () => !!(DURUM.satis && PLATFORM !== "web" && RC() && DURUM.rc && DURUM.rc[PLATFORM]);
+const tarihYaz = (ms) => new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+function planAdi(plan) {
+  return plan === "usta" ? "Usta" : plan === "hoca" ? "Hoca" : "Ücretsiz";
+}
+function kotaBasligi() {
+  return aboneMi() ? "Bu ayki süren doldu" : "Ücretsiz süren doldu";
+}
+function kotaMetni() {
+  if (aboneMi()) return `Bu ayki canlı ders süren bitti.${DURUM.yenilenme ? " " + tarihYaz(DURUM.yenilenme) + " günü yenilenir." : ""}`;
+  if (DURUM.donem === "ay") return "Bu ayki ücretsiz canlı ders süren bitti. Yeni ayda yenilenir.";
+  if (DURUM.donem === "gun") return "Bugünkü ücretsiz canlı ders süren bitti. Yarın yenilenir.";
+  if (satisMumkun()) return "Canlı ders için ücretsiz süren bitti. Devam etmek için bir abonelik seçebilirsin.";
+  return "Canlı ders için ücretsiz süren bitti. Abonelik seçenekleri yakında bu ekranda olacak.";
+}
+function paketBilgi(p) {
+  const id = ((p.product && p.product.identifier) || p.identifier || "").toLowerCase();
+  const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || (p.product && p.product.subscriptionPeriod === "P1Y");
+  const usta = id.includes("usta");
+  const dkAy = (DURUM.planlar && (usta ? DURUM.planlar.usta_dk : DURUM.planlar.hoca_dk)) || (usta ? 120 : 60);
+  return { ad: usta ? "Usta" : yillik ? "Hoca yıllık" : "Hoca", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
+}
+function abonelikDurum(metin) {
+  alanYaz("abonelik-durum", metin || "");
+}
+function yasalMetin() {
+  const ios = PLATFORM === "ios";
+  return `Ödeme, satın almayı onayladığında ${ios ? "Apple Kimliği" : "Google Play"} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal ${ios ? "App Store" : "Google Play"} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.`;
+}
+async function rcHazirla() {
+  if (!satisMumkun()) return false;
+  if (!RC_HAZIR) {
+    RC_HAZIR = RC()
+      .configure({ apiKey: DURUM.rc[PLATFORM], appUserID: D.cihaz })
+      .then(() => true)
+      .catch(() => {
+        RC_HAZIR = null;
+        return false;
+      });
+  }
+  return RC_HAZIR;
+}
+function paketSec(p) {
+  SECILI_PAKET = p;
+  $$(".plan-kart").forEach((k) => k.setAttribute("aria-checked", String(k._paket === p)));
+  $("#abone-ol").disabled = !p;
+}
+async function abonelikAc() {
+  goster("abonelik");
+  const liste = $("#plan-listesi");
+  liste.textContent = "";
+  SECILI_PAKET = null;
+  $("#abone-ol").disabled = true;
+  $("#abonelik-yonet").hidden = !aboneMi();
+  alanYaz("abonelik-yasal", yasalMetin());
+  if (aboneMi()) abonelikDurum(`Şu an ${planAdi(DURUM.plan)} abonesisin. Bu ay ${dk(DURUM.kalan_sn || 0)} kaldı.`);
+  else abonelikDurum("Planlar yükleniyor…");
+  if (!(await rcHazirla())) return abonelikDurum("Abonelik şu an açılamıyor. Biraz sonra tekrar dene.");
+  try {
+    const o = await RC().getOfferings();
+    PAKETLER = ((o && o.current && o.current.availablePackages) || []).slice().sort((a, b) => paketBilgi(a).sira - paketBilgi(b).sira);
+  } catch {
+    PAKETLER = [];
+  }
+  if (!PAKETLER.length) return abonelikDurum("Planlar şu an yüklenemedi. Bağlantını kontrol edip tekrar dene.");
+  if (!aboneMi()) abonelikDurum("");
+  for (const p of PAKETLER) {
+    const b = paketBilgi(p);
+    const k = document.createElement("button");
+    k.className = "plan-kart";
+    k.setAttribute("role", "radio");
+    k._paket = p;
+    const ad = document.createElement("b");
+    ad.textContent = b.ad;
+    if (b.yillik) {
+      const r = document.createElement("span");
+      r.className = "plan-rozet";
+      r.textContent = "En uygun";
+      ad.append(r);
+    }
+    const fiyat = document.createElement("span");
+    fiyat.className = "plan-fiyat";
+    fiyat.textContent = `${p.product.priceString}${b.yillik ? "/yıl" : "/ay"}`;
+    const not = document.createElement("small");
+    not.textContent = `Ayda ${b.dkAy} dk canlı ders. ${b.yillik ? `12 ay${p.product.pricePerMonthString ? `, aylık ${p.product.pricePerMonthString}'ye gelir` : ""}` : "1 ay"}, iptal edilmezse yenilenir.`;
+    k.append(ad, fiyat, not);
+    k.onclick = () => paketSec(p);
+    liste.append(k);
+  }
+  paketSec(PAKETLER[0]);
+}
+async function planBekle() {
+  // Mağaza onayından sonra RevenueCat sunucuya birkaç saniye içinde haber verir.
+  for (let i = 0; i < 12; i++) {
+    await durumYenile();
+    if (aboneMi()) {
+      bildir(`${planAdi(DURUM.plan)} aboneliğin etkin. İyi çalışmalar!`);
+      goster("projeler");
+      return true;
+    }
+    await bekle(2500);
+  }
+  abonelikDurum("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  return false;
+}
+async function aboneOl() {
+  if (!SECILI_PAKET) return;
+  const d = $("#abone-ol");
+  d.disabled = true;
+  abonelikDurum("Mağaza açılıyor…");
+  try {
+    await RC().purchasePackage({ aPackage: SECILI_PAKET });
+    abonelikDurum("Abonelik etkinleşiyor…");
+    await planBekle();
+  } catch (e) {
+    abonelikDurum(e && (e.userCancelled || e.code === "1") ? "" : "Satın alma tamamlanamadı. Ödeme alınmadıysa tekrar deneyebilirsin.");
+  } finally {
+    d.disabled = !SECILI_PAKET;
+  }
+}
+async function geriYukle() {
+  if (!(await rcHazirla())) return abonelikDurum("Abonelik şu an açılamıyor. Biraz sonra tekrar dene.");
+  abonelikDurum("Satın alımların aranıyor…");
+  try {
+    const r = await RC().restorePurchases();
+    const aktif = r && r.customerInfo && r.customerInfo.entitlements && Object.keys(r.customerInfo.entitlements.active || {}).length;
+    if (!aktif) return abonelikDurum("Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.");
+    abonelikDurum("Abonelik bulundu, etkinleşiyor…");
+    await planBekle();
+  } catch {
+    abonelikDurum("Geri yükleme şu an yapılamadı. Biraz sonra tekrar dene.");
+  }
+}
+async function abonelikYonet() {
+  let adres = PLATFORM === "ios" ? "https://apps.apple.com/account/subscriptions" : "https://play.google.com/store/account/subscriptions";
+  try {
+    if (await rcHazirla()) {
+      const r = await RC().getCustomerInfo();
+      if (r && r.customerInfo && r.customerInfo.managementURL) adres = r.customerInfo.managementURL;
+    }
+  } catch {}
+  window.open(adres, "_blank", "noopener");
 }
 
 // ---------- olaylar ----------
@@ -613,6 +775,12 @@ function bagla() {
       window.open("https://" + SUNUCU + "/" + dis.getAttribute("href").replace(".html", ""), "_blank", "noopener");
     }
   });
+  $("#abonelik-ac").onclick = abonelikAc;
+  $("#ozet-abonelik").onclick = abonelikAc;
+  $("#ayar-abonelik").onclick = () => { $("#ayarlar").hidden = true; abonelikAc(); };
+  $("#abone-ol").onclick = aboneOl;
+  $("#geri-yukle").onclick = geriYukle;
+  $("#abonelik-yonet").onclick = abonelikYonet;
   // Alttan açılan paneller: boş alana dokununca kapanır.
   $$(".perde").forEach((perde) => perde.addEventListener("click", (e) => {
     if (e.target === perde) perde.hidden = true;

@@ -53,7 +53,8 @@
       <span class="hemen-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
       <span class="hemen-metin"><b>Canlı derse başla</b><small>İşini kameraya göster, hocan yardım etsin.</small></span>
     </button>
-    <p class="sure-not">Kalan ücretsiz süren: <b data-alan="kalan">10 dk</b></p>
+    <p class="sure-not"><span data-alan="kalan-etiket">Kalan ücretsiz süren:</span> <b data-alan="kalan">10 dk</b></p>
+    <button class="abonelik-bag" id="abonelik-ac" hidden>Abonelik seçenekleri ›</button>
     <h3 class="bolum-baslik">Adım adım projeler</h3>
     <div id="proje-listesi" class="proje-listesi"></div>
   </div>
@@ -107,8 +108,25 @@
   </div>
   <div class="alt-alan">
     <button class="dugme ana" id="ozet-devam">Derse devam et</button>
+    <button class="dugme ana" id="ozet-abonelik" hidden>Abonelik seçeneklerine bak</button>
     <button class="dugme ince" data-git="projeler">Ana sayfaya dön</button>
     <button class="dugme ince kucuk-bag" data-ac="bildir-panel">Hocanın bir yanıtını bildir</button>
+  </div>
+</section>
+
+<section id="ekran-abonelik" class="ekran" hidden>
+  <header class="ust-cubuk"><button class="geri" data-git="projeler" aria-label="Geri">‹</button><h2>Abonelik</h2></header>
+  <div class="icerik">
+    <p class="abonelik-giris">Canlı hocayla her ay daha uzun çalış. Dakikaların her abonelik ayının başında yenilenir.</p>
+    <div id="plan-listesi" class="plan-listesi" role="radiogroup" aria-label="Abonelik planları"></div>
+    <p class="kucuk ortali" id="abonelik-durum" data-alan="abonelik-durum" role="status" aria-live="polite"></p>
+  </div>
+  <div class="alt-alan">
+    <button class="dugme ana" id="abone-ol" disabled>Abone ol</button>
+    <button class="dugme ince" id="geri-yukle">Satın alımları geri yükle</button>
+    <button class="dugme ince" id="abonelik-yonet" hidden>Aboneliği yönet ya da iptal et</button>
+    <p class="kucuk yasal" data-alan="abonelik-yasal"></p>
+    <p class="kucuk ortali"><a href="kosullar.html" data-dis>Kullanım koşulları</a> · <a href="gizlilik.html" data-dis>Gizlilik</a></p>
   </div>
 </section>
 
@@ -117,6 +135,7 @@
     <header class="ust-cubuk"><h2>Ayarlar</h2><button class="ikon-dugme" data-kapat="ayarlar" aria-label="Kapat">✕</button></header>
     <div class="icerik">
       <div class="sure-kart"><span>Kalan canlı ders süren</span><b data-alan="kalan">10 dk</b></div>
+      <button class="satir bag" id="ayar-abonelik" hidden><span>Abonelik<small data-alan="ayar-abonelik-not"></small></span></button>
       <label class="satir"><span>Başlangıç kamerası</span><select id="ayar-kamera"><option value="user">Ön kamera</option><option value="environment">Arka kamera</option></select></label>
       <label class="satir"><span>Kulaklıkla kullanıyorum<small>Hoca konuşurken sözünü kesebilirsin</small></span><input type="checkbox" id="ayar-kulaklik"></label>
       <a class="satir bag" href="gizlilik.html" data-dis>Gizlilik ve KVKK</a>

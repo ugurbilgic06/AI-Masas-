@@ -178,3 +178,17 @@ body.canli-acik { background: #000; }
   .canli .canli-ust { max-width: 640px; margin: 0 auto; }
 }
 #bildir-gonder { width: 100%; }
+
+/* abonelik */
+.abonelik-bag { margin: 8px 4px 0; padding: 0; border: 0; background: none; color: var(--vurgu); font-size: 15px; font-weight: 700; cursor: pointer; }
+.abonelik-giris { font-size: 16px; line-height: 1.45; margin: 4px 0 16px; }
+.plan-listesi { display: grid; gap: 12px; }
+.plan-kart { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; border: 2px solid transparent; background: var(--kart); border-radius: 18px; padding: 16px 18px; box-shadow: var(--golge); cursor: pointer; color: var(--yazi); font: inherit; }
+.plan-kart[aria-checked="true"] { border-color: var(--vurgu); }
+.plan-kart b { font-size: 19px; }
+.plan-kart .plan-fiyat { font-size: 18px; font-weight: 800; color: var(--vurgu-koyu); text-align: right; }
+.plan-kart small { grid-column: 1 / -1; color: var(--soluk); font-size: 14px; line-height: 1.4; }
+.plan-kart .plan-rozet { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: #F3E6D6; color: var(--vurgu-koyu); font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.yasal { font-size: 12px; line-height: 1.45; margin: 0; }
+.satir small { display: block; color: var(--soluk); font-size: 13px; font-weight: 400; }
+#ekran-abonelik .alt-alan { position: static; background: none; padding-top: 4px; }
