@@ -225,8 +225,9 @@ export default {
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
-      // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden dosya alır, D1'e parça parça yazar.
-      if (istek.is === "getir" && /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "")) ctx.waitUntil(getir(env, istek));
+      // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
+      const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/atolyem\/[\w\/.-]+$/.test(istek.url || "");
+      if (istek.is === "getir" && izinli) ctx.waitUntil(getir(env, istek));
     }
   },
 };
