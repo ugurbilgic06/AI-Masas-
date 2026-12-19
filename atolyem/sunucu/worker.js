@@ -13,6 +13,7 @@ const VARSAYILAN = {
   model: "google/gemini-live-1",
   kare_ms: 2000, // canlı derste kaç ms'de bir kare gider (konuşurken 1000)
   ucretsiz_sn: 600, // cihaz başına ücretsiz canlı süre
+  ucretsiz_donem: "toplam", // ücretsiz süre: "toplam" (bir kez), "ay" (her ay yenilenir) ya da "gun"
   gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
   oturum_max_sn: 600, // tek oturum en çok; uygulama sessizce yeniden bağlanır
@@ -207,6 +208,8 @@ export default {
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
+      // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden dosya alır, D1'e parça parça yazar.
+      if (istek.is === "getir" && /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "")) ctx.waitUntil(getir(env, istek));
     }
   },
 };
@@ -283,6 +286,7 @@ export class Merkez extends DurableObject {
       if (yeni[k] === undefined || yeni[k] === null || yeni[k] === "") continue;
       a[k] = typeof VARSAYILAN[k] === "number" ? Number(yeni[k]) : String(yeni[k]);
     }
+    if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
     if (yeni.ses === "-") a.ses = "";
     await this.ctx.storage.put("ayarlar", a);
     return a;
@@ -340,12 +344,20 @@ export class Merkez extends DurableObject {
   async cihazDurumu(cihaz) {
     const a = await this.ayarlar();
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan FROM cihaz WHERE id = ?").bind(cihaz).first();
-    const kullanilan = c?.kullanilan_sn || 0;
+    let kullanilan = c?.kullanilan_sn || 0;
+    if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
+      // Dönem başı Türkiye saatine göre: ayın 1'i ya da bugün 00.00.
+      const t = new Date(Date.now() + 3 * 3600e3);
+      const bas = a.ucretsiz_donem === "ay" ? Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1) : Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+      const r = await this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas - 3 * 3600e3).first();
+      kullanilan = r?.sn || 0;
+    }
     const hak = a.ucretsiz_sn + (c?.ek_sn || 0);
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     return {
       kalan_sn: Math.max(0, hak - kullanilan),
       hak_sn: hak,
+      donem: a.ucretsiz_donem,
       plan: c?.plan || "ucretsiz",
       servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
     };
@@ -784,6 +796,20 @@ async function ozTest(env, istek) {
   return sonuc;
 }
 
+async function getir(env, istek) {
+  const r = await fetch(istek.url);
+  const ab = await r.arrayBuffer();
+  const u = new Uint8Array(ab);
+  let s = "";
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  s = btoa(s);
+  const ad = String(istek.ad || "dosya").replace(/[^\w.-]/g, "").slice(0, 40);
+  const PARCA = 1500000;
+  let n = 0;
+  for (let i = 0; i < s.length; i += PARCA, n++) await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, ?, ?)").bind(Date.now(), `getir:${ad}:${n}`, s.slice(i, i + PARCA)).run();
+  await kaydet(env, "getir_bitti", { ad, http: r.status, tur: r.headers.get("content-type"), bayt: ab.byteLength, parca: n });
+}
+
 // Ham PCM16 ya da WAV verisini 16 kHz tek kanal PCM16'ya çevirir (doğrusal ara değer).
 function pcm16k(ab, hz) {
   let veri = ab;
@@ -852,7 +878,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı ders, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}
 <button>Kaydet</button></form>
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
   );

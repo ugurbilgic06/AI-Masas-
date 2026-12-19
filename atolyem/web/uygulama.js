@@ -87,7 +87,8 @@ async function durumYenile() {
     if (j.ok) DURUM = j;
   } catch {}
   if (DURUM.kalan_sn != null) alanYaz("kalan", dk(DURUM.kalan_sn));
-  alanYaz("ucretsiz-dk", Math.round((DURUM.hak_sn || 600) / 60));
+  const onEk = DURUM.donem === "ay" ? "Her ay" : DURUM.donem === "gun" ? "Her gün" : "İlk";
+  alanYaz("ucretsiz-metin", `${onEk} ${Math.round((DURUM.hak_sn || 600) / 60)} dakika canlı ders ücretsiz. Hesap gerekmez.`);
 }
 
 // ---------- ekranlar ----------
@@ -516,7 +517,7 @@ function dersBaslat(p) {
   if (DURUM.kalan_sn != null && DURUM.kalan_sn < 15) {
     alanYaz("ozet-simge", "⏳");
     alanYaz("ozet-baslik", "Ücretsiz süren doldu");
-    alanYaz("ozet-metin", "Canlı ders için ücretsiz süren bitti. Abonelik seçenekleri yakında bu ekranda olacak.");
+    alanYaz("ozet-metin", DURUM.donem === "ay" ? "Bu ayki ücretsiz canlı ders süren bitti. Yeni ayda yenilenir." : DURUM.donem === "gun" ? "Bugünkü ücretsiz canlı ders süren bitti. Yarın yenilenir." : "Canlı ders için ücretsiz süren bitti. Abonelik seçenekleri yakında bu ekranda olacak.");
     $("#ozet-devam").hidden = true;
     goster("ozet");
     return;
