@@ -296,7 +296,8 @@ export class Merkez extends DurableObject {
     const durum = rastgele(24);
     await this.ctx.storage.put("pkce", { dogrulayici, durum, t: Date.now() });
     const u = new URL("https://openrouter.ai/auth");
-    u.searchParams.set("callback_url", donus);
+    // Durum, dönüş adresinin yolunda taşınır: OpenRouter geri dönüşte yalnız "code" ekler.
+    u.searchParams.set("callback_url", donus + "/" + durum);
     u.searchParams.set("code_challenge", meydan);
     u.searchParams.set("code_challenge_method", "S256");
     u.searchParams.set("key_label", "Atolyem canli hoca");
@@ -305,7 +306,7 @@ export class Merkez extends DurableObject {
   }
   async pkceBitir(kod, durum) {
     const p = await this.ctx.storage.get("pkce");
-    if (!p || p.durum !== durum || Date.now() - p.t > 3600e3) return { ok: false, neden: "Bağlantı isteği bulunamadı ya da süresi geçti. Yönetim sayfasından yeniden başlatın." };
+    if (!p || (durum && p.durum !== durum) || Date.now() - p.t > 3600e3) return { ok: false, neden: "Bağlantı isteği bulunamadı ya da süresi geçti. Yönetim sayfasından yeniden başlatın." };
     const r = await fetch(OR + "/v1/auth/keys", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -677,10 +678,15 @@ async function ozTest(env, istek) {
   const once = await m.anahtarDurumu();
   const t0 = Date.now();
   const sonuc = { model, proje: proje.id, adim, olaylar: {}, ilkSesMs: null, sesBayt: 0, araclar: [], hatalar: [] };
-  const [kare, soru] = await Promise.all([
-    istek.kare === false ? null : fetch(KAYNAK + "/test/" + (istek.kare || "kare.jpg")).then((r) => (r.ok ? r.arrayBuffer() : null)),
-    istek.soru === false ? null : fetch(KAYNAK + "/test/" + (istek.soru || "soru.pcm")).then((r) => (r.ok ? r.arrayBuffer() : null)),
+  // Test dosyaları depodan ya da (yalnız bu iki alan adından) imzalı bir adresten gelir.
+  const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
+  const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const [kare, soruHam] = await Promise.all([
+    istek.kare === false ? null : al(izinli(istek.kare_url) ? istek.kare_url : KAYNAK + "/test/" + (istek.kare || "kare.jpg")),
+    istek.soru === false ? null : al(izinli(istek.ses_url) ? istek.ses_url : KAYNAK + "/test/" + (istek.soru || "soru.pcm")),
   ]);
+  const soru = soruHam ? pcm16k(soruHam, +istek.ses_hz || 16000) : null;
+  sonuc.girdi = { kareBayt: kare ? kare.byteLength : 0, soruSn: soru ? +(soru.byteLength / 32000).toFixed(2) : 0 };
   const b64 = (ab) => {
     const u = new Uint8Array(ab);
     let s = "";
@@ -778,11 +784,35 @@ async function ozTest(env, istek) {
   return sonuc;
 }
 
+// Ham PCM16 ya da WAV verisini 16 kHz tek kanal PCM16'ya çevirir (doğrusal ara değer).
+function pcm16k(ab, hz) {
+  let veri = ab;
+  const v = new DataView(ab);
+  if (ab.byteLength > 44 && v.getUint32(0, false) === 0x52494646) {
+    hz = v.getUint32(24, true);
+    let i = 12;
+    while (i + 8 <= ab.byteLength) {
+      const ad = v.getUint32(i, false), boy = v.getUint32(i + 4, true);
+      if (ad === 0x64617461) { veri = ab.slice(i + 8, i + 8 + boy); break; }
+      i += 8 + boy + (boy & 1);
+    }
+  }
+  const g = new Int16Array(veri, 0, veri.byteLength >> 1);
+  if (hz === 16000) return veri.slice(0, g.length * 2);
+  const oran = hz / 16000, n = Math.floor(g.length / oran), c = new Int16Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = i * oran, j = Math.floor(x), f = x - j, a = g[j] || 0, b = j + 1 < g.length ? g[j + 1] : a;
+    c[i] = Math.round(a + (b - a) * f);
+  }
+  return c.buffer;
+}
+
 // ---------- yönetim ----------
 async function yonetim(req, env, url, ctx) {
   const yol = url.pathname;
-  if (yol === "/yonetim/donus") {
-    const sonuc = await merkez(env).pkceBitir(url.searchParams.get("code") || "", url.searchParams.get("state") || "");
+  if (yol === "/yonetim/donus" || yol.startsWith("/yonetim/donus/")) {
+    const durum = yol.split("/")[3] || url.searchParams.get("state") || "";
+    const sonuc = await merkez(env).pkceBitir(url.searchParams.get("code") || "", durum);
     return sayfa(sonuc.ok ? "OpenRouter bağlandı ✓" : "Bağlanamadı", sonuc.ok ? "<p>Canlı hoca artık çalışıyor. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
   }
   const kod = url.searchParams.get("kod") || "";
@@ -798,7 +828,9 @@ async function yonetim(req, env, url, ctx) {
     return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}`, 303);
   }
   if (yol === "/yonetim/test") {
-    const s = await ozTest(env, { proje: url.searchParams.get("proje") || undefined, model: url.searchParams.get("model") || undefined, soru: url.searchParams.get("soru") || undefined });
+    const q = Object.fromEntries(url.searchParams);
+    delete q.kod;
+    const s = await ozTest(env, { ...q, adim: +q.adim || 0, yanit: +q.yanit || 1, yakin: q.yakin === "1", kare: q.kare === "yok" ? false : q.kare, soru: q.soru === "yok" ? false : q.soru });
     await kaydet(env, "oz_test", s);
     return json(s);
   }
