@@ -47,6 +47,7 @@ let PROJELER = [];
 let SECILI = null;
 let DURUM = { kalan_sn: null, hak_sn: 600, servis: true };
 let DERS = null;
+let SON_NOTLAR = []; // "Hocayı bildir" için hocanın son ekran notları (yalnız bellekte)
 
 function alanYaz(ad, deger) {
   $$(`[data-alan="${ad}"]`).forEach((e) => (e.textContent = deger));
@@ -429,6 +430,8 @@ class Ders {
     } else this.gonder({ type: "adim", n });
   }
   notGoster(metin) {
+    SON_NOTLAR.push({ t: Date.now(), adim: this.il ? this.il.adim : null, metin: String(metin).slice(0, 300) });
+    if (SON_NOTLAR.length > 10) SON_NOTLAR.shift();
     const k = $("#not-kart");
     k.textContent = metin;
     k.hidden = false;
@@ -544,6 +547,27 @@ function bagla() {
   $("#ayarlar").addEventListener("click", (e) => {
     if (e.target.id === "ayarlar") e.currentTarget.hidden = true;
   });
+  // Hocayı bildir: Google Play yapay zekâ içerik kuralı (uygulama içinden bildirim).
+  $("#bildir-panel").addEventListener("click", (e) => {
+    if (e.target.id === "bildir-panel") e.currentTarget.hidden = true;
+  });
+  $$('input[name="bildir-neden"]').forEach((r) => (r.onchange = () => ($("#bildir-gonder").disabled = false)));
+  $("#bildir-gonder").onclick = async (e) => {
+    const neden = ($('input[name="bildir-neden"]:checked') || {}).value;
+    if (!neden) return;
+    e.currentTarget.disabled = true;
+    const govde = { cihaz: D.cihaz, neden, not: $("#bildir-not").value.slice(0, 500), proje: SECILI ? SECILI.id : null, adim: DERS && DERS.il ? DERS.il.adim : null, ders_suruyor: !!DERS, notlar: SON_NOTLAR.slice(-8), platform: PLATFORM, surum: SURUM };
+    let ok = false;
+    try {
+      const r = await fetch(API + "/api/bildir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde) });
+      ok = r.ok;
+    } catch {}
+    $("#bildir-panel").hidden = true;
+    $("#ayarlar").hidden = true;
+    $("#bildir-not").value = "";
+    $$('input[name="bildir-neden"]').forEach((r) => (r.checked = false));
+    bildir(ok ? "Teşekkürler, bildirimin bize ulaştı." : "Gönderilemedi. info@vardan.systems adresine yazabilirsin.", 5000);
+  };
   const onayKontrol = () => ($("#onay-dugme").disabled = !($("#onay-aktarim").checked && $("#onay-yas").checked));
   $("#onay-aktarim").onchange = onayKontrol;
   $("#onay-yas").onchange = onayKontrol;

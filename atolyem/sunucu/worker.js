@@ -177,6 +177,7 @@ export default {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
+      if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
@@ -248,6 +249,23 @@ async function durum(req, env, url) {
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   const d = await merkez(env).cihazDurumu(cihaz);
   return json({ ok: true, surum: SURUM, ...d });
+}
+
+// "Hocayı bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
+async function bildirimAl(req, env) {
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false }, 400);
+  const neden = ["uygunsuz", "yanlis", "teknik", "diger"].includes(g.neden) ? g.neden : "diger";
+  const notlar = (Array.isArray(g.notlar) ? g.notlar : []).slice(-8).map((n) => ({ t: +n.t || 0, adim: Number.isInteger(n.adim) ? n.adim : null, metin: String(n.metin || "").slice(0, 300) }));
+  const son = await env.DB.prepare("SELECT id, model, basla FROM oturum WHERE cihaz = ? ORDER BY basla DESC LIMIT 1").bind(cihaz).first().catch(() => null);
+  await kaydet(env, "bildirim", {
+    cihaz, neden, not: String(g.not || "").slice(0, 500), proje: g.proje ? String(g.proje).slice(0, 40) : null,
+    adim: Number.isInteger(g.adim) ? g.adim : null, ders_suruyor: !!g.ders_suruyor, notlar,
+    oturum: son ? { id: son.id, model: son.model, basla: son.basla } : null,
+    platform: String(g.platform || "").slice(0, 12), surum: String(g.surum || "").slice(0, 12),
+  });
+  return json({ ok: true });
 }
 
 async function verileriSil(req, env) {
@@ -860,12 +878,21 @@ async function yonetim(req, env, url, ctx) {
     await kaydet(env, "oz_test", s);
     return json(s);
   }
-  const [a, ayar, bugun, son] = await Promise.all([
+  const [a, ayar, bugun, son, bild] = await Promise.all([
     m.anahtarDurumu(),
     m.ayarlar(),
     env.DB.prepare("SELECT sn, oturum FROM gunluk WHERE gun = ?").bind(gun()).first(),
     env.DB.prepare("SELECT id, cihaz, proje, adim, model, basla, sure_sn, kare, yakin, tur, kapanis, platform FROM oturum ORDER BY basla DESC LIMIT 30").all(),
+    env.DB.prepare("SELECT zaman, veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 20").all(),
   ]);
+  const bildirimler = (bild.results || [])
+    .map((k) => {
+      let v = {};
+      try { v = JSON.parse(k.veri); } catch {}
+      const notlar = (v.notlar || []).map((n) => kacis(n.metin)).join("<br>");
+      return `<tr><td>${new Date(k.zaman + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ")}</td><td>${kacis(v.neden)}</td><td>${kacis(v.not)}</td><td>${kacis(v.proje || "")} ${v.adim != null ? v.adim + 1 : ""}</td><td>${notlar}</td></tr>`;
+    })
+    .join("");
   const satirlar = (son.results || [])
     .map((o) => `<tr><td>${new Date(o.basla + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ")}</td><td>${kacis(o.cihaz).slice(0, 8)}</td><td>${kacis(o.proje)}</td><td>${o.adim + 1}</td><td>${Math.round(o.sure_sn / 6) / 10} dk</td><td>${o.kare}/${o.yakin}</td><td>${o.tur}</td><td>${kacis(o.kapanis || "açık")}</td><td>${kacis(o.platform)}</td></tr>`)
     .join("");
@@ -880,6 +907,7 @@ async function yonetim(req, env, url, ctx) {
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
 ${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}
 <button>Kaydet</button></form>
+<h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
   );
 }

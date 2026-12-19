@@ -138,6 +138,10 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 .satir input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--vurgu); }
 .satir.bag::after { content: "›"; color: var(--soluk); font-size: 22px; }
 .satir.tehlike { color: #B23A2B; }
+.satir input[type=radio] { width: 22px; height: 22px; accent-color: var(--vurgu); }
+.metin-alan { display: block; width: 100%; min-height: 88px; box-sizing: border-box; border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; margin: 8px 0 14px; font: inherit; font-size: 16px; background: #fff; color: var(--yazi); resize: vertical; }
+.bayrak { border: 0; color: #fff; cursor: pointer; margin-left: auto; font-size: 16px; line-height: 1; }
+.kucuk-bag { font-size: 14px; opacity: .8; }
 
 .bildirim { position: fixed; left: 50%; bottom: calc(24px + var(--alt)); transform: translateX(-50%); background: #2B2521; color: #fff; padding: 12px 18px; border-radius: 14px; z-index: 40; max-width: 90vw; font-size: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
 
@@ -145,3 +149,4 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
   .ekran:not(.canli) { min-height: auto; padding-top: 24px; }
   .canli .canli-alt, .canli .canli-ust { max-width: 640px; margin: 0 auto; }
 }
+#bildir-gonder { width: 100%; }

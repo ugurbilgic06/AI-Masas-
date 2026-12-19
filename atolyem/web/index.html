@@ -80,6 +80,7 @@
   <div class="canli-ust">
     <div class="adim-chip"><span data-alan="adim-no">1/8</span><b data-alan="adim-baslik">Adım</b></div>
     <div class="sayac-chip" data-alan="kalan-sure">10:00</div>
+    <button class="sayac-chip bayrak" data-ac="bildir-panel" aria-label="Hocayı bildir">⚑</button>
   </div>
   <div class="durum-alan"><button class="durum-pill" id="durum-pill" data-durum="baglaniyor"><i></i><span>Bağlanıyor…</span></button></div>
   <div class="not-kart" id="not-kart" hidden></div>
@@ -109,6 +110,7 @@
   <div class="alt-alan">
     <button class="dugme ana" id="ozet-devam">Derse devam et</button>
     <button class="dugme ince" data-git="projeler">Projelere dön</button>
+    <button class="dugme ince kucuk-bag" data-ac="bildir-panel">Hocanın bir yanıtını bildir</button>
   </div>
 </section>
 
@@ -121,6 +123,7 @@
       <label class="satir"><span>Kulaklıkla kullanıyorum<small>Hoca konuşurken sözünü kesebilirsin</small></span><input type="checkbox" id="ayar-kulaklik"></label>
       <a class="satir bag" href="gizlilik.html" data-dis>Gizlilik ve KVKK</a>
       <a class="satir bag" href="kosullar.html" data-dis>Kullanım koşulları</a>
+      <button class="satir bag" data-ac="bildir-panel">Uygunsuz yanıt ya da sorun bildir</button>
       <a class="satir bag" href="destek.html" data-dis>Destek ve iletişim</a>
       <button class="satir bag tehlike" id="verileri-sil">Verilerimi sil</button>
       <p class="kucuk ortali">Atölyem <span data-alan="surum"></span> · Vardan</p>
@@ -128,6 +131,20 @@
   </div>
 </div>
 
+<div class="perde" id="bildir-panel" hidden>
+  <div class="sayfa-alt">
+    <header class="ust-cubuk"><h2>Hocayı bildir</h2><button class="ikon-dugme" data-kapat="bildir-panel" aria-label="Kapat">✕</button></header>
+    <div class="icerik">
+      <p class="kucuk">Hocanın söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.</p>
+      <label class="satir"><span>Uygunsuz ya da kırıcı</span><input type="radio" name="bildir-neden" value="uygunsuz"></label>
+      <label class="satir"><span>Yanlış ya da tehlikeli bilgi</span><input type="radio" name="bildir-neden" value="yanlis"></label>
+      <label class="satir"><span>Teknik sorun</span><input type="radio" name="bildir-neden" value="teknik"></label>
+      <label class="satir"><span>Diğer</span><input type="radio" name="bildir-neden" value="diger"></label>
+      <textarea id="bildir-not" class="metin-alan" maxlength="500" placeholder="İstersen ne olduğunu kısaca yaz"></textarea>
+      <button class="dugme ana" id="bildir-gonder" disabled>Gönder</button>
+    </div>
+  </div>
+</div>
 <div class="bildirim" id="bildirim" hidden></div>
 </main>
 <script type="module" src="uygulama.js"></script>
