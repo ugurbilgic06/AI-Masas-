@@ -142,7 +142,11 @@ export function dersBaslat(p: Proje) {
 
 function dersBitti(s: Sonuc) {
   const p = ders.proje;
+  const d = ders.etkin;
   if (s.kare && p) kareYaz(p.id, s.kare);
+  // Sunucunun kesin sayısı birazdan gelir; o zamana dek masada eski süre görünmesin.
+  if (s.kod === "kota") durum.kalan_sn = 0;
+  else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
   ders.sonuc = s;
   git("son", p);

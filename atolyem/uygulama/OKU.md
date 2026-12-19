@@ -36,4 +36,5 @@ npm run build      # dist/
 
 Yerel denemede sunucu `wrangler dev` ile 8787'de, sahte model 8790'da çalışır; uygulama 127.0.0.1
 üzerinden açıldığında tam arayüzü gösterir. Mağaza uygulamasında istekler
-`https://atolyem.vardan.systems`'e gider.
+`https://atolyem.vardan.systems`'e gider. Düzeni tek komutla kurmak, ekran çekmek ve uç durumları
+(izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu) denemek için: `../deneme/OKU.md`.

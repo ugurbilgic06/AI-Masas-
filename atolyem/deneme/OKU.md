@@ -1,0 +1,32 @@
+# Atölyem yerel deneme düzeni
+
+Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yerelde çalıştırır; uygulama (`uygulama/`) vite ile açılır. Playwright ekran çeker ve uç durumları dener. İnternet, OpenRouter, mağaza ya da gerçek gizli değer gerekmez.
+
+## Başlat
+
+    atolyem/deneme/baslat.sh
+
+İlk seferde wrangler kurulur ve yerel veritabanına `sunucu/sema.sql` uygulanır (yaklaşık 20 sn). Her şey `/tmp/atolyem-deneme` altında durur (`ATOLYEM_DENEME` ile değişir); süreç kayıtları `kayit/` klasöründe.
+
+| Port | Ne |
+| --- | --- |
+| 8787 | sunucu (`wrangler dev --local`, depodaki worker.js; dış adresler yerele çevrilir) |
+| 8788 | site dosyaları (sunucu projeleri buradan okur) |
+| 8790 | sahte model (`sahte-model.mjs`: altyazı, adım, yakın çekim, sayaç, not) |
+| 8791 | sahte RevenueCat (`sahte-rc.mjs`, yanıtlar `kayit/rc-durum.json`) |
+| 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
+
+Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234` (yalnız yerel, sahte kod).
+
+## Dene
+
+    NODE_PATH=$(npm root -g) node atolyem/deneme/ekran.mjs [çıktı klasörü]
+    NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+
+- `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, proje, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
+- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Sonda "ÖZET: n / n geçti" yazar.
+- Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
+
+## Durdur
+
+    atolyem/deneme/durdur.sh

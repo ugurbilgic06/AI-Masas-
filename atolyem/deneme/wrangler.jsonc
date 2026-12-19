@@ -1,0 +1,11 @@
+// Yalnız yerel deneme. Değerler sahte; gerçek gizliler Cloudflare'de.
+{
+  "name": "atolyem-yerel",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [ { "name": "MERKEZ", "class_name": "Merkez" }, { "name": "OTURUM", "class_name": "Oturum" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Merkez", "Oturum"] } ],
+  "d1_databases": [ { "binding": "DB", "database_name": "atolyem-db", "database_id": "yerel-db" } ],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "YONETIM_KODU": "yerel-test-kodu-1234", "OPENROUTER_API_KEY": "sahte-anahtar", "RC_WEBHOOK_KODU": "yerel-rc-deneme" }
+}
