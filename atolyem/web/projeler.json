@@ -1,5 +1,5 @@
 {
-  "surum": 1,
+  "surum": 2,
   "projeler": [
     {
       "id": "tig-ilk-adim",
@@ -173,6 +173,235 @@
           "baslik": "Uçları gizleme",
           "anlatim": "Yün iğnesiyle uçları kenar ilmeklerinin içinden birkaç kez geçir ve fazlasını kes.",
           "kontrol": "Uçlar gizlendi mi? Bitmiş şeridi kameraya göstermesini iste ve tebrik et."
+        }
+      ]
+    },
+    {
+      "id": "tig-bardak-alti",
+      "baslik": "Tığla bardak altı",
+      "alt": "Çubuk iğneyle yuvarlak bir bardak altı",
+      "seviye": "Başlangıç",
+      "sure_dk": 45,
+      "renk": "#3E8E9E",
+      "malzemeler": ["Orta kalınlıkta pamuk ip (açık renk)", "3,5-4 mm tığ", "İlmek işaretleyici ya da farklı renk bir ip parçası", "Yün iğnesi", "Makas"],
+      "adimlar": [
+        {
+          "baslik": "Sihirli halka ve 3 zincir",
+          "anlatim": "Sihirli halka yap. Tığı halkadan geçirip ipi çek ve 3 zincir çek. Bu 3 zincir ilk çubuk sayılır.",
+          "kontrol": "Parmakta halka dağılmadan duruyor mu, halkadan sonra 3 zincir var mı? Zincirler çok sıkıysa gevşetmesini söyle.",
+          "hedef": "3 zincir (ilk çubuk)"
+        },
+        {
+          "baslik": "Çubuk iğneyi öğren",
+          "anlatim": "İp at, tığı halkaya sok, ip at ve çek: tığda 3 ilmek olur. İp at, ilk 2 ilmekten çek. Yine ip at, kalan 2 ilmekten çek. Bu bir çubuk.",
+          "kontrol": "Her çubukta üç aşama var mı: ip atıp girme, 2 ilmekten çekme, kalan 2 ilmekten çekme? Çubuk dik ve 3 zincirle aynı boyda mı? Tığda tek ilmek kalıyor mu?",
+          "hedef": "1 çubuk"
+        },
+        {
+          "baslik": "1. tur: 12 çubuk",
+          "anlatim": "Halkaya çubuk yapmaya devam et; 3 zincirle birlikte 12 çubuk olsun. Kuyruğu çekip halkayı kapat. Tığı 3 zincirin tepesine sok, ip at ve tığdaki iki ilmekten birden çek: bu kör ilmek turu birleştirir.",
+          "kontrol": "Ortası kapandı mı? 3 zincir dahil 12 çubuk var mı? Saymak için yakın çekim iste.",
+          "hedef": "12 çubuk"
+        },
+        {
+          "baslik": "2. tur: her ilmeğe arttırma",
+          "anlatim": "3 zincir çek, aynı ilmeğe 1 çubuk daha yap. Sonra her ilmeğe 2 çubuk yap. Turu 3 zincirin tepesine kör ilmekle birleştir.",
+          "kontrol": "Her ilmeğe 2 çubuk giriyor mu? Tur sonunda 24 çubuk olmalı. İş düz duruyor mu, kenar dalgalanmıyor mu?",
+          "hedef": "24 çubuk"
+        },
+        {
+          "baslik": "3. tur: 1 çubuk, 1 arttırma",
+          "anlatim": "3 zincir çek, sonraki ilmeğe 2 çubuk yap. Sonra bir ilmeğe 1 çubuk, sonrakine 2 çubuk diye tur sonuna kadar git. Kör ilmekle birleştir.",
+          "kontrol": "Sıra doğru mu: 1 çubuk, sonra arttırma? Tur sonunda 36 çubuk olmalı. İş çanak gibi kalkıyorsa arttırma eksik, dalgalanıyorsa fazla.",
+          "hedef": "36 çubuk"
+        },
+        {
+          "baslik": "4. tur: sık iğneyle kenar",
+          "anlatim": "1 zincir çek. Aynı ilmekten başlayarak her ilmeğe 1 sık iğne yap. Tur sonunda ilk sık iğneye kör ilmekle birleştir.",
+          "kontrol": "Her ilmeğe tek sık iğne mi giriyor? Tur sonunda 36 sık iğne olmalı. Kenar düzgün mü, kıvrılıyor mu?",
+          "hedef": "36 sık iğne"
+        },
+        {
+          "baslik": "Bitirme",
+          "anlatim": "İpi 15 cm bırakıp kes, tığdaki ilmekten geçirip sık. Uçları yün iğnesiyle arka yüzdeki ilmeklerin içinden geçirerek gizle.",
+          "kontrol": "Uçlar önden görünüyor mu? Bardak altı masada düz duruyor mu? Bitmiş işi kameraya göstermesini iste ve tebrik et."
+        }
+      ]
+    },
+    {
+      "id": "tig-buyukanne-karesi",
+      "baslik": "Büyükanne karesi",
+      "alt": "Çubuk gruplarıyla klasik kare motif",
+      "seviye": "Başlangıç",
+      "sure_dk": 50,
+      "renk": "#C25B85",
+      "malzemeler": ["Pamuk ya da akrilik ip (istersen 2-3 renk)", "4 mm tığ", "Yün iğnesi", "Makas"],
+      "adimlar": [
+        {
+          "baslik": "Başlangıç halkası",
+          "anlatim": "4 zincir çek. Tığı ilk zincire sok, ip at ve tığdaki iki ilmekten birden çek. Bu kör ilmek küçük bir halka yapar.",
+          "kontrol": "Halka kapandı mı, ortada küçük bir delik var mı? Zincirler çok sıkı değil mi?",
+          "hedef": "4 zincirlik halka"
+        },
+        {
+          "baslik": "1. tur: ilk grup",
+          "anlatim": "3 zincir çek; bu ilk çubuk sayılır. Halkaya 2 çubuk yap: 3 çubuktan oluşan ilk grup tamam. Sonra 2 zincir çek; bu bir köşe olacak.",
+          "kontrol": "İlk grupta 3 zincir dahil 3 çubuk var mı? Ardından 2 zincir çekildi mi? Çubuğu bilmiyorsa kısaca öğret: ip at, gir, çek; ip at, 2 ilmekten çek; ip at, 2 ilmekten çek.",
+          "hedef": "1 grup ve 2 zincir"
+        },
+        {
+          "baslik": "1. tur: dört köşe",
+          "anlatim": "Halkaya 3 çubuk, ardından 2 zincir; bunu 3 kez yap. Toplam 4 grup ve 4 köşe olur. Turu 3 zincirin tepesine kör ilmekle birleştir.",
+          "kontrol": "Halkada 4 grup ve aralarında 4 köşe boşluğu var mı? Motif kareye benziyor mu?",
+          "hedef": "4 grup, 4 köşe"
+        },
+        {
+          "baslik": "Köşeye ilerleme",
+          "anlatim": "İlk grubun sonraki 2 çubuğunun tepesine birer kör ilmek yap, sonra köşe boşluğuna 1 kör ilmek daha. Artık yeni tura köşeden başlayacaksın.",
+          "kontrol": "Tığ köşe boşluğunda mı? Kör ilmekler gevşek ve düz mü, iş büzülmedi mi?"
+        },
+        {
+          "baslik": "2. tur: köşeler",
+          "anlatim": "Köşe boşluğuna 3 zincir, 2 çubuk, 2 zincir, 3 çubuk yap. Sonra 1 zincir çek ve sonraki köşeye 3 çubuk, 2 zincir, 3 çubuk yap. Dört köşeyi de böyle bitir, son köşeden sonra 1 zincir çekip 3 zincirin tepesine kör ilmekle birleştir.",
+          "kontrol": "Her köşede 2 grup ve arasında 2 zincir var mı? Kenar ortalarında 1 zincirlik boşluk var mı? Tur sonunda 8 grup olmalı.",
+          "hedef": "8 grup"
+        },
+        {
+          "baslik": "3. tur: kenar grupları",
+          "anlatim": "Yine kör ilmeklerle köşe boşluğuna ilerle. Köşelere 3 çubuk, 2 zincir, 3 çubuk; aradaki 1 zincirlik boşluklara 3 çubuk yap ve her gruptan sonra 1 zincir çek. Kör ilmekle birleştir.",
+          "kontrol": "Her kenarda köşe gruplarından başka 1 grup var mı? Tur sonunda 12 grup olmalı. Kare düz duruyor mu, köşeler sivri mi?",
+          "hedef": "12 grup"
+        },
+        {
+          "baslik": "Bitirme",
+          "anlatim": "İpi 15 cm bırakıp kes, tığdaki ilmekten geçirip sık. Uçları yün iğnesiyle çubukların içinden geçirerek gizle. Kareyi elinle hafifçe gerip düzelt.",
+          "kontrol": "Uçlar görünüyor mu, kare düz ve köşeler eşit mi? Bitmiş kareyi kameraya göstermesini iste, tebrik et ve kareleri birleştirip battaniye ya da çanta yapılabileceğini söyle."
+        }
+      ]
+    },
+    {
+      "id": "amigurumi-cilek",
+      "baslik": "Minik çilek",
+      "alt": "Amigurumi: şekil verme, renk ve küçük süsler",
+      "seviye": "Orta",
+      "sure_dk": 50,
+      "renk": "#D04B57",
+      "malzemeler": ["Kırmızı ve yeşil pamuk amigurumi ipi", "2,5-3 mm tığ", "Elyaf (dolgu)", "Sarı ya da beyaz bir ip parçası", "İlmek işaretleyici", "Yün iğnesi", "Makas"],
+      "adimlar": [
+        {
+          "baslik": "Sihirli halka ve 6 sık iğne",
+          "anlatim": "Kırmızı iple sihirli halka yap, içine 6 sık iğne ör ve kuyruğu çekip halkayı kapat. İlk ilmeğe işaretleyici tak.",
+          "kontrol": "Ortası kapandı mı, 6 sık iğne var mı? İşaretleyici ilk ilmekte mi?",
+          "hedef": "6 ilmek"
+        },
+        {
+          "baslik": "2. tur: 1 sık, 1 arttırma",
+          "anlatim": "Bir ilmeğe 1 sık iğne, sonrakine 2 sık iğne (arttırma) yap. Bunu 3 kez tekrarla. İşaretleyiciyi yeni turun ilk ilmeğine taşı.",
+          "kontrol": "Tur sonunda 9 ilmek var mı? Çileğin ucu sivri başlıyor mu?",
+          "hedef": "9 ilmek"
+        },
+        {
+          "baslik": "3. tur: 2 sık, 1 arttırma",
+          "anlatim": "2 sık iğne, 1 arttırma; bunu 3 kez tekrarla.",
+          "kontrol": "Tur sonunda 12 ilmek olmalı. İşaretleyici taşındı mı?",
+          "hedef": "12 ilmek"
+        },
+        {
+          "baslik": "4. tur: 3 sık, 1 arttırma",
+          "anlatim": "3 sık iğne, 1 arttırma; bunu 3 kez tekrarla.",
+          "kontrol": "Tur sonunda 15 ilmek olmalı. Çilek koni gibi genişliyor mu?",
+          "hedef": "15 ilmek"
+        },
+        {
+          "baslik": "5. tur: 4 sık, 1 arttırma",
+          "anlatim": "4 sık iğne, 1 arttırma; bunu 3 kez tekrarla.",
+          "kontrol": "Tur sonunda 18 ilmek olmalı.",
+          "hedef": "18 ilmek"
+        },
+        {
+          "baslik": "6-7. turlar: düz turlar",
+          "anlatim": "Her ilmeğe 1 sık iğne yaparak 2 tur ör. Her turun sonunda işaretleyiciyi taşı.",
+          "kontrol": "Her turda 18 ilmek mi var? Kenarlar dik yükseliyor mu?",
+          "hedef": "Her turda 18 ilmek"
+        },
+        {
+          "baslik": "Çekirdekler ve doldurma",
+          "anlatim": "Sarı ya da beyaz ipi yün iğnesine geçir, çileğin dış yüzüne dağınık, küçük dikişler yap. Uçları içeride bağla. Sonra çileği elyafla sıkıca doldur.",
+          "kontrol": "Çekirdekler dağınık ve eşit aralıklı mı? Dolgu sıkı ama şekli bozmuyor mu?"
+        },
+        {
+          "baslik": "8. tur: 1 sık, 1 eksiltme",
+          "anlatim": "Görünmez eksiltme: sonraki iki ilmeğin yalnız ön iplerinden geç, ip at, ikisinden çek, sonra sık iğne gibi bitir. 1 sık, 1 eksiltme; 6 kez tekrarla.",
+          "kontrol": "Eksiltme ön iplerden mi yapılıyor? Tur sonunda 12 ilmek olmalı. Gerekirse biraz daha dolgu ekle.",
+          "hedef": "12 ilmek"
+        },
+        {
+          "baslik": "9. tur ve kapatma",
+          "anlatim": "6 eksiltme yap. İpi 20 cm bırakıp kes, son ilmekten geçir. Yün iğnesiyle kalan 6 ilmeğin ön iplerinden geçip büz ve ucu çileğin içine gizle.",
+          "kontrol": "Tepe tam kapandı mı, uç gizlendi mi?",
+          "hedef": "6 ilmek, sonra kapat"
+        },
+        {
+          "baslik": "Yapraklar",
+          "anlatim": "Yeşil iple sihirli halka yap, 5 sık iğne ör ve halkayı kapat. Her yaprak için 4 zincir çek, tığdan sayarak 2. zincirden başlayıp geri doğru 3 kör ilmek yap ve halkadaki sonraki ilmeğe kör ilmekle bağlan. 5 yaprak olunca uzun bir uç bırakıp kes ve yaprağı çileğin tepesine dik.",
+          "kontrol": "5 yaprak var mı, tepeye ortalanmış ve sağlam dikilmiş mi? Bitmiş çileği kameraya göstermesini iste ve tebrik et. İstersen anahtarlık halkası takılabileceğini söyle.",
+          "hedef": "5 yaprak"
+        }
+      ]
+    },
+    {
+      "id": "sis-lastik-orgu",
+      "baslik": "Ters ilmek ve lastik örgü",
+      "alt": "Bir düz bir ters: atkı ve bere kenarı gibi esneyen şerit",
+      "seviye": "Başlangıç",
+      "sure_dk": 50,
+      "renk": "#7E8B3A",
+      "malzemeler": ["Açık renkli, orta kalınlıkta ip", "5 mm şiş çifti", "Yün iğnesi", "Makas"],
+      "adimlar": [
+        {
+          "baslik": "İlmek atma",
+          "anlatim": "Kaydırmalı düğümle başla ve şişe 20 ilmek at. Lastik örgü için ilmek sayısı çift olmalı.",
+          "kontrol": "Şişte 20 ilmek var mı, ilmekler eşit ve şişte rahat kayıyor mu? İlmek atmayı bilmiyorsa Şişle ilk örgü projesindeki gibi kısaca göster.",
+          "hedef": "20 ilmek"
+        },
+        {
+          "baslik": "Ters ilmek",
+          "anlatim": "İpi işin önüne al. Sağ şişi ilmeğin önünden, sağdan sola doğru sok. İpi sağ şişin üstünden saat yönünün tersine dola, ilmeğin içinden geriye doğru çek ve eski ilmeği sol şişten bırak.",
+          "kontrol": "İp işin önünde mi? Şiş sağdan sola mı giriyor? Yeni ilmek sağ şişte mi? Önde küçük bir boncuk gibi çıkıntı oluşmalı.",
+          "hedef": "1 ters ilmek"
+        },
+        {
+          "baslik": "Bir sıra ters",
+          "anlatim": "Bütün sırayı ters ilmekle ör. Her ilmekten önce ipin önde olduğunu kontrol et.",
+          "kontrol": "Sıra sonunda 20 ilmek var mı? İp arkaya kaçıp fazladan ilmek ya da delik oluştu mu?",
+          "hedef": "20 ilmek"
+        },
+        {
+          "baslik": "İpi öne ve arkaya alma",
+          "anlatim": "Lastik örgüde ipin yeri sürekli değişir: düz ilmekten önce ip arkada, ters ilmekten önce önde olmalı. İpi şişin üstünden değil, iki şişin arasından geçirerek öne ya da arkaya al.",
+          "kontrol": "İp iki şişin arasından mı geçiyor? Şişin üstünden geçerse fazladan ilmek oluşur; bunu gösterip uyar."
+        },
+        {
+          "baslik": "İlk lastik sıra",
+          "anlatim": "Sırayı 1 düz, 1 ters diye sonuna kadar ör. Düz ilmekten sonra ipi öne, ters ilmekten sonra arkaya al.",
+          "kontrol": "Düz ve ters sırayla mı gidiyor? Sıra sonunda 20 ilmek olmalı; fazlası ipin şişin üstünden geçtiğini gösterir.",
+          "hedef": "20 ilmek (10 düz, 10 ters)"
+        },
+        {
+          "baslik": "Lastik örgüye devam",
+          "anlatim": "Her sırada ilmekleri göründükleri gibi ör: V gibi görünen ilmeği düz, boncuk gibi görünen ilmeği ters ör. Toplam 12 sıra ör.",
+          "kontrol": "Dikey çizgiler oluşuyor mu? Düz ilmekler düzlerin, tersler terslerin üstüne geliyor mu? İş yana çekince esniyor mu?",
+          "hedef": "12 sıra"
+        },
+        {
+          "baslik": "Lastiğe uygun kapatma",
+          "anlatim": "İlmekleri göründükleri gibi örerek kapat: 2 ilmek ör, sağdaki ilmeği soldakinin üstünden atla, 1 ilmek daha ör ve yine atla. Kenar esnek kalsın diye gevşek çalış.",
+          "kontrol": "Kapatma kenarı lastik kadar esniyor mu, çok sıkı değil mi? Son ilmekten ip geçirildi mi?"
+        },
+        {
+          "baslik": "Uçları gizleme",
+          "anlatim": "İpi 15 cm bırakıp kes. Uçları yün iğnesiyle kenar ilmeklerinin içinden birkaç kez geçir ve fazlasını kes.",
+          "kontrol": "Uçlar görünüyor mu? Bitmiş şeridi kameraya göstermesini iste, tebrik et ve aynı yöntemle bere ya da atkı kenarı örülebileceğini söyle."
         }
       ]
     },

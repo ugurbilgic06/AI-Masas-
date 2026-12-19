@@ -1,5 +1,5 @@
 // Atölyem: canlı el işi hocası (web ve mağaza uygulaması aynı kodu kullanır)
-const SURUM = "0.3.0";
+const SURUM = "0.3.1";
 const SUNUCU = "atolyem.vardan.systems";
 // Sitede ve yerel deneme sunucusunda (127.0.0.1) aynı köken; mağaza uygulamasında tam adres.
 const YEREL = location.hostname === SUNUCU || location.hostname === "127.0.0.1";
@@ -112,7 +112,7 @@ async function durumYenile() {
 }
 
 // ---------- ekranlar ----------
-const SIMGE = { "tig-ilk-adim": "🪡", "amigurumi-top": "🧸", "sis-ilk-orgu": "🧣", serbest: "💬" };
+const SIMGE = { "tig-ilk-adim": "🪡", "amigurumi-top": "🧸", "sis-ilk-orgu": "🧣", "tig-bardak-alti": "☕", "tig-buyukanne-karesi": "🌼", "amigurumi-cilek": "🍓", "sis-lastik-orgu": "🧤", serbest: "💬" };
 function ilerlemeAl(id) {
   return (D.ilerleme[id] = D.ilerleme[id] || { adim: 0, tamam: [] });
 }
