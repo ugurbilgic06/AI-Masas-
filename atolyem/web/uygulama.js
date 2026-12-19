@@ -430,8 +430,11 @@ class Ders {
     this.yakinda = true;
     const k = $("#yakin-katman");
     const g = $("#yakin-geri-sayim");
+    // Geri sayım sırasında not kartı gizlenir; görünen not ve bu arada gelen yeni not sonra gösterilir.
+    const nk = $("#not-kart");
+    this.bekleyenNot = nk.hidden ? null : nk.textContent;
     clearTimeout(this.notZ);
-    $("#not-kart").hidden = true;
+    nk.hidden = true;
     k.hidden = false;
     for (let i = 3; i > 0; i--) {
       g.textContent = i;
@@ -444,6 +447,8 @@ class Ders {
     k.classList.remove("flas");
     k.hidden = true;
     this.yakinda = false;
+    if (this.bekleyenNot) this.notCiz(this.bekleyenNot);
+    this.bekleyenNot = null;
     if (foto) this.gonder({ type: "yakin", d: foto });
   }
   arac(x) {
@@ -486,6 +491,14 @@ class Ders {
   notGoster(metin) {
     SON_NOTLAR.push({ t: Date.now(), adim: this.il ? this.il.adim : null, metin: String(metin).slice(0, 300) });
     if (SON_NOTLAR.length > 10) SON_NOTLAR.shift();
+    this.notCiz(metin);
+  }
+  notCiz(metin) {
+    // Yakından bakma geri sayımı sürerken not, sayının üstüne binmesin diye sonra gösterilir.
+    if (this.yakinda) {
+      this.bekleyenNot = metin;
+      return;
+    }
     const k = $("#not-kart");
     k.textContent = metin;
     k.hidden = false;
@@ -626,6 +639,8 @@ function bagla() {
     const tamam = $("#onay-aktarim").checked && $("#onay-yas").checked;
     $("#onay-dugme").disabled = !tamam;
     $("#onay-ipucu").hidden = tamam;
+    // Küçük ekranda düğme kutuların altında kalabilir; iki kutu da işaretlenince görünür yere kaydır.
+    if (tamam) $("#onay-dugme").parentElement.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   $("#onay-aktarim").onchange = onayKontrol;
   $("#onay-yas").onchange = onayKontrol;
