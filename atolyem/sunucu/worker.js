@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.0";
+const SURUM = "0.4.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -42,6 +42,10 @@ const TURLER = {
   ".webmanifest": "application/manifest+json",
   ".txt": "text/plain; charset=utf-8",
 };
+// Web'de canlı ders yok (Mirac, 19 Ara): site yalnız tanıtım sayfası ve yasal metinlerden oluşur.
+// Uygulama kendi dosyalarını pakette taşır; sunucudan yalnız API'yi kullanır.
+const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png"]);
+const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost"; // yerel deneme düzeni uygulamayı tarayıcıda açar
 const KISA_YOL = {
   "/": "/index.html",
   "/gizlilik": "/gizlilik.html",
@@ -206,9 +210,10 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
-      return await statik(env, yol);
+      return await statik(env, yol, yerelMi(url));
     } catch (e) {
       console.log("hata", yol, String(e && e.stack || e));
       return json({ ok: false, hata: "Sunucu hatası" }, 500);
@@ -270,69 +275,65 @@ const magazaIos = (ayar, kod) =>
 const magazaAndroid = (ayar, kod) =>
   !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
 
-async function baglanti(req, env, ctx, ham) {
+async function baglanti(req, env, ctx, ham, say = true) {
   let kod = ham || "";
   try { kod = decodeURIComponent(kod); } catch {}
   kod = kod.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) || "genel";
   const ua = req.headers.get("user-agent") || "";
   const bot = BOT_UA.test(ua);
   const platform = /iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "masaustu";
-  if (!bot)
+  if (say && !bot)
     ctx.waitUntil(
       env.DB.prepare("INSERT INTO tiklama (gun, kod, platform, adet) VALUES (?, ?, ?, 1) ON CONFLICT(gun, kod, platform) DO UPDATE SET adet = adet + 1")
         .bind(gun(), kod, platform).run().catch((e) => console.log("tiklama", String(e)))
     );
   const ayar = await merkez(env).ayarlar();
   const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
-  const yonlen = !bot && ((platform === "ios" && ios) || (platform === "android" && android));
+  const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
   return tanitimSayfasi({ kod, ios, android, platform });
 }
 
 function tanitimSayfasi({ kod, ios, android, platform }) {
-  const adres = `${ALAN}/i/${kod}`;
-  const aciklama = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca kameradan işine bakar, Türkçe konuşarak adım adım düzeltir. İlk 10 dakika ücretsiz.";
-  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür.
+  const adres = kod === "site" ? ALAN + "/" : `${ALAN}/i/${kod}`;
+  const aciklama = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
+  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
   const masaustu = platform === "masaustu";
   const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
   const dugmeler = [
     iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
     androidGoster ? `<a class="dugme" href="${kacis(android)}">Google Play'den indir</a>` : "",
-    `<a class="dugme${iosGoster || androidGoster ? " ince" : ""}" href="/">Tarayıcıda hemen dene</a>`,
   ].join("");
-  const yakinda = masaustu
-    ? !ios && !android ? "Yakında App Store ve Google Play'de. Şimdilik tarayıcıda deneyebilirsin." : ""
-    : !(platform === "ios" ? ios : android) ? `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}. Şimdilik telefonunun tarayıcısında deneyebilirsin.` : "";
-  const not = [yakinda, masaustu ? `Kamera gerektiği için en rahatı telefonda: <b>${kacis(adres.replace("https://", ""))}</b>` : ""]
-    .filter(Boolean).map((x) => `<p class="not">${x}</p>`).join("");
+  const kendi = masaustu ? ios || android : platform === "ios" ? ios : android;
+  const not = !kendi
+    ? `<p class="not">${masaustu || !ios && !android ? "Yakında App Store ve Google Play'de." : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}.`}</p>`
+    : masaustu ? `<p class="not">Atölyem telefonun kamerasıyla çalışır; telefonundan indir.</p>` : "";
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atölyem · Kameranı aç, usta yanında</title>
+<title>Atölyem · Canlı el işi hocası</title>
 <meta name="description" content="${kacis(aciklama)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Atölyem"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Atölyem: canlı el işi hocası"><meta property="og:description" content="${kacis(aciklama)}">
 <meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${ALAN}/simge-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF6EE;color:#2B2521}
-main{max-width:520px;margin:0 auto;padding:36px 22px 40px}header{text-align:center}
-.logo{width:92px;height:92px;border-radius:24px;box-shadow:0 8px 22px rgba(143,61,27,.18)}
-h1{margin:14px 0 2px;font:700 2.3rem/1.15 ui-serif,"Iowan Old Style",Georgia,serif;letter-spacing:-.02em}
-.alt{margin:0 0 10px;color:#93411F;font-weight:700;font-size:1.15rem}.giris{margin:0 0 20px;text-align:center;color:#4A3F37}
-ul{list-style:none;margin:0 0 22px;padding:6px 18px;background:#fff;border:1px solid #EADFD0;border-radius:20px}
-li{display:flex;gap:12px;padding:13px 0}li+li{border-top:1px dashed #E5D7C5}li span{font-size:1.4rem;line-height:1.2}
-.dugme{display:block;text-align:center;margin:10px 0;padding:16px 20px;border-radius:18px;background:#B4532A;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(180,83,42,.25)}
-.dugme.ince{background:#fff;color:#93411F;border:1.5px solid #E2CDB8;box-shadow:none}.dugme:focus-visible{outline:3px solid #93411F;outline-offset:3px}
-.not{margin:12px 0 0;text-align:center;color:#6E6157;font-size:.95rem}.kucuk{margin:18px 0 0;text-align:center;color:#776A5F;font-size:.9rem}
-footer{margin-top:26px;text-align:center;font-size:.88rem}footer a{color:#93411F;margin:0 6px}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF6EE;color:#2B2521}
+main{max-width:480px;margin:0 auto;padding:48px 24px 40px}
+.logo{width:72px;height:72px;border-radius:18px}
+h1{margin:20px 0 8px;font:700 2.2rem/1.15 ui-serif,"Iowan Old Style",Georgia,serif;letter-spacing:-.02em}
+.giris{margin:0 0 24px;color:#4A3F37}
+dl{margin:0 0 28px}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;color:#4A3F37}
+.dugme{display:block;text-align:center;margin:10px 0;padding:16px 20px;border-radius:14px;background:#2B2521;color:#FBF6EE;font-weight:700;text-decoration:none}
+.dugme:focus-visible{outline:3px solid #93411F;outline-offset:3px}
+.not{margin:12px 0 0;color:#4A3F37;font-weight:600}
+footer{margin-top:40px;font-size:.88rem;color:#6E6157}footer a{color:#6E6157;margin-right:14px}
 </style></head><body><main>
-<header><img class="logo" src="/simge-512.png" alt="" width="92" height="92"><h1>Atölyem</h1><p class="alt">Kameranı aç, usta yanında.</p></header>
-<p class="giris">Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca kameradan işine bakar, Türkçe konuşarak adım adım düzeltir.</p>
-<ul><li><span>👀</span><div><b>Seni görür.</b> Kameradan işine bakar, ilmek kaçınca söyler.</div></li>
-<li><span>🧶</span><div><b>Adım adım.</b> Zincirden amigurumiye, bitirilebilir projeler.</div></li>
-<li><span>🗣️</span><div><b>Eller serbest.</b> Konuşarak sor, hocan sesle yanıtlasın.</div></li></ul>
+<img class="logo" src="/simge-512.png" alt="" width="72" height="72"><h1>Atölyem</h1>
+<p class="giris">${kacis(aciklama)}</p>
+<dl><dt>Seni görür</dt><dd>Kameradan işine bakar, ilmek kaçınca söyler.</dd>
+<dt>Adım adım</dt><dd>Zincirden amigurumiye, bitirilebilir projeler.</dd>
+<dt>Eller serbest</dt><dd>Konuşarak sorarsın, hocan sesle yanıt verir.</dd></dl>
 ${dugmeler}${not}
-<p class="kucuk">İlk 10 dakika canlı ders ücretsiz. Hesap gerekmez.</p>
-<footer><a href="/gizlilik">Gizlilik</a>·<a href="/kosullar">Kullanım koşulları</a>·<a href="/destek">Destek</a></footer>
+<footer><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></footer>
 </main></body></html>`;
   return new Response(html, {
     headers: {
@@ -345,9 +346,9 @@ ${dugmeler}${not}
   });
 }
 
-async function statik(env, yol) {
+async function statik(env, yol, yerel = false) {
   yol = KISA_YOL[yol] || yol;
-  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..")) return new Response("Bulunamadı", { status: 404 });
+  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !ACIK_DOSYA.has(yol))) return new Response("Bulunamadı", { status: 404 });
   const uz = yol.slice(yol.lastIndexOf("."));
   const tur = TURLER[uz];
   if (!tur) return new Response("Bulunamadı", { status: 404 });
@@ -358,12 +359,14 @@ async function statik(env, yol) {
     "Cache-Control": uz === ".html" ? "no-cache" : "public, max-age=300",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()",
+    "Permissions-Policy": yerel ? "camera=(self), microphone=(self), geolocation=()" : "camera=(), microphone=(), geolocation=()",
   });
   if (uz === ".html")
     h.set(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' wss://atolyem.vardan.systems; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'"
+      yerel
+        ? "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'"
+        : "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
     );
   return new Response(r.body, { status: 200, headers: h });
 }
@@ -555,8 +558,18 @@ async function revenuecatAl(req, env, ctx) {
   return json({ ok: true, cihaz: islenen });
 }
 
+// Uygulamanın kökenleri (Capacitor: iOS capacitor://localhost, Android https://localhost). Tarayıcı her WebSocket'te
+// Origin gönderir; başka bir kökenden gelen canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama
+// katmanından ya da betikten gelir; kota ve ağ sınırları onları da sınırlar.
+const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
+function uygulamadanMi(req, url) {
+  const o = req.headers.get("Origin");
+  return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
+}
+
 async function canliBaglan(req, env, url) {
   if (req.headers.get("Upgrade") !== "websocket") return json({ ok: false, hata: "WebSocket bekleniyor" }, 426);
+  if (!uygulamadanMi(req, url)) return json({ ok: false, hata: "Atölyem yalnız telefon uygulamasında çalışır." }, 403);
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
   u.searchParams.set("_ip", await ipKimligi(req, env));
