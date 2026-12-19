@@ -196,9 +196,10 @@ class Ders {
   }
   durum(d) {
     const p = $("#durum-pill");
-    p.dataset.durum = d;
+    const g = d === "dinliyor" && !this.mikrofonAcik ? "sessiz" : d;
+    p.dataset.durum = g;
     p.querySelector("span").textContent =
-      { baglaniyor: "Bağlanıyor…", dinliyor: this.mikrofonAcik ? "Seni dinliyorum" : "Mikrofon kapalı", konusuyor: "Hoca konuşuyor · sustur", dusunuyor: "Hoca bakıyor…", kapali: "Bağlantı yok" }[d] || d;
+      { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Hoca konuşuyor · sustur", dusunuyor: "Hoca bakıyor…", kapali: "Bağlantı yok" }[g] || g;
   }
   adimYaz() {
     const p = this.proje;
@@ -429,6 +430,8 @@ class Ders {
     this.yakinda = true;
     const k = $("#yakin-katman");
     const g = $("#yakin-geri-sayim");
+    clearTimeout(this.notZ);
+    $("#not-kart").hidden = true;
     k.hidden = false;
     for (let i = 3; i > 0; i--) {
       g.textContent = i;
@@ -619,7 +622,11 @@ function bagla() {
     $$('input[name="bildir-neden"]').forEach((r) => (r.checked = false));
     bildir(ok ? "Teşekkürler, bildirimin bize ulaştı." : "Gönderilemedi. info@vardan.systems adresine yazabilirsin.", 5000);
   };
-  const onayKontrol = () => ($("#onay-dugme").disabled = !($("#onay-aktarim").checked && $("#onay-yas").checked));
+  const onayKontrol = () => {
+    const tamam = $("#onay-aktarim").checked && $("#onay-yas").checked;
+    $("#onay-dugme").disabled = !tamam;
+    $("#onay-ipucu").hidden = tamam;
+  };
   $("#onay-aktarim").onchange = onayKontrol;
   $("#onay-yas").onchange = onayKontrol;
   $("#onay-dugme").onclick = () => {
@@ -653,7 +660,7 @@ function bagla() {
     d.classList.toggle("kapali", !DERS.mikrofonAcik);
     d.setAttribute("aria-label", DERS.mikrofonAcik ? "Mikrofonu kapat" : "Mikrofonu aç");
     d.querySelector("small").textContent = DERS.mikrofonAcik ? "Mikrofon" : "Kapalı";
-    if (!DERS.hocaKonusuyor) DERS.durum("dinliyor");
+    if (["dinliyor", "sessiz"].includes($("#durum-pill").dataset.durum)) DERS.durum("dinliyor");
   };
   $("#ayar-kamera").value = D.ayar.kamera;
   $("#ayar-kamera").onchange = (e) => {
