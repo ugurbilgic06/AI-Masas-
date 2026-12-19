@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Atölyem · Yön B · Renkli yumak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cihaz.css">
+<style>
+  /* Yön B: her projenin ip rengi ekranın zemini olur. Büyük, tok başlıklar; beyaz yüzeyde sade metin. */
+  .b { --renk: #C42F3D; --renk-koyu: #9E2230; --renk-acik: #FCE7E8; --murekkep: #1D1215; --ikincil: #6E5F63; --cizgi: #EADFE0;
+       background: #fff; color: var(--murekkep); font-family: "Instrument Sans", sans-serif; }
+  .b .bas { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96; font-weight: 800; letter-spacing: -.025em; }
+  .b svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .b svg.s { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .b-zemin { background: var(--renk); color: #fff; }
+  .b-ust { position: absolute; top: 54px; left: 0; right: 0; height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+  .b-marka { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -.03em; font-variation-settings: "opsz" 48; }
+  .b-hap { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.7); font-size: 14px; font-weight: 600; }
+  .b-hap svg.i { width: 17px; height: 17px; }
+  .b-dugme { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 60px; border: 0; border-radius: 30px; font: 700 19px/1 "Instrument Sans", sans-serif; }
+  .b-dugme.beyaz { background: #fff; color: var(--renk); }
+  .b-dugme.renk { background: var(--renk); color: #fff; }
+  .b-ilmekler { display: flex; gap: 7px; align-items: center; }
+  .b-ilmekler i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); }
+  .b-ilmekler i.bitti { background: #fff; border-color: #fff; }
+  .b-ilmekler i.s { border-color: #fff; box-shadow: inset 0 0 0 4px var(--renk), inset 0 0 0 11px #fff; }
+
+  /* 1 · masa */
+  .b-masa-zemin { position: absolute; top: 0; left: 0; right: 0; height: 592px; }
+  .b-masa-zemin h1 { position: absolute; top: 112px; left: 20px; right: 20px; font-size: 46px; line-height: .95; }
+  .b-masa-foto { position: absolute; top: 222px; left: 20px; right: 20px; height: 196px; border-radius: 18px; overflow: hidden; }
+  .b-masa-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 62%; display: block; }
+  .b-masa-adim { position: absolute; top: 432px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 600; }
+  .b-masa-adim span { opacity: .9; }
+  .b-masa-zemin .b-dugme { position: absolute; top: 512px; left: 20px; width: 353px; }
+  .b-masa-zemin .b-ilmekler { position: absolute; top: 470px; left: 20px; }
+  .b-sira { position: absolute; top: 592px; left: 0; right: 0; padding: 20px 0 0 20px; }
+  .b-sira h2 { font-size: 22px; margin-bottom: 12px; }
+  .b-serit { display: flex; gap: 10px; }
+  .b-kart { width: 150px; flex: none; border-radius: 16px; overflow: hidden; }
+  .b-kart img { width: 150px; height: 112px; object-fit: cover; display: block; }
+  .b-kart div { padding: 9px 12px 11px; color: #fff; font-size: 15px; font-weight: 650; line-height: 1.2; }
+  .b-kart small { display: block; font-weight: 500; opacity: .85; font-size: 12.5px; margin-top: 2px; }
+
+  /* 2 · proje */
+  .b-proje-foto { position: absolute; top: 0; left: 0; right: 0; height: 330px; }
+  .b-proje-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+  .b-geri { position: absolute; top: 58px; left: 16px; width: 44px; height: 44px; border-radius: 22px; background: #fff; display: grid; place-items: center; color: var(--murekkep); }
+  .b-proje-band { position: absolute; top: 330px; left: 0; right: 0; height: 128px; padding: 18px 20px; }
+  .b-proje-band h1 { font-size: 44px; line-height: .95; }
+  .b-proje-band p { margin-top: 10px; font-size: 15px; opacity: .92; font-weight: 500; }
+  .b-etiketler { position: absolute; top: 474px; left: 20px; right: 20px; display: flex; gap: 8px; }
+  .b-etiketler span { height: 34px; display: inline-flex; align-items: center; padding: 0 13px; border-radius: 17px; background: var(--renk-acik); color: var(--renk-koyu); font-size: 14px; font-weight: 650; }
+  .b-adimlar { position: absolute; top: 528px; left: 20px; right: 20px; }
+  .b-a { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; font-size: 16.5px; }
+  .b-a .no { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; border: 2px solid var(--cizgi); color: var(--ikincil); }
+  .b-a.bitti .no { background: var(--renk); border-color: var(--renk); color: #fff; }
+  .b-a.bitti .no svg.i { width: 16px; height: 16px; stroke-width: 3; }
+  .b-a.bitti span.ad { color: var(--ikincil); }
+  .b-a.s .no { border-color: var(--renk); color: var(--renk); border-width: 2.5px; }
+  .b-a.s span.ad { font-weight: 700; }
+  .b-a .hedef { font-size: 13px; color: var(--ikincil); font-weight: 600; }
+  .b-yapiskan { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 34px; background: linear-gradient(rgba(255,255,255,0), #fff 22%); }
+
+  /* 3 · canlı */
+  .b-canli { background: var(--renk); }
+  .b-kamera { position: absolute; top: 104px; left: 10px; right: 10px; height: 452px; border-radius: 24px; overflow: hidden; }
+  .b-kamera img { position: absolute; width: 520px; left: -36px; top: -228px; display: block; }
+  .b-canli-ust { position: absolute; top: 54px; left: 0; right: 0; height: 50px; padding: 0 16px 0 20px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+  .b-canli-ust .sol { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+  .b-canli-ust .sol span { opacity: .6; }
+  .b-canli-ust .sag { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .b-yuvarlak { width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+  .b-altyazi { position: absolute; left: 26px; right: 26px; top: 452px; background: #fff; color: var(--murekkep); border-radius: 16px; padding: 11px 14px; font-size: 15.5px; line-height: 1.35; font-weight: 500; }
+  .b-canli-alt { position: absolute; left: 0; right: 0; top: 556px; bottom: 0; padding: 18px 20px 0; color: #fff; }
+  .b-ses { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+  .b-ses i { display: inline-block; width: 8px; border-radius: 4px; background: #fff; }
+  .b-canli-alt h2 { margin-top: 10px; font-size: 32px; line-height: .98; }
+  .b-canli-alt p { margin-top: 8px; font-size: 17px; line-height: 1.35; opacity: .92; font-weight: 500; }
+  .b-kontrol { position: absolute; left: 20px; right: 20px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+  .b-kontrol .d { width: 64px; height: 64px; border-radius: 32px; background: #fff; color: var(--renk); display: grid; place-items: center; }
+  .b-kontrol .d.bos { background: rgba(255,255,255,.18); color: #fff; }
+  .b-kontrol .d svg.i { width: 26px; height: 26px; }
+  .b-sema-satir { position: absolute; left: 20px; right: 20px; top: 694px; display: flex; justify-content: space-between; color: rgba(255,255,255,.42); }
+  .b-sema-satir svg.s { width: 22px; height: 22px; }
+  .b-sema-satir svg.s.bitti { color: #fff; }
+  .b-sema-satir .simdi { color: var(--renk); background: #fff; border-radius: 8px; padding: 2px; margin: -2px; }
+  .b-kontrol .d.genis { width: auto; flex: 1; margin: 0 12px; border-radius: 32px; display: flex; gap: 10px; font-weight: 700; font-size: 17px; justify-content: center; align-items: center; }
+
+  /* 4 · ders sonu */
+  .b-son-zemin { position: absolute; top: 0; left: 0; right: 0; height: 384px; }
+  .b-son-zemin .b-yuvarlak { position: absolute; top: 60px; left: 16px; }
+  .b-son-foto { position: absolute; top: 116px; right: 24px; width: 150px; height: 196px; background: #fff; padding: 8px 8px 26px; border-radius: 6px; transform: rotate(3deg); box-shadow: 0 10px 24px -10px rgba(0,0,0,.4); }
+  .b-son-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 62%; display: block; border-radius: 2px; }
+  .b-son-foto span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 11px; color: var(--ikincil); font-weight: 600; }
+  .b-son-zemin h1 { position: absolute; top: 124px; left: 20px; width: 180px; font-size: 44px; line-height: .93; }
+  .b-son-zemin .ozet { position: absolute; top: 280px; left: 20px; width: 190px; font-size: 15px; line-height: 1.45; font-weight: 500; opacity: .92; }
+  .b-not { position: absolute; top: 336px; left: 20px; right: 20px; background: #fff; border-radius: 18px; padding: 15px 16px; box-shadow: 0 12px 30px -18px rgba(60,10,20,.5); }
+  .b-not b { display: block; font-size: 13px; color: var(--renk); margin-bottom: 4px; }
+  .b-not p { font-size: 15.5px; line-height: 1.42; }
+  .b-teklif { position: absolute; top: 474px; left: 20px; right: 20px; }
+  .b-teklif h3 { font-size: 23px; line-height: 1.05; }
+  .b-planlar { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .b-plan { border-radius: 18px; padding: 14px 14px 13px; border: 2px solid var(--cizgi); }
+  .b-plan.sec { border-color: var(--renk); background: var(--renk-acik); }
+  .b-plan b { display: block; font-size: 17px; }
+  .b-plan .fiyat { display: block; margin-top: 8px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -.02em; }
+  .b-plan small { display: block; font-size: 13px; color: var(--ikincil); margin-top: 2px; }
+  .b-teklif .b-dugme { margin-top: 12px; }
+  .b-teklif .ince { margin-top: 9px; text-align: center; font-size: 12px; color: var(--ikincil); }
+  .b-teklif .ince u { text-decoration: none; color: var(--renk); font-weight: 650; }
+</style>
+</head>
+<body>
+{{SVG}}
+<div class="pano">
+
+  <!-- 1 · Masa -->
+  <div class="kolon">
+    <div class="cihaz b"><div class="ekran">
+      <div class="b-masa-zemin b-zemin">
+        {{DURUM:#ffffff}}
+        <div class="b-ust"><div class="b-marka">atölyem</div><div class="b-hap"><svg class="i"><use href="#i-saat"/></svg>4 dk deneme</div></div>
+        <h1 class="bas">Çileğin seni bekliyor.</h1>
+        <div class="b-masa-foto"><img src="../gorsel/isin-cilek.jpg" alt=""></div>
+        <div class="b-masa-adim"><span>4. tur: 3 sık, 1 arttırma</span><span>4 / 10</span></div>
+        <div class="b-ilmekler"><i class="bitti"></i><i class="bitti"></i><i class="bitti"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="b-dugme beyaz">Kaldığın yerden devam et</button>
+      </div>
+      <div class="b-sira">
+        <h2 class="bas">Sırada ne var?</h2>
+        <div class="b-serit">
+          <div class="b-kart" style="background:#0F7A80"><img src="../gorsel/bardak-alti.jpg" alt=""><div>Bardak altı<small>45 dk · kolay</small></div></div>
+          <div class="b-kart" style="background:#A62C69"><img src="../gorsel/buyukanne-karesi.jpg" alt=""><div>Büyükanne karesi<small>50 dk · kolay</small></div></div>
+          <div class="b-kart" style="background:#6B7A1E"><img src="../gorsel/lastik-orgu.jpg" alt=""><div>Lastik örgü<small>50 dk · kolay</small></div></div>
+        </div>
+      </div>
+      <div class="ev" style="background:#1D1215"></div>
+    </div></div>
+    <div class="alt-yazi">Masa<span>Ekranın rengi elindeki ipin rengi. Bardak altına geçince her şey petrol mavisi olur.</span></div>
+  </div>
+
+  <!-- 2 · Proje -->
+  <div class="kolon">
+    <div class="cihaz b"><div class="ekran">
+      <div class="b-proje-foto"><img src="../gorsel/cilek.jpg" alt=""></div>
+      {{DURUM:#1D1215}}
+      <div class="b-geri"><svg class="i"><use href="#i-geri"/></svg></div>
+      <div class="b-proje-band b-zemin"><h1 class="bas">Minik çilek</h1><p>Sihirli halka, arttırma ve eksiltmeyle şekil verme</p></div>
+      <div class="b-etiketler"><span>Orta seviye</span><span>10 adım</span><span>~50 dk</span></div>
+      <div class="b-adimlar">
+        <div class="b-a bitti"><span class="no"><svg class="i"><use href="#i-tamam"/></svg></span><span class="ad">Sihirli halka ve 6 sık iğne</span><span class="hedef">6</span></div>
+        <div class="b-a bitti"><span class="no"><svg class="i"><use href="#i-tamam"/></svg></span><span class="ad">2. tur: 1 sık, 1 arttırma</span><span class="hedef">9</span></div>
+        <div class="b-a bitti"><span class="no"><svg class="i"><use href="#i-tamam"/></svg></span><span class="ad">3. tur: 2 sık, 1 arttırma</span><span class="hedef">12</span></div>
+        <div class="b-a s"><span class="no">4</span><span class="ad">4. tur: 3 sık, 1 arttırma</span><span class="hedef">15</span></div>
+        <div class="b-a"><span class="no">5</span><span class="ad">5. tur: 4 sık, 1 arttırma</span><span class="hedef">18</span></div>
+      </div>
+      <div class="b-yapiskan"><button class="b-dugme renk">4. adımdan devam et</button></div>
+      <div class="ev" style="background:#1D1215"></div>
+    </div></div>
+    <div class="alt-yazi">Proje<span>Fotoğraf, ip renginde bir bant ve iri numaralı adımlar. Bitenler dolu daire.</span></div>
+  </div>
+
+  <!-- 3 · Canlı ders -->
+  <div class="kolon">
+    <div class="cihaz b"><div class="ekran b-canli">
+      {{DURUM:#ffffff}}
+      <div class="b-canli-ust"><div class="sol">4 <span>/ 10</span></div><div class="sag">3:48<div class="b-yuvarlak"><svg class="i"><use href="#i-kapat"/></svg></div></div></div>
+      <div class="b-kamera"><img src="../gorsel/isin-cilek.jpg" alt=""></div>
+      <div class="b-altyazi">Güzel. Şimdi aynı ilmeğe ikinci sık iğneyi yap, bu senin arttırman.</div>
+      <div class="b-canli-alt">
+        <div class="b-ses"><span style="display:flex;gap:4px;align-items:center"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i></span>Hoca konuşuyor</div>
+        <h2 class="bas">3 sık, 1 arttırma</h2>
+        <p>Turun sonuna kadar 3 kez. Hedef 15 ilmek.</p>
+      </div>
+      <div class="b-sema-satir"><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s bitti"><use href="#s-artir"/></svg><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s bitti"><use href="#s-sik"/></svg><svg class="s simdi"><use href="#s-artir"/></svg><svg class="s"><use href="#s-sik"/></svg><svg class="s"><use href="#s-sik"/></svg><svg class="s"><use href="#s-sik"/></svg><svg class="s"><use href="#s-artir"/></svg></div>
+      <div class="b-kontrol">
+        <div class="d"><svg class="i"><use href="#i-mik"/></svg></div>
+        <div class="d bos genis"><svg class="i"><use href="#i-liste"/></svg>Adımlar</div>
+        <div class="d bos"><svg class="i"><use href="#i-yakin"/></svg></div>
+      </div>
+      <div class="ev" style="background:#ffffff"></div>
+    </div></div>
+    <div class="alt-yazi">Canlı ders<span>Kamera ip renginde bir çerçevede. Altyazı beyaz kartta, adım büyük ve tek satır.</span></div>
+  </div>
+
+  <!-- 4 · Ders sonu -->
+  <div class="kolon">
+    <div class="cihaz b"><div class="ekran">
+      <div class="b-son-zemin b-zemin">
+        {{DURUM:#ffffff}}
+        <div class="b-yuvarlak"><svg class="i"><use href="#i-kapat"/></svg></div>
+        <h1 class="bas">3 adım ilerledin!</h1>
+        <div class="ozet">10 dakikada 1. adımdan 4. adıma geldin.</div>
+        <div class="b-son-foto"><img src="../gorsel/isin-cilek.jpg" alt=""><span>19 Aralık</span></div>
+      </div>
+      <div class="b-not"><b>Hocanın notu</b><p>Halkayı sıkı kapattın, turların düzgün. Arttırmada ikinci sık iğneyi aynı ilmeğe yapmayı unutma.</p></div>
+      <div class="b-teklif">
+        <h3 class="bas">Çileğin bitmesine 25 dakika var.</h3>
+        <div class="b-planlar">
+          <div class="b-plan sec"><b>Hoca</b><small>Ayda 60 dk</small><span class="fiyat">349,99 TL</span><small>her ay</small></div>
+          <div class="b-plan"><b>Usta</b><small>Ayda 120 dk</small><span class="fiyat">499,99 TL</span><small>her ay</small></div>
+        </div>
+        <button class="b-dugme renk">Hoca ile devam et</button>
+        <div class="ince">Deneme süren bitti. <u>Yıllık: 1.999,99 TL</u> · İptal edene kadar yenilenir.</div>
+      </div>
+      <div class="ev" style="background:#1D1215"></div>
+    </div></div>
+    <div class="alt-yazi">Ders sonu<span>İşinin fotoğrafı çıktı gibi durur; teklif "çileğin bitmesine 25 dk var" der.</span></div>
+  </div>
+
+</div>
+</body>
+</html>
