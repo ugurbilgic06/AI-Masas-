@@ -9,3 +9,5 @@ CREATE INDEX IF NOT EXISTS kayit_tur ON kayit (tur, zaman);
 CREATE TABLE IF NOT EXISTS harcama (gun TEXT NOT NULL, kanal TEXT NOT NULL, tl REAL NOT NULL DEFAULT 0, kurulum INTEGER, PRIMARY KEY (gun, kanal));
 CREATE TABLE IF NOT EXISTS odeme (id TEXT PRIMARY KEY, zaman INTEGER, cihaz TEXT, tur TEXT, urun TEXT, magaza TEXT, fiyat REAL, para TEXT, fiyat_usd REAL, ham TEXT, ortam TEXT);
 CREATE INDEX IF NOT EXISTS odeme_zaman ON odeme (zaman);
+-- Tanıtım bağlantısı (/i/kod) tıklamaları: yalnız gün, kod ve platform başına sayı; kişisel veri yok. 400 gün tutulur.
+CREATE TABLE IF NOT EXISTS tiklama (gun TEXT NOT NULL, kod TEXT NOT NULL, platform TEXT NOT NULL, adet INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, kod, platform));

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.1.0";
+const SURUM = "0.2.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -26,6 +26,9 @@ const VARSAYILAN = {
   urun_plan: "atolyem_hoca_aylik=hoca,atolyem_usta_aylik=usta,atolyem_hoca_yillik=hoca", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
   rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); uygulamaya giden genel anahtar, gizli değil
   rc_android: "", // RevenueCat Android genel SDK anahtarı (goog_...); gizli değil
+  magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir (uygulama yayına girince)
+  magaza_android: 0, // 1: tanıtım bağlantısı Android'i Google Play'e gönderir
+  apple_pt: "", // App Store kampanya bağlantısının sağlayıcı kodu (pt); App Analytics > Kampanyalar'da yazar
 };
 
 const TURLER = {
@@ -190,7 +193,7 @@ function oturumAyari(proje, adim, devam, ayar) {
 }
 
 // ---------- ana giriş ----------
-export default {
+const ana = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const yol = url.pathname;
@@ -203,6 +206,7 @@ export default {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol);
     } catch (e) {
@@ -220,6 +224,7 @@ export default {
           env.DB.prepare("DELETE FROM ip_gun WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ?").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
+          env.DB.prepare("DELETE FROM tiklama WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
         ])
       );
     }
@@ -236,9 +241,108 @@ export default {
       // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
       const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/atolyem\/[\w\/.-]+$/.test(istek.url || "");
       if (istek.is === "getir" && izinli) ctx.waitUntil(getir(env, istek));
+      // Sitenin kendi yollarını içeriden dener (dışarıdan erişilemeyen ortamda doğrulama için); yönetim yolları hariç.
+      if (istek.is === "yol_test" && /^\/[\w\/.?=&%-]*$/.test(istek.yol || "") && !String(istek.yol).startsWith("/yonetim")) ctx.waitUntil(yolTest(env, ctx, istek).then((s) => kaydet(env, "yol_test", s)));
     }
   },
 };
+export default ana;
+
+async function yolTest(env, ctx, istek) {
+  const r = await ana.fetch(new Request(ALAN + istek.yol, { headers: { "user-agent": String(istek.ua || "") } }), env, ctx);
+  const govde = r.status === 200 ? await r.text() : "";
+  return {
+    yol: istek.yol, ua: String(istek.ua || "").slice(0, 60), durum: r.status, konum: r.headers.get("location"),
+    baslik: (govde.match(/<title>([^<]*)/) || [])[1] || null, boyut: govde.length, icerir: istek.ara ? govde.includes(String(istek.ara)) : null,
+  };
+}
+
+// ---------- tanıtım bağlantısı ----------
+// atolyem.vardan.systems/i/<kod>: içerik üreticisi, QR ya da reklam bağlantısı. Telefonu mağazaya kampanya
+// koduyla (App Store ct, Play utm_source) gönderir; bilgisayar, önizleme botları ve mağaza henüz açılmadıysa
+// tanıtım sayfası gelir. Kişisel veri tutulmaz: yalnız gün, kod ve platform başına tıklama sayısı.
+const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|slack|discord|linkedin|pinterest|embedly|preview|headless|lighthouse|curl|wget|python|go-http|okhttp|java\//i;
+const IOS_ID = "6849556469";
+const PAKET = "com.vardan.atolyem";
+const magazaIos = (ayar, kod) =>
+  !+ayar.magaza_ios ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/tr/app/id${IOS_ID}`;
+const magazaAndroid = (ayar, kod) =>
+  !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
+
+async function baglanti(req, env, ctx, ham) {
+  let kod = ham || "";
+  try { kod = decodeURIComponent(kod); } catch {}
+  kod = kod.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) || "genel";
+  const ua = req.headers.get("user-agent") || "";
+  const bot = BOT_UA.test(ua);
+  const platform = /iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "masaustu";
+  if (!bot)
+    ctx.waitUntil(
+      env.DB.prepare("INSERT INTO tiklama (gun, kod, platform, adet) VALUES (?, ?, ?, 1) ON CONFLICT(gun, kod, platform) DO UPDATE SET adet = adet + 1")
+        .bind(gun(), kod, platform).run().catch((e) => console.log("tiklama", String(e)))
+    );
+  const ayar = await merkez(env).ayarlar();
+  const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
+  const yonlen = !bot && ((platform === "ios" && ios) || (platform === "android" && android));
+  if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
+  return tanitimSayfasi({ kod, ios, android, platform });
+}
+
+function tanitimSayfasi({ kod, ios, android, platform }) {
+  const adres = `${ALAN}/i/${kod}`;
+  const aciklama = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca kameradan işine bakar, Türkçe konuşarak adım adım düzeltir. İlk 10 dakika ücretsiz.";
+  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür.
+  const masaustu = platform === "masaustu";
+  const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
+  const dugmeler = [
+    iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
+    androidGoster ? `<a class="dugme" href="${kacis(android)}">Google Play'den indir</a>` : "",
+    `<a class="dugme${iosGoster || androidGoster ? " ince" : ""}" href="/">Tarayıcıda hemen dene</a>`,
+  ].join("");
+  const yakinda = masaustu
+    ? !ios && !android ? "Yakında App Store ve Google Play'de. Şimdilik tarayıcıda deneyebilirsin." : ""
+    : !(platform === "ios" ? ios : android) ? `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}. Şimdilik telefonunun tarayıcısında deneyebilirsin.` : "";
+  const not = [yakinda, masaustu ? `Kamera gerektiği için en rahatı telefonda: <b>${kacis(adres.replace("https://", ""))}</b>` : ""]
+    .filter(Boolean).map((x) => `<p class="not">${x}</p>`).join("");
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atölyem · Kameranı aç, usta yanında</title>
+<meta name="description" content="${kacis(aciklama)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Atölyem"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Atölyem: canlı el işi hocası"><meta property="og:description" content="${kacis(aciklama)}">
+<meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${ALAN}/simge-512.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF6EE;color:#2B2521}
+main{max-width:520px;margin:0 auto;padding:36px 22px 40px}header{text-align:center}
+.logo{width:92px;height:92px;border-radius:24px;box-shadow:0 8px 22px rgba(143,61,27,.18)}
+h1{margin:14px 0 2px;font:700 2.3rem/1.15 ui-serif,"Iowan Old Style",Georgia,serif;letter-spacing:-.02em}
+.alt{margin:0 0 10px;color:#93411F;font-weight:700;font-size:1.15rem}.giris{margin:0 0 20px;text-align:center;color:#4A3F37}
+ul{list-style:none;margin:0 0 22px;padding:6px 18px;background:#fff;border:1px solid #EADFD0;border-radius:20px}
+li{display:flex;gap:12px;padding:13px 0}li+li{border-top:1px dashed #E5D7C5}li span{font-size:1.4rem;line-height:1.2}
+.dugme{display:block;text-align:center;margin:10px 0;padding:16px 20px;border-radius:18px;background:#B4532A;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(180,83,42,.25)}
+.dugme.ince{background:#fff;color:#93411F;border:1.5px solid #E2CDB8;box-shadow:none}.dugme:focus-visible{outline:3px solid #93411F;outline-offset:3px}
+.not{margin:12px 0 0;text-align:center;color:#6E6157;font-size:.95rem}.kucuk{margin:18px 0 0;text-align:center;color:#776A5F;font-size:.9rem}
+footer{margin-top:26px;text-align:center;font-size:.88rem}footer a{color:#93411F;margin:0 6px}
+</style></head><body><main>
+<header><img class="logo" src="/simge-512.png" alt="" width="92" height="92"><h1>Atölyem</h1><p class="alt">Kameranı aç, usta yanında.</p></header>
+<p class="giris">Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca kameradan işine bakar, Türkçe konuşarak adım adım düzeltir.</p>
+<ul><li><span>👀</span><div><b>Seni görür.</b> Kameradan işine bakar, ilmek kaçınca söyler.</div></li>
+<li><span>🧶</span><div><b>Adım adım.</b> Zincirden amigurumiye, bitirilebilir projeler.</div></li>
+<li><span>🗣️</span><div><b>Eller serbest.</b> Konuşarak sor, hocan sesle yanıtlasın.</div></li></ul>
+${dugmeler}${not}
+<p class="kucuk">İlk 10 dakika canlı ders ücretsiz. Hesap gerekmez.</p>
+<footer><a href="/gizlilik">Gizlilik</a>·<a href="/kosullar">Kullanım koşulları</a>·<a href="/destek">Destek</a></footer>
+</main></body></html>`;
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    },
+  });
+}
 
 async function statik(env, yol) {
   yol = KISA_YOL[yol] || yol;
@@ -1071,7 +1175,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
@@ -1131,6 +1235,12 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     ),
     q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('hoca', 'usta') AND plan_bitis > ? GROUP BY plan", Date.now()),
   ]);
+  const tiklama = await q(
+    `SELECT kod, COALESCE(SUM(CASE WHEN platform = 'ios' THEN adet END), 0) AS ios, COALESCE(SUM(CASE WHEN platform = 'android' THEN adet END), 0) AS android,
+      COALESCE(SUM(CASE WHEN platform = 'masaustu' THEN adet END), 0) AS masaustu, SUM(adet) AS toplam
+    FROM tiklama WHERE gun >= ? AND kod NOT LIKE 'test%' GROUP BY kod ORDER BY toplam DESC LIMIT 30`,
+    basGun
+  ).catch(() => []);
   const bul = (liste, g) => liste.find((r) => r.g === g) || {};
   const satirlar = gunler.map((g) => {
     const b = bul(baslayan, g), d = bul(ders, g), o = bul(odeme, g), h = bul(harcama, g);
@@ -1152,7 +1262,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     };
   });
   const aktifAbone = { hoca: bul(aktif.map((r) => ({ ...r, g: r.plan })), "hoca").n || 0, usta: bul(aktif.map((r) => ({ ...r, g: r.plan })), "usta").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, aktif_abone: aktifAbone, gunler: satirlar, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, aktif_abone: aktifAbone, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -1216,12 +1326,16 @@ function monitorHtml(mon, kod) {
     .map((r) => `<tr><td>${r.gun.slice(5)}</td><td>${sayiYaz(r.kurulum)}</td><td>${r.baslayan}</td><td>${r.ders_cihaz}</td><td>${sayiYaz(r.sn / 60)}</td><td>${sayiYaz(r.ai_usd, 2)}</td><td>${r.kota}</td><td>${r.abone}</td><td>${sayiYaz(r.gelir_tl)}</td><td>${sayiYaz(r.harcama_tl)}</td></tr>`)
     .join("");
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
+  const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
 <p>Şu an aktif abone: Hoca ${mon.aktif_abone?.hoca || 0}, Usta ${mon.aktif_abone?.usta || 0}.</p>
 <table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
 <h3>Günlük</h3>
 <table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Ders yapan</th><th>Dakika</th><th>AI $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir TL</th><th>Harcama TL</th></tr>${gunSatir}</table>
+<h3>Tanıtım bağlantıları (son 14 gün)</h3>
+<p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>atolyem.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
+${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
 <h3>Harcama ya da kurulum gir</h3>
 <form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
 <label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>
