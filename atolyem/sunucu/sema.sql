@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS cihaz (id TEXT PRIMARY KEY, ilk INTEGER, son INTEGER, kullanilan_sn INTEGER NOT NULL DEFAULT 0, ek_sn INTEGER NOT NULL DEFAULT 0, plan TEXT NOT NULL DEFAULT 'ucretsiz', plan_bitis INTEGER, platform TEXT, notlar TEXT);
+CREATE TABLE IF NOT EXISTS cihaz (id TEXT PRIMARY KEY, ilk INTEGER, son INTEGER, kullanilan_sn INTEGER NOT NULL DEFAULT 0, ek_sn INTEGER NOT NULL DEFAULT 0, plan TEXT NOT NULL DEFAULT 'ucretsiz', plan_bitis INTEGER, platform TEXT, notlar TEXT, plan_bas INTEGER, plan_urun TEXT, plan_olay_ms INTEGER, donem_bas INTEGER, donem_sn0 INTEGER);
 CREATE TABLE IF NOT EXISTS oturum (id TEXT PRIMARY KEY, cihaz TEXT, proje TEXT, adim INTEGER, model TEXT, basla INTEGER, bitis INTEGER, sure_sn INTEGER, kare INTEGER, yakin INTEGER, ses_sn INTEGER, tur INTEGER, kullanim TEXT, olay TEXT, kapanis TEXT, platform TEXT);
 CREATE INDEX IF NOT EXISTS oturum_basla ON oturum (basla);
 CREATE INDEX IF NOT EXISTS oturum_cihaz ON oturum (cihaz);
@@ -7,5 +7,5 @@ CREATE TABLE IF NOT EXISTS ip_gun (ip TEXT NOT NULL, gun TEXT NOT NULL, sn INTEG
 CREATE TABLE IF NOT EXISTS kayit (zaman INTEGER, tur TEXT, veri TEXT);
 CREATE INDEX IF NOT EXISTS kayit_tur ON kayit (tur, zaman);
 CREATE TABLE IF NOT EXISTS harcama (gun TEXT NOT NULL, kanal TEXT NOT NULL, tl REAL NOT NULL DEFAULT 0, kurulum INTEGER, PRIMARY KEY (gun, kanal));
-CREATE TABLE IF NOT EXISTS odeme (id TEXT PRIMARY KEY, zaman INTEGER, cihaz TEXT, tur TEXT, urun TEXT, magaza TEXT, fiyat REAL, para TEXT, fiyat_usd REAL, ham TEXT);
+CREATE TABLE IF NOT EXISTS odeme (id TEXT PRIMARY KEY, zaman INTEGER, cihaz TEXT, tur TEXT, urun TEXT, magaza TEXT, fiyat REAL, para TEXT, fiyat_usd REAL, ham TEXT, ortam TEXT);
 CREATE INDEX IF NOT EXISTS odeme_zaman ON odeme (zaman);

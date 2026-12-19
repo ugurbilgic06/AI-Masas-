@@ -20,6 +20,12 @@ const VARSAYILAN = {
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
+  satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
+  hoca_dk: 60, // Hoca aboneliği: abonelik ayı başına canlı ders dakikası
+  usta_dk: 120, // Usta aboneliği: abonelik ayı başına canlı ders dakikası
+  urun_plan: "atolyem_hoca_aylik=hoca,atolyem_usta_aylik=usta,atolyem_hoca_yillik=hoca", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
+  rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); uygulamaya giden genel anahtar, gizli değil
+  rc_android: "", // RevenueCat Android genel SDK anahtarı (goog_...); gizli değil
 };
 
 const TURLER = {
@@ -194,6 +200,7 @@ export default {
       if (yol === "/api/durum") return await durum(req, env, url);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
+      if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
@@ -225,6 +232,7 @@ export default {
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
+      if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
       // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
       const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/atolyem\/[\w\/.-]+$/.test(istek.url || "");
       if (istek.is === "getir" && izinli) ctx.waitUntil(getir(env, istek));
@@ -296,6 +304,94 @@ async function verileriSil(req, env) {
     env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
   ]);
   return json({ ok: true });
+}
+
+// ---------- abonelik: RevenueCat bildirimi ----------
+// RevenueCat her satın alma, yenileme, iptal ve bitişte buraya yazar. Uygulama RevenueCat'e cihaz kimliğiyle bağlanır
+// (appUserID = cihaz), plan doğrudan cihaz satırına işlenir. Worker gizlisi RC_WEBHOOK_KODU yoksa kapalıdır.
+const PLAN_VEREN = ["INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION", "NON_RENEWING_PURCHASE", "SUBSCRIPTION_EXTENDED", "TEMPORARY_ENTITLEMENT_GRANT"];
+const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
+const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+
+// Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
+function ayBasi(bas, simdi, ileri = 0) {
+  const b = new Date(bas), s = new Date(simdi);
+  const ekle = (k) => {
+    const y = b.getUTCFullYear(), m = b.getUTCMonth() + k;
+    const son = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(b.getUTCDate(), son), b.getUTCHours(), b.getUTCMinutes(), b.getUTCSeconds());
+  };
+  let k = (s.getUTCFullYear() - b.getUTCFullYear()) * 12 + s.getUTCMonth() - b.getUTCMonth();
+  if (ekle(k) > simdi) k--;
+  return ekle(Math.max(0, k) + ileri);
+}
+
+function urunPlani(ayar, urun) {
+  const eslem = {};
+  for (const p of String(ayar.urun_plan || "").split(",")) {
+    const [u, plan] = p.split("=").map((x) => x.trim());
+    if (u && (plan === "hoca" || plan === "usta")) eslem[u] = plan;
+  }
+  return eslem[urun] || eslem[String(urun || "").split(":")[0]] || null;
+}
+
+async function esitMi(a, b) {
+  const [x, y] = await Promise.all([sha256(a), sha256(b)]);
+  return crypto.subtle.timingSafeEqual(x, y);
+}
+
+async function revenuecatAl(req, env) {
+  if (!env.RC_WEBHOOK_KODU) return json({ ok: false, hata: "kapalı" }, 503);
+  const gelen = req.headers.get("Authorization") || "";
+  if (!(await esitMi(gelen, env.RC_WEBHOOK_KODU)) && !(await esitMi(gelen, "Bearer " + env.RC_WEBHOOK_KODU))) return json({ ok: false }, 401);
+  const g = await req.json().catch(() => null);
+  const e = g && g.event;
+  if (!e || typeof e.id !== "string" || typeof e.type !== "string") return json({ ok: false }, 400);
+  // Yalnız gereken alanlar saklanır (gizlilik metni: ödeme kaydı).
+  const oz = {};
+  for (const k of ["period_type", "purchased_at_ms", "expiration_at_ms", "country_code", "cancel_reason", "expiration_reason", "is_trial_conversion", "transaction_id", "original_transaction_id", "takehome_percentage", "offer_code"]) if (e[k] != null) oz[k] = e[k];
+  const sonuc = await env.DB.prepare("INSERT OR IGNORE INTO odeme (id, zaman, cihaz, tur, urun, magaza, fiyat, para, fiyat_usd, ham, ortam) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(e.id.slice(0, 100), sayiMi(e.event_timestamp_ms) || Date.now(), String(e.app_user_id || "").slice(0, 100), e.type.slice(0, 40), String(e.new_product_id || e.product_id || "").slice(0, 100) || null, String(e.store || "").slice(0, 30) || null, sayiMi(e.price_in_purchased_currency), String(e.currency || "").slice(0, 8) || null, sayiMi(e.price), JSON.stringify(oz), e.environment === "SANDBOX" ? "SANDBOX" : "PRODUCTION")
+    .run();
+  if (!sonuc.meta?.changes) return json({ ok: true, tekrar: true });
+  await planIsle(env, e);
+  return json({ ok: true });
+}
+
+async function planIsle(env, e) {
+  const simdi = Date.now();
+  const olayMs = sayiMi(e.event_timestamp_ms) || simdi;
+  if (e.type === "TRANSFER") {
+    // Satın alımları geri yükleme: plan eski cihaz kimliğinden yenisine taşınır.
+    const kimden = (e.transferred_from || []).filter(cihazMi), kime = (e.transferred_to || []).filter(cihazMi);
+    if (!kimden.length || !kime.length) return;
+    const k = await env.DB.prepare(`SELECT plan, plan_bitis, plan_bas, plan_urun FROM cihaz WHERE id IN (${kimden.map(() => "?").join(", ")}) AND plan != 'ucretsiz' ORDER BY plan_bitis DESC LIMIT 1`).bind(...kimden).first();
+    if (!k) return;
+    await env.DB.batch([
+      ...kime.map((id) =>
+        env.DB.prepare("INSERT INTO cihaz (id, ilk, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun, plan_olay_ms = excluded.plan_olay_ms")
+          .bind(id, simdi, simdi, k.plan, k.plan_bitis, k.plan_bas, k.plan_urun, olayMs)
+      ),
+      ...kimden.map((id) => env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = NULL, plan_olay_ms = ? WHERE id = ?").bind(olayMs, id)),
+    ]);
+    return;
+  }
+  const cihaz = e.app_user_id;
+  if (!cihazMi(cihaz)) return;
+  // Geç gelen eski bildirimler yeni durumu bozmasın: yalnız son işlenenden yeni olaylar uygulanır.
+  if (PLAN_VEREN.includes(e.type)) {
+    const plan = urunPlani(await merkez(env).ayarlar(), e.product_id);
+    if (!plan) return;
+    const bas = sayiMi(e.purchased_at_ms) || simdi;
+    const bitis = sayiMi(e.expiration_at_ms) || bas + 31 * 86400e3; // süresiz alımda bir ay
+    await env.DB.prepare(
+      "INSERT INTO cihaz (id, ilk, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun, plan_olay_ms = excluded.plan_olay_ms WHERE COALESCE(cihaz.plan_olay_ms, 0) <= excluded.plan_olay_ms"
+    ).bind(cihaz, simdi, simdi, plan, bitis, bas, e.product_id, olayMs).run();
+  } else if (e.type === "EXPIRATION" || (e.type === "CANCELLATION" && e.cancel_reason === "CUSTOMER_SUPPORT")) {
+    // Süre bitti ya da para iade edildi: o ürünün planı biter (başka bir ürüne geçildiyse dokunulmaz).
+    await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = ?, plan_olay_ms = ? WHERE id = ? AND COALESCE(plan_olay_ms, 0) <= ? AND (plan_urun IS NULL OR plan_urun = ?)")
+      .bind(sayiMi(e.expiration_at_ms) || simdi, olayMs, cihaz, olayMs, e.product_id || "").run();
+  }
 }
 
 async function canliBaglan(req, env, url) {
@@ -380,7 +476,30 @@ export class Merkez extends DurableObject {
   }
   async cihazDurumu(cihaz) {
     const a = await this.ayarlar();
-    const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const ortak = { satis: !!a.satis_acik, planlar: { hoca_dk: a.hoca_dk, usta_dk: a.usta_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null };
+    const simdi = Date.now();
+    if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
+      // Abone: dakikalar abonelik ayının başında yenilenir. Ay başındaki toplam kullanım saklanır; veri silme sayacı sıfırlamaz.
+      const bas = ayBasi(c.plan_bas || simdi, simdi);
+      let sn0 = c.donem_sn0;
+      if (c.donem_bas !== bas || sn0 == null) {
+        sn0 = c.kullanilan_sn || 0;
+        await this.env.DB.prepare("UPDATE cihaz SET donem_bas = ?, donem_sn0 = ? WHERE id = ?").bind(bas, sn0, cihaz).run();
+      }
+      const hak = (c.plan === "usta" ? a.usta_dk : a.hoca_dk) * 60 + (c.ek_sn || 0);
+      const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
+      return {
+        kalan_sn: Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0)),
+        hak_sn: hak,
+        donem: "abonelik",
+        plan: c.plan,
+        plan_bitis: c.plan_bitis,
+        yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
+        servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
+        ...ortak,
+      };
+    }
     let kullanilan = c?.kullanilan_sn || 0;
     if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
       // Dönem başı Türkiye saatine göre: ayın 1'i ya da bugün 00.00.
@@ -395,8 +514,9 @@ export class Merkez extends DurableObject {
       kalan_sn: Math.max(0, hak - kullanilan),
       hak_sn: hak,
       donem: a.ucretsiz_donem,
-      plan: c?.plan || "ucretsiz",
+      plan: "ucretsiz",
       servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
+      ...ortak,
     };
   }
   async oturumBasla(cihaz, ip, oturum) {
@@ -409,7 +529,7 @@ export class Merkez extends DurableObject {
       if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
     }
     const d = await this.cihazDurumu(cihaz);
-    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: "Ücretsiz canlı ders süren doldu." };
+    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı ders süren doldu." : "Bu ayki canlı ders süren doldu." };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
     if (d.plan === "ucretsiz") {
@@ -418,7 +538,7 @@ export class Merkez extends DurableObject {
     }
     this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son").bind(cihaz, Date.now(), Date.now()).run();
-    return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn };
+    return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, plan: d.plan };
   }
   async canliSinyal(cihaz) {
     const x = this.aktif.get(cihaz);
@@ -566,7 +686,7 @@ export class Oturum extends DurableObject {
     if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "atolyem.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
     zamanlayicilar.push(
       setTimeout(() => {
-        if (kotaBiter) bitir("kota", "Ücretsiz canlı ders süren doldu.");
+        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı ders süren doldu." : "Ücretsiz canlı ders süren doldu.");
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );
@@ -951,7 +1071,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
@@ -985,7 +1105,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
   const basMs = Date.parse(basGun + "T00:00:00Z") - 3 * 3600e3; // Türkiye gece yarısı
   const q = (sql, ...p) => env.DB.prepare(sql).bind(...p).all().then((r) => r.results || []);
   const TRG = (k) => `strftime('%Y-%m-%d', ${k} / 1000 + 10800, 'unixepoch')`;
-  const [baslayan, ders, odeme, harcama] = await Promise.all([
+  const [baslayan, ders, odeme, harcama, aktif] = await Promise.all([
     q(`SELECT ${TRG("ilk")} AS g, COUNT(*) AS n FROM cihaz WHERE ilk >= ? GROUP BY g`, basMs),
     q(
       `SELECT ${TRG("o.basla")} AS g, COUNT(*) AS oturum, COUNT(DISTINCT o.cihaz) AS cihaz, COALESCE(SUM(o.sure_sn), 0) AS sn,
@@ -998,8 +1118,8 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     ),
     q(
       `SELECT ${TRG("zaman")} AS g, SUM(tur = 'INITIAL_PURCHASE') AS yeni,
-        COALESCE(SUM(CASE WHEN tur IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') AND para = 'TRY' THEN fiyat END), 0) AS tl
-      FROM odeme WHERE zaman >= ? GROUP BY g`,
+        COALESCE(SUM(CASE WHEN (tur IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') OR (tur = 'CANCELLATION' AND fiyat < 0)) AND para = 'TRY' THEN fiyat END), 0) AS tl
+      FROM odeme WHERE zaman >= ? AND COALESCE(ortam, 'PRODUCTION') = 'PRODUCTION' GROUP BY g`,
       basMs
     ),
     q(
@@ -1009,6 +1129,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
       FROM harcama WHERE gun >= ? GROUP BY gun`,
       basGun
     ),
+    q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('hoca', 'usta') AND plan_bitis > ? GROUP BY plan", Date.now()),
   ]);
   const bul = (liste, g) => liste.find((r) => r.g === g) || {};
   const satirlar = gunler.map((g) => {
@@ -1030,7 +1151,8 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
       harcama_tl: h.tl || 0,
     };
   });
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, gunler: satirlar, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  const aktifAbone = { hoca: bul(aktif.map((r) => ({ ...r, g: r.plan })), "hoca").n || 0, usta: bul(aktif.map((r) => ({ ...r, g: r.plan })), "usta").n || 0 };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, aktif_abone: aktifAbone, gunler: satirlar, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -1096,6 +1218,7 @@ function monitorHtml(mon, kod) {
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
+<p>Şu an aktif abone: Hoca ${mon.aktif_abone?.hoca || 0}, Usta ${mon.aktif_abone?.usta || 0}.</p>
 <table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
 <h3>Günlük</h3>
 <table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Ders yapan</th><th>Dakika</th><th>AI $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir TL</th><th>Harcama TL</th></tr>${gunSatir}</table>
