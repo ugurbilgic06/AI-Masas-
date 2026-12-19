@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.0";
+const SURUM = "0.5.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -956,6 +956,10 @@ export class Oturum extends DurableObject {
         }
         case "input_audio_buffer.speech_started":
           gonder({ type: "speech_started" });
+          break;
+        case "response.output_audio_transcript.delta":
+          // Hocanın sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
+          if (x.delta) gonder({ type: "atolyem.altyazi", d: String(x.delta).slice(0, 400) });
           break;
         case "response.function_call_arguments.done": {
           let arg = {};

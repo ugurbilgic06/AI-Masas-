@@ -1,0 +1,92 @@
+// Telefonda saklanan her şey. Anahtar ve biçim 1.0 ile aynıdır: güncelleyen kullanıcının
+// ilerlemesi, onayı ve cihaz kimliği korunur. Yeni alanlar isteğe bağlıdır.
+
+import { rastgeleId } from "./yardimci";
+import type { Proje } from "../icerik/tipler";
+
+export type Ilerleme = { adim: number; tamam: number[]; son?: number };
+export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
+export type Kayit = {
+  cihaz: string;
+  ilerleme: Record<string, Ilerleme>;
+  ayar: Ayar;
+  onay?: { t: number; surum: number };
+  son_proje?: string;
+};
+
+const ANAHTAR = "atolyem";
+const PROJE_ONBELLEK = "atolyem-projeler";
+const KARE = "atolyem-kare:";
+
+const ilkAyar = (): Ayar => ({ kamera: "user", kulaklik: false });
+
+export function kayitYukle(): Kayit {
+  let d: Partial<Kayit> = {};
+  try {
+    d = JSON.parse(localStorage.getItem(ANAHTAR) || "{}");
+  } catch {
+    d = {};
+  }
+  const k: Kayit = {
+    ...d,
+    cihaz: d.cihaz || rastgeleId(),
+    ilerleme: d.ilerleme || {},
+    ayar: { ...ilkAyar(), ...(d.ayar || {}) },
+  };
+  kayitYaz(k);
+  return k;
+}
+
+export function kayitYaz(k: Kayit) {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify(k));
+  } catch {
+    // Depo doluysa ilerleme bu oturumda bellekte kalır.
+  }
+}
+
+export function projeOnbellek(): Proje[] | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PROJE_ONBELLEK) || "null");
+    return Array.isArray(p) && p.length ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+export function projeOnbellekYaz(p: Proje[]) {
+  try {
+    localStorage.setItem(PROJE_ONBELLEK, JSON.stringify(p));
+  } catch {}
+}
+
+/** Dersin son karesi (işinin fotoğrafı). Yalnız bu telefonda durur, sunucuya gitmez. */
+export function kareAl(projeId: string): string | null {
+  try {
+    return localStorage.getItem(KARE + projeId);
+  } catch {
+    return null;
+  }
+}
+
+export function kareYaz(projeId: string, dataUrl: string) {
+  try {
+    localStorage.setItem(KARE + projeId, dataUrl);
+  } catch {
+    // Yer yoksa en eski kareleri silip bir kez daha dene.
+    try {
+      for (const a of Object.keys(localStorage).filter((x) => x.startsWith(KARE)).slice(0, 3)) localStorage.removeItem(a);
+      localStorage.setItem(KARE + projeId, dataUrl);
+    } catch {}
+  }
+}
+
+/** "Verilerimi sil": ilerleme, onay, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */
+export function yereliSil(cihaz: string): Kayit {
+  try {
+    for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
+  } catch {}
+  const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
+  kayitYaz(k);
+  return k;
+}

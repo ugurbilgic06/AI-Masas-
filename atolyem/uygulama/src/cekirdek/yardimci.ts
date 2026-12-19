@@ -1,0 +1,92 @@
+// Küçük, saf yardımcılar (testlerde de kullanılır).
+
+export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
+
+export function rastgeleId(): string {
+  if (typeof globalThis.crypto?.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  return [...b]
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("")
+    .replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
+}
+
+export function b64(buf: ArrayBuffer): string {
+  const u = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+export function b64Bayt(s: string): Uint8Array {
+  const b = atob(s);
+  const u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+
+/** 125 sn → "2:05" */
+export function saat(sn: number): string {
+  const t = Math.max(0, Math.round(sn));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+}
+
+/** 125 sn → "2 dk" (aşağı yuvarlar, en az 0) */
+export const dk = (sn: number) => `${Math.max(0, Math.floor(sn / 60))} dk`;
+
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+
+export function tarihYaz(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getDate()} ${AYLAR[d.getMonth()]}`;
+}
+
+/** Son derse göre kısa zaman etiketi: "bugün 18.40", "dün 18.40", "3 gün önce", "12 Aralık". */
+export function sonDers(ms: number, simdi = Date.now()): string {
+  const d = new Date(ms);
+  const sa = `${String(d.getHours()).padStart(2, "0")}.${String(d.getMinutes()).padStart(2, "0")}`;
+  const gun = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const fark = Math.round((gun(new Date(simdi)) - gun(d)) / 86400000);
+  if (fark <= 0) return `bugün ${sa}`;
+  if (fark === 1) return `dün ${sa}`;
+  if (fark < 7) return `${fark} gün önce`;
+  return tarihYaz(ms);
+}
+
+/** "#D04B57" → [208, 75, 87] */
+function rgb(hex: string): [number, number, number] {
+  const h = hex.replace("#", "");
+  const t = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const n = parseInt(t.slice(0, 6), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+const hexle = (r: number, g: number, b: number) =>
+  "#" + [r, g, b].map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, "0")).join("").toUpperCase();
+
+function parlaklik([r, g, b]: [number, number, number]): number {
+  const k = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * k(r) + 0.7152 * k(g) + 0.0722 * k(b);
+}
+
+export function karsitlik(a: string, b: string): number {
+  const [x, y] = [parlaklik(rgb(a)), parlaklik(rgb(b))].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/**
+ * Projenin ip rengini arayüze uygun hâle getirir: yazı için beyaz zeminde en az 4,6:1 karşıtlık
+ * sağlayana dek koyulaştırılmış hâli ve çok açık bir zemin tonu.
+ */
+export const VARSAYILAN_VURGU = "#CF3A49";
+
+export function vurguRenkleri(hex: string): { vurgu: string; yazi: string; zemin: string } {
+  const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : "#CF3A49";
+  const [r, g, b] = rgb(temel);
+  let yazi = temel;
+  for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
+  const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
+  return { vurgu: hexle(r, g, b), yazi, zemin };
+}

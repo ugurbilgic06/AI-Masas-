@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# atolyem/web klasörünü uygulamanın taşıdığı www/ klasörüne kopyalar.
+# atolyem/uygulama (Svelte 5 + TypeScript) derlenir, çıktısı uygulamanın taşıdığı www/ klasörüne konur.
 # Uygulama canlı dersi ve proje listesini https://atolyem.vardan.systems sunucusundan alır;
-# buradaki projeler.json yalnız bağlantı yokken gösterilen yedektir.
+# pakete gömülü proje listesi (atolyem/web/projeler.json) yalnız bağlantı yokken gösterilen yedektir.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-KAYNAK=../web
+(
+  cd ../uygulama
+  [ -d node_modules ] || npm ci
+  npm run build
+)
 rm -rf www && mkdir -p www
-for f in index.html uygulama.js mikrofon.js stil.css projeler.json simge.svg simge-192.png simge-512.png simge-180.png manifest.webmanifest; do
-  cp "$KAYNAK/$f" www/
-done
+cp -R ../uygulama/dist/. www/
 # Uygulamada servis çalışanı yok; yasal sayfalar tarayıcıda açılır (https://atolyem.vardan.systems/gizlilik).
 echo "www hazır: $(du -sh www | cut -f1)"

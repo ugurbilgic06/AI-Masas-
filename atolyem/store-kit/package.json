@@ -1,12 +1,12 @@
 {
   "name": "atolyem-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Atölyem iOS ve Android uygulaması (atolyem/web klasörünün Capacitor kabuğu)",
+  "description": "Atölyem iOS ve Android uygulaması (atolyem/uygulama arayüzünün Capacitor kabuğu)",
   "scripts": {
     "web": "bash scripts/web-kopyala.sh",
     "sync": "bash scripts/web-kopyala.sh && npx cap sync",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#FBF6EE' --iconBackgroundColorDark '#FBF6EE' --splashBackgroundColor '#FBF6EE' --splashBackgroundColorDark '#2B2521'",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#F6F6F3' --iconBackgroundColorDark '#F6F6F3' --splashBackgroundColor '#F6F6F3' --splashBackgroundColorDark '#2B2521'",
     "ios": "npm run sync && npx cap open ios",
     "android": "npm run sync && npx cap open android"
   },
@@ -14,6 +14,7 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.0",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",

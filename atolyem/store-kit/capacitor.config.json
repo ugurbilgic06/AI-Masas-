@@ -3,10 +3,10 @@
   "appName": "Atölyem",
   "webDir": "www",
   "server": { "androidScheme": "https", "iosScheme": "capacitor", "hostname": "localhost" },
-  "ios": { "contentInset": "never", "backgroundColor": "#FBF6EE", "allowsLinkPreview": false },
-  "android": { "backgroundColor": "#FBF6EE" },
+  "ios": { "contentInset": "never", "backgroundColor": "#F6F6F3", "allowsLinkPreview": false },
+  "android": { "backgroundColor": "#F6F6F3" },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#FBF6EE", "showSpinner": false },
-    "StatusBar": { "style": "LIGHT", "backgroundColor": "#FBF6EE", "overlaysWebView": false }
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#F6F6F3", "showSpinner": false },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#F6F6F3", "overlaysWebView": false }
   }
 }

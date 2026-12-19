@@ -1,0 +1,194 @@
+// Uygulama durumu: kayıt, sunucu durumu, projeler, hangi ekranın açık olduğu ve etkin ders.
+// Ekranlar buradaki durumu okur ve eylemleri çağırır.
+
+import { kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Durum } from "./api";
+import { PLATFORM } from "./ortam";
+import * as magaza from "./magaza";
+import { disAc, durumCubugu, geriTusu, kucult } from "./platform";
+import { bekle } from "./yardimci";
+import { Ders, type Sonuc } from "../ders/motor.svelte";
+import { SERBEST, type Proje } from "../icerik/tipler";
+import yedek from "../../../web/projeler.json";
+
+export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik";
+export type Panel = "hesap" | "bildir" | "adimlar" | null;
+
+export const kayit: Kayit = $state(kayitYukle());
+export const durum: Durum = $state(ilkDurum());
+export const icerik = $state({ projeler: [] as Proje[] });
+export const ui = $state({
+  ekran: "masa" as Ekran,
+  proje: null as Proje | null,
+  panel: null as Panel,
+  bildirim: "",
+  yuklendi: false,
+});
+export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, proje: null as Proje | null });
+
+/** "Hocayı bildir" için hocanın son ekran notları (yalnız bellekte). */
+export const sonNotlar: { t: number; adim: number | null; metin: string }[] = [];
+
+export const kaydet = () => kayitYaz($state.snapshot(kayit) as Kayit);
+
+const BOS: Ilerleme = Object.freeze({ adim: 0, tamam: [] }) as Ilerleme;
+/** Okuma için (ekranlarda): kayıt yoksa boş ilerleme döner, kayda yazmaz. */
+export const ilerlemeOku = (id: string): Ilerleme => kayit.ilerleme[id] ?? BOS;
+/** Yazma için (eylemlerde): yoksa oluşturur. */
+function ilerlemeAl(id: string): Ilerleme {
+  kayit.ilerleme[id] ??= { adim: 0, tamam: [] };
+  return kayit.ilerleme[id];
+}
+
+export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
+export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
+export const planAdi = (p?: string) => (p === "usta" ? "Usta" : p === "hoca" ? "Hoca" : "Ücretsiz");
+
+let bildirimZ = 0;
+export function bildir(metin: string, ms = 3500) {
+  ui.bildirim = metin;
+  clearTimeout(bildirimZ);
+  bildirimZ = window.setTimeout(() => (ui.bildirim = ""), ms);
+}
+
+// ---------- gezinti ----------
+export function git(ekran: Ekran, proje: Proje | null = ui.proje) {
+  ui.panel = null;
+  ui.proje = proje;
+  ui.ekran = ekran;
+  durumCubugu(ekran === "ders");
+  window.scrollTo(0, 0);
+}
+
+export function panelAc(p: Panel) {
+  ui.panel = p;
+}
+
+/** Android geri tuşu ve ekranlardaki geri düğmesi. */
+export function geri() {
+  if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
+  if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
+  if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "masa");
+  if (ui.ekran !== "masa") return git("masa");
+  kucult();
+}
+
+// ---------- açılış ----------
+export async function baslat() {
+  icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
+  geriTusu(geri);
+  document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  const [p] = await Promise.all([projelerGetir(), durumYenile()]);
+  if (p) {
+    icerik.projeler = p;
+    projeOnbellekYaz(p);
+  }
+  ui.yuklendi = true;
+  void abonelikTazele();
+}
+
+export async function durumYenile(yokla = false) {
+  const d = await durumGetir(kayit.cihaz, yokla);
+  if (d) Object.assign(durum, d);
+}
+
+/** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
+async function abonelikTazele() {
+  if (aboneMi() || !satisMumkun()) return;
+  if (!(await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz))) return;
+  if (await magaza.magazadaEtkin()) await durumYenile(true);
+}
+
+export function onayVer() {
+  kayit.onay = { t: Date.now(), surum: 1 };
+  kaydet();
+  window.scrollTo(0, 0);
+}
+
+// ---------- ders ----------
+export function projeBul(id?: string | null) {
+  return icerik.projeler.find((p) => p.id === id) ?? null;
+}
+
+/** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
+export function dersBaslat(p: Proje) {
+  if (ders.etkin) return;
+  ders.proje = p;
+  if (durum.kalan_sn != null && durum.kalan_sn < 15) {
+    ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, projeBitti: false, kare: null, sonNot: null };
+    return git("son", p);
+  }
+  if (p.id === SERBEST) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // her serbest ders baştan
+  const il = ilerlemeAl(p.id);
+  kayit.son_proje = p.id;
+  kaydet();
+  const d = new Ders(p, {
+    cihaz: kayit.cihaz,
+    ayar: kayit.ayar,
+    ilerleme: il,
+    kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 600,
+    kaydet,
+    bitti: dersBitti,
+    notEkle: (metin, adim) => {
+      sonNotlar.push({ t: Date.now(), adim, metin });
+      if (sonNotlar.length > 10) sonNotlar.shift();
+    },
+  });
+  d.sesiAc();
+  ders.sonuc = null;
+  ders.etkin = d;
+  git("ders", p);
+}
+
+function dersBitti(s: Sonuc) {
+  const p = ders.proje;
+  if (s.kare && p) kareYaz(p.id, s.kare);
+  ders.etkin = null;
+  ders.sonuc = s;
+  git("son", p);
+  window.setTimeout(() => void durumYenile(), 1500);
+}
+
+/** Projenin kalan süresi (dakika): adımların eşit sürdüğü varsayımıyla. */
+export function kalanDk(p: Proje): number {
+  const il = ilerlemeOku(p.id);
+  const n = p.adimlar.length || 1;
+  return Math.max(5, Math.round(((p.sure_dk || 0) * (n - il.tamam.length)) / n / 5) * 5);
+}
+
+export function ilerlemeSifirla(p: Proje) {
+  kayit.ilerleme[p.id] = { adim: 0, tamam: [] };
+  kaydet();
+}
+
+// ---------- abonelik ----------
+export async function planBekle(durumYaz: (m: string) => void): Promise<boolean> {
+  // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
+  for (let i = 0; i < 12; i++) {
+    await durumYenile(true);
+    if (aboneMi()) {
+      bildir(`${planAdi(durum.plan)} aboneliğin etkin. İyi çalışmalar!`);
+      git("masa");
+      return true;
+    }
+    await bekle(2500);
+  }
+  durumYaz("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  return false;
+}
+
+export async function abonelikYonet() {
+  disAc(await magaza.yonetimAdresi());
+}
+
+// ---------- veriler ----------
+export async function verileriSil() {
+  await sunucudaSil(kayit.cihaz);
+  const yeni = yereliSil(kayit.cihaz);
+  delete kayit.onay;
+  delete kayit.son_proje;
+  Object.assign(kayit, yeni);
+  ders.sonuc = null;
+  git("masa", null);
+  bildir("Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
+}

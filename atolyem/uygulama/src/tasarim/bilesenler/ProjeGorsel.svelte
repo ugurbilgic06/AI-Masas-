@@ -1,0 +1,35 @@
+<script lang="ts">
+  // Projenin fotoğrafı: önce kullanıcının son dersindeki kendi işi, yoksa projenin örnek fotoğrafı,
+  // o da yoksa projenin renginde şema deseni.
+  import Simge from "./Simge.svelte";
+  import { projeFoto } from "../../icerik/gorseller";
+  import type { Proje } from "../../icerik/tipler";
+
+  let { proje, kare = null, konum = "50% 50%" }: { proje: Proje; kare?: string | null; konum?: string } = $props();
+  const kaynak = $derived(kare ?? projeFoto(proje.id));
+</script>
+
+{#if kaynak}
+  <img src={kaynak} alt="" style:object-position={kare ? "50% 50%" : konum} draggable="false" />
+{:else}
+  <div class="desen" aria-hidden="true">
+    {#each { length: 5 } as _}<Simge isaret="sik" boyut={26} kalinlik={2} />{/each}
+  </div>
+{/if}
+
+<style>
+  img,
+  .desen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .desen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
+  }
+</style>

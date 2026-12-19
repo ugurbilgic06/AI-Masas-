@@ -1,0 +1,550 @@
+// Ders motoru: canlı dersin bütün hâlleri tek yerde.
+//
+//   hazırlık ──Hocayı çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik──▶ bekliyor
+//                                  ▲  │kopukluk (3 deneme)        │  konuşunca / Devam et
+//                                  └──┴─────────────────────────────┘
+//   her hâlden ──bitir──▶ bitti
+//
+// Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır; sunucuya, kameraya ve sese
+// yalnız motor dokunur. Sunucuyla konuşma biçimi 1.0 ile aynıdır (altyazı olayı eklendi).
+
+import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
+import type { Ayar, Ilerleme } from "../cekirdek/depo";
+import { b64, bekle } from "../cekirdek/yardimci";
+import { titres, Uyanik } from "../cekirdek/platform";
+import { SERBEST, type Proje } from "../icerik/tipler";
+import { Kamera } from "./kamera";
+import { Ses } from "./ses";
+
+export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
+export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
+
+export type Sonuc = {
+  kod: string;
+  neden: string | null;
+  sureDk: number;
+  ilerlenen: number;
+  projeBitti: boolean;
+  /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
+  kare: string | null;
+  sonNot: string | null;
+};
+
+export type DersBaglami = {
+  cihaz: string;
+  ayar: Ayar;
+  /** Projenin kayıttaki (reaktif) ilerlemesi */
+  ilerleme: Ilerleme;
+  kalanSn: number;
+  kaydet(): void;
+  bitti(s: Sonuc): void;
+  notEkle(metin: string, adim: number | null): void;
+};
+
+const SESSIZ_UYARI_MS = 180_000;
+const SESSIZ_BEKLE_MS = 210_000;
+const ARKA_PLAN_MS = 45_000;
+const ALTYAZI_UZUNLUK = 170;
+
+/** Uzun metnin sonunu cümle ya da kelime başından keser: "…aynı ilmeğe ikinci sık iğneyi yap." */
+export function altyaziKirp(metin: string, n = ALTYAZI_UZUNLUK): string {
+  const t = metin.replace(/\s+/g, " ").trim();
+  if (t.length <= n) return t;
+  const son = t.slice(-n);
+  const cumle = son.search(/[.!?]\s+\S/);
+  if (cumle >= 0 && cumle < n * 0.6) return son.slice(cumle + 1).trim();
+  const bosluk = son.indexOf(" ");
+  return "…" + (bosluk >= 0 ? son.slice(bosluk + 1) : son);
+}
+
+type Olay = {
+  type: string;
+  delta?: string;
+  d?: string;
+  kare_ms?: number;
+  kalan_sn?: number;
+  kota?: boolean;
+  kod?: string;
+  neden?: string;
+  ad?: string;
+  n?: number;
+  metin?: string;
+  sira?: number;
+  ilmek?: number;
+};
+
+export class Ders {
+  readonly proje: Proje;
+  readonly kamera = new Kamera();
+  private readonly b: DersBaglami;
+
+  hal = $state<Hal>("hazirlik");
+  alt = $state<Alt>("dinliyor");
+  mikrofonAcik = $state(true);
+  altyazi = $state("");
+  not = $state<string | null>(null);
+  uyari = $state<string | null>(null);
+  sayac = $state<{ sira?: number; ilmek?: number }>({});
+  kalan = $state(0);
+  yakinSayim = $state(0);
+  flas = $state(false);
+  /** Masa kontrolü: ortalama parlaklık (0-255) ve mikrofon düzeyi (0-1) */
+  isik = $state<number | null>(null);
+  sesDuzeyi = $state(0);
+  sesDuyuldu = $state(false);
+  /** Hoca ilk kez bağlandı mı (hazırlık bitti mi) */
+  basladi = $state(false);
+  /** Ön kamerada önizleme aynalı gösterilir (hocaya giden kare aynalı değildir) */
+  ayna = $state(true);
+
+  private ses: Ses | null = null;
+  private ws: WebSocket | null = null;
+  private hazir = false;
+  private deneme = 0;
+  private kareMs = 2000;
+  private kalanBaz = 0;
+  private kalanT = Date.now();
+  private sonKonusma = Date.now();
+  private taban = 0.01;
+  private yanitVar = false;
+  private susturuldu = false;
+  private yeniYanit = true;
+  private tamAltyazi = "";
+  private notT = 0;
+  private bekleyenNot: string | null = null;
+  private sonNot: string | null = null;
+  private baslaT = 0;
+  private readonly baslangicTamam: number;
+  private araliklar: number[] = [];
+  private kareZ = 0;
+  private notZ = 0;
+  private uyariZ = 0;
+  private altyaziZ = 0;
+  private kuyrukZ = 0;
+  private gizliZ = 0;
+  private sessizUyarildi = false;
+  private devamSes = 0;
+  private bitirildi = false;
+  private readonly uyanik = new Uyanik();
+
+  constructor(proje: Proje, b: DersBaglami) {
+    this.proje = proje;
+    this.b = b;
+    this.kalan = this.kalanBaz = b.kalanSn;
+    this.baslangicTamam = b.ilerleme.tamam.length;
+  }
+
+  get ilerleme() {
+    return this.b.ilerleme;
+  }
+  get serbest() {
+    return this.proje.id === SERBEST;
+  }
+  get kulaklik() {
+    return this.b.ayar.kulaklik;
+  }
+
+  /** Bir dokunuşun içinde çağrılmalı: iOS sesi ancak böyle açar. */
+  sesiAc() {
+    this.ses ??= new Ses();
+  }
+
+  /** Kamera ve mikrofon açılır, masa kontrolü başlar. Hoca henüz bağlı değildir. */
+  async hazirla(video: HTMLVideoElement) {
+    try {
+      await this.kamera.ac(this.b.ayar.kamera);
+      if (this.bitirildi) return this.kamera.kapat();
+      await this.kamera.bagla(video);
+      this.ayna = this.kamera.yon === "user";
+      this.sesiAc();
+      this.ses!.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
+      this.ses!.onCalma = (c) => this.calma(c);
+      await this.ses!.mikrofonBagla(this.kamera.akis!);
+    } catch {
+      this.bitir("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene.", "izin");
+      return;
+    }
+    void this.uyanik.iste();
+    this.araliklar.push(
+      window.setInterval(() => {
+        if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
+      }, 500),
+      window.setInterval(() => this.saniye(), 1000),
+    );
+  }
+
+  hocayiCagir() {
+    if (this.hal !== "hazirlik") return;
+    this.ses?.uyandir();
+    titres("hafif");
+    this.deneme = 0;
+    this.baglan(false);
+  }
+
+  devamEt() {
+    if (this.hal !== "bekliyor") return;
+    this.ses?.uyandir();
+    this.sonKonusma = Date.now();
+    this.deneme = 0;
+    this.baglan(true);
+  }
+
+  private baglan(devam: boolean) {
+    if (this.bitirildi) return;
+    this.hal = "baglaniyor";
+    this.hazir = false;
+    this.kapatKanal(false);
+    const q = new URLSearchParams({
+      cihaz: this.b.cihaz,
+      proje: this.proje.id,
+      adim: String(this.ilerleme.adim),
+      devam: devam ? "1" : "0",
+      platform: PLATFORM,
+      surum: SURUM,
+    });
+    const ws = new WebSocket(`${WS}/api/canli?${q}`);
+    this.ws = ws;
+    ws.onmessage = (e) => {
+      if (this.ws === ws) this.mesaj(e.data);
+    };
+    ws.onclose = () => {
+      if (this.ws !== ws || this.bitirildi) return;
+      this.ws = null;
+      this.hazir = false;
+      this.kopukluk();
+    };
+  }
+
+  private kapatKanal(bitir: boolean) {
+    const ws = this.ws;
+    this.ws = null;
+    if (!ws) return;
+    try {
+      if (bitir && ws.readyState === 1) ws.send(JSON.stringify({ type: "bitir" }));
+      ws.close();
+    } catch {}
+  }
+
+  private gonder(x: unknown) {
+    if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(x));
+  }
+
+  private mesaj(veri: unknown) {
+    if (typeof veri !== "string") return;
+    let x: Olay;
+    try {
+      x = JSON.parse(veri);
+    } catch {
+      return;
+    }
+    switch (x.type) {
+      case "response.output_audio.delta":
+        if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
+        break;
+      case "atolyem.hazir":
+        this.hazir = true;
+        this.deneme = 0;
+        this.kareMs = x.kare_ms || 2000;
+        if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
+        this.kalanT = Date.now();
+        this.baslaT ||= Date.now();
+        this.basladi = true;
+        this.sonKonusma = Date.now();
+        this.hal = "canli";
+        this.alt = "dinliyor";
+        this.kareDongusu();
+        break;
+      case "response.created":
+        this.yanitVar = true;
+        this.susturuldu = false;
+        this.yeniYanit = true;
+        if (!this.ses?.caliyor) this.alt = "bakiyor";
+        break;
+      case "response.done":
+        this.yanitVar = false;
+        this.susturuldu = false;
+        if (!this.ses?.caliyor) this.konusmaBitti(300);
+        this.altyaziSil(9000);
+        break;
+      case "speech_started":
+        if (this.ses?.caliyor && this.kulaklik) this.sesiKes();
+        break;
+      case "atolyem.altyazi":
+        this.altyaziEkle(x.d || "");
+        break;
+      case "atolyem.arac":
+        this.arac(x);
+        break;
+      case "atolyem.uyari":
+        this.uyar(x.kota ? "Canlı ders sürenin son 30 saniyesi." : "Bağlantı birazdan tazelenecek, ders sürüyor.");
+        break;
+      case "atolyem.durdu":
+        this.durdu(x);
+        break;
+    }
+  }
+
+  private calma(caliyor: boolean) {
+    clearTimeout(this.kuyrukZ);
+    if (caliyor) {
+      this.alt = "konusuyor";
+      return;
+    }
+    this.konusmaBitti(this.yanitVar ? 2500 : 350);
+  }
+
+  private konusmaBitti(ms: number) {
+    clearTimeout(this.kuyrukZ);
+    this.kuyrukZ = window.setTimeout(() => {
+      if (this.ses?.caliyor) return;
+      this.sonKonusma = Date.now();
+      if (this.hal === "canli") this.alt = "dinliyor";
+    }, ms);
+  }
+
+  /** Hocanın sözünü keser. */
+  sesiKes() {
+    this.ses?.kes();
+    this.susturuldu = this.yanitVar;
+    if (this.hal === "canli") this.alt = "dinliyor";
+  }
+
+  private mikrofonParcasi(pcm: ArrayBuffer, rms: number) {
+    const konusma = rms > Math.max(0.018, this.taban * 3);
+    if (konusma) this.sonKonusma = Date.now();
+    else this.taban = this.taban * 0.97 + rms * 0.03;
+
+    if (this.hal === "hazirlik") {
+      this.sesDuzeyi = Math.min(1, rms * 14);
+      if (konusma) this.sesDuyuldu = true;
+      return;
+    }
+    if (this.hal === "bekliyor") {
+      // Eller meşgulken sesle geri dönülür: 0,3 sn net konuşma yeter.
+      const net = rms > Math.max(0.03, this.taban * 4);
+      this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
+      if (this.devamSes >= 300) this.devamEt();
+      return;
+    }
+    if (!this.hazir || !this.mikrofonAcik || document.hidden) return;
+    if (this.alt === "konusuyor" && !this.kulaklik) return; // yankı olmasın diye hoca konuşurken dinlemeyiz
+    this.gonder({ type: "ses", d: b64(pcm) });
+  }
+
+  private kareDongusu() {
+    clearTimeout(this.kareZ);
+    const tur = () => {
+      if (this.bitirildi || this.hal !== "canli") return;
+      const konusuyor = Date.now() - this.sonKonusma < 2500;
+      if (this.hazir && !document.hidden && !this.yakinSayim) {
+        const k = this.kamera.kare(640, 0.6);
+        if (k) this.gonder({ type: "kare", d: k });
+      }
+      this.kareZ = window.setTimeout(tur, konusuyor ? Math.min(1000, this.kareMs) : this.kareMs);
+    };
+    tur();
+  }
+
+  /** Hocaya işin net bir fotoğrafı: 3 sn geri sayım, çekim, flaş. */
+  async yakindanBak() {
+    if (this.yakinSayim || !this.hazir || this.hal !== "canli") return;
+    const not = this.not;
+    this.bekleyenNot = null;
+    clearTimeout(this.notZ);
+    this.not = null;
+    for (let i = 3; i > 0; i--) {
+      this.yakinSayim = i;
+      await bekle(800);
+      if (this.bitirildi) return;
+    }
+    const foto = this.kamera.kare(1280, 0.85);
+    this.yakinSayim = 0;
+    this.flas = true;
+    titres("hafif");
+    window.setTimeout(() => (this.flas = false), 350);
+    const goster = this.bekleyenNot ?? not;
+    this.bekleyenNot = null;
+    if (goster) this.notCiz(goster);
+    if (foto) this.gonder({ type: "yakin", d: foto });
+  }
+
+  private arac(x: Olay) {
+    if (x.ad === "adim" && typeof x.n === "number") this.adimaGec(x.n, true);
+    else if (x.ad === "yaz") this.notGoster(x.metin || "");
+    else if (x.ad === "yakin") void this.yakindanBak();
+    else if (x.ad === "sayac") {
+      this.sayac = {
+        sira: typeof x.sira === "number" ? x.sira : this.sayac.sira,
+        ilmek: typeof x.ilmek === "number" ? x.ilmek : this.sayac.ilmek,
+      };
+    } else if (x.ad === "proje_bitti") {
+      const il = this.ilerleme;
+      this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
+      this.b.kaydet();
+      titres("basari");
+      this.notGoster("Proje tamamlandı!");
+    }
+  }
+
+  /** Adım değişir. Hoca onaylayınca ya da kullanıcı ileri geçince eski adım tamam sayılır. */
+  adimaGec(n: number, hocadan: boolean) {
+    const il = this.ilerleme;
+    const eski = il.adim;
+    const son = this.proje.adimlar.length - 1;
+    const istenen = n;
+    const yeni = Math.max(0, Math.min(son, n));
+    if ((hocadan || istenen > eski) && !il.tamam.includes(eski)) il.tamam.push(eski);
+    il.adim = yeni;
+    if (yeni !== eski) this.sayac = {};
+    this.b.kaydet();
+    if (!hocadan && istenen > son) {
+      this.notGoster("Son adım tamam.");
+      return;
+    }
+    if (hocadan) {
+      const ek = `${eski + 1}. adım tamam.`;
+      this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
+      titres("orta");
+    } else this.gonder({ type: "adim", n: yeni });
+  }
+
+  private notGoster(metin: string) {
+    const m = String(metin).slice(0, 300);
+    if (!m) return;
+    this.sonNot = m;
+    this.b.notEkle(m, this.serbest ? null : this.ilerleme.adim);
+    this.notCiz(m);
+  }
+
+  private notCiz(metin: string) {
+    if (this.yakinSayim) {
+      this.bekleyenNot = metin;
+      return;
+    }
+    this.not = metin;
+    this.notT = Date.now();
+    clearTimeout(this.notZ);
+    this.notZ = window.setTimeout(() => (this.not = null), 30000);
+  }
+
+  private uyar(metin: string) {
+    this.uyari = metin;
+    clearTimeout(this.uyariZ);
+    this.uyariZ = window.setTimeout(() => (this.uyari = null), 8000);
+  }
+
+  private altyaziEkle(d: string) {
+    if (!d) return;
+    clearTimeout(this.altyaziZ);
+    if (this.yeniYanit) {
+      this.tamAltyazi = "";
+      this.yeniYanit = false;
+    }
+    this.tamAltyazi += d;
+    this.altyazi = altyaziKirp(this.tamAltyazi);
+  }
+
+  private altyaziSil(ms: number) {
+    clearTimeout(this.altyaziZ);
+    this.altyaziZ = window.setTimeout(() => (this.altyazi = ""), ms);
+  }
+
+  private saniye() {
+    if (this.hal !== "canli") return;
+    this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
+    const sessiz = Date.now() - this.sonKonusma;
+    const hocaSusuyor = this.alt !== "konusuyor";
+    if (hocaSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
+      this.sessizUyarildi = true;
+      this.uyar("Bir süredir sessizsin. Yarım dakika içinde hocayı beklemeye alacağım; konuşunca geri gelir.");
+    }
+    if (this.sessizUyarildi && sessiz < 5000) this.sessizUyarildi = false;
+    if (hocaSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
+  }
+
+  /** Sessizlikte hoca bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır. */
+  beklemeyeAl() {
+    if (this.hal !== "canli") return;
+    clearTimeout(this.kareZ);
+    this.sesiKes();
+    this.hazir = false;
+    this.kapatKanal(true);
+    this.hal = "bekliyor";
+    this.uyari = null;
+    this.sessizUyarildi = false;
+    this.devamSes = 0;
+  }
+
+  private durdu(x: Olay) {
+    const kod = x.kod || "";
+    if (kod === "yenile") {
+      this.ws = null; // eski kanalın kapanışı ikinci bir yeniden bağlanma başlatmasın
+      window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
+      return;
+    }
+    if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
+      this.ws = null;
+      this.kopukluk();
+      return;
+    }
+    if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
+    this.bitir(x.neden || "Ders bitti.", kod);
+  }
+
+  private kopukluk() {
+    if (this.bitirildi || this.hal === "bekliyor") return;
+    this.hazir = false;
+    clearTimeout(this.kareZ);
+    if (this.deneme >= 3) {
+      this.bitir("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", "baglanti");
+      return;
+    }
+    this.deneme++;
+    this.hal = "baglaniyor";
+    window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+  }
+
+  mikrofonDegistir() {
+    this.mikrofonAcik = !this.mikrofonAcik;
+    titres("hafif");
+  }
+
+  async kameraCevir() {
+    if (!(await this.kamera.cevir())) this.uyar("Kamera değiştirilemedi.");
+    this.ayna = this.kamera.yon === "user";
+  }
+
+  /** Uygulama arka plana geçti / öne geldi. */
+  gorunurluk(gizli: boolean) {
+    clearTimeout(this.gizliZ);
+    if (this.bitirildi) return;
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir("Uygulamadan çıktığın için dersi bitirdim. Hazır olunca devam et.", "arka_plan"), ARKA_PLAN_MS);
+    else void this.uyanik.iste();
+  }
+
+  bitir(neden: string | null, kod: string) {
+    if (this.bitirildi) return;
+    this.bitirildi = true;
+    const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
+    this.araliklar.forEach(clearInterval);
+    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
+    this.kapatKanal(true);
+    this.ses?.kapat();
+    this.kamera.kapat();
+    this.uyanik.birak();
+    const il = this.ilerleme;
+    if (this.baslaT) il.son = Date.now();
+    this.b.kaydet();
+    const tamam = il.tamam.length;
+    this.hal = "bitti";
+    this.b.bitti({
+      kod,
+      neden,
+      sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
+      ilerlenen: Math.max(0, tamam - this.baslangicTamam),
+      projeBitti: !this.serbest && tamam >= this.proje.adimlar.length,
+      kare: kare ? `data:image/jpeg;base64,${kare}` : null,
+      sonNot: this.sonNot,
+    });
+  }
+}
