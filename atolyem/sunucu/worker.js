@@ -237,6 +237,7 @@ const ana = {
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
+      if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
       if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
       // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
       const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/atolyem\/[\w\/.-]+$/.test(istek.url || "");
@@ -448,6 +449,23 @@ async function rcMusteri(ayar, cihaz) {
   }
   const j = await r.json().catch(() => null);
   return j && j.subscriber ? j.subscriber : null;
+}
+
+// Bakım denemesi: iki genel anahtarla RevenueCat'ten müşteri okunabiliyor mu (anahtar ve yanıt içeriği kaydedilmez).
+async function rcTest(env, cihaz) {
+  const a = await merkez(env).ayarlar();
+  const sonuc = {};
+  for (const [ad, anahtar] of [["ios", a.rc_ios], ["android", a.rc_android]]) {
+    if (!anahtar) {
+      sonuc[ad] = "anahtar yok";
+      continue;
+    }
+    const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+    const j = await r.json().catch(() => null);
+    const ab = j && j.subscriber;
+    sonuc[ad] = { http: r.status, alanlar: ab ? Object.keys(ab).slice(0, 12) : j ? Object.keys(j).slice(0, 6) : null, yetki: ab ? Object.keys(ab.entitlements || {}) : null };
+  }
+  return sonuc;
 }
 
 // Etkin yetkiden plan: Usta, Hoca'dan önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
