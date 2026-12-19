@@ -32,7 +32,7 @@ English summary ek cümlesi: "If you subscribe in the mobile app, the purchase i
 - Apple gizlilik etiketi: "Purchases > Purchase History" ekle (amaç: App Functionality; kullanıcıya bağlı: cihaz kimliğine bağlı olduğu için Evet; izleme: Hayır). "Identifiers > User ID" (rastgele cihaz kimliği RevenueCat'e app user ID olarak gidiyor; amaç App Functionality).
 - Play veri güvenliği: "Financial info > Purchase history" toplanıyor (amaç: App functionality; paylaşım yok, RevenueCat hizmet sağlayıcı). "Device or other IDs" zaten var mı kontrol et.
 - App Store açıklamasının sonuna: "Kullanım koşulları: https://atolyem.vardan.systems/kosullar" (abonelikli uygulamada EULA bağlantısı şart) ve gizlilik bağlantısı.
-- İnceleme notu: "Abonelik ekranı: Ana sayfa > Abonelik seçenekleri. Sandbox hesabıyla satın alma denenebilir."
+- İnceleme notu: 1.1 arayüzüne göre güncel metin `surum-1.1.md` içinde (abonelik ekranına ana ekrandaki süreden ya da Ayarlar > "Abonelik seçenekleri"nden gidilir).
 
 ## 4. Sürüm
 
