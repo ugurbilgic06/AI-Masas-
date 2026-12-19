@@ -18,6 +18,8 @@ const VARSAYILAN = {
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
   oturum_max_sn: 600, // tek oturum en çok; uygulama sessizce yeniden bağlanır
   ses: "", // boşsa modelin varsayılan sesi
+  abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
+  usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
 };
 
 const TURLER = {
@@ -317,7 +319,8 @@ export class Merkez extends DurableObject {
     const a = await this.ayarlar();
     for (const k of Object.keys(VARSAYILAN)) {
       if (yeni[k] === undefined || yeni[k] === null || yeni[k] === "") continue;
-      a[k] = typeof VARSAYILAN[k] === "number" ? Number(yeni[k]) : String(yeni[k]);
+      if (typeof VARSAYILAN[k] !== "number") a[k] = String(yeni[k]);
+      else if (Number.isFinite(Number(String(yeni[k]).replace(",", ".")))) a[k] = Number(String(yeni[k]).replace(",", ".")); // "51,3" de olur, bozuk sayı yazılmaz
     }
     if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
     if (yeni.ses === "-") a.ses = "";
@@ -899,6 +902,17 @@ async function yonetim(req, env, url, ctx) {
     await m.ayarKaydet(Object.fromEntries(f));
     return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}`, 303);
   }
+  if (yol === "/yonetim/harcama" && req.method === "POST") {
+    const f = Object.fromEntries(await req.formData());
+    const tl = Number(String(f.tl || "0").replace(",", "."));
+    const kurulum = f.kurulum === undefined || f.kurulum === "" ? null : Math.round(Number(f.kurulum));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(f.gun || "") && KANAL_AD[f.kanal] && tl >= 0 && tl < 1e7 && (kurulum === null || (kurulum >= 0 && kurulum < 1e7))) {
+      await env.DB.prepare("INSERT INTO harcama (gun, kanal, tl, kurulum) VALUES (?, ?, ?, ?) ON CONFLICT(gun, kanal) DO UPDATE SET tl = excluded.tl, kurulum = excluded.kurulum")
+        .bind(f.gun, f.kanal, tl, kurulum).run();
+    }
+    return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}#monitor`, 303);
+  }
+  if (yol === "/yonetim/monitor.json") return json(await monitorVerisi(env, await m.ayarlar()));
   if (yol === "/yonetim/test") {
     const q = Object.fromEntries(url.searchParams);
     delete q.kod;
@@ -906,12 +920,14 @@ async function yonetim(req, env, url, ctx) {
     await kaydet(env, "oz_test", s);
     return json(s);
   }
-  const [a, ayar, bugun, son, bild] = await Promise.all([
+  const ayar0 = await m.ayarlar();
+  const [a, ayar, bugun, son, bild, mon] = await Promise.all([
     m.anahtarDurumu(),
-    m.ayarlar(),
+    ayar0,
     env.DB.prepare("SELECT sn, oturum FROM gunluk WHERE gun = ?").bind(gun()).first(),
     env.DB.prepare("SELECT id, cihaz, proje, adim, model, basla, sure_sn, kare, yakin, tur, kapanis, platform FROM oturum ORDER BY basla DESC LIMIT 30").all(),
     env.DB.prepare("SELECT zaman, veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 20").all(),
+    monitorVerisi(env, ayar0).catch((e) => ({ hata: String(e) })),
   ]);
   const bildirimler = (bild.results || [])
     .map((k) => {
@@ -931,13 +947,162 @@ async function yonetim(req, env, url, ctx) {
 <p>${a.bagli ? `Bağlı ✓ (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
 <p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a></p>
 <h2>Bugün</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı ders, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
+${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
   );
+}
+
+// ---------- gelir monitörü ----------
+// Reklam harcamasına karşı kurulum, derse başlama, abone ve gelir. Kurulum ve harcama yönetimden girilir
+// (mağaza ve reklam panellerindeki sayılar); ders, dakika ve yapay zekâ maliyeti ders kayıtlarından gelir.
+const KANAL_AD = {
+  meta: "Meta",
+  google: "Google",
+  apple: "Apple arama",
+  tiktok: "TikTok",
+  uretici: "İçerik üreticisi",
+  diger: "Diğer",
+  magaza_ios: "App Store kurulumu (yalnız sayı)",
+  magaza_android: "Play kurulumu (yalnız sayı)",
+};
+const sayiYaz = (v, k = 0) => {
+  if (v == null || !Number.isFinite(v)) return "—";
+  const [t, d] = Math.abs(v).toFixed(k).split(".");
+  return (v < 0 ? "−" : "") + t.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d ? "," + d : "");
+};
+const yuzdeYaz = (v) => (v == null || !Number.isFinite(v) ? "—" : "%" + sayiYaz(v * 100, 1));
+
+async function monitorVerisi(env, ayar, gunSay = 14) {
+  const gunler = [];
+  for (let i = gunSay - 1; i >= 0; i--) gunler.push(gun(Date.now() - i * 86400e3));
+  const basGun = gunler[0];
+  const basMs = Date.parse(basGun + "T00:00:00Z") - 3 * 3600e3; // Türkiye gece yarısı
+  const q = (sql, ...p) => env.DB.prepare(sql).bind(...p).all().then((r) => r.results || []);
+  const TRG = (k) => `strftime('%Y-%m-%d', ${k} / 1000 + 10800, 'unixepoch')`;
+  const [baslayan, ders, odeme, harcama] = await Promise.all([
+    q(`SELECT ${TRG("ilk")} AS g, COUNT(*) AS n FROM cihaz WHERE ilk >= ? GROUP BY g`, basMs),
+    q(
+      `SELECT ${TRG("o.basla")} AS g, COUNT(*) AS oturum, COUNT(DISTINCT o.cihaz) AS cihaz, COALESCE(SUM(o.sure_sn), 0) AS sn,
+        COALESCE(SUM(json_extract(o.kullanim, '$.maliyet_son')), 0) AS usd,
+        COALESCE(SUM(CASE WHEN json_extract(o.kullanim, '$.maliyet_son') IS NOT NULL THEN o.sure_sn END), 0) AS sn_olculen,
+        COALESCE(SUM(CASE WHEN COALESCE(c.plan, 'ucretsiz') = 'ucretsiz' THEN json_extract(o.kullanim, '$.maliyet_son') END), 0) AS usd_ucretsiz,
+        COUNT(DISTINCT CASE WHEN o.kapanis = 'kota' THEN o.cihaz END) AS kota
+      FROM oturum o LEFT JOIN cihaz c ON c.id = o.cihaz WHERE o.basla >= ? GROUP BY g`,
+      basMs
+    ),
+    q(
+      `SELECT ${TRG("zaman")} AS g, SUM(tur = 'INITIAL_PURCHASE') AS yeni,
+        COALESCE(SUM(CASE WHEN tur IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') AND para = 'TRY' THEN fiyat END), 0) AS tl
+      FROM odeme WHERE zaman >= ? GROUP BY g`,
+      basMs
+    ),
+    q(
+      `SELECT gun AS g, COALESCE(SUM(CASE WHEN kanal NOT LIKE 'magaza_%' THEN tl END), 0) AS tl,
+        SUM(CASE WHEN kanal LIKE 'magaza_%' THEN kurulum END) AS kurulum,
+        SUM(CASE WHEN kanal NOT LIKE 'magaza_%' THEN kurulum END) AS reklam_kurulum
+      FROM harcama WHERE gun >= ? GROUP BY gun`,
+      basGun
+    ),
+  ]);
+  const bul = (liste, g) => liste.find((r) => r.g === g) || {};
+  const satirlar = gunler.map((g) => {
+    const b = bul(baslayan, g), d = bul(ders, g), o = bul(odeme, g), h = bul(harcama, g);
+    return {
+      gun: g,
+      kurulum: h.kurulum ?? null,
+      reklam_kurulum: h.reklam_kurulum ?? null,
+      baslayan: b.n || 0,
+      ders_cihaz: d.cihaz || 0,
+      oturum: d.oturum || 0,
+      sn: d.sn || 0,
+      sn_olculen: d.sn_olculen || 0,
+      ai_usd: d.usd || 0,
+      ai_usd_ucretsiz: d.usd_ucretsiz || 0,
+      kota: d.kota || 0,
+      abone: o.yeni || 0,
+      gelir_tl: o.tl || 0,
+      harcama_tl: h.tl || 0,
+    };
+  });
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, gunler: satirlar, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+}
+
+function ozetle(satirlar, ayar) {
+  const t = (k) => satirlar.reduce((s, r) => s + (r[k] || 0), 0);
+  const kurulumVar = satirlar.some((r) => r.kurulum != null);
+  const kur = kurulumVar ? t("kurulum") : null;
+  const basl = t("baslayan"), abone = t("abone"), harc = t("harcama_tl"), usd = t("ai_usd"), snO = t("sn_olculen");
+  const ucretsizTl = t("ai_usd_ucretsiz") * ayar.usd_tl;
+  const katki = ayar.abone_katki_tl;
+  const r = {
+    kurulum: kur,
+    baslayan: basl,
+    abone,
+    harcama_tl: harc,
+    gelir_tl: t("gelir_tl"),
+    dk: t("sn") / 60,
+    ai_usd: usd,
+    ai_usd_dk: snO ? usd / (snO / 60) : null,
+    ucretsiz_ders_tl: ucretsizTl,
+    baslama_orani: kur ? basl / kur : null,
+    abone_orani: kur ? abone / kur : null,
+    kurulum_basi_tl: kur && harc ? harc / kur : null,
+    abone_basi_tl: abone ? (harc + ucretsizTl) / abone : null,
+    katki_tl: katki,
+  };
+  r.basabas_kurulum_tl = r.abone_orani != null ? r.abone_orani * katki - ucretsizTl / kur : null;
+  r.durum = !harc
+    ? "Reklam harcaması yok"
+    : !abone
+      ? "Henüz abone yok"
+      : r.abone_basi_tl < katki
+        ? "Büyüt: bir abonenin maliyeti net katkısının altında"
+        : r.abone_basi_tl < 2 * katki
+          ? "Düzelt: maliyet katkının 1-2 katı (görsel ve hedefleme)"
+          : "Durdur: maliyet katkının 2 katından fazla";
+  return r;
+}
+
+function monitorHtml(mon, kod) {
+  if (!mon || mon.hata) return `<h2 id="monitor">Gelir monitörü</h2><p>Okunamadı: ${kacis(mon?.hata || "")}</p>`;
+  const s7 = mon.son7, s14 = mon.son14;
+  const satir = (ad, f) => `<tr><td>${ad}</td><td>${f(s7)}</td><td>${f(s14)}</td></tr>`;
+  const ozet = [
+    satir("Durum", (s) => kacis(s.durum)),
+    satir("Mağaza kurulumu", (s) => sayiYaz(s.kurulum)),
+    satir("Derse başlayan yeni cihaz", (s) => `${sayiYaz(s.baslayan)} (${yuzdeYaz(s.baslama_orani)})`),
+    satir("Yeni abone", (s) => `${sayiYaz(s.abone)} (${yuzdeYaz(s.abone_orani)})`),
+    satir("Reklam harcaması", (s) => sayiYaz(s.harcama_tl) + " TL"),
+    satir("Kurulum başına maliyet", (s) => sayiYaz(s.kurulum_basi_tl, 1) + " TL"),
+    satir("Abone başına maliyet (reklam + ücretsiz ders)", (s) => sayiYaz(s.abone_basi_tl) + " TL"),
+    satir("Abonenin net katkısı (ayar)", (s) => sayiYaz(s.katki_tl) + " TL"),
+    satir("Başa baş kurulum maliyeti (bu abone oranıyla)", (s) => sayiYaz(s.basabas_kurulum_tl, 1) + " TL"),
+    satir("Gelir (brüt)", (s) => sayiYaz(s.gelir_tl) + " TL"),
+    satir("Canlı ders", (s) => sayiYaz(s.dk) + " dk"),
+    satir("Yapay zekâ maliyeti", (s) => `${sayiYaz(s.ai_usd, 2)} $ (${sayiYaz(s.ai_usd_dk, 3)} $/dk)`),
+    satir("Ücretsiz derslerin maliyeti", (s) => sayiYaz(s.ucretsiz_ders_tl) + " TL"),
+  ].join("");
+  const gunSatir = mon.gunler
+    .slice()
+    .reverse()
+    .map((r) => `<tr><td>${r.gun.slice(5)}</td><td>${sayiYaz(r.kurulum)}</td><td>${r.baslayan}</td><td>${r.ders_cihaz}</td><td>${sayiYaz(r.sn / 60)}</td><td>${sayiYaz(r.ai_usd, 2)}</td><td>${r.kota}</td><td>${r.abone}</td><td>${sayiYaz(r.gelir_tl)}</td><td>${sayiYaz(r.harcama_tl)}</td></tr>`)
+    .join("");
+  const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
+  return `<h2 id="monitor">Gelir monitörü</h2>
+<p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
+<table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
+<h3>Günlük</h3>
+<table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Ders yapan</th><th>Dakika</th><th>AI $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir TL</th><th>Harcama TL</th></tr>${gunSatir}</table>
+<h3>Harcama ya da kurulum gir</h3>
+<form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
+<label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>
+<button>Kaydet</button></form>
+<p><a href="/yonetim/monitor.json?kod=${encodeURIComponent(kod)}">JSON</a></p>`;
 }
 
 function sayfa(baslik, govde) {
