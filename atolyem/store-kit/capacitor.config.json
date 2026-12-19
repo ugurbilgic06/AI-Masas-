@@ -1,0 +1,12 @@
+{
+  "appId": "com.vardan.atolyem",
+  "appName": "Atölyem",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "iosScheme": "capacitor", "hostname": "localhost" },
+  "ios": { "contentInset": "never", "backgroundColor": "#FBF6EE", "allowsLinkPreview": false },
+  "android": { "backgroundColor": "#FBF6EE" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#FBF6EE", "showSpinner": false },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#FBF6EE", "overlaysWebView": false }
+  }
+}

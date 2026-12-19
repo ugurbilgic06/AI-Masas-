@@ -1,9 +1,10 @@
 // Atölyem: canlı el işi hocası (web ve mağaza uygulaması aynı kodu kullanır)
 const SURUM = "0.1.0";
 const SUNUCU = "atolyem.vardan.systems";
-const YEREL = location.hostname === SUNUCU;
+// Sitede ve yerel deneme sunucusunda (127.0.0.1) aynı köken; mağaza uygulamasında tam adres.
+const YEREL = location.hostname === SUNUCU || location.hostname === "127.0.0.1";
 const API = YEREL ? "" : "https://" + SUNUCU;
-const WS = YEREL ? "wss://" + location.host : "wss://" + SUNUCU;
+const WS = YEREL ? (location.protocol === "https:" ? "wss://" : "ws://") + location.host : "wss://" + SUNUCU;
 const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
 
 const $ = (s, k = document) => k.querySelector(s);
@@ -409,11 +410,18 @@ class Ders {
   adimaGec(n, hocadan) {
     const il = this.il;
     const eski = il.adim;
-    n = Math.max(0, Math.min(this.proje.adimlar.length - 1, n));
-    if (hocadan && !il.tamam.includes(eski)) il.tamam.push(eski);
+    const son = this.proje.adimlar.length - 1;
+    const istenen = n;
+    n = Math.max(0, Math.min(son, n));
+    // Hoca adımı onayladığında ya da kullanıcı ileri geçtiğinde eski adım tamam sayılır.
+    if ((hocadan || istenen > eski) && !il.tamam.includes(eski)) il.tamam.push(eski);
     il.adim = n;
     kaydet();
     this.adimYaz();
+    if (!hocadan && istenen > son) {
+      this.notGoster("✓ Son adım tamam");
+      return;
+    }
     if (hocadan) {
       this.notGoster(`✓ ${eski + 1}. adım tamam`);
       try { navigator.vibrate && navigator.vibrate(60); } catch {}
