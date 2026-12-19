@@ -287,9 +287,10 @@ async function verileriSil(req, env) {
   const cihaz = String(g.cihaz || "");
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false }, 400);
   // Ücretsiz süreyi sıfırlamaya yol açmaması için kullanım sayısı tutulur; ders kayıtları silinir.
+  // "son" silme anına çekilir: günlük temizlik bu satırı 365 gün sonra siler (NULL kalsaydı hiç silinmezdi).
   await env.DB.batch([
     env.DB.prepare("UPDATE oturum SET cihaz = 'silindi', proje = NULL WHERE cihaz = ?").bind(cihaz),
-    env.DB.prepare("UPDATE cihaz SET platform = NULL, son = NULL WHERE id = ?").bind(cihaz),
+    env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
   ]);
   return json({ ok: true });
 }
