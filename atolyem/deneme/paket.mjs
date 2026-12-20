@@ -21,7 +21,10 @@ async function ayar(alanlar) {
 }
 const durum = async (cihaz, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${cihaz}${yokla ? "&yokla=1" : ""}`)).json();
 const rcYaz = (veri) => fs.writeFileSync(RC, JSON.stringify(veri));
-const satinAlma = (id, gunOnce = 0) => ({ id, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
+// Satın alma kimliği sunucuda tekildir (paket.id): her çalıştırma kendi kimliklerini kullanır, yoksa önceki
+// çalıştırmanın satın alması (harcanmış hâliyle) geri yükleme gibi yeni cihaza taşınır.
+const CALISMA = randomBytes(4).toString("hex");
+const satinAlma = (id, gunOnce = 0) => ({ id: `${id}-${CALISMA}`, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
 
 // Canlı ders: sunucu her 30 sn'de ve sonda kullanımı yazar. Kapanınca kodu döner.
 function ders(cihaz, sureMs) {
@@ -41,7 +44,7 @@ function ders(cihaz, sureMs) {
 
 const eski = JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
 try {
-  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "40", oturum_max_sn: "600", paket_gun: "0", hoca_dk: "55", usta_dk: "80", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "40", oturum_max_sn: "600", paket_gun: "0", hoca_dk: "45", usta_dk: "65", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
   const A = "paket-" + randomBytes(8).toString("hex");
   const B = "paket-" + randomBytes(8).toString("hex");
 
@@ -84,10 +87,10 @@ try {
     },
   });
   d = await durum(B, true);
-  not("abone + iki paket", d.plan === "hoca" && d.paket_sn === 2400 && d.taban_kalan_sn === 55 * 60 && d.kalan_sn === 55 * 60 + 2400, JSON.stringify({ plan: d.plan, taban: d.taban_kalan_sn, paket: d.paket_sn, kalan: d.kalan_sn }));
+  not("abone + iki paket", d.plan === "hoca" && d.paket_sn === 2400 && d.taban_kalan_sn === 45 * 60 && d.kalan_sn === 45 * 60 + 2400, JSON.stringify({ plan: d.plan, taban: d.taban_kalan_sn, paket: d.paket_sn, kalan: d.kalan_sn }));
   const r4 = await ders(B, 35_000);
   d = await durum(B);
-  not("abone dersi aylık dakikadan düştü", d.paket_sn === 2400 && d.taban_kalan_sn < 55 * 60, `taban ${d.taban_kalan_sn}, paket ${d.paket_sn}, kapanış ${r4.kod}`);
+  not("abone dersi aylık dakikadan düştü", d.paket_sn === 2400 && d.taban_kalan_sn < 45 * 60, `taban ${d.taban_kalan_sn}, paket ${d.paket_sn}, kapanış ${r4.kod}`);
 
   // 6) Geri yükleme: A'nın satın alması B'ye aktarılırsa kalan süresi B'ye geçer
   rcYaz({

@@ -171,7 +171,7 @@ async function cek(page, ad) {
   await page.route("**/api/durum*", (r) =>
     r.fulfill({
       contentType: "application/json",
-      body: JSON.stringify({ ok: true, kalan_sn: 0, hak_sn: 600, servis: true, plan: "ucretsiz", satis: true, rc: { ios: "appl_sahte" }, planlar: { hoca_dk: 55, usta_dk: 80 } }),
+      body: JSON.stringify({ ok: true, kalan_sn: 0, hak_sn: 600, servis: true, plan: "ucretsiz", satis: true, rc: { ios: "appl_sahte" }, planlar: { hoca_dk: 45, usta_dk: 65 } }),
     }),
   );
   await page.goto(ADRES);

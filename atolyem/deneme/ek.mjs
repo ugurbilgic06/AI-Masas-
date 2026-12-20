@@ -112,7 +112,7 @@ async function sureyiBitir(page) {
 
 const eskiRc = rcOku();
 try {
-  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "0", paket_gun: "0", hoca_dk: "55", usta_dk: "80", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "0", paket_gun: "0", hoca_dk: "45", usta_dk: "65", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
 
   // 1) Abone olmayan, deneme süresi bitmiş cihaz
   {
@@ -212,7 +212,7 @@ try {
   not("deneme hatasız bitti", false, String((e && e.stack) || e));
 } finally {
   rcYaz(eskiRc);
-  await ayar({ satis_acik: "0", ucretsiz_sn: "600", hoca_dk: "55", usta_dk: "80", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000" }).catch(() => {});
+  await ayar({ satis_acik: "0", ucretsiz_sn: "600", hoca_dk: "45", usta_dk: "65", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000" }).catch(() => {});
   await tarayici.close();
 }
 const kalan = sonuc.filter((x) => !x.ok).length;

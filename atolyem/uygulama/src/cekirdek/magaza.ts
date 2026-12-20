@@ -44,7 +44,7 @@ export function paketBilgi(p: Paket, planlar?: { hoca_dk?: number; usta_dk?: num
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("usta");
-  const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 80 : 55);
+  const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 65 : 45);
   return { ad: usta ? "Usta" : yillik ? "Hoca yıllık" : "Hoca", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 

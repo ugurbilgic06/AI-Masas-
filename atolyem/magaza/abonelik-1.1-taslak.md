@@ -1,18 +1,18 @@
 # Atölyem 1.1: abonelik için mağaza ve gizlilik taslağı
 
-Durum: TASLAK. Satış kapalı; satış açma ve mağaza incelemesine gönderim ayrıca sorulur (MK-012). Fiyat ve dakika kararı: Mirac 20 Ara 15.20 UTC "Fiyat aynı, dakika ayarlı" (ek dakika paketleri süresiz, 20 Ara 16.19 UTC).
+Durum: TASLAK. Satış kapalı; satış açma ve mağaza incelemesine gönderim ayrıca sorulur (MK-012). Fiyat ve dakika kararı: Mirac 20 Ara 15.20 UTC "Fiyat aynı, dakika ayarlı" (ek dakika paketleri süresiz, 20 Ara 16.19 UTC); 10 dakikalık ders maliyeti ölçümünden sonra 20 Ara 21.28 UTC "Dakikalar azalsın (45/65/45)".
 
 ## 1. Ürünler (karar: Hoca 349,99 TL/ay, Usta 499,99 TL/ay, Hoca yıllık 2.999,99 TL; ek paketler 99,99 TL ve 249,99 TL)
 
 | Plan | App Store ürün kimliği | Play abonelik : temel plan | Dakika |
 |---|---|---|---|
-| Hoca aylık | atolyem_hoca_aylik | atolyem_hoca : aylik | ayda 55 |
-| Usta aylık | atolyem_usta_aylik | atolyem_usta : aylik | ayda 80 |
-| Hoca yıllık | atolyem_hoca_yillik | atolyem_hoca : yillik | ayda 55 (12 ay) |
+| Hoca aylık | atolyem_hoca_aylik | atolyem_hoca : aylik | ayda 45 |
+| Usta aylık | atolyem_usta_aylik | atolyem_usta : aylik | ayda 65 |
+| Hoca yıllık | atolyem_hoca_yillik | atolyem_hoca : yillik | ayda 45 (12 ay) |
 | Ek 10 dakika (tüketilebilir) | atolyem_ek_10 | atolyem_ek_10 (tek seferlik ürün) | 10, süresiz |
 | Ek 30 dakika (tüketilebilir) | atolyem_ek_30 | atolyem_ek_30 (tek seferlik ürün) | 30, süresiz |
 
-- Dakikalar sunucu ayarı: hoca_dk 55, usta_dk 80, paket_urun `atolyem_ek_10=600,atolyem_ek_30=1800` (saniye), paket_gun 0 (süresiz; Apple 3.1.1: satın alınan dakikanın süresi dolamaz). Önce aylık (ya da ücretsiz) dakika harcanır, sonra paket. Ek paketler aboneliksiz de alınabilir.
+- Dakikalar sunucu ayarı: hoca_dk 45, usta_dk 65, paket_urun `atolyem_ek_10=600,atolyem_ek_30=1800` (saniye), paket_gun 0 (süresiz; Apple 3.1.1: satın alınan dakikanın süresi dolamaz). Önce aylık (ya da ücretsiz) dakika harcanır, sonra paket. Ek paketler aboneliksiz de alınabilir.
 
 - App Store: tek abonelik grubu "Atölyem" (yükseltme sırası: Usta > Hoca yıllık > Hoca aylık). Görünen adlar ve açıklamalar Türkçe. İnceleme için abonelik ekranının görüntüsü.
 - Sunucu eşlemesi (yönetim ayarı urun_plan): `atolyem_hoca_aylik=hoca,atolyem_usta_aylik=usta,atolyem_hoca_yillik=hoca,atolyem_hoca=hoca,atolyem_usta=usta`

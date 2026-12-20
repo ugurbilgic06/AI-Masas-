@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.9.2";
+const SURUM = "0.9.3";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -24,8 +24,8 @@ const VARSAYILAN = {
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
-  hoca_dk: 55, // Hoca aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
-  usta_dk: 80, // Usta aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
+  hoca_dk: 45, // Hoca aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara 21.28 UTC kararı, 10 dk ölçümünden sonra)
+  usta_dk: 65, // Usta aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara 21.28 UTC kararı)
   paket_urun: "atolyem_ek_10=600,atolyem_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
   paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz. Apple 3.1.1: süre ancak Apple'ın süreli kredi programıyla (en az 12 ay, e-posta hatırlatması) olur
   urun_plan: "atolyem_hoca_aylik=hoca,atolyem_usta_aylik=usta,atolyem_hoca_yillik=hoca", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
