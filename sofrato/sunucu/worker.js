@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.0";
+const SURUM = "0.3.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -18,7 +18,9 @@ const VARSAYILAN = {
   ucretsiz_donem: "toplam", // ücretsiz süre: "toplam" (bir kez), "ay" (her ay yenilenir) ya da "gun"
   gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
-  oturum_max_sn: 600, // tek oturum en çok; uygulama sessizce yeniden bağlanır
+  oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır (model bağlantısını yenile_sn tazeler)
+  yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
+  // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
@@ -215,7 +217,9 @@ function talimat(tarif, adim, devam, ek = {}) {
   const zaman = zamanMetni(ek.zaman);
   let son = "";
   if (devam && ek.uyandi) son = `Kullanıcı seni "${ek.uyandi}" zamanlayıcısı için beklemeye almıştı ve süre doldu. Selamlama yapma: süre dolduğunu tek cümleyle söyle ve hemen kontrol et; gerekirse yakın çekim iste.`;
+  else if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; kullanıcı bunu fark etmedi ve pişirme sürüyor. Selamlama yapma, kendini tanıtma, özet geçme; kullanıcı konuşunca ya da bir şey sorunca kaldığın yerden doğal biçimde devam et.";
   else if (devam) son = "Bu oturum kısa bir aradan ya da bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et.";
+  if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
   return `Sen Sofrato uygulamasının canlı şefisin. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, Türkçe konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
@@ -1555,15 +1559,17 @@ export class Oturum extends DurableObject {
       } catch {}
     };
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
-    const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null });
-    let yukari = null;
+    const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
+      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false });
+    let yukari = null; // etkin yukarı bağlantı
+    const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
     let zamanlayicilar = [];
 
     const bitir = async (kod, neden) => {
       if (s.bitti) return;
       s.bitti = true;
       zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
-      try { yukari && yukari.close(1000, "bitti"); } catch {}
+      for (const ws of ustBilgi.keys()) try { ws.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.cihaz, o.id).catch(() => {});
       gonder({ type: "sofrato.durdu", kod, neden: neden || null });
@@ -1649,28 +1655,53 @@ export class Oturum extends DurableObject {
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
 
-    // Yukarı bağlantı (OpenRouter Realtime)
-    let r;
-    try {
-      r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
-        headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
-      });
-    } catch (e) {
-      r = { status: 0, err: String(e) };
+    // ---- Konuşma izi: bağlantı arka planda yenilenince şefe giden kısa özet ----
+    // Kullanıcının sesi yazıya dökülmez. Şefin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
+    s.gecmis = [];
+    s.simdiki = "";
+    const gecmisEkle = (kim, metin) => {
+      const m = String(metin || "").replace(/\s+/g, " ").trim();
+      if (!m) return;
+      s.gecmis.push({ kim, metin: m.slice(0, 260) });
+      if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
+    };
+    /** En yeni en çok 12 satır, ~1400 karakter: şefin sözleri tırnak içinde, uygulama olayları düz. */
+    const ozetYaz = () => {
+      const satirlar = [];
+      let boy = 0;
+      for (let i = s.gecmis.length - 1; i >= 0 && satirlar.length < 12; i--) {
+        const g = s.gecmis[i];
+        const satir = g.kim === "sef" ? `- Şef: "${g.metin}"` : `- ${g.metin}`;
+        if (boy + satir.length > 1400) break;
+        satirlar.unshift(satir);
+        boy += satir.length + 1;
+      }
+      return satirlar.join("\n");
+    };
+    // Çalışan zamanlayıcılar: etiket -> bitiş (ms). Yenilenen bağlantıya "x dk kaldı" olarak gider.
+    s.zamanlar = new Map();
+    for (const p of String(o.zaman || "").split(";").slice(0, 3)) {
+      const [etiket, sn] = p.split("|");
+      const n = parseInt(sn, 10);
+      if (etiket && n > 0) s.zamanlar.set(etiket.slice(0, 40), Date.now() + n * 1000);
     }
-    if (s.bitti) return;
-    if (r.status !== 101 || !r.webSocket) {
-      let govde = "";
-      try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
-      s.hata = `yukari ${r.status} ${govde}`;
-      await kaydet(env, "yukari_hata", { durum: r.status, govde, model: ayar.model });
-      return bitir("yukari_" + r.status, "Şef şu an bağlanamıyor. Biraz sonra tekrar dene.");
-    }
-    yukari = r.webSocket;
-    yukari.accept();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman };
-    yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
+    const zamanYazisi = () =>
+      [...s.zamanlar.entries()]
+        .filter(([, bitis]) => bitis > Date.now())
+        .slice(0, 3)
+        .map(([etiket, bitis]) => `${etiket}|${Math.round((bitis - Date.now()) / 1000)}`)
+        .join(";");
+
     let hazir = false;
+    const yukariGonder = (x) => {
+      try {
+        yukari.send(typeof x === "string" ? x : JSON.stringify(x));
+      } catch {}
+    };
+    const yanitIste = (metin) => {
+      s.istekT = Date.now();
+      yukariGonder({ type: "response.create", response: { instructions: metin } });
+    };
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
@@ -1678,9 +1709,246 @@ export class Oturum extends DurableObject {
       const ilk = tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla ve bugün ne pişirdiğini sor."
         : "Kullanıcıyı tek kısa cümleyle selamla. Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.";
-      if (!o.devam) yukari.send(JSON.stringify({ type: "response.create", response: { instructions: ilk } }));
-      else if (o.uyandi) yukari.send(JSON.stringify({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.` } }));
+      if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
+      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.` } });
     };
+
+    // ---- Yukarı bağlantı (OpenRouter Realtime) ----
+    // Bir oturumda sırayla birden çok yukarı bağlantı olabilir (arka plan yenilemesi). Yalnız etkin olan (yukari)
+    // istemciyle konuşur; yedekteki yalnız hazır olduğunu, hatasını ve maliyetini bildirir.
+    // openrouter.session.cost bağlantı başına birikimli: oturumun maliyeti bağlantıların son değerlerinin toplamı.
+    const maliyetIsle = (ws, x) => {
+      const c = maliyetBul(x);
+      if (c != null) {
+        const b = ustBilgi.get(ws);
+        if (b) b.maliyet = c;
+        let t = 0;
+        for (const v of ustBilgi.values()) t += v.maliyet || 0;
+        s.kullanim.maliyet_son = +t.toFixed(6);
+        s.kullanim.maliyet_toplam = +((s.kullanim.maliyet_toplam || 0) + c).toFixed(6);
+      }
+      if (!maliyetOrnekKaydedildi) {
+        maliyetOrnekKaydedildi = true;
+        kaydet(env, "maliyet_ornek", { olay: JSON.stringify(x).slice(0, 800), oturum: o.id });
+      }
+    };
+    const ustMesaj = (ws, e) => {
+      if (typeof e.data !== "string") return;
+      const d = e.data;
+      const etkin = ws === yukari;
+      if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
+        if (etkin) {
+          s.cikisBayt += d.length;
+          gonder(d);
+        }
+        return;
+      }
+      let x;
+      try { x = JSON.parse(d); } catch { return; }
+      if (!etkin) {
+        // Yedekteki bağlantı (yeni açılan ya da kapanmakta olan eski): kullanıcıya hiçbir şey gitmez.
+        if (x.type === "session.created" || x.type === "session.updated") ustBilgi.get(ws)?.hazir?.();
+        else if (x.type === "openrouter.session.cost") maliyetIsle(ws, x);
+        else if (x.type === "error") kaydet(env, "model_hata", { kod: x.error?.code, mesaj: x.error?.message, oturum: o.id, yedek: true });
+        return;
+      }
+      s.olay[x.type] = (s.olay[x.type] || 0) + 1;
+      switch (x.type) {
+        case "session.created":
+        case "session.updated":
+          hazirOl();
+          break;
+        case "response.output_audio.delta":
+          gonder(d);
+          break;
+        case "response.created":
+          s.yanitta = true;
+          s.istekT = 0;
+          gonder({ type: "response.created" });
+          break;
+        case "response.done": {
+          s.yanitta = false;
+          s.sonYanit = Date.now();
+          if (s.simdiki) gecmisEkle("sef", s.simdiki);
+          s.simdiki = "";
+          s.tur++;
+          const k = x.response && x.response.usage;
+          if (k) topla(s.kullanim, k);
+          gonder({ type: "response.done", status: x.response && x.response.status });
+          break;
+        }
+        case "input_audio_buffer.speech_started":
+          s.konusuyor = true;
+          s.sonKonusma = Date.now();
+          gonder({ type: "speech_started" });
+          break;
+        case "input_audio_buffer.speech_stopped":
+          s.konusuyor = false;
+          s.sonKonusma = Date.now();
+          break;
+        case "response.output_audio_transcript.delta":
+          // Şefin sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
+          if (x.delta) {
+            if (s.simdiki.length < 600) s.simdiki += String(x.delta);
+            gonder({ type: "sofrato.altyazi", d: String(x.delta).slice(0, 400) });
+          }
+          break;
+        case "response.function_call_arguments.done": {
+          s.sonArac = Date.now();
+          let arg = {};
+          try { arg = JSON.parse(x.arguments || "{}"); } catch {}
+          let cikti = { durum: "tamam" };
+          if (x.name === "adimi_tamamla") {
+            const yeni = o.adim + 1;
+            if (yeni >= tarif.adimlar.length) {
+              cikti = { durum: "tarif_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
+              o.adim = tarif.adimlar.length - 1;
+              gecmisEkle("uyg", "Bütün adımlar tamamlandı.");
+              gonder({ type: "sofrato.arac", ad: "tarif_bitti" });
+            } else {
+              o.adim = yeni;
+              cikti = { durum: "tamam", sıradaki: adimMetni(tarif, yeni) };
+              gecmisEkle("uyg", `${yeni + 1}. adıma geçildi: ${tarif.adimlar[yeni].baslik}`);
+              gonder({ type: "sofrato.arac", ad: "adim", n: yeni });
+            }
+          } else if (x.name === "ekrana_yaz") {
+            const metin = String(arg.metin || "").slice(0, 120);
+            gecmisEkle("uyg", `Ekrana yazıldı: "${metin}"`);
+            gonder({ type: "sofrato.arac", ad: "yaz", metin });
+            cikti = { durum: "gösterildi" };
+          } else if (x.name === "yakin_cekim_iste") {
+            gecmisEkle("uyg", "Şef yakından bakmak istedi.");
+            gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
+            cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
+          } else if (x.name === "zamanlayici_kur") {
+            const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));
+            const etiket = String(arg.etiket || "Zamanlayıcı").slice(0, 40);
+            const bekle = !!arg.bekle && dk >= 3;
+            s.zaman = (s.zaman || 0) + 1;
+            s.zamanlar.set(etiket, Date.now() + dk * 60000);
+            gecmisEkle("uyg", `"${etiket}" zamanlayıcısı ${dk} dk kuruldu${bekle ? "; şef süre dolana dek bekliyor" : ""}.`);
+            gonder({ type: "sofrato.arac", ad: "zamanlayici", sn: Math.round(dk * 60), etiket, bekle });
+            cikti = bekle
+              ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
+              : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
+          }
+          yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+          break;
+        }
+        case "openrouter.session.cost":
+          maliyetIsle(ws, x);
+          break;
+        case "error": {
+          const h = x.error || {};
+          s.hata = `${h.code || ""} ${h.message || ""}`.slice(0, 300);
+          kaydet(env, "model_hata", { kod: h.code, mesaj: h.message, param: h.param, oturum: o.id });
+          gonder({ type: "sofrato.hata", kod: h.code || "hata", tekrar: !!x.retryable });
+          break;
+        }
+        default:
+          break;
+      }
+    };
+    const ustKapandi = (ws, e) => {
+      const b = ustBilgi.get(ws);
+      if (b) {
+        b.kapandi = true;
+        b.hazir?.(); // hazırlığı bekleyen yenileme varsa beklemesin
+      }
+      if (ws !== yukari || s.bitti) return;
+      if (e) {
+        kaydet(env, "yukari_kapandi", { kod: e.code, neden: e.reason, oturum: o.id, sure: Math.round((Date.now() - s.basla) / 1000), yenileme: s.yenileme });
+        bitir("yukari_kapandi", e.code === 1000 ? null : "Bağlantı koptu, yeniden bağlanıyorum.");
+      } else bitir("yukari_hata", "Bağlantı koptu, yeniden bağlanıyorum.");
+    };
+    const ustAc = async () => {
+      let r;
+      try {
+        r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
+          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
+        });
+      } catch (e) {
+        r = { status: 0, err: String(e) };
+      }
+      if (r.status !== 101 || !r.webSocket) {
+        let govde = "";
+        try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
+        return { durum: r.status, govde };
+      }
+      const ws = r.webSocket;
+      ws.accept();
+      ustBilgi.set(ws, { maliyet: 0, hazir: null, kapandi: false });
+      ws.addEventListener("message", (e) => ustMesaj(ws, e));
+      ws.addEventListener("close", (e) => ustKapandi(ws, e));
+      ws.addEventListener("error", () => ustKapandi(ws, null));
+      return { ws };
+    };
+
+    // ---- Arka plan yenilemesi ----
+    // Gemini Live her yanıtta bütün konuşma geçmişini yeniden sayar; oturum uzadıkça dakika maliyeti büyür. Her
+    // yenile_sn saniyede bir, sessiz bir anda yeni bir bağlantı kısa özet ve aynı adımla açılır, hazır olunca
+    // ses ve görüntü ona geçer, eski kapanır. Kullanıcı kopma duymaz; şef selamlamadan devam eder.
+    const sakin = () => {
+      const t = Date.now();
+      if (s.yanitta) return false;
+      if (s.konusuyor && t - s.sonKonusma < 15000) return false;
+      return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
+    };
+    const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
+    const yenile = async () => {
+      const t0 = Date.now();
+      const r = await ustAc();
+      if (s.bitti) {
+        try { r.ws && r.ws.close(1000, "bitti"); } catch {}
+        return;
+      }
+      if (!r.ws) {
+        // Açılamadıysa etkin bağlantı sürer; bir dakika sonra yeniden denenir.
+        s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 60) * 1000;
+        kaydet(env, "yenileme_hata", { oturum: o.id, durum: r.durum, govde: String(r.govde || "").slice(0, 200) });
+        return;
+      }
+      const yeni = r.ws;
+      const b = ustBilgi.get(yeni);
+      const ozet = ozetYaz();
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true })));
+      await new Promise((c) => {
+        b.hazir = c;
+        setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
+      });
+      b.hazir = null;
+      // Hazırlık sırasında konuşma ya da yanıt başladıysa sakin anı en çok 20 sn bekle.
+      const sinir = Date.now() + 20000;
+      while (!s.bitti && !b.kapandi && !sakin() && Date.now() < sinir) await uyu(250);
+      if (s.bitti || b.kapandi || !sakin()) {
+        try { yeni.close(1000, "vazgecildi"); } catch {}
+        if (!s.bitti) s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 30) * 1000;
+        return;
+      }
+      const eski = yukari;
+      yukari = yeni;
+      s.ustBasla = Date.now();
+      s.yenileme++;
+      s.kullanim.yenileme = s.yenileme;
+      // Eski bağlantı son maliyet olayını gönderebilsin diye biraz sonra kapanır.
+      zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
+      kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
+    };
+
+    const ilkUst = await ustAc();
+    if (s.bitti) {
+      try { ilkUst.ws && ilkUst.ws.close(1000, "bitti"); } catch {}
+      return;
+    }
+    if (!ilkUst.ws) {
+      s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
+      await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
+      return bitir("yukari_" + ilkUst.durum, "Şef şu an bağlanamıyor. Biraz sonra tekrar dene.");
+    }
+    yukari = ilkUst.ws;
+    s.ustBasla = Date.now();
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman };
+    yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
 
@@ -1695,13 +1963,19 @@ export class Oturum extends DurableObject {
       }, izinliSn * 1000)
     );
     zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.cihaz); }, 30000));
-
-    const yukariGonder = (x) => {
-      try {
-        yukari.send(typeof x === "string" ? x : JSON.stringify(x));
-      } catch {}
-    };
-    const yanitIste = (metin) => yukariGonder({ type: "response.create", response: { instructions: metin } });
+    if (ayar.yenile_sn > 0)
+      zamanlayicilar.push(
+        setInterval(() => {
+          if (s.bitti || s.yenileniyor || !hazir) return;
+          if (Date.now() - s.ustBasla < ayar.yenile_sn * 1000) return;
+          if (izinliSn * 1000 - (Date.now() - s.basla) < 60000) return; // oturum zaten bitmek üzere
+          if (!sakin()) return;
+          s.yenileniyor = true;
+          yenile()
+            .catch((e) => kaydet(env, "yenileme_hata", { oturum: o.id, hata: String(e).slice(0, 200) }))
+            .finally(() => { s.yenileniyor = false; });
+        }, 1000)
+      );
 
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
     sunucu.addEventListener("message", (e) => {
@@ -1725,17 +1999,20 @@ export class Oturum extends DurableObject {
         case "yakin":
           if (typeof x.d === "string" && x.d.length < 600000) {
             s.yakin++;
+            gecmisEkle("uyg", "Kullanıcı yakından net bir fotoğraf gönderdi.");
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
             yanitIste(`Bu, tenceremin ya da tezgâhımın yakından çekilmiş net fotoğrafı. ${adimMetni(tarif, o.adim)} Buna göre kısaca değerlendir: kıvam, renk, kızarma ya da kesim doğru mu, bir sorun var mı? Emin değilsen söyle.`);
           }
           break;
         case "kontrol":
+          gecmisEkle("uyg", "Kullanıcı tencereye bakmanı istedi.");
           yanitIste(`Tenceremize bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(tarif, o.adim)}`);
           break;
         case "adim": {
           const n = Math.max(0, Math.min(tarif.adimlar.length - 1, parseInt(x.n, 10) || 0));
           if (n === o.adim) break;
           o.adim = n;
+          gecmisEkle("uyg", `Kullanıcı uygulamada ${n + 1}. adıma geçti.`);
           yanitIste(`Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(tarif, n)} Bu adımı kısaca anlat ve denememi iste.`);
           break;
         }
@@ -1743,17 +2020,27 @@ export class Oturum extends DurableObject {
           // Kullanıcı uygulamadan zamanlayıcı kurdu: şef bilsin (bekleyecekse uygulama birazdan bağlantıyı kapatır).
           const dk = Math.round((Number(x.sn) || 0) / 6) / 10;
           const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
-          if (dk > 0) yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu${x.bekle ? " ve seni süre dolana dek beklemeye aldı" : ""}.` }] } });
+          if (dk > 0) {
+            s.zamanlar.set(etiket, Date.now() + Math.round(Number(x.sn)) * 1000);
+            gecmisEkle("uyg", `Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu.`);
+            yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu${x.bekle ? " ve seni süre dolana dek beklemeye aldı" : ""}.` }] } });
+          }
           break;
         }
         case "zaman": {
           const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
+          s.zamanlar.delete(etiket);
+          gecmisEkle("uyg", `"${etiket}" zamanlayıcısının süresi doldu.`);
           yanitIste(`"${etiket}" zamanlayıcısının süresi doldu. Kullanıcıya hemen tek cümleyle haber ver ve kontrol et; gerekirse yakın çekim iste.`);
           break;
         }
         case "zaman_sil": {
           const etiket = String(x.etiket || "").slice(0, 40);
-          if (etiket) yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı "${etiket}" zamanlayıcısını iptal etti.` }] } });
+          if (etiket) {
+            s.zamanlar.delete(etiket);
+            gecmisEkle("uyg", `Kullanıcı "${etiket}" zamanlayıcısını iptal etti.`);
+            yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı "${etiket}" zamanlayıcısını iptal etti.` }] } });
+          }
           break;
         }
         case "ping":
@@ -1762,111 +2049,6 @@ export class Oturum extends DurableObject {
           bitir("istemci_bitirdi");
           break;
       }
-    });
-
-    // Yukarıdan gelenler
-    yukari.addEventListener("message", (e) => {
-      if (typeof e.data !== "string") return;
-      const d = e.data;
-      if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
-        s.cikisBayt += d.length;
-        gonder(d);
-        return;
-      }
-      let x;
-      try { x = JSON.parse(d); } catch { return; }
-      s.olay[x.type] = (s.olay[x.type] || 0) + 1;
-      switch (x.type) {
-        case "session.created":
-        case "session.updated":
-          hazirOl();
-          break;
-        case "response.output_audio.delta":
-          gonder(d);
-          break;
-        case "response.created":
-          gonder({ type: "response.created" });
-          break;
-        case "response.done": {
-          s.tur++;
-          const k = x.response && x.response.usage;
-          if (k) topla(s.kullanim, k);
-          gonder({ type: "response.done", status: x.response && x.response.status });
-          break;
-        }
-        case "input_audio_buffer.speech_started":
-          gonder({ type: "speech_started" });
-          break;
-        case "response.output_audio_transcript.delta":
-          // Şefin sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
-          if (x.delta) gonder({ type: "sofrato.altyazi", d: String(x.delta).slice(0, 400) });
-          break;
-        case "response.function_call_arguments.done": {
-          let arg = {};
-          try { arg = JSON.parse(x.arguments || "{}"); } catch {}
-          let cikti = { durum: "tamam" };
-          if (x.name === "adimi_tamamla") {
-            const yeni = o.adim + 1;
-            if (yeni >= tarif.adimlar.length) {
-              cikti = { durum: "tarif_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
-              o.adim = tarif.adimlar.length - 1;
-              gonder({ type: "sofrato.arac", ad: "tarif_bitti" });
-            } else {
-              o.adim = yeni;
-              cikti = { durum: "tamam", sıradaki: adimMetni(tarif, yeni) };
-              gonder({ type: "sofrato.arac", ad: "adim", n: yeni });
-            }
-          } else if (x.name === "ekrana_yaz") {
-            gonder({ type: "sofrato.arac", ad: "yaz", metin: String(arg.metin || "").slice(0, 120) });
-            cikti = { durum: "gösterildi" };
-          } else if (x.name === "yakin_cekim_iste") {
-            gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
-            cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
-          } else if (x.name === "zamanlayici_kur") {
-            const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));
-            const etiket = String(arg.etiket || "Zamanlayıcı").slice(0, 40);
-            const bekle = !!arg.bekle && dk >= 3;
-            s.zaman = (s.zaman || 0) + 1;
-            gonder({ type: "sofrato.arac", ad: "zamanlayici", sn: Math.round(dk * 60), etiket, bekle });
-            cikti = bekle
-              ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
-              : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
-          }
-          yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
-          break;
-        }
-        case "openrouter.session.cost": {
-          // Gerçek ders maliyeti: hem son değeri hem toplamı tutarız (olayın birikimli mi tur başı mı olduğu ilk ölçümde anlaşılır).
-          const c = maliyetBul(x);
-          if (c != null) {
-            s.kullanim.maliyet_son = c;
-            s.kullanim.maliyet_toplam = +((s.kullanim.maliyet_toplam || 0) + c).toFixed(6);
-          }
-          if (!maliyetOrnekKaydedildi) {
-            maliyetOrnekKaydedildi = true;
-            kaydet(env, "maliyet_ornek", { olay: JSON.stringify(x).slice(0, 800), oturum: o.id });
-          }
-          break;
-        }
-        case "error": {
-          const h = x.error || {};
-          s.hata = `${h.code || ""} ${h.message || ""}`.slice(0, 300);
-          kaydet(env, "model_hata", { kod: h.code, mesaj: h.message, param: h.param, oturum: o.id });
-          gonder({ type: "sofrato.hata", kod: h.code || "hata", tekrar: !!x.retryable });
-          break;
-        }
-        default:
-          break;
-      }
-    });
-    yukari.addEventListener("close", (e) => {
-      if (!s.bitti) {
-        kaydet(env, "yukari_kapandi", { kod: e.code, neden: e.reason, oturum: o.id, sure: Math.round((Date.now() - s.basla) / 1000) });
-        bitir("yukari_kapandi", e.code === 1000 ? null : "Bağlantı koptu, yeniden bağlanıyorum.");
-      }
-    });
-    yukari.addEventListener("error", () => {
-      if (!s.bitti) bitir("yukari_hata", "Bağlantı koptu, yeniden bağlanıyorum.");
     });
   }
 }
@@ -2107,7 +2289,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

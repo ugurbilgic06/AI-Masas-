@@ -8,6 +8,7 @@ const CUMLELER = [
   "Çorba kısık ateşte yirmi dakika pişsin. Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.",
 ];
 const gunluk = [];
+let beklemeAcik = true;
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -21,6 +22,14 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar (bekleme modu açılmaz), /ayar?bekle=1 geri alır.
+  if (req.url.startsWith("/ayar")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
+    log("ayar", "bekle=" + beklemeAcik);
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ bekle: beklemeAcik }));
+  }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
   res.writeHead(404); res.end();
 });
@@ -88,8 +97,10 @@ srv.on("upgrade", (req, sock, head) => {
   if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
   wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
 });
+let baglantiNo = 0;
 function baglanti(ws) {
-  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0;
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0;
+  const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
     if (yanitta) return;
@@ -112,6 +123,9 @@ function baglanti(ws) {
       gonder({ type: "response.function_call_arguments.done", name: a.ad, call_id: cid, arguments: JSON.stringify(a.arg) });
     }
     gonder({ type: "response.done", response: { id: rid, status: "completed", usage: { total_tokens: 900, input_tokens: 800, output_tokens: 100, input_token_details: { audio_tokens: 300, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
+    // OpenRouter gibi: bağlantı başına birikimli maliyet (her yanıt 0,003 $).
+    maliyet = +(maliyet + 0.003).toFixed(4);
+    gonder({ type: "openrouter.session.cost", cost: maliyet });
     yanitta = false; sonCevap = Date.now();
   }
   ws.on("message", (veri) => {
@@ -119,7 +133,7 @@ function baglanti(ws) {
     if (x.type === "session.update") {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
-      { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); }
+      { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); if (/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\nBağlantı arka planda/) || [])[1] || ""; log("yenileme-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir/" + oz.length + "kr", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
@@ -146,8 +160,9 @@ function baglanti(ws) {
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {
           konusma = false;
+          gonder({ type: "input_audio_buffer.speech_stopped" });
           const sira = konusmaSay++ % 3;
-          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: true } }]);
+          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: beklemeAcik } }]);
           }, 1200);
         }
         break;
@@ -156,6 +171,6 @@ function baglanti(ws) {
         log("diger", x.type);
     }
   });
-  ws.on("close", (k, n) => log("kapandi", k, String(n)));
+  ws.on("close", (k, n) => log("kapandi", "baglanti=" + no, k, String(n)));
 }
 srv.listen(PORT, "127.0.0.1", () => log("sahte model hazır", PORT));

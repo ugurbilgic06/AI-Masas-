@@ -8,6 +8,7 @@ const { chromium, devices } = require("playwright");
 const ADRES = "http://127.0.0.1:5173/";
 const YEREL = "http://127.0.0.1:8787";
 const KOD = "yerel-test-kodu-1234";
+const MODEL = "http://127.0.0.1:8790";
 const D = process.env.SOFRATO_DENEME || "/tmp/sofrato-deneme"; // baslat.sh ile aynı klasör
 const CIKTI = `${D}/uc`;
 mkdirSync(CIKTI, { recursive: true });
@@ -45,21 +46,30 @@ async function sayfa(tarayici, izinli, onceki) {
 }
 async function gir(page) {
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Başlayalım/ }).click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
-  await page.getByText("İLK DERS İÇİN").waitFor();
+  await page.getByText("Dolabında ne var?").waitFor();
+}
+const PISIR = /Şefle pişir|adımdan devam et|Yeniden/;
+/** Mutfak'taki ilk tarif kartını açar (tarif ekranı). */
+async function tarifAc(page) {
+  await page.locator("button.kart").first().click();
+  await page.getByRole("button", { name: PISIR }).first().waitFor();
 }
 async function derseGir(page) {
-  await page.getByRole("button", { name: "Başla", exact: true }).click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
+  await tarifAc(page);
+  await page.getByRole("button", { name: PISIR }).first().click();
 }
+const ekranAdi = (page) => page.evaluate(() => window.__sofrato?.ui?.ekran);
+const hal = (page) => page.evaluate(() => window.__sofrato?.ders?.etkin?.hal ?? null);
+const canliBekle = (page, ms) => page.waitForFunction(() => window.__sofrato?.ders?.etkin?.hal === "canli", null, { timeout: ms });
 async function sefiCagir(page) {
   await page.getByRole("button", { name: /Şefi çağır/ }).waitFor();
   await bekle(1200);
   await page.getByRole("button", { name: /Şefi çağır/ }).click();
-  await page.locator(".kontroller").waitFor({ timeout: 15000 });
+  await canliBekle(page, 15000);
 }
 const gizle = (page, g) =>
   page.evaluate((g) => {
@@ -92,6 +102,9 @@ if (calis("izin")) {
   await t.close();
 }
 
+// Sahte model her 3. konuşmada 20 dk'lık bekleme zamanlayıcısı kurar; bekleme modunda süre işlemez,
+// bu denemeler canlı hâli ölçtüğü için bekleme kapatılır (bekleme modu dolap.mjs ve yenileme.mjs'de denenir).
+await fetch(`${MODEL}/ayar?bekle=0`);
 const t = await tarayiciAc(true);
 
 // 2) Bağlantı kopması
@@ -125,9 +138,9 @@ if (calis("kopma")) {
       goruldu = true;
       await ekran(page, "2-tazeleniyor");
     } catch {}
-    await page.waitForFunction(() => !document.body.innerText.includes("Bağlantı tazeleniyor"), null, { timeout: 20000 });
+    await canliBekle(page, 20000).catch(() => {});
     const sure = Date.now() - t0;
-    const surdu = await page.locator(".kontroller").isVisible();
+    const surdu = (await hal(page)) === "canli";
     not("tek kopma → kendiliğinden yeniden bağlandı", surdu && kanallar.length > once, `${sure} ms, ${kanallar.length - once} yeni kanal, "tazeleniyor" görüldü: ${goruldu}`);
     // şef yeniden konuşuyor mu?
     try {
@@ -152,8 +165,8 @@ if (calis("kopma")) {
     await page.getByRole("button", { name: "Tekrar bağlan" }).click();
     await bekle(2500);
     const hazirlik = await page.getByRole("button", { name: /Şefi çağır|Şef bağlanıyor/ }).isVisible().catch(() => false);
-    const canli = await page.locator(".kontroller").isVisible().catch(() => false);
-    not("\"Tekrar bağlan\" derse geri döndürüyor", hazirlik || canli, `hazırlık: ${hazirlik}, canlı: ${canli}, yeni kanal: ${kanallar.length - once3}`);
+    const canli = (await hal(page)) === "canli";
+    not("\"Tekrar bağlan\" pişirmeye geri döndürüyor", hazirlik || canli, `hazırlık: ${hazirlik}, canlı: ${canli}, yeni kanal: ${kanallar.length - once3}`);
     await ekran(page, "4-tekrar-baglan");
   } catch (e) {
     not("bağlantı kopması akışı", false, e.message.split("\n")[0]);
@@ -174,12 +187,13 @@ if (calis("arka")) {
     await bekle(5000);
     await gizle(page, false);
     await bekle(46000);
-    const surdu = (await page.locator(".kontroller").isVisible()) && !(await page.getByText("Ders duraklatıldı.").isVisible());
-    not("kısa süre arka planda kalınca ders sürüyor", surdu);
+    const h = await hal(page);
+    const surdu = h === "canli" && !(await page.getByText("Pişirme duraklatıldı.").isVisible());
+    not("kısa süre arka planda kalınca pişirme sürüyor", surdu, `hâl: ${h}`);
     await gizle(page, true);
     const t0 = Date.now();
-    await page.getByText("Ders duraklatıldı.").waitFor({ timeout: 55000 });
-    not("45 sn arka planda kalınca ders duruyor", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
+    await page.getByText("Pişirme duraklatıldı.").waitFor({ timeout: 55000 });
+    not("45 sn arka planda kalınca pişirme duruyor", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
     await gizle(page, false);
     await ekran(page, "5-arka-plan");
   } catch (e) {
@@ -211,13 +225,13 @@ if (calis("kota")) {
     await page.getByText("Deneme süren bitti.").waitFor({ timeout: 90000 });
     not("süre bitince bitiş ekranı", true, `${Math.round((Date.now() - t0) / 1000)} sn, uyarı: ${uyari ? JSON.stringify(uyari.slice(0, 90)) : "yok"}`);
     await ekran(page, "7-kota-bitis");
-    await page.getByRole("button", { name: "Masaya dön" }).first().click();
+    await page.getByRole("button", { name: "Mutfağa dön" }).first().click();
     await bekle(300);
-    await ekran(page, "8-kota-masa");
+    await ekran(page, "8-kota-mutfak");
     const hemen = await page.getByText("Deneme bitti", { exact: true }).isVisible();
     await bekle(2500);
     const sonra = await page.getByText("Deneme bitti", { exact: true }).isVisible();
-    not("masada hemen \"Deneme bitti\" yazıyor", hemen && sonra, `hemen: ${hemen}, 2,5 sn sonra: ${sonra}`);
+    not("Mutfak'ta hemen \"Deneme bitti\" yazıyor", hemen && sonra, `hemen: ${hemen}, 2,5 sn sonra: ${sonra}`);
   } catch (e) {
     not("süre bitişi akışı", false, e.message.split("\n")[0]);
     await ekran(page, "7-hata");
@@ -249,28 +263,31 @@ if (calis("geri")) {
   const bas = () => page.evaluate(() => window.__geri.forEach((f) => f()));
   try {
     await gir(page);
-    await page.getByRole("button", { name: "Başla", exact: true }).click();
-    await page.getByRole("button", { name: /Derse başla/ }).waitFor();
+    await tarifAc(page);
     await bas();
     await bekle(500);
-    not("geri tuşu: tarif → masa", await page.getByText("İLK DERS İÇİN").isVisible());
-    await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
+    not("geri tuşu: tarif → Mutfak", (await ekranAdi(page)) === "mutfak");
+    await page.locator("nav").getByRole("button", { name: /Hesap/ }).click();
+    await page.getByRole("button", { name: /sorun bildir/ }).click();
     await page.getByRole("dialog").waitFor();
     await bas();
     await bekle(600);
     not("geri tuşu: panel kapanır", !(await page.getByRole("dialog").isVisible().catch(() => false)));
+    await bas();
+    await bekle(500);
+    not("geri tuşu: Hesap → Mutfak", (await ekranAdi(page)) === "mutfak");
     await derseGir(page);
     await sefiCagir(page);
     await bas();
-    await page.getByText(/Ders bitti|adım ilerledin|Hazır olduğunda/i).first().waitFor({ timeout: 8000 });
-    not("geri tuşu: derste → ders sonu", true);
-    await ekran(page, "9-geri-ders-sonu");
+    await page.getByText(/Pişirme bitti|adım ilerledin|dakika pişirdin/).first().waitFor({ timeout: 8000 });
+    not("geri tuşu: pişirmede → pişirme sonu", true);
+    await ekran(page, "9-geri-pisirme-sonu");
     await bas();
     await bekle(500);
     await bas();
     await bekle(500);
     const kucuk = await page.evaluate(() => window.__kucuk);
-    not("geri tuşu: masada uygulamayı küçültür", kucuk === 1, `küçültme: ${kucuk}`);
+    not("geri tuşu: Mutfak'ta uygulamayı küçültür", kucuk === 1, `küçültme: ${kucuk}`);
   } catch (e) {
     not("geri tuşu akışı", false, e.message.split("\n")[0]);
     await ekran(page, "9-hata");
@@ -279,4 +296,5 @@ if (calis("geri")) {
 }
 
 await t.close();
+await fetch(`${MODEL}/ayar?bekle=1`);
 console.log("\nÖZET:", sonuc.filter((s) => s.ok).length, "/", sonuc.length, "geçti");

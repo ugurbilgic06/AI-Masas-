@@ -322,7 +322,8 @@ export class Ders {
         this.arac(x);
         break;
       case "sofrato.uyari":
-        this.uyar(x.kota ? "Canlı ders sürenin son 30 saniyesi." : "Bağlantı birazdan tazelenecek, ders sürüyor.");
+        // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
+        if (x.kota) this.uyar("Canlı şef sürenin son 30 saniyesi.");
         break;
       case "sofrato.durdu":
         this.durdu(x);
@@ -616,7 +617,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden || "Ders bitti.", kod);
+    this.bitir(x.neden || "Pişirme bitti.", kod);
   }
 
   private kopukluk() {

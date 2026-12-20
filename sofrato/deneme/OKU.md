@@ -12,7 +12,7 @@ Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yer
 | --- | --- |
 | 8787 | sunucu (`wrangler dev --local`, depodaki worker.js; dış adresler yerele çevrilir) |
 | 8788 | site dosyaları (sunucu tarifleri buradan okur) |
-| 8790 | sahte model (`sahte-model.mjs`: altyazı, adım, yakın çekim, sayaç, not; desen okuma: küçük görselde "desen değil", yoksa 4 adımlı "Deneme atkısı") |
+| 8790 | sahte model (`sahte-model.mjs`: altyazı, adım, yakın çekim, zamanlayıcı ve bekleme, maliyet olayı; kendi tarifin ve dolap için sohbet tamamlama; `GET /gunluk` günlük, `GET /ayar?bekle=0` zamanlayıcıyı beklemesiz kurar, `bekle=1` geri alır) |
 | 8791 | sahte RevenueCat (`sahte-rc.mjs`, yanıtlar `kayit/rc-durum.json`) |
 | 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
 
@@ -23,6 +23,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 
     NODE_PATH=$(npm root -g) node sofrato/deneme/ekran.mjs [çıktı klasörü]
     NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs
+    node sofrato/deneme/yenileme.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/paylas.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/davet.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/hatirlatma.mjs
@@ -30,7 +32,10 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, tarif, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
-- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Sonda "ÖZET: n / n geçti" yazar.
+- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
+- `dolap.mjs`: alt menü, Keşfet (kategori, arama, süzgeç), Dolap (malzeme ekleme, eşleşen tarifler, "Şef önersin", öneriden tarif ve canlı şef), Hesap; ekran görüntüleri `dolap/` klasörüne.
+- `yenileme.mjs`: model bağlantısının arka planda özetle yenilenmesi (tarayıcısız WebSocket istemcisi; `yenile_sn` geçici olarak 20 sn yapılır, sonda 300'e döner): kopma olmadan en az 2 yenileme, eski bağlantıların "yenilendi" ile kapanması, özetin yeni bağlantıya gitmesi, selamlamanın tekrarlanmaması, yenilemeden sonra yanıt, `oturum.kullanim.yenileme` ve maliyetin bağlantı başına toplanması.
+- Not (20 Ara): GPT-6.3 Astra yeniden tasarımından sonra `uc.mjs`, `dolap.mjs` ve `yenileme.mjs` güncel; diğer betikler Atölyem'den kalan ekran adlarını kullanabilir, çalıştırmadan önce seçicilerini denetle.
 - `paylas.mjs`: "Bitirdim" paylaşım kartı: biten tarifte kart (dersin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), ders sonunda ilerleme kartı, fotoğrafsız tarifte "Fotoğraf çek". Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.
 - `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
 - `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste şefe giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.

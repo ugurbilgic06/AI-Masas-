@@ -125,6 +125,9 @@ await page.locator(".suzgecler .suzgec.etkin").first().click();
 await bekle(500);
 kontrol("raf seçimi kaldırılınca kategoriler görünür", (await page.locator(".kategoriler .kategori").count()) >= 10);
 await cek("kesfet");
+await goster(".kategori.bos", 380);
+await bekle(300);
+await cek("kesfet-alt");
 kontrol("Keşfet kayıyor", (await kayiyor()) > 100);
 await s(() => document.querySelector(".ekran")?.scrollTo(0, 0));
 await page.getByRole("searchbox").fill("domates");
@@ -233,6 +236,7 @@ console.log("Hesap");
 await sekme("Hesap").click();
 await bekle(600);
 kontrol("Hesap sekmesi açılır", (await ekran()) === "hesap");
+await page.locator(".bildirim").waitFor({ state: "detached", timeout: 8000 }).catch(() => {});
 await cek("hesap");
 kontrol("Hesap kayıyor", (await kayiyor()) > 50);
 
