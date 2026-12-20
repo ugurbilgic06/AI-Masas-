@@ -47,6 +47,10 @@ function ilerlemeAl(id: string): Ilerleme {
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
+/** Ek dakika paketi satılabilir mi: satış açık ve sunucu paket haritasını gönderiyor (0.9.0). */
+export const ekSatisMumkun = () => satisMumkun() && !!durum.paketler && Object.keys(durum.paketler).length > 0;
+/** Ek dakika bakiyesi (dk), yoksa 0. */
+export const ekDkKalan = () => Math.floor((durum.paket_sn ?? 0) / 60);
 export const planAdi = (p?: string) => (p === "usta" ? "Usta" : p === "hoca" ? "Hoca" : "Ücretsiz");
 
 let bildirimZ = 0;
@@ -364,6 +368,21 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
     await bekle(2500);
   }
   durumYaz("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  return false;
+}
+
+/** Ek dakika alındıktan sonra sunucu satın almayı RevenueCat'ten okur; bakiye artınca döner. */
+export async function ekBekle(onceki: number, durumYaz: (m: string) => void): Promise<boolean> {
+  for (let i = 0; i < 12; i++) {
+    await durumYenile(true);
+    const yeni = durum.paket_sn ?? 0;
+    if (yeni > onceki) {
+      bildir(`${Math.round((yeni - onceki) / 60)} dakika eklendi. İyi çalışmalar!`);
+      return true;
+    }
+    await bekle(2500);
+  }
+  durumYaz("Ödemen alındı, dakikaların birkaç dakika içinde görünür.");
   return false;
 }
 

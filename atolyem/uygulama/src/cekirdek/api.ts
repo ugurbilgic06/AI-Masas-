@@ -14,6 +14,12 @@ export type Durum = {
   satis?: boolean;
   rc?: Partial<Record<"ios" | "android", string>>;
   planlar?: { hoca_dk?: number; usta_dk?: number };
+  /** Ek dakika (sunucu 0.9.0): kalan_sn bunu da içerir; taban_kalan_sn yalnız plan ya da ücretsiz süre.
+   *  paketler satış açıkken ürün = dakika haritası, kapalıyken null. */
+  paket_sn?: number;
+  paket_bitis?: number | null;
+  paketler?: Record<string, number> | null;
+  taban_kalan_sn?: number;
   yenilenme?: number;
   desen?: DesenHakki;
 };

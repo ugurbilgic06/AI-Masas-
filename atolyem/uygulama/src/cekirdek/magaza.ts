@@ -9,9 +9,10 @@ export type Paket = {
   product: { identifier: string; priceString: string; pricePerMonthString?: string; subscriptionPeriod?: string };
 };
 type MusteriBilgisi = { entitlements?: { active?: Record<string, unknown> }; managementURL?: string | null };
+type Teklif = { availablePackages?: Paket[] };
 type Purchases = {
   configure(o: { apiKey: string; appUserID: string }): Promise<void>;
-  getOfferings(): Promise<{ current?: { availablePackages?: Paket[] } | null }>;
+  getOfferings(): Promise<{ current?: Teklif | null; all?: Record<string, Teklif> }>;
   purchasePackage(o: { aPackage: Paket }): Promise<unknown>;
   restorePurchases(): Promise<{ customerInfo?: MusteriBilgisi }>;
   getCustomerInfo(): Promise<{ customerInfo?: MusteriBilgisi }>;
@@ -43,7 +44,7 @@ export function paketBilgi(p: Paket, planlar?: { hoca_dk?: number; usta_dk?: num
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("usta");
-  const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 120 : 60);
+  const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 80 : 55);
   return { ad: usta ? "Usta" : yillik ? "Hoca yıllık" : "Hoca", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 
@@ -56,6 +57,31 @@ export async function paketler(planlar?: { hoca_dk?: number; usta_dk?: number })
   } catch {
     return [];
   }
+}
+
+// ---------- ek dakika paketleri (tüketilebilir) ----------
+// RevenueCat'te "ek_dakika" teklifi; dakikayı sunucu söyler (ürün = dakika), yoksa kimlikteki sayı.
+export const EK_TEKLIF = "ek_dakika";
+
+export function ekDk(p: Paket, harita?: Record<string, number> | null): number {
+  const id = p.product?.identifier || "";
+  const kok = id.split(":")[0];
+  return harita?.[kok] || +(kok.match(/(\d+)$/)?.[1] || 0);
+}
+
+export async function ekPaketler(harita?: Record<string, number> | null): Promise<Paket[]> {
+  const r = rc();
+  if (!r || !(await hazir)) return [];
+  try {
+    const o = await r.getOfferings();
+    return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
+  } catch {
+    return [];
+  }
+}
+
+export function ekYasalMetin(): string {
+  return `Ek dakika tek seferlik alımdır, ödeme ${PLATFORM === "ios" ? "Apple Kimliği" : "Google Play"} hesabından alınır. Süresi dolmaz; önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.`;
 }
 
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
