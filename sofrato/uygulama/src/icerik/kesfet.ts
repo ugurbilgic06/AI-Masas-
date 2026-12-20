@@ -1,0 +1,96 @@
+// Keşfet: tarif arama, raf (kategori) ve süzgeçler. Saf işlevler: ekran ve testler aynı kodu kullanır.
+
+import { raftaMi, SERBEST, type Raf, type Tarif } from "./tipler";
+
+/** Keşfet ekranının seçimleri. Boş değerler "hepsi" demektir. */
+export type Secim = {
+  sorgu: string;
+  raf: string | null;
+  /** En çok bu kadar dakika (toplam süre). */
+  sure: number | null;
+  seviye: string | null;
+  diyet: string | null;
+};
+
+export const bosSecim = (): Secim => ({ sorgu: "", raf: null, sure: null, seviye: null, diyet: null });
+
+export const SURELER: { dk: number; ad: string }[] = [
+  { dk: 20, ad: "20 dk ve altı" },
+  { dk: 45, ad: "45 dk ve altı" },
+];
+export const SEVIYELER = ["Çırak", "Kalfa", "Usta"] as const;
+/** Tariflerin diyet alanındaki değerler (ekranda etiketAdi ile yazılır). */
+export const DIYETLER = ["vejetaryen", "vegan"] as const;
+
+const HARF: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
+
+/** Aramada karşılaştırma biçimi: Türkçe küçük harf, Türkçe harfler sade ("Çorba" ve "corba" aynı). */
+export function sadelestir(s: string): string {
+  return s
+    .toLocaleLowerCase("tr")
+    .replace(/[çğıöşüâîû]/g, (h) => HARF[h] ?? h)
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/** Bir seçim süzgeci açık mı (sorgu ve raf hariç). */
+export const suzgecVar = (s: Secim) => s.sure !== null || s.seviye !== null || s.diyet !== null;
+
+/** Herhangi bir seçim var mı: yoksa ekran kategorileri gösterir. */
+export const secimVar = (s: Secim) => !!s.sorgu.trim() || s.raf !== null || suzgecVar(s);
+
+function suzgectenGecer(p: Tarif, s: Secim): boolean {
+  if (s.raf && !raftaMi(p, s.raf)) return false;
+  if (s.sure !== null && !(p.sure_dk != null && p.sure_dk <= s.sure)) return false;
+  if (s.seviye && p.seviye !== s.seviye) return false;
+  // Vegan tarif vejetaryen süzgecinden de geçer.
+  if (s.diyet && !(p.diyet?.includes(s.diyet) || (s.diyet === "vejetaryen" && p.diyet?.includes("vegan")))) return false;
+  return true;
+}
+
+/** Sorguya uyum puanı: 0 uymuyor. Ad > açıklama > malzeme > raf adı; kelime başında eşleşme daha değerli. */
+function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): number {
+  if (!kelimeler.length) return 1;
+  const baslik = " " + sadelestir(p.baslik);
+  const alt = " " + sadelestir(p.alt || "");
+  const malzeme = " " + sadelestir(p.malzemeler.map((m) => (typeof m === "string" ? m : m.ad)).join(" "));
+  const raf = " " + sadelestir([p.raf, ...(p.raflar ?? [])].map((r) => (r ? rafAdlari.get(r) ?? "" : "")).join(" "));
+  let toplam = 0;
+  for (const k of kelimeler) {
+    const bas = " " + k;
+    const p1 = baslik.includes(bas) ? 8 : baslik.includes(k) ? 5 : 0;
+    const p2 = alt.includes(bas) ? 3 : 0;
+    const p3 = malzeme.includes(bas) ? 3 : 0;
+    const p4 = raf.includes(bas) ? 2 : 0;
+    const en = Math.max(p1, p2, p3, p4);
+    if (!en) return 0; // her kelime bir yerde geçmeli
+    toplam += en;
+  }
+  return toplam;
+}
+
+/** Seçime uyan tarifler: sorgu varsa uyuma göre, yoksa katalog sırasıyla. "Kendi yemeğin" listede yer almaz. */
+export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim): Tarif[] {
+  const kelimeler = sadelestir(s.sorgu).split(" ").filter(Boolean);
+  const rafAdlari = new Map(raflar.map((r) => [r.id, r.ad]));
+  return tarifler
+    .filter((p) => p.id !== SERBEST && suzgectenGecer(p, s))
+    .map((p, i) => ({ p, i, puan: puan(p, kelimeler, rafAdlari) }))
+    .filter((x) => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan || a.i - b.i)
+    .map((x) => x.p);
+}
+
+export type RafOzeti = { raf: Raf; sayi: number; kapak: Tarif | null };
+
+/** Kategori kutuları: her rafın tarif sayısı ve kapak tarifi (önce ana rafı bu olan fotoğraflı tarif). Boş raflar
+ *  sona gider. fotoVar: ekranda gorseller.tarifFoto ile verilir (paketteki fotoğraflar katalogda işaretli değil). */
+export function rafOzetleri(tarifler: Tarif[], raflar: Raf[], fotoVar: (p: Tarif) => boolean = (p) => !!p.foto): RafOzeti[] {
+  const liste = tarifler.filter((p) => p.id !== SERBEST);
+  return raflar
+    .map((raf) => {
+      const icindekiler = liste.filter((p) => raftaMi(p, raf.id));
+      return { raf, sayi: icindekiler.length, kapak: icindekiler.find((p) => p.raf === raf.id && fotoVar(p)) ?? icindekiler.find(fotoVar) ?? icindekiler[0] ?? null };
+    })
+    .sort((a, b) => Number(b.sayi > 0) - Number(a.sayi > 0));
+}

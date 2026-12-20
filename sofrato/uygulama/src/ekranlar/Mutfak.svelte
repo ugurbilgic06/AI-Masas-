@@ -7,7 +7,9 @@
     durum,
     git,
     icerik,
+    kaydirmaYeri,
     kayit,
+    kesfeteGit,
     panelAc,
     satisMumkun,
     servisMesaji,
@@ -16,6 +18,9 @@
   } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
+  import { eslesenler, malzemeler } from "../cekirdek/dolap.svelte";
+  import { tarifFoto } from "../icerik/gorseller";
+  import { rafOzetleri } from "../icerik/kesfet";
   import { raftaMi, SERBEST, yeniMi } from "../icerik/tipler";
   import type { Tarif } from "../icerik/tipler";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
@@ -73,14 +78,31 @@
     };
   });
 
+  // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
+  const VITRIN = ["viral", "hizli", "ev", "okul"];
   let raflar = $derived.by(() => {
     const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST);
-    return icerik.raflar
+    return VITRIN.map((id) => icerik.raflar.find((r) => r.id === id))
+      .filter((raf) => !!raf)
       .map((raf) => ({
         raf,
         tarifler: tarifler.filter((p) => raftaMi(p, raf.id))
       }))
       .filter((grup) => grup.tarifler.length > 0);
+  });
+
+  // Kategori kutuları: dolu raflar (vitrindeki viral ve okul hariç), en çok 6.
+  let kategoriler = $derived(
+    rafOzetleri(icerik.tarifler, icerik.raflar, (p) => !!tarifFoto(p))
+      .filter((o) => o.sayi > 0 && o.raf.id !== "viral" && o.raf.id !== "okul")
+      .slice(0, 6)
+  );
+
+  let dolapAlt = $derived.by(() => {
+    const n = malzemeler().length;
+    if (!n) return "Elindekileri yaz, şef ne pişireceğini söylesin.";
+    const m = eslesenler().length;
+    return `${n} malzeme · ${m ? `${m} tarif eşleşiyor` : "şefe sor"}`;
   });
 
   let davetGoster = $derived(
@@ -91,7 +113,7 @@
 
   function dakikaAc() {
     if (!aboneMi() && satisMumkun()) git("abonelik");
-    else panelAc("hesap");
+    else git("hesap");
   }
 
   function bilgi(p: Tarif) {
@@ -105,7 +127,7 @@
   }
 </script>
 
-<div class="ekran mutfak">
+<div class="ekran mutfak" {@attach kaydirmaYeri("mutfak")}>
   <header class="ust-cubuk baslik-cubugu">
     <h1 class="marka">
       Sofrat<span>o<svg
@@ -126,13 +148,6 @@
           <span class="mono">{dakika}</span>
         </button>
       {/if}
-      <button
-        class="ikon-dugme"
-        aria-label="Hesap ve ayarlar"
-        onclick={() => panelAc("hesap")}
-      >
-        <Simge ad="ayar" boyut={23} />
-      </button>
     </div>
   </header>
 
@@ -235,6 +250,15 @@
       </button>
     {/if}
 
+    <button class="dolap-kart" onclick={() => git("dolap", null)}>
+      <span class="dolap-ikon" aria-hidden="true"><Simge ad="dolap" boyut={27} kalinlik={1.6} /></span>
+      <span class="dolap-metin">
+        <span class="dolap-baslik">Dolabında ne var?</span>
+        <span class="dolap-alt">{dolapAlt}</span>
+      </span>
+      <Simge ad="sag" boyut={20} kalinlik={2} />
+    </button>
+
     {#if davetGoster}
       <button class="bag davet" onclick={() => panelAc("davet")}>
         Davet kodun var mı?
@@ -242,8 +266,29 @@
     {/if}
   </div>
 
-  {#each raflar as grup (grup.raf.id)}
+  {#each raflar as grup, sira (grup.raf.id)}
     {const okul = $derived(grup.raf.id === "okul")}
+    {#if sira === 1 && kategoriler.length}
+      <section class="raf kategoriler" aria-labelledby="raf-kategoriler">
+        <div class="raf-baslik kategori-baslik">
+          <h2 class="h2" id="raf-kategoriler">Kategoriler</h2>
+          <button class="bag" onclick={() => kesfeteGit(null)}>Tümü</button>
+        </div>
+        <ul class="kategori-izgara">
+          {#each kategoriler as k (k.raf.id)}
+            <li>
+              <button class="kategori" onclick={() => kesfeteGit(k.raf.id)}>
+                <span class="kategori-resim" style:--tarif={k.kapak?.renk || "var(--vurgu)"}>
+                  {#if k.kapak}<TarifGorsel tarif={k.kapak} />{/if}
+                </span>
+                <span class="kategori-ad">{k.raf.ad}</span>
+                <span class="kategori-sayi">{k.sayi} tarif</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
     <section
       class={["raf", { okul }]}
       aria-labelledby={"raf-" + grup.raf.id}
@@ -300,7 +345,7 @@
 
 <style>
   .mutfak {
-    padding-bottom: calc(32px + var(--alt));
+    padding-bottom: calc(var(--menu) + 24px);
   }
 
   .baslik-cubugu {
@@ -704,6 +749,100 @@
     color: var(--vurgu-yazi);
     font-size: 13px;
     font-weight: 720;
+  }
+
+  .dolap-kart {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 76px;
+    padding: 14px 16px;
+    border: 1px solid var(--cizgi);
+    border-radius: 16px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+  }
+
+  .dolap-ikon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
+  }
+
+  .dolap-metin {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .dolap-baslik {
+    font-family: var(--baslik);
+    font-size: 20px;
+    font-weight: 560;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .dolap-alt {
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .kategori-baslik {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .kategori-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 18px 14px;
+    padding: 15px var(--kenar) 0;
+  }
+
+  .kategori {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+  }
+
+  .kategori-resim {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 7px;
+    overflow: hidden;
+    aspect-ratio: 1.3;
+    border-radius: 13px;
+    background: var(--tarif);
+  }
+
+  .kategori-ad {
+    font-family: var(--baslik);
+    font-size: 18px;
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .kategori-sayi {
+    color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 560;
   }
 
   @media (max-width: 355px) {

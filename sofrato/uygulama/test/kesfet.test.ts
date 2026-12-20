@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { tarifFoto } from "../src/icerik/gorseller";
+import { bosSecim, rafOzetleri, sadelestir, secimVar, tarifAra } from "../src/icerik/kesfet";
+import { eslestir, GRUPLAR, malzemeAdi, malzemeOner, tarifEslestir } from "../src/icerik/malzemeler";
+import { SERBEST, type Katalog, type Tarif } from "../src/icerik/tipler";
+
+import veri from "../../web/tarifler.json";
+
+const katalog = veri as unknown as Katalog;
+const { tarifler, raflar } = katalog;
+const bul = (id: string) => tarifler.find((p) => p.id === id) as Tarif;
+const idler = (l: { id: string }[]) => l.map((p) => p.id);
+
+describe("keşfet araması", () => {
+  it("Türkçe harfler sade de yazılabilir", () => {
+    expect(sadelestir("Mercimek Çorbası")).toBe("mercimek corbasi");
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "corba" }))).toContain("mercimek-corbasi");
+  });
+
+  it("malzemeden ve kategori adından bulur, ada uyan önde", () => {
+    const yumurta = idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "yumurta" }));
+    expect(yumurta).toEqual(expect.arrayContaining(["menemen", "carbonara", "iki-kisilik-pankek"]));
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "tatlı" }))).toEqual(expect.arrayContaining(["sutlac", "tiramisu-bardak"]));
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "menemen" }))[0]).toBe("menemen");
+  });
+
+  it("her kelime bir yerde geçmeli; uymayan sorgu boş döner", () => {
+    expect(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "yumurta palamut" })).toEqual([]);
+    expect(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "zzz" })).toEqual([]);
+  });
+
+  it("süzgeçler: raf, süre, seviye, diyet (vegan vejetaryene de uyar); serbest tarif hiç çıkmaz", () => {
+    const hepsi = tarifAra(tarifler, raflar, bosSecim());
+    expect(idler(hepsi)).not.toContain(SERBEST);
+    expect(hepsi.length).toBe(tarifler.length - 1);
+    for (const p of tarifAra(tarifler, raflar, { ...bosSecim(), sure: 20 })) expect(p.sure_dk).toBeLessThanOrEqual(20);
+    for (const p of tarifAra(tarifler, raflar, { ...bosSecim(), seviye: "Usta" })) expect(p.seviye).toBe("Usta");
+    const vej = idler(tarifAra(tarifler, raflar, { ...bosSecim(), diyet: "vejetaryen" }));
+    expect(vej).toContain("karnabahar-yemegi"); // vegan
+    expect(vej).not.toContain("carbonara");
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), raf: "tatli" })).sort()).toEqual(["sutlac", "tiramisu-bardak"]);
+    expect(secimVar(bosSecim())).toBe(false);
+    expect(secimVar({ ...bosSecim(), sorgu: "  " })).toBe(false);
+  });
+
+  it("raf özetleri: sayı ve kapak, boş raflar sonda", () => {
+    const o = rafOzetleri(tarifler, raflar, (p) => !!tarifFoto(p));
+    expect(o.length).toBe(raflar.length);
+    const tatli = o.find((x) => x.raf.id === "tatli")!;
+    expect(tatli.sayi).toBe(2);
+    expect(tatli.kapak && tarifFoto(tatli.kapak)).toBeTruthy();
+    const ilkBos = o.findIndex((x) => x.sayi === 0);
+    if (ilkBos >= 0) expect(o.slice(ilkBos).every((x) => x.sayi === 0)).toBe(true);
+  });
+});
+
+describe("dolap eşleştirmesi", () => {
+  it("yazılan malzeme sözlükteki yazılışa çevrilir, sözlükte yoksa olduğu gibi kalır", () => {
+    expect(malzemeAdi("Domatesler")).toBe("domates");
+    expect(malzemeAdi("SİVRİ BİBER")).toBe("sivri biber");
+    expect(malzemeAdi("somon")).toBe("somon");
+    expect(malzemeAdi("  ejder meyvesi ")).toBe("ejder meyvesi");
+    expect(malzemeAdi("   ")).toBe("");
+  });
+
+  it("öneriler sorguyla başlar ve eklenmiş olanı göstermez", () => {
+    expect(malzemeOner("dom", [])).toContain("domates");
+    expect(malzemeOner("dom", ["domates"])).not.toContain("domates");
+    expect(malzemeOner("som", [])).toContain("somon");
+    expect(malzemeOner("", [])).toEqual([]);
+  });
+
+  it("menemen: yumurta, domates, biber yeter (yağ, tuz, pul biber temel)", () => {
+    const e = tarifEslestir(bul("menemen"), ["yumurta", "domates", "sivri biber"], true);
+    expect(e.eksik).toEqual([]);
+    expect(e.yanEksik).toEqual([]);
+    expect(e.kullanilan.sort()).toEqual(["biber", "domates", "yumurta"]);
+    expect(e.oran).toBe(1);
+    // Temel malzemeler kapalıysa yağ eksik; pul biber ve tuz süs sayılır
+    const t = tarifEslestir(bul("menemen"), ["yumurta", "domates", "biber"], false);
+    expect(t.eksik).toEqual(["tereyağı ya da zeytinyağı"]);
+    expect(t.yanEksik).toEqual(["tuz", "pul biber"]);
+  });
+
+  it("'domates ya da biber salçası' salça ister, taze domates yetmez", () => {
+    const e = tarifEslestir(bul("mercimek-corbasi"), ["mercimek", "soğan", "havuç", "patates", "domates"], false);
+    expect(e.eksik).toContain("domates ya da biber salçası");
+    const t = tarifEslestir(bul("mercimek-corbasi"), ["mercimek", "soğan", "havuç", "patates"], true);
+    expect(t.eksik).toEqual([]);
+    expect(t.yanEksik).toEqual(["limon"]);
+  });
+
+  it("eşanlamlılar: spagetti makarnadır, pecorino yerine parmesan, füme yerine pastırma", () => {
+    const e = tarifEslestir(bul("carbonara"), ["makarna", "pastırma", "yumurta", "parmesan"], true);
+    expect(e.eksik).toEqual([]);
+    const s = tarifEslestir(bul("firinda-palamut"), ["balık", "soğan", "domates", "biber", "limon"], true);
+    expect(s.eksik).toEqual([]);
+    expect(s.yanEksik).toEqual(["roka ve kırmızı soğan"]); // roka yok
+    const p = tarifEslestir(bul("firinda-palamut"), ["palamut"], true);
+    expect(p.kullanilan).toEqual(["balık"]);
+  });
+
+  it("pudra şekeri toz şekerle karşılanmaz, pirinç unu nişastadır", () => {
+    const e = tarifEslestir(bul("tiramisu-bardak"), ["mascarpone", "krema", "kahve", "bisküvi"], true);
+    expect(e.eksik).toEqual(["pudra şekeri"]);
+    const s = tarifEslestir(bul("sutlac"), ["pirinç", "süt", "nişasta", "vanilin"], true);
+    expect(s.eksik).toEqual([]);
+    expect(s.yanEksik).toEqual(["tarçın"]);
+  });
+
+  it("liste: en az bir malzemen kullanılmalı, az eksik önde; boş dolap boş liste", () => {
+    expect(eslestir(tarifler, [], true)).toEqual([]);
+    const l = eslestir(tarifler, ["yumurta", "domates", "biber"], true);
+    expect(l[0].tarif.id).toBe("menemen");
+    for (const e of l) {
+      expect(e.kullanilan.length).toBeGreaterThan(0);
+      expect(e.eksik.length).toBeLessThanOrEqual(3);
+    }
+    for (let i = 1; i < l.length; i++) expect(l[i].eksik.length).toBeGreaterThanOrEqual(l[i - 1].eksik.length);
+  });
+
+  it("katalogdaki her malzeme okunabiliyor: tam dolapla her tarif tamamlanır", () => {
+    const hepsi = GRUPLAR.flatMap((g) => g.kalemler);
+    for (const p of tarifler.filter((x) => x.id !== SERBEST)) {
+      const e = tarifEslestir(p, [...hepsi, "meyve"], true);
+      expect(e.eksik, p.id).toEqual([]);
+      expect(e.yanEksik, p.id).toEqual([]);
+    }
+  });
+});

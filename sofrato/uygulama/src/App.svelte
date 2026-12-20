@@ -10,12 +10,15 @@
   import DersSonu from "./ekranlar/DersSonu.svelte";
   import Abonelik from "./ekranlar/Abonelik.svelte";
   import Desen from "./ekranlar/Desen.svelte";
-  import HesapPaneli from "./paneller/HesapPaneli.svelte";
+  import Hesap from "./ekranlar/Hesap.svelte";
+  import Kesfet from "./ekranlar/Kesfet.svelte";
+  import Dolap from "./ekranlar/Dolap.svelte";
+  import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
   import DavetPaneli from "./paneller/DavetPaneli.svelte";
-  import { baslat, davet, ders, kayit, paylasim, tarifBul, ui } from "./cekirdek/uygulama.svelte";
+  import { baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
   onMount(() => void baslat());
@@ -25,6 +28,8 @@
   const ekran = $derived(
     !kayit.onay ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : (ui.ekran === "tarif" && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
+  // Alt menü yalnız dört sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
+  const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);
 </script>
 
 <div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
@@ -42,11 +47,19 @@
     <Abonelik />
   {:else if ekran === "desen"}
     <Desen />
+  {:else if ekran === "hesap"}
+    <Hesap />
+  {:else if ekran === "kesfet"}
+    <Kesfet />
+  {:else if ekran === "dolap"}
+    <Dolap />
   {/if}
 
-  {#if ui.panel === "hesap"}
-    <HesapPaneli />
-  {:else if ui.panel === "bildir"}
+  {#if sekme}
+    <AltMenu aktif={sekme} />
+  {/if}
+
+  {#if ui.panel === "bildir"}
     <BildirPaneli />
   {:else if ui.panel === "adimlar" && ders.etkin}
     <AdimlarPaneli d={ders.etkin} />
@@ -57,7 +70,7 @@
   {/if}
 
   {#if ui.bildirim}
-    <p class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
+    <p class={["bildirim", { menulu: sekme }]} role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
   {/if}
 </div>
 
@@ -80,5 +93,8 @@
     font-size: 15px;
     line-height: 1.35;
     text-align: center;
+  }
+  .bildirim.menulu {
+    bottom: calc(var(--menu) + 12px);
   }
 </style>

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.1.0";
+const SURUM = "0.2.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -46,6 +46,11 @@ const VARSAYILAN = {
   desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD); yenilemede yeniden onaylanır
+  dolap_acik: 1, // Dolap: elindeki malzemelerle şefin önerileri ve öneriden tarif (Mirac 20 Ara isteği); 0 kapalı
+  dolap_model: "google/gemini-3.8-flash", // dolap önerisi ve tarifi yazan model (yalnız metin, JSON çıktı)
+  dolap_cihaz_gunluk: 20, // bir cihazın günlük dolap isteği (öneri + tarif)
+  dolap_ag_gunluk: 40, // ücretsiz planda aynı ağdan günlük dolap isteği
+  dolap_toplam_gunluk: 800, // tüm cihazlarda günlük dolap isteği (maliyet sigortası; istek başı ~0,01 $)
 };
 
 const TURLER = {
@@ -244,7 +249,7 @@ ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
@@ -308,6 +313,8 @@ const ana = {
       if (yol === "/api/davet") return await davetIstek(req, env, url);
       if (yol === "/api/desen" && req.method === "POST") return await desenIstek(req, env, ctx, url);
       if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
+      if (yol === "/api/dolap/oneri" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "oneri");
+      if (yol === "/api/dolap/tarif" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "tarif");
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json({ tarifler: await tarifler(env), raflar: await raflar(env) });
@@ -610,8 +617,9 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  const desen = await desenHakki(env, await merkez(env).ayarlar(), cihaz, d.plan).catch(() => ({ acik: false }));
-  return json({ ok: true, surum: SURUM, ...d, desen });
+  const ayar = await merkez(env).ayarlar();
+  const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
+  return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik } });
 }
 
 // "Şefi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -828,8 +836,8 @@ async function desenHakki(env, ayar, cihaz, plan) {
   const p = plan || "ucretsiz";
   const sinirsiz = ayar.desen_plan === "hepsi" || (ayar.desen_plan === "abone" && p !== "ucretsiz") || (ayar.desen_plan !== "abone" && ayar.desen_plan !== "hepsi" && p === "bassef");
   const r = sinirsiz
-    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
-    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
+    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL").bind(cihaz).first();
   const hak = sinirsiz ? ayar.desen_gunluk : ayar.desen_deneme;
   return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "bassef" };
 }
@@ -892,7 +900,7 @@ async function desenIstek(req, env, ctx, url) {
   ctx.waitUntil(kaydet(env, "desen", { cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
   if (!sonuc.ok) return json({ ok: false, kod: r && r.ok ? "desen_yok" : "model", neden: sonuc.neden, hak });
   const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
-  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL").bind(cihaz).first();
   const tarif = { ...sonuc.tarif, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
   return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif }, belirsiz: sonuc.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
@@ -905,6 +913,211 @@ async function desenSilIstek(req, env) {
   if (!cihazMi(cihaz) || !/^[a-z0-9]{6,24}$/.test(id)) return json({ ok: false }, 400);
   await env.DB.prepare("UPDATE desen SET veri = NULL WHERE id = ? AND cihaz = ?").bind(id, cihaz).run();
   return json({ ok: true });
+}
+
+// ---------- dolap: elindekilerle ne pişirsem ----------
+// Kullanıcı dolabındaki malzemeleri yazar; model 4 yemek önerir. Seçilen öneri şefin adım adım pişirtebileceği bir
+// tarife çevrilir ve kendi tarifler gibi desen tablosunda (tur = 'dolap') cihaza bağlı durur: canlı pişirme
+// "desen-<id>" kimliğiyle açılır. Malzeme listesi saklanmaz, yalnız modele gider.
+const DOLAP_RAF = ["ev", "kahvalti", "tatli", "turk", "dunya", "fine", "hamur", "hizli", "saglikli", "ozel", "kislik"];
+const DOLAP_ONERI_SEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["oneriler"],
+  properties: {
+    oneriler: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["baslik", "alt", "sure_dk", "seviye", "kullanilan", "eksik"],
+        properties: {
+          baslik: { type: "string" },
+          alt: { type: "string" },
+          sure_dk: { type: "integer" },
+          seviye: { type: "string", enum: DESEN_SEVIYE },
+          kullanilan: { type: "array", items: { type: "string" } },
+          eksik: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+  },
+};
+const DOLAP_TARIF_SEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["baslik", "alt", "raf", "seviye", "sure_dk", "aktif_dk", "malzemeler", "adimlar", "guvenlik"],
+  properties: {
+    baslik: { type: "string" },
+    alt: { type: "string" },
+    raf: { type: "string", enum: DOLAP_RAF },
+    seviye: { type: "string", enum: DESEN_SEVIYE },
+    sure_dk: { type: "integer" },
+    aktif_dk: { type: "integer" },
+    malzemeler: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["ad", "miktar", "birim", "not", "yan"],
+        properties: { ad: { type: "string" }, miktar: { type: "number" }, birim: { type: "string" }, not: { type: "string" }, yan: { type: "boolean" } },
+      },
+    },
+    adimlar: DESEN_SEMA.properties.adimlar,
+    guvenlik: { type: "array", items: { type: "string" } },
+  },
+};
+const DOLAP_TEMEL = "su, tuz, karabiber, pul biber, kimyon, kekik, kuru nane, sıvı yağ, zeytinyağı, toz şeker, un, salça, sirke";
+const DOLAP_ONERI_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemeleri yazdı; bunlarla bugün evde pişirebileceği 4 yemek öner.
+
+Kurallar:
+- Her önerinin ana malzemesi kullanıcının listesinden gelsin ve listeden en az 2 malzeme kullansın (liste tek malzemeyse 1).
+- Eksik en çok 2 malzeme olsun ve küçük şeyler olsun (maydanoz, limon, bir kutu krema gibi); ana malzeme eksik olmasın. "temel" evet ise şunları var say, eksik yazma: ${DOLAP_TEMEL}.
+- Çeşitli öner: farklı türler (çorba, ana yemek, kahvaltılık, tatlı, salata, makarna...) ve farklı süreler; en az biri 30 dakikanın altında olsun. Bilinen, sevilen Türk ev yemeklerini önce düşün; uygun düşerse bir dünya mutfağı önerisi ekle.
+- "tercih" doluysa kullanıcının isteğidir (hızlı, hafif, tatlı, misafir...); ona uy.
+- baslik: yemeğin bilinen kısa adı (en çok 40 karakter). alt: neden iyi bir seçim, tek satır (en çok 70 karakter). sure_dk: toplam dakika. seviye: Çırak, Kalfa ya da Usta. kullanilan: listeden kullanılan malzemeler, kullanıcının yazdığı gibi. eksik: alınması gerekenler (yoksa boş liste).
+- Listede yemek olmayan ya da anlamsız bir şey varsa yok say; yalnız gerçek yemekler öner. Tavuk, kıyma, balık ve yumurtayla güvenle pişen yemekleri seç.`;
+const DOLAP_TARIF_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemelerle senin önerdiğin bir yemeği pişirecek. Bu yemeği Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevir.
+
+Kurallar:
+- Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
+- Tarif 2 kişilik olsun; miktarları 2 kişiye göre ver.
+- malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
+- adimlar: 3 ile 14 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
+- sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
+- guvenlik: en çok 3 kısa not (kızgın yağ, tavuk 74 °C iç sıcaklık, çiğ yumurta gibi); gerekmiyorsa boş liste.
+- baslik en çok 40, alt en çok 70 karakter.`;
+
+/** Kullanıcının yazdığı malzeme listesi: en çok 40 kalem, her biri en çok 40 karakter, tekrarsız. */
+function dolapMalzemeleri(x) {
+  const liste = (Array.isArray(x) ? x : [])
+    .filter((m) => typeof m === "string")
+    .map((m) => desenKes(m.replace(/[\u0000-\u001f<>{}\[\]`"]/g, " "), 40))
+    .filter(Boolean);
+  return [...new Set(liste.map((m) => m.toLocaleLowerCase("tr")))].slice(0, 40);
+}
+
+function dolapOneriTemizle(v) {
+  const sayi = (x, en, cok) => Math.min(cok, Math.max(en, Math.round(Number(x)) || en));
+  const kisa = (l, n, k) => (Array.isArray(l) ? l : []).slice(0, n).map((x) => desenKes(x, k)).filter(Boolean);
+  return (Array.isArray(v?.oneriler) ? v.oneriler : [])
+    .slice(0, 4)
+    .map((o) => ({
+      baslik: desenKes(o?.baslik, 48),
+      alt: desenKes(o?.alt, 90),
+      sure_dk: sayi(o?.sure_dk, 5, 600),
+      seviye: DESEN_SEVIYE.includes(o?.seviye) ? o.seviye : "Çırak",
+      kullanilan: kisa(o?.kullanilan, 8, 40),
+      eksik: kisa(o?.eksik, 3, 40),
+    }))
+    .filter((o) => o.baslik);
+}
+
+function dolapTarifTemizle(v) {
+  const adimSonucu = desenTemizle({ desen: true, adimlar: v?.adimlar });
+  if (!adimSonucu.ok) return { ok: false, neden: "Tarif şu an hazırlanamadı. Bir daha dener misin?" };
+  const adimlar = adimSonucu.tarif.adimlar.slice(0, 16);
+  const malzemeler = (Array.isArray(v?.malzemeler) ? v.malzemeler : [])
+    .slice(0, 18)
+    .map((m) => {
+      const x = { ad: desenKes(m?.ad, 60).toLocaleLowerCase("tr") };
+      const miktar = Number(m?.miktar);
+      if (miktar > 0 && miktar < 10000) {
+        x.miktar = Math.round(miktar * 100) / 100;
+        const birim = desenKes(m?.birim, 20);
+        if (birim) x.birim = birim;
+      }
+      const not = desenKes(m?.not, 60);
+      if (not) x.not = not;
+      if (m?.yan === true) x.olcekleme = false;
+      return x;
+    })
+    .filter((m) => m.ad);
+  if (!malzemeler.length) return { ok: false, neden: "Tarif şu an hazırlanamadı. Bir daha dener misin?" };
+  const dk = (x, cok) => { const n = Math.round(Number(x)); return n >= 1 && n <= cok ? n : undefined; };
+  const tarif = {
+    baslik: desenKes(v?.baslik, 60) || "Şefin tarifi",
+    alt: desenKes(v?.alt, 90),
+    raf: DOLAP_RAF.includes(v?.raf) ? v.raf : "ev",
+    seviye: DESEN_SEVIYE.includes(v?.seviye) ? v.seviye : "Çırak",
+    sure_dk: dk(v?.sure_dk, 720),
+    aktif_dk: dk(v?.aktif_dk, 720),
+    kisi: 2,
+    malzemeler,
+    adimlar,
+    guvenlik: (Array.isArray(v?.guvenlik) ? v.guvenlik : []).slice(0, 3).map((g) => desenKes(g, 200)).filter(Boolean),
+  };
+  for (const k of ["sure_dk", "aktif_dk"]) if (tarif[k] === undefined) delete tarif[k];
+  return { ok: true, tarif };
+}
+
+async function dolapIstek(req, env, ctx, url, tur) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
+  const malzemeler = dolapMalzemeleri(g.malzemeler);
+  if (!malzemeler.length) return json({ ok: false, kod: "bos", neden: "Önce dolabına birkaç malzeme ekle." }, 400);
+  const temel = g.temel !== false;
+  const oneri = tur === "tarif" ? { baslik: desenKes(g.oneri?.baslik, 60), alt: desenKes(g.oneri?.alt, 120) } : null;
+  if (oneri && !oneri.baslik) return json({ ok: false, kod: "oneri", neden: "Hangi yemeği pişireceğini seç." }, 400);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  if (!ayar.dolap_acik) return json({ ok: false, kod: "kapali", neden: "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 403);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 503);
+  const d = await m.cihazDurumu(cihaz);
+  const gn = gun();
+  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
+  const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
+  if (d.plan === "ucretsiz") sayaclar.push(artir("dolap:ip:" + (await ipKimligi(req, env))));
+  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
+  if (toplamN > ayar.dolap_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
+  if (cihazN > ayar.dolap_cihaz_gunluk || agN > ayar.dolap_ag_gunluk) return json({ ok: false, kod: "tavan", neden: "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin." }, 429);
+
+  const istek = { malzemeler, temel: temel ? "evet" : "hayır", ...(tur === "oneri" ? { tercih: desenKes(g.tercih, 60) } : { yemek: oneri }) };
+  const t0 = Date.now();
+  let r, j;
+  try {
+    r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
+      body: JSON.stringify({
+        model: ayar.dolap_model,
+        messages: [
+          { role: "system", content: tur === "oneri" ? DOLAP_ONERI_TALIMAT : DOLAP_TARIF_TALIMAT },
+          { role: "user", content: JSON.stringify(istek) },
+        ],
+        response_format: { type: "json_schema", json_schema: { name: tur === "oneri" ? "dolap_oneri" : "dolap_tarif", strict: true, schema: tur === "oneri" ? DOLAP_ONERI_SEMA : DOLAP_TARIF_SEMA } },
+        reasoning: { effort: "low" },
+        max_tokens: tur === "oneri" ? 3000 : 9000,
+        usage: { include: true },
+      }),
+    });
+    j = await r.json().catch(() => ({}));
+  } catch (e) {
+    r = null;
+    j = { error: { message: String(e) } };
+  }
+  let v = null;
+  try {
+    const icerik = String(j?.choices?.[0]?.message?.content || "");
+    v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
+  } catch {}
+  const iyi = !!(r && r.ok && v);
+  if (tur === "oneri") {
+    const oneriler = iyi ? dolapOneriTemizle(v) : [];
+    ctx.waitUntil(kaydet(env, "dolap", { tur, cihaz: cihaz.slice(0, 8), ok: oneriler.length > 0, http: r ? r.status : 0, n: malzemeler.length, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+    if (!oneriler.length) return json({ ok: false, kod: iyi ? "oneri_yok" : "model", neden: iyi ? "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?" : "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" });
+    return json({ ok: true, oneriler });
+  }
+  const sonuc = iyi ? dolapTarifTemizle(v) : { ok: false, neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
+  ctx.waitUntil(kaydet(env, "dolap", { tur, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+  if (!sonuc.ok) return json({ ok: false, kod: iyi ? "tarif_yok" : "model", neden: sonuc.neden });
+  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+  const tarif = { ...sonuc.tarif, dolap: true, renk: DESEN_RENK[(Math.random() * DESEN_RENK.length) | 0] };
+  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri, tur) VALUES (?, ?, ?, ?, 'dolap')").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
+  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif } });
 }
 
 // ---------- abonelik: RevenueCat ----------
@@ -1894,7 +2107,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

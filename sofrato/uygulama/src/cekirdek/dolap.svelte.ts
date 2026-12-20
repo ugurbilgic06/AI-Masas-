@@ -1,0 +1,137 @@
+// Dolap: elindeki malzemeler, onlarla yapılabilecek katalog tarifleri ve şefin önerileri.
+// Malzeme listesi telefonda durur; şefin önerisi istenince sunucu üzerinden modele gider, saklanmaz.
+
+import { dolapIste, type DolapOneri } from "./api";
+import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit } from "./uygulama.svelte";
+import { titres } from "./platform";
+import { sadelestir } from "../icerik/kesfet";
+import { eslestir, malzemeAdi, type Eslesme } from "../icerik/malzemeler";
+import type { Tarif } from "../icerik/tipler";
+
+export type { DolapOneri, Eslesme };
+
+/** Şefe isteğe bağlı tercih (tek seçim; yeniden dokununca kalkar). */
+export const TERCIHLER = ["Hızlı", "Hafif", "Doyurucu", "Tatlı", "Misafirlik"] as const;
+export const EN_COK_MALZEME = 40;
+const EN_COK_TARIF = 20;
+
+/** İstek sürerken ("oneri" ya da tarife çevrilen önerinin sırası) ve son hata. */
+export const dolap = $state({ bekliyor: null as null | "oneri" | number, hata: "" });
+
+const veri = () => (kayit.dolap ??= { malzemeler: [], temel: true });
+const imza = () => JSON.stringify([malzemeler().map(sadelestir).sort(), temelVar(), tercih()]);
+
+export const malzemeler = (): string[] => kayit.dolap?.malzemeler ?? [];
+export const temelVar = (): boolean => kayit.dolap?.temel ?? true;
+export const tercih = (): string => kayit.dolap?.tercih ?? "";
+
+/** Malzemeyi ekler (sözlükteki yazılışıyla). Boşsa, zaten varsa ya da liste doluysa false. */
+export function malzemeEkle(yazi: string): boolean {
+  const ad = malzemeAdi(yazi);
+  if (!ad) return false;
+  const d = veri();
+  if (d.malzemeler.some((m) => sadelestir(m) === sadelestir(ad))) return false;
+  if (d.malzemeler.length >= EN_COK_MALZEME) {
+    dolap.hata = `Dolapta en çok ${EN_COK_MALZEME} malzeme olabilir.`;
+    return false;
+  }
+  d.malzemeler = [...d.malzemeler, ad];
+  dolap.hata = "";
+  kaydet();
+  return true;
+}
+
+export function malzemeCikar(ad: string) {
+  const d = veri();
+  d.malzemeler = d.malzemeler.filter((m) => m !== ad);
+  kaydet();
+}
+
+/** Bütün malzemeleri ve şefin önerilerini siler (hazırlanmış tarifler kalır). */
+export function dolapBosalt() {
+  const d = veri();
+  d.malzemeler = [];
+  delete d.oneriler;
+  delete d.imza;
+  dolap.hata = "";
+  kaydet();
+}
+
+export function temelDegistir() {
+  veri().temel = !temelVar();
+  kaydet();
+}
+
+export function tercihSec(t: string) {
+  const d = veri();
+  d.tercih = d.tercih === t ? "" : t;
+  kaydet();
+}
+
+/** Katalogdan dolabınla yapılabilecek tarifler (az eksik önde). */
+export const eslesenler = (): Eslesme[] => eslestir(icerik.tarifler, malzemeler(), temelVar());
+
+/** Şefin önerileri açık mı (sunucu ayarı). Kapalıyken yalnız katalog eşleşmeleri görünür. */
+export const sefOnerisiAcik = (): boolean => durum.dolap?.acik !== false;
+
+/** Şefin son önerileri. */
+export const oneriler = (): DolapOneri[] => kayit.dolap?.oneriler ?? [];
+/** Öneriler şimdiki malzemelerle mi istendi (değilse ekran "yeniden öner" der). */
+export const onerilerGuncel = (): boolean => !!kayit.dolap?.oneriler && kayit.dolap.imza === imza();
+
+/** Şeften dolaptaki malzemelerle 4 yemek önerisi ister. */
+export async function sefOnersin(): Promise<void> {
+  if (dolap.bekliyor !== null) return;
+  if (!malzemeler().length) {
+    dolap.hata = "Önce dolabına birkaç malzeme ekle.";
+    return;
+  }
+  dolap.bekliyor = "oneri";
+  dolap.hata = "";
+  const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih() });
+  dolap.bekliyor = null;
+  if (!r.ok || !r.oneriler?.length) {
+    dolap.hata = r.neden ?? "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?";
+    return;
+  }
+  const d = veri();
+  d.oneriler = r.oneriler;
+  d.imza = imza();
+  kaydet();
+  titres("basari");
+}
+
+/** Öneriyi şefin adım adım tarifine çevirir ve tarif ekranını açar. Bir kez çevrilir; sonra kayıtlı tarif açılır. */
+export async function oneriyiPisir(i: number): Promise<void> {
+  const o = oneriler()[i];
+  if (!o || dolap.bekliyor !== null) return;
+  const hazir = o.tarif_id ? desenler().find((p) => p.id === o.tarif_id) : null;
+  if (hazir) return git("tarif", hazir);
+  dolap.bekliyor = i;
+  dolap.hata = "";
+  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt } });
+  dolap.bekliyor = null;
+  if (!r.ok || !r.tarif) {
+    dolap.hata = r.neden ?? "Tarif şu an hazırlanamadı. Bir daha dener misin?";
+    return;
+  }
+  const p: Tarif = { ...r.tarif, desen: true, dolap: true };
+  // En çok EN_COK_TARIF dolap tarifi saklanır; okutulan kendi tarifler sayılmaz, silinmez.
+  const eskiDolap = desenler().filter((x) => x.dolap);
+  const atilacak = new Set(eskiDolap.slice(EN_COK_TARIF - 1).map((x) => x.id));
+  kayit.desenler = [p, ...desenler().filter((x) => !atilacak.has(x.id))];
+  o.tarif_id = p.id;
+  kaydet();
+  titres("basari");
+  git("tarif", p);
+}
+
+/** Şefin dolaptan hazırladığı tarifler, en yenisi başta. */
+export const dolapTarifleri = (): Tarif[] => desenler().filter((p) => p.dolap);
+
+/** Hazırlanmış dolap tarifini telefondan ve sunucudan siler. */
+export function dolapTarifiSil(p: Tarif) {
+  for (const o of oneriler()) if (o.tarif_id === p.id) delete o.tarif_id;
+  desenKaldir(p);
+  git("dolap", null);
+}

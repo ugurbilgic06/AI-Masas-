@@ -11,10 +11,15 @@ import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
+import { bosSecim, type Secim } from "../icerik/kesfet";
 import yedek from "../../../web/tarifler.json";
 
-export type Ekran = "mutfak" | "tarif" | "ders" | "son" | "abonelik" | "desen";
-export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
+export type Ekran = "mutfak" | "kesfet" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen";
+export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | null;
+/** Alt menünün sekmeleri, soldan sağa. */
+export const SEKMELER = ["mutfak", "kesfet", "dolap", "hesap"] as const;
+export type Sekme = (typeof SEKMELER)[number];
+export const sekmeMi = (e: Ekran): e is Sekme => (SEKMELER as readonly string[]).includes(e);
 
 export const kayit: Kayit = $state(kayitYukle());
 export const durum: Durum = $state(ilkDurum());
@@ -25,7 +30,11 @@ export const ui = $state({
   panel: null as Panel,
   bildirim: "",
   yuklendi: false,
+  /** Son açık sekme: tariften geri dönülen yer. */
+  sekme: "mutfak" as Sekme,
 });
+/** Keşfet ekranının arama ve süzgeçleri (ekrandan çıkıp dönünce korunur). */
+export const kesfet: Secim = $state(bosSecim());
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, tarif: null as Tarif | null });
 /** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
 export const davet: Davet = $state({ acik: false });
@@ -78,8 +87,34 @@ export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif) {
   ui.panel = null;
   ui.tarif = tarif;
   ui.ekran = ekran;
+  if (sekmeMi(ekran)) ui.sekme = ekran;
   durumCubugu(ekran === "ders");
   window.scrollTo(0, 0);
+}
+
+/** Keşfet'i bir kategoriyle (ya da boş) açar; liste en baştan başlar. */
+export function kesfeteGit(raf: string | null = null) {
+  Object.assign(kesfet, bosSecim(), { raf });
+  kaydirmalar.delete("kesfet");
+  git("kesfet", null);
+}
+
+// Ekranların kaydırma yeri: tariften dönünce liste kaldığı yerden açılır.
+const kaydirmalar = new Map<string, number>();
+/** Kaydırılan ekran kabına: {@attach kaydirmaYeri("kesfet")}. Yerini saklar, ekran yeniden açılınca geri getirir. */
+export function kaydirmaYeri(ad: string) {
+  return (el: HTMLElement) => {
+    const y = kaydirmalar.get(ad);
+    if (y) requestAnimationFrame(() => (el.scrollTop = y));
+    const kaydet = () => kaydirmalar.set(ad, el.scrollTop);
+    el.addEventListener("scroll", kaydet, { passive: true });
+    return () => el.removeEventListener("scroll", kaydet);
+  };
+}
+/** Açık sekmeye yeniden dokununca: liste en başa kayar. */
+export function basaKaydir(ad: string) {
+  kaydirmalar.delete(ad);
+  document.querySelector<HTMLElement>(".ekran")?.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 export function panelAc(p: Panel) {
@@ -91,6 +126,7 @@ export function geri() {
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
+  if (ui.ekran === "tarif") return git(ui.sekme, null);
   if (ui.ekran !== "mutfak") return git("mutfak");
   kucult();
 }
@@ -411,4 +447,4 @@ export async function verileriSil() {
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, git, tarifBul };
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul };

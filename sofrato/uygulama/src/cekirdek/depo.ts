@@ -3,6 +3,7 @@
 
 import { rastgeleId } from "./yardimci";
 import type { Katalog, Tarif } from "../icerik/tipler";
+import type { DolapOneri } from "./api";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
 export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
@@ -22,6 +23,9 @@ export type Kayit = {
   hatirlatma?: boolean;
   /** Kendi desenlerin (en yenisi başta). Tarifin bir kopyası da sunucuda bu cihaza bağlı durur. */
   desenler?: Tarif[];
+  /** Dolap: elindeki malzemeler, "temel malzemeler var" anahtarı, tercih ve şefin son önerileri. imza: önerilerin
+   *  hangi malzemelerle istendiği (malzemeler değişince öneriler "eski" görünür). */
+  dolap?: { malzemeler: string[]; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
 };
 
 const ANAHTAR = "sofrato";

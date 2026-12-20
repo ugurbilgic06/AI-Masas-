@@ -56,6 +56,8 @@ export type Tarif = {
   adimlar: Adim[];
   /** Kullanıcının kendi tarifinden okunan tarif (şimdilik kapalı): bu telefonda ve sunucuda bu cihaza bağlı durur. */
   desen?: boolean;
+  /** Şefin dolaptaki malzemelere göre hazırladığı tarif (desen gibi saklanır, desen: true ile birlikte gelir). */
+  dolap?: boolean;
 };
 
 export type Katalog = { surum?: number; raflar: Raf[]; tarifler: Tarif[] };

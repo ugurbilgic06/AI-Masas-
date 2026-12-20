@@ -1,8 +1,7 @@
 <script lang="ts">
-  // Hesap: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
-  import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
+  // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -52,7 +51,12 @@
   }
 </script>
 
-<Yaprak baslik="Hesap" kapat={geri}>
+<div class="ekran hesap" {@attach kaydirmaYeri("hesap")}>
+  <header class="ust-cubuk">
+    <h1 class="h1">Hesap</h1>
+  </header>
+
+  <div class="icerik">
   <section class="sure">
     <div class="sure-bas">
       <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : "Ücretsiz deneme"}</span>
@@ -179,9 +183,20 @@
   </section>
 
   <p class="surum">Sofrato {SURUM} · Vardan</p>
-</Yaprak>
+  </div>
+</div>
 
 <style>
+  .hesap .ust-cubuk {
+    min-height: 72px;
+    padding-top: 14px;
+  }
+
+  .icerik {
+    padding: 4px var(--kenar) calc(var(--menu) + 28px);
+    overflow-wrap: anywhere;
+  }
+
   .sure,
   .grup,
   .tehlike {

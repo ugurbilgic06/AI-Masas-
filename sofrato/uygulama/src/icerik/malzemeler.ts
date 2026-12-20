@@ -1,0 +1,270 @@
+// Dolap: malzeme sözlüğü ve "elindekilerle ne pişirebilirim" eşleştirmesi. Saf işlevler, telefonda çalışır.
+//
+// Tarif malzemeleri serbest yazıdır ("tereyağı ya da zeytinyağı", "tuz, karabiber, kimyon"). Her malzeme
+// "ya da" ile seçeneklere ayrılır; bir seçenekteki bütün kalemler elde varsa malzeme tamamdır. Kalemler bu
+// sözlükteki adlara çevrilir; sözlükte olmayan yazı olduğu gibi karşılaştırılır.
+
+import { sadelestir } from "./kesfet";
+import { malzemeOku, SERBEST, type Malzeme, type Tarif } from "./tipler";
+
+export type Grup = "sebze" | "et" | "sut" | "kiler" | "yesil" | "tatli" | "temel";
+
+export const GRUP_ADLARI: Record<Grup, string> = {
+  sebze: "Sebze",
+  et: "Et, tavuk, balık",
+  sut: "Süt ve yumurta",
+  kiler: "Kiler",
+  yesil: "Meyve ve yeşillik",
+  tatli: "Tatlı ve fırın",
+  temel: "Yağ ve baharat",
+};
+
+/** Sözlük kalemi: ad ekranda görünür; kelimeler tarif yazısında aranır (Türkçe harfler sade yazılabilir). */
+type KalemTanimi = { ad: string; grup: Grup; kelimeler?: string[]; haric?: string[]; temel?: boolean };
+
+const TANIMLAR: KalemTanimi[] = [
+  // sebze
+  { ad: "domates", grup: "sebze", haric: ["domates salçası", "domates suyu"] },
+  { ad: "biber", grup: "sebze", kelimeler: ["biber", "sivri biber", "yeşil biber", "kapya", "çarliston", "dolmalık biber"], haric: ["pul biber", "toz biber", "biber salçası", "isot"] },
+  { ad: "soğan", grup: "sebze", kelimeler: ["soğan", "arpacık"] },
+  { ad: "sarımsak", grup: "sebze" },
+  { ad: "patates", grup: "sebze" },
+  { ad: "havuç", grup: "sebze" },
+  { ad: "kabak", grup: "sebze", haric: ["bal kabağı"] },
+  { ad: "patlıcan", grup: "sebze" },
+  { ad: "karnabahar", grup: "sebze" },
+  { ad: "brokoli", grup: "sebze" },
+  { ad: "ıspanak", grup: "sebze" },
+  { ad: "mantar", grup: "sebze" },
+  { ad: "salatalık", grup: "sebze", kelimeler: ["salatalık", "hıyar"] },
+  { ad: "marul", grup: "sebze", kelimeler: ["marul", "kıvırcık"] },
+  { ad: "lahana", grup: "sebze" },
+  { ad: "pırasa", grup: "sebze" },
+  { ad: "bezelye", grup: "sebze" },
+  { ad: "taze fasulye", grup: "sebze" },
+  { ad: "mısır", grup: "sebze", haric: ["mısır unu", "mısır nişastası"] },
+  // et, tavuk, balık
+  { ad: "kıyma", grup: "et" },
+  { ad: "dana eti", grup: "et", kelimeler: ["dana eti", "dana", "antrikot", "bonfile", "biftek", "kuşbaşı", "kontrfile"], haric: ["dana füme", "dana kıyma", "dana jambon"] },
+  { ad: "kuzu eti", grup: "et", kelimeler: ["kuzu eti", "kuzu"] },
+  { ad: "tavuk", grup: "et", kelimeler: ["tavuk", "piliç", "tavuk göğsü", "tavuk but", "baget"], haric: ["tavuk suyu"] },
+  { ad: "balık", grup: "et", kelimeler: ["balık", "palamut", "levrek", "çipura", "hamsi", "istavrit", "somon", "uskumru", "lüfer", "mezgit", "alabalık", "ton balığı"] },
+  { ad: "karides", grup: "et" },
+  { ad: "sucuk", grup: "et" },
+  { ad: "pastırma", grup: "et" },
+  { ad: "füme et", grup: "et", kelimeler: ["füme", "pancetta", "guanciale", "bacon", "jambon"] },
+  // süt ve yumurta
+  { ad: "yumurta", grup: "sut" },
+  { ad: "süt", grup: "sut" },
+  { ad: "yoğurt", grup: "sut" },
+  { ad: "tereyağı", grup: "sut" },
+  { ad: "krema", grup: "sut" },
+  { ad: "beyaz peynir", grup: "sut", kelimeler: ["beyaz peynir", "lor", "tulum", "ezine", "feta"] },
+  { ad: "kaşar", grup: "sut", kelimeler: ["kaşar", "mozzarella", "cheddar", "gravyer"] },
+  { ad: "parmesan", grup: "sut", kelimeler: ["parmesan", "pecorino", "grana"] },
+  { ad: "labne", grup: "sut", kelimeler: ["labne", "krem peynir"] },
+  { ad: "mascarpone", grup: "sut" },
+  // kiler
+  { ad: "pirinç", grup: "kiler", haric: ["pirinç unu"] },
+  { ad: "bulgur", grup: "kiler" },
+  { ad: "makarna", grup: "kiler", kelimeler: ["makarna", "spagetti", "penne", "fettuccine", "linguine", "tagliatelle", "erişte", "burgu"] },
+  { ad: "mercimek", grup: "kiler" },
+  { ad: "nohut", grup: "kiler" },
+  { ad: "kuru fasulye", grup: "kiler", kelimeler: ["kuru fasulye", "barbunya"] },
+  { ad: "ekmek", grup: "kiler", kelimeler: ["ekmek", "galeta"] },
+  { ad: "yufka", grup: "kiler" },
+  { ad: "nişasta", grup: "kiler", kelimeler: ["nişasta", "pirinç unu"] },
+  { ad: "kabartma tozu", grup: "kiler" },
+  { ad: "bisküvi", grup: "kiler", kelimeler: ["bisküvi", "kedi dili"] },
+  { ad: "zeytin", grup: "kiler", haric: ["zeytin yağı"] },
+  { ad: "et suyu", grup: "kiler", kelimeler: ["et suyu", "tavuk suyu", "bulyon"] },
+  // meyve ve yeşillik
+  { ad: "limon", grup: "yesil", haric: ["limon kabuğu"] },
+  { ad: "maydanoz", grup: "yesil" },
+  { ad: "dereotu", grup: "yesil" },
+  { ad: "taze nane", grup: "yesil" },
+  { ad: "roka", grup: "yesil" },
+  { ad: "fesleğen", grup: "yesil" },
+  { ad: "biberiye", grup: "yesil" },
+  { ad: "elma", grup: "yesil" },
+  { ad: "muz", grup: "yesil" },
+  { ad: "çilek", grup: "yesil" },
+  { ad: "portakal", grup: "yesil" },
+  // tatlı ve fırın
+  { ad: "pudra şekeri", grup: "tatli" },
+  { ad: "bal", grup: "tatli", haric: ["bal kabağı"] },
+  { ad: "kakao", grup: "tatli" },
+  { ad: "çikolata", grup: "tatli" },
+  { ad: "vanilin", grup: "tatli", kelimeler: ["vanilin", "vanilya"] },
+  { ad: "tarçın", grup: "tatli" },
+  { ad: "ceviz", grup: "tatli" },
+  { ad: "fındık", grup: "tatli" },
+  { ad: "kahve", grup: "tatli", kelimeler: ["kahve", "espresso"] },
+  // temel: "Temel malzemeler var" açıkken elde sayılır
+  { ad: "su", grup: "temel", temel: true, haric: ["et suyu", "tavuk suyu", "limon suyu", "domates suyu"] },
+  { ad: "tuz", grup: "temel", temel: true },
+  { ad: "karabiber", grup: "temel", temel: true },
+  { ad: "pul biber", grup: "temel", temel: true, kelimeler: ["pul biber", "isot", "toz biber"] },
+  { ad: "kimyon", grup: "temel", temel: true },
+  { ad: "kekik", grup: "temel", temel: true },
+  { ad: "nane", grup: "temel", temel: true, haric: ["taze nane"] },
+  { ad: "sıvı yağ", grup: "temel", temel: true, kelimeler: ["sıvı yağ", "yağ", "ayçiçek", "kanola"], haric: ["zeytin yağı"] },
+  { ad: "zeytinyağı", grup: "temel", temel: true, kelimeler: ["zeytinyağı", "zeytin yağı"] },
+  { ad: "toz şeker", grup: "temel", temel: true, kelimeler: ["toz şeker", "şeker"], haric: ["pudra şekeri"] },
+  { ad: "un", grup: "temel", temel: true, kelimeler: ["un", "buğday unu"], haric: ["pirinç unu", "mısır unu"] },
+  { ad: "salça", grup: "temel", temel: true },
+  { ad: "sirke", grup: "temel", temel: true },
+];
+
+/** "Temel malzemeler var" anahtarının kapsadığı kalemler (ekranda anlatmak için). */
+export const TEMEL_ADLAR = TANIMLAR.filter((k) => k.temel).map((k) => k.ad);
+
+// Türkçe ekler: "domatesi", "biberler", "salçası" kalemin kendisi sayılır.
+const EK = "(?:lar|ler|lari|leri|i|u|si|su|in|un|nin|nun)?";
+const kacis = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const kelimeDeseni = (liste: string[]) => new RegExp(`(?:^| )(?:${liste.map((k) => kacis(sadelestir(k))).join("|")})${EK}(?= |$)`, "g");
+
+type Kalem = {
+  ad: string;
+  anahtar: string;
+  grup: Grup;
+  temel: boolean;
+  desen: RegExp;
+  haric: RegExp | null;
+  /** Kelimelerin sade biçimi ve ekranda yazılışı (aynı sırada). */
+  kelimeler: string[];
+  yazilis: string[];
+};
+
+const KALEMLER: Kalem[] = TANIMLAR.map((t) => {
+  const yazilis = t.kelimeler ?? [t.ad];
+  const kelimeler = yazilis.map(sadelestir);
+  return { ad: t.ad, anahtar: sadelestir(t.ad), grup: t.grup, temel: !!t.temel, desen: kelimeDeseni(yazilis), haric: t.haric ? kelimeDeseni(t.haric) : null, kelimeler, yazilis };
+});
+const KALEM_AD = new Map(KALEMLER.map((k) => [k.anahtar, k]));
+const tekKelime = (k: string) => new RegExp(`^${kacis(k)}${EK}$`);
+
+/** Hızlı ekleme düğmeleri: temel kalemler hariç, gruplara göre. */
+export const GRUPLAR: { grup: Grup; ad: string; kalemler: string[] }[] = (Object.keys(GRUP_ADLARI) as Grup[])
+  .filter((g) => g !== "temel")
+  .map((g) => ({ grup: g, ad: GRUP_ADLARI[g], kalemler: KALEMLER.filter((k) => k.grup === g).map((k) => k.ad) }));
+
+/** Yazıda geçen sözlük kalemleri (sade biçimde). */
+function kalemleriBul(sade: string): Kalem[] {
+  return KALEMLER.filter((k) => {
+    const metin = k.haric ? sade.replace(k.haric, " ") : sade;
+    k.desen.lastIndex = 0;
+    return k.desen.test(metin);
+  });
+}
+
+/** Kullanıcının yazdığı malzemenin kaydedilecek adı. Yazı tek bir sözlük kelimesiyse (ekiyle) o kelimenin düzgün
+ *  yazılışı ("Domatesler" → "domates", "somon" → "somon"); değilse yazdığı, küçük harfle ve kısaltılmış. */
+export function malzemeAdi(yazi: string): string {
+  const sade = sadelestir(yazi);
+  if (!sade) return "";
+  for (const k of KALEMLER) {
+    const i = k.kelimeler.findIndex((w) => tekKelime(w).test(sade));
+    if (i >= 0) return k.yazilis[i];
+  }
+  return yazi.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr").slice(0, 32);
+}
+
+/** Yazarken öneriler: sorguyla başlayan sözlük adları ve kelimeleri (eklenmiş olanlar hariç). */
+export function malzemeOner(sorgu: string, elde: string[], n = 6): string[] {
+  const q = sadelestir(sorgu);
+  if (!q) return [];
+  const var_ = new Set(elde.map(sadelestir));
+  const puanli = new Map<string, number>();
+  for (const k of KALEMLER) {
+    k.kelimeler.forEach((w, i) => {
+      const ad = k.yazilis[i];
+      if (var_.has(w) || puanli.has(ad)) return;
+      const p = (w.startsWith(q) ? 2 : w.includes(" " + q) ? 1 : 0) + (w === k.anahtar ? 0.5 : 0);
+      if (p >= 1) puanli.set(ad, p);
+    });
+  }
+  return [...puanli].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).slice(0, n).map((x) => x[0]);
+}
+
+/** Elde olan bir yazının karşılığı sözlük kalemleri (yoksa boş: serbest yazı olarak karşılaştırılır). */
+function eldeKalemleri(sade: string): Kalem[] {
+  const tam = KALEM_AD.get(sade);
+  return tam ? [tam] : kalemleriBul(sade);
+}
+
+// "domates ya da biber salçası" = "domates salçası ya da biber salçası": baş ad öndeki tek kelimelere de eklenir.
+const BAS_AD = new Set(["salcasi", "yagi", "unu", "peyniri", "sekeri", "suyu"]);
+function secenekler(sade: string): string[] {
+  const s = sade.split(/ (?:ya da|veya) /).map((x) => x.trim()).filter(Boolean);
+  if (s.length > 1) {
+    const son = s[s.length - 1].split(" ");
+    const bas = son[son.length - 1];
+    if (son.length >= 2 && BAS_AD.has(bas) && s.slice(0, -1).every((x) => !x.includes(" "))) {
+      return [...s.slice(0, -1).map((x) => `${x} ${bas}`), s[s.length - 1]];
+    }
+  }
+  return s;
+}
+
+export type Eslesme = {
+  tarif: Tarif;
+  /** Eksik ana malzemeler (tarifteki yazısıyla). */
+  eksik: string[];
+  /** Eksik süs ve tat malzemeleri (porsiyonla ölçeklenmeyenler: limon dilimi, maydanoz, kakao). */
+  yanEksik: string[];
+  /** Dolaptan bu tarifte kullanılanlar (temel malzemeler hariç). */
+  kullanilan: string[];
+  /** 0-1: ağırlıklı tamamlık. */
+  oran: number;
+};
+
+/** Bir tarifin dolapla eşleşmesi. elde: malzemeAdi ile kaydedilmiş adlar. */
+export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme {
+  const eldeKalem = new Set<string>();
+  const serbest: string[] = [];
+  for (const s of elde.map(sadelestir).filter(Boolean)) {
+    const k = eldeKalemleri(s);
+    if (k.length) k.forEach((x) => eldeKalem.add(x.anahtar));
+    else serbest.push(s);
+  }
+  const kullanilan = new Set<string>();
+  const eksik: string[] = [];
+  const yanEksik: string[] = [];
+  let toplam = 0;
+  let tamam = 0;
+
+  for (const ham of p.malzemeler as (Malzeme | string)[]) {
+    const m = malzemeOku(ham);
+    const yan = m.olcekleme === false;
+    const agirlik = yan ? 0.35 : 1;
+    toplam += agirlik;
+    let karsilandi = false;
+    for (const secenek of secenekler(sadelestir(m.ad))) {
+      const kalemler = kalemleriBul(secenek);
+      const ok = kalemler.length
+        ? kalemler.every((k) => eldeKalem.has(k.anahtar) || (temel && k.temel))
+        : serbest.some((s) => (" " + secenek + " ").includes(" " + s + " ") || (" " + s + " ").includes(" " + secenek + " "));
+      if (ok) {
+        karsilandi = true;
+        for (const k of kalemler) if (eldeKalem.has(k.anahtar) && !k.temel) kullanilan.add(k.ad);
+        if (!kalemler.length) kullanilan.add(m.ad);
+        break;
+      }
+    }
+    if (karsilandi) tamam += agirlik;
+    else (yan ? yanEksik : eksik).push(m.ad);
+  }
+  return { tarif: p, eksik, yanEksik, kullanilan: [...kullanilan], oran: toplam ? tamam / toplam : 0 };
+}
+
+/** Dolaptaki malzemelerle yapılabilecek tarifler: en az bir malzemen kullanılıyor ve en çok `enCokEksik` ana
+ *  malzeme eksik. Sıra: az eksik, çok kullanılan, yüksek oran. */
+export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, enCokEksik = 3): Eslesme[] {
+  if (!elde.length) return [];
+  return tarifler
+    .filter((p) => p.id !== SERBEST && p.malzemeler.length > 0)
+    .map((p) => tarifEslestir(p, elde, temel))
+    .filter((e) => e.kullanilan.length > 0 && e.eksik.length <= enCokEksik)
+    .sort((a, b) => a.eksik.length - b.eksik.length || b.kullanilan.length - a.kullanilan.length || b.oran - a.oran);
+}

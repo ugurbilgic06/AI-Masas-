@@ -46,6 +46,8 @@
   --ust: env(safe-area-inset-top, 0px);
   --alt: env(safe-area-inset-bottom, 0px);
   --kenar: clamp(18px, 5.1vw, 32px);
+  /* Alt menünün yüksekliği (güvenli alan dahil): sekme ekranları altta bu kadar boşluk bırakır. */
+  --menu: calc(64px + var(--alt));
   --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
   --hizli: 120ms;
 }

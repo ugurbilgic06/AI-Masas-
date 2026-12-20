@@ -18,6 +18,8 @@ export type Durum = {
   planlar?: { sef_dk?: number; bassef_dk?: number };
   yenilenme?: number;
   desen?: DesenHakki;
+  /** Dolap: şefin önerileri açık mı (kapalıyken katalog eşleştirmesi yine çalışır). */
+  dolap?: { acik: boolean };
 };
 
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
@@ -141,5 +143,30 @@ export async function sunucudaSil(cihaz: string): Promise<boolean> {
     return r.ok;
   } catch {
     return false;
+  }
+}
+
+/** Şefin dolaba göre önerisi. tarif_id: öneri tarife çevrildiyse telefondaki tarifin kimliği (yalnız uygulamada). */
+export type DolapOneri = { baslik: string; alt: string; sure_dk: number; seviye: string; kullanilan: string[]; eksik: string[]; tarif_id?: string };
+export type DolapSonucu = { ok: boolean; kod?: string; neden?: string; oneriler?: DolapOneri[]; tarif?: Tarif };
+type DolapGovde = { cihaz: string; malzemeler: string[]; temel: boolean; tercih?: string; oneri?: { baslik: string; alt: string } };
+
+/** Dolap: "oneri" 4 yemek önerisi, "tarif" seçilen öneriden adım adım tarif. Model 5-20 sn sürebilir. */
+export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Promise<DolapSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 90_000);
+  try {
+    const r = await fetch(`${API}/api/dolap/${tur}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(govde),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DolapSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
+  } catch {
+    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  } finally {
+    clearTimeout(z);
   }
 }
