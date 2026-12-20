@@ -5,6 +5,9 @@ Telefon iki saniyede bir kamera karesi ve mikrofon sesini gönderir; hoca (Gemin
 üzerinden) sesli ipucu verir, en önemli ipucunu ekrana yazar, prova sonunda karne çıkarır.
 Türkçe (İnsan Oku) ve İngilizce (Read Anybody) aynı kodla çalışır.
 
+Adı (Mirac 20 Ara 2026 17.01 Amsterdam, kart): **Beden Dili Koçu** / **Body Language Coach**. Uygulamaya giren
+gizlilik metni taslağı `taslak/gizlilik-1.2.0.html` (Mirac onayıyla `web/gizlilik.html` olur).
+
 Karar: Mirac 20 Ara 2026 02.19 UTC "Görüntülü hoca, 20 USD deneme" seçti, 02.20 UTC "hemen kuralım,
 yarın 1-2 kişiyle denerim" dedi. Mağazaya gönderim ve satış açma ayrıca Mirac'ın yazılı onayıyla.
 
@@ -52,17 +55,23 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
-## Uygulama sayfası ve köprü (web 0.2.1)
+## Uygulama sayfası ve köprü (web 0.2.1, 0.2.2 eklemeleri)
 
 - Uygulamada sayfa paketin içinden açılır (ör. `canli/index.html`; `web/` klasöründeki `index.html`,
   `uygulama.js`, `mikrofon.js`, `stil.css`, `simge.svg`). Capacitor kabuğu sezilince istekler
   `https://canli.insanoku.com`'a gider, dil düğmesi gizlenir (dil uygulamadan gelir), gizlilik bağlantısı
   sunucudaki `/gizlilik` olur. Sitede aynı ekran `?uygulama=1` ile denenir.
-- Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&donus=<ana sayfa>]`.
+- Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&satis=0][&donus=<ana sayfa>]`.
   `uye` İnsan Oku'nun RevenueCat appUserID'sidir (yoksa verilmez; cihaz kimliği sayfada üretilir ve
-  `localStorage`'da kalır). `donus` verilmezse `../index.html`.
+  `localStorage`'da kalır). `donus` verilmezse `../index.html`; göreli adres ve sorgu kabul edilir
+  (ör. `../index.html?acilis=0`, URL kodlanmış verilir), `//alan` ya da şemalı adres kabul edilmez.
+- `satis=0` (ya da köprüde `IOCanli.satis = false`): satışın kapalı olduğu bölüm (ör. İngilizce bölüm).
+  Dakika bitince ek paket ve Pro/Ultra düğmeleri gösterilmez, metin satın almadan söz etmez.
+- Dönüş düğmesi giriş, dakika bitti ve "Prova durdu" ekranlarında görünür (bağlantı yokken de çıkılır).
+  Kamera izni reddedilince uygulamada telefonun Ayarlar bölümü söylenir.
 - Dakika bitince "ek paket" ekranı açılır. Uygulama sayfaya `window.IOCanli` köprüsünü koyarsa:
-  - `ekPaketAl(ürün)` → alım bitince `{uye}`; vazgeçilirse `{iptal: true}` (ya da hata).
+  - `ekPaketAl(ürün)` → alım bitince `{uye}`; vazgeçilirse `{iptal: true}` (ya da hata). Kullanıcıya
+    gösterilecek bir hata varsa `{iptal: true, ileti: "<kısa metin>"}`: ileti dakika bitti ekranında yazılır.
   - `uyelikAc()` → Pro/Ultra ekranı; aynı dönüş biçimi.
   - `fiyatlar([ürün])` → `{ürün: "99,99 ₺"}` (mağazanın yerel fiyatı, düğmede gösterilir).
   Alımdan sonra sayfa `/api/hak?yokla=1` ile RevenueCat'i hemen okur (gecikirse 4 sn sonra bir kez daha).

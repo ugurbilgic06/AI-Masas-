@@ -109,6 +109,50 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     await ctx.close();
   }
 
+  // 3b) Satışı kapalı bölüm (köprüde satis: false) ve sorgulu dönüş adresi
+  {
+    const { ctx, page } = await yeniSayfa(() => {
+      window.IOCanli = { satis: false, ekPaketAl: async () => ({ iptal: true }), uyelikAc: async () => ({ iptal: true }) };
+    });
+    await page.goto(`${TABAN}/?uygulama=1&dil=en&donus=..%2Findex.html%3Facilis%3D0`);
+    await page.waitForSelector("#ekran-hak:not([hidden])", { timeout: 8000 });
+    const metin = await page.textContent("#hak-metin");
+    const paket = await page.$$eval("#ek-paketler li", (e) => e.length);
+    yaz("satış kapalı: paket ve üyelik düğmesi yok, satışsız metin", paket === 0 && (await page.isHidden("#uyelik-ac")) && (await page.isHidden("#ek-yakinda")) && /aren't available here yet/.test(metin), metin);
+    yaz("mesaj ekranında da dönüş düğmesi var", (await page.$eval("#ekran-mesaj [data-donus]", (b) => !b.hidden)));
+    await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u7-satissiz.png" });
+    await Promise.all([page.waitForURL(/acilis=0/, { timeout: 5000 }), page.click("#ekran-hak footer [data-donus]")]);
+    yaz("dönüş adresi sorguyla", page.url().endsWith("/index.html?acilis=0"), page.url());
+    await ctx.close();
+  }
+
+  // 3c) Köprüsüz, satis=0 adreste; başka siteye dönüş adresi kabul edilmez
+  {
+    const { ctx, page } = await yeniSayfa();
+    await page.goto(`${TABAN}/?uygulama=1&dil=tr&satis=0&donus=%2F%2Fornek.example%2Fx`);
+    await page.waitForSelector("#ekran-hak:not([hidden])", { timeout: 8000 });
+    const metin = await page.textContent("#hak-metin");
+    yaz("satis=0: satışsız Türkçe metin, paket yok", /Bu bölümde ek dakika henüz yok/.test(metin) && (await page.$$eval("#ek-paketler li", (e) => e.length)) === 0, metin);
+    const donus = await page.evaluate(() => DONUS);
+    yaz("//alan dönüş adresi reddedilir", donus === "../index.html", donus);
+    await ctx.close();
+  }
+
+  // 3d) Köprü hata iletisi döndürür: ileti dakika bitti ekranında görünür
+  {
+    const { ctx, page } = await yeniSayfa(() => {
+      window.IOCanli = { ekPaketAl: async () => ({ iptal: true, ileti: "Mağaza şu an yanıt vermiyor. Biraz sonra tekrar dene." }) };
+    });
+    await page.goto(`${TABAN}/?uygulama=1&dil=tr`);
+    await page.waitForSelector("#ekran-hak:not([hidden])", { timeout: 8000 });
+    await page.click("#ek-paketler button >> nth=0");
+    await page.waitForSelector("#hak-ileti:not([hidden])", { timeout: 5000 });
+    yaz("köprü iletisi gösteriliyor", (await page.textContent("#hak-ileti")).startsWith("Mağaza şu an yanıt vermiyor"), await page.textContent("#hak-ileti"));
+    await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u8-ileti.png" });
+    yaz("3b-3d sayfalarında konsol hatası yok", page.hatalar.length === 0, page.hatalar.join(" / "));
+    await ctx.close();
+  }
+
   // 4) Uygulama kabuğu taklidi (Capacitor): sunucu adresi, dil düğmesi gizli, gizlilik bağlantısı sunucuda
   {
     const { ctx, page } = await yeniSayfa(() => {

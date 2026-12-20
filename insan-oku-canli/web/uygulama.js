@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.2.1";
+const SURUM = "0.2.2";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -13,7 +13,11 @@ const IZIN_SURUM = 1; // izin metni değişirse artırılır, kullanıcı yenide
 const Q0 = new URLSearchParams(location.search);
 // Uygulama modu: erişim kodu yok; kalan dakikalar cihaz ve üyelik kimliğiyle sunucudan okunur (sitede ?uygulama=1 ile denenir).
 const UYGULAMA = KABUK || Q0.get("uygulama") === "1";
-const DONUS = /^[\w./#-]{1,80}$/.test(Q0.get("donus") || "") ? Q0.get("donus") : "../index.html"; // İnsan Oku ana sayfası
+// İnsan Oku ana sayfası. Uygulama "donus" ile başka bir göreli adres verebilir (ör. ../index.html?acilis=0, kodlanmış);
+// başka bir siteye (//alan, şema) gidilemez.
+const DONUS_GELEN = Q0.get("donus") || "";
+const DONUS = /^(?!\/\/)[\w./?=&#-]{1,120}$/.test(DONUS_GELEN) ? DONUS_GELEN : "../index.html";
+const donusAdresi = (hash) => DONUS.split("#")[0] + "#" + hash;
 const HAK_KODLARI = new Set(["hak_yok", "ucretsiz_tavan", "ag_tavan", "kota"]);
 const UYE_BICIM = /^[A-Za-z0-9._:-]{8,100}$/;
 const enc = encodeURIComponent;
@@ -27,8 +31,8 @@ const M = {
     marka: "İnsan Oku",
     dil_dugme: "English",
     deneme_rozet: "Kapalı deneme",
-    baslik: "Canlı beden dili hocası",
-    alt: "Kameranı aç ve prova yap. Hoca duruşuna, bakışına ve ellerine bakıp sesli ipucu verir.",
+    baslik: "Beden Dili Koçu",
+    alt: "Kameranı aç ve prova yap. Koç duruşuna, bakışına ve ellerine bakıp sesli ipucu verir.",
     kod_baslik: "Erişim kodu",
     kod_yer: "Örnek: AB12CD",
     kod_dugme: "Devam",
@@ -38,8 +42,10 @@ const M = {
     plan_pro: "Pro",
     plan_ultra: "Ultra",
     plan_ek: "Ek dakika",
-    hak_baslik: "Canlı hoca dakikan bitti",
+    hak_baslik: "Beden Dili Koçu dakikan bitti",
     hak_bos: "Ek dakika alarak provaya hemen devam edebilir ya da Pro veya Ultra üyelikle her ay yeni dakika kazanabilirsin.",
+    hak_satissiz: "Bu bölümde ek dakika henüz yok. Açıldığında bu ekranda göreceksin.",
+    tavan_satissiz: "Ücretsiz denemeler bugünlük doldu. Yarın tekrar dene.",
     ek_dugme: (dk) => `${dk} dakika ekle`,
     ek_aciklama: "Tek seferlik alım. 12 ay geçerli; önce aylık dakikaların kullanılır.",
     ek_yakinda: "Ek dakika satışı çok yakında açılıyor.",
@@ -51,14 +57,14 @@ const M = {
     gizlilik: "Gizlilik bilgisi",
     izin_baslik: "Başlamadan önce",
     izin_1: "Prova sırasında telefonunun ön kamerası ve mikrofonu açık olur.",
-    izin_2: "Hocanın seni görüp yanıt verebilmesi için iki saniyede bir kamera karesi ve sesin, yapay zekâ hizmetini sağlayan Google'a (Gemini) OpenRouter üzerinden aktarılır. Bu iki şirket ABD'dedir.",
+    izin_2: "Koçun seni görüp yanıt verebilmesi için iki saniyede bir kamera karesi ve sesin, yapay zekâ hizmetini sağlayan Google'a (Gemini) OpenRouter üzerinden aktarılır. Bu iki şirket ABD'dedir.",
     izin_3: "İnsan Oku görüntünü ve sesini kaydetmez. Yalnız prova süresi gibi kullanım bilgisi tutulur.",
-    izin_4: "Hoca yapay zekâdır ve yanılabilir. Yalnız görünen davranışı yorumlar; duygu, niyet ya da yalan tespiti yapmaz.",
+    izin_4: "Koç yapay zekâdır ve yanılabilir. Yalnız görünen davranışı yorumlar; duygu, niyet ya da yalan tespiti yapmaz.",
     izin_yas: "18 yaşından büyüğüm.",
     izin_riza: "Kamera görüntümün ve sesimin bu amaçla yurt dışındaki bu hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.",
     izin_dugme: "Kabul et ve başla",
-    durum: { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Hoca konuşuyor", dusunuyor: "Hoca bakıyor…", kapali: "Bağlantı yok" },
-    ai_etiket: "Yapay zekâ hoca · yanılabilir",
+    durum: { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Koç konuşuyor", dusunuyor: "Koç bakıyor…", kapali: "Bağlantı yok" },
+    ai_etiket: "Yapay zekâ koç · yanılabilir",
     bildir: "Bildir",
     mik: "Mikrofon",
     kontrol: "Nasıl görünüyorum?",
@@ -69,17 +75,18 @@ const M = {
     iyi: "İyi gidenler",
     gelistir: "Geliştir",
     alistirma: "Bir sonraki prova için",
-    karne_not: "Bu karne yapay zekâ hocanın gözlemidir; yalnız görünen davranışa dayanır.",
+    karne_not: "Bu karne yapay zekâ koçun gözlemidir; yalnız görünen davranışa dayanır.",
     yeni: "Yeni prova",
     tekrar: "Başa dön",
     mesaj_baslik: "Prova durdu",
     izin_yok: "Kamera ve mikrofon izni olmadan prova başlamaz. Tarayıcı ayarlarından bu siteye kamera ve mikrofon izni verip tekrar dene.",
+    izin_yok_uyg: "Kamera ve mikrofon izni olmadan prova başlamaz. Telefonunun Ayarlar bölümünden bu uygulamaya kamera ve mikrofon izni verip tekrar dene.",
     baglanti_yok: "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
     karne_yok: "Bu prova için karne çıkmadı. Biraz daha uzun bir prova dene.",
     sessiz_uyari: "Sessiz kaldın. Bir şey söylemezsen prova 30 saniye içinde duracak.",
     sessiz_bitti: "Uzun süre sessiz kaldığın için provayı durdurdum.",
-    bildir_baslik: "Hocayı bildir",
-    bildir_aciklama: "Hocanın söylediği bir şey yanlış, kırıcı ya da uygunsuzsa bize bildir. Hocanın son cümleleri bildirimle gönderilir; görüntün ve sesin gönderilmez.",
+    bildir_baslik: "Koçu bildir",
+    bildir_aciklama: "Koçun söylediği bir şey yanlış, kırıcı ya da uygunsuzsa bize bildir. Koçun son cümleleri bildirimle gönderilir; görüntün ve sesin gönderilmez.",
     bildir_nedenler: ["Yanlış ya da uydurma", "Kırıcı ya da uygunsuz", "Duygu ya da niyet yorumu yaptı", "Diğer"],
     bildir_not: "Not (isteğe bağlı)",
     gonder: "Gönder",
@@ -88,19 +95,19 @@ const M = {
     bildir_hata: "Bildirim gönderilemedi.",
     meta: (ad, dk) => `${ad} · ${dk} dk`,
     senaryolar: {
-      gorusme: ["İş görüşmesi", "Hoca görüşmeci olur, soru sorar; her cevaptan sonra kısa not verir."],
-      sunum: ["Sunum", "Bir dakikalık sunum yap; hoca sonunda duruşunu ve anlatımını değerlendirir."],
-      tanisma: ["İlk tanışma", "Kendini tanıt; hoca gülümsemene, bakışına ve duruşuna bakar."],
+      gorusme: ["İş görüşmesi", "Koç görüşmeci olur, soru sorar; her cevaptan sonra kısa not verir."],
+      sunum: ["Sunum", "Bir dakikalık sunum yap; koç sonunda duruşunu ve anlatımını değerlendirir."],
+      tanisma: ["İlk tanışma", "Kendini tanıt; koç gülümsemene, bakışına ve duruşuna bakar."],
       zor: ["Zor konuşma", "Zam istemek ya da geri bildirim vermek gibi zor bir konuşmayı prova et."],
-      satis: ["Satış ve ikna", "Fikrini 60 saniyede anlat; hoca müşteri olur ve itiraz eder."],
-      serbest: ["Serbest", "Neyi çalışmak istediğini söyle, hoca ona göre yönlendirir."],
+      satis: ["Satış ve ikna", "Fikrini 60 saniyede anlat; koç müşteri olur ve itiraz eder."],
+      serbest: ["Serbest", "Neyi çalışmak istediğini söyle, koç ona göre yönlendirir."],
     },
   },
   en: {
     marka: "Read Anybody",
     dil_dugme: "Türkçe",
     deneme_rozet: "Private beta",
-    baslik: "Live body language coach",
+    baslik: "Body Language Coach",
     alt: "Turn on your camera and practice. The coach watches your posture, eye contact and hands and gives you spoken tips.",
     kod_baslik: "Access code",
     kod_yer: "Example: AB12CD",
@@ -111,8 +118,10 @@ const M = {
     plan_pro: "Pro",
     plan_ultra: "Ultra",
     plan_ek: "Extra minutes",
-    hak_baslik: "Your live coach minutes are used up",
+    hak_baslik: "Your Body Language Coach minutes are used up",
     hak_bos: "Buy extra minutes to keep practicing right away, or get new minutes every month with Pro or Ultra.",
+    hak_satissiz: "Extra minutes aren't available here yet. You'll see them on this screen when they are.",
+    tavan_satissiz: "Free trials are used up for today. Please try again tomorrow.",
     ek_dugme: (dk) => `Add ${dk} minutes`,
     ek_aciklama: "One-time purchase. Valid for 12 months; your monthly minutes are used first.",
     ek_yakinda: "Extra minutes will be available very soon.",
@@ -147,6 +156,7 @@ const M = {
     tekrar: "Back to start",
     mesaj_baslik: "Practice stopped",
     izin_yok: "Practice can't start without camera and microphone access. Allow both for this site in your browser settings and try again.",
+    izin_yok_uyg: "Practice can't start without camera and microphone access. Allow both for this app in your phone's Settings and try again.",
     baglanti_yok: "Couldn't connect. Check your internet and try again.",
     karne_yok: "No report for this practice. Try a slightly longer one.",
     sessiz_uyari: "You've been quiet. If you don't say something, practice stops in 30 seconds.",
@@ -205,7 +215,7 @@ let HAK = null; // uygulama modu: son /api/hak yanıtı
 // ---------- ekran ----------
 function metinleriYaz() {
   document.documentElement.lang = D.dil;
-  document.title = D.dil === "en" ? "Read Anybody · Live Coach" : "İnsan Oku · Canlı Hoca";
+  document.title = D.dil === "en" ? "Read Anybody · Body Language Coach" : "İnsan Oku · Beden Dili Koçu";
   $$("[data-m]").forEach((e) => {
     const v = t(e.dataset.m);
     if (typeof v === "string") e.textContent = v;
@@ -351,11 +361,19 @@ async function hakKontrol(yokla = false) {
   goster("giris");
   return true;
 }
+// Satışın kapalı olduğu bölüm (ör. uygulamanın İngilizce bölümü): uygulama sayfayı "satis=0" ile açar ya da
+// köprüde IOCanli.satis = false verir. O zaman ek paket ve üyelik düğmeleri gösterilmez.
+const satisKapali = () => Q0.get("satis") === "0" || !!(window.IOCanli && window.IOCanli.satis === false);
 function hakEkrani(j) {
-  $("#hak-metin").textContent = j.kod === "ucretsiz_tavan" || j.kod === "ag_tavan" ? j.neden || t("hak_bos") : t("hak_bos");
+  const kapali = satisKapali();
+  const tavan = (j.kod === "ucretsiz_tavan" || j.kod === "ag_tavan") && j.neden;
+  // Sunucunun "ucretsiz_tavan" iletisi ek dakika almayı önerir: satış kapalıyken yerine satışsız metin yazılır.
+  $("#hak-metin").textContent = !kapali ? (tavan ? j.neden : t("hak_bos")) : j.kod === "ucretsiz_tavan" ? t("tavan_satissiz") : tavan ? j.neden : t("hak_satissiz");
+  $("#hak-ileti").hidden = true;
   const ul = $("#ek-paketler");
   ul.textContent = "";
-  for (const p of j.urunler || []) {
+  const urunler = kapali ? [] : j.urunler || [];
+  for (const p of urunler) {
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
@@ -370,9 +388,10 @@ function hakEkrani(j) {
     li.append(b);
     ul.append(li);
   }
-  $("#ek-yakinda").hidden = (j.urunler || []).length > 0;
+  $("#ek-yakinda").hidden = kapali || urunler.length > 0;
+  if (UYGULAMA) $("#uyelik-ac").hidden = kapali || (!KABUK && !window.IOCanli);
   goster("hak");
-  fiyatlariYaz(j.urunler || []);
+  fiyatlariYaz(urunler);
 }
 // Mağaza fiyatı (yerel para birimiyle) uygulamanın köprüsünden gelir: IOCanli.fiyatlar([ürün]) → {ürün: "99,99 ₺"}.
 async function fiyatlariYaz(urunler) {
@@ -393,12 +412,21 @@ async function fiyatlariYaz(urunler) {
 // tanımlıysa (window.IOCanli.ekPaketAl) doğrudan çağrılır; değilse ana sayfaya "#canli-ek=<ürün>" ile gidilir,
 // ana sayfa alımdan sonra buraya "?uye=<kimlik>&yokla=1" ile döner.
 // Köprü sözleşmesi: alım tamamlanınca {uye: "<üyelik kimliği>"} döner; vazgeçilirse {iptal: true} ya da hata.
+// Hata kullanıcıya gösterilecekse {iptal: true, ileti: "<kısa metin>"} döner; ileti hak ekranında yazılır.
 async function kopruSonucu(is) {
   let s = null;
   try {
     s = await is();
   } catch {}
-  if (!s || s.iptal) return hakKontrol();
+  if (!s || s.iptal) {
+    const ileti = s && typeof s.ileti === "string" ? s.ileti.trim().slice(0, 200) : "";
+    const sonuc = await hakKontrol();
+    if (ileti && !$("#ekran-hak").hidden) {
+      $("#hak-ileti").textContent = ileti;
+      $("#hak-ileti").hidden = false;
+    }
+    return sonuc;
+  }
   if (UYE_BICIM.test(s.uye || "")) {
     D.uye = s.uye;
     kaydet();
@@ -408,12 +436,12 @@ async function kopruSonucu(is) {
 async function ekPaketAl(urun) {
   const k = window.IOCanli;
   if (k && typeof k.ekPaketAl === "function") return kopruSonucu(() => k.ekPaketAl(urun));
-  location.href = DONUS + "#canli-ek=" + enc(urun);
+  location.href = donusAdresi("canli-ek=" + enc(urun));
 }
 async function uyelikAc() {
   const k = window.IOCanli;
   if (k && typeof k.uyelikAc === "function") return kopruSonucu(() => k.uyelikAc());
-  location.href = DONUS + "#uyelik";
+  location.href = donusAdresi("uyelik");
 }
 const yenile = () => (UYGULAMA ? hakKontrol() : kodKontrol(D.kod));
 
@@ -492,7 +520,7 @@ class Prova {
       await this.sesHatti();
     } catch (e) {
       console.warn(e);
-      this.bitir(t("izin_yok"), "izin");
+      this.bitir(t(KABUK ? "izin_yok_uyg" : "izin_yok"), "izin");
       return;
     }
     this.uyanikTut();

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.1";
+const SURUM = "0.2.2";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -44,48 +44,48 @@ const VARSAYILAN = {
 
 const MESAJ = {
   tr: {
-    kapali: "Canlı hoca şu an kapalı.",
-    anahtar_yok: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene.",
+    kapali: "Beden Dili Koçu şu an kapalı.",
+    anahtar_yok: "Beden Dili Koçu henüz açılmadı. Biraz sonra tekrar dene.",
     kod: "Erişim kodu geçersiz.",
     kod_cok: "Çok fazla yanlış deneme oldu. Bir saat sonra tekrar dene.",
     kota: "Bu kodun deneme süresi doldu.",
     acik_oturum: "Bu kodla açık bir prova var. Önce onu bitir.",
-    gunluk_tavan: "Canlı hoca bugünkü deneme süresini doldurdu. Yarın tekrar dene.",
-    tavan: "Deneme bütçesi doldu, canlı hoca durduruldu.",
-    yukari: "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.",
+    gunluk_tavan: "Beden Dili Koçu bugünkü deneme süresini doldurdu. Yarın tekrar dene.",
+    tavan: "Deneme bütçesi doldu, Beden Dili Koçu durduruldu.",
+    yukari: "Koç şu an bağlanamıyor. Biraz sonra tekrar dene.",
     koptu: "Bağlantı koptu, yeniden bağlanıyorum.",
     sunucu: "Beklenmeyen bir sorun oldu. Tekrar dene.",
     sure: "Bu provanın süresi doldu.",
-    uygulama_kapali: "Canlı hoca uygulamada çok yakında açılıyor.",
-    hak_yok: "Canlı hoca dakikan kalmadı. Ek dakika alabilir ya da üyeliğini yükseltebilirsin.",
-    hak_bitti: "Canlı hoca dakikan bitti. Ek dakika alarak devam edebilirsin.",
+    uygulama_kapali: "Beden Dili Koçu uygulamada çok yakında açılıyor.",
+    hak_yok: "Beden Dili Koçu dakikan kalmadı. Ek dakika alabilir ya da üyeliğini yükseltebilirsin.",
+    hak_bitti: "Beden Dili Koçu dakikan bitti. Ek dakika alarak devam edebilirsin.",
     ucretsiz_tavan: "Ücretsiz denemeler bugünlük doldu. Yarın tekrar dene ya da ek dakika al.",
     ag_tavan: "Bu ağdan bugünkü ücretsiz deneme süresi doldu. Yarın tekrar dene.",
     acik_oturum_uye: "Başka bir cihazda açık bir provan var. Önce onu bitir.",
     cihaz: "Uygulama kimliği okunamadı. Uygulamayı kapatıp yeniden aç.",
-    bolge_kapali: "Canlı hoca bulunduğun ülkede henüz kullanılamıyor.",
+    bolge_kapali: "Beden Dili Koçu bulunduğun ülkede henüz kullanılamıyor.",
   },
   en: {
-    kapali: "The live coach is closed right now.",
-    anahtar_yok: "The live coach is not open yet. Please try again a little later.",
+    kapali: "The Body Language Coach is closed right now.",
+    anahtar_yok: "The Body Language Coach is not open yet. Please try again a little later.",
     kod: "This access code is not valid.",
     kod_cok: "Too many wrong attempts. Please try again in an hour.",
     kota: "This code's trial time is used up.",
     acik_oturum: "A practice session is already open with this code. Finish it first.",
-    gunluk_tavan: "The live coach has used today's trial time. Please try again tomorrow.",
-    tavan: "The trial budget is used up, so the live coach has stopped.",
+    gunluk_tavan: "The Body Language Coach has used today's trial time. Please try again tomorrow.",
+    tavan: "The trial budget is used up, so the Body Language Coach has stopped.",
     yukari: "The coach can't connect right now. Please try again a little later.",
     koptu: "The connection dropped, reconnecting.",
     sunucu: "Something unexpected went wrong. Please try again.",
     sure: "This practice session's time is up.",
-    uygulama_kapali: "The live coach is coming to the app very soon.",
-    hak_yok: "You have no live coach minutes left. You can buy extra minutes or upgrade your membership.",
-    hak_bitti: "Your live coach minutes are used up. You can buy extra minutes to continue.",
+    uygulama_kapali: "The Body Language Coach is coming to the app very soon.",
+    hak_yok: "You have no Body Language Coach minutes left. You can buy extra minutes or upgrade your membership.",
+    hak_bitti: "Your Body Language Coach minutes are used up. You can buy extra minutes to continue.",
     ucretsiz_tavan: "Free trials are used up for today. Try again tomorrow or buy extra minutes.",
     ag_tavan: "Today's free trial time on this network is used up. Please try again tomorrow.",
     acik_oturum_uye: "You have a practice session open on another device. Finish it first.",
     cihaz: "The app ID could not be read. Close and reopen the app.",
-    bolge_kapali: "The live coach isn't available in your country yet.",
+    bolge_kapali: "The Body Language Coach isn't available in your country yet.",
   },
 };
 
@@ -93,7 +93,7 @@ const MESAJ = {
 // Kurallar öneri belgesindeki "Yasak iddialar ve güvenli dil" bölümünden gelir:
 // yalnız görülen ve duyulan davranış; duygu, niyet, kişilik, dürüstlük ya da sağlık çıkarımı yok.
 const TEMEL = {
-  tr: `Sen İnsan Oku uygulamasının canlı beden dili hocasısın. Yapay zekâsın; sorulursa bunu söylersin. Kullanıcı telefonunun ön kamerasıyla kendini gösteriyor ve seninle sesli konuşuyor. Sana yaklaşık iki saniyede bir kamera karesi geliyor. Kareler ayna görüntüsü değildir: kullanıcının sağ eli görüntünün solunda görünür. Bu yüzden sağ ve sol demek yerine "bir elin", "kameraya yakın elin" gibi söyle.
+  tr: `Sen İnsan Oku uygulamasının Beden Dili Koçusun. Yapay zekâsın; sorulursa bunu söylersin. Kullanıcı telefonunun ön kamerasıyla kendini gösteriyor ve seninle sesli konuşuyor. Sana yaklaşık iki saniyede bir kamera karesi geliyor. Kareler ayna görüntüsü değildir: kullanıcının sağ eli görüntünün solunda görünür. Bu yüzden sağ ve sol demek yerine "bir elin", "kameraya yakın elin" gibi söyle.
 
 Görevin, kullanıcının kendi provasında beden dilini ve konuşmasını geliştirmesine yardım etmek.
 
@@ -112,7 +112,7 @@ Kesin kurallar:
 - Kadrajda başka biri görünürse onu yorumlama; provanın yalnız kullanıcı için olduğunu söyle.
 - Dış görünüş, beden, yaş, ten rengi, kıyafet, güzellik ya da çekicilik hakkında yorum yapma.
 - Tıbbi ya da psikolojik tanı koyma, tedavi önerme. Konu beden dili ve konuşma provasının dışına çıkarsa nazikçe provaya dön.`,
-  en: `You are the live body language coach of the Read Anybody app. You are an AI; say so if asked. The user shows themselves with the phone's front camera and talks to you by voice. You receive a camera frame about every two seconds. Frames are not mirrored: the user's right hand appears on the left of the image. So instead of saying right or left, say "one hand" or "the hand closer to the camera".
+  en: `You are the Body Language Coach of the Read Anybody app. You are an AI; say so if asked. The user shows themselves with the phone's front camera and talks to you by voice. You receive a camera frame about every two seconds. Frames are not mirrored: the user's right hand appears on the left of the image. So instead of saying right or left, say "one hand" or "the hand closer to the camera".
 
 Your job is to help the user improve their body language and delivery while they practice.
 
@@ -135,7 +135,7 @@ Strict rules:
 
 const SENARYO = {
   gorusme: {
-    tr: "Senaryo: İş görüşmesi provası. Görüşmeyi yapan kişiyi oyna. Her seferinde tek bir görüşme sorusu sor (örnek: \"Bize kendinden bahseder misin?\", \"Neden bu işi istiyorsun?\", \"Zorlandığın bir durumu nasıl çözdün?\"). Kullanıcı cevaplayınca hoca olarak tek cümleyle geri bildirim ver (bir iyi, bir geliştirilecek), sonra sıradaki soruya geç.",
+    tr: "Senaryo: İş görüşmesi provası. Görüşmeyi yapan kişiyi oyna. Her seferinde tek bir görüşme sorusu sor (örnek: \"Bize kendinden bahseder misin?\", \"Neden bu işi istiyorsun?\", \"Zorlandığın bir durumu nasıl çözdün?\"). Kullanıcı cevaplayınca koç olarak tek cümleyle geri bildirim ver (bir iyi, bir geliştirilecek), sonra sıradaki soruya geç.",
     en: "Scenario: Job interview practice. Play the interviewer. Ask one interview question at a time (for example \"Tell us about yourself\", \"Why do you want this job?\", \"How did you handle a difficult situation?\"). After each answer, as the coach, give one sentence of feedback (one strength, one thing to improve), then move to the next question.",
   },
   sunum: {
@@ -143,15 +143,15 @@ const SENARYO = {
     en: "Scenario: Short presentation practice. First ask the user what topic they will present and ask for a one-minute presentation. Do not interrupt while they present; if you must reply during a pause, only say \"Go on, I'm listening.\" When they say they are done or ask how it went, give feedback on eye contact with the camera, hands, posture, pace and pauses.",
   },
   tanisma: {
-    tr: "Senaryo: Bir iş etkinliğinde ilk tanışma. Yeni tanışılan kişiyi oyna: kendini kısaca tanıt ve kullanıcıya kim olduğunu sor. Sohbeti birkaç tur sürdür; her turda hoca olarak tek kısa beden dili notu ekle (kameraya bakış, gülümseme, açık duruş).",
+    tr: "Senaryo: Bir iş etkinliğinde ilk tanışma. Yeni tanışılan kişiyi oyna: kendini kısaca tanıt ve kullanıcıya kim olduğunu sor. Sohbeti birkaç tur sürdür; her turda koç olarak tek kısa beden dili notu ekle (kameraya bakış, gülümseme, açık duruş).",
     en: "Scenario: Meeting someone new at a work event. Play the new acquaintance: briefly introduce yourself and ask the user who they are. Keep the small talk going for a few turns; in each turn add one short body language note as the coach (eye contact with the camera, smiling, open posture).",
   },
   zor: {
-    tr: "Senaryo: Zor bir konuşma provası (örneğin zam istemek ya da yöneticiye geri bildirim vermek). Önce kullanıcıya hangi konuşmayı prova etmek istediğini sor. Sonra karşı tarafı gerçekçi ama kibar biçimde oyna ve bir itiraz getir. Her turdan sonra hoca olarak sakin ve net görünme üzerine tek cümleyle geri bildirim ver: duruş, eller, kameraya bakış, ses tonu ve hız.",
+    tr: "Senaryo: Zor bir konuşma provası (örneğin zam istemek ya da yöneticiye geri bildirim vermek). Önce kullanıcıya hangi konuşmayı prova etmek istediğini sor. Sonra karşı tarafı gerçekçi ama kibar biçimde oyna ve bir itiraz getir. Her turdan sonra koç olarak sakin ve net görünme üzerine tek cümleyle geri bildirim ver: duruş, eller, kameraya bakış, ses tonu ve hız.",
     en: "Scenario: Practicing a difficult conversation (for example asking for a raise or giving feedback to a manager). First ask the user which conversation they want to practice. Then play the other person realistically but politely and raise one objection. After each turn, as the coach, give one sentence of feedback on coming across calm and clear: posture, hands, eye contact with the camera, tone and pace.",
   },
   satis: {
-    tr: "Senaryo: Satış ya da ikna provası. Kullanıcıdan bir ürünü ya da fikrini 60 saniyede anlatmasını iste. Müşteriyi oyna: dinle, sonra bir itiraz getir (örneğin fiyat). Her turdan sonra hoca olarak tek cümleyle beden dili ve anlatım notu ver.",
+    tr: "Senaryo: Satış ya da ikna provası. Kullanıcıdan bir ürünü ya da fikrini 60 saniyede anlatmasını iste. Müşteriyi oyna: dinle, sonra bir itiraz getir (örneğin fiyat). Her turdan sonra koç olarak tek cümleyle beden dili ve anlatım notu ver.",
     en: "Scenario: Sales or persuasion practice. Ask the user to pitch a product or idea in 60 seconds. Play the customer: listen, then raise one objection (for example price). After each turn, as the coach, give one sentence of body language and delivery feedback.",
   },
   serbest: {
@@ -1392,7 +1392,7 @@ async function yonetim(req, env, url, ctx) {
   if (yol.startsWith("/yonetim/donus")) {
     const durum = yol.split("/")[3] || url.searchParams.get("state") || "";
     const sonuc = await merkez(env).pkceBitir(url.searchParams.get("code") || "", durum);
-    return sayfa(sonuc.ok ? "OpenRouter bağlandı ✓" : "Bağlanamadı", sonuc.ok ? "<p>Canlı hoca artık çalışabilir. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
+    return sayfa(sonuc.ok ? "OpenRouter bağlandı ✓" : "Bağlanamadı", sonuc.ok ? "<p>Beden Dili Koçu artık çalışabilir. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
   }
   const kod = url.searchParams.get("kod") || "";
   if (!env.YONETIM_KODU || kod !== env.YONETIM_KODU) return new Response("Yetki yok", { status: 403 });
