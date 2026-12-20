@@ -45,7 +45,7 @@ for (const [dil, sistem] of [["en-US", "us"], ["en-GB", "uk"]]) {
     const yer = (alan) => `${dil} ${p.id} ${alan}`;
     const x = { id: p.id, baslik: ac(p.baslik, sistem, yer("baslik")), alt: ac(p.alt, sistem, yer("alt")) };
     x.seviye = terimler.seviye[t.seviye] || (hatalar.push(yer(`seviye çevirisi yok: ${t.seviye}`)), t.seviye);
-    for (const alan of ["sure_dk", "renk", "foto", "eklendi"]) if (t[alan] !== undefined) x[alan] = t[alan];
+    for (const alan of ["sure_dk", "renk", "kategori", "etiket", "foto", "eklendi", "katalog"]) if (t[alan] !== undefined) x[alan] = t[alan];
     x.malzemeler = p.malzemeler.map((m, i) => ac(m, sistem, yer(`malzeme ${i + 1}`)));
     x.adimlar = p.adimlar.map((a, i) => {
       const y = { baslik: ac(a.baslik, sistem, yer(`${i + 1}.baslik`)), anlatim: ac(a.anlatim, sistem, yer(`${i + 1}.anlatim`)), kontrol: ac(a.kontrol, sistem, yer(`${i + 1}.kontrol`)) };

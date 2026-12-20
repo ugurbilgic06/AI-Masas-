@@ -20,6 +20,12 @@ export type Proje = {
   foto?: boolean;
   /** Kataloğa eklendiği gün (YYYY-MM-DD); 14 gün "Yeni" etiketi taşır. */
   eklendi?: string;
+  /** Atölyenin kategori kimlikleri (web/atolyeler.json): giyim, aksesuar, amigurumi, ev, bebek, ozel-gun, temel. */
+  kategori?: string[];
+  /** Raf etiketleri, örnek "viral". */
+  etiket?: string[];
+  /** Katalog sürümü: 2 ise yalnız 1.2 ve sonrası görür (sunucu k=2). */
+  katalog?: number;
   malzemeler: string[];
   adimlar: Adim[];
   /** Kullanıcının kendi deseninden okunan proje: bu telefonda ve sunucuda bu cihaza bağlı durur. */

@@ -42,9 +42,13 @@ export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | 
   }
 }
 
+/** Uygulamanın tanıdığı katalog sürümü: sunucu 0.12.0 "katalog": 2 alanlı (1.2) projeleri yalnız k=2 gönderen
+ *  uygulamaya verir; 1.0 ve 1.1 k göndermez ve ilk kataloğu alır. */
+const KATALOG = 2;
+
 export async function projelerGetir(): Promise<Proje[] | null> {
   try {
-    const r = await fetch(`${API}/api/projeler${INGILIZCE ? `?dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/projeler?k=${KATALOG}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
     if (!r.ok) return null;
     const j = (await r.json()) as { projeler?: Proje[] };
     return Array.isArray(j.projeler) && j.projeler.length ? j.projeler : null;
