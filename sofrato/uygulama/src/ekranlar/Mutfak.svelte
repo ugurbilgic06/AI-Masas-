@@ -10,6 +10,7 @@
     kayit,
     panelAc,
     satisMumkun,
+    servisMesaji,
     tarifBul,
     ui
   } from "../cekirdek/uygulama.svelte";
@@ -136,10 +137,10 @@
   </header>
 
   <div class="giris">
-    {#if ui.yuklendi && !durum.servis}
+    {#if servisMesaji()}
       <div class="servis" role="status">
         <Simge ad="uyari" boyut={21} />
-        <p>Canlı şef şu an kapalı. Biraz sonra tekrar dene.</p>
+        <p>{servisMesaji()}</p>
       </div>
     {/if}
 

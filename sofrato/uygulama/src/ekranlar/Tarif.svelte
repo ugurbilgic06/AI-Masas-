@@ -9,6 +9,7 @@
     kisiOku,
     kisiYaz,
     paylasimAc,
+    servisMesaji,
     ui
   } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
@@ -315,6 +316,12 @@
 
   <footer class="alt-alan eylemler">
     <div class="eylem-icerik">
+      {#if servisMesaji()}
+        <p class="servis" role="status">
+          <Simge ad="uyari" boyut={18} />
+          {servisMesaji()}
+        </p>
+      {/if}
       <button class="dugme pisir" onclick={pisir}>
         <Simge ad="sef" boyut={25} kalinlik={1.7} />
         {eylem}
@@ -840,5 +847,22 @@
     .sayfa {
       padding-bottom: 48px;
     }
+  }
+
+  .servis {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 14px;
+    font-weight: 540;
+    line-height: 1.35;
+  }
+
+  .servis :global(svg) {
+    flex-shrink: 0;
   }
 </style>

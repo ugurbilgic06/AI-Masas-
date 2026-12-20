@@ -50,6 +50,14 @@ export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
 export const planAdi = (p?: string) => (p === "bassef" ? "Baş Şef" : p === "sef" ? "Şef" : "Ücretsiz");
 
+/** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
+export function servisMesaji(): string | null {
+  if (!ui.yuklendi || durum.servis) return null;
+  if (durum.servis_neden === "yogun") return "Canlı şef bugün çok yoğun. Yarın yine buradayız.";
+  if (durum.servis_neden === "kurulum") return "Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.";
+  return "Canlı şef şu an kapalı. Biraz sonra tekrar dene.";
+}
+
 /** Bu tarif için seçilen porsiyon; seçilmediyse tarifin kişi sayısı. */
 export const kisiOku = (p: Tarif): number => kayit.kisi?.[p.id] ?? p.kisi ?? 2;
 export function kisiYaz(p: Tarif, n: number) {
@@ -403,4 +411,4 @@ export async function verileriSil() {
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, git, tarifBul };
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, git, tarifBul };

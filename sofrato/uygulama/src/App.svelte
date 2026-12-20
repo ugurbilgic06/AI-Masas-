@@ -62,8 +62,10 @@
 </div>
 
 <style>
+  /* Kaydırma .ekran'ın içinde olur: kökün yüksekliği belirli olmalı, yoksa .ekran içeriği kadar uzar ve
+     gövde (overflow: hidden) hiçbir şeyi kaydırmaz. */
   .kok {
-    min-height: 100dvh;
+    height: 100%;
   }
   .bildirim {
     position: fixed;

@@ -1237,7 +1237,7 @@ export class Merkez extends DurableObject {
         plan: c.plan,
         plan_bitis: c.plan_bitis,
         yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
-        servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
+        ...(await this.servisDurumu(a, g)),
         ...ortak,
       };
     }
@@ -1258,10 +1258,16 @@ export class Merkez extends DurableObject {
       hak_sn: hak,
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
-      servis: (g?.sn || 0) < a.gunluk_tavan_sn && !!(await this.anahtar()),
+      ...(await this.servisDurumu(a, g)),
       plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
       ...ortak,
     };
+  }
+  /** Canlı şef açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük toplam tavan doldu). */
+  async servisDurumu(a, g) {
+    if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
+    if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { servis: false, servis_neden: "yogun" };
+    return { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum) {
     const a = await this.ayarlar();

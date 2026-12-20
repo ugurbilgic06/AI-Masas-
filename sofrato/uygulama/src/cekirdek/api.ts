@@ -9,6 +9,8 @@ export type Durum = {
   kalan_sn: number | null;
   hak_sn: number;
   servis: boolean;
+  /** Canlı şef kapalıysa nedeni: "kurulum" (sunucu henüz bağlanmadı) ya da "yogun" (günlük tavan doldu). */
+  servis_neden?: "kurulum" | "yogun" | null;
   plan?: string;
   donem?: string;
   satis?: boolean;
