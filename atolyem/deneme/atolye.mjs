@@ -1,5 +1,6 @@
-// Atölyeler ve vitrin denemesi (sunucu 0.10.0, yerel düzen): /api/vitrin rafları ve kategorileri, /api/projeler'in
-// parametresiz hâlinin değişmediği, kapalı ve iç denemedeki atölye, deneme kodu, başka atölyenin canlı dersi.
+// Atölyeler ve vitrin denemesi (sunucu 0.10.0+, yerel düzen): /api/vitrin rafları ve kategorileri (Türkçe ve İngilizce),
+// /api/projeler'in parametresiz hâlinin değişmediği, 1.2 kataloğunun (katalog: 2) yalnız k=2'ye ya da katalog_acik 2'ye
+// açıldığı (site ve site haritası dahil), kapalı ve iç denemedeki atölye, deneme kodu, başka atölyenin canlı dersi.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: node atolyem/deneme/atolye.mjs (yaklaşık yarım dakika)
 // Denemede atolye_durum ve atolye_deneme yazılır, ağ ve gün tavanı yükseltilir; sonda hepsi geri alınır.
 import fs from "node:fs";
@@ -49,11 +50,15 @@ const raflar = (v) => v.raflar.map((r) => (r.tur === "liste" || r.tur === "tek" 
 try {
   await ayar({ atolye_durum: "-", atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
 
-  // 1) Varsayılan: yalnız örgü; boş raf (viral) düşer, kategoriler projesi olanlardır
+  // 1) Varsayılan: yalnız örgü; boş raf düşer (viral ve yeni, projesi yoksa), kategoriler projesi olanlardır
+  await ayar({ katalog_acik: "1" });
   let v = (await al("/api/vitrin")).j;
   not("yalnız örgü görünür", v && v.ok && v.atolye === "orgu" && v.atolyeler.map((a) => a.id).join() === "orgu", JSON.stringify(v && v.atolyeler));
-  not("örgü rafları", v && raflar(v) === "devam,kategoriler,tek:haftanin,liste:yeni-baslayan,liste:aksam,liste:tum,kendi", v && raflar(v));
   const katalog = JSON.parse(fs.readFileSync(path.join(ATOLYEM, "web/projeler.json"), "utf8")).projeler;
+  const yeniMi = (p) => { const m = String(p.eklendi || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return false; const f = Date.now() - Date.UTC(+m[1], +m[2] - 1, +m[3]); return f >= 0 && f < 14 * 86400e3; };
+  const islenir = katalog.filter((p) => p.id !== "serbest");
+  const beklenenRaflar = ["devam", "kategoriler", islenir.some((p) => (p.etiket || []).includes("viral")) && "liste:viral", "tek:haftanin", islenir.some(yeniMi) && "liste:yeni", "liste:yeni-baslayan", "liste:aksam", "liste:tum", "kendi"].filter(Boolean).join(",");
+  not("örgü rafları", v && raflar(v) === beklenenRaflar, v && raflar(v));
   const kategoriSayisi = (id) => katalog.filter((p) => (p.kategori || []).includes(id)).length;
   not(
     "kategoriler projesi olanlar, dosyadaki sırayla",
@@ -65,11 +70,44 @@ try {
   const aksam = v && v.raflar.find((r) => r.id === "aksam");
   not("akşam rafı 45 dk ve altı", !!aksam && aksam.projeler.every((id) => { const p = katalog.find((x) => x.id === id); return p && p.sure_dk > 0 && p.sure_dk <= 45; }), aksam && aksam.projeler.join(","));
 
-  // 2) 1.0 ve 1.1'in çağrısı değişmedi
+  // 1b) İngilizce vitrin: atölye, kategori ve raf adları İngilizce; kimlikler ve sıra aynı
+  const ve = (await al("/api/vitrin?dil=en-US")).j;
+  not(
+    "İngilizce vitrin adları",
+    ve && ve.atolyeler[0].ad === "Knitting and crochet" && ve.atolyeler[0].kisa === "Yarn" && raflar(ve) === raflar(v) &&
+      ve.kategoriler.map((k) => k.id).join() === v.kategoriler.map((k) => k.id).join() && ve.kategoriler.every((k, i) => k.ad && k.ad !== v.kategoriler[i].ad || k.id === "amigurumi"),
+    ve && ve.kategoriler.map((k) => k.ad).join(","),
+  );
+  const rafEn = (id) => ve && ve.raflar.find((r) => r.id === id);
+  not("İngilizce raf başlıkları", rafEn("tum")?.baslik === "All projects" && rafEn("aksam")?.alt === "45 minutes or less" && rafEn("haftanin")?.baslik === "Project of the week", JSON.stringify(rafEn("aksam")));
+  not("Türkçe vitrin adları değişmedi", v && v.atolyeler[0].ad === "Örgü ve tığ" && v.raflar.find((r) => r.id === "tum")?.baslik === "Bütün projeler");
+
+  // 2) 1.0 ve 1.1'in çağrısı değişmedi: 1.2 kataloğu (katalog: 2) gitmez, ilk dokuz proje aynı sırayla gider
+  const eskiKatalog = katalog.filter((p) => !(+p.katalog > 1));
+  const ILK = "tig-ilk-adim,tig-yilbasi-yildizi,amigurumi-top,sis-ilk-orgu,tig-bardak-alti,tig-buyukanne-karesi,amigurumi-cilek,sis-lastik-orgu,serbest";
   const p0 = await al("/api/projeler");
-  not("/api/projeler parametresiz aynı", p0.durum === 200 && JSON.stringify(p0.j.projeler) === JSON.stringify(katalog));
+  not("/api/projeler parametresiz aynı", p0.durum === 200 && JSON.stringify(p0.j.projeler) === JSON.stringify(eskiKatalog) && p0.j.projeler.map((p) => p.id).join() === ILK, p0.j && String(p0.j.projeler.length));
   const p1 = await al("/api/projeler?atolye=orgu");
-  not("/api/projeler?atolye=orgu aynı", p1.durum === 200 && JSON.stringify(p1.j.projeler) === JSON.stringify(katalog));
+  not("/api/projeler?atolye=orgu aynı", p1.durum === 200 && JSON.stringify(p1.j.projeler) === JSON.stringify(eskiKatalog));
+  const pe = await al("/api/projeler?dil=en-US");
+  not("İngilizce katalog da yalnız ilk dokuz", pe.durum === 200 && pe.j.projeler.map((p) => p.id).join() === ILK, pe.j && String(pe.j.projeler.length));
+
+  // 2b) 1.2 uygulaması k=2 ile hepsini alır; site ve site haritası ayar açılana kadar yeni projeyi göstermez
+  const yeniProje = katalog.find((p) => +p.katalog > 1);
+  const pk = await al("/api/projeler?k=2");
+  not("k=2 bütün katalog", pk.durum === 200 && JSON.stringify(pk.j.projeler) === JSON.stringify(katalog), pk.j && String(pk.j.projeler.length));
+  const pke = await al("/api/projeler?k=2&dil=en-GB");
+  not("k=2 İngilizce bütün katalog", pke.durum === 200 && pke.j.projeler.map((p) => p.id).join() === katalog.map((p) => p.id).join());
+  const metin = async (yol) => { const r = await fetch(S + yol); return { durum: r.status, t: await r.text() }; };
+  let sp = await metin(`/p/${yeniProje.id}`), sh = await metin("/sitemap.xml"), si = await metin("/indir");
+  not("site yeni projeyi göstermez", sp.durum === 404 && !sh.t.includes(`/p/${yeniProje.id}`) && sh.t.includes("/p/tig-ilk-adim") && !si.t.includes(`/p/${yeniProje.id}`) && si.t.includes("/p/tig-ilk-adim"), `${sp.durum}`);
+  await ayar({ katalog_acik: "2" });
+  const p4 = await al("/api/projeler");
+  sp = await metin(`/p/${yeniProje.id}`); sh = await metin("/sitemap.xml"); si = await metin("/indir");
+  not("katalog_acik 2: herkese açık", p4.j && p4.j.projeler.length === katalog.length && sp.durum === 200 && sh.t.includes(`/p/${yeniProje.id}`) && si.t.includes(`/p/${yeniProje.id}`), `${p4.j && p4.j.projeler.length} ${sp.durum}`);
+  await ayar({ katalog_acik: "1" });
+  const p5 = await al("/api/projeler");
+  not("katalog_acik 1'e dönünce yine kapalı", p5.j && p5.j.projeler.map((p) => p.id).join() === ILK);
 
   // 3) Kapalı atölye görünmez, kataloğu ve dersi açılmaz
   const p2 = await al("/api/projeler?atolye=dikis");
@@ -116,7 +154,7 @@ try {
 } catch (e) {
   not("beklenmeyen hata", false, String(e && e.stack || e));
 } finally {
-  await ayar({ atolye_durum: "-", atolye_deneme: "-", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000" }).catch(() => {});
+  await ayar({ atolye_durum: "-", atolye_deneme: "-", katalog_acik: "1", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000" }).catch(() => {});
 }
 const gecen = sonuc.filter((x) => x.ok).length;
 console.log(`ÖZET: ${gecen}/${sonuc.length} geçti`);

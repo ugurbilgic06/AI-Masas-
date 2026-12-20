@@ -6,23 +6,27 @@
       "id": "orgu",
       "ad": "Örgü ve tığ",
       "kisa": "Örgü",
+      "ad_en": "Knitting and crochet",
+      "kisa_en": "Yarn",
       "renk": "#D9734E",
       "kategoriler": [
-        { "id": "giyim", "ad": "Giyim" },
-        { "id": "aksesuar", "ad": "Aksesuar" },
-        { "id": "amigurumi", "ad": "Amigurumi" },
-        { "id": "ev", "ad": "Ev ve dekor" },
-        { "id": "bebek", "ad": "Bebek ve çocuk" },
-        { "id": "ozel-gun", "ad": "Özel gün" }
+        { "id": "giyim", "ad": "Giyim", "ad_en": "Clothing" },
+        { "id": "aksesuar", "ad": "Aksesuar", "ad_en": "Accessories" },
+        { "id": "amigurumi", "ad": "Amigurumi", "ad_en": "Amigurumi" },
+        { "id": "ev", "ad": "Ev ve dekor", "ad_en": "Home" },
+        { "id": "bebek", "ad": "Bebek ve çocuk", "ad_en": "Baby and kids" },
+        { "id": "ozel-gun", "ad": "Özel gün", "ad_en": "Special days" },
+        { "id": "temel", "ad": "Temel teknikler", "ad_en": "Basics" }
       ],
       "raflar": [
         { "tur": "devam" },
         { "tur": "kategoriler" },
-        { "tur": "liste", "id": "viral", "baslik": "Şu an viral", "kosul": { "etiket": ["viral"] } },
-        { "tur": "tek", "id": "haftanin", "baslik": "Haftanın projesi", "proje": "tig-yilbasi-yildizi" },
-        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "kosul": { "seviye": ["Başlangıç"] }, "en_cok": 8 },
-        { "tur": "liste", "id": "aksam", "baslik": "Bir akşamda biter", "alt": "45 dakika ya da daha kısa", "kosul": { "sure_dk_en_cok": 45 }, "en_cok": 8 },
-        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "kosul": {} },
+        { "tur": "liste", "id": "viral", "baslik": "Şu an viral", "baslik_en": "Trending now", "kosul": { "etiket": ["viral"] } },
+        { "tur": "tek", "id": "haftanin", "baslik": "Haftanın projesi", "baslik_en": "Project of the week", "proje": "tig-yilbasi-yildizi" },
+        { "tur": "liste", "id": "yeni", "baslik": "Yeni eklenenler", "baslik_en": "New in", "kosul": { "yeni": true }, "en_cok": 10 },
+        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "baslik_en": "For beginners", "kosul": { "seviye": ["Başlangıç"] }, "en_cok": 8 },
+        { "tur": "liste", "id": "aksam", "baslik": "Bir akşamda biter", "baslik_en": "Done in an evening", "alt": "45 dakika ya da daha kısa", "alt_en": "45 minutes or less", "kosul": { "sure_dk_en_cok": 45 }, "en_cok": 8 },
+        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "baslik_en": "All projects", "kosul": {} },
         { "tur": "kendi" }
       ]
     },
@@ -30,6 +34,8 @@
       "id": "dikis",
       "ad": "Dikiş ve nakış",
       "kisa": "Dikiş",
+      "ad_en": "Sewing and embroidery",
+      "kisa_en": "Sewing",
       "renk": "#4E7FA8",
       "durum": "kapali",
       "projeler": "web/atolyeler/dikis.json",
@@ -41,18 +47,18 @@
         "guvenlik": "İğne, toplu iğne, makas, ütü ve dikiş makinesi kullanılırken dikkatli olmasını hatırlat: makinede parmaklar iğneden uzak durur, iplik geçirirken, iğne ya da masura değiştirirken makine kapatılır, konuşurken ayak pedaldan çekilir, ütü kullanılmadığında dik bırakılır. Tehlikeli bir şey görürsen önce durdur."
       },
       "kategoriler": [
-        { "id": "onarim", "ad": "Onarım ve tadilat" },
-        { "id": "el-dikisi", "ad": "El dikişi" },
-        { "id": "nakis", "ad": "Nakış" },
-        { "id": "makine", "ad": "Makinede dikiş" },
-        { "id": "ev-tekstili", "ad": "Ev tekstili" },
-        { "id": "hediye", "ad": "Hediye" }
+        { "id": "onarim", "ad": "Onarım ve tadilat", "ad_en": "Mending and alterations" },
+        { "id": "el-dikisi", "ad": "El dikişi", "ad_en": "Hand sewing" },
+        { "id": "nakis", "ad": "Nakış", "ad_en": "Embroidery" },
+        { "id": "makine", "ad": "Makinede dikiş", "ad_en": "Machine sewing" },
+        { "id": "ev-tekstili", "ad": "Ev tekstili", "ad_en": "Home textiles" },
+        { "id": "hediye", "ad": "Hediye", "ad_en": "Gifts" }
       ],
       "raflar": [
         { "tur": "devam" },
         { "tur": "kategoriler" },
-        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "kosul": { "seviye": ["Başlangıç"] } },
-        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "kosul": {} },
+        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "baslik_en": "For beginners", "kosul": { "seviye": ["Başlangıç"] } },
+        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "baslik_en": "All projects", "kosul": {} },
         { "tur": "kendi" }
       ]
     }

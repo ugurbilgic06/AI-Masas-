@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.11.0";
+const SURUM = "0.12.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -48,6 +48,7 @@ const VARSAYILAN = {
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
   atolye_durum: "", // 1.2 atölyeler: web/atolyeler.json'daki durumu ezer, örnek "dikis=deneme" (acik / deneme / kapali); örgü hep açık; "-" temizler
   atolye_deneme: "", // iç deneme kodları, örnek "dikis=KOD" (en az 6 karakter); kodu giren cihaz deneme durumundaki atölyeyi görür; "-" temizler
+  katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) ve siteye bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür
 };
 
 const TURLER = {
@@ -146,8 +147,8 @@ async function projeler(env) {
 // /api/projeler'i parametresiz çağırır). Başka bir atölye kapalı başlar; deneme durumunda yalnız deneme kodunu giren
 // cihaz görür. Durum ve kodlar yönetim ayarlarındadır (atolye_durum, atolye_deneme), depo açık olduğu için dosyada değil.
 // hoca alanı çağrı anında eklenir: ORGU_HOCA aşağıda, talimat bölümünde tanımlı.
-const ORGU = { id: "orgu", ad: "Örgü ve tığ", kisa: "Örgü", durum: "acik", projeler: "web/projeler.json" };
-const VARSAYILAN_RAFLAR = [{ tur: "devam" }, { tur: "kategoriler" }, { tur: "liste", id: "tum", baslik: "Bütün projeler", kosul: {} }, { tur: "kendi" }];
+const ORGU = { id: "orgu", ad: "Örgü ve tığ", kisa: "Örgü", ad_en: "Knitting and crochet", kisa_en: "Yarn", durum: "acik", projeler: "web/projeler.json" };
+const VARSAYILAN_RAFLAR = [{ tur: "devam" }, { tur: "kategoriler" }, { tur: "liste", id: "tum", baslik: "Bütün projeler", baslik_en: "All projects", kosul: {} }, { tur: "kendi" }];
 const RAF_TURLERI = new Set(["devam", "kendi", "kategoriler", "liste", "tek", "kalip"]);
 let atolyeOnbellek = null;
 const katalogOnbellek = new Map();
@@ -161,9 +162,17 @@ function atolyeleriDuzenle(liste) {
     if (!a || !/^[a-z0-9-]{2,30}$/.test(a.id || "") || cikti.some((x) => x.id === a.id) || !metinMi(a.ad, 40)) continue;
     const kategoriler = (Array.isArray(a.kategoriler) ? a.kategoriler : [])
       .filter((k) => k && /^[a-z0-9-]{2,30}$/.test(k.id || "") && metinMi(k.ad, 40))
-      .map((k) => ({ id: k.id, ad: k.ad }));
+      .map((k) => ({ id: k.id, ad: k.ad, ad_en: metinMi(k.ad_en, 40) ? k.ad_en : null }));
     const raflar = Array.isArray(a.raflar) ? a.raflar.filter((r) => r && RAF_TURLERI.has(r.tur)).slice(0, 20) : null;
-    const ortak = { ad: a.ad, kisa: metinMi(a.kisa, 20) ? a.kisa : a.ad, renk: /^#[0-9a-fA-F]{6}$/.test(a.renk || "") ? a.renk : null, kategoriler, raflar };
+    const ortak = {
+      ad: a.ad,
+      kisa: metinMi(a.kisa, 20) ? a.kisa : a.ad,
+      ad_en: metinMi(a.ad_en, 40) ? a.ad_en : null,
+      kisa_en: metinMi(a.kisa_en, 20) ? a.kisa_en : null,
+      renk: /^#[0-9a-fA-F]{6}$/.test(a.renk || "") ? a.renk : null,
+      kategoriler,
+      raflar,
+    };
     if (a.id === "orgu") {
       cikti.unshift({ ...ORGU, hoca: ORGU_HOCA, ...ortak, durum: "acik" });
       continue;
@@ -234,6 +243,19 @@ async function atolyeProjeleri(env, at) {
 
 const kategorisi = (p) => (Array.isArray(p.kategori) ? p.kategori : p.kategori ? [p.kategori] : []);
 
+// 1.2 kataloğu: "katalog": 2 alanlı projeler yalnız onları tanıyan uygulamaya (k=2) gider. 1.0 ve 1.1 bu projelerin
+// görselini ve kategorisini bilmez; site de eski uygulamada açılamayacak projeye bağlantı vermesin. Ders, proje
+// kimliğiyle her zaman bulunur. Yönetim ayarı katalog_acik 2 olunca hepsi herkese açılır.
+const katalogNo = (p) => (+p?.katalog > 1 ? Math.floor(+p.katalog) : 1);
+const kataloga = (liste, k) => (Array.isArray(liste) ? liste.filter((p) => p && katalogNo(p) <= k) : []);
+async function acikKatalog(env) {
+  try {
+    return Math.max(1, Math.floor(+(await merkez(env).ayarlar()).katalog_acik) || 1);
+  } catch {
+    return 1;
+  }
+}
+
 function yeniProje(p, simdi = Date.now()) {
   const m = String(p.eklendi || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return false;
@@ -252,17 +274,18 @@ function kosulUyar(p, k) {
 
 /** Atölyenin raflarını katalogla çözer: listeler proje kimliklerine dönüşür, boş raf ve kapalı bayraklı raf düşer.
  *  devam, kendi ve kalip uygulamada çizilir (cihazdaki ilerleme ve desenlerle); sunucu yalnız sırayı ve başlığı verir. */
-function raflariCoz(at, liste, ayar) {
+function raflariCoz(at, liste, ayar, en = false) {
   const katalog = (Array.isArray(liste) ? liste : []).filter((p) => p && typeof p.id === "string" && p.id !== "serbest" && Array.isArray(p.adimlar) && p.adimlar.length);
   const varMi = new Set(katalog.map((p) => p.id));
   const kategoriler = (at.kategoriler || [])
-    .map((k) => ({ ...k, sayi: katalog.filter((p) => kategorisi(p).includes(k.id)).length }))
+    .map((k) => ({ id: k.id, ad: en && k.ad_en ? k.ad_en : k.ad, sayi: katalog.filter((p) => kategorisi(p).includes(k.id)).length }))
     .filter((k) => k.sayi > 0);
   const raflar = [];
-  const metin = (x, en) => (metinMi(x, en) ? x : null);
+  const metin = (x, n) => (metinMi(x, n) ? x : null);
   for (const r of at.raflar || VARSAYILAN_RAFLAR) {
     if (r.bayrak && !(+ayar[r.bayrak] > 0)) continue;
-    const ortak = { tur: r.tur, id: /^[a-z0-9-]{1,30}$/.test(r.id || "") ? r.id : r.tur, baslik: metin(r.baslik, 60), alt: metin(r.alt, 120) };
+    const baslik = metin(en ? r.baslik_en : null, 60) || metin(r.baslik, 60), alt = metin(en ? r.alt_en : null, 120) || metin(r.alt, 120);
+    const ortak = { tur: r.tur, id: /^[a-z0-9-]{1,30}$/.test(r.id || "") ? r.id : r.tur, baslik, alt };
     if (r.tur === "kategoriler") {
       if (kategoriler.length) raflar.push(ortak);
     } else if (r.tur === "tek") {
@@ -282,12 +305,13 @@ async function vitrin(env, url) {
   const deneme = (url.searchParams.get("deneme") || "").slice(0, 60);
   const gorunur = (await atolyeler(env)).filter((a) => atolyeGorunur(a, ayar, deneme));
   const at = gorunur.find((a) => a.id === url.searchParams.get("atolye")) || gorunur[0];
-  const { kategoriler, raflar } = raflariCoz(at, await atolyeProjeleri(env, at), ayar);
+  const en = ingilizceMi(dilAl(url.searchParams.get("dil") || ""));
+  const { kategoriler, raflar } = raflariCoz(at, await atolyeProjeleri(env, at), ayar, en);
   return json({
     ok: true,
     surum: 1,
     atolye: at.id,
-    atolyeler: gorunur.map((a) => ({ id: a.id, ad: a.ad, kisa: a.kisa, renk: a.renk, durum: atolyeDurumu(a, ayar) })),
+    atolyeler: gorunur.map((a) => ({ id: a.id, ad: (en && a.ad_en) || a.ad, kisa: (en && a.kisa_en) || a.kisa, renk: a.renk, durum: atolyeDurumu(a, ayar) })),
     kategoriler,
     raflar,
   });
@@ -296,7 +320,10 @@ async function vitrin(env, url) {
 async function projelerIstek(env, url) {
   const istenen = url.searchParams.get("atolye");
   const dil = dilAl(url.searchParams.get("dil") || "");
-  if (!istenen || istenen === "orgu") return json({ projeler: await projelerDil(env, dil) });
+  if (!istenen || istenen === "orgu") {
+    const k = Math.max(Math.floor(+url.searchParams.get("k")) || 1, await acikKatalog(env));
+    return json({ projeler: kataloga(await projelerDil(env, dil), k) });
+  }
   // Örgü dışındaki atölyelerin İngilizcesi henüz yok.
   if (ingilizceMi(dil)) return json({ ok: false, projeler: [] }, 404);
   const at = await atolyeBul(env, await merkez(env).ayarlar(), istenen, (url.searchParams.get("deneme") || "").slice(0, 60));
@@ -700,7 +727,7 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
   if (en) return new Response(null, { status: 302, headers: { Location: WILLOW_SITE, "Cache-Control": "no-store" } });
-  return tanitimSayfasi({ kod, ios, android, platform, liste: await projeler(env).catch(() => []) });
+  return tanitimSayfasi({ kod, ios, android, platform, liste: kataloga(await projeler(env).catch(() => []), Math.max(1, Math.floor(+ayar.katalog_acik) || 1)) });
 }
 
 // ---------- site: tanıtım ve proje sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
@@ -797,7 +824,7 @@ ${projelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etik
 }
 
 async function projeSayfasi(env, id) {
-  const liste = listeProjeleri(await projeler(env).catch(() => []));
+  const liste = listeProjeleri(kataloga(await projeler(env).catch(() => []), await acikKatalog(env)));
   const p = liste.find((x) => x.id === id);
   if (!p)
     return sitedenSayfa({
@@ -858,7 +885,7 @@ function robots() {
 }
 
 async function siteHaritasi(env) {
-  const yollar = ["/", ...listeProjeleri(await projeler(env).catch(() => [])).map((p) => `/p/${p.id}`), "/gizlilik", "/kosullar", "/destek"];
+  const yollar = ["/", ...listeProjeleri(kataloga(await projeler(env).catch(() => []), await acikKatalog(env))).map((p) => `/p/${p.id}`), "/gizlilik", "/kosullar", "/destek"];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}${y}</loc></url>`).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
@@ -2539,7 +2566,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
