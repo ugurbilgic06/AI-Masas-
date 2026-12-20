@@ -71,51 +71,54 @@ const kaydir = async (y) => {
   await bekle(250);
 };
 const motor = (kod, arg) => page.evaluate(kod, arg);
+const tarifeGit = (id) => motor((id) => { const s = window.__sofrato; s.git("tarif", s.tarifBul(id)); }, id);
 
 await page.goto(ADRES);
 await page.getByText("Mercimek çorbası").first().waitFor();
 await bekle(800);
-await cek("mutfak");
-await kaydir(640);
-await cek("mutfak-raflar");
+// VITRIN_YALNIZ_YENI=1: yalnız 11-15 (hesap, adımlar, afiyet, ilk açılış), ör. eski sürümün kopyasında.
+if (!process.env.VITRIN_YALNIZ_YENI) {
+  await cek("mutfak");
+  await kaydir(640);
+  await cek("mutfak-raflar");
 
-const tarifeGit = (id) => motor((id) => { const s = window.__sofrato; s.git("tarif", s.tarifBul(id)); }, id);
-await tarifeGit("menemen");
-await bekle(600);
-await cek("tarif");
-await kaydir(520);
-await cek("tarif-malzeme");
-await kaydir(1150);
-await cek("tarif-adimlar");
+  await tarifeGit("menemen");
+  await bekle(600);
+  await cek("tarif");
+  await kaydir(520);
+  await cek("tarif-malzeme");
+  await kaydir(1150);
+  await cek("tarif-adimlar");
 
-await tarifeGit("mercimek-corbasi");
-await bekle(500);
-await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
-await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
-await bekle(2600);
-await cek("canli-hazirlik");
+  await tarifeGit("mercimek-corbasi");
+  await bekle(500);
+  await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
+  await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
+  await bekle(2600);
+  await cek("canli-hazirlik");
 
-await page.getByRole("button", { name: /Şefi çağır/ }).first().click();
-await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 15000 });
-await bekle(1800);
-await cek("canli");
+  await page.getByRole("button", { name: /Şefi çağır/ }).first().click();
+  await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 15000 });
+  await bekle(1800);
+  await cek("canli");
 
-await motor(() => {
-  const d = window.__sofrato.ders.etkin;
-  d.zamanlayiciKur(8, "Soğan kavrulsun", false);
-  d.notGoster("Kısık ateş · 20 dk\nKapak aralık kalsın");
-});
-await bekle(600);
-await cek("canli-not");
+  await motor(() => {
+    const d = window.__sofrato.ders.etkin;
+    d.zamanlayiciKur(8, "Soğan kavrulsun", false);
+    d.notGoster("Kısık ateş · 20 dk\nKapak aralık kalsın");
+  });
+  await bekle(600);
+  await cek("canli-not");
 
-await motor(() => window.__sofrato.ders.etkin.zamanlayiciKur(20, "Çorba kısık ateşte", true));
-await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "bekliyor", null, { timeout: 8000 });
-await bekle(1400);
-await cek("bekleme");
+  await motor(() => window.__sofrato.ders.etkin.zamanlayiciKur(20, "Çorba kısık ateşte", true));
+  await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "bekliyor", null, { timeout: 8000 });
+  await bekle(1400);
+  await cek("bekleme");
 
-await motor(() => window.__sofrato.ders.etkin.bitir(null, "kullanici"));
-await bekle(1500);
-await cek("ders-sonu");
+  await motor(() => window.__sofrato.ders.etkin.bitir(null, "kullanici"));
+  await bekle(1500);
+  await cek("ders-sonu");
+} else no = 10;
 
 // Hesap paneli
 await motor(() => { window.__sofrato.ui.panel = "hesap"; });
@@ -143,7 +146,9 @@ await bekle(1200);
 await motor(() => {
   const s = window.__sofrato;
   s.ders.tarif = s.tarifBul("menemen");
-  s.ders.sonuc = { kod: "kullanici", neden: null, sureDk: 18, ilerlenen: 5, tarifBitti: true, kare: null, sonNot: "Yumurtaları fazla karıştırmadın, kıvamı tam oldu. Sıcak servis et." };
+  const n = s.ders.tarif.adimlar.length;
+  s.kayit.ilerleme.menemen = { adim: n - 1, tamam: [...Array(n).keys()], son: Date.now() };
+  s.ders.sonuc = { kod: "kullanici", neden: null, sureDk: 18, ilerlenen: n, tarifBitti: true, kare: null, sonNot: "Yumurtaları fazla karıştırmadın, kıvamı tam oldu. Sıcak servis et." };
   s.git("son", null);
 });
 await bekle(1000);
