@@ -4,19 +4,20 @@
 // "ya da" ile seçeneklere ayrılır; bir seçenekteki bütün kalemler elde varsa malzeme tamamdır. Kalemler bu
 // sözlükteki adlara çevrilir; sözlükte olmayan yazı olduğu gibi karşılaştırılır.
 
+import { t } from "../dil/dil";
 import { sadelestir } from "./kesfet";
 import { malzemeOku, SERBEST, type Malzeme, type Tarif } from "./tipler";
 
 export type Grup = "sebze" | "et" | "sut" | "kiler" | "yesil" | "tatli" | "temel";
 
 export const GRUP_ADLARI: Record<Grup, string> = {
-  sebze: "Sebze",
-  et: "Et, tavuk, balık",
-  sut: "Süt ve yumurta",
-  kiler: "Kiler",
-  yesil: "Meyve ve yeşillik",
-  tatli: "Tatlı ve fırın",
-  temel: "Yağ ve baharat",
+  sebze: t("Sebze"),
+  et: t("Et, tavuk, balık"),
+  sut: t("Süt ve yumurta"),
+  kiler: t("Kiler"),
+  yesil: t("Meyve ve yeşillik"),
+  tatli: t("Tatlı ve fırın"),
+  temel: t("Yağ ve baharat"),
 };
 
 /** Sözlük kalemi: ad ekranda görünür; kelimeler tarif yazısında aranır (Türkçe harfler sade yazılabilir). */

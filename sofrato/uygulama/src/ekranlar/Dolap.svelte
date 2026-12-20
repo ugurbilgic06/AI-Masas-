@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   import {
     git,
     kaydirmaYeri
@@ -96,10 +97,10 @@
     }
 
     ipucu = dolapta(temiz)
-      ? "Zaten dolabında"
+      ? t("Zaten dolabında")
       : sinirda
-        ? `Dolabına en fazla ${EN_COK_MALZEME} malzeme ekleyebilirsin.`
-        : "Zaten dolabında";
+        ? t("Dolabına en fazla {0} malzeme ekleyebilirsin.", EN_COK_MALZEME)
+        : t("Zaten dolabında");
 
     if (odakla) {
       giris?.focus({ preventScroll: true });
@@ -202,9 +203,7 @@
     <span class="tarif-bilgi">
       {#if sure}
         <span class="sure mono">
-          <Simge ad="saat" boyut={15} kalinlik={1.9} />
-          {sure} dk
-        </span>
+          <Simge ad="saat" boyut={15} kalinlik={1.9} /> {t("{0} dk", sure)} </span>
       {/if}
 
       {#if sure && seviye}
@@ -222,7 +221,7 @@
   <div class="icerik">
     <header class="baslik-alani">
       <div class="baslik-satiri">
-        <h1 class="h1">Dolap</h1>
+        <h1 class="h1">{t("Dolap")}</h1>
 
         {#if dolu}
           <button
@@ -230,27 +229,24 @@
             class={["bag", "bosalt", { onay: bosaltOnayi }]}
             onclick={bosalt}
           >
-            {bosaltOnayi ? "Emin misin?" : "Boşalt"}
+            {bosaltOnayi ? t("Emin misin?") : t("Boşalt")}
           </button>
         {/if}
       </div>
 
-      <p class="aciklama">
-        Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef
-        de önersin.
-      </p>
+      <p class="aciklama"> {t("Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.")} </p>
     </header>
 
     <main>
-      <section class="malzeme-alani" aria-label="Dolabındaki malzemeler">
+      <section class="malzeme-alani" aria-label={t("Dolabındaki malzemeler")}>
         <div class="ekleme-satiri">
           <input
             bind:this={giris}
             bind:value={yazi}
             type="text"
-            aria-label="Malzeme ekle"
+            aria-label={t("Malzeme ekle")}
             aria-describedby="malzeme-ipucu"
-            placeholder="Malzeme ekle: domates, yumurta…"
+            placeholder={t("Malzeme ekle: domates, yumurta…")}
             enterkeyhint="done"
             autocomplete="off"
             autocapitalize="off"
@@ -268,7 +264,7 @@
           <button
             type="button"
             class="ekle"
-            aria-label="Ekle"
+            aria-label={t("Ekle")}
             onclick={() => ekle(yazi, true)}
           >
             <Simge ad="arti" boyut={24} kalinlik={2.2} />
@@ -279,9 +275,7 @@
           {#if ipucu}
             <p class="ipucu">{ipucu}</p>
           {:else if sinirda}
-            <p class="ipucu">
-              Dolabın dolu. Yeni bir malzeme eklemek için birini çıkar.
-            </p>
+            <p class="ipucu"> {t("Dolabın dolu. Yeni bir malzeme eklemek için birini çıkar.")} </p>
           {/if}
         </div>
 
@@ -289,13 +283,13 @@
           <div
             class="cipler tamamlama"
             role="group"
-            aria-label="Malzeme önerileri"
+            aria-label={t("Malzeme önerileri")}
           >
             {#each tamamlama as ad (ad)}
               <button
                 type="button"
                 class="cip tamamlama-cip"
-                aria-label={`${ad} ekle`}
+                aria-label={t("{0} ekle", ad)}
                 onclick={() => ekle(ad, true)}
               >
                 <span class="cip-ic">
@@ -309,16 +303,14 @@
 
         {#if dolu}
           <div class="mevcut">
-            <p class="malzeme-sayisi mono" aria-live="polite">
-              {elde.length} malzeme
-            </p>
+            <p class="malzeme-sayisi mono" aria-live="polite"> {t("{0} malzeme", elde.length)} </p>
 
-            <div class="cipler" role="group" aria-label="Eklenen malzemeler">
+            <div class="cipler" role="group" aria-label={t("Eklenen malzemeler")}>
               {#each elde as ad (ad)}
                 <button
                   type="button"
                   class="cip mevcut-cip"
-                  aria-label={`${ad} çıkar`}
+                  aria-label={t("{0} çıkar", ad)}
                   onclick={() => cikar(ad)}
                 >
                   <span class="cip-ic">
@@ -364,8 +356,8 @@
             </svg>
 
             <div>
-              <h2 class="h3">Dolabın boş.</h2>
-              <p>Birkaç malzeme ekle; mesela yumurta, domates, biber.</p>
+              <h2 class="h3">{t("Dolabın boş.")}</h2>
+              <p>{t("Birkaç malzeme ekle; mesela yumurta, domates, biber.")}</p>
             </div>
           </div>
         {/if}
@@ -380,8 +372,8 @@
           onclick={() => temelDegistir()}
         >
           <span class="temel-metin">
-            <span id="temel-baslik">Temel malzemeler evimde var</span>
-            <span id="temel-alt">Tuz, baharatlar, yağ, un, şeker, salça</span>
+            <span id="temel-baslik">{t("Temel malzemeler evimde var")}</span>
+            <span id="temel-alt">{t("Tuz, baharatlar, yağ, un, şeker, salça")}</span>
           </span>
 
           <span class={["anahtar", { acik: temel }]} aria-hidden="true">
@@ -391,9 +383,9 @@
       </section>
 
       <section class="bolum hizli" aria-labelledby="hizli-baslik">
-        <h2 class="h2" id="hizli-baslik">Hızlı ekle</h2>
+        <h2 class="h2" id="hizli-baslik">{t("Hızlı ekle")}</h2>
 
-        <div class="grup-seridi" role="group" aria-label="Malzeme grupları">
+        <div class="grup-seridi" role="group" aria-label={t("Malzeme grupları")}>
           <div class="gruplar">
             {#each GRUPLAR as g (g.grup)}
               <button
@@ -442,9 +434,7 @@
           class="bolum eslesmeler"
           aria-labelledby="eslesme-baslik"
         >
-          <h2 class="h2" id="eslesme-baslik">
-            Dolabına uyan tarifler
-          </h2>
+          <h2 class="h2" id="eslesme-baslik"> {t("Dolabına uyan tarifler")} </h2>
 
           {#if eslesmeler.length > 0}
             <div class="eslesme-listesi">
@@ -468,32 +458,20 @@
 
                     {#if e.eksik.length === 0}
                       <span class="durum tamam">
-                        <Simge ad="tamam" boyut={14} kalinlik={2.2} />
-                        Hepsi var
-                      </span>
+                        <Simge ad="tamam" boyut={14} kalinlik={2.2} /> {t("Hepsi var")} </span>
                     {:else}
-                      <span class="durum eksik">
-                        Eksik: {e.eksik.join(", ")}
-                      </span>
+                      <span class="durum eksik"> {t("Eksik: {0}", e.eksik.join(", "))} </span>
                     {/if}
 
                     {#if e.yanEksik.length > 0}
-                      <span class="yan-eksik">
-                        Süs için: {e.yanEksik.join(", ")}
-                      </span>
+                      <span class="yan-eksik"> {t("Süs için: {0}", e.yanEksik.join(", "))} </span>
                     {/if}
                   </span>
                 </button>
               {/each}
             </div>
           {:else}
-            <p class="eslesme-yok">
-              Kataloğumuzda bu malzemelerle eşleşen tarif yok.
-              {#if sefAcik}
-                Şefe sor, o bir şey bulur.
-              {:else}
-                Birkaç malzeme daha eklemeyi dene.
-              {/if}
+            <p class="eslesme-yok"> {t("Kataloğumuzda bu malzemelerle eşleşen tarif yok.")} {#if sefAcik} {t("Şefe sor, o bir şey bulur.")} {:else} {t("Birkaç malzeme daha eklemeyi dene.")} {/if}
             </p>
           {/if}
         </section>
@@ -507,28 +485,25 @@
                 <Simge ad="sef" boyut={26} kalinlik={1.8} />
               </span>
 
-              <h2 class="h2" id="sef-baslik">Şef ne önerir?</h2>
+              <h2 class="h2" id="sef-baslik">{t("Şef ne önerir?")}</h2>
             </div>
 
-            <p class="aciklama">
-              Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım
-              birlikte pişirirsiniz.
-            </p>
+            <p class="aciklama"> {t("Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.")} </p>
 
             <div
               class="cipler tercihler"
               role="group"
-              aria-label="Yemek tercihin"
+              aria-label={t("Yemek tercihin")}
             >
-              {#each TERCIHLER as t (t)}
+              {#each TERCIHLER as tercih (tercih)}
                 <button
                   type="button"
-                  class={["cip", { secili: seciliTercih === t }]}
-                  aria-pressed={seciliTercih === t}
+                  class={["cip", { secili: seciliTercih === tercih }]}
+                  aria-pressed={seciliTercih === tercih}
                   disabled={mesgul}
-                  onclick={() => tercihSec(t)}
+                  onclick={() => tercihSec(tercih)}
                 >
-                  <span class="cip-ic">{t}</span>
+                  <span class="cip-ic">{t(tercih)}</span>
                 </button>
               {/each}
             </div>
@@ -542,17 +517,13 @@
             >
               <span class="dugme-icerik" aria-live="polite">
                 {#if dusunuyor}
-                  {@render bekleme()}
-                  Şef düşünüyor…
-                {:else}
-                  <Simge ad="sef" boyut={22} kalinlik={2} />
-                  Şef önersin
-                {/if}
+                  {@render bekleme()} {t("Şef düşünüyor…")} {:else}
+                  <Simge ad="sef" boyut={22} kalinlik={2} /> {t("Şef önersin")} {/if}
               </span>
             </button>
 
             {#if !dolu}
-              <p class="sef-ipucu">Önce dolabına bir malzeme ekle.</p>
+              <p class="sef-ipucu">{t("Önce dolabına bir malzeme ekle.")}</p>
             {/if}
           </div>
 
@@ -570,16 +541,14 @@
           {#if sefOnerileri.length > 0}
             {#if !guncel}
               <div class="guncelle">
-                <span>Dolabın değişti.</span>
+                <span>{t("Dolabın değişti.")}</span>
 
                 <button
                   type="button"
                   class="bag"
                   disabled={!dolu || mesgul}
                   onclick={oneriIste}
-                >
-                  Yeniden öner
-                </button>
+                > {t("Yeniden öner")} </button>
               </div>
             {/if}
 
@@ -597,14 +566,14 @@
                   <div class="oneri-malzemeleri">
                     {#if oneri.kullanilan.length > 0}
                       <p>
-                        <strong>Kullanılan:</strong>
+                        <strong>{t("Kullanılan:")}</strong>
                         {oneri.kullanilan.join(", ")}
                       </p>
                     {/if}
 
                     {#if oneri.eksik.length > 0}
                       <p class="alinacak">
-                        <strong>Alınacak:</strong>
+                        <strong>{t("Alınacak:")}</strong>
                         {oneri.eksik.join(", ")}
                       </p>
                     {/if}
@@ -619,11 +588,9 @@
                   >
                     <span class="dugme-icerik" aria-live="polite">
                       {#if dolap.bekliyor === i}
-                        {@render bekleme()}
-                        Tarif hazırlanıyor…
-                      {:else}
+                        {@render bekleme()} {t("Tarif hazırlanıyor…")} {:else}
                         <Simge ad="sef" boyut={21} kalinlik={1.9} />
-                        {oneri.tarif_id ? "Tarifi aç" : "Şefle pişir"}
+                        {oneri.tarif_id ? t("Tarifi aç") : t("Şefle pişir")}
                       {/if}
                     </span>
                   </button>
@@ -636,7 +603,7 @@
 
       {#if kayitlar.length > 0}
         <section class="bolum kayitlar" aria-labelledby="kayit-baslik">
-          <h2 class="h2" id="kayit-baslik">Şefin hazırladıkları</h2>
+          <h2 class="h2" id="kayit-baslik">{t("Şefin hazırladıkları")}</h2>
 
           <div class="kayit-listesi">
             {#each kayitlar as p (p.id)}
@@ -663,13 +630,11 @@
                   type="button"
                   class={["sil", { onay: silOnayi === p.id }]}
                   aria-label={silOnayi === p.id
-                    ? `${p.baslik} silmeyi onayla`
-                    : `${p.baslik} sil`}
+                    ? t("{0} silmeyi onayla", p.baslik)
+                    : t("{0} sil", p.baslik)}
                   onclick={() => tarifSil(p)}
                 >
-                  {#if silOnayi === p.id}
-                    Sil?
-                  {:else}
+                  {#if silOnayi === p.id} {t("Sil?")} {:else}
                     <Simge ad="sil" boyut={20} kalinlik={1.8} />
                   {/if}
                 </button>
@@ -680,10 +645,7 @@
       {/if}
     </main>
 
-    <footer class="dipnot">
-      Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de
-      kontrol et.
-    </footer>
+    <footer class="dipnot"> {t("Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.")} </footer>
   </div>
 </div>
 

@@ -1,14 +1,15 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   // Şefi bildir: uygunsuz, yanlış ya da tehlikeli bir yanıt. Ekran notları gider, görüntü ve ses gitmez.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import { bildir, ders, geri, kayit, sonNotlar, ui } from "../cekirdek/uygulama.svelte";
   import { bildirGonder } from "../cekirdek/api";
 
   const NEDENLER: [string, string][] = [
-    ["uygunsuz", "Uygunsuz ya da kırıcı"],
-    ["yanlis", "Yanlış ya da tehlikeli bilgi"],
-    ["teknik", "Teknik sorun"],
-    ["diger", "Diğer"],
+    ["uygunsuz", t("Uygunsuz ya da kırıcı")],
+    ["yanlis", t("Yanlış ya da tehlikeli bilgi")],
+    ["teknik", t("Teknik sorun")],
+    ["diger", t("Diğer")],
   ];
   let neden = $state("");
   let not = $state("");
@@ -29,21 +30,21 @@
     });
     gonderiliyor = false;
     ui.panel = null;
-    bildir(ok ? "Teşekkürler, bildirimin bize ulaştı." : "Gönderilemedi. info@vardan.systems adresine yazabilirsin.", 5000);
+    bildir(ok ? t("Teşekkürler, bildirimin bize ulaştı.") : t("Gönderilemedi. info@vardan.systems adresine yazabilirsin."), 5000);
   }
 </script>
 
-<Yaprak baslik="Şefi bildir" kapat={geri}>
-  <p class="aciklama">Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.</p>
-  <div role="radiogroup" aria-label="Bildirim nedeni">
+<Yaprak baslik={t("Şefi bildir")} kapat={geri}>
+  <p class="aciklama">{t("Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.")}</p>
+  <div role="radiogroup" aria-label={t("Bildirim nedeni")}>
     {#each NEDENLER as [deger, metin]}
       <button class="satir" role="radio" aria-checked={neden === deger} onclick={() => (neden = deger)}>
         <span class={["yuv", { sec: neden === deger }]}></span>{metin}
       </button>
     {/each}
   </div>
-  <textarea bind:value={not} maxlength="500" rows="3" placeholder="İstersen ne olduğunu kısaca yaz"></textarea>
-  <button class="dugme orta" disabled={!neden || gonderiliyor} onclick={gonder}>{gonderiliyor ? "Gönderiliyor…" : "Gönder"}</button>
+  <textarea bind:value={not} maxlength="500" rows="3" placeholder={t("İstersen ne olduğunu kısaca yaz")}></textarea>
+  <button class="dugme orta" disabled={!neden || gonderiliyor} onclick={gonder}>{gonderiliyor ? t("Gönderiliyor…") : t("Gönder")}</button>
 </Yaprak>
 
 <style>

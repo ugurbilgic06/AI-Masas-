@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   import {
     basaKaydir,
     git,
@@ -111,7 +112,7 @@
       <TarifGorsel tarif={p} />
 
       {#if yeniMi(p)}
-        <span class="yeni">Yeni</span>
+        <span class="yeni">{t("Yeni")}</span>
       {/if}
     </span>
 
@@ -126,9 +127,7 @@
         <span class="tarif-bilgi">
           {#if p.sure_dk}
             <span class="sure mono">
-              <Simge ad="saat" boyut={15} kalinlik={1.9} />
-              {p.sure_dk} dk
-            </span>
+              <Simge ad="saat" boyut={15} kalinlik={1.9} /> {t("{0} dk", p.sure_dk)} </span>
           {/if}
 
           {#if p.sure_dk && p.seviye}
@@ -152,7 +151,7 @@
   <div class="icerik">
     <header class="ust-alan">
       <div class="ust-icerik">
-        <h1 class="h1">Keşfet</h1>
+        <h1 class="h1">{t("Keşfet")}</h1>
 
         <div class="arama">
           <span class="arama-simge" aria-hidden="true">
@@ -163,8 +162,8 @@
             bind:this={aramaAlani}
             bind:value={kesfet.sorgu}
             type="search"
-            aria-label="Tarif ya da malzeme ara"
-            placeholder="Tarif ya da malzeme ara"
+            aria-label={t("Tarif ya da malzeme ara")}
+            placeholder={t("Tarif ya da malzeme ara")}
             enterkeyhint="search"
             autocomplete="off"
             oninput={() => basaKaydir("kesfet")}
@@ -179,7 +178,7 @@
             <button
               type="button"
               class="ikon-dugme arama-temizle"
-              aria-label="Aramayı temizle"
+              aria-label={t("Aramayı temizle")}
               onclick={aramayiTemizle}
             >
               <Simge ad="kapat" boyut={19} kalinlik={2} />
@@ -192,17 +191,17 @@
         class="suzgecler"
         bind:this={suzgecSeridi}
         role="group"
-        aria-label="Tarif süzgeçleri"
+        aria-label={t("Tarif süzgeçleri")}
       >
         {#if profilVar}
           <button
             type="button"
             class={["suzgec", { etkin: kesfetProfil.acik }]}
             aria-pressed={kesfetProfil.acik}
-            aria-label={kesfetProfil.acik && gizli ? `Profilime uygun: profiline uymayan ${gizli} tarif gizli` : "Profilime uygun"}
+            aria-label={kesfetProfil.acik && gizli ? t("Profilime uygun: profiline uymayan {0} tarif gizli", gizli) : t("Profilime uygun")}
             onclick={profilSuzgeciDegistir}
           >
-            <span class="suzgec-ic">Profilime uygun</span>
+            <span class="suzgec-ic">{t("Profilime uygun")}</span>
           </button>
 
           <span class="ayrac" aria-hidden="true"></span>
@@ -212,12 +211,12 @@
           <button
             type="button"
             class="suzgec etkin"
-            aria-label={`${seciliRaf?.ad ?? "Kategori"} seçimini kaldır`}
+            aria-label={t("{0} seçimini kaldır", seciliRaf?.ad ?? t("Kategori"))}
             aria-pressed="true"
             onclick={kategoriKaldir}
           >
             <span class="suzgec-ic">
-              {seciliRaf?.ad ?? "Kategori"}
+              {seciliRaf?.ad ?? t("Kategori")}
               <Simge ad="kapat" boyut={15} kalinlik={2.2} />
             </span>
           </button>
@@ -247,7 +246,7 @@
             aria-pressed={kesfet.seviye === seviye}
             onclick={() => seviyeSec(seviye)}
           >
-            <span class="suzgec-ic">{seviye}</span>
+            <span class="suzgec-ic">{t(seviye)}</span>
           </button>
         {/each}
 
@@ -269,7 +268,7 @@
     <main class="govde">
       {#if !secili}
         <section class="kategoriler" aria-labelledby="kategori-baslik">
-          <h2 class="h2" id="kategori-baslik">Kategoriler</h2>
+          <h2 class="h2" id="kategori-baslik">{t("Kategoriler")}</h2>
 
           <div class="kategori-izgara">
             {#each kategoriler as ozet (ozet.raf.id)}
@@ -301,13 +300,11 @@
 
                   <span class="kategori-metin">
                     <span class="kategori-adi">{ozet.raf.ad}</span>
-                    <span class="kategori-sayi mono">
-                      {ozet.sayi} tarif
-                    </span>
+                    <span class="kategori-sayi mono"> {t("{0} tarif", ozet.sayi)} </span>
                   </span>
                 {:else}
                   <span class="kategori-adi">{ozet.raf.ad}</span>
-                  <span class="yakinda">Yakında</span>
+                  <span class="yakinda">{t("Yakında")}</span>
                 {/if}
               </button>
             {/each}
@@ -321,11 +318,7 @@
             <h2 class="h2" id="sonuc-baslik">
               {#if seciliRaf}
                 {seciliRaf.ad}
-              {:else if secili}
-                Sonuçlar
-              {:else}
-                Bütün tarifler
-              {/if}
+              {:else if secili} {t("Sonuçlar")} {:else} {t("Bütün tarifler")} {/if}
             </h2>
 
             {#if secili && sonuclar.length > 0}
@@ -333,9 +326,7 @@
                 type="button"
                 class="bag temizle"
                 onclick={temizle}
-              >
-                Temizle
-              </button>
+              > {t("Temizle")} </button>
             {/if}
           </div>
 
@@ -343,9 +334,7 @@
             <p class="raf-alt">{seciliRaf.alt}</p>
           {/if}
 
-          <p class="sonuc-sayi mono" aria-live="polite" aria-atomic="true">
-            {sonuclar.length} tarif
-          </p>
+          <p class="sonuc-sayi mono" aria-live="polite" aria-atomic="true"> {t("{0} tarif", sonuclar.length)} </p>
         </div>
 
         {#if sonuclar.length > 0}
@@ -393,23 +382,19 @@
               <path d="M17 28h8M21 24v8M99 12h7M102.5 8.5v7" />
             </svg>
 
-            <h3 class="h3">Bu aramaya uyan tarif yok.</h3>
+            <h3 class="h3">{t("Bu aramaya uyan tarif yok.")}</h3>
 
             <button
               type="button"
               class="dugme ikincil orta"
               onclick={temizle}
-            >
-              Süzgeçleri temizle
-            </button>
+            > {t("Süzgeçleri temizle")} </button>
 
             <button
               type="button"
               class="bag dolap-bagi"
               onclick={() => git("dolap")}
-            >
-              Elindekilerle ne pişirebileceğini Dolap'a sor
-            </button>
+            > {t("Elindekilerle ne pişirebileceğini Dolap'a sor")} </button>
           </div>
         {/if}
       </section>

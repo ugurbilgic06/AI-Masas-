@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../dil/dil";
   // Planlar, satın alma, geri yükleme ve mağazanın istediği yasal bilgiler.
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
@@ -35,9 +36,9 @@
     mesaj = "";
     const s = await magaza.satinAl(secilen);
     if (s === "tamam") {
-      mesaj = "Ödemen alındı, aboneliğin açılıyor…";
+      mesaj = t("Ödemen alındı, aboneliğin açılıyor…");
       await planBekle((m) => (mesaj = m));
-    } else if (s === "hata") mesaj = "Satın alma tamamlanamadı. Biraz sonra tekrar dene.";
+    } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 
@@ -47,9 +48,9 @@
     mesaj = "";
     const s = await magaza.geriYukle();
     if (s === "bulundu") {
-      mesaj = "Aboneliğin bulundu, açılıyor…";
+      mesaj = t("Aboneliğin bulundu, açılıyor…");
       await planBekle((m) => (mesaj = m));
-    } else mesaj = s === "yok" ? "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı." : "Geri yükleme yapılamadı. Biraz sonra tekrar dene.";
+    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 </script>
@@ -61,12 +62,12 @@
   {/if}
 
   {#if yukleniyor}
-    <p class="durum" role="status">Planlar yükleniyor…</p>
+    <p class="durum" role="status">{t("Planlar yükleniyor…")}</p>
   {:else if !paketler.length}
-    <p class="durum" role="status">Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.</p>
-    <button class="dugme ikincil tekrar" onclick={yukle}>Tekrar dene</button>
+    <p class="durum" role="status">{t("Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.")}</p>
+    <button class="dugme ikincil tekrar" onclick={yukle}>{t("Tekrar dene")}</button>
   {:else}
-    <div class="planlar" role="radiogroup" aria-label="Abonelik planları">
+    <div class="planlar" role="radiogroup" aria-label={t("Abonelik planları")}>
       {#each paketler as p (p.identifier)}
         {const b = $derived(bilgi(p))}
         <label class={["plan", { sec: secili === p.identifier }]}>
@@ -79,21 +80,21 @@
           />
           <span class="yuv" aria-hidden="true"></span>
           <span class="ad">
-            <b>{b.yillik ? "Şef, yıllık" : b.ad}</b>
-            <small>Ayda {b.dkAy} dk canlı şef</small>
+            <b>{b.yillik ? t("Şef, yıllık") : b.ad}</b>
+            <small>{t("Ayda {0} dk canlı şef", b.dkAy)}</small>
             {#if b.yillik && p.product.pricePerMonthString}
-              <small class="aylik">Aylık {p.product.pricePerMonthString}</small>
+              <small class="aylik">{t("Aylık {0}", p.product.pricePerMonthString)}</small>
             {/if}
           </span>
           <span class="fiyat">
-            <span>{p.product.priceString}</span><small>/{b.yillik ? "yıl" : "ay"}</small>
+            <span>{p.product.priceString}</span><small>/{b.yillik ? t("yıl") : "ay"}</small>
           </span>
         </label>
       {/each}
     </div>
 
     <button class="dugme satin-al" disabled={!secilen || mesgul} onclick={al} aria-busy={mesgul}>
-      {secilen ? `${bilgi(secilen).ad} ile devam et` : "Plan seç"}
+      {secilen ? t("{0} ile devam et", bilgi(secilen).ad) : t("Plan seç")}
     </button>
   {/if}
 
@@ -103,20 +104,17 @@
 
   <div class="ince-satir">
     {#if vazgec}
-      <button class="bag" onclick={vazgec}>Şimdilik değil</button>
+      <button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>
       <span aria-hidden="true">·</span>
     {/if}
-    <button class="bag" onclick={geriYukle} disabled={mesgul}>Satın alımları geri yükle</button>
+    <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>
   </div>
 
   <p class="yasal">{magaza.yasalMetin()}</p>
   <div class="yasal baglar">
-    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>
-      Kullanım koşulları
-    </button>
+    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}> {t("Kullanım koşulları")} </button>
     <span aria-hidden="true">·</span>
-    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>
-      Gizlilik<Simge ad="disari" boyut={12} />
+    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}> {t("Gizlilik")}<Simge ad="disari" boyut={12} />
     </button>
   </div>
 </section>

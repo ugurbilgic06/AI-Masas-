@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { yerel } from "../../dil/dil";
   import type { Tarif } from "../../icerik/tipler";
   import { tarifFoto } from "../../icerik/gorseller";
 
@@ -22,7 +23,7 @@
   );
 
   let harf = $derived(
-    Array.from(tarif.baslik.trim())[0]?.toLocaleUpperCase("tr-TR") ?? "S"
+    Array.from(tarif.baslik.trim())[0]?.toLocaleUpperCase(yerel()) ?? "S"
   );
 
   function yuklenemedi(url: string) {

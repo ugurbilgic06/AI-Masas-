@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tb, dil, DILLER } from "../dil/dil";
   // İlk açılış: şefle tanışma, ardından veri aktarımı ve açık rıza.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -6,6 +7,8 @@
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import serbestFoto from "../varliklar/giris.jpg";
+
+  const dilAdi = DILLER.find((d) => d.kod === dil())?.ad ?? "";
 
   let adim = $state<1 | 2>(1);
   let aktarim = $state(false);
@@ -19,35 +22,33 @@
       <div class="foto">
         <img src={serbestFoto} alt="" draggable="false" />
         <span class="etk">
-          <span class="nokta" aria-hidden="true"></span>
-          Canlı şef · Türkçe
-        </span>
+          <span class="nokta" aria-hidden="true"></span> {t("Canlı şef · {0}", dilAdi)} </span>
       </div>
 
       <section class="bas">
         <h1 class="marka">Sofrat<span>o<svg viewBox="0 0 22 13" aria-hidden="true"><path d="M9 12C2 12 0 7 1 2C7 2 10 5 9 12ZM10 12C10 5 15 1 22 1C21 8 17 12 10 12Z" /></svg></span></h1>
-        <h2 class="h1">Telefonu tezgâha koy, şef yanında.</h2>
+        <h2 class="h1">{t("Telefonu tezgâha koy, şef yanında.")}</h2>
 
         <ol class="nasil">
           <li>
             <span class="sayi" aria-hidden="true">1</span>
             <span>
-              <b>Telefonu tezgâha yasla.</b>
-              <small>Tencere, tava ve ellerin görünsün; ışık önden gelsin.</small>
+              <b>{t("Telefonu tezgâha yasla.")}</b>
+              <small>{t("Tencere, tava ve ellerin görünsün; ışık önden gelsin.")}</small>
             </span>
           </li>
           <li>
             <span class="sayi" aria-hidden="true">2</span>
             <span>
-              <b>Şefi çağır, ne pişirdiğini söyle.</b>
-              <small>Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.</small>
+              <b>{t("Şefi çağır, ne pişirdiğini söyle.")}</b>
+              <small>{t("Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.")}</small>
             </span>
           </li>
           <li>
             <span class="sayi" aria-hidden="true">3</span>
             <span>
-              <b>Şef bakar, uyarır, zamanı tutar.</b>
-              <small>Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.</small>
+              <b>{t("Şef bakar, uyarır, zamanı tutar.")}</b>
+              <small>{t("Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.")}</small>
             </span>
           </li>
         </ol>
@@ -55,39 +56,38 @@
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => (adim = 2)}>
-        Başlayalım<Simge ad="ileri" boyut={24} />
+      <button class="dugme" onclick={() => (adim = 2)}> {t("Başlayalım")}<Simge ad="ileri" boyut={24} />
       </button>
-      <small>İlk {ucretsizDk} dakika canlı şef ücretsiz. Hesap gerekmez.</small>
+      <small>{t("İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.", ucretsizDk)}</small>
     </div>
   </div>
 {:else}
   <div class="ekran izin">
     <header class="ust-cubuk">
-      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label="Geri">
+      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label={t("Geri")}>
         <Simge ad="geri" />
       </button>
-      <span class="etiket">Başlamadan önce</span>
-      <span class="adimlar" aria-label="2. adım, toplam 2 adım">
+      <span class="etiket">{t("Başlamadan önce")}</span>
+      <span class="adimlar" aria-label={t("2. adım, toplam 2 adım")}>
         <i></i><i></i>
       </span>
     </header>
 
     <div class="akıs">
       <section class="bas">
-        <h1 class="h1">Görüntün ve sesin nereye gider?</h1>
+        <h1 class="h1">{t("Görüntün ve sesin nereye gider?")}</h1>
         <ul class="maddeler">
           <li>
             <span class="isaret" aria-hidden="true"><Simge ad="kamera" boyut={20} /></span>
-            <span>Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.</span>
+            <span>{@html tb("Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.")}</span>
           </li>
           <li>
             <span class="isaret" aria-hidden="true"><Simge ad="tamam" boyut={20} /></span>
-            <span>Görüntün ve sesin <b>kaydedilmez</b>. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</span>
+            <span>{@html tb("Görüntün ve sesin <b>kaydedilmez</b>. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</span>
           </li>
           <li>
             <span class="isaret" aria-hidden="true"><Simge ad="yakin" boyut={20} /></span>
-            <span>Kamerayı tencereye ve ellerine çevir. Yüzünün görünmesi gerekmez.</span>
+            <span>{t("Kamerayı tencereye ve ellerine çevir. Yüzünün görünmesi gerekmez.")}</span>
           </li>
         </ul>
 
@@ -100,27 +100,26 @@
                 e.preventDefault();
                 disAc(yasalAdres("gizlilik"));
               }}
-            >Aydınlatma metnini</button>
-            okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+            >{t("Aydınlatma metnini")}</button>
+            {@html tb("okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.")}
           </OnayKutusu>
           <div class="ayrac"></div>
-          <OnayKutusu bind:checked={yas}>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</OnayKutusu>
+          <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.")}</OnayKutusu>
         </div>
 
         <div class="guvenlik">
           <span aria-hidden="true"><Simge ad="uyari" boyut={18} /></span>
-          <p>Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.</p>
+          <p>{t("Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.")}</p>
         </div>
-        <button type="button" class="bag kosullar" onclick={() => disAc(yasalAdres("kosullar"))}>
-          Kullanım koşulları<Simge ad="disari" boyut={14} />
+        <button type="button" class="bag kosullar" onclick={() => disAc(yasalAdres("kosullar"))}> {t("Kullanım koşulları")}<Simge ad="disari" boyut={14} />
         </button>
       </section>
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" disabled={!(aktarim && yas)} onclick={onayVer}>Kabul ediyorum</button>
+      <button class="dugme" disabled={!(aktarim && yas)} onclick={onayVer}>{t("Kabul ediyorum")}</button>
       {#if !(aktarim && yas)}
-        <small>Devam etmek için iki kutuyu da işaretle.</small>
+        <small>{t("Devam etmek için iki kutuyu da işaretle.")}</small>
       {/if}
     </div>
   </div>
@@ -318,7 +317,7 @@
     line-height: 1.5;
   }
 
-  .maddeler b {
+  .maddeler :global(b) {
     font-weight: 720;
   }
 

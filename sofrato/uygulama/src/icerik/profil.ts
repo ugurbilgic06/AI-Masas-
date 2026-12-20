@@ -2,22 +2,23 @@
 // istenince o isteğin içinde sunucu üzerinden modele gider; sunucuda saklanmaz. Saf işlevler: ekran ve testler aynı
 // kodu kullanır.
 
+import { m, t, yerel } from "../dil/dil";
 import { DIYETLER, SEVIYELER } from "./kesfet";
 import type { Tarif } from "./tipler";
 
 /** Kaçınılabilecek malzemeler: tariflerin alerjen alanındaki sözlükle aynı (sunucu da bu listeyi tanır). */
 export const KACINILANLAR = [
-  "gluten",
-  "süt",
-  "yumurta",
-  "balık",
-  "kabuklu deniz ürünü",
-  "kuruyemiş",
-  "yer fıstığı",
-  "susam",
-  "soya",
-  "hardal",
-  "kereviz",
+  m("gluten"),
+  m("süt"),
+  m("yumurta"),
+  m("balık"),
+  m("kabuklu deniz ürünü"),
+  m("kuruyemiş"),
+  m("yer fıstığı"),
+  m("susam"),
+  m("soya"),
+  m("hardal"),
+  m("kereviz"),
 ] as const;
 
 export type Diyet = (typeof DIYETLER)[number];
@@ -44,35 +45,38 @@ export type Uyumsuzluk = { kacin: string[]; diyet: Diyet | null };
 
 /** Tarif profile hangi açıdan uymuyor. Şefin dolaptan hazırladığı ve okutulan tariflerde diyet etiketi olmadığı için
  *  yalnız alerjenlere bakılır. */
-export function uyumsuzluk(t: Pick<Tarif, "alerjen" | "diyet" | "desen" | "dolap">, p?: Profil | null): Uyumsuzluk {
+export function uyumsuzluk(tarif: Pick<Tarif, "alerjen" | "diyet" | "desen" | "dolap">, p?: Profil | null): Uyumsuzluk {
   if (!p) return { kacin: [], diyet: null };
-  const kacin = (p.kacin ?? []).filter((a) => t.alerjen?.includes(a));
+  const kacin = (p.kacin ?? []).filter((a) => tarif.alerjen?.includes(a));
   let diyet: Diyet | null = null;
-  if (!t.desen && !t.dolap) {
-    if (p.diyet === "vegan" && !t.diyet?.includes("vegan")) diyet = "vegan";
-    else if (p.diyet === "vejetaryen" && !(t.diyet?.includes("vejetaryen") || t.diyet?.includes("vegan"))) diyet = "vejetaryen";
+  if (!tarif.desen && !tarif.dolap) {
+    if (p.diyet === "vegan" && !tarif.diyet?.includes("vegan")) diyet = "vegan";
+    else if (p.diyet === "vejetaryen" && !(tarif.diyet?.includes("vejetaryen") || tarif.diyet?.includes("vegan"))) diyet = "vejetaryen";
   }
   return { kacin, diyet };
 }
 
-export const uyuyorMu = (t: Pick<Tarif, "alerjen" | "diyet" | "desen" | "dolap">, p?: Profil | null): boolean => {
-  const u = uyumsuzluk(t, p);
+export const uyuyorMu = (tarif: Pick<Tarif, "alerjen" | "diyet" | "desen" | "dolap">, p?: Profil | null): boolean => {
+  const u = uyumsuzluk(tarif, p);
   return !u.kacin.length && !u.diyet;
 };
 
-/** "süt", "süt ve yumurta", "süt, yumurta ve gluten". */
+/** "süt", "süt ve yumurta", "süt, yumurta ve gluten" (seçili dilin bağlacıyla). */
 export function listeYaz(x: string[]): string {
-  if (x.length < 2) return x.join("");
-  return `${x.slice(0, -1).join(", ")} ve ${x[x.length - 1]}`;
+  try {
+    return new Intl.ListFormat(yerel(), { style: "long", type: "conjunction" }).format(x);
+  } catch {
+    return x.join(", ");
+  }
 }
 
-/** Tarif ekranındaki uyarının yazısı; uyumsuzluk yoksa boş. */
+/** Tarif ekranındaki uyarının yazısı; uyumsuzluk yoksa boş. Malzeme ve diyet adları seçili dilde yazılır. */
 export function uyumsuzlukMetni(u: Uyumsuzluk): string {
   const parcalar: string[] = [];
-  if (u.kacin.length) parcalar.push(`Bu tarifte ${listeYaz(u.kacin)} var; kaçındıkların arasında.`);
-  if (u.diyet) parcalar.push(`Bu tarif ${u.diyet} değil.`);
+  if (u.kacin.length) parcalar.push(t("Bu tarifte {0} var; kaçındıkların arasında.", listeYaz(u.kacin.map((a) => t(a)))));
+  if (u.diyet) parcalar.push(t("Bu tarif {0} değil.", t(u.diyet)));
   if (!parcalar.length) return "";
-  return `${parcalar.join(" ")} Şef pişirirken ikame önerebilir.`;
+  return t("{0} Şef pişirirken ikame önerebilir.", parcalar.join(" "));
 }
 
 /** Sunucuya giden biçim: canlı şef sorgusu ve dolap isteği. Boş profilde null. */

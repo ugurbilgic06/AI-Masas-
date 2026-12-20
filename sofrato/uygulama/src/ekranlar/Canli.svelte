@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
@@ -22,11 +23,11 @@
   let gecis = $derived(prefersReducedMotion.current ? 0 : 120);
 
   let durumYazisi = $derived.by(() => {
-    if (baglaniyor) return "Bağlantı tazeleniyor";
-    if (konusuyor) return "Şef konuşuyor";
-    if (d.alt === "bakiyor") return "Şef bakıyor";
-    if (!d.mikrofonAcik) return "Mikrofonun kapalı";
-    return "Şef dinliyor";
+    if (baglaniyor) return t("Bağlantı tazeleniyor");
+    if (konusuyor) return t("Şef konuşuyor");
+    if (d.alt === "bakiyor") return t("Şef bakıyor");
+    if (!d.mikrofonAcik) return t("Mikrofonun kapalı");
+    return t("Şef dinliyor");
   });
 
   let oneri = $derived.by(() => {
@@ -75,7 +76,7 @@
       muted
       autoplay
       class={{ ayna: d.ayna }}
-      aria-label="Canlı kamera önizlemesi"
+      aria-label={t("Canlı kamera önizlemesi")}
     ></video>
 
     {#if d.flas}
@@ -90,9 +91,9 @@
       <div class="plakalar">
         <div class="plaka adim-plakasi">
           {#if d.serbest}
-            <span>Serbest pişirme</span>
+            <span>{t("Serbest pişirme")}</span>
           {:else}
-            <span>Adım</span>
+            <span>{t("Adım")}</span>
             <span class="mono">
               {iki(d.ilerleme.adim + 1)}/{iki(d.tarif.adimlar.length)}
             </span>
@@ -102,7 +103,7 @@
         {#if d.basladi}
           <div
             class={["plaka", "sure", "mono", { son: d.kalan < 60 }]}
-            aria-label={"Kalan süre " + saat(Math.max(0, d.kalan))}
+            aria-label={t("Kalan süre {0}", saat(Math.max(0, d.kalan)))}
           >
             <Simge ad="saat" boyut={17} kalinlik={2} />
             {saat(Math.max(0, d.kalan))}
@@ -113,14 +114,14 @@
       <div class="kamera-dugmeleri">
         <button
           class="kamera-dugme"
-          aria-label="Kamerayı çevir"
+          aria-label={t("Kamerayı çevir")}
           onclick={() => d.kameraCevir()}
         >
           <Simge ad="cevir" boyut={27} />
         </button>
         <button
           class="kamera-dugme"
-          aria-label="Pişirmeyi bitir"
+          aria-label={t("Pişirmeyi bitir")}
           onclick={bitir}
         >
           <Simge ad="kapat" boyut={28} kalinlik={2} />
@@ -149,7 +150,7 @@
           transition:fade={{ duration: gecis }}
         >
           <span class="sayim mono">{d.yakinSayim}</span>
-          <span class="sayim-metin">Tencereyi kameraya yaklaştır</span>
+          <span class="sayim-metin">{t("Tencereyi kameraya yaklaştır")}</span>
         </div>
       {:else if d.altyazi && d.hal === "canli"}
         <div
@@ -158,7 +159,7 @@
           aria-atomic="true"
           transition:fade={{ duration: gecis }}
         >
-          <span class="altyazi-etiket">Şef</span>
+          <span class="altyazi-etiket">{t("Şef")}</span>
           <span>{d.altyazi}</span>
         </div>
       {/if}
@@ -173,14 +174,14 @@
         bekliyor: d.basladi && d.hal === "bekliyor"
       }
     ]}
-    aria-label="Canlı şef"
+    aria-label={t("Canlı şef")}
   >
     {#if !d.basladi}
       <div class="sayfa-icerik">
         <div class="hazirlik-baslik">
-          <h1 class="h2">Tezgâhını hazırla</h1>
+          <h1 class="h2">{t("Tezgâhını hazırla")}</h1>
           {#if !d.serbest}
-            <span class="kisi mono">{d.kisi} kişilik</span>
+            <span class="kisi mono">{t("{0} kişilik", d.kisi)}</span>
           {/if}
         </div>
 
@@ -197,10 +198,10 @@
             <div class="kontrol-metin">
               <strong>
                 {d.isik === null
-                  ? "Işığı ölçüyorum"
+                  ? t("Işığı ölçüyorum")
                   : isikIyi
-                    ? "Işık yeterli"
-                    : "Biraz daha ışık gerek"}
+                    ? t("Işık yeterli")
+                    : t("Biraz daha ışık gerek")}
               </strong>
             </div>
             {#if isikIyi}
@@ -216,12 +217,12 @@
             </span>
             <div class="kontrol-metin">
               <strong>
-                {d.sesDuyuldu ? "Sesin geliyor" : "Bir şey söyle"}
+                {d.sesDuyuldu ? t("Sesin geliyor") : t("Bir şey söyle")}
               </strong>
               <div
                 class="ses-cubugu"
                 role="meter"
-                aria-label="Mikrofon ses düzeyi"
+                aria-label={t("Mikrofon ses düzeyi")}
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow={Math.round(ses * 100)}
@@ -241,8 +242,8 @@
               <Simge ad="kamera" boyut={23} />
             </span>
             <div class="kontrol-metin">
-              <strong>Tencere ve ellerin görünsün</strong>
-              <p>Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.</p>
+              <strong>{t("Tencere ve ellerin görünsün")}</strong>
+              <p>{t("Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.")}</p>
             </div>
           </li>
         </ul>
@@ -255,16 +256,10 @@
           onclick={() => d.sefiCagir()}
         >
           {#if baglaniyor}
-            <Dalga hal="baglaniyor" />
-            Şef bağlanıyor…
-          {:else}
-            <Simge ad="sef" boyut={27} />
-            Şefi çağır
-          {/if}
+            <Dalga hal="baglaniyor" /> {t("Şef bağlanıyor…")} {:else}
+            <Simge ad="sef" boyut={27} /> {t("Şefi çağır")} {/if}
         </button>
-        <p class="sure-notu">
-          Süren şef bağlanınca işlemeye başlar.
-          <strong class="mono">Kalan: {kalanDakika} dk</strong>
+        <p class="sure-notu"> {t("Süren şef bağlanınca işlemeye başlar.")} <strong class="mono">{t("Kalan: {0} dk", kalanDakika)}</strong>
         </p>
       </div>
     {:else if d.hal === "bekliyor"}
@@ -278,17 +273,13 @@
           <div class="bekleme-suresi mono" role="timer">
             {beklemeSuresi(bekleme.bitis, d.simdi)}
           </div>
-          <p>
-            Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.
-          </p>
+          <p> {t("Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.")} </p>
         {:else}
           <div class="mola-simge">
             <Simge ad="dur" boyut={28} />
           </div>
-          <h1 class="h1">Mola</h1>
-          <p>
-            Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.
-          </p>
+          <h1 class="h1">{t("Mola")}</h1>
+          <p> {t("Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")} </p>
         {/if}
       </div>
 
@@ -298,11 +289,9 @@
           onclick={() => d.devamEt()}
         >
           <Simge ad="devam" boyut={25} />
-          {d.bekleme ? "Şefi şimdi çağır" : "Devam et"}
+          {d.bekleme ? t("Şefi şimdi çağır") : t("Devam et")}
         </button>
-        <button class="dugme ince bitir" onclick={bitir}>
-          Pişirmeyi bitir
-        </button>
+        <button class="dugme ince bitir" onclick={bitir}> {t("Pişirmeyi bitir")} </button>
       </div>
     {:else}
       <div class="sayfa-icerik ders">
@@ -321,21 +310,19 @@
 
         {#key d.ilerleme.adim}
           <h1 class="ders-baslik">
-            {d.serbest ? "Serbest pişirme" : adim?.baslik ?? d.tarif.baslik}
+            {d.serbest ? t("Serbest pişirme") : adim?.baslik ?? d.tarif.baslik}
           </h1>
 
           {#if d.not}
             <div class="sef-notu" aria-live="polite">
               <div class="not-baslik">
-                <Simge ad="kalem" boyut={19} />
-                Şefin notu
-              </div>
+                <Simge ad="kalem" boyut={19} /> {t("Şefin notu")} </div>
               <p>{d.not}</p>
             </div>
           {:else}
             <p class="anlatim">
               {d.serbest
-                ? "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin."
+                ? t("Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.")
                 : adim?.anlatim ?? d.tarif.alt}
             </p>
           {/if}
@@ -349,15 +336,13 @@
                 onclick={() => d.zamanlayiciKur(zaman.dk, zaman.etiket, false)}
               >
                 <Simge ad="zamanlayici" boyut={23} />
-                <span><span class="mono">{zaman.dk} dk</span> zamanlayıcı</span>
+                <span><span class="mono">{t("{0} dk", zaman.dk)}</span> {t("zamanlayıcı")}</span>
               </button>
               <button
                 class="zaman-beklet"
                 disabled={d.hal !== "canli"}
                 onclick={() => d.zamanlayiciKur(zaman.dk, zaman.etiket, true)}
-              >
-                Kur ve şefi beklet
-              </button>
+              > {t("Kur ve şefi beklet")} </button>
             </div>
           {/if}
         {/key}
@@ -374,10 +359,10 @@
             }
           ]}
           aria-label={konusuyor
-            ? "Şefin sözünü kes"
+            ? t("Şefin sözünü kes")
             : d.mikrofonAcik
-              ? "Mikrofonu kapat"
-              : "Mikrofonu aç"}
+              ? t("Mikrofonu kapat")
+              : t("Mikrofonu aç")}
           aria-pressed={konusuyor ? undefined : d.mikrofonAcik}
           disabled={d.hal === "bitti"}
           onclick={mikrofon}
@@ -389,10 +374,10 @@
           />
           <span>
             {konusuyor
-              ? "Sözünü kes"
+              ? t("Sözünü kes")
               : d.mikrofonAcik
-                ? "Dinliyor"
-                : "Mikrofon kapalı"}
+                ? t("Dinliyor")
+                : t("Mikrofon kapalı")}
           </span>
         </button>
 
@@ -402,7 +387,7 @@
           onclick={() => d.yakindanBak()}
         >
           <Simge ad="yakin" boyut={29} kalinlik={1.9} />
-          <span>Yakından bak</span>
+          <span>{t("Yakından bak")}</span>
         </button>
 
         {#if !d.serbest}
@@ -411,7 +396,7 @@
             onclick={() => panelAc("adimlar")}
           >
             <Simge ad="liste" boyut={29} kalinlik={1.9} />
-            <span>Adımlar</span>
+            <span>{t("Adımlar")}</span>
           </button>
         {/if}
       </div>

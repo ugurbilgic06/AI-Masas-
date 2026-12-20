@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../dil/dil";
   // Alttan açılan sayfa. Arka plana dokununca veya geri tuşuyla kapanır.
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
@@ -38,7 +39,7 @@
     <header>
       <span class="tutacak" aria-hidden="true"></span>
       <h2 class="h2">{baslik}</h2>
-      <button class="ikon-dugme" onclick={kapat} aria-label="Kapat">
+      <button class="ikon-dugme" onclick={kapat} aria-label={t("Kapat")}>
         <Simge ad="kapat" boyut={22} />
       </button>
     </header>

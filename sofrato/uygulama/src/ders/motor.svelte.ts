@@ -20,6 +20,7 @@ import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
 
+import { t } from "../dil/dil";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
 
@@ -197,7 +198,7 @@ export class Ders {
       this.ses!.onCalma = (c) => this.calma(c);
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
-      this.bitir("Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene.", "izin");
+      this.bitir(t("Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene."), "izin");
       return;
     }
     void this.uyanik.iste();
@@ -327,7 +328,7 @@ export class Ders {
         break;
       case "sofrato.uyari":
         // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
-        if (x.kota) this.uyar("Canlı şef sürenin son 30 saniyesi.");
+        if (x.kota) this.uyar(t("Canlı şef sürenin son 30 saniyesi."));
         break;
       case "sofrato.durdu":
         this.durdu(x);
@@ -445,7 +446,7 @@ export class Ders {
       this.tarif.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
       titres("basari");
-      this.notGoster("Tarif tamamlandı!");
+      this.notGoster(t("Tarif tamamlandı!"));
     }
   }
 
@@ -460,11 +461,11 @@ export class Ders {
     il.adim = yeni;
     this.b.kaydet();
     if (!şeften && istenen > son) {
-      this.notGoster("Son adım tamam.");
+      this.notGoster(t("Son adım tamam."));
       return;
     }
     if (şeften) {
-      const ek = `${eski + 1}. adım tamam.`;
+      const ek = t("{0}. adım tamam.", eski + 1);
       this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
       titres("orta");
     } else this.gonder({ type: "adim", n: yeni });
@@ -521,14 +522,14 @@ export class Ders {
   zamanlayiciKur(dk: number, etiket: string, bekle: boolean, şeften = false) {
     if (this.bitirildi || !(dk > 0)) return;
     const sn = Math.round(Math.min(dk, 24 * 60) * 60);
-    const e = (etiket.trim() || "Zamanlayıcı").slice(0, 40);
+    const e = (etiket.trim() || t("Zamanlayıcı")).slice(0, 40);
     const eski = this.zamanlayicilar.find((x) => x.etiket === e);
     if (eski) void zamanBildirimiIptal(eski.id);
     const z: Zamanlayici = { id: ++this.zamanNo, etiket: e, bitis: Date.now() + sn * 1000, sn, bekle };
     this.zamanlayicilar = [...this.zamanlayicilar.filter((x) => x !== eski), z].sort((a, b) => a.bitis - b.bitis);
     this.simdi = Date.now();
     titres("hafif");
-    void zamanBildirimiKur(z.id, new Date(z.bitis), "Süre doldu", `${e} · ${this.tarif.baslik}`);
+    void zamanBildirimiKur(z.id, new Date(z.bitis), t("Süre doldu"), `${e} · ${this.tarif.baslik}`);
     if (!şeften) this.gonder({ type: "zaman_kur", sn, etiket: e, bekle });
     if (!bekle) return;
     if (şeften) this.bekletilecek = { z, t: Date.now() };
@@ -567,7 +568,7 @@ export class Ders {
     titres("basari");
     for (const z of biten) {
       if (this.bekletilecek?.z.id === z.id) this.bekletilecek = null;
-      this.notGoster(`Süre doldu: ${z.etiket}`);
+      this.notGoster(t("Süre doldu: {0}", z.etiket));
       if (this.hal === "canli") this.gonder({ type: "zaman", etiket: z.etiket });
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);
@@ -585,7 +586,7 @@ export class Ders {
     const sefSusuyor = this.alt !== "konusuyor";
     if (sefSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
       this.sessizUyarildi = true;
-      this.uyar("Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.");
+      this.uyar(t("Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir."));
     }
     if (this.sessizUyarildi && sessiz < 5000) this.sessizUyarildi = false;
     if (sefSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
@@ -621,7 +622,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden || "Pişirme bitti.", kod);
+    this.bitir(x.neden || t("Pişirme bitti."), kod);
   }
 
   private kopukluk() {
@@ -629,7 +630,7 @@ export class Ders {
     this.hazir = false;
     clearTimeout(this.kareZ);
     if (this.deneme >= 3) {
-      this.bitir("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", "baglanti");
+      this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
@@ -643,7 +644,7 @@ export class Ders {
   }
 
   async kameraCevir() {
-    if (!(await this.kamera.cevir())) this.uyar("Kamera değiştirilemedi.");
+    if (!(await this.kamera.cevir())) this.uyar(t("Kamera değiştirilemedi."));
     this.sonIz = null; // yeni kameranın ilk karesi hemen gitsin
     this.ayna = this.kamera.yon === "user";
   }
@@ -652,7 +653,7 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir("Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et.", "arka_plan"), ARKA_PLAN_MS);
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
   }
 

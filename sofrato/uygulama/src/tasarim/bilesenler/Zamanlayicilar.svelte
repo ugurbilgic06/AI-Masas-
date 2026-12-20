@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../dil/dil";
   import { onDestroy } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
@@ -53,7 +54,7 @@
   <div
     class="zamanlayicilar"
     role="group"
-    aria-label="Çalışan zamanlayıcılar"
+    aria-label={t("Çalışan zamanlayıcılar")}
     transition:fade={{ duration: gecis }}
   >
     {#each d.zamanlayicilar as z (z.id)}
@@ -62,8 +63,8 @@
       <button
         class={["zaman", { son: sn <= 60, onay }]}
         aria-label={onay
-          ? `${z.etiket} zamanlayıcısını iptal etmek için tekrar dokun`
-          : `${z.etiket}, ${sure(sn)} kaldı. İptal etmek için dokun`}
+          ? t("{0} zamanlayıcısını iptal etmek için tekrar dokun", z.etiket)
+          : t("{0}, {1} kaldı. İptal etmek için dokun", z.etiket, sure(sn))}
         aria-pressed={onay}
         onclick={() => dokun(z.id)}
       >
@@ -72,7 +73,7 @@
           boyut={22}
           kalinlik={2}
         />
-        <span class="zaman-etiket">{onay ? "İptal?" : z.etiket}</span>
+        <span class="zaman-etiket">{onay ? t("İptal?") : z.etiket}</span>
         <span class="zaman-sure mono">{sure(sn)}</span>
       </button>
     {/each}

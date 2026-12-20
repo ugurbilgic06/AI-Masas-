@@ -9,10 +9,11 @@ import { eslestir, malzemeAdi, type Eslesme } from "../icerik/malzemeler";
 import type { Tarif } from "../icerik/tipler";
 import { profilGonder } from "../icerik/profil";
 
+import { m, t } from "../dil/dil";
 export type { DolapOneri, Eslesme };
 
 /** Şefe isteğe bağlı tercih (tek seçim; yeniden dokununca kalkar). */
-export const TERCIHLER = ["Hızlı", "Hafif", "Doyurucu", "Tatlı", "Misafirlik"] as const;
+export const TERCIHLER = [m("Hızlı"), m("Hafif"), m("Doyurucu"), m("Tatlı"), m("Misafirlik")] as const;
 export const EN_COK_MALZEME = 40;
 const EN_COK_TARIF = 20;
 
@@ -33,7 +34,7 @@ export function malzemeEkle(yazi: string): boolean {
   const d = veri();
   if (d.malzemeler.some((m) => sadelestir(m) === sadelestir(ad))) return false;
   if (d.malzemeler.length >= EN_COK_MALZEME) {
-    dolap.hata = `Dolapta en çok ${EN_COK_MALZEME} malzeme olabilir.`;
+    dolap.hata = t("Dolapta en çok {0} malzeme olabilir.", EN_COK_MALZEME);
     return false;
   }
   d.malzemeler = [...d.malzemeler, ad];
@@ -85,7 +86,7 @@ export const onerilerGuncel = (): boolean => !!kayit.dolap?.oneriler && kayit.do
 export async function sefOnersin(): Promise<void> {
   if (dolap.bekliyor !== null) return;
   if (!malzemeler().length) {
-    dolap.hata = "Önce dolabına birkaç malzeme ekle.";
+    dolap.hata = t("Önce dolabına birkaç malzeme ekle.");
     return;
   }
   dolap.bekliyor = "oneri";
@@ -93,7 +94,7 @@ export async function sefOnersin(): Promise<void> {
   const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih(), profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.oneriler?.length) {
-    dolap.hata = r.neden ?? "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?";
+    dolap.hata = r.neden ?? t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?");
     return;
   }
   const d = veri();
@@ -114,7 +115,7 @@ export async function oneriyiPisir(i: number): Promise<void> {
   const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt }, profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.tarif) {
-    dolap.hata = r.neden ?? "Tarif şu an hazırlanamadı. Bir daha dener misin?";
+    dolap.hata = r.neden ?? t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
     return;
   }
   const p: Tarif = { ...r.tarif, desen: true, dolap: true };

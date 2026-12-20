@@ -2,6 +2,7 @@
 
 import { raftaMi, SERBEST, type Raf, type Tarif } from "./tipler";
 
+import { m, t, yerel } from "../dil/dil";
 /** Keşfet ekranının seçimleri. Boş değerler "hepsi" demektir. */
 export type Secim = {
   sorgu: string;
@@ -15,21 +16,24 @@ export type Secim = {
 export const bosSecim = (): Secim => ({ sorgu: "", raf: null, sure: null, seviye: null, diyet: null });
 
 export const SURELER: { dk: number; ad: string }[] = [
-  { dk: 20, ad: "20 dk ve altı" },
-  { dk: 45, ad: "45 dk ve altı" },
+  { dk: 20, ad: t("20 dk ve altı") },
+  { dk: 45, ad: t("45 dk ve altı") },
 ];
-export const SEVIYELER = ["Çırak", "Kalfa", "Usta"] as const;
+export const SEVIYELER = [m("Çırak"), m("Kalfa"), m("Usta")] as const;
 /** Tariflerin diyet alanındaki değerler (ekranda etiketAdi ile yazılır). */
-export const DIYETLER = ["vejetaryen", "vegan"] as const;
+export const DIYETLER = [m("vejetaryen"), m("vegan")] as const;
 
-const HARF: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
-
-/** Aramada karşılaştırma biçimi: Türkçe küçük harf, Türkçe harfler sade ("Çorba" ve "corba" aynı). */
+/**
+ * Aramada karşılaştırma biçimi: seçili dilde küçük harf, aksanlar sade ("Çorba" ve "corba", "Crème" ve "creme" aynı).
+ * Harf ve rakam dışı her şey boşluk olur; Latin dışı yazılar (Kiril, Arap, Çin...) korunur.
+ */
 export function sadelestir(s: string): string {
   return s
-    .toLocaleLowerCase("tr")
-    .replace(/[çğıöşüâîû]/g, (h) => HARF[h] ?? h)
-    .replace(/[^a-z0-9]+/g, " ")
+    .toLocaleLowerCase(yerel())
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/ı/g, "i")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 

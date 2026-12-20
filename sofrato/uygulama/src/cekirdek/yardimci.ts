@@ -1,5 +1,7 @@
 // Küçük, saf yardımcılar (testlerde de kullanılır).
 
+import { t, turkceMi, yerel } from "../dil/dil";
+
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
 export function rastgeleId(): string {
@@ -32,24 +34,22 @@ export function saat(sn: number): string {
 }
 
 /** 125 sn → "2 dk" (aşağı yuvarlar, en az 0) */
-export const dk = (sn: number) => `${Math.max(0, Math.floor(sn / 60))} dk`;
+export const dk = (sn: number) => t("{0} dk", Math.max(0, Math.floor(sn / 60)));
 
-const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-
+/** "21 Aralık", "December 21", "21 декабря": seçili dilin gün ve ay adı. */
 export function tarihYaz(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getDate()} ${AYLAR[d.getMonth()]}`;
+  return new Date(ms).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
 }
 
 /** Son derse göre kısa zaman etiketi: "bugün 18.40", "dün 18.40", "3 gün önce", "12 Aralık". */
 export function sonDers(ms: number, simdi = Date.now()): string {
   const d = new Date(ms);
-  const sa = `${String(d.getHours()).padStart(2, "0")}.${String(d.getMinutes()).padStart(2, "0")}`;
+  const sa = saatDakika(d);
   const gun = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const fark = Math.round((gun(new Date(simdi)) - gun(d)) / 86400000);
-  if (fark <= 0) return `bugün ${sa}`;
-  if (fark === 1) return `dün ${sa}`;
-  if (fark < 7) return `${fark} gün önce`;
+  if (fark <= 0) return t("bugün {0}", sa);
+  if (fark === 1) return t("dün {0}", sa);
+  if (fark < 7) return t("{0} gün önce", fark);
   return tarihYaz(ms);
 }
 
@@ -119,13 +119,16 @@ export function hatirlatmaZamani(simdi: Date): Date {
 export function gunAdi(z: Date, simdi: Date): string {
   const gun = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
-  if (fark === 0) return "Bugün";
-  if (fark === 1) return "Yarın";
-  return z.toLocaleDateString("tr-TR", { weekday: "long" });
+  if (fark === 0) return t("Bugün");
+  if (fark === 1) return t("Yarın");
+  return z.toLocaleDateString(yerel(), { weekday: "long" });
 }
 
-/** "18.30" biçiminde saat. */
-export const saatDakika = (d: Date) => d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+/** Saat ve dakika: Türkçede "18.30", diğer dillerde yerel biçim ("6:30 PM", "18:30"). */
+export function saatDakika(d: Date): string {
+  const s = d.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" });
+  return turkceMi() ? s.replace(":", ".") : s;
+}
 
 /** Resmi en uzun kenarı `enUzun` olacak şekilde küçültür (büyütmez). [genişlik, yükseklik] döner. */
 export function olcek(g: number, y: number, enUzun: number): [number, number] {

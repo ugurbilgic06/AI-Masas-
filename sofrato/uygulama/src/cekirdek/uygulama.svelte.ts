@@ -15,6 +15,7 @@ import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
 import yedek from "../../../web/tarifler.json";
 
+import { t } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
@@ -60,14 +61,14 @@ function ilerlemeAl(id: string): Ilerleme {
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
-export const planAdi = (p?: string) => (p === "bassef" ? "Baş Şef" : p === "sef" ? "Şef" : "Ücretsiz");
+export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === "sef" ? t("Şef") : t("Ücretsiz"));
 
 /** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
 export function servisMesaji(): string | null {
   if (!ui.yuklendi || durum.servis) return null;
-  if (durum.servis_neden === "yogun") return "Canlı şef bugün çok yoğun. Yarın yine buradayız.";
-  if (durum.servis_neden === "kurulum") return "Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.";
-  return "Canlı şef şu an kapalı. Biraz sonra tekrar dene.";
+  if (durum.servis_neden === "yogun") return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
+  if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
+  return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
 }
 
 /** Bu tarif için seçilen porsiyon; seçilmediyse tarifin kişi sayısı. */
@@ -155,8 +156,8 @@ export function paylasimAc(p: Tarif, kare?: string | null) {
 export function paylasimMetni(p: Tarif, bitti: boolean): string {
   const adres = `https://${SUNUCU}/i/paylas`;
   return bitti
-    ? `Pişirdim: ${p.baslik}. Canlı yapay zekâ şefim Sofrato ile: ${adres}`
-    : `${p.baslik} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: ${adres}`;
+    ? t("Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}", p.baslik, adres)
+    : t("{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}", p.baslik, adres);
 }
 
 export async function kartPaylas(gorsel: Blob, p: Tarif, bitti: boolean) {
@@ -164,8 +165,8 @@ export async function kartPaylas(gorsel: Blob, p: Tarif, bitti: boolean) {
   if (sonuc === "paylasildi") {
     titres("basari");
     ui.panel = null;
-  } else if (sonuc === "indirildi") bildir("Kart indirildi.");
-  else if (sonuc === "olmadi") bildir("Paylaşılamadı. Bir daha dener misin?", 4500);
+  } else if (sonuc === "indirildi") bildir(t("Kart indirildi."));
+  else if (sonuc === "olmadi") bildir(t("Paylaşılamadı. Bir daha dener misin?"), 4500);
   return sonuc;
 }
 
@@ -187,39 +188,39 @@ export async function davetYenile() {
   if (n > (kayit.davet_odul ?? 0)) {
     kayit.davet_odul = n;
     kaydet();
-    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı şef.`, 5000);
+    bildir(t("Davet ödülün geldi: +{0} dk canlı şef.", davetDk()), 5000);
     void durumYenile();
   }
 }
 
 export function davetMetni(): string {
   const dk = davetDk();
-  return `Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
+  return t("Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet", davet.kod, Math.max(1, Math.round((davet.esik_sn ?? 120) / 60)), dk, SUNUCU);
 }
 
 export async function davetPaylas() {
   if (!davet.kod) return;
   const s = await metinPaylas(davetMetni());
-  if (s === "kopyalandi") bildir("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.");
-  else if (s === "olmadi") bildir("Paylaşılamadı. Kodunu elle yazabilirsin: " + davet.kod, 5000);
+  if (s === "kopyalandi") bildir(t("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin."));
+  else if (s === "olmadi") bildir(t("Paylaşılamadı. Kodunu elle yazabilirsin: {0}", davet.kod), 5000);
 }
 
 /** Davet kodunu kullanır; sonuç yazısı panelde gösterilir. */
 export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: string }> {
   const r = await davetGonder(kayit.cihaz, kod);
-  if (!r) return { ok: false, mesaj: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  if (!r) return { ok: false, mesaj: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   const { ok, neden, verildi, ...d } = r;
   if (d.acik !== undefined) Object.assign(davet, d);
-  if (!ok) return { ok: false, mesaj: neden || "Kod kullanılamadı." };
+  if (!ok) return { ok: false, mesaj: neden || t("Kod kullanılamadı.") };
   titres("basari");
   if (verildi) {
     kayit.davet_odul = odulSayisi(davet);
     kaydet();
     void durumYenile();
-    return { ok: true, mesaj: `Kod kabul edildi. İkinize de ${davetDk()} dakika eklendi.` };
+    return { ok: true, mesaj: t("Kod kabul edildi. İkinize de {0} dakika eklendi.", davetDk()) };
   }
   const esikDk = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
-  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika şefle pişirince ikinize de ${davetDk()} dakika eklenecek.` };
+  return { ok: true, mesaj: t("Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.", esikDk, davetDk()) };
 }
 
 // ---------- açılış ----------
@@ -284,11 +285,11 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
     gorseller = await Promise.all(dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
     kapak = await jpegHazirla(dosyalar[0], 480, 0.8).catch(() => null);
   } catch {
-    return { ok: false, kod: "gorsel", neden: "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?" };
+    return { ok: false, kod: "gorsel", neden: t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?") };
   }
   const r = await desenOkut(kayit.cihaz, gorseller);
   if (r.hak) durum.desen = r.hak;
-  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Tarif okunamadı. Bir daha dener misin?" };
+  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Tarif okunamadı. Bir daha dener misin?") };
   const p: Tarif = { ...r.tarif, desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();
@@ -307,7 +308,7 @@ export function desenKaldir(p: Tarif) {
   kareSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);
   git("mutfak", null);
-  bildir("Tarif silindi.");
+  bildir(t("Tarif silindi."));
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
@@ -385,7 +386,7 @@ export async function hatirlatmaGuncelle(p: Tarif | null): Promise<Date | null> 
   }
   const kalan = h.adimlar.length - ilerlemeOku(h.id).tamam.length;
   const zaman = hatirlatmaZamani(new Date());
-  const ok = await hatirlatmaKur(zaman, "Sofrato", `${h.baslik} yarım kaldı: ${kalan} adım daha. Kaldığın yerden devam etmek için dokun.`);
+  const ok = await hatirlatmaKur(zaman, "Sofrato", t("{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.", h.baslik, kalan));
   return ok ? zaman : null;
 }
 
@@ -428,13 +429,13 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
   for (let i = 0; i < 12; i++) {
     await durumYenile(true);
     if (aboneMi()) {
-      bildir(`${planAdi(durum.plan)} aboneliğin etkin. İyi çalışmalar!`);
+      bildir(t("{0} aboneliğin etkin. İyi çalışmalar!", planAdi(durum.plan)));
       git("mutfak");
       return true;
     }
     await bekle(2500);
   }
-  durumYaz("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  durumYaz(t("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun."));
   return false;
 }
 
@@ -456,7 +457,7 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("mutfak", null);
-  bildir(desenVardi ? "Pişirme geçmişin, ilerlemen, okuttuğun tarifler ve fotoğrafların silindi." : "Pişirme geçmişin, ilerlemen ve fotoğrafların silindi.");
+  bildir(desenVardi ? t("Pişirme geçmişin, ilerlemen, okuttuğun tarifler ve fotoğrafların silindi.") : t("Pişirme geçmişin, ilerlemen ve fotoğrafların silindi."));
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.

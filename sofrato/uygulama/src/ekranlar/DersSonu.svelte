@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   // Pişirme özeti, şefin son notu ve sıradaki adım.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
@@ -10,7 +11,7 @@
 
   const s = ders.sonuc as Sonuc;
   const p = ders.tarif;
-  const saatYazi = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+  const saatYazi = saatDakika(new Date());
   const serbest = p?.id === SERBEST;
   const il = $derived(p ? ilerlemeOku(p.id) : null);
   const n = p?.adimlar.length ?? 0;
@@ -23,26 +24,26 @@
   const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
 
   const baslik = $derived.by(() => {
-    if (kota) return aboneMi() ? "Bu ayki süren doldu." : "Deneme süren bitti.";
-    if (s.kod === "izin") return "Kamera izni gerekli.";
-    if (s.kod === "baglanti") return "Bağlantı koptu.";
-    if (s.kod === "arka_plan") return "Pişirme duraklatıldı.";
-    if (engel) return "Pişirme durdu.";
-    if (s.tarifBitti) return "Afiyet olsun!";
-    if (s.ilerlenen > 0) return `${s.ilerlenen} adım ilerledin.`;
-    if (s.sureDk > 0) return `Şefle ${s.sureDk} dakika pişirdin.`;
-    return "Pişirme bitti.";
+    if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
+    if (s.kod === "izin") return t("Kamera izni gerekli.");
+    if (s.kod === "baglanti") return t("Bağlantı koptu.");
+    if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
+    if (engel) return t("Pişirme durdu.");
+    if (s.tarifBitti) return t("Afiyet olsun!");
+    if (s.ilerlenen > 0) return t("{0} adım ilerledin.", s.ilerlenen);
+    if (s.sureDk > 0) return t("Şefle {0} dakika pişirdin.", s.sureDk);
+    return t("Pişirme bitti.");
   });
 
   const aciklama = $derived.by(() => {
     if (kota) {
-      if (aboneMi()) return `Bu ayki canlı şef süren bitti.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`;
-      if (durum.donem === "ay") return "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.";
-      if (durum.donem === "gun") return "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.";
+      if (aboneMi()) return t("Bu ayki canlı şef süren bitti.") + (durum.yenilenme ? " " + t("{0} günü yenilenir.", tarihYaz(durum.yenilenme)) : "");
+      if (durum.donem === "ay") return t("Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.");
+      if (durum.donem === "gun") return t("Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.");
       if (teklif) return "";
       return davetEt
-        ? `Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de ${davetDk()}'ar dakika eklenir.`
-        : "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.";
+        ? t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.", davetDk())
+        : t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
     }
     if (s.neden && s.kod !== "kullanici") return s.neden;
     return "";
@@ -50,22 +51,22 @@
 
   const istatistik = $derived.by(() => {
     const parca: string[] = [];
-    if (s.sureDk) parca.push(`${s.sureDk} dk`);
-    if (!serbest && il) parca.push(`${il.tamam.length}/${n} adım`);
+    if (s.sureDk) parca.push(t("{0} dk", s.sureDk));
+    if (!serbest && il) parca.push(t("{0}/{1} adım", il.tamam.length, n));
     return parca.join(" · ");
   });
   const sirada = $derived(!serbest && p && il && !s.tarifBitti ? p.adimlar[il.adim]?.baslik : null);
 
   const paylasilir = !!(p && s.kare && !engel && !s.tarifBitti);
 
-  const donusYazi = $derived(s.kod === "izin" ? "Tekrar dene" : s.kod === "baglanti" ? "Tekrar bağlan" : "Pişirmeye dön");
+  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : t("Pişirmeye dön"));
   const kutlama = $derived(s.tarifBitti && baslik === "Afiyet olsun!");
 
   // Yarım kalan tarif için hatırlatma yalnızca bir kez sorulur.
   const hatirlatSor = !engel && !s.tarifBitti && s.sureDk > 0 && hatirlatmaSor(p);
   const simdi = new Date();
   const onizleme = hatirlatmaZamani(simdi);
-  const zamanYazi = (z: Date) => `${gunAdi(z, simdi)} ${saatDakika(z)} civarında`;
+  const zamanYazi = (z: Date) => t("{0} {1} civarında", gunAdi(z, simdi), saatDakika(z));
   let hatirlatCevap = $state<string | null>(null);
   let hatirlatBekle = $state(false);
 
@@ -75,10 +76,10 @@
     const r = await hatirlatmaAc(p);
     hatirlatBekle = false;
     hatirlatCevap = !r.izin
-      ? "Bildirim izni kapalı. İstersen telefonun ayarlarından Sofrato'nun bildirimlerini açabilirsin."
+      ? t("Bildirim izni kapalı. İstersen telefonun ayarlarından Sofrato'nun bildirimlerini açabilirsin.")
       : r.zaman
-        ? `Tamam. ${zamanYazi(r.zaman)} hatırlatacağım.`
-        : "Tamam, hatırlatma açık.";
+        ? t("Tamam. {0} hatırlatacağım.", zamanYazi(r.zaman))
+        : t("Tamam, hatırlatma açık.");
   }
 
   function gerekYok() {
@@ -89,13 +90,13 @@
 
 <div class={["ekran son", { kutlama }]}>
   <header class="ust-cubuk">
-    <button class="ikon-dugme kapat" onclick={() => git("mutfak")} aria-label="Mutfağa dön">
+    <button class="ikon-dugme kapat" onclick={() => git("mutfak")} aria-label={t("Mutfağa dön")}>
       <Simge ad="kapat" />
     </button>
     <span class="sag">
-      <span class="etiket">Pişirme bitti · {saatYazi}</span>
+      <span class="etiket">{t("Pişirme bitti · {0}", saatYazi)}</span>
       {#if paylasilir && p}
-        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label="İlerlemeni paylaş">
+        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}>
           <Simge ad="paylas" />
         </button>
       {/if}
@@ -149,13 +150,13 @@
         <span class="sirada-ikon" aria-hidden="true">
           <Simge ad="ileri" boyut={20} />
         </span>
-        <span><b>Sırada:</b> {sirada}</span>
+        <span><b>{t("Sırada:")}</b> {sirada}</span>
       </div>
     {/if}
 
     {#if s.sonNot && !engel}
       <section class="not">
-        <h3><Simge ad="sef" boyut={19} />Şefin son notu</h3>
+        <h3><Simge ad="sef" boyut={19} />{t("Şefin son notu")}</h3>
         <p>{s.sonNot}</p>
       </section>
     {/if}
@@ -168,13 +169,12 @@
             <p>{hatirlatCevap}</p>
           </div>
         {:else}
-          <h3 class="h3">Kaldığın yeri hatırlatayım mı?</h3>
-          <p>{zamanYazi(onizleme)} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.</p>
+          <h3 class="h3">{t("Kaldığın yeri hatırlatayım mı?")}</h3>
+          <p>{t("{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.", zamanYazi(onizleme))}</p>
           <div class="secim">
             <button class="dugme ikincil" onclick={hatirlat} disabled={hatirlatBekle}>
-              <Simge ad="saat" boyut={18} />Hatırlat
-            </button>
-            <button class="dugme ince" onclick={gerekYok}>Gerek yok</button>
+              <Simge ad="saat" boyut={18} />{t("Hatırlat")} </button>
+            <button class="dugme ince" onclick={gerekYok}>{t("Gerek yok")}</button>
           </div>
         {/if}
       </section>
@@ -184,17 +184,15 @@
       <div class="teklif-yer">
         <Teklif
           baslik={serbest
-            ? "Şefinle pişirmeye devam et."
+            ? t("Şefinle pişirmeye devam et.")
             : p.sure_dk
-              ? `Bu tarifi bitirmene yaklaşık ${kalanDk(p)} dakika kaldı.`
-              : `Bu tarifte ${Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length)} adım kaldı.`}
-          aciklama="Abonelikle her ay canlı şef süren olur."
+              ? t("Bu tarifi bitirmene yaklaşık {0} dakika kaldı.", kalanDk(p))
+              : t("Bu tarifte {0} adım kaldı.", Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length))}
+          aciklama={t("Abonelikle her ay canlı şef süren olur.")}
           vazgec={() => git("mutfak")}
         />
         {#if davetEt}
-          <button class="dugme ince davet" onclick={() => panelAc("davet")}>
-            Ya da arkadaşını davet et: ikinize {davetDk()}'ar dk
-          </button>
+          <button class="dugme ince davet" onclick={() => panelAc("davet")}> {t("Ya da arkadaşını davet et: ikinize {0}'ar dk", davetDk())} </button>
         {/if}
       </div>
     {/if}
@@ -203,27 +201,24 @@
   {#if !(teklif && p)}
     <div class="alt-alan">
       {#if s.tarifBitti && p}
-        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>
-          Tabağını paylaş<Simge ad="paylas" boyut={24} />
+        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}> {t("Tabağını paylaş")}<Simge ad="paylas" boyut={24} />
         </button>
-        <button class="dugme ince" onclick={() => git("mutfak")}>Yeni tarif seç</button>
+        <button class="dugme ince" onclick={() => git("mutfak")}>{t("Yeni tarif seç")}</button>
       {:else if !engel && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>
           {donusYazi}<Simge ad="ileri" boyut={24} />
         </button>
-        <button class="dugme ince" onclick={() => git("mutfak")}>Mutfağa dön</button>
+        <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
       {:else if davetEt}
-        <button class="dugme" onclick={() => panelAc("davet")}>
-          Arkadaşını davet et<Simge ad="paylas" boyut={24} />
+        <button class="dugme" onclick={() => panelAc("davet")}> {t("Arkadaşını davet et")}<Simge ad="paylas" boyut={24} />
         </button>
-        <button class="dugme ince" onclick={() => git("mutfak")}>Mutfağa dön</button>
+        <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
       {:else}
-        <button class="dugme" onclick={() => git("mutfak")}>Mutfağa dön</button>
+        <button class="dugme" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
       {/if}
       {#if s.sureDk > 0}
         <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>
-          <Simge ad="bayrak" boyut={15} />Şefin bir yanıtını bildir
-        </button>
+          <Simge ad="bayrak" boyut={15} />{t("Şefin bir yanıtını bildir")} </button>
       {/if}
     </div>
   {/if}

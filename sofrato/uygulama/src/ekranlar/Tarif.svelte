@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   import { onDestroy } from "svelte";
   import {
     bildir,
@@ -46,22 +47,22 @@
 
   let eylem = $derived(
     bitti
-      ? "Yeniden pişir"
+      ? t("Yeniden pişir")
       : basladi
-        ? `${sira + 1}. adımdan devam et`
-        : "Şefle pişir"
+        ? t("{0}. adımdan devam et", sira + 1)
+        : t("Şefle pişir")
   );
 
   let bilgiler = $derived.by(() => {
     const liste: { ad: string; deger: string }[] = [];
     if (p.sure_dk != null) {
-      liste.push({ ad: "Toplam süre", deger: `${p.sure_dk} dk` });
+      liste.push({ ad: t("Toplam süre"), deger: t("{0} dk", p.sure_dk) });
     }
     if (p.aktif_dk != null) {
-      liste.push({ ad: "Aktif süre", deger: `${p.aktif_dk} dk` });
+      liste.push({ ad: t("Aktif süre"), deger: t("{0} dk", p.aktif_dk) });
     }
     if (p.seviye) {
-      liste.push({ ad: "Seviye", deger: p.seviye });
+      liste.push({ ad: t("Seviye"), deger: p.seviye });
     }
     return liste;
   });
@@ -81,7 +82,7 @@
       onayiKapat();
       ilerlemeSifirla(p);
       acikAdim = null;
-      bildir("İlerleme sıfırlandı.");
+      bildir(t("İlerleme sıfırlandı."));
       return;
     }
 
@@ -108,7 +109,7 @@
   <div class="tarif-icerik">
     <div class="kapak">
       <TarifGorsel tarif={p} {kare} />
-      <button class="ikon-dugme geri" aria-label="Geri" onclick={geri}>
+      <button class="ikon-dugme geri" aria-label={t("Geri")} onclick={geri}>
         <Simge ad="geri" boyut={25} />
       </button>
     </div>
@@ -142,20 +143,20 @@
       {#if p.malzemeler.length || p.kisi}
         <section class="bolum malzemeler" aria-labelledby="malzeme-baslik">
           <div class="bolum-baslik">
-            <h2 class="h2" id="malzeme-baslik">Malzemeler</h2>
+            <h2 class="h2" id="malzeme-baslik">{t("Malzemeler")}</h2>
 
             {#if p.kisi}
-              <div class="kisi" role="group" aria-label="Porsiyon sayısı">
+              <div class="kisi" role="group" aria-label={t("Porsiyon sayısı")}>
                 <button
-                  aria-label="Porsiyonu azalt"
+                  aria-label={t("Porsiyonu azalt")}
                   disabled={kisi <= KISI_EN_AZ}
                   onclick={() => kisiYaz(p, kisi - 1)}
                 >
                   <Simge ad="eksi" boyut={20} kalinlik={2.1} />
                 </button>
-                <span class="mono" aria-live="polite">{kisi} kişilik</span>
+                <span class="mono" aria-live="polite">{t("{0} kişilik", kisi)}</span>
                 <button
-                  aria-label="Porsiyonu artır"
+                  aria-label={t("Porsiyonu artır")}
                   disabled={kisi >= KISI_EN_COK}
                   onclick={() => kisiYaz(p, kisi + 1)}
                 >
@@ -187,7 +188,7 @@
 
       {#if p.ekipman?.length}
         <section class="bolum ekipman" aria-labelledby="ekipman-baslik">
-          <h2 class="h3" id="ekipman-baslik">Ekipman</h2>
+          <h2 class="h3" id="ekipman-baslik">{t("Ekipman")}</h2>
           <ul>
             {#each p.ekipman as parca}
               <li>{parca}</li>
@@ -200,7 +201,7 @@
         <div class="ozellikler">
           {#if p.alerjen?.length}
             <section class="ozellik">
-              <h2 class="etiket">Alerjenler</h2>
+              <h2 class="etiket">{t("Alerjenler")}</h2>
               <ul class="rozetler">
                 {#each p.alerjen as ad}
                   <li>{etiketAdi(ad)}</li>
@@ -210,7 +211,7 @@
           {/if}
           {#if p.diyet?.length}
             <section class="ozellik">
-              <h2 class="etiket">Beslenme</h2>
+              <h2 class="etiket">{t("Beslenme")}</h2>
               <ul class="rozetler diyet">
                 {#each p.diyet as ad}
                   <li>{etiketAdi(ad)}</li>
@@ -225,7 +226,7 @@
         <aside class="guvenlik">
           <div class="guvenlik-baslik">
             <Simge ad="uyari" boyut={21} />
-            <h2>Dikkat et</h2>
+            <h2>{t("Dikkat et")}</h2>
           </div>
           {#each p.guvenlik as not}
             <p>{not}</p>
@@ -236,16 +237,10 @@
       {#if p.adimlar.length}
         <section class="bolum adimlar" aria-labelledby="adim-baslik">
           <div class="bolum-baslik">
-            <h2 class="h2" id="adim-baslik">Adımlar</h2>
+            <h2 class="h2" id="adim-baslik">{t("Adımlar")}</h2>
             <span class="adim-sayisi mono">
               {#if bitti}
-                <Simge ad="tamam" boyut={17} kalinlik={2.3} />
-                Tamamlandı
-              {:else if basladi}
-                {p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length}/{p.adimlar.length} tamamlandı
-              {:else}
-                {p.adimlar.length} adım
-              {/if}
+                <Simge ad="tamam" boyut={17} kalinlik={2.3} /> {t("Tamamlandı")} {:else if basladi} {t("{0}/{1} tamamlandı", p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length, p.adimlar.length)} {:else} {t("{0} adım", p.adimlar.length)} {/if}
             </span>
           </div>
 
@@ -264,7 +259,7 @@
                 >
                   <span
                     class="sira mono"
-                    aria-label={tamam ? `${i + 1}. adım tamamlandı` : `${i + 1}. adım`}
+                    aria-label={tamam ? t("{0}. adım tamamlandı", i + 1) : t("{0}. adım", i + 1)}
                   >
                     {#if tamam}
                       <Simge ad="tamam" boyut={20} kalinlik={2.3} />
@@ -280,9 +275,7 @@
                     {/if}
                     {#if adim.bekle_dk}
                       <span class="bekle mono">
-                        <Simge ad="saat" boyut={15} />
-                        {adim.bekle_dk} dk bekleme
-                      </span>
+                        <Simge ad="saat" boyut={15} /> {t("{0} dk bekleme", adim.bekle_dk)} </span>
                     {/if}
                   </span>
 
@@ -300,15 +293,13 @@
                   {#if adim.kontrol}
                     <div class="ipucu">
                       <h3>
-                        <Simge ad="yakin" boyut={18} />
-                        Şef neye bakacak
-                      </h3>
+                        <Simge ad="yakin" boyut={18} /> {t("Şef neye bakacak")} </h3>
                       <p>{adim.kontrol}</p>
                     </div>
                   {/if}
                   {#if adim.kurtarma?.length}
                     <div class="ipucu kurtarma">
-                      <h3>Ters giderse</h3>
+                      <h3>{t("Ters giderse")}</h3>
                       <ul>
                         {#each adim.kurtarma as ipucu}
                           <li>{ipucu}</li>
@@ -343,9 +334,7 @@
           class="dugme ince"
           onclick={() => paylasimAc(p)}
         >
-          <Simge ad="paylas" boyut={20} />
-          Tabağını paylaş
-        </button>
+          <Simge ad="paylas" boyut={20} /> {t("Tabağını paylaş")} </button>
       {:else if basladi}
         <button
           class={["dugme", "ince", { onay: onayTarifi === p.id }]}
@@ -353,14 +342,12 @@
           aria-live="polite"
         >
           {onayTarifi === p.id
-            ? "İlerleme silinecek. Emin misin? Tekrar dokun"
-            : "Baştan başla"}
+            ? t("İlerleme silinecek. Emin misin? Tekrar dokun")
+            : t("Baştan başla")}
         </button>
       {/if}
 
-      <p class="telefon-notu">
-        Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.
-      </p>
+      <p class="telefon-notu"> {t("Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.")} </p>
     </div>
   </footer>
 </div>

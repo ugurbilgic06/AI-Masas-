@@ -4,6 +4,7 @@
 import { API, PLATFORM, SURUM } from "./ortam";
 import type { Katalog, Tarif } from "../icerik/tipler";
 
+import { t } from "../dil/dil";
 export type Durum = {
   ok?: boolean;
   kalan_sn: number | null;
@@ -120,9 +121,9 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
       signal: iptal.signal,
     });
     const j = (await r.json()) as DesenSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Desen okunamadı. Bir daha dener misin?" };
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Desen okunamadı. Bir daha dener misin?") };
   } catch {
-    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
     clearTimeout(z);
   }
@@ -171,9 +172,9 @@ export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Prom
       signal: iptal.signal,
     });
     const j = (await r.json()) as DolapSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?") };
   } catch {
-    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
     clearTimeout(z);
   }

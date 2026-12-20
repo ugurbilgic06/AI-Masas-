@@ -6,6 +6,7 @@
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import type { Tarif } from "../icerik/tipler";
 import simgeAdres from "../varliklar/simge-144.png";
+import { t, yerel } from "../dil/dil";
 
 export const KART = { g: 1080, y: 1350 } as const;
 const KENAR = 64;
@@ -54,8 +55,8 @@ export function kapak(kg: number, ky: number, hg: number, hy: number) {
 
 /** Karttaki etiket: pişti mi, kaç adımda. Adımsız (serbest) pişirmede yalnız "Sofrato'da". */
 export function kartEtiketi(bitti: boolean, tamam: number, toplam: number): string {
-  if (bitti) return "Pişirdim";
-  return toplam > 0 ? `Sofrato'da · ${tamam}/${toplam} adım` : "Sofrato'da";
+  if (bitti) return t("Pişirdim");
+  return toplam > 0 ? t("Sofrato'da · {0}/{1} adım", tamam, toplam) : t("Sofrato'da");
 }
 
 const css = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
@@ -114,10 +115,10 @@ function cizgi(g: Tuval, y: number, renk: string) {
 export async function kartCiz(v: KartVerisi): Promise<Blob> {
   await yaziHazir();
   const simge = await resim(simgeAdres).catch(() => null);
-  const t = document.createElement("canvas");
-  t.width = KART.g;
-  t.height = KART.y;
-  const g = t.getContext("2d") as Tuval | null;
+  const tuval = document.createElement("canvas");
+  tuval.width = KART.g;
+  tuval.height = KART.y;
+  const g = tuval.getContext("2d") as Tuval | null;
   if (!g) throw new Error("tuval");
 
   const kagit = css("--kagit");
@@ -140,7 +141,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.textAlign = "right";
   g.fillStyle = ikincil;
   yazi(g, `600 28px ${GOVDE}`, false, "0px");
-  g.fillText((v.tarih ?? new Date()).toLocaleDateString("tr-TR"), KART.g - KENAR, 100);
+  g.fillText((v.tarih ?? new Date()).toLocaleDateString(yerel()), KART.g - KENAR, 100);
   cizgi(g, 124, cizgiRenk);
 
   // Başlık: tarifin adı, en çok iki satır, sığana dek küçülür
@@ -200,7 +201,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.fillText("Sofrato", KENAR + 92, ust + 36);
   yazi(g, `500 25px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
-  g.fillText("Canlı yapay zekâ şefin", KENAR + 92, ust + 68);
+  g.fillText(t("Canlı yapay zekâ şefin"), KENAR + 92, ust + 68);
   g.textAlign = "right";
   yazi(g, `650 25px ${GOVDE}`, false, "0px");
   g.fillStyle = murekkep;
@@ -209,5 +210,5 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.fillStyle = ikincil;
   g.fillText("App Store · Google Play", KART.g - KENAR, ust + 68);
 
-  return await new Promise<Blob>((ok, hata) => t.toBlob((b) => (b ? ok(b) : hata(new Error("kart"))), "image/jpeg", 0.9));
+  return await new Promise<Blob>((ok, hata) => tuval.toBlob((b) => (b ? ok(b) : hata(new Error("kart"))), "image/jpeg", 0.9));
 }

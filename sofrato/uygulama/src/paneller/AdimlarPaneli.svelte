@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   // Şimdiki adımın anlatımı, gezinme ve tarifin bütün adımları.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -17,43 +18,40 @@
   }
 </script>
 
-<Yaprak baslik="Adımlar" kapat={geri}>
+<Yaprak baslik={t("Adımlar")} kapat={geri}>
   <section class="simdiki" aria-labelledby="simdiki-baslik">
     <div class="ust">
-      <span class="etiket">Adım {il.adim + 1}/{n}</span>
+      <span class="etiket">{t("Adım {0}/{1}", il.adim + 1, n)}</span>
       {#if adim.bekle_dk != null && adim.bekle_dk > 0}
         <span class="bekle">
-          <Simge ad="zamanlayici" boyut={16} />
-          {adim.bekle_dk} dk
-        </span>
+          <Simge ad="zamanlayici" boyut={16} /> {t("{0} dk", adim.bekle_dk)} </span>
       {/if}
     </div>
     <h3 class="h2" id="simdiki-baslik" aria-live="polite">{adim.baslik}</h3>
     {#if adim.hedef}
-      <p class="hedef"><b>Hedef:</b> {adim.hedef}</p>
+      <p class="hedef"><b>{t("Hedef:")}</b> {adim.hedef}</p>
     {/if}
     <p class="anlatim">{adim.anlatim}</p>
     {#if adim.kontrol}
       <div class="kontrol">
         <span aria-hidden="true"><Simge ad="yakin" boyut={19} /></span>
         <div>
-          <b>Nasıl anlarsın?</b>
+          <b>{t("Nasıl anlarsın?")}</b>
           <p>{adim.kontrol}</p>
         </div>
       </div>
     {/if}
     <div class="gezinti">
       <button class="dugme ikincil orta" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}>
-        <Simge ad="geri" boyut={20} />Önceki
-      </button>
+        <Simge ad="geri" boyut={20} />{t("Önceki")} </button>
       <button class="dugme orta" onclick={() => git(il.adim + 1)}>
-        {il.adim >= n - 1 ? "Adımı bitir" : "Sonraki"}<Simge ad="ileri" boyut={20} />
+        {il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}<Simge ad="ileri" boyut={20} />
       </button>
     </div>
   </section>
 
   <section class="butun">
-    <h3 class="h3">Tüm adımlar</h3>
+    <h3 class="h3">{t("Tüm adımlar")}</h3>
     <div class="liste">
       {#each p.adimlar as a, i}
         {const tamam = $derived(il.tamam.includes(i))}
@@ -61,7 +59,7 @@
           class={["satir adim", { simdi: i === il.adim, tamam }]}
           id={`adim-${iki(i + 1)}`}
           aria-current={i === il.adim ? "step" : undefined}
-          aria-label={`Adım ${i + 1}: ${a.baslik}${tamam ? ", tamamlandı" : ""}`}
+          aria-label={t("Adım {0}: {1}", i + 1, a.baslik) + (tamam ? t(", tamamlandı") : "")}
           onclick={() => git(i)}
         >
           <span class="no" aria-hidden="true">
@@ -81,8 +79,7 @@
   </section>
 
   <button class="satir bildir" onclick={() => panelAc("bildir")}>
-    <Simge ad="bayrak" boyut={18} />Şefin bir yanıtını bildir
-  </button>
+    <Simge ad="bayrak" boyut={18} />{t("Şefin bir yanıtını bildir")} </button>
 </Yaprak>
 
 <style>

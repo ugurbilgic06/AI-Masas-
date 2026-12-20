@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../dil/dil";
   import {
     SEKMELER,
     basaKaydir,
@@ -11,10 +12,10 @@
   let { aktif }: { aktif: Sekme } = $props();
 
   const adlar: Record<Sekme, string> = {
-    mutfak: "Mutfak",
-    kesfet: "Keşfet",
-    dolap: "Dolap",
-    hesap: "Hesap"
+    mutfak: t("Mutfak"),
+    kesfet: t("Keşfet"),
+    dolap: t("Dolap"),
+    hesap: t("Hesap")
   };
 
   const malzemeSayisi = $derived(malzemeler().length);
@@ -29,7 +30,7 @@
   }
 </script>
 
-<nav class="alt-menu" aria-label="Ana menü">
+<nav class="alt-menu" aria-label={t("Ana menü")}>
   <div class="menu-icerik">
     {#each SEKMELER as sekme (sekme)}
       <button
@@ -37,7 +38,7 @@
         class={["sekme", { etkin: sekme === aktif }]}
         aria-current={sekme === aktif ? "page" : undefined}
         aria-label={sekme === "dolap" && malzemeSayisi > 0
-          ? `Dolap, ${malzemeSayisi} malzeme`
+          ? t("Dolap, {0} malzeme", malzemeSayisi)
           : adlar[sekme]}
         onclick={() => sekmeAc(sekme)}
       >

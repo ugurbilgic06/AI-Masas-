@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   // Abonelik: mevcut planın yönetimi veya mağazadaki seçenekler.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
@@ -10,55 +11,48 @@
 
 <div class="ekran abonelik">
   <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label="Geri">
+    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}>
       <Simge ad="geri" />
     </button>
-    <span class="etiket">Abonelik</span>
+    <span class="etiket">{t("Abonelik")}</span>
     <span class="denge" aria-hidden="true"></span>
   </header>
 
   <div class="icerik">
     <section class="bas">
-      <h1 class="h1">Şefin her ay mutfağında.</h1>
-      <p>Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.</p>
+      <h1 class="h1">{t("Şefin her ay mutfağında.")}</h1>
+      <p>{t("Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.")}</p>
     </section>
 
     {#if aboneMi()}
       <section class="plan">
         <div class="plan-bas">
-          <span class="etiket">{planAdi(durum.plan)} aboneliği</span>
+          <span class="etiket">{t("{0} aboneliği", planAdi(durum.plan))}</span>
           <span class="plan-ikon" aria-hidden="true"><Simge ad="sef" boyut={23} /></span>
         </div>
-        <b class="kalan">{dk} <span>dk</span></b>
-        <small>Bu ay kalan canlı şef süren.{durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}</small>
-        <button class="dugme ikincil" onclick={abonelikYonet}>
-          Aboneliği yönet ya da iptal et<Simge ad="disari" boyut={18} />
+        <b class="kalan">{dk} <span>{t("dk")}</span></b>
+        <small>{t("Bu ay kalan canlı şef süren.{0}", durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : "")}</small>
+        <button class="dugme ikincil" onclick={abonelikYonet}> {t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} />
         </button>
       </section>
     {:else}
       <ul class="faydalar">
         <li>
-          <span aria-hidden="true"><Simge ad="sef" boyut={20} /></span>
-          Kamerayla bakan canlı şef
-        </li>
+          <span aria-hidden="true"><Simge ad="sef" boyut={20} /></span> {t("Kamerayla bakan canlı şef")} </li>
         <li>
-          <span aria-hidden="true"><Simge ad="zamanlayici" boyut={20} /></span>
-          Bekleme ve zamanlayıcıları şef tutar
-        </li>
+          <span aria-hidden="true"><Simge ad="zamanlayici" boyut={20} /></span> {t("Bekleme ve zamanlayıcıları şef tutar")} </li>
         <li>
-          <span aria-hidden="true"><Simge ad="yakin" boyut={20} /></span>
-          Kıvamı yakından kontrol eder
-        </li>
+          <span aria-hidden="true"><Simge ad="yakin" boyut={20} /></span> {t("Kıvamı yakından kontrol eder")} </li>
       </ul>
 
       {#if satisMumkun()}
         <div class="teklif-yer">
-          <Teklif baslik="Plan seç" />
+          <Teklif baslik={t("Plan seç")} />
         </div>
       {:else}
         <div class="bilgi" role="status">
           <span aria-hidden="true"><Simge ad="uyari" boyut={21} /></span>
-          <p>Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.</p>
+          <p>{t("Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.")}</p>
         </div>
       {/if}
     {/if}

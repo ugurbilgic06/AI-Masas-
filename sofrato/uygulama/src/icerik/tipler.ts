@@ -1,6 +1,8 @@
 // Tarif biçimi: web/tarifler.json ve sunucunun şef talimatı aynı alanları okur.
 // Var olan tarifin kimliğini ve adım sırasını değiştirme: yayındaki paketin adım numaraları bozulur.
 
+import { t, yerel } from "../dil/dil";
+
 /** Malzeme. Miktarı olan malzeme porsiyona göre ölçeklenir; olcekleme:false olan ölçeklenmez. */
 export type Malzeme = {
   ad: string;
@@ -72,7 +74,11 @@ export const desenMi = (p: Pick<Tarif, "id" | "desen">) => !!p.desen || p.id.sta
 export const raftaMi = (p: Pick<Tarif, "raf" | "raflar">, raf: string) => p.raf === raf || !!p.raflar?.includes(raf);
 
 /** Alerjen ve diyet etiketinin ekranda gösterilen biçimi: ilk harf büyük. */
-export const etiketAdi = (s: string) => s.charAt(0).toLocaleUpperCase("tr") + s.slice(1);
+/** Etiket, diyet ya da alerjen adı: seçili dilde, baş harfi büyük. */
+export function etiketAdi(s: string): string {
+  const c = t(s);
+  return c.charAt(0).toLocaleUpperCase(yerel()) + c.slice(1);
+}
 
 /** Eski kayıtlarda malzeme düz yazı olabilir (kendi tarifi okuması); hepsi aynı biçime çevrilir. */
 export const malzemeOku = (m: Malzeme | string): Malzeme => (typeof m === "string" ? { ad: m, olcekleme: false } : m);

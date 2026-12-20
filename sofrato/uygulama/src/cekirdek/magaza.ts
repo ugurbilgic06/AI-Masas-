@@ -3,6 +3,7 @@
 
 import { eklenti, PLATFORM } from "./ortam";
 
+import { t } from "../dil/dil";
 export type Paket = {
   identifier: string;
   packageType?: string;
@@ -44,7 +45,7 @@ export function paketBilgi(p: Paket, planlar?: { sef_dk?: number; bassef_dk?: nu
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("bassef");
   const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 65 : 45);
-  return { ad: usta ? "Baş Şef" : yillik ? "Şef, yıllık" : "Şef", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
+  return { ad: usta ? t("Baş Şef") : yillik ? t("Şef, yıllık") : t("Şef"), dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 
 export async function paketler(planlar?: { sef_dk?: number; bassef_dk?: number }): Promise<Paket[]> {
@@ -102,5 +103,5 @@ export async function yonetimAdresi(): Promise<string> {
 
 export function yasalMetin(): string {
   const ios = PLATFORM === "ios";
-  return `Ödeme, satın almayı onayladığında ${ios ? "Apple Kimliği" : "Google Play"} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal ${ios ? "App Store" : "Google Play"} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.`;
+  return t("Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.", ios ? "Apple Kimliği" : "Google Play", ios ? "App Store" : "Google Play");
 }

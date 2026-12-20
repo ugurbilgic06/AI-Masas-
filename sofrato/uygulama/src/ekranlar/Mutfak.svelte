@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../dil/dil";
   import { onMount } from "svelte";
   import {
     aboneMi,
@@ -53,9 +54,9 @@
   let dakika = $derived.by(() => {
     const kalan = durum.kalan_sn;
     if (kalan === null) return null;
-    if (kalan < 15 && !abone) return "Deneme bitti";
+    if (kalan < 15 && !abone) return t("Deneme bitti");
     const dk = kalan < 15 ? 0 : Math.ceil(kalan / 60);
-    return `${dk} dk ${abone ? "bu ay" : "deneme"}`;
+    return abone ? t("{0} dk bu ay", dk) : t("{0} dk deneme", dk);
   });
 
   let devam = $derived.by(() => {
@@ -103,9 +104,9 @@
 
   let dolapAlt = $derived.by(() => {
     const n = malzemeler().length;
-    if (!n) return "Elindekileri yaz, şef ne pişireceğini söylesin.";
+    if (!n) return t("Elindekileri yaz, şef ne pişireceğini söylesin.");
     const m = eslesenler().length;
-    return `${n} malzeme · ${m ? `${m} tarif eşleşiyor` : "şefe sor"}`;
+    return `${t("{0} malzeme", n)} · ${m ? t("{0} tarif eşleşiyor", m) : t("şefe sor")}`;
   });
 
   let davetGoster = $derived(
@@ -121,10 +122,10 @@
 
   function bilgi(p: Tarif) {
     const bilgiler: string[] = [];
-    if (p.sure_dk) bilgiler.push(`${p.sure_dk} dk`);
+    if (p.sure_dk) bilgiler.push(t("{0} dk", p.sure_dk));
     if (p.seviye) bilgiler.push(p.seviye);
     if (!bilgiler.length && p.adimlar.length) {
-      bilgiler.push(`${p.adimlar.length} adım`);
+      bilgiler.push(t("{0} adım", p.adimlar.length));
     }
     return bilgiler.join(" · ");
   }
@@ -132,8 +133,7 @@
 
 <div class="ekran mutfak" {@attach kaydirmaYeri("mutfak")}>
   <header class="ust-cubuk baslik-cubugu">
-    <h1 class="marka">
-      Sofrat<span>o<svg
+    <h1 class="marka">Sofrat<span>o<svg
           viewBox="0 0 22 13"
           aria-hidden="true"
         >
@@ -167,7 +167,7 @@
       <section
         class="devam"
         style:--tarif={a.p.renk || "var(--vurgu)"}
-        aria-label="Kaldığın yer"
+        aria-label={t("Kaldığın yer")}
       >
         <div class="devam-bilgi">
           <div class="devam-gorsel">
@@ -175,13 +175,11 @@
           </div>
           <div class="devam-metin">
             <div class="devam-zaman">
-              <span>Kaldığın yer</span>
+              <span>{t("Kaldığın yer")}</span>
               <span>{sonDers(a.son)}</span>
             </div>
             <h2 class="h3">{a.p.baslik}</h2>
-            <p>
-              Adım {a.sira + 1}/{a.p.adimlar.length} · {a.adim.baslik}
-            </p>
+            <p> {t("Adım {0}/{1} · {2}", a.sira + 1, a.p.adimlar.length, a.adim.baslik)} </p>
           </div>
         </div>
 
@@ -197,15 +195,11 @@
           <button
             class="dugme"
             onclick={() => dersBaslat(a.p)}
-          >
-            Pişirmeye devam et
-          </button>
+          > {t("Pişirmeye devam et")} </button>
           <button
             class="dugme ince orta"
             onclick={() => git("tarif", a.p)}
-          >
-            Tarife bak
-          </button>
+          > {t("Tarife bak")} </button>
         </div>
       </section>
     {/if}
@@ -214,11 +208,9 @@
       {const p = $derived(serbest)}
       <button class="serbest" onclick={() => dersBaslat(p)}>
         <span class="serbest-metin">
-          <span class="serbest-baslik">Kendi yemeğin</span>
-          <span class="serbest-alt">Ne pişirdiğini söyle, şef yanında olsun.</span>
-          <span class="serbest-eylem">
-            Başla
-            <Simge ad="ileri" boyut={19} kalinlik={2} />
+          <span class="serbest-baslik">{t("Kendi yemeğin")}</span>
+          <span class="serbest-alt">{t("Ne pişirdiğini söyle, şef yanında olsun.")}</span>
+          <span class="serbest-eylem"> {t("Başla")} <Simge ad="ileri" boyut={19} kalinlik={2} />
           </span>
         </span>
 
@@ -256,16 +248,14 @@
     <button class="dolap-kart" onclick={() => git("dolap", null)}>
       <span class="dolap-ikon" aria-hidden="true"><Simge ad="dolap" boyut={27} kalinlik={1.6} /></span>
       <span class="dolap-metin">
-        <span class="dolap-baslik">Dolabında ne var?</span>
+        <span class="dolap-baslik">{t("Dolabında ne var?")}</span>
         <span class="dolap-alt">{dolapAlt}</span>
       </span>
       <Simge ad="sag" boyut={20} kalinlik={2} />
     </button>
 
     {#if davetGoster}
-      <button class="bag davet" onclick={() => panelAc("davet")}>
-        Davet kodun var mı?
-      </button>
+      <button class="bag davet" onclick={() => panelAc("davet")}> {t("Davet kodun var mı?")} </button>
     {/if}
   </div>
 
@@ -274,8 +264,8 @@
     {#if sira === 1 && kategoriler.length}
       <section class="raf kategoriler" aria-labelledby="raf-kategoriler">
         <div class="raf-baslik kategori-baslik">
-          <h2 class="h2" id="raf-kategoriler">Kategoriler</h2>
-          <button class="bag" onclick={() => kesfeteGit(null)}>Tümü</button>
+          <h2 class="h2" id="raf-kategoriler">{t("Kategoriler")}</h2>
+          <button class="bag" onclick={() => kesfeteGit(null)}>{t("Tümü")}</button>
         </div>
         <ul class="kategori-izgara">
           {#each kategoriler as k (k.raf.id)}
@@ -285,7 +275,7 @@
                   {#if k.kapak}<TarifGorsel tarif={k.kapak} />{/if}
                 </span>
                 <span class="kategori-ad">{k.raf.ad}</span>
-                <span class="kategori-sayi">{k.sayi} tarif</span>
+                <span class="kategori-sayi">{t("{0} tarif", k.sayi)}</span>
               </button>
             </li>
           {/each}
@@ -318,15 +308,13 @@
               <span class="kart-resim">
                 <TarifGorsel tarif={p} />
                 {#if yeniMi(p)}
-                  <span class="yeni">Yeni</span>
+                  <span class="yeni">{t("Yeni")}</span>
                 {/if}
               </span>
 
               <span class="kart-metin">
                 {#if okul}
-                  <span class="ders-no mono">
-                    Ders {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <span class="ders-no mono"> {t("Ders {0}", String(i + 1).padStart(2, "0"))} </span>
                 {/if}
                 <span class="kart-isim">{p.baslik}</span>
                 {#if bilgi(p)}

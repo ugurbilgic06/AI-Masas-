@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "denetle": "node araclar/denetle.mjs",
-    "kontrol": "svelte-check --threshold warning && node araclar/denetle.mjs && vitest run"
+    "kontrol": "svelte-check --threshold warning && node araclar/denetle.mjs && vitest run",
+    "metinler": "node araclar/metinler.mjs"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
