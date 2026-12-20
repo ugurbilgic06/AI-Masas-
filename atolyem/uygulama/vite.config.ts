@@ -2,8 +2,8 @@
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
-// Geliştirmede /api istekleri (WebSocket dahil) yerel sunucuya (wrangler dev, 8787) gider.
-const yerelSunucu = { "/api": { target: "http://127.0.0.1:8787", ws: true } };
+// Geliştirmede /api istekleri (WebSocket dahil) ve proje fotoğrafları yerel sunucuya (wrangler dev, 8787) gider.
+const yerelSunucu = { "/api": { target: "http://127.0.0.1:8787", ws: true }, "/projeler": { target: "http://127.0.0.1:8787" } };
 
 export default defineConfig({
   plugins: [svelte()],

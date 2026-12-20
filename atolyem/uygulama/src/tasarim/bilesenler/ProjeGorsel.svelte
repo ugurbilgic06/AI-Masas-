@@ -6,11 +6,13 @@
   import type { Proje } from "../../icerik/tipler";
 
   let { proje, kare = null, konum = "50% 50%" }: { proje: Proje; kare?: string | null; konum?: string } = $props();
-  const kaynak = $derived(kare ?? projeFoto(proje.id));
+  const kaynak = $derived(kare ?? projeFoto(proje));
+  // Sunucudan gelen fotoğraf açılamazsa (çevrimdışı) aynı adres bir daha denenmez, desen çizilir.
+  let bozuk = $state<string | null>(null);
 </script>
 
-{#if kaynak}
-  <img src={kaynak} alt="" style:object-position={kare ? "50% 50%" : konum} draggable="false" />
+{#if kaynak && kaynak !== bozuk}
+  <img src={kaynak} alt="" style:object-position={kare ? "50% 50%" : konum} draggable="false" onerror={() => (bozuk = kaynak)} />
 {:else}
   <div class="desen" aria-hidden="true">
     {#each { length: 5 } as _}<Simge isaret="sik" boyut={26} kalinlik={2} />{/each}

@@ -1,5 +1,9 @@
-// Projelerin örnek fotoğrafları (pakette). Sunucudan yeni gelen ve fotoğrafı olmayan
-// projede ekranlar projenin rengini ve şema deseniyle bir yüzey gösterir.
+// Projelerin örnek fotoğrafları. Pakettekiler çevrimdışı da açılır; sonradan kataloğa eklenen
+// projenin fotoğrafı sunucudan gelir (foto: true). Fotoğrafı olmayan ya da yüklenemeyen projede
+// ekranlar projenin rengini ve şema deseniyle bir yüzey gösterir.
+
+import { API } from "../cekirdek/ortam";
+import type { Proje } from "./tipler";
 
 import tigIlkAdim from "../varliklar/projeler/tig-ilk-adim.jpg";
 import amigurumiTop from "../varliklar/projeler/amigurumi-top.jpg";
@@ -8,6 +12,7 @@ import bardakAlti from "../varliklar/projeler/tig-bardak-alti.jpg";
 import buyukanneKaresi from "../varliklar/projeler/tig-buyukanne-karesi.jpg";
 import cilek from "../varliklar/projeler/amigurumi-cilek.jpg";
 import lastikOrgu from "../varliklar/projeler/sis-lastik-orgu.jpg";
+import yilbasiYildizi from "../varliklar/projeler/tig-yilbasi-yildizi.jpg";
 import serbest from "../varliklar/projeler/serbest.jpg";
 
 const FOTO: Record<string, string> = {
@@ -18,7 +23,9 @@ const FOTO: Record<string, string> = {
   "tig-buyukanne-karesi": buyukanneKaresi,
   "amigurumi-cilek": cilek,
   "sis-lastik-orgu": lastikOrgu,
+  "tig-yilbasi-yildizi": yilbasiYildizi,
   serbest,
 };
 
-export const projeFoto = (id: string): string | null => FOTO[id] ?? null;
+export const projeFoto = (p: Pick<Proje, "id" | "foto">): string | null =>
+  FOTO[p.id] ?? (p.foto ? `${API}/projeler/${encodeURIComponent(p.id)}.jpg` : null);

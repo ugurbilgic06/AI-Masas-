@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.7.0";
+const SURUM = "0.7.1";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -313,7 +313,9 @@ async function baglanti(req, env, ctx, ham, say = true) {
 const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 const SITE_ACIKLAMA = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
 // Fotoğrafı sitede (web/projeler/) olan projeler; yeni projede fotoğraf yerine ip renginde bir yüzey çıkar.
+// Fotoğrafı olan projeler: ilk yedisi bu listede, sonradan eklenenler projeler.json'da "foto": true taşır.
 const FOTOLU = new Set(["tig-ilk-adim", "amigurumi-top", "sis-ilk-orgu", "tig-bardak-alti", "tig-buyukanne-karesi", "amigurumi-cilek", "sis-lastik-orgu"]);
+const fotoluMu = (p) => p.foto === true || FOTOLU.has(p.id);
 
 // Projenin ip rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
 function siteRenk(hex) {
@@ -332,7 +334,7 @@ const projeMeta = (p) => [projeTuru(p), `${p.adimlar.length} adım`, p.sure_dk ?
 const listeProjeleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
 
 function projeResmi(p, boyut) {
-  return FOTOLU.has(p.id)
+  return fotoluMu(p)
     ? `<img src="/projeler/${kacis(p.id)}.jpg" alt="" width="${boyut}" height="${boyut}" loading="lazy">`
     : `<span class="yer" style="background:${siteRenk(p.renk).vurgu}"></span>`;
 }
@@ -418,7 +420,7 @@ async function projeSayfasi(env, id) {
   const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
     magazaAcik ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : `<p class="yakinda">Yakında App Store ve Google Play'de</p>`
   }</div>`;
-  const foto = FOTOLU.has(p.id) ? `${ALAN}/projeler/${p.id}.jpg` : null;
+  const foto = fotoluMu(p) ? `${ALAN}/projeler/${p.id}.jpg` : null;
   const ld = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -441,7 +443,7 @@ ${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme"
     .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
     .join("")}</ol></section>
 </div>
-<aside class="yan">${FOTOLU.has(p.id) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
+<aside class="yan">${fotoluMu(p) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
 </div>
 </div></main>`;
   return sitedenSayfa({

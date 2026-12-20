@@ -6,7 +6,7 @@
   import { aboneMi, davet, dersBaslat, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
-  import { SERBEST, type Proje } from "../icerik/tipler";
+  import { SERBEST, yeniMi, type Proje } from "../icerik/tipler";
 
   const iki = (n: number) => String(n).padStart(2, "0");
   const bitti = (p: Proje) => ilerlemeOku(p.id).tamam.length >= p.adimlar.length;
@@ -44,7 +44,7 @@
     const n = p.adimlar.length;
     if (bitti(p)) return "BİTTİ";
     if (basladi(p)) return `${ilerlemeOku(p.id).tamam.length}/${n} ADIM · YARIM`;
-    return [`${n} ADIM`, p.sure_dk ? `${p.sure_dk} DK` : "", p.seviye ?? ""].filter(Boolean).join(" · ");
+    return [yeniMi(p) ? "YENİ" : "", `${n} ADIM`, p.sure_dk ? `${p.sure_dk} DK` : "", p.seviye ?? ""].filter(Boolean).join(" · ");
   }
 
   const sure = $derived.by(() => {
