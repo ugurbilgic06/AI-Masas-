@@ -2,7 +2,7 @@
 //   · Renk yalnız src/tasarim/temel.css'te tanımlanır; bileşenler var(--...) kullanır.
 //   · Emoji yok (simgeler src/tasarim/simgeler.ts'te, tek çizgi).
 //   · Gradyan ve bulanık gölge yok; ayrım çizgiyle yapılır.
-//   · Yazı ailesi yalnız --govde ve --mono.
+//   · Yazı ailesi yalnız --baslik, --govde ve --mono.
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -22,7 +22,7 @@ const kurallar = [
   { ad: "emoji kullanılmaz", re: /\p{Extended_Pictographic}/gu },
   { ad: "gradyan kullanılmaz", re: /(linear|radial|conic)-gradient\(/g },
   { ad: "bulanık gölge kullanılmaz (yalnız inset çizgi)", re: /box-shadow:(?!\s*(inset|none)\b)/g },
-  { ad: "yazı ailesi yalnız var(--govde) ya da var(--mono)", re: /font-family:(?!\s*var\(--(govde|mono)\))/g },
+  { ad: "yazı ailesi yalnız var(--baslik), var(--govde) ya da var(--mono)", re: /font-family:(?!\s*var\(--(baslik|govde|mono)\))/g },
 ];
 
 let hata = 0;

@@ -1,310 +1,782 @@
 <script lang="ts">
-  // Masa: açılışta senin işin ve kaldığın adım. Katalog değil, çalışma masası.
-  import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
-  import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
-  import { aboneMi, davet, dersBaslat, desenAcik, desenler, durum, git, icerik, ilerlemeOku, kayit, panelAc, tarifBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
+  import { onMount } from "svelte";
+  import {
+    aboneMi,
+    davet,
+    dersBaslat,
+    durum,
+    git,
+    icerik,
+    kayit,
+    panelAc,
+    satisMumkun,
+    tarifBul,
+    ui
+  } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
-  import { SERBEST, yeniMi, type Tarif } from "../icerik/tipler";
+  import { raftaMi, SERBEST, yeniMi } from "../icerik/tipler";
+  import type { Tarif } from "../icerik/tipler";
+  import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
+  import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
 
-  const iki = (n: number) => String(n).padStart(2, "0");
-  const bitti = (p: Tarif) => ilerlemeOku(p.id).tamam.length >= p.adimlar.length;
-  const basladi = (p: Tarif) => {
-    const il = ilerlemeOku(p.id);
-    return il.tamam.length > 0 || il.adim > 0 || !!il.son;
-  };
-  const grup = (p: Tarif) => (bitti(p) ? 2 : basladi(p) ? 0 : 1);
+  let simdi = $state(Date.now());
 
-  const tarifler = $derived(icerik.tarifler.filter((p) => p.id !== SERBEST));
-  const serbest = $derived(tarifBul(SERBEST));
-  const devam = $derived.by(() => {
-    const p = tarifBul(kayit.son_tarif);
-    return p && p.id !== SERBEST && !bitti(p) && basladi(p) ? p : null;
+  onMount(() => {
+    const saat = window.setInterval(() => {
+      simdi = Date.now();
+    }, 30000);
+
+    function yenile() {
+      if (!document.hidden) simdi = Date.now();
+    }
+
+    document.addEventListener("visibilitychange", yenile);
+
+    return () => {
+      window.clearInterval(saat);
+      document.removeEventListener("visibilitychange", yenile);
+    };
   });
-  const oneri = $derived(devam ? null : (tarifler.find((p) => !basladi(p)) ?? tarifler.find((p) => !bitti(p)) ?? null));
-  const one = $derived(devam ?? oneri);
-  const biten = $derived(tarifler.filter(bitti).length);
-  const ilkKez = $derived(!Object.values(kayit.ilerleme).some((il) => il.son));
-  const il = $derived(one ? ilerlemeOku(one.id) : null);
-  const kare = $derived(devam ? kareAl(devam.id) : null);
 
-  const liste = $derived(
-    tarifler
-      .filter((p) => p.id !== one?.id)
-      .sort(
-        (a, b) =>
-          grup(a) - grup(b) ||
-          (grup(a) === 0 ? (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0) : 0) ||
-          tarifler.indexOf(a) - tarifler.indexOf(b),
-      ),
+  let abone = $derived(aboneMi());
+  let serbest = $derived(tarifBul(SERBEST));
+
+  let dakika = $derived.by(() => {
+    const kalan = durum.kalan_sn;
+    if (kalan === null) return null;
+    if (kalan < 15 && !abone) return "Deneme bitti";
+    const dk = kalan < 15 ? 0 : Math.ceil(kalan / 60);
+    return `${dk} dk ${abone ? "bu ay" : "deneme"}`;
+  });
+
+  let devam = $derived.by(() => {
+    const p = tarifBul(kayit.son_tarif);
+    if (!p || p.id === SERBEST || !p.adimlar.length) return null;
+
+    const ilerleme = kayit.ilerleme[p.id];
+    if (!ilerleme?.son) return null;
+    if (simdi - ilerleme.son >= 24 * 60 * 60 * 1000) return null;
+    if (ilerleme.adim <= 0 && ilerleme.tamam.length === 0) return null;
+    if (p.adimlar.every((_, i) => ilerleme.tamam.includes(i))) return null;
+
+    const sira = Math.max(0, Math.min(ilerleme.adim, p.adimlar.length - 1));
+    return {
+      p,
+      sira,
+      adim: p.adimlar[sira],
+      tamam: ilerleme.tamam,
+      son: ilerleme.son,
+      kare: kareAl(p.id)
+    };
+  });
+
+  let raflar = $derived.by(() => {
+    const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST);
+    return icerik.raflar
+      .map((raf) => ({
+        raf,
+        tarifler: tarifler.filter((p) => raftaMi(p, raf.id))
+      }))
+      .filter((grup) => grup.tarifler.length > 0);
+  });
+
+  let davetGoster = $derived(
+    davet.acik &&
+      davet.girebilir &&
+      !Object.values(kayit.ilerleme).some((i) => Boolean(i.son))
   );
 
-  function meta(p: Tarif): string {
-    const n = p.adimlar.length;
-    if (bitti(p)) return "BİTTİ";
-    if (basladi(p)) return `${ilerlemeOku(p.id).tamam.length}/${n} ADIM · YARIM`;
-    return [yeniMi(p) ? "YENİ" : "", `${n} ADIM`, p.sure_dk ? `${p.sure_dk} DK` : "", p.seviye ?? ""].filter(Boolean).join(" · ");
-  }
-
-  const sure = $derived.by(() => {
-    if (durum.kalan_sn == null) return null;
-    const dk = Math.floor(durum.kalan_sn / 60);
-    const sayi = dk < 1 ? "<1 dk" : `${dk} dk`;
-    if (aboneMi()) return { sayi, ek: "bu ay" };
-    if (durum.kalan_sn < 15) return { sayi: "", ek: "Deneme bitti" };
-    return { sayi, ek: "deneme" };
-  });
-
-  function sureDokun() {
+  function dakikaAc() {
     if (!aboneMi() && satisMumkun()) git("abonelik");
     else panelAc("hesap");
   }
+
+  function bilgi(p: Tarif) {
+    const bilgiler: string[] = [];
+    if (p.sure_dk) bilgiler.push(`${p.sure_dk} dk`);
+    if (p.seviye) bilgiler.push(p.seviye);
+    if (!bilgiler.length && p.adimlar.length) {
+      bilgiler.push(`${p.adimlar.length} adım`);
+    }
+    return bilgiler.join(" · ");
+  }
 </script>
 
-<div class="ekran masa">
-  <header class="ust-cubuk">
-    <span class="marka">Sofrato</span>
-    <div class="sag">
-      {#if sure}
-        <button class="sure" onclick={sureDokun}>
-          <Simge ad="saat" boyut={18} />
-          <span>{#if sure.sayi}<b>{sure.sayi}</b>{" "}{/if}{sure.ek}</span>
+<div class="ekran mutfak">
+  <header class="ust-cubuk baslik-cubugu">
+    <h1 class="marka">
+      Sofrat<span>o<svg
+          viewBox="0 0 22 13"
+          aria-hidden="true"
+        >
+          <path d="M9 12C2 12 0 7 1 2C7 2 10 5 9 12ZM10 12C10 5 15 1 22 1C21 8 17 12 10 12Z" />
+        </svg></span>
+    </h1>
+
+    <div class="hesap">
+      {#if dakika !== null}
+        <button
+          class={["dakika", { bitti: (durum.kalan_sn ?? 0) < 15 }]}
+          onclick={dakikaAc}
+        >
+          <Simge ad="saat" boyut={16} kalinlik={2} />
+          <span class="mono">{dakika}</span>
         </button>
       {/if}
-      <button class="ikon-dugme" onclick={() => panelAc("hesap")} aria-label="Hesap ve ayarlar"><Simge ad="ayar" /></button>
+      <button
+        class="ikon-dugme"
+        aria-label="Hesap ve ayarlar"
+        onclick={() => panelAc("hesap")}
+      >
+        <Simge ad="ayar" boyut={23} />
+      </button>
     </div>
   </header>
 
-  {#if ui.yuklendi && !durum.servis}
-    <p class="duyuru">Canlı şef şu an kapalı. Biraz sonra tekrar dene.</p>
-  {/if}
+  <div class="giris">
+    {#if ui.yuklendi && !durum.servis}
+      <div class="servis" role="status">
+        <Simge ad="uyari" boyut={21} />
+        <p>Canlı şef şu an kapalı. Biraz sonra tekrar dene.</p>
+      </div>
+    {/if}
 
-  {#if one && il}
-    <section class="is">
-      <TarifGorsel tarif={one} {kare} konum="50% 58%" />
-      <span class="etk mono">
-        {#if devam}SON DERS · {il.son ? sonDers(il.son).toLocaleUpperCase("tr") : "YARIM KALDI"}{:else if ilkKez}İLK DERS İÇİN{:else}SIRADAKİ TARIF{/if}
-      </span>
-    </section>
-    <section class="govde">
-      <h1 class="h1">{one.baslik}</h1>
-      {#if devam}
-        <div class="adim">
-          <span class="mono">{iki(il.adim + 1)}/{iki(one.adimlar.length)}</span>
-          <span>{one.adimlar[il.adim]?.baslik}</span>
+    {#if devam}
+      {const a = $derived(devam)}
+      <section
+        class="devam"
+        style:--tarif={a.p.renk || "var(--vurgu)"}
+        aria-label="Kaldığın yer"
+      >
+        <div class="devam-bilgi">
+          <div class="devam-gorsel">
+            <TarifGorsel tarif={a.p} kare={a.kare} />
+          </div>
+          <div class="devam-metin">
+            <div class="devam-zaman">
+              <span>Kaldığın yer</span>
+              <span>{sonDers(a.son)}</span>
+            </div>
+            <h2 class="h3">{a.p.baslik}</h2>
+            <p>
+              Adım {a.sira + 1}/{a.p.adimlar.length} · {a.adim.baslik}
+            </p>
+          </div>
         </div>
-        <Ilerleme toplam={one.adimlar.length} tamam={il.tamam} simdi={il.adim} />
-        <button class="dugme" onclick={() => dersBaslat(one)}>Derse devam et<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("tarif", one)}>Tarife bak</button>
-      {:else}
-        {#if one.alt}<p class="alt">{one.alt}</p>{/if}
-        <span class="meta mono">{meta(one)}</span>
-        <button class="dugme" onclick={() => git("tarif", one)}>Başla<Simge ad="ileri" boyut={24} /></button>
-        {#if ilkKez && davet.acik && davet.girebilir}
-          <button class="dugme ince" onclick={() => panelAc("davet")}>Davet kodun var mı?</button>
+
+        <div class="ilerleme">
+          <Ilerleme
+            toplam={a.p.adimlar.length}
+            tamam={a.tamam}
+            simdi={a.sira}
+          />
+        </div>
+
+        <div class="devam-eylemleri">
+          <button
+            class="dugme"
+            onclick={() => dersBaslat(a.p)}
+          >
+            Pişirmeye devam et
+          </button>
+          <button
+            class="dugme ince orta"
+            onclick={() => git("tarif", a.p)}
+          >
+            Tarife bak
+          </button>
+        </div>
+      </section>
+    {/if}
+
+    {#if serbest}
+      {const p = $derived(serbest)}
+      <button class="serbest" onclick={() => dersBaslat(p)}>
+        <span class="serbest-metin">
+          <span class="serbest-baslik">Kendi yemeğin</span>
+          <span class="serbest-alt">Ne pişirdiğini söyle, şef yanında olsun.</span>
+          <span class="serbest-eylem">
+            Başla
+            <Simge ad="ileri" boyut={19} kalinlik={2} />
+          </span>
+        </span>
+
+        <svg
+          class="tencere"
+          viewBox="0 0 137 144"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <g class="buhar">
+            <path d="M48 42C35 32 57 23 45 10" />
+            <path d="M68 36C54 25 78 17 67 3" />
+            <path d="M86 43C76 34 93 27 88 17" />
+          </g>
+          <g transform="rotate(-9 68 81)">
+            <path d="M13 72C19 68 41 66 67 66C93 66 115 68 121 72C116 77 94 79 67 79C40 79 18 77 13 72Z" />
+            <path d="M17 74C20 94 21 109 28 117C35 126 99 126 107 117C114 108 115 91 117 74" />
+            <path d="M19 84C5 79 1 82 3 88C5 95 13 98 21 98M115 84C129 79 135 82 133 88C131 95 123 98 114 98" />
+            <path d="M29 83C31 99 32 110 37 114M35 84C37 99 38 106 41 110" />
+            <path d="M40 119C53 121 81 121 95 118" />
+            <path d="M26 70C37 68 51 68 66 68C83 68 96 69 108 71" />
+          </g>
+          <g transform="rotate(12 70 54)">
+            <path d="M24 59C32 47 48 43 69 43C90 43 106 48 114 59" />
+            <path d="M22 59C42 56 95 56 116 59L118 63C93 66 43 66 20 63Z" />
+            <path d="M60 43L59 38C59 34 78 34 78 38L77 43M39 53C44 49 51 47 58 47" />
+          </g>
+          <path class="taban" d="M24 132C48 137 92 137 114 130" />
+        </svg>
+      </button>
+    {/if}
+
+    {#if davetGoster}
+      <button class="bag davet" onclick={() => panelAc("davet")}>
+        Davet kodun var mı?
+      </button>
+    {/if}
+  </div>
+
+  {#each raflar as grup (grup.raf.id)}
+    {const okul = $derived(grup.raf.id === "okul")}
+    <section
+      class={["raf", { okul }]}
+      aria-labelledby={"raf-" + grup.raf.id}
+    >
+      <div class="raf-baslik">
+        <div class="raf-isim">
+          {#if okul}
+            <Simge ad="sef" boyut={28} kalinlik={1.5} />
+          {/if}
+          <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
+        </div>
+        {#if grup.raf.alt}
+          <p>{grup.raf.alt}</p>
         {/if}
-      {/if}
-    </section>
-  {/if}
+      </div>
 
-  <section class="bolum">
-    <div class="bolum-bas">
-      <h2 class="h3">{one ? "Diğer tarifler" : "Tarifler"}</h2>
-      <span>{biten ? `${biten}/${tarifler.length} bitti` : `${tarifler.length} tarif`}</span>
-    </div>
-    {#each liste as p (p.id)}
-      <button class="satir tarif" onclick={() => git("tarif", p)}>
-        <span class="kucuk-foto"><TarifGorsel tarif={p} /></span>
-        <span class="yazi">
-          <b>{p.baslik}</b>
-          <span class={["mono", { "bitti-yazi": bitti(p) }]}>
-            {#if bitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{meta(p)}
-          </span>
-        </span>
-        <Simge ad="sag" boyut={18} />
-      </button>
-    {/each}
-  </section>
+      <ul class="serit">
+        {#each grup.tarifler as p, i (p.id)}
+          <li class="kart-yeri" style:--tarif={p.renk || "var(--vurgu)"}>
+            <button
+              class="kart"
+              onclick={() => git("tarif", p)}
+            >
+              <span class="kart-resim">
+                <TarifGorsel tarif={p} />
+                {#if yeniMi(p)}
+                  <span class="yeni">Yeni</span>
+                {/if}
+              </span>
 
-  {#if serbest || desenAcik() || desenler().length}
-    <section class="bolum son">
-      <div class="bolum-bas"><h2 class="h3">Kendi işin</h2></div>
-      {#each desenler() as p (p.id)}
-        <button class="satir tarif" onclick={() => git("tarif", p)}>
-          <span class="kucuk-foto"><TarifGorsel tarif={p} kare={kareAl(p.id)} /></span>
-          <span class="yazi">
-            <b>{p.baslik}</b>
-            <span class={["mono", { "bitti-yazi": bitti(p) }]}>
-              {#if bitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{meta(p)}
-            </span>
-          </span>
-          <Simge ad="sag" boyut={18} />
-        </button>
-      {/each}
-      {#if desenAcik()}
-        <button class="satir tarif" onclick={() => git("desen", null)}>
-          <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
-          <span class="yazi">
-            <b>Desenini getir</b>
-            <span class="sade">Desenin fotoğrafını çek, şef o desenle ders versin.</span>
-          </span>
-          <Simge ad="sag" boyut={18} />
-        </button>
-      {/if}
-      {#if serbest}
-      <button class="satir tarif" onclick={() => dersBaslat(serbest)}>
-        <span class="kucuk-foto"><TarifGorsel tarif={serbest} konum="50% 40%" /></span>
-        <span class="yazi">
-          <b>Serbest ders</b>
-          <span class="sade">{serbest.alt}</span>
-        </span>
-        <Simge ad="sag" boyut={18} />
-      </button>
-      {/if}
+              <span class="kart-metin">
+                {#if okul}
+                  <span class="ders-no mono">
+                    Ders {String(i + 1).padStart(2, "0")}
+                  </span>
+                {/if}
+                <span class="kart-isim">{p.baslik}</span>
+                {#if bilgi(p)}
+                  <span class="kart-bilgi mono">
+                    {#if p.sure_dk}
+                      <Simge ad="saat" boyut={15} />
+                    {/if}
+                    {bilgi(p)}
+                  </span>
+                {/if}
+              </span>
+            </button>
+          </li>
+        {/each}
+      </ul>
     </section>
-  {/if}
+  {/each}
 </div>
 
 <style>
+  .mutfak {
+    padding-bottom: calc(32px + var(--alt));
+  }
+
+  .baslik-cubugu {
+    min-height: 79px;
+    gap: 8px;
+    padding-top: 12px;
+    padding-right: calc(var(--kenar) - 8px);
+    padding-bottom: 13px;
+  }
+
   .marka {
-    font-size: 22px;
-    font-weight: 800;
-    font-stretch: 72%;
-    letter-spacing: -0.01em;
-  }
-  .sag {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    margin-right: -10px;
-  }
-  .sure {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    height: 44px;
-    padding: 0 8px;
-    font-size: 13px;
-    color: var(--ikincil);
-  }
-  .sure b {
+    flex-shrink: 0;
+    padding-bottom: 4px;
     color: var(--murekkep);
-    font-weight: 600;
+    font-family: var(--baslik);
+    font-size: clamp(32px, 9.2vw, 42px);
+    font-weight: 630;
+    font-optical-sizing: auto;
+    line-height: 1;
+    letter-spacing: -0.07em;
   }
-  .duyuru {
-    margin: 4px var(--kenar) 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 14px;
-  }
-  .is {
+
+  .marka span {
     position: relative;
-    height: min(292px, 36dvh);
-    flex: none;
   }
-  .etk {
+
+  .marka svg {
     position: absolute;
-    left: var(--kenar);
-    bottom: 14px;
-    padding: 6px 9px;
-    border-radius: 6px;
-    background: var(--beyaz);
-    font-size: 11.5px;
+    top: 0.04em;
+    right: -0.075em;
+    width: 0.39em;
+    fill: var(--vurgu);
+    transform: rotate(-10deg);
   }
-  .govde {
-    padding: 22px var(--kenar) 0;
+
+  .hesap,
+  .dakika {
+    display: flex;
+    align-items: center;
+  }
+
+  .hesap {
+    gap: 3px;
+  }
+
+  .dakika {
+    position: relative;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--vurgu-yazi);
+    font-size: 13px;
+    font-weight: 680;
+    white-space: nowrap;
+  }
+
+  .dakika::before {
+    position: absolute;
+    z-index: 0;
+    inset: 5px 0;
+    border-radius: 30px;
+    background: var(--vurgu-zemin);
+    content: "";
+  }
+
+  .dakika :global(svg),
+  .dakika span {
+    position: relative;
+  }
+
+  .dakika.bitti {
+    color: var(--tehlike);
+  }
+
+  .giris {
     display: flex;
     flex-direction: column;
+    gap: 14px;
+    padding: 0 var(--kenar);
   }
-  .adim {
-    display: flex;
-    gap: 12px;
-    align-items: baseline;
-    margin: 12px 0 14px;
-    font-size: 17px;
-  }
-  .adim .mono {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--vurgu-yazi);
-  }
-  .alt {
-    margin-top: 10px;
-    font-size: 16px;
-    color: var(--ikincil);
-  }
-  .meta {
-    margin-top: 10px;
-    font-size: 11.5px;
-    color: var(--ikincil);
-    text-transform: uppercase;
-  }
-  .govde .dugme:not(.ince) {
-    margin-top: 20px;
-  }
-  .govde .ince {
-    margin-top: 4px;
-  }
-  .bolum {
-    padding: 26px var(--kenar) 0;
-  }
-  .bolum.son {
-    padding-bottom: calc(28px + var(--alt));
-  }
-  .bolum-bas {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 4px;
-  }
-  .bolum-bas span {
-    font-size: 15px;
-    color: var(--ikincil);
-  }
-  .tarif {
-    display: grid;
-    grid-template-columns: 64px 1fr 20px;
-    color: var(--murekkep);
-  }
-  .tarif > :global(svg) {
-    color: var(--soluk);
-  }
-  .kucuk-foto {
-    width: 64px;
-    height: 64px;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .simge-kutu {
-    display: grid;
-    place-items: center;
-    background: var(--beyaz);
-    box-shadow: inset 0 0 0 1px var(--cizgi);
-    color: var(--murekkep);
-  }
-  .yazi b {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 17px;
-    font-weight: 620;
-  }
-  .yazi .mono {
+
+  .servis {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 11.5px;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 15px;
+    font-weight: 540;
+  }
+
+  .devam {
+    padding: 16px;
+    border: 1px solid var(--cizgi);
+    border-radius: 16px;
+    background: var(--beyaz);
+  }
+
+  .devam-bilgi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .devam-gorsel {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 82px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .devam-metin {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .devam-zaman {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 8px;
+    margin-bottom: 4px;
     color: var(--ikincil);
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 520;
   }
-  .yazi .bitti-yazi {
-    color: var(--murekkep);
+
+  .devam-zaman span:first-child {
+    color: var(--vurgu-yazi);
+    font-weight: 730;
   }
-  .yazi .sade {
-    display: block;
+
+  .devam-metin h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .devam-metin p {
+    margin-top: 4px;
+    color: var(--ikincil);
     font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .ilerleme {
+    margin: 16px 0;
+  }
+
+  .devam-eylemleri {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .devam-eylemleri .dugme:first-child {
+    flex: 1;
+    min-height: 54px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .devam-eylemleri .ince {
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .serbest {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 160px;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--sofra);
+    color: var(--porselen);
+  }
+
+  .serbest-metin {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 67%;
+  }
+
+  .serbest-baslik {
+    font-family: var(--baslik);
+    font-size: clamp(23px, 6.4vw, 32px);
+    font-weight: 540;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .serbest-alt {
+    max-width: 220px;
+    margin-top: 7px;
+    font-size: 15px;
+    font-weight: 470;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .serbest-eylem {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 730;
+  }
+
+  .tencere {
+    position: absolute;
+    right: 3%;
+    bottom: 8%;
+    width: 34%;
+    max-width: 150px;
+    height: 84%;
+    stroke: var(--porselen);
+    stroke-width: 1.8;
+  }
+
+  .buhar,
+  .taban {
+    stroke: var(--sofra-cizgi);
+    stroke-width: 2;
+  }
+
+  .davet {
+    align-self: center;
+    margin: -7px 0 -10px;
     color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 560;
+  }
+
+  .raf {
+    margin-top: 31px;
+  }
+
+  .raf-baslik {
+    padding: 0 var(--kenar);
+  }
+
+  .raf-isim {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .raf-baslik p {
+    margin-top: 5px;
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .serit {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 15px var(--kenar) 5px;
+    scroll-padding-inline: var(--kenar);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .serit::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kart-yeri {
+    flex: 0 0 clamp(148px, 43.5vw, 222px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .kart {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+  }
+
+  .kart-resim {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 1.22;
+    border-radius: 13px;
+    background: var(--tarif);
+  }
+
+  .yeni {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--beyaz);
+    color: var(--vurgu-yazi);
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+
+  .kart-metin {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 11px 2px 0;
+  }
+
+  .kart-isim {
+    font-family: var(--baslik);
+    font-size: 20px;
+    font-weight: 540;
+    line-height: 1.18;
+    letter-spacing: -0.027em;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .kart-bilgi {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 530;
+    line-height: 1.4;
+  }
+
+  .okul {
+    padding: 25px 0 20px;
+    background: var(--murekkep);
+    color: var(--porselen);
+  }
+
+  .okul .raf-isim {
+    color: var(--porselen);
+  }
+
+  .okul .raf-baslik p {
+    color: var(--kamera-ikincil);
+  }
+
+  .okul .kart-yeri {
+    flex-basis: clamp(260px, 78vw, 365px);
+  }
+
+  .okul .kart {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 124px;
+    padding: 14px;
+    background: var(--kagit);
+    color: var(--murekkep);
+    --odak: var(--kamera-vurgu);
+  }
+
+  .okul .kart-resim {
+    flex: 0 0 86px;
+    width: 86px;
+    aspect-ratio: 0.9;
+    border-radius: 9px;
+  }
+
+  .okul .kart-metin {
+    padding: 0;
+  }
+
+  .okul .kart-isim {
+    font-size: 19px;
+  }
+
+  .okul .yeni {
+    top: 5px;
+    left: 5px;
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+
+  .ders-no {
+    color: var(--vurgu-yazi);
+    font-size: 13px;
+    font-weight: 720;
+  }
+
+  @media (max-width: 355px) {
+    .baslik-cubugu {
+      gap: 4px;
+    }
+
+    .marka {
+      font-size: 29px;
+    }
+
+    .dakika {
+      gap: 4px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+
+    .serbest {
+      padding: 17px;
+    }
+
+    .serbest-metin {
+      width: 70%;
+    }
+
+    .serbest-baslik {
+      font-size: 22px;
+    }
+
+    .serbest-alt {
+      font-size: 14px;
+    }
+
+    .tencere {
+      right: 2%;
+      width: 32%;
+    }
+
+    .devam-eylemleri {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .devam-eylemleri .dugme:first-child {
+      flex: none;
+    }
+  }
+
+  @media (min-width: 650px) {
+    .giris {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+    }
+
+    .servis,
+    .davet {
+      grid-column: 1 / -1;
+    }
+
+    .davet {
+      justify-self: center;
+    }
+
+    .serbest {
+      min-height: 185px;
+      padding: 26px;
+    }
+
+    .raf {
+      margin-top: 38px;
+    }
+
+    .serit {
+      gap: 18px;
+    }
   }
 </style>

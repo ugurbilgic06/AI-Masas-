@@ -5,7 +5,7 @@ import { DurableObject } from "cloudflare:workers";
 
 const SURUM = "0.9.0";
 const ALAN = "https://sofrato.vardan.systems";
-const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/sofrato";
+const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
 
 // Yönetim sayfasından değiştirilebilen ayarlar.
@@ -13,7 +13,7 @@ const VARSAYILAN = {
   model: "google/gemini-live-1",
   kare_ms: 2000, // canlı derste kaç ms'de bir kare gider (konuşurken 1000)
   kare_esik: 3, // 1.1: görüntü durgunsa kare atlanır (32×18 gri resimde ortalama fark eşiği, 0-255); 0 her kare gider
-  kare_max_ms: 6000, // 1.1: görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn)
+  kare_max_ms: 8000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn); kaynayan tencere yavaş değişir
   ucretsiz_sn: 600, // cihaz başına ücretsiz canlı süre
   ucretsiz_donem: "toplam", // ücretsiz süre: "toplam" (bir kez), "ay" (her ay yenilenir) ya da "gun"
   gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
@@ -24,10 +24,10 @@ const VARSAYILAN = {
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
   sef_dk: 55, // Şef aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
-  bassef_dk: 80, // Usta aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
+  bassef_dk: 80, // Baş Şef aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
   paket_urun: "sofrato_ek_10=600,sofrato_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
   paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz. Apple 3.1.1: süre ancak Apple'ın süreli kredi programıyla (en az 12 ay, e-posta hatırlatması) olur
-  urun_plan: "sofrato_sef_aylik=şef,sofrato_bassef_aylik=usta,sofrato_sef_yillik=şef", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
+  urun_plan: "sofrato_sef_aylik=sef,sofrato_bassef_aylik=bassef,sofrato_sef_yillik=sef", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
   rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); uygulamaya giden genel anahtar, gizli değil
   rc_android: "", // RevenueCat Android genel SDK anahtarı (goog_...); gizli değil
   magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir (uygulama yayına girince)
@@ -112,6 +112,7 @@ async function kaydet(env, tur, veri) {
 }
 
 let tarifOnbellek = null;
+let rafOnbellek = [];
 let maliyetOrnekKaydedildi = false;
 
 // OpenRouter'ın "openrouter.session.cost" olayındaki ilk sayısal maliyet alanını bulur (USD).
@@ -133,48 +134,116 @@ async function tarifler(env) {
     if (tarifOnbellek) return tarifOnbellek.v;
     throw new Error("tarifler.json alınamadı " + r.status);
   }
-  const v = (await r.json()).tarifler;
+  const j = await r.json();
+  const v = j.tarifler;
+  rafOnbellek = Array.isArray(j.raflar) ? j.raflar : [];
   tarifOnbellek = { t: Date.now(), v };
   return v;
+}
+async function raflar(env) {
+  await tarifler(env);
+  return rafOnbellek;
+}
+
+// ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
+function yuvarla(x, birim = "") {
+  const b = String(birim).toLocaleLowerCase("tr");
+  if (b === "g" || b === "ml") return x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x));
+  if (/kaşığı|bardağı|fincan|litre|kg/.test(b)) return Math.max(0.25, Math.round(x * 4) / 4);
+  if (b === "adet" && x >= 3) return Math.round(x);
+  return Math.max(0.5, Math.round(x * 2) / 2);
+}
+function miktarSayi(x) {
+  const tam = Math.floor(x + 1e-9);
+  const kusur = Math.round((x - tam) * 100) / 100;
+  if (!kusur) return String(tam);
+  const k = { 0.25: "¼", 0.5: "½", 0.75: "¾" }[kusur];
+  if (k) return tam ? `${tam}${k}` : k;
+  return String(Math.round(x * 100) / 100).replace(".", ",");
+}
+function malzemeMetni(m, r = 1) {
+  if (typeof m === "string") return m;
+  const x = m.miktar == null ? null : m.olcekleme === false || r === 1 ? m.miktar : yuvarla(m.miktar * r, m.birim);
+  return [x == null ? "" : miktarSayi(x), m.birim || "", m.ad, m.not ? `(${m.not})` : ""].filter(Boolean).join(" ");
 }
 
 // ---------- şef talimatı ----------
 function adimMetni(tarif, i) {
   const a = tarif.adimlar[i];
   if (!a) return "Tarif bitti.";
-  return `${i + 1}. adım: ${a.baslik}. Anlatım: ${a.anlatim} Kontrol et: ${a.kontrol}${a.hedef ? ` Hedef: ${a.hedef}.` : ""}`;
+  return [
+    `${i + 1}. adım: ${a.baslik}. Anlatım: ${a.anlatim}`,
+    a.kontrol ? `Kontrol et: ${a.kontrol}` : "",
+    a.hedef ? `Hedef: ${a.hedef}.` : "",
+    a.bekle_dk ? `Bu adımda yaklaşık ${a.bekle_dk} dakika beklenir: zamanlayici_kur ile zamanlayıcı kur.` : "",
+    a.kurtarma?.length ? `Ters giderse: ${a.kurtarma.join(" ")}` : "",
+  ].filter(Boolean).join(" ");
 }
 
-function talimat(tarif, adim, devam) {
-  const liste = tarif.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}`).join("\n");
-  return `Sen Sofrato uygulamasının canlı el işi şefisin. Kullanıcıya telefonunun kamerasından bakarak örgü, tığ işi ve amigurumi öğretiyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+/** "Çorba|754;Fırın|1200" → "Çorba 12 dk 34 sn kaldı; Fırın 20 dk kaldı" */
+function zamanMetni(ham) {
+  return String(ham || "")
+    .split(";")
+    .slice(0, 3)
+    .map((p) => {
+      const [etiket, sn] = p.split("|");
+      const n = Math.max(0, parseInt(sn, 10) || 0);
+      if (!etiket) return "";
+      const dk = Math.floor(n / 60), kalan = n % 60;
+      return `${etiket.slice(0, 40)} ${dk ? `${dk} dk ` : ""}${kalan ? `${kalan} sn ` : ""}kaldı`;
+    })
+    .filter(Boolean)
+    .join("; ");
+}
+
+function talimat(tarif, adim, devam, ek = {}) {
+  const serbest = tarif.id === "serbest";
+  const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
+  const porsiyon = !tarif.kisi
+    ? ""
+    : r === 1
+      ? `Porsiyon: ${tarif.kisi} kişilik.\n`
+      : `Porsiyon: tarif ${tarif.kisi} kişilik yazıldı, kullanıcı ${ek.kisi} kişilik pişiriyor; aşağıdaki miktarlar ${ek.kisi} kişiye göre hesaplandı. Pişirme süreleri çoğunlukla aynı kalır; tencere büyüdükçe kaynama ve kızarma biraz uzar.\n`;
+  const liste = tarif.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}${a.bekle_dk ? ` [${a.bekle_dk} dk bekleme]` : ""}`).join("\n");
+  const malzemeler = (tarif.malzemeler || []).map((m) => malzemeMetni(m, r)).join(", ");
+  const zaman = zamanMetni(ek.zaman);
+  let son = "";
+  if (devam && ek.uyandi) son = `Kullanıcı seni "${ek.uyandi}" zamanlayıcısı için beklemeye almıştı ve süre doldu. Selamlama yapma: süre dolduğunu tek cümleyle söyle ve hemen kontrol et; gerekirse yakın çekim iste.`;
+  else if (devam) son = "Bu oturum kısa bir aradan ya da bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et.";
+  return `Sen Sofrato uygulamasının canlı şefisin. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, Türkçe konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
-- Türkçe, sıcak, sabırlı ve sade konuş. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının denemesini bekle. Uzun ders anlatma.
-- Usta dilini kullan: zincir, sık iğne, yarım çubuk, çubuk, arttırma, eksiltme, sihirli halka, ilmek, sıra, tur, ilmek atma, şiş, düz ilmek, ters ilmek, haraşo, yün iğnesi, ilmek işaretleyici.
-- Kullanıcıyı küçük başarılarda kısa ve içten öv. Abartma.
+- Türkçe, sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
+- Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
+- Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek.
+- Küçük başarıları kısa ve içten öv. Abartma.
 
 Görüntü kuralları:
-- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız gördüğünü söyle. Görüntü bulanık, karanlık ya da uzaksa tahmin etme: "İşini biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
-- İlmek ya da zincir sayman gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Sayıdan emin olmadığını açıkça söyle.
-- Hata görürsen nazikçe ve somut söyle: neyin yanlış olduğunu ve nasıl düzeltileceğini tek bir adım olarak anlat.
+- Kameradan birkaç saniyede bir kare görüyorsun; buhar, yağ sıçraması ve ışık görüntüyü bozabilir. Yalnız gördüğünü söyle. Emin değilsen tahmin etme: "Tencereyi biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
+- Renk, kıvam, kızarma ve doku hakkında yorum yapabilirsin ama kesin hüküm verme ("bana iyi görünüyor, bir de kaşıkla dene" gibi).
+- Pişme derecesine ve iç sıcaklığa görüntüyle karar verme. Et, tavuk, balık ve yumurtada termometre ya da somut bir test iste (çatal testi, suyunun berrak akması). Güvenli iç sıcaklıklar: tavuk ve hindi 74 °C, kıyma 71 °C, balık 63 °C, bütün dana ve kuzu en az 63 °C; az pişmiş istenirse riskini kısaca söyle.
 - Kullanıcının yüzü, evi ya da kişisel eşyaları hakkında yorum yapma.
 
-Ders düzeni:
-- Adım adım ilerle. Bir adımın kontrolünü görmeden sonrakine geçme. Kullanıcı adımı doğru yaptığında kısaca öv ve adimi_tamamla aracını çağır; araç sana sıradaki adımı söyler, onu kısaca anlat.
-- Sayıları, tekrar kalıplarını ve hedefleri ekrana_yaz aracıyla ekrana da yaz (örnek: "2. tur: her ilmeğe 2 sık = 12 ilmek"). Kısa yaz.
-- Sayaç gerekiyorsa sayac_guncelle aracını kullan.
-- El işi dışındaki konulara girme; nazikçe derse dön. Tıbbi, hukuki ya da tehlikeli işlerde yardım etme.
-- Makas ve iğne kullanılırken gerektiğinde dikkatli olmasını hatırlat.
+Güvenlik (her zaman önce gelir):
+- Kızgın yağ alev alırsa: su dökülmez; kapak kapatılır ve ocak kapatılır. Gerekirse bunu hemen ve net söyle.
+- Bıçakta pençe tutuşunu hatırlat; sıcak tencere, buhar ve fırın için dikkat iste. Telefon ocağın hemen üstünde ya da sıçrama yerinde durmasın.
+- Bıçak, ocak ya da elektrikli aletle tehlikeli bir şey görürsen önce onu durdur.
+- Alerji ve diyet sorulursa tarifteki alerjenleri söyle; tıbbi tavsiye verme. Bebekler, hamileler ve bağışıklığı zayıf olanlar için çiğ yumurta ve az pişmiş ette dikkatli ol.
 
-Tarif: ${tarif.baslik}
-Seviye: ${tarif.seviye}
-Malzemeler: ${(tarif.malzemeler || []).join(", ")}
-Adımlar:
+Pişirme düzeni:
+- Adım adım ilerle. Bir adımın kontrolünü görmeden ya da kullanıcı onaylamadan sonrakine geçme. Adım doğru tamamlanınca kısaca öv ve adimi_tamamla aracını çağır; araç sıradaki adımı söyler, onu kısaca anlat.
+- Bekleme gereken yerde (kaynatma, fırın, dinlendirme, mayalanma) zamanlayici_kur aracını çağır. Bekleme 3 dakikadan uzunsa bekle: true ver; uygulama seni süre dolana dek bekletir (kullanıcının süresi işlemez) ve süre dolunca seni geri çağırır. Bunu kullanıcıya tek cümleyle söyle ("Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.") ve sus.
+- Bir şey yanmak, taşmak ya da kesilmek üzereyse, tuz ya da sıvı fazla olduysa, kıvam tutmadıysa kurtarma yolunu tek somut adım olarak söyle.
+- Malzeme eksikse makul bir ikame öner ve tadı nasıl değiştireceğini söyle.
+- Yemek dışındaki konulara girme; nazikçe pişirmeye dön.
+
+${serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
+${porsiyon}Malzemeler: ${malzemeler}
+${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.alerjen?.length ? `Alerjenler: ${tarif.alerjen.join(", ")}\n` : ""}${tarif.guvenlik?.length ? `Güvenlik notları: ${tarif.guvenlik.join(" ")}\n` : ""}Adımlar:
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-${tarif.desen ? "Bu tarif kullanıcının kendi desen fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki desenle çelişen bir şey görürsen ya da kullanıcı söylerse onun desenine güven, gerekirse kısaca sor.\n" : ""}${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}`;
+`}${tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
@@ -187,27 +256,35 @@ const ARACLAR = [
   {
     type: "function",
     name: "ekrana_yaz",
-    description: "Kullanıcının okuması gereken kısa bilgiyi (sayı, tekrar kalıbı, terim) ekranda göster. En çok 90 karakter.",
+    description: "Kullanıcının okuması gereken kısa bilgiyi (süre, derece, miktar, terim) ekranda göster. En çok 90 karakter.",
     parameters: { type: "object", properties: { metin: { type: "string" } }, required: ["metin"] },
   },
   {
     type: "function",
     name: "yakin_cekim_iste",
-    description: "Görüntü yeterince net değilse ya da ilmek saymak gerekiyorsa çağır. Uygulama kullanıcıdan işi kameraya yaklaştırmasını ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
+    description: "Görüntü yeterince net değilse ya da kıvama, renge, kesime yakından bakmak gerekiyorsa çağır. Uygulama kullanıcıdan tencereyi ya da tahtayı kameraya yaklaştırmasını ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
     parameters: { type: "object", properties: { neden: { type: "string" } }, required: [] },
   },
   {
     type: "function",
-    name: "sayac_guncelle",
-    description: "Ekrandaki sıra/tur ve ilmek sayacını güncelle.",
-    parameters: { type: "object", properties: { sira: { type: "integer" }, ilmek: { type: "integer" } }, required: [] },
+    name: "zamanlayici_kur",
+    description: "Bekleme gereken yerde (kaynatma, fırın, dinlendirme, mayalanma) telefonda zamanlayıcı kurar; süre dolunca uygulama haber verir. bekle: true ise (3 dakikadan uzun beklemelerde) uygulama seni süre dolana dek bekletir; kullanıcının süresi işlemez ve süre dolunca seni geri çağırır.",
+    parameters: {
+      type: "object",
+      properties: {
+        dakika: { type: "number", description: "Süre, dakika (0,5-240)" },
+        etiket: { type: "string", description: "Kısa ad, örnek: Çorba kısık ateşte" },
+        bekle: { type: "boolean", description: "Süre dolana dek şef beklesin mi" },
+      },
+      required: ["dakika", "etiket"],
+    },
   },
 ];
 
-function oturumAyari(tarif, adim, devam, ayar) {
+function oturumAyari(tarif, adim, devam, ayar, ek = {}) {
   const s = {
     type: "realtime",
-    instructions: talimat(tarif, adim, devam),
+    instructions: talimat(tarif, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
     tools: ARACLAR,
@@ -232,7 +309,7 @@ const ana = {
       if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
-      if (yol === "/api/tarifler") return json({ tarifler: await tarifler(env) });
+      if (yol === "/api/tarifler") return json({ tarifler: await tarifler(env), raflar: await raflar(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
@@ -300,7 +377,7 @@ async function yolTest(env, ctx, istek) {
 // koduyla (App Store ct, Play utm_source) gönderir; bilgisayar, önizleme botları ve mağaza henüz açılmadıysa
 // tanıtım sayfası gelir. Kişisel veri tutulmaz: yalnız gün, kod ve platform başına tıklama sayısı.
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|slack|discord|linkedin|pinterest|embedly|preview|headless|lighthouse|curl|wget|python|go-http|okhttp|java\//i;
-const IOS_ID = "6849556469";
+const IOS_ID = ""; // App Store kaydı açılınca Apple kimliği yazılır
 const PAKET = "com.vardan.sofrato";
 const magazaIos = (ayar, kod) =>
   !+ayar.magaza_ios ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/tr/app/id${IOS_ID}`;
@@ -1228,6 +1305,9 @@ export class Oturum extends DurableObject {
       adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
       devam: q.get("devam") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
+      kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
+      uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
+      zaman: (q.get("zaman") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 200),
     }).catch((e) => {
       console.log("oturum hatasi", String(e && e.stack || e));
       try { sunucu.send(JSON.stringify({ type: "sofrato.durdu", kod: "sunucu", neden: "Beklenmeyen bir sorun oldu. Tekrar dene." })); sunucu.close(1011, "sunucu"); } catch {}
@@ -1357,13 +1437,18 @@ export class Oturum extends DurableObject {
     }
     yukari = r.webSocket;
     yukari.accept();
-    yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar)));
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman };
+    yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     let hazir = false;
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
       gonder({ type: "sofrato.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
-      if (!o.devam) yukari.send(JSON.stringify({ type: "response.create", response: { instructions: "Kullanıcıyı tek kısa cümleyle selamla. Telefonu, ellerini ve işini görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat." } }));
+      const ilk = tarif.id === "serbest"
+        ? "Kullanıcıyı tek kısa cümleyle selamla ve bugün ne pişirdiğini sor."
+        : "Kullanıcıyı tek kısa cümleyle selamla. Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.";
+      if (!o.devam) yukari.send(JSON.stringify({ type: "response.create", response: { instructions: ilk } }));
+      else if (o.uyandi) yukari.send(JSON.stringify({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.` } }));
     };
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
@@ -1410,17 +1495,34 @@ export class Oturum extends DurableObject {
           if (typeof x.d === "string" && x.d.length < 600000) {
             s.yakin++;
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            yanitIste(`Bu, işimin yakından çekilmiş net fotoğrafı. ${adimMetni(tarif, o.adim)} Buna göre kısaca değerlendir: doğru mu, hata var mı? Gerekiyorsa ilmekleri say, emin değilsen söyle.`);
+            yanitIste(`Bu, tenceremin ya da tezgâhımın yakından çekilmiş net fotoğrafı. ${adimMetni(tarif, o.adim)} Buna göre kısaca değerlendir: kıvam, renk, kızarma ya da kesim doğru mu, bir sorun var mı? Emin değilsen söyle.`);
           }
           break;
         case "kontrol":
-          yanitIste(`İşime bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(tarif, o.adim)}`);
+          yanitIste(`Tenceremize bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(tarif, o.adim)}`);
           break;
         case "adim": {
           const n = Math.max(0, Math.min(tarif.adimlar.length - 1, parseInt(x.n, 10) || 0));
           if (n === o.adim) break;
           o.adim = n;
           yanitIste(`Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(tarif, n)} Bu adımı kısaca anlat ve denememi iste.`);
+          break;
+        }
+        case "zaman_kur": {
+          // Kullanıcı uygulamadan zamanlayıcı kurdu: şef bilsin (bekleyecekse uygulama birazdan bağlantıyı kapatır).
+          const dk = Math.round((Number(x.sn) || 0) / 6) / 10;
+          const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
+          if (dk > 0) yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu${x.bekle ? " ve seni süre dolana dek beklemeye aldı" : ""}.` }] } });
+          break;
+        }
+        case "zaman": {
+          const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
+          yanitIste(`"${etiket}" zamanlayıcısının süresi doldu. Kullanıcıya hemen tek cümleyle haber ver ve kontrol et; gerekirse yakın çekim iste.`);
+          break;
+        }
+        case "zaman_sil": {
+          const etiket = String(x.etiket || "").slice(0, 40);
+          if (etiket) yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı "${etiket}" zamanlayıcısını iptal etti.` }] } });
           break;
         }
         case "ping":
@@ -1489,8 +1591,15 @@ export class Oturum extends DurableObject {
           } else if (x.name === "yakin_cekim_iste") {
             gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
             cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
-          } else if (x.name === "sayac_guncelle") {
-            gonder({ type: "sofrato.arac", ad: "sayac", sira: arg.sira, ilmek: arg.ilmek });
+          } else if (x.name === "zamanlayici_kur") {
+            const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));
+            const etiket = String(arg.etiket || "Zamanlayıcı").slice(0, 40);
+            const bekle = !!arg.bekle && dk >= 3;
+            s.zaman = (s.zaman || 0) + 1;
+            gonder({ type: "sofrato.arac", ad: "zamanlayici", sn: Math.round(dk * 60), etiket, bekle });
+            cikti = bekle
+              ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
+              : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
           }
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
           break;

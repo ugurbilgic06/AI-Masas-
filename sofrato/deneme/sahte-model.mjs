@@ -3,9 +3,9 @@ import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
 const CUMLELER = [
-  "Güzel. Şimdi aynı ilmeğe ikinci sık iğneyi yap, bu senin arttırman.",
-  "İlmeklerin düzgün görünüyor. Tığı biraz daha dik tut, ip daha rahat kayar.",
-  "Bu turda on beş ilmek olmalı. Saydım, şu an yedinci ilmektesin.",
+  "Güzel, biberler yumuşamış. Şimdi domatesleri ekle ve bir tutam tuz at.",
+  "Sos koyulaşıyor ama dibi tutmasın; ateşi biraz kıs ve tahta kaşıkla dibini sıyır.",
+  "Çorba kısık ateşte yirmi dakika pişsin. Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.",
 ];
 const gunluk = [];
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
@@ -118,7 +118,7 @@ function baglanti(ws) {
           setTimeout(() => {
           konusma = false;
           const sira = konusmaSay++ % 3;
-          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "12 zincir ✓" } }, { ad: "adimi_tamamla", arg: { not: "zincir tamam" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "ilmekleri sayacağım" } }] : [{ ad: "sayac_guncelle", arg: { sira: 4, ilmek: 7 } }]);
+          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: true } }]);
           }, 1200);
         }
         break;

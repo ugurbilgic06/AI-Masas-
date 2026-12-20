@@ -25,8 +25,8 @@ cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
 
 # Sahte kamera (Playwright) ve "son kare" görseli.
 if [ ! -f "$D/kamera.y4m" ]; then
-  ffmpeg -loglevel error -y -loop 1 -i "$SOFRATO/tasarim/gorsel/isin-cilek.jpg" -frames:v 5 -r 5 -vf "scale=720:960,format=yuv420p" "$D/kamera.y4m"
-  ffmpeg -loglevel error -y -i "$SOFRATO/tasarim/gorsel/isin-cilek.jpg" -vf "scale=720:960" -q:v 4 "$D/kendi-is.jpg"
+  ffmpeg -loglevel error -y -loop 1 -i "$SOFRATO/tasarim/gorsel/mutfak-menemen.jpg" -frames:v 5 -r 5 -vf "scale=720:960,format=yuv420p" "$D/kamera.y4m"
+  ffmpeg -loglevel error -y -i "$SOFRATO/tasarim/gorsel/mutfak-menemen.jpg" -vf "scale=720:960" -q:v 4 "$D/kendi-is.jpg"
 fi
 
 acik() { curl -s --noproxy '*' -o /dev/null --max-time 2 "http://127.0.0.1:$1/" ; }

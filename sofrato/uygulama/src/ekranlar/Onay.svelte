@@ -5,7 +5,7 @@
   import { durum, onayVer } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
-  import serbestFoto from "../varliklar/tarifler/serbest.jpg";
+  import serbestFoto from "../varliklar/giris.jpg";
 
   let adim = $state<1 | 2>(1);
   let aktarim = $state(false);

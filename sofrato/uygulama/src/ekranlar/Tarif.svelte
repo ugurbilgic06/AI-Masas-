@@ -1,264 +1,844 @@
 <script lang="ts">
-  // Tarif: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
+  import { onDestroy } from "svelte";
+  import {
+    bildir,
+    dersBaslat,
+    geri,
+    ilerlemeOku,
+    ilerlemeSifirla,
+    kisiOku,
+    kisiYaz,
+    paylasimAc,
+    ui
+  } from "../cekirdek/uygulama.svelte";
+  import { kareAl } from "../cekirdek/depo";
+  import { etiketAdi } from "../icerik/tipler";
+  import type { Tarif } from "../icerik/tipler";
+  import {
+    KISI_EN_AZ,
+    KISI_EN_COK,
+    miktarYaz,
+    oran
+  } from "../icerik/olcu";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
-  import { bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
-  import { kareAl } from "../cekirdek/depo";
-  import { malzemeOku, type Tarif } from "../icerik/tipler";
-  import { miktarYaz } from "../icerik/olcu";
 
-  const p = $derived(ui.tarif as Tarif);
-  const il = $derived(ilerlemeOku(p.id));
-  const n = $derived(p.adimlar.length);
-  const bitti = $derived(il.tamam.length >= n);
-  const basladi = $derived(il.tamam.length > 0 || il.adim > 0);
-  const tur = $derived(p.desen ? "Kendi tarifin" : (p.seviye ?? ""));
-  const kapak = $derived(p.desen ? kareAl(p.id) : null);
-  const iki = (x: number) => String(x).padStart(2, "0");
+  let p = $derived(ui.tarif as Tarif);
+  let kare = $derived(p.desen ? kareAl(p.id) : null);
+  let kisi = $derived(kisiOku(p));
+  let olcek = $derived(oran(p, kisi));
+  let ilerleme = $derived(ilerlemeOku(p.id));
+  let sira = $derived(
+    Math.max(0, Math.min(ilerleme.adim, p.adimlar.length - 1))
+  );
+  let bitti = $derived(
+    p.adimlar.length > 0 &&
+      p.adimlar.every((_, i) => ilerleme.tamam.includes(i))
+  );
+  let basladi = $derived(
+    !bitti && (ilerleme.adim > 0 || ilerleme.tamam.length > 0)
+  );
 
-  let acik = $state<number | null>(null);
-  let sifirOnay = $state(false);
-  let sifirZ = 0;
+  let eylem = $derived(
+    bitti
+      ? "Yeniden pişir"
+      : basladi
+        ? `${sira + 1}. adımdan devam et`
+        : "Şefle pişir"
+  );
 
-  function sifirla() {
-    if (!sifirOnay) {
-      sifirOnay = true;
-      clearTimeout(sifirZ);
-      sifirZ = window.setTimeout(() => (sifirOnay = false), 4000);
-      return;
+  let bilgiler = $derived.by(() => {
+    const liste: { ad: string; deger: string }[] = [];
+    if (p.sure_dk != null) {
+      liste.push({ ad: "Toplam süre", deger: `${p.sure_dk} dk` });
     }
-    sifirOnay = false;
-    ilerlemeSifirla(p);
-    bildir("İlerleme sıfırlandı. Baştan başlıyorsun.");
+    if (p.aktif_dk != null) {
+      liste.push({ ad: "Aktif süre", deger: `${p.aktif_dk} dk` });
+    }
+    if (p.seviye) {
+      liste.push({ ad: "Seviye", deger: p.seviye });
+    }
+    return liste;
+  });
+
+  let acikAdim = $state<number | null>(null);
+  let onayTarifi = $state<string | null>(null);
+  let onaySaati: ReturnType<typeof setTimeout> | undefined;
+
+  function onayiKapat() {
+    if (onaySaati !== undefined) clearTimeout(onaySaati);
+    onaySaati = undefined;
+    onayTarifi = null;
   }
 
-  let silOnay = $state(false);
-  let silZ = 0;
-  function desenSil() {
-    if (!silOnay) {
-      silOnay = true;
-      clearTimeout(silZ);
-      silZ = window.setTimeout(() => (silOnay = false), 4000);
+  function bastanBasla() {
+    if (onayTarifi === p.id) {
+      onayiKapat();
+      ilerlemeSifirla(p);
+      acikAdim = null;
+      bildir("İlerleme sıfırlandı.");
       return;
     }
-    silOnay = false;
-    desenKaldir(p);
+
+    onayiKapat();
+    onayTarifi = p.id;
+    onaySaati = setTimeout(onayiKapat, 4000);
   }
 
-  function basla() {
+  function pisir() {
+    onayiKapat();
     if (bitti) ilerlemeSifirla(p);
     dersBaslat(p);
   }
+
+  onDestroy(() => {
+    if (onaySaati !== undefined) clearTimeout(onaySaati);
+  });
 </script>
 
-<div class="ekran tarif">
-  <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label="Geri"><Simge ad="geri" /></button>
-    <span class="etiket">{tur}</span>
-  </header>
-
-  <div class="foto"><TarifGorsel tarif={p} kare={kapak} konum="48% 42%" /></div>
-
-  <section class="bas">
-    <h1 class="h1">{p.baslik}</h1>
-    {#if p.alt}<p>{p.alt}</p>{/if}
-    <div class="meta">
-      {#if p.seviye}<div><span class="etiket">Seviye</span><b>{p.seviye}</b></div>{/if}
-      <div><span class="etiket">Adım</span><b>{n}</b></div>
-      {#if p.sure_dk}<div><span class="etiket">Süre</span><b>~{p.sure_dk} dk</b></div>{/if}
-    </div>
-  </section>
-
-  {#if p.malzemeler?.length}
-    <section class="bolum">
-      <h2 class="h3">Malzemeler</h2>
-      <ul class="malzeme">
-        {#each p.malzemeler.map(malzemeOku) as m}<li>{[miktarYaz(m), m.ad, m.not].filter(Boolean).join(" ")}</li>{/each}
-      </ul>
-    </section>
-  {/if}
-
-  <section class="bolum">
-    <h2 class="h3 bas-satir">Adımlar <span>{il.tamam.length} / {n} bitti</span></h2>
-    {#each p.adimlar as a, i}
-      {const tamam = $derived(il.tamam.includes(i))}
-      <button
-        class={["adim", { tamam, simdi: i === il.adim && !bitti && basladi }]}
-        aria-expanded={acik === i}
-        onclick={() => (acik = acik === i ? null : i)}
-      >
-        <span class="no mono">{#if tamam}<Simge ad="tamam" boyut={15} kalinlik={2.4} />{:else}{iki(i + 1)}{/if}</span>
-        <span class="ad">{a.baslik}</span>
-        <span class="hedef mono">{a.hedef ?? ""}</span>
+<div
+  class="ekran tarif"
+  style:--tarif={p.renk || "var(--vurgu)"}
+>
+  <div class="tarif-icerik">
+    <div class="kapak">
+      <TarifGorsel tarif={p} {kare} />
+      <button class="ikon-dugme geri" aria-label="Geri" onclick={geri}>
+        <Simge ad="geri" boyut={25} />
       </button>
-      {#if acik === i}
-        <div class="anlatim">
-          {#if a.hedef}<span class="etiket">Hedef: {a.hedef}</span>{/if}
-          <p>{a.anlatim}</p>
+    </div>
+
+    <article class="sayfa">
+      <header class="tarif-baslik">
+        <h1 class="h1">{p.baslik}</h1>
+        {#if p.alt}
+          <p>{p.alt}</p>
+        {/if}
+      </header>
+
+      {#if bilgiler.length}
+        <dl class="bilgiler">
+          {#each bilgiler as bilgi (bilgi.ad)}
+            <div>
+              <dt>{bilgi.ad}</dt>
+              <dd class="mono">{bilgi.deger}</dd>
+            </div>
+          {/each}
+        </dl>
+      {/if}
+
+      {#if p.malzemeler.length || p.kisi}
+        <section class="bolum malzemeler" aria-labelledby="malzeme-baslik">
+          <div class="bolum-baslik">
+            <h2 class="h2" id="malzeme-baslik">Malzemeler</h2>
+
+            {#if p.kisi}
+              <div class="kisi" role="group" aria-label="Porsiyon sayısı">
+                <button
+                  aria-label="Porsiyonu azalt"
+                  disabled={kisi <= KISI_EN_AZ}
+                  onclick={() => kisiYaz(p, kisi - 1)}
+                >
+                  <Simge ad="eksi" boyut={20} kalinlik={2.1} />
+                </button>
+                <span class="mono" aria-live="polite">{kisi} kişilik</span>
+                <button
+                  aria-label="Porsiyonu artır"
+                  disabled={kisi >= KISI_EN_COK}
+                  onclick={() => kisiYaz(p, kisi + 1)}
+                >
+                  <Simge ad="arti" boyut={20} kalinlik={2.1} />
+                </button>
+              </div>
+            {/if}
+          </div>
+
+          <ul class="malzeme-listesi">
+            {#each p.malzemeler as m}
+              {const miktar = $derived(miktarYaz(m, olcek))}
+              <li>
+                <div class="malzeme-satir">
+                  <span class="malzeme-ad">{m.ad}</span>
+                  {#if miktar}
+                    <span class="nokta" aria-hidden="true"></span>
+                    <span class="miktar mono">{miktar}</span>
+                  {/if}
+                </div>
+                {#if m.not}
+                  <span class="malzeme-not">{m.not}</span>
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+
+      {#if p.ekipman?.length}
+        <section class="bolum ekipman" aria-labelledby="ekipman-baslik">
+          <h2 class="h3" id="ekipman-baslik">Ekipman</h2>
+          <ul>
+            {#each p.ekipman as parca}
+              <li>{parca}</li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+
+      {#if p.alerjen?.length || p.diyet?.length}
+        <div class="ozellikler">
+          {#if p.alerjen?.length}
+            <section class="ozellik">
+              <h2 class="etiket">Alerjenler</h2>
+              <ul class="rozetler">
+                {#each p.alerjen as ad}
+                  <li>{etiketAdi(ad)}</li>
+                {/each}
+              </ul>
+            </section>
+          {/if}
+          {#if p.diyet?.length}
+            <section class="ozellik">
+              <h2 class="etiket">Beslenme</h2>
+              <ul class="rozetler diyet">
+                {#each p.diyet as ad}
+                  <li>{etiketAdi(ad)}</li>
+                {/each}
+              </ul>
+            </section>
+          {/if}
         </div>
       {/if}
-    {/each}
-    {#if basladi}
-      <button class={["dugme ince sifirla", { uyari: sifirOnay }]} onclick={sifirla}>
-        {sifirOnay ? "İlerleme silinecek. Emin misin? Tekrar dokun" : "Baştan başla"}
-      </button>
-    {/if}
-    {#if p.desen}
-      <button class={["dugme ince sifirla", { uyari: silOnay }]} onclick={desenSil}>
-        {silOnay ? "Desen ve ilerlemesi silinecek. Emin misin? Tekrar dokun" : "Deseni sil"}
-      </button>
-    {/if}
-  </section>
 
-  <div class="alt-alan">
-    <button class="dugme" onclick={basla}>
-      {bitti ? "Yeniden yap" : basladi ? `${il.adim + 1}. adımdan devam et` : "Derse başla"}<Simge ad="ileri" boyut={24} />
-    </button>
-    {#if bitti}
-      <button class="dugme ince" onclick={() => paylasimAc(p)}>İşini paylaş</button>
-    {/if}
-    <small>Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.</small>
+      {#if p.guvenlik?.length}
+        <aside class="guvenlik">
+          <div class="guvenlik-baslik">
+            <Simge ad="uyari" boyut={21} />
+            <h2>Dikkat et</h2>
+          </div>
+          {#each p.guvenlik as not}
+            <p>{not}</p>
+          {/each}
+        </aside>
+      {/if}
+
+      {#if p.adimlar.length}
+        <section class="bolum adimlar" aria-labelledby="adim-baslik">
+          <div class="bolum-baslik">
+            <h2 class="h2" id="adim-baslik">Adımlar</h2>
+            <span class="adim-sayisi mono">
+              {#if bitti}
+                <Simge ad="tamam" boyut={17} kalinlik={2.3} />
+                Tamamlandı
+              {:else if basladi}
+                {p.adimlar.filter((_, i) => ilerleme.tamam.includes(i)).length}/{p.adimlar.length} tamamlandı
+              {:else}
+                {p.adimlar.length} adım
+              {/if}
+            </span>
+          </div>
+
+          <ol class="adim-listesi">
+            {#each p.adimlar as adim, i}
+              {const tamam = $derived(ilerleme.tamam.includes(i))}
+              {const guncel = $derived(!bitti && !tamam && sira === i)}
+              {const acik = $derived(acikAdim === i)}
+              <li class={{ tamam, guncel, acik }}>
+                <button
+                  class="adim-dugme"
+                  aria-expanded={acik}
+                  aria-controls={"adim-icerik-" + i}
+                  aria-current={guncel ? "step" : undefined}
+                  onclick={() => (acikAdim = acik ? null : i)}
+                >
+                  <span
+                    class="sira mono"
+                    aria-label={tamam ? `${i + 1}. adım tamamlandı` : `${i + 1}. adım`}
+                  >
+                    {#if tamam}
+                      <Simge ad="tamam" boyut={20} kalinlik={2.3} />
+                    {:else}
+                      {i + 1}
+                    {/if}
+                  </span>
+
+                  <span class="adim-ozet">
+                    <span class="adim-isim">{adim.baslik}</span>
+                    {#if adim.hedef}
+                      <span class="hedef">{adim.hedef}</span>
+                    {/if}
+                    {#if adim.bekle_dk}
+                      <span class="bekle mono">
+                        <Simge ad="saat" boyut={15} />
+                        {adim.bekle_dk} dk bekleme
+                      </span>
+                    {/if}
+                  </span>
+
+                  <span class="ok">
+                    <Simge ad="asagi" boyut={21} />
+                  </span>
+                </button>
+
+                <div
+                  class="adim-icerik"
+                  id={"adim-icerik-" + i}
+                  hidden={!acik}
+                >
+                  <p>{adim.anlatim}</p>
+                  {#if adim.kontrol}
+                    <div class="ipucu">
+                      <h3>
+                        <Simge ad="yakin" boyut={18} />
+                        Şef neye bakacak
+                      </h3>
+                      <p>{adim.kontrol}</p>
+                    </div>
+                  {/if}
+                  {#if adim.kurtarma?.length}
+                    <div class="ipucu kurtarma">
+                      <h3>Ters giderse</h3>
+                      <ul>
+                        {#each adim.kurtarma as ipucu}
+                          <li>{ipucu}</li>
+                        {/each}
+                      </ul>
+                    </div>
+                  {/if}
+                </div>
+              </li>
+            {/each}
+          </ol>
+        </section>
+      {/if}
+    </article>
   </div>
+
+  <footer class="alt-alan eylemler">
+    <div class="eylem-icerik">
+      <button class="dugme pisir" onclick={pisir}>
+        <Simge ad="sef" boyut={25} kalinlik={1.7} />
+        {eylem}
+      </button>
+
+      {#if bitti}
+        <button
+          class="dugme ince"
+          onclick={() => paylasimAc(p)}
+        >
+          <Simge ad="paylas" boyut={20} />
+          Tabağını paylaş
+        </button>
+      {:else if basladi}
+        <button
+          class={["dugme", "ince", { onay: onayTarifi === p.id }]}
+          onclick={bastanBasla}
+          aria-live="polite"
+        >
+          {onayTarifi === p.id
+            ? "İlerleme silinecek. Emin misin? Tekrar dokun"
+            : "Baştan başla"}
+        </button>
+      {/if}
+
+      <p class="telefon-notu">
+        Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.
+      </p>
+    </div>
+  </footer>
 </div>
 
 <style>
-  .geri {
-    margin-left: -12px;
-  }
-  .foto {
-    height: min(206px, 26dvh);
-    flex: none;
-  }
-  .bas {
-    padding: 20px var(--kenar) 0;
-  }
-  .bas p {
-    margin-top: 8px;
-    font-size: 16px;
-    color: var(--ikincil);
-  }
-  .meta {
+  .tarif {
     display: flex;
-    margin-top: 14px;
-    border-top: 1px solid var(--murekkep);
-    border-bottom: 1px solid var(--cizgi);
+    flex-direction: column;
+    overflow: hidden;
+    --tarif-yazi: color-mix(in srgb, var(--tarif) 39%, var(--murekkep));
+    --tarif-zemin: color-mix(in srgb, var(--tarif) 9%, var(--beyaz));
+    --tarif-cizgi: color-mix(in srgb, var(--tarif) 29%, var(--cizgi));
   }
-  .meta div {
+
+  .tarif-icerik {
     flex: 1;
-    padding: 9px 0 10px;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
-  .meta div + div {
-    padding-left: 12px;
+
+  .tarif-icerik::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kapak {
+    position: relative;
+    width: 100%;
+    height: clamp(185px, 54vw, 310px);
+    overflow: hidden;
+    background: var(--tarif);
+  }
+
+  .geri {
+    position: absolute;
+    top: 14px;
+    left: var(--kenar);
+    width: 48px;
+    min-height: 48px;
+    background: var(--beyaz);
+  }
+
+  .sayfa,
+  .eylem-icerik {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .sayfa {
+    padding: 0 var(--kenar) 36px;
+  }
+
+  .tarif-baslik {
+    padding: 25px 0 23px;
+    text-align: center;
+  }
+
+  .tarif-baslik h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .tarif-baslik p {
+    max-width: 34em;
+    margin: 9px auto 0;
+    color: var(--ikincil);
+    font-size: 17px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .bilgiler {
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+    border-block: 1px solid var(--cizgi);
+  }
+
+  .bilgiler > div {
+    flex: 1;
+    padding: 0 6px;
+    text-align: center;
+  }
+
+  .bilgiler > div + div {
     border-left: 1px solid var(--cizgi);
   }
-  .meta .etiket {
-    font-size: 11px;
+
+  .bilgiler dt {
+    color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 530;
+    line-height: 1.3;
   }
-  .meta b {
-    display: block;
-    margin-top: 3px;
-    font-size: 17px;
-    font-weight: 650;
+
+  .bilgiler dd {
+    margin-top: 5px;
+    color: var(--tarif-yazi);
+    font-size: 19px;
+    font-weight: 720;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
+
   .bolum {
-    padding: 24px var(--kenar) 0;
+    margin-top: 28px;
   }
-  .bolum:last-of-type {
-    padding-bottom: 24px;
-  }
-  .bolum h2 {
-    margin-bottom: 6px;
-  }
-  .bas-satir {
+
+  .bolum-baslik {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-  }
-  .bas-satir span {
-    font-weight: 400;
-    color: var(--ikincil);
-  }
-  .malzeme {
-    list-style: none;
-  }
-  .malzeme li {
-    position: relative;
-    padding: 9px 0 9px 18px;
-    border-top: 1px solid var(--cizgi);
-    font-size: 16px;
-  }
-  .malzeme li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 17px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--vurgu);
-  }
-  .adim {
-    display: grid;
-    grid-template-columns: 30px 1fr auto;
     gap: 10px;
-    align-items: baseline;
-    width: 100%;
-    padding: 11px 0;
-    border-top: 1px solid var(--cizgi);
-    font-size: 16px;
-    text-align: left;
-    transition: opacity var(--hizli) var(--egri);
   }
-  .adim:active {
-    opacity: 0.6;
+
+  .kisi {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    border: 1px solid var(--cizgi);
+    border-radius: 24px;
+    background: var(--beyaz);
   }
-  .no {
-    font-size: 12px;
-    color: var(--soluk);
-  }
-  .no :global(svg) {
-    display: inline;
-    vertical-align: -2px;
-    color: var(--murekkep);
-  }
-  .adim.tamam {
-    color: var(--ikincil);
-  }
-  .adim.simdi {
-    font-weight: 650;
-  }
-  .adim.simdi .no {
+
+  .kisi button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     color: var(--vurgu-yazi);
-    font-weight: 700;
   }
-  .hedef {
-    font-size: 11.5px;
-    color: var(--ikincil);
+
+  .kisi button:disabled {
+    opacity: 0.35;
   }
-  .anlatim {
-    padding: 0 0 14px 40px;
+
+  .kisi span {
+    min-width: 58px;
+    font-size: 15px;
+    font-weight: 680;
+    text-align: center;
+    white-space: nowrap;
   }
-  .anlatim .etiket {
+
+  .malzeme-listesi {
+    margin-top: 12px;
+  }
+
+  .malzeme-listesi li {
+    padding: 9px 0;
+  }
+
+  .malzeme-satir {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .malzeme-ad {
+    min-width: 0;
+    font-weight: 520;
+    overflow-wrap: anywhere;
+  }
+
+  .nokta {
+    flex: 1;
+    min-width: 12px;
+    border-bottom: 1px dotted var(--soluk);
+  }
+
+  .miktar {
+    flex-shrink: 0;
+    max-width: 52%;
+    color: var(--tarif-yazi);
+    font-weight: 680;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .malzeme-not {
     display: block;
-    margin-bottom: 6px;
-    text-transform: none;
+    margin-top: 2px;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.4;
   }
-  .anlatim p {
-    font-size: 15.5px;
+
+  .ekipman {
+    padding-top: 23px;
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .ekipman ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 0;
+    margin-top: 12px;
+    color: var(--ikincil);
+    font-size: 16px;
     line-height: 1.45;
   }
-  .sifirla {
-    margin-top: 6px;
-    border-top: 1px solid var(--cizgi);
-    border-radius: 0;
+
+  .ekipman li:not(:last-child)::after {
+    margin: 0 9px;
+    color: var(--tarif-yazi);
+    content: "·";
   }
-  .sifirla.uyari {
+
+  .ozellikler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px 28px;
+    margin-top: 23px;
+  }
+
+  .ozellik {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .rozetler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rozetler li,
+  .bekle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--keten);
+    color: var(--murekkep);
+    font-size: 14px;
+    font-weight: 590;
+    line-height: 1.25;
+  }
+
+  .diyet li {
+    background: var(--basari-zemin);
+    color: var(--basari);
+  }
+
+  .guvenlik {
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+  }
+
+  .guvenlik-baslik {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guvenlik h2 {
+    font-size: 16px;
+    font-weight: 720;
+  }
+
+  .guvenlik p {
+    margin-top: 7px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .adimlar {
+    margin-top: 34px;
+  }
+
+  .adim-sayisi {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 570;
+  }
+
+  .adim-listesi {
+    margin-top: 16px;
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .adim-listesi > li {
+    border-bottom: 1px solid var(--cizgi);
+  }
+
+  .adim-listesi .guncel {
+    margin-inline: -10px;
+    padding-inline: 10px;
+    border-bottom-color: var(--tarif-cizgi);
+    border-radius: 10px;
+    background: var(--tarif-zemin);
+  }
+
+  .adim-dugme {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    width: 100%;
+    min-height: 72px;
+    padding: 17px 0;
+    border-radius: 8px;
+  }
+
+  .sira {
+    display: inline-grid;
+    flex: 0 0 36px;
+    place-items: center;
+    height: 36px;
+    border: 1px solid var(--cizgi);
+    border-radius: 50%;
+    background: var(--beyaz);
+    color: var(--ikincil);
+    font-size: 17px;
+    font-weight: 670;
+  }
+
+  .guncel .sira {
+    border-color: var(--tarif-yazi);
+    background: var(--tarif-yazi);
+    color: var(--beyaz);
+  }
+
+  .tamam .sira {
+    border-color: var(--basari-zemin);
+    background: var(--basari-zemin);
+    color: var(--basari);
+  }
+
+  .adim-ozet {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    padding-top: 5px;
+  }
+
+  .adim-isim {
+    font-size: 18px;
+    font-weight: 690;
+    line-height: 1.35;
+    letter-spacing: -0.018em;
+  }
+
+  .guncel .adim-isim {
+    color: var(--tarif-yazi);
+  }
+
+  .hedef {
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .bekle {
+    margin-top: 4px;
+    padding: 5px 9px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .ok {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    color: var(--ikincil);
+    transition: transform var(--hizli) var(--egri);
+  }
+
+  .acik .ok {
+    transform: rotate(180deg);
+  }
+
+  .adim-icerik {
+    padding: 0 10px 20px 49px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .adim-icerik[hidden] {
+    display: none;
+  }
+
+  .ipucu {
+    margin-top: 16px;
+  }
+
+  .ipucu h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: var(--tarif-yazi);
+    font-size: 15px;
+    font-weight: 730;
+  }
+
+  .ipucu p,
+  .ipucu li {
+    color: var(--ikincil);
+    font-size: 15px;
+  }
+
+  .kurtarma li + li {
+    margin-top: 7px;
+  }
+
+  .eylemler {
+    position: relative;
+    z-index: 1;
+    max-height: 50%;
+    overflow-y: auto;
+    padding-top: 12px;
+    padding-bottom: calc(12px + var(--alt));
+    background: var(--beyaz);
+  }
+
+  .pisir {
+    min-height: 62px;
+    font-size: 19px;
+  }
+
+  .eylemler .ince {
+    color: var(--ikincil);
+  }
+
+  .eylemler .onay {
     color: var(--tehlike);
   }
-  .alt-alan small {
-    display: block;
-    margin-top: 9px;
-    text-align: center;
-    font-size: 12px;
+
+  .telefon-notu {
+    max-width: 420px;
+    margin: 9px auto 0;
     color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .eylemler .ince + .telefon-notu {
+    margin-top: 0;
+  }
+
+  @media (max-width: 355px) {
+    .malzemeler .h2 {
+      font-size: 23px;
+    }
+
+    .kisi span {
+      min-width: 53px;
+      font-size: 14px;
+    }
+
+    .adim-icerik {
+      padding-left: 0;
+    }
+
+    .bilgiler dt {
+      font-size: 12px;
+    }
+
+    .bilgiler dd {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .kapak {
+      height: 320px;
+    }
+
+    .geri {
+      left: max(var(--kenar), calc(50% - 320px));
+    }
+
+    .sayfa {
+      padding-bottom: 48px;
+    }
   }
 </style>

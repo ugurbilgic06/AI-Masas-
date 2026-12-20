@@ -25,9 +25,15 @@ export const SIMGELER = {
   devam: [{ p: "M8 5.5v13l10.5-6.5z" }],
   foto: [{ p: "M4 8.5h3l1.6-2.2h6.8L17 8.5h3V19H4z" }, { c: [12, 13.6, 3.1] }],
   paylas: [{ p: "M12 14.5V3.5M7.5 8 12 3.5 16.5 8" }, { p: "M8.5 10.5H6v10h12v-10h-2.5" }],
+  arti: [{ p: "M12 5v14M5 12h14" }],
+  eksi: [{ p: "M5 12h14" }],
+  asagi: [{ p: "m5 9 7 7 7-7" }],
+  uyari: [{ p: "M10.3 4.2a2 2 0 0 1 3.4 0L22 18.3a1.8 1.8 0 0 1-1.6 2.7H3.6A1.8 1.8 0 0 1 2 18.3L10.3 4.2ZM12 9v5M12 17.4v.1" }],
+  sef: [{ p: "M6 15a4.5 4.5 0 0 1-1-8.9A5 5 0 0 1 14.4 5a4.5 4.5 0 1 1 3.6 10v6H6v-6ZM6 17.5h12M10 14v-3M14 14v-3" }],
+  zamanlayici: [{ c: [12, 14, 8] }, { p: "M10 2h4M12 2v4M18 8l2-2M12 10v4l3 2" }],
+  kalem: [{ p: "m15 5 4 4M4 20l4.5-1L21 6.5a1.4 1.4 0 0 0 0-2L19.5 3a1.4 1.4 0 0 0-2 0L5 15.5 4 20ZM4 22h16" }],
 } satisfies Record<string, Parca[]>;
 
 export type SimgeAdi = keyof typeof SIMGELER;
 
-// Örgü şeması: tığda uluslararası işaretler, şişte düz (|) ve ters (–).
 export type { Parca };

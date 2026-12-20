@@ -401,3 +401,6 @@ export async function verileriSil() {
   git("mutfak", null);
   bildir(desenVardi ? "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi." : "Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
 }
+
+// Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, git, tarifBul };
