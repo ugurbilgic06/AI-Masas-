@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.0";
+const SURUM = "0.3.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -361,6 +361,8 @@ const ana = {
       let istek = {};
       try { istek = JSON.parse(satir.veri); } catch {}
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
+      if (istek.is === "uzun_test")
+        ctx.waitUntil(uzunTest(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "uzun_test", s)));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
@@ -1543,6 +1545,9 @@ export class Oturum extends DurableObject {
       kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
       uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
       zaman: (q.get("zaman") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 200),
+      // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
+      yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
+      model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
     }).catch((e) => {
       console.log("oturum hatasi", String(e && e.stack || e));
       try { sunucu.send(JSON.stringify({ type: "sofrato.durdu", kod: "sunucu", neden: "Beklenmeyen bir sorun oldu. Tekrar dene." })); sunucu.close(1011, "sunucu"); } catch {}
@@ -1623,6 +1628,10 @@ export class Oturum extends DurableObject {
       return;
     }
     const ayar = izin.ayar;
+    if (o.ip === "oztest") {
+      if (Number.isFinite(o.yenile) && o.yenile >= 0) ayar.yenile_sn = o.yenile;
+      if (o.model) ayar.model = o.model;
+    }
     s.model = ayar.model;
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
     let liste;
@@ -2182,6 +2191,164 @@ async function ozTest(env, istek) {
   sonuc.ok = sonuc.sesBayt > 0;
   delete sonuc.sorudanSonra;
   return sonuc;
+}
+
+// ---------- Uzun pişirme denemesi (yalnız yönetim kanalından) ----------
+// Gerçek oturum yolundan (Oturum DO, arka plan yenilemesi dahil) geçen tarayıcısız bir istemci. Kareler kare_ms'de bir,
+// mikrofon sesi 100 ms'lik parçalarla gerçek zamanlı akar; aralık_sn'de bir önceden seslendirilmiş bir soru sorulur.
+// Şefin sesi çalarken (kulaklıksız uygulama gibi) ses gönderilmez. Amaç: sık konuşmalı uzun bir pişirmede dakika
+// maliyetini ve yenilemenin etkisini ölçmek. Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
+async function uzunTest(env, istek) {
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const dk = Math.min(13, Math.max(1, Number(istek.dk) || 10));
+  const aralikMs = Math.max(15, Number(istek.aralik_sn) || 45) * 1000;
+  const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
+  const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const b64 = (ab) => {
+    const u = ab instanceof Uint8Array ? ab : new Uint8Array(ab);
+    let t = "";
+    for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return btoa(t);
+  };
+  const kareler = [];
+  for (const u of (istek.kareler || []).slice(0, 6)) {
+    const ab = izinli(u) ? await al(u) : null;
+    if (ab) kareler.push(b64(ab));
+  }
+  const sorular = [];
+  for (const u of (istek.sorular || []).slice(0, 20)) {
+    const ab = izinli(u) ? await al(u) : null;
+    if (ab) sorular.push(new Uint8Array(pcm16k(ab, Number(istek.ses_hz) || 24000)));
+  }
+  const sonuc = {
+    dk, aralik_sn: aralikMs / 1000, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model, tarif: istek.tarif || "menemen",
+    kareSayisi: kareler.length, soruSayisi: sorular.length, kare: 0, soru: 0, yakin: 0, yanit: 0, sesSn: 0, ilkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null,
+  };
+  if (!kareler.length || !sorular.length) return { ...sonuc, ok: false, neden: "girdi yok" };
+  const once = await m.anahtarDurumu();
+  const id = env.OTURUM.newUniqueId();
+  const u = new URL(ALAN + "/api/canli");
+  u.searchParams.set("cihaz", "oztest-" + rastgele(18).replace(/[^a-zA-Z0-9]/g, "x"));
+  u.searchParams.set("tarif", sonuc.tarif);
+  u.searchParams.set("adim", String(Math.max(0, Number(istek.adim) || 0)));
+  u.searchParams.set("platform", "oztest");
+  u.searchParams.set("_ip", "oztest");
+  u.searchParams.set("_id", id.toString());
+  if (istek.yenile_sn != null) u.searchParams.set("_yenile", String(istek.yenile_sn));
+  if (istek.model) u.searchParams.set("_model", String(istek.model));
+  const r = await env.OTURUM.get(id).fetch(new Request(u.toString(), { headers: { Upgrade: "websocket" } }));
+  const ws = r.webSocket;
+  if (!ws) return { ...sonuc, ok: false, neden: "websocket yok", durum: r.status };
+  ws.accept();
+  const gonder = (x) => {
+    try { ws.send(JSON.stringify(x)); } catch {}
+  };
+  let hazirCoz, kapandiCoz;
+  const hazir = new Promise((c) => (hazirCoz = c));
+  const kapandi = new Promise((c) => (kapandiCoz = c));
+  let kareMs = Number(istek.kare_ms) || 0;
+  let calmaBitis = 0; // şefin sesi uygulamada bu ana kadar çalar (24 kHz PCM16)
+  let sonYanitBitti = 0;
+  let soruT = 0; // son sorunun bittiği an
+  let ilkSesBekle = false;
+  let kareNo = 0;
+  ws.addEventListener("message", (e) => {
+    let x;
+    try { x = JSON.parse(e.data); } catch { return; }
+    sonuc.olaylar[x.type] = (sonuc.olaylar[x.type] || 0) + 1;
+    const t = Date.now();
+    if (x.type === "sofrato.hazir") {
+      if (!kareMs) kareMs = Number(x.kare_ms) || 2500;
+      hazirCoz(x);
+    } else if (x.type === "response.output_audio.delta" && typeof x.delta === "string") {
+      const sn = (x.delta.length * 0.75) / 48000;
+      sonuc.sesSn += sn;
+      calmaBitis = Math.max(calmaBitis, t) + sn * 1000;
+      if (ilkSesBekle && soruT) {
+        sonuc.ilkSesMs.push(t - soruT);
+        ilkSesBekle = false;
+      }
+    } else if (x.type === "response.done") {
+      sonuc.yanit++;
+      sonYanitBitti = t;
+    } else if (x.type === "sofrato.arac") {
+      sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
+      // Uygulama gibi: yakın çekim isteğine 3 sn geri sayımdan sonra net bir kare gider. Bekleme modu denenmez.
+      if (x.ad === "yakin") setTimeout(() => { sonuc.yakin++; gonder({ type: "yakin", d: kareler[kareNo % kareler.length] }); }, 3000);
+    } else if (x.type === "sofrato.durdu") {
+      sonuc.durdu = { kod: x.kod, neden: x.neden || null, sn: Math.round((t - (sonuc.basla || t)) / 1000) };
+    } else if (x.type === "error") {
+      sonuc.hatalar.push(String(JSON.stringify(x.error || x)).slice(0, 200));
+    }
+  });
+  ws.addEventListener("close", () => kapandiCoz());
+  const ilk = await Promise.race([hazir, kapandi.then(() => null), new Promise((c) => setTimeout(() => c(null), 20000))]);
+  if (!ilk) {
+    try { ws.close(1000, "test"); } catch {}
+    return { ...sonuc, ok: false, neden: "hazır gelmedi" };
+  }
+  sonuc.basla = Date.now();
+  const bitis = sonuc.basla + dk * 60000;
+  const sessiz = new Uint8Array(3200);
+  let soru = null; // { veri, i }
+  let soruNo = 0;
+  let sonrakiSoru = sonuc.basla + 4000;
+  await new Promise((coz) => {
+    const kareZ = setInterval(() => {
+      if (sonuc.durdu) return;
+      sonuc.kare++;
+      gonder({ type: "kare", d: kareler[kareNo++ % kareler.length] });
+    }, kareMs);
+    const sesZ = setInterval(() => {
+      const t = Date.now();
+      if (sonuc.durdu || t >= bitis) {
+        clearInterval(sesZ);
+        clearInterval(kareZ);
+        coz();
+        return;
+      }
+      if (t < calmaBitis) return; // şef konuşurken mikrofon gönderilmez
+      if (!soru && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
+        soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
+        sonuc.soru++;
+      }
+      if (soru) {
+        gonder({ type: "ses", d: b64(soru.veri.subarray(soru.i, soru.i + 3200)) });
+        soru.i += 3200;
+        if (soru.i >= soru.veri.length) {
+          soru = null;
+          soruT = Date.now();
+          ilkSesBekle = true;
+          sonrakiSoru = soruT + aralikMs;
+        }
+      } else gonder({ type: "ses", d: b64(sessiz) });
+    }, 100);
+  });
+  sonuc.sureSn = Math.round((Date.now() - sonuc.basla) / 1000);
+  if (!sonuc.durdu) gonder({ type: "bitir" });
+  await Promise.race([kapandi, new Promise((c) => setTimeout(c, 10000))]);
+  try { ws.close(1000, "test"); } catch {}
+  await new Promise((c) => setTimeout(c, 8000)); // maliyet ve oturum kaydı otursun
+  const satir = await env.DB.prepare("SELECT sure_sn, kare, yakin, ses_sn, tur, kullanim, kapanis FROM oturum WHERE id = ?").bind(id.toString()).first().catch(() => null);
+  let k = {};
+  try { k = JSON.parse((satir && satir.kullanim) || "{}"); } catch {}
+  const sonra = await m.anahtarDurumu();
+  const ilkSes = sonuc.ilkSesMs.slice().sort((a, b) => a - b);
+  return {
+    ...sonuc,
+    ok: true,
+    oturum: id.toString(),
+    kapanis: satir ? satir.kapanis : null,
+    oturumSn: satir ? satir.sure_sn : null,
+    tur: satir ? satir.tur : null,
+    yenileme: k.yenileme || 0,
+    maliyet: k.maliyet_son ?? null,
+    anahtarFark: once.kullanim != null && sonra.kullanim != null ? +(sonra.kullanim - once.kullanim).toFixed(5) : null,
+    dakikaMaliyet: k.maliyet_son != null && satir && satir.sure_sn ? +((k.maliyet_son / satir.sure_sn) * 60).toFixed(4) : null,
+    ilkSesMs: ilkSes.length ? { orta: ilkSes[Math.floor(ilkSes.length / 2)], en_cok: ilkSes[ilkSes.length - 1], n: ilkSes.length } : null,
+    sesSn: Math.round(sonuc.sesSn),
+  };
 }
 
 async function getir(env, istek) {
