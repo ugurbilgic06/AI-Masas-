@@ -31,6 +31,11 @@ const kopru = () => {
     return { ctx, page };
   };
   const cek = async (page, ad, tam = false) => {
+    // Sonlu CSS animasyonları (giriş, belirme) bitince çek; sonsuz döngüler beklenmez.
+    await page.evaluate(() => Promise.race([
+      Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 2500)),
+    ]));
     const g = await page.evaluate(() => document.documentElement.scrollWidth);
     if (g > EN) tasma.push(`${ad}: ${g}px`);
     return page.screenshot({ path: `${CIKTI}/${ad}.png`, fullPage: tam });
@@ -76,6 +81,13 @@ const kopru = () => {
     await page.waitForTimeout(500);
     await cek(page, "07-karne");
     await cek(page, "07b-karne-tam", true);
+    // Telefonda en alta kaydırılmış karne: alıştırma bloğu yapışkan alt çubuğun üstünde görünmeli.
+    await page.evaluate(() => {
+      const e = document.querySelector("#ekran-karne");
+      for (const x of [e, ...e.querySelectorAll("*"), document.scrollingElement]) if (x && x.scrollHeight > x.clientHeight + 4) x.scrollTop = x.scrollHeight;
+    });
+    await page.waitForTimeout(300);
+    await cek(page, "07c-karne-alt");
     await page.click("#ekran-karne [data-bildir]");
     await page.waitForSelector("#bildir-pencere[open]");
     await page.waitForTimeout(300);

@@ -12,7 +12,6 @@
 </head>
 <body>
 <main id="uygulama">
-
   <section id="ekran-kod" class="ekran duz" hidden>
     <header class="ust">
       <div class="marka">
@@ -21,12 +20,10 @@
       </div>
       <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
     </header>
-
     <div class="icerik dar">
       <p class="rozet" data-m="deneme_rozet"></p>
       <h1 data-m="baslik"></h1>
       <p class="alt" data-m="alt"></p>
-
       <form id="kod-form" class="kod-form" novalidate>
         <label for="kod-girdi" data-m="kod_baslik"></label>
         <input id="kod-girdi" name="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" inputmode="text" data-m-ph="kod_yer">
@@ -51,6 +48,47 @@
     </header>
 
     <div class="icerik">
+      <div class="koc-sahne" aria-hidden="true">
+        <div class="koc-yildizlar" aria-hidden="true"></div>
+        <div class="koc-yorunge" aria-hidden="true"></div>
+        <div class="koc-cerceve" aria-hidden="true">
+          <div class="koc-kure" aria-hidden="true">
+            <svg class="koc-ses" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+                <path d="M22 47v6"/>
+                <path d="M30 41v18"/>
+                <path d="M38 33v34"/>
+                <path d="M46 39v22"/>
+                <path d="M54 26v48"/>
+                <path d="M62 35v30"/>
+                <path d="M70 41v18"/>
+                <path d="M78 47v6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="koc-tarama" aria-hidden="true"></div>
+        </div>
+        <div class="koc-baloncuk koc-goz" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3.3"/>
+            <path d="M12 10.3a1.7 1.7 0 0 1 1.7 1.7"/>
+          </svg>
+        </div>
+        <div class="koc-baloncuk koc-el" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 12V5.5a1.5 1.5 0 0 1 3 0V11M10 9V3.5a1.5 1.5 0 0 1 3 0V11M13 9V5a1.5 1.5 0 0 1 3 0v6M16 9V7.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7c-3.7 0-5.4-2.3-7-5l-2-3.5a1.7 1.7 0 0 1 2.8-1.9L7 13Z"/>
+          </svg>
+        </div>
+        <div class="koc-baloncuk koc-durus" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="3"/>
+            <path d="M3.5 20v-2.5A5.5 5.5 0 0 1 9 12h6a5.5 5.5 0 0 1 5.5 5.5V20M7 17v4m10-4v4M12 12v8"/>
+            <path d="M2 9h3M19 9h3"/>
+          </svg>
+        </div>
+      </div>
+
       <p class="rozet">
         <span id="giris-rozet" data-m="deneme_rozet"></span>
         <span class="ayrac">·</span>
@@ -82,15 +120,21 @@
       </div>
       <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
     </header>
-
     <div class="icerik">
+      <div class="parlak-amblem amblem-hak" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M37.5 22A15.5 15.5 0 1 0 24 37.4"/>
+          <path d="M22 12v10l6 3M22 6v2M6 22h2"/>
+          <circle cx="35" cy="35" r="8.5"/>
+          <path d="M35 31v8m-4-4h8"/>
+        </svg>
+      </div>
       <h1 data-m="hak_baslik"></h1>
       <p class="alt" id="hak-metin"></p>
       <ul id="ek-paketler" class="senaryolar"></ul>
       <p class="alt" id="ek-yakinda" data-m="ek_yakinda" hidden></p>
       <p class="hata" id="hak-ileti" role="status" hidden></p>
     </div>
-
     <footer class="alt-cubuk">
       <button id="uyelik-ac" class="birincil genis" type="button" data-m="uyelik_dugme" hidden></button>
       <button class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
@@ -105,30 +149,33 @@
         </svg>
       </button>
     </header>
-
     <div class="icerik dar">
+      <div class="parlak-amblem amblem-izin" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4.5" y="10" width="24" height="21" rx="5"/>
+          <path d="m28.5 17 9-5.5v9"/>
+          <circle cx="16.5" cy="20.5" r="4.5"/>
+          <rect x="30.5" y="23" width="8" height="12.5" rx="4"/>
+          <path d="M26.5 31.5a8 8 0 0 0 16 0M34.5 39.5V44M31 44h7"/>
+        </svg>
+      </div>
       <h1 data-m="izin_baslik"></h1>
-
       <ul class="izin-liste">
         <li data-m="izin_1"></li>
         <li data-m="izin_2"></li>
         <li data-m="izin_3"></li>
         <li data-m="izin_4"></li>
       </ul>
-
       <label class="onay">
         <input type="checkbox" id="onay-yas">
         <span data-m="izin_yas"></span>
       </label>
-
       <label class="onay">
         <input type="checkbox" id="onay-riza">
         <span data-m="izin_riza"></span>
       </label>
-
       <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
     </div>
-
     <footer class="alt-cubuk">
       <button id="izin-kabul" class="birincil genis" type="button" data-m="izin_dugme" disabled></button>
     </footer>
@@ -136,21 +183,11 @@
 
   <section id="ekran-canli" class="ekran canli" hidden>
     <video id="kamera" class="ayna" playsinline muted autoplay></video>
-
-    <div class="vizor" aria-hidden="true">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </div>
-
+    <div class="vizor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="canli-ust">
       <div class="ust-katman">
         <div class="satir">
-          <p id="durum" class="durum" data-durum="baglaniyor">
-            <i></i>
-            <span></span>
-          </p>
+          <p id="durum" class="durum" data-durum="baglaniyor"><i></i><span></span></p>
           <p id="kalan" class="kalan">0:00</p>
         </div>
         <div class="satir ikinci">
@@ -158,14 +195,11 @@
           <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
         </div>
       </div>
-
       <p id="ipucu" class="ipucu" hidden></p>
       <p id="uyari" class="uyari" hidden></p>
     </div>
-
     <div class="alt-katman">
       <p id="altyazi" class="altyazi"></p>
-
       <div class="kontroller">
         <button id="mikrofon" class="yuvarlak" type="button" aria-pressed="false">
           <svg class="acik" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -178,12 +212,10 @@
           </svg>
           <span class="gizli" data-m="mik"></span>
         </button>
-
         <button id="kontrol" class="birincil" type="button" data-m="kontrol"></button>
         <button id="bitir" class="ikincil" type="button" data-m="bitir"></button>
       </div>
     </div>
-
     <div id="karne-bekle" class="karne-bekle" hidden>
       <div class="donen" aria-hidden="true"></div>
       <p data-m="karne_hazirlaniyor"></p>
@@ -197,30 +229,33 @@
         <span data-m="marka"></span>
       </div>
     </header>
-
     <div class="icerik dar">
+      <div class="parlak-amblem amblem-karne" aria-hidden="true">
+        <svg viewBox="0 0 56 56" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M39.5 26A14 14 0 1 1 28 14.2"/>
+          <path d="m20 28 5.5 5.5L37 22" stroke-width="3.5"/>
+          <path d="M40 4c0 6-2 8-8 8 6 0 8 2 8 8 0-6 2-8 8-8-6 0-8-2-8-8Z"/>
+          <path d="M44 33c0 4-1.5 5.5-5.5 5.5 4 0 5.5 1.5 5.5 5.5 0-4 1.5-5.5 5.5-5.5-4 0-5.5-1.5-5.5-5.5Z" stroke-width="1.8"/>
+          <path d="M10 9v6m-3-3h6" stroke-width="2"/>
+        </svg>
+      </div>
       <p class="rozet" id="karne-meta"></p>
       <h1 data-m="karne_baslik"></h1>
       <p class="ozet" id="karne-ozet"></p>
-
       <div class="karne-blok" id="karne-iyi-blok">
         <h2 data-m="iyi"></h2>
         <ul class="karne-liste iyi" id="karne-iyi"></ul>
       </div>
-
       <div class="karne-blok" id="karne-gelistir-blok">
         <h2 data-m="gelistir"></h2>
         <ul class="karne-liste gelistir" id="karne-gelistir"></ul>
       </div>
-
       <div class="alistirma" id="karne-alistirma-blok">
         <h2 data-m="alistirma"></h2>
         <p id="karne-alistirma"></p>
       </div>
-
       <p class="not-yz" data-m="karne_not"></p>
     </div>
-
     <footer class="alt-cubuk">
       <button class="birincil genis" type="button" data-yeni data-m="yeni"></button>
       <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
@@ -233,7 +268,6 @@
       <h1 id="mesaj-baslik" data-m="mesaj_baslik"></h1>
       <p class="alt" id="mesaj-metin"></p>
     </div>
-
     <footer class="alt-cubuk">
       <button class="birincil genis" type="button" data-yeni data-m="tekrar"></button>
       <button class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
@@ -244,14 +278,11 @@
     <form method="dialog" id="bildir-form">
       <h2 data-m="bildir_baslik"></h2>
       <p class="alt" data-m="bildir_aciklama"></p>
-
       <div id="bildir-nedenler" class="nedenler"></div>
-
       <label class="not-alan">
         <span data-m="bildir_not"></span>
         <textarea id="bildir-not" maxlength="600" rows="3"></textarea>
       </label>
-
       <div class="pencere-dugmeler">
         <button class="ikincil" value="vazgec" type="submit" data-m="vazgec"></button>
         <button class="birincil" value="gonder" type="submit" id="bildir-gonder" data-m="gonder"></button>
@@ -261,7 +292,6 @@
 
   <p id="bildirim" class="bildirim" role="status" hidden></p>
 </main>
-
 <script src="uygulama.js"></script>
 </body>
 </html>
