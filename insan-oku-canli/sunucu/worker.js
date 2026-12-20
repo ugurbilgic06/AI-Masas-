@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.0";
+const SURUM = "0.2.1";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -37,6 +37,9 @@ const VARSAYILAN = {
   ek_gun: 365, // ek paket dakikalarının geçerliliği (gün)
   rc_ios: "", // RevenueCat genel SDK anahtarı (appl_...); uygulamada da duran genel anahtar, gizli değil
   rc_android: "", // RevenueCat genel SDK anahtarı (goog_...)
+  // Öneri belgesi (Mirac 20 Ara planı onayladı): Yeni Zelanda biyometri kodu ve ABD eyalet yasaları yüzünden
+  // hukuk görüşüne kadar kapalı. Yalnız uygulama yolunu kapatır (deneme kodları açık). '-' ile boşaltılır.
+  kapali_ulkeler: "NZ,US",
 };
 
 const MESAJ = {
@@ -60,6 +63,7 @@ const MESAJ = {
     ag_tavan: "Bu ağdan bugünkü ücretsiz deneme süresi doldu. Yarın tekrar dene.",
     acik_oturum_uye: "Başka bir cihazda açık bir provan var. Önce onu bitir.",
     cihaz: "Uygulama kimliği okunamadı. Uygulamayı kapatıp yeniden aç.",
+    bolge_kapali: "Canlı hoca bulunduğun ülkede henüz kullanılamıyor.",
   },
   en: {
     kapali: "The live coach is closed right now.",
@@ -81,6 +85,7 @@ const MESAJ = {
     ag_tavan: "Today's free trial time on this network is used up. Please try again tomorrow.",
     acik_oturum_uye: "You have a practice session open on another device. Finish it first.",
     cihaz: "The app ID could not be read. Close and reopen the app.",
+    bolge_kapali: "The live coach isn't available in your country yet.",
   },
 };
 
@@ -317,6 +322,14 @@ async function ipKimligi(req, env) {
   // IP adresi saklanmaz; yalnız tuzlu özeti kısa süreli sayaçlarda kullanılır.
   return hex16((env.YONETIM_KODU || "io-canli") + "|" + ip + "|" + gun());
 }
+// Ülke: Cloudflare'in IP adresinden çıkardığı iki harfli kod; saklanmaz, yalnız kapalı ülke denetiminde kullanılır.
+function ulkeAl(req) {
+  const c = String((req.cf && req.cf.country) || req.headers.get("CF-IPCountry") || "").toUpperCase();
+  return /^[A-Z]{2}$/.test(c) ? c : "";
+}
+function ulkeKapali(a, ulke) {
+  return !!ulke && String(a.kapali_ulkeler || "").toUpperCase().split(/[\s,;]+/).includes(ulke);
+}
 
 // Canlı bağlantıyı yalnız bu site, İnsan Oku uygulaması ya da Origin göndermeyen istemci açabilir.
 const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost", ALAN]);
@@ -517,6 +530,7 @@ async function canliBaglan(req, env, url) {
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
   u.searchParams.set("_ip", await ipKimligi(req, env));
+  u.searchParams.set("_ulke", ulkeAl(req));
   u.searchParams.set("_id", id.toString());
   return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
 }
@@ -535,7 +549,7 @@ async function hakSor(req, env, url) {
   const uye = q.get("uye") || "";
   const dil = dilSec(q.get("dil"));
   if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: MESAJ[dil].cihaz }, 400);
-  const d = await merkez(env).hakDurumu(cihaz, uyeMi(uye) ? uye : "", q.get("platform") === "android" ? "android" : "ios", q.get("yokla") === "1", await ipKimligi(req, env));
+  const d = await merkez(env).hakDurumu(cihaz, uyeMi(uye) ? uye : "", q.get("platform") === "android" ? "android" : "ios", q.get("yokla") === "1", await ipKimligi(req, env), ulkeAl(req));
   return json({ ok: true, surum: SURUM, ...d, acik: !d.kod, neden: d.kod ? MESAJ[dil][d.kod] || null : null });
 }
 
@@ -656,6 +670,7 @@ export class Merkez extends DurableObject {
     if (yeni.ses === "-") a.ses = "";
     if (yeni.web_surum === "-") a.web_surum = "";
     if (yeni.kodlar === "-") a.kodlar = "";
+    if (yeni.kapali_ulkeler === "-") a.kapali_ulkeler = "";
     a.kodlar = kodlariYaz(kodlariCoz(a.kodlar));
     await this.ctx.storage.put("ayarlar", a);
     const { kodlar, ...gorunen } = a;
@@ -854,7 +869,7 @@ export class Merkez extends DurableObject {
     return { izin, neden: izin < kalan ? (agKalan <= gunKalan ? "ag_tavan" : "ucretsiz_tavan") : null };
   }
   // /api/hak: uygulamanın göstereceği kalan dakikalar.
-  async hakDurumu(cihaz, uye, platform, yokla, ip) {
+  async hakDurumu(cihaz, uye, platform, yokla, ip, ulke = "") {
     const a = await this.ayarlar();
     const s = await this.servisDurumu(a);
     const h = await this.hakHesapla(cihaz, uye, platform, yokla, a);
@@ -865,7 +880,7 @@ export class Merkez extends DurableObject {
       ucretsizNeden = z.neden;
     }
     const toplam = ucretsiz + (h.plan ? h.plan.kalan_sn : 0) + h.ek_kalan_sn;
-    const kod = !+a.uygulama_acik ? "uygulama_kapali" : !s.ok ? s.kod : toplam < 20 ? ucretsizNeden || "hak_yok" : null;
+    const kod = !+a.uygulama_acik ? "uygulama_kapali" : ulkeKapali(a, ulke) ? "bolge_kapali" : !s.ok ? s.kod : toplam < 20 ? ucretsizNeden || "hak_yok" : null;
     return {
       kod,
       satis: !!+a.satis_acik,
@@ -881,9 +896,10 @@ export class Merkez extends DurableObject {
     };
   }
   // Uygulamadan kodsuz prova: havuzlar hesaplanır, aynı hesapla ikinci cihazda eşzamanlı prova açılmaz.
-  async uygulamaBasla(cihaz, uye, platform, ip, oturum) {
+  async uygulamaBasla(cihaz, uye, platform, ip, oturum, ulke = "") {
     const a = await this.ayarlar();
     if (!+a.uygulama_acik) return { ok: false, kod: "uygulama_kapali" };
+    if (ulkeKapali(a, ulke)) return { ok: false, kod: "bolge_kapali" };
     if (!cihazMi(cihaz)) return { ok: false, kod: "cihaz" };
     const s = await this.servisDurumu(a);
     if (!s.ok) return s;
@@ -922,6 +938,7 @@ export class Oturum extends DurableObject {
       cihaz: temiz(q.get("cihaz"), 64).replace(/[^\w-]/g, ""),
       uye: temiz(q.get("uye"), 100),
       ip: q.get("_ip") || "",
+      ulke: /^[A-Z]{2}$/.test(q.get("_ulke") || "") ? q.get("_ulke") : "",
       id: q.get("_id") || "",
       dil: dilSec(q.get("dil")),
       senaryo: SENARYO[q.get("senaryo")] ? q.get("senaryo") : "serbest",
@@ -997,7 +1014,7 @@ export class Oturum extends DurableObject {
       return;
     }
     // Erişim kodu varsa deneme kodu yolu; yoksa İnsan Oku uygulaması (cihaz ve üyelik kimliği).
-    const izin = o.kod ? await m.oturumBasla(o.kod, o.ip, o.id, o.cihaz) : await m.uygulamaBasla(o.cihaz, o.uye, o.platform, o.ip, o.id);
+    const izin = o.kod ? await m.oturumBasla(o.kod, o.ip, o.id, o.cihaz) : await m.uygulamaBasla(o.cihaz, o.uye, o.platform, o.ip, o.id, o.ulke);
     if (!izin.ok) {
       gonder({ type: "io.durdu", kod: izin.kod, neden: T[izin.kod] || T.sunucu });
       try { sunucu.close(4001, izin.kod); } catch {}
@@ -1440,7 +1457,7 @@ ${uygSatir ? `<table><tr><th>Plan</th><th>Kişi</th><th>Oturum</th><th>Süre</th
 <h2>Bildirimler</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Kod</th><th>Neden</th><th>Not</th><th>Hocanın son sözleri</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("harcama_tavan_usd", "Harcama tavanı (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}
+${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("harcama_tavan_usd", "Harcama tavanı (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("kapali_ulkeler", "Kapalı ülkeler (NZ,US; '-' hepsi açık)")}
 <button>Kaydet</button></form>`
   );
 }

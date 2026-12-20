@@ -45,6 +45,10 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
   (tam kullanımda Ultra yıllık zarar edebilir, buradan izlenir).
+- Kapalı ülkeler (0.2.1): `kapali_ulkeler` (varsayılan `NZ,US`, öneri belgesindeki hukuk görüşüne kadar)
+  uygulama yolunu Cloudflare'in IP ülkesine göre kapatır (`bolge_kapali`); deneme kodları etkilenmez.
+  Ülke saklanmaz; istemcinin gönderdiği `_ulke` yok sayılır. Apple incelemesi çoğunlukla ABD'den yapılır:
+  inceleme süresince `NZ` bırakılıp onaydan sonra `NZ,US`'ye dönülmesi Mirac'a sorulur.
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
