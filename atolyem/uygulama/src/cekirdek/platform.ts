@@ -9,6 +9,15 @@ type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<vo
 
 type Dosyalar = { writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }> };
 type Paylasim = { share(o: { text?: string; files?: string[]; dialogTitle?: string }): Promise<unknown> };
+type Izin = { display: "granted" | "denied" | "prompt" | "prompt-with-rationale" };
+type Bildirimler = {
+  checkPermissions(): Promise<Izin>;
+  requestPermissions(): Promise<Izin>;
+  schedule(o: {
+    notifications: { id: number; title: string; body: string; schedule: { at: Date; allowWhileIdle?: boolean }; isExactNotification?: boolean }[];
+  }): Promise<unknown>;
+  cancel(o: { notifications: { id: number }[] }): Promise<void>;
+};
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
@@ -143,4 +152,41 @@ export async function panoyaKopyala(metin: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+// ---------- yerel bildirim (yarım kalan proje hatırlatması) ----------
+// Bildirim telefonda kurulur, sunucuya bir şey gitmez. Tek bekleyen hatırlatma olur; yenisi eskisinin yerine geçer.
+const HATIRLATMA = 4101;
+
+export const bildirimVar = () => !!eklenti<Bildirimler>("LocalNotifications");
+
+/** Bildirim izni: verilmişse true; sorulmadıysa sorar. Reddedildiyse telefon bir daha sormaz. */
+export async function bildirimIzni(): Promise<boolean> {
+  const b = eklenti<Bildirimler>("LocalNotifications");
+  if (!b) return false;
+  try {
+    const d = await b.checkPermissions();
+    if (d.display === "granted") return true;
+    if (d.display === "denied") return false;
+    return (await b.requestPermissions()).display === "granted";
+  } catch {
+    return false;
+  }
+}
+
+export async function hatirlatmaKur(zaman: Date, baslik: string, metin: string): Promise<boolean> {
+  const b = eklenti<Bildirimler>("LocalNotifications");
+  if (!b) return false;
+  try {
+    await b.cancel({ notifications: [{ id: HATIRLATMA }] }).catch(() => {});
+    // Kesin saat gerekmez: "Alarmlar ve hatırlatıcılar" izni istenmez, telefon uygun anda gösterir.
+    await b.schedule({ notifications: [{ id: HATIRLATMA, title: baslik, body: metin, schedule: { at: zaman, allowWhileIdle: true }, isExactNotification: false }] });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function hatirlatmaIptal() {
+  await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: [{ id: HATIRLATMA }] }));
 }

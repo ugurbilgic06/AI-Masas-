@@ -3,8 +3,8 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
-  import { tarihYaz } from "../cekirdek/yardimci";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
 
@@ -61,6 +61,29 @@
   const paylasilir = !!(p && s.kare && !engel && !s.projeBitti);
 
   const donusYazi = $derived(s.kod === "izin" ? "Tekrar dene" : s.kod === "baglanti" ? "Tekrar bağlan" : "Derse dön");
+
+  // Yarım kalan proje: hatırlatma bir kez sorulur (yalnız mağaza uygulamasında, bildirim telefonda kurulur).
+  const hatirlatSor = !engel && !s.projeBitti && s.sureDk > 0 && hatirlatmaSor(p);
+  const simdi = new Date();
+  const onizleme = hatirlatmaZamani(simdi);
+  const zamanYazi = (z: Date) => `${gunAdi(z, simdi)} ${saatDakika(z)} civarında`;
+  let hatirlatCevap = $state<string | null>(null);
+  let hatirlatBekle = $state(false);
+  async function hatirlat() {
+    if (hatirlatBekle) return;
+    hatirlatBekle = true;
+    const r = await hatirlatmaAc(p);
+    hatirlatBekle = false;
+    hatirlatCevap = !r.izin
+      ? "Bildirim izni kapalı. İstersen telefonun ayarlarından Atölyem'in bildirimlerini açabilirsin."
+      : r.zaman
+        ? `Tamam. ${zamanYazi(r.zaman)} hatırlatacağım.`
+        : "Tamam, hatırlatma açık.";
+  }
+  function gerekYok() {
+    hatirlatmaIstemedi();
+    hatirlatCevap = "";
+  }
 </script>
 
 <div class="ekran son">
@@ -93,6 +116,21 @@
     <section class="not">
       <h3>Hocanın son notu</h3>
       <p>{s.sonNot}</p>
+    </section>
+  {/if}
+
+  {#if hatirlatSor && hatirlatCevap !== ""}
+    <section class="hatirlat" aria-live="polite">
+      {#if hatirlatCevap}
+        <p>{hatirlatCevap}</p>
+      {:else}
+        <h3>Kaldığın yeri hatırlatayım mı?</h3>
+        <p>{zamanYazi(onizleme)} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.</p>
+        <div class="secim">
+          <button class="dugme ikincil" onclick={hatirlat} disabled={hatirlatBekle}>Hatırlat</button>
+          <button class="dugme ince" onclick={gerekYok}>Gerek yok</button>
+        </div>
+      {/if}
     </section>
   {/if}
 
@@ -186,6 +224,32 @@
     font-size: 16.5px;
     line-height: 1.45;
     white-space: pre-line;
+  }
+  .hatirlat {
+    margin: 20px var(--kenar) 0;
+    padding: 16px 0 4px;
+    border-top: 1px solid var(--cizgi);
+  }
+  .hatirlat h3 {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .hatirlat p {
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+  .secim {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .secim .dugme {
+    min-height: 48px;
+    padding: 0 12px;
+    justify-content: center;
+    font-size: 16px;
   }
   .teklif-yer {
     margin-top: 20px;

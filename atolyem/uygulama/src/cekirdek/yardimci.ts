@@ -99,3 +99,30 @@ export function davetKoduTemizle(ham: string): string {
     .replace(/[^A-Z0-9]/g, "")
     .slice(0, 6);
 }
+
+/** Hatırlatma saati: yaklaşık bir gün sonra, gece rahatsız etmeden (10.00-20.59 arası). */
+export function hatirlatmaZamani(simdi: Date): Date {
+  // Gece yarısından sonraki derste kullanıcının "yarın"ı bugünün sabahıdır.
+  if (simdi.getHours() < 5) {
+    const sabah = new Date(simdi);
+    sabah.setHours(10, 0, 0, 0);
+    return sabah;
+  }
+  const z = new Date(simdi.getTime() + 24 * 3600_000);
+  z.setSeconds(0, 0);
+  if (z.getHours() < 10) z.setHours(10, 0);
+  else if (z.getHours() >= 21) z.setHours(20, 0);
+  return z;
+}
+
+/** "Bugün", "Yarın" ya da gün adı (takvim gününe göre; yaz saati geçişinde de doğru). */
+export function gunAdi(z: Date, simdi: Date): string {
+  const gun = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
+  if (fark === 0) return "Bugün";
+  if (fark === 1) return "Yarın";
+  return z.toLocaleDateString("tr-TR", { weekday: "long" });
+}
+
+/** "18.30" biçiminde saat. */
+export const saatDakika = (d: Date) => d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");

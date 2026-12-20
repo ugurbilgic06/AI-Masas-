@@ -5,8 +5,8 @@ import { kareAl, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz,
 import { davetGetir, davetGonder, durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Davet, type Durum } from "./api";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { disAc, durumCubugu, geriTusu, gorselPaylas, kucult, metinPaylas, titres } from "./platform";
-import { bekle } from "./yardimci";
+import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
+import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import yedek from "../../../web/projeler.json";
@@ -205,6 +205,8 @@ export function dersBaslat(p: Proje) {
   const il = ilerlemeAl(p.id);
   kayit.son_proje = p.id;
   kaydet();
+  // Ders sürerken hatırlatma gelmesin; ders bitince yenisi kurulur.
+  if (kayit.hatirlatma) void hatirlatmaIptal();
   const d = new Ders(p, {
     cihaz: kayit.cihaz,
     ayar: kayit.ayar,
@@ -233,11 +235,60 @@ function dersBitti(s: Sonuc) {
   ders.etkin = null;
   ders.sonuc = s;
   git("son", p);
+  if (kayit.hatirlatma) void hatirlatmaGuncelle(p);
   window.setTimeout(() => {
     void durumYenile();
     // Davetli eşiği bu derste geçtiyse ödül sunucuda verilmiştir.
     if (davet.girdigi === "bekliyor") void davetYenile();
   }, 1500);
+}
+
+// ---------- hatırlatma ----------
+/** Telefonda bildirim kurulabiliyor mu (mağaza uygulaması). Tarayıcıda yok. */
+export const hatirlatmaMumkun = () => bildirimVar();
+
+/** Ders sonunda bir kez sorulur: telefon destekliyorsa, henüz sorulmadıysa ve proje yarımsa. */
+export const hatirlatmaSor = (p: Proje | null) => hatirlatmaMumkun() && kayit.hatirlatma === undefined && !!hatirlatilacak(p);
+
+/** Hatırlatılacak proje: başlanmış, bitmemiş, serbest ders değil. */
+function hatirlatilacak(p: Proje | null): Proje | null {
+  if (!p || p.id === SERBEST) return null;
+  const il = ilerlemeOku(p.id);
+  return il.tamam.length < p.adimlar.length ? p : null;
+}
+
+/** Yarım kalan proje için ertesi güne bildirim kurar; proje bittiyse bekleyeni kaldırır. Kurulan saati döndürür. */
+export async function hatirlatmaGuncelle(p: Proje | null): Promise<Date | null> {
+  const h = hatirlatilacak(p);
+  if (!h) {
+    await hatirlatmaIptal();
+    return null;
+  }
+  const kalan = h.adimlar.length - ilerlemeOku(h.id).tamam.length;
+  const zaman = hatirlatmaZamani(new Date());
+  const ok = await hatirlatmaKur(zaman, "Atölyem", `${h.baslik} yarım kaldı: ${kalan} adım daha. Kaldığın yerden devam etmek için dokun.`);
+  return ok ? zaman : null;
+}
+
+/** Kullanıcı ders sonunda "Gerek yok" dedi: bir daha sorulmaz, Hesap'tan açılabilir. */
+export function hatirlatmaIstemedi() {
+  kayit.hatirlatma = false;
+  kaydet();
+}
+
+/** Kullanıcı hatırlatmayı açtı: izin ister, verilirse son yarım proje için kurar. */
+export async function hatirlatmaAc(p: Proje | null): Promise<{ izin: boolean; zaman: Date | null }> {
+  const izin = await bildirimIzni();
+  kayit.hatirlatma = izin;
+  kaydet();
+  if (!izin) return { izin, zaman: null };
+  return { izin, zaman: await hatirlatmaGuncelle(p ?? projeBul(kayit.son_proje)) };
+}
+
+export async function hatirlatmaKapat() {
+  kayit.hatirlatma = false;
+  kaydet();
+  await hatirlatmaIptal();
 }
 
 /** Projenin kalan süresi (dakika): adımların eşit sürdüğü varsayımıyla. */
@@ -278,6 +329,8 @@ export async function verileriSil() {
   const yeni = yereliSil(kayit.cihaz);
   delete kayit.onay;
   delete kayit.son_proje;
+  delete kayit.hatirlatma;
+  void hatirlatmaIptal();
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("masa", null);

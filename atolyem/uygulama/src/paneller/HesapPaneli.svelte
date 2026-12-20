@@ -2,7 +2,7 @@
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -39,6 +39,17 @@
     kayit.ayar.kulaklik = !kayit.ayar.kulaklik;
     kaydet();
   }
+
+  // Hatırlatma yalnız mağaza uygulamasında; izin reddedilirse telefon bir daha sormaz, ayarlar gerekir.
+  let izinKapali = $state(false);
+  let hatirlatmaBekle = $state(false);
+  async function hatirlatma() {
+    if (hatirlatmaBekle) return;
+    hatirlatmaBekle = true;
+    if (kayit.hatirlatma) await hatirlatmaKapat();
+    else izinKapali = !(await hatirlatmaAc(null)).izin;
+    hatirlatmaBekle = false;
+  }
 </script>
 
 <Yaprak baslik="Hesap" kapat={geri}>
@@ -71,6 +82,16 @@
     <span class="dolgu">Kulaklıkla kullanıyorum<small>Hoca konuşurken sözünü kesebilirsin.</small></span>
     <span class={["anahtar", { acik: kayit.ayar.kulaklik }]}><i></i></span>
   </button>
+  {#if hatirlatmaMumkun()}
+    <button class="satir" role="switch" aria-checked={!!kayit.hatirlatma} onclick={hatirlatma}>
+      <span class="dolgu"
+        >Yarım kalan projeyi hatırlat<small
+          >{izinKapali ? "Bildirim izni kapalı: telefonun ayarlarından açabilirsin." : "Dersten bir gün sonra kısa bir bildirim gelir."}</small
+        ></span
+      >
+      <span class={["anahtar", { acik: !!kayit.hatirlatma }]}><i></i></span>
+    </button>
+  {/if}
 
   <h3 class="baslik">Yardım ve yasal</h3>
   <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}><span class="dolgu">Gizlilik ve KVKK</span><Simge ad="disari" boyut={18} /></button>

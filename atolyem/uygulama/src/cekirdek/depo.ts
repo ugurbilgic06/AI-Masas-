@@ -14,6 +14,8 @@ export type Kayit = {
   son_proje?: string;
   /** Görülen davet ödülü sayısı (davet edilen + kendi kodu): her ödül bir kez duyurulur. */
   davet_odul?: number;
+  /** Yarım kalan proje hatırlatması: true açık, false istemedi, yoksa henüz sorulmadı. */
+  hatirlatma?: boolean;
 };
 
 const ANAHTAR = "atolyem";
