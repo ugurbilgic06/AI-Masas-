@@ -25,7 +25,7 @@ type KalemTanimi = { ad: string; grup: Grup; kelimeler?: string[]; haric?: strin
 const TANIMLAR: KalemTanimi[] = [
   // sebze
   { ad: "domates", grup: "sebze", haric: ["domates salçası", "domates suyu"] },
-  { ad: "biber", grup: "sebze", kelimeler: ["biber", "sivri biber", "yeşil biber", "kapya", "çarliston", "dolmalık biber"], haric: ["pul biber", "toz biber", "biber salçası", "isot"] },
+  { ad: "biber", grup: "sebze", kelimeler: ["biber", "sivri biber", "yeşil biber", "kapya", "çarliston", "dolmalık biber"], haric: ["pul biber", "toz biber", "kırmızı biber", "biber salçası", "isot"] },
   { ad: "soğan", grup: "sebze", kelimeler: ["soğan", "arpacık"] },
   { ad: "sarımsak", grup: "sebze" },
   { ad: "patates", grup: "sebze" },
@@ -43,6 +43,9 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "bezelye", grup: "sebze" },
   { ad: "taze fasulye", grup: "sebze" },
   { ad: "mısır", grup: "sebze", haric: ["mısır unu", "mısır nişastası"] },
+  { ad: "fasulye filizi", grup: "sebze", kelimeler: ["fasulye filizi", "filiz"] },
+  { ad: "pancar", grup: "sebze", kelimeler: ["pancar", "kırmızı pancar"] },
+  { ad: "zencefil", grup: "sebze" },
   // et, tavuk, balık
   { ad: "kıyma", grup: "et" },
   { ad: "dana eti", grup: "et", kelimeler: ["dana eti", "dana", "antrikot", "bonfile", "biftek", "kuşbaşı", "kontrfile"], haric: ["dana füme", "dana kıyma", "dana jambon"] },
@@ -50,6 +53,7 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "tavuk", grup: "et", kelimeler: ["tavuk", "piliç", "tavuk göğsü", "tavuk but", "baget"], haric: ["tavuk suyu"] },
   { ad: "balık", grup: "et", kelimeler: ["balık", "palamut", "levrek", "çipura", "hamsi", "istavrit", "somon", "uskumru", "lüfer", "mezgit", "alabalık", "ton balığı"] },
   { ad: "karides", grup: "et" },
+  { ad: "ördek", grup: "et" },
   { ad: "sucuk", grup: "et" },
   { ad: "pastırma", grup: "et" },
   { ad: "füme et", grup: "et", kelimeler: ["füme", "pancetta", "guanciale", "bacon", "jambon"] },
@@ -65,7 +69,7 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "labne", grup: "sut", kelimeler: ["labne", "krem peynir"] },
   { ad: "mascarpone", grup: "sut" },
   // kiler
-  { ad: "pirinç", grup: "kiler", haric: ["pirinç unu"] },
+  { ad: "pirinç", grup: "kiler", haric: ["pirinç unu", "pirinç sirkesi"] },
   { ad: "bulgur", grup: "kiler" },
   { ad: "makarna", grup: "kiler", kelimeler: ["makarna", "spagetti", "penne", "fettuccine", "linguine", "tagliatelle", "erişte", "burgu"] },
   { ad: "mercimek", grup: "kiler" },
@@ -77,7 +81,20 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "kabartma tozu", grup: "kiler" },
   { ad: "bisküvi", grup: "kiler", kelimeler: ["bisküvi", "kedi dili"] },
   { ad: "zeytin", grup: "kiler", haric: ["zeytin yağı"] },
-  { ad: "et suyu", grup: "kiler", kelimeler: ["et suyu", "tavuk suyu", "bulyon"] },
+  { ad: "et suyu", grup: "kiler", kelimeler: ["et suyu", "tavuk suyu", "sebze suyu", "bulyon"] },
+  { ad: "kuru maya", grup: "kiler", kelimeler: ["kuru maya", "yaş maya", "maya"] },
+  { ad: "irmik", grup: "kiler" },
+  { ad: "soya sosu", grup: "kiler" },
+  { ad: "tahin", grup: "kiler" },
+  { ad: "nar ekşisi", grup: "kiler" },
+  { ad: "susam", grup: "kiler", haric: ["susam yağı"] },
+  { ad: "çörek otu", grup: "kiler" },
+  { ad: "asma yaprağı", grup: "kiler" },
+  { ad: "demirhindi", grup: "kiler" },
+  { ad: "köri", grup: "kiler", kelimeler: ["köri", "garam masala"] },
+  { ad: "zerdeçal", grup: "kiler" },
+  { ad: "karanfil", grup: "kiler" },
+  { ad: "şarap", grup: "kiler", haric: ["şarap sirkesi"] },
   // meyve ve yeşillik
   { ad: "limon", grup: "yesil", haric: ["limon kabuğu"] },
   { ad: "maydanoz", grup: "yesil" },
@@ -86,7 +103,8 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "roka", grup: "yesil" },
   { ad: "fesleğen", grup: "yesil" },
   { ad: "biberiye", grup: "yesil" },
-  { ad: "elma", grup: "yesil" },
+  { ad: "elma", grup: "yesil", haric: ["elma sirkesi"] },
+  { ad: "ayva", grup: "yesil" },
   { ad: "muz", grup: "yesil" },
   { ad: "çilek", grup: "yesil" },
   { ad: "portakal", grup: "yesil" },
@@ -100,11 +118,15 @@ const TANIMLAR: KalemTanimi[] = [
   { ad: "ceviz", grup: "tatli" },
   { ad: "fındık", grup: "tatli" },
   { ad: "kahve", grup: "tatli", kelimeler: ["kahve", "espresso"] },
+  { ad: "dolmalık fıstık", grup: "tatli", kelimeler: ["dolmalık fıstık", "çam fıstığı"] },
+  { ad: "yer fıstığı", grup: "tatli" },
+  { ad: "kuş üzümü", grup: "tatli", kelimeler: ["kuş üzümü", "kuru üzüm"] },
+  { ad: "dondurma", grup: "tatli" },
   // temel: "Temel malzemeler var" açıkken elde sayılır
-  { ad: "su", grup: "temel", temel: true, haric: ["et suyu", "tavuk suyu", "limon suyu", "domates suyu"] },
+  { ad: "su", grup: "temel", temel: true, haric: ["et suyu", "tavuk suyu", "sebze suyu", "balık suyu", "limon suyu", "domates suyu"] },
   { ad: "tuz", grup: "temel", temel: true },
   { ad: "karabiber", grup: "temel", temel: true },
-  { ad: "pul biber", grup: "temel", temel: true, kelimeler: ["pul biber", "isot", "toz biber"] },
+  { ad: "pul biber", grup: "temel", temel: true, kelimeler: ["pul biber", "isot", "toz biber", "kırmızı biber"] },
   { ad: "kimyon", grup: "temel", temel: true },
   { ad: "kekik", grup: "temel", temel: true },
   { ad: "nane", grup: "temel", temel: true, haric: ["taze nane"] },
@@ -194,7 +216,7 @@ function eldeKalemleri(sade: string): Kalem[] {
 }
 
 // "domates ya da biber salçası" = "domates salçası ya da biber salçası": baş ad öndeki tek kelimelere de eklenir.
-const BAS_AD = new Set(["salcasi", "yagi", "unu", "peyniri", "sekeri", "suyu"]);
+const BAS_AD = new Set(["salcasi", "yagi", "unu", "peyniri", "sekeri", "suyu", "sirkesi"]);
 function secenekler(sade: string): string[] {
   const s = sade.split(/ (?:ya da|veya) /).map((x) => x.trim()).filter(Boolean);
   if (s.length > 1) {

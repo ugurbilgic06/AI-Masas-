@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { tarifFoto } from "../src/icerik/gorseller";
 import { bosSecim, rafOzetleri, sadelestir, secimVar, tarifAra } from "../src/icerik/kesfet";
 import { eslestir, GRUPLAR, malzemeAdi, malzemeOner, tarifEslestir } from "../src/icerik/malzemeler";
-import { SERBEST, type Katalog, type Tarif } from "../src/icerik/tipler";
+import { raftaMi, SERBEST, type Katalog, type Tarif } from "../src/icerik/tipler";
 
 import veri from "../../web/tarifler.json";
 
@@ -38,7 +38,9 @@ describe("keşfet araması", () => {
     const vej = idler(tarifAra(tarifler, raflar, { ...bosSecim(), diyet: "vejetaryen" }));
     expect(vej).toContain("karnabahar-yemegi"); // vegan
     expect(vej).not.toContain("carbonara");
-    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), raf: "tatli" })).sort()).toEqual(["sutlac", "tiramisu-bardak"]);
+    const tatlilar = idler(tarifAra(tarifler, raflar, { ...bosSecim(), raf: "tatli" }));
+    expect(tatlilar).toContain("sutlac");
+    expect(tatlilar.sort()).toEqual(idler(tarifler.filter((p) => raftaMi(p, "tatli"))).sort());
     expect(secimVar(bosSecim())).toBe(false);
     expect(secimVar({ ...bosSecim(), sorgu: "  " })).toBe(false);
   });
@@ -47,7 +49,7 @@ describe("keşfet araması", () => {
     const o = rafOzetleri(tarifler, raflar, (p) => !!tarifFoto(p));
     expect(o.length).toBe(raflar.length);
     const tatli = o.find((x) => x.raf.id === "tatli")!;
-    expect(tatli.sayi).toBe(2);
+    expect(tatli.sayi).toBe(tarifler.filter((p) => raftaMi(p, "tatli")).length);
     expect(tatli.kapak && tarifFoto(tatli.kapak)).toBeTruthy();
     const ilkBos = o.findIndex((x) => x.sayi === 0);
     if (ilkBos >= 0) expect(o.slice(ilkBos).every((x) => x.sayi === 0)).toBe(true);

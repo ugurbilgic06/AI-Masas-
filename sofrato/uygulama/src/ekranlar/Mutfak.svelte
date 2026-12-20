@@ -86,7 +86,8 @@
       .filter((raf) => !!raf)
       .map((raf) => ({
         raf,
-        tarifler: tarifler.filter((p) => raftaMi(p, raf.id))
+        // Yeni eklenenler (Yeni rozetli) şeridin başına; kendi aralarında katalog sırası korunur.
+        tarifler: tarifler.filter((p) => raftaMi(p, raf.id)).sort((a, b) => Number(yeniMi(b)) - Number(yeniMi(a)))
       }))
       .filter((grup) => grup.tarifler.length > 0);
   });
