@@ -1668,7 +1668,7 @@ async function ozTest(env, istek) {
   const ayar = await m.ayarlar();
   const model = istek.model || ayar.model;
   const liste = await tarifler(env);
-  const tarif = liste.find((p) => p.id === (istek.tarif || "tig-ilk-adim")) || liste[0];
+  const tarif = liste.find((p) => p.id === (istek.tarif || "menemen")) || liste[0];
   const adim = istek.adim || 0;
   const once = await m.anahtarDurumu();
   const t0 = Date.now();
@@ -1708,6 +1708,8 @@ async function ozTest(env, istek) {
       for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       cikis.push(u);
       sonuc.sesBayt += u.length;
+    } else if (x.type === "response.output_audio_transcript.delta" && typeof x.delta === "string") {
+      sonuc.altyazi = (sonuc.altyazi || "") + x.delta;
     } else if (x.type === "response.done") {
       sonuc.kullanim = sonuc.kullanim || {};
       if (x.response && x.response.usage) topla(sonuc.kullanim, x.response.usage);
@@ -1740,13 +1742,15 @@ async function ozTest(env, istek) {
     }
     sonuc.sorudanSonra = Date.now();
   } else {
-    ws.send(JSON.stringify({ type: "response.create", response: { instructions: istek.metin || "Merhaba şefim, ilk adımı anlatır mısın?" } }));
+    // Yazılı soru kullanıcı mesajı olarak gider; şef talimatı (oturum ayarı) yerinde kalır.
+    ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: istek.metin || "Merhaba şefim, ilk adımı anlatır mısın?" }] } }));
+    ws.send(JSON.stringify({ type: "response.create" }));
   }
   await Promise.race([bitti, new Promise((c) => setTimeout(c, istek.bekle || 25000))]);
   sonuc.sureMs = Date.now() - t0;
   try { ws.close(1000, "test"); } catch {}
-  // Şefin sesini yazıya çevir (yalnız test için).
-  if (sonuc.sesBayt > 0) {
+  // Şefin sesini yazıya çevir (yalnız test için). Modelin kendi altyazısı geldiyse ayrıca çevrilmez (istek.stt verilirse çevrilir).
+  if (sonuc.sesBayt > 0 && (!sonuc.altyazi || istek.stt)) {
     let toplam = 0;
     cikis.forEach((p) => (toplam += p.length));
     const wav = new Uint8Array(44 + toplam);
