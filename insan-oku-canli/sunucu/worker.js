@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.1.0";
+const SURUM = "0.1.1";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -628,7 +628,7 @@ export class Oturum extends DurableObject {
           env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
           env.DB.prepare(
             "INSERT INTO oturum (id, kod, cihaz, dil, senaryo, model, basla, bitis, sure_sn, kare, ses_sn, tur, kontrol, notlar, karne, kullanim, olay, maliyet, kapanis, platform) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET bitis=excluded.bitis, sure_sn=excluded.sure_sn, kare=excluded.kare, ses_sn=excluded.ses_sn, tur=excluded.tur, kontrol=excluded.kontrol, notlar=excluded.notlar, karne=excluded.karne, kullanim=excluded.kullanim, olay=excluded.olay, maliyet=excluded.maliyet, kapanis=excluded.kapanis"
-          ).bind(o.id, o.kod, o.cihaz.slice(0, 12), o.dil, o.senaryo, s.model || "", s.basla, simdi, sure, s.kare, Math.round(s.sesBayt / 32000), s.tur, s.kontrol, s.not, s.karne ? 1 : 0, JSON.stringify(s.kullanim), JSON.stringify(s.olay), s.kullanim.maliyet_toplam ?? null, son ? kod || "bitti" : null, o.platform),
+          ).bind(o.id, o.kod, o.cihaz.slice(0, 12), o.dil, o.senaryo, s.model || "", s.basla, simdi, sure, s.kare, Math.round(s.sesBayt / 32000), s.tur, s.kontrol, s.not, s.karne ? 1 : 0, JSON.stringify(s.kullanim), JSON.stringify(s.olay), s.kullanim.maliyet_son ?? null, son ? kod || "bitti" : null, o.platform),
         ];
         if (son) ifadeler.push(env.DB.prepare("UPDATE gunluk SET oturum = oturum + 1 WHERE gun = ?").bind(gun()));
         await env.DB.batch(ifadeler);
@@ -834,8 +834,8 @@ export class Oturum extends DurableObject {
         case "openrouter.session.cost": {
           const c = maliyetBul(x);
           if (c != null) {
+            // Olay birikimli: her olay oturumun o ana kadarki toplamını taşır (20 Ara ölçümü: jetonlardan hesapla uyumlu).
             s.kullanim.maliyet_son = c;
-            s.kullanim.maliyet_toplam = +((s.kullanim.maliyet_toplam || 0) + c).toFixed(6);
             s.kullanim.maliyet_olay = (s.kullanim.maliyet_olay || 0) + 1;
           }
           break;
@@ -932,16 +932,20 @@ async function ozTest(env, istek) {
   ws.accept();
   let tur = null;
   let tetikT = Date.now();
-  let bekleyen = null;
+  let aktif = 0;
+  let sonBitis = 0;
+  let durdu = false;
   let hazirCoz;
   const hazir = new Promise((c) => (hazirCoz = c));
-  const turBitti = () => new Promise((c) => (bekleyen = c));
   ws.addEventListener("message", (e) => {
     let x;
     try { x = JSON.parse(e.data); } catch { return; }
     sonuc.olaylar[x.type] = (sonuc.olaylar[x.type] || 0) + 1;
     if (x.type === "io.hazir") hazirCoz(x);
-    else if (x.type === "response.created") tur = { yazi: "", sesSn: 0, ilkSesMs: null, t: Date.now() };
+    else if (x.type === "response.created") {
+      aktif++;
+      tur = { yazi: "", sesSn: 0, ilkSesMs: null, t: Date.now() };
+    }
     else if (x.type === "response.output_audio.delta") {
       if (tur) {
         tur.sesSn += (x.delta.length * 0.75) / 48000;
@@ -952,6 +956,8 @@ async function ozTest(env, istek) {
     } else if (x.type === "io.not") sonuc.notlar.push(x.metin);
     else if (x.type === "io.karne") sonuc.karne = x.karne;
     else if (x.type === "response.done") {
+      aktif = Math.max(0, aktif - 1);
+      sonBitis = Date.now();
       if (tur) {
         tur.ms = Date.now() - tur.t;
         tur.sesSn = +tur.sesSn.toFixed(1);
@@ -959,23 +965,27 @@ async function ozTest(env, istek) {
         sonuc.adimlar[sonuc.adimlar.length - 1]?.turlar.push(tur);
         tur = null;
       }
-      bekleyen && bekleyen();
     } else if (x.type === "io.durdu") {
       sonuc.durdu = { kod: x.kod, neden: x.neden };
+      durdu = true;
       hazirCoz(null);
-      bekleyen && bekleyen();
     } else if (x.type === "io.hata") sonuc.hatalar.push(x.kod);
   });
   const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
   const zamanli = (p, ms) => Promise.race([p, bekle(ms)]);
   const kareGonder = () => kareler.forEach((k) => ws.send(JSON.stringify({ type: "kare", d: k })));
+  // Bir adım, en az bir yanıt bitip hat 2,5 sn sessiz kalınca biter: araç çağrısı yanıtı böler,
+  // sunucu kuyruğundaki istek de önceki yanıt bitince gider.
   const adim = async (ad, gonderilen, ms = 25000) => {
     sonuc.adimlar.push({ ad, turlar: [] });
     tetikT = Date.now();
-    const p = turBitti();
+    sonBitis = 0;
     if (gonderilen) ws.send(JSON.stringify(gonderilen));
-    await zamanli(p, ms);
-    await bekle(1200); // aynı tetikten gelen ikinci yanıt (araç sonrası) için kısa bekleme
+    const son = Date.now() + ms;
+    while (Date.now() < son && !durdu) {
+      if (aktif === 0 && sonBitis && Date.now() - sonBitis > 2500) break;
+      await bekle(250);
+    }
   };
   const h = await zamanli(hazir, 12000);
   if (!h) {
@@ -999,9 +1009,16 @@ async function ozTest(env, istek) {
   try { ws.close(1000, "test"); } catch {}
   sonuc.sureMs = Date.now() - t0;
   await bekle(5000);
+  // Maliyet: oturumun son maliyet olayı (anahtar harcaması OpenRouter'da gecikmeli güncellenir).
+  const satir = await env.DB.prepare("SELECT kullanim, sure_sn FROM oturum WHERE id = ?").bind(id.toString()).first().catch(() => null);
+  let kul = {};
+  try { kul = JSON.parse((satir && satir.kullanim) || "{}"); } catch {}
+  sonuc.jeton = { girdi: kul.input_tokens ?? null, cikti: kul.output_tokens ?? null, ses_cikti: kul["output_token_details.audio_tokens"] ?? null, gorsel: kul["input_token_details.image_tokens"] ?? null };
+  sonuc.maliyet = typeof kul.maliyet_son === "number" ? +kul.maliyet_son.toFixed(5) : null;
+  sonuc.oturumSn = satir ? satir.sure_sn : null;
+  sonuc.dakikaMaliyet = sonuc.maliyet != null && satir && satir.sure_sn ? +((sonuc.maliyet / satir.sure_sn) * 60).toFixed(4) : null;
   const sonra = await m.harcama(true);
-  sonuc.maliyet = once && sonra && once.usage != null && sonra.usage != null ? +(sonra.usage - once.usage).toFixed(5) : null;
-  sonuc.dakikaMaliyet = sonuc.maliyet != null ? +((sonuc.maliyet / sonuc.sureMs) * 60000).toFixed(4) : null;
+  sonuc.anahtarFarki = once && sonra && once.usage != null && sonra.usage != null ? +(sonra.usage - once.usage).toFixed(5) : null;
   sonuc.ok = sonuc.adimlar.some((a) => a.turlar.some((t) => t.sesSn > 0));
   return sonuc;
 }
