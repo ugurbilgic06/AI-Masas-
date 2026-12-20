@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.9.0";
+const SURUM = "0.1.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";

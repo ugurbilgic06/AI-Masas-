@@ -1,6 +1,6 @@
 // Uygulamanın nerede çalıştığı ve sunucunun adresi. Ekranlar bu dosyayı doğrudan kullanmaz.
 
-export const SURUM = "1.1.0";
+export const SURUM = "1.0.0";
 export const SUNUCU = "sofrato.vardan.systems";
 
 type Capacitor = {
