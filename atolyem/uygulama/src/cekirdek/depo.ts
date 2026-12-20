@@ -101,6 +101,7 @@ export function kareSil(projeId: string) {
 export function yereliSil(cihaz: string): Kayit {
   try {
     for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
+    localStorage.removeItem("atolyem.yas"); // mağazanın yaş kararı (cekirdek/yas.ts)
   } catch {}
   const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
   kayitYaz(k);

@@ -102,7 +102,7 @@
           </span>
         </li>
       </ul>
-      <button class="dugme" onclick={() => d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
+      <button class="dugme" onclick={() => void d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
         {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}<Simge ad="ileri" boyut={24} />
       </button>
       <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>

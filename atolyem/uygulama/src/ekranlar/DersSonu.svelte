@@ -17,7 +17,7 @@
   const n = p?.adimlar.length ?? 0;
 
   // Sürenin bitmesi ya da hocanın kapalı olması derse dönmeyi engeller.
-  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok"];
+  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "yas_kucuk", "yas_dogrulama"];
   const engel = ENGEL.includes(s.kod);
   const kota = s.kod === "kota";
   // Süre bitince ek dakika alınırsa derse dönülebilir.
@@ -37,6 +37,8 @@
     if (s.kod === "izin") return t("Kamera izni gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (s.kod === "arka_plan") return t("Ders duraklatıldı.");
+    if (s.kod === "yas_kucuk") return t("Canlı ders 13 yaş ve üzeri için.");
+    if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
     if (engel) return t("Ders durdu.");
     if (s.projeBitti) return t("Proje bitti!");
     if (s.ilerlenen > 0) return tn(s.ilerlenen, "{n} adım ilerledin.");

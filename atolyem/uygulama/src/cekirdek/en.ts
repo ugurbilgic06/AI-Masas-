@@ -229,6 +229,12 @@ export const EN: Record<string, Karsilik> = {
   "Bağlantı koptu.": "Connection lost.",
   "Ders duraklatıldı.": "Lesson paused.",
   "Ders durdu.": "Lesson stopped.",
+  "Canlı ders 13 yaş ve üzeri için.": "Live lessons are for ages 13 and up.",
+  "Yaş aralığın gerekli.": "Your age range is needed.",
+  "Uygulama mağazası hesabındaki yaş bilgisine göre canlı derse katılamıyorsun. Projeleri yine inceleyebilirsin.":
+    "Based on the age on your app store account, you can't join live lessons. You can still browse the projects.",
+  "Canlı dersten önce uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp uygulamayı yeniden aç.":
+    "Before a live lesson, your app store needs to share your age range. Check the age setting in your store account, then open the app again.",
   "Proje bitti!": "Project finished!",
   "{n} adım ilerledin.": { one: "You moved {n} step forward.", other: "You moved {n} steps forward." },
   "{n} dakika çalıştın.": { one: "You worked for {n} minute.", other: "You worked for {n} minutes." },

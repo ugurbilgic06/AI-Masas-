@@ -13,6 +13,7 @@ import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik } from "../cekirdek/platform";
+import { yasDenetle } from "../cekirdek/yas";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
@@ -182,10 +183,22 @@ export class Ders {
     );
   }
 
-  hocayiCagir() {
+  async hocayiCagir() {
     if (this.hal !== "hazirlik") return;
     this.ses?.uyandir();
     titres("hafif");
+    this.hal = "baglaniyor";
+    // ABD eyalet yaş yasaları: mağaza yaş aralığını paylaştıysa 13 yaş altına canlı ders açılmaz.
+    const yas = await yasDenetle();
+    if (this.bitirildi) return;
+    if (yas === "kucuk") {
+      this.bitir(t("Uygulama mağazası hesabındaki yaş bilgisine göre canlı derse katılamıyorsun. Projeleri yine inceleyebilirsin."), "yas_kucuk");
+      return;
+    }
+    if (yas === "dogrulama") {
+      this.bitir(t("Canlı dersten önce uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp uygulamayı yeniden aç."), "yas_dogrulama");
+      return;
+    }
     this.deneme = 0;
     this.baglan(false);
   }
