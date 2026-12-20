@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.3";
+const SURUM = "0.2.4";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -608,6 +608,9 @@ const ana = {
           env.DB.prepare("DELETE FROM gunluk_havuz WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
           env.DB.prepare("DELETE FROM donem WHERE bas < ?").bind(simdi - 400 * 86400e3),
           env.DB.prepare("DELETE FROM ek_paket WHERE bitis < ?").bind(simdi - 30 * 86400e3),
+          // Süresiz paket: dakikası biten kayıt alımdan 400 gün sonra üyelikten ayrılır; işlem numarası kalır
+          // (RevenueCat aynı alımı yeniden döndürürse ikinci kez yazılmasın).
+          env.DB.prepare("UPDATE ek_paket SET uye = NULL WHERE uye IS NOT NULL AND kalan_sn <= 0 AND alim < ?").bind(simdi - 400 * 86400e3),
           env.DB.prepare("DELETE FROM hesap WHERE son < ? AND COALESCE(plan_bitis, 0) < ?").bind(simdi - 400 * 86400e3, simdi - 60 * 86400e3),
         ])
       );
