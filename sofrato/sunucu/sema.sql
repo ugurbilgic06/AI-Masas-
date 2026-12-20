@@ -20,3 +20,6 @@ CREATE INDEX IF NOT EXISTS desen_cihaz ON desen (cihaz, zaman);
 CREATE TABLE IF NOT EXISTS desen_sayac (anahtar TEXT NOT NULL, gun TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (anahtar, gun));
 CREATE TABLE IF NOT EXISTS paket (id TEXT PRIMARY KEY, cihaz TEXT NOT NULL, urun TEXT, sn INTEGER NOT NULL, harcanan INTEGER NOT NULL DEFAULT 0, zaman INTEGER NOT NULL, bitis INTEGER, ortam TEXT);
 CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);
+CREATE TABLE IF NOT EXISTS ceviri_is (id TEXT PRIMARY KEY, tur TEXT, diller TEXT, durum TEXT, zaman INTEGER, bitis INTEGER, maliyet REAL, istek INTEGER, sayac TEXT);
+CREATE TABLE IF NOT EXISTS ceviri_parca (anahtar TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
+CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);

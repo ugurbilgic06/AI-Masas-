@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.2";
+const SURUM = "0.4.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -11,7 +11,7 @@ const OR = "https://openrouter.ai/api";
 // Yönetim sayfasından değiştirilebilen ayarlar.
 const VARSAYILAN = {
   model: "google/gemini-live-1",
-  kare_ms: 2000, // canlı derste kaç ms'de bir kare gider (konuşurken 1000)
+  kare_ms: 4000, // canlı pişirmede kaç ms'de bir kare gider (konuşurken 1000); 20 Ara ölçümü: 2000'e göre %19 ucuz, gecikme farkı yok
   kare_esik: 3, // 1.1: görüntü durgunsa kare atlanır (32×18 gri resimde ortalama fark eşiği, 0-255); 0 her kare gider
   kare_max_ms: 8000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn); kaynayan tencere yavaş değişir
   ucretsiz_sn: 600, // cihaz başına ücretsiz canlı süre
@@ -25,8 +25,8 @@ const VARSAYILAN = {
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
-  sef_dk: 55, // Şef aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
-  bassef_dk: 80, // Baş Şef aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara kararı)
+  sef_dk: 45, // Şef aboneliği: abonelik ayı başına canlı şef dakikası (20 Ara 23.10 UTC kararı, ölçüme göre)
+  bassef_dk: 65, // Baş Şef aboneliği: abonelik ayı başına canlı şef dakikası (20 Ara 23.10 UTC kararı)
   paket_urun: "sofrato_ek_10=600,sofrato_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
   paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz. Apple 3.1.1: süre ancak Apple'ın süreli kredi programıyla (en az 12 ay, e-posta hatırlatması) olur
   urun_plan: "sofrato_sef_aylik=sef,sofrato_bassef_aylik=bassef,sofrato_sef_yillik=sef", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
@@ -354,6 +354,7 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json({ tarifler: await tarifler(env), raflar: await raflar(env) });
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
       if (yol.startsWith("/p/")) return await tarifSayfasi(env, yol.slice(3).replace(/\/$/, ""));
@@ -385,6 +386,8 @@ const ana = {
         ])
       );
     }
+    // Toplu çeviriler: bekleyen bir toplu isteği yoklar, biteni indirip dosyalarını kurar.
+    ctx.waitUntil(ceviriTakip(env).then((s) => s && s.durum === "bitti" && kaydet(env, "ceviri", s)).catch((e) => kaydet(env, "ceviri", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
     const r = await env.DB.prepare("SELECT rowid, veri FROM kayit WHERE tur = 'iste' AND zaman > ? ORDER BY zaman LIMIT 3").bind(Date.now() - 3600e3).all();
     for (const satir of r.results || []) {
@@ -394,6 +397,9 @@ const ana = {
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
       if (istek.is === "uzun_test")
         ctx.waitUntil(uzunTest(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "uzun_test", s)));
+      if (istek.is === "ceviri") ctx.waitUntil(ceviriBaslat(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "ceviri", s)));
+      if (istek.is === "ceviri_tekrar") ctx.waitUntil(ceviriTekrar(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "ceviri", s)));
+      if (istek.is === "ceviri_kur") ctx.waitUntil(ceviriKur(env, istek.tur, istek.diller).then((s) => kaydet(env, "ceviri", { kur: istek.tur, eksik: s.eksik.slice(0, 60) })));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
@@ -2426,6 +2432,326 @@ function pcm16k(ab, hz) {
     c[i] = Math.round(a + (b - a) * f);
   }
   return c.buffer;
+}
+
+// ---------- çeviri: OpenRouter toplu istekleriyle (Batch API) çok dilli içerik ----------
+// Yalnız yönetim kanalından başlar: kayit'a tur='iste' {is:"ceviri", tur:"tarif"|"arayuz"|"malzeme", diller:[...]} yazılır.
+// Kaynaklar daldan (KAYNAK) okunur; sonuçlar ceviri_cikti tablosunda depodaki yoluyla durur. GitHub iş akışı
+// (sofrato-ceviri.yml) /ceviri/liste ve /ceviri/dosya'dan indirip dala yazar. Çeviri içeriği herkese açık katalog olduğu için
+// bu iki uç gizli değildir; yalnız okur.
+const DILLER = {
+  en: "English (US spelling)", de: "German", fr: "French (France)", es: "Spanish (neutral, friendly to Latin America and Spain)",
+  it: "Italian", pt: "Portuguese (Brazil)", nl: "Dutch", pl: "Polish", ro: "Romanian", ru: "Russian", uk: "Ukrainian",
+  ar: "Arabic (Modern Standard)", he: "Hebrew", hi: "Hindi", bn: "Bengali", ta: "Tamil", te: "Telugu", mr: "Marathi",
+  id: "Indonesian", ms: "Malay", th: "Thai", vi: "Vietnamese", ja: "Japanese", ko: "Korean", zh: "Chinese (Simplified)",
+  "zh-Hant": "Chinese (Traditional, Taiwan)", sv: "Swedish", da: "Danish", nb: "Norwegian Bokmål", fi: "Finnish", el: "Greek",
+  cs: "Czech", sk: "Slovak", hu: "Hungarian", hr: "Croatian", bg: "Bulgarian", sl: "Slovenian", ca: "Catalan", az: "Azerbaijani",
+  fil: "Filipino",
+};
+const CEVIRI_MODEL = "google/gemini-3.8-flash";
+const CEVIRI_ORTAK =
+  "Register: the warm, concise voice of a popular consumer cooking app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). " +
+  "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, times, temperatures, placeholders like {0} and line breaks exactly.";
+const CEVIRI_TALIMAT = {
+  tarif: (dil) =>
+    `You are a professional culinary translator localizing the Turkish cooking app Sofrato into ${dil}. ` +
+    "Translate every string value of the input JSON from Turkish. Keep exactly the same structure, keys, array lengths and order; never translate 'id' values. " +
+    "Dish names: use the name cooks in the target market know; Turkish dishes without an equivalent (menemen, lahmacun, mantı, kısır, karnıyarık...) keep their Turkish name in the target script. " +
+    "Ingredients: the everyday grocery name in the target market (pul biber = Aleppo-style chili flakes, salça = tomato/pepper paste, kaşar = mild melting cheese...). " +
+    "Safety texts must stay exact. " + CEVIRI_ORTAK,
+  arayuz: (dil) =>
+    `You localize the user interface of the Turkish cooking app Sofrato into ${dil}. Input: {"metinler":[{"k":"<Turkish source>","n":"<optional note>"}]}. ` +
+    'Output: {"<Turkish source exactly as given>": <translation>} for every item. Keep UI strings about as short as the source; keep capitalization style (sentence case). ' +
+    "If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
+    '(English {"one":"{0} recipe","other":"{0} recipes"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
+    "Glossary: Sofrato stays Sofrato; plan names Şef = Chef, Baş Şef = Head Chef; levels Çırak / Kalfa / Usta = beginner / intermediate / master level cook titles (Apprentice / Cook / Master in English); " +
+    "'şef' in sentences is the live AI chef the user talks to. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = dessert spoon, çay kaşığı = teaspoon, " +
+    "diş = clove, dal = sprig, demet = bunch, avuç = handful, tutam = pinch, adet/tane = piece; give the short abbreviation people write in recipes when there is one (tbsp, tsp). " +
+    CEVIRI_ORTAK,
+  malzeme: (dil) =>
+    `You build the pantry vocabulary of a cooking app in ${dil}. Input: {"malzemeler":["<Turkish ingredient>", ...]}. ` +
+    'Output: {"<Turkish ingredient exactly as given>": {"ad": "<everyday singular name in the target language, lowercase unless the language capitalizes nouns>", "es": ["<up to 4 other names, plurals or spellings shoppers type>"]}} for every item. ' +
+    CEVIRI_ORTAK,
+};
+const CEVIRI_PARCA = { tarif: 3, arayuz: 120, malzeme: 150 };
+
+async function ceviriKaynak(tur) {
+  const al = async (yol) => {
+    const r = await fetch(KAYNAK + yol, { cf: { cacheTtl: 30, cacheEverything: true } });
+    if (!r.ok) throw new Error(yol + " alınamadı " + r.status);
+    return r.json();
+  };
+  if (tur === "tarif") return al("/web/tarifler.json");
+  if (tur === "arayuz") return al("/uygulama/src/diller/kaynak.json");
+  if (tur === "malzeme") return al("/web/diller/kaynak/malzemeler.json");
+  throw new Error("bilinmeyen tür " + tur);
+}
+
+// Tarifin çevrilecek alanları (birim, süre, miktar, etiket çevrilmez; uygulama onları kendi sözlüğüyle yazar).
+const TARIF_METIN = ["baslik", "alt", "guvenlik"];
+const ADIM_METIN = ["baslik", "anlatim", "kontrol", "bak", "hedef", "kurtarma"];
+function tarifMetni(t) {
+  const x = { id: t.id };
+  for (const k of TARIF_METIN) if (typeof t[k] === "string" && t[k]) x[k] = t[k];
+  if (Array.isArray(t.ekipman) && t.ekipman.length) x.ekipman = t.ekipman;
+  x.malzemeler = (t.malzemeler || []).map((m) => (typeof m === "string" ? { ad: m } : { ad: m.ad, ...(m.not ? { not: m.not } : {}) }));
+  x.adimlar = (t.adimlar || []).map((a) => Object.fromEntries(ADIM_METIN.filter((k) => typeof a[k] === "string" && a[k]).map((k) => [k, a[k]])));
+  return x;
+}
+function tarifUygula(t, c) {
+  if (!c || typeof c !== "object") return false;
+  const yazi = (v) => typeof v === "string" && v.trim().length > 0;
+  for (const k of TARIF_METIN) if (yazi(t[k]) && yazi(c[k])) t[k] = c[k];
+  if (Array.isArray(t.ekipman) && Array.isArray(c.ekipman) && c.ekipman.length === t.ekipman.length && c.ekipman.every(yazi)) t.ekipman = c.ekipman;
+  const ml = t.malzemeler || [];
+  if (!Array.isArray(c.malzemeler) || c.malzemeler.length !== ml.length) return false;
+  t.malzemeler = ml.map((m, i) => {
+    const y = c.malzemeler[i] || {};
+    if (typeof m === "string") return yazi(y.ad) ? y.ad : m;
+    return { ...m, ...(yazi(y.ad) ? { ad: y.ad, ad_tr: m.ad } : {}), ...(m.not && yazi(y.not) ? { not: y.not } : {}) };
+  });
+  const ad = t.adimlar || [];
+  if (!Array.isArray(c.adimlar) || c.adimlar.length !== ad.length) return false;
+  t.adimlar = ad.map((a, i) => {
+    const y = c.adimlar[i] || {};
+    const yeni = { ...a };
+    for (const k of ADIM_METIN) if (yazi(a[k]) && yazi(y[k])) yeni[k] = y[k];
+    return yeni;
+  });
+  return true;
+}
+
+function ceviriParcalari(tur, kaynak) {
+  const n = CEVIRI_PARCA[tur];
+  const parcalar = [];
+  if (tur === "tarif") {
+    parcalar.push({ raflar: (kaynak.raflar || []).map((r) => ({ id: r.id, ad: r.ad, alt: r.alt })) });
+    const t = kaynak.tarifler || [];
+    for (let i = 0; i < t.length; i += n) parcalar.push({ tarifler: t.slice(i, i + n).map(tarifMetni) });
+  } else if (tur === "arayuz") {
+    const m = kaynak.metinler || [];
+    for (let i = 0; i < m.length; i += n) parcalar.push({ metinler: m.slice(i, i + n) });
+  } else {
+    const m = kaynak.malzemeler || [];
+    for (let i = 0; i < m.length; i += n) parcalar.push({ malzemeler: m.slice(i, i + n) });
+  }
+  return parcalar;
+}
+const ceviriGovde = (tur, dil, parca) => ({
+  messages: [
+    { role: "system", content: CEVIRI_TALIMAT[tur](DILLER[dil] || dil) },
+    { role: "user", content: JSON.stringify(parca) },
+  ],
+  response_format: { type: "json_object" },
+  reasoning: { effort: "low" },
+  max_tokens: 30000,
+});
+const orBaslik = (anahtar) => ({ Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" });
+
+// Yeni toplu çeviri: türün her dili ve parçası için bir istek. Bir toplu istek en çok ~5 MB / 900 istek.
+async function ceviriBaslat(env, istek) {
+  const anahtar = await merkez(env).anahtar();
+  if (!anahtar) return { ok: false, neden: "anahtar yok" };
+  const tur = istek.tur;
+  const diller = (Array.isArray(istek.diller) && istek.diller.length ? istek.diller : Object.keys(DILLER)).filter((d) => DILLER[d]);
+  const kaynak = await ceviriKaynak(tur);
+  const parcalar = ceviriParcalari(tur, kaynak);
+  // Arayüzde yalnız hedef sözlükte eksik olanlar gider (artımlı).
+  const istekler = [];
+  for (const dil of diller) {
+    let liste = parcalar;
+    if (tur === "arayuz" && !istek.hepsi) {
+      const r = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
+      const var_ = r.ok ? await r.json().catch(() => ({})) : {};
+      const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
+      liste = ceviriParcalari("arayuz", { metinler: eksik });
+    }
+    liste.forEach((p, i) => istekler.push({ custom_id: `${tur}|${dil}|${i}`, body: ceviriGovde(tur, dil, p) }));
+  }
+  if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", tur, diller };
+  const sonuc = [];
+  let grup = [];
+  let boyut = 0;
+  const gonder = async () => {
+    if (!grup.length) return;
+    const r = await fetch(`${OR}/v1/batches`, {
+      method: "POST",
+      headers: orBaslik(anahtar),
+      body: JSON.stringify({ endpoint: "/v1/chat/completions", model: istek.model || CEVIRI_MODEL, requests: grup }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.id) {
+      sonuc.push({ ok: false, durum: r.status, govde: JSON.stringify(j).slice(0, 600) });
+    } else {
+      const d = [...new Set(grup.map((x) => x.custom_id.split("|")[1]))];
+      await env.DB.prepare("INSERT OR REPLACE INTO ceviri_is (id, tur, diller, durum, zaman, istek) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(j.id, tur, d.join(","), j.status || "validating", Date.now(), grup.length).run();
+      sonuc.push({ ok: true, id: j.id, istek: grup.length, diller: d.length });
+    }
+    grup = [];
+    boyut = 0;
+  };
+  for (const x of istekler) {
+    const b = JSON.stringify(x).length;
+    if (grup.length >= 900 || boyut + b > 5e6) await gonder();
+    grup.push(x);
+    boyut += b;
+  }
+  await gonder();
+  return { ok: sonuc.every((s) => s.ok), tur, istek: istekler.length, toplu: sonuc };
+}
+
+// Model yanıtından JSON (bazen ```json çitiyle gelir).
+function jsonAyikla(metin) {
+  if (typeof metin !== "string") return null;
+  const s = metin.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try {
+    return JSON.parse(s);
+  } catch {
+    const a = s.indexOf("{");
+    const b = s.lastIndexOf("}");
+    try {
+      return a >= 0 && b > a ? JSON.parse(s.slice(a, b + 1)) : null;
+    } catch {
+      return null;
+    }
+  }
+}
+const yanitMetni = (govde) =>
+  govde?.choices?.[0]?.message?.content ??
+  govde?.output?.find?.((o) => o.type === "message")?.content?.find?.((p) => p.type === "output_text")?.text ??
+  null;
+
+// Cron: bekleyen toplu istekleri yoklar; biteni indirir, parçaları saklar, dillerin dosyalarını kurar.
+async function ceviriTakip(env) {
+  const r = await env.DB.prepare("SELECT id, tur, diller FROM ceviri_is WHERE durum NOT IN ('bitti', 'failed', 'expired', 'cancelled') ORDER BY zaman LIMIT 1").all();
+  const is = (r.results || [])[0];
+  if (!is) return null;
+  const anahtar = await merkez(env).anahtar();
+  if (!anahtar) return null;
+  const b = await fetch(`${OR}/v1/batches/${is.id}`, { headers: orBaslik(anahtar) });
+  const j = await b.json().catch(() => ({}));
+  const durum = j.status || "bilinmiyor";
+  if (!["completed", "cancelled"].includes(durum)) {
+    await env.DB.prepare("UPDATE ceviri_is SET durum = ?, sayac = ? WHERE id = ?").bind(durum, JSON.stringify(j.request_counts || j.counts || {}), is.id).run();
+    return { id: is.id, durum };
+  }
+  let imlec = null;
+  let alinan = 0;
+  let hatali = 0;
+  for (let sayfa = 0; sayfa < 200; sayfa++) {
+    const u = new URL(`${OR}/v1/batches/${is.id}/results`);
+    u.searchParams.set("limit", "100");
+    if (imlec) u.searchParams.set("cursor", imlec);
+    const s = await fetch(u, { headers: orBaslik(anahtar) });
+    if (s.status === 409) return { id: is.id, durum: "sonuç hazırlanıyor" };
+    const sj = await s.json().catch(() => ({}));
+    const satirlar = sj.data || sj.results || [];
+    const yaz = [];
+    for (const x of satirlar) {
+      const icerik = jsonAyikla(yanitMetni(x.response?.body));
+      if (!icerik) {
+        hatali++;
+        continue;
+      }
+      yaz.push(env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(x.custom_id, JSON.stringify(icerik), Date.now()));
+    }
+    for (let i = 0; i < yaz.length; i += 50) await env.DB.batch(yaz.slice(i, i + 50));
+    alinan += yaz.length;
+    imlec = sj.next_cursor || null;
+    if (!imlec || !satirlar.length) break;
+  }
+  const kur = await ceviriKur(env, is.tur, is.diller.split(","));
+  await env.DB.prepare("UPDATE ceviri_is SET durum = 'bitti', bitis = ?, maliyet = ?, sayac = ? WHERE id = ?")
+    .bind(Date.now(), j.usage?.cost ?? null, JSON.stringify({ alinan, hatali, eksik: kur.eksik.length }), is.id).run();
+  return { id: is.id, durum: "bitti", alinan, hatali, maliyet: j.usage?.cost ?? null, eksik: kur.eksik.slice(0, 40) };
+}
+
+// Saklanan parçalardan dillerin dosyalarını kurar. Eksik ya da biçimi tutmayan parça Türkçe kalır ve listelenir.
+async function ceviriKur(env, tur, diller) {
+  const kaynak = await ceviriKaynak(tur);
+  const eksik = [];
+  for (const dil of diller) {
+    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`${tur}|${dil}|%`).all();
+    const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
+    let yol;
+    let veri;
+    if (tur === "tarif") {
+      const k = JSON.parse(JSON.stringify(kaynak));
+      const raf = parca.get(0)?.raflar;
+      if (Array.isArray(raf) && raf.length === k.raflar.length) k.raflar = k.raflar.map((x, i) => ({ ...x, ad: raf[i]?.ad || x.ad, alt: raf[i]?.alt || x.alt }));
+      else eksik.push(`${dil}|raflar`);
+      const n = CEVIRI_PARCA.tarif;
+      k.tarifler.forEach((t, i) => {
+        const c = parca.get(1 + Math.floor(i / n))?.tarifler?.find?.((x) => x && x.id === t.id);
+        if (!tarifUygula(t, c)) eksik.push(`${dil}|${t.id}`);
+      });
+      k.dil = dil;
+      yol = `web/diller/${dil}/tarifler.json`;
+      veri = k;
+    } else if (tur === "arayuz") {
+      const o = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
+      const sozluk = o.ok ? await o.json().catch(() => ({})) : {};
+      const kume = new Set((kaynak.metinler || []).map((m) => m.k));
+      for (const p of [...parca.keys()].sort((a, b) => a - b))
+        for (const [k, v] of Object.entries(parca.get(p) || {}))
+          if (kume.has(k) && (typeof v === "string" ? v.trim() : v && typeof v === "object" && typeof v.other === "string")) sozluk[k] = v;
+      for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
+      yol = `uygulama/src/diller/${dil}.json`;
+      veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
+    } else {
+      const sozluk = {};
+      for (const p of parca.values()) for (const [k, v] of Object.entries(p || {})) if (v && typeof v.ad === "string") sozluk[k] = { ad: v.ad, es: Array.isArray(v.es) ? v.es.filter((x) => typeof x === "string").slice(0, 4) : [] };
+      for (const m of kaynak.malzemeler || []) if (!sozluk[m]) eksik.push(`${dil}|${m}`);
+      yol = `web/diller/${dil}/malzemeler.json`;
+      veri = sozluk;
+    }
+    await env.DB.prepare("INSERT OR REPLACE INTO ceviri_cikti (yol, veri, zaman) VALUES (?, ?, ?)").bind(yol, JSON.stringify(veri, null, 1), Date.now()).run();
+  }
+  return { eksik };
+}
+
+// Tek parçayı toplu istek beklemeden yeniden çevirir (eksik kalanlar için), sonra o dilin dosyasını yeniden kurar.
+async function ceviriTekrar(env, istek) {
+  const anahtar = await merkez(env).anahtar();
+  if (!anahtar) return { ok: false, neden: "anahtar yok" };
+  const { tur, dil } = istek;
+  const kaynak = await ceviriKaynak(tur);
+  const parcalar = ceviriParcalari(tur, kaynak);
+  const sira = Array.isArray(istek.parcalar) ? istek.parcalar : [istek.parca];
+  const sonuc = [];
+  await Promise.all(
+    sira.map(async (i) => {
+      const r = await fetch(`${OR}/v1/chat/completions`, {
+        method: "POST",
+        headers: orBaslik(anahtar),
+        body: JSON.stringify({ model: istek.model || CEVIRI_MODEL, ...ceviriGovde(tur, dil, parcalar[i]) }),
+      });
+      const j = await r.json().catch(() => ({}));
+      const icerik = jsonAyikla(yanitMetni(j));
+      if (icerik) await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(`${tur}|${dil}|${i}`, JSON.stringify(icerik), Date.now()).run();
+      sonuc.push({ parca: i, ok: !!icerik, maliyet: j.usage?.cost ?? null });
+    })
+  );
+  const kur = await ceviriKur(env, tur, [dil]);
+  return { ok: true, tur, dil, sonuc, eksik: kur.eksik.slice(0, 40) };
+}
+
+async function ceviriUclari(env, yol, url) {
+  if (yol === "/ceviri/liste") {
+    const r = await env.DB.prepare("SELECT yol, length(veri) AS boyut, zaman FROM ceviri_cikti ORDER BY yol").all();
+    return json({ dosyalar: r.results || [] });
+  }
+  if (yol === "/ceviri/dosya") {
+    const r = await env.DB.prepare("SELECT veri FROM ceviri_cikti WHERE yol = ?").bind(url.searchParams.get("yol") || "").first();
+    if (!r) return json({ ok: false }, 404);
+    return new Response(r.veri, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  if (yol === "/ceviri/durum") {
+    const r = await env.DB.prepare("SELECT id, tur, diller, durum, zaman, bitis, maliyet, istek, sayac FROM ceviri_is ORDER BY zaman DESC LIMIT 20").all();
+    return json({ isler: (r.results || []).map((x) => ({ ...x, diller: x.diller.split(",").length })) });
+  }
+  return null;
 }
 
 // ---------- yönetim ----------

@@ -43,7 +43,7 @@ export function paketBilgi(p: Paket, planlar?: { sef_dk?: number; bassef_dk?: nu
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("bassef");
-  const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 80 : 55);
+  const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 65 : 45);
   return { ad: usta ? "Baş Şef" : yillik ? "Şef, yıllık" : "Şef", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 
