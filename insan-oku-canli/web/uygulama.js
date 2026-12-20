@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.2.2";
+const SURUM = "0.2.3";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -21,6 +21,12 @@ const donusAdresi = (hash) => DONUS.split("#")[0] + "#" + hash;
 const HAK_KODLARI = new Set(["hak_yok", "ucretsiz_tavan", "ag_tavan", "kota"]);
 const UYE_BICIM = /^[A-Za-z0-9._:-]{8,100}$/;
 const enc = encodeURIComponent;
+// 365 gün → "12 ay" / "12 months"; ay tutmayan süre gün olarak yazılır.
+const sureYazi = (gun, dil) => {
+  const ay = Math.round(gun / 30.4);
+  if (gun >= 28 && Math.abs(ay * 30.4 - gun) <= 6) return dil === "tr" ? `${ay} ay` : `${ay} month${ay === 1 ? "" : "s"}`;
+  return dil === "tr" ? `${gun} gün` : `${gun} day${gun === 1 ? "" : "s"}`;
+};
 
 const $ = (s, k = document) => k.querySelector(s);
 const $$ = (s, k = document) => [...k.querySelectorAll(s)];
@@ -47,7 +53,8 @@ const M = {
     hak_satissiz: "Bu bölümde ek dakika henüz yok. Açıldığında bu ekranda göreceksin.",
     tavan_satissiz: "Ücretsiz denemeler bugünlük doldu. Yarın tekrar dene.",
     ek_dugme: (dk) => `${dk} dakika ekle`,
-    ek_aciklama: "Tek seferlik alım. 12 ay geçerli; önce aylık dakikaların kullanılır.",
+    // gun: sunucudaki ek paket geçerliliği (0 = süresiz; yoksa süre yazılmaz)
+    ek_aciklama: (gun) => `Tek seferlik alım. ${gun === 0 ? "Süresi dolmaz; " : gun > 0 ? `${sureYazi(gun, "tr")} geçerli; ` : ""}önce aylık dakikaların kullanılır.`,
     ek_yakinda: "Ek dakika satışı çok yakında açılıyor.",
     uyelik_dugme: "Pro ve Ultra üyeliğe bak",
     donus_dugme: "İnsan Oku'ya dön",
@@ -123,7 +130,7 @@ const M = {
     hak_satissiz: "Extra minutes aren't available here yet. You'll see them on this screen when they are.",
     tavan_satissiz: "Free trials are used up for today. Please try again tomorrow.",
     ek_dugme: (dk) => `Add ${dk} minutes`,
-    ek_aciklama: "One-time purchase. Valid for 12 months; your monthly minutes are used first.",
+    ek_aciklama: (gun) => `One-time purchase. ${gun === 0 ? "Never expires; " : gun > 0 ? `Valid for ${sureYazi(gun, "en")}; ` : ""}your monthly minutes are used first.`,
     ek_yakinda: "Extra minutes will be available very soon.",
     uyelik_dugme: "See Pro and Ultra",
     donus_dugme: "Back to Read Anybody",
@@ -381,7 +388,7 @@ function hakEkrani(j) {
     const s = document.createElement("strong");
     s.textContent = t("ek_dugme")(p.dk);
     const a = document.createElement("span");
-    a.textContent = t("ek_aciklama");
+    a.textContent = t("ek_aciklama")(typeof j.ek_gun === "number" ? j.ek_gun : -1);
     b.append(s, a, document.createElement("i"));
     b.dataset.urun = p.urun;
     b.addEventListener("click", () => ekPaketAl(p.urun));

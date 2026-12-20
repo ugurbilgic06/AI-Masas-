@@ -77,6 +77,11 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   Alımdan sonra sayfa `/api/hak?yokla=1` ile RevenueCat'i hemen okur (gecikirse 4 sn sonra bir kez daha).
   Köprü yoksa ana sayfaya `#canli-ek=<ürün>` ya da `#uyelik` ile gidilir; ana sayfa alımdan sonra
   `canli/index.html?uye=<kimlik>&yokla=1` ile geri döner.
+- Ek paket geçerliliği yönetimdeki `ek_gun` (0 = süresiz, varsayılan; `/api/hak` yanıtında `ek_gun`, sayfa
+  paket açıklamasına "Süresi dolmaz" ya da "12 ay geçerli" yazar). Apple 3.1.1: uygulama içi alınan kredi
+  süreyle dolamaz; tek istisna Apple'ın süreli yapay zekâ kredisi programı (hesap sahibi başvurur, en az 12 ay,
+  süre satın alma düğmesinin yanında yazar, bitişten 30 ve 7 gün önce e-posta hatırlatması). Süresiz pakette
+  bitiş 100 yıl sonradır ve kayıt silinmez (aynı alım ikinci kez yazılmasın diye).
 - Paketli sayfada CSP başlığı yoktur; sitede sunucunun CSP'si `connect-src 'self'` olduğu için kabuk taklidi
   denemesinde başlık kaldırılır.
 

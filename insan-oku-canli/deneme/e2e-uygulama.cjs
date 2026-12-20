@@ -65,13 +65,15 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
   }
 
   // 2) Dakikası olmayan yeni cihaz (ücretsiz 0), köprüsüz site: ek paket ekranı ve ana sayfaya yönlendirme
-  await ayar({ ucretsiz_sn: "0" });
+  await ayar({ ucretsiz_sn: "0", ek_gun: "0" });
   {
     const { ctx, page } = await yeniSayfa();
     await page.goto(`${TABAN}/?uygulama=1&dil=tr`);
     await page.waitForSelector("#ekran-hak:not([hidden])", { timeout: 8000 });
     const paketler = await page.$$eval("#ek-paketler strong", (e) => e.map((x) => x.textContent));
     yaz("dakika bitince ek paket ekranı", paketler.length === 2, paketler.join(" | "));
+    const aciklama = await page.textContent("#ek-paketler li span");
+    yaz("ek_gun=0: paket açıklamasında süresiz", aciklama.includes("Süresi dolmaz"), aciklama);
     yaz("köprü yokken üyelik düğmesi gizli", await page.isHidden("#uyelik-ac"));
     await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u3-hak.png" });
     await Promise.all([page.waitForURL(/canli-ek=/, { timeout: 5000 }), page.click("#ek-paketler button >> nth=0")]);
@@ -80,6 +82,7 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
   }
 
   // 3) Uygulama köprüsüyle (window.IOCanli): vazgeçme, alım, yeniden okuma
+  await ayar({ ek_gun: "365" });
   {
     const { ctx, page } = await yeniSayfa(() => {
       window.IOCanli = {
@@ -95,6 +98,8 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     const fiyatli = await page.$$eval("#ek-paketler strong", (e) => e.map((x) => x.textContent));
     yaz("köprüden mağaza fiyatı", fiyatli.every((x) => x.includes("$")), fiyatli.join(" | "));
     yaz("İngilizce metin", /minute|plan/i.test(await page.textContent("#ekran-hak")), (await page.textContent("#ekran-hak h1")).trim());
+    const aciklamaEn = await page.textContent("#ek-paketler li span");
+    yaz("ek_gun=365: paket açıklamasında 12 ay", aciklamaEn.includes("Valid for 12 months"), aciklamaEn);
     await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u4-hak-en.png" });
     await page.click("#uyelik-ac");
     await page.waitForTimeout(800);
