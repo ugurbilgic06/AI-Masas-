@@ -7,6 +7,12 @@ const CUMLELER = [
   "İlmeklerin düzgün görünüyor. Tığı biraz daha dik tut, ip daha rahat kayar.",
   "Bu turda on beş ilmek olmalı. Saydım, şu an yedinci ilmektesin.",
 ];
+// İngilizce derste (Willow Workshop) hoca İngilizce konuşur; araç argümanları da İngilizce.
+const SENTENCES = [
+  "Nice. Now work a second single crochet into the same stitch, that's your increase.",
+  "Your stitches look even. Hold the hook a little more upright and the yarn will slide easier.",
+  "This round should have fifteen stitches. I counted, you're on stitch seven now.",
+];
 const gunluk = [];
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
@@ -60,6 +66,7 @@ srv.on("upgrade", (req, sock, head) => {
   wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
 });
 function baglanti(ws) {
+  let ingilizce = false;
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
@@ -69,7 +76,8 @@ function baglanti(ws) {
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
     gonder({ type: "response.created", response: { id: rid } });
     const ses = tonPcm(1600, 200 + 40 * (tur % 5));
-    const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
+    const liste = ingilizce ? SENTENCES : CUMLELER;
+    const kelimeler = liste[tur % liste.length].match(/\S+\s*/g);
     const parca = Math.ceil(ses.length / 4800);
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
@@ -90,7 +98,11 @@ function baglanti(ws) {
     if (x.type === "session.update") {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
-      { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/desen fotoğrafından okundu/.test(t)) log("desen-notu"); const r = t.match(/bakarak (.+?) öğretiyorsun/); if (r) log("rol", r[1]); }
+      ingilizce = (x.session.instructions || "").startsWith("You are the live craft teacher in the Willow Workshop app.");
+      { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/desen fotoğrafından okundu/.test(t)) log("desen-notu"); const r = t.match(/bakarak (.+?) öğretiyorsun/); if (r) log("rol", r[1]);
+        // İngilizce ders (Willow Workshop): proje, adım ve terim sistemi
+        const pe = t.match(/Project: [^\n]*/), ne = t.match(/Now: [^\n]*/), te = t.match(/This user follows (US|UK) terms/);
+        if (pe) log("project", pe[0], "|", (ne ? ne[0] : "").slice(0, 80), "|", te ? te[1] : "?"); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
@@ -118,7 +130,8 @@ function baglanti(ws) {
           setTimeout(() => {
           konusma = false;
           const sira = konusmaSay++ % 3;
-          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "12 zincir ✓" } }, { ad: "adimi_tamamla", arg: { not: "zincir tamam" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "ilmekleri sayacağım" } }] : [{ ad: "sayac_guncelle", arg: { sira: 4, ilmek: 7 } }]);
+          const yaz = ingilizce ? { metin: "12 ch ✓" } : { metin: "12 zincir ✓" }, tamam = ingilizce ? { not: "chain done" } : { not: "zincir tamam" }, yakin = ingilizce ? { neden: "I'll count the stitches" } : { neden: "ilmekleri sayacağım" };
+          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: yaz }, { ad: "adimi_tamamla", arg: tamam }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: yakin }] : [{ ad: "sayac_guncelle", arg: { sira: 4, ilmek: 7 } }]);
           }, 1200);
         }
         break;

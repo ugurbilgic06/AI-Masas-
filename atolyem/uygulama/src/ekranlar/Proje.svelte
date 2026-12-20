@@ -161,7 +161,8 @@
 
   .meta div {
     flex: 1;
-    min-width: 0;
+    /* Eşit sütunlar; "Intermediate" gibi uzun bir değer sığmazsa o sütun genişler, sözcük bölünmez. */
+    min-width: min-content;
     padding: 10px 8px 12px 0;
   }
 
@@ -188,7 +189,7 @@
     line-height: 1.2;
     letter-spacing: -0.012em;
     font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .bolum {

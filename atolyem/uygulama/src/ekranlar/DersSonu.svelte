@@ -11,7 +11,7 @@
 
   const s = ders.sonuc as Sonuc;
   const p = ders.proje;
-  const saatYazi = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+  const saatYazi = saatDakika(new Date());
   const serbest = p?.id === SERBEST;
   const il = $derived(p ? ilerlemeOku(p.id) : null);
   const n = p?.adimlar.length ?? 0;

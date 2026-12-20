@@ -3,7 +3,7 @@
 // Kart telefonda çizilir; fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği yere paylaşılır.
 // Renkler temel.css değişkenlerinden ve projenin ip renginden okunur.
 
-import { INGILIZCE, MARKA, t as cevir } from "../cekirdek/dil";
+import { INGILIZCE, MARKA, t as cevir, YEREL } from "../cekirdek/dil";
 import { ISARETLER, type Parca } from "./simgeler";
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import { semaCikar, serit, type Isaret } from "../icerik/sema";
@@ -192,7 +192,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.fillText(kartEtiketi(v.bitti, v.tamam, v.toplam), KENAR, 100);
   g.textAlign = "right";
   g.fillStyle = ikincil;
-  g.fillText((v.tarih ?? new Date()).toLocaleDateString("tr-TR"), KART.g - KENAR, 100);
+  g.fillText((v.tarih ?? new Date()).toLocaleDateString(YEREL), KART.g - KENAR, 100);
   cizgi(g, 124, murekkep);
 
   // Başlık: projenin adı, en çok iki satır, sığana dek küçülür

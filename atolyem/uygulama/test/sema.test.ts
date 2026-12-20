@@ -64,3 +64,37 @@ describe("örgü şeması", () => {
     expect(semaPencere(sira, 14).simdi).toBe(10);
   });
 });
+
+import abd from "../../global/icerik/projeler.en-US.json";
+import ingiltere from "../../global/icerik/projeler.en-GB.json";
+
+describe("İngilizce şema", () => {
+  // Kataloglarda kimlik ve adım sırası aynı: her adımın şeması üç dilde aynı çıkmalı (ABD sc = İngiltere dc = sık iğne).
+  it("ABD ve İngiltere adımları Türkçeyle aynı şemayı verir", () => {
+    const farklar: string[] = [];
+    let sayi = 0;
+    for (const p of projeler) {
+      for (const [dil, katalog] of [["en-US", abd], ["en-GB", ingiltere]] as const) {
+        const e = (katalog.projeler as Proje[]).find((x) => x.id === p.id)!;
+        p.adimlar.forEach((a, i) => {
+          const tr = semaCikar(a, p.id, "tr");
+          const en = semaCikar(e.adimlar[i], p.id, dil);
+          if (tr) sayi++;
+          if (JSON.stringify(tr && { birim: tr.birim, tekrar: tr.tekrar }) !== JSON.stringify(en && { birim: en.birim, tekrar: en.tekrar }))
+            farklar.push(`${dil} ${p.id} ${i + 1}: ${e.adimlar[i].baslik} → ${JSON.stringify(en)} (tr ${JSON.stringify(tr)})`);
+        });
+      }
+    }
+    expect(farklar).toEqual([]);
+    expect(sayi).toBeGreaterThan(20);
+  });
+
+  it("okunuş kullanıcının terimleriyle", () => {
+    const cilek = (k: typeof abd) => (k.projeler as Proje[]).find((x) => x.id === "amigurumi-cilek")!.adimlar[3];
+    expect(semaCikar(cilek(abd), "amigurumi-cilek", "en-US")?.okunus).toBe("3 sc, 1 increase");
+    expect(semaCikar(cilek(ingiltere), "amigurumi-cilek", "en-GB")?.okunus).toBe("3 dc, 1 increase");
+    // "hdc" (yarım çubuk) ve "half treble" çubuk sayılmaz
+    expect(semaCikar({ baslik: "Round 3: 4 hdc", anlatim: "", kontrol: "" }, "tig-x", "en-US")).toBeNull();
+    expect(semaCikar({ baslik: "Round 3: 4 dc", anlatim: "", kontrol: "" }, "tig-x", "en-GB")?.birim).toEqual(["sik"]);
+  });
+});

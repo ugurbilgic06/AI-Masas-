@@ -3,6 +3,7 @@
 // Anlaşılmayan adımda şema gösterilmez; yanlış şema göstermektense hiç göstermemek iyidir.
 
 import type { Adim } from "./tipler";
+import { ICERIK_DILI } from "../cekirdek/dil";
 
 export type Isaret = "zincir" | "sik" | "artir" | "eksilt" | "cubuk" | "duz" | "ters";
 
@@ -31,7 +32,11 @@ function tekrarla(i: Isaret, n: number): Isaret[] {
   return Array.from({ length: n }, () => i);
 }
 
-export function semaCikar(adim: Adim, projeId = ""): Sema | null {
+/** Katalog dili: Türkçe ya da İngilizce (ABD / İngiltere terimleri). Varsayılan arayüzün içerik dili. */
+export type IcerikDili = "tr" | "en-US" | "en-GB";
+
+export function semaCikar(adim: Adim, projeId = "", dil: IcerikDili = ICERIK_DILI): Sema | null {
+  if (dil !== "tr") return semaCikarEn(adim, projeId, dil);
   const b = adim.baslik.toLocaleLowerCase("tr");
   const hedef = hedefSayisi(adim.hedef);
   const sis = projeId.startsWith("sis-");
@@ -86,6 +91,56 @@ export function semaCikar(adim: Adim, projeId = ""): Sema | null {
   if (/düz tur/.test(b) && hedef) {
     return { birim: ["sik"], tekrar: hedef, okunus: "her ilmeğe 1 sık" };
   }
+  return null;
+}
+
+// İngilizce adımlar: aynı kurallar, terim sistemine göre ilmek adları. ABD sc = İngiltere dc (Türkçe sık iğne),
+// ABD dc = İngiltere tr (çubuk). "hdc"/"htr" (yarım çubuk) şemada gösterilmez.
+const EN_ILMEK = {
+  "en-US": { sik: String.raw`(?<![a-z])(?:single crochets?|sc)(?![a-z])`, cubuk: String.raw`(?<![a-z])(?:double crochets?|dc)(?![a-z])` },
+  "en-GB": { sik: String.raw`(?<![a-z])(?:double crochets?|dc)(?![a-z])`, cubuk: String.raw`(?<![a-z])(?:trebles?|tr)(?![a-z])` },
+};
+const EN_ARTIR = String.raw`(increases?|inc|decreases?|dec)(?![a-z])`;
+
+function semaCikarEn(adim: Adim, projeId: string, dil: "en-US" | "en-GB"): Sema | null {
+  const b = adim.baslik.toLowerCase().replace(/[–—]/g, "-");
+  const hm = (adim.hedef || "").toLowerCase();
+  const hedef = hedefSayisi(adim.hedef);
+  const sis = projeId.startsWith("sis-");
+  const { sik, cubuk } = EN_ILMEK[dil];
+  const ilmek = new RegExp(`(${sik})|(${cubuk})`);
+  const tur = (x: string): Isaret => (new RegExp(cubuk).test(x) ? "cubuk" : "sik");
+  const cubukProjesi = new RegExp(cubuk).test(b) || new RegExp(cubuk).test(hm);
+
+  // "3 sc, 1 increase" / "1 dc, 1 increase" / "2 sc, 1 decrease"
+  let m = b.match(new RegExp(`${SAYI}\\s*(${sik}|${cubuk}),\\s*${SAYI}\\s*${EN_ARTIR}`));
+  if (m) {
+    const son: Isaret = m[4].startsWith("inc") ? "artir" : "eksilt";
+    const birim = [...tekrarla(tur(m[2]), Number(m[1])), ...tekrarla(son, Number(m[3]))];
+    const u = uretim(birim);
+    return { birim, tekrar: hedef && hedef % u === 0 ? hedef / u : null, okunus: `${m[1]} ${m[2]}, ${m[3]} ${m[4]}` };
+  }
+  // "increase in every stitch"
+  if (/increase in (every|each) (stitch|st)\b/.test(b)) {
+    return { birim: ["artir"], tekrar: hedef ? hedef / 2 : null, okunus: cubukProjesi ? `2 ${dil === "en-GB" ? "tr" : "dc"} in each stitch` : "increase in every stitch" };
+  }
+  // Şiş: lastik (1 knit, 1 purl), ters sıra, ilk sıra ve haraşo
+  if (sis && /\brib(bing)?\b/.test(b) && !/(bind|cast)(ing)? off/.test(b)) return { birim: ["duz", "ters"], tekrar: hedef ? hedef / 2 : null, okunus: "1 knit, 1 purl" };
+  if (sis && /\bpurl\b/.test(b) && /\b(row|st|sts|stitch)\b/.test(b + " " + hm)) return hedef ? { birim: ["ters"], tekrar: hedef, okunus: "purl" } : null;
+  if (sis && /(first row|garter)/.test(b) && hedef) return { birim: ["duz"], tekrar: hedef, okunus: "knit" };
+  if (sis) return null;
+  // "10 single crochet into the ring" / "Magic ring and 6 sc" / "12 dc"
+  m = b.match(new RegExp(`${SAYI}\\s*(${sik}|${cubuk})`));
+  if (m) return { birim: [tur(m[2])], tekrar: Number(m[1]), okunus: `${m[1]} ${m[2]}` };
+  // "Making chains" + "15 ch"
+  if (/(?<![a-z])(chains?|ch)(?![a-z])/.test(b) && /(?<![a-z])(chains?|ch)(?![a-z])/.test(hm) && hedef) return { birim: ["zincir"], tekrar: hedef, okunus: `${hedef} ch` };
+  // "First row: single crochet" + "14 sc"
+  const bi = b.match(ilmek), hi = hm.match(new RegExp(`^${SAYI}\\s*(${sik}|${cubuk})`));
+  if (bi && hi && hedef && tur(bi[0]) === tur(hi[2])) return { birim: [tur(hi[2])], tekrar: hedef, okunus: `${hedef} ${hi[2]}` };
+  // Başlıkta yoksa hedefte: "14 sc", "1 dc"
+  if (hi) return { birim: [tur(hi[2])], tekrar: Number(hi[1]), okunus: `${hi[1]} ${hi[2]}` };
+  // "even rounds" (amigurumi): her ilmeğe 1
+  if (/even rounds?/.test(b) && hedef) return { birim: ["sik"], tekrar: hedef, okunus: "1 in each stitch" };
   return null;
 }
 
