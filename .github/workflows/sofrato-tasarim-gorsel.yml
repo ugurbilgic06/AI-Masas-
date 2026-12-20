@@ -1,0 +1,22 @@
+name: Sofrato tasarım görselleri
+on:
+  push:
+    branches: [claude/project-thread-mihzwy]
+    paths: ['sofrato/tasarim/getir.txt', 'sofrato/tasarim/getir.py', '.github/workflows/sofrato-tasarim-gorsel.yml']
+permissions:
+  contents: write
+concurrency:
+  group: sofrato-tasarim-gorsel
+jobs:
+  getir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow && python3 sofrato/tasarim/getir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sofrato/tasarim/gorsel
+          git commit -q -m "Sofrato tasarım görselleri" || exit 0
+          git pull -q --rebase origin claude/project-thread-mihzwy
+          git push -q origin HEAD:claude/project-thread-mihzwy

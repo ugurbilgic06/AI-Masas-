@@ -1,0 +1,403 @@
+// Uygulama durumu: kayıt, sunucu durumu, tarifler, hangi ekranın açık olduğu ve etkin ders.
+// Ekranlar buradaki durumu okur ve eylemleri çağırır.
+
+import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, katalogGetir, sunucudaSil, type Davet, type Durum } from "./api";
+import { jpegHazirla } from "./gorsel";
+import { PLATFORM, SUNUCU } from "./ortam";
+import * as magaza from "./magaza";
+import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
+import { bekle, hatirlatmaZamani } from "./yardimci";
+import { Ders, type Sonuc } from "../ders/motor.svelte";
+import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
+import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
+import yedek from "../../../web/tarifler.json";
+
+export type Ekran = "mutfak" | "tarif" | "ders" | "son" | "abonelik" | "desen";
+export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
+
+export const kayit: Kayit = $state(kayitYukle());
+export const durum: Durum = $state(ilkDurum());
+export const icerik = $state({ tarifler: [] as Tarif[], raflar: [] as Raf[] });
+export const ui = $state({
+  ekran: "mutfak" as Ekran,
+  tarif: null as Tarif | null,
+  panel: null as Panel,
+  bildirim: "",
+  yuklendi: false,
+});
+export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, tarif: null as Tarif | null });
+/** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
+export const davet: Davet = $state({ acik: false });
+/** Paylaşım kartı açıkken hangi tarif ve hangi fotoğraf (dersin son karesi) */
+export const paylasim = $state({ tarif: null as Tarif | null, kare: null as string | null });
+
+/** "Şefi bildir" için şefin son ekran notları (yalnız bellekte). */
+export const sonNotlar: { t: number; adim: number | null; metin: string }[] = [];
+
+export const kaydet = () => kayitYaz($state.snapshot(kayit) as Kayit);
+
+const BOS: Ilerleme = Object.freeze({ adim: 0, tamam: [] }) as Ilerleme;
+/** Okuma için (ekranlarda): kayıt yoksa boş ilerleme döner, kayda yazmaz. */
+export const ilerlemeOku = (id: string): Ilerleme => kayit.ilerleme[id] ?? BOS;
+/** Yazma için (eylemlerde): yoksa oluşturur. */
+function ilerlemeAl(id: string): Ilerleme {
+  kayit.ilerleme[id] ??= { adim: 0, tamam: [] };
+  return kayit.ilerleme[id];
+}
+
+export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
+export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
+export const planAdi = (p?: string) => (p === "bassef" ? "Baş Şef" : p === "sef" ? "Şef" : "Ücretsiz");
+
+/** Bu tarif için seçilen porsiyon; seçilmediyse tarifin kişi sayısı. */
+export const kisiOku = (p: Tarif): number => kayit.kisi?.[p.id] ?? p.kisi ?? 2;
+export function kisiYaz(p: Tarif, n: number) {
+  kayit.kisi ??= {};
+  kayit.kisi[p.id] = Math.max(KISI_EN_AZ, Math.min(KISI_EN_COK, Math.round(n)));
+  kaydet();
+}
+
+let bildirimZ = 0;
+export function bildir(metin: string, ms = 3500) {
+  ui.bildirim = metin;
+  clearTimeout(bildirimZ);
+  bildirimZ = window.setTimeout(() => (ui.bildirim = ""), ms);
+}
+
+// ---------- gezinti ----------
+export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif) {
+  ui.panel = null;
+  ui.tarif = tarif;
+  ui.ekran = ekran;
+  durumCubugu(ekran === "ders");
+  window.scrollTo(0, 0);
+}
+
+export function panelAc(p: Panel) {
+  ui.panel = p;
+}
+
+/** Android geri tuşu ve ekranlardaki geri düğmesi. */
+export function geri() {
+  if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
+  if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
+  if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
+  if (ui.ekran !== "mutfak") return git("mutfak");
+  kucult();
+}
+
+// ---------- paylaşım ----------
+/** Tarif kartını açar. Fotoğraf olarak dersin son karesi; kullanıcı başka fotoğraf seçebilir. */
+export function paylasimAc(p: Tarif, kare?: string | null) {
+  paylasim.tarif = p;
+  paylasim.kare = kare ?? kareAl(p.id);
+  panelAc("paylas");
+}
+
+/** Kartla birlikte giden yazı (WhatsApp ve mesajlarda görünür; tanıtım bağlantısı "paylas" koduyla sayılır). */
+export function paylasimMetni(p: Tarif, bitti: boolean): string {
+  const adres = `https://${SUNUCU}/i/paylas`;
+  return bitti
+    ? `Bitirdim: ${p.baslik}. Canlı örgü ve tığ şefim Sofrato ile: ${adres}`
+    : `${p.baslik} üzerinde çalışıyorum. Canlı örgü ve tığ şefim Sofrato ile: ${adres}`;
+}
+
+export async function kartPaylas(gorsel: Blob, p: Tarif, bitti: boolean) {
+  const sonuc = await gorselPaylas(gorsel, `sofrato-${p.id}.jpg`, paylasimMetni(p, bitti));
+  if (sonuc === "paylasildi") {
+    titres("basari");
+    ui.panel = null;
+  } else if (sonuc === "indirildi") bildir("Kart indirildi.");
+  else if (sonuc === "olmadi") bildir("Paylaşılamadı. Bir daha dener misin?", 4500);
+  return sonuc;
+}
+
+// ---------- arkadaş daveti ----------
+export const davetDk = () => Math.round((davet.sn ?? 0) / 60);
+/** Davet edenin ödül hakkı sürüyor mu (davetliye ödül her durumda verilir). */
+export const davetHakkiVar = () => davet.acik && (davet.kazanilan ?? 0) < (davet.max ?? 0);
+
+/** Bu cihazın aldığı davet ödüllerinin sayısı (davet ettikleri + kendi girdiği kod). */
+const odulSayisi = (d: Davet) => (d.kazanilan ?? 0) + (d.girdigi === "verildi" ? 1 : 0);
+
+export async function davetYenile() {
+  const d = await davetGetir(kayit.cihaz);
+  if (!d) return;
+  Object.assign(davet, d);
+  if (!d.acik) return;
+  // Yeni ödül (davet ettiğin biri derse başladı ya da senin kodun işledi) bir kez duyurulur.
+  const n = odulSayisi(d);
+  if (n > (kayit.davet_odul ?? 0)) {
+    kayit.davet_odul = n;
+    kaydet();
+    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı ders.`, 5000);
+    void durumYenile();
+  }
+}
+
+export function davetMetni(): string {
+  const dk = davetDk();
+  return `Sofrato'da canlı örgü ve tığ şefi var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
+}
+
+export async function davetPaylas() {
+  if (!davet.kod) return;
+  const s = await metinPaylas(davetMetni());
+  if (s === "kopyalandi") bildir("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.");
+  else if (s === "olmadi") bildir("Paylaşılamadı. Kodunu elle yazabilirsin: " + davet.kod, 5000);
+}
+
+/** Davet kodunu kullanır; sonuç yazısı panelde gösterilir. */
+export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: string }> {
+  const r = await davetGonder(kayit.cihaz, kod);
+  if (!r) return { ok: false, mesaj: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  const { ok, neden, verildi, ...d } = r;
+  if (d.acik !== undefined) Object.assign(davet, d);
+  if (!ok) return { ok: false, mesaj: neden || "Kod kullanılamadı." };
+  titres("basari");
+  if (verildi) {
+    kayit.davet_odul = odulSayisi(davet);
+    kaydet();
+    void durumYenile();
+    return { ok: true, mesaj: `Kod kabul edildi. İkinize de ${davetDk()} dakika eklendi.` };
+  }
+  const esikDk = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
+  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika ders yapınca ikinize de ${davetDk()} dakika eklenecek.` };
+}
+
+// ---------- açılış ----------
+export async function baslat() {
+  const yerel = katalogOnbellek() ?? (yedek as unknown as Katalog);
+  icerik.tarifler = yerel.tarifler;
+  icerik.raflar = yerel.raflar;
+  geriTusu(geri);
+  document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  const [k] = await Promise.all([katalogGetir(), durumYenile(), davetYenile()]);
+  if (k) {
+    if (!k.raflar.length) k.raflar = icerik.raflar;
+    icerik.tarifler = k.tarifler;
+    icerik.raflar = k.raflar;
+    katalogOnbellekYaz(k);
+  }
+  ui.yuklendi = true;
+  void abonelikTazele();
+}
+
+export async function durumYenile(yokla = false) {
+  const d = await durumGetir(kayit.cihaz, yokla);
+  if (d) Object.assign(durum, d);
+}
+
+/** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
+async function abonelikTazele() {
+  if (aboneMi() || !satisMumkun()) return;
+  if (!(await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz))) return;
+  if (await magaza.magazadaEtkin()) await durumYenile(true);
+}
+
+export function onayVer() {
+  kayit.onay = { t: Date.now(), surum: 1 };
+  kaydet();
+  window.scrollTo(0, 0);
+}
+
+// ---------- ders ----------
+export function tarifBul(id?: string | null) {
+  return icerik.tarifler.find((p) => p.id === id) ?? desenler().find((p) => p.id === id) ?? null;
+}
+
+// ---------- kendi desenin ----------
+/** Desen okuma sunucuda açık mı (hak bitmiş olsa da giriş görünür; ekran planı anlatır). */
+export const desenAcik = () => !!durum.desen?.acik;
+export const desenOnayli = () => !!kayit.desen_onay;
+export function desenOnayVer() {
+  kayit.desen_onay = Date.now();
+  kaydet();
+}
+/** Kendi desenlerin, en yenisi başta. */
+export const desenler = (): Tarif[] => kayit.desenler ?? [];
+
+export type DesenOkuma = { ok: true; tarif: Tarif; belirsiz: string[] } | { ok: false; kod: string; neden: string };
+
+/** Seçilen fotoğrafları telefonda küçültür, okutur; başarılıysa deseni "Kendi işin"e kaydeder. */
+export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
+  let gorseller: string[];
+  let kapak: string | null = null;
+  try {
+    gorseller = await Promise.all(dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
+    kapak = await jpegHazirla(dosyalar[0], 480, 0.8).catch(() => null);
+  } catch {
+    return { ok: false, kod: "gorsel", neden: "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?" };
+  }
+  const r = await desenOkut(kayit.cihaz, gorseller);
+  if (r.hak) durum.desen = r.hak;
+  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Desen okunamadı. Bir daha dener misin?" };
+  const p: Tarif = { ...r.tarif, desen: true };
+  kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
+  kaydet();
+  // Listede deseni tanıtan kapak: ilk dersten sonra yerini işinin son karesi alır.
+  if (kapak) kareYaz(p.id, kapak);
+  titres("basari");
+  return { ok: true, tarif: p, belirsiz: r.belirsiz ?? [] };
+}
+
+/** Deseni telefondan ve sunucudan siler; ilerlemesi de gider. */
+export function desenKaldir(p: Tarif) {
+  kayit.desenler = desenler().filter((x) => x.id !== p.id);
+  delete kayit.ilerleme[p.id];
+  if (kayit.son_tarif === p.id) delete kayit.son_tarif;
+  kaydet();
+  kareSil(p.id);
+  void desenSunucudaSil(kayit.cihaz, p.id);
+  git("mutfak", null);
+  bildir("Desen silindi.");
+}
+
+/** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
+export function dersBaslat(p: Tarif) {
+  if (ders.etkin) return;
+  ders.tarif = p;
+  if (durum.kalan_sn != null && durum.kalan_sn < 15) {
+    ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
+    return git("son", p);
+  }
+  if (p.id === SERBEST) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // her serbest ders baştan
+  const il = ilerlemeAl(p.id);
+  kayit.son_tarif = p.id;
+  kaydet();
+  // Ders sürerken hatırlatma gelmesin; ders bitince yenisi kurulur.
+  if (kayit.hatirlatma) void hatirlatmaIptal();
+  const d = new Ders(p, {
+    cihaz: kayit.cihaz,
+    ayar: kayit.ayar,
+    ilerleme: il,
+    kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 600,
+    kisi: p.kisi ? kisiOku(p) : 0,
+    kaydet,
+    bitti: dersBitti,
+    notEkle: (metin, adim) => {
+      sonNotlar.push({ t: Date.now(), adim, metin });
+      if (sonNotlar.length > 10) sonNotlar.shift();
+    },
+  });
+  d.sesiAc();
+  ders.sonuc = null;
+  ders.etkin = d;
+  git("ders", p);
+}
+
+function dersBitti(s: Sonuc) {
+  const p = ders.tarif;
+  const d = ders.etkin;
+  if (s.kare && p) kareYaz(p.id, s.kare);
+  // Sunucunun kesin sayısı birazdan gelir; o zamana dek masada eski süre görünmesin.
+  if (s.kod === "kota") durum.kalan_sn = 0;
+  else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
+  ders.etkin = null;
+  ders.sonuc = s;
+  git("son", p);
+  if (kayit.hatirlatma) void hatirlatmaGuncelle(p);
+  window.setTimeout(() => {
+    void durumYenile();
+    // Davetli eşiği bu derste geçtiyse ödül sunucuda verilmiştir.
+    if (davet.girdigi === "bekliyor") void davetYenile();
+  }, 1500);
+}
+
+// ---------- hatırlatma ----------
+/** Telefonda bildirim kurulabiliyor mu (mağaza uygulaması). Tarayıcıda yok. */
+export const hatirlatmaMumkun = () => bildirimVar();
+
+/** Ders sonunda bir kez sorulur: telefon destekliyorsa, henüz sorulmadıysa ve tarif yarımsa. */
+export const hatirlatmaSor = (p: Tarif | null) => hatirlatmaMumkun() && kayit.hatirlatma === undefined && !!hatirlatilacak(p);
+
+/** Hatırlatılacak tarif: başlanmış, bitmemiş, serbest ders değil. */
+function hatirlatilacak(p: Tarif | null): Tarif | null {
+  if (!p || p.id === SERBEST) return null;
+  const il = ilerlemeOku(p.id);
+  return il.tamam.length < p.adimlar.length ? p : null;
+}
+
+/** Yarım kalan tarif için ertesi güne bildirim kurar; tarif bittiyse bekleyeni kaldırır. Kurulan saati döndürür. */
+export async function hatirlatmaGuncelle(p: Tarif | null): Promise<Date | null> {
+  const h = hatirlatilacak(p);
+  if (!h) {
+    await hatirlatmaIptal();
+    return null;
+  }
+  const kalan = h.adimlar.length - ilerlemeOku(h.id).tamam.length;
+  const zaman = hatirlatmaZamani(new Date());
+  const ok = await hatirlatmaKur(zaman, "Sofrato", `${h.baslik} yarım kaldı: ${kalan} adım daha. Kaldığın yerden devam etmek için dokun.`);
+  return ok ? zaman : null;
+}
+
+/** Kullanıcı ders sonunda "Gerek yok" dedi: bir daha sorulmaz, Hesap'tan açılabilir. */
+export function hatirlatmaIstemedi() {
+  kayit.hatirlatma = false;
+  kaydet();
+}
+
+/** Kullanıcı hatırlatmayı açtı: izin ister, verilirse son yarım tarif için kurar. */
+export async function hatirlatmaAc(p: Tarif | null): Promise<{ izin: boolean; zaman: Date | null }> {
+  const izin = await bildirimIzni();
+  kayit.hatirlatma = izin;
+  kaydet();
+  if (!izin) return { izin, zaman: null };
+  return { izin, zaman: await hatirlatmaGuncelle(p ?? tarifBul(kayit.son_tarif)) };
+}
+
+export async function hatirlatmaKapat() {
+  kayit.hatirlatma = false;
+  kaydet();
+  await hatirlatmaIptal();
+}
+
+/** Tarifin kalan süresi (dakika): adımların eşit sürdüğü varsayımıyla. */
+export function kalanDk(p: Tarif): number {
+  const il = ilerlemeOku(p.id);
+  const n = p.adimlar.length || 1;
+  return Math.max(5, Math.round(((p.sure_dk || 0) * (n - il.tamam.length)) / n / 5) * 5);
+}
+
+export function ilerlemeSifirla(p: Tarif) {
+  kayit.ilerleme[p.id] = { adim: 0, tamam: [] };
+  kaydet();
+}
+
+// ---------- abonelik ----------
+export async function planBekle(durumYaz: (m: string) => void): Promise<boolean> {
+  // Mağaza onayından sonra sunucu planı RevenueCat'ten okur; kayıt birkaç saniyede düşer.
+  for (let i = 0; i < 12; i++) {
+    await durumYenile(true);
+    if (aboneMi()) {
+      bildir(`${planAdi(durum.plan)} aboneliğin etkin. İyi çalışmalar!`);
+      git("mutfak");
+      return true;
+    }
+    await bekle(2500);
+  }
+  durumYaz("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  return false;
+}
+
+export async function abonelikYonet() {
+  disAc(await magaza.yonetimAdresi());
+}
+
+// ---------- veriler ----------
+export async function verileriSil() {
+  const desenVardi = desenler().length > 0;
+  await sunucudaSil(kayit.cihaz);
+  const yeni = yereliSil(kayit.cihaz);
+  delete kayit.onay;
+  delete kayit.son_tarif;
+  delete kayit.hatirlatma;
+  delete kayit.desenler;
+  delete kayit.desen_onay;
+  void hatirlatmaIptal();
+  Object.assign(kayit, yeni);
+  ders.sonuc = null;
+  git("mutfak", null);
+  bildir(desenVardi ? "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi." : "Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
+}

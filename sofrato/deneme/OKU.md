@@ -1,0 +1,42 @@
+# Sofrato yerel deneme düzeni
+
+Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yerelde çalıştırır; uygulama (`uygulama/`) vite ile açılır. Playwright ekran çeker ve uç durumları dener. İnternet, OpenRouter, mağaza ya da gerçek gizli değer gerekmez.
+
+## Başlat
+
+    sofrato/deneme/baslat.sh
+
+İlk seferde wrangler kurulur ve yerel veritabanına `sunucu/sema.sql` uygulanır (yaklaşık 20 sn). Her şey `/tmp/sofrato-deneme` altında durur (`SOFRATO_DENEME` ile değişir); süreç kayıtları `kayit/` klasöründe.
+
+| Port | Ne |
+| --- | --- |
+| 8787 | sunucu (`wrangler dev --local`, depodaki worker.js; dış adresler yerele çevrilir) |
+| 8788 | site dosyaları (sunucu tarifleri buradan okur) |
+| 8790 | sahte model (`sahte-model.mjs`: altyazı, adım, yakın çekim, sayaç, not; desen okuma: küçük görselde "desen değil", yoksa 4 adımlı "Deneme atkısı") |
+| 8791 | sahte RevenueCat (`sahte-rc.mjs`, yanıtlar `kayit/rc-durum.json`) |
+| 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
+
+Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234` (yalnız yerel, sahte kod).
+Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım sayfası `http://127.0.0.1:8787/indir`, tarif tarifleri `/p/<tarif-id>`, ayrıca `/robots.txt` ve `/sitemap.xml`. Biçim `sofrato/web/site.css`'te; sayfaların HTML'i `sunucu/worker.js` içinde (`sitedenSayfa`).
+
+## Dene
+
+    NODE_PATH=$(npm root -g) node sofrato/deneme/ekran.mjs [çıktı klasörü]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/paylas.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/davet.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/hatirlatma.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/kare.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
+
+- `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, tarif, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
+- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Sonda "ÖZET: n / n geçti" yazar.
+- `paylas.mjs`: "Bitirdim" paylaşım kartı: biten tarifte kart (dersin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), ders sonunda ilerleme kartı, fotoğrafsız tarifte "Fotoğraf çek". Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.
+- `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
+- `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste şefe giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.
+- `desen.mjs`: "Kendi desenin": masada giriş, en çok 3 fotoğraf, ilk okumadan önce açık rıza, "desen değil" yanıtında hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), okunan tarifle ders (şef talimatında desen ve "desenine güven" notu), "Kendi işin" satırı, deneme hakkının bitmesi (sunucu da 402 döner), günlük tavanlı plan yazısı, sunucu doğrulaması, "Deseni sil" (sunucuda tarif NULL, silinen desenle ders 4004 ile kapanır), okuma kayıtları ve ayar kapalıyken gizlenme. Denemede desen açılır, sonda kapalı hâline döner.
+- Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
+
+## Durdur
+
+    sofrato/deneme/durdur.sh

@@ -1,0 +1,143 @@
+// Sunucuyla konuşan tek yer (canlı ders kanalı hariç: o ders/kanal.ts'de).
+// Biçim 1.0 ile aynıdır; sunucu iki sürümü birlikte karşılar.
+
+import { API, PLATFORM, SURUM } from "./ortam";
+import type { Katalog, Tarif } from "../icerik/tipler";
+
+export type Durum = {
+  ok?: boolean;
+  kalan_sn: number | null;
+  hak_sn: number;
+  servis: boolean;
+  plan?: string;
+  donem?: string;
+  satis?: boolean;
+  rc?: Partial<Record<"ios" | "android", string>>;
+  planlar?: { sef_dk?: number; bassef_dk?: number };
+  yenilenme?: number;
+  desen?: DesenHakki;
+};
+
+/** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
+ *  (sinirsiz planda bugün için, diğerlerinde deneme hakkı). plan: günlük tavanla okuyabilen planlar. */
+export type DesenHakki = { acik: boolean; kalan?: number; sinirsiz?: boolean; plan?: "bassef" | "abone" | "hepsi" };
+export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; tarif?: Tarif; belirsiz?: string[]; hak?: DesenHakki };
+
+export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
+
+export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
+  try {
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+    const j = (await r.json()) as Durum;
+    return j.ok ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Raflar ve tarifler (sunucu web/tarifler.json'u daldan okur). */
+export async function katalogGetir(): Promise<Katalog | null> {
+  try {
+    const r = await fetch(`${API}/api/tarifler`, { cache: "no-store" });
+    if (!r.ok) return null;
+    const j = (await r.json()) as Partial<Katalog>;
+    if (!Array.isArray(j.tarifler) || !j.tarifler.length) return null;
+    return { raflar: Array.isArray(j.raflar) ? j.raflar : [], tarifler: j.tarifler as Tarif[] };
+  } catch {
+    return null;
+  }
+}
+
+export type Bildirim = {
+  cihaz: string;
+  neden: string;
+  not: string;
+  tarif: string | null;
+  adim: number | null;
+  ders_suruyor: boolean;
+  notlar: { t: number; adim: number | null; metin: string }[];
+};
+
+export async function bildirGonder(b: Bildirim): Promise<boolean> {
+  try {
+    const r = await fetch(`${API}/api/bildir`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...b, platform: PLATFORM, surum: SURUM }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Arkadaş daveti: sunucu kapalıysa yalnız { acik: false } döner. */
+export type Davet = {
+  acik: boolean;
+  sn?: number;
+  max?: number;
+  esik_sn?: number;
+  kod?: string | null;
+  kazanilan?: number;
+  bekleyen?: number;
+  girdigi?: "bekliyor" | "verildi" | null;
+  girebilir?: boolean;
+};
+export type DavetSonucu = Davet & { ok: boolean; neden?: string; verildi?: boolean };
+
+export async function davetGetir(cihaz: string): Promise<Davet | null> {
+  try {
+    const r = await fetch(`${API}/api/davet?cihaz=${encodeURIComponent(cihaz)}`, { cache: "no-store" });
+    const j = (await r.json()) as Davet & { ok?: boolean };
+    return j.ok ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonucu | null> {
+  try {
+    const r = await fetch(`${API}/api/davet`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, kod }) });
+    return (await r.json()) as DavetSonucu;
+  } catch {
+    return null;
+  }
+}
+
+/** Desen fotoğraflarını (JPEG veri adresleri) okutur. Model yarım dakika kadar sürebilir. */
+export async function desenOkut(cihaz: string, gorseller: string[]): Promise<DesenSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 150_000);
+  try {
+    const r = await fetch(`${API}/api/desen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, gorseller }),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Desen okunamadı. Bir daha dener misin?" };
+  } catch {
+    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+export async function desenSunucudaSil(cihaz: string, id: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${API}/api/desen/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, id }) });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function sunucudaSil(cihaz: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${API}/api/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz }) });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}

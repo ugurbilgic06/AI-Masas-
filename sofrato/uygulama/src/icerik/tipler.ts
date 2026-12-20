@@ -1,0 +1,87 @@
+// Tarif biçimi: web/tarifler.json ve sunucunun şef talimatı aynı alanları okur.
+// Var olan tarifin kimliğini ve adım sırasını değiştirme: yayındaki paketin adım numaraları bozulur.
+
+/** Malzeme. Miktarı olan malzeme porsiyona göre ölçeklenir; olcekleme:false olan ölçeklenmez. */
+export type Malzeme = {
+  ad: string;
+  miktar?: number;
+  birim?: string;
+  not?: string;
+  olcekleme?: false;
+};
+
+export type Adim = {
+  baslik: string;
+  anlatim: string;
+  /** Şefin bu adımda kamerayla kontrol edeceği şey. */
+  kontrol?: string;
+  /** Kısa hedef: "2-3 dk", "63 °C", "pürüzsüz". */
+  hedef?: string;
+  /** Bu adımda beklenecek dakika: zamanlayıcı önerilir, şef bu sürede bekleyebilir. */
+  bekle_dk?: number;
+  /** Bu adımda şefin yakından bakması önerilir. */
+  bak?: boolean;
+  /** Sık yapılan hata ve kurtarma yolu. */
+  kurtarma?: string[];
+};
+
+/** Raf: ana sayfadaki kategori. */
+export type Raf = { id: string; ad: string; alt: string };
+
+export type Tarif = {
+  id: string;
+  baslik: string;
+  alt: string;
+  /** Ana raf kimliği; raflar ek raflardır. */
+  raf?: string;
+  raflar?: string[];
+  /** Çırak, Kalfa ya da Usta. */
+  seviye?: string;
+  /** Toplam süre (dk). */
+  sure_dk?: number;
+  /** Başında durulan süre (dk). */
+  aktif_dk?: number;
+  /** Tarifin yazıldığı kişi sayısı. */
+  kisi?: number;
+  renk?: string;
+  /** Sunucuda örnek fotoğrafı var (/tarifler/<id>.jpg). */
+  foto?: boolean;
+  /** Kataloğa eklendiği gün (YYYY-MM-DD); 14 gün "Yeni" etiketi taşır. */
+  eklendi?: string;
+  ekipman?: string[];
+  alerjen?: string[];
+  diyet?: string[];
+  guvenlik?: string[];
+  malzemeler: Malzeme[];
+  adimlar: Adim[];
+  /** Kullanıcının kendi tarifinden okunan tarif (şimdilik kapalı): bu telefonda ve sunucuda bu cihaza bağlı durur. */
+  desen?: boolean;
+};
+
+export type Katalog = { surum?: number; raflar: Raf[]; tarifler: Tarif[] };
+
+export const SERBEST = "serbest";
+
+/** Kendi tariflerinin kimlik öneki (sunucu dersi bu kimlikle açar). */
+export const DESEN_ON = "desen-";
+export const desenMi = (p: Pick<Tarif, "id" | "desen">) => !!p.desen || p.id.startsWith(DESEN_ON);
+
+/** Tarif bu rafta mı: ana raf ya da ek raf. */
+export const raftaMi = (p: Pick<Tarif, "raf" | "raflar">, raf: string) => p.raf === raf || !!p.raflar?.includes(raf);
+
+/** Alerjen ve diyet etiketinin ekranda gösterilen biçimi: ilk harf büyük. */
+export const etiketAdi = (s: string) => s.charAt(0).toLocaleUpperCase("tr") + s.slice(1);
+
+/** Eski kayıtlarda malzeme düz yazı olabilir (kendi tarifi okuması); hepsi aynı biçime çevrilir. */
+export const malzemeOku = (m: Malzeme | string): Malzeme => (typeof m === "string" ? { ad: m, olcekleme: false } : m);
+
+export const YENI_GUN = 14;
+
+/** Tarif son YENI_GUN gün içinde eklendiyse true. Tarih yoksa ya da bozuksa false. */
+export function yeniMi(p: Pick<Tarif, "eklendi">, simdi = Date.now()): boolean {
+  const m = p.eklendi?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const gun = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+  const fark = simdi - gun;
+  return fark >= 0 && fark < YENI_GUN * 86_400_000;
+}

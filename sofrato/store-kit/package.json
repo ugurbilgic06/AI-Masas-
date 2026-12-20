@@ -1,0 +1,30 @@
+{
+  "name": "sofrato-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Sofrato iOS ve Android uygulaması (sofrato/uygulama arayüzünün Capacitor kabuğu)",
+  "scripts": {
+    "web": "bash scripts/web-kopyala.sh",
+    "sync": "bash scripts/web-kopyala.sh && npx cap sync",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#F6F6F3' --iconBackgroundColorDark '#F6F6F3' --splashBackgroundColor '#F6F6F3' --splashBackgroundColorDark '#2B2521'",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "@revenuecat/purchases-capacitor": "^15.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}

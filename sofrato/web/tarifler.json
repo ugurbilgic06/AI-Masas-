@@ -1,0 +1,1222 @@
+{
+ "surum": 1,
+ "raflar": [
+  {
+   "id": "viral",
+   "ad": "Şu an viral",
+   "alt": "Bu hafta en çok aranan tarifler"
+  },
+  {
+   "id": "ev",
+   "ad": "Ev yemekleri",
+   "alt": "Tencere yemekleri, çorbalar, zeytinyağlılar"
+  },
+  {
+   "id": "kahvalti",
+   "ad": "Kahvaltı ve brunch",
+   "alt": "Yumurta, pankek, hafta sonu sofrası"
+  },
+  {
+   "id": "tatli",
+   "ad": "Tatlı ve pastacılık",
+   "alt": "Sütlü, şerbetli, kremalı"
+  },
+  {
+   "id": "turk",
+   "ad": "Türk mutfağı",
+   "alt": "Bölgesel lezzetler ve klasikler"
+  },
+  {
+   "id": "dunya",
+   "ad": "Dünya mutfakları",
+   "alt": "İtalyan, Fransız, Uzak Doğu"
+  },
+  {
+   "id": "fine",
+   "ad": "Fine dining",
+   "alt": "Şef tekniği, tabaklama, et pişirme"
+  },
+  {
+   "id": "hamur",
+   "ad": "Hamur işi ve fırın",
+   "alt": "Ekmek, börek, pizza"
+  },
+  {
+   "id": "hizli",
+   "ad": "Hızlı ve pratik",
+   "alt": "30 dakikada sofrada"
+  },
+  {
+   "id": "saglikli",
+   "ad": "Sağlıklı ve diyet",
+   "alt": "Vegan, glutensiz, hafif"
+  },
+  {
+   "id": "ozel",
+   "ad": "Özel gün sofrası",
+   "alt": "Bayram, yılbaşı, misafir"
+  },
+  {
+   "id": "kislik",
+   "ad": "Reçel, turşu, kışlık",
+   "alt": "Kavanozda saklananlar"
+  },
+  {
+   "id": "okul",
+   "ad": "Şef okulu",
+   "alt": "Kısa teknik dersler"
+  }
+ ],
+ "tarifler": [
+  {
+   "id": "menemen",
+   "baslik": "Menemen",
+   "alt": "Domatesli, biberli, yumuşacık klasik",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 12,
+   "kisi": 2,
+   "renk": "#C8452D",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "24-26 cm tava",
+    "Tahta kaşık",
+    "Bıçak ve kesme tahtası"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "yumurta",
+     "miktar": 4,
+     "birim": "adet"
+    },
+    {
+     "ad": "olgun domates",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "orta boy"
+    },
+    {
+     "ad": "sivri biber",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "tereyağı ya da zeytinyağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "tuz",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "pul biber",
+     "not": "isteğe bağlı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Biber ve domatesi doğra",
+     "anlatim": "Biberleri ince halka doğra. Domatesleri küçük küp doğra ya da rendele, kabuklarını ayıkla.",
+     "kontrol": "Biber halkaları ince mi, domates parçaları küçük mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Biberleri sotele",
+     "anlatim": "Tavayı orta ateşte ısıt, yağı ekle. Biberleri yumuşayana kadar 2-3 dakika çevir.",
+     "kontrol": "Biberler yumuşadı, rengi koyulaştı mı? Kenarları yanmıyor mu?",
+     "hedef": "2-3 dk",
+     "bak": true,
+     "kurtarma": [
+      "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Domatesi pişir",
+     "anlatim": "Domatesleri ekle ve tuzla. Ara ara karıştırarak suyunu çekip koyulaşana kadar 6-8 dakika pişir.",
+     "kontrol": "Domatesler dağıldı mı? Tavanın dibinde biraz sos kaldı mı, çok sulu değil mi?",
+     "hedef": "6-8 dk",
+     "bak": true,
+     "kurtarma": [
+      "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
+      "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
+     ]
+    },
+    {
+     "baslik": "Yumurtaları ekle",
+     "anlatim": "Ateşi kıs, yumurtaları doğrudan tavaya kır. Sarısını hafifçe dağıt; az karıştırırsan sulu, çok karıştırırsan kuru olur. 2-3 dakika pişir.",
+     "kontrol": "Yumurtanın beyazı pişti mi? Fazla kurumadı mı?",
+     "hedef": "2-3 dk",
+     "bak": true,
+     "kurtarma": [
+      "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Ocaktan al, pul biber serp ve sıcak servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "mercimek-corbasi",
+   "baslik": "Mercimek çorbası",
+   "alt": "Pürüzsüz, limonlu, lokanta usulü",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 40,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D9822B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "3 litrelik tencere",
+    "El blenderi",
+    "Süzgeç",
+    "Kepçe"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "kırmızı mercimek",
+     "miktar": 1,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "orta boy"
+    },
+    {
+     "ad": "havuç",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "patates",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "küçük, isteğe bağlı"
+    },
+    {
+     "ad": "tereyağı ya da zeytinyağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "un",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "domates ya da biber salçası",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "sıcak su ya da et suyu",
+     "miktar": 6,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "tuz, karabiber, kimyon",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "limon",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Mercimeği yıka",
+     "anlatim": "Mercimeği süzgeçte, suyu berraklaşana kadar yıka. Arada taş var mı diye bak.",
+     "kontrol": "Su berraklaştı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Sebzeleri doğra",
+     "anlatim": "Soğanı, havucu ve patatesi kabaca doğra. Blenderdan geçeceği için şekil önemli değil, boyları yakın olsun.",
+     "kontrol": "Parçalar aşağı yukarı aynı boyda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Soğanı kavur",
+     "anlatim": "Tencerede yağı orta ateşte ısıt. Soğanı yumuşayıp şeffaflaşana kadar 3-4 dakika kavur. Havuç ve patatesi ekle, 2 dakika daha çevir.",
+     "kontrol": "Soğan şeffaflaştı mı, yanmıyor mu?",
+     "hedef": "3-4 dk",
+     "bak": true,
+     "kurtarma": [
+      "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Un ve salçayı kavur",
+     "anlatim": "Unu ekle, kokusu çıkana kadar 1 dakika karıştır. Salçayı ekleyip 30 saniye daha çevir.",
+     "kontrol": "Un topaklanmadan yağla birleşti mi?",
+     "bak": true,
+     "kurtarma": [
+      "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Kısık ateşte pişir",
+     "anlatim": "Mercimeği ve sıcak suyu ekle, karıştır. Kaynayınca ateşi kıs, kapağı aralık bırakıp 20 dakika pişir.",
+     "kontrol": "Kaynadı mı? Ateş kısık mı, kapak aralık mı?",
+     "hedef": "20 dk kısık ateş",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
+      "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Blenderdan geçir",
+     "anlatim": "Mercimek ve havuç tamamen yumuşamış olmalı. Ocağı kapat, blenderi tencerenin dibine kadar daldır ve pürüzsüz olana kadar çek.",
+     "kontrol": "Kaşığa aldığında pürüzsüz mü? Kıvam koyu mu?",
+     "hedef": "pürüzsüz",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
+     ]
+    },
+    {
+     "baslik": "Tadını ayarla",
+     "anlatim": "Tuz, karabiber ve kimyonla tadını ayarla. İstersen tavada tereyağında pul biber kızdırıp üstüne gezdir. Limonla servis et.",
+     "kontrol": "Tadına baktın mı, tuzu yeterli mi?"
+    }
+   ],
+   "guvenlik": [
+    "Sıcak çorbayı blenderdan geçirirken blenderin ucunu sıvının içinde tut; dışarı çıkarsa sıçratır ve yakar."
+   ]
+  },
+  {
+   "id": "firinda-palamut",
+   "baslik": "Fırında palamut",
+   "alt": "Soğan yatağında, limonlu, tam mevsiminde",
+   "raf": "turk",
+   "raflar": [
+    "viral"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#3E6E8E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Fırın tepsisi",
+    "Yağlı kâğıt",
+    "Fırın",
+    "Et termometresi (varsa)"
+   ],
+   "alerjen": [
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "palamut",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "temizlenmiş, ikiye bölünmüş"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "halka doğranmış"
+    },
+    {
+     "ad": "domates",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "halka doğranmış"
+    },
+    {
+     "ad": "yeşil biber",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "limon",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "tuz, karabiber, kekik",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "roka ve kırmızı soğan",
+     "not": "servis için, isteğe bağlı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Fırını ısıt",
+     "anlatim": "Fırını 200 °C'ye ayarla, fanlıysa 190 °C. Tepsiye yağlı kâğıt ser.",
+     "kontrol": "Fırını açtın mı, tepsi hazır mı?",
+     "hedef": "200 °C"
+    },
+    {
+     "baslik": "Balığı hazırla",
+     "anlatim": "Palamutları soğuk suyla yıka, kâğıt havluyla iyice kurula. İç tarafını tuzla, karabiber ve kekik serp.",
+     "kontrol": "Balık kuru mu? İç zarı ve kanı temizlenmiş mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Sebze yatağını kur",
+     "anlatim": "Soğanları tepsiye diz, üstüne zeytinyağı gezdir. Balıkları derisi altta kalacak şekilde üstüne koy, aralarına domates ve biber yerleştir.",
+     "kontrol": "Balıklar üst üste binmiyor mu, aralarında boşluk var mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Fırında pişir",
+     "anlatim": "Tepsiyi fırının orta rafına koy ve 20 dakika pişir.",
+     "kontrol": "Tepsi orta rafta mı?",
+     "hedef": "20-25 dk",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Pişmeyi kontrol et",
+     "anlatim": "Balığın en kalın yerine çatalla bak: et beyazlayıp kılçıktan kolayca ayrılıyorsa pişmiştir. Termometre varsa en kalın yer 63 °C olmalı.",
+     "kontrol": "Et opak beyaz mı, kolay ayrılıyor mu? Termometre kaç gösteriyor?",
+     "hedef": "63 °C",
+     "bak": true,
+     "kurtarma": [
+      "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Üstüne limon sık, roka ve kırmızı soğanla servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Çiğ balıktan sonra ellerini ve tahtayı sabunla yıka.",
+    "Pişme kararı görüntüyle verilmez; çatal testi ya da termometre kullanılır."
+   ]
+  },
+  {
+   "id": "iki-kisilik-pankek",
+   "baslik": "2 kişilik pankek",
+   "alt": "Kabarık, yumuşak, 6 adet",
+   "raf": "kahvalti",
+   "raflar": [
+    "viral",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 14,
+   "kisi": 2,
+   "renk": "#D9A43B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Kase",
+    "Çırpma teli",
+    "Yapışmaz tava",
+    "Spatula",
+    "Kepçe"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "un",
+     "miktar": 1,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "yumurta",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "süt",
+     "miktar": 0.75,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kabartma tozu",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "eritilmiş tereyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "tava için biraz daha"
+    },
+    {
+     "ad": "tuz",
+     "not": "bir tutam",
+     "olcekleme": false
+    },
+    {
+     "ad": "bal ya da meyve",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kuru malzemeleri karıştır",
+     "anlatim": "Unu, şekeri, kabartma tozunu ve tuzu kasede karıştır.",
+     "kontrol": "Topak kalmadı mı?"
+    },
+    {
+     "baslik": "Hamuru hazırla",
+     "anlatim": "Ortasını aç. Yumurtayı, sütü ve eritilmiş tereyağını ekle. Çırpma teliyle yalnız birleşene kadar karıştır; birkaç küçük topak kalabilir.",
+     "kontrol": "Kıvam koyu ama akışkan mı? Kaşıktan kurdele gibi akıyor mu?",
+     "hedef": "koyu, akışkan",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa 1-2 kaşık süt ekle.",
+      "Çok sulu olduysa 1 kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "Hamuru dinlendir",
+     "anlatim": "Hamuru 5 dakika dinlendir. Bu sırada tavayı orta-kısık ateşte ısıt.",
+     "kontrol": "Tava ocakta mı, ateş orta-kısık mı?",
+     "hedef": "5 dk",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "İlk pankeki dök",
+     "anlatim": "Tavaya çok az tereyağı sür, fazlasını kâğıt havluyla al. Küçük bir kepçe hamur dök. Yüzeyde kabarcıklar patlayıp kenarlar matlaşınca çevir, yaklaşık 1,5-2 dakika.",
+     "kontrol": "Kabarcıklar patlayıp küçük delikler kaldı mı? Kenarlar matlaştı mı?",
+     "hedef": "kabarcıklar",
+     "bak": true,
+     "kurtarma": [
+      "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
+      "Çevirirken dağılıyorsa biraz daha bekle."
+     ]
+    },
+    {
+     "baslik": "Diğer yüzünü pişir",
+     "anlatim": "Çevirdikten sonra 1 dakika daha pişir, tabağa al. Kalan hamurla aynı şekilde devam et.",
+     "kontrol": "İki yüzü de altın renginde mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Bal ya da meyveyle servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "karnabahar-yemegi",
+   "baslik": "Karnabahar yemeği",
+   "alt": "Salçalı, zeytinyağlı, kış klasiği",
+   "raf": "ev",
+   "raflar": [
+    "viral",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 14,
+   "kisi": 4,
+   "renk": "#8A8F3C",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Geniş tencere",
+    "Bıçak ve kesme tahtası",
+    "Tahta kaşık"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "karnabahar",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "orta boy"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "patates",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "isteğe bağlı"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "domates salçası",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sıcak su",
+     "miktar": 1.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "tuz, karabiber, pul biber",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Karnabaharı ayıkla",
+     "anlatim": "Yapraklarını ayır, çiçeklerine böl. Büyük çiçekleri ikiye kes, hepsi aşağı yukarı aynı boyda olsun. Yıka ve süz.",
+     "kontrol": "Parçalar aynı boyda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Soğanı kavur",
+     "anlatim": "Soğanı küp doğra. Tencerede zeytinyağında orta ateşte 4-5 dakika, pembeleşene kadar kavur.",
+     "kontrol": "Soğan pembeleşti mi, yanmıyor mu?",
+     "hedef": "4-5 dk",
+     "bak": true
+    },
+    {
+     "baslik": "Salçayı kavur",
+     "anlatim": "Salçayı ekle ve kokusu çıkana kadar 1 dakika kavur.",
+     "kontrol": "Salça yağla birleşip rengi koyulaştı mı?",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Sebzeleri ekle",
+     "anlatim": "Karnabaharı ve küp doğranmış patatesi ekle, 2 dakika çevir. Tuz, karabiber ve pul biberi ekle.",
+     "kontrol": "Sebzeler salçayla kaplandı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Kısık ateşte pişir",
+     "anlatim": "Sıcak suyu ekle. Kaynayınca ateşi kıs, kapağı kapalı 20 dakika pişir.",
+     "kontrol": "Su sebzelerin yarısına geliyor mu? Ateş kısık mı?",
+     "hedef": "20 dk",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Su çok azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Pişmeyi kontrol et",
+     "anlatim": "Bıçak ucu karnabaharın sapına kolay giriyorsa pişmiştir. Dağılmadan ocaktan al, 10 dakika demlendir.",
+     "kontrol": "Karnabahar dağılmadan yumuşadı mı?",
+     "bak": true,
+     "kurtarma": [
+      "Hâlâ sertse 5 dakika daha pişir."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "baslik": "Sütlaç",
+   "alt": "Tencerede, kıvamlı, tarçınlı",
+   "raf": "tatli",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 6,
+   "renk": "#B8925A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Kalın tabanlı tencere",
+    "Tahta kaşık",
+    "Küçük kase",
+    "Servis kâseleri"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "pirinç",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "baldo ya da osmancık"
+    },
+    {
+     "ad": "su",
+     "miktar": 1.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "süt",
+     "miktar": 1,
+     "birim": "litre"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 0.75,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "pirinç unu ya da nişasta",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "soğuk su",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "pirinç unu için"
+    },
+    {
+     "ad": "vanilin",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "isteğe bağlı"
+    },
+    {
+     "ad": "tarçın",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pirinci haşla",
+     "anlatim": "Pirinci yıka. Tencerede 1,5 su bardağı suyla, kısık ateşte suyunu çekene kadar haşla.",
+     "kontrol": "Su azaldı mı, pirinç yumuşadı mı?",
+     "hedef": "10 dk",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Sütü ekle",
+     "anlatim": "Sütü ekle ve orta ateşte sürekli karıştırarak kaynamaya getir.",
+     "kontrol": "Süt kaynamaya başladı mı? Taşmıyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Kısık ateşte pişir",
+     "anlatim": "Kaynayınca ateşi kıs. Birkaç dakikada bir dibine kadar karıştırarak 15 dakika pişir.",
+     "kontrol": "Ateş kısık mı?",
+     "hedef": "15 dk, ara ara karıştır",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Şekeri ekle",
+     "anlatim": "Şekeri ekle ve karıştırarak 5 dakika daha pişir.",
+     "kontrol": "Şeker eridi mi?"
+    },
+    {
+     "baslik": "Kıvam ver",
+     "anlatim": "Pirinç ununu soğuk suyla pürüzsüz olana kadar karıştır. Tencereye ince ince dökerken sürekli karıştır. Koyulaşana kadar 5 dakika daha pişir.",
+     "kontrol": "Sütlaç kaşığın arkasını kaplıyor mu?",
+     "hedef": "kaşığı kaplasın",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
+     ]
+    },
+    {
+     "baslik": "Kâselere paylaştır",
+     "anlatim": "Vanilini ekle, ocaktan al. Kâselere paylaştır, oda sıcaklığında soğut, sonra buzdolabına koy. Tarçınla servis et.",
+     "kontrol": "Kâseleri kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Süt kaynarken tencerenin başından ayrılma; taşabilir."
+   ]
+  },
+  {
+   "id": "carbonara",
+   "baslik": "Spagetti carbonara",
+   "alt": "Kremasız, yumurtalı, ipeksi sos",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 25,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#B07A2E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Büyük tencere",
+    "Geniş tava",
+    "Kase",
+    "Maşa"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "spagetti",
+     "miktar": 200,
+     "birim": "g"
+    },
+    {
+     "ad": "dana füme ya da pastırma",
+     "miktar": 100,
+     "birim": "g",
+     "not": "orijinali guanciale"
+    },
+    {
+     "ad": "yumurta sarısı",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "bütün yumurta",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "rendelenmiş pecorino ya da parmesan",
+     "miktar": 50,
+     "birim": "g"
+    },
+    {
+     "ad": "taze çekilmiş karabiber",
+     "not": "bol",
+     "olcekleme": false
+    },
+    {
+     "ad": "tuz",
+     "not": "makarna suyu için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Suyu kaynat",
+     "anlatim": "Büyük tencerede suyu kaynat ve tuzla.",
+     "kontrol": "Su fokur fokur kaynıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Sosu çırp",
+     "anlatim": "Kasede yumurta sarılarını, bütün yumurtayı ve peynirin çoğunu çırp. Bol karabiber ekle.",
+     "kontrol": "Koyu ve pürüzsüz bir krema gibi mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Fümeyi kızart",
+     "anlatim": "Fümeyi şerit doğra. Soğuk tavaya koy, orta ateşte yağı çıkıp kenarları kıtırlaşana kadar 4-5 dakika pişir. Ocağı kapat.",
+     "kontrol": "Kenarlar kıtır mı, yanmıyor mu?",
+     "hedef": "4-5 dk",
+     "bak": true
+    },
+    {
+     "baslik": "Makarnayı haşla",
+     "anlatim": "Spagettiyi paketteki süreden 1 dakika eksik haşla. Süzmeden önce 1 su bardağı makarna suyu ayır.",
+     "kontrol": "Makarna suyunu ayırdın mı?",
+     "hedef": "paket süresi - 1 dk",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Sosu bağla",
+     "anlatim": "Makarnayı tavaya al, ocak kapalı. 2-3 kaşık makarna suyu ekleyip karıştır. 30 saniye bekle, yumurtalı karışımı dök ve hızla karıştır. Gerekirse makarna suyuyla kremamsı kıvama getir.",
+     "kontrol": "Sos kremamsı mı? Yumurta pıhtılaşmadı mı?",
+     "hedef": "kremamsı, pütürsüz",
+     "bak": true,
+     "kurtarma": [
+      "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
+      "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Kalan peyniri ve karabiberi serp, hemen servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir."
+   ]
+  },
+  {
+   "id": "tereyagli-antrikot",
+   "baslik": "Tereyağlı antrikot",
+   "alt": "Mühürlenmiş kabuk, istediğin pişme derecesi",
+   "raf": "fine",
+   "raflar": [],
+   "seviye": "Usta",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 2,
+   "renk": "#7A2E2A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Döküm ya da kalın tabanlı tava",
+    "Maşa",
+    "Et termometresi",
+    "Kaşık"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "antrikot",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "2,5-3 cm kalınlıkta"
+    },
+    {
+     "ad": "ayçiçek ya da kanola yağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 30,
+     "birim": "g"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "ezilmiş"
+    },
+    {
+     "ad": "biberiye ya da kekik",
+     "miktar": 2,
+     "birim": "dal"
+    },
+    {
+     "ad": "iri tuz ve karabiber",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Eti hazırla",
+     "anlatim": "Etleri pişirmeden en az 20 dakika önce dolaptan çıkar. Kâğıt havluyla iyice kurula, iki yüzünü bol tuzla.",
+     "kontrol": "Etlerin yüzeyi kuru mu?",
+     "hedef": "en az 20 dk",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Tavayı kızdır",
+     "anlatim": "Tavayı yüksek ateşte iyice ısıt, yağı ekle. Yağ dalgalanıp ince duman çıkınca hazır.",
+     "kontrol": "Yağ dalgalanıyor mu, ince duman var mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Eti mühürle",
+     "anlatim": "Etleri tavaya koy ve 2-3 dakika hiç oynatma. Altı koyu kahverengi kabuk bağlayınca çevir, diğer yüzünü 2 dakika pişir.",
+     "kontrol": "Kabuk koyu ve eşit mi?",
+     "hedef": "koyu kabuk",
+     "bak": true,
+     "kurtarma": [
+      "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
+      "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "Tereyağıyla ıslat",
+     "anlatim": "Ateşi orta seviyeye al. Tereyağı, sarımsak ve biberiyeyi ekle. Tavayı hafif eğ, köpüren tereyağını kaşıkla 1-2 dakika etin üstüne dök.",
+     "kontrol": "Tereyağı köpürüyor ama yanmıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Derecesini ölç",
+     "anlatim": "Termometreyi etin en kalın yerine yandan sok. Orta az pişmiş 52-55 °C, orta pişmiş 57-60 °C, tam pişmiş 63 °C ve üstü. İstediğin dereceye gelince tavadan al.",
+     "kontrol": "Termometre kaç gösteriyor?",
+     "hedef": "istenen °C",
+     "bak": true
+    },
+    {
+     "baslik": "Dinlendir ve dilimle",
+     "anlatim": "Etleri tabağa al, 5 dakika dinlendir. Sonra liflerine dik dilimle.",
+     "kontrol": "Kesiti kameraya göster.",
+     "hedef": "5 dk",
+     "bekle_dk": 5,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pişme derecesi görüntüden tahmin edilmez; termometre kullanılır. Güvenli öneri en az 63 °C'dir.",
+    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+   ]
+  },
+  {
+   "id": "tiramisu-bardak",
+   "baslik": "Bardakta tiramisu",
+   "alt": "Yumurtasız, mascarponeli, 4 bardak",
+   "raf": "tatli",
+   "raflar": [
+    "viral",
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6B4A35",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Mikser",
+    "İki kase",
+    "Spatula",
+    "4 bardak ya da kâse",
+    "İnce elek"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mascarpone",
+     "miktar": 250,
+     "birim": "g"
+    },
+    {
+     "ad": "soğuk sıvı krema",
+     "miktar": 200,
+     "birim": "ml"
+    },
+    {
+     "ad": "pudra şekeri",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "demli espresso ya da sert kahve",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "soğumuş"
+    },
+    {
+     "ad": "kedi dili bisküvi",
+     "miktar": 12,
+     "birim": "adet"
+    },
+    {
+     "ad": "kakao",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kahveyi soğut",
+     "anlatim": "Kahveyi hazırla ve tamamen soğut. Sıcak kahve bisküviyi dağıtır.",
+     "kontrol": "Kahve soğudu mu?"
+    },
+    {
+     "baslik": "Kremayı çırp",
+     "anlatim": "Soğuk kremayı mikserle yumuşak tepe oluşana kadar çırp.",
+     "kontrol": "Teli kaldırınca tepenin ucu hafif eğiliyor mu?",
+     "hedef": "yumuşak tepe",
+     "bak": true,
+     "kurtarma": [
+      "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
+     ]
+    },
+    {
+     "baslik": "Mascarponeyi kat",
+     "anlatim": "Başka bir kasede mascarpone ve pudra şekerini spatulayla pürüzsüz olana kadar karıştır. Çırpılmış kremayı iki seferde, söndürmeden kat.",
+     "kontrol": "Karışım pürüzsüz ve hafif mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Bisküvileri ıslat",
+     "anlatim": "Bisküvileri kahveye 1-2 saniye batır, hemen çıkar. Bardakların dibine diz.",
+     "kontrol": "Bisküviler sırılsıklam olmadı mı?",
+     "bak": true,
+     "kurtarma": [
+      "Çok ıslandıysa sonrakileri daha kısa batır."
+     ]
+    },
+    {
+     "baslik": "Katları kur",
+     "anlatim": "Üstüne krema koy, bir kat daha bisküvi ve krema ile bitir.",
+     "kontrol": "Katlar düzgün mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Dinlendir",
+     "anlatim": "Buzdolabında en az 4 saat dinlendir. Servisten önce kakaoyu elekten serp.",
+     "kontrol": "Bardakları kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "sogan-dograma",
+   "baslik": "Soğan doğrama",
+   "alt": "Şef gibi küp küp, parmakları koruyarak",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 8,
+   "aktif_dk": 8,
+   "kisi": 1,
+   "renk": "#5E7A3A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Keskin şef bıçağı",
+    "Kesme tahtası",
+    "Nemli bez"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tahtayı sabitle",
+     "anlatim": "Tahtanın altına nemli bir bez koy ki kaymasın. Bıçağın keskin olsun; kör bıçak kayar ve keser.",
+     "kontrol": "Tahta sabit mi, kaymıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "İkiye böl ve soy",
+     "anlatim": "Soğanın sap ucunu kes, kök ucunu bırak. Kökten uca ikiye böl, kabuğunu soy.",
+     "kontrol": "Kök ucu duruyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Pençe tutuşu",
+     "anlatim": "Diğer elinin parmak uçlarını içe kıvır; boğumların bıçağa yol göstersin. Başparmağını parmakların arkasında tut.",
+     "kontrol": "Parmak uçları içe kıvrık mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Dikey kesikler",
+     "anlatim": "Yarım soğanı düz yüzü altta olacak şekilde koy. Köke kadar ama kökü kesmeden ince dikey kesikler at.",
+     "kontrol": "Kesikler eşit aralıklı mı, kök bütün mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Küp küp doğra",
+     "anlatim": "Şimdi kesiklere dik olarak, uçtan köke doğru ince dilimle; küçük küpler düşecek. Köke gelince dur.",
+     "kontrol": "Küpler aşağı yukarı aynı boyda mı?",
+     "hedef": "eşit küpler",
+     "bak": true
+    },
+    {
+     "baslik": "Sonucu göster",
+     "anlatim": "Doğradığın soğanı kameraya yakın göster; şef boyutlarına baksın.",
+     "kontrol": "Parçaların boyu eşit mi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Parmak uçlarını hiçbir zaman bıçağın önüne uzatma.",
+    "Düşen bıçağı tutmaya çalışma; geri çekil."
+   ]
+  },
+  {
+   "id": "serbest",
+   "baslik": "Kendi yemeğin",
+   "alt": "Ne pişirdiğini söyle, şef yanında olsun",
+   "raf": "",
+   "raflar": [],
+   "seviye": "Her seviye",
+   "sure_dk": 0,
+   "kisi": 0,
+   "renk": "#8C5A2B",
+   "malzemeler": [],
+   "adimlar": [
+    {
+     "baslik": "Yemeğini anlat",
+     "anlatim": "Şefe ne pişirdiğini, elinde hangi malzemeler olduğunu ve nerede takıldığını anlat. Tezgâhını ya da tencereni kameraya göster.",
+     "kontrol": "Kullanıcının ne pişirdiğini ve sorusunu anla. Gerekirse tencereye ya da malzemeye bakmak için yakın çekim iste."
+    },
+    {
+     "baslik": "Birlikte pişirin",
+     "anlatim": "Şef adım adım yönlendirsin. Bir şeye bakmasını istediğinde kamerayı yaklaştır ya da Bak düğmesine bas.",
+     "kontrol": "Kullanıcıya adım adım eşlik et. Bekleme gereken yerlerde zamanlayıcı kur."
+    }
+   ]
+  }
+ ]
+}

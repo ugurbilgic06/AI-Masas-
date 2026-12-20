@@ -1,0 +1,13 @@
+{
+  "appId": "com.vardan.sofrato",
+  "appName": "Sofrato",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "iosScheme": "capacitor", "hostname": "localhost" },
+  "ios": { "contentInset": "never", "backgroundColor": "#F6F6F3", "allowsLinkPreview": false },
+  "android": { "backgroundColor": "#F6F6F3" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#F6F6F3", "showSpinner": false },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#F6F6F3", "overlaysWebView": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_sofrato", "iconColor": "#CF3A49" }
+  }
+}
