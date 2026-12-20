@@ -1,0 +1,103 @@
+{
+  "aciklama": "Wool Workshop terim sistemleri. Proje metinlerindeki {anahtar} jetonları kullanıcının sistemine göre açılır; {Anahtar} büyük harfle başlar. ABD ve Kanada: us. İngiltere, İrlanda, Avustralya, Yeni Zelanda ve diğerleri: uk. Kullanıcı Ayarlar'dan değiştirir.",
+  "ulke_varsayilan": {
+    "us": [
+      "US",
+      "CA",
+      "PR"
+    ],
+    "uk": [
+      "GB",
+      "IE",
+      "AU",
+      "NZ",
+      "ZA",
+      "IN",
+      "SG"
+    ]
+  },
+  "sistemler": {
+    "us": {
+      "ad": "US terms",
+      "sc": "single crochet",
+      "sc_k": "sc",
+      "hdc": "half double crochet",
+      "hdc_k": "hdc",
+      "dc": "double crochet",
+      "dc_k": "dc",
+      "tr": "treble crochet",
+      "tr_k": "tr",
+      "slst": "slip stitch",
+      "slst_k": "sl st",
+      "yo": "yarn over",
+      "yo_k": "yo",
+      "bindoff": "bind off",
+      "bindingoff": "binding off",
+      "boundoff_edge": "bound-off edge",
+      "stockinette": "stockinette stitch",
+      "gauge": "gauge",
+      "fiberfill": "fiberfill",
+      "color": "color",
+      "colors": "colors",
+      "colored": "colored",
+      "yarn_dk": "DK (#3 light)",
+      "yarn_worsted": "worsted-weight (#4 medium)",
+      "yarn_ami": "sport or DK weight (#2–#3)",
+      "hook_4": "4 mm (G-6)",
+      "hook_35": "3.5 mm (E-4)",
+      "hook_35_4": "3.5–4 mm (E-4 to G-6)",
+      "hook_25_3": "2.5–3 mm (about C-2)",
+      "needles_5": "5 mm (US 8)",
+      "cm_15": "6 in (15 cm)",
+      "cm_20": "8 in (20 cm)",
+      "cm_70": "28 in (70 cm)"
+    },
+    "uk": {
+      "ad": "UK terms",
+      "sc": "double crochet",
+      "sc_k": "dc",
+      "hdc": "half treble",
+      "hdc_k": "htr",
+      "dc": "treble",
+      "dc_k": "tr",
+      "tr": "double treble",
+      "tr_k": "dtr",
+      "slst": "slip stitch",
+      "slst_k": "ss",
+      "yo": "yarn round hook",
+      "yo_k": "yrh",
+      "bindoff": "cast off",
+      "bindingoff": "casting off",
+      "boundoff_edge": "cast-off edge",
+      "stockinette": "stocking stitch",
+      "gauge": "tension",
+      "fiberfill": "toy stuffing",
+      "color": "colour",
+      "colors": "colours",
+      "colored": "coloured",
+      "yarn_dk": "DK (8-ply)",
+      "yarn_worsted": "aran (10-ply)",
+      "yarn_ami": "4-ply or DK",
+      "hook_4": "4 mm",
+      "hook_35": "3.5 mm",
+      "hook_35_4": "3.5–4 mm",
+      "hook_25_3": "2.5–3 mm",
+      "needles_5": "5 mm",
+      "cm_15": "15 cm",
+      "cm_20": "20 cm",
+      "cm_70": "70 cm"
+    }
+  },
+  "seviye": {
+    "Başlangıç": "Beginner",
+    "Orta": "Intermediate",
+    "İleri": "Advanced",
+    "Her seviye": "All levels"
+  },
+  "dal": {
+    "tig": "Crochet",
+    "sis": "Knitting",
+    "amigurumi": "Amigurumi",
+    "diger": "Craft"
+  }
+}
