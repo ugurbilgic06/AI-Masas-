@@ -14,6 +14,7 @@ import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik } from "../cekirdek/platform";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import { Kamera } from "./kamera";
+import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
 
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
@@ -62,6 +63,8 @@ type Olay = {
   delta?: string;
   d?: string;
   kare_ms?: number;
+  kare_esik?: number;
+  kare_max_ms?: number;
   kalan_sn?: number;
   kota?: boolean;
   kod?: string;
@@ -102,6 +105,11 @@ export class Ders {
   private hazir = false;
   private deneme = 0;
   private kareMs = 2000;
+  // Hareket algılama (sunucu ayarı): eşik 0 ise her kare gider (1.0 davranışı).
+  private kareEsik = 0;
+  private kareMaxMs = 6000;
+  private sonIz: Uint8Array | null = null;
+  private sonKareT = 0;
   private kalanBaz = 0;
   private kalanT = Date.now();
   private sonKonusma = Date.now();
@@ -245,6 +253,9 @@ export class Ders {
         this.hazir = true;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
+        this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
+        this.kareMaxMs = Math.max(this.kareMs, x.kare_max_ms || 6000);
+        this.sonIz = null; // yeni bağlantıda ilk kare hemen gider
         if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
         this.kalanT = Date.now();
         this.baslaT ||= Date.now();
@@ -337,8 +348,18 @@ export class Ders {
       if (this.bitirildi || this.hal !== "canli") return;
       const konusuyor = Date.now() - this.sonKonusma < 2500;
       if (this.hazir && !document.hidden && !this.yakinSayim) {
-        const k = this.kamera.kare(640, 0.6);
-        if (k) this.gonder({ type: "kare", d: k });
+        // Görüntü durgunsa kare atlanır; konuşurken en geç 3 sn, değilse kare_max_ms'de bir yine gider.
+        const simdi = Date.now();
+        const iz = this.kareEsik > 0 ? this.kamera.iz() : null;
+        const sinir = konusuyor ? Math.min(3000, this.kareMaxMs) : this.kareMaxMs;
+        if (hareketVar(this.sonIz, iz, this.kareEsik) || simdi - this.sonKareT >= sinir) {
+          const k = this.kamera.kare(640, 0.6);
+          if (k) {
+            this.gonder({ type: "kare", d: k });
+            this.sonIz = iz;
+            this.sonKareT = simdi;
+          }
+        }
       }
       this.kareZ = window.setTimeout(tur, konusuyor ? Math.min(1000, this.kareMs) : this.kareMs);
     };
@@ -365,7 +386,12 @@ export class Ders {
     const goster = this.bekleyenNot ?? not;
     this.bekleyenNot = null;
     if (goster) this.notCiz(goster);
-    if (foto) this.gonder({ type: "yakin", d: foto });
+    if (foto) {
+      this.gonder({ type: "yakin", d: foto });
+      // Hoca net fotoğrafı az önce gördü: sıradaki olağan kare yeniden hareket ya da süre bekler.
+      this.sonIz = this.kareEsik > 0 ? this.kamera.iz() : null;
+      this.sonKareT = Date.now();
+    }
   }
 
   private arac(x: Olay) {
@@ -511,6 +537,7 @@ export class Ders {
 
   async kameraCevir() {
     if (!(await this.kamera.cevir())) this.uyar("Kamera değiştirilemedi.");
+    this.sonIz = null; // yeni kameranın ilk karesi hemen gitsin
     this.ayna = this.kamera.yon === "user";
   }
 

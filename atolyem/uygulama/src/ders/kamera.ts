@@ -2,6 +2,9 @@
 
 export type Yon = "user" | "environment";
 
+const IZ_G = 32;
+const IZ_Y = 18;
+
 const goruntu = (yon: Yon) => ({ facingMode: yon, width: { ideal: 1280 }, height: { ideal: 720 } });
 
 export class Kamera {
@@ -59,20 +62,29 @@ export class Kamera {
     return c.toDataURL("image/jpeg", kalite).split(",")[1] ?? null;
   }
 
-  /** Ortalama parlaklık (0-255). Masa kontrolünde ışık yeterli mi diye bakılır. */
-  isik(): number | null {
+  /** Görüntünün 32×18 gri küçük resmi (0-255): ışık ölçümü ve hareket algılama için. */
+  iz(): Uint8Array | null {
     const v = this.video;
     if (!v || !v.videoWidth) return null;
     const c = this.kucuk;
-    c.width = 32;
-    c.height = 18;
+    c.width = IZ_G;
+    c.height = IZ_Y;
     const g = c.getContext("2d", { willReadFrequently: true });
     if (!g) return null;
-    g.drawImage(v, 0, 0, 32, 18);
-    const d = g.getImageData(0, 0, 32, 18).data;
+    g.drawImage(v, 0, 0, IZ_G, IZ_Y);
+    const d = g.getImageData(0, 0, IZ_G, IZ_Y).data;
+    const iz = new Uint8Array(IZ_G * IZ_Y);
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) iz[j] = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    return iz;
+  }
+
+  /** Ortalama parlaklık (0-255). Masa kontrolünde ışık yeterli mi diye bakılır. */
+  isik(): number | null {
+    const iz = this.iz();
+    if (!iz) return null;
     let t = 0;
-    for (let i = 0; i < d.length; i += 4) t += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-    return t / (d.length / 4);
+    for (const x of iz) t += x;
+    return t / iz.length;
   }
 
   kapat() {
