@@ -204,6 +204,47 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     await ctx.close();
   }
 
+  // 6) Uygulama kapalıyken neden, başlat düğmesinin hemen üstünde ve ekranda görünür
+  await ayar({ uygulama_acik: "0" });
+  {
+    const { ctx, page } = await yeniSayfa();
+    await page.goto(`${TABAN}/?uygulama=1&dil=tr`);
+    await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
+    await page.waitForSelector("#servis-hata:not([hidden])", { timeout: 5000 });
+    const kutu = await page.locator("#servis-hata").boundingBox();
+    const dugme = await page.locator("#basla").boundingBox();
+    yaz("kapalıyken neden ilk bakışta görünür", kutu && dugme && kutu.y + kutu.height <= 844 && kutu.y < dugme.y && (await page.isDisabled("#basla")), `${(await page.textContent("#servis-hata")).trim()} · y=${kutu && Math.round(kutu.y)}`);
+    await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u9-kapali.png" });
+    await ctx.close();
+  }
+  await ayar({ uygulama_acik: "1" });
+
+  // 7) Prova sürerken sayfa arka plana geçerse prova hemen kapanır (telefonda dakika boşa gitmesin)
+  {
+    const { ctx, page } = await yeniSayfa();
+    let wsKapandi = false;
+    page.on("websocket", (w) => { if (w.url().includes("/api/canli")) w.on("close", () => (wsKapandi = true)); });
+    await page.goto(`${TABAN}/?uygulama=1&uye=test-ek-0001&dil=tr`);
+    await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
+    await page.click("#basla");
+    await page.waitForSelector("#ekran-izin:not([hidden])");
+    await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.click("#izin-kabul");
+    await page.waitForFunction(() => ["dinliyor", "konusuyor"].includes(document.querySelector("#durum").dataset.durum), null, { timeout: 15000 });
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => {
+      Object.defineProperty(document, "hidden", { value: true, configurable: true });
+      Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await page.waitForSelector("#ekran-mesaj:not([hidden])", { timeout: 5000 });
+    await page.waitForTimeout(800);
+    const metin = await page.textContent("#mesaj-metin");
+    yaz("arka planda prova kapanır, bağlantı kesilir", metin.startsWith("Sayfadan ayrıldın") && wsKapandi, metin);
+    yaz("7. sayfada konsol hatası yok", page.hatalar.length === 0, page.hatalar.join(" / "));
+    await ctx.close();
+  }
+
   await tarayici.close();
   console.log(sonuc.join("\n"));
   console.log(sonuc.some((s) => s.startsWith("KALDI")) ? "SONUÇ: KALAN VAR" : "SONUÇ: HEPSİ GEÇTİ");

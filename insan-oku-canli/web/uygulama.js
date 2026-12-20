@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.2.3";
+const SURUM = "0.2.5";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -88,6 +88,8 @@ const M = {
     mesaj_baslik: "Prova durdu",
     izin_yok: "Kamera ve mikrofon izni olmadan prova başlamaz. Tarayıcı ayarlarından bu siteye kamera ve mikrofon izni verip tekrar dene.",
     izin_yok_uyg: "Kamera ve mikrofon izni olmadan prova başlamaz. Telefonunun Ayarlar bölümünden bu uygulamaya kamera ve mikrofon izni verip tekrar dene.",
+    arka_plan_uyg: "Uygulamadan ayrıldın; dakikaların boşa gitmesin diye provayı kapattık. Hazır olunca yeniden başlayabilirsin.",
+    arka_plan: "Sayfadan ayrıldın; süren boşa gitmesin diye provayı kapattık. Hazır olunca yeniden başlayabilirsin.",
     baglanti_yok: "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
     karne_yok: "Bu prova için karne çıkmadı. Biraz daha uzun bir prova dene.",
     sessiz_uyari: "Sessiz kaldın. Bir şey söylemezsen prova 30 saniye içinde duracak.",
@@ -164,6 +166,8 @@ const M = {
     mesaj_baslik: "Practice stopped",
     izin_yok: "Practice can't start without camera and microphone access. Allow both for this site in your browser settings and try again.",
     izin_yok_uyg: "Practice can't start without camera and microphone access. Allow both for this app in your phone's Settings and try again.",
+    arka_plan_uyg: "You left the app, so we closed the practice to save your minutes. Start again whenever you're ready.",
+    arka_plan: "You left the page, so we closed the practice to save your time. Start again whenever you're ready.",
     baglanti_yok: "Couldn't connect. Check your internet and try again.",
     karne_yok: "No report for this practice. Try a slightly longer one.",
     sessiz_uyari: "You've been quiet. If you don't say something, practice stops in 30 seconds.",
@@ -925,8 +929,15 @@ $$("[data-bildir]").forEach((b) => b.addEventListener("click", bildirAc));
 $("#bildir-pencere").addEventListener("close", () => {
   if ($("#bildir-pencere").returnValue === "gonder") bildirGonder();
 });
+// Telefonda uygulama ya da tarayıcı arka plana geçince kamera durur ama prova sunucuda sürer ve dakika harcanır:
+// kamera açılmış bir prova hemen kapatılır (izin penceresi sırasında değil). Masaüstünde sekme değiştirmek bitirmez.
+const ARKADA_BITIR = KABUK || (window.matchMedia && matchMedia("(pointer: coarse)").matches);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && PROVA && PROVA.ctx && PROVA.ctx.state === "suspended") PROVA.ctx.resume();
+  if (document.hidden) {
+    if (ARKADA_BITIR && PROVA && PROVA.akis && !PROVA.bitti) PROVA.bitir(t(KABUK ? "arka_plan_uyg" : "arka_plan"), "arka_plan");
+    return;
+  }
+  if (PROVA && PROVA.ctx && PROVA.ctx.state === "suspended") PROVA.ctx.resume();
 });
 
 metinleriYaz();
