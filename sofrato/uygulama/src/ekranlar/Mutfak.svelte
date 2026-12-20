@@ -11,6 +11,7 @@
     kayit,
     kesfeteGit,
     panelAc,
+    profileUyar,
     satisMumkun,
     servisMesaji,
     tarifBul,
@@ -81,7 +82,8 @@
   // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
   const VITRIN = ["viral", "hizli", "ev", "okul"];
   let raflar = $derived.by(() => {
-    const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST);
+    // Mutfak profiline uymayanlar (kaçınılan malzeme, diyet) vitrine çıkmaz; Keşfet'te hepsi görülebilir.
+    const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST && profileUyar(p));
     return VITRIN.map((id) => icerik.raflar.find((r) => r.id === id))
       .filter((raf) => !!raf)
       .map((raf) => ({
@@ -94,7 +96,7 @@
 
   // Kategori kutuları: dolu raflar (vitrindeki viral ve okul hariç), en çok 6.
   let kategoriler = $derived(
-    rafOzetleri(icerik.tarifler, icerik.raflar, (p) => !!tarifFoto(p))
+    rafOzetleri(icerik.tarifler.filter(profileUyar), icerik.raflar, (p) => !!tarifFoto(p))
       .filter((o) => o.sayi > 0 && o.raf.id !== "viral" && o.raf.id !== "okul")
       .slice(0, 6)
   );

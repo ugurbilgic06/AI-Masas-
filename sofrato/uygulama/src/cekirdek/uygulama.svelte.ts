@@ -12,6 +12,7 @@ import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
+import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
 import yedek from "../../../web/tarifler.json";
 
 export type Ekran = "mutfak" | "kesfet" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen";
@@ -35,6 +36,8 @@ export const ui = $state({
 });
 /** Keşfet ekranının arama ve süzgeçleri (ekrandan çıkıp dönünce korunur). */
 export const kesfet: Secim = $state(bosSecim());
+/** Keşfet'te "Profilime uygun" süzgeci: mutfak profilinde diyet ya da kaçınılan malzeme varsa açık başlar. */
+export const kesfetProfil = $state({ acik: true });
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, tarif: null as Tarif | null });
 /** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
 export const davet: Davet = $state({ acik: false });
@@ -68,6 +71,15 @@ export function servisMesaji(): string | null {
 }
 
 /** Bu tarif için seçilen porsiyon; seçilmediyse tarifin kişi sayısı. */
+/** Mutfak profili (diyet, kaçınılanlar, seviye): yalnız telefonda durur. */
+export const profil = (): Profil => profilTemizle(kayit.profil);
+export function profilYaz(p: Profil) {
+  kayit.profil = profilTemizle(p);
+  kaydet();
+}
+/** Tarif mutfak profiline uyuyor mu (profil boşsa hep evet). */
+export const profileUyar = (p: Tarif): boolean => uyuyorMu(p, profil());
+
 export const kisiOku = (p: Tarif): number => kayit.kisi?.[p.id] ?? p.kisi ?? 2;
 export function kisiYaz(p: Tarif, n: number) {
   kayit.kisi ??= {};
@@ -318,6 +330,7 @@ export function dersBaslat(p: Tarif) {
     ilerleme: il,
     kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 600,
     kisi: p.kisi ? kisiOku(p) : 0,
+    profil: profil(),
     kaydet,
     bitti: dersBitti,
     notEkle: (metin, adim) => {

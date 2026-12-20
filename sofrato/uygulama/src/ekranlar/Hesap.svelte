@@ -1,7 +1,10 @@
 <script lang="ts">
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
+  import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
+  import { etiketAdi } from "../icerik/tipler";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -37,6 +40,20 @@
   function kulaklik() {
     kayit.ayar.kulaklik = !kayit.ayar.kulaklik;
     kaydet();
+  }
+
+  // Mutfak profili: değişiklik hemen kaydedilir; vitrin, Keşfet, Dolap ve şef buna göre davranır.
+  const pr = $derived(profil());
+  function diyetSec(d: Diyet | null) {
+    profilYaz({ ...pr, diyet: d ?? undefined });
+  }
+  function seviyeSec(s: Seviye) {
+    // Seçili seviyeye yeniden dokunmak seçimi kaldırır.
+    profilYaz({ ...pr, seviye: pr.seviye === s ? undefined : s });
+  }
+  function kacinDegistir(a: string) {
+    const v = pr.kacin ?? [];
+    profilYaz({ ...pr, kacin: v.includes(a) ? v.filter((x) => x !== a) : [...v, a] });
   }
 
   // Bildirim izni reddedildiyse telefon ayarlarından açılması gerekir.
@@ -151,6 +168,46 @@
         </button>
       {/if}
     </div>
+  </section>
+
+  <section class="bolum profil">
+    <h3 class="h3 baslik">Mutfak profilim</h3>
+    <div class="grup">
+      <div class="satir dikey">
+        <span class="dolgu" id="profil-beslenme">Beslenme</span>
+        <span class="segment uclu" role="radiogroup" aria-labelledby="profil-beslenme">
+          <button role="radio" aria-checked={!pr.diyet} class={{ sec: !pr.diyet }} onclick={() => diyetSec(null)}>Hepsi</button>
+          {#each DIYETLER as d (d)}
+            <button role="radio" aria-checked={pr.diyet === d} class={{ sec: pr.diyet === d }} onclick={() => diyetSec(d)}>{etiketAdi(d)}</button>
+          {/each}
+        </span>
+      </div>
+
+      <div class="satir dikey">
+        <span class="dolgu" id="profil-seviye">
+          Seviyem
+          <small>Şef anlatımını buna göre ayarlar.</small>
+        </span>
+        <span class="segment uclu" role="radiogroup" aria-labelledby="profil-seviye">
+          {#each SEVIYELER as sv (sv)}
+            <button role="radio" aria-checked={pr.seviye === sv} class={{ sec: pr.seviye === sv }} onclick={() => seviyeSec(sv)}>{sv}</button>
+          {/each}
+        </span>
+      </div>
+
+      <div class="satir dikey">
+        <span class="dolgu" id="profil-kacin">
+          Kaçındığım malzemeler
+          <small>Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.</small>
+        </span>
+        <div class="cipler" role="group" aria-labelledby="profil-kacin">
+          {#each KACINILANLAR as a (a)}
+            <button class={["cip", { sec: !!pr.kacin?.includes(a) }]} aria-pressed={!!pr.kacin?.includes(a)} onclick={() => kacinDegistir(a)}>{etiketAdi(a)}</button>
+          {/each}
+        </div>
+      </div>
+    </div>
+    <p class="profil-not">Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.</p>
   </section>
 
   <section class="bolum">
@@ -384,6 +441,65 @@
     background: var(--beyaz);
     color: var(--murekkep);
     font-weight: 720;
+  }
+
+  /* Mutfak profili: etiket üstte, seçimler tam genişlikte altta. */
+  .satir.dikey {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+  }
+
+  .grup > .satir.dikey + .satir.dikey {
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .segment.uclu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .segment.uclu button {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+
+  .cipler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cip {
+    min-height: 40px;
+    padding: 8px 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--cizgi);
+    border-radius: 99px;
+    background: var(--beyaz);
+    color: var(--ikincil);
+    font-family: var(--govde);
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.2;
+    transition:
+      background-color var(--hizli) var(--egri),
+      border-color var(--hizli) var(--egri),
+      color var(--hizli) var(--egri);
+  }
+
+  .cip.sec {
+    border-color: var(--vurgu);
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
+    font-weight: 720;
+  }
+
+  .profil-not {
+    margin: 10px 4px 0;
+    color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.45;
   }
 
   .anahtar {

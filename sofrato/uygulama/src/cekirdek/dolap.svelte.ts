@@ -2,11 +2,12 @@
 // Malzeme listesi telefonda durur; şefin önerisi istenince sunucu üzerinden modele gider, saklanmaz.
 
 import { dolapIste, type DolapOneri } from "./api";
-import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit } from "./uygulama.svelte";
+import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit, profil, profileUyar } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { sadelestir } from "../icerik/kesfet";
 import { eslestir, malzemeAdi, type Eslesme } from "../icerik/malzemeler";
 import type { Tarif } from "../icerik/tipler";
+import { profilGonder } from "../icerik/profil";
 
 export type { DolapOneri, Eslesme };
 
@@ -19,7 +20,7 @@ const EN_COK_TARIF = 20;
 export const dolap = $state({ bekliyor: null as null | "oneri" | number, hata: "" });
 
 const veri = () => (kayit.dolap ??= { malzemeler: [], temel: true });
-const imza = () => JSON.stringify([malzemeler().map(sadelestir).sort(), temelVar(), tercih()]);
+const imza = () => JSON.stringify([malzemeler().map(sadelestir).sort(), temelVar(), tercih(), profilGonder(profil())]);
 
 export const malzemeler = (): string[] => kayit.dolap?.malzemeler ?? [];
 export const temelVar = (): boolean => kayit.dolap?.temel ?? true;
@@ -69,7 +70,8 @@ export function tercihSec(t: string) {
 }
 
 /** Katalogdan dolabınla yapılabilecek tarifler (az eksik önde). */
-export const eslesenler = (): Eslesme[] => eslestir(icerik.tarifler, malzemeler(), temelVar());
+/** Dolaptakilerle yapılabilecek katalog tarifleri; mutfak profiline uymayanlar listeye girmez. */
+export const eslesenler = (): Eslesme[] => eslestir(icerik.tarifler.filter(profileUyar), malzemeler(), temelVar());
 
 /** Şefin önerileri açık mı (sunucu ayarı). Kapalıyken yalnız katalog eşleşmeleri görünür. */
 export const sefOnerisiAcik = (): boolean => durum.dolap?.acik !== false;
@@ -88,7 +90,7 @@ export async function sefOnersin(): Promise<void> {
   }
   dolap.bekliyor = "oneri";
   dolap.hata = "";
-  const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih() });
+  const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih(), profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.oneriler?.length) {
     dolap.hata = r.neden ?? "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?";
@@ -109,7 +111,7 @@ export async function oneriyiPisir(i: number): Promise<void> {
   if (hazir) return git("tarif", hazir);
   dolap.bekliyor = i;
   dolap.hata = "";
-  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt } });
+  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt }, profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.tarif) {
     dolap.hata = r.neden ?? "Tarif şu an hazırlanamadı. Bir daha dener misin?";

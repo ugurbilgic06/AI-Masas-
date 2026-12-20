@@ -4,6 +4,7 @@
 import { rastgeleId } from "./yardimci";
 import type { Katalog, Tarif } from "../icerik/tipler";
 import type { DolapOneri } from "./api";
+import type { Profil } from "../icerik/profil";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
 export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
@@ -26,6 +27,8 @@ export type Kayit = {
   /** Dolap: elindeki malzemeler, "temel malzemeler var" anahtarı, tercih ve şefin son önerileri. imza: önerilerin
    *  hangi malzemelerle istendiği (malzemeler değişince öneriler "eski" görünür). */
   dolap?: { malzemeler: string[]; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
+  /** Mutfak profili: diyet, kaçınılan malzemeler, seviye. Yalnız bu telefonda durur; şefe istekle birlikte gider. */
+  profil?: Profil;
 };
 
 const ANAHTAR = "sofrato";

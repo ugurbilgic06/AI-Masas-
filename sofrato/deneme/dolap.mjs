@@ -3,7 +3,7 @@
 // Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs <çıktı klasörü>
 // Seçiciler sınıf adları ve window.__sofrato kancasıdır; görünen yazılardan yalnız düğme adları kullanılır.
 import { createRequire } from "node:module";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
@@ -69,6 +69,8 @@ async function cek(ad) {
 }
 let gecen = 0;
 const kalan = [];
+const katalog = JSON.parse(readFileSync(new URL("../web/tarifler.json", import.meta.url), "utf8"));
+const tatliSayisi = katalog.tarifler.filter((p) => p.raf === "tatli" || (p.raflar || []).includes("tatli")).length;
 function kontrol(ad, kosul, ayrinti = "") {
   if (kosul) gecen++;
   else kalan.push(ad + (ayrinti ? ` (${ayrinti})` : ""));
@@ -119,7 +121,7 @@ await bekle(600);
 kontrol("kategori kutusu Keşfet'i o rafla açar", (await ekran()) === "kesfet" && (await s(() => window.__sofrato.kesfet.raf)) === "tatli");
 kontrol("Keşfet sekmesi etkin", (await sekme("Keşfet").getAttribute("aria-current")) === "page");
 const tatlilar = await page.locator(".tarif-satiri").count();
-kontrol("Tatlı rafında 2 tarif", tatlilar === 2, `${tatlilar}`);
+kontrol(`Tatlı rafında ${tatliSayisi} tarif`, tatlilar === tatliSayisi, `${tatlilar}`);
 await cek("kesfet-raf");
 await page.locator(".suzgecler .suzgec.etkin").first().click();
 await bekle(500);

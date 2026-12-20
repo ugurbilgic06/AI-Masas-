@@ -15,6 +15,7 @@ import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
 import { SERBEST, type Tarif } from "../icerik/tipler";
+import { profilGonder, type Profil } from "../icerik/profil";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
@@ -41,6 +42,8 @@ export type DersBaglami = {
   kalanSn: number;
   /** Kaç kişilik pişiriliyor (tarifte kişi yoksa 0). */
   kisi: number;
+  /** Mutfak profili: şef diyete, kaçınılan malzemelere ve seviyeye göre konuşur. */
+  profil?: Profil;
   kaydet(): void;
   bitti(s: Sonuc): void;
   notEkle(metin: string, adim: number | null): void;
@@ -237,6 +240,7 @@ export class Ders {
       surum: SURUM,
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
+    for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;
     // Yeniden bağlanan şef çalışan zamanlayıcıları bilsin: "etiket|kalan_sn;…" (en çok 3).

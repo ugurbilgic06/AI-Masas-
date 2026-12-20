@@ -4,8 +4,12 @@
     git,
     icerik,
     kaydirmaYeri,
-    kesfet
+    kesfet,
+    kesfetProfil,
+    profil,
+    profileUyar
   } from "../cekirdek/uygulama.svelte";
+  import { profilSuzer } from "../icerik/profil";
   import {
     bosSecim,
     DIYETLER,
@@ -31,12 +35,23 @@
     icerik.raflar.find((raf) => raf.id === kesfet.raf)
   );
 
+  // Mutfak profilinde diyet ya da kaçınılan malzeme varsa "Profilime uygun" süzgeci görünür (açık başlar).
+  const profilVar = $derived(profilSuzer(profil()));
+  const profilSuzgeci = $derived(profilVar && kesfetProfil.acik);
+  const liste = $derived(profilSuzgeci ? icerik.tarifler.filter(profileUyar) : icerik.tarifler);
+  const gizli = $derived(profilSuzgeci ? icerik.tarifler.length - liste.length : 0);
+
   const kategoriler = $derived(
-    rafOzetleri(icerik.tarifler, icerik.raflar, (p) => !!tarifFoto(p))
+    rafOzetleri(liste, icerik.raflar, (p) => !!tarifFoto(p))
   );
 
   // Seçim yokken de tarifAra: "Kendi yemeğin" listede yer almaz, sıra katalog sırası.
-  const sonuclar = $derived(tarifAra(icerik.tarifler, icerik.raflar, kesfet));
+  const sonuclar = $derived(tarifAra(liste, icerik.raflar, kesfet));
+
+  function profilSuzgeciDegistir() {
+    kesfetProfil.acik = !kesfetProfil.acik;
+    basaKaydir("kesfet");
+  }
 
   function kategoriSec(id: string) {
     kesfet.raf = id;
@@ -179,6 +194,20 @@
         role="group"
         aria-label="Tarif süzgeçleri"
       >
+        {#if profilVar}
+          <button
+            type="button"
+            class={["suzgec", { etkin: kesfetProfil.acik }]}
+            aria-pressed={kesfetProfil.acik}
+            aria-label={kesfetProfil.acik && gizli ? `Profilime uygun: profiline uymayan ${gizli} tarif gizli` : "Profilime uygun"}
+            onclick={profilSuzgeciDegistir}
+          >
+            <span class="suzgec-ic">Profilime uygun</span>
+          </button>
+
+          <span class="ayrac" aria-hidden="true"></span>
+        {/if}
+
         {#if kesfet.raf}
           <button
             type="button"

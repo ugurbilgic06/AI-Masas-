@@ -10,10 +10,12 @@
     kisiYaz,
     paylasimAc,
     servisMesaji,
-    ui
+    ui,
+    profil
   } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { etiketAdi } from "../icerik/tipler";
+  import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
   import {
     KISI_EN_AZ,
@@ -26,6 +28,8 @@
 
   let p = $derived(ui.tarif as Tarif);
   let kare = $derived(p.desen ? kareAl(p.id) : null);
+  // Mutfak profiline uymuyorsa (kaçınılan malzeme ya da diyet) başlığın altında kısa uyarı.
+  let profilUyarisi = $derived(p.id === "serbest" ? "" : uyumsuzlukMetni(uyumsuzluk(p, profil())));
   let kisi = $derived(kisiOku(p));
   let olcek = $derived(oran(p, kisi));
   let ilerleme = $derived(ilerlemeOku(p.id));
@@ -116,6 +120,13 @@
           <p>{p.alt}</p>
         {/if}
       </header>
+
+      {#if profilUyarisi}
+        <p class="profil-uyari" role="note">
+          <Simge ad="uyari" boyut={18} />
+          <span>{profilUyarisi}</span>
+        </p>
+      {/if}
 
       {#if bilgiler.length}
         <dl class="bilgiler">
@@ -601,6 +612,24 @@
   .diyet li {
     background: var(--basari-zemin);
     color: var(--basari);
+  }
+
+  .profil-uyari {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .profil-uyari > :global(svg) {
+    flex: none;
+    margin-top: 1px;
   }
 
   .guvenlik {

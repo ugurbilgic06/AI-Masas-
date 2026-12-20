@@ -149,7 +149,15 @@ export async function sunucudaSil(cihaz: string): Promise<boolean> {
 /** Şefin dolaba göre önerisi. tarif_id: öneri tarife çevrildiyse telefondaki tarifin kimliği (yalnız uygulamada). */
 export type DolapOneri = { baslik: string; alt: string; sure_dk: number; seviye: string; kullanilan: string[]; eksik: string[]; tarif_id?: string };
 export type DolapSonucu = { ok: boolean; kod?: string; neden?: string; oneriler?: DolapOneri[]; tarif?: Tarif };
-type DolapGovde = { cihaz: string; malzemeler: string[]; temel: boolean; tercih?: string; oneri?: { baslik: string; alt: string } };
+type DolapGovde = {
+  cihaz: string;
+  malzemeler: string[];
+  temel: boolean;
+  tercih?: string;
+  oneri?: { baslik: string; alt: string };
+  /** Mutfak profili (diyet, kaçınılanlar virgülle, seviye); sunucuda saklanmaz. */
+  profil?: { diyet?: string; kacin?: string; seviye?: string };
+};
 
 /** Dolap: "oneri" 4 yemek önerisi, "tarif" seçilen öneriden adım adım tarif. Model 5-20 sn sürebilir. */
 export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Promise<DolapSonucu> {

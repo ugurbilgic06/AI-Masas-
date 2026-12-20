@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.1";
+const SURUM = "0.3.2";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -204,6 +204,37 @@ function zamanMetni(ham) {
     .join("; ");
 }
 
+// Mutfak profili: uygulama telefonda saklar, canlı şef sorgusu ve dolap isteğiyle gönderir. Burada yalnız o isteğin
+// talimatına girer; hiçbir yere yazılmaz. Değerler sözlükle sınırlı (serbest yazı modele gitmez).
+const PROFIL_DIYET = ["vejetaryen", "vegan"];
+const PROFIL_SEVIYE = ["Çırak", "Kalfa", "Usta"];
+const PROFIL_KACIN = ["gluten", "süt", "yumurta", "balık", "kabuklu deniz ürünü", "kuruyemiş", "yer fıstığı", "susam", "soya", "hardal", "kereviz"];
+function profilOku(x) {
+  const g = x && typeof x === "object" ? x : {};
+  const diyet = PROFIL_DIYET.includes(g.diyet) ? g.diyet : "";
+  const seviye = PROFIL_SEVIYE.includes(g.seviye) ? g.seviye : "";
+  const istenen = String(g.kacin || "").split(",").map((a) => a.trim());
+  const kacin = PROFIL_KACIN.filter((a) => istenen.includes(a));
+  return diyet || seviye || kacin.length ? { diyet, seviye, kacin } : null;
+}
+const SEVIYE_NOTU = {
+  Çırak: "Kullanıcı mutfakta yeni (Çırak): terimleri bir kez kısaca açıkla, bıçak tutuşunu ve ateş ayarını biraz daha ayrıntılı anlat, sık cesaretlendir.",
+  Kalfa: "Kullanıcı ev mutfağında rahat (Kalfa): temel şeyleri anlatma, püf noktalarına odaklan.",
+  Usta: "Kullanıcı deneyimli (Usta): kısa ve teknik konuş, bildiği temel şeyleri anlatma; isterse teknik inceliklere gir.",
+};
+function profilMetni(p, tarif) {
+  if (!p) return "";
+  const satirlar = [];
+  if (p.diyet === "vegan") satirlar.push("Beslenme: vegan. Hayvansal ürün (et, tavuk, balık, süt, yumurta, bal, tereyağı) gerekirse bitkisel ikame öner.");
+  else if (p.diyet === "vejetaryen") satirlar.push("Beslenme: vejetaryen. Et, tavuk, balık ya da et suyu gerekirse ikame öner (ör. et suyu yerine sebze suyu ya da su).");
+  if (p.kacin.length) {
+    const tarifte = (tarif.alerjen || []).filter((a) => p.kacin.includes(a));
+    satirlar.push(`Kaçındığı malzemeler: ${p.kacin.join(", ")}.${tarifte.length ? ` Bu tarifte ${tarifte.join(", ")} var: pişirmeye başlarken bir kez kısaca hatırlat ve uygun ikame öner.` : ""} Önerdiğin ikamelerde bunları kullanma. Nedenini sorma; tıbbi tavsiye verme, ciddi alerjide paket etiketlerini kontrol etmesini söyle.`);
+  }
+  if (p.seviye) satirlar.push(SEVIYE_NOTU[p.seviye]);
+  return satirlar.length ? `Kullanıcının mutfak profili:\n- ${satirlar.join("\n- ")}\n` : "";
+}
+
 function talimat(tarif, adim, devam, ek = {}) {
   const serbest = tarif.id === "serbest";
   const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
@@ -253,7 +284,7 @@ ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
@@ -981,6 +1012,7 @@ Kurallar:
 - Eksik en çok 2 malzeme olsun ve küçük şeyler olsun (maydanoz, limon, bir kutu krema gibi); ana malzeme eksik olmasın. "temel" evet ise şunları var say, eksik yazma: ${DOLAP_TEMEL}.
 - Çeşitli öner: farklı türler (çorba, ana yemek, kahvaltılık, tatlı, salata, makarna...) ve farklı süreler; en az biri 30 dakikanın altında olsun. Bilinen, sevilen Türk ev yemeklerini önce düşün; uygun düşerse bir dünya mutfağı önerisi ekle.
 - "tercih" doluysa kullanıcının isteğidir (hızlı, hafif, tatlı, misafir...); ona uy.
+- "profil" varsa uy: "kacin" listesindekileri hiçbir öneride kullanma, eksik olarak da yazma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır); "diyet" vejetaryense et, tavuk, balık ve et suyu yok; vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise kolay yemekler öner.
 - baslik: yemeğin bilinen kısa adı (en çok 40 karakter). alt: neden iyi bir seçim, tek satır (en çok 70 karakter). sure_dk: toplam dakika. seviye: Çırak, Kalfa ya da Usta. kullanilan: listeden kullanılan malzemeler, kullanıcının yazdığı gibi. eksik: alınması gerekenler (yoksa boş liste).
 - Listede yemek olmayan ya da anlamsız bir şey varsa yok say; yalnız gerçek yemekler öner. Tavuk, kıyma, balık ve yumurtayla güvenle pişen yemekleri seç.`;
 const DOLAP_TARIF_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemelerle senin önerdiğin bir yemeği pişirecek. Bu yemeği Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevir.
@@ -988,6 +1020,7 @@ const DOLAP_TARIF_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki 
 Kurallar:
 - Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
 - Tarif 2 kişilik olsun; miktarları 2 kişiye göre ver.
+- "profil" varsa uy: "kacin" listesindekileri ve onları içeren malzemeleri kullanma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır), gerekirse ikame koy; "diyet" vejetaryense et, tavuk, balık ve et suyu yok, vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise adımları daha ayrıntılı anlat.
 - malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
 - adimlar: 3 ile 14 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
 - sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
@@ -1081,7 +1114,13 @@ async function dolapIstek(req, env, ctx, url, tur) {
   if (toplamN > ayar.dolap_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
   if (cihazN > ayar.dolap_cihaz_gunluk || agN > ayar.dolap_ag_gunluk) return json({ ok: false, kod: "tavan", neden: "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin." }, 429);
 
-  const istek = { malzemeler, temel: temel ? "evet" : "hayır", ...(tur === "oneri" ? { tercih: desenKes(g.tercih, 60) } : { yemek: oneri }) };
+  const profil = profilOku(g.profil);
+  const istek = {
+    malzemeler,
+    temel: temel ? "evet" : "hayır",
+    ...(tur === "oneri" ? { tercih: desenKes(g.tercih, 60) } : { yemek: oneri }),
+    ...(profil ? { profil: { ...(profil.diyet ? { diyet: profil.diyet } : {}), ...(profil.kacin.length ? { kacin: profil.kacin } : {}), ...(profil.seviye ? { seviye: profil.seviye } : {}) } } : {}),
+  };
   const t0 = Date.now();
   let r, j;
   try {
@@ -1545,6 +1584,7 @@ export class Oturum extends DurableObject {
       kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
       uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
       zaman: (q.get("zaman") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 200),
+      profil: profilOku({ diyet: q.get("diyet"), seviye: q.get("seviye"), kacin: q.get("kacin") }),
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -1920,7 +1960,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true })));
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -1956,7 +1996,7 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman };
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
