@@ -94,7 +94,7 @@ export async function sefOnersin(): Promise<void> {
   const r = await dolapIste("oneri", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), tercih: tercih(), profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.oneriler?.length) {
-    dolap.hata = r.neden ?? t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?");
+    dolap.hata = r.neden ? t(r.neden) : t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?");
     return;
   }
   const d = veri();
@@ -115,7 +115,7 @@ export async function oneriyiPisir(i: number): Promise<void> {
   const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik: o.baslik, alt: o.alt }, profil: profilGonder(profil()) ?? undefined });
   dolap.bekliyor = null;
   if (!r.ok || !r.tarif) {
-    dolap.hata = r.neden ?? t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
+    dolap.hata = r.neden ? t(r.neden) : t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
     return;
   }
   const p: Tarif = { ...r.tarif, desen: true, dolap: true };

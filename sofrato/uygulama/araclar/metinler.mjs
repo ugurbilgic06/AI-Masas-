@@ -149,6 +149,19 @@ function anahtarlar() {
       gez(parse(kod, { modern: true }));
     }
   }
+  // Sunucunun kullanıcıya gönderdiği iletiler (neden: "..."): uygulama ekranda t(neden) ile çevirir.
+  const sunucu = ts.createSourceFile("worker.js", readFileSync(join(KOK, "..", "sunucu", "worker.js"), "utf8"), ts.ScriptTarget.ES2022, true);
+  const sGez = (n) => {
+    if (ts.isPropertyAssignment(n) && ts.isIdentifier(n.name) && n.name.text === "neden") {
+      const topla = (x) => {
+        if (ts.isStringLiteral(x) && /^[A-ZÇĞİÖŞÜ]/.test(x.text) && !/OpenRouter|Yönetim|websocket/i.test(x.text)) ekle(x.text, "sunucu iletisi", "sunucu/worker.js");
+        ts.forEachChild(x, topla);
+      };
+      topla(n.initializer);
+    }
+    ts.forEachChild(n, sGez);
+  };
+  sGez(sunucu);
   return [...harita.values()]
     .sort((a, b) => (a.k < b.k ? -1 : 1))
     .map((x) => {

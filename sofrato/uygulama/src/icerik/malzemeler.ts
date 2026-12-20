@@ -4,7 +4,7 @@
 // "ya da" ile seçeneklere ayrılır; bir seçenekteki bütün kalemler elde varsa malzeme tamamdır. Kalemler bu
 // sözlükteki adlara çevrilir; sözlükte olmayan yazı olduğu gibi karşılaştırılır.
 
-import { t } from "../dil/dil";
+import { t, yerel } from "../dil/dil";
 import { sadelestir } from "./kesfet";
 import { malzemeOku, SERBEST, type Malzeme, type Tarif } from "./tipler";
 
@@ -186,11 +186,13 @@ function kalemleriBul(sade: string): Kalem[] {
 export function malzemeAdi(yazi: string): string {
   const sade = sadelestir(yazi);
   if (!sade) return "";
+  const dilde = dilAra.find((x) => x.sade === sade);
+  if (dilde) return dilde.tr;
   for (const k of KALEMLER) {
     const i = k.kelimeler.findIndex((w) => tekKelime(w).test(sade));
     if (i >= 0) return k.yazilis[i];
   }
-  return yazi.replace(/\s+/g, " ").trim().toLocaleLowerCase("tr").slice(0, 32);
+  return yazi.replace(/\s+/g, " ").trim().toLocaleLowerCase(yerel()).slice(0, 32);
 }
 
 /** Yazarken öneriler: sorguyla başlayan sözlük adları ve kelimeleri (eklenmiş olanlar hariç). */
@@ -198,6 +200,16 @@ export function malzemeOner(sorgu: string, elde: string[], n = 6): string[] {
   const q = sadelestir(sorgu);
   if (!q) return [];
   const var_ = new Set(elde.map(sadelestir));
+  if (dilAra.length) {
+    // Türkçe dışında: seçili dilin adları ve eş anlamlıları; dönen değer Türkçe sözlük adı (ekranda malzemeGoster).
+    const p = new Map<string, number>();
+    for (const x of dilAra) {
+      if (var_.has(sadelestir(x.tr))) continue;
+      const puan = x.sade.startsWith(q) ? 2 : x.sade.includes(" " + q) ? 1 : 0;
+      if (puan > (p.get(x.tr) ?? 0)) p.set(x.tr, puan);
+    }
+    return [...p].sort((a, b) => b[1] - a[1] || malzemeGoster(a[0]).localeCompare(malzemeGoster(b[0]), yerel())).slice(0, n).map((x) => x[0]);
+  }
   const puanli = new Map<string, number>();
   for (const k of KALEMLER) {
     k.kelimeler.forEach((w, i) => {
@@ -263,11 +275,12 @@ export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme
     const agirlik = yan ? 0.35 : 1;
     toplam += agirlik;
     let karsilandi = false;
-    for (const secenek of secenekler(sadelestir(m.ad))) {
+    const dilAdi = m.ad_tr ? " " + sadelestir(m.ad) + " " : "";
+    for (const secenek of secenekler(sadelestir(m.ad_tr ?? m.ad))) {
       const kalemler = kalemleriBul(secenek);
       const ok = kalemler.length
         ? kalemler.every((k) => eldeKalem.has(k.anahtar) || (temel && k.temel))
-        : serbest.some((s) => (" " + secenek + " ").includes(" " + s + " ") || (" " + s + " ").includes(" " + secenek + " "));
+        : serbest.some((s) => (" " + secenek + " ").includes(" " + s + " ") || (" " + s + " ").includes(" " + secenek + " ") || (!!dilAdi && dilAdi.includes(" " + s + " ")));
       if (ok) {
         karsilandi = true;
         for (const k of kalemler) if (eldeKalem.has(k.anahtar) && !k.temel) kullanilan.add(k.ad);
@@ -291,3 +304,27 @@ export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, enCo
     .filter((e) => e.kullanilan.length > 0 && e.eksik.length <= enCokEksik)
     .sort((a, b) => a.eksik.length - b.eksik.length || b.kullanilan.length - a.kullanilan.length || b.oran - a.oran);
 }
+
+// ---------- diğer diller ----------
+/** Seçili dilin dolap sözlüğü (web/diller/<dil>/malzemeler.json): Türkçe sözlük adı → dildeki adı ve eş anlamlıları.
+ *  Dolapta adlar Türkçe saklanır (tarif eşleştirmesi ve şef isteği Türkçe sözlükle çalışır); ekranda çevrilir. */
+export type DilSozlugu = Record<string, { ad: string; es?: string[] }>;
+let dilAd = new Map<string, string>();
+let dilAra: { tr: string; sade: string }[] = [];
+
+export function malzemeSozluguKur(s: DilSozlugu | null): void {
+  dilAd = new Map();
+  dilAra = [];
+  if (!s) return;
+  for (const [tr, v] of Object.entries(s)) {
+    if (!v || typeof v.ad !== "string" || !v.ad) continue;
+    dilAd.set(tr, v.ad);
+    for (const w of [v.ad, ...(Array.isArray(v.es) ? v.es : [])]) {
+      const sd = typeof w === "string" ? sadelestir(w) : "";
+      if (sd) dilAra.push({ tr, sade: sd });
+    }
+  }
+}
+
+/** Dolaptaki adın ekrandaki yazısı (sözlükte çevirisi yoksa olduğu gibi). */
+export const malzemeGoster = (ad: string): string => dilAd.get(ad) ?? ad;

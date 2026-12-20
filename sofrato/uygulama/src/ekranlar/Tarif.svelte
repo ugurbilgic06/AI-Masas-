@@ -62,7 +62,7 @@
       liste.push({ ad: t("Aktif süre"), deger: t("{0} dk", p.aktif_dk) });
     }
     if (p.seviye) {
-      liste.push({ ad: t("Seviye"), deger: p.seviye });
+      liste.push({ ad: t("Seviye"), deger: t(p.seviye) });
     }
     return liste;
   });

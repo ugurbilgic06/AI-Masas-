@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.0";
+const SURUM = "0.5.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -69,7 +69,7 @@ const TURLER = {
 };
 // Web'de canlı ders yok (Mirac, 19 Ara): site yalnız tanıtım sayfası ve yasal metinlerden oluşur.
 // Uygulama kendi dosyalarını pakette taşır; sunucudan yalnız API'yi kullanır.
-const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png", "/site.css"]);
+const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/privacy.html", "/terms.html", "/support.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png", "/site.css"]);
 // Site (tanıtım ve tarif sayfaları) için yazı tipleri, görseller ve tarif fotoğrafları
 const ACIK_KLASOR = ["/fontlar/", "/site/", "/tarifler/"];
 const acikMi = (yol) => ACIK_DOSYA.has(yol) || ACIK_KLASOR.some((k) => yol.startsWith(k));
@@ -81,6 +81,10 @@ const KISA_YOL = {
   "/kosullar": "/kosullar.html",
   "/destek": "/destek.html",
   "/veri-silme": "/destek.html",
+  "/privacy": "/privacy.html",
+  "/terms": "/terms.html",
+  "/support": "/support.html",
+  "/data-deletion": "/support.html",
 };
 
 // ---------- yardımcılar ----------
@@ -151,6 +155,58 @@ async function tarifler(env) {
 async function raflar(env) {
   await tarifler(env);
   return rafOnbellek;
+}
+
+// Çevrilmiş katalog (web/diller/<dil>/tarifler.json, çeviri işi üretir). Türkçe katalog esastır: çevirinin yalnız
+// yazıları alınır; adım ya da malzeme sayısı tutmayan (çeviriden sonra değişmiş) tarif Türkçe kalır.
+const dilOnbellek = new Map();
+const dilKodu = (x) => (typeof x === "string" && x !== "tr" && DILLER[x] ? x : "tr");
+async function dilKatalogu(env, dil) {
+  if (dil === "tr") return null;
+  const o = dilOnbellek.get(dil);
+  if (o && Date.now() - o.t < 120e3) return o.v;
+  let v = null;
+  try {
+    const r = await fetch(`${KAYNAK}/web/diller/${dil}/tarifler.json`, { cf: { cacheTtl: 60, cacheEverything: true } });
+    if (r.ok) {
+      const j = await r.json();
+      if (Array.isArray(j?.tarifler) && j.tarifler.length) v = { tarifler: new Map(j.tarifler.map((x) => [x.id, x])), raflar: new Map((Array.isArray(j.raflar) ? j.raflar : []).map((x) => [x.id, x])) };
+    }
+  } catch {}
+  if (!v && o?.v) v = o.v;
+  dilOnbellek.set(dil, { t: Date.now(), v });
+  return v;
+}
+function dilUygula(x, y) {
+  if (!y || (y.adimlar || []).length !== (x.adimlar || []).length || (y.malzemeler || []).length !== (x.malzemeler || []).length) return x;
+  const yazi = (v) => typeof v === "string" && v.trim().length > 0;
+  const z = { ...x };
+  for (const k of TARIF_METIN) if (yazi(x[k]) && yazi(y[k])) z[k] = y[k];
+  for (const k of LISTE_METIN) if (Array.isArray(x[k]) && Array.isArray(y[k]) && y[k].length === x[k].length && y[k].every(yazi)) z[k] = y[k];
+  z.malzemeler = (x.malzemeler || []).map((m, i) => {
+    const n = y.malzemeler[i];
+    const ad = typeof n === "string" ? n : n?.ad;
+    if (typeof m === "string") return yazi(ad) ? { ad, ad_tr: m, olcekleme: false } : m;
+    return { ...m, ...(yazi(ad) ? { ad, ad_tr: m.ad } : {}), ...(m.not && yazi(n?.not) ? { not: n.not } : {}) };
+  });
+  z.adimlar = (x.adimlar || []).map((a, i) => {
+    const b = y.adimlar[i] || {};
+    const yeni = { ...a };
+    for (const k of ADIM_METIN) if (yazi(a[k]) && yazi(b[k])) yeni[k] = b[k];
+    return yeni;
+  });
+  return z;
+}
+/** Uygulamanın kataloğu: dil Türkçe değilse çevrilmiş yazılarla (çevirisi olmayan tarif Türkçe kalır). */
+async function katalog(env, dil) {
+  const [tr, rf] = [await tarifler(env), await raflar(env)];
+  const k = await dilKatalogu(env, dil);
+  if (!k) return { tarifler: tr, raflar: rf, dil: "tr" };
+  return {
+    tarifler: tr.map((x) => dilUygula(x, k.tarifler.get(x.id))),
+    raflar: rf.map((r) => ({ ...r, ...(k.raflar.get(r.id)?.ad ? { ad: k.raflar.get(r.id).ad } : {}), ...(k.raflar.get(r.id)?.alt ? { alt: k.raflar.get(r.id).alt } : {}) })),
+    dil,
+  };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
@@ -251,12 +307,16 @@ function talimat(tarif, adim, devam, ek = {}) {
   else if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; kullanıcı bunu fark etmedi ve pişirme sürüyor. Selamlama yapma, kendini tanıtma, özet geçme; kullanıcı konuşunca ya da bir şey sorunca kaldığın yerden doğal biçimde devam et.";
   else if (devam) son = "Bu oturum kısa bir aradan ya da bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et.";
   if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
-  return `Sen Sofrato uygulamasının canlı şefisin. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, Türkçe konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+  const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
+  const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
+  return `Sen Sofrato uygulamasının canlı şefisin. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
-- Türkçe, sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
+- ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama kullanıcı Türkçe bilmiyor. ekrana_yaz metinleri ve zamanlayıcı etiketleri de ${DILLER[ek.dil]} olsun. Kullanıcı başka bir dilde konuşursa onun diline geç.` : "Yalnız Türkçe konuş; başka dile kayma (kullanıcı başka bir dilde konuşursa onun diline geç)."}
+- Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
 - Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
-- Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek.
+- Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme, yazma ya da altyazıya koyma.
+- ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp)." : ""}
 - Küçük başarıları kısa ve içten öv. Abartma.
 
 Görüntü kuralları:
@@ -352,7 +412,7 @@ const ana = {
       if (yol === "/api/dolap/tarif" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "tarif");
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
-      if (yol === "/api/tarifler") return json({ tarifler: await tarifler(env), raflar: await raflar(env) });
+      if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
@@ -919,7 +979,7 @@ async function desenIstek(req, env, ctx, url) {
       body: JSON.stringify({
         model: ayar.desen_model,
         messages: [
-          { role: "system", content: DESEN_TALIMAT },
+          { role: "system", content: DESEN_TALIMAT + yanitDili(dilKodu(g.dil)) },
           { role: "user", content: [{ type: "text", text: `Tarifin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
         ],
         response_format: { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
@@ -1034,12 +1094,18 @@ Kurallar:
 - baslik en çok 40, alt en çok 70 karakter.`;
 
 /** Kullanıcının yazdığı malzeme listesi: en çok 40 kalem, her biri en çok 40 karakter, tekrarsız. */
-function dolapMalzemeleri(x) {
+function dolapMalzemeleri(x, dil = "tr") {
   const liste = (Array.isArray(x) ? x : [])
     .filter((m) => typeof m === "string")
     .map((m) => desenKes(m.replace(/[\u0000-\u001f<>{}\[\]`"]/g, " "), 40))
     .filter(Boolean);
-  return [...new Set(liste.map((m) => m.toLocaleLowerCase("tr")))].slice(0, 40);
+  return [...new Set(liste.map((m) => (dil === "tr" ? m.toLocaleLowerCase("tr") : m.toLowerCase())))].slice(0, 40);
+}
+
+/** Türkçe dışında modelden gelen tarif ve önerilerin dili (sabit alanlar şemadaki Türkçe değerlerle kalır). */
+function yanitDili(dil) {
+  if (dil === "tr" || !DILLER[dil]) return "";
+  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dilim, tutam; uygulama kullanıcının ölçüsüne çevirir). Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
 }
 
 function dolapOneriTemizle(v) {
@@ -1101,7 +1167,8 @@ async function dolapIstek(req, env, ctx, url, tur) {
   const g = await req.json().catch(() => ({}));
   const cihaz = String(g.cihaz || "");
   if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
-  const malzemeler = dolapMalzemeleri(g.malzemeler);
+  const dil = dilKodu(g.dil);
+  const malzemeler = dolapMalzemeleri(g.malzemeler, dil);
   if (!malzemeler.length) return json({ ok: false, kod: "bos", neden: "Önce dolabına birkaç malzeme ekle." }, 400);
   const temel = g.temel !== false;
   const oneri = tur === "tarif" ? { baslik: desenKes(g.oneri?.baslik, 60), alt: desenKes(g.oneri?.alt, 120) } : null;
@@ -1136,7 +1203,7 @@ async function dolapIstek(req, env, ctx, url, tur) {
       body: JSON.stringify({
         model: ayar.dolap_model,
         messages: [
-          { role: "system", content: tur === "oneri" ? DOLAP_ONERI_TALIMAT : DOLAP_TARIF_TALIMAT },
+          { role: "system", content: (tur === "oneri" ? DOLAP_ONERI_TALIMAT : DOLAP_TARIF_TALIMAT) + yanitDili(dil) },
           { role: "user", content: JSON.stringify(istek) },
         ],
         response_format: { type: "json_schema", json_schema: { name: tur === "oneri" ? "dolap_oneri" : "dolap_tarif", strict: true, schema: tur === "oneri" ? DOLAP_ONERI_SEMA : DOLAP_TARIF_SEMA } },
@@ -1591,6 +1658,8 @@ export class Oturum extends DurableObject {
       uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
       zaman: (q.get("zaman") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 200),
       profil: profilOku({ diyet: q.get("diyet"), seviye: q.get("seviye"), kacin: q.get("kacin") }),
+      dil: dilKodu(q.get("dil")),
+      olcu: ["metrik", "abd"].includes(q.get("olcu")) ? q.get("olcu") : "",
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -1704,6 +1773,8 @@ export class Oturum extends DurableObject {
         return;
       }
     } else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
+    // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
+    if (!tarif.desen && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
     o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -1755,17 +1826,18 @@ export class Oturum extends DurableObject {
     };
     const yanitIste = (metin) => {
       s.istekT = Date.now();
-      yukariGonder({ type: "response.create", response: { instructions: metin } });
+      yukariGonder({ type: "response.create", response: { instructions: metin + (o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "") } });
     };
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
       gonder({ type: "sofrato.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
-      const ilk = tarif.id === "serbest"
+      const dilde = o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "";
+      const ilk = (tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla ve bugün ne pişirdiğini sor."
-        : "Kullanıcıyı tek kısa cümleyle selamla. Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.";
+        : "Kullanıcıyı tek kısa cümleyle selamla. Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
-      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.` } });
+      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
     };
 
     // ---- Yukarı bağlantı (OpenRouter Realtime) ----
@@ -1966,7 +2038,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil })));
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2002,7 +2074,7 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil };
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
@@ -2488,12 +2560,14 @@ async function ceviriKaynak(tur) {
 }
 
 // Tarifin çevrilecek alanları (birim, süre, miktar, etiket çevrilmez; uygulama onları kendi sözlüğüyle yazar).
-const TARIF_METIN = ["baslik", "alt", "guvenlik"];
+const TARIF_METIN = ["baslik", "alt"];
+// Yazı listeleri: aynı uzunlukta çevrilirse alınır.
+const LISTE_METIN = ["guvenlik", "ekipman"];
 const ADIM_METIN = ["baslik", "anlatim", "kontrol", "bak", "hedef", "kurtarma"];
 function tarifMetni(t) {
   const x = { id: t.id };
   for (const k of TARIF_METIN) if (typeof t[k] === "string" && t[k]) x[k] = t[k];
-  if (Array.isArray(t.ekipman) && t.ekipman.length) x.ekipman = t.ekipman;
+  for (const k of LISTE_METIN) if (Array.isArray(t[k]) && t[k].length) x[k] = t[k];
   x.malzemeler = (t.malzemeler || []).map((m) => (typeof m === "string" ? { ad: m } : { ad: m.ad, ...(m.not ? { not: m.not } : {}) }));
   x.adimlar = (t.adimlar || []).map((a) => Object.fromEntries(ADIM_METIN.filter((k) => typeof a[k] === "string" && a[k]).map((k) => [k, a[k]])));
   return x;
@@ -2502,12 +2576,12 @@ function tarifUygula(t, c) {
   if (!c || typeof c !== "object") return false;
   const yazi = (v) => typeof v === "string" && v.trim().length > 0;
   for (const k of TARIF_METIN) if (yazi(t[k]) && yazi(c[k])) t[k] = c[k];
-  if (Array.isArray(t.ekipman) && Array.isArray(c.ekipman) && c.ekipman.length === t.ekipman.length && c.ekipman.every(yazi)) t.ekipman = c.ekipman;
+  for (const k of LISTE_METIN) if (Array.isArray(t[k]) && Array.isArray(c[k]) && c[k].length === t[k].length && c[k].every(yazi)) t[k] = c[k];
   const ml = t.malzemeler || [];
   if (!Array.isArray(c.malzemeler) || c.malzemeler.length !== ml.length) return false;
   t.malzemeler = ml.map((m, i) => {
     const y = c.malzemeler[i] || {};
-    if (typeof m === "string") return yazi(y.ad) ? y.ad : m;
+    if (typeof m === "string") return yazi(y.ad) ? { ad: y.ad, ad_tr: m, olcekleme: false } : m;
     return { ...m, ...(yazi(y.ad) ? { ad: y.ad, ad_tr: m.ad } : {}), ...(m.not && yazi(y.not) ? { not: y.not } : {}) };
   });
   const ad = t.adimlar || [];

@@ -13,6 +13,7 @@ import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
+import { malzemeSozluguKur, type DilSozlugu } from "../icerik/malzemeler";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
@@ -212,7 +213,7 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
   if (!r) return { ok: false, mesaj: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   const { ok, neden, verildi, ...d } = r;
   if (d.acik !== undefined) Object.assign(davet, d);
-  if (!ok) return { ok: false, mesaj: neden || t("Kod kullanılamadı.") };
+  if (!ok) return { ok: false, mesaj: neden ? t(neden) : t("Kod kullanılamadı.") };
   titres("basari");
   if (verildi) {
     kayit.davet_odul = odulSayisi(davet);
@@ -227,6 +228,19 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
 // ---------- açılış ----------
 /** Uygulamayla gelen çevrilmiş kataloglar (yalnız seçili dil yüklenir; Türkçe `yedek`). */
 const DIL_KATALOG = import.meta.glob<{ default: Katalog }>("../../../web/diller/*/tarifler.json");
+const DIL_MALZEME = import.meta.glob<{ default: DilSozlugu }>("../../../web/diller/*/malzemeler.json");
+
+/** Türkçe dışında Dolap'ın malzeme sözlüğü (adlar dilde görünür, yazılanlar Türkçe sözlüğe eşlenir). */
+async function malzemeSozluguYukle() {
+  if (turkceMi()) return;
+  const yukle = DIL_MALZEME[`../../../web/diller/${dil()}/malzemeler.json`];
+  if (!yukle) return;
+  try {
+    malzemeSozluguKur((await yukle()).default ?? null);
+  } catch {
+    /* sözlük yoksa adlar Türkçe kalır */
+  }
+}
 
 /** ABD ölçüsünde tarif yazılarındaki °C'ler °F olur (miktarlar ekranda miktarYaz ile çevrilir). */
 function katalogHazirla(k: Katalog): Katalog {
@@ -255,7 +269,8 @@ async function yerelKatalog(): Promise<Katalog> {
 }
 
 export async function baslat() {
-  const yerel = katalogHazirla(await yerelKatalog());
+  const [yk] = await Promise.all([yerelKatalog(), malzemeSozluguYukle()]);
+  const yerel = katalogHazirla(yk);
   icerik.tarifler = yerel.tarifler;
   icerik.raflar = yerel.raflar;
   geriTusu(geri);
@@ -320,7 +335,7 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   }
   const r = await desenOkut(kayit.cihaz, gorseller);
   if (r.hak) durum.desen = r.hak;
-  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Tarif okunamadı. Bir daha dener misin?") };
+  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ? t(r.neden) : t("Tarif okunamadı. Bir daha dener misin?") };
   const p: Tarif = { ...r.tarif, desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();

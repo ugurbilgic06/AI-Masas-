@@ -45,7 +45,7 @@
         ? t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.", davetDk())
         : t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
     }
-    if (s.neden && s.kod !== "kullanici") return s.neden;
+    if (s.neden && s.kod !== "kullanici") return t(s.neden);
     return "";
   });
 

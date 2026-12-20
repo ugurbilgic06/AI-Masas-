@@ -1,5 +1,7 @@
 // Uygulamanın nerede çalıştığı ve sunucunun adresi. Ekranlar bu dosyayı doğrudan kullanmaz.
 
+import { turkceMi } from "../dil/dil";
+
 export const SURUM = "1.0.0";
 export const SUNUCU = "sofrato.vardan.systems";
 
@@ -28,4 +30,6 @@ export function eklenti<T>(ad: string): T | undefined {
 }
 
 export type YasalSayfa = "gizlilik" | "kosullar" | "destek";
-export const yasalAdres = (s: YasalSayfa) => `https://${SUNUCU}/${s}`;
+const INGILIZCE: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support" };
+/** Türkçe dışındaki dillerde İngilizce yasal sayfalar açılır. */
+export const yasalAdres = (s: YasalSayfa) => `https://${SUNUCU}/${turkceMi() ? s : INGILIZCE[s]}`;

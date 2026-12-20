@@ -20,7 +20,8 @@ import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
 
-import { t } from "../dil/dil";
+import { dil, t } from "../dil/dil";
+import { olcuSistemi } from "../icerik/olcu";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
 
@@ -239,6 +240,8 @@ export class Ders {
       devam: devam ? "1" : "0",
       platform: PLATFORM,
       surum: SURUM,
+      dil: dil(),
+      olcu: olcuSistemi(),
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
@@ -622,7 +625,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden || t("Pişirme bitti."), kod);
+    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod);
   }
 
   private kopukluk() {

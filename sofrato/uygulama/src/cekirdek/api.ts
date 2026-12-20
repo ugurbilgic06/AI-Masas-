@@ -4,7 +4,8 @@
 import { API, PLATFORM, SURUM } from "./ortam";
 import type { Katalog, Tarif } from "../icerik/tipler";
 
-import { t } from "../dil/dil";
+import { dil, t } from "../dil/dil";
+import { olcuSistemi } from "../icerik/olcu";
 export type Durum = {
   ok?: boolean;
   kalan_sn: number | null;
@@ -119,11 +120,11 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
     const r = await fetch(`${API}/api/desen`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cihaz, gorseller }),
+      body: JSON.stringify({ cihaz, gorseller, dil: dil() }),
       signal: iptal.signal,
     });
     const j = (await r.json()) as DesenSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Desen okunamadı. Bir daha dener misin?") };
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Tarif okunamadı. Bir daha dener misin?") };
   } catch {
     return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
@@ -170,7 +171,8 @@ export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Prom
     const r = await fetch(`${API}/api/dolap/${tur}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(govde),
+      // Şefin önerisi ve tarifi kullanıcının dilinde ve ölçü sisteminde gelir.
+      body: JSON.stringify({ ...govde, dil: dil(), olcu: olcuSistemi() }),
       signal: iptal.signal,
     });
     const j = (await r.json()) as DolapSonucu;

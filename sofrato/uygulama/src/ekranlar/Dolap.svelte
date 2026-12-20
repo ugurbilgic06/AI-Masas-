@@ -27,7 +27,8 @@
   } from "../cekirdek/dolap.svelte";
   import {
     GRUPLAR,
-    malzemeOner
+    malzemeOner,
+    malzemeGoster
   } from "../icerik/malzemeler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
@@ -211,7 +212,7 @@
       {/if}
 
       {#if seviye}
-        <span>{seviye}</span>
+        <span>{t(seviye)}</span>
       {/if}
     </span>
   {/if}
@@ -289,12 +290,12 @@
               <button
                 type="button"
                 class="cip tamamlama-cip"
-                aria-label={t("{0} ekle", ad)}
+                aria-label={t("{0} ekle", malzemeGoster(ad))}
                 onclick={() => ekle(ad, true)}
               >
                 <span class="cip-ic">
                   <Simge ad="arti" boyut={15} kalinlik={2} />
-                  <span>{ad}</span>
+                  <span>{malzemeGoster(ad)}</span>
                 </span>
               </button>
             {/each}
@@ -310,11 +311,11 @@
                 <button
                   type="button"
                   class="cip mevcut-cip"
-                  aria-label={t("{0} çıkar", ad)}
+                  aria-label={t("{0} çıkar", malzemeGoster(ad))}
                   onclick={() => cikar(ad)}
                 >
                   <span class="cip-ic">
-                    <span>{ad}</span>
+                    <span>{malzemeGoster(ad)}</span>
                     <Simge ad="kapat" boyut={15} kalinlik={2.1} />
                   </span>
                 </button>
@@ -421,7 +422,7 @@
                     <Simge ad="tamam" boyut={15} kalinlik={2.2} />
                   {/if}
 
-                  <span>{ad}</span>
+                  <span>{malzemeGoster(ad)}</span>
                 </span>
               </button>
             {/each}
@@ -567,7 +568,7 @@
                     {#if oneri.kullanilan.length > 0}
                       <p>
                         <strong>{t("Kullanılan:")}</strong>
-                        {oneri.kullanilan.join(", ")}
+                        {oneri.kullanilan.map(malzemeGoster).join(", ")}
                       </p>
                     {/if}
 

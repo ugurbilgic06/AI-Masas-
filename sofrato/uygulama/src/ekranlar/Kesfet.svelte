@@ -135,7 +135,7 @@
           {/if}
 
           {#if p.seviye}
-            <span>{p.seviye}</span>
+            <span>{t(p.seviye)}</span>
           {/if}
 
           {#if diyetEtiketi(p)}

@@ -123,7 +123,7 @@
   function bilgi(p: Tarif) {
     const bilgiler: string[] = [];
     if (p.sure_dk) bilgiler.push(t("{0} dk", p.sure_dk));
-    if (p.seviye) bilgiler.push(p.seviye);
+    if (p.seviye) bilgiler.push(t(p.seviye));
     if (!bilgiler.length && p.adimlar.length) {
       bilgiler.push(t("{0} adım", p.adimlar.length));
     }

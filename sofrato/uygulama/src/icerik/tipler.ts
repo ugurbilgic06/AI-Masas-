@@ -6,6 +6,8 @@ import { t, yerel } from "../dil/dil";
 /** Malzeme. Miktarı olan malzeme porsiyona göre ölçeklenir; olcekleme:false olan ölçeklenmez. */
 export type Malzeme = {
   ad: string;
+  /** Çevrilmiş katalogda malzemenin Türkçe adı (Dolap eşleştirmesi Türkçe sözlükle yapılır). */
+  ad_tr?: string;
   miktar?: number;
   birim?: string;
   not?: string;
