@@ -1,47 +1,47 @@
-/* Sofrato sitesi (tanıtım ve tarif sayfaları): uygulamayla aynı "Desen defteri" dili.
-   Kâğıt beyazı, mürekkep siyahı, tarifin ip rengi tek vurgu; Archivo + JetBrains Mono. */
+/* Sofrato sitesi (tanıtım ve tarif sayfaları): uygulamayla aynı "çağdaş Türk yemek kitabı" dili.
+   Krem kâğıt, sıcak mürekkep, tarifin rengi tek vurgu; başlıklar Fraunces, metin Figtree. */
 
 @font-face {
-  font-family: "Archivo";
-  src: url(/fontlar/archivo-latin.woff2) format("woff2");
+  font-family: "Fraunces";
+  src: url(/fontlar/fraunces-latin.woff2) format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
-  src: url(/fontlar/archivo-latin-ext.woff2) format("woff2");
+  font-family: "Fraunces";
+  src: url(/fontlar/fraunces-latin-ext.woff2) format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url(/fontlar/jetbrains-mono-latin.woff2) format("woff2");
-  font-weight: 100 800;
+  font-family: "Figtree";
+  src: url(/fontlar/figtree-latin.woff2) format("woff2");
+  font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url(/fontlar/jetbrains-mono-latin-ext.woff2) format("woff2");
-  font-weight: 100 800;
+  font-family: "Figtree";
+  src: url(/fontlar/figtree-latin-ext.woff2) format("woff2");
+  font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
-  --kagit: #f6f6f3;
-  --beyaz: #ffffff;
-  --murekkep: #141413;
-  --ikincil: #67675f;
-  --cizgi: #dcdcd5;
-  --vurgu: #cf3a49;
-  --vurgu-yazi: #b02b3a;
-  --govde: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --kagit: #fbf7f0;
+  --beyaz: #fffdf9;
+  --murekkep: #241c17;
+  --ikincil: #706458;
+  --cizgi: #e5dcd0;
+  --vurgu: #b93e29;
+  --vurgu-yazi: #a33321;
+  --marka: #b93e29;
+  --baslik: "Fraunces", Georgia, serif;
+  --govde: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--govde);
   --kenar: 20px;
   --en: 1080px;
 }
@@ -62,7 +62,7 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--kagit) url(/site/nokta.svg) 0 0 / 24px 24px;
+  background: var(--kagit);
   color: var(--murekkep);
   font: 17px/1.5 var(--govde);
   -webkit-font-smoothing: antialiased;
@@ -89,9 +89,8 @@ img {
 }
 
 .etiket {
-  font: 500 12px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 650 13px/1.4 var(--govde);
+  letter-spacing: 0.005em;
   color: var(--ikincil);
 }
 .etiket.renk {
@@ -103,17 +102,21 @@ img {
 
 h1,
 .h1 {
-  font-weight: 780;
-  font-stretch: 74%;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
+  font-family: var(--baslik);
+  font-optical-sizing: auto;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
   font-size: clamp(46px, 12vw, 96px);
 }
 h2 {
-  font-weight: 760;
-  font-stretch: 76%;
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  font-family: var(--baslik);
+  font-optical-sizing: auto;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
   font-size: clamp(30px, 6vw, 44px);
 }
 h3 {
@@ -124,7 +127,7 @@ h3 {
 
 /* Üst çubuk */
 .ust {
-  border-bottom: 1px solid var(--murekkep);
+  border-bottom: 1px solid var(--cizgi);
 }
 .ust .kap {
   height: 64px;
@@ -138,9 +141,10 @@ h3 {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-weight: 760;
-  font-stretch: 80%;
-  font-size: 22px;
+  font-family: var(--baslik);
+  font-weight: 630;
+  letter-spacing: -0.06em;
+  font-size: 26px;
 }
 .marka img {
   width: 32px;
@@ -163,7 +167,7 @@ h3 {
   min-height: 58px;
   padding: 0 20px 0 22px;
   border-radius: 14px;
-  background: var(--murekkep);
+  background: var(--vurgu);
   color: var(--beyaz);
   font-size: 18px;
   font-weight: 600;
@@ -181,11 +185,10 @@ h3 {
 .yakinda {
   margin-top: 24px;
   padding-top: 12px;
-  border-top: 1px solid var(--murekkep);
+  border-top: 1px solid var(--cizgi);
   max-width: 380px;
-  font: 600 13px/1.5 var(--mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 650 14px/1.5 var(--govde);
+  color: var(--ikincil);
 }
 
 /* Kahraman bölümü */
@@ -221,7 +224,7 @@ h3 {
 
 /* Bölümler: çizgiyle ayrılır */
 .bolum {
-  border-top: 1px solid var(--murekkep);
+  border-top: 1px solid var(--cizgi);
 }
 .bolum .kap {
   padding-top: 28px;
@@ -244,7 +247,7 @@ h3 {
   border-top: 0;
 }
 .sira .no {
-  font: 600 15px/1.6 var(--mono);
+  font: 560 22px/1.1 var(--baslik);
   color: var(--vurgu-yazi);
 }
 .sira p {
@@ -314,7 +317,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   margin-top: 20px;
-  border-top: 1px solid var(--murekkep);
+  border-top: 1px solid var(--cizgi);
 }
 .meta div {
   padding: 10px 24px 0 0;
@@ -367,7 +370,7 @@ h3 {
 
 /* Alt bilgi */
 .alt-bilgi {
-  border-top: 1px solid var(--murekkep);
+  border-top: 1px solid var(--cizgi);
 }
 .alt-bilgi .kap {
   display: flex;
@@ -410,9 +413,10 @@ h3 {
   margin-top: 36px;
 }
 .cagri h3 {
-  font-size: 22px;
-  font-weight: 720;
-  font-stretch: 85%;
+  font-family: var(--baslik);
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
 }
 .yer {
   display: block;

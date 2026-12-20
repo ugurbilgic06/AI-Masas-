@@ -90,6 +90,8 @@ describe("yeni etiketi", () => {
 describe("tarif fotoğrafı", () => {
   it("foto: true ise sunucudan, değilse yok (yazılı yüzey çizilir)", () => {
     expect(tarifFoto({ id: "yeni-tarif", foto: true })).toBe("/tarifler/yeni-tarif.jpg");
-    expect(tarifFoto({ id: "menemen" })).toBeNull();
+    expect(tarifFoto({ id: "yok-boyle-tarif" })).toBeNull();
+    // İlk tariflerin fotoğrafı pakette gelir.
+    for (const t of katalog.tarifler.filter((t) => t.id !== "serbest")) expect(tarifFoto(t), t.id).toMatch(/\.jpg/);
   });
 });

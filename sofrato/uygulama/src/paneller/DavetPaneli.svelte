@@ -52,7 +52,7 @@
       {#if sonuc?.ok}
         <p class="mesaj" role="status">{sonuc.mesaj}</p>
       {:else}
-        <p class="aciklama">Arkadaşının kodunu yaz. {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.</p>
+        <p class="aciklama">Arkadaşının kodunu yaz. {esikDk} dakika şefle pişirince ikinize de {dk}'ar dakika eklenir.</p>
         <div class="kutu">
           <input
             class="girdi mono"
@@ -72,7 +72,7 @@
       {/if}
     </section>
   {:else if davet.girdigi === "bekliyor"}
-    <p class="bekliyor">Girdiğin davet kodu kayıtlı. {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenecek.</p>
+    <p class="bekliyor">Girdiğin davet kodu kayıtlı. {esikDk} dakika şefle pişirince ikinize de {dk}'ar dakika eklenecek.</p>
   {/if}
 
   <section class="ben">
@@ -80,14 +80,14 @@
     <div class="kod mono" aria-label={davet.kod ? `Davet kodun: ${davet.kod.split("").join(" ")}` : "Davet kodun hazırlanıyor"}>
       {#each harfler as h, i (i)}<span>{h.trim() || (yukleniyor ? "·" : "")}</span>{/each}
     </div>
-    <p class="aciklama">Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.</p>
+    <p class="aciklama">Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esikDk} dakika şefle pişirince ikinize de {dk}'ar dakika eklenir.</p>
 
     <div class="sayac" aria-label={`${kazanilan} / ${max} davet ödüllendi`}>
       {#each Array(max) as _, i (i)}<i class={{ dolu: i < kazanilan }}></i>{/each}
       <span class="mono">{kazanilan}/{max} DAVET</span>
     </div>
     {#if davet.bekleyen}
-      <p class="not">{davet.bekleyen} arkadaşın kodunu girdi; derse başlayınca süren eklenecek.</p>
+      <p class="not">{davet.bekleyen} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.</p>
     {/if}
     {#if !davetHakkiVar() && davet.kod}
       <p class="not">{max} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {dk} dakika kazanır.</p>

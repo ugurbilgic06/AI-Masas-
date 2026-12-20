@@ -39,7 +39,7 @@ const VARSAYILAN = {
   davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
   desen_acik: 0, // 1.1 "Kendi desenin": desen fotoğrafından adımlar ve ders; 0 kapalı (Mirac'ın onayıyla açılır)
   desen_deneme: 1, // sınırsız planda olmayan cihazın okutabileceği desen sayısı (toplam, başarılı okumalar)
-  desen_plan: "bassef", // günlük tavanla okuyabilen planlar: "bassef", "abone" (Şef ve Usta) ya da "hepsi"
+  desen_plan: "bassef", // günlük tavanla okuyabilen planlar: "bassef", "abone" (Şef ve Baş Şef) ya da "hepsi"
   desen_gunluk: 5, // bu planlarda bir cihazın günde okutabileceği desen
   desen_cihaz_gunluk: 10, // bir cihazın günlük okuma denemesi (başarısız okumalar dahil; kötüye kullanım sınırı)
   desen_ag_gunluk: 6, // ücretsiz planda aynı ağdan günlük okuma denemesi
@@ -400,18 +400,19 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
-  return tanitimSayfasi({ kod, ios, android, platform, liste: await tarifler(env).catch(() => []) });
+  const liste = await tarifler(env).catch(() => []);
+  return tanitimSayfasi({ kod, ios, android, platform, liste, raf: rafOnbellek });
 }
 
 // ---------- site: tanıtım ve tarif sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
 const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const SITE_ACIKLAMA = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ şefle öğren. Şef telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
-// Fotoğrafı sitede (web/tarifler/) olan tarifler; yeni tarifte fotoğraf yerine ip renginde bir yüzey çıkar.
-// Fotoğrafı olan tarifler: ilk yedisi bu listede, sonradan eklenenler tarifler.json'da "foto": true taşır.
-const FOTOLU = new Set(["tig-ilk-adim", "amigurumi-top", "sis-ilk-orgu", "tig-bardak-alti", "tig-buyukanne-karesi", "amigurumi-cilek", "sis-lastik-orgu"]);
+const SITE_ACIKLAMA = "Ev yemeğinden tatlıya, fine dining'den hamur işine: canlı yapay zekâ şef telefonunun kamerasından tencerene bakar, Türkçe konuşarak adım adım yönlendirir, zamanı tutar.";
+// Fotoğrafı sitede (web/tarifler/, 720×960) olan tarifler; fotoğrafsız tarifte tarifin renginde bir yüzey çıkar.
+// İlk tarifler bu listede, sonradan eklenenler tarifler.json'da "foto": true taşır.
+const FOTOLU = new Set(["menemen", "mercimek-corbasi", "firinda-palamut", "iki-kisilik-pankek", "karnabahar-yemegi", "sutlac", "carbonara", "tereyagli-antrikot", "tiramisu-bardak", "sogan-dograma"]);
 const fotoluMu = (p) => p.foto === true || FOTOLU.has(p.id);
 
-// Tarifin ip rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
+// Tarifin rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
 function siteRenk(hex) {
   const h = /^#?([0-9a-f]{6})$/i.exec(hex || "")?.[1] || "cf3a49";
   const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -422,9 +423,10 @@ function siteRenk(hex) {
   return { vurgu: hexle(...rgb), yazi: hexle(...yazi) };
 }
 
-const tarifTuru = (p) => (p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "El işi");
+// Tarifin rafı (ev yemekleri, tatlı...): tarifler.json'daki raflar listesinden.
+const tarifTuru = (p, raf = []) => raf.find((r) => r.id === p.raf)?.ad || "Tarif";
 // Listede seviye yok (telefonda tek satıra sığsın); seviye tarif sayfasında yazar.
-const tarifMeta = (p) => [tarifTuru(p), `${p.adimlar.length} adım`, p.sure_dk ? `~${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
+const tarifMeta = (p, raf) => [tarifTuru(p, raf), `${p.adimlar.length} adım`, p.sure_dk ? `${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
 const listeTarifleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
 
 function tarifResmi(p, boyut) {
@@ -441,11 +443,11 @@ function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum =
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofrato"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="${kacis(baslik)}"><meta property="og:description" content="${kacis(aciklama)}">
 <meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${kacis(gorsel || ALAN + "/simge-512.png")}"><meta name="twitter:card" content="${gorsel ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#f6f6f3"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
-<link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#fbf7f0"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
+<link rel="preload" href="/fontlar/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
 </head><body>
-<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Sofrato</a><span class="etiket">Canlı örgü ve tığ dersi</span></div></header>
+<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Sofrato</a><span class="etiket">Canlı yapay zekâ şef</span></div></header>
 ${govde}
 <footer class="alt-bilgi"><div class="kap"><nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></nav><span>© ${new Date().getUTCFullYear()} Vardan</span></div></footer>
 </body></html>`;
@@ -461,8 +463,8 @@ ${govde}
   });
 }
 
-function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
-  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
+function tanitimSayfasi({ kod, ios, android, platform, liste = [], raf = [] }) {
+  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de canlı şef yok: uygulama indirilir.
   const masaustu = platform === "masaustu";
   const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
   const dugmeler = [
@@ -474,26 +476,26 @@ function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
     ? `<p class="yakinda">${masaustu || (!ios && !android) ? "Yakında App Store ve Google Play'de" : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}`}</p>`
     : masaustu ? `<p class="yakinda">Sofrato telefonun kamerasıyla çalışır; telefonundan indir</p>` : "";
   const tariflerHtml = listeTarifleri(liste)
-    .map((p) => `<li><a href="/p/${kacis(p.id)}">${tarifResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(tarifMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
+    .map((p) => `<li><a href="/p/${kacis(p.id)}">${tarifResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(tarifMeta(p, raf))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
     .join("");
   const govde = `<main>
 <section class="kahraman"><div class="kap">
 <div><span class="etiket renk">Yapay zekâ şef · Türkçe · Sesli</span>
-<h1>Kameranı aç, usta yanında.</h1>
+<h1>Telefonu tezgâha koy, şef yanında.</h1>
 <p class="giris">${kacis(SITE_ACIKLAMA)}</p>
 ${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>
-<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Sofrato'da canlı ders: şef örgüye bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
+<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Sofrato'da canlı şef: tavadaki menemene bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
 </div></section>
-<section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda derse başla</h2></div>
+<section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda şefle pişir</h2></div>
 <ol class="sira">
-<li><span class="no">01</span><h3>Telefonu yasla</h3><p>Telefonu bir bardağa daya; ellerin ve işin kamerada görünsün.</p></li>
-<li><span class="no">02</span><h3>Şefini çağır</h3><p>Şefin seni görür ve duyar. Sesle sorarsın, sesle yanıt verir.</p></li>
-<li><span class="no">03</span><h3>Adım adım ör</h3><p>İlmek kaçınca söyler, turu sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
+<li><span class="no">1</span><h3>Telefonu tezgâha yasla</h3><p>Tencere, tava ve ellerin kamerada görünsün; ışık önden gelsin.</p></li>
+<li><span class="no">2</span><h3>Şefini çağır</h3><p>Şef seni görür ve duyar. Elin hamurdayken bile sesle sorarsın, sesle yanıt verir.</p></li>
+<li><span class="no">3</span><h3>Adım adım pişir</h3><p>Kıvamı, rengi, kızarmayı görür; yanmadan uyarır, beklemede zamanlayıcıyı kurar, sıradaki adıma geçirir.</p></li>
 </ol></div></section>
-${tariflerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Tarifler</span><h2>Bitirilebilir işler</h2></div><ul class="tarifler">${tariflerHtml}</ul></div></section>` : ""}
+${tariflerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Tarifler</span><h2>Şefle pişirebileceğin tarifler</h2></div><ul class="tarifler">${tariflerHtml}</ul></div></section>` : ""}
 </main>`;
   // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
-  return sitedenSayfa({ baslik: "Sofrato · Canlı örgü ve tığ şefi", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde });
+  return sitedenSayfa({ baslik: "Sofrato · Canlı yapay zekâ şef", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde });
 }
 
 async function tarifSayfasi(env, id) {
@@ -510,34 +512,38 @@ async function tarifSayfasi(env, id) {
   const ayar = await merkez(env).ayarlar();
   const magazaAcik = +ayar.magaza_ios || +ayar.magaza_android;
   const renk = siteRenk(p.renk);
-  const iki = (i) => String(i + 1).padStart(2, "0");
-  const cagri = `<div class="cagri"><h3>Bu tarifi canlı şefle yap</h3><p>Kameranı aç; şefin ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
+  const iki = (i) => String(i + 1);
+  const cagri = `<div class="cagri"><h3>Bu tarifi canlı şefle pişir</h3><p>Telefonu tezgâha koy; şef tencerene bakar, Türkçe konuşarak adım adım yönlendirir, zamanı tutar.</p>${
     magazaAcik ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : `<p class="yakinda">Yakında App Store ve Google Play'de</p>`
   }</div>`;
   const foto = fotoluMu(p) ? `${ALAN}/tarifler/${p.id}.jpg` : null;
+  const raf = await raflar(env).catch(() => []);
+  const malzemeler = (p.malzemeler || []).map((m) => malzemeMetni(m));
   const ld = {
     "@context": "https://schema.org",
-    "@type": "HowTo",
+    "@type": "Recipe",
     name: p.baslik,
     description: p.alt || SITE_ACIKLAMA,
     ...(foto ? { image: foto } : {}),
     ...(p.sure_dk ? { totalTime: `PT${p.sure_dk}M` } : {}),
-    supply: (p.malzemeler || []).map((m) => ({ "@type": "HowToSupply", name: m })),
-    step: p.adimlar.map((a, i) => ({ "@type": "HowToStep", position: i + 1, name: a.baslik, text: a.anlatim })),
+    ...(p.kisi ? { recipeYield: `${p.kisi} kişilik` } : {}),
+    recipeCategory: tarifTuru(p, raf),
+    recipeIngredient: malzemeler,
+    recipeInstructions: p.adimlar.map((a, i) => ({ "@type": "HowToStep", position: i + 1, name: a.baslik, text: a.anlatim })),
   };
   const govde = `<main class="tarif"><div class="kap">
-<span class="etiket renk">${kacis([tarifTuru(p), p.seviye].filter(Boolean).join(" · "))}</span>
+<span class="etiket renk">${kacis([tarifTuru(p, raf), p.seviye].filter(Boolean).join(" · "))}</span>
 <h1>${kacis(p.baslik)}</h1>
 ${p.alt ? `<p class="alt">${kacis(p.alt)}</p>` : ""}
 <div class="duzen">
 <div>
-<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>~${kacis(p.sure_dk)} dk</b></div>` : ""}</div>
-${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme">${p.malzemeler.map((m) => `<li>${kacis(m)}</li>`).join("")}</ul></section>` : ""}
+<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>${kacis(p.sure_dk)} dk</b></div>` : ""}${p.kisi ? `<div><span class="etiket">Kişi</span><b>${kacis(p.kisi)}</b></div>` : ""}</div>
+${malzemeler.length ? `<section><h2>Malzemeler${p.kisi ? ` <span class="etiket">${kacis(p.kisi)} kişilik</span>` : ""}</h2><ul class="malzeme">${malzemeler.map((m) => `<li>${kacis(m)}</li>`).join("")}</ul></section>` : ""}
 <section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
     .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
     .join("")}</ol></section>
 </div>
-<aside class="yan">${fotoluMu(p) ? `<figure><img src="/tarifler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
+<aside class="yan">${fotoluMu(p) ? `<figure><img src="/tarifler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="720" height="960"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
 </div>
 </div></main>`;
   return sitedenSayfa({
@@ -740,20 +746,20 @@ async function verileriSil(req, env) {
   return json({ ok: true });
 }
 
-// ---------- kendi desenin ----------
-// Kullanıcı desenin fotoğrafını (en çok 3) gönderir; model deseni şefin ders verebileceği adımlara çevirir.
-// Fotoğraflar saklanmaz, yalnız modele gider. Okunan tarif cihaza bağlı olarak D1'de durur (ders "desen-<id>"
+// ---------- kendi tarifin (kodda "desen") ----------
+// Kullanıcı tarifin fotoğrafını (en çok 3) gönderir; model tarifi şefin adım adım pişirtebileceği adımlara çevirir.
+// Fotoğraflar saklanmaz, yalnız modele gider. Okunan tarif cihaza bağlı olarak D1'de durur (pişirme "desen-<id>"
 // kimliğiyle açılır). Kullanıcının silmesi ve "Verilerimi sil" içeriği temizler; satır hak sayımı için kalır,
 // 365 gün sonra silinir. desen_acik = 0 iken hiçbir yerde görünmez.
-const DESEN_RENK = ["#D9734E", "#4F8A6E", "#6A6FB3", "#3E8E9E", "#C25B85", "#7E8B3A", "#C99A2E", "#D04B57"];
-const DESEN_SEVIYE = ["Başlangıç", "Orta", "İleri"];
-const DESEN_DAL = ["tig", "sis", "amigurumi", "diger"];
+const DESEN_RENK = ["#C8452D", "#D9822B", "#3E6E8E", "#8A8F3C", "#B07A2E", "#7A2E2A", "#5E7A3A", "#6B4A35"];
+const DESEN_SEVIYE = ["Çırak", "Kalfa", "Usta"];
+const DESEN_DAL = ["ev", "tatli", "hamur", "kahvalti", "dunya", "diger"];
 const DESEN_SEMA = {
   type: "object",
   additionalProperties: false,
   required: ["desen", "neden", "baslik", "alt", "dal", "seviye", "malzemeler", "adimlar", "belirsiz"],
   properties: {
-    desen: { type: "boolean", description: "Fotoğrafta okunabilir bir örgü, tığ ya da amigurumi deseni var mı" },
+    desen: { type: "boolean", description: "Fotoğrafta okunabilir bir yemek tarifi var mı" },
     neden: { type: "string", description: "desen false ise kullanıcıya söylenecek kısa cümle; değilse boş" },
     baslik: { type: "string" },
     alt: { type: "string" },
@@ -765,47 +771,50 @@ const DESEN_SEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["baslik", "anlatim", "kontrol", "hedef"],
-        properties: { baslik: { type: "string" }, anlatim: { type: "string" }, kontrol: { type: "string" }, hedef: { type: "string" } },
+        required: ["baslik", "anlatim", "kontrol", "hedef", "bekle_dk"],
+        properties: { baslik: { type: "string" }, anlatim: { type: "string" }, kontrol: { type: "string" }, hedef: { type: "string" }, bekle_dk: { type: "integer" } },
       },
     },
     belirsiz: { type: "array", items: { type: "string" } },
   },
 };
-const DESEN_TALIMAT = `Sen deneyimli bir örgü ve tığ ustasısın. Kullanıcı bir desenin (tarifin) fotoğraflarını gönderdi: dergi ya da kitap sayfası, el yazısı not ya da ekran görüntüsü olabilir; Türkçe, İngilizce ya da başka bir dilde, kısaltmalı ya da şemalı olabilir. Görevin, deseni Sofrato'nun canlı şefinin kameradan bakarak adım adım ders verebileceği Türkçe bir tarife çevirmek.
+const DESEN_TALIMAT = `Sen deneyimli bir şefsin. Kullanıcı bir yemek tarifinin fotoğraflarını gönderdi: yemek kitabı ya da dergi sayfası, el yazısı tarif defteri, paket arkası ya da ekran görüntüsü olabilir; Türkçe, İngilizce ya da başka bir dilde olabilir. Görevin, tarifi Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevirmek.
 
 Kurallar:
-- Yalnız fotoğrafta yazanı ve çizileni kullan. Desende olmayan ölçü, ilmek sayısı ya da adım uydurma. Okuyamadığın ya da emin olmadığın yerleri "belirsiz" listesine kısa yaz (en çok 5 madde).
-- Fotoğrafta örgü, tığ ya da amigurumi deseni yoksa ya da okunamayacak kadar bulanıksa desen=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Fotoğrafta bir desen göremedim." ya da "Yazılar okunmuyor; sayfayı düz ve yakından çeker misin?"), diğer alanları boş bırak.
-- adimlar: 3 ile 24 arası. Her adım bir oturuşta yapılabilecek kadar olsun (bir ya da birkaç tur ya da sıra). Aynı işlemin tekrarlandığı turları birleştir (ör. "6-10. turlar: her ilmeğe 1 sık").
-- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe usta diliyle 1-3 kısa cümle; kısaltmaları açık yaz (sc: sık iğne, ch: zincir, sl st: kaydırma, dc: çubuk, inc: arttırma, dec: eksiltme, k: düz, p: ters, MR: sihirli halka). Desen İngiliz terimleriyle yazılmışsa (UK dc = ABD sc) buna göre çevir. "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Turun sonunda 18 ilmek var mı?"). "hedef": turun ya da adımın sonundaki kısa hedef (ör. "18 ilmek"); yoksa boş.
-- Tarifin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter). "dal": tig, sis, amigurumi ya da diger. "seviye": Başlangıç, Orta ya da İleri.
-- malzemeler: desende yazan ip, tığ ya da şiş numarası ve gereçler (en çok 8 madde). Yazmıyorsa uydurma, belirsiz listesine "Malzemeler desende yazmıyor" ekle.
+- Yalnız fotoğrafta yazanı kullan. Tarifte olmayan miktar, süre, sıcaklık ya da adım uydurma. Okuyamadığın ya da emin olmadığın yerleri "belirsiz" listesine kısa yaz (en çok 5 madde).
+- Fotoğrafta yemek tarifi yoksa ya da okunamayacak kadar bulanıksa desen=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Fotoğrafta bir tarif göremedim." ya da "Yazılar okunmuyor; sayfayı düz ve yakından çeker misin?"), diğer alanları boş bırak.
+- adimlar: 3 ile 20 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et). Hazırlığı (doğrama, tartma) ilk adımlara koy.
+- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi). Kup, oz, °F gibi birimleri gram, mililitre, su bardağı ve °C'ye çevir. "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk", "kaynama"); yoksa boş. "bekle_dk": adımda ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika (tarifte yazıyorsa), yoksa 0.
+- Tarifin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter). "dal": ev, tatli, hamur, kahvalti, dunya ya da diger. "seviye": Çırak, Kalfa ya da Usta.
+- malzemeler: tarifte yazan malzemeler, miktarıyla tek satırda (ör. "2 su bardağı kırmızı mercimek"), en çok 20 madde. Yazmıyorsa uydurma, belirsiz listesine "Malzemeler tarifte yazmıyor" ekle.
+- Tavuk, kıyma ve balık için güvenli iç sıcaklığı ya da pişme işaretini ilgili adımın kontrolüne yaz. Tarifte çiğ yumurta ya da az pişmiş et varsa belirsiz listesine kısaca not et.
 - Fotoğrafta isim, telefon ya da adres gibi kişisel bilgi varsa tarife koyma.`;
 
 const desenKes = (x, n) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
 /** Modelin çıktısını tarifler.json biçimine getirir; bozuk ya da desen olmayan çıktıda kullanıcıya gösterilecek neden döner. */
 function desenTemizle(v) {
-  if (!v || v.desen !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || "Fotoğrafta okunabilir bir desen bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
+  if (!v || v.desen !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
   const adimlar = (Array.isArray(v.adimlar) ? v.adimlar : [])
     .slice(0, 30)
     .map((a) => {
       const x = { baslik: desenKes(a && a.baslik, 60), anlatim: desenKes(a && a.anlatim, 500), kontrol: desenKes(a && a.kontrol, 300) };
       const h = desenKes(a && a.hedef, 80);
+      const b = Math.round(Number(a && a.bekle_dk));
+      if (b >= 1 && b <= 240) x.bekle_dk = b;
       if (h) x.hedef = h;
       return x;
     })
     .filter((a) => a.baslik && a.anlatim);
-  if (adimlar.length < 2) return { ok: false, neden: "Desenden yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
+  if (adimlar.length < 2) return { ok: false, neden: "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
   return {
     ok: true,
     tarif: {
-      baslik: desenKes(v.baslik, 60) || "Desenim",
+      baslik: desenKes(v.baslik, 60) || "Tarifim",
       alt: desenKes(v.alt, 90),
       dal: DESEN_DAL.includes(v.dal) ? v.dal : "diger",
       seviye: DESEN_SEVIYE.includes(v.seviye) ? v.seviye : "Orta",
-      malzemeler: (Array.isArray(v.malzemeler) ? v.malzemeler : []).slice(0, 8).map((m) => desenKes(m, 120)).filter(Boolean),
+      malzemeler: (Array.isArray(v.malzemeler) ? v.malzemeler : []).slice(0, 20).map((m) => desenKes(m, 120)).filter(Boolean),
       adimlar,
     },
     belirsiz: (Array.isArray(v.belirsiz) ? v.belirsiz : []).slice(0, 5).map((b) => desenKes(b, 160)).filter(Boolean),
@@ -836,19 +845,19 @@ async function desenIstek(req, env, ctx, url) {
   const ayar = await m.ayarlar();
   const d = await m.cihazDurumu(cihaz);
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
-  if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Desen okuma şu an kapalı.", hak }, 403);
-  if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük desen hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme desen hakkını kullandın.", hak }, 402);
+  if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
+  if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
   const anahtar = await m.anahtar();
-  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Desen okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
   // Her deneme (başarısız okumalar dahil) modele maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır.
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
   const sayaclar = [artir("toplam"), artir("c:" + cihaz)];
   if (d.plan === "ucretsiz") sayaclar.push(artir("ip:" + (await ipKimligi(req, env))));
   const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
-  if (toplamN > ayar.desen_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Desen okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
+  if (toplamN > ayar.desen_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   if (cihazN > ayar.desen_cihaz_gunluk) return json({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene.", hak }, 429);
-  if (agN > ayar.desen_ag_gunluk) return json({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü desen okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
+  if (agN > ayar.desen_ag_gunluk) return json({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
   const t0 = Date.now();
   let r, j;
   try {
@@ -859,7 +868,7 @@ async function desenIstek(req, env, ctx, url) {
         model: ayar.desen_model,
         messages: [
           { role: "system", content: DESEN_TALIMAT },
-          { role: "user", content: [{ type: "text", text: `Desenin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
+          { role: "user", content: [{ type: "text", text: `Tarifin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
         ],
         response_format: { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
         reasoning: { effort: "low" },
@@ -878,7 +887,7 @@ async function desenIstek(req, env, ctx, url) {
     const icerik = String(j?.choices?.[0]?.message?.content || "");
     v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
   } catch {}
-  const sonuc = r && r.ok && v ? desenTemizle(v) : { ok: false, neden: "Desen şu an okunamadı. Biraz sonra tekrar dener misin?" };
+  const sonuc = r && r.ok && v ? desenTemizle(v) : { ok: false, neden: "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?" };
   ctx.waitUntil(kaydet(env, "desen", { cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
   if (!sonuc.ok) return json({ ok: false, kod: r && r.ok ? "desen_yok" : "model", neden: sonuc.neden, hak });
   const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
@@ -949,7 +958,7 @@ async function rcTest(env, cihaz) {
   return sonuc;
 }
 
-// Etkin yetkiden plan: Usta, Şef'dan önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
+// Etkin yetkiden plan: Baş Şef, Şef'ten önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
 function rcPlan(abone, simdi) {
   const ms = (t) => (t ? Date.parse(t) || 0 : 0);
   for (const plan of ["bassef", "sef"]) {
@@ -1258,10 +1267,10 @@ export class Merkez extends DurableObject {
     const eski = this.aktif.get(cihaz);
     if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000) {
       // Aynı cihazın eski oturumu düzgün kapanmadıysa yenisine izin ver ama eskisini unut.
-      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
+      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı şef oturumu var." };
     }
     const d = await this.cihazDurumu(cihaz);
-    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı ders süren doldu." : "Bu ayki canlı ders süren doldu." };
+    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
     if (d.plan === "ucretsiz") {
@@ -1392,7 +1401,7 @@ export class Oturum extends DurableObject {
     try {
       liste = await tarifler(env);
     } catch (e) {
-      gonder({ type: "sofrato.durdu", kod: "tarif", neden: "Ders bilgisi alınamadı. Biraz sonra tekrar dene." });
+      gonder({ type: "sofrato.durdu", kod: "tarif", neden: "Tarif bilgisi alınamadı. Biraz sonra tekrar dene." });
       await m.oturumBitti(o.cihaz, o.id);
       try { sunucu.close(4003, "tarif"); } catch {}
       return;
@@ -1406,7 +1415,7 @@ export class Oturum extends DurableObject {
         if (v && Array.isArray(v.adimlar) && v.adimlar.length) tarif = { ...v, id: o.tarif, desen: true };
       } catch {}
       if (!tarif) {
-        gonder({ type: "sofrato.durdu", kod: "desen_yok", neden: "Bu desen artık sunucuda yok. Desenini yeniden okutman gerekiyor." });
+        gonder({ type: "sofrato.durdu", kod: "desen_yok", neden: "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor." });
         await m.oturumBitti(o.cihaz, o.id);
         try { sunucu.close(4004, "desen"); } catch {}
         return;
@@ -1459,7 +1468,7 @@ export class Oturum extends DurableObject {
     if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "sofrato.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
     zamanlayicilar.push(
       setTimeout(() => {
-        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı ders süren doldu." : "Ücretsiz canlı ders süren doldu.");
+        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );
@@ -1872,7 +1881,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
@@ -1965,7 +1974,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
       harcama_tl: h.tl || 0,
     };
   });
-  const aktifAbone = { şef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "sef").n || 0, usta: bul(aktif.map((r) => ({ ...r, g: r.plan })), "bassef").n || 0 };
+  const aktifAbone = { şef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "sef").n || 0, bassef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "bassef").n || 0 };
   return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
@@ -2012,17 +2021,17 @@ function monitorHtml(mon, kod) {
   const ozet = [
     satir("Durum", (s) => kacis(s.durum)),
     satir("Mağaza kurulumu", (s) => sayiYaz(s.kurulum)),
-    satir("Derse başlayan yeni cihaz", (s) => `${sayiYaz(s.baslayan)} (${yuzdeYaz(s.baslama_orani)})`),
+    satir("Şefle pişirmeye başlayan yeni cihaz", (s) => `${sayiYaz(s.baslayan)} (${yuzdeYaz(s.baslama_orani)})`),
     satir("Yeni abone", (s) => `${sayiYaz(s.abone)} (${yuzdeYaz(s.abone_orani)})`),
     satir("Reklam harcaması", (s) => sayiYaz(s.harcama_tl) + " TL"),
     satir("Kurulum başına maliyet", (s) => sayiYaz(s.kurulum_basi_tl, 1) + " TL"),
-    satir("Abone başına maliyet (reklam + ücretsiz ders)", (s) => sayiYaz(s.abone_basi_tl) + " TL"),
+    satir("Abone başına maliyet (reklam + ücretsiz pişirme)", (s) => sayiYaz(s.abone_basi_tl) + " TL"),
     satir("Abonenin net katkısı (ayar)", (s) => sayiYaz(s.katki_tl) + " TL"),
     satir("Başa baş kurulum maliyeti (bu abone oranıyla)", (s) => sayiYaz(s.basabas_kurulum_tl, 1) + " TL"),
     satir("Gelir (brüt)", (s) => sayiYaz(s.gelir_tl) + " TL"),
-    satir("Canlı ders", (s) => sayiYaz(s.dk) + " dk"),
+    satir("Canlı şef", (s) => sayiYaz(s.dk) + " dk"),
     satir("Yapay zekâ maliyeti", (s) => `${sayiYaz(s.ai_usd, 2)} $ (${sayiYaz(s.ai_usd_dk, 3)} $/dk)`),
-    satir("Ücretsiz derslerin maliyeti", (s) => sayiYaz(s.ucretsiz_ders_tl) + " TL"),
+    satir("Ücretsiz pişirmelerin maliyeti", (s) => sayiYaz(s.ucretsiz_ders_tl) + " TL"),
   ].join("");
   const gunSatir = mon.gunler
     .slice()
@@ -2033,7 +2042,7 @@ function monitorHtml(mon, kod) {
   const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
-<p>Şu an aktif abone: Şef ${mon.aktif_abone?.şef || 0}, Usta ${mon.aktif_abone?.usta || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
+<p>Şu an aktif abone: Şef ${mon.aktif_abone?.şef || 0}, Baş Şef ${mon.aktif_abone?.bassef || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
 <p>Arkadaş daveti (son 14 gün${+mon.ayar?.davet_sn > 0 ? "" : ", şu an kapalı"}): ${mon.davet?.verildi || 0} ödüllendi, ${mon.davet?.bekliyor || 0} bekliyor; ${mon.davet?.eden || 0} kişi davet etti.</p>
 <table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
 <h3>Günlük</h3>

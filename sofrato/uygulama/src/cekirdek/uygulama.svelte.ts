@@ -99,8 +99,8 @@ export function paylasimAc(p: Tarif, kare?: string | null) {
 export function paylasimMetni(p: Tarif, bitti: boolean): string {
   const adres = `https://${SUNUCU}/i/paylas`;
   return bitti
-    ? `Bitirdim: ${p.baslik}. Canlı örgü ve tığ şefim Sofrato ile: ${adres}`
-    : `${p.baslik} üzerinde çalışıyorum. Canlı örgü ve tığ şefim Sofrato ile: ${adres}`;
+    ? `Pişirdim: ${p.baslik}. Canlı yapay zekâ şefim Sofrato ile: ${adres}`
+    : `${p.baslik} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: ${adres}`;
 }
 
 export async function kartPaylas(gorsel: Blob, p: Tarif, bitti: boolean) {
@@ -131,14 +131,14 @@ export async function davetYenile() {
   if (n > (kayit.davet_odul ?? 0)) {
     kayit.davet_odul = n;
     kaydet();
-    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı ders.`, 5000);
+    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı şef.`, 5000);
     void durumYenile();
   }
 }
 
 export function davetMetni(): string {
   const dk = davetDk();
-  return `Sofrato'da canlı örgü ve tığ şefi var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
+  return `Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
 }
 
 export async function davetPaylas() {
@@ -163,7 +163,7 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
     return { ok: true, mesaj: `Kod kabul edildi. İkinize de ${davetDk()} dakika eklendi.` };
   }
   const esikDk = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
-  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika ders yapınca ikinize de ${davetDk()} dakika eklenecek.` };
+  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika şefle pişirince ikinize de ${davetDk()} dakika eklenecek.` };
 }
 
 // ---------- açılış ----------
@@ -220,7 +220,7 @@ export const desenler = (): Tarif[] => kayit.desenler ?? [];
 
 export type DesenOkuma = { ok: true; tarif: Tarif; belirsiz: string[] } | { ok: false; kod: string; neden: string };
 
-/** Seçilen fotoğrafları telefonda küçültür, okutur; başarılıysa deseni "Kendi işin"e kaydeder. */
+/** Seçilen fotoğrafları telefonda küçültür, okutur; başarılıysa tarifi "Tariflerim"e kaydeder. */
 export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   let gorseller: string[];
   let kapak: string | null = null;
@@ -232,7 +232,7 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   }
   const r = await desenOkut(kayit.cihaz, gorseller);
   if (r.hak) durum.desen = r.hak;
-  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Desen okunamadı. Bir daha dener misin?" };
+  if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Tarif okunamadı. Bir daha dener misin?" };
   const p: Tarif = { ...r.tarif, desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();
@@ -251,7 +251,7 @@ export function desenKaldir(p: Tarif) {
   kareSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);
   git("mutfak", null);
-  bildir("Desen silindi.");
+  bildir("Tarif silindi.");
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
@@ -399,7 +399,7 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("mutfak", null);
-  bildir(desenVardi ? "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi." : "Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
+  bildir(desenVardi ? "Pişirme geçmişin, ilerlemen, okuttuğun tarifler ve fotoğrafların silindi." : "Pişirme geçmişin, ilerlemen ve fotoğrafların silindi.");
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.

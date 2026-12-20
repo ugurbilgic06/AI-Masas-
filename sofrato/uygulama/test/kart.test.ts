@@ -5,10 +5,10 @@ const olc = (s: string) => s.length * 10;
 
 describe("paylaşım kartı", () => {
   it("başlığı en çok iki satıra böler, sığmazsa null döner", () => {
-    expect(satirlaraBol("Bardak altı", olc, 200)).toEqual(["Bardak altı"]);
-    expect(satirlaraBol("Büyükanne karesi", olc, 100)).toEqual(["Büyükanne", "karesi"]);
+    expect(satirlaraBol("Menemen", olc, 200)).toEqual(["Menemen"]);
+    expect(satirlaraBol("Mercimek çorbası", olc, 100)).toEqual(["Mercimek", "çorbası"]);
     expect(satirlaraBol("Çok uzun bir tarif adı burada", olc, 100)).toBeNull();
-    expect(satirlaraBol("Amigurumiçilekçiklerimiz", olc, 100)).toBeNull();
+    expect(satirlaraBol("Karnabaharlıpatatesli", olc, 100)).toBeNull();
   });
 
   it("fotoğrafı kutuyu dolduracak biçimde ortadan kırpar", () => {
@@ -26,8 +26,8 @@ describe("paylaşım kartı", () => {
   });
 
   it("etiket tarifin durumunu söyler", () => {
-    expect(kartEtiketi(true, 7, 7)).toBe("PİŞİRDİM");
-    expect(kartEtiketi(false, 4, 7)).toBe("SOFRATO'DA · 4/7 ADIM");
-    expect(kartEtiketi(false, 0, 0)).toBe("SOFRATO'DA");
+    expect(kartEtiketi(true, 7, 7)).toBe("Pişirdim");
+    expect(kartEtiketi(false, 4, 7)).toBe("Sofrato'da · 4/7 adım");
+    expect(kartEtiketi(false, 0, 0)).toBe("Sofrato'da");
   });
 });

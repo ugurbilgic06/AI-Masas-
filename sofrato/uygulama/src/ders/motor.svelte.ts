@@ -194,7 +194,7 @@ export class Ders {
       this.ses!.onCalma = (c) => this.calma(c);
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
-      this.bitir("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene.", "izin");
+      this.bitir("Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene.", "izin");
       return;
     }
     void this.uyanik.iste();
@@ -647,7 +647,7 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir("Uygulamadan çıktığın için dersi bitirdim. Hazır olunca devam et.", "arka_plan"), ARKA_PLAN_MS);
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir("Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et.", "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
   }
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Kendi desenin: desenin fotoğrafından şefin ders verebileceği adımlar. Fotoğraflar telefonda
-  // küçültülüp okumaya gider ve saklanmaz; okunan tarif "Kendi işin"e kaydedilir.
+  // küçültülüp okumaya gider ve saklanmaz; okunan tarif "Tariflerim"e kaydedilir.
   import { onDestroy } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -78,7 +78,7 @@
 <div class="ekran desen">
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label="Geri"><Simge ad="geri" /></button>
-    <span class="etiket">Kendi desenin</span>
+    <span class="etiket">Kendi tarifin</span>
   </header>
 
   {#if hal === "bitti" && sonuc}
@@ -95,7 +95,7 @@
         <ul>
           {#each sonuc.belirsiz as b}<li>{b}</li>{/each}
         </ul>
-        <small>Derste şefe söyleyebilirsin; elindeki desene güvenir.</small>
+        <small>Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.</small>
       </section>
     {/if}
 
@@ -122,31 +122,31 @@
     </section>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => dersBaslat(p)}>Derse başla<Simge ad="ileri" boyut={24} /></button>
+      <button class="dugme" onclick={() => dersBaslat(p)}>Şefle pişir<Simge ad="ileri" boyut={24} /></button>
       <button class="dugme ince" onclick={() => git("tarif", p)}>Tarife bak</button>
-      <small>Desenin "Kendi işin" bölümüne kaydedildi.</small>
+      <small>Tarifin "Tariflerim" bölümüne kaydedildi.</small>
     </div>
   {:else if hal === "okunuyor"}
     <section class="okunuyor" role="status">
       {#if secili[0]}<img src={secili[0].adres} alt="" />{/if}
       <div class="cubuk" aria-hidden="true"><span></span></div>
-      <h1 class="h2">Desenin okunuyor</h1>
+      <h1 class="h2">Tarifin okunuyor</h1>
       <p>Yarım dakika kadar sürebilir. Uygulamayı açık tut.</p>
     </section>
   {:else}
     <section class="bas">
-      <h1 class="h1">Desenini getir</h1>
-      <p>Dergideki, kitaptaki ya da internetteki desenin fotoğrafını çek. Şef deseni adımlara ayırır, sonra o desenle canlı ders verir.</p>
+      <h1 class="h1">Tarifini getir</h1>
+      <p>Yemek kitabındaki, defterindeki ya da internetteki tarifin fotoğrafını çek. Şef tarifi adımlara ayırır, sonra o tarifi seninle pişirir.</p>
     </section>
 
     {#if hakBitti && hak}
       <section class="not">
         {#if hak.sinirsiz}
-          <b>Bugünlük desen hakkın doldu.</b>
-          <small>Yarın yeniden okutabilirsin. Kaydettiğin desenlerle ders yapmaya devam edebilirsin.</small>
+          <b>Bugünlük tarif okuma hakkın doldu.</b>
+          <small>Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.</small>
         {:else}
-          <b>Deneme desen hakkını kullandın.</b>
-          <small>Desen okuma {planYazi} her gün açık. Kaydettiğin desenle ders yapmaya devam edebilirsin.</small>
+          <b>Deneme tarif okuma hakkını kullandın.</b>
+          <small>Tarif okuma {planYazi} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.</small>
         {/if}
       </section>
     {:else}
@@ -168,11 +168,11 @@
         <ul class="ipucu mono">
           <li>Sayfanın tamamı görünsün</li>
           <li>Yazılar net ve düz olsun, ışık önden gelsin</li>
-          <li>Desen birkaç sayfaysa hepsini ekle (en çok {EN_COK})</li>
+          <li>Tarif birkaç sayfaysa hepsini ekle (en çok {EN_COK})</li>
         </ul>
         {#if hak}
           <p class="hak">
-            {hak.sinirsiz ? `Bugün ${hak.kalan ?? 0} desen daha okutabilirsin.` : `Deneme hakkın: ${hak.kalan ?? 0} desen.`}
+            {hak.sinirsiz ? `Bugün ${hak.kalan ?? 0} tarif daha okutabilirsin.` : `Deneme hakkın: ${hak.kalan ?? 0} tarif.`}
           </p>
         {/if}
       </section>
@@ -188,7 +188,7 @@
       {:else if secili.length}
         {#if !onayli}
           <OnayKutusu bind:checked={riza}>
-            Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.
+            Tarif fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.
             <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metni</button>
           </OnayKutusu>
         {/if}

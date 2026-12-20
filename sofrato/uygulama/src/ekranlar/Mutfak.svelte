@@ -331,7 +331,7 @@
     top: 0.04em;
     right: -0.075em;
     width: 0.39em;
-    fill: var(--vurgu);
+    fill: var(--marka);
     transform: rotate(-10deg);
   }
 

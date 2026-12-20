@@ -1,5 +1,5 @@
 <script lang="ts">
-  // İlk açılış: önce ne olduğu (tek ekran), sonra veri ve rıza (1.0 ile aynı metinler).
+  // İlk açılış: şefle tanışma, ardından veri aktarımı ve açık rıza.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import { durum, onayVer } from "../cekirdek/uygulama.svelte";
@@ -15,157 +15,436 @@
 
 {#if adim === 1}
   <div class="ekran giris">
-    <div class="foto">
-      <img src={serbestFoto} alt="" draggable="false" />
-      <span class="etk mono">CANLI DERS · TÜRKÇE</span>
+    <div class="akıs">
+      <div class="foto">
+        <img src={serbestFoto} alt="" draggable="false" />
+        <span class="etk">
+          <span class="nokta" aria-hidden="true"></span>
+          Canlı şef · Türkçe
+        </span>
+      </div>
+
+      <section class="bas">
+        <h1 class="marka">Sofrat<span>o<svg viewBox="0 0 22 13" aria-hidden="true"><path d="M9 12C2 12 0 7 1 2C7 2 10 5 9 12ZM10 12C10 5 15 1 22 1C21 8 17 12 10 12Z" /></svg></span></h1>
+        <h2 class="h1">Telefonu tezgâha koy, şef yanında.</h2>
+
+        <ol class="nasil">
+          <li>
+            <span class="sayi" aria-hidden="true">1</span>
+            <span>
+              <b>Telefonu tezgâha yasla.</b>
+              <small>Tencere, tava ve ellerin görünsün; ışık önden gelsin.</small>
+            </span>
+          </li>
+          <li>
+            <span class="sayi" aria-hidden="true">2</span>
+            <span>
+              <b>Şefi çağır, ne pişirdiğini söyle.</b>
+              <small>Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.</small>
+            </span>
+          </li>
+          <li>
+            <span class="sayi" aria-hidden="true">3</span>
+            <span>
+              <b>Şef bakar, uyarır, zamanı tutar.</b>
+              <small>Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.</small>
+            </span>
+          </li>
+        </ol>
+      </section>
     </div>
-    <section class="bas">
-      <span class="marka">Sofrato</span>
-      <h1 class="h1">Kameranı aç,<br />usta yanında.</h1>
-      <ol class="nasil">
-        <li><span class="mono">01</span><span><b>Telefonu bir bardağa yasla.</b><small>Ellerin ve işin görünsün, ışık önden gelsin.</small></span></li>
-        <li><span class="mono">02</span><span><b>Şefi çağır, ne yaptığını söyle.</b><small>Eller serbest: konuşarak sor, şef sesle yanıtlar.</small></span></li>
-        <li><span class="mono">03</span><span><b>Şef bakar, düzeltir, ilerletir.</b><small>İlmek kaçınca söyler, adım bitince sıradakine geçer.</small></span></li>
-      </ol>
-    </section>
+
     <div class="alt-alan">
-      <button class="dugme" onclick={() => (adim = 2)}>Başlayalım<Simge ad="ileri" boyut={24} /></button>
-      <small>İlk {ucretsizDk} dakika canlı ders ücretsiz. Hesap gerekmez.</small>
+      <button class="dugme" onclick={() => (adim = 2)}>
+        Başlayalım<Simge ad="ileri" boyut={24} />
+      </button>
+      <small>İlk {ucretsizDk} dakika canlı şef ücretsiz. Hesap gerekmez.</small>
     </div>
   </div>
 {:else}
   <div class="ekran izin">
     <header class="ust-cubuk">
-      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label="Geri"><Simge ad="geri" /></button>
+      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label="Geri">
+        <Simge ad="geri" />
+      </button>
       <span class="etiket">Başlamadan önce</span>
+      <span class="adimlar" aria-label="2. adım, toplam 2 adım">
+        <i></i><i></i>
+      </span>
     </header>
-    <section class="bas">
-      <h1 class="h1">Görüntün ve sesin nereye gider?</h1>
-      <ul class="maddeler">
-        <li>Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.</li>
-        <li>Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</li>
-        <li>Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.</li>
-      </ul>
-      <OnayKutusu bind:checked={aktarim}>
-        <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
-        okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
-      </OnayKutusu>
-      <OnayKutusu bind:checked={yas}>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</OnayKutusu>
-      <p class="kucuk">
-        Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.
-        <button type="button" class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>Kullanım koşulları</button>
-      </p>
-    </section>
+
+    <div class="akıs">
+      <section class="bas">
+        <h1 class="h1">Görüntün ve sesin nereye gider?</h1>
+        <ul class="maddeler">
+          <li>
+            <span class="isaret" aria-hidden="true"><Simge ad="kamera" boyut={20} /></span>
+            <span>Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.</span>
+          </li>
+          <li>
+            <span class="isaret" aria-hidden="true"><Simge ad="tamam" boyut={20} /></span>
+            <span>Görüntün ve sesin <b>kaydedilmez</b>. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</span>
+          </li>
+          <li>
+            <span class="isaret" aria-hidden="true"><Simge ad="yakin" boyut={20} /></span>
+            <span>Kamerayı tencereye ve ellerine çevir. Yüzünün görünmesi gerekmez.</span>
+          </li>
+        </ul>
+
+        <div class="riza">
+          <OnayKutusu bind:checked={aktarim}>
+            <button
+              type="button"
+              class="bag metin-bagi"
+              onclick={(e) => {
+                e.preventDefault();
+                disAc(yasalAdres("gizlilik"));
+              }}
+            >Aydınlatma metnini</button>
+            okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+          </OnayKutusu>
+          <div class="ayrac"></div>
+          <OnayKutusu bind:checked={yas}>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</OnayKutusu>
+        </div>
+
+        <div class="guvenlik">
+          <span aria-hidden="true"><Simge ad="uyari" boyut={18} /></span>
+          <p>Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.</p>
+        </div>
+        <button type="button" class="bag kosullar" onclick={() => disAc(yasalAdres("kosullar"))}>
+          Kullanım koşulları<Simge ad="disari" boyut={14} />
+        </button>
+      </section>
+    </div>
+
     <div class="alt-alan">
-      <button class="dugme orta" disabled={!(aktarim && yas)} onclick={onayVer}>Kabul ediyorum</button>
-      {#if !(aktarim && yas)}<small>Devam etmek için iki kutuyu da işaretle.</small>{/if}
+      <button class="dugme" disabled={!(aktarim && yas)} onclick={onayVer}>Kabul ediyorum</button>
+      {#if !(aktarim && yas)}
+        <small>Devam etmek için iki kutuyu da işaretle.</small>
+      {/if}
     </div>
   </div>
 {/if}
 
 <style>
-  .giris .foto {
-    position: relative;
-    height: 44dvh;
-    margin-top: calc(-1 * var(--ust));
-    flex: none;
+  .ekran {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 620px;
+    height: 100dvh;
+    min-height: 0;
+    margin-inline: auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--kagit);
   }
+
+  .giris {
+    padding-top: 0;
+  }
+
+  .akıs {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 16px;
+  }
+
+  .foto {
+    position: relative;
+    width: 100%;
+    height: clamp(260px, 48dvh, 490px);
+    overflow: hidden;
+    border-radius: 0 0 30px 30px;
+    background: var(--keten);
+  }
+
   .foto img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 45%;
+    object-position: center 54%;
   }
+
   .etk {
     position: absolute;
     left: var(--kenar);
-    bottom: 14px;
-    padding: 6px 9px;
-    border-radius: 6px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 99px;
     background: var(--beyaz);
-    font-size: 11.5px;
+    color: var(--murekkep);
+    font-size: 13px;
+    font-weight: 680;
+    line-height: 1.2;
   }
+
+  .nokta {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--marka);
+  }
+
   .bas {
-    padding: 22px var(--kenar) 20px;
+    padding: 24px var(--kenar) 28px;
   }
+
   .marka {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 15px;
-    font-weight: 800;
-    font-stretch: 72%;
-    color: var(--ikincil);
+    margin: 0 0 13px;
+    font-family: var(--baslik);
+    font-size: 29px;
+    font-weight: 630;
+    letter-spacing: -0.07em;
+    line-height: 1;
   }
-  .nasil {
-    list-style: none;
-    margin-top: 20px;
+
+  .marka span {
+    position: relative;
   }
-  .nasil li {
+
+  .marka svg {
+    position: absolute;
+    top: 0.04em;
+    right: -0.075em;
+    width: 0.39em;
+    fill: var(--marka);
+    transform: rotate(-10deg);
+  }
+
+  .h1 {
+    margin: 0;
+    max-width: 19ch;
+  }
+
+  .giris .h1 {
+    max-width: 18ch;
+  }
+
+  .nasil,
+  .maddeler {
     display: grid;
-    grid-template-columns: 30px 1fr;
-    gap: 10px;
-    padding: 11px 0;
-    border-top: 1px solid var(--cizgi);
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
   }
-  .nasil .mono {
-    padding-top: 2px;
-    font-size: 12px;
-    font-weight: 600;
+
+  .nasil li,
+  .maddeler li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: start;
+    gap: 13px;
+  }
+
+  .sayi,
+  .isaret {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--vurgu-zemin);
     color: var(--vurgu-yazi);
   }
+
+  .sayi {
+    font-family: var(--baslik);
+    font-size: 20px;
+    font-weight: 570;
+    line-height: 1;
+  }
+
   .nasil b {
     display: block;
     font-size: 16px;
-    font-weight: 620;
+    font-weight: 710;
+    line-height: 1.35;
   }
+
   .nasil small {
     display: block;
-    margin-top: 2px;
+    margin-top: 3px;
+    color: var(--ikincil);
     font-size: 14px;
-    color: var(--ikincil);
-  }
-  .alt-alan small {
-    display: block;
-    margin-top: 9px;
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--ikincil);
-  }
-  .izin .geri {
-    margin-left: -12px;
-  }
-  .izin .bas {
-    padding-top: 8px;
-  }
-  .maddeler {
-    list-style: none;
-    margin: 16px 0 8px;
-  }
-  .maddeler li {
-    padding: 11px 0 11px 18px;
-    position: relative;
-    border-top: 1px solid var(--cizgi);
-    font-size: 15.5px;
     line-height: 1.45;
   }
-  .maddeler li::before {
+
+  .ust-cubuk {
+    flex: none;
+    gap: 12px;
+  }
+
+  .geri {
+    margin-left: -8px;
+  }
+
+  .adimlar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    width: 36px;
+  }
+
+  .adimlar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--soluk);
+  }
+
+  .adimlar i:last-child {
+    width: 19px;
+    background: var(--vurgu);
+  }
+
+  .izin .bas {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .maddeler {
+    gap: 16px;
+    margin: 24px 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .maddeler b {
+    font-weight: 720;
+  }
+
+  .isaret {
+    color: var(--ikincil);
+    background: var(--keten);
+  }
+
+  .riza {
+    padding: 3px 15px;
+    border: 1px solid var(--cizgi);
+    border-radius: 19px;
+    background: var(--beyaz);
+  }
+
+  .ayrac {
+    height: 1px;
+    margin-left: 36px;
+    background: var(--cizgi);
+  }
+
+  .metin-bagi {
+    position: relative;
+    display: inline;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
+  }
+
+  .metin-bagi::after {
     content: "";
     position: absolute;
-    left: 2px;
-    top: 19px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--murekkep);
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
   }
-  .bag {
-    display: inline;
-    font-weight: 600;
-  }
-  .kucuk {
-    padding-top: 12px;
-    border-top: 1px solid var(--cizgi);
-    font-size: 13.5px;
+
+  .guvenlik {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
     color: var(--ikincil);
+  }
+
+  .guvenlik > span {
+    display: flex;
+    flex: none;
+    margin-top: 1px;
+    color: var(--uyari);
+  }
+
+  .guvenlik p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .kosullar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 28px;
+    font-size: 14px;
+  }
+
+  .alt-alan {
+    position: relative;
+    flex: none;
+    display: grid;
+    justify-items: stretch;
+    gap: 9px;
+    width: 100%;
+    padding: 13px var(--kenar) calc(14px + var(--alt));
+    box-sizing: border-box;
+    background: var(--kagit);
+  }
+
+  .alt-alan small {
+    color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .alt-alan .dugme:disabled {
+    background: var(--keten);
+    color: var(--ikincil);
+    opacity: 1;
+    cursor: default;
+  }
+
+  @media (max-height: 700px) {
+    .foto {
+      height: 46dvh;
+    }
+
+    .giris .bas {
+      padding-top: 19px;
+    }
+
+    .nasil {
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .alt-alan {
+      gap: 7px;
+      padding-top: 10px;
+      padding-bottom: calc(10px + var(--alt));
+    }
+  }
+
+  @media (min-width: 620px) {
+    .giris {
+      padding-top: var(--ust);
+    }
+
+    .foto {
+      margin-top: 12px;
+      border-radius: 26px;
+    }
   }
 </style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
+  // Hesap: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
@@ -10,12 +10,12 @@
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
   const altMetin = $derived(
     aboneMi()
-      ? `Bu ay kalan canlı ders süren.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`
+      ? `Bu ay kalan canlı şef süren.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`
       : durum.donem === "ay"
         ? "Ücretsiz süren her ay yenilenir."
         : durum.donem === "gun"
           ? "Ücretsiz süren her gün yenilenir."
-          : "Bu cihaza bir kerelik ücretsiz canlı ders süresi.",
+          : "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
   );
 
   let silOnay = $state(false);
@@ -40,7 +40,7 @@
     kaydet();
   }
 
-  // Hatırlatma yalnız mağaza uygulamasında; izin reddedilirse telefon bir daha sormaz, ayarlar gerekir.
+  // Bildirim izni reddedildiyse telefon ayarlarından açılması gerekir.
   let izinKapali = $state(false);
   let hatirlatmaBekle = $state(false);
   async function hatirlatma() {
@@ -53,132 +53,397 @@
 </script>
 
 <Yaprak baslik="Hesap" kapat={geri}>
-  <div class="sure">
-    <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : "Ücretsiz deneme"}</span>
-    <b class="h2">{dk == null ? "—" : `${dk} dk`}</b>
+  <section class="sure">
+    <div class="sure-bas">
+      <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : "Ücretsiz deneme"}</span>
+      <span class="sef" aria-hidden="true"><Simge ad="sef" boyut={23} /></span>
+    </div>
+
+    <b class="dakika">
+      {#if dk == null}
+        —
+      {:else}
+        {dk} <span>dk</span>
+      {/if}
+    </b>
     <small>{altMetin}</small>
-  </div>
-  {#if aboneMi()}
-    <button class="satir" onclick={abonelikYonet}><span class="dolgu">Aboneliği yönet ya da iptal et</span><Simge ad="disari" boyut={18} /></button>
-  {:else if satisMumkun()}
-    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Abonelik seçenekleri</span><Simge ad="sag" boyut={18} /></button>
-  {/if}
-  {#if davet.acik}
-    {#if davet.girebilir}
-      <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Davet kodum var<small>Arkadaşının kodunu gir, ikinize de {davetDk()}'ar dk.</small></span><Simge ad="sag" boyut={18} /></button>
+
+    {#if aboneMi()}
+      <button class="satir yonet" onclick={abonelikYonet}>
+        <span class="dolgu">Aboneliği yönet ya da iptal et</span>
+        <Simge ad="disari" boyut={18} />
+      </button>
+    {:else if satisMumkun()}
+      <button class="satir yonet" onclick={() => git("abonelik")}>
+        <span class="dolgu">Abonelik seçenekleri</span>
+        <Simge ad="sag" boyut={18} />
+      </button>
     {/if}
-    <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Arkadaşını davet et<small>İkinize de {davetDk()}'ar dakika canlı ders.</small></span><Simge ad="sag" boyut={18} /></button>
+  </section>
+
+  {#if davet.acik}
+    <div class="grup davet">
+      {#if davet.girebilir}
+        <button class="satir" onclick={() => panelAc("davet")}>
+          <span class="dolgu">
+            Davet kodum var
+            <small>Arkadaşının kodunu gir, ikinize de {davetDk()}'ar dk.</small>
+          </span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      {/if}
+      <button class="satir" onclick={() => panelAc("davet")}>
+        <span class="dolgu">
+          Arkadaşını davet et
+          <small>İkinize de {davetDk()}'ar dakika canlı şef.</small>
+        </span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    </div>
   {/if}
 
-  <h3 class="baslik">Ders</h3>
-  <div class="satir">
-    <span class="dolgu">Başlangıç kamerası</span>
-    <span class="segment" role="radiogroup" aria-label="Başlangıç kamerası">
-      <button role="radio" aria-checked={kayit.ayar.kamera === "user"} class={{ sec: kayit.ayar.kamera === "user" }} onclick={() => kamera("user")}>Ön</button>
-      <button role="radio" aria-checked={kayit.ayar.kamera === "environment"} class={{ sec: kayit.ayar.kamera === "environment" }} onclick={() => kamera("environment")}>Arka</button>
-    </span>
-  </div>
-  <button class="satir" role="switch" aria-checked={kayit.ayar.kulaklik} onclick={kulaklik}>
-    <span class="dolgu">Kulaklıkla kullanıyorum<small>Şef konuşurken sözünü kesebilirsin.</small></span>
-    <span class={["anahtar", { acik: kayit.ayar.kulaklik }]}><i></i></span>
-  </button>
-  {#if hatirlatmaMumkun()}
-    <button class="satir" role="switch" aria-checked={!!kayit.hatirlatma} onclick={hatirlatma}>
-      <span class="dolgu"
-        >Yarım kalan tarifi hatırlat<small
-          >{izinKapali ? "Bildirim izni kapalı: telefonun ayarlarından açabilirsin." : "Dersten bir gün sonra kısa bir bildirim gelir."}</small
-        ></span
-      >
-      <span class={["anahtar", { acik: !!kayit.hatirlatma }]}><i></i></span>
+  <section class="bolum">
+    <h3 class="h3 baslik">Pişirme</h3>
+    <div class="grup">
+      <div class="satir kamera">
+        <span class="dolgu">Başlangıç kamerası</span>
+        <span class="segment" role="radiogroup" aria-label="Başlangıç kamerası">
+          <button
+            role="radio"
+            aria-checked={kayit.ayar.kamera === "user"}
+            class={{ sec: kayit.ayar.kamera === "user" }}
+            onclick={() => kamera("user")}
+          >Ön</button>
+          <button
+            role="radio"
+            aria-checked={kayit.ayar.kamera === "environment"}
+            class={{ sec: kayit.ayar.kamera === "environment" }}
+            onclick={() => kamera("environment")}
+          >Arka</button>
+        </span>
+      </div>
+
+      <button class="satir" role="switch" aria-checked={kayit.ayar.kulaklik} onclick={kulaklik}>
+        <span class="dolgu">
+          Kulaklıkla kullanıyorum
+          <small>Şef konuşurken sözünü kesebilirsin.</small>
+        </span>
+        <span class={["anahtar", { acik: kayit.ayar.kulaklik }]} aria-hidden="true"><i></i></span>
+      </button>
+
+      {#if hatirlatmaMumkun()}
+        <button
+          class="satir"
+          role="switch"
+          aria-checked={!!kayit.hatirlatma}
+          aria-busy={hatirlatmaBekle}
+          onclick={hatirlatma}
+        >
+          <span class="dolgu">
+            Yarım kalan tarifi hatırlat
+            <small class={{ uyari: izinKapali }}>{izinKapali ? "Bildirim izni kapalı: telefonun ayarlarından açabilirsin." : "Pişirmeden bir gün sonra kısa bir bildirim gelir."}</small>
+          </span>
+          <span class={["anahtar", { acik: !!kayit.hatirlatma }]} aria-hidden="true"><i></i></span>
+        </button>
+      {/if}
+    </div>
+  </section>
+
+  <section class="bolum">
+    <h3 class="h3 baslik">Yardım ve yasal</h3>
+    <div class="grup">
+      <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}>
+        <span class="dolgu">Gizlilik ve KVKK</span>
+        <Simge ad="disari" boyut={18} />
+      </button>
+      <button class="satir" onclick={() => disAc(yasalAdres("kosullar"))}>
+        <span class="dolgu">Kullanım koşulları</span>
+        <Simge ad="disari" boyut={18} />
+      </button>
+      <button class="satir" onclick={() => disAc(yasalAdres("destek"))}>
+        <span class="dolgu">Destek ve iletişim</span>
+        <Simge ad="disari" boyut={18} />
+      </button>
+      <button class="satir" onclick={() => panelAc("bildir")}>
+        <span class="dolgu">Uygunsuz yanıt ya da sorun bildir</span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    </div>
+
+    <button class={["satir tehlike", { onay: silOnay }]} onclick={sil}>
+      <span class="dolgu" aria-live="polite">{silOnay ? "Emin misin? Tekrar dokun, her şey silinir" : "Verilerimi sil"}</span>
+      {#if silOnay}
+        <Simge ad="uyari" boyut={20} />
+      {/if}
     </button>
-  {/if}
+  </section>
 
-  <h3 class="baslik">Yardım ve yasal</h3>
-  <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}><span class="dolgu">Gizlilik ve KVKK</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => disAc(yasalAdres("kosullar"))}><span class="dolgu">Kullanım koşulları</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => disAc(yasalAdres("destek"))}><span class="dolgu">Destek ve iletişim</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => panelAc("bildir")}><span class="dolgu">Uygunsuz yanıt ya da sorun bildir</span><Simge ad="sag" boyut={18} /></button>
-  <button class="satir tehlike" onclick={sil}>
-    <span class="dolgu">{silOnay ? "Emin misin? Tekrar dokun, her şey silinir" : "Verilerimi sil"}</span>
-  </button>
-  <p class="surum mono">ATÖLYEM {SURUM} · VARDAN</p>
+  <p class="surum">Sofrato {SURUM} · Vardan</p>
 </Yaprak>
 
 <style>
+  .sure,
+  .grup,
+  .tehlike {
+    border: 1px solid var(--cizgi);
+    border-radius: 19px;
+    background: var(--beyaz);
+  }
+
   .sure {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 6px 0 16px;
+    align-items: flex-start;
+    padding: 17px 18px 18px;
+    border-radius: 21px;
   }
-  .sure small {
-    font-size: 14px;
-    color: var(--ikincil);
-  }
-  .dolgu {
-    flex: 1;
-  }
-  .satir :global(svg) {
-    color: var(--ikincil);
-    flex: none;
-  }
-  .baslik {
-    margin: 22px 0 4px;
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--ikincil);
-  }
-  .segment {
+
+  .sure-bas {
     display: flex;
-    padding: 3px;
-    border-radius: 10px;
-    background: var(--kagit);
-    box-shadow: inset 0 0 0 1px var(--cizgi);
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
   }
-  .segment button {
-    min-width: 64px;
-    height: 36px;
-    border-radius: 8px;
-    font-size: 15px;
-    color: var(--ikincil);
-    transition: background var(--hizli) var(--egri);
+
+  .sure .etiket {
+    color: var(--vurgu-yazi);
+    font-size: 14px;
+    font-weight: 700;
   }
-  .segment button.sec {
-    background: var(--murekkep);
-    color: var(--beyaz);
-    font-weight: 600;
-  }
-  .anahtar {
+
+  .sef {
+    display: grid;
     flex: none;
-    width: 50px;
-    height: 30px;
-    padding: 3px;
-    border-radius: 15px;
-    background: var(--cizgi);
-    transition: background var(--hizli) var(--egri);
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
   }
-  .anahtar i {
+
+  .dakika {
+    margin: 5px 0 7px;
+    font-family: var(--baslik);
+    font-size: clamp(48px, 13vw, 65px);
+    font-weight: 540;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dakika span {
+    font-size: 0.52em;
+    font-weight: 480;
+    letter-spacing: -0.025em;
+  }
+
+  .sure > small {
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .satir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 13px;
+    width: 100%;
+    min-height: 60px;
+    height: auto;
+    padding: 15px;
+    box-sizing: border-box;
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 610;
+    line-height: 1.4;
+    text-align: left;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .satir > :global(svg) {
+    flex: none;
+    color: var(--ikincil);
+  }
+
+  button.satir:active {
+    background: var(--keten);
+  }
+
+  .dolgu {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dolgu small {
     display: block;
-    width: 24px;
-    height: 24px;
+    margin-top: 4px;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 470;
+    line-height: 1.4;
+  }
+
+  .dolgu .uyari {
+    color: var(--uyari);
+  }
+
+  .yonet {
+    min-height: 48px;
+    margin: 16px 0 -10px;
+    padding: 13px 0 7px;
+    border-top: 1px solid var(--cizgi);
+    border-bottom: 0;
+    color: var(--vurgu-yazi);
+    font-weight: 680;
+  }
+
+  .yonet > :global(svg) {
+    color: var(--vurgu-yazi);
+  }
+
+  .davet {
+    margin-top: 14px;
+  }
+
+  .grup > .satir:first-child {
+    border-radius: 18px 18px 0 0;
+  }
+
+  .grup > .satir:last-child {
+    border-bottom: 0;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .grup > .satir:only-child {
+    border-radius: 18px;
+  }
+
+  .bolum {
+    margin-top: 27px;
+  }
+
+  .baslik {
+    margin: 0 0 12px;
+  }
+
+  .kamera {
+    padding-block: 10px;
+  }
+
+  .segment {
+    display: inline-grid;
+    flex: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 99px;
+    background: var(--keten);
+  }
+
+  .segment button {
+    display: grid;
+    place-items: center;
+    min-width: 52px;
+    min-height: 44px;
+    padding: 8px 11px;
+    box-sizing: border-box;
+    border: 1px solid var(--saydam);
+    border-radius: 99px;
+    background: var(--saydam);
+    color: var(--ikincil);
+    font-family: var(--govde);
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1;
+    transition:
+      background-color var(--hizli) var(--egri),
+      border-color var(--hizli) var(--egri);
+  }
+
+  .segment button.sec {
+    border-color: var(--cizgi);
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-weight: 720;
+  }
+
+  .anahtar {
+    position: relative;
+    display: block;
+    flex: 0 0 51px;
+    width: 51px;
+    height: 31px;
+    box-sizing: border-box;
+    border-radius: 99px;
+    background: var(--ikincil);
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .anahtar i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: block;
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
     background: var(--beyaz);
-    transition: transform 160ms var(--egri);
+    transition: transform var(--hizli) var(--egri);
   }
+
   .anahtar.acik {
-    background: var(--murekkep);
+    background: var(--vurgu);
   }
+
   .anahtar.acik i {
     transform: translateX(20px);
   }
+
   .tehlike {
+    margin-top: 14px;
     color: var(--tehlike);
-    font-weight: 600;
+    font-weight: 650;
   }
+
+  .tehlike > :global(svg) {
+    color: var(--tehlike);
+  }
+
+  .tehlike.onay {
+    border-color: var(--tehlike);
+    background: color-mix(in srgb, var(--tehlike) 6%, var(--beyaz));
+  }
+
   .surum {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 11px;
+    margin: 24px 0 3px;
     color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 540;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (max-width: 350px) {
+    .satir {
+      gap: 10px;
+      padding-inline: 12px;
+    }
+
+    .yonet {
+      padding-inline: 0;
+    }
+
+    .segment button {
+      min-width: 46px;
+      padding-inline: 8px;
+    }
+
+    .sure {
+      padding-inline: 15px;
+    }
   }
 </style>

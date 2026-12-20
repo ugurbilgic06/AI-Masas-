@@ -80,10 +80,10 @@ export function karsitlik(a: string, b: string): number {
  * Tarifin ip rengini arayüze uygun hâle getirir: yazı için beyaz zeminde en az 4,6:1 karşıtlık
  * sağlayana dek koyulaştırılmış hâli ve çok açık bir zemin tonu.
  */
-export const VARSAYILAN_VURGU = "#CF3A49";
+export const VARSAYILAN_VURGU = "#B93E29";
 
 export function vurguRenkleri(hex: string): { vurgu: string; yazi: string; zemin: string } {
-  const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : "#CF3A49";
+  const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
   const [r, g, b] = rgb(temel);
   let yazi = temel;
   for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);

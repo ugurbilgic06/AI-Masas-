@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Onay ve açık rıza kutusu: ilk açılıştaki rıza ekranı ve desen okuma kullanır.
+  // Yerel onay kutusu klavyeyle ve ekran okuyucuyla kullanılabilir.
   import type { Snippet } from "svelte";
   import Simge from "./Simge.svelte";
 
@@ -8,45 +8,92 @@
 
 <label class="kutu">
   <input type="checkbox" bind:checked />
-  <span class="kare" aria-hidden="true"><Simge ad="tamam" boyut={16} kalinlik={2.6} /></span>
-  <span>{@render children()}</span>
+  <span class="kare" aria-hidden="true">
+    <Simge ad="tamam" boyut={16} kalinlik={2.6} />
+  </span>
+  <span class="metin">{@render children()}</span>
 </label>
 
 <style>
   .kutu {
     position: relative;
     display: grid;
-    grid-template-columns: 26px 1fr;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
     gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid var(--cizgi);
-    font-size: 15.5px;
-    line-height: 1.45;
+    min-height: 44px;
+    padding: 13px 0;
+    box-sizing: border-box;
+    color: var(--murekkep);
+    font-family: var(--govde);
+    font-size: 15px;
+    font-weight: 480;
+    line-height: 1.5;
     cursor: pointer;
+    touch-action: manipulation;
   }
-  .kutu input {
+
+  input {
     position: absolute;
-    opacity: 0;
+    top: 13px;
+    left: 0;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
+
   .kare {
-    width: 24px;
-    height: 24px;
-    margin-top: 1px;
     display: grid;
     place-items: center;
-    border-radius: 6px;
-    box-shadow: inset 0 0 0 1.5px var(--murekkep);
-    color: transparent;
-    transition: background var(--hizli) var(--egri);
-  }
-  .kutu input:checked + .kare {
-    background: var(--murekkep);
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--ikincil);
+    border-radius: 7px;
+    background: var(--beyaz);
     color: var(--beyaz);
+    transition:
+      background-color var(--hizli) var(--egri),
+      border-color var(--hizli) var(--egri);
   }
-  .kutu input:focus-visible + .kare {
-    outline: 2px solid var(--murekkep);
+
+  .kare :global(svg) {
+    opacity: 0;
+    transform: scale(0.75);
+    transition:
+      opacity var(--hizli) var(--egri),
+      transform var(--hizli) var(--egri);
+  }
+
+  input:checked + .kare {
+    border-color: var(--vurgu);
+    background: var(--vurgu);
+  }
+
+  input:checked + .kare :global(svg) {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  input:focus-visible + .kare {
+    outline: 3px solid var(--odak);
     outline-offset: 3px;
+  }
+
+  .kutu:active .kare {
+    border-color: var(--vurgu);
+  }
+
+  .metin {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .metin :global(b) {
+    font-weight: 720;
   }
 </style>

@@ -120,7 +120,7 @@
         </button>
         <button
           class="kamera-dugme"
-          aria-label="Dersi bitir"
+          aria-label="Pişirmeyi bitir"
           onclick={bitir}
         >
           <Simge ad="kapat" boyut={28} kalinlik={2} />
@@ -301,7 +301,7 @@
           {d.bekleme ? "Şefi şimdi çağır" : "Devam et"}
         </button>
         <button class="dugme ince bitir" onclick={bitir}>
-          Dersi bitir
+          Pişirmeyi bitir
         </button>
       </div>
     {:else}

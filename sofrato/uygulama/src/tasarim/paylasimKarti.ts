@@ -1,7 +1,7 @@
-// "Bitirdim" kartı: kullanıcının kendi fotoğrafı, tarif adı ve örgü şeması şeridiyle 1080×1350
+// "Pişirdim" kartı: kullanıcının kendi fotoğrafı, tarif adı ve adım şeridiyle 1080×1350
 // (Instagram gönderisinin 4:5 oranı; hikâyede ve WhatsApp'ta da bütün görünür) görsel.
 // Kart telefonda çizilir; fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği yere paylaşılır.
-// Renkler temel.css değişkenlerinden ve tarifin ip renginden okunur.
+// Renkler temel.css değişkenlerinden ve tarifin renginden okunur; başlık Fraunces, yazılar Figtree.
 
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import type { Tarif } from "../icerik/tipler";
@@ -9,16 +9,16 @@ import simgeAdres from "../varliklar/simge-144.png";
 
 export const KART = { g: 1080, y: 1350 } as const;
 const KENAR = 64;
-const GOVDE = '"Archivo Variable"';
-const MONO = '"JetBrains Mono Variable"';
+const BASLIK = '"Fraunces Variable"';
+const GOVDE = '"Figtree Variable"';
 
 export type KartFoto = { kaynak: CanvasImageSource; g: number; y: number };
 
 export type KartVerisi = {
   baslik: string;
-  /** Tarifin ip rengi */
+  /** Tarifin rengi */
   renk?: string;
-  /** Bitti: "BİTİRDİM"; sürüyor: "ATÖLYEMDE · 4/10 ADIM" */
+  /** Bitti: "Pişirdim"; sürüyor: "Sofrato'da · 4/10 adım" */
   bitti: boolean;
   tamam: number;
   toplam: number;
@@ -52,10 +52,10 @@ export function kapak(kg: number, ky: number, hg: number, hy: number) {
   return { x: (kg - gen) / 2, y: (ky - yuk) / 2, gen, yuk };
 }
 
-/** Karttaki etiket: pişti mi, kaç adımda. Adımsız (serbest) pişirmede yalnız "SOFRATO'DA". */
+/** Karttaki etiket: pişti mi, kaç adımda. Adımsız (serbest) pişirmede yalnız "Sofrato'da". */
 export function kartEtiketi(bitti: boolean, tamam: number, toplam: number): string {
-  if (bitti) return "PİŞİRDİM";
-  return toplam > 0 ? `SOFRATO'DA · ${tamam}/${toplam} ADIM` : "SOFRATO'DA";
+  if (bitti) return "Pişirdim";
+  return toplam > 0 ? `Sofrato'da · ${tamam}/${toplam} adım` : "Sofrato'da";
 }
 
 const css = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
@@ -71,9 +71,9 @@ function yazi(g: Tuval, font: string, dar = false, aralik = "0px") {
 async function yaziHazir() {
   try {
     await Promise.all([
-      document.fonts.load(`780 100px ${GOVDE}`),
-      document.fonts.load(`600 40px ${GOVDE}`),
-      document.fonts.load(`600 28px ${MONO}`),
+      document.fonts.load(`560 100px ${BASLIK}`),
+      document.fonts.load(`italic 560 40px ${BASLIK}`),
+      document.fonts.load(`650 28px ${GOVDE}`),
     ]);
   } catch {
     // Yazı tipi yüklenemezse sistem yazısıyla çizilir.
@@ -127,34 +127,28 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   const soluk = css("--soluk");
   const renk = vurguRenkleri(v.renk ?? VARSAYILAN_VURGU);
 
-  // Kâğıt ve nokta ızgarası (desen defteri sayfası)
+  // Krem kâğıt (yemek kitabı sayfası)
   g.fillStyle = kagit;
   g.fillRect(0, 0, KART.g, KART.y);
-  g.fillStyle = cizgiRenk;
-  for (let y = 22; y < KART.y; y += 36)
-    for (let x = 22; x < KART.g; x += 36) {
-      g.beginPath();
-      g.arc(x, y, 2.2, 0, Math.PI * 2);
-      g.fill();
-    }
 
-  // Üst satır: etiket ve tarih, altında mürekkep çizgisi
+  // Üst satır: etiket ve tarih, altında ince çizgi
   g.textBaseline = "alphabetic";
-  yazi(g, `600 28px ${MONO}`, false, "2px");
+  yazi(g, `italic 560 40px ${BASLIK}`, false, "0px");
   g.textAlign = "left";
   g.fillStyle = renk.yazi;
   g.fillText(kartEtiketi(v.bitti, v.tamam, v.toplam), KENAR, 100);
   g.textAlign = "right";
   g.fillStyle = ikincil;
+  yazi(g, `600 28px ${GOVDE}`, false, "0px");
   g.fillText((v.tarih ?? new Date()).toLocaleDateString("tr-TR"), KART.g - KENAR, 100);
-  cizgi(g, 124, murekkep);
+  cizgi(g, 124, cizgiRenk);
 
   // Başlık: tarifin adı, en çok iki satır, sığana dek küçülür
   const genislik = KART.g - 2 * KENAR;
   let boyut = 112;
   let satirlar: string[] | null = null;
   for (boyut of [112, 100, 90, 80, 70, 62]) {
-    yazi(g, `780 ${boyut}px ${GOVDE}`, true, `${-boyut * 0.015}px`);
+    yazi(g, `560 ${boyut}px ${BASLIK}`, false, `${-boyut * 0.035}px`);
     satirlar = satirlaraBol(v.baslik, (s) => g.measureText(s).width, genislik, 2);
     if (satirlar) break;
   }
@@ -173,7 +167,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   const k = kapak(v.foto.g, v.foto.y, genislik, fotoAlt - fotoUst);
   g.save();
   g.beginPath();
-  g.roundRect(KENAR, fotoUst, genislik, fotoAlt - fotoUst, 8);
+  g.roundRect(KENAR, fotoUst, genislik, fotoAlt - fotoUst, 28);
   g.clip();
   g.drawImage(v.foto.kaynak, k.x, k.y, k.gen, k.yuk, KENAR, fotoUst, genislik, fotoAlt - fotoUst);
   g.restore();
@@ -190,7 +184,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   }
 
   // Alt: uygulama simgesi, adı ve adresi
-  cizgi(g, 1212, murekkep);
+  cizgi(g, 1212, cizgiRenk);
   const ust = 1236;
   if (simge) {
     g.save();
@@ -202,18 +196,18 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   }
   g.textAlign = "left";
   g.fillStyle = murekkep;
-  yazi(g, `700 40px ${GOVDE}`, true, "0px");
-  g.fillText("Sofrato", KENAR + 92, ust + 34);
+  yazi(g, `600 44px ${BASLIK}`, false, "-2px");
+  g.fillText("Sofrato", KENAR + 92, ust + 36);
   yazi(g, `500 25px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
   g.fillText("Canlı yapay zekâ şefin", KENAR + 92, ust + 68);
   g.textAlign = "right";
-  yazi(g, `600 25px ${MONO}`, false, "0px");
+  yazi(g, `650 25px ${GOVDE}`, false, "0px");
   g.fillStyle = murekkep;
   g.fillText("sofrato.vardan.systems", KART.g - KENAR, ust + 34);
-  yazi(g, `500 22px ${MONO}`, false, "1px");
+  yazi(g, `500 23px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
-  g.fillText("APP STORE · GOOGLE PLAY", KART.g - KENAR, ust + 68);
+  g.fillText("App Store · Google Play", KART.g - KENAR, ust + 68);
 
   return await new Promise<Blob>((ok, hata) => t.toBlob((b) => (b ? ok(b) : hata(new Error("kart"))), "image/jpeg", 0.9));
 }

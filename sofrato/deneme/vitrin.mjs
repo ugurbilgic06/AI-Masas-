@@ -1,5 +1,6 @@
-// Sofrato vitrin ekranları: tasarım önce/sonra karşılaştırması için aynı akışta 10 ekran (2x).
+// Sofrato vitrin ekranları: tasarım önce/sonra karşılaştırması için aynı akışta 15 ekran (2x).
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/vitrin.mjs <çıktı klasörü>
+// Başka bir vite adresi için VITRIN_ADRES (ör. eski sürümün kopyası http://127.0.0.1:5174/).
 // Yalnız görünen yazıdan bağımsız seçiciler ve yerel denemedeki window.__sofrato kancası kullanılır,
 // böylece tasarım değişse de betik aynı kalır.
 import { createRequire } from "node:module";
@@ -10,7 +11,7 @@ const { chromium } = require("playwright");
 const D = process.env.SOFRATO_DENEME || "/tmp/sofrato-deneme";
 const CIKTI = process.argv[2] || `${D}/vitrin`;
 mkdirSync(CIKTI, { recursive: true });
-const ADRES = "http://127.0.0.1:5173/";
+const ADRES = process.env.VITRIN_ADRES || "http://127.0.0.1:5173/";
 
 const tarayici = await chromium.launch({
   args: [
@@ -115,5 +116,45 @@ await cek("bekleme");
 await motor(() => window.__sofrato.ders.etkin.bitir(null, "kullanici"));
 await bekle(1500);
 await cek("ders-sonu");
+
+// Hesap paneli
+await motor(() => { window.__sofrato.ui.panel = "hesap"; });
+await bekle(900);
+await cek("hesap");
+await motor(() => { window.__sofrato.ui.panel = null; });
+await bekle(500);
+
+// Pişirme sırasında adımlar paneli
+await tarifeGit("mercimek-corbasi");
+await bekle(500);
+await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
+await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
+await bekle(800);
+await page.getByRole("button", { name: /Şefi çağır/ }).first().click();
+await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 15000 });
+await bekle(800);
+await motor(() => { window.__sofrato.ui.panel = "adimlar"; });
+await bekle(900);
+await cek("adimlar");
+await motor(() => { window.__sofrato.ui.panel = null; window.__sofrato.ders.etkin.bitir(null, "kullanici"); });
+await bekle(1200);
+
+// Tarif bitti: kutlama ekranı (sonuç doğrudan yazılır)
+await motor(() => {
+  const s = window.__sofrato;
+  s.ders.tarif = s.tarifBul("menemen");
+  s.ders.sonuc = { kod: "kullanici", neden: null, sureDk: 18, ilerlenen: 5, tarifBitti: true, kare: null, sonNot: "Yumurtaları fazla karıştırmadın, kıvamı tam oldu. Sıcak servis et." };
+  s.git("son", null);
+});
+await bekle(1000);
+await cek("afiyet");
+
+// İlk açılış: tanıtım ve rıza
+await motor(() => { const s = window.__sofrato; s.ui.panel = null; s.kayit.onay = undefined; s.git("mutfak", null); });
+await bekle(1000);
+await cek("onay-giris");
+await page.locator(".alt-alan .dugme").first().click();
+await bekle(800);
+await cek("onay-riza");
 
 await tarayici.close();

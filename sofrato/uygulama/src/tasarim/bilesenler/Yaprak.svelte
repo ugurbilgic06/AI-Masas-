@@ -1,59 +1,149 @@
 <script lang="ts">
-  // Alttan açılan sayfa (ayarlar, adımlar, bildirim). Arka plana dokununca kapanır.
+  // Alttan açılan sayfa. Arka plana dokununca veya geri tuşuyla kapanır.
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
   import Simge from "./Simge.svelte";
 
   let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
+
+  const hareketAz = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Yerel dialog: odak içeride kalır, arka plan ekran okuyucuya kapanır.
+  function ac(node: HTMLDialogElement) {
+    node.showModal();
+    return () => node.close();
+  }
 </script>
 
-<div class="perde" transition:fade={{ duration: 160 }} onclick={kapat} role="presentation"></div>
-<div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 420, duration: 260, easing: cubicOut, opacity: 1 }}>
-  <header>
-    <h2>{baslik}</h2>
-    <button class="ikon-dugme" onclick={kapat} aria-label="Kapat"><Simge ad="kapat" /></button>
-  </header>
-  <div class="govde">
-    {@render children()}
+<dialog
+  {@attach ac}
+  aria-label={baslik}
+  aria-modal="true"
+  oncancel={(e) => {
+    e.preventDefault();
+    kapat();
+  }}
+>
+  <div
+    class="perde"
+    transition:fade={{ duration: hareketAz ? 0 : 160 }}
+    onclick={kapat}
+    role="presentation"
+  ></div>
+  <div
+    class="yaprak"
+    transition:fly={{ y: hareketAz ? 0 : 420, duration: hareketAz ? 0 : 260, easing: cubicOut, opacity: 1 }}
+  >
+    <header>
+      <span class="tutacak" aria-hidden="true"></span>
+      <h2 class="h2">{baslik}</h2>
+      <button class="ikon-dugme" onclick={kapat} aria-label="Kapat">
+        <Simge ad="kapat" boyut={22} />
+      </button>
+    </header>
+    <div class="govde">
+      {@render children()}
+    </div>
   </div>
-</div>
+</dialog>
 
 <style>
-  .perde {
+  dialog {
     position: fixed;
     inset: 0;
-    z-index: 40;
-    background: var(--perde);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--saydam);
+    color: var(--murekkep);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
+
+  dialog[open] {
+    display: grid;
+    align-items: end;
+    justify-items: center;
+  }
+
+  dialog::backdrop {
+    background: var(--saydam);
+  }
+
+  .perde {
+    position: absolute;
+    inset: 0;
+    background: var(--perde);
+    touch-action: none;
+  }
+
   .yaprak {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 41;
-    max-height: calc(100dvh - var(--ust) - 24px);
+    position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    border-radius: 22px 22px 0 0;
+    width: min(100%, 560px);
+    max-height: min(88dvh, calc(100dvh - var(--ust) - 12px));
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--cizgi);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--kagit);
+    box-sizing: border-box;
   }
+
   header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 8px 4px var(--kenar);
+    gap: 16px;
+    padding: 21px var(--kenar) 12px;
+    background: var(--kagit);
+    border-bottom: 1px solid var(--cizgi);
   }
+
+  .tutacak {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--soluk);
+    transform: translateX(-50%);
+  }
+
   h2 {
-    font-size: 22px;
-    font-weight: 740;
-    font-stretch: 82%;
-    letter-spacing: -0.01em;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
   }
+
+  .ikon-dugme {
+    flex: none;
+    background: var(--keten);
+    color: var(--murekkep);
+  }
+
+  .ikon-dugme:active {
+    background: var(--cizgi);
+  }
+
   .govde {
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 4px var(--kenar) calc(18px + var(--alt));
+    padding: 20px var(--kenar) calc(24px + var(--alt));
+    scroll-padding-block: 16px calc(24px + var(--alt));
+    overflow-wrap: anywhere;
   }
 </style>

@@ -43,8 +43,8 @@ export function paketBilgi(p: Paket, planlar?: { sef_dk?: number; bassef_dk?: nu
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("bassef");
-  const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 120 : 60);
-  return { ad: usta ? "Usta" : yillik ? "Şef yıllık" : "Şef", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
+  const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 80 : 55);
+  return { ad: usta ? "Baş Şef" : yillik ? "Şef, yıllık" : "Şef", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 
 export async function paketler(planlar?: { sef_dk?: number; bassef_dk?: number }): Promise<Paket[]> {
