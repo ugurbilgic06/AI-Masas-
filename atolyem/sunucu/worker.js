@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.9.1";
+const SURUM = "0.9.2";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -1910,7 +1910,9 @@ async function uzunTest(env, istek) {
 
   const t0 = Date.now();
   const sn = () => +((Date.now() - t0) / 1000).toFixed(1);
-  const sonuc = { ok: true, oturum: id.toString(), cihaz, tazele, sure, kare_ms: kareMs, soz: 0, yanit: 0, kare: 0, yakin: 0, hoca_ses_sn: 0, gecikme: [], durdu: null, hatalar: [], araclar: {}, olaylar: {} };
+  // konusma: hocanın her yanıtının ilk 200 harfi ve kullanıcının söylediği cümlenin sırası (tazelemeden sonra hoca kaldığı yerden sürüyor mu?).
+  const sonuc = { ok: true, oturum: id.toString(), cihaz, tazele, sure, kare_ms: kareMs, soz: 0, yanit: 0, kare: 0, yakin: 0, hoca_ses_sn: 0, gecikme: [], durdu: null, hatalar: [], araclar: {}, olaylar: {}, konusma: [] };
+  let yanitYazi = "";
   const gonder = (x) => {
     try {
       ws.send(JSON.stringify(x));
@@ -1938,8 +1940,13 @@ async function uzunTest(env, istek) {
         cevapBekleniyor = false;
       }
       sonrakiSoz = calmaBitis + rastgele();
-    } else if (x.type === "response.done") sonuc.yanit++;
-    else if (x.type === "atolyem.arac") {
+    } else if (x.type === "response.created") yanitYazi = "";
+    else if (x.type === "atolyem.altyazi") yanitYazi += String(x.d || "");
+    else if (x.type === "response.done") {
+      sonuc.yanit++;
+      if (sonuc.konusma.length < 80) sonuc.konusma.push([sn(), "H", yanitYazi.trim().slice(0, 200)]);
+      yanitYazi = "";
+    } else if (x.type === "atolyem.arac") {
       sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
       if (x.ad === "yakin" && yakinFoto)
         setTimeout(() => {
@@ -1975,6 +1982,7 @@ async function uzunTest(env, istek) {
     while (sesSaati + 100 <= t && n++ < 4) {
       sesSaati += 100;
       if (!soz && t >= sonrakiSoz) {
+        if (sonuc.konusma.length < 80) sonuc.konusma.push([sn(), "K", (sozIdx % sozler.length) + 1]);
         soz = sozler[sozIdx++ % sozler.length];
         sozPos = 0;
         sonuc.soz++;
