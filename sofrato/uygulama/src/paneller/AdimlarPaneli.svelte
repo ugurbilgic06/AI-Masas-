@@ -227,7 +227,7 @@
     height: auto;
     padding: 12px 14px;
     box-sizing: border-box;
-    text-align: left;
+    text-align: start;
     transition: background-color var(--hizli) var(--egri);
   }
 

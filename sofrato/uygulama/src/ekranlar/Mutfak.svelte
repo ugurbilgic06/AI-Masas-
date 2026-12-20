@@ -343,7 +343,7 @@
     min-height: 79px;
     gap: 8px;
     padding-top: 12px;
-    padding-right: calc(var(--kenar) - 8px);
+    padding-inline-end: calc(var(--kenar) - 8px);
     padding-bottom: 13px;
   }
 
@@ -646,7 +646,7 @@
   .yeni {
     position: absolute;
     top: 9px;
-    left: 9px;
+    inset-inline-start: 9px;
     padding: 4px 9px;
     border-radius: 20px;
     background: var(--beyaz);
@@ -731,7 +731,7 @@
 
   .okul .yeni {
     top: 5px;
-    left: 5px;
+    inset-inline-start: 5px;
     padding: 3px 6px;
     font-size: 11px;
   }

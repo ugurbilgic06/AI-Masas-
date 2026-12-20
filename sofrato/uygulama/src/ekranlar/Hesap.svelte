@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { t } from "../dil/dil";
+  import { t, dil, DILLER, turkceMi } from "../dil/dil";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
+  import { olcuSistemi } from "../icerik/olcu";
 
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
   const altMetin = $derived(
@@ -119,6 +120,32 @@
       </button>
     </div>
   {/if}
+
+  <section class="bolum">
+    <h3 class="h3 baslik">{t("Dil ve ölçü")}</h3>
+    <div class="grup">
+      <label class="satir dil-satiri">
+        <span class="dolgu">{t("Uygulama dili")} <small>{t("Şef de bu dilde konuşur.")}</small></span>
+        <span class="secici">
+          <select value={dil()} aria-label={t("Uygulama dili")} onchange={(e) => dilDegistir(e.currentTarget.value)}>
+            {#each DILLER as d (d.kod)}
+              <option value={d.kod} lang={d.kod}>{d.ad}</option>
+            {/each}
+          </select>
+          <Simge ad="asagi" boyut={16} />
+        </span>
+      </label>
+      {#if !turkceMi()}
+        <div class="satir">
+          <span class="dolgu">{t("Ölçüler")} <small>{olcuSistemi() === "abd" ? t("Bardak (cup), ons ve °F") : t("Gram, mililitre ve °C")}</small></span>
+          <span class="segment" role="radiogroup" aria-label={t("Ölçüler")}>
+            <button role="radio" aria-checked={olcuSistemi() === "metrik"} class={{ sec: olcuSistemi() === "metrik" }} onclick={() => olcuDegistir("metrik")}>{t("Metrik")}</button>
+            <button role="radio" aria-checked={olcuSistemi() === "abd"} class={{ sec: olcuSistemi() === "abd" }} onclick={() => olcuDegistir("abd")}>{t("ABD")}</button>
+          </span>
+        </div>
+      {/if}
+    </div>
+  </section>
 
   <section class="bolum">
     <h3 class="h3 baslik">{t("Pişirme")}</h3>
@@ -320,7 +347,7 @@
     font-size: 15px;
     font-weight: 610;
     line-height: 1.4;
-    text-align: left;
+    text-align: start;
     transition: background-color var(--hizli) var(--egri);
   }
 
@@ -393,6 +420,35 @@
 
   .kamera {
     padding-block: 10px;
+  }
+
+  .secici {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    color: var(--ikincil);
+  }
+
+  .secici select {
+    min-height: 44px;
+    max-width: 46vw;
+    padding: 8px 34px 8px 14px;
+    border: 1px solid var(--cizgi);
+    border-radius: 99px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-family: var(--govde);
+    font-size: 15px;
+    font-weight: 650;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .secici :global(svg) {
+    position: absolute;
+    inset-inline-end: 12px;
+    pointer-events: none;
   }
 
   .segment {

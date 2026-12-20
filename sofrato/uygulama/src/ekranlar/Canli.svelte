@@ -617,7 +617,7 @@
   }
 
   .altyazi-etiket {
-    margin-right: 7px;
+    margin-inline-end: 7px;
     color: var(--altyazi-etiket);
     font-weight: 760;
   }
@@ -910,7 +910,7 @@
   .sef-notu {
     margin-top: 14px;
     padding: 14px 16px 16px;
-    border-left: 4px solid var(--vurgu);
+    border-inline-start: 4px solid var(--vurgu);
     border-radius: 0 12px 12px 0;
     background: var(--vurgu-zemin);
   }

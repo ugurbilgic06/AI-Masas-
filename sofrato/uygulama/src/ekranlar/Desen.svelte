@@ -206,7 +206,7 @@
 
 <style>
   .geri {
-    margin-left: -12px;
+    margin-inline-start: -12px;
   }
   .bas {
     padding: 12px var(--kenar) 0;
@@ -271,7 +271,7 @@
   .cikar {
     position: absolute;
     top: 6px;
-    right: 6px;
+    inset-inline-end: 6px;
     width: 32px;
     height: 32px;
     display: grid;

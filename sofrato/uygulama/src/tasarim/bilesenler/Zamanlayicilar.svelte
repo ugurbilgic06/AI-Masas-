@@ -131,8 +131,8 @@
 
   .zaman-sure {
     flex-shrink: 0;
-    padding-left: 10px;
-    border-left: 1px solid var(--kamera-cizgi);
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--kamera-cizgi);
     font-size: 22px;
     font-weight: 730;
     line-height: 1.1;

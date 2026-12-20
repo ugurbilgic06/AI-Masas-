@@ -177,7 +177,7 @@
   .plan input {
     position: absolute;
     top: 50%;
-    left: 15px;
+    inset-inline-start: 15px;
     width: 1px;
     height: 1px;
     margin: 0;
@@ -261,7 +261,7 @@
     letter-spacing: -0.035em;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
-    text-align: right;
+    text-align: end;
   }
 
   .fiyat span {
@@ -368,7 +368,7 @@
       grid-column: 2;
       justify-content: flex-start;
       max-width: none;
-      text-align: left;
+      text-align: start;
     }
 
     .ince-satir {

@@ -22,6 +22,10 @@
    "n": "ekran: icerik/kesfet.ts"
   },
   {
+   "k": "ABD",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Abonelik",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -132,6 +136,10 @@
   {
    "k": "Aylık {0}",
    "n": "{0} = p.product.pricePerMonthString · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Bardak (cup), ons ve °F",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Bağlantı koptu.",
@@ -414,6 +422,10 @@
    "n": "ekran: ekranlar/Tarif.svelte"
   },
   {
+   "k": "Dil ve ölçü",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Dinliyor",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -559,6 +571,10 @@
   },
   {
    "k": "Gizlilik ve KVKK",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Gram, mililitre ve °C",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
@@ -804,6 +820,10 @@
   {
    "k": "Malzemeler",
    "n": "ekran: ekranlar/Desen.svelte, ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Metrik",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Meyve ve yeşillik",
@@ -1242,6 +1262,10 @@
    "n": "ekran: icerik/kesfet.ts"
   },
   {
+   "k": "Uygulama dili",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et.",
    "n": "ekran: ders/motor.svelte.ts"
   },
@@ -1418,6 +1442,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "{0}",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} / {1} davet ödüllendi",
    "n": "{0} = kazanilan; {1} = max · ekran: paneller/DavetPaneli.svelte"
   },
@@ -1428,6 +1456,10 @@
   {
    "k": "{0} aboneliğin etkin. İyi çalışmalar!",
    "n": "{0} = planAdi(durum.plan) · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "{0} adet",
+   "n": "ekran: icerik/olcu.ts"
   },
   {
    "k": "{0} adım",
@@ -1446,8 +1478,32 @@
    "n": "{0} = davet.bekleyen · ekran: paneller/DavetPaneli.svelte"
   },
   {
+   "k": "{0} avuç",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} bardak (ABD ölçüsü, 240 ml)",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} dal",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
    "n": "{0} = max; {1} = dk · ekran: paneller/DavetPaneli.svelte"
+  },
+  {
+   "k": "{0} demet",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} dilim",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} diş",
+   "n": "ekran: icerik/olcu.ts"
   },
   {
    "k": "{0} dk",
@@ -1470,6 +1526,10 @@
    "n": "{0} = ad · ekran: ekranlar/Dolap.svelte"
   },
   {
+   "k": "{0} g",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} gün önce",
    "n": "{0} = fark · ekran: cekirdek/yardimci.ts"
   },
@@ -1482,12 +1542,40 @@
    "n": "{0} = bilgi(secilen).ad · ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "{0} kg",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} kişilik",
    "n": "{0} = d.kisi | {0} = kisi · ekran: ekranlar/Canli.svelte, ekranlar/Tarif.svelte"
   },
   {
+   "k": "{0} l",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} libre (lb)",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} malzeme",
    "n": "{0} = elde.length | {0} = n · ekran: ekranlar/Dolap.svelte, ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "{0} ml",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} ons (oz)",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} paket",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} parmak boyu",
+   "n": "ekran: icerik/olcu.ts"
   },
   {
    "k": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
@@ -1506,6 +1594,10 @@
    "n": "{0} = p.baslik · ekran: ekranlar/Dolap.svelte"
   },
   {
+   "k": "{0} tane",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} tarif",
    "n": "{0} = ozet.sayi | {0} = sonuclar.length | {0} = k.sayi · ekran: ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte"
   },
@@ -1518,8 +1610,16 @@
    "n": "{0} = zamanYazi(onizleme) · ekran: ekranlar/DersSonu.svelte"
   },
   {
+   "k": "{0} tutam",
+   "n": "ekran: icerik/olcu.ts"
+  },
+  {
    "k": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
    "n": "{0} = h.baslik; {1} = kalan · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "{0} yemek kaşığı",
+   "n": "ekran: icerik/olcu.ts"
   },
   {
    "k": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
@@ -1528,6 +1628,10 @@
   {
    "k": "{0} {1} civarında",
    "n": "{0} = gunAdi(z, simdi); {1} = saatDakika(z) · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "{0} çay kaşığı",
+   "n": "ekran: icerik/olcu.ts"
   },
   {
    "k": "{0} çıkar",
@@ -1596,6 +1700,10 @@
   {
    "k": "Ödemen alındı, aboneliğin açılıyor…",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ölçüler",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Ön",
@@ -1688,6 +1796,10 @@
   {
    "k": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Şef de bu dilde konuşur.",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Şef dinliyor",

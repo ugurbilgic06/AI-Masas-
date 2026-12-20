@@ -577,7 +577,7 @@
     padding: 0;
     border-radius: 14px;
     color: var(--murekkep);
-    text-align: left;
+    text-align: start;
   }
 
   .kategori-resim {
@@ -602,7 +602,7 @@
   .okul-simge {
     position: absolute;
     top: 9px;
-    left: 9px;
+    inset-inline-start: 9px;
     display: grid;
     width: 33px;
     height: 33px;
@@ -712,7 +712,7 @@
     gap: 14px;
     padding: 14px 0;
     color: var(--murekkep);
-    text-align: left;
+    text-align: start;
   }
 
   .tarif-satiri + .tarif-satiri {
@@ -733,7 +733,7 @@
   .yeni {
     position: absolute;
     top: 6px;
-    left: 6px;
+    inset-inline-start: 6px;
     padding: 3px 7px;
     border-radius: 16px;
     background: var(--beyaz);

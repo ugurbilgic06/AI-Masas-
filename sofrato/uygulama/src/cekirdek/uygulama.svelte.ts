@@ -10,12 +10,12 @@ import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, 
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
-import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
+import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
 import yedek from "../../../web/tarifler.json";
 
-import { t } from "../dil/dil";
+import { dil, t, turkceMi } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
@@ -24,6 +24,7 @@ export type Sekme = (typeof SEKMELER)[number];
 export const sekmeMi = (e: Ekran): e is Sekme => (SEKMELER as readonly string[]).includes(e);
 
 export const kayit: Kayit = $state(kayitYukle());
+olcuKur(turkceMi() ? "tr" : (kayit.ayar.olcu ?? varsayilanOlcu(typeof navigator !== "undefined" ? [navigator.language, ...(navigator.languages ?? [])] : [])));
 export const durum: Durum = $state(ilkDurum());
 export const icerik = $state({ tarifler: [] as Tarif[], raflar: [] as Raf[] });
 export const ui = $state({
@@ -224,18 +225,48 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
 }
 
 // ---------- açılış ----------
+/** Uygulamayla gelen çevrilmiş kataloglar (yalnız seçili dil yüklenir; Türkçe `yedek`). */
+const DIL_KATALOG = import.meta.glob<{ default: Katalog }>("../../../web/diller/*/tarifler.json");
+
+/** ABD ölçüsünde tarif yazılarındaki °C'ler °F olur (miktarlar ekranda miktarYaz ile çevrilir). */
+function katalogHazirla(k: Katalog): Katalog {
+  if (olcuSistemi() !== "abd") return k;
+  const cevir = (x: unknown): unknown =>
+    typeof x === "string" ? sicaklikCevir(x) : Array.isArray(x) ? x.map(cevir) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([a, v]) => [a, a === "id" ? v : cevir(v)])) : x;
+  return { ...k, tarifler: k.tarifler.map((p) => cevir(p) as Tarif) };
+}
+
+async function yerelKatalog(): Promise<Katalog> {
+  const d = dil();
+  const onbellek = katalogOnbellek(d);
+  if (onbellek) return onbellek;
+  if (!turkceMi()) {
+    const yukle = DIL_KATALOG[`../../../web/diller/${d}/tarifler.json`];
+    if (yukle) {
+      try {
+        const k = (await yukle()).default;
+        if (k?.tarifler?.length) return k;
+      } catch {
+        /* paket bozuksa Türkçe */
+      }
+    }
+  }
+  return yedek as unknown as Katalog;
+}
+
 export async function baslat() {
-  const yerel = katalogOnbellek() ?? (yedek as unknown as Katalog);
+  const yerel = katalogHazirla(await yerelKatalog());
   icerik.tarifler = yerel.tarifler;
   icerik.raflar = yerel.raflar;
   geriTusu(geri);
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
-  const [k] = await Promise.all([katalogGetir(), durumYenile(), davetYenile()]);
+  const [k] = await Promise.all([katalogGetir(dil()), durumYenile(), davetYenile()]);
   if (k) {
     if (!k.raflar.length) k.raflar = icerik.raflar;
-    icerik.tarifler = k.tarifler;
-    icerik.raflar = k.raflar;
-    katalogOnbellekYaz(k);
+    katalogOnbellekYaz(k, dil());
+    const h = katalogHazirla(k);
+    icerik.tarifler = h.tarifler;
+    icerik.raflar = h.raflar;
   }
   ui.yuklendi = true;
   void abonelikTazele();
@@ -462,3 +493,19 @@ export async function verileriSil() {
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
 if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul };
+
+// ---------- dil ve ölçü ----------
+/** Dil değişince uygulama yeniden açılır (sözlük, katalog ve tarih biçimleri baştan yüklenir). */
+export function dilDegistir(kod: string) {
+  if (kod === dil()) return;
+  kayit.ayar.dil = kod;
+  kaydet();
+  location.reload();
+}
+
+export function olcuDegistir(o: "metrik" | "abd") {
+  if (kayit.ayar.olcu === o && olcuSistemi() === o) return;
+  kayit.ayar.olcu = o;
+  kaydet();
+  location.reload();
+}

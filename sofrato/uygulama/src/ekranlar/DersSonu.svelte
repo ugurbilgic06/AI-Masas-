@@ -244,7 +244,7 @@
   }
 
   .kapat {
-    margin-left: -8px;
+    margin-inline-start: -8px;
   }
 
   .sag {
@@ -258,7 +258,7 @@
   }
 
   .paylas {
-    margin-right: -6px;
+    margin-inline-end: -6px;
     color: var(--vurgu-yazi);
   }
 
@@ -347,7 +347,7 @@
 
   .tamamlandi {
     position: absolute;
-    right: 15px;
+    inset-inline-end: 15px;
     bottom: 15px;
     z-index: 1;
     display: grid;
@@ -439,7 +439,7 @@
     position: absolute;
     top: 18px;
     bottom: 18px;
-    left: 11px;
+    inset-inline-start: 11px;
     width: 2px;
     border-radius: 2px;
     background: var(--vurgu);

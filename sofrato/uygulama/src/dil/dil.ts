@@ -94,6 +94,16 @@ export function t(kaynak: string, ...args: (string | number | null | undefined)[
  */
 export const m = <T extends string>(s: T): T => s;
 
+/** Sayılı metin: çoğul biçimi `sayi`ya göre seçilir, {0} yerine `gorunen` yazılır ("1½ cups", "½ cup"). */
+export function tn(kaynak: string, sayi: number, gorunen: string): string {
+  const v = sozluk[kaynak];
+  let s: string;
+  if (v == null) s = kaynak;
+  else if (typeof v === "string") s = v;
+  else s = v[cogul.select(sayi)] ?? v.other ?? kaynak;
+  return s.replace(/\{0\}/g, gorunen);
+}
+
 /** {@html} için: çeviriyi kaçışlar, yalnız <b> ve </b> etiketlerini bırakır (çeviri modelden gelir, güvenilmez). */
 export function tb(kaynak: string, ...args: (string | number | null | undefined)[]): string {
   const s = t(kaynak, ...args)

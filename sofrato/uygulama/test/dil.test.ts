@@ -56,3 +56,37 @@ describe("dil", () => {
     expect(sadelestir("親子丼")).toBe("親子丼");
   });
 });
+
+describe("ölçü", () => {
+  it("Türkçede tarifin ölçüsü aynen kalır", async () => {
+    const { miktarYaz, olcuKur } = await import("../src/icerik/olcu");
+    olcuKur("tr");
+    expect(miktarYaz({ ad: "un", miktar: 1.5, birim: "su bardağı" })).toBe("1½ su bardağı");
+  });
+
+  it("metrik ve ABD ölçüsüne çevirir", async () => {
+    const { olcuCevir, sicaklikCevir } = await import("../src/icerik/olcu");
+    dilKur("en", {
+      "{0} ml": "{0} ml",
+      "{0} g": "{0} g",
+      "{0} yemek kaşığı": "{0} tbsp",
+      "{0} çay kaşığı": "{0} tsp",
+      "{0} bardak (ABD ölçüsü, 240 ml)": { one: "{0} cup", other: "{0} cups" },
+      "{0} ons (oz)": "{0} oz",
+      "{0} libre (lb)": "{0} lb",
+      "{0} diş": { one: "{0} clove", other: "{0} cloves" },
+      "{0} adet": "{0}",
+    });
+    expect(olcuCevir(1, "su bardağı", "metrik")).toBe("200 ml");
+    expect(olcuCevir(2, "su bardağı", "abd")).toBe("1¾ cups");
+    expect(olcuCevir(1, "su bardağı", "abd")).toBe("¾ cup");
+    expect(olcuCevir(2, "yemek kaşığı", "abd")).toBe("2 tbsp");
+    expect(olcuCevir(1, "tatlı kaşığı", "metrik")).toBe("2 tsp");
+    expect(olcuCevir(250, "g", "abd")).toBe("9 oz");
+    expect(olcuCevir(1, "kg", "abd")).toBe("2¼ lb");
+    expect(olcuCevir(3, "diş", "metrik")).toBe("3 cloves");
+    expect(olcuCevir(1, "diş", "metrik")).toBe("1 clove");
+    expect(olcuCevir(4, "adet", "abd")).toBe("4");
+    expect(sicaklikCevir("Fırını 200 °C'ye ısıt; içi 74 °C olsun.")).toBe("Fırını 400 °F'ye ısıt; içi 165 °F olsun.");
+  });
+});

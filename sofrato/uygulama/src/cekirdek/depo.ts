@@ -7,7 +7,14 @@ import type { DolapOneri } from "./api";
 import type { Profil } from "../icerik/profil";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
-export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
+export type Ayar = {
+  kamera: "user" | "environment";
+  kulaklik: boolean;
+  /** Arayüz dili (yoksa cihazın dili). */
+  dil?: string;
+  /** Türkçe dışında ölçü sistemi (yoksa cihaz bölgesine göre). */
+  olcu?: "metrik" | "abd";
+};
 export type Kayit = {
   cihaz: string;
   ilerleme: Record<string, Ilerleme>;
@@ -62,9 +69,12 @@ export function kayitYaz(k: Kayit) {
   }
 }
 
-export function katalogOnbellek(): Katalog | null {
+const onbellekAnahtari = (dil: string) => (dil === "tr" ? TARIF_ONBELLEK : `${TARIF_ONBELLEK}:${dil}`);
+
+/** Son alınan katalog (dil başına ayrı: dil değişince eski dilin tarifleri görünmez). */
+export function katalogOnbellek(dil = "tr"): Katalog | null {
   try {
-    const k = JSON.parse(localStorage.getItem(TARIF_ONBELLEK) || "null");
+    const k = JSON.parse(localStorage.getItem(onbellekAnahtari(dil)) || "null");
     if (!k || !Array.isArray(k.tarifler) || !k.tarifler.length) return null;
     return { raflar: Array.isArray(k.raflar) ? k.raflar : [], tarifler: k.tarifler };
   } catch {
@@ -72,9 +82,9 @@ export function katalogOnbellek(): Katalog | null {
   }
 }
 
-export function katalogOnbellekYaz(k: Katalog) {
+export function katalogOnbellekYaz(k: Katalog, dil = "tr") {
   try {
-    localStorage.setItem(TARIF_ONBELLEK, JSON.stringify(k));
+    localStorage.setItem(onbellekAnahtari(dil), JSON.stringify(k));
   } catch {}
 }
 

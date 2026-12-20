@@ -40,13 +40,15 @@ export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | 
   }
 }
 
-/** Raflar ve tarifler (sunucu web/tarifler.json'u daldan okur). */
-export async function katalogGetir(): Promise<Katalog | null> {
+/** Raflar ve tarifler (sunucu web/tarifler.json'u, Türkçe dışında web/diller/<dil>/tarifler.json'u daldan okur).
+ *  Çevirisi henüz olmayan dilde sunucu Türkçeyi döndürür; o zaman null (uygulamadaki yerel katalog kalır). */
+export async function katalogGetir(dil = "tr"): Promise<Katalog | null> {
   try {
-    const r = await fetch(`${API}/api/tarifler`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/tarifler${dil === "tr" ? "" : `?dil=${encodeURIComponent(dil)}`}`, { cache: "no-store" });
     if (!r.ok) return null;
-    const j = (await r.json()) as Partial<Katalog>;
+    const j = (await r.json()) as Partial<Katalog> & { dil?: string };
     if (!Array.isArray(j.tarifler) || !j.tarifler.length) return null;
+    if ((j.dil ?? "tr") !== dil) return null;
     return { raflar: Array.isArray(j.raflar) ? j.raflar : [], tarifler: j.tarifler as Tarif[] };
   } catch {
     return null;

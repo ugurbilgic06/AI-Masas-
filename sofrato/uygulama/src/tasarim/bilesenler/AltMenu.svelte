@@ -137,7 +137,7 @@
   .sayac {
     position: absolute;
     top: -3px;
-    left: 19px;
+    inset-inline-start: 19px;
     display: grid;
     box-sizing: border-box;
     min-width: 18px;

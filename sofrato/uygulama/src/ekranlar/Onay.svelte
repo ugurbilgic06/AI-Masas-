@@ -170,7 +170,7 @@
 
   .etk {
     position: absolute;
-    left: var(--kenar);
+    inset-inline-start: var(--kenar);
     bottom: 18px;
     display: inline-flex;
     align-items: center;
@@ -282,7 +282,7 @@
   }
 
   .geri {
-    margin-left: -8px;
+    margin-inline-start: -8px;
   }
 
   .adimlar {
@@ -335,7 +335,7 @@
 
   .ayrac {
     height: 1px;
-    margin-left: 36px;
+    margin-inline-start: 36px;
     background: var(--cizgi);
   }
 
@@ -384,7 +384,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-left: 28px;
+    margin-inline-start: 28px;
     font-size: 14px;
   }
 

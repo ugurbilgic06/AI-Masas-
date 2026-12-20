@@ -74,7 +74,7 @@
   }
 
   .geri {
-    margin-left: -8px;
+    margin-inline-start: -8px;
   }
 
   .denge {

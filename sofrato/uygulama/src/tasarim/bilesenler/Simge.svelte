@@ -8,6 +8,8 @@
   }: { ad?: SimgeAdi; boyut?: number; kalinlik?: number } = $props();
 
   const parcalar: Parca[] = $derived(ad ? SIMGELER[ad] : []);
+  /** Yön bildiren simgeler sağdan sola dillerde aynalanır. */
+  const YONLU = new Set<SimgeAdi>(["geri", "ileri", "sag"]);
   const kutu = "0 0 24 24";
 </script>
 
@@ -21,6 +23,7 @@
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
+  class={{ yonlu: !!ad && YONLU.has(ad) }}
 >
   {#each parcalar as s}
     {#if s.p}
@@ -34,3 +37,9 @@
     {/if}
   {/each}
 </svg>
+
+<style>
+  :global([dir="rtl"]) svg.yonlu {
+    transform: scaleX(-1);
+  }
+</style>

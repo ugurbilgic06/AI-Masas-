@@ -783,7 +783,7 @@
     padding: 0;
     border-radius: 24px;
     color: var(--murekkep);
-    text-align: left;
+    text-align: start;
   }
 
   .cip-ic {
@@ -896,7 +896,7 @@
     border-top: 1px solid var(--cizgi);
     border-bottom: 1px solid var(--cizgi);
     color: var(--murekkep);
-    text-align: left;
+    text-align: start;
   }
 
   .temel-metin {
@@ -1024,7 +1024,7 @@
     gap: 14px;
     padding: 15px 0;
     color: var(--murekkep);
-    text-align: left;
+    text-align: start;
   }
 
   .eslesme {
@@ -1386,7 +1386,7 @@
 
   @media (max-width: 350px) {
     .ekleme-satiri {
-      padding-left: 11px;
+      padding-inline-start: 11px;
     }
 
     .bos-dolap {

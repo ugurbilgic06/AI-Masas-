@@ -387,7 +387,7 @@
   .geri {
     position: absolute;
     top: 14px;
-    left: var(--kenar);
+    inset-inline-start: var(--kenar);
     width: 48px;
     min-height: 48px;
     background: var(--beyaz);
@@ -436,7 +436,7 @@
   }
 
   .bilgiler > div + div {
-    border-left: 1px solid var(--cizgi);
+    border-inline-start: 1px solid var(--cizgi);
   }
 
   .bilgiler dt {
@@ -530,7 +530,7 @@
     max-width: 52%;
     color: var(--tarif-yazi);
     font-weight: 680;
-    text-align: right;
+    text-align: end;
     overflow-wrap: anywhere;
   }
 
@@ -839,7 +839,7 @@
     }
 
     .adim-icerik {
-      padding-left: 0;
+      padding-inline-start: 0;
     }
 
     .bilgiler dt {

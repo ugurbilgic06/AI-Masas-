@@ -170,10 +170,10 @@
     height: 64px;
     font-size: 30px;
     font-weight: 650;
-    border-left: 1px solid var(--cizgi);
+    border-inline-start: 1px solid var(--cizgi);
   }
   .kod span:first-child {
-    border-left: 0;
+    border-inline-start: 0;
   }
   .sayac {
     display: flex;
@@ -192,7 +192,7 @@
     box-shadow: none;
   }
   .sayac span {
-    margin-left: 6px;
+    margin-inline-start: 6px;
     font-size: 11.5px;
     color: var(--ikincil);
   }
