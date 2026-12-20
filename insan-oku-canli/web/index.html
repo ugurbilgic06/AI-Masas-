@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="color-scheme" content="dark">
+<title>İnsan Oku · Canlı Hoca</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="uygulama">
+
+  <!-- Erişim kodu -->
+  <section id="ekran-kod" class="ekran duz" hidden>
+    <header class="ust">
+      <div class="marka"><img src="simge.svg" alt="" width="28" height="28"><span data-m="marka"></span></div>
+      <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
+    </header>
+    <div class="icerik dar">
+      <p class="rozet" data-m="deneme_rozet"></p>
+      <h1 data-m="baslik"></h1>
+      <p class="alt" data-m="alt"></p>
+      <form id="kod-form" class="kod-form" novalidate>
+        <label for="kod-girdi" data-m="kod_baslik"></label>
+        <input id="kod-girdi" name="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" inputmode="text" data-m-ph="kod_yer">
+        <p class="hata" id="kod-hata" hidden></p>
+        <button class="birincil genis" type="submit" data-m="kod_dugme"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Senaryo seçimi -->
+  <section id="ekran-giris" class="ekran duz" hidden>
+    <header class="ust">
+      <div class="marka"><img src="simge.svg" alt="" width="28" height="28"><span data-m="marka"></span></div>
+      <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
+    </header>
+    <div class="icerik">
+      <p class="rozet"><span data-m="deneme_rozet"></span><span class="ayrac">·</span><span id="kalan-hak"></span></p>
+      <h1 data-m="baslik"></h1>
+      <p class="alt" data-m="alt"></p>
+      <h2 data-m="senaryo_baslik"></h2>
+      <ul id="senaryolar" class="senaryolar"></ul>
+      <p class="hata" id="servis-hata" hidden></p>
+    </div>
+    <footer class="alt-cubuk">
+      <button id="basla" class="birincil genis" type="button" data-m="basla"></button>
+      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-m="gizlilik"></a>
+    </footer>
+  </section>
+
+  <!-- İzin ve açık rıza -->
+  <section id="ekran-izin" class="ekran duz" hidden>
+    <header class="ust">
+      <button class="geri" type="button" data-geri aria-label="Geri">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+    <div class="icerik dar">
+      <h1 data-m="izin_baslik"></h1>
+      <ul class="izin-liste">
+        <li data-m="izin_1"></li>
+        <li data-m="izin_2"></li>
+        <li data-m="izin_3"></li>
+        <li data-m="izin_4"></li>
+      </ul>
+      <label class="onay"><input type="checkbox" id="onay-yas"><span data-m="izin_yas"></span></label>
+      <label class="onay"><input type="checkbox" id="onay-riza"><span data-m="izin_riza"></span></label>
+      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-m="gizlilik"></a>
+    </div>
+    <footer class="alt-cubuk">
+      <button id="izin-kabul" class="birincil genis" type="button" data-m="izin_dugme" disabled></button>
+    </footer>
+  </section>
+
+  <!-- Canlı prova -->
+  <section id="ekran-canli" class="ekran canli" hidden>
+    <video id="kamera" class="ayna" playsinline muted autoplay></video>
+    <div class="vizor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="ust-katman">
+      <div class="satir">
+        <p id="durum" class="durum" data-durum="baglaniyor"><i></i><span></span></p>
+        <p id="kalan" class="kalan">0:00</p>
+      </div>
+      <div class="satir ikinci">
+        <p class="yz-etiket" data-m="ai_etiket"></p>
+        <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
+      </div>
+    </div>
+    <p id="ipucu" class="ipucu" hidden></p>
+    <p id="uyari" class="uyari" hidden></p>
+    <div class="alt-katman">
+      <p id="altyazi" class="altyazi"></p>
+      <div class="kontroller">
+        <button id="mikrofon" class="yuvarlak" type="button" aria-pressed="false">
+          <svg class="acik" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="kapali" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="gizli" data-m="mik"></span>
+        </button>
+        <button id="kontrol" class="birincil" type="button" data-m="kontrol"></button>
+        <button id="bitir" class="ikincil" type="button" data-m="bitir"></button>
+      </div>
+    </div>
+    <div id="karne-bekle" class="karne-bekle" hidden><div class="donen" aria-hidden="true"></div><p data-m="karne_hazirlaniyor"></p></div>
+  </section>
+
+  <!-- Karne -->
+  <section id="ekran-karne" class="ekran duz" hidden>
+    <header class="ust">
+      <div class="marka"><img src="simge.svg" alt="" width="28" height="28"><span data-m="marka"></span></div>
+    </header>
+    <div class="icerik dar">
+      <p class="rozet" id="karne-meta"></p>
+      <h1 data-m="karne_baslik"></h1>
+      <p class="ozet" id="karne-ozet"></p>
+      <div class="karne-blok" id="karne-iyi-blok">
+        <h2 data-m="iyi"></h2>
+        <ul class="karne-liste iyi" id="karne-iyi"></ul>
+      </div>
+      <div class="karne-blok" id="karne-gelistir-blok">
+        <h2 data-m="gelistir"></h2>
+        <ul class="karne-liste gelistir" id="karne-gelistir"></ul>
+      </div>
+      <div class="alistirma" id="karne-alistirma-blok">
+        <h2 data-m="alistirma"></h2>
+        <p id="karne-alistirma"></p>
+      </div>
+      <p class="not-yz" data-m="karne_not"></p>
+    </div>
+    <footer class="alt-cubuk">
+      <button class="birincil genis" type="button" data-yeni data-m="yeni"></button>
+      <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
+    </footer>
+  </section>
+
+  <!-- Mesaj -->
+  <section id="ekran-mesaj" class="ekran duz" hidden>
+    <div class="icerik dar orta">
+      <h1 id="mesaj-baslik" data-m="mesaj_baslik"></h1>
+      <p class="alt" id="mesaj-metin"></p>
+    </div>
+    <footer class="alt-cubuk">
+      <button class="birincil genis" type="button" data-yeni data-m="tekrar"></button>
+    </footer>
+  </section>
+
+  <dialog id="bildir-pencere" class="pencere">
+    <form method="dialog" id="bildir-form">
+      <h2 data-m="bildir_baslik"></h2>
+      <p class="alt" data-m="bildir_aciklama"></p>
+      <div id="bildir-nedenler" class="nedenler"></div>
+      <label class="not-alan"><span data-m="bildir_not"></span><textarea id="bildir-not" maxlength="600" rows="3"></textarea></label>
+      <div class="pencere-dugmeler">
+        <button class="ikincil" value="vazgec" type="submit" data-m="vazgec"></button>
+        <button class="birincil" value="gonder" type="submit" id="bildir-gonder" data-m="gonder"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="bildirim" class="bildirim" role="status" hidden></p>
+</main>
+<script src="uygulama.js"></script>
+</body>
+</html>

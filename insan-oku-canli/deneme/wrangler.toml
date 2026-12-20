@@ -1,0 +1,33 @@
+# Yalnız yerel deneme için (wrangler dev). Canlı kurulum Cloudflare API ile yapılır (OKU.md).
+name = "insanoku-canli"
+main = "../sunucu/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+OR_TABAN = "http://127.0.0.1:8790"
+WEB_TABAN = "http://127.0.0.1:8791/web"
+TEST_TABAN = "http://127.0.0.1:8791/test"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "insanoku-canli-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[durable_objects.bindings]]
+name = "MERKEZ"
+class_name = "Merkez"
+
+[[durable_objects.bindings]]
+name = "OTURUM"
+class_name = "Oturum"
+
+[[durable_objects.bindings]]
+name = "DENEME"
+class_name = "Deneme"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Merkez", "Oturum", "Deneme"]
+
+[triggers]
+crons = ["* * * * *"]
