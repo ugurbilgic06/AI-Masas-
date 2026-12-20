@@ -17,6 +17,7 @@ Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yer
 | 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
 
 Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234` (yalnız yerel, sahte kod).
+Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım sayfası `http://127.0.0.1:8787/indir`, proje tarifleri `/p/<proje-id>`, ayrıca `/robots.txt` ve `/sitemap.xml`. Biçim `atolyem/web/site.css`'te; sayfaların HTML'i `sunucu/worker.js` içinde (`sitedenSayfa`).
 
 ## Dene
 

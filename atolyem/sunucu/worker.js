@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.0";
+const SURUM = "0.6.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -41,10 +41,15 @@ const TURLER = {
   ".jpg": "image/jpeg",
   ".webmanifest": "application/manifest+json",
   ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2",
 };
 // Web'de canlı ders yok (Mirac, 19 Ara): site yalnız tanıtım sayfası ve yasal metinlerden oluşur.
 // Uygulama kendi dosyalarını pakette taşır; sunucudan yalnız API'yi kullanır.
-const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png"]);
+const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png", "/site.css"]);
+// Site (tanıtım ve proje sayfaları) için yazı tipleri, görseller ve proje fotoğrafları
+const ACIK_KLASOR = ["/fontlar/", "/site/", "/projeler/"];
+const acikMi = (yol) => ACIK_DOSYA.has(yol) || ACIK_KLASOR.some((k) => yol.startsWith(k));
+const SAKLAMA = { ".html": "no-cache", ".woff2": "public, max-age=2592000, immutable", ".jpg": "public, max-age=86400", ".png": "public, max-age=86400", ".svg": "public, max-age=86400", ".css": "public, max-age=3600" };
 const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost"; // yerel deneme düzeni uygulamayı tarayıcıda açar
 const KISA_YOL = {
   "/": "/index.html",
@@ -212,6 +217,9 @@ const ana = {
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
+      if (yol.startsWith("/p/")) return await projeSayfasi(env, yol.slice(3).replace(/\/$/, ""));
+      if (yol === "/robots.txt") return robots();
+      if (yol === "/sitemap.xml") return await siteHaritasi(env);
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol, yerelMi(url));
     } catch (e) {
@@ -291,64 +299,170 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
-  return tanitimSayfasi({ kod, ios, android, platform });
+  return tanitimSayfasi({ kod, ios, android, platform, liste: await projeler(env).catch(() => []) });
 }
 
-function tanitimSayfasi({ kod, ios, android, platform }) {
-  const adres = kod === "site" ? ALAN + "/" : `${ALAN}/i/${kod}`;
-  const aciklama = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
-  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
-  const masaustu = platform === "masaustu";
-  const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
-  const dugmeler = [
-    iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
-    androidGoster ? `<a class="dugme" href="${kacis(android)}">Google Play'den indir</a>` : "",
-  ].join("");
-  const kendi = masaustu ? ios || android : platform === "ios" ? ios : android;
-  const not = !kendi
-    ? `<p class="not">${masaustu || !ios && !android ? "Yakında App Store ve Google Play'de." : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}.`}</p>`
-    : masaustu ? `<p class="not">Atölyem telefonun kamerasıyla çalışır; telefonundan indir.</p>` : "";
+// ---------- site: tanıtım ve proje sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
+const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const SITE_ACIKLAMA = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
+// Fotoğrafı sitede (web/projeler/) olan projeler; yeni projede fotoğraf yerine ip renginde bir yüzey çıkar.
+const FOTOLU = new Set(["tig-ilk-adim", "amigurumi-top", "sis-ilk-orgu", "tig-bardak-alti", "tig-buyukanne-karesi", "amigurumi-cilek", "sis-lastik-orgu"]);
+
+// Projenin ip rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
+function siteRenk(hex) {
+  const h = /^#?([0-9a-f]{6})$/i.exec(hex || "")?.[1] || "cf3a49";
+  const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const isik = (r, g, b) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const hexle = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  let yazi = rgb;
+  for (let k = 1; k > 0.3 && 1.05 / (isik(...yazi) + 0.05) < 4.6; k -= 0.04) yazi = rgb.map((v) => v * k);
+  return { vurgu: hexle(...rgb), yazi: hexle(...yazi) };
+}
+
+const projeTuru = (p) => (p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "El işi");
+// Listede seviye yok (telefonda tek satıra sığsın); seviye proje sayfasında yazar.
+const projeMeta = (p) => [projeTuru(p), `${p.adimlar.length} adım`, p.sure_dk ? `~${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
+const listeProjeleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
+
+function projeResmi(p, boyut) {
+  return FOTOLU.has(p.id)
+    ? `<img src="/projeler/${kacis(p.id)}.jpg" alt="" width="${boyut}" height="${boyut}" loading="lazy">`
+    : `<span class="yer" style="background:${siteRenk(p.renk).vurgu}"></span>`;
+}
+
+function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null }) {
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atölyem · Canlı el işi hocası</title>
+<title>${kacis(baslik)}</title>
 <meta name="description" content="${kacis(aciklama)}">
+<link rel="canonical" href="${kacis(adres)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Atölyem"><meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Atölyem: canlı el işi hocası"><meta property="og:description" content="${kacis(aciklama)}">
-<meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${ALAN}/simge-512.png"><meta name="twitter:card" content="summary">
-<link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
-<style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF6EE;color:#2B2521}
-main{max-width:480px;margin:0 auto;padding:48px 24px 40px}
-.logo{width:72px;height:72px;border-radius:18px}
-h1{margin:20px 0 8px;font:700 2.2rem/1.15 ui-serif,"Iowan Old Style",Georgia,serif;letter-spacing:-.02em}
-.giris{margin:0 0 24px;color:#4A3F37}
-dl{margin:0 0 28px}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;color:#4A3F37}
-.dugme{display:block;text-align:center;margin:10px 0;padding:16px 20px;border-radius:14px;background:#2B2521;color:#FBF6EE;font-weight:700;text-decoration:none}
-.dugme:focus-visible{outline:3px solid #93411F;outline-offset:3px}
-.not{margin:12px 0 0;color:#4A3F37;font-weight:600}
-footer{margin-top:40px;font-size:.88rem;color:#6E6157}footer a{color:#6E6157;margin-right:14px}
-</style></head><body><main>
-<img class="logo" src="/simge-512.png" alt="" width="72" height="72"><h1>Atölyem</h1>
-<p class="giris">${kacis(aciklama)}</p>
-<dl><dt>Seni görür</dt><dd>Kameradan işine bakar, ilmek kaçınca söyler.</dd>
-<dt>Adım adım</dt><dd>Zincirden amigurumiye, bitirilebilir projeler.</dd>
-<dt>Eller serbest</dt><dd>Konuşarak sorarsın, hocan sesle yanıt verir.</dd></dl>
-${dugmeler}${not}
-<footer><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></footer>
-</main></body></html>`;
+<meta property="og:title" content="${kacis(baslik)}"><meta property="og:description" content="${kacis(aciklama)}">
+<meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${kacis(gorsel || ALAN + "/simge-512.png")}"><meta name="twitter:card" content="${gorsel ? "summary_large_image" : "summary"}">
+<meta name="theme-color" content="#f6f6f3"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
+<link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
+</head><body>
+<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">Canlı örgü ve tığ dersi</span></div></header>
+${govde}
+<footer class="alt-bilgi"><div class="kap"><nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></nav><span>© ${new Date().getUTCFullYear()} Vardan</span></div></footer>
+</body></html>`;
   return new Response(html, {
+    status: durum,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "Content-Security-Policy": SITE_CSP,
     },
   });
 }
 
+function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
+  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
+  const masaustu = platform === "masaustu";
+  const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
+  const dugmeler = [
+    iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
+    androidGoster ? `<a class="dugme${iosGoster ? " ikincil" : ""}" href="${kacis(android)}">Google Play'den indir</a>` : "",
+  ].join("");
+  const kendi = masaustu ? ios || android : platform === "ios" ? ios : android;
+  const not = !kendi
+    ? `<p class="yakinda">${masaustu || (!ios && !android) ? "Yakında App Store ve Google Play'de" : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}`}</p>`
+    : masaustu ? `<p class="yakinda">Atölyem telefonun kamerasıyla çalışır; telefonundan indir</p>` : "";
+  const projelerHtml = listeProjeleri(liste)
+    .map((p) => `<li><a href="/p/${kacis(p.id)}">${projeResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(projeMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
+    .join("");
+  const govde = `<main>
+<section class="kahraman"><div class="kap">
+<div><span class="etiket renk">Yapay zekâ hoca · Türkçe · Sesli</span>
+<h1>Kameranı aç, usta yanında.</h1>
+<p class="giris">${kacis(SITE_ACIKLAMA)}</p>
+${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>
+<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca örgüye bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
+</div></section>
+<section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda derse başla</h2></div>
+<ol class="sira">
+<li><span class="no">01</span><h3>Telefonu yasla</h3><p>Telefonu bir bardağa daya; ellerin ve işin kamerada görünsün.</p></li>
+<li><span class="no">02</span><h3>Hocanı çağır</h3><p>Hocan seni görür ve duyar. Sesle sorarsın, sesle yanıt verir.</p></li>
+<li><span class="no">03</span><h3>Adım adım ör</h3><p>İlmek kaçınca söyler, turu sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
+</ol></div></section>
+${projelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>Bitirilebilir işler</h2></div><ul class="projeler">${projelerHtml}</ul></div></section>` : ""}
+</main>`;
+  // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
+  return sitedenSayfa({ baslik: "Atölyem · Canlı örgü ve tığ hocası", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde });
+}
+
+async function projeSayfasi(env, id) {
+  const liste = listeProjeleri(await projeler(env).catch(() => []));
+  const p = liste.find((x) => x.id === id);
+  if (!p)
+    return sitedenSayfa({
+      baslik: "Proje bulunamadı · Atölyem",
+      aciklama: SITE_ACIKLAMA,
+      adres: ALAN + "/",
+      durum: 404,
+      govde: `<main class="proje"><div class="kap"><span class="etiket">404</span><h1>Bu proje yok.</h1><p class="alt"><a href="/">Bütün projeler</a></p></div></main>`,
+    });
+  const ayar = await merkez(env).ayarlar();
+  const magazaAcik = +ayar.magaza_ios || +ayar.magaza_android;
+  const renk = siteRenk(p.renk);
+  const iki = (i) => String(i + 1).padStart(2, "0");
+  const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
+    magazaAcik ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : `<p class="yakinda">Yakında App Store ve Google Play'de</p>`
+  }</div>`;
+  const foto = FOTOLU.has(p.id) ? `${ALAN}/projeler/${p.id}.jpg` : null;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: p.baslik,
+    description: p.alt || SITE_ACIKLAMA,
+    ...(foto ? { image: foto } : {}),
+    ...(p.sure_dk ? { totalTime: `PT${p.sure_dk}M` } : {}),
+    supply: (p.malzemeler || []).map((m) => ({ "@type": "HowToSupply", name: m })),
+    step: p.adimlar.map((a, i) => ({ "@type": "HowToStep", position: i + 1, name: a.baslik, text: a.anlatim })),
+  };
+  const govde = `<main class="proje"><div class="kap">
+<span class="etiket renk">${kacis([projeTuru(p), p.seviye].filter(Boolean).join(" · "))}</span>
+<h1>${kacis(p.baslik)}</h1>
+${p.alt ? `<p class="alt">${kacis(p.alt)}</p>` : ""}
+<div class="duzen">
+<div>
+<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>~${kacis(p.sure_dk)} dk</b></div>` : ""}</div>
+${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme">${p.malzemeler.map((m) => `<li>${kacis(m)}</li>`).join("")}</ul></section>` : ""}
+<section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
+    .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
+    .join("")}</ol></section>
+</div>
+<aside class="yan">${FOTOLU.has(p.id) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
+</div>
+</div></main>`;
+  return sitedenSayfa({
+    baslik: `${p.baslik}: adım adım tarif · Atölyem`,
+    aciklama: `${p.alt ? p.alt.replace(/[.!?]?$/, (n) => n || ".") + " " : ""}Malzemeler ve ${p.adimlar.length} adımlık tarif; canlı yapay zekâ hocayla.`,
+    adres: `${ALAN}/p/${p.id}`,
+    gorsel: foto,
+    renk,
+    govde,
+    ek: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+  });
+}
+
+function robots() {
+  return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /yonetim\nDisallow: /i/\nSitemap: ${ALAN}/sitemap.xml\n`, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  });
+}
+
+async function siteHaritasi(env) {
+  const yollar = ["/", ...listeProjeleri(await projeler(env).catch(() => [])).map((p) => `/p/${p.id}`), "/gizlilik", "/kosullar", "/destek"];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}${y}</loc></url>`).join("\n")}\n</urlset>\n`;
+  return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}
+
 async function statik(env, yol, yerel = false) {
   yol = KISA_YOL[yol] || yol;
-  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !ACIK_DOSYA.has(yol))) return new Response("Bulunamadı", { status: 404 });
+  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
   const uz = yol.slice(yol.lastIndexOf("."));
   const tur = TURLER[uz];
   if (!tur) return new Response("Bulunamadı", { status: 404 });
@@ -356,7 +470,7 @@ async function statik(env, yol, yerel = false) {
   if (!r.ok) return new Response("Bulunamadı", { status: 404 });
   const h = new Headers({
     "Content-Type": tur,
-    "Cache-Control": uz === ".html" ? "no-cache" : "public, max-age=300",
+    "Cache-Control": SAKLAMA[uz] || "public, max-age=300",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": yerel ? "camera=(self), microphone=(self), geolocation=()" : "camera=(), microphone=(), geolocation=()",
