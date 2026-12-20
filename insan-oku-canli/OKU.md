@@ -115,8 +115,12 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # tarayıcı: http://127.0.0.1:8787/?k=TEST01
 # uygulama yolu: ayarlarda uygulama_acik=1, rc_ios=appl_yerel; sonra
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
-node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (24 kontrol)
+node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (36 kontrol)
+CIKTI=/tmp/ekran OLCEK=2 KAMERA=kamera.y4m node ekranlar.cjs   # 14 ekranın görüntüsü; EN=320 BOY=568 ile dar telefon, yatay taşma denetimi
+python3 uyum.py eski/index.html ../web/index.html   # JS'in dayandığı kimlik, data-* ve alt çubuk sırası korunmuş mu
 ```
+
+Görünüm (web 0.3.0): İnsan Oku marka sistemi. Hanken Grotesk (OFL, `web/f/`, sunucu `/f/...` yollarından sunar; uygulama paketine `f/` klasörü de girer), mavi #0A64F0, açık mavi #7CC8FF, 10 px köşeli düğmeler ve içlerinde vizör köşeleri. CSP gereği satır içi stil ve dış adres yok.
 
 ## Kurulum (Cloudflare API, kod yazmadan)
 

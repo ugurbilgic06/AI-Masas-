@@ -5,6 +5,8 @@ const fs = require("fs");
 const TABAN = "http://127.0.0.1:8787";
 const CIKTI = process.env.CIKTI || "/tmp/ekranlar";
 const OLCEK = +(process.env.OLCEK || 2);
+const EN = +(process.env.EN || 390), BOY = +(process.env.BOY || 844);
+const tasma = [];
 fs.mkdirSync(CIKTI, { recursive: true });
 const ayar = (alanlar) => fetch(`${TABAN}/yonetim/ayar?kod=yerel`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
 const kopru = () => {
@@ -21,14 +23,18 @@ const kopru = () => {
   const tarayici = await chromium.launch({ args });
   const hatalar = [];
   const yeni = async (init, dil = "tr-TR") => {
-    const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, permissions: ["camera", "microphone"], locale: dil });
+    const ctx = await tarayici.newContext({ viewport: { width: EN, height: BOY }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, permissions: ["camera", "microphone"], locale: dil });
     if (init) await ctx.addInitScript(init);
     const page = await ctx.newPage();
     page.on("pageerror", (e) => hatalar.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") hatalar.push(m.text()); });
     return { ctx, page };
   };
-  const cek = (page, ad, tam = false) => page.screenshot({ path: `${CIKTI}/${ad}.png`, fullPage: tam });
+  const cek = async (page, ad, tam = false) => {
+    const g = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (g > EN) tasma.push(`${ad}: ${g}px`);
+    return page.screenshot({ path: `${CIKTI}/${ad}.png`, fullPage: tam });
+  };
   const prova = async (page) => {
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
@@ -51,6 +57,7 @@ const kopru = () => {
     await page.waitForSelector("#ekran-izin:not([hidden])");
     await cek(page, "02-izin");
     await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.waitForTimeout(400);
     await cek(page, "03-izin-onay");
     const t0 = Date.now();
     await page.click("#izin-kabul");
@@ -127,4 +134,5 @@ const kopru = () => {
   await tarayici.close();
   console.log(fs.readdirSync(CIKTI).filter((x) => x.endsWith(".png")).join(" "));
   console.log("HATALAR:", hatalar.length ? hatalar.join(" / ") : "yok");
+  console.log("YATAY TAŞMA:", tasma.length ? tasma.join(", ") : "yok");
 })().catch((e) => { console.error("EKRAN HATASI", e); process.exit(1); });
