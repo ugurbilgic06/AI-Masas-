@@ -1,3 +1,4 @@
+import { t } from "../cekirdek/dil";
 // Proje ve adım biçimi: sunucudaki projeler.json ile aynı. Yeni alanlar isteğe bağlıdır,
 // böylece 1.0 uygulaması ve sunucunun hoca talimatı etkilenmez.
 
@@ -36,7 +37,7 @@ export const desenMi = (p: Pick<Proje, "id" | "desen">) => !!p.desen || p.id.sta
 /** Projenin dalı, ekranda gösterilecek adıyla: Tığ, Şiş, Amigurumi ya da boş. */
 export function turAdi(p: Pick<Proje, "id" | "dal">): string {
   const d = p.dal ?? (p.id.startsWith("sis-") ? "sis" : p.id.startsWith("amigurumi-") ? "amigurumi" : p.id.startsWith("tig-") ? "tig" : "");
-  return d === "sis" ? "Şiş" : d === "amigurumi" ? "Amigurumi" : d === "tig" ? "Tığ" : "";
+  return d === "sis" ? t("Şiş") : d === "amigurumi" ? t("Amigurumi") : d === "tig" ? t("Tığ") : "";
 }
 
 export const YENI_GUN = 14;

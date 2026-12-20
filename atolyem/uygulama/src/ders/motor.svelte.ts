@@ -8,6 +8,7 @@
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır; sunucuya, kameraya ve sese
 // yalnız motor dokunur. Sunucuyla konuşma biçimi 1.0 ile aynıdır (altyazı olayı eklendi).
 
+import { ICERIK_DILI, INGILIZCE, t } from "../cekirdek/dil";
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
@@ -169,7 +170,7 @@ export class Ders {
       this.ses!.onCalma = (c) => this.calma(c);
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
-      this.bitir("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene.", "izin");
+      this.bitir(t("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene."), "izin");
       return;
     }
     void this.uyanik.iste();
@@ -210,6 +211,8 @@ export class Ders {
       platform: PLATFORM,
       surum: SURUM,
     });
+    // İngilizce arayüzde hoca ve katalog İngilizce (en-US / en-GB terimleri); Türkçede parametre gitmez.
+    if (INGILIZCE) q.set("dil", ICERIK_DILI);
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {
@@ -287,7 +290,7 @@ export class Ders {
         this.arac(x);
         break;
       case "atolyem.uyari":
-        this.uyar(x.kota ? "Canlı ders sürenin son 30 saniyesi." : "Bağlantı birazdan tazelenecek, ders sürüyor.");
+        this.uyar(x.kota ? t("Canlı ders sürenin son 30 saniyesi.") : t("Bağlantı birazdan tazelenecek, ders sürüyor."));
         break;
       case "atolyem.durdu":
         this.durdu(x);
@@ -408,7 +411,7 @@ export class Ders {
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
       titres("basari");
-      this.notGoster("Proje tamamlandı!");
+      this.notGoster(t("Proje tamamlandı!"));
     }
   }
 
@@ -424,11 +427,11 @@ export class Ders {
     if (yeni !== eski) this.sayac = {};
     this.b.kaydet();
     if (!hocadan && istenen > son) {
-      this.notGoster("Son adım tamam.");
+      this.notGoster(t("Son adım tamam."));
       return;
     }
     if (hocadan) {
-      const ek = `${eski + 1}. adım tamam.`;
+      const ek = t("{n}. adım tamam.", { n: eski + 1 });
       this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
       titres("orta");
     } else this.gonder({ type: "adim", n: yeni });
@@ -482,7 +485,7 @@ export class Ders {
     const hocaSusuyor = this.alt !== "konusuyor";
     if (hocaSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
       this.sessizUyarildi = true;
-      this.uyar("Bir süredir sessizsin. Yarım dakika içinde hocayı beklemeye alacağım; konuşunca geri gelir.");
+      this.uyar(t("Bir süredir sessizsin. Yarım dakika içinde hocayı beklemeye alacağım; konuşunca geri gelir."));
     }
     if (this.sessizUyarildi && sessiz < 5000) this.sessizUyarildi = false;
     if (hocaSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
@@ -514,7 +517,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden || "Ders bitti.", kod);
+    this.bitir(x.neden || t("Ders bitti."), kod);
   }
 
   private kopukluk() {
@@ -522,7 +525,7 @@ export class Ders {
     this.hazir = false;
     clearTimeout(this.kareZ);
     if (this.deneme >= 3) {
-      this.bitir("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", "baglanti");
+      this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
@@ -536,7 +539,7 @@ export class Ders {
   }
 
   async kameraCevir() {
-    if (!(await this.kamera.cevir())) this.uyar("Kamera değiştirilemedi.");
+    if (!(await this.kamera.cevir())) this.uyar(t("Kamera değiştirilemedi."));
     this.sonIz = null; // yeni kameranın ilk karesi hemen gitsin
     this.ayna = this.kamera.yon === "user";
   }
@@ -545,7 +548,7 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir("Uygulamadan çıktığın için dersi bitirdim. Hazır olunca devam et.", "arka_plan"), ARKA_PLAN_MS);
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi bitirdim. Hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
   }
 

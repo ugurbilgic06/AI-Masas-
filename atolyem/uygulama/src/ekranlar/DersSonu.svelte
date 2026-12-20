@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tn } from "../cekirdek/dil";
   // Ders sonu: ne kadar ilerledin, hocanın son notu, sıradaki adım. Süre bittiyse projeye özel teklif.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
@@ -31,28 +32,28 @@
   const davetEt = $derived(kota && !ekAlindi && !aboneMi() && davetHakkiVar());
 
   const baslik = $derived.by(() => {
-    if (kota && ekAlindi) return "Dakikaların eklendi.";
-    if (kota) return aboneMi() ? "Bu ayki süren doldu." : "Deneme süren bitti.";
-    if (s.kod === "izin") return "Kamera izni gerekli.";
-    if (s.kod === "baglanti") return "Bağlantı koptu.";
-    if (s.kod === "arka_plan") return "Ders duraklatıldı.";
-    if (engel) return "Ders durdu.";
-    if (s.projeBitti) return "Proje bitti!";
-    if (s.ilerlenen > 0) return `${s.ilerlenen} adım ilerledin.`;
-    if (s.sureDk > 0) return `${s.sureDk} dakika çalıştın.`;
-    return "Ders bitti.";
+    if (kota && ekAlindi) return t("Dakikaların eklendi.");
+    if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
+    if (s.kod === "izin") return t("Kamera izni gerekli.");
+    if (s.kod === "baglanti") return t("Bağlantı koptu.");
+    if (s.kod === "arka_plan") return t("Ders duraklatıldı.");
+    if (engel) return t("Ders durdu.");
+    if (s.projeBitti) return t("Proje bitti!");
+    if (s.ilerlenen > 0) return tn(s.ilerlenen, "{n} adım ilerledin.");
+    if (s.sureDk > 0) return tn(s.sureDk, "{n} dakika çalıştın.");
+    return t("Ders bitti.");
   });
 
   const aciklama = $derived.by(() => {
-    if (kota && ekAlindi) return "Kaldığın yerden devam edebilirsin.";
+    if (kota && ekAlindi) return t("Kaldığın yerden devam edebilirsin.");
     if (kota) {
-      if (aboneMi()) return `Bu ayki canlı ders süren bitti.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`;
-      if (durum.donem === "ay") return "Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.";
-      if (durum.donem === "gun") return "Bugünkü ücretsiz süren bitti. Yarın yenilenir.";
+      if (aboneMi()) return `${t("Bu ayki canlı ders süren bitti.")}${durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}`;
+      if (durum.donem === "ay") return t("Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.");
+      if (durum.donem === "gun") return t("Bugünkü ücretsiz süren bitti. Yarın yenilenir.");
       if (teklif) return "";
       return davetEt
-        ? `Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de ${davetDk()}'ar dakika eklenir.`
-        : "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti.";
+        ? t("Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {n}'ar dakika eklenir.", { n: davetDk() })
+        : t("Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti.");
     }
     if (s.neden && s.kod !== "kullanici") return s.neden;
     return "";
@@ -60,8 +61,8 @@
 
   const istatistik = $derived.by(() => {
     const parca: string[] = [];
-    if (s.sureDk) parca.push(`${s.sureDk} DK`);
-    if (!serbest && il) parca.push(`${il.tamam.length}/${n} ADIM TAMAM`);
+    if (s.sureDk) parca.push(t("{n} DK", { n: s.sureDk }));
+    if (!serbest && il) parca.push(t("{tamam}/{n} ADIM TAMAM", { tamam: il.tamam.length, n }));
     return parca.join(" · ");
   });
   const sirada = $derived(!serbest && p && il && !s.projeBitti ? p.adimlar[il.adim]?.baslik : null);
@@ -69,13 +70,13 @@
   // Dersin son karesi varsa ilerleme kartı paylaşılabilir; proje bittiyse ana düğme paylaşım olur.
   const paylasilir = !!(p && s.kare && !engel && !s.projeBitti);
 
-  const donusYazi = $derived(s.kod === "izin" ? "Tekrar dene" : s.kod === "baglanti" ? "Tekrar bağlan" : "Derse dön");
+  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : t("Derse dön"));
 
   // Yarım kalan proje: hatırlatma bir kez sorulur (yalnız mağaza uygulamasında, bildirim telefonda kurulur).
   const hatirlatSor = !engel && !s.projeBitti && s.sureDk > 0 && hatirlatmaSor(p);
   const simdi = new Date();
   const onizleme = hatirlatmaZamani(simdi);
-  const zamanYazi = (z: Date) => `${gunAdi(z, simdi)} ${saatDakika(z)} civarında`;
+  const zamanYazi = (z: Date) => t("{gun} {saat} civarında", { gun: gunAdi(z, simdi), saat: saatDakika(z) });
   let hatirlatCevap = $state<string | null>(null);
   let hatirlatBekle = $state(false);
   async function hatirlat() {
@@ -84,10 +85,10 @@
     const r = await hatirlatmaAc(p);
     hatirlatBekle = false;
     hatirlatCevap = !r.izin
-      ? "Bildirim izni kapalı. İstersen telefonun ayarlarından Atölyem'in bildirimlerini açabilirsin."
+      ? t("Bildirim izni kapalı. İstersen telefonun ayarlarından Atölyem'in bildirimlerini açabilirsin.")
       : r.zaman
-        ? `Tamam. ${zamanYazi(r.zaman)} hatırlatacağım.`
-        : "Tamam, hatırlatma açık.";
+        ? t("Tamam. {zaman} hatırlatacağım.", { zaman: zamanYazi(r.zaman) })
+        : t("Tamam, hatırlatma açık.");
   }
   function gerekYok() {
     hatirlatmaIstemedi();
@@ -97,11 +98,11 @@
 
 <div class="ekran son">
   <header class="ust-cubuk">
-    <button class="ikon-dugme kapat" onclick={() => git("masa")} aria-label="Masaya dön"><Simge ad="kapat" /></button>
+    <button class="ikon-dugme kapat" onclick={() => git("masa")} aria-label={t("Masaya dön")}><Simge ad="kapat" /></button>
     <span class="sag">
-      <span class="etiket">Ders bitti · {saatYazi}</span>
+      <span class="etiket">{t("Ders bitti · {saat}", { saat: saatYazi })}</span>
       {#if paylasilir && p}
-        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label="İlerlemeni paylaş"><Simge ad="paylas" /></button>
+        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}><Simge ad="paylas" /></button>
       {/if}
     </span>
   </header>
@@ -113,7 +114,7 @@
     <div>
       <h1 class="h1">{baslik}</h1>
       {#if istatistik}<span class="mono stat">{istatistik}</span>{/if}
-      {#if sirada}<span class="mono stat">SIRADA: {sirada}</span>{/if}
+      {#if sirada}<span class="mono stat">{t("SIRADA: {adim}", { adim: sirada })}</span>{/if}
     </div>
   </section>
 
@@ -123,7 +124,7 @@
 
   {#if s.sonNot && !engel}
     <section class="not">
-      <h3>Hocanın son notu</h3>
+      <h3>{t("Hocanın son notu")}</h3>
       <p>{s.sonNot}</p>
     </section>
   {/if}
@@ -133,11 +134,11 @@
       {#if hatirlatCevap}
         <p>{hatirlatCevap}</p>
       {:else}
-        <h3>Kaldığın yeri hatırlatayım mı?</h3>
-        <p>{zamanYazi(onizleme)} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.</p>
+        <h3>{t("Kaldığın yeri hatırlatayım mı?")}</h3>
+        <p>{t("{zaman} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.", { zaman: zamanYazi(onizleme) })}</p>
         <div class="secim">
-          <button class="dugme ikincil" onclick={hatirlat} disabled={hatirlatBekle}>Hatırlat</button>
-          <button class="dugme ince" onclick={gerekYok}>Gerek yok</button>
+          <button class="dugme ikincil" onclick={hatirlat} disabled={hatirlatBekle}>{t("Hatırlat")}</button>
+          <button class="dugme ince" onclick={gerekYok}>{t("Gerek yok")}</button>
         </div>
       {/if}
     </section>
@@ -147,46 +148,46 @@
     <div class="teklif-yer">
       <Teklif
         baslik={serbest
-          ? "Hocanla çalışmaya devam et."
+          ? t("Hocanla çalışmaya devam et.")
           : p.sure_dk
-            ? `Bu projeyi bitirmene yaklaşık ${kalanDk(p)} dakika kaldı.`
-            : `Bu projede ${Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length)} adım kaldı.`}
-        aciklama="Abonelikle her ay canlı ders süren olur."
+            ? tn(kalanDk(p), "Bu projeyi bitirmene yaklaşık {n} dakika kaldı.")
+            : tn(Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length), "Bu projede {n} adım kaldı.")}
+        aciklama={t("Abonelikle her ay canlı ders süren olur.")}
         vazgec={() => git("masa")}
       />
       {#if davetEt}
-        <button class="dugme ince davet" onclick={() => panelAc("davet")}>Ya da arkadaşını davet et: ikinize {davetDk()}'ar dk</button>
+        <button class="dugme ince davet" onclick={() => panelAc("davet")}>{t("Ya da arkadaşını davet et: ikinize {n}'ar dk", { n: davetDk() })}</button>
       {/if}
       {#if ekIkincil}
         {#if ekAcik}
           <div class="ek-yer">
-            <Teklif tur="ek" baslik="Tek seferlik ek dakika" aciklama="Abonelik istemiyorsan dakika al; süresi dolmaz." tamam={() => (ekAlindi = true)} />
+            <Teklif tur="ek" baslik={t("Tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al; süresi dolmaz.")} tamam={() => (ekAlindi = true)} />
           </div>
         {:else}
-          <button class="dugme ince davet" onclick={() => (ekAcik = true)}>Ya da tek seferlik ek dakika al</button>
+          <button class="dugme ince davet" onclick={() => (ekAcik = true)}>{t("Ya da tek seferlik ek dakika al")}</button>
         {/if}
       {/if}
     </div>
   {:else if ekTeklif && p}
     <div class="teklif-yer">
-      <Teklif tur="ek" baslik="Ek dakikayla devam et." vazgec={() => git("masa")} tamam={() => (ekAlindi = true)} />
+      <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => git("masa")} tamam={() => (ekAlindi = true)} />
     </div>
   {:else}
     <div class="alt-alan">
       {#if s.projeBitti && p}
-        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>İşini paylaş<Simge ad="paylas" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>Yeni proje seç</button>
+        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>{t("İşini paylaş")}<Simge ad="paylas" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => git("masa")}>{t("Yeni proje seç")}</button>
       {:else if !engelVar && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
+        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
       {:else if davetEt}
-        <button class="dugme" onclick={() => panelAc("davet")}>Arkadaşını davet et<Simge ad="paylas" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
+        <button class="dugme" onclick={() => panelAc("davet")}>{t("Arkadaşını davet et")}<Simge ad="paylas" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
       {:else}
-        <button class="dugme orta" onclick={() => git("masa")}>Masaya dön</button>
+        <button class="dugme orta" onclick={() => git("masa")}>{t("Masaya dön")}</button>
       {/if}
       {#if s.sureDk > 0}
-        <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>Hocanın bir yanıtını bildir</button>
+        <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>{t("Hocanın bir yanıtını bildir")}</button>
       {/if}
     </div>
   {/if}

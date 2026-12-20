@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../cekirdek/dil";
   // Canlı ders: kol boyu uzaktan okunur. Üstte kamera, altta beyaz yaprak: adım, hocanın notu,
   // şemada sıradaki ilmek ve üç büyük düğme. Hoca bağlanmadan önce masa kontrolü yapılır.
   import { onMount } from "svelte";
@@ -28,14 +29,14 @@
   const kalanDk = $derived(Math.max(0, Math.floor(d.kalan / 60)));
   const durumMetni = $derived(
     d.hal === "baglaniyor"
-      ? "Bağlantı tazeleniyor"
+      ? t("Bağlantı tazeleniyor")
       : d.alt === "konusuyor"
-        ? "Hoca konuşuyor"
+        ? t("Hoca konuşuyor")
         : d.alt === "bakiyor"
-          ? "Hoca bakıyor"
+          ? t("Hoca bakıyor")
           : d.mikrofonAcik
-            ? "Hoca dinliyor"
-            : "Mikrofonun kapalı",
+            ? t("Hoca dinliyor")
+            : t("Mikrofonun kapalı"),
   );
 </script>
 
@@ -46,12 +47,12 @@
 
     <div class="ust">
       <span class="plaka mono">
-        <span>{#if d.serbest}SERBEST DERS{:else}ADIM <b>{iki(d.ilerleme.adim + 1)}</b>/{iki(n)}{/if}</span>
+        <span>{#if d.serbest}{t("SERBEST DERS")}{:else}{t("ADIM")} <b>{iki(d.ilerleme.adim + 1)}</b>/{iki(n)}{/if}</span>
       </span>
       <span class="bosluk"></span>
       {#if d.basladi}<span class={["plaka mono", { az: d.kalan < 60 }]}>{saat(d.kalan)}</span>{/if}
-      <button class="plaka ikon" onclick={() => d.kameraCevir()} aria-label="Kamerayı çevir"><Simge ad="cevir" boyut={20} /></button>
-      <button class="plaka ikon" onclick={() => d.bitir(null, "kullanici")} aria-label="Dersi bitir"><Simge ad="kapat" boyut={20} /></button>
+      <button class="plaka ikon" onclick={() => d.kameraCevir()} aria-label={t("Kamerayı çevir")}><Simge ad="cevir" boyut={20} /></button>
+      <button class="plaka ikon" onclick={() => d.bitir(null, "kullanici")} aria-label={t("Dersi bitir")}><Simge ad="kapat" boyut={20} /></button>
     </div>
 
     {#if d.uyari}
@@ -61,75 +62,75 @@
     {#if d.yakinSayim}
       <div class="sayim" transition:fade={{ duration: 120 }}>
         <span class="mono">{d.yakinSayim}</span>
-        <small>İşini kameraya yaklaştır</small>
+        <small>{t("İşini kameraya yaklaştır")}</small>
       </div>
     {/if}
 
     {#if d.altyazi && d.hal === "canli" && !d.yakinSayim}
-      <p class="altyazi" transition:fade={{ duration: 120 }}><span class="mono">HOCA</span>{d.altyazi}</p>
+      <p class="altyazi" transition:fade={{ duration: 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
     {/if}
   </div>
 
   <section class="yaprak">
     {#if !d.basladi}
       <div class="hoca">
-        <span class="etiket">Hazırlık</span>
+        <span class="etiket">{t("Hazırlık")}</span>
         <span class="etiket kirp">{p.baslik}</span>
       </div>
-      <h2 class="h2">Masanı hazırla</h2>
+      <h2 class="h2">{t("Masanı hazırla")}</h2>
       <ul class="kontrol-listesi">
         <li class={{ tamam: isikIyi }}>
           <span class="isaret"><Simge ad={isikIyi ? "tamam" : "isik"} boyut={20} /></span>
           <span class="yazi">
-            <b>{d.isik == null ? "Işığa bakılıyor" : isikIyi ? "Işık iyi" : "Biraz karanlık"}</b>
-            <small>{isikIyi ? "İşin net görünüyor." : "Lambayı önden, işine doğru çevir."}</small>
+            <b>{d.isik == null ? t("Işığa bakılıyor") : isikIyi ? t("Işık iyi") : t("Biraz karanlık")}</b>
+            <small>{isikIyi ? t("İşin net görünüyor.") : t("Lambayı önden, işine doğru çevir.")}</small>
           </span>
         </li>
         <li class={{ tamam: d.sesDuyuldu }}>
           <span class="isaret"><Simge ad={d.sesDuyuldu ? "tamam" : "ses"} boyut={20} /></span>
           <span class="yazi">
-            <b>{d.sesDuyuldu ? "Sesin geliyor" : "Bir şey söyle"}</b>
-            <small>{d.sesDuyuldu ? "Hoca seni duyacak." : "Mikrofonu deneyelim."}</small>
+            <b>{d.sesDuyuldu ? t("Sesin geliyor") : t("Bir şey söyle")}</b>
+            <small>{d.sesDuyuldu ? t("Hoca seni duyacak.") : t("Mikrofonu deneyelim.")}</small>
           </span>
           <span class="duzey" aria-hidden="true"><i style:transform="scaleX({d.sesDuzeyi})"></i></span>
         </li>
         <li>
           <span class="isaret"><Simge ad="kamera" boyut={20} /></span>
           <span class="yazi">
-            <b>Ellerin görünsün</b>
-            <small>Telefonu bir bardağa yasla, işini ortala.</small>
+            <b>{t("Ellerin görünsün")}</b>
+            <small>{t("Telefonu bir bardağa yasla, işini ortala.")}</small>
           </span>
         </li>
       </ul>
       <button class="dugme" onclick={() => d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
-        {d.hal === "baglaniyor" ? "Hoca bağlanıyor…" : "Hocayı çağır"}<Simge ad="ileri" boyut={24} />
+        {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}<Simge ad="ileri" boyut={24} />
       </button>
-      <p class="kucuk">Süren hoca bağlanınca işlemeye başlar. Kalan: {kalanDk} dk</p>
+      <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>
     {:else if d.hal === "bekliyor"}
       <div class="hoca">
-        <span class="durum"><Dalga hal="bekliyor" /><span>Hoca bekliyor</span></span>
-        <span class="etiket">Süre işlemiyor</span>
+        <span class="durum"><Dalga hal="bekliyor" /><span>{t("Hoca bekliyor")}</span></span>
+        <span class="etiket">{t("Süre işlemiyor")}</span>
       </div>
-      <h2 class="h2">Mola</h2>
-      <p class="anlatim">Bir süredir sessizdin, hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.</p>
+      <h2 class="h2">{t("Mola")}</h2>
+      <p class="anlatim">{t("Bir süredir sessizdin, hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")}</p>
       <div class="iki-dugme">
-        <button class="dugme" onclick={() => d.devamEt()}>Devam et<Simge ad="devam" boyut={22} /></button>
-        <button class="dugme ikincil orta" onclick={() => d.bitir(null, "kullanici")}>Dersi bitir</button>
+        <button class="dugme" onclick={() => d.devamEt()}>{t("Devam et")}<Simge ad="devam" boyut={22} /></button>
+        <button class="dugme ikincil orta" onclick={() => d.bitir(null, "kullanici")}>{t("Dersi bitir")}</button>
       </div>
     {:else}
       <div class="hoca">
         <span class="durum"><Dalga hal={d.hal === "baglaniyor" ? "baglaniyor" : d.alt} /><span>{durumMetni}</span></span>
-        {#if adim?.hedef && !d.serbest}<span class="etiket kirp">Hedef {adim.hedef}</span>{/if}
+        {#if adim?.hedef && !d.serbest}<span class="etiket kirp">{t("Hedef {hedef}", { hedef: adim.hedef })}</span>{/if}
       </div>
-      <h2 class="h2">{d.serbest ? "Serbest ders" : adim.baslik}</h2>
+      <h2 class="h2">{d.serbest ? t("Serbest ders") : adim.baslik}</h2>
       {#if d.not}
         <div class="not" transition:fade={{ duration: 140 }}>
-          <span class="etiket">Hocanın notu</span>
+          <span class="etiket">{t("Hocanın notu")}</span>
           <p>{d.not}</p>
         </div>
       {:else}
         <p class="anlatim kisa">
-          {d.serbest ? "Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin." : adim.anlatim}
+          {d.serbest ? t("Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin.") : adim.anlatim}
         </p>
       {/if}
       {#if sema}
@@ -137,15 +138,15 @@
       {/if}
       <div class={["kontroller", { iki: d.serbest }]}>
         {#if d.alt === "konusuyor"}
-          <button class="dolu" onclick={() => d.sesiKes()}><Simge ad="dur" />Sözünü kes</button>
+          <button class="dolu" onclick={() => d.sesiKes()}><Simge ad="dur" />{t("Sözünü kes")}</button>
         {:else}
           <button class={{ dolu: d.mikrofonAcik }} aria-pressed={d.mikrofonAcik} onclick={() => d.mikrofonDegistir()}>
-            <Simge ad={d.mikrofonAcik ? "mik" : "mik-kapali"} />{d.mikrofonAcik ? "Dinliyor" : "Mikrofon kapalı"}
+            <Simge ad={d.mikrofonAcik ? "mik" : "mik-kapali"} />{d.mikrofonAcik ? t("Dinliyor") : t("Mikrofon kapalı")}
           </button>
         {/if}
-        <button onclick={() => d.yakindanBak()} disabled={d.hal !== "canli" || d.yakinSayim > 0}><Simge ad="yakin" />Yakından bak</button>
+        <button onclick={() => d.yakindanBak()} disabled={d.hal !== "canli" || d.yakinSayim > 0}><Simge ad="yakin" />{t("Yakından bak")}</button>
         {#if !d.serbest}
-          <button onclick={() => panelAc("adimlar")}><Simge ad="liste" />Adımlar</button>
+          <button onclick={() => panelAc("adimlar")}><Simge ad="liste" />{t("Adımlar")}</button>
         {/if}
       </div>
     {/if}

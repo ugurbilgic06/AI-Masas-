@@ -98,7 +98,7 @@
         {
           "baslik": "Arkada bitir",
           "anlatim": "İğneyi tersten son 3-4 dikişin altından geçir ve ipliği kes. Kalem izlerini nemli bir bezle sil.",
-          "kontrol": "Ön yüzde iplik ucu kalmadı mı, arkadaki uç dikişlerin altına sabitlendi mi?"
+          "kontrol": "Kasnağı çevirip arka yüzü göstermesini iste: iplik dolaşmış mı, uç dikişlerin altına sabitlenmiş mi? Ön yüzde iplik ucu kalmamalı."
         }
       ]
     },
@@ -110,13 +110,13 @@
       "sure_dk": 60,
       "renk": "#C9853E",
       "kategori": ["makine", "ev-tekstili"],
-      "malzemeler": ["Pamuklu kumaş (ön için 47 × 47 cm, arka için iki parça 47 × 34 cm)", "45 × 45 cm yastık", "Dikiş makinesi", "Kumaşa uygun dikiş ipliği", "Toplu iğne", "Makas", "Mezura ya da cetvel", "Terzi tebeşiri", "Ütü"],
+      "malzemeler": ["Pamuklu kumaş (ön için 48 × 48 cm, arka için iki parça 48 × 35 cm)", "45 × 45 cm yastık", "Dikiş makinesi", "Kumaşa uygun dikiş ipliği", "Toplu iğne", "Makas", "Mezura ya da cetvel", "Terzi tebeşiri", "Ütü"],
       "adimlar": [
         {
           "baslik": "Ölç ve kes",
-          "anlatim": "Yastığı ölç. 45 × 45 cm yastık için ön parçayı 47 × 47 cm, iki arka parçayı 47 × 34 cm kes. Fazlası 1 cm'lik dikiş payıdır.",
+          "anlatim": "Yastığı ölç. 45 × 45 cm yastık için ön parçayı 48 × 48 cm, iki arka parçayı 48 × 35 cm kes. Kenarlardaki fazlalık 1,5 cm'lik dikiş payıdır.",
           "kontrol": "Parçalar bu ölçülerde mi, köşeler dik mi? Ölçüyü göremiyorsan mezurayı kameraya tutmasını iste.",
-          "hedef": "Ön 47 × 47, iki arka 47 × 34 cm"
+          "hedef": "Ön 48 × 48, iki arka 48 × 35 cm"
         },
         {
           "baslik": "Makineyi hazırla ve dene",
@@ -132,13 +132,13 @@
         {
           "baslik": "Parçaları yüz yüze diz",
           "anlatim": "Ön parçayı yüzü yukarı bak. İki arka parçayı yüzleri aşağı bakacak, dış kenarlar hizalanacak ve kıvrılmış kenarlar ortada üst üste binecek biçimde üstüne koy. Çevresini iğnele.",
-          "kontrol": "Kumaşların ön yüzleri birbirine bakıyor mu, arka parçalar ortada yaklaşık 15 cm üst üste biniyor mu?"
+          "kontrol": "Kumaşların ön yüzleri birbirine bakıyor mu, arka parçalar ortada yaklaşık 16 cm üst üste biniyor mu?"
         },
         {
-          "baslik": "Çevreyi 1 cm payla dik",
-          "anlatim": "Kenardan 1 cm içeriden çevreyi dik. Başta ve sonda birkaç dikiş geri dik. Köşede iğne kumaştayken ayağı kaldır, kumaşı çevir, ayağı indirip devam et.",
-          "kontrol": "Dikiş payı her yerde 1 cm mi, köşeler iğne kumaştayken mi dönülmüş, başta ve sonda geri dikiş var mı?",
-          "hedef": "1 cm dikiş payı"
+          "baslik": "Çevreyi 1,5 cm payla dik",
+          "anlatim": "Kenardan 1,5 cm içeriden çevreyi dik. Makinenin plakasındaki 1,5 çizgisini kılavuz al. Başta ve sonda birkaç dikiş geri dik. Köşede iğne kumaştayken ayağı kaldır, kumaşı çevir, ayağı indirip devam et.",
+          "kontrol": "Dikiş payı her yerde 1,5 cm mi, köşeler iğne kumaştayken mi dönülmüş, başta ve sonda geri dikiş var mı? Alt iplik yüzeye çıkıyorsa durdurup gerginliğe baktır.",
+          "hedef": "1,5 cm dikiş payı"
         },
         {
           "baslik": "Köşeleri kırp ve ters çevir",

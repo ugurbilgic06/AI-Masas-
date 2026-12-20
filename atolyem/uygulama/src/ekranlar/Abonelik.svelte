@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../cekirdek/dil";
   // Abonelik: planı olanlara kalan süre ve yönetim, olmayanlara teklif. Satış açıksa ek dakika paketleri de burada.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
@@ -11,40 +12,40 @@
 
 <div class="ekran abonelik">
   <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label="Geri"><Simge ad="geri" /></button>
-    <span class="etiket">Abonelik</span>
+    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
+    <span class="etiket">{t("Abonelik")}</span>
   </header>
 
   <section class="bas">
-    <h1 class="h1">Hocanla her ay çalış.</h1>
-    <p>Canlı derste hoca işine bakar, sesle adım adım anlatır. Dakikaların her abonelik ayının başında yenilenir.</p>
+    <h1 class="h1">{t("Hocanla her ay çalış.")}</h1>
+    <p>{t("Canlı derste hoca işine bakar, sesle adım adım anlatır. Dakikaların her abonelik ayının başında yenilenir.")}</p>
   </section>
 
   {#if aboneMi()}
     <section class="plan">
-      <span class="etiket">{planAdi(durum.plan)} aboneliği</span>
-      <b class="h2">{dk} dk</b>
-      <small>Bu ay kalan canlı ders süren.{durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}</small>
-      {#if ekDkKalan() > 0}<small class="ek-bakiye"><b class="mono">+{ekDkKalan()} dk</b> ek dakika, süresi dolmaz.</small>{/if}
-      <button class="dugme ikincil orta" onclick={abonelikYonet}>Aboneliği yönet ya da iptal et</button>
+      <span class="etiket">{t("{plan} aboneliği", { plan: planAdi(durum.plan) })}</span>
+      <b class="h2">{t("{n} dk", { n: dk })}</b>
+      <small>{t("Bu ay kalan canlı ders süren.")}{durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}</small>
+      {#if ekDkKalan() > 0}<small class="ek-bakiye"><b class="mono">+{t("{n} dk", { n: ekDkKalan() })}</b> {t("ek dakika, süresi dolmaz.")}</small>{/if}
+      <button class="dugme ikincil orta" onclick={abonelikYonet}>{t("Aboneliği yönet ya da iptal et")}</button>
     </section>
     {#if ekSatisMumkun()}
       <div class="teklif-yer">
-        <Teklif tur="ek" baslik="Ek dakika" aciklama="Aylık süren bitince ek dakikayla devam edersin." />
+        <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin.")} />
       </div>
     {/if}
   {:else if satisMumkun()}
     <div class="teklif-yer">
-      <Teklif baslik="Plan seç" />
+      <Teklif baslik={t("Plan seç")} />
       {#if ekSatisMumkun()}
         <div class="ek-yer">
-          {#if ekDkKalan() > 0}<p class="ek-bakiye"><b class="mono">{ekDkKalan()} dk</b> ek dakikan var, süresi dolmaz.</p>{/if}
-          <Teklif tur="ek" baslik="Ya da tek seferlik ek dakika" aciklama="Abonelik istemiyorsan dakika al." />
+          {#if ekDkKalan() > 0}<p class="ek-bakiye"><b class="mono">{t("{n} dk", { n: ekDkKalan() })}</b> {t("ek dakikan var, süresi dolmaz.")}</p>{/if}
+          <Teklif tur="ek" baslik={t("Ya da tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al.")} />
         </div>
       {/if}
     </div>
   {:else}
-    <p class="bilgi">Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.</p>
+    <p class="bilgi">{t("Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.")}</p>
   {/if}
 </div>
 

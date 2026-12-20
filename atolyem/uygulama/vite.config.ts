@@ -12,5 +12,5 @@ export default defineConfig({
   // Projelerin yedeği atolyem/web/projeler.json (sunucuyla tek kaynak).
   server: { port: 5173, strictPort: true, proxy: yerelSunucu, fs: { allow: [".."] } },
   preview: { port: 4173, strictPort: true, proxy: yerelSunucu },
-  test: { include: ["test/**/*.test.ts"], environment: "node" },
+  test: { include: ["test/**/*.test.ts"], environment: "node", setupFiles: ["test/kurulum.ts"] },
 });

@@ -1,3 +1,4 @@
+import { INGILIZCE } from "./dil";
 // Uygulamanın nerede çalıştığı ve sunucunun adresi. Ekranlar bu dosyayı doğrudan kullanmaz.
 
 export const SURUM = "1.1.0";
@@ -28,4 +29,6 @@ export function eklenti<T>(ad: string): T | undefined {
 }
 
 export type YasalSayfa = "gizlilik" | "kosullar" | "destek";
-export const yasalAdres = (s: YasalSayfa) => `https://${SUNUCU}/${s}`;
+// İngilizce arayüzde Willow Workshop sayfaları (willow.vardan.systems).
+const WILLOW: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support" };
+export const yasalAdres = (s: YasalSayfa) => (INGILIZCE ? `https://willow.vardan.systems/${WILLOW[s]}` : `https://${SUNUCU}/${s}`);

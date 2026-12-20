@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { t } from "../../cekirdek/dil";
   // Adım çubuğu: biten adımlar siyah, sıradaki adım projenin renginde.
   let { toplam, tamam, simdi = -1 }: { toplam: number; tamam: number[]; simdi?: number } = $props();
 </script>
 
-<div class="cubuk" style:grid-template-columns="repeat({Math.max(1, toplam)}, 1fr)" role="img" aria-label="{toplam} adımın {tamam.length} tanesi bitti">
+<div class="cubuk" style:grid-template-columns="repeat({Math.max(1, toplam)}, 1fr)" role="img" aria-label={t("{toplam} adımın {tamam} tanesi bitti", { toplam, tamam: tamam.length })}>
   {#each { length: toplam } as _, i}
     <i class={{ bitti: tamam.includes(i), simdi: i === simdi && !tamam.includes(i) }}></i>
   {/each}

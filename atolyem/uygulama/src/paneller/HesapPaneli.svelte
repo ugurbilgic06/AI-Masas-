@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DIL, dilSec, MARKA, SISTEM, sistemSec, t, YEREL } from "../cekirdek/dil";
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -12,14 +13,14 @@
   const yalnizEk = $derived(!aboneMi() && ekDkKalan() > 0 && (durum.taban_kalan_sn ?? 0) < 60);
   const altMetin = $derived(
     aboneMi()
-      ? `Bu ay kalan canlı ders süren.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`
+      ? `${t("Bu ay kalan canlı ders süren.")}${durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}`
       : yalnizEk
-        ? "Tek seferlik aldığın dakikalar, süresi dolmaz."
+        ? t("Tek seferlik aldığın dakikalar, süresi dolmaz.")
         : durum.donem === "ay"
-          ? "Ücretsiz süren her ay yenilenir."
+          ? t("Ücretsiz süren her ay yenilenir.")
           : durum.donem === "gun"
-            ? "Ücretsiz süren her gün yenilenir."
-            : "Bu cihaza bir kerelik ücretsiz canlı ders süresi.",
+            ? t("Ücretsiz süren her gün yenilenir.")
+            : t("Bu cihaza bir kerelik ücretsiz canlı ders süresi."),
   );
 
   let silOnay = $state(false);
@@ -56,60 +57,76 @@
   }
 </script>
 
-<Yaprak baslik="Hesap" kapat={geri}>
+<Yaprak baslik={t("Hesap")} kapat={geri}>
   <div class="sure">
-    <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : yalnizEk ? "Ek dakika" : "Ücretsiz deneme"}</span>
-    <b class="h2">{dk == null ? "—" : `${dk} dk`}</b>
+    <span class="etiket">{aboneMi() ? t("{plan} aboneliği", { plan: planAdi(durum.plan) }) : yalnizEk ? t("Ek dakika") : t("Ücretsiz deneme")}</span>
+    <b class="h2">{dk == null ? "—" : t("{n} dk", { n: dk })}</b>
     <small>{altMetin}</small>
-    {#if ekDkKalan() > 0 && !yalnizEk}<small>İçinde <b class="mono">{ekDkKalan()} dk</b> ek dakika var, süresi dolmaz.</small>{/if}
+    {#if ekDkKalan() > 0 && !yalnizEk}<small>{@html t("İçinde <b class=\"mono\">{n} dk</b> ek dakika var, süresi dolmaz.", { n: ekDkKalan() })}</small>{/if}
   </div>
   {#if aboneMi()}
-    <button class="satir" onclick={abonelikYonet}><span class="dolgu">Aboneliği yönet ya da iptal et</span><Simge ad="disari" boyut={18} /></button>
+    <button class="satir" onclick={abonelikYonet}><span class="dolgu">{t("Aboneliği yönet ya da iptal et")}</span><Simge ad="disari" boyut={18} /></button>
   {:else if satisMumkun()}
-    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Abonelik seçenekleri</span><Simge ad="sag" boyut={18} /></button>
+    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">{t("Abonelik seçenekleri")}</span><Simge ad="sag" boyut={18} /></button>
   {/if}
   {#if ekSatisMumkun()}
-    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Ek dakika al<small>Tek seferlik 10 ya da 30 dakika, süresi dolmaz.</small></span><Simge ad="sag" boyut={18} /></button>
+    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">{t("Ek dakika al")}<small>{t("Tek seferlik 10 ya da 30 dakika, süresi dolmaz.")}</small></span><Simge ad="sag" boyut={18} /></button>
   {/if}
   {#if davet.acik}
     {#if davet.girebilir}
-      <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Davet kodum var<small>Arkadaşının kodunu gir, ikinize de {davetDk()}'ar dk.</small></span><Simge ad="sag" boyut={18} /></button>
+      <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">{t("Davet kodum var")}<small>{t("Arkadaşının kodunu gir, ikinize de {n}'ar dk.", { n: davetDk() })}</small></span><Simge ad="sag" boyut={18} /></button>
     {/if}
-    <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Arkadaşını davet et<small>İkinize de {davetDk()}'ar dakika canlı ders.</small></span><Simge ad="sag" boyut={18} /></button>
+    <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">{t("Arkadaşını davet et")}<small>{t("İkinize de {n}'ar dakika canlı ders.", { n: davetDk() })}</small></span><Simge ad="sag" boyut={18} /></button>
   {/if}
 
-  <h3 class="baslik">Ders</h3>
+  <h3 class="baslik">{t("Ders")}</h3>
   <div class="satir">
-    <span class="dolgu">Başlangıç kamerası</span>
-    <span class="segment" role="radiogroup" aria-label="Başlangıç kamerası">
-      <button role="radio" aria-checked={kayit.ayar.kamera === "user"} class={{ sec: kayit.ayar.kamera === "user" }} onclick={() => kamera("user")}>Ön</button>
-      <button role="radio" aria-checked={kayit.ayar.kamera === "environment"} class={{ sec: kayit.ayar.kamera === "environment" }} onclick={() => kamera("environment")}>Arka</button>
+    <span class="dolgu">{t("Başlangıç kamerası")}</span>
+    <span class="segment" role="radiogroup" aria-label={t("Başlangıç kamerası")}>
+      <button role="radio" aria-checked={kayit.ayar.kamera === "user"} class={{ sec: kayit.ayar.kamera === "user" }} onclick={() => kamera("user")}>{t("Ön")}</button>
+      <button role="radio" aria-checked={kayit.ayar.kamera === "environment"} class={{ sec: kayit.ayar.kamera === "environment" }} onclick={() => kamera("environment")}>{t("Arka")}</button>
     </span>
   </div>
+  <div class="satir">
+    <span class="dolgu">{t("Dil")}</span>
+    <span class="segment" role="radiogroup" aria-label={t("Dil")}>
+      <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ sec: DIL === "tr" }} onclick={() => dilSec("tr")}>Türkçe</button>
+      <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ sec: DIL === "en" }} onclick={() => dilSec("en")}>English</button>
+    </span>
+  </div>
+  {#if DIL === "en"}
+    <div class="satir">
+      <span class="dolgu">Crochet terms<small>{SISTEM === "us" ? "US: single crochet (sc), double crochet (dc)" : "UK: double crochet (dc), treble (tr)"}</small></span>
+      <span class="segment" role="radiogroup" aria-label="Crochet terms">
+        <button role="radio" aria-checked={SISTEM === "us"} class={{ sec: SISTEM === "us" }} onclick={() => sistemSec("us")}>US</button>
+        <button role="radio" aria-checked={SISTEM === "uk"} class={{ sec: SISTEM === "uk" }} onclick={() => sistemSec("uk")}>UK</button>
+      </span>
+    </div>
+  {/if}
   <button class="satir" role="switch" aria-checked={kayit.ayar.kulaklik} onclick={kulaklik}>
-    <span class="dolgu">Kulaklıkla kullanıyorum<small>Hoca konuşurken sözünü kesebilirsin.</small></span>
+    <span class="dolgu">{t("Kulaklıkla kullanıyorum")}<small>{t("Hoca konuşurken sözünü kesebilirsin.")}</small></span>
     <span class={["anahtar", { acik: kayit.ayar.kulaklik }]}><i></i></span>
   </button>
   {#if hatirlatmaMumkun()}
     <button class="satir" role="switch" aria-checked={!!kayit.hatirlatma} onclick={hatirlatma}>
       <span class="dolgu"
-        >Yarım kalan projeyi hatırlat<small
-          >{izinKapali ? "Bildirim izni kapalı: telefonun ayarlarından açabilirsin." : "Dersten bir gün sonra kısa bir bildirim gelir."}</small
+        >{t("Yarım kalan projeyi hatırlat")}<small
+          >{izinKapali ? t("Bildirim izni kapalı: telefonun ayarlarından açabilirsin.") : t("Dersten bir gün sonra kısa bir bildirim gelir.")}</small
         ></span
       >
       <span class={["anahtar", { acik: !!kayit.hatirlatma }]}><i></i></span>
     </button>
   {/if}
 
-  <h3 class="baslik">Yardım ve yasal</h3>
-  <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}><span class="dolgu">Gizlilik ve KVKK</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => disAc(yasalAdres("kosullar"))}><span class="dolgu">Kullanım koşulları</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => disAc(yasalAdres("destek"))}><span class="dolgu">Destek ve iletişim</span><Simge ad="disari" boyut={18} /></button>
-  <button class="satir" onclick={() => panelAc("bildir")}><span class="dolgu">Uygunsuz yanıt ya da sorun bildir</span><Simge ad="sag" boyut={18} /></button>
+  <h3 class="baslik">{t("Yardım ve yasal")}</h3>
+  <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}><span class="dolgu">{t("Gizlilik ve KVKK")}</span><Simge ad="disari" boyut={18} /></button>
+  <button class="satir" onclick={() => disAc(yasalAdres("kosullar"))}><span class="dolgu">{t("Kullanım koşulları")}</span><Simge ad="disari" boyut={18} /></button>
+  <button class="satir" onclick={() => disAc(yasalAdres("destek"))}><span class="dolgu">{t("Destek ve iletişim")}</span><Simge ad="disari" boyut={18} /></button>
+  <button class="satir" onclick={() => panelAc("bildir")}><span class="dolgu">{t("Uygunsuz yanıt ya da sorun bildir")}</span><Simge ad="sag" boyut={18} /></button>
   <button class="satir tehlike" onclick={sil}>
-    <span class="dolgu">{silOnay ? "Emin misin? Tekrar dokun, her şey silinir" : "Verilerimi sil"}</span>
+    <span class="dolgu">{silOnay ? t("Emin misin? Tekrar dokun, her şey silinir") : t("Verilerimi sil")}</span>
   </button>
-  <p class="surum mono">ATÖLYEM {SURUM} · VARDAN</p>
+  <p class="surum mono">{MARKA.toLocaleUpperCase(YEREL)} {SURUM} · VARDAN</p>
 </Yaprak>
 
 <style>
@@ -149,7 +166,7 @@
     line-height: 1.4;
   }
 
-  .sure small b {
+  .sure small :global(b) {
     color: var(--murekkep);
     font-size: 13.5px;
     font-weight: 650;

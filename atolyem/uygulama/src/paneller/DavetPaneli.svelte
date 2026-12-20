@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tn } from "../cekirdek/dil";
   // Arkadaş daveti: kendi kodunu paylaş ya da (yeni başladıysan) arkadaşının kodunu gir.
   // Davetli belirli bir süre ders yapınca ikisine de süre eklenir; kurallar sunucudadır.
   import { onMount } from "svelte";
@@ -41,18 +42,18 @@
   }
 
   async function kopyala() {
-    if (davet.kod && (await panoyaKopyala(davet.kod))) bildir("Kodun kopyalandı.");
+    if (davet.kod && (await panoyaKopyala(davet.kod))) bildir(t("Kodun kopyalandı."));
   }
 </script>
 
-<Yaprak baslik="Arkadaşını davet et" kapat={geri}>
+<Yaprak baslik={t("Arkadaşını davet et")} kapat={geri}>
   {#if davet.girebilir || sonuc?.ok}
     <section class="gir">
-      <h3>Davet kodun var mı?</h3>
+      <h3>{t("Davet kodun var mı?")}</h3>
       {#if sonuc?.ok}
         <p class="mesaj" role="status">{sonuc.mesaj}</p>
       {:else}
-        <p class="aciklama">Arkadaşının kodunu yaz. {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.</p>
+        <p class="aciklama">{t("Arkadaşının kodunu yaz. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.", { esik: esikDk, dk })}</p>
         <div class="kutu">
           <input
             class="girdi mono"
@@ -62,42 +63,42 @@
             autocomplete="off"
             autocapitalize="characters"
             spellcheck="false"
-            placeholder="KOD"
-            aria-label="Davet kodu"
+            placeholder={t("KOD")}
+            aria-label={t("Davet kodu")}
             onkeydown={(e) => e.key === "Enter" && kullan()}
           />
-          <button class="dugme orta" disabled={temiz.length !== 6 || mesgul} onclick={kullan}>{mesgul ? "…" : "Kullan"}</button>
+          <button class="dugme orta" disabled={temiz.length !== 6 || mesgul} onclick={kullan}>{mesgul ? "…" : t("Kullan")}</button>
         </div>
         {#if sonuc}<p class="mesaj hata" role="alert">{sonuc.mesaj}</p>{/if}
       {/if}
     </section>
   {:else if davet.girdigi === "bekliyor"}
-    <p class="bekliyor">Girdiğin davet kodu kayıtlı. {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenecek.</p>
+    <p class="bekliyor">{t("Girdiğin davet kodu kayıtlı. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenecek.", { esik: esikDk, dk })}</p>
   {/if}
 
   <section class="ben">
-    <span class="etiket">Senin kodun</span>
-    <div class="kod mono" aria-label={davet.kod ? `Davet kodun: ${davet.kod.split("").join(" ")}` : "Davet kodun hazırlanıyor"}>
+    <span class="etiket">{t("Senin kodun")}</span>
+    <div class="kod mono" aria-label={davet.kod ? t("Davet kodun: {kod}", { kod: davet.kod.split("").join(" ") }) : t("Davet kodun hazırlanıyor")}>
       {#each harfler as h, i (i)}<span>{h.trim() || (yukleniyor ? "·" : "")}</span>{/each}
     </div>
-    <p class="aciklama">Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esikDk} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.</p>
+    <p class="aciklama">{t("Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.", { esik: esikDk, dk })}</p>
 
-    <div class="sayac" aria-label={`${kazanilan} / ${max} davet ödüllendi`}>
+    <div class="sayac" aria-label={t("{kazanilan} / {max} davet ödüllendi", { kazanilan, max })}>
       {#each Array(max) as _, i (i)}<i class={{ dolu: i < kazanilan }}></i>{/each}
-      <span class="mono">{kazanilan}/{max} DAVET</span>
+      <span class="mono">{t("{kazanilan}/{max} DAVET", { kazanilan, max })}</span>
     </div>
     {#if davet.bekleyen}
-      <p class="not">{davet.bekleyen} arkadaşın kodunu girdi; derse başlayınca süren eklenecek.</p>
+      <p class="not">{tn(davet.bekleyen, "{n} arkadaşın kodunu girdi; derse başlayınca süren eklenecek.")}</p>
     {/if}
     {#if !davetHakkiVar() && davet.kod}
-      <p class="not">{max} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {dk} dakika kazanır.</p>
+      <p class="not">{t("{max} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {dk} dakika kazanır.", { max, dk })}</p>
     {/if}
 
     {#if davet.kod}
-      <button class="dugme" onclick={davetPaylas}>Kodunu paylaş<Simge ad="paylas" boyut={24} /></button>
-      <button class="dugme ince" onclick={kopyala}>Kodu kopyala</button>
+      <button class="dugme" onclick={davetPaylas}>{t("Kodunu paylaş")}<Simge ad="paylas" boyut={24} /></button>
+      <button class="dugme ince" onclick={kopyala}>{t("Kodu kopyala")}</button>
     {:else if !yukleniyor}
-      <p class="not">Kodun şu an alınamadı. İnternetini kontrol edip paneli yeniden aç.</p>
+      <p class="not">{t("Kodun şu an alınamadı. İnternetini kontrol edip paneli yeniden aç.")}</p>
     {/if}
   </section>
 </Yaprak>

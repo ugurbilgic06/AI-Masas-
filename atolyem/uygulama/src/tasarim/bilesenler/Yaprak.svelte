@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../cekirdek/dil";
   // Alttan açılan sayfa (ayarlar, adımlar, bildirim). Arka plana dokununca kapanır.
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
@@ -12,7 +13,7 @@
 <div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 420, duration: 200, easing: cubicOut, opacity: 1 }}>
   <header>
     <h2>{baslik}</h2>
-    <button class="ikon-dugme" onclick={kapat} aria-label="Kapat"><Simge ad="kapat" /></button>
+    <button class="ikon-dugme" onclick={kapat} aria-label={t("Kapat")}><Simge ad="kapat" /></button>
   </header>
   <div class="govde">
     {@render children()}

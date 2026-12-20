@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tn } from "../../cekirdek/dil";
   // Teklif: abonelik planları ya da tek seferlik ek dakika paketleri; satın alma, geri yükleme ve
   // mağazanın istediği yasal bilgi. Ders sonu ve Abonelik ekranı aynı bileşeni kullanır; satın alma akışı tek yerde durur.
   import { onMount } from "svelte";
@@ -33,18 +34,20 @@
       if (ek) {
         const dk = ekDk(p);
         const birim = magaza.dkBasiFiyat(p, dk);
-        return { p, ad: `${dk} dakika`, alt: `Tek seferlik, süresi dolmaz${birim ? ` · dakikası ${birim}` : ""}`, donem: "" };
+        return { p, ad: tn(dk, "{n} dakika"), alt: `${t("Tek seferlik, süresi dolmaz")}${birim ? ` · ${t("dakikası {fiyat}", { fiyat: birim })}` : ""}`, donem: "" };
       }
       const b = bilgi(p);
       return {
         p,
-        ad: b.yillik ? "Hoca, yıllık" : b.ad,
-        alt: `Ayda ${b.dkAy} dk canlı ders${b.yillik && p.product.pricePerMonthString ? ` · aylık ${p.product.pricePerMonthString}` : ""}`,
-        donem: b.yillik ? "yıl" : "ay",
+        ad: b.yillik ? t("Hoca, yıllık") : b.ad,
+        alt: `${t("Ayda {n} dk canlı ders", { n: b.dkAy })}${b.yillik && p.product.pricePerMonthString ? ` · ${t("aylık {fiyat}", { fiyat: p.product.pricePerMonthString })}` : ""}`,
+        donem: b.yillik ? t("yıl") : t("ay"),
       };
     }),
   );
-  const dugmeYazi = $derived(!secilen ? (ek ? "Paket seç" : "Plan seç") : ek ? `${ekDk(secilen)} dakika al` : `${bilgi(secilen).ad} ile devam et`);
+  const dugmeYazi = $derived(
+    !secilen ? (ek ? t("Paket seç") : t("Plan seç")) : ek ? tn(ekDk(secilen), "{n} dakika al") : t("{plan} ile devam et", { plan: bilgi(secilen).ad }),
+  );
 
   async function yukle() {
     yukleniyor = true;
@@ -63,15 +66,15 @@
     const onceki = durum.paket_sn ?? 0;
     const s = await magaza.satinAl(secilen);
     if (s === "tamam" && ek) {
-      mesaj = "Ödemen alındı, dakikaların ekleniyor…";
+      mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) {
         mesaj = "";
         tamam?.();
       }
     } else if (s === "tamam") {
-      mesaj = "Ödemen alındı, aboneliğin açılıyor…";
+      mesaj = t("Ödemen alındı, aboneliğin açılıyor…");
       await planBekle((m) => (mesaj = m));
-    } else if (s === "hata") mesaj = "Satın alma tamamlanamadı. Biraz sonra tekrar dene.";
+    } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 
@@ -81,9 +84,9 @@
     mesaj = "";
     const s = await magaza.geriYukle();
     if (s === "bulundu") {
-      mesaj = "Aboneliğin bulundu, açılıyor…";
+      mesaj = t("Aboneliğin bulundu, açılıyor…");
       await planBekle((m) => (mesaj = m));
-    } else mesaj = s === "yok" ? "Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı." : "Geri yükleme yapılamadı. Biraz sonra tekrar dene.";
+    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 </script>
@@ -93,12 +96,12 @@
   {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
   {#if yukleniyor}
-    <p class="durum">{ek ? "Paketler yükleniyor…" : "Planlar yükleniyor…"}</p>
+    <p class="durum">{ek ? t("Paketler yükleniyor…") : t("Planlar yükleniyor…")}</p>
   {:else if !paketler.length}
-    <p class="durum">{ek ? "Ek dakika paketleri" : "Abonelik seçenekleri"} yüklenemedi. İnternetini kontrol edip tekrar dene.</p>
-    <button class="dugme ikincil orta" onclick={yukle}>Tekrar dene</button>
+    <p class="durum">{ek ? t("Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.") : t("Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.")}</p>
+    <button class="dugme ikincil orta" onclick={yukle}>{t("Tekrar dene")}</button>
   {:else}
-    <div class="planlar" role="radiogroup" aria-label={ek ? "Ek dakika paketleri" : "Abonelik planları"}>
+    <div class="planlar" role="radiogroup" aria-label={ek ? t("Ek dakika paketleri") : t("Abonelik planları")}>
       {#each satirlar as r (r.p.identifier)}
         <button class={["plan", { sec: secili === r.p.identifier }]} role="radio" aria-checked={secili === r.p.identifier} onclick={() => (secili = r.p.identifier)}>
           <span class="yuv"></span>
@@ -117,15 +120,15 @@
 
   {#if vazgec || !ek}
     <div class="ince-satir">
-      {#if vazgec}<button class="bag" onclick={vazgec}>Şimdilik değil</button>{#if !ek}<span aria-hidden="true">·</span>{/if}{/if}
-      {#if !ek}<button class="bag" onclick={geriYukle} disabled={mesgul}>Satın alımları geri yükle</button>{/if}
+      {#if vazgec}<button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>{#if !ek}<span aria-hidden="true">·</span>{/if}{/if}
+      {#if !ek}<button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>{/if}
     </div>
   {/if}
   <p class="yasal">{ek ? magaza.ekYasalMetin() : magaza.yasalMetin()}</p>
   <p class="yasal">
-    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>Kullanım koşulları</button>
+    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Kullanım koşulları")}</button>
     ·
-    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>Gizlilik</button>
+    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>{t("Gizlilik")}</button>
     <Simge ad="disari" boyut={12} />
   </p>
 </section>

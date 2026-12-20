@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { seviyeAdi, t, tn } from "../cekirdek/dil";
   // Kendi desenin: desenin fotoğrafından hocanın ders verebileceği adımlar. Fotoğraflar telefonda
   // küçültülüp okumaya gider ve saklanmaz; okunan tarif "Kendi işin"e kaydedilir.
   import { onDestroy } from "svelte";
@@ -24,7 +25,7 @@
 
   const hak = $derived(durum.desen);
   const hakBitti = $derived(!!hak && (hak.kalan ?? 0) <= 0);
-  const planYazi = $derived(hak?.plan === "abone" ? "Hoca ve Usta planlarında" : "Usta planında");
+  const planYazi = $derived(hak?.plan === "abone" ? t("Hoca ve Usta planlarında") : t("Usta planında"));
   const iki = (x: number) => String(x).padStart(2, "0");
 
   function ekle(e: Event) {
@@ -34,7 +35,7 @@
     hata = "";
     for (const f of dosyalar) {
       if (secili.length >= EN_COK) {
-        hata = `En çok ${EN_COK} fotoğraf ekleyebilirsin.`;
+        hata = t("En çok {n} fotoğraf ekleyebilirsin.", { n: EN_COK });
         break;
       }
       secili.push({ dosya: f, adres: URL.createObjectURL(f) });
@@ -77,31 +78,31 @@
 
 <div class="ekran desen">
   <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label="Geri"><Simge ad="geri" /></button>
-    <span class="etiket">Kendi desenin</span>
+    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
+    <span class="etiket">{t("Kendi desenin")}</span>
   </header>
 
   {#if hal === "bitti" && sonuc}
     {const p = $derived(sonuc.proje)}
     <section class="bas">
-      <span class="etiket">Okundu · {p.adimlar.length} adım{#if p.seviye}{" · "}{p.seviye}{/if}{#if turAdi(p)}{" · "}{turAdi(p)}{/if}</span>
+      <span class="etiket">{tn(p.adimlar.length, "Okundu · {n} adım")}{#if p.seviye}{" · "}{seviyeAdi(p.seviye)}{/if}{#if turAdi(p)}{" · "}{turAdi(p)}{/if}</span>
       <h1 class="h1">{p.baslik}</h1>
       {#if p.alt}<p>{p.alt}</p>{/if}
     </section>
 
     {#if sonuc.belirsiz.length}
       <section class="not">
-        <b>Emin olmadığım yerler</b>
+        <b>{t("Emin olmadığım yerler")}</b>
         <ul>
           {#each sonuc.belirsiz as b}<li>{b}</li>{/each}
         </ul>
-        <small>Derste hocaya söyleyebilirsin; elindeki desene güvenir.</small>
+        <small>{t("Derste hocaya söyleyebilirsin; elindeki desene güvenir.")}</small>
       </section>
     {/if}
 
     {#if p.malzemeler.length}
       <section class="bolum">
-        <h2 class="h3">Malzemeler</h2>
+        <h2 class="h3">{t("Malzemeler")}</h2>
         <ul class="malzeme">
           {#each p.malzemeler as m}<li>{m}</li>{/each}
         </ul>
@@ -109,7 +110,7 @@
     {/if}
 
     <section class="bolum">
-      <h2 class="h3">Adımlar</h2>
+      <h2 class="h3">{t("Adımlar")}</h2>
       <ol class="adimlar">
         {#each p.adimlar as a, i}
           <li>
@@ -122,31 +123,31 @@
     </section>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => dersBaslat(p)}>Derse başla<Simge ad="ileri" boyut={24} /></button>
-      <button class="dugme ince" onclick={() => git("proje", p)}>Tarife bak</button>
-      <small>Desenin "Kendi işin" bölümüne kaydedildi.</small>
+      <button class="dugme" onclick={() => dersBaslat(p)}>{t("Derse başla")}<Simge ad="ileri" boyut={24} /></button>
+      <button class="dugme ince" onclick={() => git("proje", p)}>{t("Tarife bak")}</button>
+      <small>{t("Desenin \"Kendi işin\" bölümüne kaydedildi.")}</small>
     </div>
   {:else if hal === "okunuyor"}
     <section class="okunuyor" role="status">
       {#if secili[0]}<img src={secili[0].adres} alt="" />{/if}
       <div class="cubuk" aria-hidden="true"><span></span></div>
-      <h1 class="h2">Desenin okunuyor</h1>
-      <p>Yarım dakika kadar sürebilir. Uygulamayı açık tut.</p>
+      <h1 class="h2">{t("Desenin okunuyor")}</h1>
+      <p>{t("Yarım dakika kadar sürebilir. Uygulamayı açık tut.")}</p>
     </section>
   {:else}
     <section class="bas">
-      <h1 class="h1">Desenini getir</h1>
-      <p>Dergideki, kitaptaki ya da internetteki desenin fotoğrafını çek. Hoca deseni adımlara ayırır, sonra o desenle canlı ders verir.</p>
+      <h1 class="h1">{t("Desenini getir")}</h1>
+      <p>{t("Dergideki, kitaptaki ya da internetteki desenin fotoğrafını çek. Hoca deseni adımlara ayırır, sonra o desenle canlı ders verir.")}</p>
     </section>
 
     {#if hakBitti && hak}
       <section class="not">
         {#if hak.sinirsiz}
-          <b>Bugünlük desen hakkın doldu.</b>
-          <small>Yarın yeniden okutabilirsin. Kaydettiğin desenlerle ders yapmaya devam edebilirsin.</small>
+          <b>{t("Bugünlük desen hakkın doldu.")}</b>
+          <small>{t("Yarın yeniden okutabilirsin. Kaydettiğin desenlerle ders yapmaya devam edebilirsin.")}</small>
         {:else}
-          <b>Deneme desen hakkını kullandın.</b>
-          <small>Desen okuma {planYazi} her gün açık. Kaydettiğin desenle ders yapmaya devam edebilirsin.</small>
+          <b>{t("Deneme desen hakkını kullandın.")}</b>
+          <small>{t("Desen okuma {plan} her gün açık. Kaydettiğin desenle ders yapmaya devam edebilirsin.", { plan: planYazi })}</small>
         {/if}
       </section>
     {:else}
@@ -155,24 +156,24 @@
           {#each secili as s, i (s.adres)}
             <div class="foto">
               <img src={s.adres} alt="{i + 1}. sayfa" />
-              <button class="cikar" onclick={() => cikar(i)} aria-label="{i + 1}. fotoğrafı çıkar"><Simge ad="kapat" boyut={16} kalinlik={2.2} /></button>
+              <button class="cikar" onclick={() => cikar(i)} aria-label={t("{n}. fotoğrafı çıkar", { n: i + 1 })}><Simge ad="kapat" boyut={16} kalinlik={2.2} /></button>
             </div>
           {/each}
           {#if secili.length && secili.length < EN_COK}
-            <button class="foto ekle" onclick={() => galeriGirdi?.click()} aria-label="Sayfa ekle">
+            <button class="foto ekle" onclick={() => galeriGirdi?.click()} aria-label={t("Sayfa ekle")}>
               <Simge ad="foto" boyut={24} />
-              <span>Sayfa ekle</span>
+              <span>{t("Sayfa ekle")}</span>
             </button>
           {/if}
         </div>
         <ul class="ipucu mono">
-          <li>Sayfanın tamamı görünsün</li>
-          <li>Yazılar net ve düz olsun, ışık önden gelsin</li>
-          <li>Desen birkaç sayfaysa hepsini ekle (en çok {EN_COK})</li>
+          <li>{t("Sayfanın tamamı görünsün")}</li>
+          <li>{t("Yazılar net ve düz olsun, ışık önden gelsin")}</li>
+          <li>{t("Desen birkaç sayfaysa hepsini ekle (en çok {n})", { n: EN_COK })}</li>
         </ul>
         {#if hak}
           <p class="hak">
-            {hak.sinirsiz ? `Bugün ${hak.kalan ?? 0} desen daha okutabilirsin.` : `Deneme hakkın: ${hak.kalan ?? 0} desen.`}
+            {hak.sinirsiz ? tn(hak.kalan ?? 0, "Bugün {n} desen daha okutabilirsin.") : tn(hak.kalan ?? 0, "Deneme hakkın: {n} desen.")}
           </p>
         {/if}
       </section>
@@ -182,21 +183,21 @@
       {#if hata}<p class="hata" role="alert">{hata}</p>{/if}
       {#if hakBitti}
         {#if hak && !hak.sinirsiz && satisMumkun()}
-          <button class="dugme" onclick={() => git("abonelik")}>Planlara bak<Simge ad="ileri" boyut={24} /></button>
+          <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
         {/if}
-        <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
+        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
       {:else if secili.length}
         {#if !onayli}
           <OnayKutusu bind:checked={riza}>
-            Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.
-            <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metni</button>
+            {@html t("Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")}
+            <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
           </OnayKutusu>
         {/if}
-        <button class="dugme" disabled={!onayli && !riza} onclick={oku}>Desenimi oku<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={temizle}>Fotoğrafları temizle</button>
+        <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{t("Desenimi oku")}<Simge ad="ileri" boyut={24} /></button>
+        <button class="dugme ince" onclick={temizle}>{t("Fotoğrafları temizle")}</button>
       {:else}
-        <button class="dugme" onclick={() => kameraGirdi?.click()}>Fotoğraf çek<Simge ad="foto" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => galeriGirdi?.click()}>Galeriden seç</button>
+        <button class="dugme" onclick={() => kameraGirdi?.click()}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
       {/if}
     </div>
   {/if}

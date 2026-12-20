@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { INGILIZCE, MARKA, t } from "../cekirdek/dil";
   // İlk açılış: önce ne olduğu (tek ekran), sonra veri ve rıza (1.0 ile aynı metinler).
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -23,48 +24,54 @@
   <div class="ekran giris">
     <div class="foto">
       <img src={serbestFoto} alt="" draggable="false" />
-      <span class="etk mono">CANLI DERS · TÜRKÇE</span>
+      <span class="etk mono">{t("CANLI DERS · TÜRKÇE")}</span>
     </div>
     <section class="bas">
-      <span class="marka">Atölyem</span>
-      <h1 class="h1">Kameranı aç,<br />usta yanında.</h1>
+      <span class="marka">{MARKA}</span>
+      <h1 class="h1">{t("Kameranı aç,")}<br />{t("usta yanında.")}</h1>
       <ol class="nasil">
-        <li><span class="mono">01</span><span><b>Telefonu bir bardağa yasla.</b><small>Ellerin ve işin görünsün, ışık önden gelsin.</small></span></li>
-        <li><span class="mono">02</span><span><b>Hocayı çağır, ne yaptığını söyle.</b><small>Eller serbest: konuşarak sor, hoca sesle yanıtlar.</small></span></li>
-        <li><span class="mono">03</span><span><b>Hoca bakar, düzeltir, ilerletir.</b><small>İlmek kaçınca söyler, adım bitince sıradakine geçer.</small></span></li>
+        <li><span class="mono">01</span><span><b>{t("Telefonu bir bardağa yasla.")}</b><small>{t("Ellerin ve işin görünsün, ışık önden gelsin.")}</small></span></li>
+        <li><span class="mono">02</span><span><b>{t("Hocayı çağır, ne yaptığını söyle.")}</b><small>{t("Eller serbest: konuşarak sor, hoca sesle yanıtlar.")}</small></span></li>
+        <li><span class="mono">03</span><span><b>{t("Hoca bakar, düzeltir, ilerletir.")}</b><small>{t("İlmek kaçınca söyler, adım bitince sıradakine geçer.")}</small></span></li>
       </ol>
     </section>
     <div class="alt-alan">
-      <button class="dugme" onclick={() => adimaGec(2)}>Başlayalım<Simge ad="ileri" boyut={24} /></button>
-      <small>İlk {ucretsizDk} dakika canlı ders ücretsiz. Hesap gerekmez.</small>
+      <button class="dugme" onclick={() => adimaGec(2)}>{t("Başlayalım")}<Simge ad="ileri" boyut={24} /></button>
+      <small>{t("İlk {n} dakika canlı ders ücretsiz. Hesap gerekmez.", { n: ucretsizDk })}</small>
     </div>
   </div>
 {:else}
   <div class="ekran izin">
     <header class="ust-cubuk">
-      <button class="ikon-dugme geri" onclick={() => adimaGec(1)} aria-label="Geri"><Simge ad="geri" /></button>
-      <span class="etiket">Başlamadan önce</span>
+      <button class="ikon-dugme geri" onclick={() => adimaGec(1)} aria-label={t("Geri")}><Simge ad="geri" /></button>
+      <span class="etiket">{t("Başlamadan önce")}</span>
     </header>
     <section class="bas">
-      <h1 class="h1">Görüntün ve sesin nereye gider?</h1>
+      <h1 class="h1">{t("Görüntün ve sesin nereye gider?")}</h1>
       <ul class="maddeler">
-        <li>Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.</li>
-        <li>Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</li>
-        <li>Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.</li>
+        <li>{@html t("Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.")}</li>
+        <li>{@html t("Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</li>
+        <li>{t("Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.")}</li>
       </ul>
       <OnayKutusu bind:checked={aktarim}>
-        <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
-        okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+        {#if INGILIZCE}
+          I have read the
+          <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>privacy notice</button>.
+          I give my <b>explicit consent</b> for my camera images and voice to be sent, during live lessons, to the AI service abroad for this purpose.
+        {:else}
+          <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
+          okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+        {/if}
       </OnayKutusu>
-      <OnayKutusu bind:checked={yas}>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</OnayKutusu>
+      <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.")}</OnayKutusu>
       <p class="kucuk">
-        Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.
-        <button type="button" class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>Kullanım koşulları</button>
+        {t("Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.")}
+        <button type="button" class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Kullanım koşulları")}</button>
       </p>
     </section>
     <div class="alt-alan">
-      <button class="dugme orta" disabled={!(aktarim && yas)} onclick={onayVer}>Kabul ediyorum</button>
-      {#if !(aktarim && yas)}<small>Devam etmek için iki kutuyu da işaretle.</small>{/if}
+      <button class="dugme orta" disabled={!(aktarim && yas)} onclick={onayVer}>{t("Kabul ediyorum")}</button>
+      {#if !(aktarim && yas)}<small>{t("Devam etmek için iki kutuyu da işaretle.")}</small>{/if}
     </div>
   </div>
 {/if}

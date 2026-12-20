@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { seviyeAdi, t, tn } from "../cekirdek/dil";
   // Proje: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
@@ -12,7 +13,7 @@
   const n = $derived(p.adimlar.length);
   const bitti = $derived(il.tamam.length >= n);
   const basladi = $derived(il.tamam.length > 0 || il.adim > 0);
-  const tur = $derived(p.desen ? ["Kendi desenin", turAdi(p)].filter(Boolean).join(" · ") : turAdi(p));
+  const tur = $derived(p.desen ? [t("Kendi desenin"), turAdi(p)].filter(Boolean).join(" · ") : turAdi(p));
   const kapak = $derived(p.desen ? kareAl(p.id) : null);
   const iki = (x: number) => String(x).padStart(2, "0");
 
@@ -29,7 +30,7 @@
     }
     sifirOnay = false;
     ilerlemeSifirla(p);
-    bildir("İlerleme sıfırlandı. Baştan başlıyorsun.");
+    bildir(t("İlerleme sıfırlandı. Baştan başlıyorsun."));
   }
 
   let silOnay = $state(false);
@@ -53,7 +54,7 @@
 
 <div class="ekran proje">
   <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label="Geri"><Simge ad="geri" /></button>
+    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
     <span class="etiket">{tur}</span>
   </header>
 
@@ -63,15 +64,15 @@
     <h1 class="h1">{p.baslik}</h1>
     {#if p.alt}<p>{p.alt}</p>{/if}
     <div class="meta">
-      {#if p.seviye}<div><span class="etiket">Seviye</span><b>{p.seviye}</b></div>{/if}
-      <div><span class="etiket">Adım</span><b>{n}</b></div>
-      {#if p.sure_dk}<div><span class="etiket">Süre</span><b>~{p.sure_dk} dk</b></div>{/if}
+      {#if p.seviye}<div><span class="etiket">{t("Seviye")}</span><b>{seviyeAdi(p.seviye)}</b></div>{/if}
+      <div><span class="etiket">{tn(n, "Adım")}</span><b>{n}</b></div>
+      {#if p.sure_dk}<div><span class="etiket">{t("Süre")}</span><b>~{t("{n} dk", { n: p.sure_dk })}</b></div>{/if}
     </div>
   </section>
 
   {#if p.malzemeler?.length}
     <section class="bolum">
-      <h2 class="h3">Malzemeler</h2>
+      <h2 class="h3">{t("Malzemeler")}</h2>
       <ul class="malzeme">
         {#each p.malzemeler as m}<li>{m}</li>{/each}
       </ul>
@@ -79,7 +80,7 @@
   {/if}
 
   <section class="bolum">
-    <h2 class="h3 bas-satir">Adımlar <span>{il.tamam.length} / {n} bitti</span></h2>
+    <h2 class="h3 bas-satir">{t("Adımlar")} <span>{t("{tamam} / {n} bitti", { tamam: il.tamam.length, n })}</span></h2>
     {#each p.adimlar as a, i}
       {const tamam = $derived(il.tamam.includes(i))}
       <button
@@ -93,31 +94,31 @@
       </button>
       {#if acik === i}
         <div class="anlatim">
-          {#if a.hedef}<span class="etiket">Hedef: {a.hedef}</span>{/if}
+          {#if a.hedef}<span class="etiket">{t("Hedef: {hedef}", { hedef: a.hedef })}</span>{/if}
           <p>{a.anlatim}</p>
         </div>
       {/if}
     {/each}
     {#if basladi}
       <button class={["dugme ince sifirla", { uyari: sifirOnay }]} onclick={sifirla}>
-        {sifirOnay ? "İlerleme silinecek. Emin misin? Tekrar dokun" : "Baştan başla"}
+        {sifirOnay ? t("İlerleme silinecek. Emin misin? Tekrar dokun") : t("Baştan başla")}
       </button>
     {/if}
     {#if p.desen}
       <button class={["dugme ince sifirla", { uyari: silOnay }]} onclick={desenSil}>
-        {silOnay ? "Desen ve ilerlemesi silinecek. Emin misin? Tekrar dokun" : "Deseni sil"}
+        {silOnay ? t("Desen ve ilerlemesi silinecek. Emin misin? Tekrar dokun") : t("Deseni sil")}
       </button>
     {/if}
   </section>
 
   <div class="alt-alan">
     <button class="dugme" onclick={basla}>
-      {bitti ? "Yeniden yap" : basladi ? `${il.adim + 1}. adımdan devam et` : "Derse başla"}<Simge ad="ileri" boyut={24} />
+      {bitti ? t("Yeniden yap") : basladi ? t("{n}. adımdan devam et", { n: il.adim + 1 }) : t("Derse başla")}<Simge ad="ileri" boyut={24} />
     </button>
     {#if bitti}
-      <button class="dugme ince" onclick={() => paylasimAc(p)}>İşini paylaş</button>
+      <button class="dugme ince" onclick={() => paylasimAc(p)}>{t("İşini paylaş")}</button>
     {/if}
-    <small>Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.</small>
+    <small>{t("Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.")}</small>
   </div>
 </div>
 

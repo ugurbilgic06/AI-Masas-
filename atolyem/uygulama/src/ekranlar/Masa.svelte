@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { MARKA, seviyeAdi, t, tn, YEREL } from "../cekirdek/dil";
   // Masa: açılışta senin işin ve kaldığın adım. Katalog değil, çalışma masası.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
@@ -42,20 +43,20 @@
 
   function meta(p: Proje): string {
     const n = p.adimlar.length;
-    if (bitti(p)) return "BİTTİ";
-    if (basladi(p)) return `${ilerlemeOku(p.id).tamam.length}/${n} ADIM · YARIM`;
-    return [yeniMi(p) ? "YENİ" : "", `${n} ADIM`, p.sure_dk ? `${p.sure_dk} DK` : "", p.seviye ?? ""].filter(Boolean).join(" · ");
+    if (bitti(p)) return t("BİTTİ");
+    if (basladi(p)) return t("{tamam}/{n} ADIM · YARIM", { tamam: ilerlemeOku(p.id).tamam.length, n });
+    return [yeniMi(p) ? t("YENİ") : "", tn(n, "{n} ADIM"), p.sure_dk ? t("{n} DK", { n: p.sure_dk }) : "", seviyeAdi(p.seviye)].filter(Boolean).join(" · ");
   }
 
   const sure = $derived.by(() => {
     if (durum.kalan_sn == null) return null;
     const dk = Math.floor(durum.kalan_sn / 60);
-    const sayi = dk < 1 ? "<1 dk" : `${dk} dk`;
-    if (aboneMi()) return { sayi, ek: "bu ay" };
-    if (durum.kalan_sn < 15) return { sayi: "", ek: "Deneme bitti" };
+    const sayi = dk < 1 ? t("<1 dk") : t("{n} dk", { n: dk });
+    if (aboneMi()) return { sayi, ek: t("bu ay") };
+    if (durum.kalan_sn < 15) return { sayi: "", ek: t("Deneme bitti") };
     // Ücretsiz süre bittiyse kalan süre satın alınan ek dakikadır.
-    if ((durum.paket_sn ?? 0) > 0 && (durum.taban_kalan_sn ?? 0) < 15) return { sayi, ek: "ek" };
-    return { sayi, ek: "deneme" };
+    if ((durum.paket_sn ?? 0) > 0 && (durum.taban_kalan_sn ?? 0) < 15) return { sayi, ek: t("ek") };
+    return { sayi, ek: t("deneme") };
   });
 
   function sureDokun() {
@@ -66,7 +67,7 @@
 
 <div class="ekran masa">
   <header class="ust-cubuk">
-    <span class="marka">Atölyem</span>
+    <span class="marka">{MARKA}</span>
     <div class="sag">
       {#if sure}
         <button class="sure" onclick={sureDokun}>
@@ -74,19 +75,19 @@
           <span>{#if sure.sayi}<b>{sure.sayi}</b>{" "}{/if}{sure.ek}</span>
         </button>
       {/if}
-      <button class="ikon-dugme" onclick={() => panelAc("hesap")} aria-label="Hesap ve ayarlar"><Simge ad="ayar" /></button>
+      <button class="ikon-dugme" onclick={() => panelAc("hesap")} aria-label={t("Hesap ve ayarlar")}><Simge ad="ayar" /></button>
     </div>
   </header>
 
   {#if ui.yuklendi && !durum.servis}
-    <p class="duyuru">Canlı hoca şu an kapalı. Biraz sonra tekrar dene.</p>
+    <p class="duyuru">{t("Canlı hoca şu an kapalı. Biraz sonra tekrar dene.")}</p>
   {/if}
 
   {#if one && il}
     <section class="is">
       <ProjeGorsel proje={one} {kare} konum="50% 58%" />
       <span class="etk mono">
-        {#if devam}SON DERS · {il.son ? sonDers(il.son).toLocaleUpperCase("tr") : "YARIM KALDI"}{:else if ilkKez}İLK DERS İÇİN{:else}SIRADAKİ PROJE{/if}
+        {#if devam}{t("SON DERS")} · {il.son ? sonDers(il.son).toLocaleUpperCase(YEREL) : t("YARIM KALDI")}{:else if ilkKez}{t("İLK DERS İÇİN")}{:else}{t("SIRADAKİ PROJE")}{/if}
       </span>
     </section>
     <section class="govde">
@@ -97,14 +98,14 @@
           <span>{one.adimlar[il.adim]?.baslik}</span>
         </div>
         <Ilerleme toplam={one.adimlar.length} tamam={il.tamam} simdi={il.adim} />
-        <button class="dugme" onclick={() => dersBaslat(one)}>Derse devam et<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("proje", one)}>Tarife bak</button>
+        <button class="dugme" onclick={() => dersBaslat(one)}>{t("Derse devam et")}<Simge ad="ileri" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => git("proje", one)}>{t("Tarife bak")}</button>
       {:else}
         {#if one.alt}<p class="alt">{one.alt}</p>{/if}
         <span class="meta mono">{meta(one)}</span>
-        <button class="dugme" onclick={() => git("proje", one)}>Başla<Simge ad="ileri" boyut={24} /></button>
+        <button class="dugme" onclick={() => git("proje", one)}>{t("Başla")}<Simge ad="ileri" boyut={24} /></button>
         {#if ilkKez && davet.acik && davet.girebilir}
-          <button class="dugme ince" onclick={() => panelAc("davet")}>Davet kodun var mı?</button>
+          <button class="dugme ince" onclick={() => panelAc("davet")}>{t("Davet kodun var mı?")}</button>
         {/if}
       {/if}
     </section>
@@ -112,8 +113,8 @@
 
   <section class="bolum">
     <div class="bolum-bas">
-      <h2 class="h3">{one ? "Diğer projeler" : "Projeler"}</h2>
-      <span>{biten ? `${biten}/${projeler.length} bitti` : `${projeler.length} proje`}</span>
+      <h2 class="h3">{one ? t("Diğer projeler") : t("Projeler")}</h2>
+      <span>{biten ? t("{biten}/{n} bitti", { biten, n: projeler.length }) : tn(projeler.length, "{n} proje")}</span>
     </div>
     {#each liste as p (p.id)}
       <button class="satir proje" onclick={() => git("proje", p)}>
@@ -131,7 +132,7 @@
 
   {#if serbest || desenAcik() || desenler().length}
     <section class="bolum son">
-      <div class="bolum-bas"><h2 class="h3">Kendi işin</h2></div>
+      <div class="bolum-bas"><h2 class="h3">{t("Kendi işin")}</h2></div>
       {#each desenler() as p (p.id)}
         <button class="satir proje" onclick={() => git("proje", p)}>
           <span class="kucuk-foto"><ProjeGorsel proje={p} kare={kareAl(p.id)} /></span>
@@ -148,8 +149,8 @@
         <button class="satir proje" onclick={() => git("desen", null)}>
           <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
           <span class="yazi">
-            <b>Desenini getir</b>
-            <span class="sade">Desenin fotoğrafını çek, hoca o desenle ders versin.</span>
+            <b>{t("Desenini getir")}</b>
+            <span class="sade">{t("Desenin fotoğrafını çek, hoca o desenle ders versin.")}</span>
           </span>
           <Simge ad="sag" boyut={18} />
         </button>
@@ -158,7 +159,7 @@
       <button class="satir proje" onclick={() => dersBaslat(serbest)}>
         <span class="kucuk-foto"><ProjeGorsel proje={serbest} konum="50% 40%" /></span>
         <span class="yazi">
-          <b>Serbest ders</b>
+          <b>{t("Serbest ders")}</b>
           <span class="sade">{serbest.alt}</span>
         </span>
         <Simge ad="sag" boyut={18} />

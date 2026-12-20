@@ -1,6 +1,7 @@
 // Mağaza aboneliği (RevenueCat). Yalnız mağaza uygulamasında ve sunucu satışı açtığında kullanılır.
 // Plan ve dakikalar sunucuda tutulur; RevenueCat bildirimi cihaz kimliğiyle gelir, sunucu doğrular.
 
+import { t, YEREL } from "./dil";
 import { eklenti, PLATFORM } from "./ortam";
 
 export type Paket = {
@@ -45,7 +46,7 @@ export function paketBilgi(p: Paket, planlar?: { hoca_dk?: number; usta_dk?: num
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("usta");
   const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 65 : 45);
-  return { ad: usta ? "Usta" : yillik ? "Hoca yıllık" : "Hoca", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
+  return { ad: usta ? t("Usta") : yillik ? t("Hoca yıllık") : t("Hoca"), dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 
 export async function paketler(planlar?: { hoca_dk?: number; usta_dk?: number }): Promise<Paket[]> {
@@ -85,14 +86,16 @@ export function dkBasiFiyat(p: Paket, dk: number): string | null {
   const { price, currencyCode } = p.product;
   if (!price || !currencyCode || dk <= 0) return null;
   try {
-    return new Intl.NumberFormat("tr-TR", { style: "currency", currency: currencyCode, maximumFractionDigits: 2 }).format(price / dk);
+    return new Intl.NumberFormat(YEREL, { style: "currency", currency: currencyCode, maximumFractionDigits: 2 }).format(price / dk);
   } catch {
     return null;
   }
 }
 
 export function ekYasalMetin(): string {
-  return `Ek dakika tek seferlik alımdır, ödeme ${PLATFORM === "ios" ? "Apple Kimliği" : "Google Play"} hesabından alınır. Süresi dolmaz; önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.`;
+  return t("Ek dakika tek seferlik alımdır, ödeme {hesap} hesabından alınır. Süresi dolmaz; önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.", {
+    hesap: PLATFORM === "ios" ? t("Apple Kimliği") : "Google Play",
+  });
 }
 
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
@@ -139,5 +142,8 @@ export async function yonetimAdresi(): Promise<string> {
 
 export function yasalMetin(): string {
   const ios = PLATFORM === "ios";
-  return `Ödeme, satın almayı onayladığında ${ios ? "Apple Kimliği" : "Google Play"} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal ${ios ? "App Store" : "Google Play"} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.`;
+  return t(
+    "Ödeme, satın almayı onayladığında {hesap} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {magaza} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+    { hesap: ios ? t("Apple Kimliği") : "Google Play", magaza: ios ? "App Store" : "Google Play" },
+  );
 }

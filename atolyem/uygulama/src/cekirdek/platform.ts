@@ -1,6 +1,7 @@
 // Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması, dış bağlantı,
 // görsel ve metin paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
+import { t } from "./dil";
 import { eklenti } from "./ortam";
 
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
@@ -97,7 +98,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: metin, files: [uri], dialogTitle: "Paylaş" });
+      await sh.share({ text: metin, files: [uri], dialogTitle: t("Paylaş") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -128,7 +129,7 @@ export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopy
   const sh = eklenti<Paylasim>("Share");
   if (sh) {
     try {
-      await sh.share({ text: metin, dialogTitle: "Paylaş" });
+      await sh.share({ text: metin, dialogTitle: t("Paylaş") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";

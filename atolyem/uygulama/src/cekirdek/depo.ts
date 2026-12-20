@@ -1,6 +1,7 @@
 // Telefonda saklanan her şey. Anahtar ve biçim 1.0 ile aynıdır: güncelleyen kullanıcının
 // ilerlemesi, onayı ve cihaz kimliği korunur. Yeni alanlar isteğe bağlıdır.
 
+import { ICERIK_DILI } from "./dil";
 import { rastgeleId } from "./yardimci";
 import type { Proje } from "../icerik/tipler";
 
@@ -23,7 +24,8 @@ export type Kayit = {
 };
 
 const ANAHTAR = "atolyem";
-const PROJE_ONBELLEK = "atolyem-projeler";
+// Katalog önbelleği dile göre ayrı (Türkçede eski anahtar korunur).
+const PROJE_ONBELLEK = ICERIK_DILI === "tr" ? "atolyem-projeler" : `atolyem-projeler-${ICERIK_DILI}`;
 const KARE = "atolyem-kare:";
 
 const ilkAyar = (): Ayar => ({ kamera: "user", kulaklik: false });

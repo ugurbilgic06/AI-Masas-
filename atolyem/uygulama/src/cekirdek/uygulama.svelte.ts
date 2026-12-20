@@ -1,6 +1,7 @@
 // Uygulama durumu: kayıt, sunucu durumu, projeler, hangi ekranın açık olduğu ve etkin ders.
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
+import { ICERIK_DILI, INGILIZCE, MARKA, t, tn } from "./dil";
 import { kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Davet, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
@@ -10,7 +11,9 @@ import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, 
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Proje } from "../icerik/tipler";
-import yedek from "../../../web/projeler.json";
+import yedekTr from "../../../web/projeler.json";
+import yedekUs from "../../../global/icerik/projeler.en-US.json";
+import yedekGb from "../../../global/icerik/projeler.en-GB.json";
 
 export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik" | "desen";
 export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
@@ -51,7 +54,7 @@ export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.r
 export const ekSatisMumkun = () => satisMumkun() && !!durum.paketler && Object.keys(durum.paketler).length > 0;
 /** Ek dakika bakiyesi (dk), yoksa 0. */
 export const ekDkKalan = () => Math.floor((durum.paket_sn ?? 0) / 60);
-export const planAdi = (p?: string) => (p === "usta" ? "Usta" : p === "hoca" ? "Hoca" : "Ücretsiz");
+export const planAdi = (p?: string) => (p === "usta" ? t("Usta") : p === "hoca" ? t("Hoca") : t("Ücretsiz"));
 
 let bildirimZ = 0;
 export function bildir(metin: string, ms = 3500) {
@@ -92,19 +95,19 @@ export function paylasimAc(p: Proje, kare?: string | null) {
 
 /** Kartla birlikte giden yazı (WhatsApp ve mesajlarda görünür; tanıtım bağlantısı "paylas" koduyla sayılır). */
 export function paylasimMetni(p: Proje, bitti: boolean): string {
-  const adres = `https://${SUNUCU}/i/paylas`;
+  const adres = `https://${SUNUCU}/i/paylas${INGILIZCE ? "?dil=en" : ""}`;
   return bitti
-    ? `Bitirdim: ${p.baslik}. Canlı örgü ve tığ hocam Atölyem ile: ${adres}`
-    : `${p.baslik} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: ${adres}`;
+    ? t("Bitirdim: {proje}. Canlı örgü ve tığ hocam Atölyem ile: {adres}", { proje: p.baslik, adres })
+    : t("{proje} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: {adres}", { proje: p.baslik, adres });
 }
 
 export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
-  const sonuc = await gorselPaylas(gorsel, `atolyem-${p.id}.jpg`, paylasimMetni(p, bitti));
+  const sonuc = await gorselPaylas(gorsel, `${INGILIZCE ? "willow" : "atolyem"}-${p.id}.jpg`, paylasimMetni(p, bitti));
   if (sonuc === "paylasildi") {
     titres("basari");
     ui.panel = null;
-  } else if (sonuc === "indirildi") bildir("Kart indirildi.");
-  else if (sonuc === "olmadi") bildir("Paylaşılamadı. Bir daha dener misin?", 4500);
+  } else if (sonuc === "indirildi") bildir(t("Kart indirildi."));
+  else if (sonuc === "olmadi") bildir(t("Paylaşılamadı. Bir daha dener misin?"), 4500);
   return sonuc;
 }
 
@@ -126,43 +129,48 @@ export async function davetYenile() {
   if (n > (kayit.davet_odul ?? 0)) {
     kayit.davet_odul = n;
     kaydet();
-    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı ders.`, 5000);
+    bildir(t("Davet ödülün geldi: +{n} dk canlı ders.", { n: davetDk() }), 5000);
     void durumYenile();
   }
 }
 
 export function davetMetni(): string {
   const dk = davetDk();
-  return `Atölyem'de canlı örgü ve tığ hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
+  const esik = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
+  return t(
+    "Atölyem'de canlı örgü ve tığ hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}",
+    { kod: davet.kod ?? "", esik, dk, adres: `https://${SUNUCU}/i/davet${INGILIZCE ? "?dil=en" : ""}` },
+  );
 }
 
 export async function davetPaylas() {
   if (!davet.kod) return;
   const s = await metinPaylas(davetMetni());
-  if (s === "kopyalandi") bildir("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.");
-  else if (s === "olmadi") bildir("Paylaşılamadı. Kodunu elle yazabilirsin: " + davet.kod, 5000);
+  if (s === "kopyalandi") bildir(t("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin."));
+  else if (s === "olmadi") bildir(t("Paylaşılamadı. Kodunu elle yazabilirsin: {kod}", { kod: davet.kod }), 5000);
 }
 
 /** Davet kodunu kullanır; sonuç yazısı panelde gösterilir. */
 export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: string }> {
   const r = await davetGonder(kayit.cihaz, kod);
-  if (!r) return { ok: false, mesaj: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  if (!r) return { ok: false, mesaj: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   const { ok, neden, verildi, ...d } = r;
   if (d.acik !== undefined) Object.assign(davet, d);
-  if (!ok) return { ok: false, mesaj: neden || "Kod kullanılamadı." };
+  if (!ok) return { ok: false, mesaj: neden || t("Kod kullanılamadı.") };
   titres("basari");
   if (verildi) {
     kayit.davet_odul = odulSayisi(davet);
     kaydet();
     void durumYenile();
-    return { ok: true, mesaj: `Kod kabul edildi. İkinize de ${davetDk()} dakika eklendi.` };
+    return { ok: true, mesaj: t("Kod kabul edildi. İkinize de {n} dakika eklendi.", { n: davetDk() }) };
   }
   const esikDk = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
-  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika ders yapınca ikinize de ${davetDk()} dakika eklenecek.` };
+  return { ok: true, mesaj: t("Kod kabul edildi. {esik} dakika ders yapınca ikinize de {n} dakika eklenecek.", { esik: esikDk, n: davetDk() }) };
 }
 
 // ---------- açılış ----------
 export async function baslat() {
+  const yedek = ICERIK_DILI === "en-GB" ? yedekGb : ICERIK_DILI === "en-US" ? yedekUs : yedekTr;
   icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
   geriTusu(geri);
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
@@ -219,11 +227,11 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
     gorseller = await Promise.all(dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
     kapak = await jpegHazirla(dosyalar[0], 480, 0.8).catch(() => null);
   } catch {
-    return { ok: false, kod: "gorsel", neden: "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?" };
+    return { ok: false, kod: "gorsel", neden: t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?") };
   }
   const r = await desenOkut(kayit.cihaz, gorseller);
   if (r.hak) durum.desen = r.hak;
-  if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Desen okunamadı. Bir daha dener misin?" };
+  if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Desen okunamadı. Bir daha dener misin?") };
   const p: Proje = { ...r.proje, desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();
@@ -242,7 +250,7 @@ export function desenKaldir(p: Proje) {
   kareSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);
   git("masa", null);
-  bildir("Desen silindi.");
+  bildir(t("Desen silindi."));
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
@@ -318,7 +326,7 @@ export async function hatirlatmaGuncelle(p: Proje | null): Promise<Date | null> 
   }
   const kalan = h.adimlar.length - ilerlemeOku(h.id).tamam.length;
   const zaman = hatirlatmaZamani(new Date());
-  const ok = await hatirlatmaKur(zaman, "Atölyem", `${h.baslik} yarım kaldı: ${kalan} adım daha. Kaldığın yerden devam etmek için dokun.`);
+  const ok = await hatirlatmaKur(zaman, MARKA, tn(kalan, "{proje} yarım kaldı: {n} adım daha. Kaldığın yerden devam etmek için dokun.", { proje: h.baslik }));
   return ok ? zaman : null;
 }
 
@@ -361,13 +369,13 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
   for (let i = 0; i < 12; i++) {
     await durumYenile(true);
     if (aboneMi()) {
-      bildir(`${planAdi(durum.plan)} aboneliğin etkin. İyi çalışmalar!`);
+      bildir(t("{plan} aboneliğin etkin. İyi çalışmalar!", { plan: planAdi(durum.plan) }));
       git("masa");
       return true;
     }
     await bekle(2500);
   }
-  durumYaz("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.");
+  durumYaz(t("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun."));
   return false;
 }
 
@@ -377,12 +385,12 @@ export async function ekBekle(onceki: number, durumYaz: (m: string) => void): Pr
     await durumYenile(true);
     const yeni = durum.paket_sn ?? 0;
     if (yeni > onceki) {
-      bildir(`${Math.round((yeni - onceki) / 60)} dakika eklendi. İyi çalışmalar!`);
+      bildir(tn(Math.round((yeni - onceki) / 60), "{n} dakika eklendi. İyi çalışmalar!"));
       return true;
     }
     await bekle(2500);
   }
-  durumYaz("Ödemen alındı, dakikaların birkaç dakika içinde görünür.");
+  durumYaz(t("Ödemen alındı, dakikaların birkaç dakika içinde görünür."));
   return false;
 }
 
@@ -404,5 +412,5 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("masa", null);
-  bildir(desenVardi ? "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi." : "Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
+  bildir(desenVardi ? t("Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi.") : t("Ders geçmişin, ilerlemen ve fotoğrafların silindi."));
 }

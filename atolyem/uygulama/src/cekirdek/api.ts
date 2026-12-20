@@ -1,6 +1,7 @@
 // Sunucuyla konuşan tek yer (canlı ders kanalı hariç: o ders/kanal.ts'de).
 // Biçim 1.0 ile aynıdır; sunucu iki sürümü birlikte karşılar.
 
+import { ICERIK_DILI, INGILIZCE, t } from "./dil";
 import { API, PLATFORM, SURUM } from "./ortam";
 import type { Proje } from "../icerik/tipler";
 
@@ -43,7 +44,7 @@ export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | 
 
 export async function projelerGetir(): Promise<Proje[] | null> {
   try {
-    const r = await fetch(`${API}/api/projeler`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/projeler${INGILIZCE ? `?dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
     if (!r.ok) return null;
     const j = (await r.json()) as { projeler?: Proje[] };
     return Array.isArray(j.projeler) && j.projeler.length ? j.projeler : null;
@@ -67,7 +68,7 @@ export async function bildirGonder(b: Bildirim): Promise<boolean> {
     const r = await fetch(`${API}/api/bildir`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...b, platform: PLATFORM, surum: SURUM }),
+      body: JSON.stringify({ ...b, platform: PLATFORM, surum: SURUM, dil: ICERIK_DILI }),
     });
     return r.ok;
   } catch {
@@ -101,7 +102,7 @@ export async function davetGetir(cihaz: string): Promise<Davet | null> {
 
 export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonucu | null> {
   try {
-    const r = await fetch(`${API}/api/davet`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, kod }) });
+    const r = await fetch(`${API}/api/davet`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, kod, ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }) });
     return (await r.json()) as DavetSonucu;
   } catch {
     return null;
@@ -116,13 +117,13 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
     const r = await fetch(`${API}/api/desen`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cihaz, gorseller }),
+      body: JSON.stringify({ cihaz, gorseller, ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
       signal: iptal.signal,
     });
     const j = (await r.json()) as DesenSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Desen okunamadı. Bir daha dener misin?" };
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Desen okunamadı. Bir daha dener misin?") };
   } catch {
-    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
     clearTimeout(z);
   }

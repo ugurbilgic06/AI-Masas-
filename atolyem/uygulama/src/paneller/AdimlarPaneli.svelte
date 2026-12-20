@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../cekirdek/dil";
   // Derste adımlar: şu anki adımın tam anlatımı, önceki/sonraki ve bütün adımlar.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -17,15 +18,15 @@
   }
 </script>
 
-<Yaprak baslik="Adımlar" kapat={geri}>
+<Yaprak baslik={t("Adımlar")} kapat={geri}>
   <section class="simdiki">
-    <span class="etiket">Şu an · adım {iki(il.adim + 1)}/{iki(n)}</span>
+    <span class="etiket">{t("Şu an · adım {adim}/{n}", { adim: iki(il.adim + 1), n: iki(n) })}</span>
     <h3>{adim.baslik}</h3>
-    {#if adim.hedef}<span class="etiket hedef">Hedef: {adim.hedef}</span>{/if}
+    {#if adim.hedef}<span class="etiket hedef">{t("Hedef: {hedef}", { hedef: adim.hedef })}</span>{/if}
     <p>{adim.anlatim}</p>
     <div class="gezinti">
-      <button class="dugme ikincil orta" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}><Simge ad="geri" />Önceki</button>
-      <button class="dugme orta" onclick={() => git(il.adim + 1)}>{il.adim >= n - 1 ? "Adımı bitir" : "Sonraki"}<Simge ad="ileri" /></button>
+      <button class="dugme ikincil orta" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}><Simge ad="geri" />{t("Önceki")}</button>
+      <button class="dugme orta" onclick={() => git(il.adim + 1)}>{il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}<Simge ad="ileri" /></button>
     </div>
   </section>
   <div class="liste">
@@ -37,7 +38,7 @@
       </button>
     {/each}
   </div>
-  <button class="satir bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={18} />Hocanın bir yanıtını bildir</button>
+  <button class="satir bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={18} />{t("Hocanın bir yanıtını bildir")}</button>
 </Yaprak>
 
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../cekirdek/dil";
   // Paylaşım kartı: kendi işinin fotoğrafı, proje adı ve şema şeridi. Kart telefonda çizilir;
   // fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği uygulamaya paylaşılır.
   import { onDestroy } from "svelte";
@@ -33,7 +34,7 @@
       if (onizleme) URL.revokeObjectURL(onizleme);
       onizleme = URL.createObjectURL(b);
     } catch {
-      hata = "Kart hazırlanamadı. Başka bir fotoğraf dener misin?";
+      hata = t("Kart hazırlanamadı. Başka bir fotoğraf dener misin?");
     }
     hazirlaniyor = false;
   }
@@ -48,7 +49,7 @@
       foto = await dosyadanFoto(f);
     } catch {
       hazirlaniyor = false;
-      hata = "Bu fotoğraf açılamadı. Başka bir fotoğraf seçer misin?";
+      hata = t("Bu fotoğraf açılamadı. Başka bir fotoğraf seçer misin?");
       return;
     }
     await ciz();
@@ -75,15 +76,15 @@
   });
 </script>
 
-<Yaprak baslik={bitti ? "İşini paylaş" : "İlerlemeni paylaş"} kapat={geri}>
+<Yaprak baslik={bitti ? t("İşini paylaş") : t("İlerlemeni paylaş")} kapat={geri}>
   <div class="kart">
     {#if onizleme}
-      <img src={onizleme} alt="Paylaşım kartı: {p.baslik}" />
+      <img src={onizleme} alt={t("Paylaşım kartı: {proje}", { proje: p.baslik })} />
     {:else}
       <p>
         {hazirlaniyor
-          ? "Kart hazırlanıyor…"
-          : "Kartta kendi işinin fotoğrafı olur. İşini masaya koy, ışığı önden al ve bir fotoğraf çek."}
+          ? t("Kart hazırlanıyor…")
+          : t("Kartta kendi işinin fotoğrafı olur. İşini masaya koy, ışığı önden al ve bir fotoğraf çek.")}
       </p>
     {/if}
   </div>
@@ -93,16 +94,16 @@
   <input bind:this={galeriGirdi} type="file" accept="image/*" hidden onchange={sec} />
 
   {#if onizleme}
-    <button class="dugme orta" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />Paylaş</button>
+    <button class="dugme orta" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />{t("Paylaş")}</button>
     <div class="ikili">
-      <button class="dugme ince" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}>Yeni fotoğraf çek</button>
-      <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>Galeriden seç</button>
+      <button class="dugme ince" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}>{t("Yeni fotoğraf çek")}</button>
+      <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
     </div>
   {:else}
-    <button class="dugme orta" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />Fotoğraf çek</button>
-    <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>Galeriden seç</button>
+    <button class="dugme orta" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />{t("Fotoğraf çek")}</button>
+    <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
   {/if}
-  <small>Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.</small>
+  <small>{t("Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.")}</small>
 </Yaprak>
 
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../../cekirdek/dil";
   // Örgü şeması şeridi: yapılan ilmekler siyah, sıradaki ilmek projenin renginde, kalanlar soluk.
   import Simge from "./Simge.svelte";
   import { ISARET_ADI } from "../simgeler";
@@ -7,22 +8,22 @@
   let { sema, ilmek, hedef = null, sira }: { sema: Sema; ilmek?: number; hedef?: number | null; sira?: number } = $props();
 
   const p = $derived(semaPencere(sema, ilmek));
-  const sayac = $derived(ilmek != null ? `${ilmek}${hedef ? "/" + hedef : ""} İLMEK` : sema.tekrar ? `${sema.tekrar} KEZ` : "");
+  const sayac = $derived(ilmek != null ? t("{sayi} İLMEK", { sayi: `${ilmek}${hedef ? "/" + hedef : ""}` }) : sema.tekrar ? t("{n} KEZ", { n: sema.tekrar }) : "");
 </script>
 
-<div class="sema" aria-label="Şema: {sema.okunus}{sema.tekrar ? `, ${sema.tekrar} kez` : ''}">
+<div class="sema" aria-label={t("Şema: {okunus}", { okunus: sema.okunus }) + (sema.tekrar ? t(", {n} kez", { n: sema.tekrar }) : "")}>
   <div class="isaretler" aria-hidden="true">
     {#each p.isaretler as is, i}
       {#if i === p.simdi}
         <span class="simdi"><Simge isaret={is} boyut={23} kalinlik={2.4} /></span>
       {:else}
-        <span class={{ yapildi: p.simdi === -1 || i < p.simdi }} title={ISARET_ADI[is]}><Simge isaret={is} boyut={23} kalinlik={2} /></span>
+        <span class={{ yapildi: p.simdi === -1 || i < p.simdi }} title={t(ISARET_ADI[is])}><Simge isaret={is} boyut={23} kalinlik={2} /></span>
       {/if}
     {/each}
   </div>
   <span class="sayi mono">
     {sayac}
-    {#if sira != null}<small>SIRA {sira}</small>{/if}
+    {#if sira != null}<small>{t("SIRA {sira}", { sira })}</small>{/if}
   </span>
 </div>
 

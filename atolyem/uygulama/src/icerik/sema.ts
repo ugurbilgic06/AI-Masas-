@@ -18,7 +18,7 @@ export type Sema = {
 const SAYI = String.raw`(\d+)`;
 
 export function hedefSayisi(hedef?: string): number | null {
-  const m = hedef?.match(/(\d+)\s*(ilmek|sık|çubuk|zincir)/i);
+  const m = hedef?.match(/(\d+)\s*(ilmek|sık|çubuk|zincir|sts?\b|stitch|sc\b|dc\b|hdc\b|htr\b|tr\b|ch\b|chain)/i);
   return m ? Number(m[1]) : null;
 }
 

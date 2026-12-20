@@ -3,6 +3,7 @@
 // Kart telefonda çizilir; fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği yere paylaşılır.
 // Renkler temel.css değişkenlerinden ve projenin ip renginden okunur.
 
+import { INGILIZCE, MARKA, t as cevir } from "../cekirdek/dil";
 import { ISARETLER, type Parca } from "./simgeler";
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import { semaCikar, serit, type Isaret } from "../icerik/sema";
@@ -57,8 +58,8 @@ export function kapak(kg: number, ky: number, hg: number, hy: number) {
 
 /** Karttaki etiket: bitti ya da kaç adımda olduğu. Adımsız (serbest) çalışmada yalnız "ATÖLYEMDE". */
 export function kartEtiketi(bitti: boolean, tamam: number, toplam: number): string {
-  if (bitti) return "BİTİRDİM";
-  return toplam > 0 ? `ATÖLYEMDE · ${tamam}/${toplam} ADIM` : "ATÖLYEMDE";
+  if (bitti) return cevir("BİTİRDİM");
+  return toplam > 0 ? cevir("ATÖLYEMDE · {tamam}/{toplam} ADIM", { tamam, toplam }) : cevir("ATÖLYEMDE");
 }
 
 /**
@@ -246,14 +247,14 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.textAlign = "left";
   g.fillStyle = murekkep;
   yazi(g, `700 40px ${GOVDE}`, true, "0px");
-  g.fillText("Atölyem", KENAR + 92, ust + 34);
+  g.fillText(MARKA, KENAR + 92, ust + 34);
   yazi(g, `500 25px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
-  g.fillText("Canlı örgü ve tığ hocası", KENAR + 92, ust + 68);
+  g.fillText(cevir("Canlı örgü ve tığ hocası"), KENAR + 92, ust + 68);
   g.textAlign = "right";
   yazi(g, `600 25px ${MONO}`, false, "0px");
   g.fillStyle = murekkep;
-  g.fillText("atolyem.vardan.systems", KART.g - KENAR, ust + 34);
+  g.fillText(INGILIZCE ? "willow.vardan.systems" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
   yazi(g, `500 22px ${MONO}`, false, "1px");
   g.fillStyle = ikincil;
   g.fillText("APP STORE · GOOGLE PLAY", KART.g - KENAR, ust + 68);
