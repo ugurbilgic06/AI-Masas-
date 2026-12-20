@@ -1,11 +1,12 @@
 <script lang="ts">
-  // Abonelik: planı olanlara kalan süre ve yönetim, olmayanlara teklif.
+  // Abonelik: planı olanlara kalan süre ve yönetim, olmayanlara teklif. Satış açıksa ek dakika paketleri de burada.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { abonelikYonet, aboneMi, durum, geri, planAdi, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, durum, ekDkKalan, ekSatisMumkun, geri, planAdi, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
 
-  const dk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? 0) / 60)));
+  // Plan dakikası ek dakikadan ayrı gösterilir (kalan_sn ikisinin toplamı).
+  const dk = $derived(Math.max(0, Math.floor((durum.taban_kalan_sn ?? durum.kalan_sn ?? 0) / 60)));
 </script>
 
 <div class="ekran abonelik">
@@ -24,11 +25,23 @@
       <span class="etiket">{planAdi(durum.plan)} aboneliği</span>
       <b class="h2">{dk} dk</b>
       <small>Bu ay kalan canlı ders süren.{durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}</small>
+      {#if ekDkKalan() > 0}<small class="ek-bakiye"><b class="mono">+{ekDkKalan()} dk</b> ek dakika, süresi dolmaz.</small>{/if}
       <button class="dugme ikincil orta" onclick={abonelikYonet}>Aboneliği yönet ya da iptal et</button>
     </section>
+    {#if ekSatisMumkun()}
+      <div class="teklif-yer">
+        <Teklif tur="ek" baslik="Ek dakika" aciklama="Aylık süren bitince ek dakikayla devam edersin." />
+      </div>
+    {/if}
   {:else if satisMumkun()}
     <div class="teklif-yer">
       <Teklif baslik="Plan seç" />
+      {#if ekSatisMumkun()}
+        <div class="ek-yer">
+          {#if ekDkKalan() > 0}<p class="ek-bakiye"><b class="mono">{ekDkKalan()} dk</b> ek dakikan var, süresi dolmaz.</p>{/if}
+          <Teklif tur="ek" baslik="Ya da tek seferlik ek dakika" aciklama="Abonelik istemiyorsan dakika al." />
+        </div>
+      {/if}
     </div>
   {:else}
     <p class="bilgi">Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.</p>
@@ -91,6 +104,29 @@
     padding: 21px var(--kenar) calc(24px + var(--alt));
     border-top: 1px solid var(--cizgi);
     background: var(--beyaz);
+  }
+
+  .ek-bakiye {
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .ek-bakiye b {
+    color: var(--murekkep);
+    font-size: 14px;
+    font-weight: 650;
+    word-spacing: -0.22em;
+  }
+
+  .ek-yer {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--murekkep);
+  }
+
+  p.ek-bakiye {
+    margin-bottom: 12px;
   }
 
   .bilgi {

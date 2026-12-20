@@ -1,14 +1,20 @@
 <script lang="ts">
-  // Abonelik teklifi: planlar, satın alma, geri yükleme ve mağazanın istediği yasal bilgi.
-  // Ders sonu ve Abonelik ekranı aynı bileşeni kullanır; satın alma akışı tek yerde durur.
+  // Teklif: abonelik planları ya da tek seferlik ek dakika paketleri; satın alma, geri yükleme ve
+  // mağazanın istediği yasal bilgi. Ders sonu ve Abonelik ekranı aynı bileşeni kullanır; satın alma akışı tek yerde durur.
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
-  import { durum, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
+  import { durum, ekBekle, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
 
-  let { baslik, aciklama = "", vazgec }: { baslik: string; aciklama?: string; vazgec?: () => void } = $props();
+  let {
+    baslik,
+    aciklama = "",
+    vazgec,
+    tur = "abonelik",
+    tamam,
+  }: { baslik: string; aciklama?: string; vazgec?: () => void; tur?: "abonelik" | "ek"; tamam?: () => void } = $props();
 
   let paketler = $state<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
@@ -16,14 +22,35 @@
   let mesgul = $state(false);
   let mesaj = $state("");
 
+  const ek = $derived(tur === "ek");
   const bilgi = (p: magaza.Paket) => magaza.paketBilgi(p, durum.planlar);
+  const ekDk = (p: magaza.Paket) => magaza.ekDk(p, durum.paketler);
   const secilen = $derived(paketler.find((p) => p.identifier === secili) ?? null);
+
+  // Tablonun satırları: iki tür de aynı eksenleri (ad, açıklama, ücret, dönem) kullanır.
+  const satirlar = $derived(
+    paketler.map((p) => {
+      if (ek) {
+        const dk = ekDk(p);
+        const birim = magaza.dkBasiFiyat(p, dk);
+        return { p, ad: `${dk} dakika`, alt: `Tek seferlik, süresi dolmaz${birim ? ` · dakikası ${birim}` : ""}`, donem: "" };
+      }
+      const b = bilgi(p);
+      return {
+        p,
+        ad: b.yillik ? "Hoca, yıllık" : b.ad,
+        alt: `Ayda ${b.dkAy} dk canlı ders${b.yillik && p.product.pricePerMonthString ? ` · aylık ${p.product.pricePerMonthString}` : ""}`,
+        donem: b.yillik ? "yıl" : "ay",
+      };
+    }),
+  );
+  const dugmeYazi = $derived(!secilen ? (ek ? "Paket seç" : "Plan seç") : ek ? `${ekDk(secilen)} dakika al` : `${bilgi(secilen).ad} ile devam et`);
 
   async function yukle() {
     yukleniyor = true;
     mesaj = "";
     const hazir = await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz);
-    paketler = hazir ? await magaza.paketler(durum.planlar) : [];
+    paketler = !hazir ? [] : ek ? await magaza.ekPaketler(durum.paketler) : await magaza.paketler(durum.planlar);
     secili = paketler[0]?.identifier ?? null;
     yukleniyor = false;
   }
@@ -33,8 +60,15 @@
     if (!secilen || mesgul) return;
     mesgul = true;
     mesaj = "";
+    const onceki = durum.paket_sn ?? 0;
     const s = await magaza.satinAl(secilen);
-    if (s === "tamam") {
+    if (s === "tamam" && ek) {
+      mesaj = "Ödemen alındı, dakikaların ekleniyor…";
+      if (await ekBekle(onceki, (m) => (mesaj = m))) {
+        mesaj = "";
+        tamam?.();
+      }
+    } else if (s === "tamam") {
       mesaj = "Ödemen alındı, aboneliğin açılıyor…";
       await planBekle((m) => (mesaj = m));
     } else if (s === "hata") mesaj = "Satın alma tamamlanamadı. Biraz sonra tekrar dene.";
@@ -54,41 +88,40 @@
   }
 </script>
 
-<section class="teklif">
+<section class={["teklif", { ek }]}>
   <h3>{baslik}</h3>
   {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
   {#if yukleniyor}
-    <p class="durum">Planlar yükleniyor…</p>
+    <p class="durum">{ek ? "Paketler yükleniyor…" : "Planlar yükleniyor…"}</p>
   {:else if !paketler.length}
-    <p class="durum">Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.</p>
+    <p class="durum">{ek ? "Ek dakika paketleri" : "Abonelik seçenekleri"} yüklenemedi. İnternetini kontrol edip tekrar dene.</p>
     <button class="dugme ikincil orta" onclick={yukle}>Tekrar dene</button>
   {:else}
-    <div class="planlar" role="radiogroup" aria-label="Abonelik planları">
-      {#each paketler as p (p.identifier)}
-        {const b = $derived(bilgi(p))}
-        <button class={["plan", { sec: secili === p.identifier }]} role="radio" aria-checked={secili === p.identifier} onclick={() => (secili = p.identifier)}>
+    <div class="planlar" role="radiogroup" aria-label={ek ? "Ek dakika paketleri" : "Abonelik planları"}>
+      {#each satirlar as r (r.p.identifier)}
+        <button class={["plan", { sec: secili === r.p.identifier }]} role="radio" aria-checked={secili === r.p.identifier} onclick={() => (secili = r.p.identifier)}>
           <span class="yuv"></span>
           <span class="ad">
-            <b>{b.yillik ? "Hoca, yıllık" : b.ad}</b>
-            <small>Ayda {b.dkAy} dk canlı ders{b.yillik && p.product.pricePerMonthString ? ` · aylık ${p.product.pricePerMonthString}` : ""}</small>
+            <b>{r.ad}</b>
+            <small>{r.alt}</small>
           </span>
-          <span class="fiyat">{p.product.priceString}<small>/{b.yillik ? "yıl" : "ay"}</small></span>
+          <span class="fiyat">{r.p.product.priceString}{#if r.donem}<small>/{r.donem}</small>{/if}</span>
         </button>
       {/each}
     </div>
-    <button class="dugme orta" disabled={!secilen || mesgul} onclick={al}>
-      {secilen ? `${bilgi(secilen).ad} ile devam et` : "Plan seç"}
-    </button>
+    <button class="dugme orta" disabled={!secilen || mesgul} onclick={al}>{dugmeYazi}</button>
   {/if}
 
   {#if mesaj}<p class="durum" role="status" aria-live="polite">{mesaj}</p>{/if}
 
-  <div class="ince-satir">
-    {#if vazgec}<button class="bag" onclick={vazgec}>Şimdilik değil</button><span aria-hidden="true">·</span>{/if}
-    <button class="bag" onclick={geriYukle} disabled={mesgul}>Satın alımları geri yükle</button>
-  </div>
-  <p class="yasal">{magaza.yasalMetin()}</p>
+  {#if vazgec || !ek}
+    <div class="ince-satir">
+      {#if vazgec}<button class="bag" onclick={vazgec}>Şimdilik değil</button>{#if !ek}<span aria-hidden="true">·</span>{/if}{/if}
+      {#if !ek}<button class="bag" onclick={geriYukle} disabled={mesgul}>Satın alımları geri yükle</button>{/if}
+    </div>
+  {/if}
+  <p class="yasal">{ek ? magaza.ekYasalMetin() : magaza.yasalMetin()}</p>
   <p class="yasal">
     <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>Kullanım koşulları</button>
     ·

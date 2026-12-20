@@ -3,7 +3,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -19,11 +19,19 @@
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok"];
   const engel = ENGEL.includes(s.kod);
   const kota = s.kod === "kota";
-  const teklif = $derived(kota && !aboneMi() && satisMumkun());
+  // Süre bitince ek dakika alınırsa derse dönülebilir.
+  let ekAlindi = $state(false);
+  const engelVar = $derived(engel && !(kota && ekAlindi));
+  const teklif = $derived(kota && !ekAlindi && !aboneMi() && satisMumkun());
+  // Abonenin aylık süresi bitince ek dakika ana teklif olur; abone olmayana planların altında ikinci yol.
+  const ekTeklif = $derived(kota && !ekAlindi && aboneMi() && ekSatisMumkun());
+  const ekIkincil = $derived(teklif && ekSatisMumkun());
+  let ekAcik = $state(false);
   // Ücretsiz süre bitince arkadaş daveti de bir yol (davet edenin ödül hakkı sürüyorsa).
-  const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
+  const davetEt = $derived(kota && !ekAlindi && !aboneMi() && davetHakkiVar());
 
   const baslik = $derived.by(() => {
+    if (kota && ekAlindi) return "Dakikaların eklendi.";
     if (kota) return aboneMi() ? "Bu ayki süren doldu." : "Deneme süren bitti.";
     if (s.kod === "izin") return "Kamera izni gerekli.";
     if (s.kod === "baglanti") return "Bağlantı koptu.";
@@ -36,6 +44,7 @@
   });
 
   const aciklama = $derived.by(() => {
+    if (kota && ekAlindi) return "Kaldığın yerden devam edebilirsin.";
     if (kota) {
       if (aboneMi()) return `Bu ayki canlı ders süren bitti.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`;
       if (durum.donem === "ay") return "Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.";
@@ -148,13 +157,26 @@
       {#if davetEt}
         <button class="dugme ince davet" onclick={() => panelAc("davet")}>Ya da arkadaşını davet et: ikinize {davetDk()}'ar dk</button>
       {/if}
+      {#if ekIkincil}
+        {#if ekAcik}
+          <div class="ek-yer">
+            <Teklif tur="ek" baslik="Tek seferlik ek dakika" aciklama="Abonelik istemiyorsan dakika al; süresi dolmaz." tamam={() => (ekAlindi = true)} />
+          </div>
+        {:else}
+          <button class="dugme ince davet" onclick={() => (ekAcik = true)}>Ya da tek seferlik ek dakika al</button>
+        {/if}
+      {/if}
+    </div>
+  {:else if ekTeklif && p}
+    <div class="teklif-yer">
+      <Teklif tur="ek" baslik="Ek dakikayla devam et." vazgec={() => git("masa")} tamam={() => (ekAlindi = true)} />
     </div>
   {:else}
     <div class="alt-alan">
       {#if s.projeBitti && p}
         <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>İşini paylaş<Simge ad="paylas" boyut={24} /></button>
         <button class="dugme ince" onclick={() => git("masa")}>Yeni proje seç</button>
-      {:else if !engel && p}
+      {:else if !engelVar && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
         <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
       {:else if davetEt}
@@ -348,6 +370,12 @@
     padding: 20px var(--kenar) calc(20px + var(--alt));
     border-top: 1px solid var(--cizgi);
     background: var(--beyaz);
+  }
+
+  .ek-yer {
+    margin-top: 18px;
+    padding-top: 20px;
+    border-top: 1px solid var(--murekkep);
   }
 
   /* Teklif ve hatırlatıcı, aynı sayfada daha küçük bir kayıt kullanır. */

@@ -28,6 +28,7 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node atolyem/deneme/hatirlatma.mjs
     NODE_PATH=$(npm root -g) node atolyem/deneme/kare.mjs
     NODE_PATH=$(npm root -g) node atolyem/deneme/desen.mjs
+    NODE_PATH=$(npm root -g) node atolyem/deneme/ek.mjs
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, proje, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Sonda "ÖZET: n / n geçti" yazar.
@@ -35,6 +36,8 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
 - `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste hocaya giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.
 - `desen.mjs`: "Kendi desenin": masada giriş, en çok 3 fotoğraf, ilk okumadan önce açık rıza, "desen değil" yanıtında hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), okunan tarifle ders (hoca talimatında desen ve "desenine güven" notu), "Kendi işin" satırı, deneme hakkının bitmesi (sunucu da 402 döner), günlük tavanlı plan yazısı, sunucu doğrulaması, "Deseni sil" (sunucuda tarif NULL, silinen desenle ders 4004 ile kapanır), okuma kayıtları ve ayar kapalıyken gizlenme. Denemede desen açılır, sonda kapalı hâline döner.
+- `ek.mjs`: ek dakika (tüketilebilir paket) arayüzü, iki cihazla: deneme süresi bitince planların altında "Ya da tek seferlik ek dakika al", paket sırası ve dakika başı fiyat, süresiz yasal metin, satın alma (sahte mağaza eklentisi alımı sahte RevenueCat dosyasına yazar, sunucu yoklamada bakiyeye çevirir), "Dakikaların eklendi." ve derse dönüş, masada ve hesapta "ek dakika" yazısı; abonenin aylık süresi bitince ek dakikanın ana teklif olması, Abonelik ekranında bakiye ve paketler. Denemede satış açılır, ücretsiz süre ve Hoca dakikası 0 olur; sonda varsayılana döner. Ekranlar `ek/` klasörüne yazılır.
+- `paket.mjs`: ek dakika paketinin sunucu tarafı (bakiyeye bir kez yazılma, önce plan ya da ücretsiz sürenin harcanması, geri yüklemede cihaz değişimi). Yaklaşık 2,5 dakika sürer.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Durdur

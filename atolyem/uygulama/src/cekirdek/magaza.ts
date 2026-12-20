@@ -6,7 +6,7 @@ import { eklenti, PLATFORM } from "./ortam";
 export type Paket = {
   identifier: string;
   packageType?: string;
-  product: { identifier: string; priceString: string; pricePerMonthString?: string; subscriptionPeriod?: string };
+  product: { identifier: string; priceString: string; price?: number; currencyCode?: string; pricePerMonthString?: string; subscriptionPeriod?: string };
 };
 type MusteriBilgisi = { entitlements?: { active?: Record<string, unknown> }; managementURL?: string | null };
 type Teklif = { availablePackages?: Paket[] };
@@ -77,6 +77,17 @@ export async function ekPaketler(harita?: Record<string, number> | null): Promis
     return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
   } catch {
     return [];
+  }
+}
+
+/** Paketin dakika başı fiyatı (ör. "₺8,33"); mağaza fiyatı sayı olarak vermezse null. */
+export function dkBasiFiyat(p: Paket, dk: number): string | null {
+  const { price, currencyCode } = p.product;
+  if (!price || !currencyCode || dk <= 0) return null;
+  try {
+    return new Intl.NumberFormat("tr-TR", { style: "currency", currency: currencyCode, maximumFractionDigits: 2 }).format(price / dk);
+  } catch {
+    return null;
   }
 }
 

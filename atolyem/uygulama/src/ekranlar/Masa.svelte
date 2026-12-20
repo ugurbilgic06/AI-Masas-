@@ -53,6 +53,8 @@
     const sayi = dk < 1 ? "<1 dk" : `${dk} dk`;
     if (aboneMi()) return { sayi, ek: "bu ay" };
     if (durum.kalan_sn < 15) return { sayi: "", ek: "Deneme bitti" };
+    // Ücretsiz süre bittiyse kalan süre satın alınan ek dakikadır.
+    if ((durum.paket_sn ?? 0) > 0 && (durum.taban_kalan_sn ?? 0) < 15) return { sayi, ek: "ek" };
     return { sayi, ek: "deneme" };
   });
 

@@ -2,20 +2,24 @@
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, ekDkKalan, ekSatisMumkun, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
 
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
+  // Abone değilse ve ücretsiz süre bittiyse kalan sürenin hepsi satın alınan ek dakikadır.
+  const yalnizEk = $derived(!aboneMi() && ekDkKalan() > 0 && (durum.taban_kalan_sn ?? 0) < 60);
   const altMetin = $derived(
     aboneMi()
       ? `Bu ay kalan canlı ders süren.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`
-      : durum.donem === "ay"
-        ? "Ücretsiz süren her ay yenilenir."
-        : durum.donem === "gun"
-          ? "Ücretsiz süren her gün yenilenir."
-          : "Bu cihaza bir kerelik ücretsiz canlı ders süresi.",
+      : yalnizEk
+        ? "Tek seferlik aldığın dakikalar, süresi dolmaz."
+        : durum.donem === "ay"
+          ? "Ücretsiz süren her ay yenilenir."
+          : durum.donem === "gun"
+            ? "Ücretsiz süren her gün yenilenir."
+            : "Bu cihaza bir kerelik ücretsiz canlı ders süresi.",
   );
 
   let silOnay = $state(false);
@@ -54,14 +58,18 @@
 
 <Yaprak baslik="Hesap" kapat={geri}>
   <div class="sure">
-    <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : "Ücretsiz deneme"}</span>
+    <span class="etiket">{aboneMi() ? `${planAdi(durum.plan)} aboneliği` : yalnizEk ? "Ek dakika" : "Ücretsiz deneme"}</span>
     <b class="h2">{dk == null ? "—" : `${dk} dk`}</b>
     <small>{altMetin}</small>
+    {#if ekDkKalan() > 0 && !yalnizEk}<small>İçinde <b class="mono">{ekDkKalan()} dk</b> ek dakika var, süresi dolmaz.</small>{/if}
   </div>
   {#if aboneMi()}
     <button class="satir" onclick={abonelikYonet}><span class="dolgu">Aboneliği yönet ya da iptal et</span><Simge ad="disari" boyut={18} /></button>
   {:else if satisMumkun()}
     <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Abonelik seçenekleri</span><Simge ad="sag" boyut={18} /></button>
+  {/if}
+  {#if ekSatisMumkun()}
+    <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Ek dakika al<small>Tek seferlik 10 ya da 30 dakika, süresi dolmaz.</small></span><Simge ad="sag" boyut={18} /></button>
   {/if}
   {#if davet.acik}
     {#if davet.girebilir}
@@ -139,6 +147,13 @@
     color: var(--ikincil);
     font-size: 14.5px;
     line-height: 1.4;
+  }
+
+  .sure small b {
+    color: var(--murekkep);
+    font-size: 13.5px;
+    font-weight: 650;
+    word-spacing: -0.22em;
   }
 
   .dolgu {
