@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.vardan.atolyem"
+    namespace = "com.vardan.sofrato"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.vardan.atolyem"
+        applicationId "com.vardan.sofrato"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode ((System.getenv("VERSION_CODE") ?: "1") as Integer)
         versionName "1.0.0"

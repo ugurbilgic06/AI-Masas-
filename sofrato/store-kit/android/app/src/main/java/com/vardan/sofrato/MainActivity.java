@@ -1,4 +1,4 @@
-package com.vardan.atolyem;
+package com.vardan.sofrato;
 
 import android.content.Context;
 import android.media.AudioDeviceCallback;
