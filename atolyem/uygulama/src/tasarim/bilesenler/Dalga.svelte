@@ -22,19 +22,34 @@
 
 <style>
   svg {
-    color: var(--vurgu);
-    overflow: hidden;
     flex: none;
+    overflow: hidden;
+    color: var(--vurgu);
   }
+
   .akan {
     animation: ak 0.9s linear infinite;
   }
+
   .nokta {
-    animation: ak 1.2s linear infinite;
+    animation: belir 180ms var(--egri) both;
   }
+
   @keyframes ak {
     to {
       transform: translateX(-14px);
+    }
+  }
+
+  @keyframes belir {
+    from {
+      opacity: 0.4;
+      transform: translateX(-5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 </style>

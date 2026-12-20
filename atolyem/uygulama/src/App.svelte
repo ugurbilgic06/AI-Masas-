@@ -65,18 +65,21 @@
   .kok {
     min-height: 100dvh;
   }
+
   .bildirim {
     position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: calc(24px + var(--alt));
+    left: var(--kenar);
+    right: var(--kenar);
+    bottom: calc(20px + var(--alt));
     z-index: 60;
-    padding: 13px 16px;
-    border-radius: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
     background: var(--murekkep);
     color: var(--beyaz);
-    font-size: 15px;
-    line-height: 1.35;
+    font-size: 15.5px;
+    font-weight: 520;
+    line-height: 1.4;
     text-align: center;
+    overflow-wrap: anywhere;
   }
 </style>

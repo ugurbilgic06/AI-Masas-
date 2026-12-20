@@ -9,7 +9,7 @@
 </script>
 
 <div class="perde" transition:fade={{ duration: 160 }} onclick={kapat} role="presentation"></div>
-<div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 420, duration: 260, easing: cubicOut, opacity: 1 }}>
+<div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 420, duration: 200, easing: cubicOut, opacity: 1 }}>
   <header>
     <h2>{baslik}</h2>
     <button class="ikon-dugme" onclick={kapat} aria-label="Kapat"><Simge ad="kapat" /></button>
@@ -26,34 +26,84 @@
     z-index: 40;
     background: var(--perde);
   }
+
   .yaprak {
     position: fixed;
-    left: 0;
     right: 0;
     bottom: 0;
+    left: 0;
     z-index: 41;
-    max-height: calc(100dvh - var(--ust) - 24px);
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-height: calc(100dvh - var(--ust) - 16px);
+    overflow: hidden;
+    border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
     background: var(--beyaz);
     color: var(--murekkep);
-    border-radius: 22px 22px 0 0;
   }
+
   header {
+    position: relative;
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 8px 4px var(--kenar);
+    gap: 10px;
+    min-height: 64px;
+    padding: 5px 8px 3px var(--kenar);
   }
+
+  header::after {
+    content: "";
+    position: absolute;
+    right: var(--kenar);
+    bottom: 0;
+    left: var(--kenar);
+    height: 1px;
+    background: var(--cizgi);
+  }
+
   h2 {
-    font-size: 22px;
-    font-weight: 740;
-    font-stretch: 82%;
-    letter-spacing: -0.01em;
+    min-width: 0;
+    padding: 8px 0;
+    color: var(--murekkep);
+    font-size: clamp(25px, 7vw, 30px);
+    font-weight: 760;
+    font-stretch: 77%;
+    line-height: 1.1;
+    letter-spacing: -0.016em;
   }
+
+  header .ikon-dugme {
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+    min-height: 56px;
+  }
+
   .govde {
+    min-height: 0;
+    padding: 18px var(--kenar) calc(18px + var(--alt));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 4px var(--kenar) calc(18px + var(--alt));
+    scroll-padding-bottom: calc(18px + var(--alt));
+  }
+
+  @media (max-height: 680px) {
+    .yaprak {
+      max-height: calc(100dvh - var(--ust) - 8px);
+    }
+
+    header {
+      min-height: 58px;
+      padding-top: 1px;
+      padding-bottom: 1px;
+    }
+
+    .govde {
+      padding-top: 14px;
+      padding-bottom: calc(14px + var(--alt));
+    }
   }
 </style>

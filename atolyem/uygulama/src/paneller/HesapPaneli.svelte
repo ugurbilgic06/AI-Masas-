@@ -108,77 +108,156 @@
   .sure {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 6px 0 16px;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 2px 0 20px;
   }
+
+  .sure .etiket {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .sure .etiket::before {
+    content: "";
+    width: 23px;
+    flex: none;
+    border-top: 3px dashed var(--vurgu);
+  }
+
+  .sure .h2 {
+    font-size: clamp(39px, 11.2vw, 49px);
+    font-stretch: 75%;
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
   .sure small {
-    font-size: 14px;
     color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.4;
   }
+
   .dolgu {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
+
+  .satir {
+    gap: 12px;
+    min-height: 56px;
+    padding: 13px 0;
+    font-size: 16.5px;
+  }
+
   .satir :global(svg) {
-    color: var(--ikincil);
     flex: none;
-  }
-  .baslik {
-    margin: 22px 0 4px;
-    font-size: 13px;
-    font-weight: 650;
     color: var(--ikincil);
   }
+
+  .baslik {
+    margin: 22px 0 0;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--murekkep);
+    color: var(--murekkep);
+    font-size: 18px;
+    font-weight: 710;
+    font-stretch: 88%;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .baslik + .satir {
+    border-top: 0;
+  }
+
   .segment {
     display: flex;
-    padding: 3px;
-    border-radius: 10px;
+    flex: none;
+    padding: 2px;
+    border-radius: 9px;
     background: var(--kagit);
     box-shadow: inset 0 0 0 1px var(--cizgi);
   }
+
   .segment button {
-    min-width: 64px;
-    height: 36px;
-    border-radius: 8px;
-    font-size: 15px;
+    min-width: 55px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 7px;
     color: var(--ikincil);
-    transition: background var(--hizli) var(--egri);
+    font-size: 15px;
+    font-weight: 530;
+    line-height: 1.2;
+    transition: transform var(--hizli) var(--egri);
   }
+
+  .segment button:active {
+    transform: scale(0.96);
+  }
+
   .segment button.sec {
     background: var(--murekkep);
     color: var(--beyaz);
-    font-weight: 600;
+    font-weight: 650;
   }
+
   .anahtar {
+    display: block;
     flex: none;
-    width: 50px;
-    height: 30px;
+    width: 48px;
+    height: 29px;
     padding: 3px;
     border-radius: 15px;
-    background: var(--cizgi);
-    transition: background var(--hizli) var(--egri);
+    background: var(--cizgi-guclu);
   }
+
   .anahtar i {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     border-radius: 50%;
     background: var(--beyaz);
     transition: transform 160ms var(--egri);
   }
+
   .anahtar.acik {
     background: var(--murekkep);
   }
+
   .anahtar.acik i {
-    transform: translateX(20px);
+    transform: translateX(19px);
   }
+
   .tehlike {
     color: var(--tehlike);
-    font-weight: 600;
+    font-weight: 630;
   }
+
   .surum {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 11px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cizgi);
     color: var(--ikincil);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  @media (max-width: 359px) {
+    .satir {
+      gap: 9px;
+      font-size: 16px;
+    }
+
+    .segment button {
+      min-width: 48px;
+      padding: 8px;
+    }
   }
 </style>

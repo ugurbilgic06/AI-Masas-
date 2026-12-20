@@ -48,35 +48,62 @@
 
 <style>
   .aciklama {
-    margin-bottom: 10px;
-    font-size: 14.5px;
-    line-height: 1.45;
+    margin-bottom: 16px;
     color: var(--ikincil);
+    font-size: 15.5px;
+    line-height: 1.48;
   }
+
+  [role="radiogroup"] {
+    border-top: 1px solid var(--murekkep);
+  }
+
+  .satir {
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .satir:first-child {
+    border-top: 0;
+  }
+
+  .satir[aria-checked="true"] {
+    font-weight: 650;
+  }
+
   .yuv {
     flex: none;
-    width: 20px;
-    height: 20px;
+    width: 21px;
+    height: 21px;
+    border: 1.5px solid var(--cizgi-guclu);
     border-radius: 50%;
-    border: 1.5px solid var(--soluk);
-    transition: border var(--hizli) var(--egri);
+    background: var(--beyaz);
   }
+
   .yuv.sec {
     border: 6px solid var(--murekkep);
   }
+
   textarea {
     display: block;
     width: 100%;
-    margin: 8px 0 14px;
-    padding: 12px;
-    border: 1.5px solid var(--cizgi);
-    border-radius: 12px;
+    min-height: 112px;
+    margin: 11px 0 16px;
+    padding: 13px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 7px;
     background: var(--kagit);
+    color: var(--murekkep);
+    font-size: 16px;
+    line-height: 1.45;
     resize: none;
-    line-height: 1.4;
   }
+
   textarea:focus {
-    outline: none;
     border-color: var(--murekkep);
+    outline: 1px solid var(--murekkep);
+    outline-offset: 0;
   }
 </style>

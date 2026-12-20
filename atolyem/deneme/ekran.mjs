@@ -157,7 +157,7 @@ async function cek(page, ad) {
               availablePackages: [
                 paket("$rc_monthly", "MONTHLY", "atolyem_hoca_aylik", "₺349,99", "₺349,99"),
                 paket("$rc_custom_usta", "CUSTOM", "atolyem_usta_aylik", "₺499,99", "₺499,99"),
-                paket("$rc_annual", "ANNUAL", "atolyem_hoca_yillik", "₺1.999,99", "₺166,67"),
+                paket("$rc_annual", "ANNUAL", "atolyem_hoca_yillik", "₺2.999,99", "₺250,00"),
               ],
             },
           }),
@@ -171,7 +171,7 @@ async function cek(page, ad) {
   await page.route("**/api/durum*", (r) =>
     r.fulfill({
       contentType: "application/json",
-      body: JSON.stringify({ ok: true, kalan_sn: 0, hak_sn: 600, servis: true, plan: "ucretsiz", satis: true, rc: { ios: "appl_sahte" }, planlar: { hoca_dk: 60, usta_dk: 120 } }),
+      body: JSON.stringify({ ok: true, kalan_sn: 0, hak_sn: 600, servis: true, plan: "ucretsiz", satis: true, rc: { ios: "appl_sahte" }, planlar: { hoca_dk: 55, usta_dk: 80 } }),
     }),
   );
   await page.goto(ADRES);

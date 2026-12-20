@@ -26,12 +26,24 @@
     height: 100%;
     object-fit: cover;
   }
+
   .desen {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    background: var(--vurgu-zemin);
+    gap: 7px;
+    overflow: hidden;
+    background-color: var(--vurgu-zemin);
+    background-image: var(--kareli-kagit);
+    background-position: center;
     color: var(--vurgu-yazi);
+  }
+
+  .desen :global(svg) {
+    flex: none;
+  }
+
+  .desen :global(svg:nth-child(3)) {
+    color: var(--murekkep);
   }
 </style>

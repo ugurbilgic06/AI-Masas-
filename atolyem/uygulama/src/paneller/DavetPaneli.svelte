@@ -104,104 +104,169 @@
 
 <style>
   .gir {
-    padding-bottom: 18px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--cizgi);
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--murekkep);
   }
+
   h3 {
-    font-size: 17px;
-    font-weight: 680;
+    font-size: 20px;
+    font-weight: 720;
+    font-stretch: 85%;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
   }
+
   .aciklama {
-    margin: 6px 0 12px;
-    font-size: 14.5px;
-    line-height: 1.45;
+    margin: 7px 0 14px;
     color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.46;
   }
+
   .kutu {
     display: grid;
-    grid-template-columns: 1fr 112px;
+    grid-template-columns: minmax(0, 1fr) 104px;
     gap: 10px;
   }
+
+  .kutu .dugme {
+    padding: 10px;
+  }
+
   .girdi {
+    width: 100%;
     min-width: 0;
     height: 58px;
     padding: 0 14px;
-    border: 1.5px solid var(--cizgi);
-    border-radius: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 8px;
     background: var(--kagit);
+    color: var(--murekkep);
     font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    font-weight: 620;
+    line-height: 1;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
   }
+
   .girdi:focus {
-    outline: none;
     border-color: var(--murekkep);
+    outline: 1px solid var(--murekkep);
+    outline-offset: 0;
   }
+
   .mesaj {
-    margin-top: 10px;
+    margin-top: 11px;
+    padding-left: 12px;
+    border-left: 3px solid var(--vurgu);
+    color: var(--murekkep);
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+
+  .mesaj.hata {
+    border-left-color: var(--tehlike);
+    color: var(--tehlike);
+  }
+
+  .bekliyor {
+    margin-bottom: 20px;
+    padding: 13px 14px;
+    border-left: 3px solid var(--vurgu);
+    background: var(--kagit);
+    color: var(--murekkep);
     font-size: 15px;
     line-height: 1.45;
   }
-  .mesaj.hata {
-    color: var(--tehlike);
+
+  .ben > .etiket {
+    display: block;
+    color: var(--ikincil);
+    font-weight: 600;
   }
-  .bekliyor {
-    margin-bottom: 16px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--kagit);
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
+
   .kod {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    margin: 8px 0 4px;
-    border: 1.5px solid var(--murekkep);
-    border-radius: 12px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 9px 0 11px;
     overflow: hidden;
+    border-top: 1px solid var(--murekkep);
+    border-bottom: 1px solid var(--murekkep);
   }
+
   .kod span {
     display: grid;
     place-items: center;
-    height: 64px;
-    font-size: 30px;
-    font-weight: 650;
+    min-width: 0;
+    height: 65px;
     border-left: 1px solid var(--cizgi);
+    color: var(--murekkep);
+    font-size: clamp(27px, 8.3vw, 36px);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
+
   .kod span:first-child {
     border-left: 0;
   }
+
   .sayac {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    margin: 2px 0 12px;
+    gap: 5px;
+    margin: 3px 0 16px;
   }
+
   .sayac i {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    box-shadow: inset 0 0 0 1.5px var(--soluk);
+    width: 15px;
+    height: 12px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 1px;
   }
+
   .sayac i.dolu {
+    border-color: var(--murekkep);
     background: var(--murekkep);
-    box-shadow: none;
   }
+
   .sayac span {
-    margin-left: 6px;
-    font-size: 11.5px;
+    margin-left: 7px;
     color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 550;
   }
+
   .not {
-    margin: -4px 0 12px;
-    font-size: 14px;
-    line-height: 1.45;
+    margin: -2px 0 15px;
     color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.45;
   }
+
   .ben .dugme.ince {
-    margin-top: 4px;
+    margin-top: 3px;
+    color: var(--murekkep);
+  }
+
+  @media (max-width: 359px) {
+    .kutu {
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: 8px;
+    }
+
+    .girdi {
+      padding: 0 10px;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+    }
+
+    .kod span {
+      height: 57px;
+    }
   }
 </style>

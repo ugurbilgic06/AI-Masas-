@@ -42,7 +42,7 @@
 <div class="canli">
   <div class="kadraj">
     <video bind:this={video} class={{ ayna: d.ayna }} playsinline muted autoplay></video>
-    {#if d.flas}<div class="flas" out:fade={{ duration: 320 }}></div>{/if}
+    {#if d.flas}<div class="flas" out:fade={{ duration: 180 }}></div>{/if}
 
     <div class="ust">
       <span class="plaka mono">
@@ -158,161 +158,296 @@
     inset: 0;
     display: flex;
     flex-direction: column;
+    min-width: 0;
     background: var(--kamera);
+    color: var(--murekkep);
   }
+
   .kadraj {
     position: relative;
-    flex: 1;
+    isolation: isolate;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
     min-height: 0;
+    padding: calc(var(--ust) + 4px) 14px 26px;
     overflow: hidden;
   }
+
   video {
     position: absolute;
     inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+
   video.ayna {
     transform: scaleX(-1);
   }
+
   .flas {
     position: absolute;
     inset: 0;
+    z-index: -1;
     background: var(--beyaz);
   }
+
   .ust {
-    position: absolute;
-    top: calc(var(--ust) + 8px);
-    left: 16px;
-    right: 16px;
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
+    flex: none;
+    min-width: 0;
+    min-height: 56px;
   }
+
   .bosluk {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
   }
+
   .plaka {
     display: flex;
     align-items: center;
-    gap: 6px;
-    height: 40px;
-    padding: 0 12px;
-    border-radius: 10px;
+    justify-content: center;
+    gap: 4px;
+    flex: none;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 7px;
     background: var(--beyaz);
     color: var(--murekkep);
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.25;
+    white-space: nowrap;
   }
+
   .plaka b {
-    color: var(--vurgu-yazi);
+    position: relative;
+    color: var(--murekkep);
+    font-weight: 800;
   }
+
+  .plaka b::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: var(--vurgu);
+  }
+
   .plaka.az {
     color: var(--tehlike);
+    font-weight: 750;
   }
+
   .plaka.ikon {
-    width: 40px;
+    position: relative;
+    isolation: isolate;
+    width: 56px;
+    min-width: 56px;
+    height: 56px;
+    min-height: 56px;
     padding: 0;
-    justify-content: center;
+    border-radius: 0;
+    background: var(--saydam);
     transition: transform var(--hizli) var(--egri);
   }
-  .plaka.ikon:active {
-    transform: scale(0.94);
-  }
-  .uyari {
+
+  .plaka.ikon::before {
+    content: "";
     position: absolute;
-    top: calc(var(--ust) + 58px);
-    left: 16px;
-    right: 16px;
-    padding: 10px 12px;
-    border-radius: 10px;
+    inset: 6px;
+    z-index: -1;
+    border-radius: 8px;
+    background: var(--beyaz);
+  }
+
+  .plaka.ikon :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .plaka.ikon:active {
+    transform: scale(0.93);
+  }
+
+  .uyari {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    margin-top: 5px;
+    padding: 10px 13px;
+    border-left: 3px solid var(--uyari);
+    border-radius: 4px;
     background: var(--uyari-zemin);
     color: var(--murekkep);
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 530;
     line-height: 1.35;
   }
+
   .sayim {
-    position: absolute;
-    inset: 0;
+    position: relative;
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    min-height: 0;
+    gap: 12px;
     pointer-events: none;
   }
+
   .sayim .mono {
-    width: 112px;
-    height: 112px;
     display: grid;
     place-items: center;
+    width: clamp(88px, 14dvh, 116px);
+    height: clamp(88px, 14dvh, 116px);
+    flex: none;
+    border: 5px solid var(--beyaz);
     border-radius: 50%;
-    background: var(--beyaz);
-    font-size: 56px;
-    font-weight: 600;
-  }
-  .sayim small {
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: var(--beyaz);
-    font-size: 14px;
-  }
-  .altyazi {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 38px;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: var(--altyazi);
-    color: var(--beyaz);
-    font-size: 16px;
-    line-height: 1.38;
-  }
-  .altyazi .mono {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    color: var(--altyazi-etiket);
-  }
-  .yaprak {
-    position: relative;
-    margin-top: -24px;
-    padding: 18px var(--kenar) calc(16px + var(--alt));
-    border-radius: 26px 26px 0 0;
+    box-shadow: inset 0 0 0 2px var(--vurgu);
     background: var(--beyaz);
     color: var(--murekkep);
+    font-size: clamp(48px, 7.5dvh, 64px);
+    font-weight: 670;
+    line-height: 1;
+    letter-spacing: -0.06em;
   }
+
+  .sayim small {
+    max-width: 100%;
+    padding: 8px 13px;
+    border-radius: 6px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-size: 17px;
+    font-weight: 620;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .altyazi {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 58%;
+    margin-top: auto;
+    padding: 12px 15px 13px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 9px;
+    background: var(--altyazi);
+    color: var(--beyaz);
+    font-size: clamp(18px, 4.8vw, 20px);
+    font-weight: 490;
+    font-stretch: 97%;
+    line-height: 1.36;
+    letter-spacing: -0.006em;
+    overflow-wrap: anywhere;
+  }
+
+  .altyazi .mono {
+    display: inline-block;
+    margin-right: 9px;
+    color: var(--altyazi-etiket);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    vertical-align: 2px;
+  }
+
+  .yaprak {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-height: calc(100dvh - var(--ust) - 196px);
+    margin-top: -14px;
+    padding: 16px var(--kenar) 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    scroll-padding-bottom: calc(86px + var(--alt));
+  }
+
   .hoca {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-height: 20px;
-    font-size: 12.5px;
+    gap: 10px;
+    min-height: 22px;
     color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 540;
+    line-height: 1.3;
   }
+
+  .hoca .etiket {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+  }
+
   .durum {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
+    color: var(--murekkep);
     white-space: nowrap;
   }
+
+  .durum :global(svg) {
+    width: 44px;
+  }
+
   .kirp {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-align: right;
     white-space: nowrap;
   }
+
+  .durum + .kirp {
+    flex: 0 1 auto;
+    color: var(--murekkep);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .h2 {
-    margin-top: 12px;
-  }
-  .anlatim {
     margin-top: 9px;
-    font-size: 18.5px;
-    line-height: 1.38;
+    font-size: clamp(29px, 8.5vw, 36px);
+    font-weight: 780;
+    font-stretch: 75%;
+    line-height: 1.075;
+    letter-spacing: -0.018em;
+    text-wrap: initial;
   }
+
+  .anlatim {
+    margin-top: 8px;
+    font-size: clamp(19px, 5vw, 21px);
+    font-weight: 470;
+    font-stretch: 98%;
+    line-height: 1.37;
+    letter-spacing: -0.006em;
+  }
+
   .anlatim.kisa {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -320,101 +455,189 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
   .not {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--vurgu-zemin);
+    margin-top: 12px;
+    padding: 3px 0 3px 13px;
+    border-left: 3px solid var(--vurgu);
   }
+
   .not .etiket {
-    color: var(--vurgu-yazi);
+    display: block;
+    color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
   }
+
   .not p {
-    margin-top: 3px;
-    font-size: 18.5px;
-    line-height: 1.36;
+    margin-top: 4px;
+    color: var(--murekkep);
+    font-size: clamp(19px, 5vw, 21px);
+    font-weight: 510;
+    line-height: 1.35;
     white-space: pre-line;
   }
+
   .sema-yer {
-    margin-top: 14px;
+    margin-top: 13px;
   }
+
   .kontroller {
-    margin-top: 14px;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
+    grid-template-columns:
+      minmax(0, 1.04fr)
+      minmax(0, 1.13fr)
+      minmax(0, 0.83fr);
+    align-items: stretch;
+    gap: 0;
+    margin-top: 12px;
+    padding: 0 0 calc(12px + var(--alt));
+    border-top: 1px solid var(--cizgi);
+    background: var(--beyaz);
   }
+
   .kontroller.iki {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .kontroller button {
-    height: 68px;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 1.5px var(--murekkep);
-    font-size: 13px;
-    font-weight: 560;
-    transition:
-      transform var(--hizli) var(--egri),
-      background var(--hizli) var(--egri);
+    min-width: 56px;
+    min-height: 68px;
+    padding: 9px 3px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-size: 14px;
+    font-stretch: 94%;
+    font-weight: 610;
+    line-height: 1.2;
+    letter-spacing: -0.006em;
+    text-align: center;
+    transition: transform var(--hizli) var(--egri);
   }
+
+  .kontroller button + button::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    bottom: 13px;
+    left: 0;
+    width: 1px;
+    background: var(--cizgi);
+  }
+
+  .kontroller button :global(svg) {
+    width: 23px;
+    height: 23px;
+    flex: none;
+  }
+
   .kontroller button.dolu {
+    color: var(--murekkep);
+    font-weight: 670;
+    box-shadow: inset 0 3px 0 0 var(--vurgu);
+  }
+
+  .kontroller button.dolu:not([aria-pressed]) {
+    align-self: center;
+    min-height: 60px;
+    margin-top: 8px;
+    padding: 7px 3px;
+    border-radius: 8px;
     background: var(--murekkep);
     color: var(--beyaz);
+    box-shadow: none;
   }
+
+  .kontroller button.dolu:not([aria-pressed]) + button::before {
+    background: var(--saydam);
+  }
+
+  .kontroller button[aria-pressed="false"] {
+    color: var(--murekkep);
+    font-weight: 550;
+  }
+
   .kontroller button:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
+
   .kontroller button:disabled {
-    opacity: 0.35;
+    background: var(--alan);
+    color: var(--ikincil);
+    opacity: 1;
   }
+
   .kontrol-listesi {
     list-style: none;
-    margin: 12px 0 16px;
+    margin: 15px 0 16px;
+    border-top: 1px solid var(--murekkep);
   }
+
   .kontrol-listesi li {
     display: grid;
-    grid-template-columns: 32px 1fr auto;
-    gap: 10px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 11px;
     align-items: center;
-    padding: 10px 0;
+    padding: 11px 0;
+  }
+
+  .kontrol-listesi li + li {
     border-top: 1px solid var(--cizgi);
   }
+
   .isaret {
-    width: 32px;
-    height: 32px;
     display: grid;
     place-items: center;
-    border-radius: 8px;
-    box-shadow: inset 0 0 0 1.5px var(--cizgi);
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 6px;
     color: var(--ikincil);
   }
+
   .tamam .isaret {
+    border-color: var(--murekkep);
     background: var(--murekkep);
-    box-shadow: none;
     color: var(--beyaz);
   }
+
+  .yazi {
+    min-width: 0;
+  }
+
   .yazi b {
     display: block;
-    font-size: 16px;
-    font-weight: 620;
+    font-size: 17px;
+    font-weight: 660;
+    line-height: 1.3;
   }
+
   .yazi small {
     display: block;
-    font-size: 13.5px;
+    margin-top: 2px;
     color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.36;
   }
+
   .duzey {
-    width: 54px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--cizgi);
+    width: 46px;
+    height: 5px;
     overflow: hidden;
+    border-radius: 1px;
+    background: var(--cizgi);
   }
+
   .duzey i {
     display: block;
     height: 100%;
@@ -422,16 +645,150 @@
     transform-origin: left;
     transition: transform 90ms linear;
   }
+
   .kucuk {
     margin-top: 9px;
-    text-align: center;
-    font-size: 12.5px;
+    padding-bottom: calc(14px + var(--alt));
     color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
   }
+
   .iki-dugme {
-    margin-top: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-top: 18px;
+    padding-bottom: calc(14px + var(--alt));
+  }
+
+  .iki-dugme .dugme,
+  .yaprak > .dugme {
+    min-height: 58px;
+  }
+
+  @media (max-width: 359px) {
+    .kadraj {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .ust {
+      gap: 2px;
+    }
+
+    .plaka {
+      padding: 6px 7px;
+      font-size: 12.5px;
+    }
+
+    .hoca {
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .hoca .etiket {
+      font-size: 11.5px;
+    }
+
+    .durum {
+      gap: 6px;
+    }
+
+    .durum :global(svg) {
+      width: 32px;
+    }
+
+    .kontroller button {
+      font-size: 13px;
+      font-stretch: 90%;
+    }
+
+    .kontroller {
+      grid-template-columns:
+        minmax(0, 1.07fr)
+        minmax(0, 1.12fr)
+        minmax(0, 0.81fr);
+    }
+
+    .kontroller.iki {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .duzey {
+      width: 32px;
+    }
+
+    .kontrol-listesi li {
+      gap: 8px;
+    }
+
+    .altyazi {
+      padding: 10px 12px;
+    }
+  }
+
+  @media (max-height: 700px) {
+    .yaprak {
+      padding-top: 12px;
+    }
+
+    .h2 {
+      margin-top: 7px;
+      font-size: 28px;
+    }
+
+    .anlatim,
+    .not p {
+      font-size: 18px;
+      line-height: 1.32;
+    }
+
+    .not {
+      margin-top: 9px;
+    }
+
+    .sema-yer {
+      margin-top: 10px;
+    }
+
+    .kontroller {
+      margin-top: 9px;
+      padding-bottom: calc(8px + var(--alt));
+    }
+
+    .kontroller button {
+      min-height: 62px;
+    }
+
+    .kontroller button.dolu:not([aria-pressed]) {
+      min-height: 56px;
+      margin-top: 6px;
+    }
+
+    .kontrol-listesi {
+      margin-top: 11px;
+      margin-bottom: 12px;
+    }
+
+    .kontrol-listesi li {
+      padding: 9px 0;
+    }
+
+    .sayim {
+      gap: 7px;
+    }
+
+    .sayim .mono {
+      width: 78px;
+      height: 78px;
+      font-size: 44px;
+    }
+
+    .sayim small {
+      padding: 6px 10px;
+      font-size: 16px;
+    }
   }
 </style>

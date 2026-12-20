@@ -12,17 +12,34 @@
 <style>
   .cubuk {
     display: grid;
+    align-items: center;
     gap: 3px;
+    width: 100%;
+    min-width: 0;
+    min-height: 12px;
+    overflow: hidden;
   }
+
   i {
-    height: 6px;
+    display: block;
+    min-width: 0;
+    height: 7px;
     border-radius: 1px;
     background: var(--cizgi);
   }
+
   i.bitti {
     background: var(--murekkep);
   }
+
   i.simdi {
+    height: 12px;
     background: var(--vurgu);
+  }
+
+  @media (max-width: 359px) {
+    .cubuk {
+      gap: 2px;
+    }
   }
 </style>

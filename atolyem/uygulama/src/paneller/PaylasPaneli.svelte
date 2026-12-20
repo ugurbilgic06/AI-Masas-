@@ -107,44 +107,97 @@
 
 <style>
   .kart {
-    width: min(100%, calc(50dvh * 0.8));
-    aspect-ratio: 4 / 5;
-    margin: 0 auto 14px;
     display: grid;
     place-items: center;
+    width: min(100%, 40dvh);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 17px;
     overflow: hidden;
     border: 1px solid var(--cizgi);
-    border-radius: 8px;
+    border-radius: var(--foto-kose);
     background: var(--kagit);
   }
+
+  .kart:has(p) {
+    background-color: var(--kagit);
+    background-image: var(--kareli-kagit);
+    background-position: center;
+  }
+
   .kart img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
+
   .kart p {
-    padding: 0 28px;
-    font-size: 15.5px;
-    line-height: 1.45;
-    text-align: center;
+    margin: 20px;
+    padding: 14px 12px;
+    background: var(--kagit);
     color: var(--ikincil);
+    font-size: 16px;
+    line-height: 1.48;
+    text-align: center;
   }
+
   .hata {
-    margin: -4px 0 10px;
-    font-size: 14px;
+    margin: -3px 0 13px;
     color: var(--tehlike);
+    font-size: 15px;
+    line-height: 1.4;
   }
+
   .ikili {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 4px;
   }
+
+  .ikili .dugme {
+    position: relative;
+    min-height: 48px;
+    padding: 10px 6px;
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 550;
+  }
+
+  .ikili .dugme + .dugme::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 1px;
+    background: var(--cizgi);
+  }
+
+  .ikili .dugme:disabled {
+    color: var(--ikincil);
+  }
+
   small {
     display: block;
-    margin-top: 8px;
-    font-size: 12.5px;
-    line-height: 1.4;
-    text-align: center;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cizgi);
     color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.42;
+    text-align: center;
+  }
+
+  @media (max-width: 359px) {
+    .ikili .dugme {
+      font-size: 14px;
+    }
+
+    .kart p {
+      margin: 12px;
+      padding: 12px 8px;
+      font-size: 15px;
+    }
   }
 </style>

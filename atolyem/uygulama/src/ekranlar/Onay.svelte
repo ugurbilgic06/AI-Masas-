@@ -11,6 +11,12 @@
   let aktarim = $state(false);
   let yas = $state(false);
   const ucretsizDk = $derived(Math.round((durum.hak_sn || 600) / 60));
+
+  // Adım değişince yeni sayfa en üstten başlar (kısa ekranda kaydırma taşınmasın).
+  function adimaGec(n: 1 | 2) {
+    adim = n;
+    window.scrollTo(0, 0);
+  }
 </script>
 
 {#if adim === 1}
@@ -29,14 +35,14 @@
       </ol>
     </section>
     <div class="alt-alan">
-      <button class="dugme" onclick={() => (adim = 2)}>Başlayalım<Simge ad="ileri" boyut={24} /></button>
+      <button class="dugme" onclick={() => adimaGec(2)}>Başlayalım<Simge ad="ileri" boyut={24} /></button>
       <small>İlk {ucretsizDk} dakika canlı ders ücretsiz. Hesap gerekmez.</small>
     </div>
   </div>
 {:else}
   <div class="ekran izin">
     <header class="ust-cubuk">
-      <button class="ikon-dugme geri" onclick={() => (adim = 1)} aria-label="Geri"><Simge ad="geri" /></button>
+      <button class="ikon-dugme geri" onclick={() => adimaGec(1)} aria-label="Geri"><Simge ad="geri" /></button>
       <span class="etiket">Başlamadan önce</span>
     </header>
     <section class="bas">
@@ -66,106 +72,225 @@
 <style>
   .giris .foto {
     position: relative;
-    height: 44dvh;
+    height: clamp(198px, 33dvh, 326px);
     margin-top: calc(-1 * var(--ust));
     flex: none;
+    overflow: hidden;
+    background: var(--alan);
   }
+
   .foto img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 45%;
+    object-position: 50% 48%;
   }
+
   .etk {
     position: absolute;
     left: var(--kenar);
-    bottom: 14px;
-    padding: 6px 9px;
-    border-radius: 6px;
-    background: var(--beyaz);
+    bottom: 0;
+    max-width: calc(100% - 2 * var(--kenar));
+    padding: 7px 11px 6px;
+    border-left: 3px solid var(--vurgu);
+    background: var(--kagit);
+    color: var(--murekkep);
     font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.025em;
   }
+
   .bas {
-    padding: 22px var(--kenar) 20px;
+    padding: 20px var(--kenar) 18px;
   }
+
   .marka {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 15px;
-    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--murekkep);
+    font-size: 20px;
+    font-weight: 820;
     font-stretch: 72%;
-    color: var(--ikincil);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
+
+  .marka::after {
+    content: "";
+    width: 34px;
+    border-top: 3px dashed var(--vurgu);
+  }
+
+  .giris .h1 {
+    font-size: clamp(42px, 12.2vw, 52px);
+    font-stretch: 72%;
+    line-height: 0.995;
+    letter-spacing: -0.028em;
+  }
+
   .nasil {
     list-style: none;
-    margin-top: 20px;
+    margin-top: 18px;
+    border-top: 1px solid var(--murekkep);
   }
+
   .nasil li {
     display: grid;
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: 26px minmax(0, 1fr);
     gap: 10px;
-    padding: 11px 0;
+    padding: 10px 0;
+  }
+
+  .nasil li + li {
     border-top: 1px solid var(--cizgi);
   }
+
   .nasil .mono {
+    align-self: start;
     padding-top: 2px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--vurgu-yazi);
+    color: var(--murekkep);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
   }
+
+  .nasil .mono::after {
+    content: "";
+    display: block;
+    width: 16px;
+    margin-top: 5px;
+    border-top: 2px solid var(--vurgu);
+  }
+
   .nasil b {
     display: block;
     font-size: 16px;
-    font-weight: 620;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.006em;
   }
+
   .nasil small {
     display: block;
-    margin-top: 2px;
-    font-size: 14px;
+    margin-top: 3px;
     color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.38;
   }
+
   .alt-alan small {
     display: block;
     margin-top: 9px;
-    text-align: center;
-    font-size: 12.5px;
     color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
   }
+
   .izin .geri {
-    margin-left: -12px;
+    margin-left: -11px;
   }
+
   .izin .bas {
     padding-top: 8px;
+    padding-bottom: 14px;
   }
+
+  .izin .h1 {
+    max-width: 12em;
+    font-size: clamp(33px, 10vw, 42px);
+    line-height: 1.04;
+  }
+
   .maddeler {
     list-style: none;
-    margin: 16px 0 8px;
+    margin: 16px 0 0;
+    border-top: 1px solid var(--murekkep);
   }
+
   .maddeler li {
-    padding: 11px 0 11px 18px;
     position: relative;
-    border-top: 1px solid var(--cizgi);
+    padding: 9px 0 9px 19px;
     font-size: 15.5px;
-    line-height: 1.45;
+    line-height: 1.44;
   }
+
+  .maddeler li + li {
+    border-top: 1px solid var(--cizgi);
+  }
+
   .maddeler li::before {
     content: "";
     position: absolute;
-    left: 2px;
-    top: 19px;
-    width: 6px;
-    height: 6px;
+    left: 1px;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--murekkep);
     border-radius: 50%;
-    background: var(--murekkep);
   }
+
+  .izin .bas :global(.kutu:first-of-type) {
+    border-top-color: var(--murekkep);
+  }
+
   .bag {
-    display: inline;
-    font-weight: 600;
+    font-weight: 630;
+    text-align: left;
   }
+
   .kucuk {
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--cizgi);
-    font-size: 13.5px;
     color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .kucuk .bag {
+    min-width: 0;
+    min-height: 0;
+    margin: -12px 0;
+    padding: 12px 0;
+    color: var(--murekkep);
+    line-height: inherit;
+    vertical-align: baseline;
+  }
+
+  @media (max-height: 720px) {
+    .giris .foto {
+      height: clamp(170px, 28dvh, 214px);
+    }
+
+    .giris .bas {
+      padding-top: 16px;
+      padding-bottom: 12px;
+    }
+
+    .nasil {
+      margin-top: 14px;
+    }
+
+    .nasil li {
+      padding: 9px 0;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .nasil li {
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .nasil b {
+      font-size: 15.5px;
+    }
+
+    .maddeler li {
+      font-size: 15.5px;
+    }
   }
 </style>

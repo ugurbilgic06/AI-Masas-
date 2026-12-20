@@ -30,47 +30,115 @@
   .sema {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    padding: 9px 10px;
-    border: 1px solid var(--cizgi);
-    border-radius: 10px;
-    min-height: 50px;
+    min-width: 0;
+    min-height: 51px;
+    padding: 7px 0;
+    border-top: 1px solid var(--cizgi);
   }
+
   .isaretler {
     display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    align-content: center;
     min-width: 0;
-    overflow: hidden;
+    row-gap: 3px;
   }
+
   .isaretler > span {
+    display: grid;
+    place-items: center;
     flex: none;
-    color: var(--soluk);
+    width: clamp(22px, 6.8vw, 29px);
+    height: 32px;
+    color: var(--cizgi-guclu);
   }
+
+  .isaretler > span :global(svg) {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
   .isaretler > span.yapildi {
     color: var(--murekkep);
   }
-  .simdi {
-    width: 31px;
-    height: 31px;
-    margin: 0 -2px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
+
+  .isaretler > span.simdi {
+    position: relative;
+    border-radius: 3px;
     background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi) !important;
+    color: var(--murekkep);
+    box-shadow: inset 0 0 0 1.5px var(--vurgu-yazi);
   }
+
+  .simdi::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    left: 4px;
+    height: 2px;
+    background: var(--vurgu);
+  }
+
   .sayi {
+    flex: 0 1 auto;
+    min-width: 0;
     margin-left: auto;
-    padding-left: 4px;
-    font-size: 11.5px;
-    line-height: 1.3;
-    color: var(--ikincil);
+    padding-left: 9px;
+    border-left: 1px solid var(--cizgi);
+    color: var(--murekkep);
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
     white-space: nowrap;
     text-align: right;
   }
+
   .sayi small {
     display: block;
-    font-size: 10.5px;
+    margin-top: 2px;
+    color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 359px) {
+    .sema {
+      gap: 5px;
+    }
+
+    .isaretler > span {
+      width: 21px;
+      height: 29px;
+    }
+
+    .isaretler > span :global(svg) {
+      width: 21px;
+      height: 21px;
+    }
+
+    .sayi {
+      padding-left: 6px;
+      font-size: 14px;
+    }
+
+    .sayi small {
+      font-size: 11.5px;
+    }
+  }
+
+  @media (max-height: 700px) {
+    .sema {
+      min-height: 46px;
+      padding: 6px 0;
+    }
   }
 </style>

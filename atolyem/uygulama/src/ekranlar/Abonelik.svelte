@@ -37,40 +37,68 @@
 
 <style>
   .geri {
-    margin-left: -12px;
+    margin-left: -11px;
   }
+
   .bas {
-    padding: 8px var(--kenar) 0;
+    padding: 13px var(--kenar) 0;
   }
+
+  .bas .h1 {
+    font-size: clamp(38px, 11.3vw, 48px);
+    font-stretch: 73%;
+  }
+
   .bas p {
-    margin-top: 10px;
-    font-size: 16px;
+    margin-top: 12px;
     color: var(--ikincil);
+    font-size: 16.5px;
+    line-height: 1.47;
   }
+
   .plan {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin: 24px var(--kenar) 0;
-    padding-top: 16px;
+    gap: 7px;
+    margin: 25px var(--kenar) 0;
+    padding: 18px 0 calc(24px + var(--alt));
     border-top: 1px solid var(--murekkep);
   }
+
+  .plan .h2 {
+    margin: 1px 0;
+    font-size: clamp(42px, 12vw, 54px);
+    font-weight: 760;
+    font-stretch: 76%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
   .plan small {
-    font-size: 14px;
     color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.45;
   }
+
   .plan .dugme {
-    margin-top: 14px;
+    margin-top: 17px;
   }
+
   .teklif-yer {
-    margin-top: 22px;
-    padding: 20px var(--kenar) calc(24px + var(--alt));
-    background: var(--beyaz);
-    border-top: 1px solid var(--cizgi);
     flex: 1;
+    margin-top: 24px;
+    padding: 21px var(--kenar) calc(24px + var(--alt));
+    border-top: 1px solid var(--cizgi);
+    background: var(--beyaz);
   }
+
   .bilgi {
-    margin: 24px var(--kenar);
+    margin: 24px var(--kenar) calc(24px + var(--alt));
+    padding-top: 16px;
+    border-top: 1px solid var(--cizgi);
     color: var(--ikincil);
+    font-size: 16px;
+    line-height: 1.5;
   }
 </style>

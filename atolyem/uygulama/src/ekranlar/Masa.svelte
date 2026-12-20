@@ -167,144 +167,344 @@
 </div>
 
 <style>
-  .marka {
-    font-size: 22px;
-    font-weight: 800;
-    font-stretch: 72%;
-    letter-spacing: -0.01em;
+  .masa {
+    padding-bottom: calc(24px + var(--alt));
   }
+
+  .marka {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+    color: var(--murekkep);
+    font-size: 26px;
+    font-weight: 830;
+    font-stretch: 71%;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .marka::after {
+    content: "";
+    width: 24px;
+    border-top: 3px dashed var(--vurgu);
+  }
+
   .sag {
     display: flex;
     align-items: center;
     gap: 2px;
+    min-width: 0;
     margin-right: -10px;
   }
+
   .sure {
     display: flex;
     align-items: center;
-    gap: 7px;
-    height: 44px;
-    padding: 0 8px;
-    font-size: 13px;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 8px;
     color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 480;
+    line-height: 1.25;
+    text-align: right;
   }
+
   .sure b {
     color: var(--murekkep);
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    word-spacing: -0.22em;
   }
+
+  .sure:active {
+    background: var(--dokunus);
+  }
+
   .duyuru {
     margin: 4px var(--kenar) 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
+    padding: 11px 12px;
+    border-left: 3px solid var(--uyari);
     background: var(--uyari-zemin);
     color: var(--uyari);
-    font-size: 14px;
+    font-size: 14.5px;
+    line-height: 1.4;
   }
+
   .is {
     position: relative;
-    height: min(292px, 36dvh);
+    height: clamp(178px, 28dvh, 254px);
     flex: none;
+    margin: 3px var(--kenar) 0;
+    overflow: hidden;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
   }
+
   .etk {
     position: absolute;
-    left: var(--kenar);
-    bottom: 14px;
-    padding: 6px 9px;
-    border-radius: 6px;
-    background: var(--beyaz);
+    bottom: 0;
+    left: 0;
+    max-width: 100%;
+    padding: 7px 11px 6px 10px;
+    border-left: 3px solid var(--vurgu);
+    background: var(--kagit);
+    color: var(--murekkep);
     font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
   }
+
   .govde {
-    padding: 22px var(--kenar) 0;
     display: flex;
     flex-direction: column;
+    padding: 15px var(--kenar) 0;
   }
+
+  .govde .h1 {
+    font-size: clamp(39px, 11.9vw, 51px);
+    font-stretch: 72%;
+    letter-spacing: -0.027em;
+  }
+
   .adim {
     display: flex;
-    gap: 12px;
     align-items: baseline;
-    margin: 12px 0 14px;
+    gap: 12px;
+    margin: 12px 0 10px;
     font-size: 17px;
+    font-weight: 560;
+    line-height: 1.32;
   }
+
+  .adim > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .adim .mono {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--vurgu-yazi);
+    flex: none;
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
   }
+
   .alt {
-    margin-top: 10px;
-    font-size: 16px;
+    margin-top: 7px;
     color: var(--ikincil);
+    font-size: 16.5px;
+    line-height: 1.4;
   }
+
   .meta {
     margin-top: 10px;
-    font-size: 11.5px;
     color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.015em;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
+
   .govde .dugme:not(.ince) {
-    margin-top: 20px;
+    margin-top: 16px;
   }
+
   .govde .ince {
-    margin-top: 4px;
+    margin-top: 1px;
+    color: var(--murekkep);
+    font-size: 15.5px;
   }
+
   .bolum {
-    padding: 26px var(--kenar) 0;
+    padding: 22px var(--kenar) 0;
   }
+
   .bolum.son {
-    padding-bottom: calc(28px + var(--alt));
+    padding-top: 28px;
+    padding-bottom: 4px;
   }
+
   .bolum-bas {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding-bottom: 4px;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--murekkep);
   }
+
+  .bolum-bas .h3 {
+    font-size: 21px;
+    font-weight: 740;
+    font-stretch: 81%;
+    letter-spacing: -0.016em;
+  }
+
   .bolum-bas span {
-    font-size: 15px;
+    flex: none;
     color: var(--ikincil);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
+
+  .bolum.son .bolum-bas {
+    justify-content: flex-start;
+  }
+
+  .bolum.son .bolum-bas::after {
+    content: "";
+    align-self: center;
+    width: 32px;
+    border-top: 3px dashed var(--vurgu);
+  }
+
   .proje {
     display: grid;
-    grid-template-columns: 64px 1fr 20px;
+    grid-template-columns: 56px minmax(0, 1fr) 18px;
+    gap: 12px;
+    align-items: center;
+    min-height: 76px;
+    padding: 10px 0;
     color: var(--murekkep);
   }
+
+  .bolum-bas + .proje {
+    border-top: 0;
+  }
+
   .proje > :global(svg) {
-    color: var(--soluk);
+    justify-self: end;
+    color: var(--ikincil);
   }
+
   .kucuk-foto {
-    width: 64px;
-    height: 64px;
-    border-radius: 4px;
+    display: block;
+    width: 56px;
+    height: 56px;
     overflow: hidden;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
   }
+
   .simge-kutu {
     display: grid;
     place-items: center;
-    background: var(--beyaz);
-    box-shadow: inset 0 0 0 1px var(--cizgi);
+    border: 1px solid var(--cizgi);
+    background-color: var(--beyaz);
+    background-image: var(--kareli-kagit);
+    background-position: center;
     color: var(--murekkep);
   }
+
+  .yazi {
+    min-width: 0;
+  }
+
   .yazi b {
     display: block;
-    margin-bottom: 5px;
-    font-size: 17px;
-    font-weight: 620;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 680;
+    font-stretch: 91%;
+    line-height: 1.22;
+    letter-spacing: -0.012em;
+    overflow-wrap: anywhere;
   }
+
   .yazi .mono {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.5px;
     color: var(--ikincil);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
+
   .yazi .bitti-yazi {
     color: var(--murekkep);
+    font-weight: 600;
   }
+
+  .yazi .bitti-yazi :global(svg) {
+    flex: none;
+    color: var(--vurgu-yazi);
+  }
+
   .yazi .sade {
     display: block;
-    font-size: 14px;
     color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 430;
+    line-height: 1.38;
+  }
+
+  @media (max-width: 359px) {
+    .marka {
+      gap: 6px;
+      font-size: 24px;
+    }
+
+    .marka::after {
+      width: 15px;
+    }
+
+    .sure {
+      gap: 4px;
+      padding: 4px;
+      font-size: 12px;
+    }
+
+    .sure b {
+      font-size: 12px;
+    }
+
+    .proje {
+      grid-template-columns: 50px minmax(0, 1fr) 16px;
+      gap: 10px;
+    }
+
+    .kucuk-foto {
+      width: 50px;
+      height: 50px;
+    }
+
+    .yazi b {
+      font-size: 17px;
+    }
+
+    .adim {
+      gap: 9px;
+      font-size: 16px;
+    }
+  }
+
+  @media (max-height: 680px) {
+    .is {
+      height: clamp(152px, 25dvh, 184px);
+    }
+
+    .govde {
+      padding-top: 13px;
+    }
+
+    .bolum {
+      padding-top: 17px;
+    }
   }
 </style>

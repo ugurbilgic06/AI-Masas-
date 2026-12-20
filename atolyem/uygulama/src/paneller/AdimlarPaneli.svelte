@@ -42,61 +42,140 @@
 
 <style>
   .simdiki {
-    padding-bottom: 16px;
+    padding-bottom: 19px;
   }
+
+  .simdiki > .etiket:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ikincil);
+    font-weight: 600;
+  }
+
+  .simdiki > .etiket:first-child::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    border-top: 3px solid var(--vurgu);
+  }
+
   h3 {
-    margin-top: 6px;
-    font-size: 24px;
-    line-height: 1.08;
-    font-weight: 740;
-    font-stretch: 80%;
+    margin-top: 9px;
+    font-size: clamp(26px, 7.5vw, 32px);
+    font-weight: 760;
+    font-stretch: 77%;
+    line-height: 1.1;
+    letter-spacing: -0.016em;
   }
+
   .hedef {
     display: block;
-    margin-top: 6px;
-    text-transform: none;
-  }
-  .simdiki p {
     margin-top: 8px;
-    font-size: 17px;
-    line-height: 1.45;
+    color: var(--ikincil);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
   }
+
+  .simdiki p {
+    margin-top: 9px;
+    font-size: 18px;
+    line-height: 1.42;
+  }
+
   .gezinti {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 17px;
   }
+
   .gezinti .dugme {
+    min-width: 56px;
+    min-height: 58px;
     gap: 6px;
-    padding: 0 14px;
+    padding: 10px;
+    font-size: 17px;
   }
+
+  .liste {
+    border-top: 1px solid var(--murekkep);
+  }
+
   .adim {
-    min-height: 48px;
-    font-size: 16px;
+    min-height: 56px;
+    gap: 10px;
+    padding: 13px 0;
+    font-size: 16.5px;
+    line-height: 1.35;
   }
+
+  .adim:first-child {
+    border-top: 0;
+  }
+
   .no {
-    width: 26px;
+    position: relative;
+    width: 30px;
     flex: none;
-    font-size: 12px;
-    color: var(--soluk);
+    color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 500;
   }
+
   .no :global(svg) {
     color: var(--murekkep);
   }
+
   .adim.tamam {
     color: var(--ikincil);
   }
+
   .adim.simdi {
-    font-weight: 650;
-  }
-  .adim.simdi .no {
-    color: var(--vurgu-yazi);
+    color: var(--murekkep);
     font-weight: 700;
   }
+
+  .adim.simdi .no {
+    color: var(--murekkep);
+    font-weight: 750;
+  }
+
+  .adim.simdi .no::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 17px;
+    border-bottom: 3px solid var(--vurgu);
+  }
+
   .bildir {
+    min-height: 56px;
     gap: 10px;
     color: var(--ikincil);
     font-size: 15px;
+  }
+
+  @media (max-width: 359px) {
+    .gezinti {
+      gap: 8px;
+    }
+
+    .gezinti .dugme {
+      gap: 4px;
+      padding: 9px 6px;
+      font-size: 16px;
+      font-stretch: 95%;
+    }
+
+    .adim {
+      gap: 8px;
+    }
+
+    .no {
+      width: 26px;
+    }
   }
 </style>

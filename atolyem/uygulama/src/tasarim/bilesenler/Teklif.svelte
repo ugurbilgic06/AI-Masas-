@@ -101,93 +101,255 @@
   .teklif {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
+    min-width: 0;
   }
+
   h3 {
-    font-size: 21px;
-    line-height: 1.15;
-    font-weight: 720;
-    font-stretch: 84%;
+    color: var(--murekkep);
+    font-size: clamp(24px, 6.8vw, 29px);
+    font-weight: 750;
+    font-stretch: 79%;
+    line-height: 1.1;
+    letter-spacing: -0.016em;
+    text-wrap: balance;
   }
+
   .aciklama {
-    margin-top: -4px;
-    font-size: 15px;
+    margin-top: -3px;
     color: var(--ikincil);
+    font-size: 15.5px;
+    line-height: 1.43;
   }
+
+  /* Tek bir karşılaştırma tablosu.
+     Tüm planlarda ad, ücret ve dönem aynı eksenleri kullanır. */
+
   .planlar {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    min-width: 0;
+    margin: 3px 0 5px;
+    border-top: 1px solid var(--murekkep);
+    border-bottom: 1px solid var(--murekkep);
   }
+
   .plan {
     display: grid;
-    grid-template-columns: 22px 1fr auto;
-    gap: 12px;
+    grid-template-columns: 22px minmax(0, 1fr) fit-content(53%);
+    grid-template-rows: auto auto;
     align-items: center;
-    padding: 13px 14px;
-    border-radius: 12px;
+    column-gap: 11px;
+    row-gap: 4px;
+    width: 100%;
+    min-width: 0;
+    min-height: 76px;
+    padding: 13px 0;
     background: var(--beyaz);
-    box-shadow: inset 0 0 0 1.5px var(--cizgi);
+    color: var(--murekkep);
     text-align: left;
-    transition: box-shadow var(--hizli) var(--egri);
+    transition: transform var(--hizli) var(--egri);
   }
+
+  .plan + .plan {
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .plan:active {
+    transform: scale(0.993);
+  }
+
   .plan.sec {
-    box-shadow: inset 0 0 0 1.5px var(--murekkep);
+    background: var(--kagit);
   }
+
   .yuv {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: center;
     width: 20px;
     height: 20px;
+    border: 1.5px solid var(--cizgi-guclu);
     border-radius: 50%;
-    border: 1.5px solid var(--soluk);
-    transition: border var(--hizli) var(--egri);
+    background: var(--beyaz);
   }
+
   .sec .yuv {
     border: 6px solid var(--murekkep);
   }
+
+  .ad {
+    display: contents;
+  }
+
   .ad b {
+    grid-column: 2;
+    grid-row: 1;
     display: block;
-    font-size: 17px;
-    font-weight: 650;
+    min-width: 0;
+    color: var(--murekkep);
+    font-size: 19px;
+    font-weight: 670;
+    font-stretch: 88%;
+    line-height: 1.24;
+    letter-spacing: -0.012em;
+    overflow-wrap: anywhere;
   }
+
+  .sec .ad b {
+    font-weight: 750;
+  }
+
   .ad small {
+    grid-column: 2 / 4;
+    grid-row: 2;
     display: block;
-    margin-top: 2px;
-    font-size: 13px;
+    min-width: 0;
+    padding-right: 4px;
     color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
+
   .fiyat {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    min-width: 0;
+    color: var(--murekkep);
+    font-family: var(--mono);
+    font-size: clamp(15px, 4.2vw, 18px);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: -0.045em;
     text-align: right;
-    font-size: 15px;
-    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .fiyat small {
+    display: inline;
+    margin-left: 2px;
+    color: var(--ikincil);
+    font-family: var(--govde);
+    font-size: 14px;
+    font-weight: 540;
+    line-height: 1.3;
+    letter-spacing: 0;
     white-space: nowrap;
   }
-  .fiyat small {
-    font-weight: 400;
-    color: var(--ikincil);
-  }
+
   .durum {
-    font-size: 14px;
+    padding: 5px 0;
     color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.45;
     text-align: center;
   }
+
+  .teklif > .dugme {
+    min-height: 58px;
+  }
+
   .ince-satir {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    font-size: 14px;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    margin-top: -3px;
     color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.35;
   }
+
   .ince-satir .bag {
-    min-height: 40px;
-  }
-  .yasal {
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: var(--ikincil);
+    flex: 0 1 auto;
+    min-width: 44px;
+    min-height: 46px;
+    padding: 9px 2px;
+    color: var(--murekkep);
+    font-size: 14.5px;
+    font-weight: 530;
     text-align: center;
   }
+
+  .ince-satir .bag:disabled {
+    color: var(--ikincil);
+  }
+
+  .ince-satir span {
+    flex: none;
+    color: var(--ikincil);
+  }
+
+  .yasal {
+    color: var(--ikincil);
+    font-size: 13.5px;
+    font-weight: 430;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .ince-satir + .yasal {
+    padding-top: 13px;
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .yasal + .yasal {
+    margin-top: -6px;
+    text-align: center;
+  }
+
+  .yasal .bag {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 3px;
+    color: var(--murekkep);
+    font-size: 14px;
+    font-weight: 520;
+  }
+
   .yasal :global(svg) {
-    display: inline;
+    display: inline-block;
     vertical-align: -1px;
+    color: var(--ikincil);
+  }
+
+  @media (max-width: 359px) {
+    .plan {
+      grid-template-columns: 20px minmax(0, 1fr) fit-content(52%);
+      column-gap: 8px;
+      padding: 12px 0;
+    }
+
+    .ad b {
+      font-size: 17px;
+    }
+
+    .ad small {
+      font-size: 13.5px;
+    }
+
+    .fiyat {
+      font-size: 14.5px;
+    }
+
+    .fiyat small {
+      font-size: 13px;
+    }
+
+    .ince-satir {
+      gap: 5px;
+    }
+
+    .ince-satir .bag {
+      padding-left: 0;
+      padding-right: 0;
+      font-size: 14px;
+    }
   }
 </style>

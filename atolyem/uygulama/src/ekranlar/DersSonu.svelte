@@ -171,101 +171,313 @@
 </div>
 
 <style>
-  .kapat {
-    margin-left: -12px;
+  .son {
+    min-height: 100dvh;
   }
+
+  .kapat {
+    margin-left: -11px;
+  }
+
   .sag {
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
   }
+
+  .sag .etiket {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
   .paylas {
-    margin-right: -12px;
+    margin-right: -11px;
   }
+
+  /* Öğrencinin işi dersin ana kaydıdır.
+     Fotoğraf, not ve eylemlerden kalan yüksekliği kullanır. */
+
   .bas {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    gap: 16px;
-    align-items: end;
-    padding: 6px var(--kenar) 0;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 5px var(--kenar) 20px;
   }
+
   .foto {
-    width: 112px;
-    height: 140px;
-    border-radius: 4px;
+    position: relative;
+    flex: 1 0 clamp(150px, 22dvh, 220px);
+    min-height: 150px;
+    max-height: 49dvh;
+    margin-bottom: 21px;
     overflow: hidden;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
   }
+
+  .foto :global(img),
+  .foto :global(.desen) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .bas > div:last-child {
+    min-width: 0;
+  }
+
   .bas .h1 {
-    font-size: 38px;
+    font-size: clamp(38px, 11.7vw, 51px);
+    font-weight: 790;
+    font-stretch: 73%;
+    line-height: 1.015;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
+
   .stat {
     display: block;
-    margin-top: 10px;
-    font-size: 11.5px;
-    line-height: 1.6;
+    margin-top: 16px;
+    padding-top: 11px;
+    border-top: 1px solid var(--murekkep);
+    color: var(--murekkep);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .stat + .stat {
+    margin-top: 4px;
+    padding-top: 0;
+    border-top: 0;
     color: var(--ikincil);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .aciklama {
+    margin: 0 var(--kenar) 20px;
+    color: var(--murekkep);
+    font-size: 17px;
+    line-height: 1.48;
+  }
+
+  .not {
+    position: relative;
+    flex: none;
+    margin: 0 var(--kenar) 22px;
+    padding: 13px 0 2px 17px;
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .not::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: 3px;
+    left: 0;
+    width: 3px;
+    background: var(--vurgu);
+  }
+
+  .not h3 {
+    margin-bottom: 6px;
+    color: var(--ikincil);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.025em;
     text-transform: uppercase;
   }
-  .stat + .stat {
-    margin-top: 0;
-  }
-  .aciklama {
-    margin: 18px var(--kenar) 0;
-    font-size: 16.5px;
-    line-height: 1.45;
-  }
-  .not {
-    margin: 20px var(--kenar) 0;
-    padding: 16px 0 18px;
-    border-top: 1px solid var(--murekkep);
-  }
-  .not h3 {
-    margin-bottom: 7px;
-    font-size: 13px;
-    font-weight: 650;
-  }
+
   .not p {
-    font-size: 16.5px;
-    line-height: 1.45;
+    font-size: 18px;
+    font-weight: 490;
+    line-height: 1.42;
     white-space: pre-line;
   }
+
   .hatirlat {
-    margin: 20px var(--kenar) 0;
-    padding: 16px 0 4px;
-    border-top: 1px solid var(--cizgi);
+    flex: none;
+    margin: 0 var(--kenar) 18px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--murekkep);
   }
+
   .hatirlat h3 {
-    margin-bottom: 7px;
-    font-size: 13px;
-    font-weight: 650;
+    margin-bottom: 6px;
+    font-size: 19px;
+    font-weight: 700;
+    font-stretch: 90%;
+    line-height: 1.25;
   }
+
   .hatirlat p {
-    font-size: 16.5px;
+    color: var(--ikincil);
+    font-size: 16px;
     line-height: 1.45;
   }
+
   .secim {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 13px;
   }
+
   .secim .dugme {
-    min-height: 48px;
-    padding: 0 12px;
+    min-height: 50px;
+    padding: 10px 8px;
     justify-content: center;
     font-size: 16px;
+    text-align: center;
   }
+
   .teklif-yer {
-    margin-top: 20px;
+    flex: 1 0 auto;
     padding: 20px var(--kenar) calc(20px + var(--alt));
-    background: var(--beyaz);
     border-top: 1px solid var(--cizgi);
-    flex: 1;
+    background: var(--beyaz);
   }
+
+  /* Teklif ve hatırlatıcı, aynı sayfada daha küçük bir kayıt kullanır. */
+
+  .son:has(.teklif-yer) .bas,
+  .son:has(.hatirlat) .bas {
+    display: grid;
+    flex: none;
+    grid-template-columns: clamp(82px, 26vw, 108px) minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+    padding-top: 6px;
+    padding-bottom: 19px;
+  }
+
+  .son:has(.teklif-yer) .bas:not(:has(.foto)),
+  .son:has(.hatirlat) .bas:not(:has(.foto)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .son:has(.teklif-yer) .foto,
+  .son:has(.hatirlat) .foto {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0;
+  }
+
+  .son:has(.teklif-yer) .h1,
+  .son:has(.hatirlat) .h1 {
+    font-size: clamp(30px, 9.1vw, 39px);
+    line-height: 1.025;
+    text-wrap: initial;
+  }
+
+  .son:has(.teklif-yer) .stat,
+  .son:has(.hatirlat) .stat {
+    margin-top: 9px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .son:has(.teklif-yer) .stat + .stat,
+  .son:has(.hatirlat) .stat + .stat {
+    margin-top: 3px;
+  }
+
+  .son:has(.not):not(:has(.teklif-yer)):not(:has(.hatirlat)) .foto {
+    max-height: 34dvh;
+  }
+
+  .alt-alan {
+    padding-top: 13px;
+  }
+
+  .alt-alan .ince:not(.bildir) {
+    color: var(--murekkep);
+    font-weight: 560;
+  }
+
   .bildir {
-    font-size: 13.5px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 460;
   }
+
   .davet {
-    margin-top: 8px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cizgi);
+    border-radius: 0;
+  }
+
+  @media (max-width: 359px) {
+    .sag {
+      gap: 2px;
+    }
+
+    .sag .etiket {
+      font-size: 11.5px;
+    }
+
+    .son:has(.teklif-yer) .bas,
+    .son:has(.hatirlat) .bas {
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .son:has(.teklif-yer) .h1,
+    .son:has(.hatirlat) .h1 {
+      font-size: 29px;
+    }
+
+    .son:has(.teklif-yer) .stat,
+    .son:has(.hatirlat) .stat {
+      font-size: 11.5px;
+    }
+  }
+
+  @media (max-height: 680px) {
+    .foto {
+      flex-basis: 130px;
+      min-height: 130px;
+      margin-bottom: 16px;
+    }
+
+    .bas {
+      padding-bottom: 16px;
+    }
+
+    .bas .h1 {
+      font-size: clamp(34px, 10.5vw, 43px);
+    }
+
+    .stat {
+      margin-top: 12px;
+      padding-top: 9px;
+    }
+
+    .stat + .stat {
+      margin-top: 3px;
+      padding-top: 0;
+    }
+
+    .not {
+      margin-bottom: 16px;
+    }
   }
 </style>
