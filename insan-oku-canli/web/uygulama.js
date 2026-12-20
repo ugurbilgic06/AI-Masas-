@@ -1,13 +1,22 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.1.0";
+const SURUM = "0.2.1";
 const SUNUCU = "canli.insanoku.com";
-const AYNI = location.hostname === SUNUCU || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+// İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
+const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const AYNI = !KABUK && (location.hostname === SUNUCU || location.hostname === "127.0.0.1" || location.hostname === "localhost");
 const API = AYNI ? "" : "https://" + SUNUCU;
 const WS = AYNI ? (location.protocol === "https:" ? "wss://" : "ws://") + location.host : "wss://" + SUNUCU;
 const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
 const IZIN_SURUM = 1; // izin metni değişirse artırılır, kullanıcı yeniden onaylar
+const Q0 = new URLSearchParams(location.search);
+// Uygulama modu: erişim kodu yok; kalan dakikalar cihaz ve üyelik kimliğiyle sunucudan okunur (sitede ?uygulama=1 ile denenir).
+const UYGULAMA = KABUK || Q0.get("uygulama") === "1";
+const DONUS = /^[\w./#-]{1,80}$/.test(Q0.get("donus") || "") ? Q0.get("donus") : "../index.html"; // İnsan Oku ana sayfası
+const HAK_KODLARI = new Set(["hak_yok", "ucretsiz_tavan", "ag_tavan", "kota"]);
+const UYE_BICIM = /^[A-Za-z0-9._:-]{8,100}$/;
+const enc = encodeURIComponent;
 
 const $ = (s, k = document) => k.querySelector(s);
 const $$ = (s, k = document) => [...k.querySelectorAll(s)];
@@ -25,6 +34,18 @@ const M = {
     kod_dugme: "Devam",
     kod_bos: "Sana verilen erişim kodunu yaz.",
     kalan_hak: (dk) => `Kalan hakkın ${dk} dk`,
+    plan_ucretsiz: "Ücretsiz deneme",
+    plan_pro: "Pro",
+    plan_ultra: "Ultra",
+    plan_ek: "Ek dakika",
+    hak_baslik: "Canlı hoca dakikan bitti",
+    hak_bos: "Ek dakika alarak provaya hemen devam edebilir ya da Pro veya Ultra üyelikle her ay yeni dakika kazanabilirsin.",
+    ek_dugme: (dk) => `${dk} dakika ekle`,
+    ek_aciklama: "Tek seferlik alım. 12 ay geçerli; önce aylık dakikaların kullanılır.",
+    ek_yakinda: "Ek dakika satışı çok yakında açılıyor.",
+    uyelik_dugme: "Pro ve Ultra üyeliğe bak",
+    donus_dugme: "İnsan Oku'ya dön",
+    alim_bekle: "Satın alma doğrulanıyor…",
     senaryo_baslik: "Neyi prova edeceksin?",
     basla: "Provayı başlat",
     gizlilik: "Gizlilik bilgisi",
@@ -86,6 +107,18 @@ const M = {
     kod_dugme: "Continue",
     kod_bos: "Enter the access code you were given.",
     kalan_hak: (dk) => `${dk} min left`,
+    plan_ucretsiz: "Free trial",
+    plan_pro: "Pro",
+    plan_ultra: "Ultra",
+    plan_ek: "Extra minutes",
+    hak_baslik: "Your live coach minutes are used up",
+    hak_bos: "Buy extra minutes to keep practicing right away, or get new minutes every month with Pro or Ultra.",
+    ek_dugme: (dk) => `Add ${dk} minutes`,
+    ek_aciklama: "One-time purchase. Valid for 12 months; your monthly minutes are used first.",
+    ek_yakinda: "Extra minutes will be available very soon.",
+    uyelik_dugme: "See Pro and Ultra",
+    donus_dugme: "Back to Read Anybody",
+    alim_bekle: "Confirming your purchase…",
     senaryo_baslik: "What will you practice?",
     basla: "Start practice",
     gizlilik: "Privacy information",
@@ -153,17 +186,21 @@ const kaydet = () => {
 {
   const q = new URLSearchParams(location.search);
   if (q.get("k")) D.kod = q.get("k").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+  // Uygulama sayfayı açarken üyelik kimliğini verir (RevenueCat appUserID); "-" siler.
+  if (q.get("uye") === "-") delete D.uye;
+  else if (UYE_BICIM.test(q.get("uye") || "")) D.uye = q.get("uye");
   if (q.get("dil")) D.dil = q.get("dil") === "en" ? "en" : "tr";
   if (!D.dil) D.dil = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
   if (!D.senaryo) D.senaryo = "gorusme";
   kaydet();
   // Kod adres çubuğunda kalmasın (ekran görüntüsünde görünmesin).
-  if (q.get("k") || q.get("dil")) history.replaceState(null, "", location.pathname);
+  if (q.get("k") || q.get("dil") || q.get("uye") || q.get("yokla")) history.replaceState(null, "", location.pathname + (UYGULAMA && !KABUK ? "?uygulama=1" : ""));
 }
 const t = (k) => M[D.dil][k];
 let SON_NOTLAR = []; // "Hocayı bildir" için hocanın son sözleri (yalnız bellekte)
 let PROVA = null;
 let KALAN_SN = null;
+let HAK = null; // uygulama modu: son /api/hak yanıtı
 
 // ---------- ekran ----------
 function metinleriYaz() {
@@ -175,7 +212,10 @@ function metinleriYaz() {
   });
   $$("[data-m-ph]").forEach((e) => (e.placeholder = t(e.dataset.mPh)));
   senaryolariCiz();
-  if (KALAN_SN != null) $("#kalan-hak").textContent = t("kalan_hak")(Math.floor(KALAN_SN / 60));
+  if (UYGULAMA && HAK) {
+    hakYaz(HAK);
+    if (!$("#ekran-hak").hidden) hakEkrani(HAK);
+  } else if (KALAN_SN != null) $("#kalan-hak").textContent = t("kalan_hak")(Math.floor(KALAN_SN / 60));
   const nedenler = $("#bildir-nedenler");
   nedenler.textContent = "";
   t("bildir_nedenler").forEach((n, i) => {
@@ -263,6 +303,119 @@ function kodEkrani(hata) {
   $("#kod-girdi").value = D.kod || "";
   goster("kod");
 }
+
+// ---------- uygulama: kalan dakikalar, ek paket ----------
+function planAdi(j) {
+  if (j.plan && j.plan.kalan_sn > 0) return t("plan_" + j.plan.ad) || j.plan.ad;
+  if (j.ek_kalan_sn > 0) return t("plan_ek");
+  if (j.ucretsiz_kalan_sn > 0) return t("plan_ucretsiz");
+  return j.plan ? t("plan_" + j.plan.ad) || j.plan.ad : t("plan_ucretsiz");
+}
+function hakYaz(j) {
+  HAK = j;
+  KALAN_SN = j.toplam_kalan_sn;
+  $("#kalan-hak").textContent = t("kalan_hak")(Math.floor(j.toplam_kalan_sn / 60));
+  $("#giris-rozet").textContent = planAdi(j);
+}
+async function hakSor(yokla) {
+  const r = await fetch(`${API}/api/hak?cihaz=${enc(D.cihaz)}&uye=${enc(D.uye || "")}&platform=${PLATFORM}&dil=${D.dil}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+  return r.json();
+}
+async function hakKontrol(yokla = false) {
+  let j;
+  try {
+    j = await hakSor(yokla);
+    // Satın almadan hemen sonra mağaza kaydı birkaç saniye gecikebilir: bir kez daha sorulur.
+    if (yokla && j.ok && (HAK ? j.toplam_kalan_sn <= HAK.toplam_kalan_sn : j.toplam_kalan_sn < 20)) {
+      bildir(t("alim_bekle"), 4500);
+      await bekle(4000);
+      j = await hakSor(true);
+    }
+  } catch {
+    mesajGoster(t("baglanti_yok"));
+    return false;
+  }
+  if (!j.ok) {
+    mesajGoster(j.neden || t("baglanti_yok"));
+    return false;
+  }
+  hakYaz(j);
+  if (HAK_KODLARI.has(j.kod)) {
+    hakEkrani(j);
+    return false;
+  }
+  const h = $("#servis-hata");
+  h.hidden = !j.kod;
+  h.textContent = j.kod ? j.neden || "" : "";
+  $("#basla").disabled = !!j.kod || j.toplam_kalan_sn < 20;
+  goster("giris");
+  return true;
+}
+function hakEkrani(j) {
+  $("#hak-metin").textContent = j.kod === "ucretsiz_tavan" || j.kod === "ag_tavan" ? j.neden || t("hak_bos") : t("hak_bos");
+  const ul = $("#ek-paketler");
+  ul.textContent = "";
+  for (const p of j.urunler || []) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "senaryo";
+    const s = document.createElement("strong");
+    s.textContent = t("ek_dugme")(p.dk);
+    const a = document.createElement("span");
+    a.textContent = t("ek_aciklama");
+    b.append(s, a, document.createElement("i"));
+    b.dataset.urun = p.urun;
+    b.addEventListener("click", () => ekPaketAl(p.urun));
+    li.append(b);
+    ul.append(li);
+  }
+  $("#ek-yakinda").hidden = (j.urunler || []).length > 0;
+  goster("hak");
+  fiyatlariYaz(j.urunler || []);
+}
+// Mağaza fiyatı (yerel para birimiyle) uygulamanın köprüsünden gelir: IOCanli.fiyatlar([ürün]) → {ürün: "99,99 ₺"}.
+async function fiyatlariYaz(urunler) {
+  const k = window.IOCanli;
+  if (!urunler.length || !k || typeof k.fiyatlar !== "function") return;
+  let f = null;
+  try {
+    f = await k.fiyatlar(urunler.map((p) => p.urun));
+  } catch {}
+  if (!f || typeof f !== "object") return;
+  for (const p of urunler) {
+    const b = $(`#ek-paketler [data-urun="${CSS.escape(p.urun)}"] strong`);
+    const fiyat = typeof f[p.urun] === "string" ? f[p.urun].slice(0, 24) : "";
+    if (b && fiyat) b.textContent = `${t("ek_dugme")(p.dk)} · ${fiyat}`;
+  }
+}
+// Satın alma İnsan Oku'nun kendi mağaza köprüsüyle yapılır (RevenueCat, üyelik kimliği). Köprü bu sayfada
+// tanımlıysa (window.IOCanli.ekPaketAl) doğrudan çağrılır; değilse ana sayfaya "#canli-ek=<ürün>" ile gidilir,
+// ana sayfa alımdan sonra buraya "?uye=<kimlik>&yokla=1" ile döner.
+// Köprü sözleşmesi: alım tamamlanınca {uye: "<üyelik kimliği>"} döner; vazgeçilirse {iptal: true} ya da hata.
+async function kopruSonucu(is) {
+  let s = null;
+  try {
+    s = await is();
+  } catch {}
+  if (!s || s.iptal) return hakKontrol();
+  if (UYE_BICIM.test(s.uye || "")) {
+    D.uye = s.uye;
+    kaydet();
+  }
+  return hakKontrol(true);
+}
+async function ekPaketAl(urun) {
+  const k = window.IOCanli;
+  if (k && typeof k.ekPaketAl === "function") return kopruSonucu(() => k.ekPaketAl(urun));
+  location.href = DONUS + "#canli-ek=" + enc(urun);
+}
+async function uyelikAc() {
+  const k = window.IOCanli;
+  if (k && typeof k.uyelikAc === "function") return kopruSonucu(() => k.uyelikAc());
+  location.href = DONUS + "#uyelik";
+}
+const yenile = () => (UYGULAMA ? hakKontrol() : kodKontrol(D.kod));
 
 // ---------- canlı prova ----------
 function b64(buf) {
@@ -367,7 +520,8 @@ class Prova {
     this.gonder({ type: "ses", d: b64(pcm) });
   }
   baglan(devam) {
-    const u = `${WS}/api/canli?k=${encodeURIComponent(D.kod || "")}&dil=${D.dil}&senaryo=${encodeURIComponent(this.senaryo)}&cihaz=${encodeURIComponent(D.cihaz)}&platform=${PLATFORM}&surum=${SURUM}&devam=${devam ? 1 : 0}`;
+    const giris = UYGULAMA ? `uye=${enc(D.uye || "")}` : `k=${enc(D.kod || "")}`;
+    const u = `${WS}/api/canli?${giris}&dil=${D.dil}&senaryo=${encodeURIComponent(this.senaryo)}&cihaz=${encodeURIComponent(D.cihaz)}&platform=${PLATFORM}&surum=${SURUM}&devam=${devam ? 1 : 0}`;
     this.hazir = false;
     const ws = new WebSocket(u);
     this.ws = ws;
@@ -605,14 +759,23 @@ class Prova {
     PROVA = null;
     const dk = Math.max(1, Math.round((Date.now() - this.basla) / 60000));
     if (this.karne) karneGoster(this.karne, this.senaryo, dk);
+    else if (UYGULAMA && HAK_KODLARI.has(kod)) hakKontrol();
     else if (neden) mesajGoster(neden);
-    else kodKontrol(D.kod);
+    else yenile();
     if (this.karne || neden) setTimeout(() => tazeKalan(), 1500);
   }
 }
 
 async function tazeKalan() {
   try {
+    if (UYGULAMA) {
+      const j = await hakSor(false);
+      if (j.ok) {
+        hakYaz(j);
+        $("#basla").disabled = !!j.kod || j.toplam_kalan_sn < 20;
+      }
+      return;
+    }
     const r = await fetch(`${API}/api/kod?k=${encodeURIComponent(D.kod || "")}&dil=${D.dil}`, { cache: "no-store" });
     const j = await r.json();
     if (j.ok) {
@@ -666,7 +829,7 @@ async function bildirGonder() {
     const r = await fetch(`${API}/api/bildir`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ k: D.kod, senaryo: D.senaryo, dil: D.dil, neden, not: $("#bildir-not").value.slice(0, 600), notlar: SON_NOTLAR.slice(-6), surum: SURUM }),
+      body: JSON.stringify({ k: UYGULAMA ? "" : D.kod, senaryo: D.senaryo, dil: D.dil, neden, not: $("#bildir-not").value.slice(0, 600), notlar: SON_NOTLAR.slice(-6), surum: SURUM }),
     });
     bildir(r.ok ? t("bildir_tamam") : t("bildir_hata"));
   } catch {
@@ -720,7 +883,9 @@ $("#mikrofon").addEventListener("click", () => {
 });
 $("#kontrol").addEventListener("click", () => PROVA && PROVA.kontrol());
 $("#bitir").addEventListener("click", () => PROVA && PROVA.karneIste());
-$$("[data-yeni]").forEach((b) => b.addEventListener("click", () => kodKontrol(D.kod)));
+$$("[data-yeni]").forEach((b) => b.addEventListener("click", yenile));
+$("#uyelik-ac").addEventListener("click", uyelikAc);
+$$("[data-donus]").forEach((b) => b.addEventListener("click", () => (location.href = DONUS)));
 $$("[data-bildir]").forEach((b) => b.addEventListener("click", bildirAc));
 $("#bildir-pencere").addEventListener("close", () => {
   if ($("#bildir-pencere").returnValue === "gonder") bildirGonder();
@@ -730,4 +895,10 @@ document.addEventListener("visibilitychange", () => {
 });
 
 metinleriYaz();
-kodKontrol(D.kod);
+if (UYGULAMA) {
+  // Uygulamada dönüş ve üyelik düğmeleri görünür; dil uygulamadan gelir. Gizlilik metni sunucudadır.
+  $$("[data-donus], #uyelik-ac").forEach((e) => (e.hidden = !KABUK && !window.IOCanli));
+  if (KABUK) $$("[data-dil-degis]").forEach((e) => (e.hidden = true));
+  if (!AYNI) $$("[data-gizlilik]").forEach((a) => (a.href = API + "/gizlilik"));
+  hakKontrol(Q0.get("yokla") === "1");
+} else kodKontrol(D.kod);

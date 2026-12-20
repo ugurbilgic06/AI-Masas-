@@ -48,6 +48,25 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
+## Uygulama sayfası ve köprü (web 0.2.1)
+
+- Uygulamada sayfa paketin içinden açılır (ör. `canli/index.html`; `web/` klasöründeki `index.html`,
+  `uygulama.js`, `mikrofon.js`, `stil.css`, `simge.svg`). Capacitor kabuğu sezilince istekler
+  `https://canli.insanoku.com`'a gider, dil düğmesi gizlenir (dil uygulamadan gelir), gizlilik bağlantısı
+  sunucudaki `/gizlilik` olur. Sitede aynı ekran `?uygulama=1` ile denenir.
+- Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&donus=<ana sayfa>]`.
+  `uye` İnsan Oku'nun RevenueCat appUserID'sidir (yoksa verilmez; cihaz kimliği sayfada üretilir ve
+  `localStorage`'da kalır). `donus` verilmezse `../index.html`.
+- Dakika bitince "ek paket" ekranı açılır. Uygulama sayfaya `window.IOCanli` köprüsünü koyarsa:
+  - `ekPaketAl(ürün)` → alım bitince `{uye}`; vazgeçilirse `{iptal: true}` (ya da hata).
+  - `uyelikAc()` → Pro/Ultra ekranı; aynı dönüş biçimi.
+  - `fiyatlar([ürün])` → `{ürün: "99,99 ₺"}` (mağazanın yerel fiyatı, düğmede gösterilir).
+  Alımdan sonra sayfa `/api/hak?yokla=1` ile RevenueCat'i hemen okur (gecikirse 4 sn sonra bir kez daha).
+  Köprü yoksa ana sayfaya `#canli-ek=<ürün>` ya da `#uyelik` ile gidilir; ana sayfa alımdan sonra
+  `canli/index.html?uye=<kimlik>&yokla=1` ile geri döner.
+- Paketli sayfada CSP başlığı yoktur; sitede sunucunun CSP'si `connect-src 'self'` olduğu için kabuk taklidi
+  denemesinde başlık kaldırılır.
+
 ## Hoca kuralları
 
 Yalnız görülen ve duyulan davranış: duruş, kameraya bakış, eller, yüz hareketleri, konuşma hızı,
@@ -78,6 +97,7 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # tarayıcı: http://127.0.0.1:8787/?k=TEST01
 # uygulama yolu: ayarlarda uygulama_acik=1, rc_ios=appl_yerel; sonra
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
+node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (24 kontrol)
 ```
 
 ## Kurulum (Cloudflare API, kod yazmadan)

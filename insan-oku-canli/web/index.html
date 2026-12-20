@@ -35,11 +35,14 @@
   <!-- Senaryo seçimi -->
   <section id="ekran-giris" class="ekran duz" hidden>
     <header class="ust">
+      <button class="geri" type="button" data-donus aria-label="İnsan Oku" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <div class="marka"><img src="simge.svg" alt="" width="28" height="28"><span data-m="marka"></span></div>
       <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
     </header>
     <div class="icerik">
-      <p class="rozet"><span data-m="deneme_rozet"></span><span class="ayrac">·</span><span id="kalan-hak"></span></p>
+      <p class="rozet"><span id="giris-rozet" data-m="deneme_rozet"></span><span class="ayrac">·</span><span id="kalan-hak"></span></p>
       <h1 data-m="baslik"></h1>
       <p class="alt" data-m="alt"></p>
       <h2 data-m="senaryo_baslik"></h2>
@@ -48,7 +51,28 @@
     </div>
     <footer class="alt-cubuk">
       <button id="basla" class="birincil genis" type="button" data-m="basla"></button>
-      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-m="gizlilik"></a>
+      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
+    </footer>
+  </section>
+
+  <!-- Uygulama: dakika bitti, ek paket ve üyelik -->
+  <section id="ekran-hak" class="ekran duz" hidden>
+    <header class="ust">
+      <button class="geri" type="button" data-donus aria-label="İnsan Oku" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="marka"><img src="simge.svg" alt="" width="28" height="28"><span data-m="marka"></span></div>
+      <button class="dil" type="button" data-dil-degis data-m="dil_dugme"></button>
+    </header>
+    <div class="icerik">
+      <h1 data-m="hak_baslik"></h1>
+      <p class="alt" id="hak-metin"></p>
+      <ul id="ek-paketler" class="senaryolar"></ul>
+      <p class="alt" id="ek-yakinda" data-m="ek_yakinda" hidden></p>
+    </div>
+    <footer class="alt-cubuk">
+      <button id="uyelik-ac" class="birincil genis" type="button" data-m="uyelik_dugme" hidden></button>
+      <button class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
     </footer>
   </section>
 
@@ -69,7 +93,7 @@
       </ul>
       <label class="onay"><input type="checkbox" id="onay-yas"><span data-m="izin_yas"></span></label>
       <label class="onay"><input type="checkbox" id="onay-riza"><span data-m="izin_riza"></span></label>
-      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-m="gizlilik"></a>
+      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
     </div>
     <footer class="alt-cubuk">
       <button id="izin-kabul" class="birincil genis" type="button" data-m="izin_dugme" disabled></button>
