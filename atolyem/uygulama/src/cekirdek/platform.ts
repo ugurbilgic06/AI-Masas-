@@ -1,11 +1,14 @@
-// Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması, dış bağlantı.
-// Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
+// Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması, dış bağlantı,
+// görsel paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
 import { eklenti } from "./ortam";
 
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
+
+type Dosyalar = { writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }> };
+type Paylasim = { share(o: { text?: string; files?: string[]; dialogTitle?: string }): Promise<unknown> };
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
@@ -62,4 +65,51 @@ export class Uyanik {
     if (this.kilit) sessiz(this.kilit.release());
     this.kilit = null;
   }
+}
+
+export type PaylasimSonucu = "paylasildi" | "vazgecildi" | "indirildi" | "olmadi";
+
+function base64(b: Blob): Promise<string> {
+  return new Promise((ok, hata) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] ?? "");
+    r.onerror = () => hata(r.error);
+    r.readAsDataURL(b);
+  });
+}
+
+/**
+ * Görseli telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, TikTok, Fotoğraflar'a kaydet).
+ * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme.
+ */
+export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Promise<PaylasimSonucu> {
+  const fs = eklenti<Dosyalar>("Filesystem");
+  const sh = eklenti<Paylasim>("Share");
+  if (fs && sh) {
+    try {
+      const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
+      await sh.share({ text: metin, files: [uri], dialogTitle: "Paylaş" });
+      return "paylasildi";
+    } catch (e) {
+      return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
+    }
+  }
+  const dosya = new File([gorsel], ad, { type: gorsel.type });
+  if (navigator.share && navigator.canShare?.({ files: [dosya] })) {
+    try {
+      await navigator.share({ files: [dosya], text: metin });
+      return "paylasildi";
+    } catch (e) {
+      return (e as Error)?.name === "AbortError" ? "vazgecildi" : "olmadi";
+    }
+  }
+  const adres = URL.createObjectURL(gorsel);
+  const a = document.createElement("a");
+  a.href = adres;
+  a.download = ad;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(adres), 10_000);
+  return "indirildi";
 }

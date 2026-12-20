@@ -3,7 +3,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, ders, dersBaslat, durum, git, ilerlemeOku, kalanDk, panelAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, ders, dersBaslat, durum, git, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -52,13 +52,21 @@
   });
   const sirada = $derived(!serbest && p && il && !s.projeBitti ? p.adimlar[il.adim]?.baslik : null);
 
+  // Dersin son karesi varsa ilerleme kartı paylaşılabilir; proje bittiyse ana düğme paylaşım olur.
+  const paylasilir = !!(p && s.kare && !engel && !s.projeBitti);
+
   const donusYazi = $derived(s.kod === "izin" ? "Tekrar dene" : s.kod === "baglanti" ? "Tekrar bağlan" : "Derse dön");
 </script>
 
 <div class="ekran son">
   <header class="ust-cubuk">
     <button class="ikon-dugme kapat" onclick={() => git("masa")} aria-label="Masaya dön"><Simge ad="kapat" /></button>
-    <span class="etiket">Ders bitti · {saatYazi}</span>
+    <span class="sag">
+      <span class="etiket">Ders bitti · {saatYazi}</span>
+      {#if paylasilir && p}
+        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label="İlerlemeni paylaş"><Simge ad="paylas" /></button>
+      {/if}
+    </span>
   </header>
 
   <section class="bas">
@@ -93,8 +101,9 @@
     </div>
   {:else}
     <div class="alt-alan">
-      {#if s.projeBitti}
-        <button class="dugme" onclick={() => git("masa")}>Yeni proje seç<Simge ad="ileri" boyut={24} /></button>
+      {#if s.projeBitti && p}
+        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>İşini paylaş<Simge ad="paylas" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => git("masa")}>Yeni proje seç</button>
       {:else if !engel && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
         <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
@@ -111,6 +120,14 @@
 <style>
   .kapat {
     margin-left: -12px;
+  }
+  .sag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .paylas {
+    margin-right: -12px;
   }
   .bas {
     display: grid;

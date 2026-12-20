@@ -12,7 +12,8 @@
   import HesapPaneli from "./paneller/HesapPaneli.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
-  import { baslat, ders, kayit, projeBul, ui } from "./cekirdek/uygulama.svelte";
+  import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
+  import { baslat, ders, kayit, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
   onMount(() => void baslat());
@@ -45,6 +46,8 @@
     <BildirPaneli />
   {:else if ui.panel === "adimlar" && ders.etkin}
     <AdimlarPaneli d={ders.etkin} />
+  {:else if ui.panel === "paylas" && paylasim.proje}
+    {#key paylasim.proje}<PaylasPaneli />{/key}
   {/if}
 
   {#if ui.bildirim}

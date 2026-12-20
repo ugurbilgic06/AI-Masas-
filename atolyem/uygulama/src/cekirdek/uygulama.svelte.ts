@@ -1,18 +1,18 @@
 // Uygulama durumu: kayıt, sunucu durumu, projeler, hangi ekranın açık olduğu ve etkin ders.
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
-import { kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { kareAl, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
 import { durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Durum } from "./api";
-import { PLATFORM } from "./ortam";
+import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { disAc, durumCubugu, geriTusu, kucult } from "./platform";
+import { disAc, durumCubugu, geriTusu, gorselPaylas, kucult, titres } from "./platform";
 import { bekle } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import yedek from "../../../web/projeler.json";
 
 export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik";
-export type Panel = "hesap" | "bildir" | "adimlar" | null;
+export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | null;
 
 export const kayit: Kayit = $state(kayitYukle());
 export const durum: Durum = $state(ilkDurum());
@@ -25,6 +25,8 @@ export const ui = $state({
   yuklendi: false,
 });
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, proje: null as Proje | null });
+/** Paylaşım kartı açıkken hangi proje ve hangi fotoğraf (dersin son karesi) */
+export const paylasim = $state({ proje: null as Proje | null, kare: null as string | null });
 
 /** "Hocayı bildir" için hocanın son ekran notları (yalnız bellekte). */
 export const sonNotlar: { t: number; adim: number | null; metin: string }[] = [];
@@ -71,6 +73,32 @@ export function geri() {
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "masa");
   if (ui.ekran !== "masa") return git("masa");
   kucult();
+}
+
+// ---------- paylaşım ----------
+/** Proje kartını açar. Fotoğraf olarak dersin son karesi; kullanıcı başka fotoğraf seçebilir. */
+export function paylasimAc(p: Proje, kare?: string | null) {
+  paylasim.proje = p;
+  paylasim.kare = kare ?? kareAl(p.id);
+  panelAc("paylas");
+}
+
+/** Kartla birlikte giden yazı (WhatsApp ve mesajlarda görünür; tanıtım bağlantısı "paylas" koduyla sayılır). */
+export function paylasimMetni(p: Proje, bitti: boolean): string {
+  const adres = `https://${SUNUCU}/i/paylas`;
+  return bitti
+    ? `Bitirdim: ${p.baslik}. Canlı örgü ve tığ hocam Atölyem ile: ${adres}`
+    : `${p.baslik} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: ${adres}`;
+}
+
+export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
+  const sonuc = await gorselPaylas(gorsel, `atolyem-${p.id}.jpg`, paylasimMetni(p, bitti));
+  if (sonuc === "paylasildi") {
+    titres("basari");
+    ui.panel = null;
+  } else if (sonuc === "indirildi") bildir("Kart indirildi.");
+  else if (sonuc === "olmadi") bildir("Paylaşılamadı. Bir daha dener misin?", 4500);
+  return sonuc;
 }
 
 // ---------- açılış ----------

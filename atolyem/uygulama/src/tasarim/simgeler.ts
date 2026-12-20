@@ -23,6 +23,8 @@ export const SIMGELER = {
   bayrak: [{ p: "M5.5 21V4M5.5 4.5h11l-2.2 3.8 2.2 3.7h-11" }],
   disari: [{ p: "M13.5 5.5H18.5V10.5M18.5 5.5l-8 8M16.5 13.5v5h-11v-11h5" }],
   devam: [{ p: "M8 5.5v13l10.5-6.5z" }],
+  foto: [{ p: "M4 8.5h3l1.6-2.2h6.8L17 8.5h3V19H4z" }, { c: [12, 13.6, 3.1] }],
+  paylas: [{ p: "M12 14.5V3.5M7.5 8 12 3.5 16.5 8" }, { p: "M8.5 10.5H6v10h12v-10h-2.5" }],
 } satisfies Record<string, Parca[]>;
 
 export type SimgeAdi = keyof typeof SIMGELER;

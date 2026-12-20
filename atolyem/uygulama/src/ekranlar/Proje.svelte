@@ -2,7 +2,7 @@
   // Proje: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { bildir, dersBaslat, geri, ilerlemeOku, ilerlemeSifirla, ui } from "../cekirdek/uygulama.svelte";
+  import { bildir, dersBaslat, geri, ilerlemeOku, ilerlemeSifirla, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
   import { hedefSayisi } from "../icerik/sema";
   import type { Proje } from "../icerik/tipler";
 
@@ -94,6 +94,9 @@
     <button class="dugme" onclick={basla}>
       {bitti ? "Yeniden yap" : basladi ? `${il.adim + 1}. adımdan devam et` : "Derse başla"}<Simge ad="ileri" boyut={24} />
     </button>
+    {#if bitti}
+      <button class="dugme ince" onclick={() => paylasimAc(p)}>İşini paylaş</button>
+    {/if}
     <small>Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.</small>
   </div>
 </div>
