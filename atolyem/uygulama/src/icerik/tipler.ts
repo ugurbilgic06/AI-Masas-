@@ -21,9 +21,23 @@ export type Proje = {
   eklendi?: string;
   malzemeler: string[];
   adimlar: Adim[];
+  /** Kullanıcının kendi deseninden okunan proje: bu telefonda ve sunucuda bu cihaza bağlı durur. */
+  desen?: boolean;
+  /** Desen projelerinde dal: tig, sis, amigurumi ya da diger (katalogda kimliğin başından anlaşılır). */
+  dal?: string;
 };
 
 export const SERBEST = "serbest";
+
+/** Kendi desen projelerinin kimlik öneki (sunucu dersi bu kimlikle açar). */
+export const DESEN_ON = "desen-";
+export const desenMi = (p: Pick<Proje, "id" | "desen">) => !!p.desen || p.id.startsWith(DESEN_ON);
+
+/** Projenin dalı, ekranda gösterilecek adıyla: Tığ, Şiş, Amigurumi ya da boş. */
+export function turAdi(p: Pick<Proje, "id" | "dal">): string {
+  const d = p.dal ?? (p.id.startsWith("sis-") ? "sis" : p.id.startsWith("amigurumi-") ? "amigurumi" : p.id.startsWith("tig-") ? "tig" : "");
+  return d === "sis" ? "Şiş" : d === "amigurumi" ? "Amigurumi" : d === "tig" ? "Tığ" : "";
+}
 
 export const YENI_GUN = 14;
 

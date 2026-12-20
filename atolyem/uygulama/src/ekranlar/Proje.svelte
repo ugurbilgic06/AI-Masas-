@@ -2,16 +2,18 @@
   // Proje: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { bildir, dersBaslat, geri, ilerlemeOku, ilerlemeSifirla, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import { bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import { kareAl } from "../cekirdek/depo";
   import { hedefSayisi } from "../icerik/sema";
-  import type { Proje } from "../icerik/tipler";
+  import { turAdi, type Proje } from "../icerik/tipler";
 
   const p = $derived(ui.proje as Proje);
   const il = $derived(ilerlemeOku(p.id));
   const n = $derived(p.adimlar.length);
   const bitti = $derived(il.tamam.length >= n);
   const basladi = $derived(il.tamam.length > 0 || il.adim > 0);
-  const tur = $derived(p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "");
+  const tur = $derived(p.desen ? ["Kendi desenin", turAdi(p)].filter(Boolean).join(" · ") : turAdi(p));
+  const kapak = $derived(p.desen ? kareAl(p.id) : null);
   const iki = (x: number) => String(x).padStart(2, "0");
 
   let acik = $state<number | null>(null);
@@ -30,6 +32,19 @@
     bildir("İlerleme sıfırlandı. Baştan başlıyorsun.");
   }
 
+  let silOnay = $state(false);
+  let silZ = 0;
+  function desenSil() {
+    if (!silOnay) {
+      silOnay = true;
+      clearTimeout(silZ);
+      silZ = window.setTimeout(() => (silOnay = false), 4000);
+      return;
+    }
+    silOnay = false;
+    desenKaldir(p);
+  }
+
   function basla() {
     if (bitti) ilerlemeSifirla(p);
     dersBaslat(p);
@@ -42,7 +57,7 @@
     <span class="etiket">{tur}</span>
   </header>
 
-  <div class="foto"><ProjeGorsel proje={p} konum="48% 42%" /></div>
+  <div class="foto"><ProjeGorsel proje={p} kare={kapak} konum="48% 42%" /></div>
 
   <section class="bas">
     <h1 class="h1">{p.baslik}</h1>
@@ -86,6 +101,11 @@
     {#if basladi}
       <button class={["dugme ince sifirla", { uyari: sifirOnay }]} onclick={sifirla}>
         {sifirOnay ? "İlerleme silinecek. Emin misin? Tekrar dokun" : "Baştan başla"}
+      </button>
+    {/if}
+    {#if p.desen}
+      <button class={["dugme ince sifirla", { uyari: silOnay }]} onclick={desenSil}>
+        {silOnay ? "Desen ve ilerlemesi silinecek. Emin misin? Tekrar dokun" : "Deseni sil"}
       </button>
     {/if}
   </section>

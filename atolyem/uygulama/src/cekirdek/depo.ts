@@ -11,11 +11,15 @@ export type Kayit = {
   ilerleme: Record<string, Ilerleme>;
   ayar: Ayar;
   onay?: { t: number; surum: number };
+  /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
+  desen_onay?: number;
   son_proje?: string;
   /** Görülen davet ödülü sayısı (davet edilen + kendi kodu): her ödül bir kez duyurulur. */
   davet_odul?: number;
   /** Yarım kalan proje hatırlatması: true açık, false istemedi, yoksa henüz sorulmadı. */
   hatirlatma?: boolean;
+  /** Kendi desenlerin (en yenisi başta). Tarifin bir kopyası da sunucuda bu cihaza bağlı durur. */
+  desenler?: Proje[];
 };
 
 const ANAHTAR = "atolyem";
@@ -83,6 +87,12 @@ export function kareYaz(projeId: string, dataUrl: string) {
       localStorage.setItem(KARE + projeId, dataUrl);
     } catch {}
   }
+}
+
+export function kareSil(projeId: string) {
+  try {
+    localStorage.removeItem(KARE + projeId);
+  } catch {}
 }
 
 /** "Verilerimi sil": ilerleme, onay, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */

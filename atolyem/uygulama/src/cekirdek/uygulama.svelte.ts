@@ -1,8 +1,9 @@
 // Uygulama durumu: kayıt, sunucu durumu, projeler, hangi ekranın açık olduğu ve etkin ders.
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
-import { kareAl, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { davetGetir, davetGonder, durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Davet, type Durum } from "./api";
+import { kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Davet, type Durum } from "./api";
+import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
@@ -11,7 +12,7 @@ import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import yedek from "../../../web/projeler.json";
 
-export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik";
+export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik" | "desen";
 export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
 
 export const kayit: Kayit = $state(kayitYukle());
@@ -190,7 +191,54 @@ export function onayVer() {
 
 // ---------- ders ----------
 export function projeBul(id?: string | null) {
-  return icerik.projeler.find((p) => p.id === id) ?? null;
+  return icerik.projeler.find((p) => p.id === id) ?? desenler().find((p) => p.id === id) ?? null;
+}
+
+// ---------- kendi desenin ----------
+/** Desen okuma sunucuda açık mı (hak bitmiş olsa da giriş görünür; ekran planı anlatır). */
+export const desenAcik = () => !!durum.desen?.acik;
+export const desenOnayli = () => !!kayit.desen_onay;
+export function desenOnayVer() {
+  kayit.desen_onay = Date.now();
+  kaydet();
+}
+/** Kendi desenlerin, en yenisi başta. */
+export const desenler = (): Proje[] => kayit.desenler ?? [];
+
+export type DesenOkuma = { ok: true; proje: Proje; belirsiz: string[] } | { ok: false; kod: string; neden: string };
+
+/** Seçilen fotoğrafları telefonda küçültür, okutur; başarılıysa deseni "Kendi işin"e kaydeder. */
+export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
+  let gorseller: string[];
+  let kapak: string | null = null;
+  try {
+    gorseller = await Promise.all(dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
+    kapak = await jpegHazirla(dosyalar[0], 480, 0.8).catch(() => null);
+  } catch {
+    return { ok: false, kod: "gorsel", neden: "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?" };
+  }
+  const r = await desenOkut(kayit.cihaz, gorseller);
+  if (r.hak) durum.desen = r.hak;
+  if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? "Desen okunamadı. Bir daha dener misin?" };
+  const p: Proje = { ...r.proje, desen: true };
+  kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
+  kaydet();
+  // Listede deseni tanıtan kapak: ilk dersten sonra yerini işinin son karesi alır.
+  if (kapak) kareYaz(p.id, kapak);
+  titres("basari");
+  return { ok: true, proje: p, belirsiz: r.belirsiz ?? [] };
+}
+
+/** Deseni telefondan ve sunucudan siler; ilerlemesi de gider. */
+export function desenKaldir(p: Proje) {
+  kayit.desenler = desenler().filter((x) => x.id !== p.id);
+  delete kayit.ilerleme[p.id];
+  if (kayit.son_proje === p.id) delete kayit.son_proje;
+  kaydet();
+  kareSil(p.id);
+  void desenSunucudaSil(kayit.cihaz, p.id);
+  git("masa", null);
+  bildir("Desen silindi.");
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
@@ -325,14 +373,17 @@ export async function abonelikYonet() {
 
 // ---------- veriler ----------
 export async function verileriSil() {
+  const desenVardi = desenler().length > 0;
   await sunucudaSil(kayit.cihaz);
   const yeni = yereliSil(kayit.cihaz);
   delete kayit.onay;
   delete kayit.son_proje;
   delete kayit.hatirlatma;
+  delete kayit.desenler;
+  delete kayit.desen_onay;
   void hatirlatmaIptal();
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("masa", null);
-  bildir("Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
+  bildir(desenVardi ? "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi." : "Ders geçmişin, ilerlemen ve fotoğrafların silindi.");
 }

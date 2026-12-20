@@ -9,6 +9,7 @@
   import Canli from "./ekranlar/Canli.svelte";
   import DersSonu from "./ekranlar/DersSonu.svelte";
   import Abonelik from "./ekranlar/Abonelik.svelte";
+  import Desen from "./ekranlar/Desen.svelte";
   import HesapPaneli from "./paneller/HesapPaneli.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
@@ -39,6 +40,8 @@
     {#key ders.sonuc}<DersSonu />{/key}
   {:else if ekran === "abonelik"}
     <Abonelik />
+  {:else if ekran === "desen"}
+    <Desen />
   {/if}
 
   {#if ui.panel === "hesap"}

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.7.2";
+const SURUM = "0.8.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -35,6 +35,14 @@ const VARSAYILAN = {
   davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
   davet_esik_sn: 120, // davetli bu kadar canlı ders yapınca ikisine süre eklenir
   davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
+  desen_acik: 0, // 1.1 "Kendi desenin": desen fotoğrafından adımlar ve ders; 0 kapalı (Mirac'ın onayıyla açılır)
+  desen_deneme: 1, // sınırsız planda olmayan cihazın okutabileceği desen sayısı (toplam, başarılı okumalar)
+  desen_plan: "usta", // günlük tavanla okuyabilen planlar: "usta", "abone" (Hoca ve Usta) ya da "hepsi"
+  desen_gunluk: 5, // bu planlarda bir cihazın günde okutabileceği desen
+  desen_cihaz_gunluk: 10, // bir cihazın günlük okuma denemesi (başarısız okumalar dahil; kötüye kullanım sınırı)
+  desen_ag_gunluk: 6, // ücretsiz planda aynı ağdan günlük okuma denemesi
+  desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
+  desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
 };
 
 const TURLER = {
@@ -164,7 +172,7 @@ Adımlar:
 ${liste}
 
 Şu an: ${adimMetni(proje, adim)}
-${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}`;
+${proje.desen ? "Bu tarif kullanıcının kendi desen fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki desenle çelişen bir şey görürsen ya da kullanıcı söylerse onun desenine güven, gerekirse kısaca sor.\n" : ""}${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}`;
 }
 
 const ARACLAR = [
@@ -218,6 +226,8 @@ const ana = {
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
+      if (yol === "/api/desen" && req.method === "POST") return await desenIstek(req, env, ctx, url);
+      if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
@@ -247,6 +257,8 @@ const ana = {
           env.DB.prepare("DELETE FROM tiklama WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
           env.DB.prepare("DELETE FROM davet WHERE zaman < ?").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM davet_kod WHERE zaman < ? AND cihaz NOT IN (SELECT id FROM cihaz)").bind(simdi - 365 * 86400e3),
+          env.DB.prepare("DELETE FROM desen WHERE zaman < ?").bind(simdi - 365 * 86400e3),
+          env.DB.prepare("DELETE FROM desen_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
         ])
       );
     }
@@ -511,7 +523,8 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  return json({ ok: true, surum: SURUM, ...d });
+  const desen = await desenHakki(env, await merkez(env).ayarlar(), cihaz, d.plan).catch(() => ({ acik: false }));
+  return json({ ok: true, surum: SURUM, ...d, desen });
 }
 
 // "Hocayı bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -642,7 +655,165 @@ async function verileriSil(req, env) {
     env.DB.prepare("UPDATE oturum SET cihaz = 'silindi', proje = NULL WHERE cihaz = ?").bind(cihaz),
     env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
     env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("UPDATE desen SET veri = NULL WHERE cihaz = ?").bind(cihaz),
   ]);
+  return json({ ok: true });
+}
+
+// ---------- kendi desenin ----------
+// Kullanıcı desenin fotoğrafını (en çok 3) gönderir; model deseni hocanın ders verebileceği adımlara çevirir.
+// Fotoğraflar saklanmaz, yalnız modele gider. Okunan tarif cihaza bağlı olarak D1'de durur (ders "desen-<id>"
+// kimliğiyle açılır). Kullanıcının silmesi ve "Verilerimi sil" içeriği temizler; satır hak sayımı için kalır,
+// 365 gün sonra silinir. desen_acik = 0 iken hiçbir yerde görünmez.
+const DESEN_RENK = ["#D9734E", "#4F8A6E", "#6A6FB3", "#3E8E9E", "#C25B85", "#7E8B3A", "#C99A2E", "#D04B57"];
+const DESEN_SEVIYE = ["Başlangıç", "Orta", "İleri"];
+const DESEN_DAL = ["tig", "sis", "amigurumi", "diger"];
+const DESEN_SEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["desen", "neden", "baslik", "alt", "dal", "seviye", "malzemeler", "adimlar", "belirsiz"],
+  properties: {
+    desen: { type: "boolean", description: "Fotoğrafta okunabilir bir örgü, tığ ya da amigurumi deseni var mı" },
+    neden: { type: "string", description: "desen false ise kullanıcıya söylenecek kısa cümle; değilse boş" },
+    baslik: { type: "string" },
+    alt: { type: "string" },
+    dal: { type: "string", enum: DESEN_DAL },
+    seviye: { type: "string", enum: DESEN_SEVIYE },
+    malzemeler: { type: "array", items: { type: "string" } },
+    adimlar: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["baslik", "anlatim", "kontrol", "hedef"],
+        properties: { baslik: { type: "string" }, anlatim: { type: "string" }, kontrol: { type: "string" }, hedef: { type: "string" } },
+      },
+    },
+    belirsiz: { type: "array", items: { type: "string" } },
+  },
+};
+const DESEN_TALIMAT = `Sen deneyimli bir örgü ve tığ ustasısın. Kullanıcı bir desenin (tarifin) fotoğraflarını gönderdi: dergi ya da kitap sayfası, el yazısı not ya da ekran görüntüsü olabilir; Türkçe, İngilizce ya da başka bir dilde, kısaltmalı ya da şemalı olabilir. Görevin, deseni Atölyem'in canlı hocasının kameradan bakarak adım adım ders verebileceği Türkçe bir tarife çevirmek.
+
+Kurallar:
+- Yalnız fotoğrafta yazanı ve çizileni kullan. Desende olmayan ölçü, ilmek sayısı ya da adım uydurma. Okuyamadığın ya da emin olmadığın yerleri "belirsiz" listesine kısa yaz (en çok 5 madde).
+- Fotoğrafta örgü, tığ ya da amigurumi deseni yoksa ya da okunamayacak kadar bulanıksa desen=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Fotoğrafta bir desen göremedim." ya da "Yazılar okunmuyor; sayfayı düz ve yakından çeker misin?"), diğer alanları boş bırak.
+- adimlar: 3 ile 24 arası. Her adım bir oturuşta yapılabilecek kadar olsun (bir ya da birkaç tur ya da sıra). Aynı işlemin tekrarlandığı turları birleştir (ör. "6-10. turlar: her ilmeğe 1 sık").
+- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe usta diliyle 1-3 kısa cümle; kısaltmaları açık yaz (sc: sık iğne, ch: zincir, sl st: kaydırma, dc: çubuk, inc: arttırma, dec: eksiltme, k: düz, p: ters, MR: sihirli halka). Desen İngiliz terimleriyle yazılmışsa (UK dc = ABD sc) buna göre çevir. "kontrol": hocanın kamerada neye bakacağı, tek cümle (ör. "Turun sonunda 18 ilmek var mı?"). "hedef": turun ya da adımın sonundaki kısa hedef (ör. "18 ilmek"); yoksa boş.
+- Projenin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter). "dal": tig, sis, amigurumi ya da diger. "seviye": Başlangıç, Orta ya da İleri.
+- malzemeler: desende yazan ip, tığ ya da şiş numarası ve gereçler (en çok 8 madde). Yazmıyorsa uydurma, belirsiz listesine "Malzemeler desende yazmıyor" ekle.
+- Fotoğrafta isim, telefon ya da adres gibi kişisel bilgi varsa tarife koyma.`;
+
+const desenKes = (x, n) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+
+/** Modelin çıktısını projeler.json biçimine getirir; bozuk ya da desen olmayan çıktıda kullanıcıya gösterilecek neden döner. */
+function desenTemizle(v) {
+  if (!v || v.desen !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || "Fotoğrafta okunabilir bir desen bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
+  const adimlar = (Array.isArray(v.adimlar) ? v.adimlar : [])
+    .slice(0, 30)
+    .map((a) => {
+      const x = { baslik: desenKes(a && a.baslik, 60), anlatim: desenKes(a && a.anlatim, 500), kontrol: desenKes(a && a.kontrol, 300) };
+      const h = desenKes(a && a.hedef, 80);
+      if (h) x.hedef = h;
+      return x;
+    })
+    .filter((a) => a.baslik && a.anlatim);
+  if (adimlar.length < 2) return { ok: false, neden: "Desenden yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
+  return {
+    ok: true,
+    proje: {
+      baslik: desenKes(v.baslik, 60) || "Desenim",
+      alt: desenKes(v.alt, 90),
+      dal: DESEN_DAL.includes(v.dal) ? v.dal : "diger",
+      seviye: DESEN_SEVIYE.includes(v.seviye) ? v.seviye : "Orta",
+      malzemeler: (Array.isArray(v.malzemeler) ? v.malzemeler : []).slice(0, 8).map((m) => desenKes(m, 120)).filter(Boolean),
+      adimlar,
+    },
+    belirsiz: (Array.isArray(v.belirsiz) ? v.belirsiz : []).slice(0, 5).map((b) => desenKes(b, 160)).filter(Boolean),
+  };
+}
+
+/** Cihazın desen hakkı: kapalıysa { acik: false }. Sınırsız planlarda günlük tavan, diğerlerinde toplam deneme hakkı sayılır. */
+async function desenHakki(env, ayar, cihaz, plan) {
+  if (!ayar.desen_acik) return { acik: false };
+  const p = plan || "ucretsiz";
+  const sinirsiz = ayar.desen_plan === "hepsi" || (ayar.desen_plan === "abone" && p !== "ucretsiz") || (ayar.desen_plan !== "abone" && ayar.desen_plan !== "hepsi" && p === "usta");
+  const r = sinirsiz
+    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
+    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+  const hak = sinirsiz ? ayar.desen_gunluk : ayar.desen_deneme;
+  return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "usta" };
+}
+
+async function desenIstek(req, env, ctx, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Atölyem yalnız telefon uygulamasında çalışır." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
+  const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
+  if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
+    return json({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const d = await m.cihazDurumu(cihaz);
+  const hak = await desenHakki(env, ayar, cihaz, d.plan);
+  if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Desen okuma şu an kapalı.", hak }, 403);
+  if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük desen hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme desen hakkını kullandın.", hak }, 402);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Desen okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
+  // Her deneme (başarısız okumalar dahil) modele maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır.
+  const gn = gun();
+  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
+  const sayaclar = [artir("toplam"), artir("c:" + cihaz)];
+  if (d.plan === "ucretsiz") sayaclar.push(artir("ip:" + (await ipKimligi(req, env))));
+  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
+  if (toplamN > ayar.desen_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Desen okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
+  if (cihazN > ayar.desen_cihaz_gunluk) return json({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene.", hak }, 429);
+  if (agN > ayar.desen_ag_gunluk) return json({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü desen okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
+  const t0 = Date.now();
+  let r, j;
+  try {
+    r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Atolyem" },
+      body: JSON.stringify({
+        model: ayar.desen_model,
+        messages: [
+          { role: "system", content: DESEN_TALIMAT },
+          { role: "user", content: [{ type: "text", text: `Desenin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
+        ],
+        response_format: { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
+        reasoning: { effort: "low" },
+        max_tokens: 9000,
+        usage: { include: true },
+      }),
+    });
+    j = await r.json().catch(() => ({}));
+  } catch (e) {
+    r = null;
+    j = { error: { message: String(e) } };
+  }
+  let v = null;
+  try {
+    // Şemalı yanıt düz JSON gelir; bazı modeller yine de ```json çiti ekler: ilk "{" ile son "}" arası okunur.
+    const icerik = String(j?.choices?.[0]?.message?.content || "");
+    v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
+  } catch {}
+  const sonuc = r && r.ok && v ? desenTemizle(v) : { ok: false, neden: "Desen şu an okunamadı. Biraz sonra tekrar dener misin?" };
+  ctx.waitUntil(kaydet(env, "desen", { cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.proje.adimlar.length : 0, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+  if (!sonuc.ok) return json({ ok: false, kod: r && r.ok ? "desen_yok" : "model", neden: sonuc.neden, hak });
+  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+  const proje = { ...sonuc.proje, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
+  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
+  return json({ ok: true, proje: { id: "desen-" + id, desen: true, ...proje }, belirsiz: sonuc.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
+}
+
+async function desenSilIstek(req, env) {
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  const id = String(g.id || "").replace(/^desen-/, "");
+  if (!cihazMi(cihaz) || !/^[a-z0-9]{6,24}$/.test(id)) return json({ ok: false }, 400);
+  await env.DB.prepare("UPDATE desen SET veri = NULL WHERE id = ? AND cihaz = ?").bind(id, cihaz).run();
   return json({ ok: true });
 }
 
@@ -827,6 +998,7 @@ export class Merkez extends DurableObject {
       else if (Number.isFinite(Number(String(yeni[k]).replace(",", ".")))) a[k] = Number(String(yeni[k]).replace(",", ".")); // "51,3" de olur, bozuk sayı yazılmaz
     }
     if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
+    if (!["usta", "abone", "hepsi"].includes(a.desen_plan)) a.desen_plan = "usta";
     if (yeni.ses === "-") a.ses = "";
     await this.ctx.storage.put("ayarlar", a);
     return a;
@@ -1059,7 +1231,21 @@ export class Oturum extends DurableObject {
       try { sunucu.close(4003, "proje"); } catch {}
       return;
     }
-    const proje = liste.find((p) => p.id === o.proje) || liste.find((p) => p.id === "serbest") || liste[0];
+    let proje = null;
+    if (o.proje.startsWith("desen-")) {
+      // Kullanıcının kendi deseni: tarif yalnız bu cihazın okuttuğu desenden gelir.
+      const sat = await env.DB.prepare("SELECT veri FROM desen WHERE id = ? AND cihaz = ? AND veri IS NOT NULL").bind(o.proje.slice(6), o.cihaz).first().catch(() => null);
+      try {
+        const v = sat && JSON.parse(sat.veri);
+        if (v && Array.isArray(v.adimlar) && v.adimlar.length) proje = { ...v, id: o.proje, desen: true };
+      } catch {}
+      if (!proje) {
+        gonder({ type: "atolyem.durdu", kod: "desen_yok", neden: "Bu desen artık sunucuda yok. Desenini yeniden okutman gerekiyor." });
+        await m.oturumBitti(o.cihaz, o.id);
+        try { sunucu.close(4004, "desen"); } catch {}
+        return;
+      }
+    } else proje = liste.find((p) => p.id === o.proje) || liste.find((p) => p.id === "serbest") || liste[0];
     o.adim = Math.min(o.adim, Math.max(0, proje.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -1491,7 +1677,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

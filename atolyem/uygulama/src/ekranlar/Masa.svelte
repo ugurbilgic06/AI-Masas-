@@ -3,7 +3,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { aboneMi, davet, dersBaslat, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davet, dersBaslat, desenAcik, desenler, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
   import { SERBEST, yeniMi, type Proje } from "../icerik/tipler";
@@ -127,9 +127,32 @@
     {/each}
   </section>
 
-  {#if serbest}
+  {#if serbest || desenAcik() || desenler().length}
     <section class="bolum son">
       <div class="bolum-bas"><h2 class="h3">Kendi işin</h2></div>
+      {#each desenler() as p (p.id)}
+        <button class="satir proje" onclick={() => git("proje", p)}>
+          <span class="kucuk-foto"><ProjeGorsel proje={p} kare={kareAl(p.id)} /></span>
+          <span class="yazi">
+            <b>{p.baslik}</b>
+            <span class={["mono", { "bitti-yazi": bitti(p) }]}>
+              {#if bitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{meta(p)}
+            </span>
+          </span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      {/each}
+      {#if desenAcik()}
+        <button class="satir proje" onclick={() => git("desen", null)}>
+          <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
+          <span class="yazi">
+            <b>Desenini getir</b>
+            <span class="sade">Desenin fotoğrafını çek, hoca o desenle ders versin.</span>
+          </span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      {/if}
+      {#if serbest}
       <button class="satir proje" onclick={() => dersBaslat(serbest)}>
         <span class="kucuk-foto"><ProjeGorsel proje={serbest} konum="50% 40%" /></span>
         <span class="yazi">
@@ -138,6 +161,7 @@
         </span>
         <Simge ad="sag" boyut={18} />
       </button>
+      {/if}
     </section>
   {/if}
 </div>
@@ -253,6 +277,13 @@
     height: 64px;
     border-radius: 4px;
     overflow: hidden;
+  }
+  .simge-kutu {
+    display: grid;
+    place-items: center;
+    background: var(--beyaz);
+    box-shadow: inset 0 0 0 1px var(--cizgi);
+    color: var(--murekkep);
   }
   .yazi b {
     display: block;

@@ -21,8 +21,38 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
   res.writeHead(404); res.end();
 });
+// Desen okuma (OpenRouter sohbet tamamlama): küçük resimde "desen yok", yoksa hazır bir tarif döner.
+const DESEN = {
+  desen: true, neden: "", baslik: "Deneme atkısı", alt: "Lastik örgüyle başlayan düz atkı", dal: "sis", seviye: "Başlangıç",
+  malzemeler: ["Kalın akrilik ip, 2 yumak", "6 mm şiş"],
+  adimlar: [
+    { baslik: "İlmek atma", anlatim: "Şişe 24 ilmek at.", kontrol: "Şişte 24 ilmek var mı?", hedef: "24 ilmek" },
+    { baslik: "Lastik örgü", anlatim: "1 düz 1 ters, 6 sıra ör.", kontrol: "Düz ve tersler alt alta mı?", hedef: "6 sıra" },
+    { baslik: "Haraşo gövde", anlatim: "Her sırayı düz örerek 120 sıra ör.", kontrol: "Kenarlar düzgün mü?", hedef: "" },
+    { baslik: "İlmek kapatma", anlatim: "Bütün ilmekleri düz örerek kapat.", kontrol: "Son ilmek düğümlendi mi?", hedef: "" },
+  ],
+  belirsiz: ["Sıra sayısı ikinci sayfada tam okunmuyor"],
+};
+function desenOku(req, res) {
+  let govde = "";
+  req.on("data", (c) => (govde += c));
+  req.on("end", () => {
+    let x = {};
+    try { x = JSON.parse(govde); } catch {}
+    const resimler = ((x.messages || [])[1]?.content || []).filter((c) => c.type === "image_url").map((c) => c.image_url.url.length);
+    log("desen", "model=" + x.model, "sema=" + (x.response_format?.json_schema?.name || "yok"), "resim=" + resimler.map((n) => Math.round(n * 0.75 / 1024) + "KB").join(","));
+    const yok = !resimler.length || Math.max(...resimler) < 30000;
+    const icerik = yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir desen göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    setTimeout(() => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ id: "gen-1", model: x.model, choices: [{ message: { role: "assistant", content: JSON.stringify(icerik) } }], usage: { prompt_tokens: 2400, completion_tokens: 900, cost: 0.0213 } }));
+    }, 1200);
+  });
+}
+
 const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
@@ -60,7 +90,7 @@ function baglanti(ws) {
     if (x.type === "session.update") {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
-      { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); }
+      { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/desen fotoğrafından okundu/.test(t)) log("desen-notu"); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }

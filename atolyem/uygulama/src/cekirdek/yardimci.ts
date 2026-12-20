@@ -126,3 +126,10 @@ export function gunAdi(z: Date, simdi: Date): string {
 
 /** "18.30" biçiminde saat. */
 export const saatDakika = (d: Date) => d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+
+/** Resmi en uzun kenarı `enUzun` olacak şekilde küçültür (büyütmez). [genişlik, yükseklik] döner. */
+export function olcek(g: number, y: number, enUzun: number): [number, number] {
+  if (!(g > 0 && y > 0)) return [0, 0];
+  const o = Math.min(1, enUzun / Math.max(g, y));
+  return [Math.max(1, Math.round(g * o)), Math.max(1, Math.round(y * o))];
+}

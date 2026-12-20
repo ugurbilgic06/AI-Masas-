@@ -1,6 +1,7 @@
 <script lang="ts">
   // İlk açılış: önce ne olduğu (tek ekran), sonra veri ve rıza (1.0 ile aynı metinler).
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import { durum, onayVer } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
@@ -45,19 +46,11 @@
         <li>Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</li>
         <li>Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.</li>
       </ul>
-      <label class="kutu">
-        <input type="checkbox" bind:checked={aktarim} />
-        <span class="kare" aria-hidden="true"><Simge ad="tamam" boyut={16} kalinlik={2.6} /></span>
-        <span>
-          <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
-          okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
-        </span>
-      </label>
-      <label class="kutu">
-        <input type="checkbox" bind:checked={yas} />
-        <span class="kare" aria-hidden="true"><Simge ad="tamam" boyut={16} kalinlik={2.6} /></span>
-        <span>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</span>
-      </label>
+      <OnayKutusu bind:checked={aktarim}>
+        <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
+        okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+      </OnayKutusu>
+      <OnayKutusu bind:checked={yas}>18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.</OnayKutusu>
       <p class="kucuk">
         Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.
         <button type="button" class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>Kullanım koşulları</button>
@@ -164,42 +157,6 @@
     height: 6px;
     border-radius: 50%;
     background: var(--murekkep);
-  }
-  .kutu {
-    position: relative;
-    display: grid;
-    grid-template-columns: 26px 1fr;
-    gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid var(--cizgi);
-    font-size: 15.5px;
-    line-height: 1.45;
-    cursor: pointer;
-  }
-  .kutu input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
-  .kare {
-    width: 24px;
-    height: 24px;
-    margin-top: 1px;
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    box-shadow: inset 0 0 0 1.5px var(--murekkep);
-    color: transparent;
-    transition: background var(--hizli) var(--egri);
-  }
-  .kutu input:checked + .kare {
-    background: var(--murekkep);
-    color: var(--beyaz);
-  }
-  .kutu input:focus-visible + .kare {
-    outline: 2px solid var(--murekkep);
-    outline-offset: 3px;
   }
   .bag {
     display: inline;

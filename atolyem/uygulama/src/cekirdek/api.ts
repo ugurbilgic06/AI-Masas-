@@ -15,7 +15,13 @@ export type Durum = {
   rc?: Partial<Record<"ios" | "android", string>>;
   planlar?: { hoca_dk?: number; usta_dk?: number };
   yenilenme?: number;
+  desen?: DesenHakki;
 };
+
+/** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
+ *  (sinirsiz planda bugün için, diğerlerinde deneme hakkı). plan: günlük tavanla okuyabilen planlar. */
+export type DesenHakki = { acik: boolean; kalan?: number; sinirsiz?: boolean; plan?: "usta" | "abone" | "hepsi" };
+export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; proje?: Proje; belirsiz?: string[]; hak?: DesenHakki };
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
@@ -93,6 +99,35 @@ export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonu
     return (await r.json()) as DavetSonucu;
   } catch {
     return null;
+  }
+}
+
+/** Desen fotoğraflarını (JPEG veri adresleri) okutur. Model yarım dakika kadar sürebilir. */
+export async function desenOkut(cihaz: string, gorseller: string[]): Promise<DesenSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 150_000);
+  try {
+    const r = await fetch(`${API}/api/desen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, gorseller }),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: "Desen okunamadı. Bir daha dener misin?" };
+  } catch {
+    return { ok: false, kod: "ag", neden: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+export async function desenSunucudaSil(cihaz: string, id: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${API}/api/desen/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, id }) });
+    return r.ok;
+  } catch {
+    return false;
   }
 }
 

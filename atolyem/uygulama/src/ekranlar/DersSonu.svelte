@@ -137,7 +137,11 @@
   {#if teklif && p}
     <div class="teklif-yer">
       <Teklif
-        baslik={serbest ? "Hocanla çalışmaya devam et." : `Bu projeyi bitirmene yaklaşık ${kalanDk(p)} dakika kaldı.`}
+        baslik={serbest
+          ? "Hocanla çalışmaya devam et."
+          : p.sure_dk
+            ? `Bu projeyi bitirmene yaklaşık ${kalanDk(p)} dakika kaldı.`
+            : `Bu projede ${Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length)} adım kaldı.`}
         aciklama="Abonelikle her ay canlı ders süren olur."
         vazgec={() => git("masa")}
       />
