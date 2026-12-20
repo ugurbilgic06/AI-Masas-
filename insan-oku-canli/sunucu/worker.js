@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.4";
+const SURUM = "0.2.5";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -228,6 +228,7 @@ const TURLER = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".json": "application/json; charset=utf-8",
+  ".woff2": "font/woff2",
 };
 const DOSYALAR = {
   "/": "index.html",
@@ -236,6 +237,8 @@ const DOSYALAR = {
   "/stil.css": "stil.css",
   "/mikrofon.js": "mikrofon.js",
   "/simge.svg": "simge.svg",
+  "/f/hanken-grotesk-latin.woff2": "f/hanken-grotesk-latin.woff2",
+  "/f/hanken-grotesk-latin-ext.woff2": "f/hanken-grotesk-latin-ext.woff2",
   "/gizlilik": "gizlilik.html",
   "/gizlilik.html": "gizlilik.html",
   "/privacy": "gizlilik.html",
@@ -514,7 +517,7 @@ async function statik(env, yol) {
   const uz = ad.slice(ad.lastIndexOf("."));
   const h = new Headers({
     "Content-Type": TURLER[uz] || "application/octet-stream",
-    "Cache-Control": uz === ".html" ? "no-cache" : "public, max-age=300",
+    "Cache-Control": uz === ".html" ? "no-cache" : uz === ".woff2" ? "public, max-age=604800" : "public, max-age=300",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "X-Robots-Tag": "noindex",
