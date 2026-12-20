@@ -1,6 +1,7 @@
 // Atölyem 1.1 mağaza görselleri (Desen defteri): App Store 6,9" (1290×2796) ve 6,3" (1206×2622),
-// Google Play telefon (1080×2160) ve öne çıkan görsel (1024×500). Ekran görüntüleri deneme düzeninden gelir (atolyem/deneme/ekran.mjs).
-// Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/magaza/gorsel-1.1.mjs [ekran klasörü]
+// Google Play telefon (1080×2160) ve öne çıkan görsel (1024×500). Ekran görüntüleri deneme düzeninden gelir:
+// Türkçe atolyem/deneme/ekran.mjs, İngilizce (Willow Workshop) atolyem/deneme/ingilizce.mjs.
+// Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/magaza/gorsel-1.1.mjs [ekran klasörü] [--dil=en]
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,19 +11,33 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
-const EKRAN = process.argv[2] || `${process.env.ATOLYEM_DENEME || "/tmp/atolyem-deneme"}/ekran`;
-const CIKTI = join(BURASI, "gorseller-1.1");
+const ARG = process.argv.slice(2);
+const EN = ARG.includes("--dil=en");
+const DENEME = process.env.ATOLYEM_DENEME || "/tmp/atolyem-deneme";
+const EKRAN = ARG.find((a) => !a.startsWith("--")) || `${DENEME}/${EN ? "ingilizce" : "ekran"}`;
+const CIKTI = join(BURASI, EN ? "gorseller-1.1-en" : "gorseller-1.1");
 const YAZI = join(BURASI, "../uygulama/node_modules/@fontsource-variable");
 mkdirSync(CIKTI, { recursive: true });
 const GECICI = mkdtempSync(join(tmpdir(), "atolyem-magaza-"));
 
-const KARELER = [
+const KARELER_TR = [
   { ekran: "08-canli-altyazi", etiket: "Canlı ders", baslik: "Hocan<br>ilmeklerini görür", alt: "Kamerandan bakar, Türkçe ve sesli anlatır." },
   { ekran: "10-canli-sayac", etiket: "Örgü şeması", baslik: "Sen ör,<br>hocan saysın", alt: "Şema ve ilmek sayacı hep gözünün önünde." },
   { ekran: "09-yakin-cekim", etiket: "Yakın çekim", baslik: "Yakından bak,<br>hatayı yakala", alt: "İşini kameraya yaklaştır, nasıl düzelteceğini söylesin." },
   { ekran: "04-masa-devam", etiket: "7 proje", baslik: "Kaldığın yerden<br>devam et", alt: "Zincirden amigurumiye, adım adım projeler." },
   { ekran: "01-giris", etiket: "İlk ders", baslik: "Hesap yok,<br>hemen başla", alt: "İlk 10 dakika canlı ders ücretsiz." },
 ];
+// İngilizce (Willow Workshop): hocanın yapay zekâ olduğu ilk karede açıkça yazar. Yakın çekim ekranı yerine proje sayfası.
+const KARELER_EN = [
+  { ekran: "07-canli-altyazi", etiket: "Live lesson", baslik: "Your AI teacher<br>sees your stitches", alt: "Watches through your camera, explains out loud." },
+  { ekran: "08-canli-sayac", etiket: "Stitch chart", baslik: "You stitch,<br>it keeps count", alt: "The chart and stitch counter stay in view." },
+  { ekran: "05-proje", etiket: "Projects", baslik: "From first chain<br>to amigurumi", alt: "Step-by-step projects, from beginner up." },
+  { ekran: "04-masa-devam", etiket: "Your table", baslik: "Pick up where<br>you left off", alt: "Your progress is saved on every project." },
+  { ekran: "01-giris", etiket: "First lesson", baslik: "No account,<br>just start", alt: "Your first 10 minutes of live lessons are free." },
+];
+const KARELER = EN ? KARELER_EN : KARELER_TR;
+const NOT = EN ? "Images are illustrative and AI-generated." : "Görüntüler temsilîdir, yapay zekâyla üretildi.";
+const DIL = EN ? "en" : "tr";
 const BOYUTLAR = [
   { ad: "apple", W: 1290, H: 2796 },
   { ad: "apple63", W: 1206, H: 2622 },
@@ -40,7 +55,7 @@ function sayfa(k, W, H) {
   const kisa = H / W < 2.1; // Play (1:2) daha basık: telefon küçülür, yazı biraz küçülür
   const px = (n) => `${Math.round(n * s * (kisa ? 0.94 : 1))}px`;
   const resim = pathToFileURL(join(EKRAN, `${k.ekran}.png`)).href;
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${DIL}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${pathToFileURL(join(YAZI, "archivo/wdth.css")).href}">
 <link rel="stylesheet" href="${pathToFileURL(join(YAZI, "jetbrains-mono/wght.css")).href}">
 <style>
@@ -78,14 +93,17 @@ function sayfa(k, W, H) {
   <p class="alt">${k.alt}</p>
   <div class="serit">${serit}</div>
   <div class="sahne"><div class="telefon"><img src="${resim}" alt=""></div></div>
-  <div class="not">Görüntüler temsilîdir, yapay zekâyla üretildi.</div>
+  <div class="not">${NOT}</div>
 </body></html>`;
 }
 
 // Google Play öne çıkan görsel (1024×500).
 function tanitim() {
   const foto = pathToFileURL(join(BURASI, "../tasarim/gorsel/isin-cilek.jpg")).href;
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8">
+  const m = EN
+    ? { etiket: "Live crochet and knitting lessons", ad: "Willow<br>Workshop", adBoy: 92, alt: "Your AI teacher sees your work.<br>Step by step, out loud.", adim: "STEP", not: "Image is illustrative and AI-generated." }
+    : { etiket: "Canlı örgü ve tığ dersi", ad: "Atölyem", adBoy: 112, alt: "Kameranı aç, usta yanında.<br>Türkçe, sesli, adım adım.", adim: "ADIM", not: "Görüntü temsilîdir, yapay zekâyla üretildi." };
+  return `<!doctype html><html lang="${DIL}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${pathToFileURL(join(YAZI, "archivo/wdth.css")).href}">
 <link rel="stylesheet" href="${pathToFileURL(join(YAZI, "jetbrains-mono/wght.css")).href}">
 <style>
@@ -96,7 +114,7 @@ function tanitim() {
   .etiket { font-family: "JetBrains Mono Variable", monospace; font-weight: 600; font-size: 17px; letter-spacing: .12em; text-transform: uppercase;
     color: #CF3A49; display: flex; align-items: center; gap: 12px; }
   .etiket::before { content: ""; width: 28px; height: 3px; background: #CF3A49; }
-  h1 { font-size: 112px; line-height: .9; font-weight: 780; font-stretch: 74%; letter-spacing: -.012em; margin: 18px 0 14px; }
+  h1 { font-size: ${m.adBoy}px; line-height: .9; font-weight: 780; font-stretch: 74%; letter-spacing: -.012em; margin: 18px 0 14px; }
   .alt { font-size: 31px; line-height: 1.22; color: #67675F; font-weight: 430; margin: 0; }
   .serit { display: flex; gap: 8px; margin-top: 30px; }
   .isaret { width: 34px; height: 34px; display: grid; place-items: center; background: #F6F6F3; }
@@ -112,13 +130,13 @@ function tanitim() {
   .not { position: absolute; left: 64px; bottom: 26px; font-family: "JetBrains Mono Variable", monospace; font-size: 12.5px; color: #67675F; }
 </style></head><body>
   <div class="sol">
-    <div class="etiket">Canlı örgü ve tığ dersi</div>
-    <h1>Atölyem</h1>
-    <p class="alt">Kameranı aç, usta yanında.<br>Türkçe, sesli, adım adım.</p>
+    <div class="etiket">${m.etiket}</div>
+    <h1>${m.ad}</h1>
+    <p class="alt">${m.alt}</p>
     <div class="serit">${serit}</div>
   </div>
-  <div class="foto"><img src="${foto}" alt=""><span class="plaka">ADIM <b>04</b>/10</span></div>
-  <div class="not">Görüntü temsilîdir, yapay zekâyla üretildi.</div>
+  <div class="foto"><img src="${foto}" alt=""><span class="plaka">${m.adim} <b>04</b>/10</span></div>
+  <div class="not">${m.not}</div>
 </body></html>`;
 }
 
