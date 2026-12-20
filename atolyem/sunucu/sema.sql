@@ -11,3 +11,7 @@ CREATE TABLE IF NOT EXISTS odeme (id TEXT PRIMARY KEY, zaman INTEGER, cihaz TEXT
 CREATE INDEX IF NOT EXISTS odeme_zaman ON odeme (zaman);
 -- Tanıtım bağlantısı (/i/kod) tıklamaları: yalnız gün, kod ve platform başına sayı; kişisel veri yok. 400 gün tutulur.
 CREATE TABLE IF NOT EXISTS tiklama (gun TEXT NOT NULL, kod TEXT NOT NULL, platform TEXT NOT NULL, adet INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, kod, platform));
+-- Arkadaş daveti: cihazın davet kodu ve hangi cihazın hangi kodla katıldığı; 365 gün tutulur.
+CREATE TABLE IF NOT EXISTS davet_kod (kod TEXT PRIMARY KEY, cihaz TEXT NOT NULL UNIQUE, zaman INTEGER);
+CREATE TABLE IF NOT EXISTS davet (davetli TEXT PRIMARY KEY, eden TEXT NOT NULL, zaman INTEGER, durum TEXT NOT NULL DEFAULT 'bekliyor', odul INTEGER NOT NULL DEFAULT 0, verildi INTEGER);
+CREATE INDEX IF NOT EXISTS davet_eden ON davet (eden);

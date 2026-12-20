@@ -12,6 +12,8 @@ export type Kayit = {
   ayar: Ayar;
   onay?: { t: number; surum: number };
   son_proje?: string;
+  /** Görülen davet ödülü sayısı (davet edilen + kendi kodu): her ödül bir kez duyurulur. */
+  davet_odul?: number;
 };
 
 const ANAHTAR = "atolyem";

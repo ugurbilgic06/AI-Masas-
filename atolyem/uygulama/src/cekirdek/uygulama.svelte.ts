@@ -2,17 +2,17 @@
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
 import { kareAl, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Durum } from "./api";
+import { davetGetir, davetGonder, durumGetir, ilkDurum, projelerGetir, sunucudaSil, type Davet, type Durum } from "./api";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { disAc, durumCubugu, geriTusu, gorselPaylas, kucult, titres } from "./platform";
+import { disAc, durumCubugu, geriTusu, gorselPaylas, kucult, metinPaylas, titres } from "./platform";
 import { bekle } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import yedek from "../../../web/projeler.json";
 
 export type Ekran = "masa" | "proje" | "ders" | "son" | "abonelik";
-export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | null;
+export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
 
 export const kayit: Kayit = $state(kayitYukle());
 export const durum: Durum = $state(ilkDurum());
@@ -25,6 +25,8 @@ export const ui = $state({
   yuklendi: false,
 });
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, proje: null as Proje | null });
+/** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
+export const davet: Davet = $state({ acik: false });
 /** Paylaşım kartı açıkken hangi proje ve hangi fotoğraf (dersin son karesi) */
 export const paylasim = $state({ proje: null as Proje | null, kare: null as string | null });
 
@@ -101,12 +103,65 @@ export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
   return sonuc;
 }
 
+// ---------- arkadaş daveti ----------
+export const davetDk = () => Math.round((davet.sn ?? 0) / 60);
+/** Davet edenin ödül hakkı sürüyor mu (davetliye ödül her durumda verilir). */
+export const davetHakkiVar = () => davet.acik && (davet.kazanilan ?? 0) < (davet.max ?? 0);
+
+/** Bu cihazın aldığı davet ödüllerinin sayısı (davet ettikleri + kendi girdiği kod). */
+const odulSayisi = (d: Davet) => (d.kazanilan ?? 0) + (d.girdigi === "verildi" ? 1 : 0);
+
+export async function davetYenile() {
+  const d = await davetGetir(kayit.cihaz);
+  if (!d) return;
+  Object.assign(davet, d);
+  if (!d.acik) return;
+  // Yeni ödül (davet ettiğin biri derse başladı ya da senin kodun işledi) bir kez duyurulur.
+  const n = odulSayisi(d);
+  if (n > (kayit.davet_odul ?? 0)) {
+    kayit.davet_odul = n;
+    kaydet();
+    bildir(`Davet ödülün geldi: +${davetDk()} dk canlı ders.`, 5000);
+    void durumYenile();
+  }
+}
+
+export function davetMetni(): string {
+  const dk = davetDk();
+  return `Atölyem'de canlı örgü ve tığ hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına ${davet.kod} yaz; ilk ${Math.max(1, Math.round((davet.esik_sn ?? 120) / 60))} dakikandan sonra ikimize de ${dk}'ar dakika eklenir. https://${SUNUCU}/i/davet`;
+}
+
+export async function davetPaylas() {
+  if (!davet.kod) return;
+  const s = await metinPaylas(davetMetni());
+  if (s === "kopyalandi") bildir("Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.");
+  else if (s === "olmadi") bildir("Paylaşılamadı. Kodunu elle yazabilirsin: " + davet.kod, 5000);
+}
+
+/** Davet kodunu kullanır; sonuç yazısı panelde gösterilir. */
+export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: string }> {
+  const r = await davetGonder(kayit.cihaz, kod);
+  if (!r) return { ok: false, mesaj: "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?" };
+  const { ok, neden, verildi, ...d } = r;
+  if (d.acik !== undefined) Object.assign(davet, d);
+  if (!ok) return { ok: false, mesaj: neden || "Kod kullanılamadı." };
+  titres("basari");
+  if (verildi) {
+    kayit.davet_odul = odulSayisi(davet);
+    kaydet();
+    void durumYenile();
+    return { ok: true, mesaj: `Kod kabul edildi. İkinize de ${davetDk()} dakika eklendi.` };
+  }
+  const esikDk = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
+  return { ok: true, mesaj: `Kod kabul edildi. ${esikDk} dakika ders yapınca ikinize de ${davetDk()} dakika eklenecek.` };
+}
+
 // ---------- açılış ----------
 export async function baslat() {
   icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
   geriTusu(geri);
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
-  const [p] = await Promise.all([projelerGetir(), durumYenile()]);
+  const [p] = await Promise.all([projelerGetir(), durumYenile(), davetYenile()]);
   if (p) {
     icerik.projeler = p;
     projeOnbellekYaz(p);
@@ -178,7 +233,11 @@ function dersBitti(s: Sonuc) {
   ders.etkin = null;
   ders.sonuc = s;
   git("son", p);
-  window.setTimeout(() => void durumYenile(), 1500);
+  window.setTimeout(() => {
+    void durumYenile();
+    // Davetli eşiği bu derste geçtiyse ödül sunucuda verilmiştir.
+    if (davet.girdigi === "bekliyor") void davetYenile();
+  }, 1500);
 }
 
 /** Projenin kalan süresi (dakika): adımların eşit sürdüğü varsayımıyla. */

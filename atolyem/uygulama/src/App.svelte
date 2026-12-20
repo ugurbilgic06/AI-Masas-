@@ -13,7 +13,8 @@
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
-  import { baslat, ders, kayit, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
+  import DavetPaneli from "./paneller/DavetPaneli.svelte";
+  import { baslat, davet, ders, kayit, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
   onMount(() => void baslat());
@@ -48,6 +49,8 @@
     <AdimlarPaneli d={ders.etkin} />
   {:else if ui.panel === "paylas" && paylasim.proje}
     {#key paylasim.proje}<PaylasPaneli />{/key}
+  {:else if ui.panel === "davet" && davet.acik}
+    <DavetPaneli />
   {/if}
 
   {#if ui.bildirim}

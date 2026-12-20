@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.0";
+const SURUM = "0.7.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -29,6 +29,10 @@ const VARSAYILAN = {
   magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir (uygulama yayına girince)
   magaza_android: 0, // 1: tanıtım bağlantısı Android'i Google Play'e gönderir
   apple_pt: "", // App Store kampanya bağlantısının sağlayıcı kodu (pt); App Analytics > Kampanyalar'da yazar
+  davet_sn: 0, // arkadaş daveti: davet edene ve davetliye eklenen süre (sn); 0 kapalı (Mirac'ın onayıyla açılır)
+  davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
+  davet_esik_sn: 120, // davetli bu kadar canlı ders yapınca ikisine süre eklenir
+  davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
 };
 
 const TURLER = {
@@ -211,6 +215,7 @@ const ana = {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
+      if (yol === "/api/davet") return await davetIstek(req, env, url);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
@@ -238,6 +243,8 @@ const ana = {
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ?").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM tiklama WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
+          env.DB.prepare("DELETE FROM davet WHERE zaman < ?").bind(simdi - 365 * 86400e3),
+          env.DB.prepare("DELETE FROM davet_kod WHERE zaman < ? AND cihaz NOT IN (SELECT id FROM cihaz)").bind(simdi - 365 * 86400e3),
         ])
       );
     }
@@ -520,6 +527,107 @@ async function bildirimAl(req, env) {
   return json({ ok: true });
 }
 
+// ---------- arkadaş daveti ----------
+// Her cihazın 6 karakterlik bir kodu olur. Yeni bir cihaz bu kodu girip davet_esik_sn kadar canlı ders yapınca ikisine
+// davet_sn eklenir (davet edene en çok davet_max kez). Kod yalnız yeni cihazda (ilk dersten sonra davet_gun içinde)
+// ve cihaz başına bir kez girilir; kendi kodu ve karşılıklı davet geçmez. davet_sn = 0 iken her şey kapalıdır.
+const DAVET_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // karışan karakterler (I, L, O, 0, 1) yok
+function davetKoduUret() {
+  const b = crypto.getRandomValues(new Uint8Array(6));
+  return Array.from(b, (x) => DAVET_ABC[x % DAVET_ABC.length]).join("");
+}
+const davetKoduTemizle = (ham) => String(ham || "").toLocaleUpperCase("tr").replace(/İ/g, "I").replace(/[^A-Z0-9]/g, "");
+
+async function davetIstek(req, env, url) {
+  const ayar = await merkez(env).ayarlar();
+  if (req.method === "POST") {
+    const g = await req.json().catch(() => ({}));
+    const cihaz = String(g.cihaz || "");
+    if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+    const sonuc = await davetKullan(env, ayar, cihaz, g.kod);
+    return json({ ...(await davetDurumu(env, ayar, cihaz, true)), ...sonuc });
+  }
+  const cihaz = url.searchParams.get("cihaz") || "";
+  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  if (+ayar.davet_sn > 0) await davetKontrol(env, ayar, cihaz).catch((e) => console.log("davet", String(e)));
+  return json({ ok: true, ...(await davetDurumu(env, ayar, cihaz, true)) });
+}
+
+async function davetDurumu(env, ayar, cihaz, olustur = false) {
+  if (!(+ayar.davet_sn > 0)) return { acik: false };
+  const kodBul = () => env.DB.prepare("SELECT kod FROM davet_kod WHERE cihaz = ?").bind(cihaz).first();
+  let k = await kodBul();
+  for (let i = 0; !k && olustur && i < 4; i++) {
+    // Çakışmada (aynı kod ya da aynı anda iki istek) satır eklenmez; yeniden okunur.
+    await env.DB.prepare("INSERT INTO davet_kod (kod, cihaz, zaman) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(davetKoduUret(), cihaz, Date.now()).run();
+    k = await kodBul();
+  }
+  const [say, ben, c] = await Promise.all([
+    env.DB.prepare("SELECT COALESCE(SUM(durum = 'verildi' AND odul > 0), 0) AS verildi, COALESCE(SUM(durum = 'bekliyor'), 0) AS bekliyor FROM davet WHERE eden = ?").bind(cihaz).first(),
+    env.DB.prepare("SELECT durum FROM davet WHERE davetli = ?").bind(cihaz).first(),
+    env.DB.prepare("SELECT ilk FROM cihaz WHERE id = ?").bind(cihaz).first(),
+  ]);
+  const yeni = !c?.ilk || Date.now() - c.ilk < ayar.davet_gun * 86400e3;
+  return {
+    acik: true,
+    sn: +ayar.davet_sn,
+    max: +ayar.davet_max,
+    esik_sn: +ayar.davet_esik_sn,
+    kod: k?.kod ?? null,
+    kazanilan: say?.verildi || 0,
+    bekleyen: say?.bekliyor || 0,
+    girdigi: ben?.durum ?? null, // null: kod girmedi; "bekliyor" ya da "verildi"
+    girebilir: !ben && yeni,
+  };
+}
+
+async function davetKullan(env, ayar, cihaz, ham) {
+  if (!(+ayar.davet_sn > 0)) return { ok: false, neden: "Davet şu an kapalı." };
+  const kod = davetKoduTemizle(ham);
+  if (kod.length !== 6) return { ok: false, neden: "Davet kodu 6 karakter olmalı." };
+  if (!/^[A-Z2-9]{6}$/.test(kod)) return { ok: false, neden: "Bu kod bulunamadı. Harfleri kontrol eder misin?" };
+  const sahip = await env.DB.prepare("SELECT cihaz FROM davet_kod WHERE kod = ?").bind(kod).first();
+  if (!sahip) return { ok: false, neden: "Bu kod bulunamadı. Harfleri kontrol eder misin?" };
+  if (sahip.cihaz === cihaz) return { ok: false, neden: "Kendi kodunu kullanamazsın." };
+  const [ben, c, karsi] = await Promise.all([
+    env.DB.prepare("SELECT 1 AS x FROM davet WHERE davetli = ?").bind(cihaz).first(),
+    env.DB.prepare("SELECT ilk FROM cihaz WHERE id = ?").bind(cihaz).first(),
+    env.DB.prepare("SELECT 1 AS x FROM davet WHERE davetli = ? AND eden = ?").bind(sahip.cihaz, cihaz).first(),
+  ]);
+  if (ben) return { ok: false, neden: "Bu cihazda bir davet kodu zaten kullanıldı." };
+  if (c?.ilk && Date.now() - c.ilk >= ayar.davet_gun * 86400e3) return { ok: false, neden: "Davet kodu yalnız yeni başlayanlar için." };
+  if (karsi) return { ok: false, neden: "Davet ettiğin kişinin kodunu kullanamazsın." };
+  const r = await env.DB.prepare("INSERT INTO davet (davetli, eden, zaman, durum) VALUES (?, ?, ?, 'bekliyor') ON CONFLICT(davetli) DO NOTHING").bind(cihaz, sahip.cihaz, Date.now()).run();
+  if (!r.meta?.changes) return { ok: false, neden: "Bu cihazda bir davet kodu zaten kullanıldı." };
+  return { ok: true, verildi: await davetKontrol(env, ayar, cihaz) };
+}
+
+// Davetli eşiği geçtiyse ödülü bir kez verir. Davet edenin ödülü davet_max'a kadar; sonrası davetliye yine verilir.
+async function davetKontrol(env, ayar, davetli) {
+  const sn = +ayar.davet_sn;
+  if (!(sn > 0)) return false;
+  const d = await env.DB.prepare(
+    "SELECT d.eden, COALESCE(c.kullanilan_sn, 0) AS kullanilan FROM davet d LEFT JOIN cihaz c ON c.id = d.davetli WHERE d.davetli = ? AND d.durum = 'bekliyor'"
+  ).bind(davetli).first();
+  if (!d || d.kullanilan < +ayar.davet_esik_sn) return false;
+  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM davet WHERE eden = ? AND durum = 'verildi' AND odul > 0").bind(d.eden).first();
+  const edeneOdul = (say?.n || 0) < +ayar.davet_max ? sn : 0;
+  const r = await env.DB.prepare("UPDATE davet SET durum = 'verildi', odul = ?, verildi = ? WHERE davetli = ? AND durum = 'bekliyor'").bind(edeneOdul, Date.now(), davetli).run();
+  if (!r.meta?.changes) return false; // başka bir istek az önce verdi
+  await sureEkle(env, davetli, sn);
+  if (edeneOdul) await sureEkle(env, d.eden, edeneOdul);
+  return true;
+}
+
+// Ödül süresi: ücretsiz planda ek_sn'e (tek seferlik havuz), abonede yalnız o abonelik ayına (dönem başı kullanımı kaydırılır).
+async function sureEkle(env, cihaz, sn) {
+  const d = await merkez(env).cihazDurumu(cihaz); // abonede dönem başını tazeler
+  if (d.plan && d.plan !== "ucretsiz") await env.DB.prepare("UPDATE cihaz SET donem_sn0 = COALESCE(donem_sn0, 0) + ? WHERE id = ?").bind(sn, cihaz).run();
+  else
+    await env.DB.prepare("INSERT INTO cihaz (id, ilk, son, ek_sn) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ek_sn = ek_sn + excluded.ek_sn")
+      .bind(cihaz, Date.now(), Date.now(), sn).run();
+}
+
 async function verileriSil(req, env) {
   const g = await req.json().catch(() => ({}));
   const cihaz = String(g.cihaz || "");
@@ -529,6 +637,7 @@ async function verileriSil(req, env) {
   await env.DB.batch([
     env.DB.prepare("UPDATE oturum SET cihaz = 'silindi', proje = NULL WHERE cihaz = ?").bind(cihaz),
     env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
+    env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
   ]);
   return json({ ok: true });
 }
@@ -781,7 +890,8 @@ export class Merkez extends DurableObject {
         sn0 = c.kullanilan_sn || 0;
         await this.env.DB.prepare("UPDATE cihaz SET donem_bas = ?, donem_sn0 = ? WHERE id = ?").bind(bas, sn0, cihaz).run();
       }
-      const hak = (c.plan === "usta" ? a.usta_dk : a.hoca_dk) * 60 + (c.ek_sn || 0);
+      // ek_sn (davet ödülü gibi tek seferlik süre) yalnız ücretsiz havuzdadır; aboneye ödül o abonelik ayına eklenir (sureEkle).
+      const hak = (c.plan === "usta" ? a.usta_dk : a.hoca_dk) * 60;
       const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
       return {
         kalan_sn: Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0)),
@@ -897,6 +1007,13 @@ export class Oturum extends DurableObject {
       gonder({ type: "atolyem.durdu", kod, neden: neden || null });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
       await yaz(true, kod);
+      // Davetliyse ve eşiği geçtiyse ikisine süre eklenir (davet kapalıyken hiçbir şey yapmaz).
+      try {
+        const a = await m.ayarlar();
+        if (+a.davet_sn > 0) await davetKontrol(env, a, o.cihaz);
+      } catch (e) {
+        console.log("davet", String(e));
+      }
     };
 
     // Kullanımı D1'e işler (her 30 sn ve sonda).
@@ -1370,7 +1487,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
@@ -1430,6 +1547,9 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     ),
     q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('hoca', 'usta') AND plan_bitis > ? GROUP BY plan", Date.now()),
   ]);
+  const davetler = await env.DB.prepare(
+    "SELECT COALESCE(SUM(durum = 'verildi'), 0) AS verildi, COALESCE(SUM(durum = 'bekliyor'), 0) AS bekliyor, COALESCE(SUM(CASE WHEN durum = 'verildi' THEN odul END), 0) AS edene_sn, COUNT(DISTINCT eden) AS eden FROM davet WHERE zaman >= ?"
+  ).bind(basMs).first().catch(() => null);
   const tiklama = await q(
     `SELECT kod, COALESCE(SUM(CASE WHEN platform = 'ios' THEN adet END), 0) AS ios, COALESCE(SUM(CASE WHEN platform = 'android' THEN adet END), 0) AS android,
       COALESCE(SUM(CASE WHEN platform = 'masaustu' THEN adet END), 0) AS masaustu, SUM(adet) AS toplam
@@ -1457,7 +1577,7 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     };
   });
   const aktifAbone = { hoca: bul(aktif.map((r) => ({ ...r, g: r.plan })), "hoca").n || 0, usta: bul(aktif.map((r) => ({ ...r, g: r.plan })), "usta").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl }, aktif_abone: aktifAbone, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
@@ -1525,6 +1645,7 @@ function monitorHtml(mon, kod) {
   return `<h2 id="monitor">Gelir monitörü</h2>
 <p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
 <p>Şu an aktif abone: Hoca ${mon.aktif_abone?.hoca || 0}, Usta ${mon.aktif_abone?.usta || 0}.</p>
+<p>Arkadaş daveti (son 14 gün${+mon.ayar?.davet_sn > 0 ? "" : ", şu an kapalı"}): ${mon.davet?.verildi || 0} ödüllendi, ${mon.davet?.bekliyor || 0} bekliyor; ${mon.davet?.eden || 0} kişi davet etti.</p>
 <table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
 <h3>Günlük</h3>
 <table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Ders yapan</th><th>Dakika</th><th>AI $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir TL</th><th>Harcama TL</th></tr>${gunSatir}</table>

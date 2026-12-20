@@ -2,7 +2,7 @@
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, durum, geri, git, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, geri, git, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -51,6 +51,12 @@
     <button class="satir" onclick={abonelikYonet}><span class="dolgu">Aboneliği yönet ya da iptal et</span><Simge ad="disari" boyut={18} /></button>
   {:else if satisMumkun()}
     <button class="satir" onclick={() => git("abonelik")}><span class="dolgu">Abonelik seçenekleri</span><Simge ad="sag" boyut={18} /></button>
+  {/if}
+  {#if davet.acik}
+    {#if davet.girebilir}
+      <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Davet kodum var<small>Arkadaşının kodunu gir, ikinize de {davetDk()}'ar dk.</small></span><Simge ad="sag" boyut={18} /></button>
+    {/if}
+    <button class="satir" onclick={() => panelAc("davet")}><span class="dolgu">Arkadaşını davet et<small>İkinize de {davetDk()}'ar dakika canlı ders.</small></span><Simge ad="sag" boyut={18} /></button>
   {/if}
 
   <h3 class="baslik">Ders</h3>

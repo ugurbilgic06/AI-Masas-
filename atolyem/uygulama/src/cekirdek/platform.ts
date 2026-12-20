@@ -1,5 +1,5 @@
 // Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması, dış bağlantı,
-// görsel paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
+// görsel ve metin paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
 import { eklenti } from "./ortam";
 
@@ -112,4 +112,35 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   a.remove();
   setTimeout(() => URL.revokeObjectURL(adres), 10_000);
   return "indirildi";
+}
+
+/** Metni paylaşım menüsüyle paylaşır (davet kodu). Menü yoksa panoya kopyalar. */
+export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopyalandi"> {
+  const sh = eklenti<Paylasim>("Share");
+  if (sh) {
+    try {
+      await sh.share({ text: metin, dialogTitle: "Paylaş" });
+      return "paylasildi";
+    } catch (e) {
+      return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
+    }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: metin });
+      return "paylasildi";
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return "vazgecildi";
+    }
+  }
+  return (await panoyaKopyala(metin)) ? "kopyalandi" : "olmadi";
+}
+
+export async function panoyaKopyala(metin: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(metin);
+    return true;
+  } catch {
+    return false;
+  }
 }

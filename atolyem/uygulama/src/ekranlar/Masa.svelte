@@ -3,7 +3,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { aboneMi, dersBaslat, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davet, dersBaslat, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
   import { SERBEST, type Proje } from "../icerik/tipler";
@@ -101,6 +101,9 @@
         {#if one.alt}<p class="alt">{one.alt}</p>{/if}
         <span class="meta mono">{meta(one)}</span>
         <button class="dugme" onclick={() => git("proje", one)}>Başla<Simge ad="ileri" boyut={24} /></button>
+        {#if ilkKez && davet.acik && davet.girebilir}
+          <button class="dugme ince" onclick={() => panelAc("davet")}>Davet kodun var mı?</button>
+        {/if}
       {/if}
     </section>
   {/if}

@@ -3,7 +3,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, ders, dersBaslat, durum, git, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -20,6 +20,8 @@
   const engel = ENGEL.includes(s.kod);
   const kota = s.kod === "kota";
   const teklif = $derived(kota && !aboneMi() && satisMumkun());
+  // Ücretsiz süre bitince arkadaş daveti de bir yol (davet edenin ödül hakkı sürüyorsa).
+  const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
 
   const baslik = $derived.by(() => {
     if (kota) return aboneMi() ? "Bu ayki süren doldu." : "Deneme süren bitti.";
@@ -38,7 +40,10 @@
       if (aboneMi()) return `Bu ayki canlı ders süren bitti.${durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : ""}`;
       if (durum.donem === "ay") return "Bu ayki ücretsiz süren bitti. Yeni ayda yenilenir.";
       if (durum.donem === "gun") return "Bugünkü ücretsiz süren bitti. Yarın yenilenir.";
-      return teklif ? "" : "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti.";
+      if (teklif) return "";
+      return davetEt
+        ? `Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de ${davetDk()}'ar dakika eklenir.`
+        : "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti.";
     }
     if (s.neden && s.kod !== "kullanici") return s.neden;
     return "";
@@ -98,6 +103,9 @@
         aciklama="Abonelikle her ay canlı ders süren olur."
         vazgec={() => git("masa")}
       />
+      {#if davetEt}
+        <button class="dugme ince davet" onclick={() => panelAc("davet")}>Ya da arkadaşını davet et: ikinize {davetDk()}'ar dk</button>
+      {/if}
     </div>
   {:else}
     <div class="alt-alan">
@@ -106,6 +114,9 @@
         <button class="dugme ince" onclick={() => git("masa")}>Yeni proje seç</button>
       {:else if !engel && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
+      {:else if davetEt}
+        <button class="dugme" onclick={() => panelAc("davet")}>Arkadaşını davet et<Simge ad="paylas" boyut={24} /></button>
         <button class="dugme ince" onclick={() => git("masa")}>Masaya dön</button>
       {:else}
         <button class="dugme orta" onclick={() => git("masa")}>Masaya dön</button>
@@ -185,5 +196,8 @@
   }
   .bildir {
     font-size: 13.5px;
+  }
+  .davet {
+    margin-top: 8px;
   }
 </style>

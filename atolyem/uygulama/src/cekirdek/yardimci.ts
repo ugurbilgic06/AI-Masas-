@@ -90,3 +90,12 @@ export function vurguRenkleri(hex: string): { vurgu: string; yazi: string; zemin
   const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
   return { vurgu: hexle(r, g, b), yazi, zemin };
 }
+
+/** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). Türkçe klavyedeki i/ı da I olur. */
+export function davetKoduTemizle(ham: string): string {
+  return String(ham || "")
+    .toLocaleUpperCase("tr")
+    .replace(/İ/g, "I")
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 6);
+}

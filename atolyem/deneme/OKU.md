@@ -24,10 +24,12 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node atolyem/deneme/ekran.mjs [çıktı klasörü]
     NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,kota,geri]
     NODE_PATH=$(npm root -g) node atolyem/deneme/paylas.mjs
+    NODE_PATH=$(npm root -g) node atolyem/deneme/davet.mjs
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, proje, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Sonda "ÖZET: n / n geçti" yazar.
 - `paylas.mjs`: "Bitirdim" paylaşım kartı: biten projede kart (dersin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), ders sonunda ilerleme kartı, fotoğrafsız projede "Fotoğraf çek". Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.
+- `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Durdur

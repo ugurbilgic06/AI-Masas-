@@ -63,6 +63,39 @@ export async function bildirGonder(b: Bildirim): Promise<boolean> {
   }
 }
 
+/** Arkadaş daveti: sunucu kapalıysa yalnız { acik: false } döner. */
+export type Davet = {
+  acik: boolean;
+  sn?: number;
+  max?: number;
+  esik_sn?: number;
+  kod?: string | null;
+  kazanilan?: number;
+  bekleyen?: number;
+  girdigi?: "bekliyor" | "verildi" | null;
+  girebilir?: boolean;
+};
+export type DavetSonucu = Davet & { ok: boolean; neden?: string; verildi?: boolean };
+
+export async function davetGetir(cihaz: string): Promise<Davet | null> {
+  try {
+    const r = await fetch(`${API}/api/davet?cihaz=${encodeURIComponent(cihaz)}`, { cache: "no-store" });
+    const j = (await r.json()) as Davet & { ok?: boolean };
+    return j.ok ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonucu | null> {
+  try {
+    const r = await fetch(`${API}/api/davet`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, kod }) });
+    return (await r.json()) as DavetSonucu;
+  } catch {
+    return null;
+  }
+}
+
 export async function sunucudaSil(cihaz: string): Promise<boolean> {
   try {
     const r = await fetch(`${API}/api/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz }) });
