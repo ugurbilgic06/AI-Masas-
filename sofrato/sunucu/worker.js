@@ -45,6 +45,7 @@ const VARSAYILAN = {
   desen_ag_gunluk: 6, // ücretsiz planda aynı ağdan günlük okuma denemesi
   desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
+  anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD); yenilemede yeniden onaylanır
 };
 
 const TURLER = {
@@ -1167,6 +1168,8 @@ export class Merkez extends DurableObject {
     u.searchParams.set("code_challenge", meydan);
     u.searchParams.set("code_challenge_method", "S256");
     u.searchParams.set("key_label", "Sofrato canli şef");
+    // Anahtarın kendi harcama sınırı (OpenRouter tarafında): Mirac 20 Ara 18.28 UTC en çok 20 USD mutfak testi onayladı.
+    u.searchParams.set("limit", String((await this.ayarlar()).anahtar_limit_usd || 20));
     u.searchParams.set("state", durum);
     return u.toString();
   }
