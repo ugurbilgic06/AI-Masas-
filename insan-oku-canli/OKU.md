@@ -19,7 +19,34 @@ yarın 1-2 kişiyle denerim" dedi. Mağazaya gönderim ve satış açma ayrıca 
 - `sunucu/sema.sql`: D1 şeması (`insanoku-canli-db`). Görüntü, ses ya da konuşma metni saklanmaz.
 - `web/`: deneme sayfası (aynı kod uygulamanın web katmanına girecek). Worker bu dosyaları depodan,
   ayarlardaki `web_surum` commit'inden okur (boşsa dal).
-- `deneme/`: yerel deneme (wrangler dev + sahte OpenRouter).
+- `deneme/`: yerel deneme (wrangler dev + sahte OpenRouter + sahte RevenueCat).
+
+## Uygulama kullanıcıları (0.2.0)
+
+Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (yıllık planda da her ay),
+ücretsiz bir kez 5 dk, ek paket 10 dk (99,99 TL) ve 30 dk (249,99 TL), ek dakika 12 ay geçerli.
+
+- Uygulama erişim kodu göndermez: `cihaz` (uygulamanın ürettiği rastgele kimlik, 16-64 harf/rakam/tire)
+  ve varsa `uye` (İnsan Oku sunucusunun ürettiği üyelik kimliği = RevenueCat appUserID) gönderir.
+  WebSocket: `/api/canli?cihaz=..&uye=..&platform=ios|android&dil=tr|en&senaryo=..`.
+- `/api/hak?cihaz=..&uye=..&platform=..&dil=..[&yokla=1]`: kalan dakikalar (`ucretsiz_kalan_sn`, `plan`,
+  `ek_kalan_sn`, `toplam_kalan_sn`), `kod`/`neden` (açılamıyorsa), `urunler` (satış açıksa).
+  Satın alma ya da geri yüklemeden hemen sonra `yokla=1` ile çağrılır. CORS: yalnız uygulama kökenleri.
+- Plan ve ek paketler uygulamanın beyanından değil, RevenueCat `GET /v1/subscribers/{uye}` (genel SDK
+  anahtarı, `rc_ios`/`rc_android`) ile okunur. Okuma 60 sn önbellekte; yoklamada en sık 3 sn'de bir.
+  Ultra yetkisi Pro'dan önce gelir. Plan kullanımı aboneliğin köküne (mağaza + ürün + ilk satın alma)
+  yazılır: geri yüklemeyle başka üyeliğe geçen abonelik o ayın dakikalarını sıfırlamaz. Ek paket her
+  RevenueCat işlem kimliğiyle bir kez eklenir; satın alma başka üyeliğe taşınırsa kalanı da taşınır.
+- Süre şu sırayla düşülür: ücretsiz deneme, plan (abonelik ayı), ek paket (bitişi en yakın önce).
+  Aynı hesapla ikinci cihazda eşzamanlı prova açılmaz.
+- Kötüye kullanım sınırları: ağ başına günde `ag_ucretsiz_sn` ücretsiz (sayaç DO deposunda, günlük tuzlu
+  IP özetiyle), bütün ücretsiz denemeler için günde `ucretsiz_gunluk_sn`, hepsi için `gunluk_tavan_sn`.
+- Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
+  açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
+- Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
+  (tam kullanımda Ultra yıllık zarar edebilir, buradan izlenir).
+- D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
+  `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
 ## Hoca kuralları
 
@@ -44,10 +71,13 @@ gider; oturum talimatı (kurallar) her yanıtta korunur.
 cd deneme
 npm i -g wrangler   # ya da npx
 NODE_PATH=<ws paketinin node_modules'u> node sahte-model.cjs &
+node sahte-rc.cjs &   # sahte RevenueCat (8792): test-pro-aylik-0001, test-ultra-yillik-0001, test-ek-0001 ...
 wrangler d1 execute DB --local --file ../sunucu/sema.sql
 wrangler dev --local --port 8787 --test-scheduled
 curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "kodlar=TEST01:12:Yerel"
 # tarayıcı: http://127.0.0.1:8787/?k=TEST01
+# uygulama yolu: ayarlarda uygulama_acik=1, rc_ios=appl_yerel; sonra
+# curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
 ```
 
 ## Kurulum (Cloudflare API, kod yazmadan)
@@ -70,6 +100,7 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
 - `{"is":"oz_test","kod":"<test kodu>","dil":"tr","senaryo":"gorusme","kare_url":"<OpenRouter görsel adresi>","sorular":["..."]}`:
   gerçek modelle prova; sonuç `tur='oz_test'` (hocanın sözleri, ekran notları, karne, dakika maliyeti).
 - `{"is":"yol_test","yol":"/"}`: sitenin bir yolunu içeriden dener.
+- `{"is":"hak_test","cihaz":"...","uye":"...","platform":"ios","yokla":true}`: uygulama haklarını (RevenueCat dahil) dener.
 - `{"is":"getir","ad":"...","url":"<depo adresi>"}`: yayın için dosya alır.
 
 ## Mağaza sürümü için sonraki adımlar (onay gerekir)
@@ -77,4 +108,5 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
 - İnsan Oku uygulamasının web katmanına bu sayfanın eklenmesi (Capacitor; kamera ve mikrofon izin metinleri).
 - Gizlilik metni, App Store gizlilik etiketi ve Play veri güvenliği formunun güncellenmesi
   (kamera, ses, üçüncü taraf yapay zekâ; Apple 5.1.2(i) açık izin ekranı).
-- Pro/Ultra dakika hakları (RevenueCat), NZ ve ABD'de hukuk görüşüne kadar kapalı.
+- Ek paket ürünleri (`com.insanoku.app.canli10`, `com.insanoku.app.canli30`) iki mağazada ve RevenueCat'te.
+- Canlı hoca NZ ve ABD'de hukuk görüşüne kadar kapalı.
