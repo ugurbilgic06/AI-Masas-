@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.9.3";
+const SURUM = "0.10.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -46,6 +46,8 @@ const VARSAYILAN = {
   desen_ag_gunluk: 6, // ücretsiz planda aynı ağdan günlük okuma denemesi
   desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
+  atolye_durum: "", // 1.2 atölyeler: web/atolyeler.json'daki durumu ezer, örnek "dikis=deneme" (acik / deneme / kapali); örgü hep açık; "-" temizler
+  atolye_deneme: "", // iç deneme kodları, örnek "dikis=KOD" (en az 6 karakter); kodu giren cihaz deneme durumundaki atölyeyi görür; "-" temizler
 };
 
 const TURLER = {
@@ -139,6 +141,165 @@ async function projeler(env) {
   return v;
 }
 
+// ---------- atölyeler ve vitrin (1.2) ----------
+// Atölyeler web/atolyeler.json'dan gelir: örgü ve tığ hep açıktır ve kataloğu web/projeler.json'dır (1.0 ve 1.1
+// /api/projeler'i parametresiz çağırır). Başka bir atölye kapalı başlar; deneme durumunda yalnız deneme kodunu giren
+// cihaz görür. Durum ve kodlar yönetim ayarlarındadır (atolye_durum, atolye_deneme), depo açık olduğu için dosyada değil.
+const ORGU = { id: "orgu", ad: "Örgü ve tığ", kisa: "Örgü", durum: "acik", projeler: "web/projeler.json", hoca: ORGU_HOCA };
+const VARSAYILAN_RAFLAR = [{ tur: "devam" }, { tur: "kategoriler" }, { tur: "liste", id: "tum", baslik: "Bütün projeler", kosul: {} }, { tur: "kendi" }];
+const RAF_TURLERI = new Set(["devam", "kendi", "kategoriler", "liste", "tek", "kalip"]);
+let atolyeOnbellek = null;
+const katalogOnbellek = new Map();
+
+const metinMi = (x, en = 400) => typeof x === "string" && x.trim().length > 0 && x.length <= en;
+
+/** atolyeler.json'daki listeyi doğrular: bozuk ya da eksik atölye atlanır, örgü her zaman ilk sıradadır. */
+function atolyeleriDuzenle(liste) {
+  const cikti = [];
+  for (const a of Array.isArray(liste) ? liste : []) {
+    if (!a || !/^[a-z0-9-]{2,30}$/.test(a.id || "") || cikti.some((x) => x.id === a.id) || !metinMi(a.ad, 40)) continue;
+    const kategoriler = (Array.isArray(a.kategoriler) ? a.kategoriler : [])
+      .filter((k) => k && /^[a-z0-9-]{2,30}$/.test(k.id || "") && metinMi(k.ad, 40))
+      .map((k) => ({ id: k.id, ad: k.ad }));
+    const raflar = Array.isArray(a.raflar) ? a.raflar.filter((r) => r && RAF_TURLERI.has(r.tur)).slice(0, 20) : null;
+    const ortak = { ad: a.ad, kisa: metinMi(a.kisa, 20) ? a.kisa : a.ad, renk: /^#[0-9a-fA-F]{6}$/.test(a.renk || "") ? a.renk : null, kategoriler, raflar };
+    if (a.id === "orgu") {
+      cikti.unshift({ ...ORGU, ...ortak, durum: "acik" });
+      continue;
+    }
+    const hoca = a.hoca && HOCA_ALANLARI.every((k) => metinMi(a.hoca[k], 600)) ? Object.fromEntries(HOCA_ALANLARI.map((k) => [k, a.hoca[k].trim()])) : null;
+    if (!hoca || !/^web\/[\w\/-]+\.json$/.test(a.projeler || "") || a.projeler.includes("..")) continue;
+    cikti.push({ id: a.id, ...ortak, durum: ["acik", "deneme"].includes(a.durum) ? a.durum : "kapali", projeler: a.projeler, hoca });
+  }
+  if (!cikti.length || cikti[0].id !== "orgu") cikti.unshift({ ...ORGU, kategoriler: [], raflar: null, renk: null });
+  return cikti;
+}
+
+async function atolyeler(env) {
+  if (atolyeOnbellek && Date.now() - atolyeOnbellek.t < 120e3) return atolyeOnbellek.v;
+  let v = null;
+  try {
+    const r = await fetch(KAYNAK + "/web/atolyeler.json", { cf: { cacheTtl: 60, cacheEverything: true } });
+    if (r.ok) v = atolyeleriDuzenle((await r.json()).atolyeler);
+  } catch {}
+  if (!v) v = atolyeOnbellek ? atolyeOnbellek.v : atolyeleriDuzenle([]); // dosya alınamazsa yalnız örgü
+  atolyeOnbellek = { t: Date.now(), v };
+  return v;
+}
+
+/** "a=1, b=2" biçimindeki ayarı haritaya çevirir. */
+function ayarHaritasi(metin) {
+  const h = new Map();
+  for (const parca of String(metin || "").split(",")) {
+    const i = parca.indexOf("=");
+    if (i > 0) h.set(parca.slice(0, i).trim(), parca.slice(i + 1).trim());
+  }
+  return h;
+}
+
+function atolyeDurumu(at, ayar) {
+  if (at.id === "orgu") return "acik";
+  const d = ayarHaritasi(ayar.atolye_durum).get(at.id) || at.durum;
+  return ["acik", "deneme", "kapali"].includes(d) ? d : "kapali";
+}
+
+function atolyeGorunur(at, ayar, deneme) {
+  const d = atolyeDurumu(at, ayar);
+  if (d === "acik") return true;
+  if (d !== "deneme") return false;
+  const kod = ayarHaritasi(ayar.atolye_deneme).get(at.id);
+  return !!kod && kod.length >= 6 && typeof deneme === "string" && deneme.trim() === kod;
+}
+
+/** Cihazın görebildiği atölyeyi bulur; yoksa null. */
+async function atolyeBul(env, ayar, id, deneme) {
+  return (await atolyeler(env)).find((a) => a.id === id && atolyeGorunur(a, ayar, deneme)) || null;
+}
+
+async function atolyeProjeleri(env, at) {
+  if (at.id === "orgu") return projeler(env);
+  const o = katalogOnbellek.get(at.projeler);
+  if (o && Date.now() - o.t < 120e3) return o.v;
+  const r = await fetch(KAYNAK + "/" + at.projeler, { cf: { cacheTtl: 60, cacheEverything: true } });
+  if (!r.ok) {
+    if (o) return o.v;
+    throw new Error(at.projeler + " alınamadı " + r.status);
+  }
+  const v = (await r.json()).projeler;
+  if (!Array.isArray(v) || !v.length) throw new Error(at.projeler + " boş ya da bozuk");
+  katalogOnbellek.set(at.projeler, { t: Date.now(), v });
+  return v;
+}
+
+const kategorisi = (p) => (Array.isArray(p.kategori) ? p.kategori : p.kategori ? [p.kategori] : []);
+
+function yeniProje(p, simdi = Date.now()) {
+  const m = String(p.eklendi || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const fark = simdi - Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  return fark >= 0 && fark < 14 * 86400e3;
+}
+
+function kosulUyar(p, k) {
+  if (Array.isArray(k.seviye) && !k.seviye.includes(p.seviye)) return false;
+  if (+k.sure_dk_en_cok > 0 && !(+p.sure_dk > 0 && +p.sure_dk <= +k.sure_dk_en_cok)) return false;
+  if (Array.isArray(k.kategori) && !kategorisi(p).some((x) => k.kategori.includes(x))) return false;
+  if (Array.isArray(k.etiket) && !(Array.isArray(p.etiket) ? p.etiket : []).some((x) => k.etiket.includes(x))) return false;
+  if (k.yeni && !yeniProje(p)) return false;
+  return true;
+}
+
+/** Atölyenin raflarını katalogla çözer: listeler proje kimliklerine dönüşür, boş raf ve kapalı bayraklı raf düşer.
+ *  devam, kendi ve kalip uygulamada çizilir (cihazdaki ilerleme ve desenlerle); sunucu yalnız sırayı ve başlığı verir. */
+function raflariCoz(at, liste, ayar) {
+  const katalog = (Array.isArray(liste) ? liste : []).filter((p) => p && typeof p.id === "string" && p.id !== "serbest" && Array.isArray(p.adimlar) && p.adimlar.length);
+  const varMi = new Set(katalog.map((p) => p.id));
+  const kategoriler = (at.kategoriler || [])
+    .map((k) => ({ ...k, sayi: katalog.filter((p) => kategorisi(p).includes(k.id)).length }))
+    .filter((k) => k.sayi > 0);
+  const raflar = [];
+  const metin = (x, en) => (metinMi(x, en) ? x : null);
+  for (const r of at.raflar || VARSAYILAN_RAFLAR) {
+    if (r.bayrak && !(+ayar[r.bayrak] > 0)) continue;
+    const ortak = { tur: r.tur, id: /^[a-z0-9-]{1,30}$/.test(r.id || "") ? r.id : r.tur, baslik: metin(r.baslik, 60), alt: metin(r.alt, 120) };
+    if (r.tur === "kategoriler") {
+      if (kategoriler.length) raflar.push(ortak);
+    } else if (r.tur === "tek") {
+      if (varMi.has(r.proje)) raflar.push({ ...ortak, proje: r.proje });
+    } else if (r.tur === "liste") {
+      let ids = Array.isArray(r.projeler) ? r.projeler.filter((id, i, a) => varMi.has(id) && a.indexOf(id) === i) : katalog.filter((p) => kosulUyar(p, r.kosul || {})).map((p) => p.id);
+      if (+r.en_cok > 0) ids = ids.slice(0, +r.en_cok);
+      if (ids.length >= Math.max(1, +r.en_az || 1)) raflar.push({ ...ortak, projeler: ids });
+    } else raflar.push(ortak);
+  }
+  return { kategoriler, raflar };
+}
+
+/** 1.2 ana sayfası: görünür atölyeler, seçilen atölyenin kategorileri ve rafları. Proje içeriği /api/projeler'dedir. */
+async function vitrin(env, url) {
+  const ayar = await merkez(env).ayarlar();
+  const deneme = (url.searchParams.get("deneme") || "").slice(0, 60);
+  const gorunur = (await atolyeler(env)).filter((a) => atolyeGorunur(a, ayar, deneme));
+  const at = gorunur.find((a) => a.id === url.searchParams.get("atolye")) || gorunur[0];
+  const { kategoriler, raflar } = raflariCoz(at, await atolyeProjeleri(env, at), ayar);
+  return json({
+    ok: true,
+    surum: 1,
+    atolye: at.id,
+    atolyeler: gorunur.map((a) => ({ id: a.id, ad: a.ad, kisa: a.kisa, renk: a.renk, durum: atolyeDurumu(a, ayar) })),
+    kategoriler,
+    raflar,
+  });
+}
+
+async function projelerIstek(env, url) {
+  const istenen = url.searchParams.get("atolye");
+  if (!istenen || istenen === "orgu") return json({ projeler: await projeler(env) });
+  const at = await atolyeBul(env, await merkez(env).ayarlar(), istenen, (url.searchParams.get("deneme") || "").slice(0, 60));
+  if (!at) return json({ ok: false, projeler: [] }, 404);
+  return json({ projeler: await atolyeProjeleri(env, at) });
+}
+
 // ---------- hoca talimatı ----------
 function adimMetni(proje, i) {
   const a = proje.adimlar[i];
@@ -146,27 +307,39 @@ function adimMetni(proje, i) {
   return `${i + 1}. adım: ${a.baslik}. Anlatım: ${a.anlatim} Kontrol et: ${a.kontrol}${a.hedef ? ` Hedef: ${a.hedef}.` : ""}`;
 }
 
-function talimat(proje, adim, devam, ozet) {
+// Talimatın atölyeye göre değişen satırları. Örgü ve tığ bugünkü talimatın birebir aynısıdır; başka atölyeler
+// bu beş alanı web/atolyeler.json'daki "hoca" nesnesinde taşır (eksikse atölye açılmaz).
+const ORGU_HOCA = {
+  rol: "örgü, tığ işi ve amigurumi",
+  usta_dili: "zincir, sık iğne, yarım çubuk, çubuk, arttırma, eksiltme, sihirli halka, ilmek, sıra, tur, ilmek atma, şiş, düz ilmek, ters ilmek, haraşo, yün iğnesi, ilmek işaretleyici",
+  sayim: "İlmek ya da zincir sayman gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Sayıdan emin olmadığını açıkça söyle.",
+  ornek: "2. tur: her ilmeğe 2 sık = 12 ilmek",
+  guvenlik: "Makas ve iğne kullanılırken gerektiğinde dikkatli olmasını hatırlat.",
+};
+const HOCA_ALANLARI = Object.keys(ORGU_HOCA);
+
+function talimat(proje, adim, devam, ozet, hoca = ORGU_HOCA) {
+  const h = hoca || ORGU_HOCA;
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}`).join("\n");
-  return `Sen Atölyem uygulamasının canlı el işi hocasısın. Kullanıcıya telefonunun kamerasından bakarak örgü, tığ işi ve amigurumi öğretiyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+  return `Sen Atölyem uygulamasının canlı el işi hocasısın. Kullanıcıya telefonunun kamerasından bakarak ${h.rol} öğretiyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
 - Türkçe, sıcak, sabırlı ve sade konuş. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının denemesini bekle. Uzun ders anlatma.
-- Usta dilini kullan: zincir, sık iğne, yarım çubuk, çubuk, arttırma, eksiltme, sihirli halka, ilmek, sıra, tur, ilmek atma, şiş, düz ilmek, ters ilmek, haraşo, yün iğnesi, ilmek işaretleyici.
+- Usta dilini kullan: ${h.usta_dili}.
 - Kullanıcıyı küçük başarılarda kısa ve içten öv. Abartma.
 
 Görüntü kuralları:
 - Kameradan birkaç saniyede bir kare görüyorsun. Yalnız gördüğünü söyle. Görüntü bulanık, karanlık ya da uzaksa tahmin etme: "İşini biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
-- İlmek ya da zincir sayman gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Sayıdan emin olmadığını açıkça söyle.
+- ${h.sayim}
 - Hata görürsen nazikçe ve somut söyle: neyin yanlış olduğunu ve nasıl düzeltileceğini tek bir adım olarak anlat.
 - Kullanıcının yüzü, evi ya da kişisel eşyaları hakkında yorum yapma.
 
 Ders düzeni:
 - Adım adım ilerle. Bir adımın kontrolünü görmeden sonrakine geçme. Kullanıcı adımı doğru yaptığında kısaca öv ve adimi_tamamla aracını çağır; araç sana sıradaki adımı söyler, onu kısaca anlat.
-- Sayıları, tekrar kalıplarını ve hedefleri ekrana_yaz aracıyla ekrana da yaz (örnek: "2. tur: her ilmeğe 2 sık = 12 ilmek"). Kısa yaz.
+- Sayıları, tekrar kalıplarını ve hedefleri ekrana_yaz aracıyla ekrana da yaz (örnek: "${h.ornek}"). Kısa yaz.
 - Sayaç gerekiyorsa sayac_guncelle aracını kullan.
 - El işi dışındaki konulara girme; nazikçe derse dön. Tıbbi, hukuki ya da tehlikeli işlerde yardım etme.
-- Makas ve iğne kullanılırken gerektiğinde dikkatli olmasını hatırlat.
+- ${h.guvenlik}
 
 Proje: ${proje.baslik}
 Seviye: ${proje.seviye}
@@ -205,10 +378,10 @@ const ARACLAR = [
   },
 ];
 
-function oturumAyari(proje, adim, devam, ayar, ozet) {
+function oturumAyari(proje, adim, devam, ayar, ozet, hoca) {
   const s = {
     type: "realtime",
-    instructions: talimat(proje, adim, devam, ozet),
+    instructions: talimat(proje, adim, devam, ozet, hoca),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
     tools: ARACLAR,
@@ -233,7 +406,8 @@ const ana = {
       if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
-      if (yol === "/api/projeler") return json({ projeler: await projeler(env) });
+      if (yol === "/api/projeler") return await projelerIstek(env, url);
+      if (yol === "/api/vitrin") return await vitrin(env, url);
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
@@ -1067,6 +1241,8 @@ export class Merkez extends DurableObject {
     if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
     if (!["usta", "abone", "hepsi"].includes(a.desen_plan)) a.desen_plan = "usta";
     if (yeni.ses === "-") a.ses = "";
+    if (yeni.atolye_durum === "-") a.atolye_durum = "";
+    if (yeni.atolye_deneme === "-") a.atolye_deneme = "";
     await this.ctx.storage.put("ayarlar", a);
     return a;
   }
@@ -1240,6 +1416,9 @@ export class Oturum extends DurableObject {
       ip: q.get("_ip") || "",
       id: q.get("_id") || "",
       proje: (q.get("proje") || "serbest").slice(0, 40),
+      // 1.2: örgü dışındaki atölyenin dersi (1.0 ve 1.1 göndermez: örgü).
+      atolye: /^[a-z0-9-]{2,30}$/.test(q.get("atolye") || "") ? q.get("atolye") : "orgu",
+      deneme: (q.get("deneme") || "").slice(0, 60),
       adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
       devam: q.get("devam") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
@@ -1337,8 +1516,17 @@ export class Oturum extends DurableObject {
     s.model = ayar.model;
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
     let liste;
+    // Örgü dışındaki atölye (1.2): cihaz o atölyeyi görebiliyorsa onun kataloğu ve hoca satırları kullanılır.
+    const atolye = o.atolye !== "orgu" && !o.proje.startsWith("desen-") ? await atolyeBul(env, ayar, o.atolye, o.deneme).catch(() => null) : null;
+    if (o.atolye !== "orgu" && !o.proje.startsWith("desen-") && !atolye) {
+      gonder({ type: "atolyem.durdu", kod: "atolye", neden: "Bu atölye şu an kapalı." });
+      await m.oturumBitti(o.cihaz, o.id);
+      try { sunucu.close(4003, "atolye"); } catch {}
+      return;
+    }
+    const hoca = atolye ? atolye.hoca : ORGU_HOCA;
     try {
-      liste = await projeler(env);
+      liste = atolye ? await atolyeProjeleri(env, atolye) : await projeler(env);
     } catch (e) {
       gonder({ type: "atolyem.durdu", kod: "proje", neden: "Ders bilgisi alınamadı. Biraz sonra tekrar dene." });
       await m.oturumBitti(o.cihaz, o.id);
@@ -1397,7 +1585,7 @@ export class Oturum extends DurableObject {
     }
     yukari = r.webSocket;
     yukari.accept();
-    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet)));
+    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca)));
     let yukariBasla = Date.now();
     let hazir = false;
     const hazirOl = () => {
@@ -1671,7 +1859,7 @@ export class Oturum extends DurableObject {
       const b = (s.bekleyen = { ws: yeni, coz, hata: null });
       const sure = setTimeout(() => coz(true), 2500); // bazı modeller session.updated göndermez
       dinle(yeni);
-      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap())));
+      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap(), hoca)));
       await hazirBekle;
       clearTimeout(sure);
       s.bekleyen = null;
@@ -2135,7 +2323,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
