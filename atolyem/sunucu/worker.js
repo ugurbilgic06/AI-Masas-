@@ -145,7 +145,8 @@ async function projeler(env) {
 // Atölyeler web/atolyeler.json'dan gelir: örgü ve tığ hep açıktır ve kataloğu web/projeler.json'dır (1.0 ve 1.1
 // /api/projeler'i parametresiz çağırır). Başka bir atölye kapalı başlar; deneme durumunda yalnız deneme kodunu giren
 // cihaz görür. Durum ve kodlar yönetim ayarlarındadır (atolye_durum, atolye_deneme), depo açık olduğu için dosyada değil.
-const ORGU = { id: "orgu", ad: "Örgü ve tığ", kisa: "Örgü", durum: "acik", projeler: "web/projeler.json", hoca: ORGU_HOCA };
+// hoca alanı çağrı anında eklenir: ORGU_HOCA aşağıda, talimat bölümünde tanımlı.
+const ORGU = { id: "orgu", ad: "Örgü ve tığ", kisa: "Örgü", durum: "acik", projeler: "web/projeler.json" };
 const VARSAYILAN_RAFLAR = [{ tur: "devam" }, { tur: "kategoriler" }, { tur: "liste", id: "tum", baslik: "Bütün projeler", kosul: {} }, { tur: "kendi" }];
 const RAF_TURLERI = new Set(["devam", "kendi", "kategoriler", "liste", "tek", "kalip"]);
 let atolyeOnbellek = null;
@@ -164,14 +165,14 @@ function atolyeleriDuzenle(liste) {
     const raflar = Array.isArray(a.raflar) ? a.raflar.filter((r) => r && RAF_TURLERI.has(r.tur)).slice(0, 20) : null;
     const ortak = { ad: a.ad, kisa: metinMi(a.kisa, 20) ? a.kisa : a.ad, renk: /^#[0-9a-fA-F]{6}$/.test(a.renk || "") ? a.renk : null, kategoriler, raflar };
     if (a.id === "orgu") {
-      cikti.unshift({ ...ORGU, ...ortak, durum: "acik" });
+      cikti.unshift({ ...ORGU, hoca: ORGU_HOCA, ...ortak, durum: "acik" });
       continue;
     }
     const hoca = a.hoca && HOCA_ALANLARI.every((k) => metinMi(a.hoca[k], 600)) ? Object.fromEntries(HOCA_ALANLARI.map((k) => [k, a.hoca[k].trim()])) : null;
     if (!hoca || !/^web\/[\w\/-]+\.json$/.test(a.projeler || "") || a.projeler.includes("..")) continue;
     cikti.push({ id: a.id, ...ortak, durum: ["acik", "deneme"].includes(a.durum) ? a.durum : "kapali", projeler: a.projeler, hoca });
   }
-  if (!cikti.length || cikti[0].id !== "orgu") cikti.unshift({ ...ORGU, kategoriler: [], raflar: null, renk: null });
+  if (!cikti.length || cikti[0].id !== "orgu") cikti.unshift({ ...ORGU, hoca: ORGU_HOCA, kategoriler: [], raflar: null, renk: null });
   return cikti;
 }
 
