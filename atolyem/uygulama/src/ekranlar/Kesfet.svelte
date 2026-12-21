@@ -243,7 +243,7 @@
     line-height: 1.42;
   }
 
-  .ilk .dugme {
+  .ilk > .dugme {
     margin-top: 6px;
     justify-content: flex-start;
     padding-left: 0;
