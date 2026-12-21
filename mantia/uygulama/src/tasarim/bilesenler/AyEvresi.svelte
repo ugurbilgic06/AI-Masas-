@@ -25,15 +25,22 @@
 </svg>
 
 <style>
-  .karanlik {
-    fill: var(--gok);
-  }
-  .aydinlik {
-    fill: #efdcae;
-  }
-  .kenar {
-    fill: none;
-    stroke: color-mix(in srgb, #efdcae 45%, transparent);
-    stroke-width: 0.6;
-  }
+svg {
+  flex: none;
+  overflow: visible;
+}
+
+.karanlik {
+  fill: var(--ay-karanlik);
+}
+
+.aydinlik {
+  fill: var(--ay);
+}
+
+.kenar {
+  fill: none;
+  stroke: var(--gok-altin-cizgi);
+  stroke-width: 0.46;
+}
 </style>

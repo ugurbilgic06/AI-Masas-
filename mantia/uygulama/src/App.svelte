@@ -110,41 +110,57 @@
 </div>
 
 <style>
-  /* Kaydırma .ekran'ın içinde olur: kökün yüksekliği belirli olmalı. */
-  .kok {
-    height: 100%;
-  }
-  .kapali {
-    display: grid;
-    place-items: center;
-    text-align: center;
-  }
-  .kapali .icerik {
-    display: grid;
-    justify-items: center;
-    gap: 16px;
-    max-width: 440px;
-  }
-  .kapali p {
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .bildirim {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: calc(24px + var(--alt));
-    z-index: 60;
-    padding: 13px 16px;
-    border-radius: 12px;
-    background: var(--murekkep);
-    color: var(--kagit);
-    font-size: 15px;
-    line-height: 1.35;
-    text-align: center;
-  }
-  .bildirim.menulu {
-    bottom: calc(var(--menu) + 12px);
-  }
+.kok {
+  height: 100%;
+  min-height: 0;
+}
+
+.kapali {
+  display: grid;
+  place-items: center;
+  padding-bottom: var(--alt);
+  text-align: center;
+}
+
+.kapali .icerik {
+  display: grid;
+  justify-items: center;
+  gap: 1.375rem;
+  max-width: 29rem;
+  padding-block: 2rem;
+}
+
+.kapali p {
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bildirim {
+  position: fixed;
+  z-index: 60;
+  right: var(--kenar);
+  bottom: calc(1.5rem + var(--alt));
+  left: var(--kenar);
+  width: fit-content;
+  max-width: min(32rem, calc(100% - 2 * var(--kenar)));
+  margin-inline: auto;
+  padding: 0.9375rem 1.125rem;
+  border: 1px solid var(--sinir);
+  border-radius: 1rem;
+  background: var(--murekkep);
+  box-shadow: var(--yuksek-golge);
+  color: var(--kagit);
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.bildirim.menulu {
+  bottom: calc(var(--menu) + 0.875rem);
+}
 </style>

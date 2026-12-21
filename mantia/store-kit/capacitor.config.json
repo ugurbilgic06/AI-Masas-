@@ -3,11 +3,11 @@
   "appName": "Mantia",
   "webDir": "www",
   "server": { "androidScheme": "https", "iosScheme": "capacitor", "hostname": "localhost" },
-  "ios": { "contentInset": "never", "backgroundColor": "#14111C", "allowsLinkPreview": false },
-  "android": { "backgroundColor": "#14111C" },
+  "ios": { "contentInset": "never", "backgroundColor": "#101421", "allowsLinkPreview": false },
+  "android": { "backgroundColor": "#101421" },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#14111C", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#14111C", "overlaysWebView": false },
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#101421", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#101421", "overlaysWebView": false },
     "LocalNotifications": { "smallIcon": "ic_stat_mantia", "iconColor": "#C9A45C" }
   }
 }

@@ -1,6 +1,7 @@
 // Mantia ekranları (Playwright, vite dev'deki window.__mantia kancasıyla), iPhone 13 boyutunda (390×844, 2x).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı klasörü]
-// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, sen, ilk, canli. EKRAN_ADRES başka sürümü çeker.
+// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, sen, ilk, canli. EKRAN_ADRES başka sürümü,
+// EKRAN_GORUNUM=acik gündüz görünümünü çeker (varsayılan koyu).
 import { createRequire } from "node:module";
 const require = createRequire("/opt/");
 let chromium;
@@ -12,10 +13,10 @@ mkdirSync(CIKTI, { recursive: true });
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
 const simdi = Date.now();
-await ctx.addInitScript((t) => {
+await ctx.addInitScript(([t, g]) => {
   localStorage.setItem("mantia", JSON.stringify({
     cihaz: "deneme-cihaz-0001",
-    ayar: { kamera: "environment", kulaklik: false, rehber: "selene" },
+    ayar: { kamera: "environment", kulaklik: false, rehber: "selene", gorunum: g },
     onay: { t, surum: 1 },
     profil: { ad: "Ava", dogumAdi: "Ava Marie Collins", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } },
     kisiler: [{ id: "k1", ad: "Sam", iliski: "partner", dogum: { tarih: "1992-03-02", saat: "21:10", yer: { ad: "New York", ulke: "US", eyalet: "NY", enlem: 40.7128, boylam: -74.006, tz: "America/New_York" } } }],
@@ -25,7 +26,7 @@ await ctx.addInitScript((t) => {
       { id: "d3", tur: "kahve", zaman: t - 86400e3 * 12, dk: 7, ozet: "A bird near the rim: news is coming soon.", semboller: [{ ad: "Bird", anlam: "news, a message" }, { ad: "Ring", anlam: "a promise or commitment" }] },
     ],
   }));
-}, simdi);
+}, [simdi, process.env.EKRAN_GORUNUM || "koyu"]);
 const s = await ctx.newPage();
 s.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
 s.on("console", (m) => { if (m.type() === "error") console.log("KONSOL:", m.text().slice(0, 200)); });

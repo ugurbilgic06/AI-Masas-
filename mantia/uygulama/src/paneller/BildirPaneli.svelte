@@ -48,30 +48,58 @@
 </Yaprak>
 
 <style>
-  .aciklama {
-    margin-bottom: 10px;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-  .yuv {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    border: 1.5px solid var(--soluk);
-    border-radius: 50%;
-    transition: border var(--hizli) var(--egri);
-  }
-  .yuv.sec {
-    border: 6px solid var(--vurgu);
-  }
-  textarea {
-    margin: 8px 0 14px;
-  }
-  .kriz {
-    margin-top: 16px;
-    color: var(--ikincil);
-    font-size: 13px;
-    line-height: 1.5;
-  }
+.aciklama {
+  margin-bottom: 0.875rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.yuv {
+  display: grid;
+  flex: 0 0 1.375rem;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--sinir);
+  border-radius: 50%;
+  background: var(--beyaz);
+}
+
+.yuv::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--vurgu-sinir);
+  content: "";
+  transform: scale(0);
+  transition: transform var(--hizli) var(--egri);
+}
+
+.yuv.sec {
+  border-color: var(--vurgu-sinir);
+}
+
+.yuv.sec::after {
+  transform: scale(1);
+}
+
+textarea {
+  margin: 1.125rem 0;
+}
+
+.dugme.orta {
+  width: 100%;
+}
+
+.kriz {
+  margin-top: 1.375rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--cizgi);
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
 </style>

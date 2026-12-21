@@ -80,10 +80,10 @@ export function karsitlik(a: string, b: string): number {
 export const VARSAYILAN_VURGU = "#C9A45C";
 
 /** Gece (varsayılan) sayfa zemini: temel.css --kagit ile aynı. */
-export const GECE_ZEMIN = "#14111C";
+export const GECE_ZEMIN = "#101421";
 /** Gündüz (parşömen) sayfa zemini. */
-export const GUNDUZ_ZEMIN = "#F6F1E7";
-export const KAMERA_CUBUK = "#000000";
+export const GUNDUZ_ZEMIN = "#F6F0E5";
+export const KAMERA_CUBUK = "#080D17";
 
 /**
  * Vurgu rengini arayüze uygun hâle getirir: yazı için zeminde en az 4,6:1 karşıtlık sağlayan tonu ve çok

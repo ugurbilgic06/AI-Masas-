@@ -34,23 +34,27 @@
 </svg>
 
 <style>
-  .bos {
-    fill: none;
-    stroke: var(--cizgi);
-    stroke-width: 1.2;
-    stroke-dasharray: 3 3;
-  }
-  .cizgi {
-    fill: var(--vurgu);
-  }
-  .degisen {
-    fill: var(--kagit);
-    stroke: var(--vurgu-yazi);
-    stroke-width: 2;
-  }
-  .degisen-x {
-    stroke: var(--vurgu-yazi);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-  }
+.bos {
+  fill: none;
+  stroke: var(--sinir);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.cizgi {
+  fill: var(--vurgu-yazi);
+}
+
+.degisen {
+  fill: var(--kagit);
+  stroke: var(--vurgu-yazi);
+  stroke-width: 2;
+}
+
+.degisen-x {
+  fill: none;
+  stroke: var(--vurgu-yazi);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
 </style>

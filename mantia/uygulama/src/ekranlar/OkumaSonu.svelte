@@ -32,6 +32,7 @@
     if (s.kod === "arka_plan") return t("Reading paused.");
     if (engel) return t("The reading stopped.");
     if (s.ozet) return t("Your reading");
+    if (s.sureDk === 1) return t("1 minute with {0}", rehber.ad);
     if (s.sureDk > 0) return t("{0} minutes with {1}", s.sureDk, rehber.ad);
     return t("Reading ended.");
   })();
@@ -165,137 +166,196 @@
 </div>
 
 <style>
-  .son {
-    padding-bottom: calc(28px + var(--alt));
-  }
-  .sag {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .govde {
-    padding-bottom: 12px;
-  }
-  .aciklama {
-    margin-top: 10px;
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .kare {
-    width: 100%;
-    max-height: 340px;
-    margin-top: 20px;
-    border-radius: 20px;
-    object-fit: cover;
-  }
-  .kartlar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 22px;
-  }
-  .altigram {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 22px;
-    padding: 16px;
-  }
-  .altigram div {
-    display: grid;
-    gap: 4px;
-  }
-  .hanzi {
-    color: var(--vurgu-yazi);
-    font-size: 34px;
-    line-height: 1;
-  }
-  .altigram b {
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 560;
-  }
-  .altigram small {
-    color: var(--ikincil);
-    font-size: 14px;
-  }
-  .ozet {
-    margin: 24px 0 0;
-    padding: 18px 18px 16px;
-    border-inline-start: 3px solid var(--vurgu);
-    border-radius: 0 16px 16px 0;
-    background: var(--vurgu-zemin);
-  }
-  .ozet blockquote {
-    margin: 0;
-    font-family: var(--baslik);
-    font-size: 19px;
-    font-weight: 420;
-    line-height: 1.5;
-    white-space: pre-line;
-    text-wrap: pretty;
-  }
-  .ozet figcaption {
-    margin-top: 10px;
-    color: var(--vurgu-yazi);
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .semboller {
-    display: grid;
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .semboller li {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 10px;
-    color: var(--vurgu-yazi);
-  }
-  .semboller b {
-    display: block;
-    color: var(--murekkep);
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .semboller small {
-    display: block;
-    margin-top: 2px;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-  .not {
-    padding: 16px;
-  }
-  .not-baslik {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    color: var(--vurgu-yazi);
-  }
-  .not-baslik b {
-    color: var(--murekkep);
-    font-size: 16px;
-  }
-  .not-eylem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-  }
-  .eylemler {
-    display: grid;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .bildir {
-    justify-self: center;
-    color: var(--ikincil);
-    font-size: 14px;
-    text-decoration: none;
-  }
+.son {
+  padding-bottom: calc(2rem + var(--alt));
+}
+
+.sag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.sag .etiket {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.govde {
+  padding-top: 0.5rem;
+  padding-bottom: 0.75rem;
+}
+
+.aciklama {
+  margin-top: 0.75rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.kare {
+  width: 100%;
+  max-height: min(46dvh, 24rem);
+  margin-top: 1.375rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.5rem;
+  background: var(--kamera);
+  object-fit: contain;
+}
+
+.kartlar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.altigram {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-top: 1.5rem;
+  padding: 1.125rem;
+}
+
+.altigram div {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hanzi {
+  color: var(--vurgu-yazi);
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+.altigram b {
+  font-family: var(--baslik);
+  font-size: 1.3125rem;
+  font-weight: 520;
+  line-height: 1.25;
+}
+
+.altigram small {
+  color: var(--ikincil);
+  font-size: 1rem;
+}
+
+.ozet {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  background: var(--sicak-kart);
+  box-shadow: var(--kart-golge);
+}
+
+.ozet::before {
+  display: block;
+  width: 2.375rem;
+  height: 2px;
+  margin-bottom: 0.875rem;
+  border-radius: 99px;
+  background: var(--vurgu-sinir);
+  content: "";
+}
+
+.ozet blockquote {
+  font-family: var(--baslik);
+  font-size: 1.3125rem;
+  font-weight: 440;
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.ozet figcaption {
+  margin-top: 0.875rem;
+  color: var(--vurgu-yazi);
+  font-size: 0.9375rem;
+  font-weight: 680;
+}
+
+.semboller {
+  margin-top: 0.625rem;
+}
+
+.semboller li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  color: var(--vurgu-yazi);
+}
+
+.semboller li + li {
+  border-top: 1px solid var(--cizgi);
+}
+
+.semboller b {
+  display: block;
+  color: var(--murekkep);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.semboller small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.not {
+  padding: 1.125rem;
+}
+
+.not-baslik {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+  color: var(--vurgu-yazi);
+}
+
+.not-baslik b {
+  color: var(--murekkep);
+  font-size: 1rem;
+}
+
+.not-eylem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.not-eylem .dugme {
+  background: var(--vurgu-zemin);
+}
+
+.not-eylem .dugme:disabled {
+  background: var(--pasif);
+}
+
+.eylemler {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.875rem;
+}
+
+.bildir {
+  justify-self: center;
+  color: var(--ikincil);
+  font-size: 1rem;
+}
 </style>

@@ -241,139 +241,176 @@
 </div>
 
 <style>
-  .ust-baslik {
-    flex: 1;
-    overflow: hidden;
-    font-weight: 700;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .icerik {
-    padding-bottom: calc(36px + var(--alt));
-  }
-  .bos {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 48px;
-    text-align: center;
-  }
-  .bos :global(svg) {
-    color: var(--vurgu-yazi);
-  }
-  .bos p,
-  .tanitim {
-    color: var(--ikincil);
-    line-height: 1.55;
-  }
-  .baslik {
-    margin-top: 14px;
-  }
-  .tanitim {
-    margin-top: 6px;
-  }
-  .cift {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px;
-    text-align: center;
-  }
-  .cift > :global(svg) {
-    color: var(--vurgu-yazi);
-  }
-  .kisi-sutun {
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    min-width: 0;
-  }
-  .kisi-sutun .ust-yazi {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .isaret.buyuk {
-    color: var(--vurgu-yazi);
-    font-size: 46px;
-    line-height: 1.1;
-  }
-  .kisi-sutun small {
-    color: var(--ikincil);
-    font-size: 13.5px;
-  }
-  .iliski {
-    margin-top: 10px;
-    text-align: center;
-  }
-  .ton {
-    margin-top: 18px;
-    padding: 16px;
-  }
-  .ton p {
-    margin-top: 6px;
-    color: var(--ikincil);
-    line-height: 1.55;
-  }
-  .glif.uyumlu {
-    background: color-mix(in srgb, #6f9be0 22%, transparent);
-    color: #8fb2ea;
-  }
-  .glif.gergin {
-    background: color-mix(in srgb, #d9695a 22%, transparent);
-    color: #e8897c;
-  }
-  .glif.kucuk-yazi {
-    flex-basis: 40px;
-    border-radius: 15px;
-    font-size: 12.5px;
-    font-weight: 750;
-  }
-  .derin {
-    display: grid;
-    justify-items: start;
-    gap: 8px;
-    padding: 18px;
-  }
-  .derin p {
-    font-size: 16.5px;
-    line-height: 1.6;
-    white-space: pre-line;
-  }
-  .genis {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-  }
-  .kisiler {
-    display: grid;
-    gap: 8px;
-    margin-top: 20px;
-  }
-  .kisi {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    width: 100%;
-    padding: 13px 14px;
-    color: var(--murekkep);
-    text-align: start;
-  }
-  .kisi b {
-    font-size: 16px;
-  }
-  .buyuk-glif {
-    flex-basis: 44px;
-    height: 44px;
-    font-size: 22px;
-  }
-  .ekle {
-    margin-top: 18px;
-  }
-  .orta {
-    text-align: center;
-  }
+.icerik {
+  padding-bottom: calc(2.25rem + var(--alt));
+}
+
+.bos {
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  margin-top: 2rem;
+  padding: 2.625rem 1.25rem 1.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.625rem;
+  background: var(--bos-isik), var(--beyaz);
+  box-shadow: var(--kart-golge);
+  text-align: center;
+}
+
+.bos :global(svg) {
+  margin-bottom: 0.375rem;
+  color: var(--vurgu-yazi);
+}
+
+.bos p,
+.tanitim {
+  max-width: 44ch;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bos .dugme {
+  max-width: 22rem;
+  margin-top: 0.625rem;
+}
+
+.baslik {
+  margin-top: 0.875rem;
+}
+
+.tanitim {
+  margin-top: 0.75rem;
+}
+
+.cift {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.625rem 0.75rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 1.5rem;
+  background: var(--ay-sahne);
+  box-shadow: var(--gok-golge);
+  color: var(--gok-yazi);
+  text-align: center;
+}
+
+.cift > :global(svg) {
+  color: var(--gok-altin);
+}
+
+.kisi-sutun {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.kisi-sutun .ust-yazi {
+  max-width: 100%;
+  color: var(--gok-altin);
+  overflow-wrap: anywhere;
+}
+
+.isaret.buyuk {
+  display: grid;
+  place-items: center;
+  width: 4.375rem;
+  height: 4.375rem;
+  border: 1px solid var(--gok-parlak);
+  border-radius: 50%;
+  background: var(--gok-yuzey);
+  color: var(--gok-altin);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.kisi-sutun small {
+  color: var(--gok-ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.iliski {
+  margin-top: 0.875rem;
+  text-align: center;
+}
+
+.ton {
+  margin-top: 1.25rem;
+  padding: 1.1875rem;
+}
+
+.ton p {
+  margin-top: 0.625rem;
+  color: var(--ikincil);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.glif.kucuk-yazi {
+  flex-basis: 2.75rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 710;
+}
+
+.derin {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+  padding: 1.25rem;
+}
+
+.derin p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.kisiler {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.kisi {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 1.0625rem 1rem;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.kisi b {
+  font-family: var(--baslik);
+  font-size: 1.3125rem;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+}
+
+.buyuk-glif {
+  flex-basis: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+}
+
+.ekle {
+  margin-top: 1.25rem;
+}
+
+.orta {
+  text-align: center;
+}
 </style>

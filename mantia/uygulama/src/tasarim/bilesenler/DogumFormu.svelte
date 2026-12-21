@@ -107,58 +107,88 @@
 </div>
 
 <style>
-  .saat-satiri {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .saat-satiri .alan {
-    flex: 1;
-    min-width: 0;
-  }
-  .saat-satiri .alan:disabled {
-    opacity: 0.45;
-  }
-  .saat-satiri .cip {
-    min-height: 52px;
-    padding-inline: 14px;
-    border-radius: 13px;
-  }
-  .secili {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 58px;
-    padding: 10px 14px;
-    color: var(--murekkep);
-    font-size: 16px;
-    font-weight: 620;
-  }
-  .secili :global(svg) {
-    color: var(--vurgu-yazi);
-  }
-  .sonuclar {
-    margin-top: 8px;
-    overflow: hidden;
-  }
-  .sonuclar li + li {
-    border-top: 1px solid var(--cizgi);
-  }
-  .sonuclar button {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    width: 100%;
-    min-height: 54px;
-    padding: 10px 15px;
-    text-align: start;
-  }
-  .sonuclar b {
-    font-size: 16px;
-    font-weight: 660;
-  }
-  .sonuclar small {
-    color: var(--ikincil);
-    font-size: 13.5px;
-  }
+.saat-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.625rem;
+}
+
+.saat-satiri .alan {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.saat-satiri .cip {
+  flex: 0 1 auto;
+  min-height: 3.375rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--kucuk-yaricap);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.saat-satiri .cip.altin {
+  border-color: var(--vurgu-sinir);
+  background: var(--vurgu-zemin);
+}
+
+.secili {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.875rem;
+  padding: 0.75rem 0.9375rem;
+  color: var(--murekkep);
+  font-size: 1rem;
+  font-weight: 630;
+}
+
+.secili :global(svg) {
+  color: var(--vurgu-yazi);
+}
+
+.secili .bag {
+  flex: 0 1 auto;
+  max-width: 35%;
+}
+
+.sonuclar {
+  margin-top: 0.625rem;
+  overflow: hidden;
+  box-shadow: var(--yuksek-golge);
+}
+
+.sonuclar li + li {
+  border-top: 1px solid var(--cizgi);
+}
+
+.sonuclar button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 3.625rem;
+  padding: 0.875rem 1rem;
+  text-align: start;
+}
+
+.sonuclar button:focus-visible {
+  outline-offset: -3px;
+}
+
+.sonuclar button:not(:disabled):active {
+  background: var(--keten);
+}
+
+.sonuclar b {
+  font-size: 1rem;
+  font-weight: 680;
+}
+
+.sonuclar small {
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.35;
+}
 </style>

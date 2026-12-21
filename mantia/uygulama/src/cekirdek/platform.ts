@@ -25,7 +25,7 @@ const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
 let sonCubuk = "";
 /** Üst çubuk: canlı okumada kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */
-export function durumCubugu(koyu: boolean, zemin = "#14111C") {
+export function durumCubugu(koyu: boolean, zemin = "#101421") {
   const renk = zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");

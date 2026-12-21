@@ -151,160 +151,217 @@
 {/if}
 
 <style>
-  .ekran {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
+.ekran {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.akis {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 2rem;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+}
+
+.ust-cubuk .bos,
+.ust-cubuk > span:first-child {
+  flex: 0 0 44px;
+}
+
+.h1 {
+  max-width: 17ch;
+  margin-top: 0.5rem;
+}
+
+.giris-notu {
+  max-width: 52ch;
+  margin-top: 0.875rem;
+  margin-bottom: 1.5rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hata {
+  margin-top: 0.625rem;
+  color: var(--tehlike);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.numeroloji {
+  margin-top: 0.875rem;
+  text-align: start;
+}
+
+.alt-alan {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
+}
+
+.acilis {
+  display: block;
+  overflow-y: auto;
+  padding-top: 0;
+}
+
+.sahne {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(17rem, 39dvh, 27rem);
+  overflow: hidden;
+  padding: calc(var(--ust) + 2rem) 0.875rem 2rem;
+  border-radius: 0 0 2.25rem 2.25rem;
+  background: var(--gok-sahne);
+  color: var(--gok-yazi);
+}
+
+.sahne-icerik {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.625rem;
+  width: 100%;
+  max-width: 34rem;
+  --vurgu-yazi: var(--gok-altin);
+}
+
+.sahne-icerik .ust-yazi {
+  text-align: center;
+}
+
+.uclu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  width: 100%;
+  text-align: center;
+}
+
+.uclu li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  animation: belir 600ms var(--egri) both;
+}
+
+.uclu li:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.uclu li:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.buyuk {
+  display: grid;
+  place-items: center;
+  width: 4.125rem;
+  height: 4.125rem;
+  border: 1px solid var(--gok-parlak);
+  border-radius: 50%;
+  background: var(--gok-yuzey);
+  color: var(--gok-altin);
+  font-size: 2.375rem;
+}
+
+.soluk {
+  color: var(--gok-soluk);
+}
+
+.uclu b {
+  max-width: 100%;
+  font-family: var(--baslik);
+  font-size: clamp(1.0625rem, 4.75vw, 1.5rem);
+  font-weight: 510;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.uclu small {
+  color: var(--gok-ikincil);
+  font-size: 0.8125rem;
+  font-weight: 670;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes belir {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
   }
+}
+
+.ozet {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+.cumle {
+  font-family: var(--baslik);
+  font-size: 1.3125rem;
+  font-weight: 430;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.diger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.diger div {
+  padding: 1rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.125rem;
+  background: var(--kart-isik);
+  box-shadow: var(--kart-golge);
+}
+
+.diger dt {
+  color: var(--ikincil);
+  font-size: 0.875rem;
+  font-weight: 640;
+  line-height: 1.3;
+}
+
+.diger dd {
+  margin-top: 0.4375rem;
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.acilis .alt-alan {
+  position: sticky;
+  bottom: 0;
+}
+
+@media (max-height: 540px) {
+  .form-ekrani {
+    overflow-y: auto;
+  }
+
   .akis {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding-bottom: 28px;
-    overscroll-behavior: contain;
+    flex-shrink: 0;
+    overflow: visible;
   }
-  .ust-cubuk .bos,
-  .ust-cubuk > span:first-child {
-    width: 44px;
+
+  .acilis .alt-alan {
+    position: static;
   }
-  .geri {
-    margin-inline-start: -8px;
-  }
-  .h1 {
-    max-width: 16ch;
-    margin-top: 4px;
-  }
-  .giris-notu {
-    margin-top: 10px;
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .hata {
-    margin-top: 8px;
-    color: var(--tehlike);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .numeroloji {
-    margin-top: 16px;
-    text-decoration: none;
-  }
-  .alt-alan {
-    display: grid;
-    gap: 8px;
-    text-align: center;
-  }
-  .alt-alan small {
-    color: var(--ikincil);
-    font-size: 13px;
-  }
-  .acilis {
-    padding-top: 0;
-  }
-  .sahne {
-    position: relative;
-    display: grid;
-    flex: none;
-    place-items: center;
-    min-height: clamp(280px, 46dvh, 460px);
-    overflow: hidden;
-    padding: calc(var(--ust) + 28px) 12px 30px;
-    border-radius: 0 0 32px 32px;
-    background:
-      radial-gradient(120% 70% at 50% 115%, #3a2c55 0%, transparent 62%),
-      linear-gradient(180deg, #0b0911 0%, #1a1527 100%);
-    color: var(--gok-yazi);
-  }
-  .sahne-icerik {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 22px;
-    width: 100%;
-    --vurgu-yazi: #e3c27f;
-  }
-  .uclu {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
-  }
-  .uclu li {
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    animation: belir 700ms var(--egri) both;
-  }
-  .uclu li:nth-child(2) {
-    animation-delay: 180ms;
-  }
-  .uclu li:nth-child(3) {
-    animation-delay: 360ms;
-  }
-  .buyuk {
-    color: #e9cc8e;
-    font-size: 46px;
-    line-height: 1.1;
-  }
-  .soluk {
-    opacity: 0.5;
-  }
-  .uclu b {
-    font-family: var(--baslik);
-    font-size: 21px;
-    font-weight: 520;
-  }
-  .uclu small {
-    color: #b9afc8;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  @keyframes belir {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
-  .ozet {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding-top: 24px;
-    padding-bottom: 20px;
-  }
-  .cumle {
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 420;
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
-  .diger {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin: 22px 0 0;
-  }
-  .diger div {
-    padding: 13px 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 14px;
-    background: var(--beyaz);
-  }
-  .diger dt {
-    color: var(--ikincil);
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .diger dd {
-    margin-top: 4px;
-    font-size: 16px;
-    font-weight: 680;
-  }
+}
 </style>

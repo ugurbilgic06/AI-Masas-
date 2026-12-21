@@ -198,101 +198,166 @@
 </div>
 
 <style>
-  .bas {
-    padding-top: 22px;
-  }
-  .profil {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    margin-top: 16px;
-    padding: 16px;
-    color: var(--murekkep);
-    text-align: start;
-  }
+.profil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.375rem;
+  padding: 1.25rem 1rem;
+  text-align: start;
+}
+
+.profil:has(.uclu) {
+  border-color: var(--gok-ince);
+  background: var(--ay-sahne);
+  box-shadow: var(--gok-golge);
+  color: var(--gok-yazi);
+}
+
+.profil:has(.uclu):not(:disabled):active {
+  background: var(--ay-sahne);
+}
+
+.uclu {
+  display: grid;
+  flex: 1 1 13rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.uclu > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.uclu .isaret {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 50%;
+  color: var(--gok-altin);
+  font-size: 1.75rem;
+}
+
+.uclu small {
+  max-width: 100%;
+  color: var(--gok-ikincil);
+  font-size: 0.875rem;
+  font-weight: 590;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.duzenle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--gok-ince);
+  color: var(--gok-altin);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.grup-baslik {
+  margin-bottom: 0.75rem;
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  font-weight: 710;
+  letter-spacing: 0.105em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.satir.ic {
+  padding-inline: 1rem;
+}
+
+.grup > .satir.ic:last-child {
+  border-bottom: 0;
+}
+
+.rehber-yuz {
+  display: grid;
+  flex: 0 0 2.25rem;
+  place-items: center;
+}
+
+.vurgu .dolgu {
+  color: var(--vurgu-yazi);
+  font-weight: 690;
+}
+
+.saat {
+  min-width: 0;
+  max-width: 50%;
+  min-height: 44px;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--sinir);
+  border-radius: 0.75rem;
+  background: var(--kagit);
+  color: var(--murekkep);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.secimli {
+  flex-wrap: wrap;
+  row-gap: 0.875rem;
+}
+
+.secimli .dolgu {
+  flex: 1 1 9.5rem;
+}
+
+.secimli .segment {
+  display: grid;
+  width: 100%;
+  margin-inline-start: auto;
+}
+
+.segment button {
+  padding-inline: 0.5rem;
+}
+
+.sil .dolgu {
+  color: var(--tehlike);
+}
+
+.sil .glif {
+  background: var(--tehlike-zemin);
+  color: var(--tehlike);
+}
+
+.sil.onay {
+  border-radius: var(--yaricap);
+  background: var(--tehlike-zemin);
+}
+
+@media (min-width: 600px) {
   .uclu {
-    display: flex;
-    gap: 18px;
+    max-width: 24rem;
   }
-  .uclu > span {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-  }
-  .uclu .isaret {
-    color: var(--vurgu-yazi);
-    font-size: 28px;
-    line-height: 1.1;
-  }
-  .uclu small {
-    color: var(--ikincil);
-    font-size: 12.5px;
-    font-weight: 650;
-  }
+
   .duzenle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--vurgu-yazi);
-    font-size: 14px;
-    font-weight: 650;
+    width: auto;
+    padding-top: 0;
+    border-top: 0;
   }
-  .grup-baslik {
-    margin-bottom: 8px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .satir.ic {
-    padding-inline: 14px;
-  }
-  .grup > .satir.ic:last-child {
-    border-bottom: 0;
-  }
-  .glif {
-    flex-basis: 30px;
-  }
-  .rehber-yuz {
-    display: grid;
-    flex: 0 0 30px;
-    place-items: center;
-  }
-  .vurgu .dolgu {
-    color: var(--vurgu-yazi);
-  }
-  .saat {
-    min-height: 40px;
-    padding: 6px 10px;
-    border: 1px solid var(--cizgi);
-    border-radius: 10px;
-    background: var(--kagit);
-    color: var(--murekkep);
-    font: inherit;
-  }
-  .segment button {
-    min-width: 0;
-    padding-inline: 10px;
-    font-size: 13px;
-  }
-  .secimli {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  .secimli .dolgu {
-    flex: 1 1 150px;
-    overflow-wrap: normal;
-  }
+
   .secimli .segment {
-    margin-inline-start: auto;
+    width: auto;
+    min-width: 14rem;
   }
-  .sil .dolgu {
-    color: var(--tehlike);
-  }
-  .sil:not(.onay) .dolgu {
-    color: var(--murekkep);
-  }
+}
 </style>

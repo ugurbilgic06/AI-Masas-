@@ -21,20 +21,24 @@
 </svg>
 
 <style>
-  svg {
-    color: var(--vurgu);
-    overflow: hidden;
-    flex: none;
+svg {
+  flex: 0 1 3.625rem;
+  min-width: 2rem;
+  overflow: hidden;
+  color: inherit;
+}
+
+.akan {
+  animation: ak 1.15s linear infinite;
+}
+
+.nokta {
+  animation: ak 1.5s linear infinite;
+}
+
+@keyframes ak {
+  to {
+    transform: translateX(-14px);
   }
-  .akan {
-    animation: ak 0.9s linear infinite;
-  }
-  .nokta {
-    animation: ak 1.2s linear infinite;
-  }
-  @keyframes ak {
-    to {
-      transform: translateX(-14px);
-    }
-  }
+}
 </style>

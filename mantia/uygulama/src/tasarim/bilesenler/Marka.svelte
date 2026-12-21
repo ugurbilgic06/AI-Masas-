@@ -8,25 +8,28 @@
 </span>
 
 <style>
-  .marka {
-    display: inline-block;
-    color: var(--vurgu-yazi);
-    font-family: var(--baslik);
-    font-weight: 480;
-    font-optical-sizing: auto;
-    letter-spacing: 0.04em;
-    line-height: 1;
-  }
-  .i {
-    position: relative;
-  }
-  .i svg {
-    position: absolute;
-    top: -0.06em;
-    left: 50%;
-    width: 0.34em;
-    height: 0.34em;
-    fill: currentColor;
-    transform: translateX(-46%) rotate(-18deg);
-  }
+.marka {
+  display: inline-block;
+  color: var(--vurgu-yazi);
+  font-family: var(--baslik);
+  font-weight: 460;
+  font-optical-sizing: auto;
+  line-height: 1.05;
+  letter-spacing: 0.022em;
+  white-space: nowrap;
+}
+
+.i {
+  position: relative;
+}
+
+.i svg {
+  position: absolute;
+  top: -0.045em;
+  left: 50%;
+  width: 0.31em;
+  height: 0.31em;
+  fill: var(--vurgu-yazi);
+  transform: translateX(-50%) rotate(-22deg);
+}
 </style>

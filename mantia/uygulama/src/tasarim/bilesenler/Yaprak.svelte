@@ -50,101 +50,110 @@
 </dialog>
 
 <style>
-  dialog {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: var(--saydam);
-    color: var(--murekkep);
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--saydam);
+  color: var(--murekkep);
+  overscroll-behavior: contain;
+}
 
+dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  justify-items: center;
+}
+
+dialog::backdrop {
+  background: var(--saydam);
+}
+
+.perde {
+  position: absolute;
+  inset: 0;
+  background: var(--perde);
+  touch-action: none;
+}
+
+.yaprak {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 36rem);
+  min-width: 0;
+  max-height: min(90dvh, calc(100dvh - var(--ust) - 0.75rem));
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--cizgi);
+  border-bottom: 0;
+  border-radius: 1.875rem 1.875rem 0 0;
+  background: var(--kagit);
+  box-shadow: var(--yuksek-golge);
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--kenar) 0.9375rem;
+  border-bottom: 1px solid var(--cizgi);
+  background: var(--kagit);
+}
+
+.tutacak {
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  width: 2.375rem;
+  height: 0.25rem;
+  border-radius: 99px;
+  background: var(--soluk);
+  transform: translateX(-50%);
+}
+
+h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ikon-dugme {
+  flex: none;
+  background: var(--keten);
+  color: var(--murekkep);
+}
+
+.govde {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 1.25rem var(--kenar) calc(1.625rem + var(--alt));
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem calc(1.625rem + var(--alt));
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 700px) and (min-height: 650px) {
   dialog[open] {
-    display: grid;
-    align-items: end;
-    justify-items: center;
-  }
-
-  dialog::backdrop {
-    background: var(--saydam);
-  }
-
-  .perde {
-    position: absolute;
-    inset: 0;
-    background: var(--perde);
-    touch-action: none;
+    align-items: center;
   }
 
   .yaprak {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    width: min(100%, 560px);
-    max-height: min(88dvh, calc(100dvh - var(--ust) - 12px));
-    min-height: 0;
-    overflow: hidden;
-    border: 1px solid var(--cizgi);
-    border-bottom: 0;
-    border-radius: 26px 26px 0 0;
-    background: var(--kagit);
-    box-sizing: border-box;
-  }
-
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 21px var(--kenar) 12px;
-    background: var(--kagit);
+    max-height: 85dvh;
     border-bottom: 1px solid var(--cizgi);
+    border-radius: 1.875rem;
   }
-
-  .tutacak {
-    position: absolute;
-    top: 9px;
-    left: 50%;
-    width: 38px;
-    height: 4px;
-    border-radius: 4px;
-    background: var(--soluk);
-    transform: translateX(-50%);
-  }
-
-  h2 {
-    min-width: 0;
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .ikon-dugme {
-    flex: none;
-    background: var(--keten);
-    color: var(--murekkep);
-  }
-
-  .ikon-dugme:active {
-    background: var(--cizgi);
-  }
-
-  .govde {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 20px var(--kenar) calc(24px + var(--alt));
-    scroll-padding-block: 16px calc(24px + var(--alt));
-    overflow-wrap: anywhere;
-  }
+}
 </style>

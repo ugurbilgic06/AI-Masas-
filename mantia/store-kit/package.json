@@ -6,7 +6,7 @@
   "scripts": {
     "web": "bash scripts/web-kopyala.sh",
     "sync": "bash scripts/web-kopyala.sh && npx cap sync",
-    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#14111C' --iconBackgroundColorDark '#14111C' --splashBackgroundColor '#14111C' --splashBackgroundColorDark '#14111C'",
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#101421' --iconBackgroundColorDark '#101421' --splashBackgroundColor '#101421' --splashBackgroundColorDark '#101421'",
     "ios": "npm run sync && npx cap open ios",
     "android": "npm run sync && npx cap open android"
   },

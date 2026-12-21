@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2A2442"/><stop offset="1" stop-color="#13111F"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#g)"/><path fill="#C9A45C" d="M560 250a262 262 0 1 0 214 412A212 212 0 1 1 560 250z"/><path fill="#E8D3A4" d="M700 300l18 52 52 18-52 18-18 52-18-52-52-18 52-18z"/><circle cx="772" cy="476" r="12" fill="#E8D3A4"/><circle cx="640" cy="512" r="8" fill="#E8D3A4" opacity=".8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="ink" cx="40%" cy="24%" r="90%">
+      <stop offset="0" stop-color="#29334B"/>
+      <stop offset="0.56" stop-color="#161E31"/>
+      <stop offset="1" stop-color="#0D1322"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0.28" y2="1">
+      <stop offset="0" stop-color="#F8E7C4"/>
+      <stop offset="0.5" stop-color="#EFD19A"/>
+      <stop offset="1" stop-color="#D7AF70"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ink)"/>
+  <g transform="scale(2)" fill="url(#brass)">
+    <rect x="242" y="94" width="28" height="42" rx="14"/>
+    <rect x="242" y="94" width="28" height="42" rx="14"
+      transform="rotate(-52 256 224)"/>
+    <rect x="242" y="94" width="28" height="42" rx="14"
+      transform="rotate(52 256 224)"/>
+    <circle cx="256" cy="224" r="63"/>
+    <path d="M102 224
+      H167
+      C167 273.154 206.846 313 256 313
+      C305.154 313 345 273.154 345 224
+      H410
+      C400 298 339 352 256 352
+      C173 352 112 298 102 224Z"/>
+    <path d="M211 376
+      H301
+      C308 376 312 378 317 383
+      L329 395
+      Q333 399 330 403
+      Q328 406 322 406
+      H190
+      Q184 406 182 403
+      Q179 399 183 395
+      L195 383
+      C200 378 204 376 211 376Z"/>
+  </g>
+</svg>

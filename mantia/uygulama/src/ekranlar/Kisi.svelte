@@ -95,58 +95,65 @@
 </div>
 
 <style>
-  .ust-baslik {
-    flex: 1;
-    overflow: hidden;
-    font-weight: 700;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .icerik {
-    padding-bottom: calc(36px + var(--alt));
-  }
-  .iliskiler {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .cip {
-    border: 1px solid var(--cizgi);
-    background: var(--beyaz);
-  }
-  .cip.sec {
-    border-color: var(--vurgu);
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-  .hata {
-    margin-top: 8px;
-    color: var(--tehlike);
-    font-size: 14px;
-  }
-  .gizlilik {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 18px;
-  }
-  .eylemler {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 24px;
-  }
-  .eylemler .dugme {
-    width: 100%;
-  }
-  .orta {
-    text-align: center;
-  }
-  .sil {
-    color: var(--ikincil);
-  }
-  .sil.onay {
-    color: var(--tehlike);
-  }
+.icerik {
+  padding-bottom: calc(2.25rem + var(--alt));
+}
+
+.iliskiler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cip {
+  padding-inline: 0.9375rem;
+}
+
+.cip.sec {
+  border-color: var(--vurgu-sinir);
+  background: var(--vurgu-zemin);
+  box-shadow: var(--secim-golge);
+  color: var(--vurgu-yazi);
+  font-weight: 710;
+}
+
+.hata {
+  margin-top: 0.625rem;
+  color: var(--tehlike);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gizlilik {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-top: 1.375rem;
+  padding: 0.875rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--keten);
+}
+
+.eylemler {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.orta {
+  margin-top: 0;
+  text-align: center;
+}
+
+.sil {
+  color: var(--ikincil);
+}
+
+.sil.onay {
+  padding-inline: 1rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--tehlike-zemin);
+  color: var(--tehlike);
+}
 </style>

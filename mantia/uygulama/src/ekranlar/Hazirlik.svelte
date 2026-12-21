@@ -128,126 +128,180 @@
 </div>
 
 <style>
+.hazirlik {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.kaydir {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 1.875rem;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+}
+
+.bosluk {
+  flex: 0 0 44px;
+}
+
+.giris {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.625rem 1rem;
+  padding-top: 0.625rem;
+}
+
+.tur-simge {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4.5rem;
+  border: 1px solid color-mix(in srgb, var(--tur-yazi) 48%, var(--tur-zemin));
+  border-radius: 2rem 2rem 1.125rem 1.125rem;
+  background: var(--tur-zemin);
+  color: color-mix(in srgb, var(--tur-yazi) 62%, var(--murekkep));
+}
+
+.gelenek {
+  grid-column: 1 / -1;
+  color: var(--ikincil);
+  font-family: var(--baslik);
+  font-size: 1.0625rem;
+  font-style: italic;
+  font-weight: 410;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.adimlar {
+  display: grid;
+  margin-top: 1.5rem;
+}
+
+.adimlar li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.125rem minmax(0, 1fr);
+  gap: 0.9375rem;
+  padding-bottom: 1.125rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.adimlar li:not(:last-child)::before {
+  position: absolute;
+  top: 2.375rem;
+  bottom: 0.25rem;
+  inset-inline-start: 1.0625rem;
+  width: 1px;
+  background: var(--cizgi);
+  content: "";
+}
+
+.adimlar li:last-child {
+  padding-bottom: 0;
+}
+
+.no {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  background: var(--tur-zemin);
+  color: color-mix(in srgb, var(--tur-yazi) 42%, var(--murekkep));
+  font-family: var(--baslik);
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1;
+}
+
+.secim {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.segment.genis {
+  display: grid;
+  width: 100%;
+}
+
+.niyet-baslik {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.oneriler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.oneriler .cip {
+  text-align: start;
+}
+
+.rehber {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.75rem;
+  padding: 1rem;
+}
+
+.rehber b {
+  display: block;
+  margin-top: 0.125rem;
+  font-family: var(--baslik);
+  font-size: 1.375rem;
+  font-weight: 520;
+  line-height: 1.2;
+}
+
+.rehber small {
+  font-size: 1rem;
+}
+
+.rehber .cip {
+  flex: none;
+  max-width: 40%;
+}
+
+.alt-alan {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
+}
+
+.alt-alan .bag {
+  margin-inline-start: 0.375rem;
+}
+
+.servis {
+  max-height: 20dvh;
+  overflow: auto;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--uyari-zemin);
+  color: var(--uyari);
+  font-size: 1rem;
+  font-weight: 580;
+}
+
+@media (max-height: 560px) {
   .hazirlik {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
-  }
-  .kaydir {
-    flex: 1 1 auto;
-    min-height: 0;
     overflow-y: auto;
-    padding-bottom: 24px;
-    overscroll-behavior: contain;
   }
-  .geri {
-    margin-inline-start: -8px;
+
+  .kaydir {
+    flex-shrink: 0;
+    overflow: visible;
   }
-  .bosluk {
-    width: 44px;
-  }
-  .giris {
-    display: grid;
-    justify-items: start;
-    gap: 6px;
-  }
-  .tur-simge {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    margin-bottom: 6px;
-    border-radius: 18px;
-    background: var(--tur-zemin);
-    color: var(--tur-yazi);
-  }
-  .gelenek {
-    color: var(--ikincil);
-    font-size: 15px;
-    font-style: italic;
-  }
-  .adimlar {
-    display: grid;
-    gap: 14px;
-    margin-top: 24px;
-  }
-  .adimlar li {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 12px;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .no {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--tur-zemin);
-    color: var(--tur-yazi);
-    font-family: var(--baslik);
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .secim {
-    display: grid;
-    gap: 10px;
-  }
-  .segment.genis {
-    display: grid;
-    width: 100%;
-  }
-  .niyet-baslik {
-    display: block;
-    margin-bottom: 10px;
-  }
-  .oneriler {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 10px;
-  }
-  .rehber {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 28px;
-    padding: 14px 15px;
-  }
-  .rehber b {
-    display: block;
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 560;
-  }
-  .rehber small {
-    color: var(--ikincil);
-    font-size: 14px;
-  }
-  .alt-alan {
-    display: grid;
-    gap: 9px;
-    text-align: center;
-  }
-  .alt-alan small {
-    color: var(--ikincil);
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
-  .alt-alan .bag {
-    min-height: 0;
-    margin-inline-start: 6px;
-    padding: 0;
-    font-size: inherit;
-  }
-  .servis {
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 14px;
-    font-weight: 600;
-  }
+}
 </style>

@@ -106,135 +106,241 @@
 </div>
 
 <style>
-  .bas {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 22px;
-  }
-  .bas .h1 {
-    margin-top: 6px;
-    font-size: clamp(30px, 8vw, 40px);
-  }
-  .dakika {
-    flex: none;
-    margin-top: 2px;
-  }
-  .gok-seridi {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    margin-top: 22px;
-    padding: 14px 16px;
-    border-radius: 20px;
-    background:
-      radial-gradient(90% 140% at 0% 0%, #2f2647 0%, transparent 70%),
-      linear-gradient(135deg, #17131f, #0f0c16);
-    color: var(--gok-yazi);
-    text-align: start;
-  }
-  .gok-seridi b {
-    display: block;
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 540;
-    line-height: 1.2;
-  }
-  .gok-seridi small {
-    display: block;
-    margin-top: 2px;
-    color: #bdb3cc;
-    font-size: 14px;
-  }
-  .retrolar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 9px;
-  }
-  .retrolar .cip {
-    min-height: 26px;
-    padding: 3px 9px;
-    background: rgb(227 194 127 / 14%);
-    color: #e9cc8e;
-    font-size: 12.5px;
-  }
-  .profil-cagri {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    margin-top: 12px;
-    padding: 15px 16px;
-    color: var(--murekkep);
-    text-align: start;
-  }
-  .profil-cagri > :global(svg:first-child) {
-    color: var(--vurgu-yazi);
-  }
-  .profil-cagri b {
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .servis {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin-bottom: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: var(--uyari-zemin);
-    color: var(--uyari);
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  .turler {
-    display: grid;
-    gap: 10px;
-  }
+.bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.bas > div {
+  display: contents;
+}
+
+.bas .ust-yazi {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.bas .h1 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 0;
+  font-size: clamp(2.0625rem, 8.85vw, 2.75rem);
+  text-wrap: pretty;
+}
+
+.dakika {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 12rem;
+  padding-inline: 0.8125rem;
+  border-color: var(--vurgu-sinir);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+  font-size: 0.875rem;
+  font-weight: 680;
+}
+
+.gok-seridi {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  width: 100%;
+  min-height: 7.5rem;
+  margin-top: 1.375rem;
+  overflow: hidden;
+  padding: 1.125rem 1rem 1.125rem 1.25rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 1.5rem;
+  background: var(--ay-sahne);
+  box-shadow: var(--gok-golge);
+  color: var(--gok-yazi);
+  text-align: start;
+}
+
+.gok-seridi::before,
+.gok-seridi::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: calc(1.25rem + 26px);
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.gok-seridi::after {
+  width: 6.875rem;
+  height: 6.875rem;
+  opacity: 0.45;
+}
+
+.gok-seridi b {
+  display: block;
+  font-family: var(--baslik);
+  font-size: 1.375rem;
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -0.023em;
+}
+
+.gok-seridi small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--gok-ikincil);
+  font-size: 1rem;
+}
+
+.retrolar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+
+.retrolar .cip {
+  min-height: 1.625rem;
+  padding: 0.25rem 0.5625rem;
+  border: 1px solid var(--gok-ince);
+  background: var(--gok-altin-zemin);
+  color: var(--gok-altin);
+  font-size: 0.8125rem;
+  font-weight: 590;
+}
+
+.profil-cagri {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  margin-top: 0.875rem;
+  padding: 1rem;
+  text-align: start;
+}
+
+.profil-cagri > :global(svg:first-child) {
+  color: var(--vurgu-yazi);
+}
+
+.profil-cagri b {
+  font-size: 1.0625rem;
+}
+
+.servis {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--uyari-zemin);
+  color: var(--uyari);
+  font-size: 1rem;
+  font-weight: 560;
+}
+
+.turler {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tur {
+  display: flex;
+  align-items: center;
+  gap: 0.9375rem;
+  width: 100%;
+  min-height: 7.5rem;
+  padding: 1.0625rem 0.875rem 1.0625rem 1rem;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.tur-simge {
+  position: relative;
+  display: grid;
+  flex: 0 0 3.375rem;
+  place-items: center;
+  height: 3.875rem;
+  border: 1px solid color-mix(in srgb, var(--tur-yazi) 46%, var(--tur-zemin));
+  border-radius: 1.75rem 1.75rem 1rem 1rem;
+  background: var(--tur-zemin);
+  color: color-mix(in srgb, var(--tur-yazi) 68%, var(--murekkep));
+}
+
+.tur-simge::after {
+  position: absolute;
+  inset: auto 0 0.4375rem;
+  width: 0.9375rem;
+  height: 1px;
+  margin-inline: auto;
+  background: color-mix(in srgb, var(--tur-yazi) 62%, transparent);
+  content: "";
+}
+
+.tur b {
+  display: block;
+  font-family: var(--baslik);
+  font-size: 1.3125rem;
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.tur small {
+  margin-top: 0.3125rem;
+  line-height: 1.4;
+}
+
+.tur .meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  color: color-mix(in srgb, var(--tur-yazi) 45%, var(--murekkep));
+  font-size: 0.875rem;
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.tur > :global(svg:last-child),
+.profil-cagri > :global(svg:last-child) {
+  color: var(--ikincil);
+}
+
+.gok-seridi > :global(svg:last-child) {
+  color: var(--gok-altin);
+}
+
+@media (max-width: 370px) {
   .tur {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    width: 100%;
-    min-height: 96px;
-    padding: 15px 14px 15px 15px;
-    color: var(--murekkep);
-    text-align: start;
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
   }
+
   .tur-simge {
-    display: grid;
-    flex: 0 0 54px;
-    place-items: center;
-    height: 54px;
-    border-radius: 16px;
-    background: var(--tur-zemin);
-    color: var(--tur-yazi);
+    flex-basis: 3rem;
+    height: 3.5rem;
   }
-  .tur b {
-    display: block;
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 560;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+
+  .gok-seridi {
+    gap: 0.875rem;
   }
-  .tur .meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 6px;
-    color: var(--tur-yazi);
-    font-size: 13px;
-    font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .turler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tur > :global(svg:last-child),
-  .gok-seridi > :global(svg:last-child),
-  .profil-cagri > :global(svg:last-child) {
-    flex: none;
-    opacity: 0.6;
+
+  .tur {
+    height: 100%;
   }
+}
 </style>

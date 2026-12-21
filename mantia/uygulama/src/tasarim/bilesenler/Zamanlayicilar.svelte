@@ -81,100 +81,99 @@
 {/if}
 
 <style>
-  .zamanlayicilar {
-    position: relative;
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    overflow-x: auto;
-    padding: 5px 12px 7px;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 12px;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    --odak: var(--kamera-vurgu);
-  }
+.zamanlayicilar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.375rem 0.875rem 0.5rem;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.875rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  --odak: var(--kamera-vurgu);
+}
 
-  .zamanlayicilar::-webkit-scrollbar {
-    display: none;
+.zamanlayicilar::-webkit-scrollbar {
+  display: none;
+}
+
+.zaman {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  max-width: min(100%, 21rem);
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--kamera-cizgi);
+  border-radius: 1rem;
+  background: var(--kamera-plaka);
+  color: var(--kamera-yazi);
+  line-height: 1.25;
+  scroll-snap-align: start;
+}
+
+.zaman-etiket {
+  min-width: 0;
+  max-width: 10rem;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zaman-sure {
+  flex-shrink: 0;
+  padding-inline-start: 0.6875rem;
+  border-inline-start: 1px solid var(--kamera-cizgi);
+  color: var(--kamera-vurgu);
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.zaman.son {
+  border-color: var(--kamera-zaman);
+}
+
+.son .zaman-sure {
+  color: var(--kamera-zaman);
+}
+
+.zaman.onay {
+  border-color: var(--kamera-vurgu);
+  background: var(--kamera-tehlike);
+  color: var(--kamera-yazi);
+}
+
+.onay .zaman-etiket {
+  font-weight: 720;
+}
+
+.onay .zaman-sure {
+  border-color: var(--kamera-vurgu);
+  color: var(--kamera-yazi);
+}
+
+@media (max-width: 370px) {
+  .zamanlayicilar {
+    padding-inline: 0.625rem;
   }
 
   .zaman {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 56px;
-    max-width: min(100%, 330px);
-    padding: 12px 16px;
-    border: 1px solid var(--kamera-cizgi);
-    border-radius: 16px;
-    background: var(--kamera-plaka);
-    color: var(--kamera-yazi);
-    line-height: 1.2;
-    scroll-snap-align: start;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
   }
 
   .zaman-etiket {
-    min-width: 0;
-    max-width: 158px;
-    overflow: hidden;
-    font-size: 16px;
-    font-weight: 610;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 8rem;
   }
-
-  .zaman-sure {
-    flex-shrink: 0;
-    padding-inline-start: 10px;
-    border-inline-start: 1px solid var(--kamera-cizgi);
-    font-size: 22px;
-    font-weight: 730;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-  }
-
-  .zaman.son {
-    border-color: var(--kamera-zaman);
-  }
-
-  .son .zaman-sure {
-    color: var(--kamera-zaman);
-  }
-
-  .zaman.onay {
-    border-color: var(--kamera-vurgu);
-    background: var(--kamera-tehlike);
-    color: var(--kamera-yazi);
-  }
-
-  .onay .zaman-etiket {
-    font-size: 18px;
-    font-weight: 730;
-  }
-
-  .onay .zaman-sure {
-    border-color: var(--kamera-vurgu);
-    color: var(--kamera-yazi);
-  }
-
-  @media (max-width: 355px) {
-    .zaman {
-      gap: 7px;
-      padding-inline: 12px;
-    }
-
-    .zaman-etiket {
-      max-width: 125px;
-    }
-
-    .zaman-sure {
-      font-size: 20px;
-    }
-  }
+}
 </style>

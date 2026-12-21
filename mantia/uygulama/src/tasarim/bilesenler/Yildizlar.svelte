@@ -17,27 +17,32 @@
 </svg>
 
 <style>
-  .gok {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    pointer-events: none;
+.gok {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+circle {
+  fill: var(--yildiz);
+}
+
+.parla {
+  animation: parla 6.5s ease-in-out infinite;
+}
+
+@keyframes parla {
+  0%,
+  100% {
+    opacity: 0.32;
   }
-  circle {
-    fill: #f4ead2;
+
+  50% {
+    opacity: 0.85;
   }
-  .parla {
-    animation: parla 4.2s ease-in-out infinite;
-  }
-  @keyframes parla {
-    0%,
-    100% {
-      opacity: 0.25;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
+}
 </style>

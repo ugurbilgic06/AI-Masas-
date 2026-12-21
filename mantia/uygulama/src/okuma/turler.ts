@@ -37,7 +37,7 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Let it rest 5 to 10 minutes until cool. Your guide can set a timer for you."),
       t("Find good light. You'll show the inside of the cup from a few angles, then the saucer."),
     ],
-    renk: "#B9824A",
+    renk: "#C88D62",
     simge: "fincan",
   },
   {
@@ -53,7 +53,7 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Swirl three times with your left hand, then turn the cup over onto the saucer and let it drain."),
       t("Turn it upright. Your guide reads from the handle around the rim and down to the bottom."),
     ],
-    renk: "#7E9A5B",
+    renk: "#89A979",
     simge: "yaprak",
   },
   {
@@ -69,7 +69,7 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Lay them face down. You'll turn them over one by one in front of the camera."),
       t("No deck? Choose “Draw for me” and Mantia draws the cards."),
     ],
-    renk: "#8C6BC2",
+    renk: "#A18BC5",
     simge: "kart",
   },
   {
@@ -85,7 +85,7 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up."),
       t("No coins? Choose “Throw for me”."),
     ],
-    renk: "#C9A45C",
+    renk: "#D1AC70",
     simge: "para",
   },
   {
@@ -99,7 +99,7 @@ export const TURLER: readonly TurBilgisi[] = [
       t("Find a quiet place. This one is voice only; you can turn the camera on anytime."),
       t("Your guide knows your chart and today's transits. Ask about anything: love, work, timing, a decision."),
     ],
-    renk: "#5B7FC9",
+    renk: "#7799CA",
     simge: "sohbet",
   },
 ];

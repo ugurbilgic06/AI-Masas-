@@ -119,84 +119,109 @@
 </svg>
 
 <style>
-  .cark {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-inline: auto;
-    overflow: visible;
-  }
-  .zemin {
-    fill: var(--beyaz);
-  }
-  .burc.cift {
-    fill: var(--keten);
-  }
-  .burc.tek {
-    fill: var(--beyaz);
-  }
-  .burc {
-    stroke: var(--cizgi);
-    stroke-width: 0.5;
-  }
-  .burc-isaret {
-    fill: var(--vurgu-yazi);
-    font-size: 9.5px;
-  }
-  .halka {
-    fill: none;
-    stroke: var(--cizgi);
-    stroke-width: 0.7;
-  }
-  .halka.ic {
-    fill: var(--kagit);
-  }
-  .cizgi {
-    stroke: var(--soluk);
-    stroke-width: 0.4;
-  }
-  .ev {
-    stroke: var(--cizgi);
-    stroke-width: 0.6;
-  }
-  .ev.eksen {
-    stroke: var(--ikincil);
-    stroke-width: 1;
-  }
-  .ev-no {
-    fill: var(--soluk);
-    font-family: var(--govde);
-    font-size: 4.6px;
-    font-weight: 700;
-  }
-  .eksen-yazi {
-    fill: var(--ikincil);
-    font-family: var(--govde);
-    font-size: 6px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-  .uyumlu {
-    stroke: #6f9be0;
-    stroke-width: 0.75;
-  }
-  .gergin {
-    stroke: #d9695a;
-    stroke-width: 0.75;
-  }
-  .gezegen-cizgi {
-    stroke: var(--murekkep);
-    stroke-width: 0.9;
-  }
-  .bag-cizgi {
-    stroke: var(--soluk);
-    stroke-width: 0.35;
-  }
-  .gezegen {
-    fill: var(--murekkep);
-    font-size: 10px;
-  }
-  .gezegen.isik {
-    fill: var(--vurgu-yazi);
-  }
+.cark {
+  display: block;
+  width: 100%;
+  max-width: 31rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.zemin {
+  fill: var(--beyaz);
+}
+
+.burc.cift {
+  fill: var(--keten);
+}
+
+.burc.tek {
+  fill: var(--beyaz);
+}
+
+.burc {
+  stroke: var(--sinir);
+  stroke-width: 0.45;
+}
+
+.burc-isaret {
+  fill: var(--vurgu-yazi);
+  font-size: 0.625rem;
+}
+
+.halka {
+  fill: none;
+  stroke: var(--sinir);
+  stroke-width: 0.6;
+}
+
+.halka.ic {
+  fill: var(--kagit);
+  stroke: var(--cizgi);
+}
+
+.cizgi {
+  stroke: var(--soluk);
+  stroke-width: 0.48;
+}
+
+.ev {
+  stroke: var(--sinir);
+  stroke-width: 0.48;
+}
+
+.ev.eksen {
+  stroke: var(--ikincil);
+  stroke-width: 0.95;
+}
+
+.ev-no {
+  fill: var(--ikincil);
+  font-family: var(--govde);
+  font-size: 0.34375rem;
+  font-weight: 680;
+}
+
+.eksen-yazi {
+  fill: var(--vurgu-yazi);
+  font-family: var(--govde);
+  font-size: 0.40625rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+}
+
+.uyumlu {
+  stroke: var(--uyumlu);
+  stroke-width: 0.8;
+}
+
+.gergin {
+  stroke: var(--gergin);
+  stroke-width: 0.8;
+  stroke-dasharray: 2.5 1.2;
+}
+
+.gezegen-cizgi {
+  stroke: var(--murekkep);
+  stroke-width: 0.95;
+}
+
+.bag-cizgi {
+  stroke: var(--soluk);
+  stroke-width: 0.4;
+}
+
+.gezegen {
+  fill: var(--murekkep);
+  font-size: 0.65625rem;
+  paint-order: stroke fill;
+  stroke: var(--beyaz);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+}
+
+.gezegen.isik {
+  fill: var(--vurgu-yazi);
+}
 </style>

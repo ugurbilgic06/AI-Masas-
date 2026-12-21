@@ -126,128 +126,185 @@
 </div>
 
 <style>
-  .bas {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 22px;
-  }
-  .bas .h1 {
-    margin-top: 6px;
-  }
-  .bas .dugme {
-    display: inline-flex;
-    gap: 6px;
-  }
-  .yazi {
-    margin-top: 18px;
-    padding: 4px 15px 14px;
-  }
-  .yazi-alt {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-    margin-top: 10px;
-  }
-  .suzgec {
-    display: grid;
-    width: 100%;
-    margin-top: 18px;
-  }
-  .ay-grubu {
-    margin-top: 24px;
-  }
-  .ay-adi {
-    margin-bottom: 10px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .kayitlar {
-    display: grid;
-    gap: 8px;
-  }
-  .kayit {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    width: 100%;
-    padding: 13px 14px;
-    color: var(--murekkep);
-    text-align: start;
-  }
-  .kucuk-foto {
-    flex: 0 0 54px;
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
-    object-fit: cover;
-  }
-  .glif.buyuk {
-    flex-basis: 54px;
-    height: 54px;
-    border-radius: 14px;
-  }
-  .ust {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .ust b {
-    font-size: 16px;
-  }
-  .zaman {
-    flex: none;
-    margin: 0 !important;
-    font-size: 13px !important;
-  }
-  .niyet,
-  .ozet,
-  .ek {
-    display: -webkit-box;
-    margin-top: 4px;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-  .niyet {
-    color: var(--vurgu-yazi);
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-  }
-  .ozet {
-    color: var(--murekkep);
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
-  .ek {
-    color: var(--ikincil);
-    font-size: 13.5px;
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-  }
-  .bos {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 48px;
-    text-align: center;
-  }
-  .bos :global(svg) {
-    color: var(--vurgu-yazi);
-  }
-  .bos p {
-    max-width: 34ch;
-    color: var(--ikincil);
-    line-height: 1.55;
-  }
-  .bos .dugme {
-    margin-top: 8px;
-  }
+.bas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.bas > div {
+  min-width: 0;
+}
+
+.bas .dugme {
+  flex: none;
+  gap: 0.375rem;
+  border-color: var(--vurgu-sinir);
+  border-radius: 99px;
+  background: var(--vurgu-zemin);
+}
+
+.yazi {
+  margin-top: 1.25rem;
+  padding: 0.25rem 1rem 0.875rem;
+}
+
+.yazi-alt {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.yazi-alt .dugme:not(:disabled) {
+  border-color: var(--vurgu-sinir);
+  background: var(--vurgu-zemin);
+}
+
+.suzgec {
+  display: grid;
+  width: 100%;
+  margin-top: 1.375rem;
+}
+
+.ay-grubu {
+  margin-top: 1.875rem;
+}
+
+.ay-adi {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  font-weight: 710;
+  letter-spacing: 0.105em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ay-adi::after {
+  flex: 1;
+  height: 1px;
+  background: var(--cizgi);
+  content: "";
+}
+
+.kayitlar {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.kayit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 1.0625rem 1rem;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.kucuk-foto,
+.glif.buyuk {
+  flex: 0 0 3.125rem;
+  width: 3.125rem;
+  height: 3.5rem;
+  border-radius: 1.625rem 1.625rem 0.875rem 0.875rem;
+}
+
+.kucuk-foto {
+  border: 1px solid var(--cizgi);
+  object-fit: cover;
+}
+
+.ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.625rem;
+}
+
+.ust b {
+  font-family: var(--baslik);
+  font-size: 1.25rem;
+  font-weight: 530;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.ust .zaman {
+  margin: 0;
+  color: var(--ikincil);
+  font-size: 0.875rem;
+  font-weight: 490;
+  font-variant-numeric: tabular-nums;
+}
+
+.niyet,
+.ozet,
+.ek {
+  display: -webkit-box;
+  margin-top: 0.4375rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.niyet {
+  color: var(--vurgu-yazi);
+  font-family: var(--baslik);
+  font-style: italic;
+  font-weight: 430;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.ozet {
+  color: var(--murekkep);
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.ek {
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.bos {
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  margin-top: 2rem;
+  padding: 2.625rem 1.25rem 1.375rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.625rem;
+  background: var(--bos-isik), var(--beyaz);
+  box-shadow: var(--kart-golge);
+  text-align: center;
+}
+
+.bos :global(svg) {
+  margin-bottom: 0.375rem;
+  color: var(--vurgu-yazi);
+}
+
+.bos p {
+  max-width: 34ch;
+  color: var(--ikincil);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bos .dugme {
+  max-width: 22rem;
+  margin-top: 0.625rem;
+}
 </style>

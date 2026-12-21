@@ -85,132 +85,186 @@
 </div>
 
 <style>
-  .abonelik {
-    background: var(--kagit);
-  }
-  .ust-baslik {
-    flex: 1;
-    font-weight: 700;
-    text-align: center;
-  }
-  .sahne {
-    position: relative;
-    overflow: hidden;
-    padding: 34px 0 30px;
-    background: var(--gok);
-    color: var(--gok-yazi);
-  }
-  .sahne-icerik {
-    position: relative;
-  }
-  .sahne .h1 {
-    max-width: 14ch;
-    margin-top: 8px;
-    color: var(--gok-yazi);
-  }
-  .govde {
-    padding-bottom: calc(36px + var(--alt));
-  }
-  .faydalar {
-    display: grid;
-    gap: 16px;
-    margin-top: 24px;
-  }
-  .faydalar li {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-  }
-  .faydalar b {
-    font-size: 16px;
-  }
-  .plan {
-    display: grid;
-    justify-items: start;
-    gap: 6px;
-    margin-top: 22px;
-    padding: 18px;
-  }
-  .kalan {
-    font-family: var(--baslik);
-    font-size: 44px;
-    font-weight: 500;
-    line-height: 1.05;
-  }
-  .kalan span {
-    color: var(--ikincil);
-    font-family: var(--govde);
-    font-size: 17px;
-    font-weight: 650;
-  }
-  .plan small {
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .plan-eylem {
-    display: grid;
-    gap: 8px;
-    width: 100%;
-    margin-top: 10px;
-  }
-  .plan-eylem .dugme {
-    display: flex;
-    gap: 8px;
-  }
-  .karsilastir {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
+.sahne {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2.125rem 0 2.25rem;
+  background: var(--gok-sahne);
+  color: var(--gok-yazi);
+}
+
+.sahne::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 30%;
+  inset-inline-end: -4rem;
+  width: 13rem;
+  height: 13rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 50%;
+  content: "";
+}
+
+.sahne-icerik {
+  position: relative;
+}
+
+.sahne .ust-yazi {
+  color: var(--gok-altin);
+}
+
+.sahne .h1 {
+  max-width: 17ch;
+  margin-top: 0.625rem;
+  color: var(--gok-yazi);
+}
+
+.govde {
+  padding-bottom: calc(2.5rem + var(--alt));
+}
+
+.faydalar {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.625rem;
+}
+
+.faydalar li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.faydalar b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.plan {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+}
+
+.kalan {
+  font-family: var(--baslik);
+  font-size: 3.25rem;
+  font-weight: 460;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.kalan span {
+  color: var(--ikincil);
+  font-family: var(--govde);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.plan small {
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.plan-eylem {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.875rem;
+}
+
+.karsilastir {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.karsilastir th,
+.karsilastir td {
+  padding: 0.875rem 0.3125rem;
+  border-bottom: 1px solid var(--cizgi);
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.karsilastir thead th {
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.karsilastir thead th:first-child {
+  width: 34%;
+}
+
+.karsilastir tbody th {
+  padding-inline-start: 0;
+  font-weight: 640;
+  text-align: start;
+}
+
+.karsilastir td:nth-child(3),
+.karsilastir thead th:nth-child(3) {
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+  font-weight: 680;
+}
+
+.karsilastir thead th:nth-child(3) {
+  border-radius: 0.875rem 0.875rem 0 0;
+}
+
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.teklif-yer {
+  margin-top: 2rem;
+  padding-top: 1.625rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.bilgi {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.625rem;
+  padding: 1rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.bilgi :global(svg) {
+  color: var(--vurgu-yazi);
+}
+
+@media (max-width: 370px) {
   .karsilastir th,
   .karsilastir td {
-    padding: 11px 6px;
-    border-bottom: 1px solid var(--cizgi);
-    line-height: 1.35;
-    text-align: center;
-    vertical-align: top;
+    padding-inline: 0.1875rem;
   }
-  .karsilastir thead th {
-    color: var(--ikincil);
-    font-size: 12.5px;
-    font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+
+  .karsilastir thead th:first-child {
+    width: 32%;
   }
-  .karsilastir tbody th {
-    padding-inline-start: 0;
-    font-weight: 640;
-    text-align: start;
-  }
-  .karsilastir td:nth-child(3),
-  .karsilastir thead th:nth-child(3) {
-    color: var(--vurgu-yazi);
-    font-weight: 700;
-  }
-  .gizli {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .teklif-yer {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid var(--cizgi);
-  }
-  .bilgi {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 24px;
-    padding: 14px 15px;
-    color: var(--ikincil);
-    line-height: 1.5;
-  }
-  .bilgi :global(svg) {
-    flex: none;
-    color: var(--vurgu-yazi);
-  }
+}
 </style>

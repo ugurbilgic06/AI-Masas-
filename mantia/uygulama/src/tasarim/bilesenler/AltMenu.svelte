@@ -39,82 +39,97 @@
 </nav>
 
 <style>
-  .alt-menu {
-    position: fixed;
-    z-index: 40;
-    inset: auto 0 0;
-    box-sizing: border-box;
-    height: var(--menu);
-    padding: 0 0 var(--alt);
-    border-top: 1px solid var(--cizgi);
-    background: color-mix(in srgb, var(--kagit) 92%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
+.alt-menu {
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 0;
+  height: var(--menu);
+  padding: 0 0 var(--alt);
+  border-top: 1px solid var(--cizgi);
+  background: var(--menu-zemin);
+  box-shadow: var(--menu-golge);
+}
 
-  .menu-icerik {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    width: 100%;
-    max-width: 560px;
-    height: 100%;
-    margin-inline: auto;
-  }
+.menu-icerik {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  max-width: 37.5rem;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: max(0.25rem, env(safe-area-inset-left, 0px))
+    max(0.25rem, env(safe-area-inset-right, 0px));
+}
 
-  .sekme {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    min-height: 44px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 5px 0 3px;
-    color: var(--ikincil);
-    transition: color var(--hizli) var(--egri);
-  }
+.sekme {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.375rem 0.125rem;
+  border-radius: 1rem;
+  color: var(--ikincil);
+}
 
-  .sekme::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 26px;
-    height: 3px;
-    border-radius: 0 0 4px 4px;
-    background: var(--vurgu);
-    content: "";
-    opacity: 0;
-    transform: translateX(-50%) scaleX(0.6);
-    transition:
-      opacity var(--hizli) var(--egri),
-      transform var(--hizli) var(--egri);
-  }
+.sekme:focus-visible {
+  outline-offset: -4px;
+}
 
-  .sekme.etkin {
-    color: var(--vurgu-yazi);
-  }
+.sekme.etkin {
+  color: var(--vurgu-yazi);
+}
 
-  .sekme.etkin::before {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(1);
-  }
+.simge-yeri {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 3.125rem;
+  max-width: 100%;
+  height: 2.125rem;
+}
 
-  .simge-yeri {
-    display: grid;
-    width: 29px;
-    height: 27px;
-    place-items: center;
-  }
+.simge-yeri::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--vurgu-sinir);
+  border-radius: 1.25rem;
+  background: var(--vurgu-zemin);
+  content: "";
+  opacity: 0;
+  transform: scale(0.78);
+  transition:
+    opacity 180ms var(--egri),
+    transform 180ms var(--egri);
+}
 
-  .sekme-adi {
-    max-width: 100%;
-    overflow: hidden;
-    padding-inline: 2px;
-    font-size: 12px;
-    font-weight: 650;
-    line-height: 16px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.etkin .simge-yeri::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sekme-adi {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 580;
+  line-height: 1.125rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etkin .sekme-adi {
+  font-weight: 730;
+}
+
+.sekme:not(:disabled):active {
+  transform: scale(0.95);
+  opacity: 1;
+}
 </style>

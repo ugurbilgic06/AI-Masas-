@@ -129,94 +129,115 @@
 </div>
 
 <style>
-  .ust-baslik {
-    flex: 1;
-    font-weight: 700;
-    text-align: center;
-  }
-  .icerik {
-    padding-bottom: calc(36px + var(--alt));
-  }
-  .zaman {
-    margin-top: 8px;
-    color: var(--ikincil);
-    letter-spacing: 0.06em;
-  }
-  .foto {
-    display: block;
-    width: 100%;
-    max-height: 62vh;
-    margin-top: 14px;
-    border-radius: 18px;
-    object-fit: cover;
-  }
-  .kucuk-bolum {
-    margin-top: 22px;
-  }
-  .etiket-baslik {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .niyet {
-    color: var(--vurgu-yazi);
-    font-family: var(--baslik);
-    font-size: 20px;
-    line-height: 1.4;
-  }
-  .kartlar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-  }
-  .altigram {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 20px;
-    padding: 16px;
-  }
-  .altigram div {
-    display: grid;
-    gap: 3px;
-  }
-  .hanzi {
-    color: var(--vurgu-yazi);
-    font-size: 28px;
-    line-height: 1;
-  }
-  .altigram small {
-    color: var(--ikincil);
-  }
-  .ozet {
-    margin: 0;
-    padding-inline-start: 14px;
-    border-inline-start: 3px solid var(--vurgu);
-    font-family: var(--baslik);
-    font-size: 18px;
-    line-height: 1.55;
-    white-space: pre-line;
-  }
-  .eylemler {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 30px;
-  }
-  .eylemler .dugme {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-  }
-  .sil {
-    color: var(--ikincil);
-  }
-  .sil.onay {
-    color: var(--tehlike);
-  }
+.icerik {
+  padding-bottom: calc(2.25rem + var(--alt));
+}
+
+.zaman {
+  margin-top: 0.75rem;
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  letter-spacing: 0.075em;
+}
+
+.foto {
+  width: 100%;
+  max-height: 55dvh;
+  margin-top: 1rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.375rem;
+  background: var(--kamera);
+  object-fit: contain;
+}
+
+.kucuk-bolum {
+  margin-top: 1.75rem;
+}
+
+.etiket-baslik {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  font-weight: 720;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.niyet {
+  color: var(--vurgu-yazi);
+  font-family: var(--baslik);
+  font-size: 1.4375rem;
+  font-style: italic;
+  font-weight: 430;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.kartlar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+.altigram {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-top: 1.5rem;
+  padding: 1.125rem;
+}
+
+.altigram div {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hanzi {
+  color: var(--vurgu-yazi);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.altigram small {
+  color: var(--ikincil);
+  font-size: 1rem;
+}
+
+.ozet {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--vurgu-sinir);
+  font-family: var(--baslik);
+  font-size: 1.25rem;
+  font-weight: 430;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+  text-wrap: pretty;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.eylemler {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.sil {
+  color: var(--ikincil);
+}
+
+.sil.onay {
+  padding-inline: 1rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--tehlike-zemin);
+  color: var(--tehlike);
+}
 </style>

@@ -128,164 +128,208 @@
 {/if}
 
 <style>
-  .ekran {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 620px;
-    height: 100dvh;
-    min-height: 0;
-    margin-inline: auto;
-    overflow: hidden;
-    background: var(--kagit);
-  }
-  .giris {
-    padding-top: 0;
-  }
-  .akis {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
+.ekran {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.giris {
+  padding-top: 0;
+}
+
+.akis {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+}
+
+.sahne {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(14.5rem, 34dvh, 25rem);
+  overflow: hidden;
+  padding: calc(var(--ust) + 2.5rem) var(--kenar) 3rem;
+  border-radius: 0 0 2.25rem 2.25rem;
+  background: var(--gok-sahne);
+  color: var(--gok-yazi);
+}
+
+.sahne::before,
+.sahne::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 25rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--gok-ince);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.sahne::after {
+  width: min(94vw, 31rem);
+  opacity: 0.45;
+}
+
+.sahne-icerik {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  --vurgu-yazi: var(--gok-altin);
+}
+
+.slogan {
+  color: var(--gok-yazi);
+  font-family: var(--baslik);
+  font-size: clamp(1.125rem, 4.9vw, 1.5rem);
+  font-style: italic;
+  font-weight: 390;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.bas {
+  width: 100%;
+  max-width: var(--okuma-genislik);
+  margin-inline: auto;
+  padding: 1.75rem var(--kenar) 2rem;
+}
+
+.h1 {
+  max-width: 18ch;
+}
+
+.nasil,
+.maddeler {
+  display: grid;
+  gap: 1.375rem;
+  margin-top: 1.5rem;
+}
+
+.nasil li,
+.maddeler li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.875rem;
+}
+
+.simge {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+}
+
+.nasil b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.nasil small {
+  display: block;
+  margin-top: 0.3125rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.adimlar {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3125rem;
+}
+
+.adimlar i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 99px;
+  background: var(--soluk);
+}
+
+.adimlar i:last-child {
+  width: 1.25rem;
+  background: var(--vurgu-sinir);
+}
+
+.izin .bas {
+  padding-top: 0.625rem;
+}
+
+.maddeler {
+  gap: 1.125rem;
+  margin-bottom: 1.625rem;
+  font-size: 1rem;
+  line-height: 1.52;
+}
+
+.maddeler b {
+  font-weight: 710;
+}
+
+.maddeler .simge {
+  background: var(--keten);
+  color: var(--ikincil);
+}
+
+.riza {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kart-golge);
+}
+
+.ayrac {
+  height: 1px;
+  margin-inline-start: 2.25rem;
+  background: var(--cizgi);
+}
+
+.metin-bagi {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem;
+  font-size: inherit;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.alt-alan {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
+}
+
+@media (max-height: 580px) {
   .sahne {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: clamp(250px, 42dvh, 440px);
-    overflow: hidden;
-    padding-top: var(--ust);
-    border-radius: 0 0 32px 32px;
-    background:
-      radial-gradient(120% 80% at 50% 110%, #3a2c55 0%, transparent 60%),
-      linear-gradient(180deg, #0b0911 0%, #1a1527 100%);
-    color: var(--gok-yazi);
+    min-height: 12rem;
   }
-  .sahne-icerik {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    text-align: center;
-    --vurgu-yazi: #e3c27f;
-  }
-  .slogan {
-    color: #d9d0e6;
-    font-family: var(--baslik);
-    font-size: 18px;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-  .bas {
-    padding: 26px var(--kenar) 28px;
-  }
-  .h1 {
-    max-width: 18ch;
-  }
-  .nasil,
-  .maddeler {
-    display: grid;
-    gap: 18px;
-    margin: 24px 0 0;
-  }
-  .nasil li,
-  .maddeler li {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    align-items: start;
-    gap: 13px;
-  }
-  .simge {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-  .nasil b {
-    display: block;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-  .nasil small {
-    display: block;
-    margin-top: 3px;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .ust-cubuk {
-    flex: none;
-  }
-  .geri {
-    margin-inline-start: -8px;
-  }
-  .adimlar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-    width: 36px;
-  }
-  .adimlar i {
-    width: 7px;
-    height: 7px;
-    border-radius: 99px;
-    background: var(--soluk);
-  }
-  .adimlar i:last-child {
-    width: 19px;
-    background: var(--vurgu);
-  }
-  .izin .bas {
-    padding-top: 6px;
-  }
-  .maddeler {
-    gap: 16px;
-    margin: 22px 0 24px;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .maddeler b {
-    font-weight: 720;
-  }
-  .maddeler .simge {
-    background: var(--keten);
-    color: var(--ikincil);
-  }
-  .riza {
-    padding: 3px 15px;
-    border: 1px solid var(--cizgi);
-    border-radius: 19px;
-    background: var(--beyaz);
-  }
-  .ayrac {
-    height: 1px;
-    margin-inline-start: 36px;
-    background: var(--cizgi);
-  }
-  .metin-bagi {
-    position: relative;
-    display: inline;
-    min-height: 0;
-    padding: 0;
-    font-size: inherit;
-    line-height: inherit;
-    vertical-align: baseline;
-  }
+
   .alt-alan {
-    display: grid;
-    gap: 9px;
-    border-top: 0;
-    text-align: center;
+    max-height: 45dvh;
+    overflow-y: auto;
   }
-  .alt-alan small {
-    color: var(--ikincil);
-    font-size: 13px;
-    line-height: 1.4;
-  }
+}
 </style>

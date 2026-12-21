@@ -66,8 +66,16 @@
     const stil = getComputedStyle(document.documentElement);
     const baslikFont = stil.getPropertyValue("--baslik").trim() || "Georgia, serif";
     const govdeFont = stil.getPropertyValue("--govde").trim() || "sans-serif";
+    // Paylaşım görseli her görünümde gece göğüdür: renkler temel.css'teki --gok-* değişkenlerinden okunur.
+    const renk = (ad: string, yedek: string) => stil.getPropertyValue(ad).trim() || yedek;
+    const saydamlik = (hex: string, a: number) => {
+      const h = hex.replace("#", "");
+      return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+    };
+    const gok = renk("--gok", "#0b1020"), gokOrta = renk("--gok-orta", "#212b46"), gokDerin = renk("--gok-derin", "#090e1b");
+    const altin = renk("--gok-altin", "#ebcc94"), yazi = renk("--gok-yazi", "#fbf4e5"), ikincil = renk("--gok-ikincil", "#cbd0e0");
 
-    x.fillStyle = "#0e0b15";
+    x.fillStyle = gok;
     x.fillRect(0, 0, G, Y);
     const mx = G / 2;
     const my = 560;
@@ -75,8 +83,8 @@
     const p = (n: { x: number; y: number }) => [mx + n.x * R, my + n.y * R] as const;
 
     const zemin = x.createRadialGradient(mx, my, 0, mx, my, R);
-    zemin.addColorStop(0, "#1d1932");
-    zemin.addColorStop(1, "#0c0a13");
+    zemin.addColorStop(0, gokOrta);
+    zemin.addColorStop(1, gokDerin);
     x.save();
     x.beginPath();
     x.arc(mx, my, R, 0, Math.PI * 2);
@@ -85,7 +93,7 @@
     x.clip();
 
     if (cizgiler) {
-      x.strokeStyle = "rgba(201,164,92,0.38)";
+      x.strokeStyle = saydamlik(altin, 0.38);
       x.lineWidth = 1.6;
       for (const tk of g.takimyildizlar)
         for (const parca of tk.cizgiler) {
@@ -104,15 +112,15 @@
       if (cs.cisim === "sun") continue;
       x.beginPath();
       x.arc(...p(cs), cs.cisim === "moon" ? 13 : 6, 0, Math.PI * 2);
-      x.fillStyle = cs.cisim === "moon" ? "#efdcae" : "#f3d78f";
+      x.fillStyle = cs.cisim === "moon" ? yazi : altin;
       x.fill();
     }
     if (adlar) {
       x.font = `500 17px ${govdeFont}`;
-      x.fillStyle = "rgba(233,226,242,0.62)";
+      x.fillStyle = saydamlik(ikincil, 0.62);
       x.textAlign = "center";
       for (const tk of g.takimyildizlar) if (tk.etiket) x.fillText(tk.ad.toUpperCase(), ...p(tk.etiket));
-      x.fillStyle = "#f0d79c";
+      x.fillStyle = altin;
       x.font = `600 19px ${govdeFont}`;
       for (const cs of g.cisimler) if (cs.cisim !== "sun") x.fillText(cisimAdi(cs.cisim), p(cs)[0], p(cs)[1] - 18);
     }
@@ -120,11 +128,11 @@
 
     x.beginPath();
     x.arc(mx, my, R, 0, Math.PI * 2);
-    x.strokeStyle = "rgba(201,164,92,0.7)";
+    x.strokeStyle = saydamlik(altin, 0.7);
     x.lineWidth = 2;
     x.stroke();
     x.font = `700 20px ${govdeFont}`;
-    x.fillStyle = "rgba(233,226,242,0.7)";
+    x.fillStyle = saydamlik(ikincil, 0.7);
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.fillText(t("N"), mx, my - R - 26);
@@ -133,16 +141,16 @@
     x.fillText(t("W"), mx + R + 26, my);
 
     x.textBaseline = "alphabetic";
-    x.fillStyle = "#f2ece0";
+    x.fillStyle = yazi;
     x.font = `500 58px ${baslikFont}`;
     x.fillText(secili === "ben" ? t("The night I was born") : t("The night {0} was born", kim!.ad), mx, 1118);
-    x.fillStyle = "#dfbe7b";
+    x.fillStyle = altin;
     x.font = `600 28px ${govdeFont}`;
     x.fillText(`${kim!.dogum.yer.ad} · ${tarihYazisi}`, mx, 1170);
-    x.fillStyle = "#aaa1b4";
+    x.fillStyle = ikincil;
     x.font = `500 24px ${govdeFont}`;
     x.fillText(`${saatYazisi} · ${koordinat}`, mx, 1210);
-    x.fillStyle = "#c9a45c";
+    x.fillStyle = altin;
     x.font = `600 26px ${baslikFont}`;
     x.fillText("Mantia", mx, 1300);
     return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
@@ -184,8 +192,8 @@
           <svg viewBox="-1.16 -1.16 2.32 2.32" role="img" aria-label={t("The sky over {0} on {1}", kim.dogum.yer.ad, tarihYazisi)}>
             <defs>
               <radialGradient id="gok-zemin">
-                <stop offset="0%" stop-color="#1d1932" />
-                <stop offset="100%" stop-color="#0c0a13" />
+                <stop offset="0%" style="stop-color: var(--gok-orta)" />
+                <stop offset="100%" style="stop-color: var(--gok-derin)" />
               </radialGradient>
               <clipPath id="ufuk"><circle r="1" /></clipPath>
             </defs>
@@ -254,146 +262,193 @@
 </div>
 
 <style>
-  .gece {
-    background: var(--gok);
-    color: var(--gok-yazi);
-    --murekkep: var(--gok-yazi);
-    --ikincil: #b3aac2;
-    --cizgi: var(--gok-cizgi);
+.gece {
+  background-color: var(--gok);
+  background-image: var(--harita-sahne);
+  color: var(--gok-yazi);
+  --murekkep: var(--gok-yazi);
+  --ikincil: var(--gok-ikincil);
+  --cizgi: var(--gok-cizgi);
+  --keten: var(--gok-yuzey);
+  --odak: var(--gok-altin);
+  --pasif: var(--gok-yuzey);
+  --pasif-yazi: var(--gok-soluk);
+}
+
+.icerik {
+  padding-bottom: calc(2rem + var(--alt));
+}
+
+.bos {
+  max-width: 32ch;
+  margin: 4rem auto;
+  color: var(--gok-ikincil);
+  font-family: var(--baslik);
+  font-size: 1.375rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.kisiler {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem -0.375rem 0;
+  overflow-x: auto;
+  padding: 0.375rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.cip {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding-inline: 1rem;
+  border: 1px solid var(--gok-cizgi);
+  background: var(--gok-yuzey);
+  color: var(--gok-yazi);
+  scroll-snap-align: start;
+}
+
+.cip.sec {
+  border-color: var(--gok-altin-cizgi);
+  background: var(--gok-altin-zemin);
+  color: var(--gok-altin);
+}
+
+.harita {
+  margin-top: 1rem;
+}
+
+svg,
+.yukleniyor {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.yukleniyor {
+  display: grid;
+  place-items: center;
+  color: var(--gok-altin);
+  animation: nabiz 1.8s ease-in-out infinite;
+}
+
+@keyframes nabiz {
+  50% {
+    opacity: 0.45;
   }
-  .ust-baslik {
-    flex: 1;
-    font-weight: 700;
-    text-align: center;
-  }
-  .icerik {
-    padding-bottom: calc(32px + var(--alt));
-  }
-  .bos {
-    margin-top: 40px;
-    color: var(--ikincil);
-    text-align: center;
-  }
-  .kisiler {
-    display: flex;
-    gap: 6px;
-    margin-top: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .cip {
-    border: 1px solid var(--gok-cizgi);
-    background: transparent;
-    color: var(--gok-yazi);
-  }
-  .cip.sec {
-    border-color: #c9a45c;
-    background: rgb(201 164 92 / 16%);
-    color: #ecd29a;
-  }
-  .harita {
-    margin: 18px 0 0;
-  }
-  svg,
-  .yukleniyor {
-    display: block;
-    width: 100%;
-    max-width: 520px;
-    aspect-ratio: 1;
-    margin-inline: auto;
-  }
-  .yukleniyor {
-    display: grid;
-    place-items: center;
-    color: #6f6781;
-    animation: nabiz 1.3s ease-in-out infinite;
-  }
-  @keyframes nabiz {
-    50% {
-      opacity: 0.4;
-    }
-  }
-  .takim {
-    fill: none;
-    stroke: rgb(201 164 92 / 38%);
-    stroke-width: 0.0035;
-  }
-  .ay {
-    fill: #efdcae;
-  }
-  .gezegen {
-    fill: #f3d78f;
-  }
-  .takim-ad {
-    fill: rgb(233 226 242 / 48%);
-    font-family: var(--govde);
-    font-size: 0.03px;
-    font-weight: 600;
-    letter-spacing: 0.004px;
-  }
-  .yildiz-ad {
-    fill: rgb(233 226 242 / 70%);
-    font-family: var(--govde);
-    font-size: 0.032px;
-  }
-  .gezegen-ad {
-    fill: #f0d79c;
-    font-family: var(--govde);
-    font-size: 0.036px;
-    font-weight: 700;
-  }
-  .ufuk {
-    fill: none;
-    stroke: rgb(201 164 92 / 70%);
-    stroke-width: 0.006;
-  }
-  .yon {
-    fill: rgb(233 226 242 / 70%);
-    font-family: var(--govde);
-    font-size: 0.05px;
-    font-weight: 800;
-  }
-  figcaption {
-    margin-top: 18px;
-    text-align: center;
-  }
-  figcaption .h2 {
-    color: #f2ece0;
-  }
-  .yer-adi {
-    margin-top: 6px;
-    color: #dfbe7b;
-    font-weight: 650;
-  }
-  .ince {
-    margin-top: 3px;
-    color: var(--ikincil);
-    font-size: 14px;
-  }
-  .not {
-    margin-top: 12px;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.5;
-    text-align: center;
-  }
-  .denetim {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 18px;
-  }
-  .paylas {
-    display: flex;
-    gap: 9px;
-    width: 100%;
-    margin-top: 16px;
-  }
-  .kaynak {
-    margin-top: 16px;
-    color: #7d7590;
-    font-size: 12.5px;
-    line-height: 1.5;
-    text-align: center;
-  }
+}
+
+.takim {
+  fill: none;
+  stroke: var(--gok-altin-cizgi);
+  stroke-width: 0.0038;
+  opacity: 0.68;
+}
+
+.ay {
+  fill: var(--ay);
+}
+
+.gezegen {
+  fill: var(--gok-altin);
+}
+
+.takim-ad,
+.yildiz-ad,
+.gezegen-ad,
+.yon {
+  font-family: var(--govde);
+  paint-order: stroke fill;
+  stroke: var(--gok-derin);
+  stroke-width: 0.005;
+  stroke-linejoin: round;
+}
+
+.takim-ad {
+  fill: var(--gok-soluk);
+  font-size: 0.002125rem;
+  font-weight: 550;
+  letter-spacing: 0.055em;
+}
+
+.yildiz-ad {
+  fill: var(--gok-ikincil);
+  font-size: 0.00225rem;
+  font-weight: 480;
+}
+
+.gezegen-ad {
+  fill: var(--gok-altin);
+  font-size: 0.002625rem;
+  font-weight: 720;
+}
+
+.ufuk {
+  fill: none;
+  stroke: var(--gok-altin-cizgi);
+  stroke-width: 0.006;
+}
+
+.yon {
+  fill: var(--gok-altin);
+  font-size: 0.00375rem;
+  font-weight: 750;
+}
+
+figcaption {
+  margin-top: 1.125rem;
+  text-align: center;
+}
+
+figcaption .h2 {
+  color: var(--gok-yazi);
+}
+
+.yer-adi {
+  margin-top: 0.625rem;
+  color: var(--gok-altin);
+  font-size: 1.0625rem;
+  font-weight: 630;
+}
+
+.ince {
+  margin-top: 0.3125rem;
+  color: var(--gok-ikincil);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.not {
+  max-width: 44ch;
+  margin: 1rem auto 0;
+  color: var(--gok-ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.denetim {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.375rem;
+}
+
+.paylas {
+  margin-top: 1.125rem;
+}
+
+.kaynak {
+  margin-top: 1rem;
+  color: var(--gok-soluk);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
 </style>

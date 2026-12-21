@@ -30,52 +30,71 @@
 </Yaprak>
 
 <style>
-  .liste {
-    display: grid;
-    gap: 10px;
-  }
-  .rehber {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-    padding: 14px;
-    border: 1.5px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    text-align: start;
-  }
-  .rehber.sec {
-    border-color: var(--vurgu);
-    background: var(--vurgu-zemin);
-  }
-  .rehber > :global(svg:last-child) {
-    color: var(--vurgu-yazi);
-  }
-  b {
-    display: block;
-    font-family: var(--baslik);
-    font-size: 20px;
-    font-weight: 560;
-  }
-  .unvan {
-    display: block;
-    color: var(--vurgu-yazi);
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  small {
-    display: block;
-    margin-top: 5px;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .not {
-    margin-top: 14px;
-    color: var(--ikincil);
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
+.liste {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.rehber {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9375rem;
+  width: 100%;
+  padding: 1.125rem 1rem;
+  border: 1px solid var(--sinir);
+  border-radius: var(--yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kart-golge);
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.rehber.sec {
+  border-color: var(--vurgu-sinir);
+  background: var(--sicak-kart);
+  outline: 1px solid var(--vurgu-sinir);
+  outline-offset: -2px;
+}
+
+.rehber.sec:focus-visible {
+  outline: 3px solid var(--odak);
+  outline-offset: 3px;
+}
+
+.rehber > :global(svg:last-child) {
+  color: var(--vurgu-yazi);
+}
+
+b {
+  display: block;
+  font-family: var(--baslik);
+  font-size: 1.4375rem;
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.023em;
+}
+
+.unvan {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--vurgu-yazi);
+  font-size: 0.9375rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.rehber small {
+  margin-top: 0.5rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.not {
+  margin-top: 1.25rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 </style>
