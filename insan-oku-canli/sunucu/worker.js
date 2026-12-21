@@ -11,9 +11,10 @@
 // 0.3.4: Vardan paneli için salt okunur GET /api/panel-ozet (yalnız esystems IPv4'ünden; ötekilere 404): Türkiye günü
 //        başına /api/hak'a gelen tekil cihaz (iOS/Android), ilk görülen cihaz ve başlayan prova sayısı. Tekil sayım günün
 //        rastgele tuzuyla cihaz özetinden yapılır; özetler ve tuz gün bitince silinir, yalnız sayılar kalır.
+// 0.3.5: panel özeti 2. sürüm (?v=2): son 35 gün; aktif, yeni (ölçülemiyorsa null), koç kullanımı (kişi, prova, dakika).
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.4";
+const SURUM = "0.3.5";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -783,9 +784,9 @@ async function hakSor(req, env, url, ctx) {
 // Vardan paneli (0.3.4): salt okunur günlük özet. Yalnız esystems sunucusunun IPv4'ünden gelen isteğe yanıt verir, öteki
 // isteklere bilinmeyen yol gibi 404 döner. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur.
 const PANEL_IP = "178.105.28.169";
-async function panelOzet(req, env) {
+async function panelOzet(req, env, url) {
   if ((req.headers.get("CF-Connecting-IP") || "") !== (env.PANEL_IP || PANEL_IP)) return statik(env, "/api/panel-ozet");
-  return json(await panelVeri(env));
+  return json(url && url.searchParams.get("v") === "2" ? await panelVeri2(env) : await panelVeri(env));
 }
 // gunler: son 14 Türkiye günü, yalnız ölçülen günler (0 = ölçülmüş sıfır). ilk_*: uygulama ilk=0|1 göndermeye
 // başlamadan ölçülmez (null). prova: uygulamadan (ios/android) başlayan prova.
@@ -812,6 +813,46 @@ async function panelVeri(env) {
       prova: prova.get(r.gun) || 0,
     })),
   };
+}
+
+// 0.3.5: panel özeti 2. sürüm (GET /api/panel-ozet?v=2; 1. sürüm aynı adreste değişmeden sürer). Son 35 Türkiye günü,
+// eskiden yeniye; ölçülmeyen alan null, 0 ölçülmüş sıfırdır. olcum_bas: ölçümün başladığı gün (panel_gun'un ilk günü,
+// o gün yarım ölçülmüştür); öncesindeki günlerde alanlar null.
+// aktif: uygulamanın /api/hak'a sorduğu tekil cihaz (iOS/Android). Web yok: sitedeki koç yalnız ekip kodlarıyla açılır.
+// yeni: uygulamanın ilk=0|1 gönderdiği günlerden itibaren; öncesi null. Kayıt bu sunucuda tutulmaz (oyun sunucusunda):
+// alan yok. kullanim.koc: uygulamadan başlayan provalar; kisi tekil cihaz, adet prova, dakika bir ondalıkla.
+// Ekibin gerçek telefondaki denemeleri ayrılamaz: ekip_dahil true (oztest cihazı ve test- üyeliği yine sayılmaz).
+const PANEL_GUN_SAYISI = 35;
+const PANEL_ADLAR = { koc: "Beden Dili Koçu" };
+async function panelVeri2(env) {
+  const simdi = Date.now();
+  const ilkGun = gun(simdi - (PANEL_GUN_SAYISI - 1) * 86400e3);
+  const [satirlar, provalar, bas] = await env.DB.batch([
+    env.DB.prepare("SELECT gun, ios, android, ilk_ios, ilk_android, ilk_olcum FROM panel_gun WHERE gun >= ?").bind(ilkGun),
+    env.DB.prepare(
+      "SELECT strftime('%Y-%m-%d', basla / 1000 + 10800, 'unixepoch') AS gun, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, " +
+        "COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE basla >= ? AND platform IN ('ios', 'android') " +
+        "AND COALESCE(cihaz, '') NOT LIKE 'oztest%' AND COALESCE(hesap, '') NOT LIKE 'test-%' GROUP BY 1"
+    ).bind(Date.parse(ilkGun + "T00:00:00+03:00")),
+    env.DB.prepare("SELECT MIN(gun) AS g FROM panel_gun"),
+  ]);
+  const olcumBas = (bas.results || [])[0]?.g || null;
+  const pg = new Map((satirlar.results || []).map((r) => [r.gun, r]));
+  const koc = new Map((provalar.results || []).map((r) => [r.gun, r]));
+  const gunler = [];
+  for (let i = PANEL_GUN_SAYISI - 1; i >= 0; i--) {
+    const g = gun(simdi - i * 86400e3);
+    const olculdu = !!olcumBas && g >= olcumBas;
+    const p = pg.get(g);
+    const k = koc.get(g);
+    gunler.push({
+      gun: g,
+      aktif: olculdu ? { ios: p?.ios || 0, android: p?.android || 0 } : null,
+      yeni: p?.ilk_olcum ? { ios: p.ilk_ios, android: p.ilk_android } : null,
+      kullanim: { koc: olculdu ? { kisi: k?.kisi || 0, adet: k?.adet || 0, dakika: Math.round((k?.sn || 0) / 6) / 10 } : null },
+    });
+  }
+  return { v: 2, olcum_ts: Math.floor(simdi / 1000), olcum_bas: olcumBas, ekip_dahil: true, gunler, adlar: PANEL_ADLAR };
 }
 
 // "Hocayı bildir": yapay zekâ içerik bildirimi (Google Play kuralı). Hocanın son sözleri kullanıcının isteğiyle gelir; 30 gün saklanır.
@@ -874,7 +915,7 @@ const ana = {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/kod") return await kodSor(req, env, url);
       if (yol === "/api/hak") return cors(req, await hakSor(req, env, url, ctx));
-      if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env);
+      if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env, url);
       if (yol === "/api/bildir" && req.method === "POST") return cors(req, await bildirimAl(req, env, url));
       if (yol === "/api/hafiza") return cors(req, await hafizaApi(req, env, url));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
@@ -930,7 +971,7 @@ const ana = {
       let istek = {};
       try { istek = JSON.parse(satir.veri); } catch {}
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
-      if (istek.is === "panel_ozet") ctx.waitUntil(panelVeri(env).then((v) => kaydet(env, "panel_ozet", v)));
+      if (istek.is === "panel_ozet") ctx.waitUntil((istek.v === 2 ? panelVeri2(env) : panelVeri(env)).then((v) => kaydet(env, "panel_ozet", v)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       // Uygulama hakları denemesi: RevenueCat okunur (yalnız sonuç özeti kaydedilir).
       if (istek.is === "hak_test") ctx.waitUntil(merkez(env).hakDurumu(String(istek.cihaz || ""), uyeMi(istek.uye) ? istek.uye : "", istek.platform === "android" ? "android" : "ios", !!istek.yokla, "hak_test").then((s) => kaydet(env, "hak_test", s)));

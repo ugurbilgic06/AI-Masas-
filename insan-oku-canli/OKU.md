@@ -154,6 +154,9 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # uygulama yolu: ayarlarda uygulama_acik=1, rc_ios=appl_yerel; sonra
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
 node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (36 kontrol)
+# Sıra: önce hafiza-deneme.cjs (rc_ios=appl_yerel ayarını o yazar), sonra e2e-uygulama.cjs.
+# workers.cloudflare.com'a erişilemeyen ortamda wrangler dev Request.cf yerine ülkesi US olan yer tutucu kullanır ve
+# koç "bölge kapalı" der: deneme/node_modules/.mf/cf.json dosyasına {"country":"TR", ...} yazıp wrangler dev'i yeniden başlat.
 CIKTI=/tmp/ekran OLCEK=2 KAMERA=kamera.y4m node ekranlar.cjs   # 14 ekranın görüntüsü; EN=320 BOY=568 ile dar telefon, yatay taşma denetimi
 python3 uyum.py eski/index.html ../web/index.html   # JS'in dayandığı kimlik, data-* ve alt çubuk sırası korunmuş mu
 ```
@@ -191,7 +194,7 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
 - Ek paket ürünleri (`com.insanoku.app.canli10`, `com.insanoku.app.canli30`) iki mağazada ve RevenueCat'te.
 - Canlı hoca NZ ve ABD'de hukuk görüşüne kadar kapalı.
 
-## Vardan paneli özeti (sunucu 0.3.4)
+## Vardan paneli özeti (sunucu 0.3.4, 2. sürüm 0.3.5)
 
 - `GET /api/panel-ozet`: yalnız `CF-Connecting-IP` 178.105.28.169 (esystems, IPv4) olan isteğe yanıt verir; başka IP ve
   POST bilinmeyen yol gibi 404 alır. Anahtar yok. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur:
@@ -205,5 +208,15 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
 - `ilk_*`: uygulama `/api/hak`'a `ilk=1` (cihaz kimliğini bu açılışta üretti) ya da `ilk=0` gönderdiği günlerde ölçülür,
   öteki günlerde `null`. 1.2.0 göndermez; ilk görülmeyi sunucu cihazları günler arası hatırlamadan bilemez.
 - `prova`: `oturum` tablosunda platformu `ios`/`android` olan, o Türkiye gününde başlayan provalar.
-- Canlıdan örnek: `iste` `{"is":"panel_ozet"}` → `kayit` `tur='panel_ozet'`. Göç: `sunucu/goc-panel.sql`.
-  Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`).
+- 2. sürüm (0.3.5, Mirac'ın 21 Ara panel isteği): `GET /api/panel-ozet?v=2`, aynı IP kuralı; 1. sürüm `v`siz aynen sürer.
+  `{"v":2,"olcum_ts":<unix>,"olcum_bas":"<gün>","ekip_dahil":true,"gunler":[{"gun","aktif":{"ios","android"},
+  "yeni":{"ios","android"}|null,"kullanim":{"koc":{"kisi","adet","dakika"}}}],"adlar":{"koc":"Beden Dili Koçu"}}`.
+  Son 35 Türkiye günü, eskiden yeniye, her gün bir satır; `olcum_bas` (panel_gun'un ilk günü, o gün yarım) öncesinde
+  `aktif` ve `kullanim.koc` null. `aktif` = 1. sürümün ios/android sayısı (web yok: sitedeki koç yalnız ekip koduyla
+  açılır). `yeni` = `ilk_*` (ölçülmeyen gün null). `kayit` alanı yok: oyuncu kaydı oyun sunucusunda. `kullanim.koc`:
+  o gün uygulamadan (ios/android) başlayan provalar; `kisi` tekil cihaz, `adet` prova, `dakika` `sure_sn` toplamı
+  (bir ondalık); `oztest` cihazı ve `test-` üyeliği sayılmaz. Ekibin gerçek telefondaki denemeleri ayrılamaz:
+  `ekip_dahil: true`. Bölüm anahtarı `[a-z0-9_]{2,30}`, en çok 12 bölüm, `adlar` Türkçe ≤30 harf.
+- Canlıdan örnek: `iste` `{"is":"panel_ozet"}` (2. sürüm için `"v":2`) → `kayit` `tur='panel_ozet'`.
+  Göç: `sunucu/goc-panel.sql`. Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`, 27 kontrol; örnek
+  provaları `WRANGLER` ile yerel D1'e yazar ve siler).
