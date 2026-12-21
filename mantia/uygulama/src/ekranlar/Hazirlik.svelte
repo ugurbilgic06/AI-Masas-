@@ -2,7 +2,7 @@
   // Okuma öncesi hazırlık: adımlar, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim için at",
   // rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
   import { t } from "../dil/dil";
-  import { durum, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { durum, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { geceMi } from "../cekirdek/uygulama.svelte";
   import { vurguRenkleri } from "../cekirdek/yardimci";
@@ -160,7 +160,7 @@
       {:else}
         {t("Your minutes start when {0} joins.", rehber.ad)}
       {/if}
-      {#if kalanDk != null && kalanDk < 1}
+      {#if (kalanDk != null && kalanDk < 1) || ucretsizDolu()}
         <button class="bag" onclick={() => git("abonelik")}>{t("Get minutes")}</button>
       {/if}
     </small>

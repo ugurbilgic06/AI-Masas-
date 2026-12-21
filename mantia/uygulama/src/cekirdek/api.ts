@@ -10,6 +10,8 @@ export type Durum = {
   /** Canlı okuma için kalan saniye (plan dakikaları + paketler; ücretsizde tanışma süresi). */
   kalan_sn: number | null;
   hak_sn: number;
+  /** Kalan sürenin satın alınmış dakika paketlerinden gelen kısmı. */
+  paket_sn?: number;
   servis: boolean;
   servis_neden?: "kurulum" | "yogun" | null;
   satis?: boolean;

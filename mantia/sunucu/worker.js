@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.3";
+const SURUM = "0.4.4";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -16,8 +16,9 @@ const VARSAYILAN = {
   kare_max_ms: 8000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn)
   ucretsiz_sn: 180, // cihaz başına ücretsiz canlı süre: 3 dk tanışma (Mirac 21 Ara: "çok az ücretsiz")
   ucretsiz_donem: "toplam", // ücretsiz süre: "toplam" (bir kez), "ay" (her ay yenilenir) ya da "gun"
-  gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
-  ip_gunluk_sn: 900, // aynı ağdan günlük ücretsiz süre tavanı
+  gunluk_tavan_sn: 18000, // ücretsiz denemelerin günlük toplam canlı süre tavanı, bütün ağlar (300 dk)
+  odemeli_tavan_sn: 180000, // güvenlik tavanı: günün bütün canlı süresi, abone ve dakika paketi olanlar dahil (3000 dk)
+  ip_gunluk_sn: 900, // aynı ağdan günlük ücretsiz süre tavanı (abone ve dakika paketi olan takılmaz)
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
   ses: "", // boşsa rehberin kendi sesi (REHBERLER)
@@ -47,8 +48,9 @@ const VARSAYILAN = {
   gunluk_toplam_gunluk: 300, // günlük burç üretimi (gün ve dil başına bir istek; önbellek sonrası yalnız yeni diller)
   // Uygulamanın açılmadığı ülkeler. İlk grup: falcılığın yasak ya da yasal açıdan riskli olduğu yerler (araştırma belgesi, 21 Ara).
   // İkinci: Gemini koşulları uygulamanın yalnız Google'ın "available regions" listesindeki ülkelerde sunulmasına izin verir
-  // (ai.google.dev/gemini-api/docs/available-regions); listede olmayan App Store ülkeleri CN, HK, MO, RU, BY, MM, AF. Üçüncü: yaptırımlı.
-  kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,RU,BY,MM,AF,IR,KP,SY,CU",
+  // (ai.google.dev/gemini-api/docs/available-regions); listede olmayan App Store ülkeleri CN, HK, MO, RU, BY, MM, AF.
+  // CH: "Mantias" adı İsviçre'de indirilebilir yazılım için tescilli (Mirac 21 Ara 20.45: İsviçre kapalı). Son dördü yaptırımlı.
+  kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,RU,BY,MM,AF,CH,IR,KP,SY,CU",
   // Ücretli bölümün kapalı olduğu yerler (ülke-eyalet[:şehir]): Pennsylvania 18 Pa.C.S. 7104 astrolojiyi de kapsar; Baltimore yasağı.
   ucretli_kapali: "US-PA,US-MD:Baltimore",
   // El falı: elin görüntüsü biyometrik sayılabilecek eyaletlerde (Illinois BIPA, Texas CUBI, Washington) kapalı.
@@ -160,7 +162,7 @@ function maliyetBul(x, derinlik = 0) {
 }
 
 // ---------- bölge kapıları ----------
-// Falcılığın yasak ya da yasal açıdan riskli olduğu ülkelerde (kapali_ulke) uygulama açılmaz. ucretli_kapali yerlerde
+// Mantia'nın sunulmadığı ülkelerde (kapali_ulke, nedenleri VARSAYILAN'da) uygulama açılmaz. ucretli_kapali yerlerde
 // (Pennsylvania, Baltimore) canlı okuma, kişisel yorumlar ve satış kapalı; harita, günlük burç ve yıldız haritası açık.
 // Konum Cloudflare'in IP tahmininden gelir (request.cf) ve saklanmaz. Mağazada da bu ülkeler kapalı tutulur.
 // Yerel denemede ?_ulke=TR&_eyalet=PA&_sehir=Baltimore ile taklit edilir.
@@ -1480,8 +1482,22 @@ export class Merkez extends DurableObject {
       baglanti: await this.ctx.storage.get("or_baglanti"),
     };
   }
+  /** Bugünkü canlı süre (sn): bütün okumalar ve yalnız ücretsiz denemeler (ip_gun'daki "*" satırı bütün ağların toplamıdır). */
+  async gunSuresi() {
+    const [t, u] = await this.env.DB.batch([
+      this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()),
+      this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = '*' AND gun = ?").bind(gun()),
+    ]);
+    return { toplam: t.results?.[0]?.sn || 0, ucretsiz: u.results?.[0]?.sn || 0 };
+  }
+  /** Günlük tavan: parası ödenmiş dakika ücretsiz denemelerin bütçesine takılmaz. Olağandışı kullanıma karşı yüksek
+   *  güvenlik tavanı herkes içindir. */
+  tavanDoldu(a, g, odemeli) {
+    return g.toplam >= a.odemeli_tavan_sn || (!odemeli && g.ucretsiz >= a.gunluk_tavan_sn);
+  }
   async cihazDurumu(cihaz) {
     const a = await this.ayarlar();
+    const g = await this.gunSuresi();
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
     const simdi = Date.now();
     // Ek dakika paketleri: plan ya da ücretsiz süre bitince harcanır. kalan_sn ikisinin toplamıdır, taban_kalan_sn yalnız plan/ücretsiz süre.
@@ -1501,7 +1517,6 @@ export class Merkez extends DurableObject {
       }
       // ek_sn (davet ödülü gibi tek seferlik süre) yalnız ücretsiz havuzdadır; aboneye ödül o abonelik ayına eklenir (sureEkle).
       const hak = (c.plan === "pro" ? a.pro_dk : a.plus_dk) * 60;
-      const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
       const taban = Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0));
       return {
         kalan_sn: taban + pk.sn,
@@ -1511,7 +1526,7 @@ export class Merkez extends DurableObject {
         plan: c.plan,
         plan_bitis: c.plan_bitis,
         yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
-        ...(await this.servisDurumu(a, g)),
+        ...(await this.servisDurumu(a, g, true)),
         ...ortak,
       };
     }
@@ -1519,10 +1534,9 @@ export class Merkez extends DurableObject {
     if (incelemeAcik(a) && (await this.env.DB.prepare("SELECT 1 AS v FROM inceleme WHERE cihaz = ?").bind(cihaz).first())) {
       const t0 = new Date(simdi);
       const bas = Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate());
-      const [ben, hepsi, g] = await Promise.all([
+      const [ben, hepsi] = await Promise.all([
         this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas).first(),
         this.env.DB.prepare("SELECT COALESCE(SUM(o.sure_sn), 0) AS sn FROM oturum o JOIN inceleme i ON i.cihaz = o.cihaz WHERE o.basla >= ?").bind(bas).first(),
-        this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first(),
       ]);
       const hak = Math.max(0, Math.round(+a.inceleme_dk || 0)) * 60;
       const toplam = Math.max(0, Math.round(+a.inceleme_toplam_dk || 0)) * 60;
@@ -1535,7 +1549,7 @@ export class Merkez extends DurableObject {
         plan: "pro",
         inceleme: true,
         yenilenme: bas + 86400e3,
-        ...(await this.servisDurumu(a, g)),
+        ...(await this.servisDurumu(a, g, true)),
         ...ortak,
       };
     }
@@ -1548,23 +1562,24 @@ export class Merkez extends DurableObject {
       kullanilan = r?.sn || 0;
     }
     const hak = a.ucretsiz_sn + (c?.ek_sn || 0);
-    const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     const taban = Math.max(0, hak - kullanilan);
+    // Ücretsiz tavan yalnız ücretsiz dakika harcayacak olanı durdurur: paketi olan okur, dakikası bitmiş olan plan ekranını görür.
+    const ucretsizHarcar = pk.sn <= 0 && taban >= 15;
     return {
       kalan_sn: taban + pk.sn,
       taban_kalan_sn: taban,
       hak_sn: hak,
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
-      ...(await this.servisDurumu(a, g)),
+      ...(await this.servisDurumu(a, g, !ucretsizHarcar)),
       plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
       ...ortak,
     };
   }
-  /** Canlı okuma açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük toplam tavan doldu). */
-  async servisDurumu(a, g) {
+  /** Canlı okuma açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu). */
+  async servisDurumu(a, g, odemeli) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
-    if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { servis: false, servis_neden: "yogun" };
+    if (this.tavanDoldu(a, g, odemeli)) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum) {
@@ -1583,9 +1598,15 @@ export class Merkez extends DurableObject {
         kod: "kota",
         neden: d.inceleme ? "Today's review minutes are used up. They renew tomorrow." : d.plan === "ucretsiz" ? "Your free live minutes are used up." : "Your live minutes for this month are used up.",
       };
-    const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
-    if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Live readings are very busy today. Please try again tomorrow." };
-    if (d.plan === "ucretsiz") {
+    // Günlük tavan ve ağ tavanı ücretsiz denemeler içindir: abone, inceleme kodu ya da dakika paketi olan aynı ağda da okur.
+    const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
+    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli))
+      return {
+        ok: false,
+        kod: "gunluk_tavan",
+        neden: odemeli ? "Live readings are very busy today. Please try again tomorrow." : "Today's free live readings are all taken. New ones open tomorrow.",
+      };
+    if (!odemeli) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
       if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Today's free time on this network is used up. Please try again tomorrow." };
     }
@@ -1714,7 +1735,10 @@ export class Oturum extends DurableObject {
           env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan, simdi, o.cihaz),
           ...paketIfade,
           env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
-          env.DB.prepare("INSERT INTO ip_gun (ip, gun, sn) VALUES (?, ?, ?) ON CONFLICT(ip, gun) DO UPDATE SET sn = sn + excluded.sn").bind(o.ip, gun(), ek),
+          // Ücretsiz deneme sayaçları (bu ağ ve "*": bütün ağlar): abonelik ve paket dakikaları sayılmaz.
+          ...(s.ucretsiz && tabandan > 0 ? [o.ip, "*"] : []).map((ip) =>
+            env.DB.prepare("INSERT INTO ip_gun (ip, gun, sn) VALUES (?, ?, ?) ON CONFLICT(ip, gun) DO UPDATE SET sn = sn + excluded.sn").bind(ip, gun(), tabandan),
+          ),
           env.DB.prepare(
             "INSERT INTO oturum (id, cihaz, okuma, rehber, model, basla, bitis, sure_sn, kare, yakin, ses_sn, yanit, bulunan, kullanim, olay, kapanis, platform, ulke, dil) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET bitis=excluded.bitis, sure_sn=excluded.sure_sn, kare=excluded.kare, yakin=excluded.yakin, ses_sn=excluded.ses_sn, yanit=excluded.yanit, bulunan=excluded.bulunan, kullanim=excluded.kullanim, olay=excluded.olay, kapanis=excluded.kapanis"
           ).bind(o.id, o.cihaz, o.okuma, o.rehber, s.model || "", s.basla, simdi, sure, s.kare, s.yakin, Math.round(s.sesBayt / 32000), s.yanit,
@@ -1740,6 +1764,7 @@ export class Oturum extends DurableObject {
     }
     s.model = ayar.model;
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
+    s.ucretsiz = izin.plan === "ucretsiz";
 
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
@@ -2838,9 +2863,10 @@ async function yonetim(req, env, url, ctx) {
     return json(s);
   }
   const ayar0 = await m.ayarlar();
-  const [a, ayar, bugun, son, bild, mon] = await Promise.all([
+  const [a, ayar, sure, bugun, son, bild, mon] = await Promise.all([
     m.anahtarDurumu(),
     ayar0,
+    m.gunSuresi(),
     env.DB.prepare("SELECT sn, oturum FROM gunluk WHERE gun = ?").bind(gun()).first(),
     env.DB.prepare("SELECT id, cihaz, okuma, rehber, model, basla, sure_sn, kare, yakin, yanit, kapanis, platform, ulke FROM oturum ORDER BY basla DESC LIMIT 30").all(),
     env.DB.prepare("SELECT zaman, veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 20").all(),
@@ -2864,12 +2890,12 @@ async function yonetim(req, env, url, ctx) {
     `<h2>OpenRouter</h2>
 <p>${a.bagli ? `Bağlı (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
 <p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a></p>
-<h2>Bugün (UTC)</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı okuma, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
+<h2>Bugün (UTC)</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı okuma, ${bugun?.oturum || 0} oturum (güvenlik tavanı ${Math.round(ayar.odemeli_tavan_sn / 60)} dk). Ücretsiz denemeler ${Math.round(sure.ucretsiz / 60)} dk, tavanı ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
 <h3>Canlı okuma</h3>
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan, herkes (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük toplam tavan (sn)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Güvenlik tavanı: günün bütün canlı süresi, ödemeli dahil (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
 <h3>Abonelik ve mağaza</h3>
 ${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}${alan("inceleme_kod", "Play inceleme kodunun SHA-256 özeti ('-' kapalı)")}${alan("inceleme_dk", "İnceleme: cihaz başına günlük dakika")}${alan("inceleme_toplam_dk", "İnceleme: bütün cihazlara günlük toplam dakika")}${alan("inceleme_bolge", "İnceleme cihazında açılan yerler (ucretli / hepsi / yok)")}
 <h3>Davet</h3>

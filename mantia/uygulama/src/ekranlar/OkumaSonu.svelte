@@ -21,7 +21,8 @@
   const kota = s.kod === "kota";
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "bolge", "bolge_el", "el_onay", "yas"];
   const engel = ENGEL.includes(s.kod);
-  const teklif = $derived(kota && !aboneMi() && satisMumkun());
+  // Ücretsiz süre bitti ya da bugünkü ücretsiz okumalar (bu ağda ya da herkeste) doldu: plan ve paketle hemen sürer.
+  const teklif = $derived((kota || s.kod === "ip_tavan" || s.kod === "gunluk_tavan") && !aboneMi() && satisMumkun());
   const ek = $derived(kota && aboneMi() && satisMumkun());
   const ag = s.cizgiler.length === 6 ? altigram(s.cizgiler) : null;
   const kayitVar = !!okuma.defterId && defter().some((k) => k.id === okuma.defterId);

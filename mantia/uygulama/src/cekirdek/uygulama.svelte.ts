@@ -90,10 +90,14 @@ export function elOnayGeriAl() {
   bildir(t("Palm reading consent withdrawn."));
 }
 
+/** Günün ücretsiz okumaları bitti mi. Abone ve dakika paketi olan bu tavana takılmaz (sunucu ikisini ayrı sayar). */
+export const ucretsizDolu = () => !durum.servis && durum.servis_neden === "yogun" && !aboneMi() && !durum.paket_sn;
+
 /** Canlı okuma kapalıysa kullanıcıya gösterilecek cümle; açıksa null. */
 export function servisMesaji(): string | null {
   if (ucretliKapali()) return t("Live readings aren't available in your area.");
   if (!ui.yuklendi || durum.servis) return null;
+  if (ucretsizDolu()) return t("Today's free live readings are all taken. New ones open tomorrow.");
   if (durum.servis_neden === "yogun") return t("Live readings are very busy today. Please try again tomorrow.");
   if (durum.servis_neden === "kurulum") return t("Live readings open soon. Your charts and daily sky are ready now.");
   return t("Live readings are paused right now. Try again in a little while.");
@@ -662,7 +666,10 @@ export async function baslat() {
   });
   document.addEventListener("visibilitychange", () => {
     okuma.etkin?.gorunurluk(document.hidden);
-    if (!document.hidden) void acilisSay();
+    if (document.hidden) return;
+    void acilisSay();
+    // Bölge kapısı bellekte kalmış uygulamada takılı kalmasın: açık bir ülkeye dönen yeniden sorar.
+    if (bolgeKapali()) void durumYenile();
   });
   void acilisSay();
   // Süresi geçen yarım okuma kaydı silinir.
@@ -775,4 +782,4 @@ export const isaretAdi = (i: string) => t(i.charAt(0).toUpperCase() + i.slice(1)
 export { ISARETLER };
 
 // Yerel denemede (vite dev) ekran betikleri durumu buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet };
+if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet };

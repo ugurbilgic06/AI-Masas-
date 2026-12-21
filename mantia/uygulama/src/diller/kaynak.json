@@ -1782,10 +1782,6 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
-   "k": "Local rules about fortune telling and astrology services mean we can't offer Mantia where you are. We're sorry.",
-   "n": "ekran: App.svelte"
-  },
-  {
    "k": "Looking back",
    "n": "ekran: ekranlar/Kayit.svelte"
   },
@@ -3634,6 +3630,10 @@
    "n": "ekran: cekirdek/yardimci.ts, ekranlar/Bugun.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Today's free live readings are all taken. New ones open tomorrow.",
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
+  },
+  {
    "k": "Today's free time on this network is used up. Please try again tomorrow.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -3812,6 +3812,10 @@
   {
    "k": "We couldn't find that code. Can you check the letters?",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "We're sorry, Mantia isn't offered in every country. If you're travelling, it will work again once you're back in a country where it's available.",
+   "n": "ekran: App.svelte"
   },
   {
    "k": "Wednesday (day)",

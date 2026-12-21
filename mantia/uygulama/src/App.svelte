@@ -60,7 +60,7 @@
       <div class="icerik">
         <Marka boyut={38} />
         <h1 class="h2">{t("Mantia isn't available in your region")}</h1>
-        <p>{t("Local rules about fortune telling and astrology services mean we can't offer Mantia where you are. We're sorry.")}</p>
+        <p>{t("We're sorry, Mantia isn't offered in every country. If you're travelling, it will work again once you're back in a country where it's available.")}</p>
         {#if kapaliIncelemeGirisi()}
           <button class="bag inceleme-bag" onclick={() => panelAc("inceleme")}>{t("Store review access")}</button>
         {/if}

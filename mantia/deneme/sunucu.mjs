@@ -89,7 +89,9 @@ async function canli(parametre) {
 
 const eskiRc = (() => { try { return JSON.parse(readFileSync(`${D}/kayit/rc-durum.json`, "utf8")); } catch { return {}; } })();
 try {
-  await ayarla({ satis_acik: "1", rc_ios: "appl_yerel_sahte", rc_android: "goog_yerel_sahte" });
+  // Yönetim sayfası kaydederken bütün ayarları saklar: yerel veritabanında kalmış eski ülke listesi yerine koddaki varsayılan yazılır.
+  const kapaliUlke = readFileSync(new URL("../sunucu/worker.js", import.meta.url), "utf8").match(/kapali_ulke: "([^"]+)"/)[1];
+  await ayarla({ satis_acik: "1", rc_ios: "appl_yerel_sahte", rc_android: "goog_yerel_sahte", kapali_ulke: kapaliUlke });
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0");
 
   console.log("Sağlık ve durum");
@@ -104,6 +106,8 @@ try {
   kontrol("servis açık", d.j?.servis === true, d.j?.servis_neden);
   const tr = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=TR`);
   kontrol("Türkiye kapalı, satış yok", tr.j?.bolge?.kapali === true && tr.j.satis === false && tr.j.rc === null, JSON.stringify(tr.j?.bolge));
+  const digerKapali = await Promise.all(["RU", "BY", "MM", "AF", "CH"].map((u) => al(`/api/durum?cihaz=${ucretsiz}&_ulke=${u}`)));
+  kontrol("Gemini'nin izin vermediği ülkeler ve İsviçre kapalı", digerKapali.every((x) => x.j?.bolge?.kapali === true), JSON.stringify(digerKapali.map((x) => x.j?.bolge?.kapali)));
   const pa = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=PA&_sehir=Philadelphia`);
   kontrol("Pennsylvania: ücretli bölüm kapalı", pa.j?.bolge?.kapali === false && pa.j.bolge.ucretli_kapali === true && pa.j.satis === false, JSON.stringify(pa.j?.bolge));
   const bal = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=MD&_sehir=Baltimore`);
@@ -391,6 +395,63 @@ try {
   const incKapandi = await al(`/api/durum?cihaz=${incC}`);
   kontrol("kod kapatılınca inceleme cihazı ücretsize döner", incKapandi.j?.plan === "ucretsiz" && !incKapandi.j.inceleme, JSON.stringify(incKapandi.j).slice(0, 160));
 
+  console.log("Süre tavanları: ücretsiz denemeler ve parası ödenmiş dakika");
+  {
+    // Satın alınan paket (abonelik yok), abone ve ücretsiz cihaz; hepsi aynı ağdan.
+    const paketli = `deneme-paketli-${kok}`, uye = `deneme-tavanuye-${kok}`, parasiz = `deneme-parasiz-${kok}`, biten = `deneme-suresiz-${kok}`;
+    const RC = `${D}/kayit/rc-durum.json`;
+    writeFileSync(RC, JSON.stringify({
+      ...JSON.parse(readFileSync(RC, "utf8") || "{}"),
+      [paketli]: { entitlements: {}, subscriptions: {}, non_subscriptions: { mantia_dk_15: [{ id: `rc_${paketli}`, purchase_date: new Date().toISOString(), is_sandbox: true, store: "app_store" }] } },
+      [uye]: {
+        entitlements: { plus: { expires_date: new Date(Date.now() + 20 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 86400e3).toISOString(), product_identifier: "mantia_plus_aylik" } },
+        subscriptions: { mantia_plus_aylik: { is_sandbox: true } }, non_subscriptions: {},
+      },
+    }));
+    // Okumaya girmeyi dener: "hazir" ya da ret kodu ve nedeni.
+    const gir = async (cihaz, ms = 0) => {
+      const c = await canli({ cihaz, tur: "harita", rehber: "orion" });
+      const h = await c.bekleHazir();
+      if (h && ms) await bekle(ms);
+      await c.kapat();
+      await bekle(300);
+      return h ? "hazir" : `${c.durdu?.kod}: ${c.durdu?.neden}`;
+    };
+    const dur = async (cihaz, yokla = false) => (await al(`/api/durum?cihaz=${cihaz}${yokla ? "&yokla=1" : ""}`)).j || {};
+    const agSayaci = () => Object.fromEntries(d1(`SELECT CASE ip WHEN '*' THEN 'hepsi' ELSE 'ag' END AS k, SUM(sn) AS sn FROM ip_gun WHERE gun = '${bugun}' GROUP BY 1`).map((x) => [x.k, x.sn]));
+    const p0 = await dur(paketli, true), u0 = await dur(uye, true);
+    kontrol("paket ve abonelik işlendi", p0.plan === "ucretsiz" && p0.paket_sn === 900 && u0.plan === "plus", JSON.stringify([p0.plan, p0.paket_sn, u0.plan]));
+
+    await ayarla({ ip_gunluk_sn: "0" });
+    const ag = [await gir(parasiz), await gir(paketli), await gir(uye)];
+    kontrol("ağın ücretsiz süresi dolu: ücretsiz giremez, paketi olan ve abone girer", ag[0].startsWith("ip_tavan") && ag[1] === "hazir" && ag[2] === "hazir", ag.join(" | "));
+
+    await ayarla({ ip_gunluk_sn: "900", gunluk_tavan_sn: "0" });
+    const gd = await Promise.all([dur(parasiz), dur(paketli), dur(uye)]);
+    kontrol("günün ücretsiz okumaları dolu: durum yalnız ücretsizde kapalı", gd[0].servis === false && gd[0].servis_neden === "yogun" && gd[1].servis === true && gd[2].servis === true, JSON.stringify(gd.map((x) => x.servis)));
+    const gt = [await gir(parasiz), await gir(paketli), await gir(uye)];
+    kontrol("günün ücretsiz okumaları dolu: paketi olan ve abone girer", gt[0] === "gunluk_tavan: Today's free live readings are all taken. New ones open tomorrow." && gt[1] === "hazir" && gt[2] === "hazir", gt.join(" | "));
+    d1(`INSERT INTO cihaz (id, ilk, son, kullanilan_sn) VALUES ('${biten}', ${Date.now()}, ${Date.now()}, 180)`);
+    const bt = await dur(biten);
+    kontrol("ücretsiz dakikası bitmiş olan 'yarın dene' değil plan ekranını görür", bt.kalan_sn === 0 && bt.servis === true && (await gir(biten)).startsWith("kota"), JSON.stringify([bt.kalan_sn, bt.servis]));
+
+    await ayarla({ gunluk_tavan_sn: "18000", odemeli_tavan_sn: "0" });
+    const gv = [await gir(parasiz), await gir(paketli), await gir(uye)];
+    kontrol("güvenlik tavanı herkesi durdurur", gv.every((x) => x.startsWith("gunluk_tavan")) && gv[2].includes("very busy"), gv.join(" | "));
+
+    // Sayaçlar: abonelik ve paket dakikası ücretsiz sayaçlara yazılmaz, ücretsiz dakika hem ağa hem toplama yazılır.
+    await ayarla({ odemeli_tavan_sn: "180000", ucretsiz_sn: "0" });
+    const s0 = agSayaci(), pk0 = (await dur(paketli)).paket_sn;
+    await gir(paketli, 2600);
+    await gir(uye, 1600);
+    const s1 = agSayaci(), pk1 = (await dur(paketli)).paket_sn;
+    kontrol("paket ve abonelik dakikası ücretsiz sayaca yazılmaz, paketten düşer", JSON.stringify(s0) === JSON.stringify(s1) && pk1 < pk0, JSON.stringify([s0, s1, pk0, pk1]));
+    await ayarla({ ucretsiz_sn: "180" });
+    await gir(parasiz, 2600);
+    const s2 = agSayaci();
+    kontrol("ücretsiz dakika ağ ve toplam sayacına yazılır", s2.ag - s1.ag >= 2 && s2.hepsi - s1.hepsi === s2.ag - s1.ag, JSON.stringify([s1, s2]));
+  }
+
   console.log("Bildirim, silme, yönetim");
   const b = await gonder("/api/bildir", { cihaz: kc, neden: "korkutucu", not: "The guide sounded too certain.", tur: "kahve", okuma_suruyor: false, notlar: [{ t: 12, metin: "Bird near the rim" }], platform: "android", surum: "1.0.0" });
   kontrol("bildirim alındı", b.j?.ok === true);
@@ -508,7 +569,7 @@ try {
   d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'acilis:%'");
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
-  await ayarla({ satis_acik: "0", inceleme_kod: "-", acilis_ag: "100" }).catch(() => {});
+  await ayarla({ satis_acik: "0", inceleme_kod: "-", acilis_ag: "100", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
 }
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);
