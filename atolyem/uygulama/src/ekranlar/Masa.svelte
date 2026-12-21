@@ -1,52 +1,61 @@
 <script lang="ts">
-  import { MARKA, seviyeAdi, t, tn, YEREL } from "../cekirdek/dil";
-  // Masa: açılışta senin işin ve kaldığın adım. Katalog değil, çalışma masası.
+  import { MARKA, t, tn, YEREL } from "../cekirdek/dil";
+  // Masa: açılışta senin işin ve kaldığın adım; altında vitrin (kategoriler ve raflar sunucudan gelir,
+  // çevrimdışıyken son vitrin ya da paketteki tanım), en sonda kendi işin.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { aboneMi, davet, dersBaslat, desenAcik, desenler, durum, git, icerik, ilerlemeOku, kayit, panelAc, projeBul, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
+  import ProjeKart from "../tasarim/bilesenler/ProjeKart.svelte";
+  import {
+    aboneMi,
+    davet,
+    dersBaslat,
+    desenAcik,
+    desenler,
+    durum,
+    git,
+    icerik,
+    ilerlemeOku,
+    katalogAc,
+    kayit,
+    panelAc,
+    projeBasladi,
+    projeBitti,
+    projeBul,
+    projeMeta,
+    satisMumkun,
+    ui,
+  } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
-  import { SERBEST, yeniMi, type Proje } from "../icerik/tipler";
+  import { kategoriSay, rafProjeleri, type Raf } from "../icerik/vitrin";
+  import { SERBEST, type Proje } from "../icerik/tipler";
 
   const iki = (n: number) => String(n).padStart(2, "0");
-  const bitti = (p: Proje) => ilerlemeOku(p.id).tamam.length >= p.adimlar.length;
-  const basladi = (p: Proje) => {
-    const il = ilerlemeOku(p.id);
-    return il.tamam.length > 0 || il.adim > 0 || !!il.son;
-  };
-  const grup = (p: Proje) => (bitti(p) ? 2 : basladi(p) ? 0 : 1);
 
   const projeler = $derived(icerik.projeler.filter((p) => p.id !== SERBEST));
   const serbest = $derived(projeBul(SERBEST));
   const devam = $derived.by(() => {
     const p = projeBul(kayit.son_proje);
-    return p && p.id !== SERBEST && !bitti(p) && basladi(p) ? p : null;
+    return p && p.id !== SERBEST && !projeBitti(p) && projeBasladi(p) ? p : null;
   });
-  const oneri = $derived(devam ? null : (projeler.find((p) => !basladi(p)) ?? projeler.find((p) => !bitti(p)) ?? null));
+  const oneri = $derived(devam ? null : (projeler.find((p) => !projeBasladi(p)) ?? projeler.find((p) => !projeBitti(p)) ?? null));
   const one = $derived(devam ?? oneri);
-  const biten = $derived(projeler.filter(bitti).length);
   const ilkKez = $derived(!Object.values(kayit.ilerleme).some((il) => il.son));
   const il = $derived(one ? ilerlemeOku(one.id) : null);
   const kare = $derived(devam ? kareAl(devam.id) : null);
 
-  const liste = $derived(
+  /** Masadaki projeden başka yarım kalanlar, en son çalışılan başta. */
+  const yarimlar = $derived(
     projeler
-      .filter((p) => p.id !== one?.id)
-      .sort(
-        (a, b) =>
-          grup(a) - grup(b) ||
-          (grup(a) === 0 ? (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0) : 0) ||
-          projeler.indexOf(a) - projeler.indexOf(b),
-      ),
+      .filter((p) => p.id !== one?.id && !projeBitti(p) && projeBasladi(p))
+      .sort((a, b) => (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0)),
   );
-
-  function meta(p: Proje): string {
-    const n = p.adimlar.length;
-    if (bitti(p)) return t("BİTTİ");
-    if (basladi(p)) return t("{tamam}/{n} ADIM · YARIM", { tamam: ilerlemeOku(p.id).tamam.length, n });
-    return [yeniMi(p) ? t("YENİ") : "", tn(n, "{n} ADIM"), p.sure_dk ? t("{n} DK", { n: p.sure_dk }) : "", seviyeAdi(p.seviye)].filter(Boolean).join(" · ");
-  }
+  const biten = $derived(projeler.filter(projeBitti).length);
+  const raflar = $derived(icerik.vitrin?.raflar ?? []);
+  const kategoriler = $derived(icerik.vitrin ? kategoriSay(icerik.vitrin, projeler) : []);
+  /** Rafın kartları; masada duran proje rafta yinelenmez. */
+  const kartlar = (r: Raf) => rafProjeleri(r, projeBul).filter((p) => p.id !== one?.id);
 
   const sure = $derived.by(() => {
     if (durum.kalan_sn == null) return null;
@@ -64,6 +73,36 @@
     else panelAc("hesap");
   }
 </script>
+
+{#snippet satir(p: Proje, kare: string | null = null)}
+  <button class="satir proje" onclick={() => git("proje", p)}>
+    <span class="kucuk-foto"><ProjeGorsel proje={p} {kare} /></span>
+    <span class="yazi">
+      <b>{p.baslik}</b>
+      <span class={["mono", { "bitti-yazi": projeBitti(p) }]}>
+        {#if projeBitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{projeMeta(p)}
+      </span>
+    </span>
+    <Simge ad="sag" boyut={18} />
+  </button>
+{/snippet}
+
+{#snippet serit(baslik: string, sag: string | null, liste: Proje[], tumu: (() => void) | null, alt: string | null = null)}
+  <section class="raf">
+    <div class="bolum-bas">
+      <h2 class="h3">{baslik}</h2>
+      {#if tumu}
+        <button class="tumu" onclick={tumu}>{t("Tümü")}<span class="mono">{sag}</span><Simge ad="sag" boyut={15} kalinlik={2} /></button>
+      {:else if sag}
+        <span>{sag}</span>
+      {/if}
+    </div>
+    {#if alt}<p class="raf-alt">{alt}</p>{/if}
+    <div class="serit">
+      {#each liste as p (p.id)}<ProjeKart proje={p} />{/each}
+    </div>
+  </section>
+{/snippet}
 
 <div class="ekran masa">
   <header class="ust-cubuk">
@@ -83,90 +122,100 @@
     <p class="duyuru">{t("Canlı hoca şu an kapalı. Biraz sonra tekrar dene.")}</p>
   {/if}
 
-  {#if one && il}
-    <section class="is">
-      <ProjeGorsel proje={one} {kare} konum="50% 58%" />
-      <span class="etk mono">
-        {#if devam}{t("SON DERS")} · {il.son ? sonDers(il.son).toLocaleUpperCase(YEREL) : t("YARIM KALDI")}{:else if ilkKez}{t("İLK DERS İÇİN")}{:else}{t("SIRADAKİ PROJE")}{/if}
-      </span>
-    </section>
-    <section class="govde">
-      <h1 class="h1">{one.baslik}</h1>
-      {#if devam}
-        <div class="adim">
-          <span class="mono">{iki(il.adim + 1)}/{iki(one.adimlar.length)}</span>
-          <span>{one.adimlar[il.adim]?.baslik}</span>
+  {#each raflar as r (r.id)}
+    {#if r.tur === "devam"}
+      {#if one && il}
+        <section class="is">
+          <ProjeGorsel proje={one} {kare} konum="50% 58%" />
+          <span class="etk mono">
+            {#if devam}{t("SON DERS")} · {il.son ? sonDers(il.son).toLocaleUpperCase(YEREL) : t("YARIM KALDI")}{:else if ilkKez}{t("İLK DERS İÇİN")}{:else}{t("SIRADAKİ PROJE")}{/if}
+          </span>
+        </section>
+        <section class="govde">
+          <h1 class="h1">{one.baslik}</h1>
+          {#if devam}
+            <div class="adim">
+              <span class="mono">{iki(il.adim + 1)}/{iki(one.adimlar.length)}</span>
+              <span>{one.adimlar[il.adim]?.baslik}</span>
+            </div>
+            <Ilerleme toplam={one.adimlar.length} tamam={il.tamam} simdi={il.adim} />
+            <button class="dugme" onclick={() => dersBaslat(one)}>{t("Derse devam et")}<Simge ad="ileri" boyut={24} /></button>
+            <button class="dugme ince" onclick={() => git("proje", one)}>{t("Tarife bak")}</button>
+          {:else}
+            {#if one.alt}<p class="alt">{one.alt}</p>{/if}
+            <span class="meta mono">{projeMeta(one)}</span>
+            <button class="dugme" onclick={() => git("proje", one)}>{t("Başla")}<Simge ad="ileri" boyut={24} /></button>
+            {#if ilkKez && davet.acik && davet.girebilir}
+              <button class="dugme ince" onclick={() => panelAc("davet")}>{t("Davet kodun var mı?")}</button>
+            {/if}
+          {/if}
+        </section>
+      {/if}
+      {#if yarimlar.length}
+        <section class="bolum">
+          <div class="bolum-bas">
+            <h2 class="h3">{t("Yarım kalanlar")}</h2>
+            <span>{yarimlar.length}</span>
+          </div>
+          {#each yarimlar as p (p.id)}{@render satir(p)}{/each}
+        </section>
+      {/if}
+    {:else if r.tur === "kategoriler" && kategoriler.length}
+      <section class="kategoriler">
+        <h2 class="etiket">{r.baslik ?? t("Kategoriler")}</h2>
+        <div class="cipler">
+          {#each kategoriler as k (k.id)}
+            <button class="cip" onclick={() => katalogAc({ tur: "kategori", id: k.id })}>{k.ad}<span class="mono">{k.sayi}</span></button>
+          {/each}
         </div>
-        <Ilerleme toplam={one.adimlar.length} tamam={il.tamam} simdi={il.adim} />
-        <button class="dugme" onclick={() => dersBaslat(one)}>{t("Derse devam et")}<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("proje", one)}>{t("Tarife bak")}</button>
-      {:else}
-        {#if one.alt}<p class="alt">{one.alt}</p>{/if}
-        <span class="meta mono">{meta(one)}</span>
-        <button class="dugme" onclick={() => git("proje", one)}>{t("Başla")}<Simge ad="ileri" boyut={24} /></button>
-        {#if ilkKez && davet.acik && davet.girebilir}
-          <button class="dugme ince" onclick={() => panelAc("davet")}>{t("Davet kodun var mı?")}</button>
-        {/if}
+      </section>
+    {:else if r.tur === "tek"}
+      {const p = $derived(rafProjeleri(r, projeBul)[0])}
+      {#if p}
+        <section class="raf">
+          <div class="bolum-bas"><h2 class="h3">{r.baslik ?? t("Haftanın projesi")}</h2></div>
+          <div class="tek"><ProjeKart proje={p} genis alt={r.alt ?? p.alt} /></div>
+        </section>
       {/if}
-    </section>
-  {/if}
-
-  <section class="bolum">
-    <div class="bolum-bas">
-      <h2 class="h3">{one ? t("Diğer projeler") : t("Projeler")}</h2>
-      <span>{biten ? t("{biten}/{n} bitti", { biten, n: projeler.length }) : tn(projeler.length, "{n} proje")}</span>
-    </div>
-    {#each liste as p (p.id)}
-      <button class="satir proje" onclick={() => git("proje", p)}>
-        <span class="kucuk-foto"><ProjeGorsel proje={p} /></span>
-        <span class="yazi">
-          <b>{p.baslik}</b>
-          <span class={["mono", { "bitti-yazi": bitti(p) }]}>
-            {#if bitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{meta(p)}
-          </span>
-        </span>
-        <Simge ad="sag" boyut={18} />
-      </button>
-    {/each}
-  </section>
-
-  {#if serbest || desenAcik() || desenler().length}
-    <section class="bolum son">
-      <div class="bolum-bas"><h2 class="h3">{t("Kendi işin")}</h2></div>
-      {#each desenler() as p (p.id)}
-        <button class="satir proje" onclick={() => git("proje", p)}>
-          <span class="kucuk-foto"><ProjeGorsel proje={p} kare={kareAl(p.id)} /></span>
-          <span class="yazi">
-            <b>{p.baslik}</b>
-            <span class={["mono", { "bitti-yazi": bitti(p) }]}>
-              {#if bitti(p)}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{meta(p)}
+    {:else if r.tur === "liste" && r.id === "tum"}
+      <section class="raf tum-raf">
+        <button class="dugme ikincil tum" onclick={() => katalogAc({ tur: "tum" })}>
+          <span>{r.baslik ?? t("Bütün projeler")}<small class="mono">{biten ? t("{biten}/{n} bitti", { biten, n: projeler.length }) : tn(projeler.length, "{n} proje")}</small></span>
+          <Simge ad="ileri" boyut={22} />
+        </button>
+      </section>
+    {:else if r.tur === "liste"}
+      {const liste = $derived(kartlar(r))}
+      {#if liste.length}
+        {@render serit(r.baslik ?? t("Projeler"), String(liste.length), liste, liste.length >= 4 ? () => katalogAc({ tur: "raf", id: r.id }) : null, r.alt)}
+      {/if}
+    {:else if r.tur === "kendi" && (serbest || desenAcik() || desenler().length)}
+      <section class="bolum son">
+        <div class="bolum-bas"><h2 class="h3">{t("Kendi işin")}</h2></div>
+        {#each desenler() as p (p.id)}{@render satir(p, kareAl(p.id))}{/each}
+        {#if desenAcik()}
+          <button class="satir proje" onclick={() => git("desen", null)}>
+            <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
+            <span class="yazi">
+              <b>{t("Desenini getir")}</b>
+              <span class="sade">{t("Desenin fotoğrafını çek, hoca o desenle ders versin.")}</span>
             </span>
-          </span>
-          <Simge ad="sag" boyut={18} />
-        </button>
-      {/each}
-      {#if desenAcik()}
-        <button class="satir proje" onclick={() => git("desen", null)}>
-          <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
-          <span class="yazi">
-            <b>{t("Desenini getir")}</b>
-            <span class="sade">{t("Desenin fotoğrafını çek, hoca o desenle ders versin.")}</span>
-          </span>
-          <Simge ad="sag" boyut={18} />
-        </button>
-      {/if}
-      {#if serbest}
-      <button class="satir proje" onclick={() => dersBaslat(serbest)}>
-        <span class="kucuk-foto"><ProjeGorsel proje={serbest} konum="50% 40%" /></span>
-        <span class="yazi">
-          <b>{t("Serbest ders")}</b>
-          <span class="sade">{serbest.alt}</span>
-        </span>
-        <Simge ad="sag" boyut={18} />
-      </button>
-      {/if}
-    </section>
-  {/if}
+            <Simge ad="sag" boyut={18} />
+          </button>
+        {/if}
+        {#if serbest}
+          <button class="satir proje" onclick={() => dersBaslat(serbest)}>
+            <span class="kucuk-foto"><ProjeGorsel proje={serbest} konum="50% 40%" /></span>
+            <span class="yazi">
+              <b>{t("Serbest ders")}</b>
+              <span class="sade">{serbest.alt}</span>
+            </span>
+            <Simge ad="sag" boyut={18} />
+          </button>
+        {/if}
+      </section>
+    {/if}
+  {/each}
 </div>
 
 <style>
@@ -333,8 +382,89 @@
   }
 
   .bolum.son {
-    padding-top: 28px;
+    padding-top: 34px;
     padding-bottom: 4px;
+  }
+
+  /* Vitrin rafları: başlık kenar boşluğunda, kartlar kenardan kenara kayar. */
+  .raf {
+    padding-top: 32px;
+  }
+
+  .raf > .bolum-bas,
+  .raf-alt {
+    margin: 0 var(--kenar);
+  }
+
+  .raf-alt {
+    margin-top: 8px;
+    color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+
+  .tumu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    align-self: center;
+    margin: -12px -5px -12px 0;
+    padding: 0 2px 0 12px;
+    color: var(--murekkep);
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .tumu:active {
+    background: var(--dokunus);
+  }
+
+  .serit {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(136px, 38.5vw, 176px);
+    gap: 14px;
+    padding: 14px var(--kenar) 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--kenar);
+    scrollbar-width: none;
+  }
+
+  .serit::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kategoriler {
+    padding-top: 26px;
+  }
+
+  .kategoriler .etiket {
+    margin: 0 var(--kenar);
+    font-weight: 600;
+  }
+
+  .kategoriler .cipler {
+    margin-top: 10px;
+  }
+
+  .tek {
+    margin: 14px var(--kenar) 0;
+  }
+
+  .tum-raf {
+    padding: 34px var(--kenar) 0;
+  }
+
+  .tum small {
+    display: block;
+    margin-top: 3px;
+    color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
   }
 
   .bolum-bas {

@@ -5,6 +5,7 @@
   import { fade } from "svelte/transition";
   import Onay from "./ekranlar/Onay.svelte";
   import Masa from "./ekranlar/Masa.svelte";
+  import Katalog from "./ekranlar/Katalog.svelte";
   import Proje from "./ekranlar/Proje.svelte";
   import Canli from "./ekranlar/Canli.svelte";
   import DersSonu from "./ekranlar/DersSonu.svelte";
@@ -32,6 +33,8 @@
     <Onay />
   {:else if ekran === "masa"}
     <Masa />
+  {:else if ekran === "katalog"}
+    <Katalog />
   {:else if ekran === "proje"}
     {#key ui.proje?.id}<Proje />{/key}
   {:else if ekran === "ders" && ders.etkin}

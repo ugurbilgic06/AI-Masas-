@@ -303,6 +303,56 @@ strong {
   color: var(--ikincil);
 }
 
+/* Kategori çipleri: yatay kayan satır. */
+.cipler {
+  display: flex;
+  gap: 8px;
+  padding: 0 var(--kenar) 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 var(--kenar);
+  scrollbar-width: none;
+}
+
+.cipler::-webkit-scrollbar {
+  display: none;
+}
+
+.cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 0 14px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1.25px var(--cizgi-guclu);
+  color: var(--murekkep);
+  font-size: 15px;
+  font-weight: 600;
+  font-stretch: 94%;
+  white-space: nowrap;
+  transition: transform var(--hizli) var(--egri);
+}
+
+.cip .mono {
+  color: var(--ikincil);
+  font-size: 11.5px;
+}
+
+.cip:active {
+  transform: scale(0.97);
+}
+
+.cip.secili {
+  background: var(--murekkep);
+  box-shadow: none;
+  color: var(--beyaz);
+}
+
+.cip.secili .mono {
+  color: var(--soluk);
+}
+
 .ikon-dugme {
   width: 44px;
   min-width: 44px;

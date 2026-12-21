@@ -4,6 +4,7 @@
 import { ICERIK_DILI } from "./dil";
 import { rastgeleId } from "./yardimci";
 import type { Proje } from "../icerik/tipler";
+import { vitrinOku, type Vitrin } from "../icerik/vitrin";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
 export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
@@ -27,6 +28,7 @@ const ANAHTAR = "atolyem";
 // Katalog önbelleği dile göre ayrı (Türkçede eski anahtar korunur).
 const PROJE_ONBELLEK = ICERIK_DILI === "tr" ? "atolyem-projeler" : `atolyem-projeler-${ICERIK_DILI}`;
 const KARE = "atolyem-kare:";
+const VITRIN_ONBELLEK = `atolyem-vitrin-${ICERIK_DILI}`;
 
 const ilkAyar = (): Ayar => ({ kamera: "user", kulaklik: false });
 
@@ -67,6 +69,21 @@ export function projeOnbellek(): Proje[] | null {
 export function projeOnbellekYaz(p: Proje[]) {
   try {
     localStorage.setItem(PROJE_ONBELLEK, JSON.stringify(p));
+  } catch {}
+}
+
+/** Son vitrin (ana sayfa rafları); çevrimdışı açılışta kullanılır. */
+export function vitrinOnbellek(): Vitrin | null {
+  try {
+    return vitrinOku(JSON.parse(localStorage.getItem(VITRIN_ONBELLEK) || "null"));
+  } catch {
+    return null;
+  }
+}
+
+export function vitrinOnbellekYaz(v: Vitrin) {
+  try {
+    localStorage.setItem(VITRIN_ONBELLEK, JSON.stringify(v));
   } catch {}
 }
 

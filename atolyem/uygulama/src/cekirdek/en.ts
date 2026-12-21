@@ -95,6 +95,15 @@ export const EN: Record<string, Karsilik> = {
   "Desenini getir": "Bring your pattern",
   "Desenin fotoğrafını çek, hoca o desenle ders versin.": "Take a photo of your pattern and the teacher will teach you from it.",
   "Serbest ders": "Open lesson",
+  // ana ekran vitrini ve katalog (1.2)
+  "Yarım kalanlar": "In progress",
+  "Kategoriler": "Categories",
+  "Haftanın projesi": "Project of the week",
+  "Bütün projeler": "All projects",
+  "Tümü": "See all",
+  "Hepsi": "All",
+  "{tamam}/{n} ADIM": "{tamam}/{n} STEPS",
+  "Bu bölümde henüz proje yok.": "No projects here yet.",
   // proje ekranı
   "Kendi desenin": "Your pattern",
   "İlerleme sıfırlandı. Baştan başlıyorsun.": "Progress reset. You're starting from the beginning.",

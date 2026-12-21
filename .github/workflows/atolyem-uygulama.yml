@@ -37,12 +37,13 @@ jobs:
       - name: Çıktıları atolyem-derleme dalına koy
         run: |
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
-          cp android/app/build/outputs/bundle/release/app-release.aab "$O/atolyem-1.1.0-${{ github.run_number }}-imzasiz.aab"
+          V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle)
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O/atolyem-$V-${{ github.run_number }}-imzasiz.aab"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$O/atolyem-deneme.apk"
-          printf 'kaynak %s\nsurum 1.1.0\nversionCode %s\n' "${{ github.sha }}" "${{ github.run_number }}" > "$O/BILGI.txt"
+          printf 'kaynak %s\nsurum %s\nversionCode %s\n' "${{ github.sha }}" "$V" "${{ github.run_number }}" > "$O/BILGI.txt"
           cd "$O" && git init -q && git checkout -q -b atolyem-derleme
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "Atölyem Android 1.1.0 (${{ github.run_number }}) — ${{ github.sha }}"
+          git add -A && git commit -qm "Atölyem Android $V (${{ github.run_number }}) — ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atolyem-derleme
   ios:
     runs-on: macos-latest
@@ -61,4 +62,4 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.1.0 build | tail -25
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tail -25

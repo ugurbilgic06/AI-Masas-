@@ -4,6 +4,7 @@
 import { ICERIK_DILI, INGILIZCE, t } from "./dil";
 import { API, PLATFORM, SURUM } from "./ortam";
 import type { Proje } from "../icerik/tipler";
+import { vitrinOku, type Vitrin } from "../icerik/vitrin";
 
 export type Durum = {
   ok?: boolean;
@@ -52,6 +53,17 @@ export async function projelerGetir(): Promise<Proje[] | null> {
     if (!r.ok) return null;
     const j = (await r.json()) as { projeler?: Proje[] };
     return Array.isArray(j.projeler) && j.projeler.length ? j.projeler : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Ana sayfa vitrini (sunucu 0.10.0+): kategoriler ve raflar; İngilizcede adlar İngilizce gelir. */
+export async function vitrinGetir(atolye = "orgu"): Promise<Vitrin | null> {
+  try {
+    const r = await fetch(`${API}/api/vitrin?atolye=${encodeURIComponent(atolye)}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
+    if (!r.ok) return null;
+    return vitrinOku(await r.json());
   } catch {
     return null;
   }

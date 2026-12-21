@@ -1,7 +1,7 @@
 import { INGILIZCE } from "./dil";
 // Uygulamanın nerede çalıştığı ve sunucunun adresi. Ekranlar bu dosyayı doğrudan kullanmaz.
 
-export const SURUM = "1.1.0";
+export const SURUM = "1.2.0";
 export const SUNUCU = "atolyem.vardan.systems";
 
 type Capacitor = {
