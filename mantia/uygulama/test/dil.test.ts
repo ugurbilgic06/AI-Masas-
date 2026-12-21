@@ -28,6 +28,29 @@ describe("dil", () => {
     expect(t("Unknown")).toBe("Unknown");
   });
 
+  it("sözlüklerde yer tutucular kaynakla uyuşur (çoğul nesne yalnız {0} varsa)", () => {
+    // Sunucudaki ceviriGecerli ile aynı kural: "1 reading" → {"one":"{0} Lesung"} ekranda "{0}" yazdırır.
+    const kaynak = (Object.values(import.meta.glob<{ metinler: { k: string }[] }>("../src/diller/kaynak.json", { eager: true, import: "default" }))[0]?.metinler ?? []).map((m) => m.k);
+    const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    expect(kaynak.length).toBeGreaterThan(1000);
+    expect(Object.keys(sozlukler).length).toBeGreaterThan(40);
+    const bozuk: string[] = [];
+    for (const [ad, sozluk] of Object.entries(sozlukler)) {
+      for (const k of kaynak) {
+        const v = sozluk[k];
+        if (v == null) continue;
+        const yt = new Set(k.match(/\{\d+\}/g) ?? []);
+        const fazlaYok = (x: string) => (x.match(/\{\d+\}/g) ?? []).every((y) => yt.has(y));
+        const iyi =
+          typeof v === "string"
+            ? !!v.trim() && fazlaYok(v) && [...yt].every((y) => v.includes(y))
+            : !!v && typeof v === "object" && yt.has("{0}") && Object.values(v).every((x) => typeof x === "string" && !!x.trim() && fazlaYok(x));
+        if (!iyi) bozuk.push(`${ad}: ${k}`);
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
   it("tb yalnız <b> bırakır", () => {
     dilKur("de", { "I give <b>consent</b>": "Ich gebe <b>Zustimmung</b><img src=x onerror=alert(1)>" });
     expect(tb("I give <b>consent</b>")).toBe("Ich gebe <b>Zustimmung</b>&lt;img src=x onerror=alert(1)&gt;");

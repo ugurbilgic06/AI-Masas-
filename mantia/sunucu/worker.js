@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.0";
+const SURUM = "0.2.1";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -2301,13 +2301,23 @@ const CEVIRI_TALIMAT = (dil) =>
   `You localize the user interface of Mantia, an astrology and live reading app (coffee cup, tea leaves, tarot, I Ching, birth charts), from English into ${dil}. ` +
   'Input: {"metinler":[{"k":"<English source>","n":"<optional note>"}]}. Output: {"<English source exactly as given>": <translation>} for every item. ' +
   "Keep UI strings about as short as the source and keep sentence case. If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
-  '(English {"one":"{0} reading","other":"{0} readings"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
+  '(English {"one":"{0} card","other":"{0} cards"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
+  'A source without a placeholder is always a plain string with no placeholders, even if it starts with a number (for example "1 reading" is a plain string). ' +
   "Glossary: Mantia, Plus, Pro, Mantia Plus and Mantia Pro stay as they are; Placidus stays as it is; the guide names Selene, Orion and Nova stay. Use the established astrology terms of the target language for signs, planets, houses, aspects (conjunction, trine, square...), Ascendant, Midheaven, retrograde, transit, nakshatra, dasha, BaZi, Day Master, Nine Star Ki and Life Path; tarot card names as published in that language; I Ching hexagram names in their usual translation. " +
   "Register: the warm, calm voice of a popular consumer app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). Readings are for reflection and entertainment; never sound fearful or certain. " +
   "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, placeholders like {0} and line breaks exactly.";
 const CEVIRI_PARCA = 120;
 const CEVIRI_GRUP = 40;
 const ceviriDilleri = (x) => (Array.isArray(x) && x.length ? x : Object.keys(DILLER)).filter((d) => d !== "en" && DILLER[d]);
+/** Çeviri yer tutucuları kaynakla uyuşmalı: düz metinde hepsi bulunur, hiçbir biçimde fazlası olmaz; çoğul nesne yalnız
+ * kaynakta {0} varsa. Uyuşmayan çeviri eksik sayılır ve sonraki turda yeniden çevrilir ("1 reading" → "{0} Lesung" olmasın). */
+function ceviriGecerli(k, v) {
+  const yt = new Set(String(k).match(/\{\d+\}/g) || []);
+  const fazlaYok = (x) => (x.match(/\{\d+\}/g) || []).every((y) => yt.has(y));
+  if (typeof v === "string") return !!v.trim() && fazlaYok(v) && [...yt].every((y) => v.includes(y));
+  if (!v || typeof v !== "object" || typeof v.other !== "string" || !yt.has("{0}")) return false;
+  return Object.values(v).every((x) => typeof x === "string" && !!x.trim() && fazlaYok(x));
+}
 
 async function ceviriKaynak() {
   const r = await fetch(KAYNAK + "/uygulama/src/diller/kaynak.json", { cf: { cacheTtl: 30, cacheEverything: true } });
@@ -2351,7 +2361,7 @@ async function ceviriBaslat(env, istek) {
   for (const dil of diller) {
     // Yalnız hedef sözlükte eksik olanlar gider (artımlı); hepsi: true ise baştan.
     const var_ = istek.hepsi ? {} : await ceviriSozluk(dil);
-    const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
+    const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_) || !ceviriGecerli(m.k, var_[m.k]));
     ceviriParcalari(eksik).forEach((p, i) => istekler.push({ custom_id: `arayuz|${dil}|${i}`, body: ceviriGovde(dil, p) }));
   }
   if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", diller };
@@ -2469,10 +2479,10 @@ async function ceviriKur(env, diller) {
   for (const dil of ceviriDilleri(diller)) {
     const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`arayuz|${dil}|%`).all();
     const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
-    const sozluk = await ceviriSozluk(dil);
+    const sozluk = Object.fromEntries(Object.entries(await ceviriSozluk(dil)).filter(([k, v]) => ceviriGecerli(k, v)));
     for (const p of [...parca.keys()].sort((a, b) => a - b))
       for (const [k, v] of Object.entries(parca.get(p) || {}))
-        if (kume.has(k) && (typeof v === "string" ? v.trim() : v && typeof v === "object" && typeof v.other === "string")) sozluk[k] = v;
+        if (kume.has(k) && ceviriGecerli(k, v)) sozluk[k] = v;
     for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
     const veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
     await env.DB.prepare("INSERT OR REPLACE INTO ceviri_cikti (yol, veri, zaman) VALUES (?, ?, ?)").bind(`uygulama/src/diller/${dil}.json`, JSON.stringify(veri, null, 1), Date.now()).run();
