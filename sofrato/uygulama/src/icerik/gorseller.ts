@@ -14,3 +14,7 @@ const FOTO: Record<string, string> = Object.fromEntries(
 
 export const tarifFoto = (p: Pick<Tarif, "id" | "foto">): string | null =>
   FOTO[p.id] ?? (p.foto ? `${API}/tarifler/${encodeURIComponent(p.id)}.jpg` : null);
+
+/** Adımın örnek fotoğrafı (sunucuda, adımda foto: true varsa). i adımın sırası, 0'dan başlar. */
+export const adimFoto = (p: Pick<Tarif, "id" | "adimlar">, i: number): string | null =>
+  p.adimlar[i]?.foto ? `${API}/tarifler/adim/${encodeURIComponent(p.id)}-${i + 1}.jpg` : null;

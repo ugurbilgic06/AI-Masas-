@@ -27,6 +27,8 @@ export type Adim = {
   bak?: boolean;
   /** Sık yapılan hata ve kurtarma yolu. */
   kurtarma?: string[];
+  /** Sunucuda bu adımın örnek fotoğrafı var (/tarifler/adim/<tarif>-<sıra>.jpg, sıra 1'den başlar). */
+  foto?: boolean;
 };
 
 /** Raf: ana sayfadaki kategori. */
