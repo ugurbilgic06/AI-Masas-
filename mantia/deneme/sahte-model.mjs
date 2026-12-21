@@ -16,6 +16,7 @@ const ISARETLER = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra
 const gunluk = [];
 let beklemeAcik = true;
 let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
+let portreEksik = 0; // /ayar?portre_eksik=N: sıradaki N portre bir bölümü eksik gelir
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -35,7 +36,9 @@ const srv = http.createServer((req, res) => {
     if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
     if (q.has("metin_hata")) metinHata = q.get("metin_hata") === "1";
     if (q.has("bulanik")) bulanik = Number(q.get("bulanik")) || 0;
-    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik);
+    if (q.has("portre_eksik")) portreEksik = Number(q.get("portre_eksik")) || 0;
+    if (q.has("bakis_ms")) bakisMs = Number(q.get("bakis_ms")) || 0;
+    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
   }
@@ -43,7 +46,7 @@ const srv = http.createServer((req, res) => {
   res.writeHead(404); res.end();
 });
 
-// Yazılı yorumlar: sistem talimatına göre günlük burç (12 burç), kişisel günlük yorum ya da uyum.
+// Yazılı yorumlar: sistem talimatına göre günlük burç (12 burç), kişisel günlük yorum, uyum ya da harita portresi.
 function metinYaz(req, res) {
   let govde = "";
   req.on("data", (c) => (govde += c));
@@ -54,9 +57,10 @@ function metinYaz(req, res) {
     if (x.stream) return notYaz(x, sistem, res);
     let girdi = {};
     try { girdi = JSON.parse((x.messages || [])[1]?.content || "{}"); } catch {}
-    const tur = /free daily horoscopes/.test(sistem) ? "gunluk" : /compatibility reading/.test(sistem) ? "uyum" : /personal daily reading/.test(sistem) ? "yorum" : "bilinmiyor";
+    const tur = /free daily horoscopes/.test(sistem) ? "gunluk" : /compatibility reading/.test(sistem) ? "uyum" : /personal reading of the day/.test(sistem) ? "yorum" : /birth chart portraits/.test(sistem) ? "portre" : "bilinmiyor";
     const dil = (sistem.match(/ in ([A-Z][^.,(]*?)(?: \(|\.)/) || [])[1] || "?";
-    log("metin", tur, "model=" + x.model, "dil=" + dil, "girdi=" + Object.keys(girdi).join(","), "gok=" + String(girdi.gok || "").length + "kr", "harita=" + String(girdi.harita || girdi.a || "").length + "kr");
+    log("metin", tur, "model=" + x.model, "dil=" + dil, "girdi=" + Object.keys(girdi).join(","), "gok=" + String(girdi.gok || "").length + "kr", "harita=" + String(girdi.harita || girdi.a || "").length + "kr", "efor=" + x.reasoning?.effort, "sahne=" + (girdi.sahne || []).length);
+    if (tur === "portre") log("portre-harita", JSON.stringify(girdi.harita));
     if (metinHata) {
       res.writeHead(500, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ error: { message: "sahte hata" } }));
@@ -66,6 +70,12 @@ function metinYaz(req, res) {
       icerik = Object.fromEntries(ISARETLER.map((s, i) => [s, { baslik: `A ${["quiet", "bright", "steady", "curious"][i % 4]} turn`, metin: `With the Moon moving through your ${i + 1}th solar house, ${s[0].toUpperCase() + s.slice(1)} is invited to slow down and notice what is already working. A small, honest conversation could open more than you expect. Today, ask yourself what you want to keep and what you're ready to let go.` }]));
     } else if (tur === "uyum") {
       icerik = { baslik: "Fire meets steady earth", metin: "Your Sun and their Moon share an easy trine, so warmth comes naturally between you. Venus and Mars ask for patience: one of you moves fast, the other likes to be sure. Talk plans through before deciding. A growth edge: say what you need out loud rather than hoping it is noticed." };
+    } else if (tur === "portre") {
+      icerik = PORTRE(girdi.harita || "");
+      if (portreEksik > 0) {
+        portreEksik--;
+        icerik.bolumler.pop();
+      }
     } else {
       icerik = { baslik: "Room to begin again", metin: "With Venus crossing your Midheaven, the way you show up at work or in public feels softer and more generous today. The Moon in a water sign asks you to listen to what your body is telling you. If a conversation has been waiting, today is gentle enough for it. What would feel like a fresh start, even a small one?" };
     }
@@ -76,8 +86,22 @@ function metinYaz(req, res) {
   });
 }
 
-// Okuma notları: satır satır akış (SSE). Avuç fotoğrafına bakışta /ayar?bulanik=N sıradaki N fotoğrafı "net değil" yapar.
-let bulanik = 0;
+/** Portre: dayanaklar haritadan okunur; biri ters yazılır, biri haritada yoktur (sunucu ayıklamalı). */
+function PORTRE(harita) {
+  const aci = [...harita.matchAll(/(Sun|Moon|Mercury|Venus|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Ascendant|Midheaven) (conjunction|opposition|square|trine|sextile) (Sun|Moon|Mercury|Venus|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Ascendant|Midheaven)/g)];
+  const ters = aci[0] ? `${aci[0][3]} ${aci[0][2]} ${aci[0][1]}` : "Moon";
+  const b = (id, baslik, dayanak) => ({ id, baslik, metin: `${baslik}: you type the message, you read it twice, and then you put the kettle on instead. By the time it boils you have written three lines on the back of a receipt, folded it once and used it as a bookmark. The book goes back to the library with it. People get to know you by what you leave in books.`, dayanak });
+  return {
+    baslik: "The receipt in the book",
+    acilis: "You read the menu to the last page, desserts included, and then order what you saw first. The waiter thinks you're undecided. You decided at the door, you only wanted to know what else the evening could have been. Your friends have started ordering for you, and they get it right, and you find that a little suspicious.",
+    bolumler: [b("ic", "The third drawer", ["Moon", ters]), b("ask", "A present in May", ["Venus", "Mars"]), b("is", "Two desks", ["Midheaven", "Saturn (12.4°)"]), b("dugum", "The kettle again", [aci[1]?.[0] || "Saturn", "Jupiter trine Jupiter"]), b("yetenek", "The good pen", ["Sun", "Chiron"])],
+    imza: "I know what I want, I'm just reading the desserts.",
+  };
+}
+
+// Okuma notları: satır satır akış (SSE). Avuç fotoğrafına bakışta /ayar?bulanik=N sıradaki N fotoğrafı "net değil" yapar,
+// /ayar?bakis_ms=N bakışı geciktirir.
+let bulanik = 0, bakisMs = 0;
 const denenen = new Set();
 const NOTLAR = (ad, soru, kisa) => {
   const konu = soru ? ` about ${soru.replace(/\[[^\]]*\]/g, "").trim() || "their question"}` : "";
@@ -130,7 +154,7 @@ function notYaz(x, sistem, res) {
     }
     yaz({ id: "gen-n", choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 2300, completion_tokens: 850, cost: ad === "bakis" ? 0.003 : 0.01 } });
     res.end("data: [DONE]\n\n");
-  }, /\[yavas\]/.test(soru) ? 6000 : 250);
+  }, /\[yavas\]/.test(soru) ? 6000 : ad === "bakis" && bakisMs ? bakisMs : 250);
 }
 
 const wss = new WebSocketServer({ noServer: true });
@@ -141,11 +165,18 @@ srv.on("upgrade", (req, sock, head) => {
 });
 let baglantiNo = 0;
 function baglanti(ws) {
-  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, kesildi = false;
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, kesildi = false, bekleyen = null;
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = [], soz = "") {
-    if (yanitta) return;
+    if (yanitta) {
+      // Gemini Live gibi: süren yanıtın üstüne gelen istek onu keser, sonra kendisi yanıtlanır.
+      if (neden === "istek") {
+        kesildi = true;
+        bekleyen = [neden, araclar, soz];
+      }
+      return;
+    }
     yanitta = true; tur++; kesildi = false;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
@@ -170,6 +201,11 @@ function baglanti(ws) {
     maliyet = +(maliyet + 0.003).toFixed(4);
     gonder({ type: "openrouter.session.cost", cost: maliyet });
     yanitta = false; sonCevap = Date.now();
+    if (bekleyen) {
+      const b = bekleyen;
+      bekleyen = null;
+      yanit(...b);
+    }
   }
   // Okuma türüne göre araç sırası (konuşma başına bir adım).
   const sira = () => {
@@ -197,7 +233,7 @@ function baglanti(ws) {
       const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
       niyet = (t.match(/Their question or intention: "([^"]*)"/) || [])[1] || "";
       notlu = /How this reading works:/.test(t);
-      if (notlu) log("notlu", "baglanti=" + no, "okuma=" + okuma, "arac=" + (x.session.tools || []).some((a) => a.name === "look_deeper"), "anlatilan=" + /Already told, don't repeat:/.test(t), "sirada=" + /Still to come, handed to you in turn/.test(t));
+      if (notlu) log("notlu", "baglanti=" + no, "okuma=" + okuma, "arac=" + (x.session.tools || []).some((a) => a.name === "look_deeper"), "anlatilan=" + /Already told, don't repeat:/.test(t), "sirada=" + /Still to come, handed to you in turn/.test(t), "niyet=" + JSON.stringify(niyet));
       log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t), "avuc=" + /Don't read palms/.test(t));
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
       if (/What you remember from this person's earlier readings/.test(t)) log("hafiza-notu", "baglanti=" + no, "satir=" + ((t.split("What you remember from this person's earlier readings")[1] || "").split("\nUse it the way")[0].match(/\n- /g) || []).length, "tarot=" + /Tarot reading/.test(t));
@@ -212,7 +248,7 @@ function baglanti(ws) {
     switch (x.type) {
       case "response.create": {
         const y = (x.response && x.response.instructions) || "";
-        log("response.create", JSON.stringify(y).slice(0, 120));
+        log("response.create", JSON.stringify(y).slice(0, 120), "baglanti=" + no);
         const sozler = [...y.matchAll(/«([^»]*)»/g)].map((m) => m[1]);
         if (sozler.length) log("anlat", "baglanti=" + no, /cut off in the middle/.test(y) ? "kalan" : /Close this part/.test(y) ? "kapanis" : "bolum", JSON.stringify(sozler.join(" / ")), /going back to where you were/.test(y) ? "donus" : "");
         yanit("istek", [], sozler.join(" "));
@@ -222,7 +258,7 @@ function baglanti(ws) {
         kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
         break;
       case "conversation.item.create":
-        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 120));
+        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 120), "baglanti=" + no);
         else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : c.text ? ":" + JSON.stringify(c.text.slice(0, 100)) : "")).join(","));
         break;
       case "input_audio_buffer.append": {

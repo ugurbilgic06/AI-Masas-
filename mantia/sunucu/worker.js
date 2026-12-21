@@ -1210,6 +1210,7 @@ function portreGirdisi(h) {
   if (!evler) for (const c of PORTRE_CISIM) cisim[c][2] = 0;
   const acilar = (Array.isArray(h.acilar) ? h.acilar : [])
     .filter((x) => Array.isArray(x) && PORTRE_NOKTA[x[0]] && PORTRE_NOKTA[x[1]] && PORTRE_ACI.includes(x[2]) && Number.isFinite(x[3]) && x[3] >= 0 && x[3] <= 10)
+    .filter(([a, b]) => evler || ![a, b].some((x) => x === "asc" || x === "mc")) // saat bilinmiyorsa Yükselen ve Tepe Noktası yok
     .slice(0, 14)
     .map((x) => [x[0], x[1], x[2], Math.round(x[3] * 10) / 10]);
   // Ad: yalnız harf, boşluk, tire ve kesme (istem olarak kullanılamasın).
@@ -2402,6 +2403,10 @@ export class Oturum extends DurableObject {
       kareT: 0,
     };
     const okunan = o.okuma === "el" ? "palm" : o.okuma === "sayi" ? "numbers" : "chart";
+    /** Dakika hakkının bitmesine kalan süre (sn); hak bu bağlantıdan uzunsa sınırsız sayılır. */
+    const kalanSn = () => (izin.kalan_sn <= ayar.oturum_max_sn ? izin.kalan_sn - (Date.now() - s.basla) / 1000 : Infinity);
+    /** Bir bölüm (~30 sn) ve kapanış artık sığmıyor: okuma yarıda kesilmesin, son sözü ve defter özetiyle bitsin. */
+    const sureAz = () => kalanSn() < 45;
     /** Rehberin sesi telefonda aşağı yukarı ne zaman biter (24 kHz PCM16, base64 uzunluğundan). */
     const sesGeldi = (n) => {
       const t = Date.now();
@@ -2449,7 +2454,7 @@ export class Oturum extends DurableObject {
       gonder({ type: "mantia.yorum", an: "yok" });
       yon.yedek =
         yon.yakinN < 4
-          ? `The photo of the palm can't be read yet. Say this to the person in one short friendly sentence and nothing else: "${N.duzelt || "The lines aren't clear yet: a little more light, and hold the open palm so that it fills the picture."}"`
+          ? `The photo of the palm can't be read yet. Say exactly this to the person, in a friendly voice, and nothing else: «${N.duzelt || "The lines aren't clear yet: a little more light, and hold the open palm so that it fills the picture."}»`
           : "The photos of the palm still can't be read. Say so kindly in one sentence, suggest moving to brighter, even light and tapping the close-up button when they're ready.";
     };
     /** Yorumu yazdırır; satırlar geldikçe ilerle() anlatır. foto verilirse önce fotoğrafa bakılır. */
@@ -2535,6 +2540,7 @@ export class Oturum extends DurableObject {
       const N = yon.not;
       if (!N || N.bitti) return null;
       if (!N.ilkSoylendi) return N.ilk ? { tip: "ilk", N, metin: N.ilk, soru: "" } : null;
+      if (N.tamam && sureAz()) return { tip: "son", N, metin: N.son, soru: "", az: true };
       const p = N.parca[N.i];
       if (p) {
         // Sorular bölümlerden sonra yazılır: ikinci bölümde ilk soru, son bölümde ikinci soru sorulur.
@@ -2552,11 +2558,13 @@ export class Oturum extends DurableObject {
         bilgiVer(`For your eyes only, for follow-up questions: ${[yon.el && `the photo of the palm shows ${yon.el}.`, ...N.ek].filter(Boolean).join(" ")}`);
       }
       if (a.tip === "son") {
-        const kapanis = a.donus
-          ? "say in a few words that you're going back to where you were in their reading"
-          : N.konu
-            ? "ask in one short sentence what else they'd like to look at"
-            : `say in one short sentence that the reading is saved in their journal and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
+        const kapanis = a.az
+          ? "say in one short sentence that the reading is saved in their journal and that the two of you can go on from there any time"
+          : a.donus
+            ? "say in a few words that you're going back to where you were in their reading"
+            : N.konu
+              ? "ask in one short sentence what else they'd like to look at"
+              : `say in one short sentence that the reading is saved in their journal and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
         yanitIste(`${a.metin ? `Close this part of the reading with exactly this line: «${a.metin}» Then ${kapanis}.` : `This part of the reading is told. Now ${kapanis}.`} Don't summarize and don't call a tool.`);
         return;
       }
@@ -2607,7 +2615,7 @@ export class Oturum extends DurableObject {
     const aralikKur = () => {
       const a = yon.simdiki;
       yon.simdiki = null;
-      if (a) yon.bosluk = a.soru ? 9000 : a.tip === "son" && !a.donus ? 6000 : 700;
+      if (a) yon.bosluk = a.soru ? (kalanSn() < 60 ? 5000 : 9000) : a.tip === "son" && !a.donus ? 6000 : 700;
       else if (yon.yaziliyor || (yon.not && !yon.not.ilkSoylendi)) yon.bosluk = 500; // selam, "fotoğraf geldi", "bakıyorum": yorum hemen başlar
       else yon.bosluk = /[?？؟;]["”»'’\s]*$/.test(s.sonSoz) ? 8000 : 2600;
     };
@@ -2656,6 +2664,14 @@ export class Oturum extends DurableObject {
         yon.kesilen = null;
         const kalan = kalanMetin(a.metin, oran);
         if (kalan) return soyle({ ...a, metin: kalan, devami: true });
+      }
+      // Süre bitiyorsa araya giren konu bırakılır, asıl yorumun kapanışı söylenir.
+      if (yon.kalan && yon.not?.ilkSoylendi && sureAz()) {
+        yon.not.bitti = true;
+        yon.not.kesici.abort();
+        yon.not = yon.kalan;
+        yon.kalan = null;
+        yon.yaziliyor = !yon.not.tamam;
       }
       // İstenen bölüm hiç başlamadıysa bir kez daha istenir.
       const a = siradaki();
@@ -3329,11 +3345,13 @@ async function ozTest(env, istek) {
 // Gerçek oturum yolundan (Oturum DO, arka plan yenilemesi dahil) geçen tarayıcısız bir istemci. Kareler kare_ms'de bir,
 // mikrofon sesi 100 ms'lik parçalarla gerçek zamanlı akar; aralık_sn'de bir önceden seslendirilmiş bir soru sorulur.
 // Rehberin sesi çalarken (kulaklıksız uygulama gibi) ses gönderilmez. Amaç: sık konuşmalı uzun bir okumada dakika
-// maliyetini ve yenilemenin etkisini ölçmek. Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
+// maliyetini ve yenilemenin etkisini ölçmek; sorular boşsa kişi hiç konuşmaz ve rehberin anlattığı yorum baştan sona dinlenir
+// (dokum: sözleri ve bölümler, saniyesiyle). Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
+// {is:"uzun_test", tur, dil, rehber, niyet, baglam, dk, kareler:[adres], sorular:[adres], yakin_url, not:0|1, model, yenile_sn}
 async function uzunTest(env, istek) {
   const m = merkez(env);
   const ayar = await m.ayarlar();
-  const dk = Math.min(13, Math.max(1, Number(istek.dk) || 10));
+  const dk = Math.min(13, Math.max(0.5, Number(istek.dk) || 10));
   const aralikMs = Math.max(15, Number(istek.aralik_sn) || 45) * 1000;
   const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
   const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
@@ -3353,11 +3371,14 @@ async function uzunTest(env, istek) {
     const ab = izinli(u) ? await al(u) : null;
     if (ab) sorular.push(new Uint8Array(pcm16k(ab, Number(istek.ses_hz) || 24000)));
   }
+  // Yakın çekim isteğine giden fotoğraf (el falında avuç); verilmezse kareler kullanılır.
+  const yakinHam = izinli(istek.yakin_url) ? await al(istek.yakin_url) : null;
+  const yakinKare = yakinHam ? b64(yakinHam) : null;
   const sonuc = {
     dk, aralik_sn: aralikMs / 1000, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model, okuma: okumaKodu(istek.tur), rehber: rehberKodu(istek.rehber),
-    kareSayisi: kareler.length, soruSayisi: sorular.length, kare: 0, soru: 0, yakin: 0, yanit: 0, sesSn: 0, ilkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null,
+    kareSayisi: kareler.length, soruSayisi: sorular.length, kare: 0, soru: 0, yakin: 0, yanit: 0, sesSn: 0, ilkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null, dokum: [],
   };
-  if (!kareler.length || !sorular.length) return { ...sonuc, ok: false, neden: "girdi yok" };
+  if ((istek.kareler?.length && !kareler.length) || (istek.sorular?.length && !sorular.length) || (istek.yakin_url && !yakinKare)) return { ...sonuc, ok: false, neden: "girdi yok" };
   const once = await m.anahtarDurumu();
   const id = env.OTURUM.newUniqueId();
   const u = new URL(ALAN + "/api/canli");
@@ -3373,6 +3394,7 @@ async function uzunTest(env, istek) {
   u.searchParams.set("_id", id.toString());
   if (istek.yenile_sn != null) u.searchParams.set("_yenile", String(istek.yenile_sn));
   if (istek.model) u.searchParams.set("_model", String(istek.model));
+  if (istek.not != null) u.searchParams.set("_not", +istek.not ? "1" : "0");
   const r = await env.OTURUM.get(id).fetch(new Request(u.toString(), { headers: { Upgrade: "websocket" } }));
   const ws = r.webSocket;
   if (!ws) return { ...sonuc, ok: false, neden: "websocket yok", durum: r.status };
@@ -3389,6 +3411,7 @@ async function uzunTest(env, istek) {
   let soruT = 0; // son sorunun bittiği an
   let ilkSesBekle = false;
   let kareNo = 0;
+  const dokumYaz = (t, x) => sonuc.dokum.length < 150 && sonuc.dokum.push({ sn: sonuc.basla ? +((t - sonuc.basla) / 1000).toFixed(1) : 0, ...x });
   ws.addEventListener("message", (e) => {
     let x;
     try { x = JSON.parse(e.data); } catch { return; }
@@ -3405,13 +3428,24 @@ async function uzunTest(env, istek) {
         sonuc.ilkSesMs.push(t - soruT);
         ilkSesBekle = false;
       }
+    } else if (x.type === "response.created") {
+      dokumYaz(t, { soz: "" });
+    } else if (x.type === "mantia.altyazi") {
+      const son = sonuc.dokum.findLast((y) => "soz" in y);
+      if (son && son.soz.length < 2000) son.soz += x.d;
+    } else if (x.type === "mantia.yorum") {
+      const { type, ...olay } = x;
+      dokumYaz(t, { yorum: olay });
     } else if (x.type === "response.done") {
       sonuc.yanit++;
       sonYanitBitti = t;
+      const son = sonuc.dokum.findLast((y) => "soz" in y);
+      if (son) son.bitis = +((Math.max(t, calmaBitis) - (sonuc.basla || t)) / 1000).toFixed(1); // sesinin telefonda bittiği an
     } else if (x.type === "mantia.arac") {
       sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
+      if (x.ad !== "yakin") dokumYaz(t, { arac: x.ad, metin: x.metin, anlam: x.anlam });
       // Uygulama gibi: yakın çekim isteğine 3 sn geri sayımdan sonra net bir kare gider.
-      if (x.ad === "yakin") setTimeout(() => { sonuc.yakin++; gonder({ type: "yakin", d: kareler[kareNo % kareler.length] }); }, 3000);
+      else if (yakinKare || kareler.length) setTimeout(() => { sonuc.yakin++; dokumYaz(Date.now(), { yakin: true }); gonder({ type: "yakin", d: yakinKare || kareler[kareNo % kareler.length] }); }, 3000);
     } else if (x.type === "mantia.durdu") {
       sonuc.durdu = { kod: x.kod, neden: x.neden || null, sn: Math.round((t - (sonuc.basla || t)) / 1000) };
     } else if (x.type === "error") {
@@ -3432,7 +3466,7 @@ async function uzunTest(env, istek) {
   let sonrakiSoru = sonuc.basla + 4000;
   await new Promise((coz) => {
     const kareZ = setInterval(() => {
-      if (sonuc.durdu) return;
+      if (sonuc.durdu || !kareler.length) return;
       sonuc.kare++;
       gonder({ type: "kare", d: kareler[kareNo++ % kareler.length] });
     }, kareMs);
@@ -3445,7 +3479,7 @@ async function uzunTest(env, istek) {
         return;
       }
       if (t < calmaBitis) return; // rehber konuşurken mikrofon gönderilmez
-      if (!soru && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
+      if (!soru && sorular.length && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
         soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
         sonuc.soru++;
       }
@@ -3853,6 +3887,10 @@ ${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("s
 ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce okuyacağı süre (sn)")}${alan("davet_gun", "Davet kodu ilk okumadan sonra kaç gün girilebilir")}
 <h3>Yazılı yorumlar</h3>
 ${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
+<h3>Rehberin anlattığı yorum (harita, numeroloji, el falı)</h3>
+${alan("not_acik", "Yorumu ayrı model yazar (0: rehber kendi yorumlar)")}${alan("not_model", "Yazan model")}${alan("not_efor", "Yazan model: düşünme (minimal, low, medium, high)")}${alan("not_el_model", "Avuç fotoğrafına bakan model")}${alan("not_el_efor", "Avuç fotoğrafı: düşünme")}${alan("not_bekle_sn", "İlk söz için en çok bekleme (sn)")}${alan("not_oturum", "Okuma başına yorum isteği")}${alan("not_gunluk", "Tüm okumalarda günlük yorum isteği")}
+<h3>Harita ekranındaki yazılı portre</h3>
+${alan("portre_acik", "Açık (0/1)")}${alan("portre_model", "Model")}${alan("portre_efor", "Düşünme (minimal, low, medium, high)")}${alan("portre_cihaz_gunluk", "Cihaz başı günlük portre")}${alan("portre_ag_gunluk", "Ağ başı günlük portre (ücretsiz cihazlar)")}${alan("portre_toplam_gunluk", "Tüm cihazlarda günlük portre")}
 <h3>Bölgeler ve anahtar</h3>
 ${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}${alan("acilis_ag", "Günlük açılış sayacı: ağ başına günde en çok (0 kapalı)")}
 <button>Kaydet</button></form>
@@ -3888,13 +3926,15 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
   const basMs = Date.parse(basGun + "T00:00:00Z");
   const q = (sql, ...p) => env.DB.prepare(sql).bind(...p).all().then((r) => r.results || []);
   const G = (k) => `strftime('%Y-%m-%d', ${k} / 1000, 'unixepoch')`;
+  // Canlı modelin bağlantıları ve rehberin anlattığı yorumu yazan model.
+  const MALIYET = "COALESCE(json_extract(o.kullanim, '$.maliyet_son'), 0) + COALESCE(json_extract(o.kullanim, '$.not_maliyet'), 0)";
   const [baslayan, okuma, odeme, harcama, aktif, metin] = await Promise.all([
     q(`SELECT ${G("ilk")} AS g, COUNT(*) AS n FROM cihaz WHERE ilk >= ? GROUP BY g`, basMs),
     q(
       `SELECT ${G("o.basla")} AS g, COUNT(*) AS oturum, COUNT(DISTINCT o.cihaz) AS cihaz, COALESCE(SUM(o.sure_sn), 0) AS sn,
-        COALESCE(SUM(json_extract(o.kullanim, '$.maliyet_son')), 0) AS usd,
+        COALESCE(SUM(${MALIYET}), 0) AS usd,
         COALESCE(SUM(CASE WHEN json_extract(o.kullanim, '$.maliyet_son') IS NOT NULL THEN o.sure_sn END), 0) AS sn_olculen,
-        COALESCE(SUM(CASE WHEN COALESCE(c.plan, 'ucretsiz') = 'ucretsiz' THEN json_extract(o.kullanim, '$.maliyet_son') END), 0) AS usd_ucretsiz,
+        COALESCE(SUM(CASE WHEN COALESCE(c.plan, 'ucretsiz') = 'ucretsiz' THEN ${MALIYET} END), 0) AS usd_ucretsiz,
         COUNT(DISTINCT CASE WHEN o.kapanis = 'kota' THEN o.cihaz END) AS kota
       FROM oturum o LEFT JOIN cihaz c ON c.id = o.cihaz WHERE o.basla >= ? AND o.platform != 'oztest' GROUP BY g`,
       basMs
@@ -3913,8 +3953,8 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
       basGun
     ),
     q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('plus', 'pro') AND plan_bitis > ? GROUP BY plan", Date.now()),
-    // Yazılı yorumların (günlük burç, kişisel yorum, uyum) maliyeti kayıtlardan.
-    q(`SELECT ${G("zaman")} AS g, COALESCE(SUM(json_extract(veri, '$.maliyet')), 0) AS usd, SUM(tur = 'yorum') AS yorum FROM kayit WHERE tur IN ('gunluk', 'yorum') AND zaman >= ? GROUP BY g`, basMs),
+    // Yazılı yorumların (günlük burç, kişisel yorum, uyum, harita portresi) maliyeti kayıtlardan.
+    q(`SELECT ${G("zaman")} AS g, COALESCE(SUM(json_extract(veri, '$.maliyet')), 0) AS usd, SUM(tur = 'yorum') AS yorum FROM kayit WHERE tur IN ('gunluk', 'yorum', 'portre') AND zaman >= ? GROUP BY g`, basMs),
   ]);
   const davetler = await env.DB.prepare(
     "SELECT COALESCE(SUM(durum = 'verildi'), 0) AS verildi, COALESCE(SUM(durum = 'bekliyor'), 0) AS bekliyor, COALESCE(SUM(CASE WHEN durum = 'verildi' THEN odul END), 0) AS edene_sn, COUNT(DISTINCT eden) AS eden FROM davet WHERE zaman >= ?"

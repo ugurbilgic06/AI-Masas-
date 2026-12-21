@@ -2,90 +2,9 @@
 // kapısı ve önbellek), canlı okuma (kahve: sembol, yakın çekim, bekleyen zamanlayıcı, okuma özeti; tarot: uygulamanın
 // çektiği kartlar; I Ching: çizgi), bölge kapısı, bildirim, veri silme, yönetim sayfası ve gelir monitörü.
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/sunucu.mjs   (yaklaşık 1,5 dakika)
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-
-const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
-const SUNUCU = "http://127.0.0.1:8787";
-const MODEL = "http://127.0.0.1:8790";
-const KOD = process.env.YONETIM_KODU || "yerel-test-kodu-1234";
-const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
-const kok = Date.now().toString(36);
-
-let gecen = 0;
-const kalan = [];
-function kontrol(ad, kosul, ayrinti = "") {
-  if (kosul) gecen++;
-  else kalan.push(ad + (ayrinti ? ` (${ayrinti})` : ""));
-  console.log(kosul ? "  ✓" : "  ✗", ad, kosul ? "" : ayrinti);
-}
-const al = async (yol) => {
-  const r = await fetch(SUNUCU + yol);
-  return { http: r.status, j: await r.json().catch(() => null), h: r.headers };
-};
-const gonder = async (yol, govde) => {
-  const r = await fetch(SUNUCU + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde) });
-  return { http: r.status, j: await r.json().catch(() => null) };
-};
-async function ayarla(ayar) {
-  const r = await fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(KOD)}`, { method: "POST", body: new URLSearchParams(ayar), redirect: "manual" });
-  if (r.status >= 400) throw new Error("ayar kaydedilemedi: " + r.status);
-}
-const d1 = (sql) =>
-  JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "mantia-db", "--local", "--json", "--command", sql], { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
-const modelGunlugu = async () => (await (await fetch(MODEL + "/gunluk")).text()).split("\n");
-
-// 100 ms'lik PCM16 16 kHz: yüksek ton (konuşma) ya da sessizlik.
-const tonPcm = (gurultu) => {
-  const b = Buffer.alloc(3200);
-  for (let i = 0; i < 1600; i++) b.writeInt16LE(gurultu ? Math.round(8000 * Math.sin((2 * Math.PI * 440 * i) / 16000)) : 0, i * 2);
-  return b.toString("base64");
-};
-const SES = tonPcm(true), SESSIZ = tonPcm(false);
-const KARE = readFileSync(`${D}/fincan.jpg`).toString("base64");
-const bugun = new Date().toISOString().slice(0, 10);
-const HARITA = "Natal chart of Ava: Sun 28°10' Leo in house 12; Moon 3°02' Pisces in house 7; Ascendant 14°40' Virgo; Venus 12° Cancer; Mars 2° Gemini. Life Path 7. Chinese year: Wood Dog.";
-const HARITA2 = "Natal chart of Sam: Sun 12°05' Pisces in house 5; Moon 20°44' Scorpio in house 1; Ascendant 9°12' Scorpio; Venus 2° Aries; Mars 18° Capricorn. Life Path 3. Chinese year: Water Monkey.";
-
-// Canlı okuma istemcisi (uygulama gibi): kare her 1 sn, mikrofon 100 ms'de bir; "konus()" 1,5 sn yüksek ses gönderir.
-async function canli(parametre) {
-  const q = new URLSearchParams({ platform: "deneme", surum: "1.0.0", dil: "en", ...parametre });
-  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${q}`);
-  const c = { ws, olaylar: [], arac: [], durdu: null, hazir: null, kapandi: false, yanit: 0, altyazi: "" };
-  ws.onmessage = (e) => {
-    let x;
-    try { x = JSON.parse(e.data); } catch { return; }
-    c.olaylar.push(x.type);
-    if (x.type === "mantia.hazir") c.hazir = x;
-    if (x.type === "mantia.arac") c.arac.push(x);
-    if (x.type === "mantia.durdu") c.durdu = x;
-    if (x.type === "mantia.altyazi") c.altyazi += x.d;
-    if (x.type === "response.done") c.yanit++;
-  };
-  ws.onclose = () => (c.kapandi = true);
-  await new Promise((coz) => { ws.onopen = coz; ws.onerror = coz; });
-  let konusuyor = 0;
-  c.zaman = setInterval(() => {
-    if (ws.readyState !== 1) return;
-    ws.send(JSON.stringify({ type: "ses", d: konusuyor > 0 ? SES : SESSIZ }));
-    if (konusuyor > 0) konusuyor--;
-  }, 100);
-  c.kareZ = setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ type: "kare", d: KARE })), 1000);
-  c.konus = () => (konusuyor = 15);
-  c.bekleHazir = async (ms = 8000) => { const t = Date.now(); while (!c.hazir && !c.durdu && Date.now() - t < ms) await bekle(100); return c.hazir; };
-  c.bekleArac = async (ad, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { const a = c.arac.find((x) => x.ad === ad); if (a) return a; if (c.durdu) return null; await bekle(100); } return null; };
-  c.bekleYanit = async (n, ms = 10000) => { const t = Date.now(); while (c.yanit < n && Date.now() - t < ms && !c.durdu) await bekle(100); return c.yanit >= n; };
-  c.kapat = async () => {
-    if (ws.readyState === 1) ws.send(JSON.stringify({ type: "bitir" }));
-    const t = Date.now();
-    while (!c.kapandi && Date.now() - t < 6000) await bekle(100);
-    clearInterval(c.zaman);
-    clearInterval(c.kareZ);
-    try { ws.close(); } catch {}
-  };
-  return c;
-}
+import { D, KOD, MODEL, SUNUCU, KARE, HARITA, HARITA2, al, ayarla, bekle, bugun, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
 
 const eskiRc = (() => { try { return JSON.parse(readFileSync(`${D}/kayit/rc-durum.json`, "utf8")); } catch { return {}; } })();
 try {
@@ -572,8 +491,4 @@ try {
   await ayarla({ satis_acik: "0", inceleme_kod: "-", acilis_ag: "100", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
 }
-console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);
-if (kalan.length) {
-  console.log("Kalanlar:\n- " + kalan.join("\n- "));
-  process.exitCode = 1;
-}
+ozet();
