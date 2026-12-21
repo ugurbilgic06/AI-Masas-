@@ -140,6 +140,8 @@ export const EN: Record<string, Karsilik> = {
   "Görüntün ve sesin nereye gider?": "Where do your images and voice go?",
   "Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.":
     "During a live lesson, <b>a camera frame every few seconds</b> and <b>your voice</b> are sent to an AI to get a reply: Google Gemini via OpenRouter, <b>outside your country</b>.",
+  "Hoca kaldığın yeri hatırlasın diye her projenin <b>kısa notu</b> (hocanın son sözleri, sayaç ve adım) telefonunda tutulur; ders başlarken özeti aynı yapay zekâya gider, sunucuda saklanmaz.":
+    "So your teacher remembers where you left off, a <b>short note</b> for each project (the teacher's last words, the counter and step) is kept on your phone; when a lesson starts, a summary of it goes to the same AI and isn't stored on our servers.",
   "Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.":
     "Your images and voice are <b>not recorded</b>. Only your lesson time and current step are kept, with a random device ID.",
   "Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.": "Point the camera at your hands. Your face doesn't need to be in view.",
@@ -426,7 +428,7 @@ export const EN: Record<string, Karsilik> = {
   "Hocanın hafızası silindi. İlerlemen duruyor.": "Your teacher's memory is cleared. Your progress is kept.",
   "Emin misin? Tekrar dokun, hafıza silinir": "Sure? Tap again to clear the memory",
   "Hocanın hafızasını sil": "Clear your teacher's memory",
-  "Hoca her projede kaldığın yeri ve son notlarını yalnız bu telefonda tutar.": "For each project, your teacher keeps where you left off and its last notes, only on this phone.",
+  "Hoca her projede kaldığın yeri ve son notlarını bu telefonda tutar; ders başlarken özeti hocaya gider.": "For each project, your teacher keeps where you left off and its last notes on this phone; a summary goes to the teacher when a lesson starts.",
   "Hocanın hafızası boş.": "Your teacher's memory is empty.",
   "{tamam}/{n} adım": "{tamam}/{n} steps",
   "Ne yapmak istersin?": "What would you like to make?",

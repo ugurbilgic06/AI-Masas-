@@ -50,6 +50,7 @@
       <h1 class="h1">{t("Görüntün ve sesin nereye gider?")}</h1>
       <ul class="maddeler">
         <li>{@html t("Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.")}</li>
+        <li>{@html t("Hoca kaldığın yeri hatırlasın diye her projenin <b>kısa notu</b> (hocanın son sözleri, sayaç ve adım) telefonunda tutulur; ders başlarken özeti aynı yapay zekâya gider, sunucuda saklanmaz.")}</li>
         <li>{@html t("Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</li>
         <li>{t("Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.")}</li>
       </ul>
@@ -57,10 +58,10 @@
         {#if INGILIZCE}
           I have read the
           <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>privacy notice</button>.
-          I give my <b>explicit consent</b> for my camera images and voice to be sent, during live lessons, to the AI service abroad for this purpose.
+          I give my <b>explicit consent</b> for my camera images, my voice and my teacher's short note on where I left off to be sent, during live lessons, to the AI service abroad for this purpose.
         {:else}
           <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>Aydınlatma metnini</button>
-          okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
+          okudum. Canlı derste görüntümün, sesimin ve hocanın kaldığım yere dair kısa notunun bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
         {/if}
       </OnayKutusu>
       <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm.")}</OnayKutusu>

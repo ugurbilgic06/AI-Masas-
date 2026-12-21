@@ -24,7 +24,7 @@
             : t("Bu cihaza bir kerelik ücretsiz canlı ders süresi."),
   );
 
-  // Hoca hafızası (2.0): proje notları yalnız bu telefonda; silmek ilerlemeye dokunmaz.
+  // Hoca hafızası (2.0): proje notları bu telefonda, özeti ders başlarken modele gider; silmek ilerlemeye dokunmaz.
   let hafizaVar = $state(hafizaVarMi());
   let hafizaOnay = $state(false);
   let hafizaZ = 0;
@@ -138,7 +138,7 @@
   <button class={["satir", { tehlike: hafizaOnay }]} onclick={hafizaSilDokun} disabled={!hafizaVar}>
     <span class="dolgu"
       >{hafizaOnay ? t("Emin misin? Tekrar dokun, hafıza silinir") : t("Hocanın hafızasını sil")}<small
-        >{hafizaVar ? t("Hoca her projede kaldığın yeri ve son notlarını yalnız bu telefonda tutar.") : t("Hocanın hafızası boş.")}</small
+        >{hafizaVar ? t("Hoca her projede kaldığın yeri ve son notlarını bu telefonda tutar; ders başlarken özeti hocaya gider.") : t("Hocanın hafızası boş.")}</small
       ></span
     >
   </button>
