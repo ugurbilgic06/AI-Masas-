@@ -11,6 +11,10 @@
   import { tarihYaz } from "../cekirdek/yardimci";
   import { olcuSistemi } from "../icerik/olcu";
   import { ozet, rozetler, unvanDurumu } from "../cekirdek/defter.svelte";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import { sefBul } from "../icerik/sefler";
+
+  const sef = $derived(sefBul(kayit.ayar.sef));
 
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
   const altMetin = $derived(
@@ -177,6 +181,11 @@
   <section class="bolum">
     <h3 class="h3 baslik">{t("Pişirme")}</h3>
     <div class="grup">
+      <button class="satir sef-satiri" onclick={() => panelAc("sefSec")}>
+        <SefYuzu sef={sef} boyut={40} />
+        <span class="dolgu">{t("Şefin")} <small>{sef.ad} · {sef.unvan()}</small></span>
+        <Simge ad="sag" boyut={18} />
+      </button>
       <div class="satir kamera">
         <span class="dolgu">{t("Başlangıç kamerası")}</span>
         <span class="segment" role="radiogroup" aria-label={t("Başlangıç kamerası")}>

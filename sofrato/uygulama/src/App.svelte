@@ -23,6 +23,7 @@
   import TarifSecPaneli from "./paneller/TarifSecPaneli.svelte";
   import DefterKaydiPaneli from "./paneller/DefterKaydiPaneli.svelte";
   import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
+  import SefSecPaneli from "./paneller/SefSecPaneli.svelte";
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
   import { ONAY_SURUM, baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
@@ -84,6 +85,8 @@
     {#key defterUi.acik}<DefterKaydiPaneli />{/key}
   {:else if ui.panel === "gunSec" && ui.tarif}
     <GunSecPaneli />
+  {:else if ui.panel === "sefSec"}
+    <SefSecPaneli />
   {/if}
 
   {#if ui.bildirim}

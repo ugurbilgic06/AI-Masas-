@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.2";
+const SURUM = "0.6.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -291,6 +291,18 @@ function profilMetni(p, tarif) {
   return satirlar.length ? `Kullanıcının mutfak profili:\n- ${satirlar.join("\n- ")}\n` : "";
 }
 
+// Şef karakterleri (tasarım turu 4): uygulama ?sef= ile seçer. Ad, Gemini Live hazır sesi ve konuşma tarzı.
+// Bilinmeyen ya da boş değer eski davranışı korur (adsız şef, ayar.ses).
+const SEFLER = {
+  ada: { ad: "Ada", ses: "Sulafat", tarz: "Sıcak, sabırlı ve cesaret veren bir şefsin. Acele ettirmezsin; kullanıcı tereddüt edince sakinleştirirsin, küçük başarıları içtenlikle kutlarsın." },
+  selim: { ad: "Selim", ses: "Charon", tarz: "Sakin ve deneyimli bir ustasın. Az ve öz konuşursun; bir tekniği istediğinde nedenini tek kısa cümleyle söylersin (\"tavayı kalabalık etme, buharlanır\" gibi)." },
+  deniz: { ad: "Deniz", ses: "Puck", tarz: "Enerjik ve esprili bir şefsin. Tempoyu canlı tutarsın, ara sıra tek cümlelik bir şakayla moral verirsin; talimatın yine de her zaman net ve kısadır." },
+};
+function sefKodu(x) {
+  const k = String(x || "").toLowerCase();
+  return Object.prototype.hasOwnProperty.call(SEFLER, k) ? k : "";
+}
+
 function talimat(tarif, adim, devam, ek = {}) {
   const serbest = tarif.id === "serbest";
   const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
@@ -309,11 +321,12 @@ function talimat(tarif, adim, devam, ek = {}) {
   if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
   const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
   const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
-  return `Sen Sofrato uygulamasının canlı şefisin. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+  const sef = SEFLER[ek.sef] || null;
+  return `Sen Sofrato uygulamasının canlı şefisin${sef ? `; adın ${sef.ad}` : ""}. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
 - ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama kullanıcı Türkçe bilmiyor. ekrana_yaz metinleri ve zamanlayıcı etiketleri de ${DILLER[ek.dil]} olsun. Kullanıcı başka bir dilde konuşursa onun diline geç.` : "Yalnız Türkçe konuş; başka dile kayma (kullanıcı başka bir dilde konuşursa onun diline geç)."}
-- Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
+- ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
 - Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
 - Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme, yazma ya da altyazıya koyma.
 - ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp)." : ""}
@@ -391,7 +404,8 @@ function oturumAyari(tarif, adim, devam, ayar, ek = {}) {
     tools: ARACLAR,
     tool_choice: "auto",
   };
-  if (ayar.ses) s.audio.output = { voice: ayar.ses };
+  const ses = (SEFLER[ek.sef] && SEFLER[ek.sef].ses) || ayar.ses;
+  if (ses) s.audio.output = { voice: ses };
   return { type: "session.update", session: s };
 }
 
@@ -1660,6 +1674,7 @@ export class Oturum extends DurableObject {
       profil: profilOku({ diyet: q.get("diyet"), seviye: q.get("seviye"), kacin: q.get("kacin") }),
       dil: dilKodu(q.get("dil")),
       olcu: ["metrik", "abd"].includes(q.get("olcu")) ? q.get("olcu") : "",
+      sef: sefKodu(q.get("sef")),
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -1834,8 +1849,8 @@ export class Oturum extends DurableObject {
       gonder({ type: "sofrato.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
       const dilde = o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "";
       const ilk = (tarif.id === "serbest"
-        ? "Kullanıcıyı tek kısa cümleyle selamla ve bugün ne pişirdiğini sor."
-        : "Kullanıcıyı tek kısa cümleyle selamla. Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
+        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
+        : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
       else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
     };
@@ -2038,7 +2053,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu })));
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2074,7 +2089,7 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu };
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
@@ -2251,7 +2266,8 @@ async function ozTest(env, istek) {
       sonuc.hatalar.push(x.error);
     }
   });
-  ws.send(JSON.stringify(oturumAyari(tarif, adim, true, ayar)));
+  const ozAyar = istek.ses ? { ...ayar, ses: String(istek.ses).slice(0, 40) } : ayar;
+  ws.send(JSON.stringify(oturumAyari(tarif, adim, true, ozAyar, { sef: sefKodu(istek.sef), dil: dilKodu(istek.dil) })));
   await new Promise((c) => setTimeout(c, 800));
   if (kare) ws.send(JSON.stringify({ type: "input_video_buffer.append", video: b64(kare) }));
   if (istek.yakin && kare) ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + b64(kare) }] } }));

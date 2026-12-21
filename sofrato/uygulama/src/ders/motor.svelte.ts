@@ -22,6 +22,7 @@ import { Ses } from "./ses";
 
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
+import { sefBul } from "../icerik/sefler";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
 
@@ -242,6 +243,7 @@ export class Ders {
       surum: SURUM,
       dil: dil(),
       olcu: olcuSistemi(),
+      sef: sefBul(this.b.ayar.sef).id,
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);

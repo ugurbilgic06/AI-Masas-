@@ -9,8 +9,14 @@
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Zamanlayicilar from "../tasarim/bilesenler/Zamanlayicilar.svelte";
+  import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
+  import { kayit } from "../cekirdek/uygulama.svelte";
+  import { sefBul } from "../icerik/sefler";
 
   let { d }: { d: Ders } = $props();
+
+  // Bu pişirmenin şefi: oturum boyunca değişmez (seçim bir sonraki pişirmede geçerli olur).
+  const sef = sefBul(kayit.ayar.sef);
 
   let video: HTMLVideoElement;
   let adim = $derived(
@@ -24,10 +30,10 @@
 
   let durumYazisi = $derived.by(() => {
     if (baglaniyor) return t("Bağlantı tazeleniyor");
-    if (konusuyor) return t("Şef konuşuyor");
-    if (d.alt === "bakiyor") return t("Şef bakıyor");
+    if (konusuyor) return t("{0} konuşuyor", sef.ad);
+    if (d.alt === "bakiyor") return t("{0} bakıyor", sef.ad);
     if (!d.mikrofonAcik) return t("Mikrofonun kapalı");
-    return t("Şef dinliyor");
+    return t("{0} dinliyor", sef.ad);
   });
 
   let oneri = $derived.by(() => {
@@ -159,7 +165,7 @@
           aria-atomic="true"
           transition:fade={{ duration: gecis }}
         >
-          <span class="altyazi-etiket">{t("Şef")}</span>
+          <span class="altyazi-etiket">{sef.ad}</span>
           <span>{d.altyazi}</span>
         </div>
       {/if}
@@ -257,7 +263,7 @@
         >
           {#if baglaniyor}
             <Dalga hal="baglaniyor" /> {t("Şef bağlanıyor…")} {:else}
-            <Simge ad="sef" boyut={27} /> {t("Şefi çağır")} {/if}
+            <SefYuzu {sef} boyut={30} /> {t("Şefi çağır")} {/if}
         </button>
         <p class="sure-notu"> {t("Süren şef bağlanınca işlemeye başlar.")} <strong class="mono">{t("Kalan: {0} dk", kalanDakika)}</strong>
         </p>
@@ -300,6 +306,7 @@
             class={["durum", { kapali: !d.mikrofonAcik && !konusuyor }]}
             role="status"
           >
+            <SefYuzu {sef} boyut={36} {konusuyor} />
             <Dalga hal={d.hal === "baglaniyor" ? "baglaniyor" : d.alt} />
             <span>{durumYazisi}</span>
           </div>

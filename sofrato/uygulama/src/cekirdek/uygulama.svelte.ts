@@ -21,7 +21,7 @@ import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen" | "defter";
-export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | null;
+export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
 export type Sekme = (typeof SEKMELER)[number];
@@ -143,6 +143,12 @@ export function basaKaydir(ad: string) {
 
 export function panelAc(p: Panel) {
   ui.panel = p;
+}
+
+/** Şef karakterini seçer; sonraki pişirmede şef bu yüz, ad ve sesle gelir. */
+export function sefSec(id: string) {
+  kayit.ayar.sef = id;
+  kaydet();
 }
 
 /** Android geri tuşu ve ekranlardaki geri düğmesi. */
