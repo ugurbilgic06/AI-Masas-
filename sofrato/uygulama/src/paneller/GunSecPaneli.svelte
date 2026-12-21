@@ -91,6 +91,6 @@
   .secili .isaret {
     border-color: var(--basari);
     background: var(--basari);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 </style>

@@ -1017,7 +1017,7 @@
   .kumanda-dugme.konusuyor {
     border-color: var(--vurgu);
     background: var(--vurgu);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   @media (max-width: 370px) {

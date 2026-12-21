@@ -283,7 +283,7 @@
 
   .simdi .no {
     background: var(--vurgu);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .simdi .ad {

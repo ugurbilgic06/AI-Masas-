@@ -23,14 +23,15 @@ type Bildirimler = {
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
-let sonKoyu: boolean | null = null;
-/** Canlı derste üst çubuk kamerayla aynı (siyah), diğer ekranlarda kâğıt rengi. */
+let sonCubuk = "";
+/** Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */
 export function durumCubugu(koyu: boolean, zemin = "#FBF7F0") {
-  const renk = koyu ? "#000000" : zemin;
+  const renk = zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");
-  if (!sb || sonKoyu === koyu) return;
-  sonKoyu = koyu;
+  const anahtar = renk + (koyu ? "k" : "a");
+  if (!sb || sonCubuk === anahtar) return;
+  sonCubuk = anahtar;
   sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
   sessiz(sb.setBackgroundColor({ color: renk }));
 }

@@ -5,6 +5,8 @@
     bildir,
     dersBaslat,
     geri,
+    git,
+    hazirlikGerekli,
     ilerlemeOku,
     ilerlemeSifirla,
     kisiOku,
@@ -108,6 +110,8 @@
 
   function pisir() {
     onayiKapat();
+    // Yeni pişirmede önce hazırlık ekranı: malzemeler tezgâha, şef seçimi. Yarım kalan pişirme doğrudan devam eder.
+    if (hazirlikGerekli(p)) return git("hazirlik", p);
     if (bitti) ilerlemeSifirla(p);
     dersBaslat(p);
   }

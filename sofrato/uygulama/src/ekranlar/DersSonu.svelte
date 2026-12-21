@@ -572,7 +572,7 @@
     height: 42px;
     border-radius: 50%;
     background: var(--vurgu);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .puan {

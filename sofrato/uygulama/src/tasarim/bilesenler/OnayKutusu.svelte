@@ -55,7 +55,7 @@
     border: 1.5px solid var(--ikincil);
     border-radius: 7px;
     background: var(--beyaz);
-    color: var(--beyaz);
+    color: var(--ters);
     transition:
       background-color var(--hizli) var(--egri),
       border-color var(--hizli) var(--egri);

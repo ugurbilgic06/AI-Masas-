@@ -82,11 +82,25 @@ export function karsitlik(a: string, b: string): number {
  */
 export const VARSAYILAN_VURGU = "#B93E29";
 
-export function vurguRenkleri(hex: string): { vurgu: string; yazi: string; zemin: string } {
+/** Gece modunda sayfa zemini (temel.css --kagit ile aynı). */
+export const GECE_ZEMIN = "#16120E";
+/** Gündüz sayfa zemini ve canlı derste üst çubuk (kamera) rengi. */
+export const GUNDUZ_ZEMIN = "#FBF7F0";
+export const KAMERA_CUBUK = "#000000";
+
+export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi: string; zemin: string } {
   const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
   const [r, g, b] = rgb(temel);
   let yazi = temel;
   for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
+  if (koyu) {
+    // Gece: dolgu açık yazıyı taşısın diye koyulaştırılmış ton; yazı koyu zeminde okunsun diye açılmış ton.
+    let acik = temel;
+    for (let k = 0.04; k < 0.9 && karsitlik(acik, GECE_ZEMIN) < 4.6; k += 0.04) acik = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
+    const [zr, zg, zb] = rgb(GECE_ZEMIN);
+    const zemin = hexle(zr + (r - zr) * 0.2, zg + (g - zg) * 0.2, zb + (b - zb) * 0.2);
+    return { vurgu: yazi, yazi: acik, zemin };
+  }
   const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
   return { vurgu: hexle(r, g, b), yazi, zemin };
 }

@@ -38,6 +38,8 @@
   --altyazi-etiket: #ffba9e;
   --saydam: transparent;
   --odak: #9b3523;
+  /* Renkli ya da koyu dolgunun üstündeki yazı ve simge: iki görünümde de açık kalır. */
+  --ters: #fffdf9;
 
   --baslik: 'Fraunces Variable', Georgia, serif;
   --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,6 +52,37 @@
   --menu: calc(64px + var(--alt));
   --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
   --hizli: 120ms;
+}
+
+/* Gece modu: sıcak, kömür tonlu koyu palet. Kamera ekranı zaten koyu; diğer yüzeyler ona uyar.
+   Tarifin vurgu rengi App.svelte'te bu zemine göre yeniden hesaplanır (vurguRenkleri, koyu). */
+:root[data-gorunum="koyu"] {
+  color-scheme: dark;
+
+  --kagit: #16120e;
+  --beyaz: #211b16;
+  --murekkep: #f4ece2;
+  --ikincil: #b9ab9b;
+  --cizgi: #3a3029;
+  --soluk: #7a6c5f;
+  --keten: #2a231d;
+  --porselen: #2e251e;
+
+  --vurgu: #c8452d;
+  --vurgu-yazi: #f2937a;
+  --vurgu-zemin: #3b221a;
+  --marka: #d9573d;
+  --sofra: #7e2f1d;
+  --sofra-cizgi: #6a3726;
+
+  --basari: #4f9a64;
+  --basari-zemin: #1c2b20;
+  --uyari: #d9a24a;
+  --uyari-zemin: #33280f;
+  --tehlike: #e5675a;
+
+  --perde: rgb(0 0 0 / 62%);
+  --odak: #ffb19a;
 }
 
 *,
@@ -248,7 +281,7 @@ hr {
   border: 1px solid var(--vurgu);
   border-radius: 14px;
   background: var(--vurgu);
-  color: var(--beyaz);
+  color: var(--ters);
   font-size: 17px;
   font-weight: 720;
   line-height: 1.25;

@@ -506,7 +506,7 @@
     border: 1.6px solid var(--soluk);
     border-radius: 7px;
     background: var(--beyaz);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .alindi .kutu {

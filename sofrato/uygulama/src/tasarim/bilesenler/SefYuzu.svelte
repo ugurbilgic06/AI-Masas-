@@ -31,11 +31,10 @@
     flex: none;
     place-items: center;
     border-radius: 50%;
+    border: 2px solid var(--ic);
     background: var(--porselen);
-    box-shadow:
-      0 0 0 2px var(--ic),
-      0 0 0 3.5px var(--halka);
     color: var(--vurgu-yazi);
+    outline: 1.5px solid var(--halka);
   }
 
   .basari {
@@ -72,7 +71,7 @@
     border-radius: 50%;
     animation: nabiz 1.5s var(--egri) infinite;
     content: "";
-    inset: -5px;
+    inset: -7px;
     pointer-events: none;
   }
 

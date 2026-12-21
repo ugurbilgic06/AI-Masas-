@@ -757,7 +757,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--vurgu);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .ipucu {

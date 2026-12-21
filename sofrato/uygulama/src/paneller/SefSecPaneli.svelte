@@ -105,7 +105,7 @@
     place-items: center;
     border: 1.5px solid var(--cizgi);
     border-radius: 50%;
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .sec .isaret {

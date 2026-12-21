@@ -58,9 +58,15 @@ async function tarifAc(page) {
   await page.locator("button.kart").first().click();
   await page.getByRole("button", { name: PISIR }).first().waitFor();
 }
+// Yeni pişirmede önce hazırlık ekranı açılır; "Pişirmeye başla" canlı şef ekranına geçirir. Yarım kalan pişirme doğrudan açılır.
+async function hazirliktanGec(page) {
+  await page.waitForFunction(() => { const s = window.__sofrato; return s?.ui?.ekran === "hazirlik" || s?.ui?.ekran === "son" || !!s?.ders?.etkin; }, null, { timeout: 10000 });
+  if ((await page.evaluate(() => window.__sofrato.ui.ekran)) === "hazirlik") await page.getByRole("button", { name: /Pişirmeye başla/ }).click();
+}
 async function derseGir(page) {
   await tarifAc(page);
   await page.getByRole("button", { name: PISIR }).first().click();
+  await hazirliktanGec(page);
 }
 const ekranAdi = (page) => page.evaluate(() => window.__sofrato?.ui?.ekran);
 const hal = (page) => page.evaluate(() => window.__sofrato?.ders?.etkin?.hal ?? null);
@@ -144,7 +150,8 @@ if (calis("kopma")) {
     not("tek kopma → kendiliğinden yeniden bağlandı", surdu && kanallar.length > once, `${sure} ms, ${kanallar.length - once} yeni kanal, "tazeleniyor" görüldü: ${goruldu}`);
     // şef yeniden konuşuyor mu?
     try {
-      await page.getByText("Şef konuşuyor").waitFor({ timeout: 20000 });
+      // Durum yazısı şefin adını taşır: "Ada konuşuyor" gibi.
+      await page.getByText(/^(Ada|Selim|Deniz|Şef) konuşuyor$/).first().waitFor({ timeout: 20000 });
       not("yeniden bağlanınca şef konuşmaya devam ediyor", true);
     } catch {
       not("yeniden bağlanınca şef konuşmaya devam ediyor", false);

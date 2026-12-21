@@ -6,6 +6,7 @@
   import Onay from "./ekranlar/Onay.svelte";
   import Mutfak from "./ekranlar/Mutfak.svelte";
   import Tarif from "./ekranlar/Tarif.svelte";
+  import Hazirlik from "./ekranlar/Hazirlik.svelte";
   import Canli from "./ekranlar/Canli.svelte";
   import DersSonu from "./ekranlar/DersSonu.svelte";
   import Abonelik from "./ekranlar/Abonelik.svelte";
@@ -26,18 +27,26 @@
   import SefSecPaneli from "./paneller/SefSecPaneli.svelte";
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
-  import { ONAY_SURUM, baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
-  import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
+  import { ONAY_SURUM, baslat, davet, ders, geceMi, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
+  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
+  import { durumCubugu } from "./cekirdek/platform";
 
   onMount(() => void baslat().then(() => bildirimleriKur()));
 
   const vurguTarif = $derived(ui.tarif ?? ders.tarif ?? tarifBul(kayit.son_tarif));
-  const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU));
+  const gece = $derived(geceMi());
+  const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU, gece));
   const ekran = $derived(
-    !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : (ui.ekran === "tarif" && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
+    !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
   // Alt menü yalnız dört sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
   const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);
+
+  // Gece modu: temel.css koyu paleti açar; üst çubuk canlı derste siyah, gece modunda koyu zemin.
+  $effect(() => {
+    document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
+    durumCubugu(ekran === "ders" || gece, ekran === "ders" ? KAMERA_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
+  });
 </script>
 
 <div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
@@ -47,6 +56,8 @@
     <Mutfak />
   {:else if ekran === "tarif"}
     {#key ui.tarif?.id}<Tarif />{/key}
+  {:else if ekran === "hazirlik"}
+    <Hazirlik />
   {:else if ekran === "ders" && ders.etkin}
     {#key ders.etkin}<Canli d={ders.etkin} />{/key}
   {:else if ekran === "son"}

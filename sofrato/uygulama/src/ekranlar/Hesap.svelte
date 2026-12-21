@@ -2,7 +2,7 @@
   import { t, dil, DILLER, turkceMi } from "../dil/dil";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
@@ -15,6 +15,7 @@
   import { sefBul } from "../icerik/sefler";
 
   const sef = $derived(sefBul(kayit.ayar.sef));
+  const gorunum = $derived(kayit.ayar.gorunum ?? "sistem");
 
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
   const altMetin = $derived(
@@ -153,7 +154,7 @@
   {/if}
 
   <section class="bolum">
-    <h3 class="h3 baslik">{t("Dil ve ölçü")}</h3>
+    <h3 class="h3 baslik">{t("Dil ve görünüm")}</h3>
     <div class="grup">
       <label class="satir dil-satiri">
         <span class="dolgu">{t("Uygulama dili")} <small>{t("Şef de bu dilde konuşur.")}</small></span>
@@ -166,6 +167,14 @@
           <Simge ad="asagi" boyut={16} />
         </span>
       </label>
+      <div class="satir">
+        <span class="dolgu">{t("Görünüm")} <small>{t("Gece modu göz yormaz; sistem seçiliyse telefonunu izler.")}</small></span>
+        <span class="segment" role="radiogroup" aria-label={t("Görünüm")}>
+          {#each [["sistem", t("Sistem")], ["acik", t("Açık")], ["koyu", t("Koyu")]] as [k, ad] (k)}
+            <button role="radio" aria-checked={gorunum === k} class={{ sec: gorunum === k }} onclick={() => gorunumSec(k as "sistem" | "acik" | "koyu")}>{ad}</button>
+          {/each}
+        </span>
+      </div>
       {#if !turkceMi()}
         <div class="satir">
           <span class="dolgu">{t("Ölçüler")} <small>{olcuSistemi() === "abd" ? t("Bardak (cup), ons ve °F") : t("Gram, mililitre ve °C")}</small></span>

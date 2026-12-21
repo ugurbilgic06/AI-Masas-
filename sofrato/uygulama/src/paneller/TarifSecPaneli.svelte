@@ -137,7 +137,7 @@
   .isaret.secili {
     border-color: var(--basari);
     background: var(--basari);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .bilgi {

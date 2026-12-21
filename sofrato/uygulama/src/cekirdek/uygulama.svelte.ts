@@ -1,12 +1,13 @@
 // Uygulama durumu: kayıt, sunucu durumu, tarifler, hangi ekranın açık olduğu ve etkin ders.
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
+import { MediaQuery } from "svelte/reactivity";
 import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, katalogGetir, sunucudaSil, type Davet, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, planBildirimleriIptal, titres } from "./platform";
+import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, planBildirimleriIptal, titres } from "./platform";
 import { fotolariSil, fotoYaz } from "./fotolar";
 import { bekle, hatirlatmaZamani, rastgeleId } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
@@ -20,7 +21,7 @@ import { malzemeSozluguKur, type DilSozlugu } from "../icerik/malzemeler";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
-export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen" | "defter";
+export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
@@ -106,13 +107,26 @@ export function bildir(metin: string, ms = 3500) {
   bildirimZ = window.setTimeout(() => (ui.bildirim = ""), ms);
 }
 
+// ---------- görünüm ----------
+const sistemKoyu = new MediaQuery("(prefers-color-scheme: dark)", false);
+
+/** Gece modu açık mı: Hesap'taki seçim; "sistem"de (varsayılan) telefonun karanlık modu izlenir. */
+export function geceMi(): boolean {
+  const g = kayit.ayar.gorunum ?? "sistem";
+  return g === "koyu" || (g === "sistem" && sistemKoyu.current);
+}
+
+export function gorunumSec(g: "sistem" | "acik" | "koyu") {
+  kayit.ayar.gorunum = g;
+  kaydet();
+}
+
 // ---------- gezinti ----------
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif) {
   ui.panel = null;
   ui.tarif = tarif;
   ui.ekran = ekran;
   if (sekmeMi(ekran)) ui.sekme = ekran;
-  durumCubugu(ekran === "ders");
   window.scrollTo(0, 0);
 }
 
@@ -145,6 +159,29 @@ export function panelAc(p: Panel) {
   ui.panel = p;
 }
 
+// ---------- pişirme öncesi hazırlık ----------
+/** Tarif başına tezgâha konduğu işaretlenen malzeme (m) ve ekipman (e) sıraları. Yalnız bellekte durur. */
+export const hazirlik: Record<string, { m: number[]; e: number[] }> = $state({});
+/** Bir malzemenin ya da ekipmanın işaretini değiştirir. */
+export function hazirlikIsaretle(id: string, tur: "m" | "e", i: number) {
+  const h = (hazirlik[id] ??= { m: [], e: [] });
+  h[tur] = h[tur].includes(i) ? h[tur].filter((x) => x !== i) : [...h[tur], i];
+}
+/** Hepsini işaretler; hepsi zaten işaretliyse hepsini kaldırır. */
+export function hazirlikHepsi(id: string, malzeme: number, ekipman: number) {
+  const h = (hazirlik[id] ??= { m: [], e: [] });
+  const dolu = h.m.length >= malzeme && h.e.length >= ekipman;
+  h.m = dolu ? [] : Array.from({ length: malzeme }, (_, i) => i);
+  h.e = dolu ? [] : Array.from({ length: ekipman }, (_, i) => i);
+}
+/** Yeni başlayan pişirmede önce hazırlık ekranı açılır; yarım kalan pişirme ve serbest pişirme doğrudan başlar. */
+export function hazirlikGerekli(p: Tarif): boolean {
+  if (p.id === SERBEST || (!p.malzemeler.length && !p.ekipman?.length)) return false;
+  const il = ilerlemeOku(p.id);
+  const bitti = p.adimlar.length > 0 && p.adimlar.every((_, i) => il.tamam.includes(i));
+  return bitti || (il.adim === 0 && il.tamam.length === 0);
+}
+
 /** Şef karakterini seçer; sonraki pişirmede şef bu yüz, ad ve sesle gelir. */
 export function sefSec(id: string) {
   kayit.ayar.sef = id;
@@ -157,6 +194,7 @@ export function geri() {
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
   if (ui.ekran === "tarif") return git(ui.sekme, null);
+  if (ui.ekran === "hazirlik") return git("tarif");
   if (ui.ekran === "defter") return git("hesap");
   if (ui.ekran !== "mutfak") return git("mutfak");
   kucult();
@@ -562,7 +600,7 @@ export async function verileriSil() {
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul };
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul, geri, hazirlik };
 
 // ---------- dil ve ölçü ----------
 /** Dil değişince uygulama yeniden açılır (sözlük, katalog ve tarih biçimleri baştan yüklenir). */

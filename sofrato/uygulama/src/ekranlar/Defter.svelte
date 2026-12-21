@@ -271,7 +271,7 @@
 
   .rozet.kazanildi .rozet-simge {
     background: var(--vurgu);
-    color: var(--beyaz);
+    color: var(--ters);
   }
 
   .bos {

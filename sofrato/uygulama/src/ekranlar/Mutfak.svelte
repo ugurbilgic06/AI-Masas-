@@ -559,7 +559,7 @@
     padding: 20px;
     border-radius: 16px;
     background: var(--sofra);
-    color: var(--porselen);
+    color: var(--ters);
   }
 
   .serbest-metin {

@@ -59,6 +59,11 @@ page.on("pageerror", (e) => hatalar.push(e.message));
 page.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && hatalar.push(m.text()));
 
 const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+// Yeni pişirmede önce hazırlık ekranı açılır; "Pişirmeye başla" canlı şef ekranına geçirir. Yarım kalan pişirme doğrudan açılır.
+async function hazirliktanGec(page) {
+  await page.waitForFunction(() => { const s = window.__sofrato; return s?.ui?.ekran === "hazirlik" || s?.ui?.ekran === "son" || !!s?.ders?.etkin; }, null, { timeout: 10000 });
+  if ((await page.evaluate(() => window.__sofrato.ui.ekran)) === "hazirlik") await page.getByRole("button", { name: /Pişirmeye başla/ }).click();
+}
 let no = 0;
 async function cek(ad) {
   await page.evaluate(() => document.fonts.ready);
@@ -105,7 +110,7 @@ await page.getByText("Mercimek çorbası").first().waitFor();
 await bekle(900);
 
 console.log("Alt menü ve ana sayfa");
-kontrol("alt menüde 4 sekme", (await menu.getByRole("button").count()) === 4);
+kontrol("alt menüde 5 sekme", (await menu.getByRole("button").count()) === 5);
 kontrol("Mutfak sekmesi etkin", (await sekme("Mutfak").getAttribute("aria-current")) === "page");
 await cek("mutfak");
 kontrol("ana sayfa kayıyor", (await kayiyor()) > 100);
@@ -202,6 +207,7 @@ kontrol("tarif ekranında alt menü yok", (await menu.count()) === 0);
 await cek("dolap-tarif");
 
 await page.getByRole("button", { name: /Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
+await hazirliktanGec(page);
 await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
 await bekle(600);
 const once2 = (await gunluk()).split("\n").length;
