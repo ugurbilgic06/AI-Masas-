@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, tb, dil, DILLER } from "../dil/dil";
+  import { t, tb, kalin, dil, DILLER } from "../dil/dil";
   // İlk açılış: şefle tanışma, ardından veri aktarımı ve açık rıza.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -15,6 +15,13 @@
   let aktarim = $state(false);
   let yas = $state(false);
   const ucretsizDk = $derived(Math.round((durum.hak_sn || 600) / 60));
+  /** Sunucu yanıt verene dek ücretsiz dakika yazılmaz: önce varsayılan, sonra gerçek sayı görünmesin. */
+  const durumGeldi = $derived(durum.kalan_sn != null);
+  // Rıza cümlesi tek parça çevrilir: dillerde aydınlatma metni bağlantısının yeri değişir ({0}).
+  const aydinlatmaMetniBaglantisi = "\u0000";
+  const riza = $derived(
+    t("{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.", aydinlatmaMetniBaglantisi).split(aydinlatmaMetniBaglantisi),
+  );
 </script>
 
 {#if adim === 1}
@@ -60,7 +67,7 @@
     <div class="alt-alan">
       <button class="dugme" onclick={() => (adim = 2)}> {t("Başlayalım")}<Simge ad="ileri" boyut={24} />
       </button>
-      <small>{t("İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.", ucretsizDk)}</small>
+      <small class={{ bekliyor: !durumGeldi }} aria-hidden={!durumGeldi}>{t("İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.", ucretsizDk)}</small>
     </div>
   </div>
 {:else}
@@ -95,15 +102,14 @@
 
         <div class="riza">
           <OnayKutusu bind:checked={aktarim}>
-            <button
+            {@html kalin(riza[0] ?? "")}<button
               type="button"
               class="bag metin-bagi"
               onclick={(e) => {
                 e.preventDefault();
                 disAc(yasalAdres("gizlilik"));
               }}
-            >{t("Aydınlatma metnini")}</button>
-            {@html tb("okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.")}
+            >{t("Aydınlatma metnini")}</button>{@html kalin(riza.slice(1).join(""))}
           </OnayKutusu>
           <div class="ayrac"></div>
           <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
@@ -415,6 +421,11 @@
     line-height: 1.4;
     text-align: center;
     text-wrap: balance;
+    transition: opacity 200ms var(--egri);
+  }
+
+  .alt-alan small.bekliyor {
+    opacity: 0;
   }
 
   .alt-alan .dugme:disabled {

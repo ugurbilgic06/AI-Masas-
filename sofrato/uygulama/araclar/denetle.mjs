@@ -6,8 +6,9 @@
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const kok = new URL("../src/", import.meta.url).pathname;
+const kok = fileURLToPath(new URL("../src/", import.meta.url));
 const dosyalar = [];
 (function gez(d) {
   for (const f of readdirSync(d)) {

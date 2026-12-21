@@ -4,8 +4,9 @@ import { parse } from "svelte/compiler";
 import ts from "typescript";
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const KOK = new URL("..", import.meta.url).pathname;
+const KOK = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(KOK, "src");
 const yaz = process.argv.includes("--yaz");
 const harf = /[A-Za-zÇĞİÖŞÜçğıöşü]/;

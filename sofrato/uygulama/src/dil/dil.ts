@@ -106,11 +106,12 @@ export function tn(kaynak: string, sayi: number, gorunen: string): string {
 
 /** {@html} için: çeviriyi kaçışlar, yalnız <b> ve </b> etiketlerini bırakır (çeviri modelden gelir, güvenilmez). */
 export function tb(kaynak: string, ...args: (string | number | null | undefined)[]): string {
-  const s = t(kaynak, ...args)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  return kalin(t(kaynak, ...args));
+}
+
+/** Çevrilmiş bir yazıyı {@html} için kaçışlar; yalnız <b> ve </b> kalır. */
+export function kalin(yazi: string): string {
+  const s = yazi.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   return s.replace(/&lt;(\/?)b&gt;/g, "<$1b>");
 }
 
