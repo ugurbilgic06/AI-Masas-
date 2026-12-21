@@ -143,4 +143,6 @@ Atölyem (My Workshop on devices set to English) is a live AI craft teacher for 
 
 To start a lesson: Discover tab > "Start" on the first-lesson card (or any project) > "Start lesson" > "Call the teacher". From a photo: the center tab; pick a workshop or Automatic, give consent, then take or choose a photo of a finished craft piece; the teacher extracts the technique and steps. Fuse bead patterns are made on the device with no AI: in the same tab choose "Beads", turn on "Make a fuse bead pattern" and pick any picture.
 
+Teacher's memory (new in 2.0): for each project the app keeps a short note on the device (the teacher's last replies, the counter and step) so the teacher can pick up where the user left off; a summary goes with the next lesson to the same AI service under the consent on the first screens. It can be cleared in Account and settings > "Clear your teacher's memory" (Hocanın hafızasını sil).
+
 Subscriptions: tap the minutes chip at the top right, or Account and settings > "Subscription options". One-time extra minute packs (consumable, never expire) are on the same screen. Purchases use StoreKit through RevenueCat and can be tested with a sandbox account. Trend cards on Discover show their public source (for example the Pinterest 2026 hobby report); the photos on them are sample pieces we made, labeled "Sample piece".
