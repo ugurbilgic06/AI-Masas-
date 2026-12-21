@@ -12,7 +12,7 @@
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
   import { akorOkunusu, notaAdi, notaMidi, notalar as notaListesi } from "../muzik/nota";
-  import { desenCoz, desenYazimi } from "../muzik/vurmali";
+  import { desenCoz, desenYazimi, vurusAdi, vurusSesi, vurusTarifi } from "../muzik/vurmali";
   import type { Adim } from "../icerik/tipler";
   import { Alistirma } from "../ders/alistirma.svelte";
   import { CanliHoca, type AracSonucu, type HocaAlistirmasi } from "../ders/canli.svelte";
@@ -29,6 +29,7 @@
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import RitimDeseni from "../tasarim/bilesenler/RitimDeseni.svelte";
   import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
+  import VurusRehberi from "../tasarim/bilesenler/VurusRehberi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SonucKarti from "../tasarim/bilesenler/SonucKarti.svelte";
 
@@ -60,6 +61,10 @@
   let kaydirici = $state<HTMLElement>();
   /** Hoca "dinle" dediğinde akort ve bul alıştırmalarında ölçüm bitince raporu bekleyen. */
   let bekleyenRapor: ((r: string | null) => void) | null = null;
+  /** Hocanın resimli rehberde gösterdiği vuruş (no her vuruşta artar: halka yeniden yayılır). */
+  let rehberGoster = $state<{ h: string; no: number } | null>(null);
+  const vurmali = e?.dinleme === "vurmali";
+  const solak = $derived(ui.kayit.ayar.el === "sol");
 
   const piyano = e?.aile === "klavyeli";
   const sekiller = $derived(e ? (ui.katalog.sekiller[e.id] ?? {}) : {});
@@ -177,6 +182,61 @@
     ui.adimYaz(dersId, no);
     if (!hocadan) hoca?.adimDegisti(no);
     kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---------- resimli vuruş rehberi ----------
+
+  /** Bir vuruşun sesini çalar (rehberde dokunulan ya da hocanın gösterdiği). */
+  function vurusCal(harf: string) {
+    const motor = sesMotoru();
+    const sr = motor.ctx.sampleRate;
+    motor.zamanla(vurusSesi([harf], sr, e?.id, 0.75, 3), sr, motor.simdi + 0.03);
+  }
+
+  /** Öğrenci rehberde bir vuruşa dokundu: sesi çalar; canlı hoca o sesi öğrencinin vuruşu sanmasın. */
+  function rehberDokun(harf: string) {
+    if (calisiyor || alistirma.hal === "degerlendiriliyor") return;
+    vurusCal(harf);
+    hoca?.yerelSes(1200);
+  }
+
+  /** Ekrandaki öğe görünsün (canlı hoca paneli üstte yer kaplıyor). */
+  /** Öğeyi canlı hocanın yapışkan şeridinin altına getirir (şerit üstünü örtmesin); zaten tam görünüyorsa kaydırmaz. */
+  function gorunsun(secici: string) {
+    const el = kaydirici?.querySelector<HTMLElement>(secici);
+    if (!el || !kaydirici) return;
+    const kutu = kaydirici.getBoundingClientRect();
+    const ust = Math.max(kutu.top, kaydirici.querySelector<HTMLElement>(".sahne")?.getBoundingClientRect().bottom ?? kutu.top);
+    const r = el.getBoundingClientRect();
+    if (r.top >= ust + 8 && r.bottom <= kutu.bottom - 8) return;
+    kaydirici.scrollBy({ top: r.top - ust - 12, behavior: "smooth" });
+  }
+
+  /** Hocanın vurus_goster aracı: rehberde vuruşun yeri ve eli yanar, ses tekrar kez çalar. */
+  async function vurusGoster(harf: string, tekrar: number | null): Promise<AracSonucu> {
+    const h = harf.trim().toUpperCase().slice(0, 1);
+    if (!vurmali || !e) return { hata: "Bu enstrümanda resimli vuruş rehberi yok." };
+    if (!vurusTarifi(h, e.id)) return { hata: `Bu enstrümanda "${harf}" vuruşu yok. D, T, K, S ya da H kullan (enstrümanda olanı).` };
+    if (calisiyor || alistirma.hal === "degerlendiriliyor") return { hata: "Öğrenci şu an çalıyor; vuruş gösterilmedi." };
+    metronom.durdur();
+    if (alistirma.ornekCaliyor) alistirma.ornekDurdur();
+    const n = Math.max(1, Math.min(6, Math.round(tekrar ?? 3)));
+    gorunsun(".rehber");
+    await new Promise((c) => setTimeout(c, 450));
+    const bas = Date.now();
+    for (let i = 0; i < n; i++) {
+      rehberGoster = { h, no: i + 1 };
+      vurusCal(h);
+      await new Promise((c) => setTimeout(c, 1000));
+    }
+    const sure = (Date.now() - bas) / 1000;
+    // Yer ve el bir süre daha yanık kalsın (öğrenci baksın), sonra rehber dinlenmeye döner.
+    const son = rehberGoster;
+    setTimeout(() => {
+      if (rehberGoster === son) rehberGoster = null;
+    }, 2500);
+    const r = vurusTarifi(h, e.id, solak);
+    return { sure: Math.round(sure * 10) / 10, ozet: `${vurusAdi(h, e.id)} (${h}) resimli rehberde gösterildi ve ${n} kez çalındı: ${r ? `${r.el}, ${r.nasil}, ${r.nerede}` : ""}` };
   }
 
   /** Öğrenci örneği ya da birlikte çalmayı kendisi başlattı (hocanın aracı değil); canlı hoca açıksa ona haber verilir. */
@@ -347,6 +407,7 @@
           if (hata) return { hata };
           // Hocanın temposu ekranda da görünsün (öğrenci sonra aynı tempoda çalar).
           if (tempo && zamanli) alistirma.tempo = tempo;
+          if (adim?.tur === "vurmali") gorunsun(".rehber");
           return ornekBekle(tempo, tekrar);
         },
         birlikte: async (tempo, tekrar, ek) => {
@@ -355,6 +416,7 @@
           if (!zamanli || adim?.tur === "serbest") return { hata: "Bu alıştırmada birlikte çalma yok (yalnız notalı, akorlu, ritim ve vurmalı alıştırmalarda)." };
           metronom.durdur();
           if (tempo) alistirma.tempo = tempo;
+          if (adim?.tur === "vurmali") gorunsun(".rehber");
           const bas = Date.now();
           const sure = await alistirma.birlikte({ tempo, tekrar });
           if (sure == null) {
@@ -363,6 +425,7 @@
           }
           return { sure: Math.round(sure), ozet: alistirmaOzeti(tempo, tekrar ?? 2) };
         },
+        vurusGoster: vurmali ? vurusGoster : undefined,
         metronom: (acik, tempo) => {
           if (tempo) metronom.degistir(tempo);
           else if (alistirma.tempo || h.tempo) metronom.degistir(alistirma.gecerliTempo);
@@ -449,6 +512,12 @@
         <span class="rozet tam">{t("Hocayla tanış")}</span>
         <h1 class="h1">{enstrumanAdi(e)}</h1>
         <p class="tanit">{tanitMetin(e)}</p>
+        {#if vurmali}
+          <div class="tanis-rehber">
+            <h2 class="h3">{t("Vuruşlar: dokun, yerini gör, sesini duy")}</h2>
+            <VurusRehberi enstId={e.id} {solak} cal={rehberDokun} etkin={rehberGoster ? [rehberGoster.h] : null} vurusNo={rehberGoster?.no ?? 0} />
+          </div>
+        {/if}
         <div class="sorular">
           <h2 class="h3">{t("Hocaya sorabileceklerin")}</h2>
           <ul>
@@ -538,7 +607,7 @@
           {/if}
           {#if h.vurus}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />{/if}
         {:else if adim.tur === "vurmali" && vDesen}
-          <VurusDeseni desen={vDesen} konum={alistirma.konum} enstId={e.id} tempo={alistirma.gecerliTempo} />
+          <VurusDeseni desen={vDesen} konum={alistirma.konum} enstId={e.id} tempo={alistirma.gecerliTempo} {solak} cal={rehberDokun} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} zorla={rehberGoster} />
         {:else if adim.tur === "ritim" && h.vurus}
           <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />
           {#if h.tel}<p class="kucuk soluk-yazi">{h.tel}</p>{/if}
@@ -573,6 +642,10 @@
           </div>
           <button type="button" class={["cip", { sec: alistirma.metronomAcik }]} aria-pressed={alistirma.metronomAcik} disabled={calisiyor} onclick={() => (alistirma.metronomAcik = !alistirma.metronomAcik)}><Simge ad="metronom" boyut={16} /> {t("Metronom")}</button>
         </section>
+        {#if alistirma.metronomAcik && !ui.kayit.ayar.kulaklik}
+          <!-- Hoparlörden gelen tık mikrofona girip vuruş sanılıyordu (Uğur, 21 Ara); ölçülen çalışta tık yalnız kulaklıkta. -->
+          <p class="tik-not">{t("Sen çalarken tık yalnız kulaklıkta duyulur; hoparlörden gelen tık vuruş sanılır. Başlangıç sayımı her zaman duyulur.")}</p>
+        {/if}
       {/if}
 
       {#if alistirma.izinYok}
@@ -917,6 +990,13 @@
     background: var(--beyaz);
   }
 
+  .tik-not {
+    margin: 8px 2px 0;
+    color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
   .tempo-sayi {
     min-width: 92px;
     text-align: center;
@@ -972,6 +1052,16 @@
   .tanit {
     font-size: 17px;
     line-height: 1.5;
+  }
+
+  .tanis-rehber {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .tanis-rehber h2 {
+    margin: 0;
   }
 
   .sorular {

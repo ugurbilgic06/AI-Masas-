@@ -142,7 +142,7 @@ export function desenYazimi(d: VurmaliDesen): string {
 
 // ---------------------------------------------------------------- adlar ve ipuçları
 
-type Takim = "kadeh" | "cerceve" | "davul" | "el" | "kutu" | "bateri" | "hint" | "kudum";
+export type Takim = "kadeh" | "cerceve" | "davul" | "el" | "kutu" | "bateri" | "hint" | "kudum";
 
 const TAKIMLAR: Record<string, Takim> = {
   darbuka: "kadeh", tombak: "kadeh", dholak: "kadeh",
@@ -156,6 +156,10 @@ const TAKIMLAR: Record<string, Takim> = {
 };
 const ZILLI = new Set(["def", "riq", "daf"]);
 const takim = (enstId?: string): Takim => TAKIMLAR[enstId ?? ""] ?? "kadeh";
+/** Enstrümanın vuruş ailesi (resimli rehberin çizimi buna göre). */
+export const vurusTakimi = takim;
+/** Çerçevesinde zil olan enstrüman (def, rık, daf). */
+export const zilliMi = (enstId?: string): boolean => ZILLI.has(enstId ?? "");
 
 /** Vuruşun bu enstrümandaki adı (ekranda ve hocanın raporunda). */
 export function vurusAdi(h: string, enstId?: string): string {
@@ -169,6 +173,68 @@ export function vurusAdi(h: string, enstId?: string): string {
 
 /** Bölümdeki vuruşların adı ("Bas davul + Hi-hat"). */
 export const bolmeAdi = (b: string[], enstId?: string): string => b.map((h) => vurusAdi(h, enstId)).join(" + ");
+
+/** Bir vuruşun tarifi: hangi el (ya da ayak), elin neresi, enstrümanın neresi ve kısa bir not (resimli rehberin yazısı). */
+export type VurusTarifi = { el: string; nasil: string; nerede: string; not: string };
+
+/** Vuruşun resimli rehberdeki tarifi; solak çalanda sağ ve sol yer değiştirir. */
+export function vurusTarifi(h: string, enstId?: string, solak = false): VurusTarifi | null {
+  const k = takim(enstId);
+  const SAG = solak ? t("Sol el") : t("Sağ el");
+  const SOL = solak ? t("Sağ el") : t("Sol el");
+  const SAG_KENAR = solak ? t("Sol kenar") : t("Sağ kenar");
+  const SOL_KENAR = solak ? t("Sağ kenar") : t("Sol kenar");
+  const tablo: Partial<Record<Takim, Partial<Record<string, VurusTarifi>>>> = {
+    kadeh: {
+      D: { el: SAG, nasil: t("Parmaklar bitişik ve düz"), nerede: t("Derinin ortasıyla kenarı arası"), not: t("Vur ve eli hemen kaldır, ses çınlasın.") },
+      T: { el: SAG, nasil: t("Yüzük parmağı"), nerede: t("{0}: derinin çembere değdiği yer", SAG_KENAR), not: t("Parmak ucuyla şaklat, hemen kaldır.") },
+      K: { el: SOL, nasil: t("Yüzük parmağı"), nerede: t("{0}: derinin çembere değdiği yer", SOL_KENAR), not: t("Tek'in aynısı, öbür elle ve biraz daha hafif.") },
+      S: { el: SAG, nasil: t("Avuç hafif çukur, parmaklar bitişik"), nerede: t("Ortaya yakın"), not: t("Eli deride bırak: ses kuru ve boğuk çıksın.") },
+    },
+    cerceve: {
+      D: { el: SAG, nasil: t("Parmaklar bitişik ve düz"), nerede: t("Derinin ortasına yakın"), not: t("Vur ve kaldır: derin, yuvarlak ses.") },
+      T: { el: SAG, nasil: t("Parmak uçları"), nerede: t("Kenar, çemberin hemen içi"), not: t("Kuru ve tiz ses.") },
+      K: { el: SOL, nasil: t("Tutan elin parmak uçları"), nerede: t("Kenar, çemberin hemen içi"), not: t("Hafif dokun, el çerçeveyi bırakmasın.") },
+      S: { el: SAG, nasil: t("Avuç"), nerede: t("Kenara yakın"), not: t("Şaklatarak vur.") },
+      H: { el: SAG, nasil: t("Çerçeveyi salla ya da kenara vur"), nerede: t("Ziller"), not: t("Zillerin şıngırdaması.") },
+    },
+    el: {
+      D: { el: SAG, nasil: t("Avuç düz"), nerede: t("Derinin ortası"), not: t("Avuçla ortaya vur ve kaldır: derin bas.") },
+      T: { el: SAG, nasil: t("Parmaklar bitişik ve düz"), nerede: t("Kenar: parmaklar derinin üstünde, avuç çemberde"), not: t("Dolgun, açık ses.") },
+      K: { el: SOL, nasil: t("Parmaklar bitişik ve düz"), nerede: t("Kenar: parmaklar derinin üstünde, avuç çemberde"), not: t("Ton'un aynısı, öbür elle.") },
+      S: { el: SAG, nasil: t("Parmak uçları gevşek"), nerede: t("Kenar"), not: t("Kırbaç gibi: parmak uçları deriye çarpsın, keskin ses.") },
+    },
+    kutu: {
+      D: { el: SAG, nasil: t("Avuç"), nerede: t("Ön yüzün ortası, biraz yukarısı"), not: t("Derin bas ses.") },
+      T: { el: SAG, nasil: t("Parmaklar"), nerede: t("Ön yüzün üst kenarı"), not: t("Keskin, tiz ses.") },
+      K: { el: SOL, nasil: t("Parmaklar"), nerede: t("Ön yüzün üst kenarı"), not: t("Tiz'in aynısı, öbür elle.") },
+      S: { el: SAG, nasil: t("Parmak uçları gevşek"), nerede: t("Üst köşe"), not: t("Şaklatarak vur.") },
+    },
+    davul: {
+      D: { el: SAG, nasil: t("Kalın tokmak"), nerede: t("Ön yüzün ortası"), not: t("Kolu bırakarak vur: derin düm.") },
+      T: { el: SOL, nasil: t("İnce çubuk"), nerede: t("Arka yüz"), not: t("Bilekten, kısa ve kuru.") },
+      K: { el: SOL, nasil: t("İnce çubuk"), nerede: t("Arka yüz"), not: t("Tek'in hafifi.") },
+    },
+    bateri: {
+      D: { el: solak ? t("Sol ayak") : t("Sağ ayak"), nasil: t("Pedal"), nerede: t("Bas davul"), not: t("Pedala bas ve bırak.") },
+      T: { el: SOL, nasil: t("Baget"), nerede: t("Trampetin ortası"), not: t("Sert ve net.") },
+      K: { el: SOL, nasil: t("Baget"), nerede: t("Trampet"), not: t("Hafif vuruş.") },
+      S: { el: SAG, nasil: t("Baget"), nerede: t("Zil"), not: t("Zilin kenarına vur.") },
+      H: { el: SAG, nasil: t("Baget"), nerede: t("Kapalı hi-hat"), not: t("Bağetin ucuyla, kısa.") },
+    },
+    hint: {
+      D: { el: SOL, nasil: t("Avuç ve parmaklar"), nerede: t("Büyük davul (pes)"), not: t("Derin, yuvarlak ses.") },
+      T: { el: SAG, nasil: t("Parmaklar"), nerede: t("Küçük davulun kenarı (tiz)"), not: t("Çınlayan tiz ses.") },
+      K: { el: SAG, nasil: t("Parmaklar"), nerede: t("Küçük davul (tiz)"), not: t("Kısa tiz ses.") },
+    },
+    kudum: {
+      D: { el: SAG, nasil: t("Zahme (çubuk)"), nerede: t("Pes kudüm"), not: t("Derin düm.") },
+      T: { el: SOL, nasil: t("Zahme (çubuk)"), nerede: t("Tiz kudüm"), not: t("Kuru tek.") },
+      K: { el: SOL, nasil: t("Zahme (çubuk)"), nerede: t("Tiz kudüm"), not: t("Tek'in hafifi.") },
+    },
+  };
+  return tablo[k]?.[h] ?? null;
+}
 
 /** Hangi el nereye: desenin altında tek satır (bilinmeyen enstrümanda boş). */
 export function elIpucu(enstId?: string): string {

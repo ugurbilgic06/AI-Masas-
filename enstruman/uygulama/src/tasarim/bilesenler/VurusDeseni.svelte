@@ -1,10 +1,26 @@
 <script lang="ts">
   // Vurmalı desen: vuruşlar bölüm bölüm (düm iri çam, tek pembe, ka halka, şak limon, zil küçük elmas, sus nokta),
   // vuruşlar arasında boşluk. Örnek, birlikte çalma ya da çalış sürerken imleç o anki bölümü büyütür.
+  // Altında resimli vuruş rehberi: imleçteki vuruşun yeri yanar, el oraya gider (Uğur'un "görsel olsun" isteği).
   import { t } from "../../dil/dil";
-  import { bolmeAdi, elIpucu, vurusAdi, type VurmaliDesen } from "../../muzik/vurmali";
+  import { bolmeAdi, type VurmaliDesen } from "../../muzik/vurmali";
+  import VurusRehberi from "./VurusRehberi.svelte";
 
-  let { desen, konum = -1, enstId, tempo = null }: { desen: VurmaliDesen; konum?: number; enstId?: string; tempo?: number | null } = $props();
+  type Props = {
+    desen: VurmaliDesen;
+    konum?: number;
+    enstId?: string;
+    tempo?: number | null;
+    solak?: boolean;
+    /** Rehberde dokunulan vuruşu çalar. */
+    cal?: (h: string) => void;
+    /** Telefon dinlerken rehbere dokunma kapalı. */
+    kilitli?: boolean;
+    /** Hocanın o an gösterdiği vuruş (imleçten önce gelir). */
+    zorla?: { h: string; no: number } | null;
+  };
+
+  let { desen, konum = -1, enstId, tempo = null, solak = false, cal, kilitli = false, zorla = null }: Props = $props();
 
   const boy = $derived(desen.bolmeler.length);
   const etkin = $derived(konum < 0 ? -1 : Math.floor(konum * desen.bolum + 1e-6) % boy);
@@ -22,7 +38,9 @@
   const sutunlar = $derived(gruplar.slice(0, sutun).map((g) => `minmax(0, ${g.bolmeler.length}fr)`).join(" "));
   const sik = $derived(gruplar.slice(0, sutun).reduce((t, g) => t + g.bolmeler.length, 0) > 10);
   const kullanilan = $derived(["D", "T", "K", "S", "H"].filter((h) => desen.bolmeler.some((b) => b.includes(h as never))));
-  const ipucu = $derived(elIpucu(enstId));
+  // İmleçteki bölümün vuruşları ve kaçıncı bölüm olduğu (her yeni vuruşta rehberde halka yayılır).
+  const mutlak = $derived(konum < 0 ? -1 : Math.floor(konum * desen.bolum + 1e-6));
+  const imlecVurus = $derived(etkin >= 0 ? (desen.bolmeler[etkin] as string[]) : null);
   const etiket = $derived(desen.bolmeler.map((b, i) => `${i + 1}: ${b.length ? bolmeAdi(b, enstId) : t("sus")}`).join(", "));
 </script>
 
@@ -52,12 +70,7 @@
       </div>
     {/each}
   </div>
-  <p class="aciklama">
-    {#each kullanilan as h (h)}
-      <span class="lejant"><i class={["vurus", "mini", `v-${h}`]} aria-hidden="true"></i>{h} = {vurusAdi(h, enstId)}</span>
-    {/each}
-  </p>
-  {#if ipucu}<p class="ipucu-satir">{ipucu}</p>{/if}
+  <VurusRehberi {enstId} harfler={kullanilan} etkin={zorla ? [zorla.h] : imlecVurus?.length ? imlecVurus : null} vurusNo={zorla ? zorla.no : mutlak} {solak} {cal} {kilitli} kucuk />
 </div>
 
 <style>
@@ -207,37 +220,5 @@
     color: var(--ikincil);
     font-size: 12px;
     font-weight: 700;
-  }
-
-  .aciklama {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    margin: 0;
-    color: var(--ikincil);
-    font-size: 13px;
-  }
-
-  .lejant {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .vurus.mini {
-    width: 12px;
-    height: 12px;
-    font-size: 0;
-  }
-
-  .v-H.mini {
-    width: 9px;
-    height: 9px;
-  }
-
-  .ipucu-satir {
-    margin: 0;
-    font-size: 13px;
-    color: var(--murekkep);
   }
 </style>

@@ -569,6 +569,9 @@ function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const oran = zamaninda / Math.max(1, n);
   const tini = tiniOlc(p, kayit, e.duyulanT);
   const tiniHata = tini && tini.ayri ? tini.pesTiz + tini.tizPes : 0;
+  // Ses var ama desene neredeyse hiç uymuyor: konuşma, başka bir ses ya da elinde enstrüman olmayan biri olabilir.
+  // Hoca bunu bir çalış gibi notlamasın, önce sorsun (Uğur, 21 Ara: elinde darbuka yokken hoca onu çalıyor sandı).
+  const supheli = oran < 0.35 && (idx.length < 0.4 * n || e.fazla >= Math.max(2, 0.3 * n));
   const basarili = oran >= 0.8 && !(tini && tini.ayri && tiniHata > 0.3 * (tini.pesN + tini.tizN));
   const enstId = enst?.id;
   const adD = vurusAdi("D", enstId);
@@ -589,6 +592,7 @@ function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   }
 
   const satirlar: Satir[] = [{ durum: basarili ? "iyi" : oran >= 0.6 ? "orta" : "kotu", metin: t("{0}/{1} vuruş zamanında", zamaninda, n) }];
+  if (supheli) satirlar.push({ durum: "orta", metin: t("Duyulan sesler desene pek uymuyor") });
   if (eksik) satirlar.push({ durum: "kotu", metin: t("{0} vuruş duyulmadı", eksik) });
   if (e.fazla) satirlar.push({ durum: "orta", metin: t("{0} fazladan vuruş", e.fazla) });
   if (idx.length >= 4 && Math.abs(z.tempoOran - 1) >= 0.08) satirlar.push({ durum: "orta", metin: z.tempoOran > 1 ? t("Tempo hızlandı") : t("Tempo yavaşladı") });
@@ -604,6 +608,14 @@ function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
       `Percussion exercise "${p.baslik}" (pattern ${p.desenYazi ?? "?"}), tempo ${p.tempo}, ${turSayisi} rounds: ${zamaninda} of ${n} strokes on time (±${ms(tol)} ms).`,
     ),
   ];
+  if (supheli)
+    parca.push(
+      R(
+        dil,
+        "DİKKAT: duyulan seslerin çoğu desene uymuyor. Öğrenci konuşmuş, ortamda başka bir ses olmuş ya da enstrüman elinde olmayabilir: bunu bir çalış gibi notlama, övme; önce enstrümanın elinde olup olmadığını sor.",
+        "NOTE: most of the sounds heard do not fit the pattern. The student may have been talking, there may be other noise, or the instrument may not be at hand: do not grade or praise this as a performance; first ask whether the instrument is at hand.",
+      ),
+    );
   if (idx.length) parca.push(R(dil, `Ortalama sapma ${ms(z.ortMutlak)} ms.`, `Average deviation ${ms(z.ortMutlak)} ms.`));
   if (eksik) parca.push(R(dil, `${eksik} vuruş duyulmadı.`, `${eksik} strokes not heard.`));
   if (e.fazla) parca.push(R(dil, `${e.fazla} fazladan vuruş (susması gereken yerde).`, `${e.fazla} extra strokes (where there should be a rest).`));

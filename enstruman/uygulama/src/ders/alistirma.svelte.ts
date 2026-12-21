@@ -68,6 +68,11 @@ export class Alistirma {
     return !!a && (a.tur === "nota" || a.tur === "akor" || a.tur === "ritim" || a.tur === "serbest" || a.tur === "vurmali");
   }
 
+  /** Ölçülen çalışta metronom tıkı çalar mı (yalnız kulaklıkla; hoparlörde susar). */
+  get tikOlcumde(): boolean {
+    return this.metronomAcik && !!ui.kayit.ayar.kulaklik;
+  }
+
   /** Dersteki ya da seçilen tempo. */
   get gecerliTempo(): number {
     const a = this.adim();
@@ -107,7 +112,9 @@ export class Alistirma {
       this.tiklar.push(c);
       motor.tik(c, i === 0, ses);
     }
-    if (plan.tur !== "serbest" && this.metronomAcik)
+    // Ölçülen çalışta tık yalnız kulaklıkta: hoparlörden gelen tık mikrofona girer ve vuruş ya da nota sanılır
+    // (darbukasız denemede telefon tıkları "zamanında vuruş" diye raporlamıştı). Sayım tıkları kalır.
+    if (plan.tur !== "serbest" && this.tikOlcumde)
       for (let v = 0; v < plan.vurusSayisi; v++) motor.tik(this.t0 + v * b, v % (plan.olcu ?? 4) === 0, ses * 0.7);
     this.bitis = plan.tur === "serbest" ? this.t0 + plan.sureSn : this.t0 + planSuresi(plan) - plan.sayim * b;
     this.hal = plan.sayim ? "sayim" : "caliyor";

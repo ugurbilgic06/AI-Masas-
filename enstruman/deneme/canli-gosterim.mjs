@@ -2,6 +2,7 @@
 // "önce ben çalayım" deyip maksum desenini gösterir (ornek_cal), sonra birlikte çalar (birlikte_cal), sonra dinler.
 // Denetlenen: desen ekranda "Hocanın alıştırması" olarak açılır, imleç ilerler, örnek gerçekten çalar; araç çıktısı
 // çalma bitince gider (hoca o zamana kadar susar); bu sırada mikrofon modele gitmez; telefon deseni ölçüp rapor yollar.
+// 0.3.3: örnekten önce hoca vuruşu resimli rehberde gösterir (vurus_goster); bölge yanar, ses çalar, mikrofon kapalı kalır.
 // Sonra ders ekranında "Dinle · Birlikte · Sen çal" sırası. Kullanım: node enstruman/deneme/canli-gosterim.mjs
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -36,7 +37,7 @@ await ctx.addInitScript(() => {
       super(u, p);
       w.__ws.push({ y: "ac", t: performance.now(), u: String(u) });
       this.addEventListener("message", (e) => {
-        try { const x = JSON.parse(e.data); w.__ws.push({ y: "al", t: performance.now(), tip: x.type, ad: x.ad, ek: x.ek, cagri: x.cagri }); } catch {}
+        try { const x = JSON.parse(e.data); w.__ws.push({ y: "al", t: performance.now(), tip: x.type, ad: x.ad, ek: x.ek, cagri: x.cagri, vurus: x.vurus, tekrar: x.tekrar }); } catch {}
       });
       this.addEventListener("close", (e) => w.__ws.push({ y: "kapandi", t: performance.now(), kod: e.code }));
     }
@@ -76,6 +77,38 @@ const cagir = s.getByRole("button", { name: "Hocayı çağır" });
 if (await cagir.count()) await cagir.click();
 sonuc("hoca hazır", !!(await bekle("hoca hazır", (k) => k.y === "al" && k.tip === "hoca.hazir")));
 
+// 0) Vuruşu resimle göster (vurus_goster): rehberde Düm bölgesi yanar, ses çalar, bitince araç sonucu döner.
+const vurus = await bekle("hoca vuruşu resimle göstermek istedi (vurus_goster)", (k) => k.y === "al" && k.tip === "hoca.arac" && k.ad === "vurus");
+if (vurus) {
+  sonuc("hoca vuruşu resimle göstermek istedi (vurus_goster)", vurus.vurus === "D" && !!vurus.cagri, JSON.stringify({ vurus: vurus.vurus, tekrar: vurus.tekrar }));
+  const calinan0 = await s.evaluate(() => window.__calinan);
+  const yandi = await s
+    .waitForFunction(() => {
+      const r = document.querySelector(".rehber");
+      return !!r && !!r.querySelector(".bolge.yan.b-D") && /Düm/.test(r.innerText) && /Sağ el/.test(r.innerText);
+    }, null, { timeout: 6000 })
+    .then(() => true)
+    .catch(() => false);
+  const rehberYazi = await s.evaluate(() => document.querySelector(".rehber")?.innerText || "");
+  sonuc("rehberde Düm bölgesi yandı, el ve yer yazıyor", yandi, JSON.stringify(rehberYazi.replace(/\s+/g, " ").slice(0, 120)));
+  await s.waitForTimeout(700); // yumuşak kaydırma bitsin
+  await s.screenshot({ path: `${CIKTI}/0-vurus-ekran.png` }).catch(() => {});
+  const ortulu = await s.evaluate(() => {
+    const a = document.querySelector(".sahne")?.getBoundingClientRect();
+    const r = document.querySelector(".rehber")?.getBoundingClientRect();
+    return a && r ? Math.round(a.bottom - r.top) : null;
+  });
+  sonuc("rehber canlı şeridin altında görünüyor", ortulu != null && ortulu <= 0, `örtüşme ${ortulu} px`);
+  const bitti0 = await bekle("uygulama vuruş gösteriminin bittiğini bildirdi", (k) => k.y === "gon" && k.tip === "arac_bitti" && k.ad === "vurus", 15);
+  if (bitti0) {
+    sonuc("vuruş gösterimi bitince araç sonucu döndü", bitti0.cagri === vurus.cagri && !bitti0.hata && bitti0.t - vurus.t >= 1500, `${Math.round(bitti0.t - vurus.t)} ms sonra`);
+    const calinan1 = await s.evaluate(() => window.__calinan);
+    sonuc("vuruşun sesi de çaldı", calinan1 - calinan0 >= 2, `${calinan1 - calinan0} ses`);
+    const arada0 = (await ws()).filter((k) => k.y === "gon" && k.tip === "ses" && k.t > vurus.t && k.t < bitti0.t).length;
+    sonuc("vuruş gösterilirken mikrofon modele gitmedi", arada0 === 0, `${arada0} ses parçası`);
+  }
+}
+
 // 1) Göster
 const ornek = await bekle("hoca örnek çalmak istedi (ornek_cal)", (k) => k.y === "al" && k.tip === "hoca.arac" && k.ad === "ornek");
 if (ornek) sonuc("hoca örnek çalmak istedi (ornek_cal)", !!ornek.cagri && ornek.ek?.desen === "maksum", JSON.stringify(ornek.ek));
@@ -94,7 +127,7 @@ while (Date.now() < son) {
   if (d.i >= 0) etkinler.add(d.i);
   if (/Hoca çalıyor/.test(d.sahne)) gosterYazi = d.sahne;
   if (etkinler.size >= 4) await s.screenshot({ path: `${CIKTI}/1-gosteriyor.png` }).then(() => {}).catch(() => {});
-  if ((await ws()).some((k) => k.y === "gon" && k.tip === "arac_bitti")) break;
+  if ((await ws()).some((k) => k.y === "gon" && k.tip === "arac_bitti" && k.ad === "ornek")) break;
   await s.waitForTimeout(60);
 }
 sonuc("imleç desende ilerledi", etkinler.size >= 4, `etkin bölmeler: ${[...etkinler].sort((a, b) => a - b).join(",")}`);

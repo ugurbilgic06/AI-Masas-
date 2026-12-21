@@ -67,7 +67,7 @@ function baglanti(ws) {
   // Talimat "Yalnız English konuş" diyorsa hoca İngilizce konuşur (mağaza görselleri ve İngilizce deneme için).
   let en = false;
   // Tanışma dersi ve vurmalı enstrüman: hoca deseni gösterir (ornek_cal), birlikte çalar (birlikte_cal), sonra dinler.
-  let tanisVurmali = false;
+  let tanisVurmali = false, rehberli = false;
   const s = (tr, ing) => (en ? ing : tr);
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
@@ -114,6 +114,9 @@ function baglanti(ws) {
       if (kontrolSay === 1) return yanit("yazili-cagri", "Tabii. Önce ben çalayım, ekrandan izle.\n\n*(Sessizce aracı çağırır)*\n\n<invoke_call>\n  <tool_name>ornek_cal</tool_name>\n  <parameters>\n    {\"tempo\": 70, \"baslik\": \"Yazılı\"}\n  </parameters>\n</invoke_call>", [], 4);
       if (kontrolSay === 2) return yanit("uclu-cagri", s("Önce ben çalayım, sonra birlikte, sonra sen.", "Me first, then together, then you."), [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "birlikte_cal", arg: { tempo: 50 } }, { ad: "dinle", arg: { tempo: 60 } }]);
     }
+    // 0.3.3: resimli rehberi olan uygulamada hoca önce vuruşu resimle gösterir (vurus_goster), sonra örnek çalar.
+    if (t.startsWith("[Uygulama] Tanışma dersi başladı") && tanisVurmali && rehberli)
+      return yanit("tanis-vurus", s("Merhaba, ben yapay zekâ hocanım. Önce düm vuruşunu ekranda göstereyim: sağ el, derinin ortası.", "Hi, I'm your AI teacher. First let me show the doum stroke on screen: right hand, centre of the head."), [{ ad: "vurus_goster", arg: { vurus: "D", tekrar: 2 } }]);
     if (t.startsWith("[Uygulama] Tanışma dersi başladı") && tanisVurmali)
       return yanit("tanis-goster", s("Merhaba, ben yapay zekâ hocanım. İlk ritmimiz maksum: önce ben çalayım, ekrandan izle.", "Hi, I'm your AI teacher. Our first rhythm is maqsum: let me play it first, watch the screen."), [{ ad: "ornek_cal", arg: { desen: tanisDeseni, tempo: 90, tekrar: 1 } }]);
     if (t.startsWith("[Uygulama]")) return yanit("uygulama", s("Merhaba, ben yapay zekâ hocanım. Hazırsan Çal'a bas, seni dinliyorum.", "Hi, I'm your AI teacher. When you're ready, tap Play and I'll listen."), [{ ad: "dinle", arg: { tempo: 60, tekrar: 1 } }]);
@@ -127,6 +130,7 @@ function baglanti(ws) {
       const t = x.session.instructions || "";
       en = t.includes("Yalnız English konuş");
       tanisVurmali = t.includes("Bu bir tanışma dersi") && t.includes("Bu bir vurmalı enstrüman");
+      rehberli = (x.session.tools || []).some((a) => a.name === "vurus_goster");
       const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
@@ -158,7 +162,8 @@ function baglanti(ws) {
           clearTimeout(ciktiZ);
           ciktiZ = setTimeout(() => {
             const c = sonCikti;
-            if (c.durum === "calindi") yanit("ornek-bitti", s("Şimdi birlikte, yavaşça.", "Now together, slowly."), [{ ad: "birlikte_cal", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 50, tekrar: 1 } }]);
+            if (c.durum === "gosterildi") yanit("tanis-goster", s("Şimdi maksum ritmini çalayım, ekrandan izle.", "Now let me play the maqsum rhythm, watch the screen."), [{ ad: "ornek_cal", arg: { desen: tanisDeseni, tempo: 90, tekrar: 1 } }]);
+            else if (c.durum === "calindi") yanit("ornek-bitti", s("Şimdi birlikte, yavaşça.", "Now together, slowly."), [{ ad: "birlikte_cal", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 50, tekrar: 1 } }]);
             else if (c.durum === "bitti") yanit("birlikte-bitti", s("Güzel. Şimdi tek başına.", "Nice. Now on your own."), [{ ad: "dinle", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 60, tekrar: 1 } }]);
             // Yeni uygulamada telefon raporu dinle aracının sonucu olarak gelir.
             else if (c.durum === "rapor" && c.rapor) {
