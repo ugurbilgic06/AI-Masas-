@@ -18,7 +18,7 @@ export type YorumBolumu = {
   yer?: string;
   /** Kişinin okuma sırasında sorduğu konu (asıl yorumun bölümü değilse). */
   konu?: string;
-  /** El falı: fotoğraftaki el sol else çizim de sol eli gösterir. */
+  /** El falı: fotoğraftaki el sol ise çizim de sol eli gösterir. */
   sol?: boolean;
 };
 

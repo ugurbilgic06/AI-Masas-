@@ -156,6 +156,7 @@ type Olay = {
   yer?: string;
   konu?: string;
   sol?: boolean;
+  iz?: unknown;
 };
 
 export class Okuma {
@@ -202,6 +203,8 @@ export class Okuma {
   bolumler = $state<YorumBolumu[]>([]);
   /** El falı: rehberin baktığı net fotoğraf. Yalnız bellekte durur, okuma bitince silinir. */
   avuc = $state<string | null>(null);
+  /** Şimdi anlatılan çizginin fotoğraftaki yeri: birkaç nokta [x, y], fotoğrafın binde biri. Saklanmaz. */
+  avucIzi = $state<[number, number][] | null>(null);
   /** Mola nedeni (zamanlayıcı beklemesi değilse): sessizlik ya da uygulamadan çıkma. */
   molaNedeni = $state<"sessiz" | "arka_plan" | null>(null);
 
@@ -624,8 +627,10 @@ export class Okuma {
 
   /** Rehberin yorumu: hazırlanıyor, sıradaki bölüm anlatılmaya başladı ya da yorum yazılamadı (rehber kendi okur). */
   private yorum(x: Olay) {
-    if (x.an === "basladi") this.yorumHali = "yaziliyor";
-    else if (x.an === "yok") this.yorumHali = null;
+    if (x.an === "basladi") {
+      this.yorumHali = "yaziliyor";
+      this.avucIzi = null;
+    } else if (x.an === "yok") this.yorumHali = null;
     else if (x.an === "bolum" && x.metin) {
       const tip = x.tip === "ilk" || x.tip === "son" ? x.tip : "parca";
       if (tip === "ilk") this.konu = x.konu?.slice(0, 240) ?? null;
@@ -637,9 +642,14 @@ export class Okuma {
       if (yer) b.yer = yer;
       if (this.konu) b.konu = this.konu;
       if (x.sol === true) b.sol = true;
+      const nokta = (n: unknown): n is [number, number] => Array.isArray(n) && n.length === 2 && n.every((c) => typeof c === "number" && c >= 0 && c <= 1000);
+      this.avucIzi = Array.isArray(x.iz) && x.iz.length >= 2 && x.iz.length <= 8 && x.iz.every(nokta) ? x.iz : null;
       if (tip === "son") this.konu = null;
       this.yorumHali = "anlatiyor";
       this.bolumler = [...this.bolumler, b].slice(-BOLUM_EN_COK);
+      // Ekranda rehberin eski notu değil, şimdi anlattığı bölüm durur.
+      clearTimeout(this.notZ);
+      this.not = this.bekleyenNot = null;
       if (baslik) titres("hafif");
       this.devamYazGec();
     }
@@ -661,7 +671,8 @@ export class Okuma {
       this.izEkle("- The reading was saved to the journal.");
       this.devamYazSimdi(false);
       titres("basari");
-      this.notGoster(t("Your reading is saved. Ask anything else, or tap Finish."));
+      // Bölüm bölüm anlatılan yorumda kapanış sözü ekrandadır, "kaydedildi" yazısı onun altında durur (Canli.svelte).
+      if (!this.bolumler.length) this.notGoster(t("Your reading is saved. Ask anything else, or tap Finish."));
     }
   }
 

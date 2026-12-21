@@ -133,6 +133,14 @@
   --kamera-kart: rgb(10 16 28 / 94%);
   --kamera-halka: rgb(238 209 154 / 78%);
   --flas: #ffffff;
+  --tarama: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(239 209 154 / 38%) 48%,
+    rgb(255 240 205 / 72%) 50%,
+    rgb(239 209 154 / 38%) 52%,
+    transparent 100%
+  );
   --altyazi: rgb(7 12 22 / 84%);
   --altyazi-etiket: #f3d39b;
   --altyazi-golge: 0 2px 7px rgb(0 0 0 / 18%);
