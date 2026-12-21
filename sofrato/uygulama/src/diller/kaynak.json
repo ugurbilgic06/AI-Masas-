@@ -134,6 +134,10 @@
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Ara verdin",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Aramayı temizle",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
@@ -236,6 +240,10 @@
   {
    "k": "Beslenme",
    "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
    "k": "Beş farklı kategoriden pişir.",
@@ -678,6 +686,10 @@
    "n": "ekran: cekirdek/dolap.svelte.ts"
   },
   {
+   "k": "Duraklatıldı · {0}",
+   "n": "{0} = saatYazi · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
    "k": "Durdur",
    "n": "ekran: paneller/SefSecPaneli.svelte"
   },
@@ -730,6 +742,10 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Emin olmadığım yerler",
    "n": "ekran: ekranlar/Desen.svelte"
   },
@@ -748,6 +764,30 @@
   {
    "k": "Farklı tarif",
    "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Favorilerde",
+   "n": "ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Favorilerden çıkarıldı.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Favorilere ekle",
+   "n": "ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Favorilerim",
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "Favorilerin",
+   "n": "ekran: paneller/TarifSecPaneli.svelte"
+  },
+  {
+   "k": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Fotoğraf açılamadı. Başka bir fotoğraf seçer misin?",
@@ -886,6 +926,10 @@
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
+   "k": "Hafıza yalnız bu telefonda durur. Şefle konuşurken bağlam olarak gider, sunucumuzda saklanmaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Hamur eli",
    "n": "ekran: icerik/defter.ts"
   },
@@ -908,6 +952,10 @@
   {
    "k": "Hedef:",
    "n": "ekran: paneller/AdimlarPaneli.svelte"
+  },
+  {
+   "k": "Henüz favorin yok.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
    "k": "Hepsi",
@@ -980,6 +1028,10 @@
   {
    "k": "Kaldığın yer",
    "n": "ekran: ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "Kaldığın yerden devam et",
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Kaldığın yeri hatırlatayım mı?",
@@ -1302,6 +1354,10 @@
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
+   "k": "Notu sil: {0}",
+   "n": "{0} = n.metin · ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Okundu · {0} adım",
    "n": "{0} = p.adimlar.length · ekran: ekranlar/Desen.svelte"
   },
@@ -1366,11 +1422,11 @@
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
-   "k": "Pişirme geçmişin, ilerlemen ve fotoğrafların silindi.",
+   "k": "Pişirme geçmişin, ilerlemen, şefin hafızası ve fotoğrafların silindi.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
-   "k": "Pişirme geçmişin, ilerlemen, okuttuğun tarifler ve fotoğrafların silindi.",
+   "k": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
@@ -1826,8 +1882,12 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
-   "k": "Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et.",
+   "k": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.",
    "n": "ekran: ders/motor.svelte.ts"
+  },
+  {
+   "k": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Uygunsuz ya da kırıcı",
@@ -2162,6 +2222,10 @@
    "n": "{0} = d.kisi | {0} = kisi · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte, ekranlar/Tarif.svelte"
   },
   {
+   "k": "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "n": "{0} = sef.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "{0} konuşuyor",
    "n": "{0} = sef.ad · ekran: ekranlar/Canli.svelte"
   },
@@ -2274,6 +2338,10 @@
    "n": "{0} = gunAdi(z, simdi); {1} = saatDakika(z) · ekran: ekranlar/DersSonu.svelte"
   },
   {
+   "k": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "n": "{0} = sef.ad; {1} = d.ilerleme.adim + 1 · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "{0} çay kaşığı",
    "n": "ekran: icerik/olcu.ts"
   },
@@ -2380,6 +2448,10 @@
   {
    "k": "Önceki",
    "n": "ekran: paneller/AdimlarPaneli.svelte"
+  },
+  {
+   "k": "Önceki pişirmelerini, puanlarını ve sevdiklerini bilir; işine yarayacak şeyleri not alır.",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.",
@@ -2494,6 +2566,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Şef beni hatırlasın",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Şef bugün çok yoğun. Yarın yine buradayız.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -2510,6 +2586,10 @@
    "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
+   "k": "Şef henüz not almadı. Pişirirken sevdiğin ya da sevmediğin şeyleri söyle; şef aklında tutar.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Şef konuşurken sözünü kesebilirsin.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -2520,6 +2600,10 @@
   {
    "k": "Şef neye bakacak",
    "n": "ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Şef not aldı: {0}",
+   "n": "{0} = d.hatirlandi · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
@@ -2574,12 +2658,28 @@
    "n": "ekran: icerik/defter.ts"
   },
   {
+   "k": "Şefin hafızası",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Şefin hafızası silindi.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Şefin hafızasını sil",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Şefin hazırladıkları",
    "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
    "k": "Şefin her ay mutfağında.",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Şefin notları",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Şefin notu",

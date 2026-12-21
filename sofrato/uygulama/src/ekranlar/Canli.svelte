@@ -150,6 +150,17 @@
         </div>
       {/if}
 
+      {#if d.hatirlandi}
+        <div
+          class="hatirlandi"
+          role="status"
+          transition:fade={{ duration: gecis }}
+        >
+          <Simge ad="kalem" boyut={19} />
+          <span>{t("Şef not aldı: {0}", d.hatirlandi)}</span>
+        </div>
+      {/if}
+
       {#if d.yakinSayim > 0}
         <div
           class="yakin-sayim"
@@ -191,6 +202,15 @@
             <span class="kisi mono">{t("{0} kişilik", d.kisi)}</span>
           {/if}
         </div>
+
+        {#if d.kaldigiYer}
+          <p class="donus-notu" role="status">
+            <Simge ad="devam" boyut={20} />
+            <span>{d.serbest
+                ? t("{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.", sef.ad)
+                : t("{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.", sef.ad, d.ilerleme.adim + 1)}</span>
+          </p>
+        {/if}
 
         <ul class="kontroller">
           <li>
@@ -264,7 +284,7 @@
         >
           {#if baglaniyor}
             <Dalga hal="baglaniyor" /> {t("Şef bağlanıyor…")} {:else}
-            <SefYuzu {sef} boyut={30} /> {t("Şefi çağır")} {/if}
+            <SefYuzu {sef} boyut={30} /> {d.kaldigiYer ? t("Kaldığın yerden devam et") : t("Şefi çağır")} {/if}
         </button>
         <p class="sure-notu"> {t("Süren şef bağlanınca işlemeye başlar.")} <strong class="mono">{t("Kalan: {0} dk", kalanDakika)}</strong>
         </p>
@@ -285,8 +305,13 @@
           <div class="mola-simge">
             <Simge ad="dur" boyut={28} />
           </div>
-          <h1 class="h1">{t("Mola")}</h1>
-          <p> {t("Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")} </p>
+          {#if d.mola === "arka_plan"}
+            <h1 class="h1">{t("Ara verdin")}</h1>
+            <p> {t("Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.")} </p>
+          {:else}
+            <h1 class="h1">{t("Mola")}</h1>
+            <p> {t("Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")} </p>
+          {/if}
         {/if}
       </div>
 
@@ -585,6 +610,28 @@
     line-height: 1.35;
   }
 
+  /* Şefin aldığı not: uyarıdan sakin, kâğıt zeminli kısa şerit. */
+  .hatirlandi {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    max-width: min(100%, 520px);
+    padding: 10px 14px;
+    border-radius: 13px;
+    background: var(--kagit);
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hatirlandi > :global(svg) {
+    flex: none;
+    color: var(--vurgu-yazi);
+  }
+
   .yakin-sayim {
     display: flex;
     flex: 1;
@@ -698,6 +745,25 @@
 
   .hazirlik-baslik .h2 {
     font-size: clamp(26px, 7.2vw, 35px);
+  }
+
+  .donus-notu {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border-radius: 15px;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 620;
+    line-height: 1.4;
+  }
+
+  .donus-notu > :global(svg) {
+    flex: none;
+    margin-top: 1px;
   }
 
   .kisi {

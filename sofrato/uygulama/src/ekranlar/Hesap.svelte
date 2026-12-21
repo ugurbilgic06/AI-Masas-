@@ -2,7 +2,7 @@
   import { t, dil, DILLER, turkceMi } from "../dil/dil";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hafizaAcik, hafizaAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
@@ -70,6 +70,27 @@
   function kacinDegistir(a: string) {
     const v = pr.kacin ?? [];
     profilYaz({ ...pr, kacin: v.includes(a) ? v.filter((x) => x !== a) : [...v, a] });
+  }
+
+  // Şefin hafızası: notlar telefonda; tek tek ya da hepsi (konuşma izleriyle birlikte) silinebilir.
+  const notlar = $derived(hafizaNotlari());
+  const silinecekVar = $derived(notlar.length > 0 || izVar());
+  const gorece = new Intl.RelativeTimeFormat(dil(), { numeric: "auto" });
+  function ne(ms: number) {
+    const gun = (x: number) => new Date(x).setHours(0, 0, 0, 0);
+    return gorece.format(-Math.max(0, Math.round((gun(Date.now()) - gun(ms)) / 86_400_000)), "day");
+  }
+  let hafizaSilOnay = $state(false);
+  let hafizaSilZ = 0;
+  function hafizaSil() {
+    if (!hafizaSilOnay) {
+      hafizaSilOnay = true;
+      clearTimeout(hafizaSilZ);
+      hafizaSilZ = window.setTimeout(() => (hafizaSilOnay = false), 4000);
+      return;
+    }
+    hafizaSilOnay = false;
+    hafizayiSil();
   }
 
   // Bildirim izni reddedildiyse telefon ayarlarından açılması gerekir.
@@ -269,6 +290,42 @@
       </div>
     </div>
     <p class="profil-not">{t("Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.")}</p>
+  </section>
+
+  <section class="bolum hafiza" data-bolum="hafiza">
+    <h3 class="h3 baslik">{t("Şefin hafızası")}</h3>
+    <div class="grup">
+      <button class="satir" role="switch" aria-checked={hafizaAcik()} onclick={() => hafizaAyarla(!hafizaAcik())}>
+        <span class="dolgu"> {t("Şef beni hatırlasın")} <small>{t("Önceki pişirmelerini, puanlarını ve sevdiklerini bilir; işine yarayacak şeyleri not alır.")}</small>
+        </span>
+        <span class={["anahtar", { acik: hafizaAcik() }]} aria-hidden="true"><i></i></span>
+      </button>
+      {#if hafizaAcik()}
+        {#if notlar.length}
+          <ul class="notlar" aria-label={t("Şefin notları")}>
+            {#each notlar as n (n.id)}
+              <li class="satir not">
+                <span class="dolgu">{n.metin} <small>{ne(n.t)}</small></span>
+                <button class="not-sil" aria-label={t("Notu sil: {0}", n.metin)} onclick={() => hafizaNotuSil(n.id)}>
+                  <Simge ad="kapat" boyut={18} kalinlik={2} />
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="satir bos">{t("Şef henüz not almadı. Pişirirken sevdiğin ya da sevmediğin şeyleri söyle; şef aklında tutar.")}</p>
+        {/if}
+      {/if}
+    </div>
+    <p class="profil-not">{t("Hafıza yalnız bu telefonda durur. Şefle konuşurken bağlam olarak gider, sunucumuzda saklanmaz.")}</p>
+    {#if silinecekVar}
+      <button class={["satir tehlike", { onay: hafizaSilOnay }]} onclick={hafizaSil}>
+        <span class="dolgu" aria-live="polite">{hafizaSilOnay ? t("Emin misin? Tekrar dokun, şefin hafızası silinir") : t("Şefin hafızasını sil")}</span>
+        {#if hafizaSilOnay}
+          <Simge ad="uyari" boyut={20} />
+        {/if}
+      </button>
+    {/if}
   </section>
 
   <section class="bolum">
@@ -633,6 +690,47 @@
     background: var(--vurgu-zemin);
     color: var(--vurgu-yazi);
     font-weight: 720;
+  }
+
+  /* Şefin hafızası: notlar anahtarın altında, her satırda sil düğmesi. */
+  .notlar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notlar .not {
+    min-height: 56px;
+    padding-block: 9px;
+    padding-inline-end: 6px;
+    font-weight: 560;
+  }
+
+  .notlar .not:last-child {
+    border-bottom: 0;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .not-sil {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--ikincil);
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .not-sil:active {
+    background: var(--keten);
+  }
+
+  .satir.bos {
+    margin: 0;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 470;
   }
 
   .profil-not {

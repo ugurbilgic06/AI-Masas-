@@ -9,7 +9,21 @@ import type { DefterKaydi } from "../icerik/defter";
 import type { PlanGunleri } from "../icerik/plan";
 import type { ElleKalem } from "../icerik/alisveris";
 
-export type Ilerleme = { adim: number; tamam: number[]; son?: number };
+/** Kaldığı yerden devam için telefonda tutulan zamanlayıcı (bitis: ms). */
+export type KayitliZaman = { id: number; etiket: string; bitis: number };
+export type Ilerleme = {
+  adim: number;
+  tamam: number[];
+  son?: number;
+  /** Konuşma izi: şefin son sözleri ve uygulama olayları (en çok 24 satır). Şef dönüşte buradan hatırlar. */
+  iz?: string[];
+  /** İzin son güncellendiği an (ms); 24 saatten eskisi kullanılmaz. */
+  izT?: number;
+  /** Pişirme bittiğinde çalışmaya devam eden zamanlayıcılar. */
+  zaman?: KayitliZaman[];
+};
+/** Şefin hafızasındaki bir not (hatirla aracıyla şef yazar; kullanıcı Hesap'ta görüp siler). */
+export type HafizaNotu = { id: string; metin: string; t: number; tarif?: string };
 export type Ayar = {
   kamera: "user" | "environment";
   kulaklik: boolean;
@@ -21,6 +35,8 @@ export type Ayar = {
   gorunum?: "sistem" | "acik" | "koyu";
   /** Şef karakteri (ses ve yüz). */
   sef?: string;
+  /** Şefin hafızası: false ise şef önceki pişirmeleri bilmez ve not almaz (varsayılan açık). */
+  hafiza?: boolean;
 };
 export type Kayit = {
   cihaz: string;
@@ -55,6 +71,8 @@ export type Kayit = {
   plan_bildirim?: { acik: boolean; dk: number };
   /** Favori tarifler (kimlik; en son eklenen başta). Yalnız bu telefonda durur. */
   favoriler?: string[];
+  /** Şefin aldığı notlar (en yenisi başta, en çok 20). Yalnız bu telefonda durur; şefle konuşurken bağlam olarak gider. */
+  hafiza?: HafizaNotu[];
 };
 
 const ANAHTAR = "sofrato";

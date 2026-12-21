@@ -9,6 +9,12 @@
 // Zamanlayıcılar telefonda çalışır; şef kurar (sofrato.arac zamanlayici) ya da kullanıcı kurar
 // (sunucuya zaman_kur gider). Süre dolunca canlıysa sunucuya zaman gider, şef bekliyorsa uyandi ile
 // yeniden bağlanılır. Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
+//
+// Kaldığı yerden devam: sunucu şefin sözlerini ve uygulama olaylarını (sofrato.iz) telefona da yollar;
+// telefon bunları tarifin ilerlemesinde saklar (iz, 24 saat). Her yeniden bağlanmada ve aynı tarife
+// dönüşte bu iz ozet olarak gider, şef konuşulanı hatırlar. Uygulama arka plana geçince şef hemen
+// beklemeye alınır (süre işlemez); 45 sn'de dönülmezse pişirme duraklatılır, dönüşte iz sürer.
+// Şefin hafızası (notlar ve defter özeti) DersBaglami'ndan gelir; şef hatirla ile not ekler.
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
@@ -23,6 +29,7 @@ import { Ses } from "./ses";
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
 import { sefBul } from "../icerik/sefler";
+import { izEkle, izGecerli, izOzeti } from "../icerik/hafiza";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
 
@@ -50,6 +57,14 @@ export type DersBaglami = {
   kaydet(): void;
   bitti(s: Sonuc): void;
   notEkle(metin: string, adim: number | null): void;
+  /** Şefin hafızası açık mı (kapalıysa hafıza gitmez, şef not alamaz). */
+  hafizaAcik(): boolean;
+  /** Şefe giden hafıza metni (notlar ve son pişirmeler); boş olabilir. */
+  hafiza(): string;
+  /** Şefin aldığı notu kaydeder; eklendiyse true (boş ya da aynısı varsa false). */
+  hatirla(not: string): boolean;
+  /** Şef bağlanmayı beklemeden çağrılsın (duraklatılan pişirmeye dönüş). */
+  hemen?: boolean;
 };
 
 const SESSIZ_UYARI_MS = 180_000;
@@ -92,7 +107,12 @@ type Olay = {
   sn?: number;
   etiket?: string;
   bekle?: boolean;
+  satir?: string;
+  not?: string;
 };
+
+/** Konuşma izi kayda en çok bu aralıkla yazılır (bitişte hemen). */
+const IZ_YAZ_MS = 8000;
 
 export class Ders {
   readonly tarif: Tarif;
@@ -122,6 +142,12 @@ export class Ders {
   bekleme = $state<{ etiket: string; bitis: number } | null>(null);
   /** Geri sayımlar için saniyede bir güncellenen zaman. */
   simdi = $state(Date.now());
+  /** Şef zamanlayıcı beklemiyorken neden bekliyor: sessizlik ya da uygulamadan çıkılması. */
+  mola = $state<"sessiz" | "arka_plan" | null>(null);
+  /** Bu tarifte yakın zamanda şefle konuşuldu: şef kaldığı yerden sürdürür. */
+  kaldigiYer = $state(false);
+  /** Şefin az önce aldığı not (kısa süre gösterilir). */
+  hatirlandi = $state<string | null>(null);
 
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
@@ -161,6 +187,13 @@ export class Ders {
   private bekletilecek: { z: Zamanlayici; t: number } | null = null;
   /** Yeniden bağlanırken sunucuya söylenecek, süresi dolan zamanlayıcı. */
   private uyandiran: string | null = null;
+  /** Bir sonraki bağlantıda şefe "kaç dakika sonra dönüldü" söylenir; şef hazır olunca silinir. */
+  private dondu: number | null = null;
+  /** Uygulamanın arka plana geçtiği an (arka plan molası). */
+  private araT = 0;
+  private izYazZ = 0;
+  private izYazT = 0;
+  private hatirlaZ = 0;
   private readonly uyanik = new Uyanik();
 
   constructor(tarif: Tarif, b: DersBaglami) {
@@ -168,6 +201,28 @@ export class Ders {
     this.b = b;
     this.kalan = this.kalanBaz = b.kalanSn;
     this.baslangicTamam = b.ilerleme.tamam.length;
+    const il = b.ilerleme;
+    const simdi = Date.now();
+    if (izGecerli(il, simdi)) {
+      this.kaldigiYer = true;
+      this.dondu = Math.max(0, Math.round((simdi - il.izT!) / 60000));
+    } else if (il.iz || il.izT) {
+      delete il.iz;
+      delete il.izT;
+    }
+    // Önceki pişirmeden kalan zamanlayıcılar geri gelir (telefon bildirimleri zaten kurulu). Arada süresi
+    // dolan varsa şef ilk bağlantıda onu kontrol eder.
+    const zamanlar = il.zaman ?? [];
+    delete il.zaman;
+    for (const z of zamanlar) this.zamanNo = Math.max(this.zamanNo, z.id);
+    if (this.kaldigiYer) {
+      const biten = zamanlar.filter((z) => z.bitis <= simdi).sort((a, c) => c.bitis - a.bitis)[0];
+      if (biten) this.uyandiran = biten.etiket;
+    }
+    this.zamanlayicilar = zamanlar
+      .filter((z) => z.bitis > simdi + 1000)
+      .map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis, sn: Math.round((z.bitis - simdi) / 1000), bekle: false }))
+      .sort((a, c) => a.bitis - c.bitis);
   }
 
   get ilerleme() {
@@ -210,6 +265,8 @@ export class Ders {
       }, 500),
       window.setInterval(() => this.saniye(), 1000),
     );
+    // Duraklatılan pişirmeye dönüşte masa kontrolü beklenmez: şef hemen kaldığı yerden sürdürür.
+    if (this.b.hemen && !document.hidden) this.sefiCagir();
   }
 
   sefiCagir() {
@@ -217,13 +274,22 @@ export class Ders {
     this.ses?.uyandir();
     titres("hafif");
     this.deneme = 0;
-    this.baglan(false);
+    // Bu tarifte yakın zamanda konuşulduysa şef baştan başlamaz: iz ve ara süresiyle bağlanır.
+    this.baglan(this.kaldigiYer);
   }
 
   devamEt() {
     if (this.hal !== "bekliyor") return;
     this.ses?.uyandir();
+    // Uygulamadan bir dakikadan uzun çıkıldıysa şef "tekrar hoş geldin" der ve nerede kalındığını hatırlatır;
+    // kısa arada sessizce kaldığı yerden sürer.
+    if (this.mola === "arka_plan" && this.araT) {
+      const dk = Math.round((Date.now() - this.araT) / 60000);
+      if (dk >= 1) this.dondu = dk;
+    }
+    this.araT = 0;
     this.bekleme = null;
+    this.mola = null;
     this.sonKonusma = Date.now();
     this.deneme = 0;
     this.baglan(true);
@@ -249,6 +315,16 @@ export class Ders {
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;
+    if (devam) {
+      const ozet = izOzeti(this.ilerleme.iz);
+      if (ozet) q.set("ozet", ozet);
+      if (this.dondu != null) q.set("dondu", String(this.dondu));
+    }
+    if (this.b.hafizaAcik()) {
+      const h = this.b.hafiza();
+      if (h) q.set("hafiza", h);
+      q.set("hatirla", "1");
+    }
     // Yeniden bağlanan şef çalışan zamanlayıcıları bilsin: "etiket|kalan_sn;…" (en çok 3).
     const zaman = this.zamanlayicilar
       .slice(0, 3)
@@ -308,7 +384,11 @@ export class Ders {
         this.sonKonusma = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
+        this.dondu = null;
+        this.mola = null;
         this.kareDongusu();
+        // Bağlantı kurulurken uygulamadan çıkıldıysa şef hemen beklemeye geçer (süre işlemesin).
+        if (document.hidden) this.arkaPlanMolasi();
         break;
       case "response.created":
         this.yanitVar = true;
@@ -330,6 +410,9 @@ export class Ders {
         break;
       case "sofrato.arac":
         this.arac(x);
+        break;
+      case "sofrato.iz":
+        if (x.satir) this.izYaz(x.satir);
         break;
       case "sofrato.uyari":
         // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
@@ -378,6 +461,7 @@ export class Ders {
       return;
     }
     if (this.hal === "bekliyor") {
+      if (document.hidden) return; // arka planda duyulan ses şefi çağırmaz
       // Eller meşgulken sesle geri dönülür: 0,3 sn net konuşma yeter.
       const net = rms > Math.max(0.03, this.taban * 4);
       this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
@@ -446,7 +530,13 @@ export class Ders {
     else if (x.ad === "yaz") this.notGoster(x.metin || "");
     else if (x.ad === "yakin") void this.yakindanBak();
     else if (x.ad === "zamanlayici" && typeof x.sn === "number" && x.sn > 0) this.zamanlayiciKur(x.sn / 60, x.etiket || "", !!x.bekle, true);
-    else if (x.ad === "tarif_bitti") {
+    else if (x.ad === "hatirla" && x.not) {
+      if (this.b.hatirla(x.not)) {
+        this.hatirlandi = x.not;
+        clearTimeout(this.hatirlaZ);
+        this.hatirlaZ = window.setTimeout(() => (this.hatirlandi = null), 7000);
+      }
+    } else if (x.ad === "tarif_bitti") {
       const il = this.ilerleme;
       this.tarif.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
@@ -474,6 +564,20 @@ export class Ders {
       this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
       titres("orta");
     } else this.gonder({ type: "adim", n: yeni });
+  }
+
+  /** Konuşma izine satır ekler; kayıt en çok 8 sn'de bir yazılır. */
+  private izYaz(satir: string) {
+    const il = this.ilerleme;
+    il.iz = izEkle(il.iz, satir);
+    il.izT = Date.now();
+    if (this.izYazZ) return;
+    const bekle = Math.max(0, IZ_YAZ_MS - (Date.now() - this.izYazT));
+    this.izYazZ = window.setTimeout(() => {
+      this.izYazZ = 0;
+      this.izYazT = Date.now();
+      if (!this.bitirildi) this.b.kaydet();
+    }, bekle);
   }
 
   private notGoster(metin: string) {
@@ -580,6 +684,13 @@ export class Ders {
     if (this.hal === "bekliyor" && beklenen) {
       this.uyandiran = beklenen.etiket;
       this.devamEt();
+    } else if (this.hal === "bekliyor" && !this.bekleme) {
+      // Molada (sessizlik ya da uygulamadan çıkma) süre doldu: şef gelip kontrol eder; arka plandaysa dönüşte.
+      this.uyandiran = biten[biten.length - 1].etiket;
+      if (!document.hidden) this.devamEt();
+    } else if (this.hal === "hazirlik" && this.kaldigiYer) {
+      // Dönülen pişirmede şef bağlanınca önce süresi dolanı kontrol eder.
+      this.uyandiran = biten[biten.length - 1].etiket;
     }
   }
 
@@ -601,9 +712,10 @@ export class Ders {
    * Şef bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
    * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik molasıdır.
    */
-  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null) {
+  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, mola: "sessiz" | "arka_plan" = "sessiz") {
     if (this.hal !== "canli") return;
     this.bekleme = bekleme;
+    this.mola = bekleme ? null : mola;
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;
@@ -654,12 +766,30 @@ export class Ders {
     this.ayna = this.kamera.yon === "user";
   }
 
+  /** Arka plana geçince şef hemen bekler: bağlantı kapanır, süre ve maliyet işlemez. */
+  private arkaPlanMolasi() {
+    if (this.hal !== "canli") return;
+    this.araT = Date.now();
+    this.beklemeyeAl(null, "arka_plan");
+  }
+
   /** Uygulama arka plana geçti / öne geldi. */
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
-    else void this.uyanik.iste();
+    if (gizli) {
+      this.arkaPlanMolasi();
+      // 45 sn'de dönülmezse kamera ve mikrofon da kapanır; iz kayıtlı olduğu için dönüşte şef kaldığı yerden sürer.
+      this.gizliZ = window.setTimeout(
+        () => this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür."), "arka_plan"),
+        ARKA_PLAN_MS,
+      );
+      return;
+    }
+    void this.uyanik.iste();
+    // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
+    // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
+    if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
   }
 
   bitir(neden: string | null, kod: string) {
@@ -667,7 +797,7 @@ export class Ders {
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
-    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
+    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ, this.izYazZ, this.hatirlaZ].forEach(clearTimeout);
     // Zamanlayıcı bildirimleri silinmez: ders bitse de tencere ocakta, süre dolunca telefon haber verir.
     this.bekleme = null;
     this.kapatKanal(true);
@@ -676,15 +806,23 @@ export class Ders {
     this.uyanik.birak();
     const il = this.ilerleme;
     if (this.baslaT) il.son = Date.now();
-    this.b.kaydet();
     const tamam = il.tamam.length;
+    const tarifBitti = !this.serbest && tamam >= this.tarif.adimlar.length;
+    if (tarifBitti) {
+      // Biten tarifte iz ve zamanlayıcı kalmaz: yeniden pişirilince şef baştan başlar.
+      delete il.iz;
+      delete il.izT;
+    } else if (this.zamanlayicilar.length) {
+      il.zaman = this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis }));
+    }
+    this.b.kaydet();
     this.hal = "bitti";
     this.b.bitti({
       kod,
       neden,
       sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
       ilerlenen: Math.max(0, tamam - this.baslangicTamam),
-      tarifBitti: !this.serbest && tamam >= this.tarif.adimlar.length,
+      tarifBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
     });

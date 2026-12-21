@@ -70,7 +70,9 @@
     kaydet();
   }
 
-  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : t("Pişirmeye dön"));
+  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : t("Pişirmeye dön"));
+  // Duraklatılan ya da kopan pişirmeye dönüşte şef masa kontrolü beklemeden kaldığı yerden sürdürür.
+  const donus = () => p && dersBaslat(p, { devam: true, hemen: s.kod === "arka_plan" || s.kod === "baglanti" });
   const kutlama = $derived(s.tarifBitti && baslik === t("Afiyet olsun!"));
 
   // Yarım kalan tarif için hatırlatma yalnızca bir kez sorulur.
@@ -105,7 +107,7 @@
       <Simge ad="kapat" />
     </button>
     <span class="sag">
-      <span class="etiket">{t("Pişirme bitti · {0}", saatYazi)}</span>
+      <span class="etiket">{s.kod === "arka_plan" ? t("Duraklatıldı · {0}", saatYazi) : t("Pişirme bitti · {0}", saatYazi)}</span>
       {#if paylasilir && p}
         <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}>
           <Simge ad="paylas" />
@@ -249,7 +251,7 @@
         </button>
         <button class="dugme ince" onclick={() => git("mutfak")}>{t("Yeni tarif seç")}</button>
       {:else if !engel && p}
-        <button class="dugme" onclick={() => dersBaslat(p)}>
+        <button class="dugme" onclick={donus}>
           {donusYazi}<Simge ad="ileri" boyut={24} />
         </button>
         <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>

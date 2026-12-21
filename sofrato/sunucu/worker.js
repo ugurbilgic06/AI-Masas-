@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.3";
+const SURUM = "0.7.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -303,6 +303,26 @@ function sefKodu(x) {
   return Object.prototype.hasOwnProperty.call(SEFLER, k) ? k : "";
 }
 
+/** Telefondan gelen çok satırlı metin (konuşma izi, şef hafızası): denetim karakterleri ve fazla boşluk ayıklanır. */
+function temizMetin(x, n) {
+  return String(x || "")
+    .replace(/\r/g, "")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{2,}/g, "\n")
+    .trim()
+    .slice(0, n);
+}
+/** 7 → "7 dakika", 95 → "1 saat 35 dakika", 0 → "az önce". */
+function araYazisi(dk) {
+  if (!(dk > 0)) return "az önce";
+  if (dk < 60) return `${dk} dakika önce`;
+  const sa = Math.floor(dk / 60);
+  return `${sa} saat${dk % 60 ? ` ${dk % 60} dakika` : ""} önce`;
+}
+// Şefin hafızasına yazılmaması gerekenler (özel nitelikli veri). Asıl kural talimatta; bu yalnız güvenlik ağı.
+const HASSAS_NOT = /alerj|allerg|hamile|pregnan|gebe|emzir|breastfeed|diyabet|diabet|şeker hasta|çölyak|colyak|celiac|coeliac|hastal|illness|disease|ilaç|medic|tansiyon|kalp|kanser|cancer|helal|halal|kosher|koşer|dini|dinî|relig|oruç|ramazan|ramadan|lent|perhiz|kilo ver|zayıfla|weight loss/i;
+
 function talimat(tarif, adim, devam, ek = {}) {
   const serbest = tarif.id === "serbest";
   const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
@@ -315,13 +335,21 @@ function talimat(tarif, adim, devam, ek = {}) {
   const malzemeler = (tarif.malzemeler || []).map((m) => malzemeMetni(m, r)).join(", ");
   const zaman = zamanMetni(ek.zaman);
   let son = "";
-  if (devam && ek.uyandi) son = `Kullanıcı seni "${ek.uyandi}" zamanlayıcısı için beklemeye almıştı ve süre doldu. Selamlama yapma: süre dolduğunu tek cümleyle söyle ve hemen kontrol et; gerekirse yakın çekim iste.`;
+  if (devam && ek.uyandi)
+    son = `Kullanıcı seni "${ek.uyandi}" zamanlayıcısı için beklemeye almıştı ve süre doldu.${ek.dondu > 0 ? ` Bu arada uygulamadan uzak kaldı (son konuşmanız ${araYazisi(ek.dondu)}).` : ""} Selamlama yapma, kendini tanıtma: süre dolduğunu tek cümleyle söyle ve hemen kontrol et; gerekirse yakın çekim iste.`;
   else if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; kullanıcı bunu fark etmedi ve pişirme sürüyor. Selamlama yapma, kendini tanıtma, özet geçme; kullanıcı konuşunca ya da bir şey sorunca kaldığın yerden doğal biçimde devam et.";
+  else if (devam && ek.dondu != null)
+    son = `Kullanıcı ${araYazisi(ek.dondu)} pişirmeye ara verdi ve şimdi geri döndü. Aynı pişirmeye kaldığınız yerden devam ediyorsunuz: kendini yeniden tanıtma, baştan anlatma. Tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve sıradaki işi söyle.${ek.dondu >= 45 ? " Uzun bir ara oldu: devam etmeden önce tencerenin ya da tezgâhın durumuna bak (gerekirse yakın çekim iste); yemek bu arada ocakta kaldıysa güvenliği kontrol et." : ""}`;
   else if (devam) son = "Bu oturum kısa bir aradan ya da bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et.";
   if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
   const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
   const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
   const sef = SEFLER[ek.sef] || null;
+  let hafiza = "";
+  if (ek.hafiza)
+    hafiza = `Kullanıcıyı önceki pişirmelerinden tanıyorsun (telefonunda tutulan notlar; yalnız bağlam için, kullanıcıya okuma ya da sayma):\n${ek.hafiza}\nBunları yerinde ve doğal kullan: en çok bir iki kez, işe yaradığı anda (örnek: "Geçen sefer tuzu az bulmuştun, bu kez biraz daha ekleyelim"). Bir not bugünkü durumla çelişirse bugüne güven.\n`;
+  if (ek.hatirla)
+    hafiza += `Not alma: Kullanıcı hakkında sonraki pişirmelerde işe yarayacak kalıcı bir mutfak bilgisi öğrenirsen (sevdiği ya da sevmediği tatlar, acı ve tuz tercihi, elindeki ekipman, ocağının ya da fırınının huyu, zorlandığı teknik, genelde kaç kişiye pişirdiği) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, alerji, hamilelik, diyet nedeni, din, kimlik, adres ya da başka kişisel bilgi asla not alma; alerji ve diyet için kullanıcıya Hesap'taki Mutfak profilim'i öner. Bir pişirmede en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
   return `Sen Sofrato uygulamasının canlı şefisin${sef ? `; adın ${sef.ad}` : ""}. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
@@ -357,7 +385,7 @@ ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
@@ -395,13 +423,20 @@ const ARACLAR = [
   },
 ];
 
+const HATIRLA = {
+  type: "function",
+  name: "hatirla",
+  description: "Kullanıcı hakkında sonraki pişirmelerde işe yarayacak kalıcı bir mutfak bilgisini (tat tercihi, acı ve tuz, ekipman, ocağın ya da fırının huyu, zorlandığı teknik) kullanıcının telefonuna kısa bir not olarak kaydeder. Sağlık, alerji, din, kimlik ya da kişisel bilgi yazma.",
+  parameters: { type: "object", properties: { not: { type: "string", description: "Tek cümle, en çok 120 karakter. Örnek: Acıyı az seviyor." } }, required: ["not"] },
+};
+
 function oturumAyari(tarif, adim, devam, ayar, ek = {}) {
   const s = {
     type: "realtime",
     instructions: talimat(tarif, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: ARACLAR,
+    tools: ek.hatirla ? [...ARACLAR, HATIRLA] : ARACLAR,
     tool_choice: "auto",
   };
   const ses = (SEFLER[ek.sef] && SEFLER[ek.sef].ses) || ayar.ses;
@@ -1667,6 +1702,12 @@ export class Oturum extends DurableObject {
       tarif: (q.get("tarif") || "serbest").slice(0, 40),
       adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
       devam: q.get("devam") === "1",
+      // Kaldığı yerden devam: telefonun tuttuğu konuşma izi ve kaç dakika ara verildiği (yalnız devamda).
+      ozet: q.get("devam") === "1" ? temizMetin(q.get("ozet"), 3000) : "",
+      dondu: q.get("devam") === "1" && q.has("dondu") ? Math.max(0, Math.min(1440, parseInt(q.get("dondu"), 10) || 0)) : null,
+      // Şefin hafızası: telefonda tutulan notlar ve pişirme defterinin özeti. Sunucuda saklanmaz, kayda yazılmaz.
+      hafiza: temizMetin(q.get("hafiza"), 1500),
+      hatirla: q.get("hatirla") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
       kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
       uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
@@ -1800,13 +1841,17 @@ export class Oturum extends DurableObject {
     // Kullanıcının sesi yazıya dökülmez. Şefin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
     s.gecmis = [];
     s.simdiki = "";
+    // Telefon da bu satırları saklar (en çok 24): uygulamadan çıkılıp dönülünce ozet olarak geri gelir.
     const gecmisEkle = (kim, metin) => {
-      const m = String(metin || "").replace(/\s+/g, " ").trim();
+      let m = String(metin || "").replace(/\s+/g, " ").trim();
       if (!m) return;
-      s.gecmis.push({ kim, metin: m.slice(0, 260) });
+      if (m.length > 260) m = `${m.slice(0, 110)} … ${m.slice(-140)}`; // şefin uzun sözünde son talimat sonda
+      s.gecmis.push({ kim, metin: m });
       if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
+      gonder({ type: "sofrato.iz", satir: kim === "sef" ? `Şef: "${m}"` : m });
     };
-    /** En yeni en çok 12 satır, ~1400 karakter: şefin sözleri tırnak içinde, uygulama olayları düz. */
+    /** En yeni en çok 12 satır, ~1400 karakter: şefin sözleri tırnak içinde, uygulama olayları düz.
+     *  Oturum telefondan gelen izle başladıysa (kaldığı yerden devam) onun sonu da başa eklenir. */
     const ozetYaz = () => {
       const satirlar = [];
       let boy = 0;
@@ -1816,6 +1861,10 @@ export class Oturum extends DurableObject {
         if (boy + satir.length > 1400) break;
         satirlar.unshift(satir);
         boy += satir.length + 1;
+      }
+      if (o.ozet && satirlar.length < 12) {
+        const once = o.ozet.length > 800 ? o.ozet.slice(o.ozet.indexOf("\n", o.ozet.length - 800) + 1) : o.ozet;
+        if (once) satirlar.unshift(once, "- (ara verildi, sonra devam edildi)");
       }
       return satirlar.join("\n");
     };
@@ -1852,7 +1901,9 @@ export class Oturum extends DurableObject {
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
-      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
+      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu.${o.dondu > 0 ? " Kullanıcı bu arada uygulamadan uzak kaldı." : ""} Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
+      else if (o.dondu != null)
+        yukariGonder({ type: "response.create", response: { instructions: `Kullanıcı ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve ${o.dondu >= 45 ? "önce tencereye ya da tezgâha bakmak istediğini söyle." : "sıradaki işi söyle."}${dilde}` } });
     };
 
     // ---- Yukarı bağlantı (OpenRouter Realtime) ----
@@ -1931,7 +1982,7 @@ export class Oturum extends DurableObject {
         case "response.output_audio_transcript.delta":
           // Şefin sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
           if (x.delta) {
-            if (s.simdiki.length < 600) s.simdiki += String(x.delta);
+            if (s.simdiki.length < 2000) s.simdiki += String(x.delta);
             gonder({ type: "sofrato.altyazi", d: String(x.delta).slice(0, 400) });
           }
           break;
@@ -1973,6 +2024,15 @@ export class Oturum extends DurableObject {
             cikti = bekle
               ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
               : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
+          } else if (x.name === "hatirla") {
+            const not = String(arg.not || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+            s.notSay = (s.notSay || 0) + 1;
+            if (!o.hatirla || !not || s.notSay > 3 || HASSAS_NOT.test(not)) {
+              cikti = { durum: "alinmadi", mesaj: "Bu not alınmadı (hassas bilgi ya da sınır). Bunu kullanıcıya söyleme; konuşmaya devam et." };
+            } else {
+              gonder({ type: "sofrato.arac", ad: "hatirla", not });
+              cikti = { durum: "kaydedildi", mesaj: "Not kullanıcının telefonuna kaydedildi. Ayrıca söyleme; konuşmaya kaldığın yerden devam et." };
+            }
           }
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
           break;
@@ -2053,7 +2113,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef })));
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, hafiza: o.hafiza, hatirla: o.hatirla })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2089,7 +2149,7 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef };
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, ozet: o.ozet, dondu: o.dondu, hafiza: o.hafiza, hatirla: o.hatirla };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));

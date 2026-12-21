@@ -2,7 +2,7 @@
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
 import { MediaQuery } from "svelte/reactivity";
-import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type HafizaNotu, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, katalogGetir, sunucudaSil, type Davet, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
@@ -18,6 +18,7 @@ import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayila
 import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
 import { malzemeSozluguKur, type DilSozlugu } from "../icerik/malzemeler";
+import { hafizaMetni, notuEkle } from "../icerik/hafiza";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
@@ -445,15 +446,19 @@ export function desenKaldir(p: Tarif) {
   bildir(t("Tarif silindi."));
 }
 
-/** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
-export function dersBaslat(p: Tarif) {
+/**
+ * Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar).
+ * devam: duraklatılan ya da biten pişirmeye dönüş (serbest pişirme baştan başlamaz).
+ * hemen: masa kontrolü beklenmeden şef bağlanır (uygulamadan çıkılıp dönülünce, bağlantı kopunca).
+ */
+export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean } = {}) {
   if (ders.etkin) return;
   ders.tarif = p;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
     return git("son", p);
   }
-  if (p.id === SERBEST) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // her serbest ders baştan
+  if (p.id === SERBEST && !secenek.devam) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // yeni serbest pişirme baştan
   const il = ilerlemeAl(p.id);
   kayit.son_tarif = p.id;
   kaydet();
@@ -472,6 +477,10 @@ export function dersBaslat(p: Tarif) {
       sonNotlar.push({ t: Date.now(), adim, metin });
       if (sonNotlar.length > 10) sonNotlar.shift();
     },
+    hafizaAcik,
+    hafiza: () => (hafizaAcik() ? hafizaMetni(kayit.hafiza, defter()) : ""),
+    hatirla: (not) => hafizayaEkle(not, p.id === SERBEST ? undefined : p.id),
+    hemen: !!secenek.hemen,
   });
   d.sesiAc();
   ders.sonuc = null;
@@ -488,7 +497,8 @@ function dersBitti(s: Sonuc) {
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
-  ders.defter = p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3)) ? defterEkle(p, s.sureDk, s.kare) : null;
+  // Serbest pişirme duraklatılınca (uygulamadan çıkma) deftere yazılmaz: dönüşte aynı yemek sürer.
+  ders.defter = p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3 && s.kod !== "arka_plan")) ? defterEkle(p, s.sureDk, s.kare) : null;
   ders.sonuc = s;
   git("son", p);
   if (kayit.hatirlatma) void hatirlatmaGuncelle(p);
@@ -497,6 +507,45 @@ function dersBitti(s: Sonuc) {
     // Davetli eşiği bu derste geçtiyse ödül sunucuda verilmiştir.
     if (davet.girdigi === "bekliyor") void davetYenile();
   }, 1500);
+}
+
+// ---------- şefin hafızası ----------
+// Şefin notları ve tariflerin konuşma izi yalnız telefonda durur; şefle konuşurken bağlam olarak gider.
+export const hafizaAcik = () => kayit.ayar.hafiza !== false;
+export const hafizaNotlari = (): HafizaNotu[] => kayit.hafiza ?? [];
+/** Yakın zamanda konuşulan (izi duran) tarif var mı? */
+export const izVar = () => Object.values(kayit.ilerleme).some((il) => !!il.iz?.length);
+
+export function hafizaAyarla(acik: boolean) {
+  kayit.ayar.hafiza = acik;
+  kaydet();
+}
+
+/** Şefin notunu ekler; boşsa, aynısı varsa ya da hafıza kapalıysa false. */
+export function hafizayaEkle(not: string, tarif?: string): boolean {
+  if (!hafizaAcik()) return false;
+  const yeni = notuEkle(kayit.hafiza, not, rastgeleId(), tarif);
+  if (!yeni) return false;
+  kayit.hafiza = yeni;
+  kaydet();
+  return true;
+}
+
+export function hafizaNotuSil(id: string) {
+  kayit.hafiza = hafizaNotlari().filter((x) => x.id !== id);
+  if (!kayit.hafiza.length) delete kayit.hafiza;
+  kaydet();
+}
+
+/** Şefin notları ve bütün tariflerin konuşma izi silinir; pişirme defteri ve ilerleme kalır. */
+export function hafizayiSil() {
+  delete kayit.hafiza;
+  for (const il of Object.values(kayit.ilerleme)) {
+    delete il.iz;
+    delete il.izT;
+  }
+  kaydet();
+  bildir(t("Şefin hafızası silindi."));
 }
 
 // ---------- pişirme defteri ----------
@@ -621,7 +670,7 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("mutfak", null);
-  bildir(desenVardi ? t("Pişirme geçmişin, ilerlemen, okuttuğun tarifler ve fotoğrafların silindi.") : t("Pişirme geçmişin, ilerlemen ve fotoğrafların silindi."));
+  bildir(desenVardi ? t("Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.") : t("Pişirme geçmişin, ilerlemen, şefin hafızası ve fotoğrafların silindi."));
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
