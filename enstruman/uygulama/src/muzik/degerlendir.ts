@@ -3,6 +3,7 @@
 // hocaya giden "telefon raporu" metni. Hocanın notalar hakkındaki her yorumu yalnız bu rapora dayanır.
 
 import { t } from "../dil/dil";
+import { adimMetni } from "../icerik/katalog";
 import type { Adim, Enstruman, Katalog } from "../icerik/tipler";
 import { akorKarari, kromaHesapla, notaVarligi } from "./kroma";
 import { adCevir, akorCoz, notaAdi, notaMidi, notalar as notaListesi, sureler as sureListesi, type Adlandirma } from "./nota";
@@ -35,7 +36,7 @@ const VURUS_TURU = new Set(["A", "Y", "V", "X"]);
 export function planKur(adim: Adim, enst: Enstruman | undefined, katalog: Pick<Katalog, "sekiller" | "piyano_akor">, ek: { tempo?: number | null; tekrar?: number | null } = {}): Plan | null {
   const h = adim.hedef ?? {};
   const tempo = Math.max(30, Math.min(200, Math.round(ek.tempo || h.tempo || 60)));
-  const bos: Plan = { tur: "nota", tempo, sayim: 4, vurusSayisi: 0, notalar: [], eslik: [], akorlar: [], vuruslar: [], sureSn: 0, baslik: adim.baslik };
+  const bos: Plan = { tur: "nota", tempo, sayim: 4, vurusSayisi: 0, notalar: [], eslik: [], akorlar: [], vuruslar: [], sureSn: 0, baslik: adimMetni(adim, "baslik") };
   if (adim.tur === "nota" && h.notalar) {
     const n = notaListesi(h.notalar);
     const s = sureListesi(h.sureler, n.length);

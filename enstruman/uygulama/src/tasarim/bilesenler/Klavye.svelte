@@ -33,7 +33,7 @@
   {#each beyazlar as m, i (m)}
     <rect x={i * G + 2} y="2" width={G - 4} height="414" rx="10" class={["beyaz", { sec: secili.has(m), etkin: etkin === m }]} />
     {#if secili.has(m) || etkin === m}
-      <text x={i * G + G / 2} y="388" class="ad">{notaAdi(m, ad, false)}</text>
+      <text x={i * G + G / 2} y="388" class={["ad", { duyulan: etkin === m }]}>{notaAdi(m, ad, false)}</text>
     {:else if m % 12 === 0}
       <text x={i * G + G / 2} y="388" class="ad soluk">{notaAdi(m, ad)}</text>
     {/if}
@@ -73,9 +73,21 @@
     stroke-width: 6;
   }
 
+  /* Telefonun duyduğu tuş sarı; aranan tuşla aynıysa limon (bulundu). Koyu görünümde de aynı renkler, yazı çam. */
   .beyaz.etkin,
   .siyah.etkin {
-    fill: var(--pirinc);
+    fill: var(--sari);
+    stroke: #102e28;
+    stroke-width: 6;
+  }
+
+  .beyaz.sec.etkin,
+  .siyah.sec.etkin {
+    fill: var(--vurgu);
+  }
+
+  .ad.duyulan {
+    fill: #102e28;
   }
 
   .ad {

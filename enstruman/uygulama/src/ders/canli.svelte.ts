@@ -453,8 +453,9 @@ export class CanliHoca {
         this.b.dersBitti();
         break;
       case "dinle":
-        this.alt = "caliyor";
         this.dinlemeBekliyor = true;
+        // Hoca konuşurken durum "Hoca konuşuyor" kalır; sesi bitince konusmaBitti "Telefon dinliyor"a geçirir.
+        if (this.alt !== "konusuyor" && !sesMotoru().caliyor) this.alt = "caliyor";
         // Sayım hoca susunca başlar: tıklar hocanın sesine karışmasın, hoparlörden gelen ses ölçüme girmesin.
         void this.hocaSussun()
           .then(() => {

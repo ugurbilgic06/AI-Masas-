@@ -29,6 +29,9 @@ srv.on("upgrade", (req, sock, head) => {
 let baglantiNo = 0;
 function baglanti(ws) {
   let ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, sonMetin = "";
+  // Talimat "Yalnız English konuş" diyorsa hoca İngilizce konuşur (mağaza görselleri ve İngilizce deneme için).
+  let en = false;
+  const s = (tr, ing) => (en ? ing : tr);
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, cumle, araclar = []) {
@@ -59,13 +62,13 @@ function baglanti(ws) {
   function karar() {
     const t = sonMetin;
     if (t.startsWith("(Telefon raporu)")) {
-      const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf|duymadı|duyulmadı|yanlış|değerlendirmedi/.test(t);
+      const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf|duymadı|duyulmadı|yanlış|değerlendirmedi|flat|sharp|missing|muffled|late|early|not found|rush|gap|weak|no sound|not heard|wrong/i.test(t);
       return iyi
-        ? yanit("rapor-iyi", "Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
-        : yanit("rapor-hata", "Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
+        ? yanit("rapor-iyi", s("Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", "Your phone says every note was right and your timing was steady. Great, let's move on."), [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
+        : yanit("rapor-hata", s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger closer to the fret and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
     }
-    if (t.startsWith("[Uygulama]")) return yanit("uygulama", "Merhaba, ben yapay zekâ hocanım. Hazırsan Çal'a bas, seni dinliyorum.", [{ ad: "dinle", arg: { tempo: 60, tekrar: 1 } }]);
-    return yanit("istek", "Tamam, devam edelim.");
+    if (t.startsWith("[Uygulama]")) return yanit("uygulama", s("Merhaba, ben yapay zekâ hocanım. Hazırsan Çal'a bas, seni dinliyorum.", "Hi, I'm your AI teacher. When you're ready, tap Play and I'll listen."), [{ ad: "dinle", arg: { tempo: 60, tekrar: 1 } }]);
+    return yanit("istek", s("Tamam, devam edelim.", "Okay, let's keep going."));
   }
   ws.on("message", (veri) => {
     let x; try { x = JSON.parse(veri.toString()); } catch { return; }
@@ -73,8 +76,9 @@ function baglanti(ws) {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
       const t = x.session.instructions || "";
+      en = t.includes("Yalnız English konuş");
       const isaret = ["Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
-      log("session.update", "baglanti=" + no, "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
+      log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 100);
@@ -108,7 +112,7 @@ function baglanti(ws) {
             konusma = false;
             gonder({ type: "input_audio_buffer.speech_stopped" });
             sonMetin = "";
-            yanit("konusma", "Önce ben bir kez çalayım, sonra sen dene.", [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "metronom", arg: { acik: true, tempo: 60 } }]);
+            yanit("konusma", s("Önce ben bir kez çalayım, sonra sen dene.", "Let me play it once first, then you try."), [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "metronom", arg: { acik: true, tempo: 60 } }]);
           }, 800);
         }
         break;
