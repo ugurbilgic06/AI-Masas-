@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.3.2";
+const SURUM = "0.3.3";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -229,6 +229,8 @@ let HAK = null; // uygulama modu: son /api/hak yanıtı
 function metinleriYaz() {
   document.documentElement.lang = D.dil;
   document.title = D.dil === "en" ? "Read Anybody · Body Language Coach" : "İnsan Oku · Beden Dili Koçu";
+  // Gizlilik bilgisi sunucudadır (uygulamada tam adres); İngilizcede sayfanın İngilizce bölümünden açılır (web 0.3.3).
+  $$("[data-gizlilik]").forEach((a) => (a.href = (AYNI ? "gizlilik" : API + "/gizlilik") + (D.dil === "en" ? "#en" : "")));
   $$("[data-m]").forEach((e) => {
     const v = t(e.dataset.m);
     if (typeof v === "string") e.textContent = v;
@@ -948,6 +950,5 @@ if (UYGULAMA) {
   // Uygulamada dönüş ve üyelik düğmeleri görünür; dil uygulamadan gelir. Gizlilik metni sunucudadır.
   $$("[data-donus], #uyelik-ac").forEach((e) => (e.hidden = !KABUK && !window.IOCanli));
   if (KABUK) $$("[data-dil-degis]").forEach((e) => (e.hidden = true));
-  if (!AYNI) $$("[data-gizlilik]").forEach((a) => (a.href = API + "/gizlilik"));
   hakKontrol(Q0.get("yokla") === "1");
 } else kodKontrol(D.kod);

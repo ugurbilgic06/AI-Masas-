@@ -184,6 +184,13 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     yaz("kabukta dil düğmesi gizli, dönüş görünür", (await page.isHidden("#ekran-giris [data-dil-degis]")) && (await page.isVisible("#ekran-giris [data-donus]")));
     const giz = await page.getAttribute("#ekran-giris [data-gizlilik]", "href");
     yaz("gizlilik bağlantısı sunucuda", giz === "https://canli.insanoku.com/gizlilik", giz);
+    // İngilizce bölüm: gizlilik sayfası İngilizce kısmından açılır (web 0.3.3).
+    await page.goto(`${TABAN}/?uye=test-pro-aylik-0001&dil=en`);
+    await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
+    const gizEn = await page.getAttribute("#ekran-giris [data-gizlilik]", "href");
+    yaz("İngilizcede gizlilik İngilizce bölümden", gizEn === "https://canli.insanoku.com/gizlilik#en", gizEn);
+    await page.goto(`${TABAN}/?uye=test-pro-aylik-0001&dil=tr`);
+    await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
     yaz("Pro rozeti ve 15 dk", /pro/i.test(await page.textContent("#giris-rozet")), `${await page.textContent("#giris-rozet")} · ${await page.textContent("#kalan-hak")}`);
     yaz("adres çubuğu temiz", new URL(page.url()).search === "", page.url());
     await page.screenshot({ path: (process.env.CIKTI || "/tmp") + "/u6-kabuk.png" });

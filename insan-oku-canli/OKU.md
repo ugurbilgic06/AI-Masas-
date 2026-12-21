@@ -97,7 +97,8 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
 - Uygulamada sayfa paketin içinden açılır (ör. `canli/index.html`; `web/` klasöründeki `index.html`,
   `uygulama.js`, `mikrofon.js`, `stil.css`, `simge.svg`). Capacitor kabuğu sezilince istekler
   `https://canli.insanoku.com`'a gider, dil düğmesi gizlenir (dil uygulamadan gelir), gizlilik bağlantısı
-  sunucudaki `/gizlilik` olur. Sitede aynı ekran `?uygulama=1` ile denenir.
+  sunucudaki `/gizlilik` olur; İngilizcede `/gizlilik#en` (sayfanın İngilizce bölümü, web 0.3.3). Sitede aynı ekran
+  `?uygulama=1` ile denenir.
 - Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&satis=0][&donus=<ana sayfa>]`.
   `uye` İnsan Oku'nun RevenueCat appUserID'sidir (yoksa verilmez; cihaz kimliği sayfada üretilir ve
   `localStorage`'da kalır). `donus` verilmezse `../index.html`; göreli adres ve sorgu kabul edilir
