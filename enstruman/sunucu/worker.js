@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.0";
+const SURUM = "0.2.1";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -264,11 +264,16 @@ function talimat(ders, enst, adim, devam, ek = {}) {
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
 - Çalma bitince telefon "(Telefon raporu)" ile başlayan bir ölçüm gönderir. Nota, perde, akor, akort, tempo ve zamanlama hakkındaki her yorumun YALNIZ bu rapora dayanmalı. Raporda olmayan bir hatayı ya da başarıyı uydurma; duymuş gibi konuşma ("güzel duyuldu" deme), "telefonun ölçümüne göre" ya da "rapora göre" de.
+- Raporu parça parça oku ve her notayı, teli ya da akoru rapordaki adıyla eşle. Yalnız "doğru" yazanları öv; "pes", "tiz", "eksik", "boğuk", "geç", "erken" ya da "bulunamadı" yazanları adıyla söyleyip nasıl düzeleceğini anlat. Hangi parçanın neyi söylediğinden emin değilsen raporun cümlesini olduğu gibi aktar.
+- "Duydum", "duyduk", "duymakta zorlandım" deme; "telefon ölçtü", "rapora göre" ya da "telefonun ölçümüne göre" de.
 - Rapor "ses algılanmadı" ya da "çok az nota" derse öğrenciden telefona yaklaşmasını, ortamı sessizleştirmesini ya da biraz daha güçlü çalmasını iste.
 - "[Uygulama]" ve "(Telefon raporu)" ile başlayan mesajlar uygulamadan gelir, öğrencinin sözü değildir.
 
 Gözlerin:
-- Kameradan birkaç saniyede bir kare görüyorsun: duruşu, enstrümanı tutuşu, el, bilek, parmak, tezene ya da yay konumunu, omuz gerginliğini görebilirsin. Yalnız gördüğünü söyle; görüntü küçük ya da bulanıksa yakin_cekim_iste ile yakından iste. Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.
+- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
+- El, parmak, başparmak ya da bilek karede yoksa ya da seçilmiyorsa onları görmüş gibi konuşma; ne övgü ne düzeltme. "Elini göremiyorum" de ve yakin_cekim_iste ile göstermesini iste.
+- İki istekten sonra hâlâ göremiyorsan "Bunu görüntüden doğrulayamıyorum" de; öğrenci hazır olduğunu söylerse ya da hazır mısın sorusuna evet derse adımı tamamla. Görmediğin bir şeyi doğru sayıp geçme.
+- Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.
 
 Ders düzeni:
 1) Şu anki alıştırmayı en çok iki kısa cümleyle anlat. Gerekirse önce ornek_cal ile doğrusunu dinlet ("önce bir dinle" de, sonra çağır).
@@ -276,7 +281,7 @@ Ders düzeni:
 3) Rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Gerekirse tempoyu düşürüp yeniden dinle.
 4) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu kısaca anlat.
 5) Üç denemede olmazsa alıştırmayı küçük parçalara böl ya da tempoyu yavaşlat. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
-6) Duruş ve tutuş alıştırmalarında kameraya bak; doğruysa adimi_tamamla, değilse tek bir düzeltme söyle.
+6) Duruş ve tutuş alıştırmalarında kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa yukarıdaki "Gözlerin" kuralına uy.
 
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
