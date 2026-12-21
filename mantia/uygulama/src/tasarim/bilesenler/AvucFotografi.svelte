@@ -1,7 +1,9 @@
 <script lang="ts">
   // El falında rehberin baktığı fotoğraf: canlı görüntünün tam üstünde, aynı kırpmayla durur (görüntü donmuş gibi).
-  // Rehber bakarken üstünden bir ışık geçer; bir çizgiyi anlatırken o çizginin çevresi aydınlanır. Çizginin yeri
-  // yaklaşık bilinir (birkaç nokta), bu yüzden ince bir çizgi değil yumuşak bir ışık gösterilir.
+  // Rehber bakarken üstünden bir ışık geçer; bir çizgiyi anlatırken fotoğraf loşlaşır, o çizginin bölgesi aydınlık kalır.
+  // Çizginin yeri yaklaşık bilinir, bu yüzden ince bir çizgi değil, kenarı yumuşak bir ışık gösterilir.
+  import { prefersReducedMotion } from "svelte/motion";
+  import { fade } from "svelte/transition";
   import { t } from "../../dil/dil";
 
   let {
@@ -13,17 +15,41 @@
 
   let g = $state(0);
   let y = $state(0);
+  const gecis = $derived(prefersReducedMotion.current ? 0 : 700);
 
-  const yol = $derived.by(() => {
-    if (!iz || iz.length < 2 || !g) return "";
-    const n = iz.map(([a, b]) => [(a / 1000) * g, (b / 1000) * y]);
-    const f = (x: number) => x.toFixed(1);
-    const [p, son] = [n[0], n[n.length - 1]];
-    if (n.length === 2) return `M${f(p[0])} ${f(p[1])}L${f(son[0])} ${f(son[1])}`;
-    // Üç noktadan geçen yumuşak eğri: orta nokta eğrinin tam ortasına düşer.
-    const o = n[Math.floor(n.length / 2)];
-    return `M${f(p[0])} ${f(p[1])}Q${f(2 * o[0] - (p[0] + son[0]) / 2)} ${f(2 * o[1] - (p[1] + son[1]) / 2)} ${f(son[0])} ${f(son[1])}`;
-  });
+  /** Işık tuvalinin kısa kenarı: kenarlar yumuşak olduğundan küçük tuval yeter. */
+  const EN = 270;
+  const ADIM = 20;
+
+  /** Loş yüzey çizer; ışık, genişten dara inen darbelerle silinerek açılır (Safari'de tuval bulanıklığı yok). */
+  const los = (n: [number, number][]) => (tuval: HTMLCanvasElement) => {
+    const c = tuval.getContext("2d");
+    if (!c) return;
+    const o = EN / Math.min(g, y);
+    tuval.width = Math.round(g * o);
+    tuval.height = Math.round(y * o);
+    const p = n.map(([a, b]) => [(a / 1000) * tuval.width, (b / 1000) * tuval.height]);
+    const [ilk, son] = [p[0], p[p.length - 1]];
+    const duz = [(ilk[0] + son[0]) / 2, (ilk[1] + son[1]) / 2];
+    const orta = p.length > 2 ? p[p.length >> 1] : duz;
+    c.fillStyle = getComputedStyle(tuval).color;
+    c.fillRect(0, 0, tuval.width, tuval.height);
+    c.globalCompositeOperation = "destination-out";
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(ilk[0], ilk[1]);
+    // Eğri orta noktadan geçer.
+    c.quadraticCurveTo(2 * orta[0] - duz[0], 2 * orta[1] - duz[1], son[0], son[1]);
+    let kalan = 1;
+    for (let i = 1; i <= ADIM; i++) {
+      const x = i / ADIM;
+      const hedef = 1 - x * x * (3 - 2 * x);
+      c.globalAlpha = 1 - hedef / kalan;
+      c.lineWidth = EN * (0.34 - 0.27 * x);
+      c.stroke();
+      kalan = hedef;
+    }
+  };
 
   function yuklendi(e: Event) {
     const r = e.currentTarget as HTMLImageElement;
@@ -33,12 +59,9 @@
 
 <div class={["avuc", { ayna }]}>
   <img src={`data:image/jpeg;base64,${foto}`} alt={t("Your palm photo")} onload={yuklendi} />
-  {#if yol}
-    {#key yol}
-      <svg viewBox={`0 0 ${g} ${y}`} preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true">
-        <path d={yol} class="hale" stroke-width={Math.min(g, y) * 0.17} pathLength="100" />
-        <path d={yol} class="oz" stroke-width={Math.min(g, y) * 0.05} pathLength="100" />
-      </svg>
+  {#if g && iz && iz.length > 1}
+    {#key iz}
+      <canvas {@attach los(iz)} transition:fade={{ duration: gecis }} aria-hidden="true"></canvas>
     {/key}
   {/if}
   {#if taraniyor}<span class="tarama"></span>{/if}
@@ -47,7 +70,7 @@
 <style>
 .avuc,
 img,
-svg,
+canvas,
 .tarama {
   position: absolute;
   inset: 0;
@@ -64,24 +87,14 @@ svg,
   transform: scaleX(-1);
 }
 
-img {
+img,
+canvas {
   object-fit: cover;
   object-position: center;
 }
 
-svg {
-  filter: blur(11px);
-  mix-blend-mode: soft-light;
-}
-
-path {
-  stroke: var(--flas);
-  stroke-dasharray: 100;
-  animation: ciz 1.6s ease-out both;
-}
-
-.hale {
-  opacity: 0.75;
+canvas {
+  color: var(--los);
 }
 
 .tarama {
@@ -89,16 +102,6 @@ path {
   background-repeat: no-repeat;
   background-size: 100% 24%;
   animation: tara 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes ciz {
-  from {
-    stroke-dashoffset: 100;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 
 @keyframes tara {
@@ -112,10 +115,6 @@ path {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  path {
-    animation: none;
-  }
-
   .tarama {
     display: none;
   }

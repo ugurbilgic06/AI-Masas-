@@ -2084,8 +2084,22 @@ function elYonu(n) {
   return Math.abs(z) < 0.2 * Math.hypot(yukari.x, yukari.y) * Math.hypot(yana.x, yana.y) || !z ? "" : z < 0 ? "left" : "right";
 }
 
+/** Ana çizgilerin fotoğraftaki bölgesi ([x, y], binde bir): modelin çizgi noktaları bir parmak kadar kayabiliyor, parmak
+ *  dipleri ise yerinde. Bölge parmak dipleri, başparmak arası ve bileğin karışımıdır; elin eğikliği ve en boy oranı
+ *  sonucu değiştirmez. Uygulama çizgi anlatılırken bu bölgeyi aydınlatır. */
+function elBolgeleri([isaret, orta, yuzuk, serce, ara, bilek]) {
+  const c = (...x) => x.reduce(([a, b], [n, k]) => [a + n[1] * k, b + n[0] * k], [0, 0]).map((v) => Math.round(Math.min(1000, Math.max(0, v))));
+  const bas = c([isaret, -0.05], [ara, 0.75], [orta, 0.3]);
+  return {
+    HEART: [c([serce, 1.5], [yuzuk, -0.5], [bilek, 0.15], [orta, -0.15]), c([yuzuk, 0.5], [orta, 0.28], [bilek, 0.22]), c([isaret, 0.5], [orta, 0.37], [bilek, 0.13])],
+    HEAD: [bas, c([orta, 0.58], [bilek, 0.42]), c([yuzuk, 0.5], [serce, 0.5], [bilek, 0.45], [orta, -0.45])],
+    LIFE: [bas, c([orta, 0.18], [bilek, 0.62], [yuzuk, 0.2]), c([bilek, 0.94], [orta, 0.06])],
+    FATE: [c([bilek, 0.92], [orta, 0.08]), c([orta, 0.8], [bilek, 0.2])],
+  };
+}
+
 /** Boş not kaydı. parca: anlatılacak bölümler; i: sıradaki; el: avuçta görülenler (İngilizce). */
-const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null, nokta: {} });
+const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null, bolge: {} });
 /** Avuçta görülenler tek satırda: "hand: left; heart line: ends between index and middle finger, …". */
 const elYazi = (N) =>
   [N.el.YON && `hand: ${N.el.YON}`, ...EL_BULGU.map((k) => N.el[k] && `${EL_ADI[k] || k.toLowerCase()}: ${N.el[k]}`)].filter(Boolean).join("; ");
@@ -2104,14 +2118,15 @@ function notIsle(N, okuma, ham) {
   N.sonAlan = null;
   if (ad === "CLEAR") N.net = !/^\W*no\b/i.test(deger);
   else if (ad === "FIX") N.duzelt = notMetin(deger, 240);
-  else if (ad === "ROOTS") N.el.YON = elYonu(notNoktalari(deger));
+  else if (ad === "ROOTS") {
+    const n = notNoktalari(deger);
+    N.el.YON = elYonu(n);
+    if (N.el.YON) N.bolge = elBolgeleri(n);
+  }
   else if (EL_BULGU.includes(ad)) {
     // Noktalar atılır; "unclear" denen özellik yoruma girmez.
     const x = notMetin(deger.replace(/(?:[a-z]+(?: point)?\s*)?\[[^\]]*\]\s*,?/gi, "").split("|").map((y) => y.trim()).filter((y) => y && !/^unclear\W*$/i.test(y)).join(", "), 260);
     if (x && !/^unclear\b/i.test(x)) N.el[ad] = ad === "FATE" && /^\W*none\b/i.test(x) ? "none" : x;
-    // Çizginin yaklaşık yeri: uygulama o çizgi anlatılırken fotoğrafta çevresini aydınlatır ([x, y], binde bir).
-    const n = EL_ADI[ad] ? notNoktalari(deger).slice(0, 6) : [];
-    if (n.length >= 2 && N.el[ad] && N.el[ad] !== "none") N.nokta[ad] = n.map(([a, b]) => [b, a]);
   } else if (ad === "FIRST") {
     N.ilk = notMetin(deger);
     N.sonAlan = (x) => !N.ilkSoylendi && (N.ilk = `${N.ilk} ${x}`.trim());
@@ -2428,7 +2443,7 @@ export class Oturum extends DurableObject {
       foto: false, // net avuç fotoğrafı geldi
       el: "", // avuçta görülenler (son net fotoğraf); sorulan konular da buradan yazılır
       elYon: "", // fotoğraftaki el ("left" / "right"); uygulama çizimi ona göre çevirir
-      elNokta: {}, // ana çizgilerin fotoğraftaki yaklaşık yeri (HEART, HEAD, LIFE, FATE → [[x, y], …])
+      elBolge: {}, // ana çizgilerin fotoğraftaki bölgesi (elBolgeleri)
       yakinN: 0, // kendiliğinden istenen yakın çekim sayısı
       yakinT: 0,
       kareT: 0,
@@ -2540,7 +2555,7 @@ export class Oturum extends DurableObject {
         N.bakiyor = false;
         olcum.bakis_ms = r.ms;
         if (gecerli() && N.net) {
-          if (N.el.HEART || N.el.HEAD || N.el.LIFE) [yon.el, yon.elYon, yon.elNokta] = [elYazi(N), N.el.YON, N.nokta];
+          if (N.el.HEART || N.el.HEAD || N.el.LIFE) [yon.el, yon.elYon, yon.elBolge] = [elYazi(N), N.el.YON, N.bolge];
           else hata = r.hata || "bakis_bos";
         }
       }
@@ -2621,7 +2636,7 @@ export class Oturum extends DurableObject {
         const cizgi = o.okuma === "el" ? /\b(HEART|HEAD|LIFE|FATE)\b/.exec(p.yer)?.[1] : "";
         gonder({
           type: "mantia.yorum", an: "bolum", tip: "parca", i: a.i, n: N.tamam ? N.parca.length : undefined, baslik: p.baslik, anlam: p.anlam || undefined, yer: p.yer || undefined,
-          ...(yon.elYon === "left" ? { sol: true } : {}), ...(cizgi && yon.elNokta[cizgi] ? { iz: yon.elNokta[cizgi] } : {}), metin: p.metin,
+          ...(yon.elYon === "left" ? { sol: true } : {}), ...(cizgi && yon.elBolge[cizgi] ? { iz: yon.elBolge[cizgi] } : {}), metin: p.metin,
         });
         // Eski uygulama sürümleri de görsün: avuçta bulunan özellik deftere, bölüm başlığı ekrana.
         if (o.okuma === "el" && p.baslik && s.sembol < 12) {

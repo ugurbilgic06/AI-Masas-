@@ -177,7 +177,9 @@ try {
       yazi,
     );
     kontrol("el: bölümde özellik, anlamı ve eldeki yeri", p1?.baslik === "Head line" && p1.anlam === "Dreams in detail" && p1.yer === "HEAD", JSON.stringify(p1));
-    kontrol("el: çizginin fotoğraftaki noktaları ve sol el bilgisi uygulamaya gider", JSON.stringify(p1?.iz) === "[[360,495],[480,540],[530,565]]" && p1.sol === true, JSON.stringify(p1));
+    // Bölge parmak dipleri, başparmak arası ve bilekten hesaplanır (kafa çizgisi).
+    const yakinMi = (n, m) => n?.length === m.length && n.every((x, i) => Math.hypot(x[0] - m[i][0], x[1] - m[i][1]) < 2);
+    kontrol("el: çizginin fotoğraftaki bölgesi ve sol el bilgisi uygulamaya gider", yakinMi(p1?.iz, [[365, 503], [484.5, 580], [631, 625.5]]) && p1.sol === true, JSON.stringify(p1));
     kontrol("el: bulunan özellikler deftere (eski uygulama da görür)", JSON.stringify(c.arac.filter((x) => x.ad === "sembol").map((x) => [x.metin, x.anlam])) === JSON.stringify([["Heart line", "Shows it first"], ["Head line", "Dreams in detail"]]), JSON.stringify(c.arac.filter((x) => x.ad === "sembol")));
     // Kişi okuma sürerken öbür elini gösterir.
     const once = c.yorum.length;
