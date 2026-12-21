@@ -2,6 +2,7 @@
   import { t } from "../dil/dil";
   import {
     basaKaydir,
+    favoriler,
     git,
     icerik,
     kaydirmaYeri,
@@ -46,8 +47,10 @@
     rafOzetleri(liste, icerik.raflar, (p) => !!tarifFoto(p))
   );
 
-  // Seçim yokken de tarifAra: "Kendi yemeğin" listede yer almaz, sıra katalog sırası.
-  const sonuclar = $derived(tarifAra(liste, icerik.raflar, kesfet));
+  // Seçim yokken de tarifAra: "Kendi yemeğin" listede yer almaz, sıra katalog sırası. Favori süzgecinde profil
+  // süzgeci uygulanmaz: kullanıcının kendi seçtiği tarif gizlenmesin.
+  const favoriSayisi = $derived(favoriler().length);
+  const sonuclar = $derived(tarifAra(kesfet.favori ? icerik.tarifler : liste, icerik.raflar, kesfet, favoriler()));
 
   function profilSuzgeciDegistir() {
     kesfetProfil.acik = !kesfetProfil.acik;
@@ -84,6 +87,11 @@
 
   function seviyeSec(seviye: string) {
     kesfet.seviye = kesfet.seviye === seviye ? null : seviye;
+    basaKaydir("kesfet");
+  }
+
+  function favoriSec() {
+    kesfet.favori = !kesfet.favori;
     basaKaydir("kesfet");
   }
 
@@ -193,6 +201,19 @@
         role="group"
         aria-label={t("Tarif süzgeçleri")}
       >
+        {#if favoriSayisi || kesfet.favori}
+          <button
+            type="button"
+            class={["suzgec", "favori", { etkin: kesfet.favori }]}
+            aria-pressed={kesfet.favori}
+            onclick={favoriSec}
+          >
+            <span class="suzgec-ic"><Simge ad="kalp" boyut={15} kalinlik={2.1} />{t("Favorilerim")}</span>
+          </button>
+
+          <span class="ayrac" aria-hidden="true"></span>
+        {/if}
+
         {#if profilVar}
           <button
             type="button"
@@ -318,6 +339,7 @@
             <h2 class="h2" id="sonuc-baslik">
               {#if seciliRaf}
                 {seciliRaf.ad}
+              {:else if kesfet.favori && !kesfet.sorgu.trim()} {t("Favorilerim")}
               {:else if secili} {t("Sonuçlar")} {:else} {t("Bütün tarifler")} {/if}
             </h2>
 
@@ -382,7 +404,12 @@
               <path d="M17 28h8M21 24v8M99 12h7M102.5 8.5v7" />
             </svg>
 
-            <h3 class="h3">{t("Bu aramaya uyan tarif yok.")}</h3>
+            {#if kesfet.favori && !favoriSayisi}
+              <h3 class="h3">{t("Henüz favorin yok.")}</h3>
+              <p class="bos-alt">{t("Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.")}</p>
+            {:else}
+              <h3 class="h3">{t("Bu aramaya uyan tarif yok.")}</h3>
+            {/if}
 
             <button
               type="button"
@@ -816,6 +843,19 @@
 
   .bos-sonuc h3 {
     max-width: 280px;
+  }
+
+  .bos-alt {
+    max-width: 290px;
+    margin: -4px 0 4px;
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Seçili favori süzgecinde kalp dolar. */
+  .suzgec.favori.etkin .suzgec-ic :global(svg) {
+    fill: currentColor;
   }
 
   .bos-sonuc .dugme {

@@ -53,6 +53,8 @@ export type Kayit = {
   alisveris?: { alinan: string[]; elle: ElleKalem[] };
   /** "Bugün ne pişirsem?" bildirimi: açık mı, saat (gece yarısından dakika). */
   plan_bildirim?: { acik: boolean; dk: number };
+  /** Favori tarifler (kimlik; en son eklenen başta). Yalnız bu telefonda durur. */
+  favoriler?: string[];
 };
 
 const ANAHTAR = "sofrato";

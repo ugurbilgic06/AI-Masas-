@@ -2,6 +2,8 @@
   import { t } from "../dil/dil";
   import { onDestroy } from "svelte";
   import {
+    favoriDegistir,
+    favoriMi,
     bildir,
     dersBaslat,
     geri,
@@ -21,7 +23,7 @@
   import { planGunleri, bugun } from "../cekirdek/plan.svelte";
   import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
-  import { etiketAdi } from "../icerik/tipler";
+  import { desenMi, etiketAdi } from "../icerik/tipler";
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
   import {
@@ -50,6 +52,9 @@
     return gunAdi(new Date(y, a - 1, d, 12), new Date());
   });
   let kisi = $derived(kisiOku(p));
+  // Favori yalnız katalog tariflerinde (kendi tariflerin "Tariflerim"de durur).
+  let favoriOlabilir = $derived(p.id !== "serbest" && !desenMi(p));
+  let favori = $derived(favoriMi(p.id));
   let olcek = $derived(oran(p, kisi));
   let ilerleme = $derived(ilerlemeOku(p.id));
   let sira = $derived(
@@ -162,6 +167,12 @@
 
       {#if p.id !== "serbest"}
         <div class="hizli">
+          {#if favoriOlabilir}
+            <button class={["hap", "favori", { secili: favori }]} aria-pressed={favori} onclick={() => favoriDegistir(p)}>
+              <Simge ad="kalp" boyut={17} kalinlik={2} />
+              {favori ? t("Favorilerde") : t("Favorilere ekle")}
+            </button>
+          {/if}
           <button class={["hap", { secili: !!menuGunu }]} onclick={() => panelAc("gunSec")}>
             <Simge ad={menuGunu ? "tamam" : "plan"} boyut={17} kalinlik={2} />
             {menuGunu ? t("Menüde: {0}", menuGunu) : t("Menüye ekle")}
@@ -693,6 +704,10 @@
     border-color: transparent;
     background: var(--vurgu-zemin);
     color: var(--vurgu-yazi);
+  }
+
+  .hap.favori.secili :global(svg) {
+    fill: currentColor;
   }
 
   .profil-uyari {

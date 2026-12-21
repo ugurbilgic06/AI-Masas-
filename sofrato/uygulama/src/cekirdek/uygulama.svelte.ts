@@ -93,6 +93,28 @@ export function profilYaz(p: Profil) {
 /** Tarif mutfak profiline uyuyor mu (profil boşsa hep evet). */
 export const profileUyar = (p: Tarif): boolean => uyuyorMu(p, profil());
 
+/** Favoriler: kimlik listesi (en son eklenen başta). Katalogdan kalkan tarif listede kalır ama görünmez. */
+export const favoriler = (): readonly string[] => kayit.favoriler ?? [];
+export const favoriMi = (id: string) => favoriler().includes(id);
+/** Favori tarifler, en son eklenen başta (katalogda olanlar). */
+export function favoriTarifler(): Tarif[] {
+  const sira = new Map(icerik.tarifler.map((p) => [p.id, p]));
+  return favoriler().flatMap((id) => sira.get(id) ?? []);
+}
+export function favoriDegistir(p: Tarif) {
+  const ekli = favoriMi(p.id);
+  kayit.favoriler = ekli ? favoriler().filter((id) => id !== p.id) : [p.id, ...favoriler()].slice(0, 200);
+  kaydet();
+  titres("hafif");
+  bildir(ekli ? t("Favorilerden çıkarıldı.") : t("Favorilerine eklendi. Mutfak'ta Favorilerim rafında."), 2600);
+}
+/** Keşfet'i yalnız favorilerle açar. */
+export function favorilereGit() {
+  Object.assign(kesfet, bosSecim(), { favori: true });
+  kaydirmalar.delete("kesfet");
+  git("kesfet", null);
+}
+
 export const kisiOku = (p: Tarif): number => kayit.kisi?.[p.id] ?? p.kisi ?? 2;
 export function kisiYaz(p: Tarif, n: number) {
   kayit.kisi ??= {};

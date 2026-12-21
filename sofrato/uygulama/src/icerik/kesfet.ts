@@ -11,9 +11,11 @@ export type Secim = {
   sure: number | null;
   seviye: string | null;
   diyet: string | null;
+  /** Yalnız favoriler. */
+  favori: boolean;
 };
 
-export const bosSecim = (): Secim => ({ sorgu: "", raf: null, sure: null, seviye: null, diyet: null });
+export const bosSecim = (): Secim => ({ sorgu: "", raf: null, sure: null, seviye: null, diyet: null, favori: false });
 
 export const SURELER: { dk: number; ad: string }[] = [
   { dk: 20, ad: t("20 dk ve altı") },
@@ -38,12 +40,13 @@ export function sadelestir(s: string): string {
 }
 
 /** Bir seçim süzgeci açık mı (sorgu ve raf hariç). */
-export const suzgecVar = (s: Secim) => s.sure !== null || s.seviye !== null || s.diyet !== null;
+export const suzgecVar = (s: Secim) => s.sure !== null || s.seviye !== null || s.diyet !== null || s.favori;
 
 /** Herhangi bir seçim var mı: yoksa ekran kategorileri gösterir. */
 export const secimVar = (s: Secim) => !!s.sorgu.trim() || s.raf !== null || suzgecVar(s);
 
-function suzgectenGecer(p: Tarif, s: Secim): boolean {
+function suzgectenGecer(p: Tarif, s: Secim, favori: ReadonlyMap<string, number>): boolean {
+  if (s.favori && !favori.has(p.id)) return false;
   if (s.raf && !raftaMi(p, s.raf)) return false;
   if (s.sure !== null && !(p.sure_dk != null && p.sure_dk <= s.sure)) return false;
   if (s.seviye && p.seviye !== s.seviye) return false;
@@ -73,13 +76,15 @@ function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): nu
   return toplam;
 }
 
-/** Seçime uyan tarifler: sorgu varsa uyuma göre, yoksa katalog sırasıyla. "Kendi yemeğin" listede yer almaz. */
-export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim): Tarif[] {
+/** Seçime uyan tarifler: sorgu varsa uyuma göre, yoksa katalog sırasıyla (favori süzgecinde en son eklenen favori
+ *  başta). "Kendi yemeğin" listede yer almaz. favoriler: kimlikler, en son eklenen başta. */
+export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim, favoriler: readonly string[] = []): Tarif[] {
   const kelimeler = sadelestir(s.sorgu).split(" ").filter(Boolean);
   const rafAdlari = new Map(raflar.map((r) => [r.id, r.ad]));
+  const favori = new Map(favoriler.map((id, i) => [id, i]));
   return tarifler
-    .filter((p) => p.id !== SERBEST && suzgectenGecer(p, s))
-    .map((p, i) => ({ p, i, puan: puan(p, kelimeler, rafAdlari) }))
+    .filter((p) => p.id !== SERBEST && suzgectenGecer(p, s, favori))
+    .map((p, i) => ({ p, i: s.favori ? (favori.get(p.id) ?? i) : i, puan: puan(p, kelimeler, rafAdlari) }))
     .filter((x) => x.puan > 0)
     .sort((a, b) => b.puan - a.puan || a.i - b.i)
     .map((x) => x.p);

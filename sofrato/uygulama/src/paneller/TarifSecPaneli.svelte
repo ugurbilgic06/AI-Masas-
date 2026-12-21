@@ -1,10 +1,11 @@
 <script lang="ts">
-  // Haftalık menüde bir güne yemek seçer: önce dolabına uyanlar, sonra profiline uyan ana yemekler; aramada bütün tarifler.
+  // Haftalık menüde bir güne yemek seçer: önce favoriler, sonra dolabına uyanlar, sonra profiline uyan ana yemekler;
+  // aramada bütün tarifler. Bir tarif yalnız bir bölümde görünür.
   import { t, yerel } from "../dil/dil";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
-  import { geri, icerik, profileUyar, ui } from "../cekirdek/uygulama.svelte";
+  import { favoriTarifler, geri, icerik, profileUyar, ui } from "../cekirdek/uygulama.svelte";
   import { eslesenler, malzemeler } from "../cekirdek/dolap.svelte";
   import { gunTarifleri, planUi, planaEkle } from "../cekirdek/plan.svelte";
   import { anaYemekMi } from "../icerik/plan";
@@ -19,8 +20,10 @@
   let arama = $state("");
   const sorgu = $derived(sadelestir(arama));
 
-  const uyanlar = $derived(malzemeler().length ? eslesenler().filter((e) => anaYemekMi(e.tarif)).slice(0, 4) : []);
-  const uyanId = $derived(new Set(uyanlar.map((e) => e.tarif.id)));
+  const favori = $derived(favoriTarifler().filter((p) => p.id !== SERBEST));
+  const favoriId = $derived(new Set(favori.map((p) => p.id)));
+  const uyanlar = $derived(malzemeler().length ? eslesenler().filter((e) => anaYemekMi(e.tarif) && !favoriId.has(e.tarif.id)).slice(0, 4) : []);
+  const uyanId = $derived(new Set([...favoriId, ...uyanlar.map((e) => e.tarif.id)]));
   const anaYemekler = $derived(icerik.tarifler.filter((p) => anaYemekMi(p) && profileUyar(p) && !uyanId.has(p.id)));
   const bulunan = $derived(
     sorgu
@@ -60,6 +63,10 @@
       <p class="yok">{t("Bu adla bir tarif bulamadım.")}</p>
     {/if}
   {:else}
+    {#if favori.length}
+      <h3 class="baslik etiket">{t("Favorilerin")}</h3>
+      <ul>{#each favori as p (p.id)}<li>{@render satir(p)}</li>{/each}</ul>
+    {/if}
     {#if uyanlar.length}
       <h3 class="baslik etiket">{t("Dolabına uyanlar")}</h3>
       <ul>

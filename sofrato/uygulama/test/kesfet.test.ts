@@ -45,6 +45,17 @@ describe("keşfet araması", () => {
     expect(secimVar({ ...bosSecim(), sorgu: "  " })).toBe(false);
   });
 
+  it("favoriler süzgeci: yalnız favoriler, en son eklenen önde; sorgu ve süzgeçle birlikte çalışır", () => {
+    const fav = ["sutlac", "menemen", "carbonara"];
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), favori: true }, fav))).toEqual(fav);
+    expect(tarifAra(tarifler, raflar, { ...bosSecim(), favori: true }, [])).toEqual([]);
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), favori: true, sorgu: "yumurta" }, fav))).toEqual(["menemen", "carbonara"]);
+    expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), favori: true, diyet: "vejetaryen" }, fav))).not.toContain("carbonara");
+    expect(secimVar({ ...bosSecim(), favori: true })).toBe(true);
+    // Süzgeç kapalıyken favori listesi sırayı değiştirmez.
+    expect(idler(tarifAra(tarifler, raflar, bosSecim(), fav))).toEqual(idler(tarifAra(tarifler, raflar, bosSecim())));
+  });
+
   it("raf özetleri: sayı ve kapak, boş raflar sonda", () => {
     const o = rafOzetleri(tarifler, raflar, (p) => !!tarifFoto(p));
     expect(o.length).toBe(raflar.length);

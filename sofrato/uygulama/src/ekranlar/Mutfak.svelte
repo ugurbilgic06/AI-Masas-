@@ -6,6 +6,8 @@
     davet,
     dersBaslat,
     durum,
+    favorilereGit,
+    favoriTarifler,
     git,
     icerik,
     kaydirmaYeri,
@@ -93,6 +95,8 @@
     };
   });
 
+  // Favorilerim: en son eklenen başta, en çok 12 (hepsi Keşfet'te "Tümü" ile).
+  let favoriListe = $derived(favoriTarifler().slice(0, 12));
   // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
   const VITRIN = ["viral", "hizli", "ev", "okul"];
   let raflar = $derived.by(() => {
@@ -143,6 +147,41 @@
     return bilgiler.join(" · ");
   }
 </script>
+
+{#snippet serit(tarifler: Tarif[], okul = false)}
+  <ul class="serit">
+    {#each tarifler as p, i (p.id)}
+      <li class="kart-yeri" style:--tarif={p.renk || "var(--vurgu)"}>
+        <button
+          class="kart"
+          onclick={() => git("tarif", p)}
+        >
+          <span class="kart-resim">
+            <TarifGorsel tarif={p} />
+            {#if yeniMi(p)}
+              <span class="yeni">{t("Yeni")}</span>
+            {/if}
+          </span>
+
+          <span class="kart-metin">
+            {#if okul}
+              <span class="ders-no mono"> {t("Ders {0}", String(i + 1).padStart(2, "0"))} </span>
+            {/if}
+            <span class="kart-isim">{p.baslik}</span>
+            {#if bilgi(p)}
+              <span class="kart-bilgi mono">
+                {#if p.sure_dk}
+                  <Simge ad="saat" boyut={15} />
+                {/if}
+                {bilgi(p)}
+              </span>
+            {/if}
+          </span>
+        </button>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
 
 <div class="ekran mutfak" {@attach kaydirmaYeri("mutfak")}>
   <header class="ust-cubuk baslik-cubugu">
@@ -301,6 +340,19 @@
     {/if}
   </div>
 
+  {#if favoriListe.length}
+    <section class="raf favoriler" aria-labelledby="raf-favoriler">
+      <div class="raf-baslik kategori-baslik">
+        <div class="raf-isim">
+          <span class="favori-simge" aria-hidden="true"><Simge ad="kalp" boyut={22} kalinlik={1.9} /></span>
+          <h2 class="h2" id="raf-favoriler">{t("Favorilerim")}</h2>
+        </div>
+        <button class="bag" onclick={favorilereGit}>{t("Tümü")}</button>
+      </div>
+      {@render serit(favoriListe)}
+    </section>
+  {/if}
+
   {#each raflar as grup, sira (grup.raf.id)}
     {const okul = $derived(grup.raf.id === "okul")}
     {#if sira === 1 && kategoriler.length}
@@ -340,38 +392,7 @@
         {/if}
       </div>
 
-      <ul class="serit">
-        {#each grup.tarifler as p, i (p.id)}
-          <li class="kart-yeri" style:--tarif={p.renk || "var(--vurgu)"}>
-            <button
-              class="kart"
-              onclick={() => git("tarif", p)}
-            >
-              <span class="kart-resim">
-                <TarifGorsel tarif={p} />
-                {#if yeniMi(p)}
-                  <span class="yeni">{t("Yeni")}</span>
-                {/if}
-              </span>
-
-              <span class="kart-metin">
-                {#if okul}
-                  <span class="ders-no mono"> {t("Ders {0}", String(i + 1).padStart(2, "0"))} </span>
-                {/if}
-                <span class="kart-isim">{p.baslik}</span>
-                {#if bilgi(p)}
-                  <span class="kart-bilgi mono">
-                    {#if p.sure_dk}
-                      <Simge ad="saat" boyut={15} />
-                    {/if}
-                    {bilgi(p)}
-                  </span>
-                {/if}
-              </span>
-            </button>
-          </li>
-        {/each}
-      </ul>
+      {@render serit(grup.tarifler, okul)}
     </section>
   {/each}
 </div>
@@ -887,6 +908,19 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .favoriler .kategori-baslik {
+    align-items: center;
+  }
+
+  .favori-simge {
+    display: inline-flex;
+    color: var(--marka);
+  }
+
+  .favori-simge :global(svg) {
+    fill: currentColor;
   }
 
   .kategori-izgara {
