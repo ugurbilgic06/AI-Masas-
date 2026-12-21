@@ -330,6 +330,7 @@
   .hoca-kart small {
     display: block;
     margin-top: 2px;
+    color: rgb(16 46 40 / 82%);
     font-size: 13px;
     font-weight: 600;
   }
