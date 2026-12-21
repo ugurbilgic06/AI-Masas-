@@ -30,6 +30,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/hatirlatma.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/kare.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
+    node sofrato/deneme/paket.mjs
+    node sofrato/deneme/tavan.mjs
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, tarif, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
@@ -40,6 +42,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
 - `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste şefe giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.
 - `desen.mjs`: "Kendi desenin": masada giriş, en çok 3 fotoğraf, ilk okumadan önce açık rıza, "desen değil" yanıtında hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), okunan tarifle ders (şef talimatında desen ve "desenine güven" notu), "Kendi işin" satırı, deneme hakkının bitmesi (sunucu da 402 döner), günlük tavanlı plan yazısı, sunucu doğrulaması, "Deseni sil" (sunucuda tarif NULL, silinen desenle ders 4004 ile kapanır), okuma kayıtları ve ayar kapalıyken gizlenme. Denemede desen açılır, sonda kapalı hâline döner.
+- `paket.mjs`: ek dakika paketi: satın alma bir kez yazılır, ücretsiz ya da plan süresi bitince ders paketten düşer, abonede paket bekler, geri yüklemede kalan süre yeni cihaza geçer.
+- `tavan.mjs`: süre tavanları: ağın ücretsiz süresi ya da ücretsiz denemelerin günlük bütçesi dolunca yalnız ücretsiz deneme durur, abone ve ek dakikası olan girer; ücretli süre ücretsiz sayaçlara yazılmaz; ücretli sürenin kendi güvenlik tavanı vardır.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Durdur

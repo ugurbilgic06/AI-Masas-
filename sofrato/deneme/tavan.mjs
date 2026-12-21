@@ -1,0 +1,113 @@
+// Süre tavanları denemesi (sunucu 0.15.1, yerel düzen): ağ tavanı ve ücretsiz günlük tavan yalnız ücretsiz denemeleri
+// durdurur; abone ve ek dakikası olan aynı ağda da pişirir, ücretli süre ücretsiz sayaçlara yazılmaz.
+// Önce: sofrato/deneme/baslat.sh. Çalıştırma: node sofrato/deneme/tavan.mjs (yaklaşık 1 dakika sürer)
+// Değiştirdiği ayarları sonda eski hâline döndürür.
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+
+const D = process.env.SOFRATO_DENEME || "/tmp/sofrato-deneme";
+const S = "http://127.0.0.1:8787";
+const KOD = "yerel-test-kodu-1234";
+const RC = `${D}/kayit/rc-durum.json`;
+const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+const sonuc = [];
+const not = (ad, ok, ek = "") => {
+  sonuc.push({ ad, ok });
+  console.log(ok ? "GEÇTİ" : "KALDI", "·", ad, ek ? `· ${ek}` : "");
+};
+async function ayar(alanlar) {
+  const r = await fetch(`${S}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  if (r.status !== 303) throw new Error("ayar kaydedilemedi: " + r.status);
+}
+const durum = async (cihaz, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${cihaz}${yokla ? "&yokla=1" : ""}`)).json();
+const yeni = (ad) => `tavan-${ad}-${randomBytes(6).toString("hex")}`;
+
+// Yerel veritabanı: bugünün ücretsiz sayaçları (ağların her biri ve "*" toplamı) ile bütün canlı süre.
+function sayaclar() {
+  const cikti = execFileSync("npx", ["wrangler", "d1", "execute", "sofrato-db", "--local", "--json", "--command",
+    "SELECT (SELECT COALESCE(SUM(sn), 0) FROM ip_gun WHERE ip <> '*' AND gun = g.gun) AS ag, (SELECT COALESCE(SUM(sn), 0) FROM ip_gun WHERE ip = '*' AND gun = g.gun) AS ucretsiz, (SELECT COALESCE(SUM(sn), 0) FROM gunluk WHERE gun = g.gun) AS toplam FROM (SELECT MAX(gun) AS gun FROM gunluk) g"],
+    { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  return JSON.parse(cikti.slice(cikti.indexOf("[")))[0].results[0];
+}
+
+// Şefle pişirmeye girmeyi dener: "hazir" ya da ret kodu. sureMs verilirse o kadar açık kalır.
+function gir(cihaz, sureMs = 0) {
+  return new Promise((coz) => {
+    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${cihaz}&tarif=serbest&adim=0&platform=deneme`);
+    let cevap = null;
+    const sinir = setTimeout(() => ws.close(), 15_000 + sureMs);
+    ws.onmessage = (m) => {
+      let x = {};
+      try { x = JSON.parse(m.data); } catch {}
+      if (cevap || (x.type !== "sofrato.hazir" && x.type !== "sofrato.durdu")) return;
+      cevap = x.type === "sofrato.hazir" ? "hazir" : x.kod;
+      setTimeout(() => ws.close(1000, "bitti"), cevap === "hazir" ? sureMs : 0);
+    };
+    ws.onclose = () => { clearTimeout(sinir); setTimeout(() => coz(cevap || "yanıt yok"), 1200); };
+  });
+}
+
+const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
+const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn"]
+  .map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
+const eskiRc = JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
+try {
+  const paketli = yeni("paket"), abone = yeni("abone");
+  fs.writeFileSync(RC, JSON.stringify({
+    ...eskiRc,
+    [paketli]: { entitlements: {}, subscriptions: {}, non_subscriptions: { sofrato_ek_10: [{ id: "rc_" + paketli, purchase_date: new Date().toISOString(), is_sandbox: true, store: "app_store" }] } },
+    [abone]: {
+      entitlements: { sef: { expires_date: new Date(Date.now() + 20 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 10 * 86400e3).toISOString(), product_identifier: "sofrato_sef_aylik" } },
+      subscriptions: { sofrato_sef_aylik: { is_sandbox: true } }, non_subscriptions: {},
+    },
+  }));
+  const GENIS = { gunluk_tavan_sn: "100000", odemeli_tavan_sn: "180000" };
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "600", ip_gunluk_sn: "100000", ...GENIS });
+  const p0 = await durum(paketli, true), a0 = await durum(abone, true);
+  not("satın almalar okundu", p0.plan === "ucretsiz" && p0.paket_sn === 600 && a0.plan === "sef", `paketli ${p0.plan} + ${p0.paket_sn} sn, abone ${a0.plan}`);
+
+  // 1) Ağın ücretsiz süresi doldu: ücretsiz deneme durur, ek dakikası olan ve abone girer
+  await ayar({ ip_gunluk_sn: "0" });
+  const ag = { ucretsiz: await gir(yeni("yeni")), paketli: await gir(paketli), abone: await gir(abone) };
+  not("ağ dolu: ücretsiz deneme durur", ag.ucretsiz === "ip_tavan", ag.ucretsiz);
+  not("ağ dolu: ek dakikası olan girer", ag.paketli === "hazir", ag.paketli);
+  not("ağ dolu: abone girer", ag.abone === "hazir", ag.abone);
+
+  // 2) Ücretsiz denemelerin günlük bütçesi doldu: parası ödenmiş dakika bundan etkilenmez
+  await ayar({ ip_gunluk_sn: "100000", gunluk_tavan_sn: "0" });
+  const bos = yeni("yeni");
+  const [d1, d2, d3] = [await durum(bos), await durum(paketli), await durum(abone)];
+  not("gün dolu: şef yalnız ücretsize kapalı görünür", d1.servis === false && d1.servis_neden === "yogun" && d2.servis === true && d3.servis === true, `ücretsiz ${d1.servis}, paketli ${d2.servis}, abone ${d3.servis}`);
+  const gunDolu = { ucretsiz: await gir(bos), paketli: await gir(paketli), abone: await gir(abone) };
+  not("gün dolu: ücretsiz deneme durur", gunDolu.ucretsiz === "gunluk_tavan", gunDolu.ucretsiz);
+  not("gün dolu: ek dakikası olan ve abone girer", gunDolu.paketli === "hazir" && gunDolu.abone === "hazir", `${gunDolu.paketli}, ${gunDolu.abone}`);
+
+  // 3) Sayaçlar: abonelik ve ek dakika yalnız günün toplamına, ücretsiz süre ağ ve ücretsiz toplamına da yazılır
+  await ayar({ ...GENIS, ucretsiz_sn: "0" }); // ek dakikası olanın ücretsiz süresi kalmasın: harcama yalnız paketten
+  let s0 = sayaclar();
+  const g1 = await gir(paketli, 4000), g2 = await gir(abone, 4000);
+  let s1 = sayaclar();
+  const paketKalan = (await durum(paketli)).paket_sn;
+  not("ek dakika paketten düşer", g1 === "hazir" && paketKalan < 600 && paketKalan >= 585, `${paketKalan} sn kaldı`);
+  not("ücretli süre ücretsiz sayaçlara yazılmaz", g2 === "hazir" && s1.toplam - s0.toplam >= 7 && s1.ag === s0.ag && s1.ucretsiz === s0.ucretsiz, `toplam +${s1.toplam - s0.toplam}, ağ +${s1.ag - s0.ag}, ücretsiz +${s1.ucretsiz - s0.ucretsiz}`);
+  await ayar({ ucretsiz_sn: "600" });
+  s0 = sayaclar();
+  const g3 = await gir(yeni("yeni"), 4000);
+  s1 = sayaclar();
+  not("ücretsiz süre üç sayaca da yazılır", g3 === "hazir" && s1.ag - s0.ag >= 3 && s1.ucretsiz - s0.ucretsiz === s1.ag - s0.ag && s1.toplam - s0.toplam === s1.ag - s0.ag, `toplam +${s1.toplam - s0.toplam}, ağ +${s1.ag - s0.ag}, ücretsiz +${s1.ucretsiz - s0.ucretsiz}`);
+
+  // 4) Olağandışı kullanıma karşı güvenlik tavanı ücretli sürede de geçerli
+  await ayar({ odemeli_tavan_sn: "0" });
+  const guvenlik = { paketli: await gir(paketli), abone: await gir(abone), ucretsiz: await gir(yeni("yeni")) };
+  not("güvenlik tavanı ücretliyi durdurur, ücretsizi etkilemez", guvenlik.paketli === "gunluk_tavan" && guvenlik.abone === "gunluk_tavan" && guvenlik.ucretsiz === "hazir", JSON.stringify(guvenlik));
+} catch (e) {
+  not("deneme hatasız bitti", false, String((e && e.stack) || e));
+} finally {
+  fs.writeFileSync(RC, JSON.stringify(eskiRc));
+  await ayar(once).catch(() => {});
+  await bekle(200);
+}
+const kalan = sonuc.filter((x) => !x.ok).length;
+console.log(`ÖZET: ${sonuc.length - kalan}/${sonuc.length} geçti`);
+process.exit(kalan ? 1 : 0);

@@ -78,7 +78,7 @@ try {
   rcYaz({
     ...eski,
     [B]: {
-      entitlements: { şef: { expires_date: new Date(Date.now() + 20 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 10 * 86400e3).toISOString(), product_identifier: "sofrato_sef_aylik" } },
+      entitlements: { sef: { expires_date: new Date(Date.now() + 20 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 10 * 86400e3).toISOString(), product_identifier: "sofrato_sef_aylik" } },
       subscriptions: { sofrato_sef_aylik: { is_sandbox: true } },
       non_subscriptions: { sofrato_ek_10: [satinAlma("rc_p_b1")], sofrato_ek_30: [satinAlma("rc_p_b2")] },
     },
