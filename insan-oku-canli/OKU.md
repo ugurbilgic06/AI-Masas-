@@ -190,3 +190,20 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
   (kamera, ses, üçüncü taraf yapay zekâ; Apple 5.1.2(i) açık izin ekranı).
 - Ek paket ürünleri (`com.insanoku.app.canli10`, `com.insanoku.app.canli30`) iki mağazada ve RevenueCat'te.
 - Canlı hoca NZ ve ABD'de hukuk görüşüne kadar kapalı.
+
+## Vardan paneli özeti (sunucu 0.3.4)
+
+- `GET /api/panel-ozet`: yalnız `CF-Connecting-IP` 178.105.28.169 (esystems, IPv4) olan isteğe yanıt verir; başka IP ve
+  POST bilinmeyen yol gibi 404 alır. Anahtar yok. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur:
+  `{"v":1,"olcum_ts":<unix>,"olcum_bas":<unix>,"gunler":[{"gun","ios","android","ilk_ios","ilk_android","prova"}]}`.
+  Son 14 Türkiye günü, yalnız ölçülen günler (0 = ölçülmüş sıfır), eskiden yeniye. `olcum_bas`: ölçümün başladığı an
+  (o günün sayıları bu andan sonrasıdır).
+- Sayım `/api/hak`'tan (uygulama her açılışta sorar): `yokla=1`, `platform=web`, `oztest` cihazı ve `test-` üyeliği
+  sayılmaz; platform yoksa iOS. Tekil cihaz: Merkez DO deposunda günün rastgele tuzuyla `pg:<gün>:<hex16 özet>`; gün
+  değişince (ilk istekte ya da saatlik temizlikte) özetler ve tuz silinir. D1 `panel_gun` yalnız sayıları tutar (400 gün);
+  saatlik temizlik her güne bir satır açar (istek gelmese de ölçülmüş sıfır).
+- `ilk_*`: uygulama `/api/hak`'a `ilk=1` (cihaz kimliğini bu açılışta üretti) ya da `ilk=0` gönderdiği günlerde ölçülür,
+  öteki günlerde `null`. 1.2.0 göndermez; ilk görülmeyi sunucu cihazları günler arası hatırlamadan bilemez.
+- `prova`: `oturum` tablosunda platformu `ios`/`android` olan, o Türkiye gününde başlayan provalar.
+- Canlıdan örnek: `iste` `{"is":"panel_ozet"}` → `kayit` `tur='panel_ozet'`. Göç: `sunucu/goc-panel.sql`.
+  Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`).

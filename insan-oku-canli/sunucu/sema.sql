@@ -49,3 +49,7 @@ CREATE INDEX IF NOT EXISTS hafiza_iz_bitis ON hafiza (iz_bitis);
 CREATE TABLE IF NOT EXISTS hafiza_kapali (kim TEXT PRIMARY KEY, zaman INTEGER);
 -- Hafızaya kabul (0.3.1): koçun sorusuna "evet" (ses), "beni yine hatırla" ya da uygulamadaki düğme (uygulama).
 CREATE TABLE IF NOT EXISTS hafiza_izin (kim TEXT PRIMARY KEY, zaman INTEGER NOT NULL, kaynak TEXT);
+
+-- 0.3.4: Vardan paneli için günlük sayılar (Türkiye günü). Kimlik yok: tekil cihaz sayımı Merkez DO'da günün tuzuyla
+-- yapılır, özetler gün bitince silinir. bas: satırın (ölçümün) başladığı an. ilk_olcum: uygulama ilk=0|1 gönderdi mi.
+CREATE TABLE IF NOT EXISTS panel_gun (gun TEXT PRIMARY KEY, bas INTEGER, ios INTEGER DEFAULT 0, android INTEGER DEFAULT 0, ilk_ios INTEGER DEFAULT 0, ilk_android INTEGER DEFAULT 0, ilk_olcum INTEGER DEFAULT 0);

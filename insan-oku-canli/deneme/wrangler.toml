@@ -8,6 +8,7 @@ OR_TABAN = "http://127.0.0.1:8790"
 WEB_TABAN = "http://127.0.0.1:8791/web"
 TEST_TABAN = "http://127.0.0.1:8791/test"
 RC_TABAN = "http://127.0.0.1:8792/v1/subscribers/"
+PANEL_IP = "127.0.0.1" # yerel denemede panel özeti bu adrese açık (canlıda esystems)
 
 [[d1_databases]]
 binding = "DB"

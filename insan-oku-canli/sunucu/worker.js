@@ -8,9 +8,12 @@
 //        talimattaki "Not tutma izni" bölümünden ve araç çıktısından gelir.
 // 0.3.3: gerçek modelle denemede koç "beni unut"a aracı çağırmadan "notlarını sildim" dedi. Koç silindiğini söyleyip
 //        aracı çağırmazsa sunucu yine siler (güvence); hafıza da araç beklenmeden kapalı sayılır.
+// 0.3.4: Vardan paneli için salt okunur GET /api/panel-ozet (yalnız esystems IPv4'ünden; ötekilere 404): Türkiye günü
+//        başına /api/hak'a gelen tekil cihaz (iOS/Android), ilk görülen cihaz ve başlayan prova sayısı. Tekil sayım günün
+//        rastgele tuzuyla cihaz özetinden yapılır; özetler ve tuz gün bitince silinir, yalnız sayılar kalır.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.3";
+const SURUM = "0.3.4";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -761,14 +764,54 @@ async function kodSor(req, env, url) {
 }
 
 // Uygulama: kalan dakikalar (ücretsiz deneme, plan, ek paket). yokla=1: satın alma ya da geri yüklemeden hemen sonra.
-async function hakSor(req, env, url) {
+async function hakSor(req, env, url, ctx) {
   const q = url.searchParams;
   const cihaz = q.get("cihaz") || "";
   const uye = q.get("uye") || "";
   const dil = dilSec(q.get("dil"));
   if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: MESAJ[dil].cihaz }, 400);
+  // Panel sayımı (0.3.4): uygulamanın her açılışta sorduğu istek. yokla=1 (alım sonrası), sitedeki deneme (web) ve kendi
+  // denemelerimiz (oztest cihazı, test- üyeliği) sayılmaz. ilk=1: uygulama cihaz kimliğini bu açılışta üretti.
+  const ham = q.get("platform") || "";
+  const pf = ham === "android" ? "android" : ham === "ios" || ham === "" ? "ios" : "";
+  if (ctx && pf && q.get("yokla") !== "1" && !/^oztest/i.test(cihaz) && !/^test-/i.test(uye))
+    ctx.waitUntil(merkez(env).panelSay(cihaz, pf, q.get("ilk") === "1", q.has("ilk")).catch((e) => console.log("panel sayim", String(e))));
   const d = await merkez(env).hakDurumu(cihaz, uyeMi(uye) ? uye : "", q.get("platform") === "android" ? "android" : "ios", q.get("yokla") === "1", await ipKimligi(req, env), ulkeAl(req));
   return json({ ok: true, surum: SURUM, ...d, acik: !d.kod, neden: d.kod ? MESAJ[dil][d.kod] || null : null });
+}
+
+// Vardan paneli (0.3.4): salt okunur günlük özet. Yalnız esystems sunucusunun IPv4'ünden gelen isteğe yanıt verir, öteki
+// isteklere bilinmeyen yol gibi 404 döner. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur.
+const PANEL_IP = "178.105.28.169";
+async function panelOzet(req, env) {
+  if ((req.headers.get("CF-Connecting-IP") || "") !== (env.PANEL_IP || PANEL_IP)) return statik(env, "/api/panel-ozet");
+  return json(await panelVeri(env));
+}
+// gunler: son 14 Türkiye günü, yalnız ölçülen günler (0 = ölçülmüş sıfır). ilk_*: uygulama ilk=0|1 göndermeye
+// başlamadan ölçülmez (null). prova: uygulamadan (ios/android) başlayan prova.
+async function panelVeri(env) {
+  const simdi = Date.now();
+  const ilkGun = gun(simdi - 13 * 86400e3);
+  const [gunler, provalar, bas] = await env.DB.batch([
+    env.DB.prepare("SELECT gun, ios, android, ilk_ios, ilk_android, ilk_olcum FROM panel_gun WHERE gun >= ? ORDER BY gun").bind(ilkGun),
+    env.DB.prepare("SELECT strftime('%Y-%m-%d', basla / 1000 + 10800, 'unixepoch') AS gun, COUNT(*) AS n FROM oturum WHERE basla >= ? AND platform IN ('ios', 'android') GROUP BY 1").bind(Date.parse(ilkGun + "T00:00:00+03:00")),
+    env.DB.prepare("SELECT MIN(bas) AS b FROM panel_gun"),
+  ]);
+  const prova = new Map((provalar.results || []).map((r) => [r.gun, r.n]));
+  const b = (bas.results || [])[0]?.b;
+  return {
+    v: 1,
+    olcum_ts: Math.floor(simdi / 1000),
+    olcum_bas: b ? Math.floor(b / 1000) : null, // ölçümün başladığı an: o günün sayıları bu andan itibaren
+    gunler: (gunler.results || []).map((r) => ({
+      gun: r.gun,
+      ios: r.ios,
+      android: r.android,
+      ilk_ios: r.ilk_olcum ? r.ilk_ios : null,
+      ilk_android: r.ilk_olcum ? r.ilk_android : null,
+      prova: prova.get(r.gun) || 0,
+    })),
+  };
 }
 
 // "Hocayı bildir": yapay zekâ içerik bildirimi (Google Play kuralı). Hocanın son sözleri kullanıcının isteğiyle gelir; 30 gün saklanır.
@@ -830,7 +873,8 @@ const ana = {
       if (req.method === "OPTIONS" && yol.startsWith("/api/")) return onUcus(req);
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/kod") return await kodSor(req, env, url);
-      if (yol === "/api/hak") return cors(req, await hakSor(req, env, url));
+      if (yol === "/api/hak") return cors(req, await hakSor(req, env, url, ctx));
+      if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return cors(req, await bildirimAl(req, env, url));
       if (yol === "/api/hafiza") return cors(req, await hafizaApi(req, env, url));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
@@ -861,8 +905,13 @@ const ana = {
           // (RevenueCat aynı alımı yeniden döndürürse ikinci kez yazılmasın).
           env.DB.prepare("UPDATE ek_paket SET uye = NULL WHERE uye IS NOT NULL AND kalan_sn <= 0 AND alim < ?").bind(simdi - 400 * 86400e3),
           env.DB.prepare("DELETE FROM hesap WHERE son < ? AND COALESCE(plan_bitis, 0) < ?").bind(simdi - 400 * 86400e3, simdi - 60 * 86400e3),
+          // Panel (0.3.4): her gün bir satır (istek gelmese de ölçülmüş sıfır), sayılar 400 gün.
+          env.DB.prepare("INSERT OR IGNORE INTO panel_gun (gun, bas) VALUES (?, ?)").bind(gun(simdi), simdi),
+          env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
         ])
       );
+      // Panel: önceki günlerin cihaz özetleri ve tuzu, istek gelmese de gün değişince silinir.
+      ctx.waitUntil(merkez(env).panelTemizle().catch((e) => console.log("panel temizlik", String(e))));
       // Hafıza: karne 180 gün; izi bitmiş, karnesiz prova kaydı tutulmaz; "beni unut" işareti 400 gün; kabul kaydı,
       // hafızası kalmayan telefonda 180 gün.
       ctx.waitUntil(
@@ -881,6 +930,7 @@ const ana = {
       let istek = {};
       try { istek = JSON.parse(satir.veri); } catch {}
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
+      if (istek.is === "panel_ozet") ctx.waitUntil(panelVeri(env).then((v) => kaydet(env, "panel_ozet", v)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       // Uygulama hakları denemesi: RevenueCat okunur (yalnız sonuç özeti kaydedilir).
       if (istek.is === "hak_test") ctx.waitUntil(merkez(env).hakDurumu(String(istek.cihaz || ""), uyeMi(istek.uye) ? istek.uye : "", istek.platform === "android" ? "android" : "ios", !!istek.yokla, "hak_test").then((s) => kaydet(env, "hak_test", s)));
@@ -1126,6 +1176,41 @@ export class Merkez extends DurableObject {
     await this.ctx.storage.put("ag_temizlik", g);
     const eski = [...(await this.ctx.storage.list({ prefix: "ag:", limit: 5000 }))].filter(([, v]) => !v || v.gun !== g).map(([k]) => k);
     for (let i = 0; i < eski.length; i += 128) await this.ctx.storage.delete(eski.slice(i, i + 128));
+  }
+  // Panel sayımı (0.3.4). Günün rastgele tuzu ve cihaz özetleri DO deposunda yalnız o gün durur; gün değişince silinir,
+  // D1'de yalnız günlük sayılar kalır. Özet hesaplandıktan sonra okuma-yazma arasında başka bekleme yoktur (tek sayım).
+  async panelTuz(g) {
+    let t = await this.ctx.storage.get("pg_tuz");
+    if (t && t.gun === g) return t.tuz;
+    t = { gun: g, tuz: [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("") };
+    await this.ctx.storage.put("pg_tuz", t);
+    await this.panelTemizle(g);
+    return t.tuz;
+  }
+  async panelTemizle(g = gun()) {
+    const eski = [
+      ...[...(await this.ctx.storage.list({ prefix: "pg:", limit: 5000 }))].map(([k]) => k).filter((k) => !k.startsWith("pg:" + g + ":")),
+      ...[...(await this.ctx.storage.list({ prefix: "pg_ilk:", limit: 500 }))].map(([k]) => k).filter((k) => k !== "pg_ilk:" + g),
+    ];
+    for (let i = 0; i < eski.length; i += 128) await this.ctx.storage.delete(eski.slice(i, i + 128));
+    const t = await this.ctx.storage.get("pg_tuz");
+    if (t && t.gun !== g) await this.ctx.storage.delete("pg_tuz");
+    return eski.length;
+  }
+  async panelSay(cihaz, platform, ilk, ilkVar) {
+    const g = gun();
+    const tuz = await this.panelTuz(g);
+    const k = "pg:" + g + ":" + (await hex16(tuz + "|" + cihaz));
+    const yeni = !(await this.ctx.storage.get(k));
+    if (yeni) await this.ctx.storage.put(k, 1);
+    const olcum = ilkVar && !(await this.ctx.storage.get("pg_ilk:" + g));
+    if (olcum) await this.ctx.storage.put("pg_ilk:" + g, 1);
+    if (!yeni && !olcum) return;
+    const ios = yeni && platform === "ios" ? 1 : 0, android = yeni && platform === "android" ? 1 : 0;
+    const iIos = yeni && ilk && platform === "ios" ? 1 : 0, iAndroid = yeni && ilk && platform === "android" ? 1 : 0;
+    await this.env.DB.prepare(
+      "INSERT INTO panel_gun (gun, bas, ios, android, ilk_ios, ilk_android, ilk_olcum) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(gun) DO UPDATE SET ios = ios + excluded.ios, android = android + excluded.android, ilk_ios = ilk_ios + excluded.ilk_ios, ilk_android = ilk_android + excluded.ilk_android, ilk_olcum = MAX(ilk_olcum, excluded.ilk_olcum)"
+    ).bind(g, Date.now(), ios, android, iIos, iAndroid, ilkVar ? 1 : 0).run();
   }
   async ucretsizIzin(a, ip, kalan) {
     const agKalan = a.ag_ucretsiz_sn - (await this.agKullanim(ip));
