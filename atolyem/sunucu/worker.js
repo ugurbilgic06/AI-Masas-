@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.0";
+const SURUM = "0.13.1";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -1329,14 +1329,21 @@ function desenTemizle(v, dil = "tr") {
   };
 }
 
+// Yapay zekâ kullanmayan desen kayıtları (ütü boncuğu "px", 2.1 kalıp "kp") önekli 18 karakterlik kimlik alır;
+// yapay zekâyla okunanlar 16 karakterdir (rastgele(12)). Desen hakkı yalnız yapay zekâyla okunanları sayar.
+const YZSIZ_ONEK = { piksel: "px", kalip: "kp" };
+const yzsizKimlik = (tur) => YZSIZ_ONEK[tur] + rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+const YZLI_DESEN = "NOT (length(id) = 18 AND substr(id, 1, 2) IN ('px', 'kp'))";
+
 /** Cihazın desen hakkı: kapalıysa { acik: false }. Sınırsız planlarda günlük tavan, diğerlerinde toplam deneme hakkı sayılır. */
 async function desenHakki(env, ayar, cihaz, plan) {
   if (!ayar.desen_acik) return { acik: false };
   const p = plan || "ucretsiz";
   const sinirsiz = ayar.desen_plan === "hepsi" || (ayar.desen_plan === "abone" && p !== "ucretsiz") || (ayar.desen_plan !== "abone" && ayar.desen_plan !== "hepsi" && p === "usta");
+  // Yapay zekâsız kayıtlar (ütü boncuğu, kalıp) hakka sayılmaz: kimlikleri YZSIZ_ONEK ile başlar, 18 karakterdir.
   const r = sinirsiz
-    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
-    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+    ? await env.DB.prepare(`SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND zaman > ? AND ${YZLI_DESEN}`).bind(cihaz, Date.now() - 86400e3).first()
+    : await env.DB.prepare(`SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND ${YZLI_DESEN}`).bind(cihaz).first();
   const hak = sinirsiz ? ayar.desen_gunluk : ayar.desen_deneme;
   return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "usta" };
 }
@@ -1673,7 +1680,7 @@ async function pikselIstek(env, g, cihaz, dil, cevap) {
   const n = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind("p:" + cihaz, gun()).first();
   if ((n?.n || 0) > 30) return cevap({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene." }, 429);
   const proje = { ...pikselProje(px, dil, g.baslik), renk: "#CDB8E5" };
-  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+  const id = yzsizKimlik("piksel");
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
   const v = { ok: true, proje: { id: "desen-" + id, desen: true, ...proje } };
   return cevap(dil === "en-US" ? usYazim(v) : v);

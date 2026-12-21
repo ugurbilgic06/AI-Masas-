@@ -126,6 +126,12 @@ try {
   not("piksel: bozuk desen reddedilir", r.durum === 400 && r.j?.kod === "piksel");
   r = await gonder("/api/desen", { cihaz: c1, tur: "piksel", piksel: { ...px, renkler: ["kirmizi", "altin", "beyaz"] } });
   not("piksel: palette olmayan renk reddedilir", r.durum === 400);
+  // Ütü boncuğu yapay zekâ kullanmaz: desen hakkından düşmez.
+  const c3 = cihaz();
+  const hakOnce = (await al(`/api/durum?cihaz=${c3}`)).j?.desen?.kalan;
+  r = await gonder("/api/desen", { cihaz: c3, tur: "piksel", piksel: px });
+  const hakSonra = (await al(`/api/durum?cihaz=${c3}`)).j?.desen?.kalan;
+  not("piksel: desen hakkından düşmez", r.j?.ok && r.j.proje.id.length === "desen-".length + 18 && r.j.proje.id.startsWith("desen-px") && typeof hakOnce === "number" && hakSonra === hakOnce, `${hakOnce} → ${hakSonra}`);
   r = await gonder("/api/desen", { cihaz: c1, tur: "piksel", piksel: px, dil: "en-US" });
   not("piksel İngilizce (ABD)", r.j?.ok && /Row 3: 2 gap, 6 red/.test(r.j.proje.adimlar[1].anlatim) && r.j.proje.adimlar.at(-1).anlatim.includes("color") === false && /Iron the design/.test(r.j.proje.adimlar.at(-1).baslik));
 
