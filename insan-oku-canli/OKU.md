@@ -15,7 +15,7 @@ yarın 1-2 kişiyle denerim" dedi. Mağazaya gönderim ve satış açma ayrıca 
 
 - `sunucu/worker.js`: Cloudflare Worker `insanoku-canli` (alan: canli.insanoku.com).
   - `Merkez` (Durable Object): ayarlar, erişim kodları, OpenRouter anahtarı (OAuth, telefona gitmez),
-    harcama tavanı (anahtarın `/v1/key` harcaması `harcama_tavan_usd`'yi geçemez), günlük süre tavanı.
+    deneme bütçesi ve günlük süre tavanı (yalnız ödenmemiş süre; aşağıda "Tavanlar").
   - `Oturum` (Durable Object): tek prova; telefon WebSocket'i ile OpenRouter Realtime arasında aktarım.
   - `Deneme` (Durable Object): sunucu içinden gerçek modelle uçtan uca öz deneme (alarm ile).
   - Cron her dakika: D1 `kayit` tablosundaki `tur='iste'` işlerini yürütür (aşağıda).
@@ -42,8 +42,16 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   RevenueCat işlem kimliğiyle bir kez eklenir; satın alma başka üyeliğe taşınırsa kalanı da taşınır.
 - Süre şu sırayla düşülür: ücretsiz deneme, plan (abonelik ayı), ek paket (bitişi en yakın önce).
   Aynı hesapla ikinci cihazda eşzamanlı prova açılmaz.
-- Kötüye kullanım sınırları: ağ başına günde `ag_ucretsiz_sn` ücretsiz (sayaç DO deposunda, günlük tuzlu
-  IP özetiyle), bütün ücretsiz denemeler için günde `ucretsiz_gunluk_sn`, hepsi için `gunluk_tavan_sn`.
+- Tavanlar (0.3.7): hepsi yalnız ödenmemiş süreyi, yani erişim kodlarını ve ücretsiz dakikaları sayar ve yalnız onu
+  durdurur. Üyelik ya da ek paket dakikası olan kişi yalnız koç kapalıyken (`acik`), anahtar yokken ya da anahtarın
+  OpenRouter'daki kendi sınırı bitince giremez (`kredi_bitti`; dakikası düşmez).
+  - Ağ başına günde `ag_ucretsiz_sn` ücretsiz (sayaç DO deposunda, günlük tuzlu IP özetiyle).
+  - Bütün ücretsiz denemeler için günde `ucretsiz_gunluk_sn`; kodlar ve ücretsiz denemeler birlikte günde
+    `gunluk_tavan_sn`. Ödenmemiş süre = `gunluk` eksi `gunluk_havuz`'daki plan ve ek paket satırları.
+  - Deneme bütçesi `harcama_tavan_usd`: anahtarın harcamasının ödenmemiş payı (dakika oranıyla). Yeni prova bütçenin
+    sonuna 0,3 $ kala açılmaz; açık prova dakikada bir bakılır, plan ya da ek paketle süren prova kesilmez.
+  - `odeyen_payi_usd` (5): anahtarın sınırından son bu kadar dolar ödeyenlere kalır, kod ve ücretsiz deneme önce durur.
+  - 0.3.6'ya kadar günlük tavan ve bütçe herkesi durduruyordu. Deneme: `tavan-deneme.cjs` (31 kontrol).
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
@@ -155,6 +163,8 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
 node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (36 kontrol)
 # Sıra: önce hafiza-deneme.cjs (rc_ios=appl_yerel ayarını o yazar), sonra e2e-uygulama.cjs.
+NODE_PATH=<ws> WRANGLER=<wrangler> node tavan-deneme.cjs   # süre ve harcama tavanları (31 kontrol, 70 sn; ayarları kendi yazar)
+# İki deneme yan yana: klasörü kopyala, her zinciri kendi ağ alanında çalıştır (unshare -rn + lo'yu aç): portlar çakışmaz.
 # workers.cloudflare.com'a erişilemeyen ortamda wrangler dev Request.cf yerine ülkesi US olan yer tutucu kullanır ve
 # koç "bölge kapalı" der: deneme/node_modules/.mf/cf.json dosyasına {"country":"TR", ...} yazıp wrangler dev'i yeniden başlat.
 CIKTI=/tmp/ekran OLCEK=2 KAMERA=kamera.y4m node ekranlar.cjs   # 14 ekranın görüntüsü; EN=320 BOY=568 ile dar telefon, yatay taşma denetimi

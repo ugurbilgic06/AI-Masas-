@@ -10,6 +10,8 @@ const { WebSocketServer } = require("ws");
 const KOK = path.join(__dirname, "..");
 const KAYIT = [];
 let harcama = 0;
+let sinir = 20; // anahtarın kendi sınırı (null: sınırsız)
+let suskun = false; // true: /v1/key yanıt vermez
 const log = (...a) => {
   const s = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ");
   KAYIT.push(s);
@@ -26,8 +28,19 @@ function ton(sn, hz = 330) {
 
 const sahte = http.createServer((req, res) => {
   if (req.url.startsWith("/v1/key")) {
+    if (suskun) return req.socket.destroy();
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ data: { label: "sahte", usage: +harcama.toFixed(4), limit: 20, limit_remaining: +(20 - harcama).toFixed(4), usage_daily: harcama } }));
+    res.end(JSON.stringify({ data: { label: "sahte", usage: +harcama.toFixed(4), limit: sinir, limit_remaining: sinir == null ? null : +Math.max(0, sinir - harcama).toFixed(4), usage_daily: harcama } }));
+    return;
+  }
+  // /harcama?usd=19.9&sinir=20[&suskun=1]: anahtarın harcamasını ve sınırını değiştirir (tavan-deneme.cjs)
+  if (req.url.startsWith("/harcama?")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    if (q.has("usd")) harcama = +q.get("usd");
+    if (q.has("sinir")) sinir = q.get("sinir") === "yok" ? null : +q.get("sinir");
+    suskun = q.get("suskun") === "1";
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ harcama, sinir }));
     return;
   }
   if (req.url.startsWith("/v1/auth/keys")) {
@@ -54,6 +67,8 @@ const wss = new WebSocketServer({ noServer: true });
 sahte.on("upgrade", (req, sock, head) => {
   if (!req.url.startsWith("/alpha/realtime")) return sock.destroy();
   log("upgrade", req.url, "auth=" + (req.headers.authorization || "").slice(0, 14));
+  // Sınırı biten anahtar: OpenRouter bağlantıyı 403 ile geri çevirir
+  if (sinir != null && harcama >= sinir) return sock.end("HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n" + JSON.stringify({ error: { code: 403, message: "Key limit exceeded" } }));
   wss.handleUpgrade(req, sock, head, (ws) => oturum(ws));
 });
 
