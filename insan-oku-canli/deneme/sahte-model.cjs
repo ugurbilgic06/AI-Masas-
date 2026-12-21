@@ -110,6 +110,7 @@ function oturum(ws) {
         yarim: /Yarım kalan prova:|Interrupted practice:/.test(ins),
         son_karne: /Son karne:|Last report card:/.test(ins),
         hedef: /Kullanıcının söylediği hedef|Goal the user mentioned/.test(ins),
+        izin_notu: /Not tutma izni \(uygulama\)|Permission to keep notes \(from the app\)/.test(ins),
         hafiza_metin: hi >= 0 ? ins.slice(hi + 1, hi + 1 + 900) : "",
       });
       gonder({ type: "session.updated", session: {} });

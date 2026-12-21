@@ -55,7 +55,7 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
-## Koçun hafızası ve kaldığı yerden devam (sunucu 0.3.0, kabul 0.3.1)
+## Koçun hafızası ve kaldığı yerden devam (sunucu 0.3.0, kabul 0.3.1-0.3.2)
 
 Mirac 21 Ara 2026 11.49 Amsterdam kartta "Evet, sunucuda kur" seçti (Gemini Live kullanan her uygulamada
 kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: hepsi sunucuda.
@@ -83,8 +83,9 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
   karne saklanmaz, yalnız yarım provanın 30 dk izi tutulur ve sonraki provada yine sorulur. Kabulsüz telefonda eski
   karneler okunmaz. İzin ekranı hafızayı anlatan sayfa `izin=3` (`HAFIZA_IZIN_SURUM`) gönderirse sorulmaz; 1.2.0
   (sayfa 0.3.2) göndermez. Canlıya `sunucu/goc-hafiza-izin.sql` bir kez uygulanır. Kabul kaydı, hafızası kalmayan
-  telefonda 180 gün sonra silinir.
-- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (59 kontrol).
+  telefonda 180 gün sonra silinir. 0.3.2: soru tek başına sorulur (`KOMUT.ilkIzin` provayı başlatmaz); yanıttan sonra
+  provaya geçişi talimattaki "Not tutma izni" bölümü (`IZIN_NOTU`) ve `hafiza` aracının çıktısı söyler.
+- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (62 kontrol).
 - Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi (koç sorar, evet dersen saklanır); insanoku.com gizlilik
   sayfasına kısa cümleler.
 

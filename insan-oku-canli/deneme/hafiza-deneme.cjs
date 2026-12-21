@@ -107,6 +107,8 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   yaz("ilk provada talimatta hafıza yok", au && !au.hafiza, au ? `talimat ${au.talimat_uzunluk} kr, araçlar ${au.araclar.join(",")}` : "session.update yok");
   yaz("hafiza aracı modele tanıtılıyor", au && au.araclar.includes("hafiza"));
   yaz("ilk provada koç not tutmak için izin soruyor", /prova notlarını \(karne ve alıştırma; görüntü ve ses değil\) saklamanı ister mi/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 90));
+  yaz("izin sorusu provayı başlatmıyor, yanıt bekliyor", /provayı başlatma ve başka soru sorma; kullanıcının yanıtını bekle/.test(ilkMetin(p.satirlar)));
+  yaz("talimatta not tutma izni bölümü var", au && au.izin_notu && !au.hafiza);
   yaz("karne geldi", !!(p.karne && p.karne.karne && p.karne.karne.ozet));
   let g = await hafizaGet(A);
   let satir = d1(`SELECT karne, hedef, iz FROM hafiza WHERE kim = '${kim(A)}'`);
@@ -227,6 +229,10 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   au = ayarSatiri(p.satirlar);
   yaz("İngilizce hafıza metni", au && /^Memory \(from earlier practice/.test(au.hafiza_metin) && /Last report card:/.test(au.hafiza_metin), au ? au.hafiza_metin.slice(0, 90) : "");
   yaz("İngilizce açılış hafızalı", /has practiced on this phone before/.test(ilkMetin(p.satirlar)));
+  const G = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  p = await prova({ cihaz: G, uye: "test-pro-aylik-0001", dil: "en" }, { kopar: true });
+  au = ayarSatiri(p.satirlar);
+  yaz("İngilizce izin sorusu ve bölümü", /ask only this: would they like you to keep their practice notes/.test(ilkMetin(p.satirlar)) && au && au.izin_notu);
 
   // M) "hayır": kapanır, karne saklanmaz, bir daha sorulmaz
   const D = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
@@ -242,7 +248,7 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   // N) izin ekranı hafızayı anlatan sayfa (izin=3): sorulmaz, karne saklanır
   const E = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
   p = await prova({ cihaz: E, izin: 3 }, { karne: true });
-  yaz("izin=3: koç sormuyor, olağan açılış", /Prova başladı\. Kullanıcıyı tek kısa cümleyle selamla\. Telefonu/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 70));
+  yaz("izin=3: koç sormuyor, olağan açılış", /Prova başladı\. Kullanıcıyı tek kısa cümleyle selamla\. Telefonu/.test(ilkMetin(p.satirlar)) && !(ayarSatiri(p.satirlar) || {}).izin_notu, ilkMetin(p.satirlar).slice(0, 70));
   yaz("izin=3: karne saklandı", (await hafizaGet(E)).provalar.length === 1);
   p = await prova({ cihaz: E, izin: 2 }, { kopar: true });
   yaz("izin=2 sayfası, önceden kabulsüz: hafıza okunmuyor ve soruluyor", /saklamanı ister mi/.test(ilkMetin(p.satirlar)) && !(ayarSatiri(p.satirlar) || {}).son_karne);
@@ -254,7 +260,7 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   yaz("kabulsüz telefonda kopan provanın izi tutuldu", satir.length === 1 && satir[0].iz && !satir[0].karne, JSON.stringify(satir).slice(0, 100));
   p = await prova({ cihaz: F, senaryo: "satis", devam: 1 }, { kopar: true });
   au = ayarSatiri(p.satirlar);
-  yaz("kabulsüz telefonda yeniden bağlanma izi alıyor, sormuyor", au && au.yarim && /Bağlantı yenilendi/.test(ilkMetin(p.satirlar)));
+  yaz("kabulsüz telefonda yeniden bağlanma izi alıyor, sormuyor", au && au.yarim && /Bağlantı yenilendi/.test(ilkMetin(p.satirlar)) && !au.izin_notu);
   p = await prova({ cihaz: F, senaryo: "satis" }, { karne: true });
   yaz("kabulsüz telefonda 30 dk içinde dönüş kaldığı yerden, soru yok", /geri döndü/.test(ilkMetin(p.satirlar)) && !/saklamanı ister mi/.test(ilkMetin(p.satirlar)));
   satir = d1(`SELECT iz, karne FROM hafiza WHERE kim = '${kim(F)}'`);

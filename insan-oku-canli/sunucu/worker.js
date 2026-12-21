@@ -4,9 +4,11 @@
 // 0.3.0: koçun hafızası (Mirac 21 Ara 2026 kartı): karneler 180 gün, yarım kalan provanın izi 30 dk; "beni unut" siler.
 // 0.3.1: karneler yalnız kullanıcı kabul edince saklanır. 1.2.0 izin ekranı "yalnız kullanım bilgisi tutulur" dediği için
 //        koç ilk provada sesli sorar (evet: hafiza aracı hatirla=true). İzin ekranı hafızayı anlatan sayfa izin=3 gönderir.
+// 0.3.2: izin sorusundan sonra koç yanıtı bekler (gerçek modelde soruyu sorup hemen provaya geçiyordu); provaya geçiş
+//        talimattaki "Not tutma izni" bölümünden ve araç çıktısından gelir.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.1";
+const SURUM = "0.3.2";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -173,7 +175,7 @@ const KOMUT = {
   tr: {
     ilk: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     devam: "(Uygulama: Bağlantı yenilendi. Selamlama yapma; kaldığın yerden tek kısa cümleyle provaya devam et.)",
-    ilkIzin: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla ve başlamadan önce tek soru sor: bir dahaki provalarda onu hatırlayıp kaldığınız yerden sürebilmen için prova notlarını (karne ve alıştırma; görüntü ve ses değil) saklamanı ister mi? Notlar 180 gün durur, istediği an \"beni unut\" diyebilir. Yanıtını bekle. Açıkça evet derse hafiza aracını hatirla=true ile, hayır derse hatirla=false ile çağır; yanıtı net değilse aracı çağırma ve ısrar etme. Sonra telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste, bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
+    ilkIzin: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla ve yalnız şunu sor: bir dahaki provalarda onu hatırlayıp kaldığınız yerden sürebilmen için prova notlarını (karne ve alıştırma; görüntü ve ses değil) saklamanı ister mi? Notların 180 gün durduğunu ve istediği an \"beni unut\" diyebileceğini de kısaca söyle. Bu yanıtta provayı başlatma ve başka soru sorma; kullanıcının yanıtını bekle.)",
     ilkHafiza: "(Uygulama: Prova başladı. Kullanıcı bu telefonda daha önce prova yaptı. Tek kısa cümleyle selamla ve hafızadan tek cümleyle geçen seferi hatırlat: üzerinde çalıştığınız davranış ya da önerdiğin alıştırma. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     donus: (dk) => `(Uygulama: Kullanıcı ${dk < 1 ? "az önce" : dk + " dakika önce"} yarıda kalan bu provaya geri döndü. Kendini yeniden tanıtma ve baştan başlama: tek kısa cümleyle tekrar hoş geldin de, kaldığınız yeri birkaç kelimeyle hatırlat ve oradan sür. Kullanıcı baştan başlamak isterse baştan başla.)`,
     kontrol: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı. Son karelere bak ve şu an gördüğünü kısaca değerlendir: duruş, kameraya bakış, eller ve yüz hareketleri. Bir iyi giden, bir geliştirilecek söyle ve en önemli ipucunu ekrana_yaz ile yaz. Görüntü net değilse söyle.)",
@@ -183,7 +185,7 @@ const KOMUT = {
   en: {
     ilk: "(App: The practice has started. Greet the user in one short sentence. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     devam: "(App: The connection was renewed. Do not greet again; continue the practice from where you left off in one short sentence.)",
-    ilkIzin: "(App: The practice has started. Greet the user in one short sentence and, before starting, ask one question: would they like you to keep their practice notes (report card and exercise, not video or voice) so you can remember them and carry on where you left off next time? The notes are kept for 180 days and they can say \"forget me\" at any time. Wait for the answer. If they clearly say yes, call the hafiza tool with hatirla=true; if they say no, call it with hatirla=false; if the answer is unclear, do not call it and do not insist. Then ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible, explain this practice in one sentence and start the first step.)",
+    ilkIzin: "(App: The practice has started. Greet the user in one short sentence and ask only this: would they like you to keep their practice notes (report card and exercise, not video or voice) so you can remember them and carry on where you left off next time? Briefly add that the notes are kept for 180 days and they can say \"forget me\" at any time. In this reply do not start the practice and do not ask anything else; wait for their answer.)",
     ilkHafiza: "(App: The practice has started. The user has practiced on this phone before. Greet them in one short sentence and recall last time in one sentence from your memory: the behavior you worked on or the exercise you suggested. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     donus: (dk) => `(App: The user has come back to this practice, which stopped ${dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk + " minutes"} ago. Do not introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you left off, and carry on. If they want to start over, start over.)`,
     kontrol: "(App: The user tapped \"How do I look?\". Look at the latest frames and briefly assess what you see now: posture, eye contact with the camera, hands and facial movements. Say one thing that works and one to improve, and put the most important tip on screen with ekrana_yaz. If the image is unclear, say so.)",
@@ -388,6 +390,12 @@ function onceYazi(dil, ms) {
   return `${h} hafta önce`;
 }
 
+// Kabulü olmayan telefonda talimata eklenen bölüm (hafıza notlarından ayrı: notların içindeki isteklere uyulmaz).
+const IZIN_NOTU = {
+  tr: "Not tutma izni (uygulama): Bu telefonda hafıza için kullanıcının kabulü yok; karnesi yalnız kabul ederse saklanır. Provanın başında ona not tutmak için izin sordun. Açıkça evet derse hafiza aracını hatirla=true ile, hayır derse hatirla=false ile çağır; yanıtı net değilse aracı çağırma ve ısrar etme. Yanıtından sonra provaya geç: telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste, bu provayı tek cümleyle anlat ve ilk adımı başlat.",
+  en: "Permission to keep notes (from the app): the user has not agreed to memory on this phone; their report card is kept only if they agree. At the start of the practice you asked them for permission to keep notes. If they clearly say yes, call the hafiza tool with hatirla=true; if they say no, call it with hatirla=false; if the answer is unclear, do not call it and do not insist. After their answer, move on to the practice: ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible, explain this practice in one sentence and start the first step.",
+};
+
 // Talimatın sonuna eklenen "Hafıza" bölümü. karneli: karnesi olan önceki provalar (yeniden eskiye).
 function hafizaMetni(dil, senaryo, karneli, hedefSatir, h, simdi) {
   const en = dil === "en";
@@ -466,6 +474,8 @@ async function hafizaHazirla(env, o, simdi) {
   }
   h.onceki = karneli.length;
   h.metin = hafizaMetni(o.dil, o.senaryo, karneli, (h.izinli && liste.find((x) => x.hedef && x.zaman !== h.zaman)) || null, h, simdi);
+  // Soru yalnız yeni provada sorulur (yeniden bağlanma ve yarım provaya dönüş sormaz): bölüm de yalnız o zaman eklenir.
+  if (h.sor && !o.devam && !h.yarim) h.metin = IZIN_NOTU[o.dil === "en" ? "en" : "tr"] + (h.metin ? "\n\n" + h.metin : "");
   return h;
 }
 
@@ -1352,7 +1362,7 @@ export class Oturum extends DurableObject {
             s.hafiza.kapali = false;
             s.hafiza.izinli = true;
             s.hafiza.sor = false;
-            cikti = { durum: "hatirlama_acik", aciklama: "Bu provanin karnesi ve sonrakiler saklanacak." };
+            cikti = { durum: "hatirlama_acik", aciklama: "This practice's report card and later ones will be kept.", sonraki: "Say so in one short sentence in the conversation language; if the practice has not started yet, start it now, otherwise carry on where you left off." };
           } else {
             await hafizaKapat(env, s.hafiza.kim);
             s.hafiza.kapali = true;
@@ -1361,7 +1371,7 @@ export class Oturum extends DurableObject {
             s.iz = [];
             s.karneVeri = null;
             s.hedef = null;
-            cikti = { durum: "silindi_ve_kapandi" };
+            cikti = { durum: "silindi_ve_kapandi", aciklama: "No notes are kept for this phone.", sonraki: "Say so in one short sentence in the conversation language; if the practice has not started yet, start it now, otherwise carry on where you left off." };
           }
           s.olay["hafiza_" + (hatirla ? "ac" : "kapat")] = 1;
         } catch (e) {
@@ -1381,6 +1391,7 @@ export class Oturum extends DurableObject {
       const h = s.hafiza && !s.hafiza.kapali ? s.hafiza : null;
       // Kabul yoksa koç ilk provada not tutmak için sorar (yeniden bağlanmada ve yarım provaya dönüşte sormaz).
       istekGonder(o.devam ? K.devam : h && h.yarim ? K.donus(h.yarimDk) : h && h.onceki ? K.ilkHafiza : h && h.sor ? K.ilkIzin : K.ilk);
+      if (h && h.sor && !o.devam && !h.yarim) s.olay.izin_soruldu = 1;
     };
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
