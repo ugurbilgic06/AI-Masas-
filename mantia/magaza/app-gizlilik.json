@@ -1,0 +1,16 @@
+{
+  "_not": "Mantia App Store 'App Privacy' yanıtları ve iOS PrivacyInfo.xcprivacy için tek kaynak. 21 Ara 2026 önerisi: Mirac'ın bilgisayarındaki oturum f6ba837 koduyla karşılaştırarak kurdu (Magaza-Kayitlari-2112.md satır 84). App Store Connect'e GİRİLMEDİ, yayımlanmadı: girmek ve yayınlamak Mirac'ın ayrı onayını ister. Değişirse PrivacyInfo.xcprivacy de değişmeli (uygulama/test/gizlilik-bildirimi.test.ts denetler). 'Bağlı' evet: cihaz kimliği, okuma kaydı, ülke, satın alma ve bildirim notu sunucuda cihaz kimliğiyle durur; görüntü, ses, ad ve harita özeti saklanmaz ama aynı oturumda gider ve Google 55 güne kadar tutabilir (temkinli seçim). IP adresi saklanmaz (tuzlu özeti 2 gün günlük sayaçta). Sensitive Info ve Hands yok: biyometrik şablon üretilmez, el ölçülmez. RevenueCat'in kendi bildirim dosyasına dokunulmaz.",
+  "izleme": false,
+  "turler": [
+    { "apple": "Photos or Videos", "anahtar": "PhotosorVideos", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Canlı okumada kamera kareleri ve yakın çekimler, el falı dahil" },
+    { "apple": "Audio Data", "anahtar": "AudioData", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Canlı okumadaki ses" },
+    { "apple": "Other User Content", "anahtar": "OtherUserContent", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "ProductPersonalization"], "not": "Yazılan soru ve hafıza notları, isteğe bağlı" },
+    { "apple": "Name", "anahtar": "Name", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "ProductPersonalization"], "not": "İlk ad, uyumda ikinci kişinin adı, isteğe bağlı" },
+    { "apple": "Other Data Types", "anahtar": "OtherDataTypes", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "ProductPersonalization"], "not": "Doğum yılı, harita özeti, ilişki türü, isteğe bağlı" },
+    { "apple": "Coarse Location", "anahtar": "CoarseLocation", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "IP'den çıkan ülke, okuma kaydında durur (eyalet ve şehir yalnız bölge kapısında anlık kullanılır, saklanmaz)" },
+    { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Abonelik ve dakika paketi olayları" },
+    { "apple": "Device ID", "anahtar": "DeviceID", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Uygulamanın ürettiği rastgele cihaz kimliği" },
+    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Okuma kayıtları: süre, tür, kare sayısı, kapanış" },
+    { "apple": "Customer Support", "anahtar": "CustomerSupport", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "'Report a problem' notu (en çok 500 karakter), cihaz kimliğiyle 30 gün, isteğe bağlı" }
+  ]
+}
