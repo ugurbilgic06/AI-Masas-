@@ -271,6 +271,17 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   d1(`DELETE FROM hafiza WHERE karne IS NULL AND iz IS NULL AND son < ${Date.now() - 5 * 60e3}`);
   yaz("izsiz ve karnesiz kayıt temizlikte gidiyor", d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(F)}'`)[0].n === 0);
 
+  // P) güvence: koç aracı çağırmadan "sildim" derse sunucu siler; "söylemeyi unuttum" silmez
+  const H = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  await prova({ cihaz: H, izin: 3 }, { karne: true });
+  p = await prova({ cihaz: H, izin: 3 }, { metin: "Kullanıcı diyor ki: unutkan" });
+  yaz("güvence: \"söylemeyi unuttum\" hafızayı silmiyor", (await hafizaGet(H)).provalar.length === 1 && !(await hafizaGet(H)).kapali);
+  p = await prova({ cihaz: H, izin: 3 }, { metin: "Kullanıcı diyor ki: araçsız unut" });
+  g = await hafizaGet(H);
+  const olayH = d1(`SELECT olay FROM oturum WHERE cihaz = '${H.slice(0, 12)}' ORDER BY basla DESC LIMIT 1`)[0];
+  yaz("güvence: araçsız \"sildim\" sonrası hafıza silindi ve kapandı", g.kapali && g.provalar.length === 0 && d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(H)}'`)[0].n === 0, JSON.stringify(g));
+  yaz("güvence oturum kaydında", olayH && /hafiza_kapat_guvence/.test(olayH.olay), olayH ? olayH.olay.slice(0, 80) : "");
+
   // L) yönetim sayfası
   const yon = await (await fetch(`${TABAN}/yonetim?kod=yerel`)).text();
   yaz("yönetim sayfasında hafıza satırı", /Koçun hafızası<\/h2><p>\d+ telefon, \d+ kabul/.test(yon), (yon.match(/Koçun hafızası<\/h2><p>[^<]*/) || [""])[0]);

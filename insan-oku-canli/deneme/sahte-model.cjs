@@ -132,6 +132,9 @@ function oturum(ws) {
       }
       // Koçun izin sorusu (ilk provada; komut "beni unut" sözünü de anar, o yüzden önce bakılır) ve kullanıcının yanıtı
       else if (/prova notlarını|keep their practice notes/i.test(m)) yanit("Merhaba! Başlamadan sorayım: bir dahaki sefere seni hatırlamam için prova notlarını saklayayım mı?");
+      // Gerçek modelde görülen hata: aracı çağırmadan "sildim" demek (sunucu güvencesi denenir)
+      else if (/araçsız unut/i.test(m)) yanit("Tamam, tüm notlarını sildim ve hafızamı kapattım.");
+      else if (/unutkan/i.test(m)) yanit("Söylemeyi unuttum, ellerini kadrajda tut.");
       else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/beni yine hatırla|remember me again/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: true } });
       else if (/^(evet|yes)\b/i.test(m.trim())) yanit("Harika.", { ad: "hafiza", arg: { hatirla: true } });

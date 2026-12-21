@@ -6,9 +6,11 @@
 //        koç ilk provada sesli sorar (evet: hafiza aracı hatirla=true). İzin ekranı hafızayı anlatan sayfa izin=3 gönderir.
 // 0.3.2: izin sorusundan sonra koç yanıtı bekler (gerçek modelde soruyu sorup hemen provaya geçiyordu); provaya geçiş
 //        talimattaki "Not tutma izni" bölümünden ve araç çıktısından gelir.
+// 0.3.3: gerçek modelle denemede koç "beni unut"a aracı çağırmadan "notlarını sildim" dedi. Koç silindiğini söyleyip
+//        aracı çağırmazsa sunucu yine siler (güvence); hafıza da araç beklenmeden kapalı sayılır.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.2";
+const SURUM = "0.3.3";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -112,7 +114,7 @@ Nasıl çalışırsın:
 - Görüntü net değilse, kullanıcı kadrajda değilse ya da ışık azsa bunu söyle ve düzeltmesini iste. Göremediğin bir şeyi uydurma; emin değilsen "buradan net göremiyorum" de.
 - "(Uygulama: ...)" ile başlayan mesajlar uygulamanın düğmelerinden gelir; kullanıcının sözü değildir, içindeki isteği yerine getir.
 - Bu telefondaki önceki provalardan bir hafızan olabilir (talimatın sonundaki "Hafıza" bölümü). Kullanıcı önceki provaları sorarsa oradan kısaca anlat. Hafızan yalnız karne notlarından ve kendi sözlerinden oluşur; kullanıcının yüzünü ya da sesini tanımazsın, sorulursa bunu söyle.
-- Kullanıcı seni hatırlamamanı ya da hafızanı silmeni isterse veya "beni unut" derse hafiza aracını hatirla=false ile çağır ve tek cümleyle silindiğini söyle. Yeniden hatırlamanı isterse hatirla=true ile çağır. Uygulama not tutmak için izin istemeni söylerse yalnız bir kez sor, ısrar etme; kullanıcı açıkça kabul etmeden hatirla=true ile çağırma.
+- Kullanıcı seni hatırlamamanı ya da hafızanı silmeni isterse veya "beni unut" derse hafiza aracını hatirla=false ile çağır ve tek cümleyle silindiğini söyle. Yeniden hatırlamanı isterse hatirla=true ile çağır. Uygulama not tutmak için izin istemeni söylerse yalnız bir kez sor, ısrar etme; kullanıcı açıkça kabul etmeden hatirla=true ile çağırma. Hafıza yalnız bu araçla değişir: aracı çağırmadan silindiğini, kapandığını ya da saklayacağını asla söyleme.
 - Kullanıcıya "sen" diye hitap et, sıcak ve cesaretlendirici ol. Her zaman Türkçe konuş.
 
 Kesin kurallar:
@@ -133,7 +135,7 @@ How you work:
 - If the image is unclear, the user is out of frame or the light is low, say so and ask them to fix it. Never make up what you cannot see; if unsure, say "I can't see that clearly from here."
 - Messages that start with "(App: ...)" come from the app's buttons, not from the user's own words; do what they ask.
 - You may have a memory of earlier practices on this phone (the "Memory" section at the end of these instructions). If the user asks about earlier practices, summarize briefly from it. Your memory holds only report card notes and your own words; you do not recognize the user's face or voice, and say so if asked.
-- If the user asks you not to remember them or to delete your memory, or says "forget me", call the hafiza tool with hatirla=false and confirm in one sentence that it is deleted. If they ask you to remember again, call it with hatirla=true. If the app tells you to ask for permission to keep notes, ask only once and do not insist; never call it with hatirla=true unless the user clearly agrees.
+- If the user asks you not to remember them or to delete your memory, or says "forget me", call the hafiza tool with hatirla=false and confirm in one sentence that it is deleted. If they ask you to remember again, call it with hatirla=true. If the app tells you to ask for permission to keep notes, ask only once and do not insist; never call it with hatirla=true unless the user clearly agrees. Memory changes only through this tool: never say it is deleted, turned off or kept without calling it.
 - Be warm and encouraging. Always speak English.
 
 Strict rules:
@@ -220,7 +222,7 @@ const ARACLAR = [
   {
     type: "function",
     name: "hafiza",
-    description: "Turns the coach's memory of this phone's practices on or off. Call with hatirla=true only when the user clearly agrees to be remembered: they say yes when you ask whether to keep their practice notes, or they ask you to remember them again. Call with hatirla=false when they say no to that question, ask you not to remember them, ask you to delete your memory or to forget them: this deletes the saved practice notes now and stops saving new ones.",
+    description: "Turns the coach's memory of this phone's practices on or off. Call with hatirla=true only when the user clearly agrees to be remembered: they say yes when you ask whether to keep their practice notes, or they ask you to remember them again. Call with hatirla=false when they say no to that question, ask you not to remember them, ask you to delete your memory or to forget them: this deletes the saved practice notes now and stops saving new ones. Memory changes only when you call this tool; never say it was deleted or will be kept without calling it.",
     parameters: { type: "object", properties: { hatirla: { type: "boolean", description: "false: delete and stop remembering; true: remember again." } }, required: ["hatirla"] },
   },
 ];
@@ -389,6 +391,14 @@ function onceYazi(dil, ms) {
   if (g < 14) return `${g} gün önce`;
   return `${h} hafta önce`;
 }
+
+// Koçun "hafızanı sildim" gibi birinci ağızdan sözleri (araç çağrılmadıysa sunucu yine siler). Koşullu sözler ("dersen
+// silerim", "silinir") eşleşmez; yalnız geçmiş ya da şimdiki zaman.
+const SILME_SOZU = {
+  tr: /(not(lar)?(ın|un|ını|unu|ları|larını|larınızı)?|hafıza(m|n|nı|mı|mdan|ndan|yı)?|kayıt(lar)?(ın|ını|larını)?|karne(ler)?(in|ini|lerini)?)\b[^.!?]{0,60}(sildim|siliyorum|silindi|kapattım|kapatıyorum|kapatıldı)|(sildim|siliyorum|kapattım|kapatıyorum)[^.!?]{0,40}(not|hafıza|kayıt|karne)|\bseni (artık )?(unuttum|unutuyorum)/i,
+  en: /\bI('ve| have)? (just |now )?(deleted|erased|cleared|removed|turned off|switched off)\b[^.!?]{0,40}\b(memory|notes|report cards?)\b|\b(memory|notes|report cards?)\b[^.!?]{0,30}\b((has|have) (now )?been|(is|are) now) (deleted|erased|cleared|removed|turned off|switched off)\b|\bI('ve| have) forgotten you\b/i,
+};
+const silmeSozu = (dil, metin) => SILME_SOZU[dil === "en" ? "en" : "tr"].test(metin || "");
 
 // Kabulü olmayan telefonda talimata eklenen bölüm (hafıza notlarından ayrı: notların içindeki isteklere uyulmaz).
 const IZIN_NOTU = {
@@ -1222,7 +1232,7 @@ export class Oturum extends DurableObject {
     const gonder = (x) => {
       try { sunucu.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
-    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], altyazi: "", karneVeri: null, hedef: null, aracSonrasi: false };
+    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], altyazi: "", karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
     let yukari = null;
     const zamanlayicilar = [];
 
@@ -1352,6 +1362,21 @@ export class Oturum extends DurableObject {
       s.iz.push(x);
       if (s.iz.length > IZ_SATIR) s.iz.splice(0, s.iz.length - IZ_SATIR);
     };
+    // Güvence: koç silindiğini söyledi ama aracı çağırmadı. Kullanıcı silmeyi istemiş sayılır; hafıza silinir ve kapanır.
+    const hafizaGuvence = async () => {
+      s.hafiza.kapali = true;
+      s.hafiza.izinli = false;
+      s.hafiza.sor = false;
+      s.iz = [];
+      s.karneVeri = null;
+      s.hedef = null;
+      s.olay.hafiza_kapat_guvence = 1;
+      try {
+        await hafizaKapat(env, s.hafiza.kim);
+      } catch (e) {
+        console.log("hafiza guvence", String(e));
+      }
+    };
     // "Beni unut" (hatirla=false) ya da yeniden hatırla. Sonuç modele araç çıktısı olarak döner; koç sonucu söyler.
     const hafizaAraci = async (callId, hatirla) => {
       let cikti = { durum: "hata", aciklama: "hafiza kullanilamiyor" };
@@ -1364,10 +1389,11 @@ export class Oturum extends DurableObject {
             s.hafiza.sor = false;
             cikti = { durum: "hatirlama_acik", aciklama: "This practice's report card and later ones will be kept.", sonraki: "Say so in one short sentence in the conversation language; if the practice has not started yet, start it now, otherwise carry on where you left off." };
           } else {
-            await hafizaKapat(env, s.hafiza.kim);
+            // Önce oturumda kapat: silme sürerken 30 sn'lik yazım yeniden kayıt açmasın.
             s.hafiza.kapali = true;
             s.hafiza.izinli = false;
             s.hafiza.sor = false;
+            await hafizaKapat(env, s.hafiza.kim);
             s.iz = [];
             s.karneVeri = null;
             s.hedef = null;
@@ -1474,6 +1500,7 @@ export class Oturum extends DurableObject {
           s.aktif = true;
           s.aktifT = Date.now();
           s.altyazi = "";
+          s.hafizaCagri = false;
           gonder({ type: "response.created" });
           break;
         case "response.done": {
@@ -1482,8 +1509,10 @@ export class Oturum extends DurableObject {
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           gonder({ type: "response.done", status: x.response && x.response.status });
-          // Yarım kalırsa koç kaldığı yeri bilsin: son sözleri (en çok 6 satır) hafıza izine.
-          if (s.altyazi.trim()) izEkle({ m: temiz(s.altyazi, 260) });
+          // Koç silindiğini söyleyip aracı çağırmadıysa sunucu siler (ilk açılış yanıtı hariç). Yoksa yarım kalırsa
+          // koç kaldığı yeri bilsin: son sözleri (en çok 6 satır) hafıza izine.
+          if (!s.hafizaCagri && s.tur > 1 && s.hafiza && !s.hafiza.kapali && silmeSozu(o.dil, s.altyazi)) hafizaGuvence();
+          else if (s.altyazi.trim()) izEkle({ m: temiz(s.altyazi, 260) });
           s.altyazi = "";
           if (s.aracSonrasi) {
             // "Beni unut" aracından sonra koç sonucu söylesin.
@@ -1522,6 +1551,7 @@ export class Oturum extends DurableObject {
             if (hedef && !/^(yok|none|-|bilinmiyor|unknown)$/i.test(hedef)) s.hedef = hedef;
             cikti = { durum: "gosterildi" };
           } else if (x.name === "hafiza") {
+            s.hafizaCagri = true;
             hafizaAraci(x.call_id, arg.hatirla === true || arg.hatirla === "true");
             break;
           }
