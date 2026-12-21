@@ -547,6 +547,26 @@ export function hafizaAyarla(acik: boolean) {
   kaydet();
 }
 
+/** Telefonda "hareketi azalt" seçili mi (seçiliyse döngüler oynamaz). */
+const hareketAzalt = (() => {
+  try {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+})();
+
+/** Hareketli görseller (tarif kapaklarının ve şefin kısa döngüleri) oynasın mı. */
+export const hareketAcik = (): boolean => kayit.ayar.hareket !== false && !hareketAzalt;
+
+/** Hesap'taki anahtar: telefon "hareketi azalt" diyorsa açık görünse de döngü oynamaz. */
+export const hareketAyari = (): boolean => kayit.ayar.hareket !== false;
+
+export function hareketAyarla(acik: boolean) {
+  kayit.ayar.hareket = acik;
+  kaydet();
+}
+
 /** Şefin notunu ekler; boşsa, aynısı varsa ya da hafıza kapalıysa false. */
 export function hafizayaEkle(not: string, tarif?: string): boolean {
   if (!hafizaAcik()) return false;

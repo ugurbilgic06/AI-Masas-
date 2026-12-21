@@ -1,20 +1,26 @@
 <script lang="ts">
   // Şefin yuvarlak yüzü. Şef konuşurken çevresinde yumuşak bir halka atar; hareketi azalt açıksa halka sabit durur.
-  import { sefYuzu, type Sef } from "../../icerik/sefler";
+  import { sefDongusu, sefYuzu, type Sef } from "../../icerik/sefler";
+  import { hareketAcik } from "../../cekirdek/uygulama.svelte";
+  import { dongu } from "../../cekirdek/dongu";
 
   let {
     sef,
     boyut = 44,
     konusuyor = false,
-    koyu = false
+    koyu = false,
+    hareketli = false
   }: {
     sef: Sef;
     boyut?: number;
     konusuyor?: boolean;
     koyu?: boolean;
+    /** Şef nefes alır, göz kırpar (4 sn'lik sessiz döngü); büyük yüzlerde kullanılır. */
+    hareketli?: boolean;
   } = $props();
 
   const yuz = $derived(sefYuzu(sef.id));
+  const video = $derived(hareketli && hareketAcik() ? sefDongusu(sef.id) : null);
 </script>
 
 <span
@@ -30,6 +36,11 @@
       height={boyut}
       draggable="false"
     />
+    {#if video}
+      {#key video}
+        <video class="dongu" src={video} muted playsinline loop preload="auto" disablepictureinpicture {@attach dongu}></video>
+      {/key}
+    {/if}
   {:else}
     <b>{sef.ad.charAt(0)}</b>
   {/if}
@@ -78,6 +89,25 @@
     --ic: var(--kamera);
     --harf: var(--kamera-vurgu);
     --zemin: var(--kamera-plaka);
+  }
+
+  img,
+  .dongu {
+    grid-area: 1 / 1;
+  }
+
+  .dongu {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms var(--egri);
+  }
+
+  .dongu:global(.oynuyor) {
+    opacity: 1;
   }
 
   img {

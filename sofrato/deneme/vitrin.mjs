@@ -127,20 +127,32 @@ await cek("hesap");
 await motor(() => { window.__sofrato.ui.panel = null; });
 await bekle(500);
 
-// Pişirme sırasında adımlar paneli
-await tarifeGit("mercimek-corbasi");
-await bekle(500);
-await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
-await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
-await bekle(800);
-await page.getByRole("button", { name: /Şefi çağır/ }).first().click();
-await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 15000 });
-await bekle(800);
-await motor(() => { window.__sofrato.ui.panel = "adimlar"; });
-await bekle(900);
-await cek("adimlar");
-await motor(() => { window.__sofrato.ui.panel = null; window.__sofrato.ders.etkin.bitir(null, "kullanici"); });
-await bekle(1200);
+// Pişirme sırasında adımlar paneli (olmazsa ekran atlanır, betik sürer)
+try {
+  await tarifeGit("mercimek-corbasi");
+  await bekle(500);
+  await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
+  // Yarım kalan pişirme Hazırlık'ı atlayıp doğrudan bağlanabilir (kaldığın yerden devam).
+  await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli" || [...document.querySelectorAll("button")].some((b) => /Şefi çağır|Kaldığın yerden devam et/.test(b.textContent || "")), null, { timeout: 30000 });
+  const cagir = page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ });
+  if (await cagir.count()) {
+    await bekle(800);
+    await cagir.first().click();
+  }
+  await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 15000 });
+  await bekle(800);
+  await motor(() => { window.__sofrato.ui.panel = "adimlar"; });
+  await bekle(900);
+  await cek("adimlar");
+  await motor(() => { window.__sofrato.ui.panel = null; window.__sofrato.ders.etkin.bitir(null, "kullanici"); });
+  await bekle(1200);
+} catch (e) {
+  console.log("adımlar ekranı atlandı:", String(e.message || e).split("\n")[0]);
+  await page.screenshot({ path: `${CIKTI}/hata-adimlar.png` });
+  no = 12;
+  await motor(() => { const s = window.__sofrato; s.ui.panel = null; s.ders.etkin?.bitir(null, "kullanici"); });
+  await bekle(800);
+}
 
 // Tarif bitti: kutlama ekranı (sonuç doğrudan yazılır)
 await motor(() => {

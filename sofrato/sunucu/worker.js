@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.8.2";
+const SURUM = "0.8.3";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -69,6 +69,7 @@ const TURLER = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
   ".webmanifest": "application/manifest+json",
   ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
@@ -79,7 +80,7 @@ const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", 
 // Site (tanıtım ve tarif sayfaları) için yazı tipleri, görseller ve tarif fotoğrafları
 const ACIK_KLASOR = ["/fontlar/", "/site/", "/tarifler/"];
 const acikMi = (yol) => ACIK_DOSYA.has(yol) || ACIK_KLASOR.some((k) => yol.startsWith(k));
-const SAKLAMA = { ".html": "no-cache", ".woff2": "public, max-age=2592000, immutable", ".jpg": "public, max-age=86400", ".png": "public, max-age=86400", ".svg": "public, max-age=86400", ".css": "public, max-age=3600" };
+const SAKLAMA = { ".html": "no-cache", ".woff2": "public, max-age=2592000, immutable", ".jpg": "public, max-age=86400", ".png": "public, max-age=86400", ".svg": "public, max-age=86400", ".css": "public, max-age=3600", ".mp4": "public, max-age=604800" };
 const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost"; // yerel deneme düzeni uygulamayı tarayıcıda açar
 const KISA_YOL = {
   "/": "/index.html",
@@ -489,7 +490,7 @@ const ana = {
       if (yol === "/robots.txt") return robots();
       if (yol === "/sitemap.xml") return await siteHaritasi(env);
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
-      return await statik(env, yol, yerelMi(url));
+      return await statik(env, yol, yerelMi(url), req.headers.get("Range"));
     } catch (e) {
       console.log("hata", yol, String(e && e.stack || e));
       return json({ ok: false, hata: "Sunucu hatası" }, 500);
@@ -749,7 +750,7 @@ async function siteHaritasi(env) {
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
 
-async function statik(env, yol, yerel = false) {
+async function statik(env, yol, yerel = false, aralik = null) {
   yol = KISA_YOL[yol] || yol;
   if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
   const uz = yol.slice(yol.lastIndexOf("."));
@@ -771,7 +772,34 @@ async function statik(env, yol, yerel = false) {
         ? "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'"
         : "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
     );
+  // Tarif kapaklarının döngüleri (≤200 KB): iPhone'da video oynatıcı bayt aralığı (206) ister.
+  if (uz === ".mp4") return aralikliYanit(await r.arrayBuffer(), h, aralik);
   return new Response(r.body, { status: 200, headers: h });
+}
+
+/** Range: bytes=a-b isteğine 206, aralıksız isteğe 200; tek aralık yeterli (Safari ve Android böyle ister). */
+function aralikliYanit(govde, h, aralik) {
+  const boy = govde.byteLength;
+  h.set("Accept-Ranges", "bytes");
+  const m = /^bytes=(\d*)-(\d*)$/.exec((aralik || "").trim());
+  if (!m || (!m[1] && !m[2])) {
+    h.set("Content-Length", String(boy));
+    return new Response(govde, { status: 200, headers: h });
+  }
+  let bas, son;
+  if (m[1]) {
+    bas = Number(m[1]);
+    son = m[2] ? Math.min(Number(m[2]), boy - 1) : boy - 1;
+  } else {
+    bas = Math.max(0, boy - Number(m[2]));
+    son = boy - 1;
+  }
+  if (!(bas <= son && bas < boy)) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${boy}`, "Accept-Ranges": "bytes" } });
+  }
+  h.set("Content-Range", `bytes ${bas}-${son}/${boy}`);
+  h.set("Content-Length", String(son - bas + 1));
+  return new Response(govde.slice(bas, son + 1), { status: 206, headers: h });
 }
 
 async function ipKimligi(req, env) {

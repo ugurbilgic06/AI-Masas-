@@ -1,17 +1,25 @@
 <script lang="ts">
   import { yerel } from "../../dil/dil";
   import type { Tarif } from "../../icerik/tipler";
-  import { tarifFoto } from "../../icerik/gorseller";
+  import { tarifFoto, tarifVideo } from "../../icerik/gorseller";
+  import { hareketAcik } from "../../cekirdek/uygulama.svelte";
+  import { dongu } from "../../cekirdek/dongu";
 
   let {
     tarif,
     kare = null,
-    konum = "50% 50%"
+    konum = "50% 50%",
+    hareketli = false
   }: {
     tarif: Tarif;
     kare?: string | null;
     konum?: string;
+    /** Kapağın 4 sn'lik döngüsü fotoğrafın üstünde oynasın (tarif sayfası gibi tek büyük görselde). */
+    hareketli?: boolean;
   } = $props();
+
+  let bozukVideo = $state<string | null>(null);
+  let video = $derived(tarifVideo(tarif));
 
   let bozukKare = $state<string | null>(null);
   let bozukFoto = $state<string | null>(null);
@@ -50,6 +58,23 @@
         onerror={() => yuklenemedi(url)}
       />
     {/key}
+    {#if hareketli && video && video !== bozukVideo && !kullaniciKaresi && hareketAcik()}
+      {const v = $derived(video)}
+      {#key v}
+        <video
+          class="dongu"
+          src={v}
+          muted
+          playsinline
+          loop
+          preload="metadata"
+          disablepictureinpicture
+          style:object-position={konum}
+          onerror={() => (bozukVideo = v)}
+          {@attach dongu}
+        ></video>
+      {/key}
+    {/if}
   {:else}
     <div class="baski">
       {#each [0, 1] as yon}
@@ -129,6 +154,22 @@
 
   img {
     object-fit: cover;
+  }
+
+  /* Döngü ilk karesi oynayınca fotoğrafın üstüne yumuşakça gelir (ilk karesi fotoğrafın kendisi). */
+  .dongu {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 700ms var(--egri);
+  }
+
+  .dongu:global(.oynuyor) {
+    opacity: 1;
   }
 
   .baski {

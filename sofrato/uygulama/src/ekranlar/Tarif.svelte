@@ -134,7 +134,7 @@
 >
   <div class="tarif-icerik">
     <div class="kapak">
-      <TarifGorsel tarif={p} {kare} />
+      <TarifGorsel tarif={p} {kare} hareketli />
       <button class="ikon-dugme geri" aria-label={t("Geri")} onclick={geri}>
         <Simge ad="geri" boyut={25} />
       </button>

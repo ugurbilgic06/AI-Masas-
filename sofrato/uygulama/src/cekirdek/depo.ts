@@ -37,6 +37,8 @@ export type Ayar = {
   sef?: string;
   /** Şefin hafızası: false ise şef önceki pişirmeleri bilmez ve not almaz (varsayılan açık). */
   hafiza?: boolean;
+  /** Hareketli görseller: false ise tarif kapakları ve şefin yüzü fotoğraf olarak durur (varsayılan açık). */
+  hareket?: boolean;
 };
 export type Kayit = {
   cihaz: string;

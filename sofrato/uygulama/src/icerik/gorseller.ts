@@ -15,6 +15,64 @@ const FOTO: Record<string, string> = Object.fromEntries(
 export const tarifFoto = (p: Pick<Tarif, "id" | "foto">): string | null =>
   FOTO[p.id] ?? (p.foto ? `${API}/tarifler/${encodeURIComponent(p.id)}.jpg` : null);
 
+/** Kapağının 4 saniyelik hareketli döngüsü olan tarifler (sunucuda web/tarifler/video/<kimlik>.mp4). */
+const VIDEOLU = new Set([
+  "aglio-olio",
+  "ayva-receli",
+  "balli-susamli-tavuk",
+  "brokoli-corbasi",
+  "carbonara",
+  "cikolatali-sufle",
+  "cilbir",
+  "citir-derili-levrek",
+  "ev-pizzasi",
+  "firinda-butun-tavuk",
+  "firinda-nohut-sebze",
+  "firinda-palamut",
+  "firinda-tavuk-patates",
+  "fransiz-omleti",
+  "hunkar-begendi",
+  "ic-pilav",
+  "iki-kisilik-pankek",
+  "irmik-helvasi",
+  "kadinbudu-kofte",
+  "karnabahar-yemegi",
+  "karniyarik",
+  "kisir",
+  "kuru-fasulye",
+  "lahana-tursusu",
+  "lahmacun",
+  "magnolia",
+  "mantarli-risotto",
+  "manti",
+  "menemen",
+  "mercimek-corbasi",
+  "mercimek-koftesi",
+  "ordek-gogsu",
+  "peynirli-pogaca",
+  "pirinc-pilavi",
+  "pisi",
+  "portakal-receli",
+  "salatalik-salatasi",
+  "san-sebastian-cheesecake",
+  "sogan-dograma",
+  "spoonful",
+  "sutlac",
+  "tavuk-sote",
+  "tavuk-tikka-masala",
+  "tavuklu-pad-thai",
+  "tepsi-ekmegi",
+  "tereyagli-antrikot",
+  "tiramisu-bardak",
+  "yumurta-haslama",
+  "zeytinyagli-taze-fasulye",
+  "zeytinyagli-yaprak-sarma",
+]);
+
+/** Tarif kapağının döngüsü: sessiz, 4 sn, ilk ve son karesi fotoğrafın kendisi. Yoksa null. */
+export const tarifVideo = (p: Pick<Tarif, "id">): string | null =>
+  VIDEOLU.has(p.id) ? `${API}/tarifler/video/${encodeURIComponent(p.id)}.mp4` : null;
+
 /** Adımın örnek fotoğrafı (sunucuda, adımda foto: true varsa). i adımın sırası, 0'dan başlar. */
 export const adimFoto = (p: Pick<Tarif, "id" | "adimlar">, i: number): string | null =>
   p.adimlar[i]?.foto ? `${API}/tarifler/adim/${encodeURIComponent(p.id)}-${i + 1}.jpg` : null;

@@ -10,6 +10,11 @@ const YUZ: Record<string, string> = Object.fromEntries(
 );
 
 // Ses örnekleri: şefin canlı sesiyle (aynı ses adı) kısa bir tanışma cümlesi; Türkçe ve İngilizce.
+const donguDosyalari = import.meta.glob("../varliklar/sefler/*.mp4", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const DONGU: Record<string, string> = Object.fromEntries(
+  Object.entries(donguDosyalari).map(([yol, adres]) => [yol.slice(yol.lastIndexOf("/") + 1, -4), adres]),
+);
+
 const sesDosyalari = import.meta.glob("../varliklar/sefler/ses/*.mp3", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const SES: Record<string, string> = Object.fromEntries(
   Object.entries(sesDosyalari).map(([yol, adres]) => [yol.slice(yol.lastIndexOf("/") + 1, -4), adres]),
@@ -60,6 +65,9 @@ export function sefBul(id?: string | null): Sef {
 
 /** Şefin yüzü (paketteki görsel); yoksa null, bileşen baş harfi gösterir. */
 export const sefYuzu = (id: string): string | null => YUZ[id] ?? null;
+
+/** Şefin 4 sn'lik sessiz döngüsü (nefes, göz kırpma); ilk ve son karesi yüz fotoğrafı. Yoksa null. */
+export const sefDongusu = (id: string): string | null => DONGU[id] ?? null;
 
 /** Şefin ses örneği: Türkçe arayüzde Türkçe, diğer dillerde İngilizce. Yoksa null. */
 export const sefSesi = (id: string): string | null => SES[`${id}-${turkceMi() ? "tr" : "en"}`] ?? null;

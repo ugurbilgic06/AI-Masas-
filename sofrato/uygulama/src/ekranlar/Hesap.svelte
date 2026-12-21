@@ -2,7 +2,7 @@
   import { t, dil, DILLER, turkceMi } from "../dil/dil";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hafizaAcik, hafizaAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
@@ -196,6 +196,11 @@
           {/each}
         </span>
       </div>
+      <button class="satir" role="switch" aria-checked={hareketAyari()} onclick={() => hareketAyarla(!hareketAyari())}>
+        <span class="dolgu"> {t("Hareketli görseller")} <small>{t("Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.")}</small>
+        </span>
+        <span class={["anahtar", { acik: hareketAyari() }]} aria-hidden="true"><i></i></span>
+      </button>
       {#if !turkceMi()}
         <div class="satir">
           <span class="dolgu">{t("Ölçüler")} <small>{olcuSistemi() === "abd" ? t("Bardak (cup), ons ve °F") : t("Gram, mililitre ve °C")}</small></span>
