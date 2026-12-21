@@ -1229,13 +1229,15 @@
      "baslik": "まな板を固定する",
      "anlatim": "まな板が滑らないよう、下に湿らせたふきんを敷きます。包丁はよく研いでおきましょう。切れ味が悪いと刃が滑って怪我の原因になります。",
      "kontrol": "まな板は動かず、しっかりと安定していますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "半分に切って皮をむく",
      "anlatim": "玉ねぎの頭（芽の側）を切り落とし、根元は残しておきます。根元から頭に向かって縦半分に切り、皮をむきます。",
      "kontrol": "根元部分は残っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "「猫の手」で持つ",
@@ -1248,20 +1250,23 @@
      "baslik": "縦に切れ目を入れる",
      "anlatim": "玉ねぎの切り口を下にして置きます。根元まで切り離さないよう手前で止めながら、縦に細かく切れ目を入れていきます。",
      "kontrol": "切れ目の間隔は均等で、根元はつながったままですか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "角切りにしていく",
      "anlatim": "今度は切れ目に対して直角になるよう、端から根元に向かって細かくスライスします。きれいなみじん切りが落ちてきます。根元まで来たら止めます。",
      "kontrol": "角切りの大きさは大体揃っていますか？",
      "hedef": "均一なみじん切り",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "仕上がりを見せる",
      "anlatim": "刻んだ玉ねぎをカメラに近づけて見せてください。シェフがサイズをチェックします。",
      "kontrol": "粒の大きさは揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "たっぷりのぬるま湯に塩ひとつまみを加え、米を20分間浸します。これで加熱中に米粒が割れるのを防ぎます。",
      "kontrol": "米はしっかり浸水していますか？",
      "hedef": "20分",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "洗って水気を切る",
      "anlatim": "水が澄むまで3〜4回水洗いし、ざるに上げてしっかり水気を切ります。",
      "kontrol": "最後のすすぎ水は澄んでいますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒める",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "湯を加える",
      "anlatim": "熱湯と塩を加えます。水分量は米の1.5倍です。一度だけさっと混ぜ、その後は触らないようにします。沸騰したら一番弱火にしてフタを閉めます。",
      "kontrol": "沸騰しましたか？火は一番弱火になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "水分を吸わせる",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "蒸らす",
@@ -6807,7 +6817,8 @@
      "kontrol": "パラパラに仕上がりましたか？カメラに見せてください。",
      "hedef": "15分",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "卵を溶きほぐす",
      "anlatim": "卵に塩ひとつまみを加え、黄身と白身がしっかり混ざり均一になるまで、泡立てないようにフォークで30〜40秒ほどよく溶きほぐします。",
      "kontrol": "白身の塊が残らず、均一に混ざっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "フライパンを温める",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "かき混ぜながら火を通す",
      "anlatim": "卵液を一気に流し入れます。フライパンを揺すりながら、スパチュラで素早く小さな円を描くようにかき混ぜ、細かくクリーミーなスクランブル状にします。",
      "kontrol": "細かくやわらかな半熟状になり、表面はまだしっとり濡れていますか？",
      "hedef": "30〜45秒",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "表面を整えて固める",
      "anlatim": "表面がまだ少し濡れている状態でかき混ぜるのをやめます。卵をフライパン全体に薄く平らに広げ、底面を10〜15秒ほど固めます。焼き色がつかないようにしてください。",
      "kontrol": "底面が固まり、焼き色はついていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "オムレツを巻く",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "仕上げて盛り付ける",
@@ -6972,7 +6988,8 @@
      "baslik": "お湯を沸かす",
      "anlatim": "小鍋に卵がしっかりかぶるくらいの水を入れ、沸騰させます。沸騰したら少し火を弱め、優しくふつふつと沸く状態にします。",
      "kontrol": "お湯がふつふつと沸いていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "卵を入れる",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "茹で時間を選ぶ",
      "anlatim": "とろとろ半熟なら6分（白身は固まり黄身はとろとろ）、ねっとり半熟なら8分（黄身がやわらかくゼリー状）、固ゆでなら10〜11分（黄身まで火が通って黒ずまない状態）。",
      "kontrol": "お好みの硬さはどれですか？タイマーはセットできましたか？",
      "hedef": "6分、8分、または10〜11分",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "氷水にとる",
      "anlatim": "時間が経ったらすぐに卵を取り出して氷水に入れ、2〜3分冷やします。余熱で火が通るのを防ぎ、殻がむきやすくなります。",
      "kontrol": "卵をしっかり氷水につけましたか？",
      "hedef": "2〜3分",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "殻をむく",
      "anlatim": "卵の丸みのある広い方を調理台に軽く打ちつけてヒビを入れ、手のひらで転がして全体に細かくヒビを入れます。流水にあてながら、薄皮の下からつるんとむきます。",
      "kontrol": "薄皮ごとつるんときれいにむけましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "茹で加減を確認する",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "まな板を固定する",
      "anlatim": "まな板の下に湿らせたふきんを敷き、調理台の縁と平行になるよう目の前に置きます。上から押しても滑らないようにしてください。",
      "kontrol": "まな板はしっかり固定されていますか？押しても滑りませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "柄を握る",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "猫の手にする",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "安定する面を作る",
      "anlatim": "にんじんを縦半分に切り、切り口を下にしてまな板に置きます。丸い野菜がまな板の上で転がらないようにしましょう。",
      "kontrol": "にんじんは切り口を下にして、安定して置かれていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "リズミカルに薄切りにする",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "仕上がりを見せる",
      "anlatim": "スライスしたにんじんをまな板の上に並べ、カメラに近づけて見せてください。",
      "kontrol": "スライスの厚みは均一ですか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "にんじんの皮をむき、両端を切り落とします。5〜6cmの長さに切り分けましょう。",
      "kontrol": "それぞれの長さはおおよそ揃っていますか？",
      "hedef": "5〜6cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "平らな面を作る",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "薄切りにする",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "重ねる",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "千切りにする",
      "anlatim": "重ねた束を端から2〜3ミリ幅で細長く切っていき、細いスティック状にします。",
      "kontrol": "マッチ棒のように細く、太さは均一ですか？",
      "hedef": "2×2mmの千切り",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "仕上がりを見せる",
      "anlatim": "千切りにしたにんじんを一握り分まな板の上に広げ、カメラに近づけて見せてください。",
      "kontrol": "太さと長さは均一に揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "小麦粉を炒める",
      "anlatim": "小麦粉を加え、木べらで絶えず混ぜながら1〜2分炒めます。粉っぽさを飛ばしつつ、色は白いまま保ちましょう。",
      "kontrol": "粉とバターがなめらかなペースト状になりましたか？淡い黄色を保っていますか？",
      "hedef": "1〜2分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "牛乳を少しずつ加える",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "とろみをつける",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "味を調える",
      "anlatim": "塩、黒こしょう、ナツメグひとつまみを加えて混ぜ、味見をします。",
-     "kontrol": "塩気はちょうどよいですか？"
+     "kontrol": "塩気はちょうどよいですか？",
+     "foto": true
     },
     {
      "baslik": "とろみを見せる",
      "anlatim": "スプーンでソースを少しすくい、ゆっくりと鍋に戻しながら、その流れ落ちる様子をカメラに見せてください。",
      "kontrol": "ダマがなく、ツヤのあるなめらかなとろみになっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "まとめる",
      "anlatim": "ボウルに小麦粉、ドライイースト、塩を入れて混ぜ合わせます。ぬるま湯とオリーブオイルを加え、粉っぽさがなくなるまで手でひとまとめにします。",
      "kontrol": "ボウルに粉っぽさは残っていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "作業台に出す",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "押して、折り、回す",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ウィンドウテスト",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "丸める",
      "anlatim": "生地の端を下へ巻き込むようにして、表面をなめらかに丸めます。油を薄く塗ったボウルに入れ、ラップなどをかぶせて温かい場所に置き、2倍の大きさになるまで発酵させます。",
      "kontrol": "生地の表面がつるんと張っていますか？",
      "hedef": "2倍の大きさ（約1時間）",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "お皿を選ぶ",
      "anlatim": "料理に対して大きめで、平らなシンプルな器を選びます。お皿全体の約3分の1は余白として残すようにします。",
      "kontrol": "お皿は清潔で、料理に対して十分な大きさがありますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "メインを配置する",
      "anlatim": "メインの料理をお皿の中央より少し手前、自分に近い側に置きます。お皿のフチに当たらないようにしてください。",
      "kontrol": "メインは手前にあり、フチに触れていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "高さを出す",
      "anlatim": "ご飯やピュレをスプーンでこんもりと盛り、そこにメインを立てかけるように置きます。高さを出すことで、立体感のある美しい一皿になります。",
      "kontrol": "高さが出ていますか？平べったくなっていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "彩りと奇数ルール",
      "anlatim": "野菜や付け合わせは、3個や5個など奇数の数でバランスよく配置します。ハーブ類は最後に、料理に合うものを少量だけ添えます。",
      "kontrol": "色のバランスは良いですか？付け合わせの数は奇数になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースは計算して添える",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "フチを拭いて完成",
      "anlatim": "お皿のフチを湿らせたキッチンペーパーでさっと拭き取ります。カメラの少し斜め上・正面からお皿を見せてみましょう。",
      "kontrol": "フチはきれいですか？お皿に心地よい余白がありますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

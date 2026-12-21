@@ -1229,13 +1229,15 @@
      "baslik": "固定砧板",
      "anlatim": "在砧板下方垫一块湿布以防滑动。确保刀刃锋利；钝刀容易打滑而切到手。",
      "kontrol": "砧板固定好了吗，会滑动吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "对半切开并去皮",
      "anlatim": "切掉洋葱的茎端，保留根部。从根部到茎端对半切开，剥去外皮。",
      "kontrol": "根部还保留着吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "猫爪手势",
@@ -1248,20 +1250,23 @@
      "baslik": "切竖刀",
      "anlatim": "将半个洋葱切面朝下平放。朝着根部方向切出细密的竖刀，但注意不要切断根部。",
      "kontrol": "刀口间距均匀吗，根部还连着吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切成洋葱丁",
      "anlatim": "现在与刚才的刀口垂直，从顶端向根部切出薄片，细小的洋葱丁就会自然散落。切到根部时停下。",
      "kontrol": "洋葱丁大小大致均匀吗？",
      "hedef": "切成均匀的小丁",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "展示成果",
      "anlatim": "将切好的洋葱靠近镜头展示，让大厨检查一下大小。",
      "kontrol": "切块的大小均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "将米浸泡在充足的温水中，加入一撮盐，静置20分钟。这样煮制时米粒不易断碎。",
      "kontrol": "米完全浸入水中了吗？",
      "hedef": "20分钟",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "冲洗沥干",
      "anlatim": "淘洗大米3-4次，直到水变清澈，然后在滤勺中彻底沥干水分。",
      "kontrol": "最后淘米的水清澈了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒米",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加水加盐",
      "anlatim": "加入热水和盐（水量严格按照米量的1.5倍）。轻轻搅匀一次，之后就不要再翻动。水煮沸后立即转至最小火，盖上锅盖。",
      "kontrol": "水开了吗？火力调到最小了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "收汁煮透",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "保温焖香",
@@ -6807,7 +6817,8 @@
      "kontrol": "米饭粒粒分明了吗？展示给镜头看看。",
      "hedef": "15分钟",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "打散鸡蛋",
      "anlatim": "将鸡蛋加入少许盐，用叉子打散30-40秒，直至蛋黄与蛋白完全融合、颜色均匀。不要打出大量泡沫。",
      "kontrol": "没有残留的蛋白条絮、颜色均匀了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "热锅",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "边搅拌边煎",
      "anlatim": "倒入蛋液。用刮刀快速画小圈搅拌，同时轻轻晃动平底锅，让蛋液形成细小嫩滑的蛋碎凝块。",
      "kontrol": "形成了细小柔软的蛋碎、表面依然湿润吗？",
      "hedef": "30-45秒",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "摊平定型",
      "anlatim": "当表面仍稍有湿润时停止搅拌。将蛋液在锅中抹平，让底部受热定型10-15秒。底部切勿煎出焦色。",
      "kontrol": "底部已经定型且没有焦色吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "卷起成形",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -6972,7 +6988,8 @@
      "baslik": "烧开水",
      "anlatim": "在小汤锅中加入足量能轻松没过鸡蛋的水并烧开。随后稍微调小火力，保持微沸状态。",
      "kontrol": "水烧开了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "放入鸡蛋",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "选择熟度",
      "anlatim": "溏心流心蛋煮6分钟：蛋白刚凝固，蛋黄呈流动状。半熟溏心蛋煮8分钟：蛋黄软嫩如啫喱。全熟蛋煮10-11分钟：蛋黄完全凝固且边缘不发青灰。",
      "kontrol": "你想要哪种熟度？计时器设置好了吗？",
      "hedef": "6分钟、8分钟或10-11分钟",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "浸入冰水",
      "anlatim": "时间一到，立即将鸡蛋捞出放入冰水中浸泡2-3分钟。这样可以中止余热受热，而且更容易剥壳。",
      "kontrol": "鸡蛋泡在冰水里了吗？",
      "hedef": "2-3分钟",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "剥壳",
      "anlatim": "将鸡蛋较圆的一头在台面上轻敲出裂痕，用手掌轻轻按压滚动压碎蛋壳。在流动的细水下，顺着内膜轻松揭去蛋壳。",
      "kontrol": "蛋壳能连同薄膜一起轻松脱落吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "固定砧板",
      "anlatim": "在砧板下铺一块湿抹布，将砧板平放在操作台边缘前方。用力按压时砧板不应滑动。",
      "kontrol": "砧板稳固吗？用力按压时会滑动吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "握住刀柄",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "猫爪手势",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切出平整底面",
      "anlatim": "将胡萝卜纵向切成两半，切面朝下平放在砧板上。圆形的食材不应在砧板上滚动。",
      "kontrol": "胡萝卜切面朝下平放稳当了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "摇摆切片",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "展示成果",
      "anlatim": "将切好的薄片在砧板上一字排开，凑近镜头展示。",
      "kontrol": "切片的厚度均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "胡萝卜削皮，切去两头。切成5-6厘米长的小段。",
      "kontrol": "各段长度大致相同吗？",
      "hedef": "5-6厘米",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "修出平面",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切薄片",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "叠放薄片",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切细丝",
      "anlatim": "顺着长度方向，同样以2-3毫米的间距切下，切成均匀的细丝。",
      "kontrol": "切出的细丝像火柴棍一样细且粗细均匀吗？",
      "hedef": "2×2毫米细丝",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "展示成果",
      "anlatim": "把切好的细丝抓一把铺在砧板上，凑近镜头展示。",
      "kontrol": "粗细和长度均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒面粉",
      "anlatim": "加入面粉，用木勺不断翻炒1-2分钟。去除生面粉味，同时保持浅色。",
      "kontrol": "面粉和黄油形成顺滑的面糊了吗？颜色是浅黄色吗？",
      "hedef": "1-2分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "少量多次加入牛奶",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "熬出浓稠质感",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "调味",
      "anlatim": "加入盐、黑胡椒和一小撮肉豆蔻粉，搅拌均匀后尝一尝味道。",
-     "kontrol": "咸淡合适吗？"
+     "kontrol": "咸淡合适吗？",
+     "foto": true
     },
     {
      "baslik": "展示流动质感",
      "anlatim": "用勺子舀起一些酱汁缓缓倒回锅中；对着镜头展示其流淌状态。",
      "kontrol": "酱汁流淌时光亮顺滑吗？是否有结块？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "混合成团",
      "anlatim": "在碗中混合面粉、酵母和盐。加入温水和油，用手翻拌揉合，直至看不到干粉。",
      "kontrol": "碗里还有干面粉吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "移至操作台",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "推、折、转",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "手套膜测试",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "收圆发酵",
      "anlatim": "把边缘往底部收拢，将面团整理成表面光滑的圆球。放入抹了油的碗中，盖好，在温暖处发酵至两倍大。",
      "kontrol": "面团表面光滑紧致吗？",
      "hedef": "两倍大（约1小时）",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "选对餐盘",
      "anlatim": "根据菜品选择一个尺寸稍大、平整且款式简约的盘子。盘中大约留出三分之一的空白区域。",
      "kontrol": "盘子干净吗？对这道菜来说尺寸够大吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "放置主菜",
      "anlatim": "把主菜摆在盘子中心稍微靠前、正对你的位置。注意不要紧挨着盘子边缘。",
      "kontrol": "主菜在靠前的位置吗？有没有碰到盘边？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "营造层次感",
      "anlatim": "用勺子将米饭或果泥堆成紧凑的小山，把主菜倚靠在上面。立体的层次能让摆盘瞬间灵动起来。",
      "kontrol": "盘里的菜肴有立体高度吗，还是全都平铺着？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "色彩与单数原则",
      "anlatim": "搭配蔬菜或配菜时采用单数，摆放三件或五件。最后点缀少许香草，最好选用菜品中本身用到的新鲜绿植。",
      "kontrol": "色彩平衡吗？配菜的数量是单数吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "精致淋酱",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "擦边收尾与展示",
      "anlatim": "用湿润的厨房纸巾擦净盘边。将盘子稍微向前倾斜，以俯拍微仰的角度展示在镜头前。",
      "kontrol": "盘边干净吗？盘中是否有舒适的呼吸留白？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

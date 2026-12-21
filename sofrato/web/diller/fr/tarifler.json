@@ -1229,13 +1229,15 @@
      "baslik": "Stabiliser la planche",
      "anlatim": "Place un chiffon humide sous la planche pour qu'elle ne glisse pas. Assure-toi que ton couteau soit bien aiguisé : une lame émoussée glisse et blesse.",
      "kontrol": "La planche est-elle bien stable et ne bouge-t-elle pas ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Couper en deux et éplucher",
      "anlatim": "Coupe la pointe de la tige de l'oignon, mais garde le talon intact. Coupe-le en deux de la racine à la pointe, puis retire la peau.",
      "kontrol": "Le talon de la racine est-il toujours en place ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "La prise en pince",
@@ -1248,20 +1250,23 @@
      "baslik": "Entailles verticales",
      "anlatim": "Pose le demi-oignon, face plate contre la planche. Réalise de fines entailles verticales jusqu'à la racine, mais sans la couper.",
      "kontrol": "Les entailles sont-elles régulières et le talon intact ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Émincer en petits dés",
      "anlatim": "Tranche maintenant finement dans le sens perpendiculaire aux entailles, de la pointe vers la racine : de petits dés vont se former. Arrête-toi quand tu arrives au talon.",
      "kontrol": "Les dés ont-ils tous à peu près la même taille ?",
      "hedef": "dés réguliers",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Montrer le résultat",
      "anlatim": "Montre l'oignon coupé de près face à la caméra pour que le chef puisse évaluer la taille des morceaux.",
      "kontrol": "Les morceaux sont-ils bien réguliers ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Fais tremper le riz dans un grand volume d'eau tiède avec une pincée de sel pendant 20 minutes. Ainsi, les grains ne se casseront pas à la cuisson.",
      "kontrol": "Le riz est-il bien immergé dans l'eau ?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Rincer et égoutter",
      "anlatim": "Rince le riz 3 à 4 fois jusqu'à ce que l'eau soit bien claire, puis égoutte-le soigneusement dans une passoire.",
      "kontrol": "L'eau du dernier rinçage est-elle bien limpide ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nacrer le riz",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ajouter l'eau",
      "anlatim": "Verse l'eau chaude et ajoute le sel ; compte 1,5 fois le volume du riz. Mélange une seule fois, puis n'y touche plus. Dès l'ébullition, baisse au feu le plus doux et couvre.",
      "kontrol": "L'eau bout-elle, le feu est-il au minimum ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Laisser absorber le liquide",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Laisser reposer",
@@ -6807,7 +6817,8 @@
      "kontrol": "Le riz est-il bien égrainé ? Montre-le à la caméra.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Bats les œufs",
      "anlatim": "Bats les œufs avec une pincée de sel à la fourchette pendant 30 à 40 secondes, jusqu'à ce que les jaunes et les blancs soient parfaitement homogènes et d'une couleur uniforme. Ne fais pas mousser.",
      "kontrol": "Il n'y a plus de filaments blancs, la couleur est bien uniforme ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fais chauffer la poêle",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cuis en remuant",
      "anlatim": "Verse les œufs. Remue rapidement en formant de petits cercles avec la spatule, tout en secouant la poêle de l'autre main. De petits grumeaux crémeux doivent se former.",
      "kontrol": "De petits grumeaux tendres se sont formés et la surface est encore humide ?",
      "hedef": "30-45 sec",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisse et fige",
      "anlatim": "Pendant que la surface est encore légèrement baveuse, arrête de remuer. Répartis l'œuf uniformément dans la poêle et laisse prendre le fond pendant 10 à 15 secondes. Le dessous ne doit pas colorer.",
      "kontrol": "Le dessous a pris sans prendre de couleur ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Roule l'omelette",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sers",
@@ -6972,7 +6988,8 @@
      "baslik": "Fais bouillir l'eau",
      "anlatim": "Fais bouillir dans une petite casserole suffisamment d'eau pour recouvrir facilement les œufs. Baisse ensuite un peu le feu pour maintenir un léger frémissement.",
      "kontrol": "L'eau bout-elle ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Plonge les œufs",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Choisis la durée de cuisson",
      "anlatim": "Pour un œuf à la coque, 6 minutes : blanc pris, jaune coulant. Pour un œuf mollet, 8 minutes : jaune fondant et crémeux. Pour un œuf dur, 10-11 minutes : jaune entièrement cuit mais sans cerclage gris-vert.",
      "kontrol": "Quelle cuisson souhaites-tu ? Le minuteur est-il lancé ?",
      "hedef": "6, 8 ou 10-11 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Plonge dans l'eau glacée",
      "anlatim": "Le temps écoulé, transfère immédiatement les œufs dans l'eau glacée et laisse reposer 2 à 3 minutes. Cela stoppe la cuisson et facilite l'écalage.",
      "kontrol": "Les œufs sont-ils dans l'eau glacée ?",
      "hedef": "2-3 min",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Écale",
      "anlatim": "Tapote l'œuf par son extrémité large sur le plan de travail pour le fissurer, puis fais-le rouler sous la paume pour briser la coquille. Écale sous un filet d'eau en glissant les doigts sous la fine membrane.",
      "kontrol": "La coquille se détache-t-elle facilement avec la membrane ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vérifie la cuisson",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Cale la planche",
      "anlatim": "Place un chiffon humide sous la planche et pose-la devant toi, parallèle au bord du plan de travail. Elle ne doit pas bouger si tu appuies dessus.",
      "kontrol": "La planche est-elle bien stable, ou glisse-t-elle quand tu appuies ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prends le manche",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "La main en griffe",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Crée une base stable",
      "anlatim": "Coupe la carotte en deux dans la longueur et pose le côté plat sur la planche. Les légumes ronds ne doivent pas rouler sous le couteau.",
      "kontrol": "La carotte repose-t-elle bien sur son côté plat, sans bouger ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Émince en balancier",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Montre le résultat",
      "anlatim": "Aligne les rondelles sur la planche et montre-les de près à la caméra.",
      "kontrol": "L'épaisseur des tranches est-elle bien régulière ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Épluche la carotte et pare les deux extrémités. Coupe-la en tronçons de 5 à 6 centimètres de long.",
      "kontrol": "Les tronçons sont-ils à peu près de la même longueur ?",
      "hedef": "5-6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Crée une base plane",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Émince finement",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Empile les tranches",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Taille les bâtonnets",
      "anlatim": "Coupe la pile dans la longueur à intervalles de 2 à 3 millimètres pour obtenir de fins bâtonnets.",
      "kontrol": "Les bâtonnets sont-ils réguliers et fins comme des allumettes ?",
      "hedef": "bâtonnets de 2×2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Montre le résultat",
      "anlatim": "Étale une poignée de bâtonnets sur la planche et montre-les de près à la caméra.",
      "kontrol": "L'épaisseur et la longueur sont-elles bien régulières ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cuis la farine",
      "anlatim": "Ajoute la farine et cuis-la 1 à 2 minutes en remuant sans arrêt à la cuillère en bois. L'odeur de farine crue doit disparaître sans que le mélange ne colore.",
      "kontrol": "La farine et le beurre forment-ils une pâte lisse d'un jaune bien pâle ?",
      "hedef": "1-2 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Verse le lait petit à petit",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fais épaissir",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Assaisonne",
      "anlatim": "Ajoute le sel, le poivre noir et une pincée de noix de muscade, mélange bien et goûte.",
-     "kontrol": "L'assaisonnement en sel est-il bien équilibré ?"
+     "kontrol": "L'assaisonnement en sel est-il bien équilibré ?",
+     "foto": true
     },
     {
      "baslik": "Montre le nappant",
      "anlatim": "Prends un peu de sauce avec la cuillère et fais-la couler doucement ; montre le filet à la caméra.",
      "kontrol": "La sauce coule-t-elle de façon fluide et brillante, sans aucun grumeau ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Rassembler",
      "anlatim": "Mélange la farine, la levure et le sel dans le saladier. Ajoute l'eau et l'huile, puis rassemble la pâte à la main jusqu'à ce qu'il ne reste plus de farine sèche.",
      "kontrol": "Reste-t-il de la farine sèche dans le saladier ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Passer sur le plan de travail",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pousser, replier, tourner",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Le test du voile",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Former une boule",
      "anlatim": "Forme une boule bien lisse en ramenant les bords vers le dessous. Dépose-la dans un récipient huilé, couvre-la et laisse lever dans un endroit tiède jusqu'à ce qu'elle double de volume.",
      "kontrol": "Le dessus de la pâte est-il bien lisse et tendu ?",
      "hedef": "le double de volume (environ 1 h)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Choisir l'assiette",
      "anlatim": "Choisis une assiette large, plate et sobre, adaptée à ton plat. Environ un tiers de l'assiette doit rester vide.",
      "kontrol": "L'assiette est-elle propre et assez grande par rapport au plat ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Placer l'élément principal",
      "anlatim": "Dépose l'élément principal un peu en avant du centre de l'assiette, de ton côté. Il ne doit pas toucher le bord de l'assiette.",
      "kontrol": "L'élément principal est-il bien devant, sans toucher le bord ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Donner du volume",
      "anlatim": "Forme un dôme bien net avec le riz ou la purée à l'aide d'une cuillère, puis adosse l'élément principal contre. La hauteur donne immédiatement de la vie à l'assiette.",
      "kontrol": "Y a-t-il du relief dans l'assiette, ou tout est-il à plat ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Couleur et nombre impair",
      "anlatim": "Dispose les légumes ou la garniture en nombre impair : trois ou cinq pièces. Termine par une touche de verdure, avec modération, en utilisant une herbe déjà présente dans le plat.",
      "kontrol": "Les couleurs sont-elles harmonieuses ? La garniture est-elle en nombre impair ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Doser la sauce avec précision",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nettoyer les bords et présenter",
      "anlatim": "Essuie le bord de l'assiette avec un morceau de papier absorbant humide. Montre l'assiette à la caméra légèrement du dessus et de face.",
      "kontrol": "Les bords sont-ils impeccables ? L'assiette respire-t-elle avec assez d'espace vide ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

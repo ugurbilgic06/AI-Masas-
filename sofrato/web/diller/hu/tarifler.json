@@ -1229,13 +1229,15 @@
      "baslik": "Rögzítsd a deszkát",
      "anlatim": "Tegyél egy nedves konyharuhát a vágódeszka alá, hogy ne csúszkáljon. A késed legyen nagyon éles; az életlen kés könnyen megcsúszik és sérülést okoz.",
      "kontrol": "Stabil a vágódeszka, nem csúszik?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd félbe és hámozd meg",
      "anlatim": "Vágd le a hagyma szár felőli végét, de a gyökérvéget hagyd meg. Vágd félbe a gyökértől a szárig, majd húzd le a héját.",
      "kontrol": "Ép maradt a gyökérvég?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Karomtartás",
@@ -1248,20 +1250,23 @@
      "baslik": "Függőleges vágások",
      "anlatim": "Fektesd a fél hagymát a vágott felével lefelé. Vágj bele vékony függőleges csíkokat egészen a gyökérig, de anélkül, hogy átvágnád a gyökeret.",
      "kontrol": "Egyenletesek a vágások, és a gyökér még egyben tartja?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd kockákra",
      "anlatim": "Most a vágásokra merőlegesen, a szár végétől a gyökér felé haladva szeleteld fel finoman; apró kockák fognak lehullani. Ha eléred a gyökeret, állj meg.",
      "kontrol": "Nagyjából egyforma méretűek a kockák?",
      "hedef": "egyenletes kockák",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mutasd az eredményt",
      "anlatim": "Tartsd a felkockázott hagymát közel a kamerához, hogy a séf ellenőrizhesse a méretét.",
      "kontrol": "Egyenletes méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Áztasd a rizst bőséges langyos vízben egy csipet sóval 20 percig. Így a szemek főzés közben nem fognak összetörni.",
      "kontrol": "Ellepte a víz a rizst?",
      "hedef": "20 perc",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Mosd meg és csepegtesd le",
      "anlatim": "Mosd át a rizst 3-4 alkalommal, amíg a víz teljesen tiszta nem lesz, majd szűrőben alaposan csepegtesd le.",
      "kontrol": "Teljesen tiszta az utolsó öblítővíz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a vizet",
      "anlatim": "Öntsd hozzá a forró vizet és a sót; a folyadék mennyisége a rizs másfélszerese legyen. Keverd meg egyszer, azután már ne nyúlj hozzá. Amikor felforrt, vedd a lángot a legkisebbre, és fedd le.",
      "kontrol": "Felforrt a víz, és a legkisebbre vetted a lángot?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd készre",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
@@ -6807,7 +6817,8 @@
      "kontrol": "Szépen peregnek a rizsszemek? Mutasd meg a kamerának.",
      "hedef": "15 perc",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Verd fel a tojásokat",
      "anlatim": "Verd fel a tojásokat egy csipet sóval villával 30-40 másodpercig, amíg a sárgája és a fehérje teljesen egynemű nem lesz. Ne habosítsd.",
      "kontrol": "Nem maradtak benne fehérjefoszlányok, teljesen egynemű?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Melegítsd fel a serpenyőt",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd kevergetve",
      "anlatim": "Öntsd bele a tojást. A spatulával gyors, apró köröket leírva kevergesd, miközben a serpenyőt rázogatod. Képződjenek apró, krémes rögök.",
      "kontrol": "Kialakultak az apró, lágy rögök, és a felülete még nedves?",
      "hedef": "30-45 mp",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simítsd el és hagyd összeállni",
      "anlatim": "Amikor a felülete még kissé nedves, hagyd abba a keverést. Egyenletesen simítsd el a tojást a serpenyőben, hogy az alja 10-15 másodperc alatt összeálljon. Az alja ne kapjon színt.",
      "kontrol": "Összeállt az alja anélkül, hogy megbarnult volna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Teker hengerbe",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -6972,7 +6988,8 @@
      "baslik": "Forralj vizet",
      "anlatim": "Egy kis lábasban forralj fel annyi vizet, amennyi kényelmesen ellepi a tojásokat. Ezután vedd lejjebb a lángot, hogy a víz csak gyöngyözzön.",
      "kontrol": "Forr a víz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tedd be a tojásokat",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Válaszd ki a főzési időt",
      "anlatim": "Lágytojáshoz 6 perc: a fehérje megszilárdult, a sárgája folyós. Félkeményhez (viaszoshoz) 8 perc: a sárgája krémes és lágy. Keménytojáshoz 10-11 perc: a sárgája teljesen átsült, de nincs zöldes gyűrűje.",
      "kontrol": "Milyen állagút szeretnél? Beállítottad az időzítőt?",
      "hedef": "6, 8 vagy 10-11 perc",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Tedd jeges vízbe",
      "anlatim": "Ha letelt az idő, azonnal tedd a tojásokat jeges vízbe, és hagyd benne 2-3 percig. Így megáll a főzési folyamat, és a héj könnyen leválik majd.",
      "kontrol": "A tojások a jeges vízben vannak?",
      "hedef": "2-3 perc",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Pucold meg",
      "anlatim": "Ütögesd a tojás szélesebbik végét a pulthoz, majd a tenyered alatt görgetve törd meg a héját. Folyó víz alatt, a belső hártya alá nyúlva pucold meg.",
      "kontrol": "A héj a hártyával együtt könnyen leválik?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az állagot",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Rögzítsd a deszkát",
      "anlatim": "Tegyél egy nedves konyharuhát a vágódeszka alá, és helyezd a deszkát a pult szélével párhuzamosan magad elé. Ha rányomsz, nem szabad elmozdulnia.",
      "kontrol": "Stabil a vágódeszka, vagy elcsúszik, ha rányomsz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fogd meg a markolatot",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Alakíts ki karmot",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hozz létre stabil alapot",
      "anlatim": "Vágd a répát hosszában ketté, és fektesd a vágási felületével a deszkára. A kerek zöldségeknek nem szabad elgurulniuk a vágódeszkán.",
      "kontrol": "A répa stabilan áll a vágási felületén?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Szeletelj ringató mozdulattal",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mutasd az eredményt",
      "anlatim": "Rendezd el a szeleteket egymás mellett a vágódeszkán, és mutasd meg őket közelről a kamerának.",
      "kontrol": "Egyenletes a szeletek vastagsága?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Hámozd meg a répát, és vágd le mindkét végét. Vágd fel körülbelül 5-6 centiméteres darabokra.",
      "kontrol": "Körülbelül egyforma hosszúak a darabok?",
      "hedef": "5-6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készíts egyenes felületet",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Szeleteld vékonyra",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Helyezd egymásra",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vágd csíkokra",
      "anlatim": "A felhalmozott szeleteket ismét 2-3 milliméteres közökkel vágd végig hosszában, hogy vékony csíkokat kapj.",
      "kontrol": "Gyufaszál vastagságúak és egyenletesek a csíkok?",
      "hedef": "2×2 mm-es csíkok",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mutasd az eredményt",
      "anlatim": "Teríts szét egy marék csíkot a vágódeszkán, és mutasd meg őket közelről a kamerának.",
      "kontrol": "Egyenletes a vastagságuk és a hosszuk?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pirítsd le a lisztet",
      "anlatim": "Add hozzá a lisztet, és fakanállal folyamatosan kevergetve pirítsd 1-2 percig. A nyers lisztillatnak el kell tűnnie, de a színe maradjon világos.",
      "kontrol": "A liszt és a vaj sima pasztát alkot, és a színe világossárga maradt?",
      "hedef": "1-2 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fokozatosan add hozzá a tejet",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sűrítsd be",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ízesítsd",
      "anlatim": "Adj hozzá sót, fekete borsot és egy csipet szerecsendiót, keverd össze, majd kóstold meg.",
-     "kontrol": "Megfelelő a sóssága?"
+     "kontrol": "Megfelelő a sóssága?",
+     "foto": true
     },
     {
      "baslik": "Mutasd meg az állagát",
      "anlatim": "Meríts ki egy keveset a kanállal, majd lassan csurgasd vissza; mutasd meg a kamerának az állagát.",
      "kontrol": "Fényesen és selymesen folyik a mártás, vagy látszanak benne csomók?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Állítsd össze",
      "anlatim": "Keverd össze a tálban a lisztet, az élesztőt és a sót. Add hozzá a vizet és az olajat, majd kézzel gyúrd össze, amíg már nem marad száraz liszt.",
      "kontrol": "Maradt még száraz liszt a tálban?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tedd a munkalapra",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nyomd, hajtsd, fordítsd",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ablakpróba",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Formázz gombócot",
      "anlatim": "A széleket alulra hajtva formázz sima felületű gombócot a tésztából. Tedd egy kiolajozott tálba, takard le; meleg helyen keleszd, amíg a duplájára nem nő.",
      "kontrol": "A tészta teteje sima és feszes?",
      "hedef": "duplájára (kb. 1 óra)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Válaszd ki a tányért",
      "anlatim": "Válassz az ételhez képest tágas, lapos és letisztult tányért. A tányér körülbelül egyharmada maradjon üresen.",
      "kontrol": "Tiszta a tányér, és elég nagy az ételhez mérten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Helyezd el a fő elemet",
      "anlatim": "Tedd a fő elemet a tányér közepétől kicsit előrébb, a feléd eső oldalra. Ügyelj rá, hogy ne érjen a tányér pereméhez.",
      "kontrol": "A fő elem elöl van, és nem ér a peremhez?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adj neki magasságot",
      "anlatim": "Halmozz fel kanállal egy adag rizst vagy pürét, és támaszd neki a fő elemet. A magasság élettel telivé teszi a tányért.",
      "kontrol": "Van magassága a tálalásnak, vagy minden teljesen lapos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Szín és páratlan számok",
      "anlatim": "A zöldségeket vagy a köretet páratlan számban – három vagy öt darabban – helyezd el. A zöldfűszert legutoljára tedd rá, mértékkel, olyat választva, ami magában az ételben is szerepel.",
      "kontrol": "Harmóniában vannak a színek, és páratlan számú a köret?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adagold finoman a mártást",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tisztítsd meg a peremet és mutasd meg",
      "anlatim": "Töröld át a tányér peremét egy nedves papírtörlővel. Mutasd meg a tányért a kamerának kicsit felülről és szemből.",
      "kontrol": "Tiszta a perem, és maradt szellős tér a tányéron?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

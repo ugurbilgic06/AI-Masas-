@@ -1229,13 +1229,15 @@
      "baslik": "Asegura la tabla",
      "anlatim": "Coloca un paño húmedo debajo de la tabla para que no se resbale. Asegúrate de que el cuchillo esté bien afilado; un cuchillo sin filo resbala y puede cortar.",
      "kontrol": "¿La tabla está firme y no se desliza?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Corta por la mitad y pela",
      "anlatim": "Corta el extremo del tallo de la cebolla, dejando intacta la raíz. Córtala por la mitad de la raíz al tallo y pélala.",
      "kontrol": "¿La raíz sigue intacta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Agarre en garra",
@@ -1248,20 +1250,23 @@
      "baslik": "Cortes verticales",
      "anlatim": "Coloca media cebolla con la parte plana hacia abajo. Haz cortes verticales finos hasta llegar a la raíz, pero sin cortarla del todo.",
      "kontrol": "¿Los cortes están espaciados uniformemente y la raíz sigue entera?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pica en cubitos",
      "anlatim": "Ahora, de forma perpendicular a los cortes y avanzando desde la punta hacia la raíz, corta rodajas finas; caerán cubitos pequeños. Detente al llegar a la raíz.",
      "kontrol": "¿Los cubitos tienen más o menos el mismo tamaño?",
      "hedef": "cubos uniformes",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Muestra el resultado",
      "anlatim": "Muestra la cebolla picada de cerca a la cámara para que el chef pueda evaluar el tamaño.",
      "kontrol": "¿Los trozos son de tamaño uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Pon el arroz en abundante agua tibia con una pizca de sal durante 20 minutos. Así los granos no se romperán al cocinarse.",
      "kontrol": "¿El arroz está bien sumergido en el agua?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Lava y escurre",
      "anlatim": "Lávalo 3-4 veces hasta que el agua salga transparente y escúrrelo muy bien en un colador.",
      "kontrol": "¿El agua del último lavado salió limpia y transparente?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofríe",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Agrega el líquido",
      "anlatim": "Añade el agua caliente y la sal; la proporción es 1,5 veces la medida de arroz. Remueve una sola vez y no vuelvas a tocarlo. Cuando rompa a hervir, baja el fuego al mínimo y tapa.",
      "kontrol": "¿El agua hirvió y el fuego está al mínimo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deja absorber el agua",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deja reposar",
@@ -6807,7 +6817,8 @@
      "kontrol": "¿El arroz quedó suelto grano a grano? Muéstralo a la cámara.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Bate los huevos",
      "anlatim": "Bate los huevos con una pizca de sal usando un tenedor durante 30-40 segundos, hasta que la yema y la clara se integren por completo en un color uniforme. No hagas espuma.",
      "kontrol": "¿No quedan hebras de clara y el color es uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Calienta la sartén",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cocina removiendo",
      "anlatim": "Vierte los huevos. Remueve rápidamente con la espátula haciendo pequeños círculos mientras sacudes la sartén. Deben formarse grumos muy finos y cremosos.",
      "kontrol": "¿Se han formado grumos pequeños y suaves, y la superficie sigue húmeda?",
      "hedef": "30-45 s",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Alisa y asienta",
      "anlatim": "Deja de remover cuando la superficie aún esté un poco húmeda. Distribuye el huevo de manera uniforme por la sartén y deja que la base cuaje durante 10-15 segundos. No debe tomar color.",
      "kontrol": "¿Ha cuajado la base sin dorarse?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enrolla la tortilla",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirve",
@@ -6972,7 +6988,8 @@
      "baslik": "Hierve el agua",
      "anlatim": "Pon a hervir en una olla pequeña suficiente agua para cubrir bien los huevos. Luego baja un poco el fuego para mantener un hervor suave.",
      "kontrol": "¿El agua está hirviendo suavemente?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Introduce los huevos",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Elige el tiempo de cocción",
      "anlatim": "Para pasados por agua, 6 minutos: clara cuajada y yema líquida. Para mollet, 8 minutos: yema tierna y cremosa como gelatina. Para duros, 10-11 minutos: yema totalmente cocida pero sin borde verdoso.",
      "kontrol": "¿Qué punto buscas? ¿Activaste el temporizador?",
      "hedef": "6, 8 o 10-11 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Pásalos a agua helada",
      "anlatim": "En cuanto termine el tiempo, pasa los huevos de inmediato al agua con hielo y déjalos 2-3 minutos. Esto detiene la cocción y ayuda a pelarlos fácilmente.",
      "kontrol": "¿Están los huevos en el agua helada?",
      "hedef": "2-3 min",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Pélalos",
      "anlatim": "Golpea el huevo por el extremo más ancho sobre la encimera y hazlo rodar suavemente con la palma para quebrar la cáscara. Pélalo bajo un chorro de agua, levantando la membrana.",
      "kontrol": "¿Se desprende la cáscara con facilidad junto con la membrana?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Comprueba el punto",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Fija la tabla",
      "anlatim": "Coloca un paño húmedo debajo de la tabla y ponla frente a ti, paralela al borde de la mesada. Al presionar no debe moverse.",
      "kontrol": "¿La tabla está firme? ¿Se desliza al hacer presión?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sujeta el mango",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mano en garra",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Crea una base estable",
      "anlatim": "Corta la zanahoria por la mitad a lo largo y apoya la parte plana sobre la tabla. El vegetal no debe rodar.",
      "kontrol": "¿La zanahoria está apoyada sobre el lado plano y se queda quieta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Corta con movimiento oscilante",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Muestra el resultado",
      "anlatim": "Acomoda las rodajas una al lado de la otra sobre la tabla y muéstralas de cerca a la cámara.",
      "kontrol": "¿Las rodajas tienen un grosor uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Pela la zanahoria y retira los dos extremos. Córtala en trozos de 5-6 cm de largo.",
      "kontrol": "¿Los trozos tienen más o menos la misma longitud?",
      "hedef": "5-6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Haz una base plana",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Corta láminas finas",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Apila las láminas",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Corta los bastones",
      "anlatim": "Corta la pila a lo largo con una separación de 2-3 milímetros para obtener bastones finos.",
      "kontrol": "¿Los bastones son tan finos como cerillas y todos iguales?",
      "hedef": "bastones de 2×2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Muestra el resultado",
      "anlatim": "Esparce un puñado de bastones sobre la tabla y muéstralos de cerca a la cámara.",
      "kontrol": "¿El grosor y la longitud son uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tuesta la harina",
      "anlatim": "Añade la harina y cocina durante 1-2 minutos revolviendo constantemente con la cuchara de madera. El olor a harina cruda debe desaparecer, pero el color debe quedar claro.",
      "kontrol": "¿La harina y la mantequilla formaron una pasta suave? ¿Tiene un color rubio claro?",
      "hedef": "1-2 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Agrega la leche poco a poco",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dale el punto justo",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Condimenta",
      "anlatim": "Agrega sal, pimienta negra y una pizca de nuez moscada; mezcla bien y prueba.",
-     "kontrol": "¿El punto de sal está bien?"
+     "kontrol": "¿El punto de sal está bien?",
+     "foto": true
     },
     {
      "baslik": "Muestra la textura",
      "anlatim": "Toma un poco de salsa con la cuchara y déjala caer despacio; muestra la caída ante la cámara.",
      "kontrol": "¿La salsa cae suave y brillante? ¿Quedó libre de grumos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Integra",
      "anlatim": "Mezcla la harina, la levadura y la sal en el bol. Añade el agua y el aceite, e integra con la mano hasta que no quede harina seca.",
      "kontrol": "¿Queda harina seca en el bol?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pasa a la mesa",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Empuja, pliega, gira",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prueba de la membrana",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bolea",
      "anlatim": "Lleva los bordes hacia abajo para formar una bola lisa. Colócala en un bol aceitado, cúbrela y déjala levar en un lugar cálido hasta que duplique su tamaño.",
      "kontrol": "¿La superficie de la masa está lisa y tensa?",
      "hedef": "el doble de tamaño (aprox. 1 hora)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Elige el plato",
      "anlatim": "Elige un plato grande, plano y sencillo en función de la comida. Aproximadamente un tercio del plato debe quedar libre.",
      "kontrol": "¿Está limpio el plato y es lo bastante grande para la comida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Coloca el elemento principal",
      "anlatim": "Pon el elemento principal un poco por delante del centro del plato, hacia ti. No dejes que toque el borde.",
      "kontrol": "¿El elemento principal está al frente y sin tocar el borde?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aporta altura",
      "anlatim": "Forma un montículo compacto con el arroz o el puré usando una cuchara y apoya el elemento principal sobre él. La altura le da vida al plato.",
      "kontrol": "¿Tiene altura el plato o está todo plano?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Color y números impares",
      "anlatim": "Coloca las verduras o la guarnición en número impar, en tres o cinco piezas. Añade las hierbas frescas al final, en poca cantidad y usando una hierba presente en la receta.",
      "kontrol": "¿Hay armonía de colores? ¿La guarnición está en número impar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Añade la salsa con control",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Limpia el borde y presenta",
      "anlatim": "Limpia el borde del plato con papel de cocina húmedo. Muestra el plato a la cámara con una ligera inclinación desde arriba y de frente.",
      "kontrol": "¿Están limpios los bordes? ¿Hay espacio libre para que el plato respire?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

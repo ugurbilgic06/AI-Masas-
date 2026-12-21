@@ -1229,13 +1229,15 @@
      "baslik": "Secure the board",
      "anlatim": "Place a damp cloth under your cutting board so it doesn't slip. Make sure your knife is sharp; a dull knife slips and cuts.",
      "kontrol": "Is the board secure and not slipping?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Halve and peel",
      "anlatim": "Trim off the stem end of the onion, leaving the root end intact. Cut it in half through the root, then peel off the skin.",
      "kontrol": "Is the root end still intact?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "The claw grip",
@@ -1248,20 +1250,23 @@
      "baslik": "Vertical cuts",
      "anlatim": "Place the onion half cut-side down. Make thin vertical cuts toward the root, stopping just before cutting through the root.",
      "kontrol": "Are the cuts evenly spaced and is the root still intact?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dice into cubes",
      "anlatim": "Now slice thinly across the cuts, working from the stem end toward the root; small cubes will fall away. Stop when you reach the root.",
      "kontrol": "Are the cubes roughly the same size?",
      "hedef": "even cubes",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Show the result",
      "anlatim": "Hold the diced onion up close to the camera so the chef can check the size.",
      "kontrol": "Are the pieces uniform in size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Soak the rice in plenty of warm water with a pinch of salt for 20 minutes. This keeps the grains from breaking while cooking.",
      "kontrol": "Is the rice soaking in water?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Rinse and drain",
      "anlatim": "Rinse 3-4 times until the water runs clear, then drain thoroughly in a fine-mesh strainer.",
      "kontrol": "Does the final rinse water run clear?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the water",
      "anlatim": "Add the hot water and salt; the ratio is 1.5 times the volume of rice. Stir once, then leave it alone. Once it boils, reduce the heat to the lowest setting and cover with the lid.",
      "kontrol": "Has the water boiled and is the heat on low?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Absorb the liquid",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest and steam",
@@ -6807,7 +6817,8 @@
      "kontrol": "Are the grains fluffy and separate? Show the camera.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Beat the eggs",
      "anlatim": "Whisk the eggs with a pinch of salt using a fork for 30-40 seconds, just until the yolks and whites are completely blended into a uniform color. Do not let them foam.",
      "kontrol": "Are there no white streaks left, completely uniform in color?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Heat the skillet",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook while stirring",
      "anlatim": "Pour in the eggs. Stir rapidly with the spatula in small circular motions while shaking the pan. Aim for tiny, creamy curds.",
      "kontrol": "Have small, soft curds formed while the surface is still wet?",
      "hedef": "30-45 sec",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Smooth and set",
      "anlatim": "Stop stirring while the surface is still slightly wet. Spread the eggs evenly across the skillet and let the underside set for 10-15 seconds. The bottom should not take on any color.",
      "kontrol": "Has the bottom set without taking on any color?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Roll and fold",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -6972,7 +6988,8 @@
      "baslik": "Boil the water",
      "anlatim": "Bring enough water to a boil in a small saucepan to easily submerge the eggs. Then lower the heat slightly to maintain a gentle simmer.",
      "kontrol": "Is the water at a gentle simmer?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lower the eggs in",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Choose your time",
      "anlatim": "6 minutes for soft-boiled: set whites, runny yolk. 8 minutes for medium-boiled: soft and jammy yolk. 10-11 minutes for hard-boiled: fully cooked yolk with no green ring.",
      "kontrol": "Which doneness do you want? Is the timer set?",
      "hedef": "6, 8, or 10-11 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Transfer to an ice bath",
      "anlatim": "As soon as the time is up, transfer the eggs immediately into the ice water and let them sit for 2-3 minutes. This stops the cooking and makes them easy to peel.",
      "kontrol": "Are the eggs in the ice water?",
      "hedef": "2-3 min",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Peel",
      "anlatim": "Tap the wide end of the egg on the counter to crack it, then gently roll it in your palm to break up the shell. Peel under cold running water, getting underneath the membrane.",
      "kontrol": "Is the shell coming off easily along with the membrane?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Check the doneness",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Secure the board",
      "anlatim": "Place a damp cloth under your cutting board and set the board in front of you, parallel to the edge of the counter. It should not budge when pressed.",
      "kontrol": "Is the board completely stable, or does it slip when pressed?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grip the blade",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Form the claw",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Create a flat base",
      "anlatim": "Cut the carrot in half lengthwise and place the cut side flat on the board. Round vegetables should never roll around on your board.",
      "kontrol": "Is the carrot resting firmly on its flat cut side without wobbling?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Slice with a rocking motion",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Show your cuts",
      "anlatim": "Line up the slices side by side on the board and hold them up close to the camera.",
      "kontrol": "Are the slices uniform in thickness?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Peel the carrot and trim off both ends. Cut it into 2-inch (5–6 cm) sections.",
      "kontrol": "Are the sections roughly the same length?",
      "hedef": "5–6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Square off one side",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Slice thinly",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stack the planks",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cut into matchsticks",
      "anlatim": "Slice lengthwise through the stack at 2–3 mm intervals to create thin matchsticks.",
      "kontrol": "Are the batons matchstick-thin and uniform?",
      "hedef": "2×2 mm matchsticks",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Show your cuts",
      "anlatim": "Spread a handful of matchsticks across the board and show them close to the camera.",
      "kontrol": "Are they uniform in thickness and length?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the flour",
      "anlatim": "Add the flour and cook, stirring constantly with a wooden spoon, for 1–2 minutes. The raw flour smell should disappear while keeping the color pale.",
      "kontrol": "Did the flour and butter form a smooth, pale-yellow paste?",
      "hedef": "1–2 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Whisk in the milk gradually",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Simmer to thicken",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Season",
      "anlatim": "Add salt, black pepper, and a pinch of ground nutmeg. Stir well and taste.",
-     "kontrol": "Is the seasoning just right?"
+     "kontrol": "Is the seasoning just right?",
+     "foto": true
     },
     {
      "baslik": "Check the consistency",
      "anlatim": "Scoop up a spoonful and slowly drizzle it back in; show the pour to the camera.",
      "kontrol": "Does the sauce flow glossy and smooth, with zero lumps?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Bring it together",
      "anlatim": "Mix the flour, yeast, and salt in a bowl. Add the water and oil, and bring it together with your hands until no dry flour remains.",
      "kontrol": "Is there any dry flour left in the bowl?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Transfer to the counter",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Push, fold, turn",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Windowpane test",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Shape into a ball",
      "anlatim": "Shape the dough into a smooth ball by tucking the edges underneath. Place it in an oiled bowl, cover it, and let it rise in a warm spot until doubled in size.",
      "kontrol": "Is the top of the dough smooth and taut?",
      "hedef": "doubled in size (about 1 hour)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Choose the plate",
      "anlatim": "Choose a flat, simple plate that is large relative to the food. About one-third of the plate should remain empty.",
      "kontrol": "Is the plate clean and large enough for the meal?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Place the main element",
      "anlatim": "Place the main element slightly forward of the center of the plate, facing you. Make sure it doesn't touch the rim.",
      "kontrol": "Is the main element in front and not touching the rim?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add height",
      "anlatim": "Spoon the rice or mashed potatoes into a neat mound, then lean the main element against it. Height brings a plate to life.",
      "kontrol": "Is there height on the plate, or is everything flat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Color and odd numbers",
      "anlatim": "Arrange vegetables or garnishes in odd numbers—three or five pieces. Add the greens last, using just a little bit of an herb that's already in the dish.",
      "kontrol": "Is there good color balance, and are the garnishes in odd numbers?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add sauce with control",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Wipe the rim and show it off",
      "anlatim": "Wipe the rim of the plate with a damp paper towel. Present the plate to the camera from slightly above and in front.",
      "kontrol": "Are the edges clean, and does the plate have breathing room?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

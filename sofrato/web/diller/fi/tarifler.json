@@ -1229,13 +1229,15 @@
      "baslik": "Tee leikkuulaudasta tukeva",
      "anlatim": "Laita leikkuulaudan alle kostea liina, jotta se ei pääse liukumaan. Varmista, että veitsesi on terävä; tylsä veitsi lipeää helposti ja aiheuttaa haavoja.",
      "kontrol": "Pysyykö leikkuulauta tukevasti paikallaan liukumatta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Halkaise ja kuori",
      "anlatim": "Leikkaa sipulista pois varren puoleinen pää, mutta jätä juuripää ehjäksi. Halkaise sipuli juuresta latvaan ja kuori puolikkaat.",
      "kontrol": "Onko juuripää yhä tallella?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ota kynsipito",
@@ -1248,20 +1250,23 @@
      "baslik": "Tee pystyviillot",
      "anlatim": "Aseta sipulinpuolikas leikkuupinta alaspäin. Leikkaa ohuita pystyviiltoja lähelle juurta asti, mutta varo leikkaamasta juurta rikki.",
      "kontrol": "Ovatko viillot tasavälein ja juuri ehjänä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paloittele kuutioiksi",
      "anlatim": "Leikkaa nyt ohuita viipaleita poikittain viiltoihin nähden latvasta juurta kohti, jolloin sipuli putoaa pieninä kuutioina. Pysähdy, kun saavut juureen.",
      "kontrol": "Ovatko kuutiot suurin piirtein samankokoisia?",
      "hedef": "tasakokoisia kuutioita",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Näytä lopputulos",
      "anlatim": "Näytä pilkottua sipulia lähelle kameraa, jotta kokki voi tarkistaa kuutioiden koon.",
      "kontrol": "Ovatko palat tasakokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Laita riisi runsaaseen haaleaan veteen ripauksen suolaa kanssa 20 minuutiksi. Näin jyvät eivät hajoa kypsyessään.",
      "kontrol": "Onko riisi veden peitossa?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Huuhtele ja valuta",
      "anlatim": "Pese riisiä 3–4 kertaa, kunnes huuhteluvesi on kirkasta, ja valuta hyvin siivilässä.",
      "kontrol": "Onko viimeinen huuhteluvesi kirkasta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää neste",
      "anlatim": "Lisää kuuma vesi ja suola; nestettä tulee 1,5 kertaa riisin määrä. Sekoita kerran ja anna sitten olla. Kun seos kiehahtaa, käännä lämpö pienimmälle mahdolliselle ja laita kansi päälle.",
      "kontrol": "Kiehuuko neste ja onko lämpö pienimmällä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hauduta kypsäksi",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä",
@@ -6807,7 +6817,8 @@
      "kontrol": "Onko pilav täydellisen irtonaista? Näytä kameralle.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Vatkaa munat",
      "anlatim": "Vatkaa munat ja ripaus suolaa haarukalla 30–40 sekuntia, kunnes valkuainen ja keltuainen ovat täysin sekoittuneet tasaiseksi. Älä vaahdota.",
      "kontrol": "Onko seos tasaisen väristä ilman valkuaisrihmoja?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuumenna pannu",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kypsennä sekoittaen",
      "anlatim": "Kaada munaseos pannulle. Sekoita lastalla nopein pienin pyörivin liikkein ja ravistele samalla pannua. Anna muodostua pientä, kermaista kokkelia.",
      "kontrol": "Onko rakenne pientä ja pehmeää, ja pinta yhä kostea?",
      "hedef": "30–45 s",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tasoita ja hyydytä",
      "anlatim": "Lopeta sekoittaminen, kun pinta on vielä hieman kostea. Levitä muna tasaisesti pannulle ja anna pohjan hyytyä 10–15 sekuntia. Pohja ei saa saada väriä.",
      "kontrol": "Onko pohja hyytynyt ilman ruskistumista?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kääri rullalle",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -6972,7 +6988,8 @@
      "baslik": "Kiehauta vesi",
      "anlatim": "Kiehauta pienessä kattilassa sen verran vettä, että munat peittyvät kunnolla. Laske sitten lämpöä hieman niin, että vesi poreilee kevyesti.",
      "kontrol": "Kiehuuko vesi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Laske munat veteen",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valitse keittoaika",
      "anlatim": "Löysäksi keitetty 6 minuuttia: kiinteä valkuainen, valuva keltuainen. Puolikova 8 minuuttia: pehmeä ja geelimäinen keltuainen. Kova 10–11 minuuttia: täysin kypsä keltuainen ilman vihreää rengasta.",
      "kontrol": "Minkä kypsyyden haluat? Onko ajastin päällä?",
      "hedef": "6, 8 tai 10–11 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Siirrä jääveteen",
      "anlatim": "Kun aika on täysi, siirrä munat heti jääveteen ja anna olla 2–3 minuuttia. Kypsyminen pysähtyy ja kuori irtoaa helposti.",
      "kontrol": "Ovatko munat jäävedessä?",
      "hedef": "2–3 min",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Kuori",
      "anlatim": "Kopauta munan leveää päätä työtasoon ja pyörittele sitä kämmenellä, jotta kuori murtuu. Kuori juoksevan veden alla kalvon alta aloittaen.",
      "kontrol": "Irtoaako kuori helposti kalvon mukana?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Tukevoita lauta",
      "anlatim": "Aseta leikkuulaudan alle kostea liina ja aseta lauta eteesi työtason reunan suuntaisesti. Sen ei tulisi liikkua painettaessa.",
      "kontrol": "Pysyykö leikkuulauta paikallaan, vai liukuuko se painettaessa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ota veitsestä ote",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Koukkusormet",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tee vakaa pohja",
      "anlatim": "Halkaise porkkana pitkittäin kahtia ja aseta leikattu leikkauspinta lautaa vasten. Pyöreä kasvis ei saa päästä pyörimään laudalla.",
      "kontrol": "Lepääkö porkkana vakaasti leikkauspintansa päällä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Viipaloi keinuttaen",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Näytä lopputulos",
      "anlatim": "Asettele viipaleet vierekkäin laudalle ja näytä niitä läheltä kameralle.",
      "kontrol": "Ovatko viipaleet samanpaksuisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Kuori porkkana ja leikkaa molemmat päät pois. Leikkaa se 5–6 cm pitkiksi paloiksi.",
      "kontrol": "Ovatko palat suunnilleen samanpituisia?",
      "hedef": "5–6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Leikkaa tasainen pinta",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viipaloi ohuesti",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lado päällekkäin",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Leikkaa suikaleiksi",
      "anlatim": "Leikkaa pinoa pitkittäin 2–3 millimetrin välein ohuiksi suikaleiksi.",
      "kontrol": "Ovatko suikaleet tulitikunohuita ja tasakokoisia?",
      "hedef": "2×2 mm suikaleet",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Näytä lopputulos",
      "anlatim": "Levitä kourallinen suikaleita laudalle ja näytä kameralle läheltä.",
      "kontrol": "Ovatko paksuus ja pituus tasaisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuullota jauhot",
      "anlatim": "Lisää vehnäjauhot ja kypsennä puulusikalla koko ajan sekoittaen 1–2 minuuttia. Raaka jauhoinen maku saa hävitä, mutta värin tulee pysyä vaaleana.",
      "kontrol": "Muodostavatko jauhot ja voi tasaisen tahnan, ja onko väri vaaleankeltainen?",
      "hedef": "1–2 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää maito vähitellen",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keitä sopivan paksuksi",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mausta",
      "anlatim": "Lisää suola, mustapippuri ja ripaus muskottipähkinää, sekoita ja tarkista maku.",
-     "kontrol": "Onko suolaa sopivasti?"
+     "kontrol": "Onko suolaa sopivasti?",
+     "foto": true
     },
     {
      "baslik": "Näytä juoksevuus",
      "anlatim": "Ota kastiketta vähän lusikkaan ja valuta hitaasti takaisin kattilaan; näytä sen rakenne kameralle.",
      "kontrol": "Valuuko kastike kiiltävänä ja tasaisena, onko se täysin paakutonta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Kokoa ainekset",
      "anlatim": "Sekoita kulhossa jauhot, hiiva ja suola. Lisää vesi ja öljy, kokoa taikina käsin tasaiseksi niin, ettei kuivaa jauhoa jää kulhoon.",
      "kontrol": "Jäikö kulhoon kuivaa jauhoa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Siirrä työtasolle",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Työnnä, taita, käännä",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ikkunatesti",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pyöritä palloksi",
      "anlatim": "Muotoile taikinasta tasainen pallo kääntämällä reunat sen alle. Nosta öljyttyyn kulhoon ja peitä; anna kohota lämpimässä paikassa kaksinkertaiseksi.",
      "kontrol": "Onko taikinan pinta tasainen ja kimmoisa?",
      "hedef": "kaksinkertaiseksi (noin 1 tunti)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Valitse lautanen",
      "anlatim": "Valitse ruokaan sopiva suuri, litteä ja selkeälinjainen lautanen. Noin kolmasosa lautasesta saa jäädä tyhjäksi.",
      "kontrol": "Onko lautanen puhdas ja riittävän suuri annokselle?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asettele pääraaka-aine",
      "anlatim": "Aseta pääraaka-aine hieman lautasen keskikohdan etupuolelle, itseesi päin. Varo laittamasta sitä aivan lautasen reunaan kiinni.",
      "kontrol": "Onko pääraaka-aine edessä eikä kosketa reunaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tuo korkeutta",
      "anlatim": "Muotoile riisistä tai soseesta siisti keko lusikalla ja nojaa pääraaka-aine sitä vasten. Korkeus herättää annoksen eloon.",
      "kontrol": "Onko lautasella korkeutta vai onko kaikki litteää?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Väriä ja parittomia lukuja",
      "anlatim": "Asettele kasvikset tai lisukkeet parittomana määränä, kolme tai viisi palaa. Lisää yrtit aivan viimeiseksi: hillitysti ja mieluiten sellaista yrttiä, jota on jo ruoassa.",
      "kontrol": "Ovatko värit tasapainossa ja lisukkeiden määrä pariton?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Annostele kastike harkiten",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Puhdista reunat ja esittele",
      "anlatim": "Pyyhi lautasen reunat kostealla talouspaperilla. Näytä lautasta kameralle hieman viistosti ylhäältä ja edestä.",
      "kontrol": "Ovatko reunat siistit ja onko lautasella hengittävyyttä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

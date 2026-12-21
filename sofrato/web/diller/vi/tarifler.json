@@ -1229,13 +1229,15 @@
      "baslik": "Cố định thớt",
      "anlatim": "Đặt một chiếc khăn ẩm bên dưới thớt để không bị trượt. Đảm bảo dao phải sắc; dao cùn dễ bị trượt và gây đứt tay.",
      "kontrol": "Thớt đã chắc chắn, không bị trượt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bổ đôi và lột vỏ",
      "anlatim": "Cắt bỏ phần ngọn cuống của củ hành, giữ lại phần rễ. Bổ đôi củ hành từ rễ dọc lên ngọn rồi lột sạch vỏ.",
      "kontrol": "Phần rễ vẫn còn nguyên chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tư thế tay hình móng vuốt",
@@ -1248,20 +1250,23 @@
      "baslik": "Rạch các đường dọc",
      "anlatim": "Đặt nửa củ hành với mặt phẳng úp xuống thớt. Khía các đường dọc mỏng kéo dài sát đến phần gốc rễ nhưng không cắt rời phần rễ.",
      "kontrol": "Các đường cắt có đều nhau không, phần rễ còn nguyên vẹn chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt hạt lựu",
      "anlatim": "Bây giờ, cắt vuông góc với các đường rạch, thái mỏng từ ngọn về phía gốc rễ; các hạt lựu nhỏ sẽ rơi ra. Dừng lại khi cắt đến gần rễ.",
      "kontrol": "Các hạt lựu có kích thước tương đối đều nhau không?",
      "hedef": "hạt lựu đều nhau",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cho xem thành phẩm",
      "anlatim": "Đưa phần hành tây đã cắt lại gần camera để đầu bếp kiểm tra kích thước.",
      "kontrol": "Kích thước các miếng có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6767,13 +6772,15 @@
      "anlatim": "Ngâm gạo trong nhiều nước ấm pha một nhúm muối khoảng 20 phút. Cách này giúp hạt gạo không bị gãy vỡ khi nấu.",
      "kontrol": "Gạo đã ngập hoàn toàn trong nước chưa?",
      "hedef": "20 phút",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Vo và để ráo",
      "anlatim": "Vo gạo nhẹ tay 3-4 lần cho đến khi nước trong veo, sau đó đổ ra rây cho ráo nước hoàn toàn.",
      "kontrol": "Nước vo gạo lần cuối đã trong chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đảo gạo",
@@ -6782,13 +6789,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm nước",
      "anlatim": "Thêm nước nóng và muối vào; tỷ lệ chuẩn là lượng nước gấp 1,5 lần lượng gạo. Khuấy nhẹ một lần duy nhất rồi không chạm vào nữa. Khi nước sôi bùng, hạ lửa xuống mức nhỏ nhất và đậy nắp lại.",
      "kontrol": "Nước đã sôi và bạn đã hạ lửa xuống mức nhỏ nhất chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu cạn nước",
@@ -6799,7 +6808,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ cơm",
@@ -6807,7 +6817,8 @@
      "kontrol": "Cơm đã tơi xốp từng hạt chưa? Hãy khoe với camera nhé.",
      "hedef": "15 phút",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6875,7 +6886,8 @@
      "baslik": "Đánh trứng",
      "anlatim": "Đánh trứng với một nhúm muối bằng nĩa trong 30-40 giây, cho đến khi lòng đỏ và lòng trắng hòa quyện hoàn toàn thành một màu đồng nhất. Không đánh sủi bọt.",
      "kontrol": "Không còn vệt lòng trắng nào, màu đã đều hoàn toàn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm nóng chảo",
@@ -6884,20 +6896,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vừa đảo vừa nấu",
      "anlatim": "Đổ trứng vào. Dùng phới đảo nhanh thành các vòng tròn nhỏ, đồng thời lắc nhẹ chảo. Để trứng tạo thành những mảng vân nhỏ, mềm mịn như kem.",
      "kontrol": "Đã tạo thành các mảng vân trứng nhỏ, mềm và bề mặt vẫn còn ướt chứ?",
      "hedef": "30-45 giây",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm phẳng và cố định đáy",
      "anlatim": "Khi bề mặt vẫn còn hơi ướt, ngừng đảo. Dàn đều trứng ra chảo, để mặt dưới se lại trong 10-15 giây. Đáy trứng không được để cháy vàng.",
      "kontrol": "Mặt dưới đã se lại và không bị đổi màu chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuộn lại",
@@ -6906,7 +6921,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -6972,7 +6988,8 @@
      "baslik": "Đun sôi nước",
      "anlatim": "Đun sôi lượng nước vừa đủ để ngập hoàn toàn trứng trong nồi nhỏ. Sau đó hạ nhỏ lửa một chút để nước sôi nhẹ tăm.",
      "kontrol": "Nước đã sôi chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thả trứng vào",
@@ -6981,27 +6998,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Chọn thời gian",
      "anlatim": "6 phút cho lòng đào lỏng: lòng trắng vừa đông, lòng đỏ chảy. 8 phút cho lòng đào dẻo: lòng đỏ mềm dẻo như thạch. 10-11 phút cho trứng chín kỹ: lòng đỏ chín hoàn toàn nhưng không bị viền xám xanh.",
      "kontrol": "Bạn muốn độ chín nào? Đã hẹn giờ chưa?",
      "hedef": "6, 8 hoặc 10-11 phút",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Ngâm vào nước đá",
      "anlatim": "Khi hết giờ, vớt trứng ra ngay và thả vào tô nước đá, để trong 2-3 phút. Việc này giúp trứng ngừng chín và dễ bóc vỏ hơn.",
      "kontrol": "Trứng đã ở trong tô nước đá chưa?",
      "hedef": "2-3 phút",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Bóc vỏ",
      "anlatim": "Gõ nhẹ đầu to của quả trứng xuống bàn cho nứt, lăn nhẹ trong lòng bàn tay để làm rạn vỏ. Bóc vỏ dưới vòi nước chảy, luồn tay xuống dưới lớp màng lụa.",
      "kontrol": "Vỏ có tách ra dễ dàng cùng với lớp màng không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -7010,7 +7031,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7054,7 +7076,8 @@
      "baslik": "Cố định thớt",
      "anlatim": "Trải một chiếc khăn ẩm dưới thớt, đặt thớt song song với mép bàn bếp ngay trước mặt. Khi ấn xuống thớt không được trượt.",
      "kontrol": "Thớt đã chắc chưa, ấn xuống có bị trượt không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cầm cán dao",
@@ -7064,7 +7087,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo dáng tay móng vuốt",
@@ -7073,13 +7097,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo mặt phẳng cố định",
      "anlatim": "Bổ đôi cà rốt theo chiều dọc, đặt mặt cắt phẳng úp xuống thớt. Rau củ tròn không được lăn qua lăn lại trên thớt.",
      "kontrol": "Cà rốt đã nằm vững trên mặt cắt phẳng chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt lát kiểu bập bênh",
@@ -7090,13 +7116,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xem lại thành quả",
      "anlatim": "Xếp các lát cắt cạnh nhau trên thớt và đưa lại gần camera.",
      "kontrol": "Độ dày của các lát cắt có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7151,7 +7179,8 @@
      "anlatim": "Gọt vỏ cà rốt, cắt bỏ hai đầu. Cắt thành các khúc dài 5-6 cm.",
      "kontrol": "Các khúc có dài tương đương nhau không?",
      "hedef": "5-6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tạo mặt phẳng",
@@ -7160,7 +7189,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cắt lát mỏng",
@@ -7170,7 +7200,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xếp chồng lên nhau",
@@ -7179,20 +7210,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cắt thành sợi",
      "anlatim": "Cắt dọc theo chồng lát với khoảng cách 2-3 mm để tạo thành những sợi nhỏ.",
      "kontrol": "Các sợi có mỏng như que diêm và đều nhau không?",
      "hedef": "sợi 2×2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xem lại thành quả",
      "anlatim": "Trải một nắm sợi rau củ lên thớt và đưa lại gần camera.",
      "kontrol": "Độ dày và chiều dài có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7261,14 +7295,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xào bột mì",
      "anlatim": "Cho bột mì vào, khuấy liên tục bằng thìa gỗ trong 1-2 phút. Bột phải hết mùi hăng sống nhưng vẫn giữ màu sáng.",
      "kontrol": "Bột và bơ đã hòa quyện thành hỗn hợp sánh mịn chưa, màu có giữ được vàng nhạt không?",
      "hedef": "1-2 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm sữa từ từ",
@@ -7277,7 +7313,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu cho sánh lại",
@@ -7288,18 +7325,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nêm gia vị",
      "anlatim": "Thêm muối, tiêu đen và một nhúm bột nhục đậu khấu, khuấy đều rồi nếm thử.",
-     "kontrol": "Độ mặn đã vừa miệng chưa?"
+     "kontrol": "Độ mặn đã vừa miệng chưa?",
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ sánh mịn",
      "anlatim": "Múc một thìa sốt rồi rót từ từ trở lại nồi; đưa dòng chảy lại gần camera.",
      "kontrol": "Sốt chảy xuống có bóng mượt, êm đều và không bị vón cục không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -7367,7 +7407,8 @@
      "baslik": "Gom bột",
      "anlatim": "Trộn bột mì, men nở và muối trong tô. Thêm nước và dầu, dùng tay gom lại cho đến khi không còn bột khô.",
      "kontrol": "Trong tô còn sót bột khô không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cho ra bàn bếp",
@@ -7376,7 +7417,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đẩy, gập, xoay",
@@ -7386,7 +7428,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra màng bột (windowpane test)",
@@ -7395,14 +7438,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vo tròn",
      "anlatim": "Túm các mép bột xuống phía dưới để tạo thành một khối cầu tròn mịn. Đặt vào tô đã thoa dầu, đậy kín lại; ủ ở nơi ấm áp cho đến khi bột nở gấp đôi.",
      "kontrol": "Mặt trên của khối bột đã mịn và căng chưa?",
      "hedef": "nở gấp đôi (khoảng 1 tiếng)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -7453,25 +7498,29 @@
      "baslik": "Chọn đĩa",
      "anlatim": "Chọn một chiếc đĩa rộng, phẳng và đơn giản phù hợp với món ăn. Khoảng một phần ba chiếc đĩa nên để trống.",
      "kontrol": "Đĩa đã sạch và đủ rộng cho món ăn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đặt món chính",
      "anlatim": "Đặt món chính hơi lệch về phía trước tâm đĩa, hướng về phía bạn. Không để chạm vào mép đĩa.",
      "kontrol": "Món chính đã ở phía trước và không chạm vào mép đĩa chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tạo độ cao",
      "anlatim": "Dùng muỗng vun cơm hoặc khoai tây nghiền thành một khối gọn gàng, tựa món chính vào đó. Độ cao sẽ giúp đĩa ăn trông sống động hơn.",
      "kontrol": "Đĩa ăn có độ cao chưa, hay mọi thứ đều nằm phẳng lì?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Màu sắc và số lẻ",
      "anlatim": "Xếp rau củ hoặc đồ ăn kèm theo số lẻ, ba hoặc năm miếng. Cuối cùng, điểm xuyết một chút rau thơm có sẵn trong món ăn.",
      "kontrol": "Màu sắc đã cân đối chưa, đồ ăn kèm có phải số lẻ không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rưới sốt có kiểm soát",
@@ -7480,13 +7529,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lau sạch mép đĩa và ngắm nhìn",
      "anlatim": "Dùng khăn giấy bếp ẩm lau sạch mép đĩa. Cầm đĩa hướng về phía camera từ góc hơi chếch lên trên và thẳng phía trước.",
      "kontrol": "Mép đĩa đã sạch chưa, đĩa ăn có khoảng trống thoáng đãng không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
