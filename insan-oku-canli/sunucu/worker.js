@@ -21,7 +21,7 @@
 //        yanıtına yazmaması söylenir.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.8";
+const SURUM = "0.3.9";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -202,8 +202,10 @@ const KOMUT = {
     ilkHafiza: "(Uygulama: Prova başladı. Kullanıcı bu telefonda daha önce prova yaptı. Tek kısa cümleyle selamla ve hafızadan tek cümleyle geçen seferi hatırlat: üzerinde çalıştığınız davranış ya da önerdiğin alıştırma. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     donus: (dk) => `(Uygulama: Kullanıcı ${dk < 1 ? "az önce" : dk + " dakika önce"} yarıda kalan bu provaya geri döndü. Kendini yeniden tanıtma ve baştan başlama: tek kısa cümleyle tekrar hoş geldin de, kaldığınız yeri birkaç kelimeyle hatırlat ve oradan sür. Kullanıcı baştan başlamak isterse baştan başla.)`,
     kontrol: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı. Son karelere bak ve şu an gördüğünü kısaca değerlendir: duruş, kameraya bakış, eller ve yüz hareketleri. Bir iyi giden, bir geliştirilecek söyle ve en önemli ipucunu ekrana_yaz ile yaz. Görüntü net değilse söyle.)",
+    kontrolKaresiz: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı ama şu an kameradan görüntü gelmiyor. Onu göremediğini tek kısa cümleyle söyle ve kamerasını kapatan bir şey olup olmadığına bakmasını iste. Duruşu, bakışı, elleri ya da yüzü hakkında hiçbir şey söyleme; ekrana_yaz çağırma.)",
     durt: "(Uygulama: Kullanıcı bir süredir sessiz. Hazır olduğunda devam edebileceğini tek kısa cümleyle hatırlat; istersen son karelere göre tek bir duruş ipucu ver.)",
     karne: "(Uygulama: Prova bitti. Şimdi karne aracını çağır: tek cümlelik özet, iyi giden en çok iki davranış, geliştirilecek en çok iki davranış (yalnız gördüğün ve duyduğun davranışlar) ve bir sonraki prova için tek kısa alıştırma. Aracı çağırdıktan sonra kullanıcıya tek kısa cümleyle teşekkür et.)",
+    karneKaresiz: "(Uygulama: Prova bitti ve bu provada kameradan hiç görüntü gelmedi. Şimdi karne aracını çağır: özette görüntünün gelmediğini söyle; iyi giden ve geliştirilecek en çok ikişer davranışı yalnız duyduğun konuşmadan yaz (hız, ses yüksekliği, duraklamalar, dolgu sözcükleri) ve bir sonraki prova için tek kısa alıştırma ver. Duruş, bakış, eller ve yüz hakkında hiçbir şey yazma. Aracı çağırdıktan sonra kullanıcıya tek kısa cümleyle teşekkür et.)",
   },
   en: {
     ilk: "(App: The practice has started. Greet the user in one short sentence. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
@@ -212,8 +214,10 @@ const KOMUT = {
     ilkHafiza: "(App: The practice has started. The user has practiced on this phone before. Greet them in one short sentence and recall last time in one sentence from your memory: the behavior you worked on or the exercise you suggested. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     donus: (dk) => `(App: The user has come back to this practice, which stopped ${dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk + " minutes"} ago. Do not introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you left off, and carry on. If they want to start over, start over.)`,
     kontrol: "(App: The user tapped \"How do I look?\". Look at the latest frames and briefly assess what you see now: posture, eye contact with the camera, hands and facial movements. Say one thing that works and one to improve, and put the most important tip on screen with ekrana_yaz. If the image is unclear, say so.)",
+    kontrolKaresiz: "(App: The user tapped \"How do I look?\" but no picture is coming from the camera right now. Say in one short sentence that you can't see them, and ask them to check whether something is blocking the camera. Say nothing about their posture, gaze, hands or face; do not call ekrana_yaz.)",
     durt: "(App: The user has been quiet for a while. Remind them in one short sentence that they can continue when ready; you may add one posture tip based on the latest frames.)",
     karne: "(App: The practice is over. Now call the karne tool: a one-sentence summary, at most two behaviors that went well, at most two behaviors to improve (only behavior you saw and heard) and one short exercise for the next practice. After calling the tool, thank the user in one short sentence.)",
+    karneKaresiz: "(App: The practice is over and no picture came from the camera during it. Now call the karne tool: say in the summary that there was no picture; list at most two behaviors that went well and at most two to improve only from the speech you heard (pace, volume, pauses, filler words), and give one short exercise for the next practice. Write nothing about posture, gaze, hands or face. After calling the tool, thank the user in one short sentence.)",
   },
 };
 
@@ -420,6 +424,52 @@ const SILME_SOZU = {
   en: /\bI('ve| have)? (just |now )?(deleted|erased|cleared|removed|turned off|switched off)\b[^.!?]{0,40}\b(memory|notes|report cards?)\b|\b(memory|notes|report cards?)\b[^.!?]{0,30}\b((has|have) (now )?been|(is|are) now) (deleted|erased|cleared|removed|turned off|switched off)\b|\bI('ve| have) forgotten you\b/i,
 };
 const silmeSozu = (dil, metin) => SILME_SOZU[dil === "en" ? "en" : "tr"].test(metin || "");
+
+// Model ara sıra araç çağrısını konuşmasının yazısına da döküyor: (Ekrana yazalım) ekrana_yaz(metin="…") ya da
+// <tool_code> ekrana_yaz(metin="…") </tool_code>. Altyazıya yalnız koçun sözü gider; yazıya dökülen ipucu, araç çağrılmış
+// gibi ekrana düşer. Aynı işlev web/uygulama.js'te de var; mağazadaki 1.2.0 kendi paketindeki eski sayfayı kullandığı
+// için ayıklama burada da yapılır. İki kopyanın aynı kaldığını deneme/yazi-deneme.cjs denetler.
+const ARAC_BASI = /(?:\([^()\n]*\)\s*)?(?:print\s*\(\s*)?(?:default_api\.)?\b(?:(ekrana_yaz)|hafiza|karne(?=\s*[({][({\s"']*(?:ozet|iyi|gelistir)))\s*[({]+/;
+const KOD_BLOGU = /<((?:tool|code|execute|function)\w*)>([\s\S]*?)(<\/\1>|$)|```(?:\w+\s*\n)?([\s\S]*?)(```|$)/gi;
+function aracYazisi(ham) {
+  let metin = "";
+  let ipucu = "";
+  let kalan = String(ham || "").replace(KOD_BLOGU, (_, ad, ic1, son1, ic2, son2) => {
+    const ic = ad ? ic1 : ic2;
+    // Kapanmamış blokta çağrı bittiyse koç söze dönmüş olabilir: çağrıyı aşağıdaki döngü ayıklar, sözü kalır.
+    if (!(ad ? son1 : son2) && /[)}]/.test(ic)) return " " + ic;
+    ipucu = aracYazisi(ic).ipucu || ipucu;
+    return " ";
+  });
+  for (let b = kalan.match(ARAC_BASI); b; b = kalan.match(ARAC_BASI)) {
+    metin += kalan.slice(0, b.index);
+    kalan = kalan.slice(b.index + b[0].length);
+    const son = kalan.search(/[)}]/);
+    if (son < 0) {
+      kalan = "";
+      break;
+    }
+    if (b[1]) ipucu = kalan.slice(0, son).replace(/^[\s"']*metin["']?\s*[:=]\s*/, "").replace(/^["'“]+|["'”\s]+$/g, "").trim().slice(0, 60);
+    kalan = kalan.slice(son).replace(/^[)}\s]+/, " ");
+  }
+  metin = (metin + kalan)
+    .replace(/<\/?\w*>|<\/?\w*$|`+/g, " ")
+    .replace(/(?:[\w.]*_[\w.]*|\bkarne\s*[({][\w\s"'({]*)$/, "")
+    .replace(/\n\s*\([^()\n]*\)?\s*\w*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return { metin, ipucu };
+}
+const ARAC_ADLARI = ["ekrana_yaz", "hafiza", "karne", "print", "default_api"];
+// Son sözcük bir araç adının başı olabilir ("ekran…"): sonraki parçaya ya da yanıtın sonuna kadar bekletilir.
+function altyaziKes(ham, bitti) {
+  const { metin, ipucu } = aracYazisi(ham);
+  const son = bitti ? "" : metin.match(/[^\s("'“]*$/)[0];
+  const bekle = son && ARAC_ADLARI.some((a) => a.startsWith(son.toLowerCase()));
+  return { metin: bekle ? metin.slice(0, metin.length - son.length).trimEnd() : metin, ipucu };
+}
+// Yazıya dökülen "beni unut" çağrısı (araç gerçekten çağrılmadıysa hafıza yine silinir)
+const YAZIDA_UNUT = /\bhafiza\s*[({][^)}]*hatirla["']?\s*[:=]\s*["']?false/i;
 
 // Kabulü olmayan telefonda talimata eklenen bölüm (hafıza notlarından ayrı: notların içindeki isteklere uyulmaz).
 const IZIN_NOTU = {
@@ -1421,7 +1471,7 @@ export class Oturum extends DurableObject {
     const gonder = (x) => {
       try { sunucu.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
-    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], altyazi: "", karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
+    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], ham: "", altyazi: "", ipucu: "", kareT: 0, karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
     let yukari = null;
     const zamanlayicilar = [];
 
@@ -1551,6 +1601,25 @@ export class Oturum extends DurableObject {
       s.iz.push(x);
       if (s.iz.length > IZ_SATIR) s.iz.splice(0, s.iz.length - IZ_SATIR);
     };
+    // Ekrana ipucu: araç çağrısından ya da yazıya dökülen çağrıdan (aynı yanıtta aynı ipucu bir kez gider).
+    const ipucuVer = (metin) => {
+      if (!metin || metin === s.ipucu) return;
+      s.ipucu = metin;
+      s.not++;
+      gonder({ type: "io.not", metin });
+      izEkle({ m: metin, e: 1 });
+    };
+    // s.ham: modelin bu yanıttaki yazısı; s.altyazi: ayıklanıp istemciye gönderilmiş bölümü.
+    const altyaziAkit = (bitti) => {
+      const { metin, ipucu } = altyaziKes(s.ham, bitti);
+      if (!s.altyazi.startsWith(metin)) {
+        let n = 0;
+        while (n < s.altyazi.length && s.altyazi[n] === metin[n]) n++;
+        gonder({ type: "io.altyazi", d: (n < s.altyazi.length ? " " : "") + metin.slice(n) });
+        s.altyazi = metin;
+      }
+      ipucuVer(ipucu);
+    };
     // Güvence: koç silindiğini söyledi ama aracı çağırmadı. Kullanıcı silmeyi istemiş sayılır; hafıza silinir ve kapanır.
     const hafizaGuvence = async () => {
       s.hafiza.kapali = true;
@@ -1640,12 +1709,13 @@ export class Oturum extends DurableObject {
         case "kare":
           if (typeof x.d === "string" && x.d.length < 300000) {
             s.kare++;
+            s.kareT = Date.now();
             yukariGonder({ type: "input_video_buffer.append", video: x.d });
           }
           break;
         case "kontrol":
           s.kontrol++;
-          istekGonder(K.kontrol);
+          istekGonder(Date.now() - s.kareT < Math.max(12e3, 4 * ayar.kare_ms) ? K.kontrol : K.kontrolKaresiz);
           break;
         case "durt":
           istekGonder(K.durt, true);
@@ -1656,7 +1726,7 @@ export class Oturum extends DurableObject {
         case "karne":
           if (!s.karneIstendi) {
             s.karneIstendi = true;
-            istekGonder(K.karne);
+            istekGonder(s.kare || o.devam ? K.karne : K.karneKaresiz);
           }
           break;
         case "ping":
@@ -1689,7 +1759,7 @@ export class Oturum extends DurableObject {
         case "response.created":
           s.aktif = true;
           s.aktifT = Date.now();
-          s.altyazi = "";
+          s.ham = s.altyazi = s.ipucu = "";
           s.hafizaCagri = false;
           gonder({ type: "response.created" });
           break;
@@ -1698,12 +1768,14 @@ export class Oturum extends DurableObject {
           s.aktif = false;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
+          altyaziAkit(true);
+          if (/<tool_|```|\bekrana_yaz\b/.test(s.ham)) s.olay.yaziya_arac = (s.olay.yaziya_arac || 0) + 1;
           gonder({ type: "response.done", status: x.response && x.response.status });
           // Koç silindiğini söyleyip aracı çağırmadıysa sunucu siler (ilk açılış yanıtı hariç). Yoksa yarım kalırsa
           // koç kaldığı yeri bilsin: son sözleri (en çok 6 satır) hafıza izine.
-          if (!s.hafizaCagri && s.tur > 1 && s.hafiza && !s.hafiza.kapali && silmeSozu(o.dil, s.altyazi)) hafizaGuvence();
-          else if (s.altyazi.trim()) izEkle({ m: temiz(s.altyazi, 260) });
-          s.altyazi = "";
+          if (!s.hafizaCagri && s.hafiza && !s.hafiza.kapali && s.tur > 1 && (YAZIDA_UNUT.test(s.ham) || silmeSozu(o.dil, s.altyazi))) hafizaGuvence();
+          else if (s.altyazi) izEkle({ m: temiz(s.altyazi, 260) });
+          s.ham = s.altyazi = "";
           if (s.aracSonrasi) {
             // "Beni unut" aracından sonra koç sonucu söylesin.
             s.aracSonrasi = false;
@@ -1715,9 +1787,9 @@ export class Oturum extends DurableObject {
           gonder({ type: "speech_started" });
           break;
         case "response.output_audio_transcript.delta":
-          if (x.delta) {
-            gonder({ type: "io.altyazi", d: String(x.delta).slice(0, 400) });
-            if (s.altyazi.length < 1200) s.altyazi += String(x.delta).slice(0, 400);
+          if (x.delta && s.ham.length < 6000) {
+            s.ham += String(x.delta).slice(0, 400);
+            altyaziAkit(false);
           }
           break;
         case "response.function_call_arguments.done": {
@@ -1725,12 +1797,7 @@ export class Oturum extends DurableObject {
           try { arg = JSON.parse(x.arguments || "{}"); } catch {}
           let cikti = { durum: "tamam" };
           if (x.name === "ekrana_yaz") {
-            const metin = temiz(arg.metin, 60);
-            if (metin) {
-              s.not++;
-              gonder({ type: "io.not", metin });
-              izEkle({ m: metin, e: 1 });
-            }
+            ipucuVer(temiz(arg.metin, 60));
             cikti = { durum: "gosterildi" };
           } else if (x.name === "karne") {
             s.karne = true;

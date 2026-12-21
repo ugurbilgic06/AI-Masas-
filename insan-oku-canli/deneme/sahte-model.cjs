@@ -149,6 +149,10 @@ function oturum(ws) {
       else if (/prova notlarını|keep their practice notes/i.test(m)) yanit("Merhaba! Başlamadan sorayım: bir dahaki sefere seni hatırlamam için prova notlarını saklayayım mı?");
       // Gerçek modelde görülen hata: aracı çağırmadan "sildim" demek (sunucu güvencesi denenir)
       else if (/araçsız unut/i.test(m)) yanit("Tamam, tüm notlarını sildim ve hafızamı kapattım.");
+      // Yazıya dökülen çağrılar (yazi-deneme.cjs): unutma, gerçek çağrıyla birlikte aynı ipucu, araç adına benzeyen söz
+      else if (/yazıya unut/i.test(m)) yanit("Peki.\n<tool_code>\nhafiza(hatirla=false)\n</tool_code>");
+      else if (/çift ipucu/i.test(m)) yanit("Güzel gidiyorsun.\n\n<tool_code>\nekrana_yaz(metin=\"Aralarda nefes al\")\n</tool_code>\nPeki, neden bu iş?", { ad: "ekrana_yaz", arg: { metin: "Aralarda nefes al" } });
+      else if (/benzer söz/i.test(m)) yanit("Karne birazdan hazır. Ekranda ellerin görünsün, sonra yüzünü dön ekrana");
       else if (/unutkan/i.test(m)) yanit("Söylemeyi unuttum, ellerini kadrajda tut.");
       else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/beni yine hatırla|remember me again/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: true } });

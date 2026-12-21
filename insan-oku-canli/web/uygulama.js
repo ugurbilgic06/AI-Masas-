@@ -322,7 +322,7 @@ let HAFIZA_YAZ = null; // izin ekranındaki hafıza seçiminin yazımı; prova b
 // ya da <tool_code> ekrana_yaz(metin="…") </tool_code>. Altyazıda yalnız koçun sözü kalır; yazıya dökülen ipucu, araç
 // çağrılmış gibi ekrana düşer. Yazı parça parça geldiği için bitmemiş çağrı, etiket ve yarım araç adı da gösterilmez.
 const ARAC_BASI = /(?:\([^()\n]*\)\s*)?(?:print\s*\(\s*)?(?:default_api\.)?\b(?:(ekrana_yaz)|hafiza|karne(?=\s*[({][({\s"']*(?:ozet|iyi|gelistir)))\s*[({]+/;
-const KOD_BLOGU = /<([a-z]\w*)>([\s\S]*?)(<\/\1>|$)|```(?:\w+\s*\n)?([\s\S]*?)(```|$)/gi;
+const KOD_BLOGU = /<((?:tool|code|execute|function)\w*)>([\s\S]*?)(<\/\1>|$)|```(?:\w+\s*\n)?([\s\S]*?)(```|$)/gi;
 function aracYazisi(ham) {
   let metin = "";
   let ipucu = "";

@@ -116,8 +116,13 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
   - Girişte küre, hafızası ya da yarım provası olan kullanıcıda küçülür (`#ekran-giris.dolu`): senaryolar ilk bakışta
     görünür. İlk kez gelen büyük küreyi görür.
   - Canlı altyazı (`aracYazisi`): model ara sıra aracı çağırmak yerine çağrıyı yazıya döküyor (21 Ara'da dokuz gerçek
-    denemenin birinde "ekrana_yaz(metin=…"). Sayfa bunu altyazıdan ayıklar, ipucunu araç çağrılmış gibi ekrana koyar.
-    "Koçu bildir" ham yazıyı gönderir.
+    denemenin birinde "ekrana_yaz(metin=…", 0.3.8 denemesinde iki yanıtta <tool_code> … </tool_code> içinde). Sayfa bunu
+    altyazıdan ayıklar, ipucunu araç çağrılmış gibi ekrana koyar. Sunucu 0.3.9 aynı ayıklamayı istemciye göndermeden
+    yapar, çünkü mağazadaki 1.2.0 kendi paketindeki eski sayfayı kullanır ve altyazıyı olduğu gibi gösterir. İki kopya
+    aynı kalmalı (`yazi-deneme.cjs` denetler). `oturum.olay.yaziya_arac` kaç yanıtta olduğunu sayar; yazının kendisi
+    saklanmaz. Yazıya dökülen `hafiza(hatirla=false)` da hafızayı siler (gerçek çağrı yoksa).
+  - Görüntü yoksa (sunucu 0.3.9): "Nasıl görünüyorum?" anında son karenin üstünden 12 sn geçmişse koça göremediğini
+    söylemesi istenir; provada hiç kare gelmediyse karne yalnız konuşmadan yazılır.
   - Uygulama `&ekran=gelisim` ile bu ekranı doğrudan açabilir; geri tuşu `donus` adresine döner.
   - Uygulamada sosyal veriler silinirken uygulama da `POST /api/hafiza sifirla` çağırır (sunucu 0.3.8: karne, kabul ve
     "beni unut" işareti birlikte gider) ve `io-canli` içinden `izin`, `izinT`, `hafiza`, `hafizaBekler`, `yarim`
@@ -187,6 +192,7 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
 node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (36 kontrol)
 # Sıra: önce hafiza-deneme.cjs (rc_ios=appl_yerel ayarını o yazar), sonra e2e-uygulama.cjs.
+NODE_PATH=<ws> node yazi-deneme.cjs   # yazıya dökülen araç çağrısı ve görüntüsüz prova, ham akışta (10 kontrol, 10 sn)
 NODE_PATH=<ws> WRANGLER=<wrangler> node tavan-deneme.cjs   # süre ve harcama tavanları (31 kontrol, 70 sn; ayarları kendi yazar)
 # İki deneme yan yana: klasörü kopyala, her zinciri kendi ağ alanında çalıştır (unshare -rn + lo'yu aç): portlar çakışmaz.
 # workers.cloudflare.com'a erişilemeyen ortamda wrangler dev Request.cf yerine ülkesi US olan yer tutucu kullanır ve
