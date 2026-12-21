@@ -878,9 +878,17 @@
   "one": "{0} cucchiaio",
   "other": "{0} cucchiai"
  },
- "{0} yemek, servis {1}": {
-  "one": "{0} piatto, servizio alle {1}",
-  "other": "{0} piatti, servizio alle {1}"
+ "{0} yemek, servis bugün {1}": {
+  "one": "{0} piatto, servito oggi alle {1}",
+  "other": "{0} piatti, serviti oggi alle {1}"
+ },
+ "{0} yemek, servis yarın {1}": {
+  "one": "{0} piatto, servito domani alle {1}",
+  "other": "{0} piatti, serviti domani alle {1}"
+ },
+ "{0} yemek, servis {1} {2}": {
+  "one": "{0} piatto, servito {1} alle {2}",
+  "other": "{0} piatti, serviti {1} alle {2}"
  },
  "{0} yıldız": {
   "one": "{0} stella",

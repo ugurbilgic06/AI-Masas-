@@ -866,9 +866,17 @@
   "one": "{0} rkl",
   "other": "{0} rkl"
  },
- "{0} yemek, servis {1}": {
-  "one": "{0} ruokalaji, tarjoilu {1}",
-  "other": "{0} ruokalajia, tarjoilu {1}"
+ "{0} yemek, servis bugün {1}": {
+  "one": "{0} ruokalaji, tarjoilu tänään klo {1}",
+  "other": "{0} ruokalajia, tarjoilu tänään klo {1}"
+ },
+ "{0} yemek, servis yarın {1}": {
+  "one": "{0} ruokalaji, tarjoilu huomenna klo {1}",
+  "other": "{0} ruokalajia, tarjoilu huomenna klo {1}"
+ },
+ "{0} yemek, servis {1} {2}": {
+  "one": "{0} ruokalaji, tarjoilu {1} klo {2}",
+  "other": "{0} ruokalajia, tarjoilu {1} klo {2}"
  },
  "{0} yıldız": {
   "one": "{0} tähti",

@@ -1008,11 +1008,23 @@
   "many": "{0} PL",
   "other": "{0} PL"
  },
- "{0} yemek, servis {1}": {
-  "one": "{0} jedlo, servírovanie {1}",
-  "few": "{0} jedlá, servírovanie {1}",
-  "many": "{0} jedál, servírovanie {1}",
-  "other": "{0} jedál, servírovanie {1}"
+ "{0} yemek, servis bugün {1}": {
+  "one": "{0} jedlo, podávanie dnes o {1}",
+  "few": "{0} jedlá, podávanie dnes o {1}",
+  "many": "{0} jedál, podávanie dnes o {1}",
+  "other": "{0} jedál, podávanie dnes o {1}"
+ },
+ "{0} yemek, servis yarın {1}": {
+  "one": "{0} jedlo, podávanie zajtra o {1}",
+  "few": "{0} jedlá, podávanie zajtra o {1}",
+  "many": "{0} jedál, podávanie zajtra o {1}",
+  "other": "{0} jedál, podávanie zajtra o {1}"
+ },
+ "{0} yemek, servis {1} {2}": {
+  "one": "{0} jedlo, podávanie v {1} o {2}",
+  "few": "{0} jedlá, podávanie v {1} o {2}",
+  "many": "{0} jedál, podávanie v {1} o {2}",
+  "other": "{0} jedál, podávanie v {1} o {2}"
  },
  "{0} yıldız": {
   "one": "{0} hviezdička",
