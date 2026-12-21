@@ -1,5 +1,6 @@
-// Mağazanın yaş sinyali: ABD eyalet yaş yasaları (Texas SB 2420 ve sonrakiler) ve canlı dersin
-// 13 yaş altına kapalı olması. Yalnız mağaza "bu kullanıcıda yaş güvencesi zorunlu" derse sorulur
+// Mağazanın yaş sinyali: ABD eyalet yaş yasaları (Texas SB 2420 ve sonrakiler) ve canlı ders ile desen
+// okumanın 18 yaş altına kapalı olması (Google Gemini API ek şartları, 23 Mart 2026: kullanıcı 18 yaşından
+// büyük olmalı; OpenRouter şartları sağlayıcı şartlarına uymayı ister). Yalnız mağaza "bu kullanıcıda yaş güvencesi zorunlu" derse sorulur
 // (Apple isEligibleForAgeFeatures, Google MANDATORY_SHARING); Türkiye'de, web'de ve eski telefonlarda
 // hiçbir şey göstermez, ders serbesttir. Yerel eklenti: store-kit (YasSinyali.swift, YasSinyaliPlugin.java).
 
@@ -13,8 +14,11 @@ export type YasCevabi = {
 };
 type YasEklentisi = { kontrol(): Promise<YasCevabi> };
 
-/** serbest: ders açık · kucuk: 13 yaş altı, canlı ders kapalı · dogrulama: mağaza yaşı paylaşmadı. */
+/** serbest: ders açık · kucuk: 18 yaş altı, canlı ders ve desen okuma kapalı · dogrulama: mağaza yaşı paylaşmadı. */
 export type YasKarari = "serbest" | "kucuk" | "dogrulama";
+
+/** Canlı ders ve desen okuma için en küçük yaş. */
+export const YAS_SINIRI = 18;
 
 const ANAHTAR = "atolyem.yas";
 const GECERLI_MS = 24 * 3600e3;
@@ -23,7 +27,7 @@ const EN_COK_MS = 120e3;
 
 export function yasKarari(c: YasCevabi): YasKarari {
   if (!c.uygulanir) return "serbest";
-  if (c.durum === "paylasildi") return c.ust != null && c.ust < 13 ? "kucuk" : "serbest";
+  if (c.durum === "paylasildi") return c.ust != null && c.ust < YAS_SINIRI ? "kucuk" : "serbest";
   if (c.durum === "reddetti" || c.durum === "dogrulama") return "dogrulama";
   // Mağaza yanıt veremedi: ders engellenmez, bir sonraki derste yeniden sorulur.
   return "serbest";

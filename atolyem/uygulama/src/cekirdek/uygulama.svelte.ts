@@ -243,8 +243,12 @@ async function abonelikTazele() {
   if (await magaza.magazadaEtkin()) await durumYenile(true);
 }
 
+/** Rıza metninin sürümü. 2: yalnız 18 yaş üstü (Google Gemini şartı); daha eski rıza ilk açılışta yeniden sorulur. */
+export const ONAY_SURUMU = 2;
+export const onayGecerli = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUMU;
+
 export function onayVer() {
-  kayit.onay = { t: Date.now(), surum: 1 };
+  kayit.onay = { t: Date.now(), surum: ONAY_SURUMU };
   kaydet();
   window.scrollTo(0, 0);
 }

@@ -37,7 +37,7 @@
     if (s.kod === "izin") return t("Kamera izni gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (s.kod === "arka_plan") return t("Ders duraklatıldı.");
-    if (s.kod === "yas_kucuk") return t("Canlı ders 13 yaş ve üzeri için.");
+    if (s.kod === "yas_kucuk") return t("Canlı ders 18 yaş ve üzeri için.");
     if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
     if (engel) return t("Ders durdu.");
     if (s.projeBitti) return t("Proje bitti!");

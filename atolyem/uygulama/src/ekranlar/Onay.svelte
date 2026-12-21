@@ -63,7 +63,7 @@
           okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.
         {/if}
       </OnayKutusu>
-      <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.")}</OnayKutusu>
+      <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm.")}</OnayKutusu>
       <p class="kucuk">
         {t("Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.")}
         <button type="button" class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Kullanım koşulları")}</button>

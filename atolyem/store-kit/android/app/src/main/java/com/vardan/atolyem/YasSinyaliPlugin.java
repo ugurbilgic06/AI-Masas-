@@ -16,7 +16,7 @@ import com.google.android.play.agesignals.model.ApplicableAgeFeature;
 
 /**
  * Google Play'in yaş sinyali (Play Age Signals): ABD eyalet yaş yasaları (Texas SB 2420 ve sonrakiler)
- * ve canlı dersin 13 yaş altına kapalı olması için.
+ * ve canlı ders ile desen okumanın 18 yaş altına kapalı olması için (Google Gemini şartı).
  *
  * <p>Yalnız Play "bu kullanıcıda yaş paylaşımı zorunlu" derse (MANDATORY_SHARING) yaş aralığı istenir;
  * diğer kullanıcılara hiçbir şey göstermez. Yanıt: { uygulanir, durum, alt?, ust? }.

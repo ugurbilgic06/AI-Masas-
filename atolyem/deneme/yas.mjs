@@ -1,6 +1,6 @@
 // Mağazanın yaş sinyali denemesi (ABD eyalet yaş yasaları): yerel düzen (vite 5173 → wrangler 8787 → sahte model 8790).
-// Sayfaya sahte bir YasSinyali eklentisi konur (uygulamada iOS DeclaredAgeRange / Play Age Signals). 13 yaş altında ve
-// yaş paylaşılmadığında canlı ders açılmaz, sunucuya bağlanılmaz; 13 ve üstünde, eklenti yokken ve mağaza zorunlu demezken
+// Sayfaya sahte bir YasSinyali eklentisi konur (uygulamada iOS DeclaredAgeRange / Play Age Signals). 18 yaş altında ve
+// yaş paylaşılmadığında canlı ders açılmaz, sunucuya bağlanılmaz; 18 ve üstünde, eklenti yokken ve mağaza zorunlu demezken
 // ders olağan başlar. Karar bir gün saklanır. Önce: atolyem/deneme/baslat.sh.
 // Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/yas.mjs [çıktı klasörü]
 import { createRequire } from "node:module";
@@ -62,17 +62,17 @@ async function ilkDers(page, ing) {
 
 const canliVar = (ws) => ws.some((u) => u.includes("/api/canli"));
 
-// 1) ABD, 13 yaş altı: ders açılmaz, sunucuya bağlanılmaz
+// 1) ABD, 16-17 yaş (18 altı, Google Gemini şartı): ders açılmaz, sunucuya bağlanılmaz
 {
-  const { ctx, page, ws } = await yeniSayfa("en-US", { uygulanir: true, durum: "paylasildi", ust: 12 });
+  const { ctx, page, ws } = await yeniSayfa("en-US", { uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 });
   await ilkDers(page, true);
-  await page.getByText("Live lessons are for ages 13 and up.").waitFor({ timeout: 15000 });
-  sonuc("13 yaş altı: ders kapalı, İngilizce açıklama", await page.getByText(/you can't join live lessons/).isVisible());
-  sonuc("13 yaş altı: sunucuya bağlanılmadı", !canliVar(ws));
-  sonuc("13 yaş altı: derse dön düğmesi yok", (await page.getByRole("button", { name: "Back to lesson" }).count()) === 0);
+  await page.getByText("Live lessons are for ages 18 and up.").waitFor({ timeout: 15000 });
+  sonuc("18 yaş altı: ders kapalı, İngilizce açıklama", await page.getByText(/you can't join live lessons/).isVisible());
+  sonuc("18 yaş altı: sunucuya bağlanılmadı", !canliVar(ws));
+  sonuc("18 yaş altı: derse dön düğmesi yok", (await page.getByRole("button", { name: "Back to lesson" }).count()) === 0);
   await page.screenshot({ path: `${CIKTI}/01-kucuk-en.png` });
   const sakli = await page.evaluate(() => localStorage.getItem("atolyem.yas"));
-  sonuc("13 yaş altı kararı saklandı", /"k":"kucuk"/.test(sakli || ""), sakli || "");
+  sonuc("18 yaş altı kararı saklandı", /"k":"kucuk"/.test(sakli || ""), sakli || "");
   await ctx.close();
 }
 
@@ -88,13 +88,13 @@ const canliVar = (ws) => ws.some((u) => u.includes("/api/canli"));
   await ctx.close();
 }
 
-// 3) ABD, 16-17 yaş: ders olağan başlar; ikinci derste mağazaya yeniden sorulmaz
+// 3) ABD, 18 ve üstü: ders olağan başlar; ikinci derste mağazaya yeniden sorulmaz
 {
-  const { ctx, page, ws } = await yeniSayfa("en-US", { uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 });
+  const { ctx, page, ws } = await yeniSayfa("en-US", { uygulanir: true, durum: "paylasildi", alt: 18 });
   await ilkDers(page, true);
   await page.waitForFunction(() => document.body.innerText.includes("Teacher"), null, { timeout: 20000 });
   await page.waitForTimeout(1500);
-  sonuc("16-17 yaş: ders başladı", canliVar(ws), ws.find((u) => u.includes("/api/canli"))?.slice(0, 60) || "bağlantı yok");
+  sonuc("18 ve üstü: ders başladı", canliVar(ws), ws.find((u) => u.includes("/api/canli"))?.slice(0, 60) || "bağlantı yok");
   await page.getByRole("button", { name: "End lesson" }).click();
   await page.getByText(/Lesson ended/).first().waitFor();
   await page.getByRole("button", { name: "Back to lesson" }).first().click();

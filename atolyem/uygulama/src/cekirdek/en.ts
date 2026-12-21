@@ -143,7 +143,7 @@ export const EN: Record<string, Karsilik> = {
   "Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.":
     "Your images and voice are <b>not recorded</b>. Only your lesson time and current step are kept, with a random device ID.",
   "Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.": "Point the camera at your hands. Your face doesn't need to be in view.",
-  "18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.": "I'm 18 or older, or I'm using the app with my parent's or guardian's permission.",
+  "18 yaşından büyüğüm.": "I'm 18 or older.",
   "Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.": "AI can make mistakes. Take care with sharp tools.",
   "Kullanım koşulları": "Terms of use",
   "Kabul ediyorum": "I agree",
@@ -238,7 +238,8 @@ export const EN: Record<string, Karsilik> = {
   "Bağlantı koptu.": "Connection lost.",
   "Ders duraklatıldı.": "Lesson paused.",
   "Ders durdu.": "Lesson stopped.",
-  "Canlı ders 13 yaş ve üzeri için.": "Live lessons are for ages 13 and up.",
+  "Canlı ders 18 yaş ve üzeri için.": "Live lessons are for ages 18 and up.",
+  "Desen okuma 18 yaş ve üzeri için.": "Pattern reading is for ages 18 and up.",
   "Yaş aralığın gerekli.": "Your age range is needed.",
   "Uygulama mağazası hesabındaki yaş bilgisine göre canlı derse katılamıyorsun. Projeleri yine inceleyebilirsin.":
     "Based on the age on your app store account, you can't join live lessons. You can still browse the projects.",

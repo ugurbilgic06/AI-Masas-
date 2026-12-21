@@ -8,6 +8,7 @@
   import { dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
+  import { yasDenetle } from "../cekirdek/yas";
   import { hedefSayisi } from "../icerik/sema";
   import { turAdi, type Proje } from "../icerik/tipler";
 
@@ -61,6 +62,13 @@
     }
     hal = "okunuyor";
     hata = "";
+    // Desen okuma da Google Gemini kullanır: mağaza 18 yaş altı derse okunmaz.
+    const yas = await yasDenetle();
+    if (yas !== "serbest") {
+      hata = yas === "kucuk" ? t("Desen okuma 18 yaş ve üzeri için.") : t("Yaş aralığın gerekli.");
+      hal = "sec";
+      return;
+    }
     const r = await desenOku(secili.map((s) => s.dosya));
     if (r.ok) {
       sonuc = { proje: r.proje, belirsiz: r.belirsiz };

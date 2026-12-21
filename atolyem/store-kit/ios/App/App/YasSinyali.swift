@@ -12,7 +12,7 @@ class AtolyemViewController: CAPBridgeViewController {
 }
 
 /// App Store'un yaş aralığı sinyali (Declared Age Range): ABD eyalet yaş yasaları (Texas SB 2420 ve
-/// sonrakiler) ve canlı dersin 13 yaş altına kapalı olması için.
+/// sonrakiler) ve canlı ders ile desen okumanın 18 yaş altına kapalı olması için (Google Gemini şartı).
 ///
 /// Yalnız sistem "bu kişi için yaş güvencesi gerekli" derse (isEligibleForAgeFeatures, iOS 26.2+) yaş
 /// aralığı istenir; Türkiye'de, eski iOS sürümlerinde ve eski Xcode ile derlenmiş pakette hiçbir şey

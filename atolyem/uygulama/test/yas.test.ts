@@ -7,11 +7,11 @@ describe("mağazanın yaş sinyalinden karar", () => {
     expect(yasKarari({ uygulanir: false, durum: "desteklenmiyor" })).toBe("serbest");
     expect(yasKarari({ uygulanir: false, durum: "hata" })).toBe("serbest");
   });
-  it("12 ve altı kapalı, 13 ve üstü açık", () => {
+  it("17 ve altı kapalı, 18 ve üstü açık (Google Gemini şartı)", () => {
     expect(yasKarari({ uygulanir: true, durum: "paylasildi", ust: 12 })).toBe("kucuk");
     expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 0, ust: 12 })).toBe("kucuk");
-    expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 13, ust: 15 })).toBe("serbest");
-    expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 })).toBe("serbest");
+    expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 13, ust: 15 })).toBe("kucuk");
+    expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 })).toBe("kucuk");
     expect(yasKarari({ uygulanir: true, durum: "paylasildi", alt: 18 })).toBe("serbest");
   });
   it("zorunlu bölgede yaş paylaşılmadıysa doğrulama istenir; mağaza hatası dersi engellemez", () => {
@@ -42,8 +42,8 @@ describe("yaş denetimi", () => {
     expect(await yasDenetle()).toBe("serbest");
     expect(kontrol).toHaveBeenCalledTimes(1);
   });
-  it("13 yaş altı kararı da saklanır", async () => {
-    eklentiKur({ uygulanir: true, durum: "paylasildi", ust: 12 });
+  it("18 yaş altı kararı da saklanır", async () => {
+    eklentiKur({ uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 });
     expect(await yasDenetle()).toBe("kucuk");
     expect(JSON.parse(localStorage.getItem("atolyem.yas") || "{}").k).toBe("kucuk");
   });
