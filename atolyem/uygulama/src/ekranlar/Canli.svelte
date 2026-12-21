@@ -2,14 +2,17 @@
   import { t } from "../cekirdek/dil";
   // Canlı ders: kol boyu uzaktan okunur. Üstte kamera, altta beyaz yaprak: adım, hocanın notu,
   // şemada sıradaki ilmek ve üç büyük düğme. Hoca bağlanmadan önce masa kontrolü yapılır.
+  // 2.0.1: adımın tekniği varsa Göster düğmesi; gösterim açıkken yaprakta adım yazısının yerine çizimli kareler durur.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SemaSerit from "../tasarim/bilesenler/SemaSerit.svelte";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
+  import Gosterim from "../tasarim/bilesenler/Gosterim.svelte";
   import { panelAc } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
   import { hedefSayisi, semaCikar } from "../icerik/sema";
+  import { adimTeknigi, teknikBul, teknikYazi } from "../icerik/teknikler";
   import type { Ders } from "../ders/motor.svelte";
 
   let { d }: { d: Ders } = $props();
@@ -25,6 +28,8 @@
   const adim = $derived(p.adimlar[d.ilerleme.adim] ?? p.adimlar[0]);
   const sema = $derived(d.serbest || !adim ? null : semaCikar(adim, p.id));
   const hedef = $derived(hedefSayisi(adim?.hedef));
+  const teknik = $derived(d.serbest ? null : adimTeknigi(p.id, d.ilerleme.adim));
+  const acikTeknik = $derived(d.gosterim ? teknikBul(d.gosterim.teknik) : null);
   const isikIyi = $derived(d.isik != null && d.isik >= 50);
   const kalanDk = $derived(Math.max(0, Math.floor(d.kalan / 60)));
   const durumMetni = $derived(
@@ -122,19 +127,28 @@
         <span class="durum"><Dalga hal={d.hal === "baglaniyor" ? "baglaniyor" : d.alt} /><span>{durumMetni}</span></span>
         {#if adim?.hedef && !d.serbest}<span class="etiket kirp">{t("Hedef {hedef}", { hedef: adim.hedef })}</span>{/if}
       </div>
-      <h2 class="h2">{d.serbest ? t("Serbest ders") : adim.baslik}</h2>
-      {#if d.not}
-        <div class="not" transition:fade={{ duration: 140 }}>
-          <span class="etiket">{t("Hocanın notu")}</span>
-          <p>{d.not}</p>
-        </div>
+      {#if acikTeknik && d.gosterim}
+        <Gosterim teknik={acikTeknik} bind:kare={d.gosterim.kare} onkapat={() => d.gosterimKapat()} />
       {:else}
-        <p class="anlatim kisa">
-          {d.serbest ? t("Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin.") : adim.anlatim}
-        </p>
-      {/if}
-      {#if sema}
-        <div class="sema-yer"><SemaSerit {sema} ilmek={d.sayac.ilmek} {hedef} sira={d.sayac.sira} /></div>
+        <h2 class="h2">{d.serbest ? t("Serbest ders") : adim.baslik}</h2>
+        {#if d.not}
+          <div class="not" transition:fade={{ duration: 140 }}>
+            <span class="etiket">{t("Hocanın notu")}</span>
+            <p>{d.not}</p>
+          </div>
+        {:else}
+          <p class="anlatim kisa">
+            {d.serbest ? t("Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin.") : adim.anlatim}
+          </p>
+        {/if}
+        {#if teknik}
+          <button class="goster" onclick={() => d.goster(teknik.id)}>
+            <Simge ad="devam" boyut={18} />{t("Göster")}<span>{teknikYazi(teknik.ad)}</span>
+          </button>
+        {/if}
+        {#if sema}
+          <div class="sema-yer"><SemaSerit {sema} ilmek={d.sayac.ilmek} {hedef} sira={d.sayac.sira} /></div>
+        {/if}
       {/if}
       <div class={["kontroller", { iki: d.serbest }]}>
         {#if d.alt === "konusuyor"}
@@ -482,6 +496,42 @@
 
   .sema-yer {
     margin-top: 13px;
+  }
+
+  .goster {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: 11px;
+    padding: 0 14px 0 11px;
+    border: 1.5px solid var(--murekkep);
+    border-radius: 8px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-size: 16px;
+    font-weight: 680;
+    line-height: 1.2;
+    transition: transform var(--hizli) var(--egri);
+  }
+
+  .goster span {
+    overflow: hidden;
+    color: var(--ikincil);
+    font-weight: 540;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .goster :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .goster:active {
+    transform: scale(0.97);
   }
 
   .kontroller {

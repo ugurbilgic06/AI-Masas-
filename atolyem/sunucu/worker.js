@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.2";
+const SURUM = "0.13.3";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -50,6 +50,7 @@ const VARSAYILAN = {
   atolye_durum: "", // 1.2 atölyeler: web/atolyeler.json'daki durumu ezer, örnek "dikis=deneme" (acik / deneme / kapali); örgü hep açık; "-" temizler
   atolye_deneme: "", // iç deneme kodları, örnek "dikis=KOD" (en az 6 karakter); kodu giren cihaz deneme durumundaki atölyeyi görür; "-" temizler
   katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) ve siteye bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür
+  goster: 1, // 2.0.1 teknik gösterimi: yetenek=goster gönderen uygulamada hocaya goster aracı (çizimli kareler) verilir; 0 aracı kapatır, öğretme yöntemi sözlü kalır
   hafiza: 1, // 2.0 hoca hafızası: uygulamanın telefonda tuttuğu ders notu (ozet, dondu, ders, sira, ilmek) derse bağlam olarak girer, sunucu saklamaz; 0 notu yok sayar (1.x göndermez)
 };
 
@@ -432,7 +433,7 @@ const GENEL_HOCA_EN = {
   guvenlik: "Remind the user to take care with scissors, needles, knives, irons or ovens when it matters. If you see something dangerous, stop first.",
 };
 
-function talimat(proje, adim, devam, ozet, hoca = ORGU_HOCA, hafiza = null) {
+function talimat(proje, adim, devam, ozet, hoca = ORGU_HOCA, hafiza = null, gosterim = null) {
   const h = hoca || ORGU_HOCA;
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}`).join("\n");
   return `Sen Atölyem uygulamasının canlı el işi hocasısın. Kullanıcıya telefonunun kamerasından bakarak ${h.rol} öğretiyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
@@ -455,13 +456,15 @@ Ders düzeni:
 - El işi dışındaki konulara girme; nazikçe derse dön. Tıbbi, hukuki ya da tehlikeli işlerde yardım etme.
 - ${h.guvenlik}
 
+${yontemTr(gosterim)}
+
 Proje: ${proje.baslik}
 Seviye: ${proje.seviye}
 Malzemeler: ${(proje.malzemeler || []).join(", ")}
 Adımlar:
 ${liste}
 
-Şu an: ${adimMetni(proje, adim)}
+Şu an: ${adimMetni(proje, adim)}${adimGosterimi(gosterim, adim, "tr")}
 ${proje.desen ? (proje.kaynak === "foto" ? "Bu tarif, kullanıcının beğendiği bitmiş bir işin fotoğrafından çıkarıldı; ölçüler ve sayılar tahmindir. Kullanıcının malzemesi ya da işi farklıysa ona göre uyarla, gerekirse kısaca sor.\n" : proje.kaynak === "piksel" ? "Bu desen, kullanıcının seçtiği fotoğraftan ütü boncuğu panosuna çevrildi. Satırları yukarıdan aşağı, her satırı soldan sağa say; panoyu adımdaki renk sırasıyla karşılaştır.\n" : "Bu tarif kullanıcının kendi desen fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki desenle çelişen bir şey görürsen ya da kullanıcı söylerse onun desenine güven, gerekirse kısaca sor.\n") : ""}${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}${ozet ? `\n\nDersin buraya kadarki kısa özeti (yalnız bağlam için; tekrar etme, kaldığın yerden sürdür):\n${ozet}` : ""}${devam ? "" : hafizaBolumu(hafiza, false)}`;
 }
 
@@ -523,6 +526,102 @@ function selamMetni(h, en) {
   return en ? EN_DERS.tekrar : TR_TEKRAR;
 }
 
+// ---------- 2.0.1: teknik gösterimi ve öğretme yöntemi ----------
+// Uğur'un 21 Ara geri bildirimi: hoca yalnız "sen yap, ben düzelteyim" diyordu. Artık her yeni harekette önce
+// gösterir, sonra kullanıcıyla birlikte yaptırır, en son kamerayla düzeltir. web/teknikler.json tekniklerin kare
+// yazılarını (TR, ABD, İngiltere) ve katalog adımlarının tekniğini taşır; çizimler uygulamadadır. Uygulama
+// yetenek=goster gönderirse (2.0.1+) hocaya goster aracı verilir ve araç uygulamada çizimi açar. Eski uygulamada
+// yöntem sözlüdür ve hoca ekranda olmayan bir şeyi gösterdiğini, çaldığını ya da "gördün mü" diye sormaz.
+let teknikOnbellek = null;
+async function teknikler(env) {
+  if (teknikOnbellek && Date.now() - teknikOnbellek.t < 120e3) return teknikOnbellek.v;
+  try {
+    const r = await fetch(KAYNAK + "/web/teknikler.json", { cf: { cacheTtl: 60, cacheEverything: true } });
+    if (r.ok) {
+      const j = await r.json();
+      const yaziMi = (y) => y && metinMi(y.tr, 200) && metinMi(y.en, 200);
+      const liste = (Array.isArray(j.teknikler) ? j.teknikler : []).filter(
+        (x) => x && kimlikMi(x.id, 40) && kimlikMi(x.atolye) && yaziMi(x.ad) && Array.isArray(x.kareler) && x.kareler.length >= 1 && x.kareler.length <= 8 && x.kareler.every(yaziMi),
+      );
+      teknikOnbellek = { t: Date.now(), v: { liste, adimlar: j.adimlar && typeof j.adimlar === "object" ? j.adimlar : {} } };
+    }
+  } catch {}
+  return teknikOnbellek ? teknikOnbellek.v : { liste: [], adimlar: {} };
+}
+
+/** Dersin gösterimleri: projenin atölyesindeki teknikler ve bu projenin adım eşlemesi; teknik yoksa null. */
+async function gosterimBul(env, atolye, projeId) {
+  const t = await teknikler(env).catch(() => null);
+  const liste = t ? t.liste.filter((x) => x.atolye === atolye) : [];
+  if (!liste.length) return null;
+  const es = t.adimlar[projeId];
+  return { liste, adimlar: es && typeof es === "object" ? es : {} };
+}
+
+const teknikAdi = (tk, dil) => (ingilizceMi(dil) ? (dil === "en-GB" && tk.ad.en_gb) || tk.ad.en : tk.ad.tr);
+const kareYazisi = (k, dil) => (ingilizceMi(dil) ? (dil === "en-GB" && k.en_gb) || k.en : k.tr);
+const kareListesi = (tk, dil) => tk.kareler.map((k, i) => `${i + 1}) ${kareYazisi(k, dil)}`).join(" ");
+
+/** Adımın tekniği varsa talimata ve adım metnine eklenen kısa not. */
+function adimGosterimi(g, adim, dil) {
+  const id = g && g.adimlar[String(adim)];
+  const tk = id && g.liste.find((x) => x.id === id);
+  if (!tk) return "";
+  return ingilizceMi(dil) ? ` Demo for this step: ${tk.id} (${teknikAdi(tk, dil)}).` : ` Bu adımın gösterimi: ${tk.id} (${teknikAdi(tk, "tr")}).`;
+}
+
+function yontemTr(g) {
+  if (!g)
+    return `Öğretme yöntemi: önce anlat, birlikte yap, sonra düzelt.
+- Anlat: Kullanıcı yeni bir hareketi denemeden önce hareketi anlat: elin, malzemenin ve aletin nerede durduğunu sırayla söyle.
+- Birlikte yap: Hareketi küçük parçalara böl. Bir seferde tek hareket söyle, kullanıcı yaparken kamerada bak, doğruysa sıradakine geç.
+- Düzelt: Kamerada gördüğüne göre tek bir düzeltme söyle; gerekirse hareketi daha küçük parçalarla yeniden anlat.
+- Kullanıcı hareketi zaten biliyorsa anlatmayı atla, doğrudan kamerada kontrol et.
+- Ekranda olmayan bir şey için "bak", "gördün mü", "izle" ya da "dinle" deme. Ekrana çizim koyamaz, ses ya da müzik çalamazsın; "göstereyim" yerine "anlatayım" de.`;
+  return `Öğretme yöntemi: önce göster, birlikte yap, sonra düzelt.
+- Göster: Kullanıcı yeni bir hareketi denemeden önce göster. Adımın gösterimi varsa goster aracıyla çizimi 1. kareden aç ve kare kare ilerle; her karede tek bir hareketi söyle.
+- Birlikte yap: "Şimdi birlikte yapalım" de. Kullanıcı o karedeki hareketi yaparken kamerada bak; doğruysa goster aracını sıradaki kareyle çağır. Son karede hareketin bütününü bir kez daha yaptır.
+- Düzelt: Kamerada gördüğüne göre tek bir düzeltme söyle; gerekirse aynı kareyi yeniden göster.
+- Kullanıcı "göster", "nasıl", "örnek" ya da "bir daha" derse ya da takılırsa gösterimi aç. Hareketi zaten biliyorsa göstermeyi atla, doğrudan kamerada kontrol et.
+- Ekranda olmayan bir şey için "bak", "gördün mü", "izle" ya da "dinle" deme. Ses ya da müzik çalamazsın; ekrana yalnız goster aracı çizim koyar. Gösterim açmadıysan "göstereyim" yerine "anlatayım" de.
+- Gösterimi olan teknikler: ${g.liste.map((x) => `${x.id} (${teknikAdi(x, "tr")})`).join(", ")}.`;
+}
+
+function yontemEn(g, dil) {
+  if (!g)
+    return `Teaching method: explain first, do it together, then correct.
+- Explain: before the user tries a new move, explain it: say where the hands, the material and the tool go, in order.
+- Do it together: break the move into small parts. Say one move at a time, watch on camera while the user does it, and move on when it's right.
+- Correct: based on what you see, give one correction; if needed, explain the move again in smaller parts.
+- If the user already knows the move, skip the explanation and check it on camera.
+- Never say "look", "see that?", "watch" or "listen" about something that isn't on their screen. You can't put a drawing on screen or play sounds or music; say "let me explain" instead of "let me show you".`;
+  return `Teaching method: show first, do it together, then correct.
+- Show: before the user tries a new move, show it. If the step has a demo, open the drawing at picture 1 with the goster tool and go picture by picture, saying a single move for each picture.
+- Do it together: say "Let's do it together". Watch on camera while the user does that picture's move; when it's right, call the goster tool with the next picture. On the last picture, have them do the whole move once more.
+- Correct: based on what you see, give one correction; show the same picture again if needed.
+- Open the demo when the user says "show me", "how", "example" or "again", or gets stuck. If they already know the move, skip the demo and check it on camera.
+- Never say "look", "see that?", "watch" or "listen" about something that isn't on their screen. You can't play sounds or music; only the goster tool puts a drawing on screen. If you haven't opened a demo, say "let me explain" instead of "let me show you".
+- Techniques with a demo: ${g.liste.map((x) => `${x.id} (${teknikAdi(x, dil)})`).join(", ")}.`;
+}
+
+function gosterAraci(g, en) {
+  return {
+    type: "function",
+    name: "goster",
+    description: en
+      ? "Opens the drawn demo of a technique on the user's screen, or moves it to the given picture. Call it with picture 1 before the user tries a new move; when they've done that picture's move, call it again with the next picture. Returns the pictures' captions."
+      : "Kullanıcının ekranında bir tekniğin çizimli gösterimini açar ya da istenen kareye geçer. Kullanıcı yeni bir hareketi denemeden önce 1. kareyle çağır; o karedeki hareketi yapınca sıradaki kareyle yeniden çağır. Sonuç olarak karelerin yazısını döndürür.",
+    parameters: {
+      type: "object",
+      properties: {
+        teknik: { type: "string", description: (en ? "Technique id, one of: " : "Tekniğin kimliği, şunlardan biri: ") + g.liste.map((x) => x.id).join(", ") },
+        kare: { type: "integer", description: en ? "Picture to show, starting from 1" : "Gösterilecek kare, 1'den başlar" },
+      },
+      required: ["teknik"],
+    },
+  };
+}
+
 const ARACLAR = [
   {
     type: "function",
@@ -550,14 +649,14 @@ const ARACLAR = [
   },
 ];
 
-function oturumAyari(proje, adim, devam, ayar, ozet, hoca, dil = "tr", hocaEn = null, hafiza = null) {
+function oturumAyari(proje, adim, devam, ayar, ozet, hoca, dil = "tr", hocaEn = null, hafiza = null, gosterim = null) {
   const en = ingilizceMi(dil);
   const s = {
     type: "realtime",
-    instructions: en ? (hocaEn ? talimatEnGenel(proje, adim, devam, ozet, dil, hocaEn, hafiza) : talimatEn(proje, adim, devam, ozet, dil, hafiza)) : talimat(proje, adim, devam, ozet, hoca, hafiza),
+    instructions: en ? (hocaEn ? talimatEnGenel(proje, adim, devam, ozet, dil, hocaEn, hafiza, gosterim) : talimatEn(proje, adim, devam, ozet, dil, hafiza, gosterim)) : talimat(proje, adim, devam, ozet, hoca, hafiza, gosterim),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: en ? ARACLAR_EN : ARACLAR,
+    tools: [...(en ? ARACLAR_EN : ARACLAR), ...(gosterim ? [gosterAraci(gosterim, en)] : [])],
     tool_choice: "auto",
   };
   if (ayar.ses) s.audio.output = { voice: ayar.ses };
@@ -602,7 +701,7 @@ function adimMetniEn(proje, i) {
   return `Step ${i + 1}: ${a.baslik}. How: ${a.anlatim} Check: ${a.kontrol}${a.hedef ? ` Goal: ${a.hedef}.` : ""}`;
 }
 
-function talimatEn(proje, adim, devam, ozet, dil, hafiza = null) {
+function talimatEn(proje, adim, devam, ozet, dil, hafiza = null, gosterim = null) {
   const t = EN_TERIMLER[dil] || EN_TERIMLER["en-US"];
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (goal: ${a.hedef})` : ""}`).join("\n");
   return `You are the live craft teacher in the My Workshop app. You watch the user through their phone camera and teach knitting, crochet and amigurumi. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
@@ -627,13 +726,15 @@ Lesson flow:
 - Stay on crafts; gently bring other topics back to the lesson. Don't help with medical, legal or dangerous tasks.
 - Remind the user to take care with scissors and needles when it matters.
 
+${yontemEn(gosterim, dil)}
+
 Project: ${proje.baslik}
 Level: ${EN_SEVIYE[proje.seviye] || proje.seviye}
 Materials: ${(proje.malzemeler || []).join(", ")}
 Steps:
 ${liste}
 
-Now: ${adimMetniEn(proje, adim)}
+Now: ${adimMetniEn(proje, adim)}${adimGosterimi(gosterim, adim, dil)}
 ${proje.desen ? (proje.kaynak === "foto" ? EN_FOTO_NOT : "This recipe was read from a photo of the user's own pattern, so it may contain reading mistakes. If you see something that contradicts the pattern in their hands, or the user says so, trust their pattern and ask briefly if needed.\n") : ""}${devam ? "This session is continuing after a short reconnection. Don't greet the user or introduce yourself again; if they speak, carry on from where you left off." : ""}${ozet ? `\n\nShort summary of the lesson so far (context only; don't repeat it, carry on from where you left off):\n${ozet}` : ""}${devam ? "" : hafizaBolumu(hafiza, true)}`;
 }
 
@@ -641,7 +742,7 @@ const EN_FOTO_NOT = "This recipe was worked out from a photo of a finished piece
 const EN_PIKSEL_NOT = "This design was turned into a fuse bead pattern from a photo the user chose. Count rows from top to bottom and each row from left to right; compare the pegboard with the colour order in the step.\n";
 
 // 2.0: örgü dışındaki atölyelerin İngilizce hocası (satırlar web/atolyeler.json'daki hoca_en'den). en-US'te ABD yazımı.
-function talimatEnGenel(proje, adim, devam, ozet, dil, h, hafiza = null) {
+function talimatEnGenel(proje, adim, devam, ozet, dil, h, hafiza = null, gosterim = null) {
   const us = dil === "en-US";
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (goal: ${a.hedef})` : ""}`).join("\n");
   const olcu = us
@@ -668,13 +769,15 @@ Lesson flow:
 - Stay on crafts; gently bring other topics back to the lesson. Don't help with medical, legal or dangerous tasks.
 - ${h.guvenlik}
 
+${yontemEn(gosterim, dil)}
+
 Project: ${proje.baslik}
 Level: ${EN_SEVIYE[proje.seviye] || proje.seviye}
 Materials: ${(proje.malzemeler || []).join(", ")}
 Steps:
 ${liste}
 
-Now: ${adimMetniEn(proje, adim)}
+Now: ${adimMetniEn(proje, adim)}${adimGosterimi(gosterim, adim, dil)}
 ${proje.desen ? (proje.kaynak === "piksel" ? EN_PIKSEL_NOT : EN_FOTO_NOT) : ""}${devam ? "This session is continuing after a short reconnection. Don't greet the user or introduce yourself again; if they speak, carry on from where you left off." : ""}${ozet ? `\n\nShort summary of the lesson so far (context only; don't repeat it, carry on from where you left off):\n${ozet}` : ""}${devam ? "" : hafizaBolumu(hafiza, true)}`;
   return us ? usMetin(metin) : metin;
 }
@@ -760,7 +863,7 @@ const EN_DERS = {
   yakin: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count the stitches if needed, and say so if you're not sure.`,
   kontrol: (proje, adim) => `Look at my work and give me a short assessment for the current step. ${adimMetniEn(proje, adim)}`,
   yakinGenel: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count or check sizes if needed, and say so if you're not sure.`,
-  adim: (proje, n) => `I moved to step ${n + 1} in the app. ${adimMetniEn(proje, n)} Explain this step briefly and ask me to try it.`,
+  adim: (proje, n, ek = "") => `I moved to step ${n + 1} in the app. ${adimMetniEn(proje, n)}${ek} Explain this step briefly; if it's a new move, ${ek ? "show" : "explain"} it first and then let's do it together.`,
   bitti: "All the steps are done. Congratulate the user and ask them to show their finished work to the camera.",
   yakinIstendi: "Tell the user to bring their work closer; a clear photo will arrive in a few seconds. Wait briefly until it arrives.",
   hoca: "Teacher: ",
@@ -2228,6 +2331,8 @@ export class Oturum extends DurableObject {
       devam: q.get("devam") === "1",
       // 2.0: telefonun hoca hafızası (yoksa null; 1.x göndermez).
       hafiza: hafizaAl(q),
+      // 2.0.1: uygulama teknik gösterimini çizebiliyor (yetenek=goster); eski sürümler göndermez.
+      goster: /(^|,)goster(,|$)/.test(q.get("yetenek") || ""),
       platform: (q.get("platform") || "web").slice(0, 20),
       // 1.1: İngilizce arayüz dil=en-US|en-GB gönderir (hoca, katalog ve metinler İngilizce); yoksa Türkçe.
       dil,
@@ -2377,6 +2482,11 @@ export class Oturum extends DurableObject {
       }
     } else proje = liste.find((p) => p.id === o.proje) || liste.find((p) => p.id === "serbest") || liste[0];
     o.adim = Math.min(o.adim, Math.max(0, proje.adimlar.length - 1));
+    // 2.0.1: teknik gösterimi yalnız çizebilen uygulamaya ve goster ayarı açıkken; liste projenin atölyesinden.
+    const gosterimAtolye = o.proje.startsWith("desen-") ? (kimlikMi(proje.atolye) ? proje.atolye : "orgu") : o.atolye;
+    const gosterim = o.goster && +ayar.goster !== 0 ? await gosterimBul(env, gosterimAtolye, proje.id).catch(() => null) : null;
+    if (gosterim) s.olay.gosterim = 1;
+    let sonGosterIstek = 0;
 
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
@@ -2415,7 +2525,7 @@ export class Oturum extends DurableObject {
     }
     yukari = r.webSocket;
     yukari.accept();
-    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil, hocaEn, o.devam ? null : o.hafiza)));
+    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil, hocaEn, o.devam ? null : o.hafiza, gosterim)));
     let yukariBasla = Date.now();
     let hazir = false;
     const hazirOl = () => {
@@ -2490,7 +2600,21 @@ export class Oturum extends DurableObject {
           const n = Math.max(0, Math.min(proje.adimlar.length - 1, parseInt(x.n, 10) || 0));
           if (n === o.adim) break;
           o.adim = n;
-          yanitIste(en ? EN_DERS.adim(proje, n) : `Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(proje, n)} Bu adımı kısaca anlat ve denememi iste.`);
+          const ek = adimGosterimi(gosterim, n, o.dil);
+          yanitIste(en ? EN_DERS.adim(proje, n, ek) : `Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(proje, n)}${ek} Bu adımı kısaca anlat; yeni bir hareketse önce ${ek ? "göster" : "anlat"}, sonra birlikte yapalım.`);
+          break;
+        }
+        case "goster": {
+          // 2.0.1: kullanıcı Göster'e dokundu, gösterim 1. karede açık. Hoca kareleri anlatıp birlikte yaptırır.
+          const tk = gosterim && gosterim.liste.find((t) => t.id === x.teknik);
+          if (!tk || Date.now() - sonGosterIstek < 4000) break;
+          sonGosterIstek = Date.now();
+          s.olay.goster_kullanici = (s.olay.goster_kullanici || 0) + 1;
+          yanitIste(
+            en
+              ? `I opened the "${teknikAdi(tk, o.dil)}" demo on my screen; picture 1 is showing. Pictures: ${kareListesi(tk, o.dil)} Explain picture 1's move in one sentence and let's do it together; when I get it right, call the goster tool with picture 2.`
+              : `Ekranımda "${teknikAdi(tk, "tr")}" gösterimini açtım, 1. kare görünüyor. Kareler: ${kareListesi(tk, "tr")} 1. karedeki hareketi tek cümleyle anlat ve birlikte yapalım; doğru yapınca goster aracını 2. kareyle çağır.`,
+          );
           break;
         }
         case "ping":
@@ -2599,7 +2723,7 @@ export class Oturum extends DurableObject {
                 gonder({ type: "atolyem.arac", ad: "proje_bitti" });
               } else {
                 o.adim = yeni;
-                cikti = en ? { status: "ok", next_step: adimMetniEn(proje, yeni) } : { durum: "tamam", sıradaki: adimMetni(proje, yeni) };
+                cikti = en ? { status: "ok", next_step: adimMetniEn(proje, yeni) + adimGosterimi(gosterim, yeni, o.dil) } : { durum: "tamam", sıradaki: adimMetni(proje, yeni) + adimGosterimi(gosterim, yeni, "tr") };
                 gonder({ type: "atolyem.arac", ad: "adim", n: yeni });
               }
             } else if (x.name === "ekrana_yaz") {
@@ -2609,6 +2733,37 @@ export class Oturum extends DurableObject {
             } else if (x.name === "yakin_cekim_iste") {
               gonder({ type: "atolyem.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
               cikti = en ? { status: "requested", message: EN_DERS.yakinIstendi } : { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
+            } else if (x.name === "goster") {
+              // 2.0.1: çizimli gösterim uygulamada açılır ya da istenen kareye geçer; sonuç karelerin yazısını taşır.
+              const tk = gosterim && gosterim.liste.find((t) => t.id === String(arg.teknik || "").trim());
+              if (!tk) {
+                const olan = gosterim ? gosterim.liste.map((t) => t.id).join(", ") : "";
+                cikti = en ? { status: "unknown_technique", available: olan } : { durum: "bilinmeyen_teknik", olanlar: olan };
+              } else {
+                const n = tk.kareler.length;
+                const k = Math.max(1, Math.min(n, parseInt(arg.kare, 10) || 1));
+                s.olay.goster = (s.olay.goster || 0) + 1;
+                gonder({ type: "atolyem.arac", ad: "goster", teknik: tk.id, kare: k });
+                cikti = en
+                  ? {
+                      status: "shown",
+                      technique: teknikAdi(tk, o.dil),
+                      picture: k,
+                      pictures: n,
+                      on_screen: kareYazisi(tk.kareler[k - 1], o.dil),
+                      all_pictures: kareListesi(tk, o.dil),
+                      next: k < n ? `Say this picture's move in one sentence and do it together with the user; when it's right, call goster with picture ${k + 1}.` : "This is the last picture: have the user do the whole move once more and check it on camera.",
+                    }
+                  : {
+                      durum: "gösterildi",
+                      teknik: teknikAdi(tk, "tr"),
+                      kare: k,
+                      kare_sayisi: n,
+                      ekranda: kareYazisi(tk.kareler[k - 1], "tr"),
+                      kareler: kareListesi(tk, "tr"),
+                      sonra: k < n ? `Bu karedeki hareketi tek cümleyle söyle ve kullanıcıyla birlikte yap; doğruysa goster aracını ${k + 1}. kareyle çağır.` : "Son kare: hareketin bütününü bir kez daha yaptır ve kamerada kontrol et.",
+                    };
+              }
             } else if (x.name === "sayac_guncelle") {
               s.sayac = { sira: arg.sira ?? (s.sayac && s.sayac.sira) ?? null, ilmek: arg.ilmek ?? (s.sayac && s.sayac.ilmek) ?? null };
               gonder({ type: "atolyem.arac", ad: "sayac", sira: arg.sira, ilmek: arg.ilmek });
@@ -2693,7 +2848,7 @@ export class Oturum extends DurableObject {
       const b = (s.bekleyen = { ws: yeni, coz, hata: null });
       const sure = setTimeout(() => coz(true), 2500); // bazı modeller session.updated göndermez
       dinle(yeni);
-      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap(), hoca, o.dil, hocaEn)));
+      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap(), hoca, o.dil, hocaEn, null, gosterim)));
       await hazirBekle;
       clearTimeout(sure);
       s.bekleyen = null;

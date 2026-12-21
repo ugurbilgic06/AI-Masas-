@@ -1,0 +1,206 @@
+/* Teknik gösterimi çizimleri (src/varliklar/teknikler/*.svg). Renkler temel.css'teki değişkenlerden gelir:
+   mürekkep kenarlı ip, kâğıt dolgulu tığ; çalışılan ip projenin renginde (--vurgu). */
+.teknik-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.teknik-svg .ipk,
+.teknik-svg .ip,
+.teknik-svg .es {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.teknik-svg .ipk {
+  stroke: var(--murekkep);
+  stroke-width: 7.6;
+}
+.teknik-svg .ip {
+  stroke: var(--vurgu);
+  stroke-width: 4.4;
+}
+.teknik-svg .es {
+  stroke: var(--beyaz);
+  stroke-width: 4.4;
+}
+.teknik-svg .kesik {
+  stroke-linecap: butt;
+}
+.teknik-svg .tig {
+  fill: var(--beyaz);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.teknik-svg .tig-cizgi {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.teknik-svg .ok {
+  fill: none;
+  stroke: var(--murekkep);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.teknik-svg .ok-uc {
+  fill: var(--murekkep);
+}
+.teknik-svg .rozet circle {
+  fill: var(--murekkep);
+}
+.teknik-svg .rozet text {
+  fill: var(--kagit);
+  font: 700 13px var(--mono);
+}
+.teknik-svg .etiket {
+  fill: var(--ikincil);
+  font: 600 11px var(--govde);
+}
+.teknik-svg .kumas {
+  fill: var(--beyaz);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+}
+.teknik-svg .kumas-cizgi {
+  fill: none;
+  stroke: var(--cizgi);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.teknik-svg .makas {
+  fill: none;
+  stroke: var(--murekkep);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.teknik-svg .igne {
+  fill: var(--beyaz);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.teknik-svg .alt-ip {
+  fill: none;
+  stroke: var(--vurgu);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 5;
+}
+.teknik-svg .nokta {
+  fill: var(--murekkep);
+}
+.teknik-svg .numara {
+  fill: var(--murekkep);
+  font: 700 12px var(--mono);
+}
+.teknik-svg .golge {
+  fill: var(--alan);
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.6;
+}
+.teknik-svg .el {
+  fill: var(--alan);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+}
+.teknik-svg .el-cizgi {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.6;
+}
+.teknik-svg .ipk.ince {
+  stroke-width: 5.6;
+}
+.teknik-svg .ip.ince,
+.teknik-svg .es.ince {
+  stroke-width: 3;
+}
+.teknik-svg .dokuma {
+  fill: none;
+  stroke: var(--alan);
+  stroke-width: 1.2;
+}
+.teknik-svg .desen {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.teknik-svg .desen-koyu {
+  fill: none;
+  stroke: var(--cizgi-guclu);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+}
+.teknik-svg .kasnak-k {
+  fill: none;
+  stroke: var(--murekkep);
+  stroke-width: 12;
+}
+.teknik-svg .kasnak {
+  fill: none;
+  stroke: var(--alan);
+  stroke-width: 8;
+}
+.teknik-svg .disk {
+  fill: var(--alan);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+}
+.teknik-svg .disk-cizgi {
+  fill: none;
+  stroke: var(--murekkep);
+  stroke-width: 1.6;
+}
+.teknik-svg .delik-ic {
+  fill: var(--kagit);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+}
+
+/* Oynatıcı (Gosterim.svelte): sahnede yalnız açık kare görünür. Kare görünür olunca ok baştan çizilir
+   (display: none olan öğenin animasyonu yeniden başlar). */
+.teknik-sahne .kare {
+  display: none;
+}
+.teknik-sahne[data-kare="0"] .kare[data-k="0"],
+.teknik-sahne[data-kare="1"] .kare[data-k="1"],
+.teknik-sahne[data-kare="2"] .kare[data-k="2"],
+.teknik-sahne[data-kare="3"] .kare[data-k="3"],
+.teknik-sahne[data-kare="4"] .kare[data-k="4"],
+.teknik-sahne[data-kare="5"] .kare[data-k="5"],
+.teknik-sahne[data-kare="6"] .kare[data-k="6"],
+.teknik-sahne[data-kare="7"] .kare[data-k="7"] {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .teknik-sahne .ok {
+    animation: teknik-ciz 650ms var(--egri) both;
+  }
+  .teknik-sahne .ok-uc {
+    animation: teknik-belir 160ms linear 520ms both;
+  }
+}
+@keyframes teknik-ciz {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes teknik-belir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -99,6 +99,9 @@ srv.on("upgrade", (req, sock, head) => {
 });
 function baglanti(ws) {
   let ingilizce = false;
+  // 2.0.1 teknik gösterimi: talimattaki ya da son istekteki "Bu adımın gösterimi: <id>"; kullanıcı gösterimi açınca
+  // hoca goster aracını bu teknik ve 2. kareyle çağırır.
+  let adimGos = null;
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
@@ -138,20 +141,33 @@ function baglanti(ws) {
         const re = t.match(/and teach (.+?)\. You are an AI/); if (re) log("role", re[1]);
         if (/worked out from a photo|fuse bead pattern from a photo/.test(t)) log("photo-note");
         if (/fotoğrafından çıkarıldı|ütü boncuğu panosuna çevrildi/.test(t)) log("foto-notu");
+        // 2.0.1: öğretme yöntemi ve adımın gösterimi
+        const yo = t.match(/(?:Öğretme yöntemi|Teaching method): [^\n]*/), gl = t.match(/(?:Gösterimi olan teknikler|Techniques with a demo): [^\n]*/);
+        if (yo) log("yontem", yo[0], "|", gl ? gl[0].slice(0, 400) : "liste-yok");
+        const ag = t.match(/(?:Bu adımın gösterimi|Demo for this step): ([a-z0-9-]+)/);
+        adimGos = ag ? ag[1] : null;
+        if (ag) log("adim-gosterimi", ag[1]);
         // 2.0 hoca hafızası: yeni dersin hafıza bölümü ve yeniden bağlanmadaki özet (uzunluk talimatın sonuna kadar)
         for (const [ad, bas] of [["hafiza", "Önceki derslerden hafıza"], ["memory", "Memory from earlier lessons"], ["ozet", "Dersin buraya kadarki kısa özeti"], ["summary", "Short summary of the lesson so far"]]) {
           const i = t.indexOf(bas);
           if (i >= 0) log(ad, (t.length - i) + "kr", JSON.stringify(t.slice(i, i + 700)));
         } }
+      { const ga = (x.session.tools || []).find((t) => t.name === "goster"); if (ga) log("goster-araci", JSON.stringify(ga).slice(0, 600)); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
     if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
     switch (x.type) {
-      case "response.create":
-        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 400));
-        yanit("istek");
+      case "response.create": {
+        const ins = String((x.response && x.response.instructions) || "");
+        log("response.create", JSON.stringify(ins).slice(0, 1200));
+        const ag = ins.match(/(?:Bu adımın gösterimi|Demo for this step): ([a-z0-9-]+)/);
+        if (ag) adimGos = ag[1];
+        // Kullanıcı Göster'e dokundu: hoca 1. kareyi anlatıp birlikte yaptırır, sonra 2. kareye geçer.
+        if (adimGos && /gösterimini açtım|demo on my screen/.test(ins)) yanit("goster", [{ ad: "goster", arg: { teknik: adimGos, kare: 2 } }]);
+        else yanit("istek");
         break;
+      }
       case "input_video_buffer.append":
         kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
         break;

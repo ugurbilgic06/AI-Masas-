@@ -1,0 +1,887 @@
+{
+ "surum": 1,
+ "not": "Teknik gösterimleri (2.0.1): hoca adımın hareketini önce bu karelerle gösterir. Çizimler uygulama/src/varliklar/teknikler/<id>.svg (araclar/teknik-ciz.mjs). Kare yazısı sayısı çizimdeki kare sayısıyla aynı olmalı. en: ABD terimi, en_gb: İngiltere terimi farklıysa.",
+ "teknikler": [
+  {
+   "id": "zincir",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Zincir",
+    "en": "Chain (ch)"
+   },
+   "kareler": [
+    {
+     "tr": "Tığda bir ilmek var. İpi arkadan öne doğru tığın üstünden at.",
+     "en": "With one loop on the hook, take the yarn over the hook from back to front.",
+     "en_gb": "With one loop on the hook, take the yarn round the hook from back to front."
+    },
+    {
+     "tr": "Attığın ipi tığın ağzıyla yakala ve tığdaki ilmeğin içinden çek.",
+     "en": "Catch the yarn in the hook's throat and pull it through the loop on the hook."
+    },
+    {
+     "tr": "Yeni ilmek tığda: bir zincir oldu. Aynı hareketi tekrarla.",
+     "en": "The new loop is on the hook: that's one chain. Repeat the same move."
+    }
+   ]
+  },
+  {
+   "id": "sik-igne",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Sık iğne",
+    "en": "Single crochet (sc)",
+    "en_gb": "Double crochet (dc)"
+   },
+   "kareler": [
+    {
+     "tr": "Tığı sıradaki ilmeğin iki ipinin altından sok.",
+     "en": "Insert the hook under both loops of the next stitch."
+    },
+    {
+     "tr": "İp at ve ilmeğin içinden çek: tığda 2 ilmek.",
+     "en": "Yarn over and pull up a loop: 2 loops on the hook.",
+     "en_gb": "Yarn round hook and pull up a loop: 2 loops on the hook."
+    },
+    {
+     "tr": "Yine ip at ve iki ilmeğin içinden birden çek.",
+     "en": "Yarn over again and pull through both loops.",
+     "en_gb": "Yarn round hook again and pull through both loops."
+    },
+    {
+     "tr": "Tığda 1 ilmek kaldı: bir sık iğne bitti.",
+     "en": "One loop left on the hook: that's one single crochet.",
+     "en_gb": "One loop left on the hook: that's one double crochet."
+    }
+   ]
+  },
+  {
+   "id": "kaydirma",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Kör ilmek (kaydırma)",
+    "en": "Slip stitch (sl st)",
+    "en_gb": "Slip stitch (ss)"
+   },
+   "kareler": [
+    {
+     "tr": "Tığı sıradaki ilmeğe sok.",
+     "en": "Insert the hook into the next stitch."
+    },
+    {
+     "tr": "İp at ve tek hareketle hem ilmeğin hem tığdaki ilmeğin içinden çek.",
+     "en": "Yarn over and pull through the stitch and the loop on the hook in one go.",
+     "en_gb": "Yarn round hook and pull through the stitch and the loop on the hook in one go."
+    },
+    {
+     "tr": "Tığda 1 ilmek: kör ilmek alçaktır, işi birleştirir.",
+     "en": "One loop on the hook: a slip stitch is flat and joins the work."
+    }
+   ]
+  },
+  {
+   "id": "yarim-cubuk",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Yarım çubuk",
+    "en": "Half double crochet (hdc)",
+    "en_gb": "Half treble (htr)"
+   },
+   "kareler": [
+    {
+     "tr": "Önce ip at: tığda 2 ilmek.",
+     "en": "Yarn over first: 2 loops on the hook.",
+     "en_gb": "Yarn round hook first: 2 loops on the hook."
+    },
+    {
+     "tr": "Sıradaki ilmeğe sok, ip at ve çek: tığda 3 ilmek.",
+     "en": "Insert into the next stitch, yarn over and pull up a loop: 3 loops on the hook.",
+     "en_gb": "Insert into the next stitch, yarn round hook and pull up a loop: 3 loops on the hook."
+    },
+    {
+     "tr": "İp at ve üç ilmeğin içinden birden çek.",
+     "en": "Yarn over and pull through all 3 loops.",
+     "en_gb": "Yarn round hook and pull through all 3 loops."
+    },
+    {
+     "tr": "Tığda 1 ilmek: bir yarım çubuk bitti.",
+     "en": "One loop left: that's one half double crochet.",
+     "en_gb": "One loop left: that's one half treble."
+    }
+   ]
+  },
+  {
+   "id": "cubuk",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Çubuk",
+    "en": "Double crochet (dc)",
+    "en_gb": "Treble (tr)"
+   },
+   "kareler": [
+    {
+     "tr": "İp at ve tığı sıradaki ilmeğe sok.",
+     "en": "Yarn over and insert the hook into the next stitch.",
+     "en_gb": "Yarn round hook and insert the hook into the next stitch."
+    },
+    {
+     "tr": "İp at ve çek: tığda 3 ilmek.",
+     "en": "Yarn over and pull up a loop: 3 loops on the hook.",
+     "en_gb": "Yarn round hook and pull up a loop: 3 loops on the hook."
+    },
+    {
+     "tr": "İp at, ilk iki ilmekten çek: tığda 2 ilmek kalır.",
+     "en": "Yarn over and pull through the first 2 loops: 2 loops left.",
+     "en_gb": "Yarn round hook and pull through the first 2 loops: 2 loops left."
+    },
+    {
+     "tr": "İp at, kalan iki ilmekten de çek.",
+     "en": "Yarn over and pull through the last 2 loops.",
+     "en_gb": "Yarn round hook and pull through the last 2 loops."
+    },
+    {
+     "tr": "Tığda 1 ilmek: bir çubuk bitti, boyu sık iğnenin iki katı.",
+     "en": "One loop left: that's one double crochet, about twice as tall as a single crochet.",
+     "en_gb": "One loop left: that's one treble, about twice as tall as a double crochet."
+    }
+   ]
+  },
+  {
+   "id": "arttirma",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Arttırma",
+    "en": "Increase (inc)"
+   },
+   "kareler": [
+    {
+     "tr": "Bir ilmeğe bir sık iğne yap.",
+     "en": "Work one single crochet into a stitch.",
+     "en_gb": "Work one double crochet into a stitch."
+    },
+    {
+     "tr": "Aynı ilmeğe bir sık iğne daha yap: bir ilmekten iki ilmek çıktı.",
+     "en": "Work a second single crochet into the same stitch: two stitches from one.",
+     "en_gb": "Work a second double crochet into the same stitch: two stitches from one."
+    }
+   ]
+  },
+  {
+   "id": "eksiltme",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Görünmez eksiltme",
+    "en": "Invisible decrease (dec)"
+   },
+   "kareler": [
+    {
+     "tr": "Tığı sıradaki ilmeğin yalnız ön ipinden sok.",
+     "en": "Insert the hook through the front loop only of the next stitch."
+    },
+    {
+     "tr": "Yanındaki ilmeğin ön ipinden de sok: tığda 3 ilmek.",
+     "en": "Insert through the front loop of the stitch after it too: 3 loops on the hook."
+    },
+    {
+     "tr": "İp at ve iki ön ipin içinden çek: tığda 2 ilmek.",
+     "en": "Yarn over and pull through both front loops: 2 loops on the hook.",
+     "en_gb": "Yarn round hook and pull through both front loops: 2 loops on the hook."
+    },
+    {
+     "tr": "İp at ve kalan iki ilmekten çek: iki ilmek bir oldu.",
+     "en": "Yarn over and pull through the last 2 loops: two stitches became one.",
+     "en_gb": "Yarn round hook and pull through the last 2 loops: two stitches became one."
+    }
+   ]
+  },
+  {
+   "id": "arka-ip",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Ön ip ve arka ip",
+    "en": "Front loop and back loop"
+   },
+   "kareler": [
+    {
+     "tr": "Her ilmeğin başında iki ip var: sana yakın olan ön ip, uzak olan arka ip (kırmızı).",
+     "en": "Each stitch has two loops on top: the one nearer you is the front loop, the far one is the back loop (red)."
+    },
+    {
+     "tr": "Arka ipe örerken tığı yalnız arka ipin altından sok; ön ip dışarıda kalır.",
+     "en": "For back loop only, insert the hook under the back loop only; the front loop stays out."
+    },
+    {
+     "tr": "Ön ipe örerken tersini yap: yalnız ön ipin altından sok.",
+     "en": "For front loop only, do the opposite: go under the front loop only."
+    }
+   ]
+  },
+  {
+   "id": "kaydirmali-dugum",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Kaydırmalı düğüm",
+    "en": "Slip knot"
+   },
+   "kareler": [
+    {
+     "tr": "İpin ucundan 15 cm bırak ve bir halka yap; kuyruk halkanın arkasında kalsın.",
+     "en": "Leave a 6 in (15 cm) tail and make a loop, with the tail behind it.",
+     "en_gb": "Leave a 15 cm tail and make a loop, with the tail behind it."
+    },
+    {
+     "tr": "Tığı halkanın içinden sok ve yumak tarafındaki ipi yakala.",
+     "en": "Put the hook through the loop and catch the yarn coming from the ball."
+    },
+    {
+     "tr": "Yakaladığın ipi halkanın içinden çek.",
+     "en": "Pull that yarn back through the loop."
+    },
+    {
+     "tr": "İki ucu çekip ilmeği tığda sık; ilmek tığda rahat kaymalı.",
+     "en": "Pull both ends to snug the loop on the hook; it should still slide easily."
+    }
+   ]
+  },
+  {
+   "id": "sihirli-halka",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Sihirli halka",
+    "en": "Magic ring"
+   },
+   "kareler": [
+    {
+     "tr": "İpi parmaklarına iki kez dolayıp halka yap: kuyruk solda, yumak ipi sağda.",
+     "en": "Wrap the yarn twice around your fingers to make a ring: tail on the left, ball yarn on the right."
+    },
+    {
+     "tr": "Tığı halkanın içinden sok, yumak ipini yakala ve çek; sonra 1 zincir çek.",
+     "en": "Put the hook through the ring, catch the ball yarn and pull it up, then chain 1."
+    },
+    {
+     "tr": "Halkanın içine sık iğneler yap: her seferinde tığı halkanın içinden geçir.",
+     "en": "Work single crochets into the ring, going through the middle each time.",
+     "en_gb": "Work double crochets into the ring, going through the middle each time."
+    },
+    {
+     "tr": "Kuyruğu çekerek halkayı sıkıca kapat.",
+     "en": "Pull the tail to close the ring tight."
+    }
+   ]
+  },
+  {
+   "id": "bitirme",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Bitirme (ipi kesip sabitleme)",
+    "en": "Fasten off"
+   },
+   "kareler": [
+    {
+     "tr": "Son ilmekten sonra ipi 15 cm bırakarak kes.",
+     "en": "After the last stitch, cut the yarn leaving a 6 in (15 cm) tail.",
+     "en_gb": "After the last stitch, cut the yarn leaving a 15 cm tail."
+    },
+    {
+     "tr": "Tığdaki ilmeği büyüt ve kesik ucun tamamını içinden çek.",
+     "en": "Make the loop on the hook bigger and pull the whole cut end through it."
+    },
+    {
+     "tr": "Ucu çekip sık: ilmek küçük bir düğüm olur.",
+     "en": "Pull the end tight: the loop closes into a small knot."
+    }
+   ]
+  },
+  {
+   "id": "uc-gizleme",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Uçları gizleme",
+    "en": "Weaving in ends"
+   },
+   "kareler": [
+    {
+     "tr": "Ucu yün iğnesine geçir.",
+     "en": "Thread the end onto a yarn needle (tapestry needle)."
+    },
+    {
+     "tr": "İğneyi işin arkasından birkaç ilmeğin içinden 3-4 cm geçir.",
+     "en": "On the back of the work, run the needle through a few stitches for about 1½ in (3-4 cm).",
+     "en_gb": "On the back of the work, run the needle through a few stitches for 3-4 cm."
+    },
+    {
+     "tr": "Biraz ters yönde geri geç, sonra fazlasını kes.",
+     "en": "Go back a little the other way, then trim the rest."
+    }
+   ]
+  },
+  {
+   "id": "duz-ilmek",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Düz ilmek",
+    "en": "Knit stitch (k)"
+   },
+   "kareler": [
+    {
+     "tr": "Sağ şişi sol şişteki ilk ilmeğe önden arkaya sok: şişler çarpı yapar, sağ şiş arkada kalır.",
+     "en": "Insert the right needle into the first stitch from front to back: the needles cross, with the right needle at the back."
+    },
+    {
+     "tr": "İpi sağ şişin etrafına saat yönünün tersine sar.",
+     "en": "Wrap the yarn around the right needle counterclockwise.",
+     "en_gb": "Wrap the yarn around the right needle anticlockwise."
+    },
+    {
+     "tr": "Sağ şişin ucuyla sardığın ipi ilmeğin içinden öne çek.",
+     "en": "With the tip of the right needle, pull the wrapped yarn through the stitch to the front."
+    },
+    {
+     "tr": "Eski ilmeği sol şişten kaydırıp düşür: sağ şişte yeni bir düz ilmek oldu.",
+     "en": "Slide the old stitch off the left needle: you have a new knit stitch on the right needle."
+    }
+   ]
+  },
+  {
+   "id": "ters-ilmek",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "Ters ilmek",
+    "en": "Purl stitch (p)"
+   },
+   "kareler": [
+    {
+     "tr": "İpi işin önüne al. Sağ şişi ilk ilmeğe sağdan sola, sol şişin önünden sok.",
+     "en": "Bring the yarn to the front. Insert the right needle into the first stitch from right to left, in front of the left needle."
+    },
+    {
+     "tr": "İpi sağ şişin üstünden saat yönünün tersine dola.",
+     "en": "Wrap the yarn over the right needle counterclockwise.",
+     "en_gb": "Wrap the yarn over the right needle anticlockwise."
+    },
+    {
+     "tr": "Yeni ilmeği eski ilmeğin içinden arkaya çek ve eskisini düşür. İp yine önde kalır.",
+     "en": "Push the new loop back through the stitch and drop the old one. The yarn stays in front."
+    }
+   ]
+  },
+  {
+   "id": "iki-birlikte",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "İki ilmeği birlikte ör",
+    "en": "Knit two together (k2tog)"
+   },
+   "kareler": [
+    {
+     "tr": "Sağ şişi sol şişteki ilk iki ilmeğe birden, düz ilmek gibi önden arkaya sok.",
+     "en": "Insert the right needle into the next two stitches at once, front to back, as if to knit."
+    },
+    {
+     "tr": "İpi sar ve iki ilmeğin içinden birlikte öne çek.",
+     "en": "Wrap the yarn and pull it through both stitches together."
+    },
+    {
+     "tr": "İki eski ilmeği birlikte düşür: sağ şişte tek yeni ilmek var, 1 ilmek azaldı.",
+     "en": "Drop both old stitches together: one new stitch on the right needle, one stitch decreased."
+    }
+   ]
+  },
+  {
+   "id": "ilmek-kapatma",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "İlmek kapatma",
+    "en": "Bind off (BO)",
+    "en_gb": "Cast off"
+   },
+   "kareler": [
+    {
+     "tr": "İlk 2 ilmeği düz ör: sağ şişte 2 ilmek var.",
+     "en": "Knit the first 2 stitches: 2 stitches on the right needle."
+    },
+    {
+     "tr": "Sol şişin ucuyla ilk ördüğün ilmeği ikincinin üstünden atlat ve şişten düşür.",
+     "en": "With the left needle tip, lift the first stitch over the second and off the needle."
+    },
+    {
+     "tr": "Sağ şişte 1 ilmek kaldı. 1 ilmek daha ör ve yine atlat; kenar zincir gibi kapanır.",
+     "en": "One stitch left on the right needle. Knit 1 more and lift over again; the edge closes like a chain."
+    },
+    {
+     "tr": "Tek ilmek kalınca ipi 15 cm bırakıp kes, ucu bu ilmeğin içinden geçirip sık.",
+     "en": "With one stitch left, cut the yarn leaving 6 in (15 cm), pull the end through that stitch and tighten.",
+     "en_gb": "With one stitch left, cut the yarn leaving 15 cm, pull the end through that stitch and tighten."
+    }
+   ]
+  },
+  {
+   "id": "ilmek-atma",
+   "atolye": "orgu",
+   "ad": {
+    "tr": "İlmek atma (uzun kuyruk)",
+    "en": "Long-tail cast on"
+   },
+   "kareler": [
+    {
+     "tr": "Kaydırmalı düğümü şişe tak. Kuyruk başparmağının, yumak ipi işaret parmağının üstünden geçsin.",
+     "en": "Put the slip knot on the needle. The tail goes over your thumb, the ball yarn over your index finger."
+    },
+    {
+     "tr": "Şişin ucunu başparmağındaki ipin altından yukarı sok.",
+     "en": "Take the needle tip up under the yarn on your thumb."
+    },
+    {
+     "tr": "İşaret parmağındaki ipi şişin ucuyla yakala.",
+     "en": "Catch the yarn on your index finger with the needle tip."
+    },
+    {
+     "tr": "Başparmak ilmeğinden geri çık, başparmağını çek ve hafifçe sık: şişte bir ilmek daha.",
+     "en": "Come back down through the thumb loop, let it slip off your thumb and snug it: one more stitch on the needle."
+    }
+   ]
+  },
+  {
+   "id": "kasnak-germe",
+   "atolye": "nakis",
+   "ad": {
+    "tr": "Kumaşı kasnağa germe",
+    "en": "Putting fabric in a hoop"
+   },
+   "kareler": [
+    {
+     "tr": "Kasnağın vidasını gevşet ve iç halkayla dış halkayı ayır.",
+     "en": "Loosen the screw on the hoop and separate the inner and outer rings."
+    },
+    {
+     "tr": "İç halkayı kumaşın altına koy, dış halkayı üstten bastırarak geçir.",
+     "en": "Put the inner ring under the fabric and press the outer ring down over it."
+    },
+    {
+     "tr": "Kenarlardan hafifçe çekerek vidayı sık: kumaş davul gibi gergin olsun.",
+     "en": "Gently pull the edges and tighten the screw: the fabric should be tight like a drum."
+    }
+   ]
+  },
+  {
+   "id": "sap-isi",
+   "atolye": "nakis",
+   "ad": {
+    "tr": "Sap işi",
+    "en": "Stem stitch"
+   },
+   "kareler": [
+    {
+     "tr": "İğneyi çizginin başından, kumaşın tersinden çıkar.",
+     "en": "Bring the needle up from the back at the start of the line."
+    },
+    {
+     "tr": "4 mm ileride batır ve o dikişin ortasından geri çık. İplik çizginin hep aynı tarafında kalsın.",
+     "en": "Go down about 1/8 in (4 mm) ahead and come back up at the middle of that stitch. Keep the thread on the same side of the line.",
+     "en_gb": "Go down 4 mm ahead and come back up at the middle of that stitch. Keep the thread on the same side of the line."
+    },
+    {
+     "tr": "İpliği çek. Bir sonraki dikişi aynı boyda at ve yine öncekinin ortasından çık.",
+     "en": "Pull the thread through. Make the next stitch the same length and again come up at the middle of the last one."
+    },
+    {
+     "tr": "Böyle çizgi boyunca ilerle: dikişler yarı yarıya biner, burgulu bir ip gibi görünür.",
+     "en": "Keep going along the line: the stitches overlap by half and look like a twisted cord."
+    }
+   ]
+  },
+  {
+   "id": "papatya-isi",
+   "atolye": "nakis",
+   "ad": {
+    "tr": "Papatya işi (yaprak)",
+    "en": "Lazy daisy stitch"
+   },
+   "kareler": [
+    {
+     "tr": "Yaprağın dibinden çık, aynı delikten geri batır ama ipliği sonuna kadar çekme: bir halka kalsın.",
+     "en": "Come up at the base of the petal and go back down the same hole, but don't pull all the way: leave a loop."
+    },
+    {
+     "tr": "İğneyi yaprağın ucundan, halkanın içinden çıkar.",
+     "en": "Bring the needle up at the tip of the petal, inside the loop."
+    },
+    {
+     "tr": "İpliği çek ve halkanın ucunu küçük bir dikişle tuttur.",
+     "en": "Pull the thread snug and hold the tip of the loop down with a tiny stitch."
+    },
+    {
+     "tr": "Aynı merkezden dışa doğru 5 yaprak yaparsan bir çiçek olur.",
+     "en": "Make 5 petals out from the same center and you have a flower."
+    }
+   ]
+  },
+  {
+   "id": "fransiz-dugumu",
+   "atolye": "nakis",
+   "ad": {
+    "tr": "Fransız düğümü",
+    "en": "French knot"
+   },
+   "kareler": [
+    {
+     "tr": "İğneyi düğümün olacağı yerden, kumaşın tersinden çıkar.",
+     "en": "Bring the needle up from the back where the knot will go."
+    },
+    {
+     "tr": "İpliği iğnenin etrafına 2 kez sar.",
+     "en": "Wrap the thread around the needle twice."
+    },
+    {
+     "tr": "İpliği gergin tutarak iğneyi çıktığın deliğin hemen yanına batır.",
+     "en": "Keeping the thread taut, push the needle down right next to where it came up."
+    },
+    {
+     "tr": "İğneyi yavaşça arkaya çek: kumaşın üstünde küçük bir düğüm kalır.",
+     "en": "Slowly pull the needle through to the back: a small knot stays on top."
+    }
+   ]
+  },
+  {
+   "id": "saten-isi",
+   "atolye": "nakis",
+   "ad": {
+    "tr": "Saten işi",
+    "en": "Satin stitch"
+   },
+   "kareler": [
+    {
+     "tr": "Şeklin bir kenarından çık, tam karşı kenara batır.",
+     "en": "Come up on one edge of the shape and go down right across on the other edge."
+    },
+    {
+     "tr": "Bir sonraki dikiş için ilk dikişin hemen yanından çık; dikişler aynı açıyla yan yana dizilsin.",
+     "en": "For the next stitch, come up right next to the first one; lay the stitches side by side at the same angle."
+    },
+    {
+     "tr": "Şekli böyle doldur: dikişler üst üste binmesin, arada kumaş görünmesin.",
+     "en": "Fill the whole shape this way: no overlapping stitches and no fabric showing between them."
+    }
+   ]
+  },
+  {
+   "id": "kumihimo",
+   "atolye": "boncuk",
+   "ad": {
+    "tr": "Kumihimo örgüsü",
+    "en": "Kumihimo braiding"
+   },
+   "kareler": [
+    {
+     "tr": "8 ipi diske dört çift halinde yerleştir; nokta üstte dursun.",
+     "en": "Set the 8 cords on the disk in four pairs, with the dot at the top."
+    },
+    {
+     "tr": "Alttaki çiftin sağdaki ipini al, üstteki çiftin sağına taşı.",
+     "en": "Take the right cord of the bottom pair and move it up next to the right of the top pair."
+    },
+    {
+     "tr": "Üstteki çiftin soldaki ipini al, alttaki çiftin soluna taşı.",
+     "en": "Take the left cord of the top pair and move it down next to the left of the bottom pair."
+    },
+    {
+     "tr": "Diski saat yönünün tersine çeyrek tur çevir ve aynı iki hamleyi tekrarla.",
+     "en": "Turn the disk a quarter turn counterclockwise and repeat the same two moves.",
+     "en_gb": "Turn the disk a quarter turn anticlockwise and repeat the same two moves."
+    }
+   ]
+  },
+  {
+   "id": "ileri-dugum",
+   "atolye": "boncuk",
+   "ad": {
+    "tr": "İleri düğüm",
+    "en": "Forward knot"
+   },
+   "kareler": [
+    {
+     "tr": "Çalışan ipliği yanındaki ipliğin üstünden \"4\" biçiminde geçir.",
+     "en": "Lay the working thread over the next thread in a \"4\" shape."
+    },
+    {
+     "tr": "Altından dolayıp oluşan ilmeğin içinden çıkar.",
+     "en": "Take it around behind and up through the loop."
+    },
+    {
+     "tr": "Yanındaki ipliği gergin tutup düğümü yukarı kaydır ve sık.",
+     "en": "Hold the other thread taut, slide the knot up and tighten."
+    },
+    {
+     "tr": "Aynı düğümü bir kez daha at: iki düğüm bir ileri düğüm eder, çalışan iplik sağa geçer.",
+     "en": "Tie the same knot once more: two knots make one forward knot, and the working thread moves to the right."
+    }
+   ]
+  }
+ ],
+ "adimlar": {
+  "amigurumi-ahtapot": {
+   "0": "sihirli-halka",
+   "1": "arttirma",
+   "5": "eksiltme"
+  },
+  "amigurumi-cilek": {
+   "0": "sihirli-halka",
+   "1": "arttirma",
+   "2": "arttirma",
+   "3": "arttirma",
+   "4": "arttirma",
+   "5": "sik-igne",
+   "7": "eksiltme",
+   "8": "eksiltme"
+  },
+  "amigurumi-civciv": {
+   "0": "sihirli-halka",
+   "1": "arttirma",
+   "2": "arttirma",
+   "3": "sik-igne",
+   "4": "eksiltme",
+   "6": "eksiltme",
+   "7": "eksiltme"
+  },
+  "amigurumi-mantar": {
+   "0": "sihirli-halka",
+   "1": "arka-ip",
+   "2": "sik-igne",
+   "4": "arttirma",
+   "5": "arttirma",
+   "6": "arka-ip",
+   "7": "eksiltme"
+  },
+  "amigurumi-top": {
+   "0": "sihirli-halka",
+   "1": "sik-igne",
+   "2": "arttirma",
+   "3": "arttirma",
+   "4": "arttirma",
+   "5": "sik-igne",
+   "6": "eksiltme",
+   "7": "eksiltme",
+   "8": "eksiltme"
+  },
+  "arkadaslik-bilekligi": {
+   "2": "ileri-dugum",
+   "3": "ileri-dugum",
+   "4": "ileri-dugum"
+  },
+  "kumihimo-bileklik": {
+   "1": "kumihimo",
+   "2": "kumihimo",
+   "3": "kumihimo"
+  },
+  "nakis-bas-harf": {
+   "0": "kasnak-germe",
+   "2": "saten-isi",
+   "3": "saten-isi",
+   "4": "papatya-isi"
+  },
+  "nakis-cicek-buketi": {
+   "0": "kasnak-germe",
+   "3": "sap-isi",
+   "4": "papatya-isi",
+   "5": "papatya-isi",
+   "6": "fransiz-dugumu"
+  },
+  "nakis-ilk-kasnak": {
+   "0": "kasnak-germe",
+   "3": "sap-isi",
+   "4": "papatya-isi",
+   "5": "saten-isi"
+  },
+  "punch-needle-bardak-alti": {
+   "0": "kasnak-germe"
+  },
+  "sis-atki": {
+   "0": "ilmek-atma",
+   "1": "duz-ilmek",
+   "5": "ilmek-kapatma",
+   "7": "uc-gizleme"
+  },
+  "sis-bere": {
+   "0": "ilmek-atma",
+   "1": "ters-ilmek",
+   "2": "ters-ilmek",
+   "6": "iki-birlikte",
+   "7": "iki-birlikte"
+  },
+  "sis-bulasik-bezi": {
+   "0": "ilmek-atma",
+   "4": "iki-birlikte",
+   "6": "ilmek-kapatma"
+  },
+  "sis-ilk-orgu": {
+   "1": "ilmek-atma",
+   "2": "duz-ilmek",
+   "3": "duz-ilmek",
+   "4": "duz-ilmek",
+   "6": "ilmek-kapatma",
+   "7": "uc-gizleme"
+  },
+  "sis-kulaklik-bandi": {
+   "0": "ilmek-atma",
+   "1": "ters-ilmek",
+   "4": "ilmek-kapatma"
+  },
+  "sis-lastik-orgu": {
+   "0": "ilmek-atma",
+   "1": "ters-ilmek",
+   "2": "ters-ilmek",
+   "4": "ters-ilmek",
+   "6": "ilmek-kapatma",
+   "7": "uc-gizleme"
+  },
+  "tig-bandana": {
+   "0": "yarim-cubuk",
+   "1": "arttirma",
+   "2": "arttirma",
+   "4": "sik-igne",
+   "5": "zincir",
+   "6": "uc-gizleme"
+  },
+  "tig-bardak-alti": {
+   "0": "sihirli-halka",
+   "1": "cubuk",
+   "2": "cubuk",
+   "3": "arttirma",
+   "4": "arttirma",
+   "5": "sik-igne",
+   "6": "bitirme"
+  },
+  "tig-bebek-beresi": {
+   "1": "yarim-cubuk",
+   "2": "arttirma",
+   "3": "arttirma",
+   "4": "yarim-cubuk",
+   "5": "sik-igne",
+   "7": "uc-gizleme"
+  },
+  "tig-buyukanne-karesi": {
+   "0": "zincir",
+   "1": "cubuk",
+   "2": "cubuk",
+   "3": "kaydirma",
+   "4": "cubuk",
+   "5": "cubuk",
+   "6": "bitirme"
+  },
+  "tig-cicek-motifi": {
+   "0": "sihirli-halka",
+   "1": "sik-igne",
+   "3": "cubuk",
+   "4": "bitirme"
+  },
+  "tig-fiyonk": {
+   "0": "zincir",
+   "1": "yarim-cubuk",
+   "2": "yarim-cubuk",
+   "4": "yarim-cubuk",
+   "5": "sik-igne",
+   "7": "uc-gizleme"
+  },
+  "tig-granny-canta": {
+   "0": "cubuk",
+   "5": "sik-igne",
+   "6": "sik-igne",
+   "7": "zincir"
+  },
+  "tig-ilk-adim": {
+   "1": "kaydirmali-dugum",
+   "2": "zincir",
+   "3": "sik-igne",
+   "5": "sik-igne",
+   "7": "bitirme"
+  },
+  "tig-kalp-anahtarlik": {
+   "0": "sihirli-halka",
+   "2": "cubuk",
+   "6": "bitirme"
+  },
+  "tig-kova-sapka": {
+   "1": "yarim-cubuk",
+   "2": "arttirma",
+   "3": "arttirma",
+   "4": "arttirma",
+   "5": "arka-ip",
+   "7": "arttirma",
+   "8": "kaydirma"
+  },
+  "tig-lale": {
+   "0": "sihirli-halka",
+   "1": "arttirma",
+   "2": "arttirma",
+   "3": "sik-igne"
+  },
+  "tig-pazar-cantasi": {
+   "0": "cubuk",
+   "1": "arttirma",
+   "2": "arttirma",
+   "3": "zincir",
+   "4": "zincir",
+   "5": "sik-igne",
+   "6": "sik-igne",
+   "7": "zincir",
+   "8": "sik-igne",
+   "9": "bitirme"
+  },
+  "tig-penye-sepet": {
+   "0": "sihirli-halka",
+   "1": "arttirma",
+   "2": "arttirma",
+   "3": "arka-ip",
+   "4": "sik-igne",
+   "5": "zincir",
+   "7": "kaydirma"
+  },
+  "tig-sac-lastigi": {
+   "1": "sik-igne",
+   "2": "cubuk",
+   "3": "sik-igne",
+   "4": "bitirme"
+  },
+  "tig-telefon-cantasi": {
+   "0": "zincir",
+   "1": "sik-igne",
+   "2": "yarim-cubuk",
+   "4": "sik-igne",
+   "5": "zincir",
+   "6": "kaydirma"
+  },
+  "tig-tencere-tutacagi": {
+   "0": "zincir",
+   "1": "sik-igne",
+   "2": "sik-igne",
+   "5": "sik-igne",
+   "6": "zincir",
+   "7": "bitirme"
+  },
+  "tig-tozluk": {
+   "0": "zincir",
+   "1": "yarim-cubuk",
+   "2": "arka-ip",
+   "3": "arka-ip",
+   "4": "kaydirma",
+   "7": "uc-gizleme"
+  },
+  "tig-yilbasi-yildizi": {
+   "0": "sihirli-halka",
+   "1": "sik-igne",
+   "2": "zincir",
+   "3": "yarim-cubuk",
+   "4": "cubuk",
+   "6": "bitirme"
+  },
+  "tig-yuvarlak-lif": {
+   "0": "sihirli-halka",
+   "1": "cubuk",
+   "2": "arttirma",
+   "3": "cubuk",
+   "4": "zincir",
+   "5": "bitirme"
+  }
+ }
+}

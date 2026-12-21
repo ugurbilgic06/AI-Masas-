@@ -16,6 +16,7 @@ import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik } from "../cekirdek/platform";
 import { yasDenetle } from "../cekirdek/yas";
 import { SERBEST, type Proje } from "../icerik/tipler";
+import { teknikBul } from "../icerik/teknikler";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
@@ -81,6 +82,8 @@ type Olay = {
   metin?: string;
   sira?: number;
   ilmek?: number;
+  teknik?: string;
+  kare?: number;
 };
 
 export class Ders {
@@ -106,6 +109,8 @@ export class Ders {
   basladi = $state(false);
   /** Ön kamerada önizleme aynalı gösterilir (hocaya giden kare aynalı değildir) */
   ayna = $state(true);
+  /** 2.0.1: açık teknik gösterimi (hoca goster aracıyla açar ya da kullanıcı Göster'e dokunur); kare 0'dan başlar. */
+  gosterim = $state<{ teknik: string; kare: number } | null>(null);
 
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
@@ -250,6 +255,8 @@ export class Ders {
     // 2.0: örgü dışındaki atölyenin katalog projesi o atölyenin hocasıyla açılır (desenlerde sunucu kendisi bilir).
     if (this.proje.atolye && this.proje.atolye !== "orgu" && !this.proje.desen && !this.proje.id.startsWith("desen-")) q.set("atolye", this.proje.atolye);
     this.hafizaParametreleri(q);
+    // 2.0.1: bu uygulama teknik gösterimlerini çizebilir; sunucu hocaya goster aracını yalnız buna verir.
+    q.set("yetenek", "goster");
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {
@@ -488,6 +495,11 @@ export class Ders {
         ilmek: typeof x.ilmek === "number" ? x.ilmek : this.sayac.ilmek,
       };
       this.hafizaKaydet();
+    } else if (x.ad === "goster") {
+      const tk = teknikBul(x.teknik);
+      if (!tk) return;
+      const kare = typeof x.kare === "number" ? Math.round(x.kare) - 1 : 0;
+      this.gosterim = { teknik: tk.id, kare: Math.max(0, Math.min(tk.kareler.length - 1, kare)) };
     } else if (x.ad === "proje_bitti") {
       const il = this.ilerleme;
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
@@ -506,7 +518,10 @@ export class Ders {
     const yeni = Math.max(0, Math.min(son, n));
     if ((hocadan || istenen > eski) && !il.tamam.includes(eski)) il.tamam.push(eski);
     il.adim = yeni;
-    if (yeni !== eski) this.sayac = {};
+    if (yeni !== eski) {
+      this.sayac = {};
+      this.gosterim = null;
+    }
     this.b.kaydet();
     this.hafizaKaydet();
     if (!hocadan && istenen > son) {
@@ -518,6 +533,19 @@ export class Ders {
       this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
       titres("orta");
     } else this.gonder({ type: "adim", n: yeni });
+  }
+
+  /** 2.0.1: kullanıcı Göster'e dokundu: çizimli gösterim açılır, hoca kareleri anlatıp hareketi birlikte yaptırır. */
+  goster(id: string) {
+    const tk = teknikBul(id);
+    if (!tk) return;
+    this.gosterim = { teknik: tk.id, kare: 0 };
+    titres("hafif");
+    if (this.hazir && this.hal === "canli") this.gonder({ type: "goster", teknik: tk.id });
+  }
+
+  gosterimKapat() {
+    this.gosterim = null;
   }
 
   private notGoster(metin: string) {
