@@ -45,8 +45,10 @@ const VARSAYILAN = {
   yorum_cihaz_gunluk: 8, // bir cihazın günlük kişisel yorum + uyum isteği (yeniden üretim dahil)
   yorum_toplam_gunluk: 3000, // tüm cihazlarda günlük kişisel yorum + uyum (maliyet sigortası; istek başı ~0,003 $)
   gunluk_toplam_gunluk: 300, // günlük burç üretimi (gün ve dil başına bir istek; önbellek sonrası yalnız yeni diller)
-  // Falcılığın yasak ya da yasal açıdan riskli olduğu ülkeler: uygulama açılmaz (araştırma belgesi, 21 Ara). Son dördü yaptırımlı ülkeler.
-  kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,IR,KP,SY,CU",
+  // Uygulamanın açılmadığı ülkeler. İlk grup: falcılığın yasak ya da yasal açıdan riskli olduğu yerler (araştırma belgesi, 21 Ara).
+  // İkinci: Gemini koşulları uygulamanın yalnız Google'ın "available regions" listesindeki ülkelerde sunulmasına izin verir
+  // (ai.google.dev/gemini-api/docs/available-regions); listede olmayan App Store ülkeleri CN, HK, MO, RU, BY, MM, AF. Üçüncü: yaptırımlı.
+  kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,RU,BY,MM,AF,IR,KP,SY,CU",
   // Ücretli bölümün kapalı olduğu yerler (ülke-eyalet[:şehir]): Pennsylvania 18 Pa.C.S. 7104 astrolojiyi de kapsar; Baltimore yasağı.
   ucretli_kapali: "US-PA,US-MD:Baltimore",
   // El falı: elin görüntüsü biyometrik sayılabilecek eyaletlerde (Illinois BIPA, Texas CUBI, Washington) kapalı.
