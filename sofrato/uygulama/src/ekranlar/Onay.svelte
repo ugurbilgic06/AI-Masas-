@@ -3,6 +3,7 @@
   // İlk açılış: şefle tanışma, ardından veri aktarımı ve açık rıza.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
+  import DilSecici from "../tasarim/bilesenler/DilSecici.svelte";
   import { durum, onayVer } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
@@ -21,6 +22,7 @@
     <div class="akıs">
       <div class="foto">
         <img src={serbestFoto} alt="" draggable="false" />
+        <div class="dil-yeri"><DilSecici foto tam /></div>
         <span class="etk">
           <span class="nokta" aria-hidden="true"></span> {t("Canlı şef · {0}", dilAdi)} </span>
       </div>
@@ -166,6 +168,13 @@
     height: 100%;
     object-fit: cover;
     object-position: center 54%;
+  }
+
+  .dil-yeri {
+    position: absolute;
+    top: calc(12px + var(--ust));
+    inset-inline-end: var(--kenar);
+    z-index: 1;
   }
 
   .etk {
@@ -439,6 +448,10 @@
   @media (min-width: 620px) {
     .giris {
       padding-top: var(--ust);
+    }
+
+    .dil-yeri {
+      top: 12px;
     }
 
     .foto {

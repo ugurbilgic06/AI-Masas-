@@ -30,6 +30,7 @@
   import type { Tarif } from "../icerik/tipler";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import DilSecici from "../tasarim/bilesenler/DilSecici.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { bugunkuTarifler, planaGit, planGunleri, gunler } from "../cekirdek/plan.svelte";
   import { gunAnahtari } from "../icerik/defter";
@@ -195,6 +196,7 @@
     </h1>
 
     <div class="hesap">
+      <DilSecici />
       {#if dakika !== null}
         <button
           class={["dakika", { bitti: (durum.kalan_sn ?? 0) < 15 }]}
