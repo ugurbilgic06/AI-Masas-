@@ -40,6 +40,7 @@ try {
 
   console.log("Günlük burç");
   d1(`DELETE FROM burc WHERE tarih = '${bugun}'`); // önceki denemenin üretimi sayılmasın
+  d1(`DELETE FROM ip_gun WHERE gun = '${bugun}'; DELETE FROM gunluk WHERE gun = '${bugun}'`); // aynı gün önceki denemelerin süresi ağ ve gün sınırını doldurmasın
   const gunlukBas = (await modelGunlugu()).length - 1;
   const g1 = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=en`);
   kontrol("günlük burç yazıldı", g1.j?.ok && g1.j.metin?.length > 50 && g1.j.isaret === "leo", JSON.stringify(g1.j).slice(0, 160));

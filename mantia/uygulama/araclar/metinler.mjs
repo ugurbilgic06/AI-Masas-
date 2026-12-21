@@ -22,6 +22,21 @@ function dosyalar(d, uzanti) {
   }
   return sonuc;
 }
+/** Tek başına anlaşılmayan kısa metinler: çevirmene giden not. */
+const IPUCU = {
+  "At first glance": "small heading above the first words of the guide's reading",
+  "One last thing": "small heading above the closing words of the guide's reading",
+  "Read it all": "button that unfolds the full text of the reading",
+  "Show less": "button that folds the text again",
+  "Your chart in words": "section heading: a short written portrait of the person's birth chart",
+  "Open all five chapters": "button; the chapters of the written portrait",
+  "Personal month": "numerology: number of the current month in the person's cycle",
+  "Personal day": "numerology: number of the current day in the person's cycle",
+  "{0} is studying your palm": "status line while the guide ({0} is a name) looks closely at the palm photo",
+  "{0} is studying your chart": "status line while the guide ({0} is a name) looks closely at the birth chart",
+  "{0} is working through your numbers": "status line while the guide ({0} is a name) looks closely at the numerology numbers",
+  ...Object.fromEntries(["red", "yellow", "pink", "green", "grey", "orange", "purple"].map((x) => [x, "a colour (the lucky colour of the day of birth)"])),
+};
 const sade = (s) => s.replace(/\s+/g, " ").trim();
 const ifade = (kod, n) => kod.slice(n.expression.start, n.expression.end);
 
@@ -165,7 +180,7 @@ function anahtarlar() {
         const tipMi = p && ts.isLiteralTypeNode(p);
         const elemanMi = p && ts.isElementAccessExpression(p) && p.argumentExpression === n;
         const s = n.text;
-        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}]/u.test(s) && /[ A-Z']/.test(s) && !/^[a-z-]+$/.test(s)) ekle(s, "sabit değer", yer);
+        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}]/u.test(s) && /[ A-Z']/.test(s) && !/^(?:[a-z-]+|AC|MC)$/.test(s)) ekle(s, "sabit değer", yer);
       }
       ts.forEachChild(n, gez);
     };
@@ -189,7 +204,7 @@ function anahtarlar() {
     .map((x) => {
       const not = [...x.not].join(" | ");
       const yer = [...x.yer].slice(0, 3).join(", ");
-      return { k: x.k, n: [not, `ekran: ${yer}`].filter(Boolean).join(" · ") };
+      return { k: x.k, n: [IPUCU[x.k], not, `ekran: ${yer}`].filter(Boolean).join(" · ") };
     });
 }
 

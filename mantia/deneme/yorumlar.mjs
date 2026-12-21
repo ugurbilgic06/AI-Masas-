@@ -2,7 +2,7 @@
 // yorum (yönetmen: bölüm sırası, sorular, el falında iki adım, net olmayan fotoğraf, araya giren konu, mola, söz kesme,
 // model hatası ve yavaşlığı, yeniden bağlanma, arka plan yenilemesi).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/yorumlar.mjs [parçalar]   (hepsi yaklaşık 1,5 dakika)
-// Parçalar (virgülle): portre, harita, el, derin, dur, kesme, hata, devam, sessiz, sure, yavas. Boşsa hepsi.
+// Parçalar (virgülle): portre, harita, el, derin, dur, kesme, hata, devam, devral, sessiz, sure, yavas. Boşsa hepsi.
 // Sahte model davranışını kişinin sorusundaki işaretlerden seçer ([derin], [dur], [uzun], [hata] …; sahte-model.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { D, MODEL, HARITA, ayarla, bekle, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
@@ -177,6 +177,7 @@ try {
       yazi,
     );
     kontrol("el: bölümde özellik, anlamı ve eldeki yeri", p1?.baslik === "Head line" && p1.anlam === "Dreams in detail" && p1.yer === "HEAD", JSON.stringify(p1));
+    kontrol("el: çizginin fotoğraftaki noktaları ve sol el bilgisi uygulamaya gider", JSON.stringify(p1?.iz) === "[[360,495],[480,540],[530,565]]" && p1.sol === true, JSON.stringify(p1));
     kontrol("el: bulunan özellikler deftere (eski uygulama da görür)", JSON.stringify(c.arac.filter((x) => x.ad === "sembol").map((x) => [x.metin, x.anlam])) === JSON.stringify([["Heart line", "Shows it first"], ["Head line", "Dreams in detail"]]), JSON.stringify(c.arac.filter((x) => x.ad === "sembol")));
     // Kişi okuma sürerken öbür elini gösterir.
     const once = c.yorum.length;
@@ -282,8 +283,29 @@ try {
     const h = await c.bekleHazir();
     const son = await c.bekleBir(() => c.bolumler().find((x) => x.tip === "son"), 40000);
     const bitti = await c.bekleArac("bitti", 2000);
-    kontrol("dakikalar biterken okuma yarıda kalmaz: kapanış sözü ve özet gelir", h?.kalan_sn === 60 && !!son && !!bitti && c.bolumler().map((x) => x.tip + (x.i ?? "")).join(",") === "ilk,parca0,parca1,son" && !c.durdu, JSON.stringify([h?.kalan_sn, c.bolumler().map((x) => x.tip + (x.i ?? "")), c.durdu]));
+    kontrol("dakikalar biterken okuma yarıda kalmaz: kapanış sözü ve özet gelir", h?.kalan_sn === 60 && !!son && !!bitti && /^ilk,parca0,parca1,(parca2,)?son$/.test(c.bolumler().map((x) => x.tip + (x.i ?? "")).join(",")) && !c.durdu, JSON.stringify([h?.kalan_sn, c.bolumler().map((x) => x.tip + (x.i ?? "")), c.durdu]));
     await c.kapat();
+  });
+
+  birlikte("devral", async () => {
+    // Telefon ağ değiştirdi: eski bağlantı sunucuda hâlâ açık görünürken aynı cihaz yeniden bağlanır.
+    const p = { tur: "harita", dil: "tr", niyet: "Neden hep erken kalkarım?" };
+    const c1 = await ac("devral", p);
+    await c1.bekleHazir();
+    await c1.bekleBir(() => bolum(c1, 0), 20000);
+    const bag = await baglanti(p.niyet);
+    const istekler = await g(["response.create", new RegExp(bag + "\\b")]);
+    kontrol('Türkçe rehbere her yönergede "sen" denir', istekler.length >= 2 && istekler.every((x) => /hitap=sen/.test(x)) && /hitap=sen/.test((await g(["notlu", new RegExp(bag + "\\b")]))[0] || ""), JSON.stringify([bag, istekler]).slice(0, 400));
+    kontrol("yazan modele de aynı hitap", /hitap=sen/.test((await g(["not harita", p.niyet]))[0] || ""), (await g(["not harita", p.niyet]))[0]);
+    const c2 = await ac("devral", { ...p, devam: "1", ozet: 'Guide: "Menüyü son sayfasına kadar okuyorsun."' });
+    const h = await c2.bekleHazir();
+    await c1.bekleBir(() => false, 3000);
+    kontrol("yeniden bağlanan telefon eski bağlantının yerine geçer", !!h && !c2.durdu && c1.durdu?.kod === "devralindi", JSON.stringify([!!h, c1.durdu, c2.durdu]));
+    const kayit = d1(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-devral-${kok}' ORDER BY basla`);
+    kontrol("eski bağlantının süresi yazılır", kayit[0]?.kapanis === "devralindi" && kayit[0].sure_sn > 0, JSON.stringify(kayit));
+    await bekle(1500);
+    kontrol("yeni bağlantı açık kalır", !c2.durdu && c2.yanit > 0, JSON.stringify([c2.durdu, c2.yanit]));
+    await c2.kapat();
   });
 
   // Ayarı okumaya özgü olanlar: ötekiler başladıktan sonra (her okuma ayarını açılışta alır).

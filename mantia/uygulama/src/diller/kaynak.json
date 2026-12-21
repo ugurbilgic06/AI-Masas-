@@ -106,10 +106,6 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "A live reading is already open on this device.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "A live reading needs camera and microphone access. Allow both for Mantia in your phone's settings and try again.",
    "n": "ekran: okuma/motor.svelte.ts"
   },
@@ -144,6 +140,10 @@
   {
    "k": "A serious, capable Moon. Plans and responsibilities get done.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "A steadying Moon. Comfort, good food and unhurried time feel right.",
@@ -375,7 +375,7 @@
   },
   {
    "k": "Ask about this year, love, work or a decision, or just let your guide walk you through your core numbers.",
-   "n": "ekran: okuma/turler.ts"
+   "n": "ekran: ekranlar/Canli.svelte, okuma/turler.ts"
   },
   {
    "k": "Ask anything about your chart, a relationship, timing or today's sky.",
@@ -388,6 +388,10 @@
   {
    "k": "Astronomy Engine, GeoNames, Hipparcos star data",
    "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "At first glance",
+   "n": "small heading above the first words of the guide's reading · ekran: tasarim/bilesenler/YorumKarti.svelte"
   },
   {
    "k": "Auto",
@@ -408,6 +412,10 @@
   {
    "k": "Back to readings",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Back to the live camera",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Balance and refinement.",
@@ -475,7 +483,7 @@
   },
   {
    "k": "Birthday number",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Biting Through",
@@ -823,7 +831,7 @@
   },
   {
    "k": "Couldn't write your reading right now. Please try again in a moment.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Couldn't write your reading right now. Try again in a moment.",
@@ -1067,7 +1075,7 @@
   },
   {
    "k": "Expression",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Fair, charming and harmony-seeking.",
@@ -1108,6 +1116,10 @@
   {
    "k": "Find good, even light. Daylight from a window is best.",
    "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Finish",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Fire",
@@ -1306,6 +1318,10 @@
    "n": "ekran: ekranlar/Oku.svelte"
   },
   {
+   "k": "Got your photo. You can lower your hand now.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Grace",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -1392,6 +1408,14 @@
   {
    "k": "Hold your open hand flat towards the camera, about a forearm's length away.",
    "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Hold your open palm steady",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Hold your open palm up to the camera. The photo takes itself.",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Hold your question, then throw all three coins on a flat surface six times.",
@@ -1510,8 +1534,16 @@
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
   {
+   "k": "In your palm",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
    "k": "Inappropriate or hurtful",
    "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Included with Mantia Plus and Pro.",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "Increase",
@@ -1695,7 +1727,7 @@
   },
   {
    "k": "Life Path",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Life Path {0}",
@@ -2214,6 +2246,10 @@
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
+   "k": "One last thing",
+   "n": "small heading above the closing words of the guide's reading · ekran: tasarim/bilesenler/YorumKarti.svelte"
+  },
+  {
    "k": "One-time purchase. Pack minutes never expire and are used after your monthly minutes.",
    "n": "ekran: paneller/DakikaPaneli.svelte"
   },
@@ -2224,6 +2260,10 @@
   {
    "k": "Only your hand is needed. Keep your face and other people out of view.",
    "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Open all five chapters",
+   "n": "button; the chapters of the written portrait · ekran: tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "Open journal",
@@ -2354,6 +2394,14 @@
    "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Bugun.svelte"
   },
   {
+   "k": "Personal day",
+   "n": "numerology: number of the current day in the person's cycle · sabit değer · ekran: icerik/dayanaklar.ts"
+  },
+  {
+   "k": "Personal month",
+   "n": "numerology: number of the current month in the person's cycle · sabit değer · ekran: icerik/dayanaklar.ts"
+  },
+  {
    "k": "Personal readings are paused right now. Please try again later.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -2371,11 +2419,11 @@
   },
   {
    "k": "Personal year",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Personality",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Photo from your reading",
@@ -2508,6 +2556,10 @@
   {
    "k": "Read",
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Read it all",
+   "n": "button that unfolds the full text of the reading · ekran: tasarim/bilesenler/YorumMetni.svelte"
   },
   {
    "k": "Read live with my AI guide on Mantia.",
@@ -2806,6 +2858,10 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "Share your portrait",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
+  },
+  {
    "k": "Share your reading",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -2834,6 +2890,10 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Show less",
+   "n": "button that folds the text again · ekran: tasarim/bilesenler/YorumMetni.svelte"
+  },
+  {
    "k": "Show something",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -2844,6 +2904,10 @@
   {
    "k": "Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Show the hand you write with, fingers slightly apart, so that it fills the picture. Light from the front, not behind.",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Show your coffee cup, tea leaves, tarot cards, coins or palm.",
@@ -2911,7 +2975,7 @@
   },
   {
    "k": "Soul Urge",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Sources and credits",
@@ -2964,10 +3028,6 @@
   {
    "k": "Start with the inside of the cup, then the saucer.",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Start with your non-dominant hand: in palmistry it shows what you were born with. Your guide may ask for the other one too.",
-   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Start with your own chart",
@@ -3426,6 +3486,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "The opening is free. Mantia Plus and Pro open all five chapters.",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
+  },
+  {
    "k": "The path and service.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -3567,6 +3631,10 @@
   },
   {
    "k": "This one is a voice conversation. Turn the camera on anytime to show something.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "This one is a voice conversation. Your guide already has your numbers.",
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
@@ -3732,6 +3800,10 @@
   {
    "k": "Uranus",
    "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Use the hand you write with: in palmistry it shows what you have made of your life. Your other hand shows what you were born with, and you can show it afterwards.",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Used only for numerology (Expression and Soul Urge numbers).",
@@ -3958,8 +4030,16 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "Write my portrait",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
+  },
+  {
    "k": "Write our compatibility reading",
    "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Writing your portrait. This takes about half a minute.",
+   "n": "ekran: tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "Writing your reading…",
@@ -3995,7 +4075,7 @@
   },
   {
    "k": "You asked",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Kayit.svelte, tasarim/bilesenler/YorumKarti.svelte, tasarim/bilesenler/YorumMetni.svelte"
   },
   {
    "k": "You can't use the code of someone you invited.",
@@ -4064,6 +4144,10 @@
   {
    "k": "Your chart",
    "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Your chart in words",
+   "n": "section heading: a short written portrait of the person's birth chart · ekran: tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "Your chart starts with your birthday",
@@ -4198,6 +4282,14 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Your open palm in view",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Your palm photo",
+   "n": "ekran: tasarim/bilesenler/AvucFotografi.svelte"
+  },
+  {
    "k": "Your personal daily reading",
    "n": "ekran: ekranlar/Bugun.svelte"
   },
@@ -4219,7 +4311,7 @@
   },
   {
    "k": "Your reading",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/OkumaSonu.svelte, ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Your reading has ended.",
@@ -4227,7 +4319,7 @@
   },
   {
    "k": "Your reading is saved. Ask anything else, or tap Finish.",
-   "n": "ekran: okuma/motor.svelte.ts"
+   "n": "ekran: okuma/motor.svelte.ts, tasarim/bilesenler/YorumKarti.svelte"
   },
   {
    "k": "Your readings",
@@ -4422,6 +4514,14 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "green",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "grey",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
    "k": "growth and kindness",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -4534,6 +4634,10 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "orange",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
    "k": "orb {0}°",
    "n": "{0} = a.orb.toFixed(1) · ekran: ekranlar/Harita.svelte"
   },
@@ -4550,11 +4654,27 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "pink",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
    "k": "power and transformation",
    "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/harita-anlamlari.ts"
   },
   {
    "k": "practicality and patience",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "purple",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "red",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "relationships and partners",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
@@ -4650,6 +4770,10 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "yellow",
+   "n": "a colour (the lucky colour of the day of birth) · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
    "k": "yesterday {0}",
    "n": "{0} = sa · ekran: cekirdek/yardimci.ts"
   },
@@ -4730,8 +4854,20 @@
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "{0} is studying your chart",
+   "n": "status line while the guide ({0} is a name) looks closely at the birth chart · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is studying your palm",
+   "n": "status line while the guide ({0} is a name) looks closely at the palm photo · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "{0} is waiting and your minutes are paused. {0} comes back when the timer ends, or just speak.",
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is working through your numbers",
+   "n": "status line while the guide ({0} is a name) looks closely at the numerology numbers · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "{0} isn't installed on this phone. Tap More to share another way.",
@@ -4839,7 +4975,7 @@
   },
   {
    "k": "{0} {1} {2}",
-   "n": "{0} = cisimAdi(a.a); {1} = aciAdi(a.tur).toLowerCase(); {2} = cisimAdi(a.b) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = cisimAdi(a.a); {1} = aciAdi(a.tur).toLowerCase(); {2} = cisimAdi(a.b) | {0} = cisimAdi(d.a); {1} = aciAdi(d.aci).toLowerCase(); {2} = cisimAdi(d.b) · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "{0} · {1}",
@@ -4875,7 +5011,7 @@
   },
   {
    "k": "{0}: {1}",
-   "n": "{0} = o.turAd; {1} = baslik | {0} = t(\"{0} today\", o.isaretAd); {1} = baslik | {0} = baslik; {1} = o.ton · ekran: paylasim/icerik.ts"
+   "n": "{0} = o.turAd; {1} = soz | {0} = o.turAd; {1} = baslik | {0} = t(\"{0} today\", o.isaretAd); {1} = baslik | {0} = baslik; {1} = o.ton · ekran: paylasim/icerik.ts"
   }
  ]
 }

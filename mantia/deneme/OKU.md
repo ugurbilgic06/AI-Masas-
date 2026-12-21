@@ -13,7 +13,7 @@ Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yer
 | --- | --- |
 | 8787 | sunucu (`wrangler dev --local`, depodaki worker.js; dış adresler yerele çevrilir) |
 | 8788 | `mantia/` klasörü (sunucu site sayfalarını, gök verisini ve arayüz metinlerini buradan okur) |
-| 8790 | sahte model (`sahte-model.mjs`): canlı okumada okuma türüne göre araç sırası (kahve: sembol, yakın çekim, bekleyen zamanlayıcı, bitiş; tarot: kart, yakın çekim, bitiş; I Ching: çizgiler; harita sohbeti: araçsız), altyazı ve maliyet olayı; günlük burç, kişisel yorum, uyum, harita portresi ve rehberin anlatacağı yorum için sohbet tamamlama (davranış kişinin sorusundaki işaretten seçilir: `[derin]`, `[dur]`, `[uzun]`, `[hata]`, `[hep-hata]`, `[yavas]`). `GET /gunluk` günlük, `GET /ayar?bekle=0` zamanlayıcıyı beklemesiz kurar (`bekle=1` geri alır), `metin_hata=1` yazılı yorumları hataya düşürür |
+| 8790 | sahte model (`sahte-model.mjs`): canlı okumada okuma türüne göre araç sırası (kahve: sembol, yakın çekim, bekleyen zamanlayıcı, bitiş; tarot: kart, yakın çekim, bitiş; I Ching: çizgiler; harita sohbeti: araçsız), altyazı ve maliyet olayı; günlük burç, kişisel yorum, uyum, harita portresi ve rehberin anlatacağı yorum için sohbet tamamlama (davranış kişinin sorusundaki işaretten seçilir: `[derin]`, `[dur]`, `[uzun]`, `[hata]`, `[hep-hata]`, `[yavas]`). `GET /gunluk` günlük, `GET /ayar?bekle=0` zamanlayıcıyı beklemesiz kurar (`bekle=1` geri alır), `metin_hata=1` yazılı yorumları hataya düşürür, `sag=1` avuç çizgilerinin yerini `girdi/avuc.jpg` fotoğrafındaki sağ ele göre verir (aydınlanan çizgiye ekranda bakmak için) |
 | 8791 | sahte RevenueCat (`sahte-rc.mjs`, yanıtlar `kayit/rc-durum.json`) |
 | 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
 
@@ -22,19 +22,18 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 ## Dene
 
     node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (121 kontrol, ~8 dk)
-    node mantia/deneme/yorumlar.mjs [parçalar]   # yazılı harita portresi ve rehberin anlattığı yorum (55 kontrol, ~1 dk)
+    node mantia/deneme/yorumlar.mjs [parçalar]   # yazılı harita portresi ve rehberin anlattığı yorum (61 kontrol, ~2 dk)
     node mantia/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]   # model bağlantısının arka planda yenilenmesi (10 kontrol)
     node mantia/deneme/paket.mjs           # dakika paketleri ve abonelik dakikaları (12 kontrol, ~2,5 dk)
     node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı]   # ekran görüntüleri (Playwright)
     node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri]   # canlı okuma uç durumları (15 kontrol, ~5 dk)
 
 - `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
-- `yorumlar.mjs`: harita portresi (kapılar, plan, önbellek, sınırlar, model hatası) ve rehberin yorumu ayrı modele yazdırıp parça parça anlatması (harita, avuç fotoğrafı, soru üzerine derine inme, "dur" deme, araya girme, model hatası ve yavaşlığı, yeniden bağlanma, sessiz dinleyici, dakikaların bitmesi). Parça adları dosyanın başında; okumalar kendi içinde birlikte çalışır.
+- `yorumlar.mjs`: harita portresi (kapılar, plan, önbellek, sınırlar, model hatası) ve rehberin yorumu ayrı modele yazdırıp parça parça anlatması (harita, avuç fotoğrafı, soru üzerine derine inme, "dur" deme, araya girme, model hatası ve yavaşlığı, yeniden bağlanma, aynı telefonun açık kalan eski bağlantısını devralma, sessiz dinleyici, dakikaların bitmesi). Parça adları dosyanın başında; okumalar kendi içinde birlikte çalışır.
 - `sunucu.mjs` ve `yorumlar.mjs` aynı sunucunun ayarlarını değiştirir: aynı anda çalıştırılmaz. Ortak yardımcılar (sahte uygulama bağlantısı `canli`, `ayarla`, `d1`, model günlüğü) `ortak.mjs` içindedir.
 - `yenileme.mjs`: oturum kopmadan model bağlantısı yenilenir; yeni bağlantıya özet gider, selamlama tekrarlanmaz, maliyet bağlantıların toplamıdır.
 - `paket.mjs`: `mantia_dk_15` ve `mantia_dk_45` paketleri bir kez yazılır; önce ücretsiz ya da plan süresi, sonra paket harcanır; geri yüklemede paket yeni cihaza geçer.
 - `ekran.mjs`: Oku, Bugün, Harita (dört sekme), Gökyüzü, Defter, Uyum, Abonelik ve Sen ekranları; örnek profil, kişi ve defter kayıtlarıyla. Sayfa içi kaydırma alanı olduğundan görüntü ekran boyundadır. `teklif` satışı yerel sunucuda geçici açar ve mağazayı sahte fiyatlarla taklit eder (aylık, yıllık, alt yazı).
-- `uc.mjs`: kamera izni yok (açıklamalı bitiş, "Try again"), bağlantı kopması (tek kopmada kendiliğinden yeniden bağlanır; kalıcı kopmada 3 denemeden sonra bitiş), arka plan (kısa süre sorun değil, 45 sn'de okuma biter), ücretsiz süre bitişi (son 30 sn uyarısı, bitiş, Oku'da "Get minutes"), Android geri tuşu (okuma öncesi, panel, Sen, canlı okuma, Oku'da küçültme). Deneme boyunca ağ sınırı kalkar, sonunda varsayılana döner.
-- Tarayıcıda uç durum denemesi (kamera izni reddi, kopma, arka plan, Android geri tuşu) tasarım turundan sonra yeni ekranlara göre yazılacak.
+- `uc.mjs`: kamera izni yok (açıklamalı bitiş, "Try again"), bağlantı kopması (tek kopmada kendiliğinden yeniden bağlanır; kalıcı kopmada 5 denemeden, yaklaşık 18 sn sonra bitiş), arka plan (kısa süre sorun değil, 45 sn'de okuma biter), ücretsiz süre bitişi (son 30 sn uyarısı, bitiş, Oku'da "Get minutes"), Android geri tuşu (okuma öncesi, panel, Sen, canlı okuma, Oku'da küçültme). Deneme boyunca ağ sınırı kalkar, sonunda varsayılana döner.
 
 Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.

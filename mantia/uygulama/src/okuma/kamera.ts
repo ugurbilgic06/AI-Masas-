@@ -5,21 +5,24 @@ export type Yon = "user" | "environment";
 const IZ_G = 32;
 const IZ_Y = 18;
 
-const goruntu = (yon: Yon) => ({ facingMode: yon, width: { ideal: 1280 }, height: { ideal: 720 } });
+const goruntu = (yon: Yon, net: boolean) => ({ facingMode: yon, width: { ideal: net ? 1920 : 1280 }, height: { ideal: net ? 1080 : 720 } });
 
 export class Kamera {
   akis: MediaStream | null = null;
   yon: Yon = "user";
   private video: HTMLVideoElement | null = null;
+  /** Yüksek çözünürlük: avuçtaki ince çizgiler 720p'de seçilmez. */
+  private net = false;
   private tuval = document.createElement("canvas");
   private kucuk = document.createElement("canvas");
 
   /** Mikrofon ve (video ise) kamera açılır. Harita sohbetinde yalnız mikrofon açılır. */
-  async ac(yon: Yon, video = true) {
+  async ac(yon: Yon, video = true, net = false) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("medya yok");
+    this.net = net;
     this.akis = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
-      video: video ? goruntu(yon) : false,
+      video: video ? goruntu(yon, net) : false,
     });
     this.yon = yon;
   }
@@ -33,7 +36,7 @@ export class Kamera {
   async videoAc(yon: Yon): Promise<boolean> {
     if (!this.akis || this.videoVar) return this.videoVar;
     try {
-      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yon) });
+      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yon, this.net) });
       this.akis = new MediaStream([...vid.getVideoTracks(), ...this.akis.getAudioTracks()]);
       this.yon = yon;
       if (this.video) await this.bagla(this.video);
@@ -56,7 +59,7 @@ export class Kamera {
     if (!this.akis) return false;
     const yeni: Yon = this.yon === "user" ? "environment" : "user";
     try {
-      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yeni) });
+      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yeni, this.net) });
       this.akis.getVideoTracks().forEach((t) => t.stop());
       this.akis = new MediaStream([...vid.getVideoTracks(), ...this.akis.getAudioTracks()]);
       this.yon = yeni;

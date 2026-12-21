@@ -100,7 +100,7 @@ export const TURLER: readonly TurBilgisi[] = [
     hazirlik: () => [
       t("Find good, even light. Daylight from a window is best."),
       t("Hold your open hand flat towards the camera, about a forearm's length away."),
-      t("Start with your non-dominant hand: in palmistry it shows what you were born with. Your guide may ask for the other one too."),
+      t("Use the hand you write with: in palmistry it shows what you have made of your life. Your other hand shows what you were born with, and you can show it afterwards."),
       t("Only your hand is needed. Keep your face and other people out of view."),
     ],
     renk: "#D59A86",

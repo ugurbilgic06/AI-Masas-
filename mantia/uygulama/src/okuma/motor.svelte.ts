@@ -1,7 +1,7 @@
 // Okuma motoru: canlı okumanın bütün hâlleri tek yerde.
 //
 //   hazırlık ──Rehberi çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik / bekleyen zamanlayıcı──▶ bekliyor
-//                                   ▲  │kopukluk (3 deneme)        │  konuşunca / Devam / süre dolunca
+//                                   ▲  │kopukluk (5 deneme)        │  konuşunca / Devam / süre dolunca
 //                                   └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
@@ -310,7 +310,7 @@ export class Okuma {
   /** Kamera ve mikrofon açılır, masa kontrolü başlar. Rehber henüz bağlı değildir. */
   async hazirla(video: HTMLVideoElement) {
     try {
-      await this.kamera.ac(this.b.ayar.kamera, this.tur.kamera);
+      await this.kamera.ac(this.b.ayar.kamera, this.tur.kamera, this.tur.id === "el");
       if (this.bitirildi) return this.kamera.kapat();
       await this.kamera.bagla(video);
       this.ayna = this.kamera.yon === "user";
@@ -879,7 +879,8 @@ export class Okuma {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
-    if (this.deneme >= 3) {
+    // 1,2 + 2,4 + ... = 18 sn: telefon kablosuz ağdan mobil ağa geçerken okuma bitmesin.
+    if (this.deneme >= 5) {
       this.bitir(t("Couldn't connect. Check your internet and try again."), "baglanti");
       return;
     }

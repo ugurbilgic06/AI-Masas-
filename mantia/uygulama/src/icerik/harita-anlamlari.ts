@@ -2,7 +2,7 @@
 // BaZi gün ustası, Nine Star Ki, numeroloji, Maya, Tay doğum günü rengi, Kelt ağacı. Kehanet değil, kişilik
 // ve tema dili. Kaynak İngilizce, t() ile çevrilir.
 
-import { t } from "../dil/dil";
+import { m, t } from "../dil/dil";
 import type { CinElement, Gok, Hayvan } from "../gok/cin";
 import type { DasaEfendisi } from "../gok/vedik";
 import type { KeltAgaci, MayaGunu, TayGunu } from "../gok/sayi";
@@ -55,7 +55,7 @@ const EV = [
   "home and roots",
   "creativity, fun and romance",
   "work, health and routines",
-  "partnerships",
+  "relationships and partners",
   "intimacy and shared resources",
   "travel, study and beliefs",
   "career and reputation",
@@ -221,14 +221,14 @@ const MAYA: Record<MayaGunu, [string, string]> = {
 export const mayaAnlami = (g: MayaGunu) => ({ ad: MAYA[g][0], anlam: t(MAYA[g][1]) });
 
 const TAY: Record<TayGunu, [string, string]> = {
-  sunday: ["Sunday", "red"],
-  monday: ["Monday", "yellow"],
-  tuesday: ["Tuesday", "pink"],
-  wednesday: ["Wednesday (day)", "green"],
-  "wednesday-night": ["Wednesday (night, Rahu)", "grey"],
-  thursday: ["Thursday", "orange"],
+  sunday: ["Sunday", m("red")],
+  monday: ["Monday", m("yellow")],
+  tuesday: ["Tuesday", m("pink")],
+  wednesday: ["Wednesday (day)", m("green")],
+  "wednesday-night": ["Wednesday (night, Rahu)", m("grey")],
+  thursday: ["Thursday", m("orange")],
   friday: ["Friday", "light blue"],
-  saturday: ["Saturday", "purple"],
+  saturday: ["Saturday", m("purple")],
 };
 export const tayAnlami = (g: TayGunu) => ({ gun: t(TAY[g][0]), renk: t(TAY[g][1]) });
 

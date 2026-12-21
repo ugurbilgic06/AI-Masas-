@@ -170,9 +170,9 @@ try {
       const t1 = Date.now();
       await son2.ws.close();
       son2.server?.close();
-      await page.getByText("The connection dropped.").waitFor({ timeout: 25000 });
+      await page.getByText("The connection dropped.").waitFor({ timeout: 35000 });
       const redler = kanallar.filter((k) => k.red).length;
-      not("kalıcı kopma → 3 denemeden sonra bitiş ekranı", redler === 3, `${redler} deneme, ${Date.now() - t1} ms`);
+      not("kalıcı kopma → 5 denemeden sonra bitiş ekranı", redler === 5, `${redler} deneme, ${Date.now() - t1} ms`);
       await ekran(page, "3-kopma-bitis");
       // 2c: "Try again" okuma öncesine, oradan yeni okuma bağlanır
       reddet = false;

@@ -1,0 +1,20 @@
+{
+  "aciklama": "Worker yüklemesinin metadata'sı. Her yükleme bu dosyayı kullanır; istek kayıtları (IP, konum) kapalı kalır (21 Ara 2026 kararı).",
+  "metadata": {
+    "main_module": "worker.js",
+    "compatibility_date": "2026-12-01",
+    "bindings": [
+      { "type": "d1", "name": "DB", "id": "4644df02-e192-41f7-bede-6785b9f57240" },
+      { "type": "durable_object_namespace", "name": "MERKEZ", "class_name": "Merkez" },
+      { "type": "durable_object_namespace", "name": "OTURUM", "class_name": "Oturum" }
+    ],
+    "keep_bindings": ["secret_text"],
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": true,
+      "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": false },
+      "traces": { "enabled": false }
+    }
+  }
+}

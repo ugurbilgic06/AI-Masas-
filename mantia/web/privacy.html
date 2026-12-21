@@ -12,18 +12,20 @@
 <p>A live reading runs only when you start it and only while it lasts. During the reading, frames taken from the camera every few seconds, close-up photos taken when the guide asks for one, and your voice are sent in real time to an AI service so the guide can see your cup, cards or coins and answer by voice:</p>
 <ul>
 <li><b>OpenRouter, Inc.</b> (USA): forwards the AI requests to the model.</li>
-<li><b>Google</b> (Gemini Live model): processes the images and audio and produces the spoken answer.</li>
+<li><b>Google</b> (Gemini models): processes the images and audio, produces the spoken answer and, for palm, chart and numerology readings, writes the text the guide tells you.</li>
 </ul>
 <p>So the guide can personalise the reading, the app also sends: the kind of reading and the guide you chose, the question or intention you typed (if any), the tarot cards or I Ching lines the app drew for you, and, if you added your birth details, a short chart summary calculated on your phone. The chart summary contains the first name you entered (if any), your birth year and the calculated chart factors (planet positions, aspects, Vedic, Chinese and numerology results) and today's transits. It does not contain your exact birth date, time or place.</p>
 <p>Your video, audio and chart summary are <b>not stored</b> on our servers; the stream ends when the reading ends. Training models on the data we send is switched off on the OpenRouter account Mantia uses. Google keeps what it receives (including images, audio, the chart summary and your guide's memory notes) for up to 55 days, only to detect and prevent abuse of its service (<a href="https://ai.google.dev/gemini-api/docs/usage-policies">Gemini API usage policies</a>).</p>
+<p>In a palm, chart or numerology reading the text is written while you listen. For a palm reading, the model first looks at the close-up photo and describes in words what the lines look like. These notes and the text are held on our server only in memory during the reading. On your phone the text is kept with the reading in your journal, so you can read it again.</p>
 <p>In long readings the guide's connection is refreshed in the background every few minutes, and a reading that was paused or interrupted can be continued. So the guide can carry on, it receives a short summary of what the guide has said and what the app has saved (symbols, cards, lines, timers). Your own speech is not transcribed and is not part of this summary. On our server it is held only in memory during the reading and deleted when the reading ends. On your phone it is kept with the reading in your journal (for your 40 most recent readings), so you can continue a reading later from the journal; it is deleted when you delete that journal entry or use "Delete my data".</p>
 <p><b>Your guide's memory.</b> So your guide can remember you, each reading also sends short notes about up to six of your recent readings from the last 180 days: the kind of reading and when it was, your question, the cards, hexagram and symbols, the guide's summary and any note you added afterwards. These notes come from the journal on your phone, are used only during that reading and are not stored on our servers; like the rest of the reading, they reach Google as described above. You can turn this off anytime in <b>You → Settings → Guide remembers your readings</b>.</p>
 <p>Show your cup, cards, coins or, for a palm reading, your open hand, never your face. Mantia doesn't read faces, and the guide doesn't comment on your appearance, home or belongings. Make sure other people are not in view.</p>
 <p><b>Palm reading.</b> Palm reading asks for its own consent before your first palm reading; you can withdraw it anytime on the palm reading screen. During the reading, live video of your hand goes to the AI services above like any other camera reading, so the guide can describe the lines it sees. Mantia doesn't save these images, doesn't measure your hand and doesn't create a hand print, hand geometry or any other biometric identifier or template. Like all reading video, Google may keep it for up to 55 days only to detect and prevent abuse, as described above. No photo of your hand is kept in your journal or put on a share card. Palm reading isn't offered in Illinois, Texas or Washington State.</p>
 
-<h2>Personal daily reading and compatibility (Mantia Plus and Pro)</h2>
+<h2>Personal daily reading, compatibility and the portrait of your chart</h2>
 <p>When you open your personal daily reading, the app sends your chart summary, today's transits and the day's sky to our server, which asks the AI services above (OpenRouter and the model provider, currently Google Gemini) to write the text. For a compatibility reading, the chart summaries of both people, the first name you entered for the other person (if any) and the kind of relationship you chose are sent the same way. Please ask before adding someone else's birth details.</p>
-<p>The written reading is stored on our server, linked to your device ID, so it opens instantly the next time and isn't written twice: a daily reading for 2 days and a compatibility reading for 30 days. We don't store the chart summaries themselves; we keep only an irreversible digest of them to recognise the same request. Google may keep the request for up to 55 days only to detect abuse, as described above.</p>
+<p>When you ask for the written portrait of your chart, the app sends the first name you entered (if any) and the chart itself: the sign, degree and house of each planet, the angles, the house signs and the aspects. Your birth date, time and place are not sent, although positions this exact belong to one particular day. The text is written the same way.</p>
+<p>The written reading is stored on our server, linked to your device ID, so it opens instantly the next time and isn't written twice: a daily reading for 2 days, a compatibility reading and a chart portrait for 30 days. We don't store the chart summaries themselves; we keep only an irreversible digest of them to recognise the same request. Google may keep the request for up to 55 days only to detect abuse, as described above.</p>
 
 <h2>Daily horoscope</h2>
 <p>The free daily horoscope is the same for everyone with the same Sun sign. The app asks our server for the text of your sign, in your language, for your date. This request does not include your device ID.</p>
@@ -41,7 +43,7 @@
 <li><b>Abuse prevention</b>: so that unlimited free time can't be taken from the same network and daily totals can't be inflated, an irreversible daily digest of your IP address is made with a secret key and used in daily counters. The IP address itself is not stored. Daily counters of personal readings per device protect against misuse.</li>
 <li><b>Store review access</b>: if an app store reviewer unlocks Mantia with a review code, we keep that device ID, the time and the platform so the reviewer's daily minutes can be counted.</li>
 <li><b>Reports</b>: if you use "Report a problem", we receive the reason you chose, your note, the guide's last on-screen notes, the kind of reading and your device ID.</li>
-<li><b>Server logs</b>: requests pass through Cloudflare's infrastructure; technical logs are kept for up to 30 days.</li>
+<li><b>Server logs</b>: requests pass through Cloudflare's infrastructure, which handles your IP address to deliver and protect the service. The request log of Mantia's server is switched off. Only error messages of the server itself, without your IP address, are kept, for up to 7 days.</li>
 </ul>
 
 <h2>Purposes and legal bases</h2>
@@ -56,8 +58,8 @@
 <h2>Retention</h2>
 <ul>
 <li>Video, audio, your typed question, chart summaries and your guide's memory notes: not stored by Mantia. Google, which runs the AI model, may keep them for up to 55 days only to detect abuse.</li>
-<li>The guide's connection summary and your guide's memory notes: held in memory during the reading only.</li>
-<li>Personal daily reading: 2 days. Compatibility reading: 30 days. "Delete my data" removes them immediately.</li>
+<li>The guide's connection summary, your guide's memory notes, the description of your palm and the text of the reading: held in memory during the reading only.</li>
+<li>Personal daily reading: 2 days. Compatibility reading and chart portrait: 30 days. "Delete my data" removes them immediately.</li>
 <li>Reports: 30 days.</li>
 <li>Reading records: 180 days.</li>
 <li>Daily totals without any identifier (readings, app opens, opens of shared links): 400 days.</li>
@@ -71,7 +73,7 @@
 <p>Reading data goes to the AI services above, and to Cloudflare, Inc. for hosting and network services. Subscription status is exchanged with RevenueCat and the app stores. We don't share your data with anyone else. Some of these providers are in the USA; transfers rely on your explicit consent and on the providers' own safeguards (such as the EU-US Data Privacy Framework or standard contractual clauses where they apply).</p>
 
 <h2>Deleting your data</h2>
-<p>In the app, go to <b>You → Delete my data</b> and tap twice. On your phone, your birth details, people, journal, photos and settings are deleted. On our server, your personal and compatibility readings are deleted and the link between your reading records and your device ID is removed immediately. So that free minutes don't start again, only the total minutes used remain as a number linked to the random ID, and are deleted 365 days later. To send a request without the app, see <a href="/support">Support</a>.</p>
+<p>In the app, go to <b>You → Delete my data</b> and tap twice. On your phone, your birth details, people, journal, photos and settings are deleted. On our server, your personal and compatibility readings and your chart portrait are deleted and the link between your reading records and your device ID is removed immediately. So that free minutes don't start again, only the total minutes used remain as a number linked to the random ID, and are deleted 365 days later. To send a request without the app, see <a href="/support">Support</a>.</p>
 
 <h2>Age limit</h2>
 <p>Mantia is only for people aged 18 or over; people under 18 may not use it, even with a parent's permission. The terms of the AI service behind the guides (Google Gemini) also don't allow use by people under 18. If we learn that someone under 18 is using Mantia, we delete that device's records; you can write to us at <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p>

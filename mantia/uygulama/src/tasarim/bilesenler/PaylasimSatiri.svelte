@@ -133,6 +133,17 @@ small {
   white-space: nowrap;
 }
 
+/* Dar telefonda "WhatsApp" kesilmesin. */
+@media (max-width: 384px) {
+  .hedefler {
+    gap: 0.125rem;
+  }
+
+  small {
+    letter-spacing: -0.005em;
+  }
+}
+
 @keyframes nefes {
   to {
     opacity: 0.55;

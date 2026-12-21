@@ -329,7 +329,7 @@
           <span>{konusuyor ? t("Interrupt") : d.mikrofonAcik ? t("Listening") : t("Mic off")}</span>
         </button>
 
-        {#if d.kameraAcik}
+        {#if d.kameraAcik && !(d.ozet && tur.id === "el")}
           <button class="kumanda-dugme" disabled={d.hal !== "canli" || d.yakinSayim > 0} onclick={() => d.yakindanBak()}>
             <Simge ad="yakin" boyut={24} kalinlik={1.9} />
             <span>{t("Closer look")}</span>
@@ -1084,6 +1084,11 @@ video.gizli {
   line-height: 1.2;
   text-align: center;
   text-wrap: balance;
+}
+
+/* Üç düğme yan yana gelince uzun adlar (ör. Türkçe) en çok iki satır tutsun. */
+.kumanda:has(> :nth-child(3)) .kumanda-dugme {
+  font-size: 0.9375rem;
 }
 
 .kumanda-dugme.dinliyor {

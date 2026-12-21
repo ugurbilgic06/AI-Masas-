@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.0";
+const SURUM = "0.5.1";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -124,6 +124,18 @@ const DILLER = {
   ru: "Russian", ka: "Georgian", ca: "Catalan", ja: "Japanese", ko: "Korean", "zh-Hant": "Chinese (Traditional, Taiwan)", th: "Thai",
   fil: "Filipino", id: "Indonesian", hi: "Hindi", he: "Hebrew", az: "Azerbaijani", kk: "Kazakh",
 };
+/** Rehber ve yazılı yorumlar kişiye uygulamanın ekranlarıyla aynı biçimde seslenir (çoğu dilde samimi biçim). Yazılmazsa
+ *  canlı model selamda resmî, yorumda samimi konuşabiliyor (21 Ara, Türkçe el falı: "elinizi" ve "sen" aynı okumada). */
+const HITAP = {
+  es: '"tú", never "usted"', pt: '"você", never "o senhor" or "a senhora"', de: '"du", never "Sie"', fr: '"tu", never "vous"', it: '"tu", never "Lei"', nl: '"je", never "u"',
+  pl: '"ty", never "Pan" or "Pani"', ro: '"tu", never "dumneavoastră"', tr: '"sen", never "siz"', el: '"εσύ", never "εσείς"', bg: '"ти", never "Вие"', hr: '"ti", never "Vi"',
+  sr: '"ti", never "Vi"', sl: '"ti", never "Vi"', mk: '"ти", never "Вие"', sq: '"ti", never "ju"', bs: '"ti", never "Vi"', hy: '"դու", never "դուք"', cs: '"ty", never "Vy"', sk: '"ty", never "Vy"',
+  hu: '"te", never "Ön" or "maga"', sv: '"du"', da: '"du", never "De"', nb: '"du", never "De"', fi: '"sinä", never "te"', lt: '"tu", never "jūs"', lv: '"tu", never "jūs"', et: '"sina", never "teie"',
+  uk: '"ти", never "Ви"', ru: '"ты", never "Вы"', ka: '"შენ", never "თქვენ"', ca: '"tu", never "vostè"', ja: 'a friend in polite です/ます speech', ko: 'a friend in polite 해요체, never 합쇼체 or 반말',
+  "zh-Hant": '"你", never "您"', th: '"คุณ"', fil: '"ikaw", without "po"', id: '"kamu", never "Anda"', hi: '"आप"', az: '"sən", never "siz"', kk: '"сіз"',
+};
+/** Dilin İngilizce adından ("Turkish") hitap biçimi: yazan modellerin istemi dilin adını alır. */
+const HITAP_AD = Object.fromEntries(Object.entries(HITAP).map(([k, v]) => [DILLER[k], v]));
 const dilKodu = (x) => (typeof x === "string" && Object.prototype.hasOwnProperty.call(DILLER, x) ? x : "en");
 const kes = (x, n) => String(x ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, n);
 const tekSatir = (x, n) => kes(String(x ?? "").replace(/\s+/g, " "), n);
@@ -374,7 +386,8 @@ function talimat(o, devam, ek = {}) {
   return `You are ${r.ad}, a live guide in the Mantia app. ${T.giris} You are an AI: never pretend to be human, and if asked, say plainly that you are Mantia's AI guide.
 
 How you speak:
-- ${dil ? `Speak only ${dil}; these instructions are in English but the person speaks ${dil}.` : "Speak English."} If the person speaks another language, switch to theirs. Screen notes and timer labels are in the same language.
+- ${dil ? `Speak only ${dil}; these instructions are in English but the person speaks ${dil}.` : "Speak English."} If the person speaks another language, switch to theirs. Screen notes and timer labels are in the same language.${HITAP[o.dil] ? `
+- In ${dil} address the person as ${HITAP[o.dil]}. Keep to that in every sentence, from the greeting to the last word.` : ""}
 - ${r.tarz}
 - When you read, finish the thought: four to seven flowing sentences that build to a point, like telling a friend something you've just noticed about them. For small talk and quick answers one or two sentences are enough.
 - Be concrete. Name what you see, say in a few plain words what the tradition makes of it, then show it in an ordinary day ("you read the menu to the last page and order the usual"). Join two things in one thought. If a sentence would fit anyone, leave it out.
@@ -485,7 +498,7 @@ const NOTLU_ARACLAR = [
     type: "function",
     name: ARAC.derin,
     description: "Look more closely at one topic the person asks about that the reading hasn't covered yet (love, work, money, family, a month ahead, a decision, another line or placement). Fresh parts of the reading on that topic reach you within seconds.",
-    parameters: { type: "object", properties: { topic: { type: "string", description: "What they want to know, in one short sentence" } }, required: ["topic"] },
+    parameters: { type: "object", properties: { topic: { type: "string", description: "What they want to know, as one short question in the person's own language (it becomes a heading in their journal)" } }, required: ["topic"] },
   },
   {
     type: "function",
@@ -944,7 +957,7 @@ ${ton.map((x) => `  «${x}»`).join("\n")}
 - Beware of the reading everybody gets: guarded but warm, high standards, few but real friends, keeps a distance, quietly shuts the door on people, strong outside and soft inside, works hard without being seen, decides who gets in, calm on the surface while planning and checking everything underneath. If your draft says that, throw it away and start from what is odd about this one.
 - Don't build the text on "one side of you wants this, the other side wants that"; use that figure once at most.${ek}
 - Say it plainly, as what the tradition reads: no "may", "perhaps", "sometimes a little". No exclamation marks. A part ends on an observation, never on advice, a moral or praise.
-- Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person informally where that is natural, and the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.${DIL_NOTU[dil] || ""}
+- Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person ${HITAP_AD[dil] ? `as ${HITAP_AD[dil]}` : "informally where that is natural"}, the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.${DIL_NOTU[dil] || ""}
 - Leave out the vocabulary of horoscopes and self-help (deep, intense, mysterious, passionate, sensitive, intuitive, energy, universe, journey, balance, harmony, potential, transformation, boundaries, vulnerability) and worn-out images (walls, doors, keys, masks, armour, storms, oceans, volcanoes, whispers), and whatever they become in ${dil}.`;
 const SINIR = `Limits: this is for reflection and entertainment. Character and patterns, never events that will happen. Nothing about lifespan, death, illness, accidents, pregnancy, the number of children or marriages, infidelity, windfalls or disasters; no medical, mental health, legal or financial advice; nothing about real other people as fact.`;
 const AY_ISIGI = `A day, month or season ahead is a light on a habit they already have: say what in them gets louder, easier or funnier then, and show them doing it. Nothing arrives from outside: no offers, news, meetings, promotions or money, no "good time for a fresh start", no clock times and no house numbers.`;
@@ -1858,14 +1871,20 @@ export class Merkez extends DurableObject {
     if (this.tavanDoldu(a, g, odemeli)) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
-  async oturumBasla(cihaz, ip, oturum) {
+  async oturumBasla(cihaz, ip, oturum, nesne) {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Live readings aren't open yet. Please try again a little later." };
+    // Bir cihazda tek canlı okuma: yeni bağlantı eskisinin yerine geçer. Telefon ağ değiştirince (kablosuz ağdan mobil ağa)
+    // eski bağlantının koptuğu buraya dakikalarca ulaşmayabilir; reddedilirse okuma yarıda kalır. Eskisinin süresi
+    // yazıldıktan sonra kalan hak okunur.
     const eski = this.aktif.get(cihaz);
-    if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000) {
-      // Aynı cihazın eski oturumu düzgün kapanmadıysa yenisine izin ver ama eskisini unut.
-      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "A live reading is already open on this device." };
+    if (eski) {
+      this.aktif.delete(cihaz);
+      if (eski.nesne) {
+        const kapat = this.env.OTURUM.get(this.env.OTURUM.idFromString(eski.nesne)).devral();
+        await Promise.race([kapat.catch((e) => console.log("devral", String(e))), new Promise((c) => setTimeout(c, 4000))]);
+      }
     }
     const d = await this.cihazDurumu(cihaz);
     if (d.kalan_sn < 15)
@@ -1886,7 +1905,7 @@ export class Merkez extends DurableObject {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
       if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Today's free time on this network is used up. Please try again tomorrow." };
     }
-    this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
+    this.aktif.set(cihaz, { oturum, nesne, t: Date.now(), son: Date.now() });
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
     return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, taban_kalan_sn: d.taban_kalan_sn, plan: d.plan };
   }
@@ -2066,7 +2085,7 @@ function elYonu(n) {
 }
 
 /** Boş not kaydı. parca: anlatılacak bölümler; i: sıradaki; el: avuçta görülenler (İngilizce). */
-const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null });
+const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null, nokta: {} });
 /** Avuçta görülenler tek satırda: "hand: left; heart line: ends between index and middle finger, …". */
 const elYazi = (N) =>
   [N.el.YON && `hand: ${N.el.YON}`, ...EL_BULGU.map((k) => N.el[k] && `${EL_ADI[k] || k.toLowerCase()}: ${N.el[k]}`)].filter(Boolean).join("; ");
@@ -2090,6 +2109,9 @@ function notIsle(N, okuma, ham) {
     // Noktalar atılır; "unclear" denen özellik yoruma girmez.
     const x = notMetin(deger.replace(/(?:[a-z]+(?: point)?\s*)?\[[^\]]*\]\s*,?/gi, "").split("|").map((y) => y.trim()).filter((y) => y && !/^unclear\W*$/i.test(y)).join(", "), 260);
     if (x && !/^unclear\b/i.test(x)) N.el[ad] = ad === "FATE" && /^\W*none\b/i.test(x) ? "none" : x;
+    // Çizginin yaklaşık yeri: uygulama o çizgi anlatılırken fotoğrafta çevresini aydınlatır ([x, y], binde bir).
+    const n = EL_ADI[ad] ? notNoktalari(deger).slice(0, 6) : [];
+    if (n.length >= 2 && N.el[ad] && N.el[ad] !== "none") N.nokta[ad] = n.map(([a, b]) => [b, a]);
   } else if (ad === "FIRST") {
     N.ilk = notMetin(deger);
     N.sonAlan = (x) => !N.ilkSoylendi && (N.ilk = `${N.ilk} ${x}`.trim());
@@ -2219,6 +2241,11 @@ export class Oturum extends DurableObject {
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
+  /** Aynı cihaz yeniden bağlandı: bu bağlantı kapanır, süresi yazılır (Merkez.oturumBasla çağırır). */
+  async devral() {
+    await this.kapat?.("devralindi", null);
+  }
+
   async baslat(sunucu, o) {
     const env = this.env;
     const m = merkez(env);
@@ -2257,6 +2284,8 @@ export class Oturum extends DurableObject {
       }
     };
 
+    this.kapat = bitir;
+
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
       const simdi = Date.now();
@@ -2293,7 +2322,7 @@ export class Oturum extends DurableObject {
       }
     };
 
-    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id);
+    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, this.ctx.id.toString());
     if (!izin.ok) {
       gonder({ type: "mantia.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
@@ -2365,7 +2394,7 @@ export class Oturum extends DurableObject {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
-    const dilde = o.dil !== "en" ? ` Speak ${DILLER[o.dil]}.` : "";
+    const dilde = o.dil !== "en" ? ` Speak ${DILLER[o.dil]}${HITAP[o.dil] ? `, addressing them as ${HITAP[o.dil]}` : ""}.` : "";
     const yanitIste = (metin) => {
       s.istekT = Date.now();
       yukariGonder({ type: "response.create", response: { instructions: metin + dilde } });
@@ -2398,6 +2427,8 @@ export class Oturum extends DurableObject {
       sesT: 0,
       foto: false, // net avuç fotoğrafı geldi
       el: "", // avuçta görülenler (son net fotoğraf); sorulan konular da buradan yazılır
+      elYon: "", // fotoğraftaki el ("left" / "right"); uygulama çizimi ona göre çevirir
+      elNokta: {}, // ana çizgilerin fotoğraftaki yaklaşık yeri (HEART, HEAD, LIFE, FATE → [[x, y], …])
       yakinN: 0, // kendiliğinden istenen yakın çekim sayısı
       yakinT: 0,
       kareT: 0,
@@ -2509,7 +2540,7 @@ export class Oturum extends DurableObject {
         N.bakiyor = false;
         olcum.bakis_ms = r.ms;
         if (gecerli() && N.net) {
-          if (N.el.HEART || N.el.HEAD || N.el.LIFE) yon.el = elYazi(N);
+          if (N.el.HEART || N.el.HEAD || N.el.LIFE) [yon.el, yon.elYon, yon.elNokta] = [elYazi(N), N.el.YON, N.nokta];
           else hata = r.hata || "bakis_bos";
         }
       }
@@ -2587,7 +2618,11 @@ export class Oturum extends DurableObject {
         const p = N.parca[a.i];
         N.i = a.i + 1;
         yon.anlatilan.push({ baslik: p.baslik, metin: p.metin });
-        gonder({ type: "mantia.yorum", an: "bolum", tip: "parca", i: a.i, n: N.tamam ? N.parca.length : undefined, baslik: p.baslik, anlam: p.anlam || undefined, yer: p.yer || undefined, metin: p.metin });
+        const cizgi = o.okuma === "el" ? /\b(HEART|HEAD|LIFE|FATE)\b/.exec(p.yer)?.[1] : "";
+        gonder({
+          type: "mantia.yorum", an: "bolum", tip: "parca", i: a.i, n: N.tamam ? N.parca.length : undefined, baslik: p.baslik, anlam: p.anlam || undefined, yer: p.yer || undefined,
+          ...(yon.elYon === "left" ? { sol: true } : {}), ...(cizgi && yon.elNokta[cizgi] ? { iz: yon.elNokta[cizgi] } : {}), metin: p.metin,
+        });
         // Eski uygulama sürümleri de görsün: avuçta bulunan özellik deftere, bölüm başlığı ekrana.
         if (o.okuma === "el" && p.baslik && s.sembol < 12) {
           s.sembol++;
