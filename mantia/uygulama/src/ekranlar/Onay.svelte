@@ -83,7 +83,7 @@
           </li>
           <li>
             <span class="simge" aria-hidden="true"><Simge ad="kamera" boyut={19} /></span>
-            <span><b>{t("Your camera stays private.")}</b> {t("During a live reading, frames, your voice and a short summary of your chart go to Google Gemini through OpenRouter so your guide can answer you. They aren't recorded or stored. Your exact birth details and journal stay on this phone.")}</span>
+            <span><b>{t("What your guide receives.")}</b> {t("During a live reading, frames, your voice, a short summary of your chart and short notes from your recent readings go to Google Gemini through OpenRouter so your guide can answer you. Mantia doesn't record or store them. Google may keep them for up to 55 days to check for abuse. Your exact birth details stay on this phone, and you can turn the reading notes off in Settings.")}</span>
           </li>
           <li>
             <span class="simge" aria-hidden="true"><Simge ad="bilgi" boyut={19} /></span>

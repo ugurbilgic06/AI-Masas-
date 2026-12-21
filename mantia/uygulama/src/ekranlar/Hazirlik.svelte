@@ -99,7 +99,7 @@
           {#if elKapali()}
             <p>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</p>
           {:else}
-            <p>{t("During the reading, live video of your hand goes to our AI service, like the other camera readings. Mantia doesn't save these images, doesn't measure your hand and doesn't make a hand print or any other biometric template. No photo of your hand is kept in your journal or on a share card.")}</p>
+            <p>{t("During the reading, live video of your hand goes to Google Gemini through OpenRouter, like the other camera readings. Mantia doesn't save these images, doesn't measure your hand and doesn't make a hand print or any other biometric template. Google may keep the video for up to 55 days to check for abuse. No photo of your hand is kept in your journal or on a share card.")}</p>
             {#if kayit.elOnay}
               <p class="el-verildi">
                 <Simge ad="tamam" boyut={17} kalinlik={2.2} />{t("You agreed on {0}.", tarihYaz(kayit.elOnay))}
