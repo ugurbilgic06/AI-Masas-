@@ -40,7 +40,7 @@ await ctx.addInitScript((t) => {
         ilerleme: { "mercimek-corbasi": { adim: 4, tamam: [0, 1, 2, 3], son: t - 2 * 3600e3 } },
         son_tarif: "mercimek-corbasi",
         ayar: {},
-        onay: { t, surum: 1 },
+        onay: { t, surum: 2 },
       }),
     );
   document.addEventListener("DOMContentLoaded", () => {

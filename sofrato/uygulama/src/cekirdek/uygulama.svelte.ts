@@ -314,8 +314,12 @@ async function abonelikTazele() {
   if (await magaza.magazadaEtkin()) await durumYenile(true);
 }
 
+/** Onay metni değişince artar; eski onaylı cihazlar ilk açılış onayını yeniden görür.
+ * 2: yalnız 18 yaş ve üstü (Gemini API ek koşulları, 23 Mart 2026). */
+export const ONAY_SURUM = 2;
+
 export function onayVer() {
-  kayit.onay = { t: Date.now(), surum: 1 };
+  kayit.onay = { t: Date.now(), surum: ONAY_SURUM };
   kaydet();
   window.scrollTo(0, 0);
 }

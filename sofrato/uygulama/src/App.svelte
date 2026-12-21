@@ -25,7 +25,7 @@
   import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
-  import { baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
+  import { ONAY_SURUM, baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
   onMount(() => void baslat().then(() => bildirimleriKur()));
@@ -33,7 +33,7 @@
   const vurguTarif = $derived(ui.tarif ?? ders.tarif ?? tarifBul(kayit.son_tarif));
   const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU));
   const ekran = $derived(
-    !kayit.onay ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : (ui.ekran === "tarif" && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
+    !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : (ui.ekran === "tarif" && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
   );
   // Alt menü yalnız dört sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
   const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);

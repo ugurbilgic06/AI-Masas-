@@ -104,7 +104,7 @@
             {@html tb("okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.")}
           </OnayKutusu>
           <div class="ayrac"></div>
-          <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm ya da velimin izniyle kullanıyorum.")}</OnayKutusu>
+          <OnayKutusu bind:checked={yas}>{t("18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.")}</OnayKutusu>
         </div>
 
         <div class="guvenlik">
