@@ -31,6 +31,10 @@ jobs:
         run: npm ci && npm run kontrol
       - run: npm ci
       - run: npm run web && npx cap sync android
+      # Deneme APK'larının imzası derlemeler arasında aynı kalır: yoksa telefon yeni APK'yı eskisinin üstüne kurmaz ve
+      # deneyenin defteri silinir. İlk derlemede Gradle anahtarı üretir, önbellek saklar (7 gün kullanılmazsa düşer).
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: mantia-deneme-imzasi-1 }
       - name: Deneme APK'sı ve imzasız yayın paketi
         working-directory: mantia/store-kit/android
         env: { VERSION_CODE: '${{ github.run_number }}' }
@@ -40,7 +44,8 @@ jobs:
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
           cp android/app/build/outputs/bundle/release/app-release.aab "$O/mantia-1.0.0-${{ github.run_number }}-imzasiz.aab"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$O/mantia-deneme.apk"
-          printf 'kaynak %s\nsurum 1.0.0\nversionCode %s\n' "${{ github.sha }}" "${{ github.run_number }}" > "$O/BILGI.txt"
+          IMZA=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | sed -n 's/.*SHA256: //p' | head -1)
+          printf 'kaynak %s\nsurum 1.0.0\nversionCode %s\ndeneme_imzasi %s\n' "${{ github.sha }}" "${{ github.run_number }}" "$IMZA" > "$O/BILGI.txt"
           cd "$O" && git init -q && git checkout -q -b mantia-derleme
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Mantia Android 1.0.0 (${{ github.run_number }}) — ${{ github.sha }}"

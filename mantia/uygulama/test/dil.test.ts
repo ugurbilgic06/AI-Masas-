@@ -53,6 +53,15 @@ describe("dil", () => {
     expect(bozuk).toEqual([]);
   });
 
+  it("sunucunun DEFTER tablosu sözlüklerdeki \"Journal\" ile aynı (rehber sekmeyi ekrandaki adıyla söyler)", () => {
+    const sunucu = Object.values(import.meta.glob<string>("../../sunucu/worker.js", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
+    const tablo = sunucu.match(/const DEFTER = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+    const defter = Object.fromEntries([...tablo.matchAll(/"?([\w-]+)"?: "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+    const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const ekranda = Object.fromEntries(Object.entries(sozlukler).map(([ad, s]) => [ad.replace(/^.*\/|\.json$/g, ""), s["Journal"]]));
+    expect(defter).toEqual(ekranda);
+  });
+
   it("sözlüklerde dilin yazısına ait olmayan harf yok (sunucudaki ceviriYazisi ile aynı kural)", () => {
     // Çeviri modeli arada başka alfabeden harf katıyor ("Gl знания", "Vedik (C恍otiş)"). Latin her dilde serbest (Mantia, WhatsApp).
     const YAZI: Record<string, string> = {

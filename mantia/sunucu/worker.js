@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.1";
+const SURUM = "0.5.2";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -136,6 +136,15 @@ const HITAP = {
 };
 /** Dilin İngilizce adından ("Turkish") hitap biçimi: yazan modellerin istemi dilin adını alır. */
 const HITAP_AD = Object.fromEntries(Object.entries(HITAP).map(([k, v]) => [DILLER[k], v]));
+/** Uygulamanın "Journal" sekmesinin her dildeki adı (sözlüklerdekiyle aynı; test/dil.test.ts denetler): rehber "günlük",
+ *  uygulama "Defter" demesin. */
+const DEFTER = {
+  es: "Diario", pt: "Diário", de: "Tagebuch", fr: "Journal", it: "Diario", nl: "Dagboek", pl: "Dziennik", ro: "Jurnal", tr: "Defter",
+  el: "Ημερολόγιο", bg: "Дневник", hr: "Dnevnik", sr: "Dnevnik", sl: "Dnevnik", mk: "Дневник", sq: "Ditari", bs: "Dnevnik", hy: "Օրագիր", cs: "Deník",
+  sk: "Denník", hu: "Napló", sv: "Dagbok", da: "Dagbog", nb: "Dagbok", fi: "Päiväkirja", lt: "Dienoraštis", lv: "Dienasgrāmata", et: "Päevik",
+  uk: "Щоденник", ru: "Дневник", ka: "დღიური", ca: "Diari", ja: "ジャーナル", ko: "일기", "zh-Hant": "日誌", th: "บันทึก", fil: "Journal", id: "Jurnal",
+  hi: "डायरी", he: "יומן", az: "Gündəlik", kk: "Күнделік",
+};
 const dilKodu = (x) => (typeof x === "string" && Object.prototype.hasOwnProperty.call(DILLER, x) ? x : "en");
 const kes = (x, n) => String(x ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, n);
 const tekSatir = (x, n) => kes(String(x ?? "").replace(/\s+/g, " "), n);
@@ -387,7 +396,7 @@ function talimat(o, devam, ek = {}) {
 
 How you speak:
 - ${dil ? `Speak only ${dil}; these instructions are in English but the person speaks ${dil}.` : "Speak English."} If the person speaks another language, switch to theirs. Screen notes and timer labels are in the same language.${HITAP[o.dil] ? `
-- In ${dil} address the person as ${HITAP[o.dil]}. Keep to that in every sentence, from the greeting to the last word.` : ""}
+- In ${dil} address the person as ${HITAP[o.dil]}. Keep to that in every sentence, from the greeting to the last word.` : ""}${DEFTER[o.dil] ? ` The app's journal is called "${DEFTER[o.dil]}" there: use that word for it.` : ""}
 - ${r.tarz}
 - When you read, finish the thought: four to seven flowing sentences that build to a point, like telling a friend something you've just noticed about them. For small talk and quick answers one or two sentences are enough.
 - Be concrete. Name what you see, say in a few plain words what the tradition makes of it, then show it in an ordinary day ("you read the menu to the last page and order the usual"). Join two things in one thought. If a sentence would fit anyone, leave it out.
@@ -953,14 +962,15 @@ const USLUP = (dil, ornek, ton, ek = "") => `How it sounds:
 - Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ..."). "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest. Never the same kind of scene twice.
 - The tone, from texts for other people (never reuse or translate them):
 ${ton.map((x) => `  «${x}»`).join("\n")}
-- Join two features in every claim (${ornek}). Never explain a term, never write a sentence the person next door could also nod at.
+- Join two features in every claim (${ornek}). Never write a sentence the person next door could also nod at.
+- They don't know the craft. When a word of it comes up that isn't everyday knowledge, put what it stands for right beside it in a few plain words, once ("the top of your chart, where work and your name live"); after that its name is enough. No lessons.
 - Beware of the reading everybody gets: guarded but warm, high standards, few but real friends, keeps a distance, quietly shuts the door on people, strong outside and soft inside, works hard without being seen, decides who gets in, calm on the surface while planning and checking everything underneath. If your draft says that, throw it away and start from what is odd about this one.
 - Don't build the text on "one side of you wants this, the other side wants that"; use that figure once at most.${ek}
 - Say it plainly, as what the tradition reads: no "may", "perhaps", "sometimes a little". No exclamation marks. A part ends on an observation, never on advice, a moral or praise.
 - Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person ${HITAP_AD[dil] ? `as ${HITAP_AD[dil]}` : "informally where that is natural"}, the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.${DIL_NOTU[dil] || ""}
 - Leave out the vocabulary of horoscopes and self-help (deep, intense, mysterious, passionate, sensitive, intuitive, energy, universe, journey, balance, harmony, potential, transformation, boundaries, vulnerability) and worn-out images (walls, doors, keys, masks, armour, storms, oceans, volcanoes, whispers), and whatever they become in ${dil}.`;
 const SINIR = `Limits: this is for reflection and entertainment. Character and patterns, never events that will happen. Nothing about lifespan, death, illness, accidents, pregnancy, the number of children or marriages, infidelity, windfalls or disasters; no medical, mental health, legal or financial advice; nothing about real other people as fact.`;
-const AY_ISIGI = `A day, month or season ahead is a light on a habit they already have: say what in them gets louder, easier or funnier then, and show them doing it. Nothing arrives from outside: no offers, news, meetings, promotions or money, no "good time for a fresh start", no clock times and no house numbers.`;
+const AY_ISIGI = `A day, month or season ahead is a light on a habit they already have: say what in them gets louder, easier or funnier then, and show them doing it. Nothing arrives from outside: no offers, news, meetings, promotions, applause or money, nothing that "takes off" or pays off, no "good time for a fresh start", no clock times and no house numbers.`;
 
 // ---------- günlük burç, kişisel günlük yorum ve uyum yorumu ----------
 // Herkese açık günlük burç: gün ve dil başına bir istekte 12 burç birden yazılır, D1'de saklanır (burc). Gök bilgisi
@@ -1950,7 +1960,7 @@ EXTRA: one more sharp observation for later, one sentence
 EXTRA: another
 EXTRA: another
 SUM: two plain sentences for their journal, to them, that sum up what this reading said
-LAST: one dry sentence of at most 14 words about this person only that they would send to a friend; no advice, no promise, no motto`;
+LAST: one dry sentence of at most 14 words, said to them ("you ..."), true of this person only, that they would send to a friend; no advice, no promise, no motto`;
 const NOT_SORU = `If "soru" isn't empty, FIRST already answers it and every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
 
 /** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
@@ -1982,7 +1992,7 @@ ${NOT_SATIRLAR(
 )}
 
 What palmistry makes of it (use what fits this hand, in your own words; the scene of a beat always follows from the meaning of its own feature):
-- Heart line ending under the index finger: few people pass the bar, and those who do are put on a pedestal. Between index and middle: gives warmly and keeps both feet on the ground. Under the middle finger: loves by doing, needs a room of their own. Under the ring finger: falls for charm first and asks questions later. Curved: shows it. Straight: thinks first, tells later. Fork: heart and reason both get a vote. Branches: many people have a place at the table.
+- Heart line ending under the index finger: takes people at their word, remembers every promise and keeps their own to the letter. Between index and middle: gives warmly and keeps both feet on the ground. Under the middle finger: loves by doing, mends your tap instead of saying it. Under the ring finger: falls for charm first and asks questions later. Curved: shows it. Straight: thinks first, tells later. Fork: heart and reason both get a vote. Branches: many people have a place at the table.
 - Head line joined to the life line: careful starts, weighs what the family will say. Apart: decided for themselves early, jumps first. Straight: facts, figures, plans. Sloping: imagination runs the meeting. Long: turns everything over twice. Short: decides and moves on. Forked end, the writer's fork: sees both sides and argues both.
 - Life line with a wide sweep: appetite for life, open house, full table. Close to the thumb: picks a few things and does them properly. Breaks or shifts: a change of direction. Branches upward: things won by their own effort.
 - Fate line from the wrist: knew early where they were heading. Starting in mid-palm: found their own thing later and knows why. From the outer palm: other people opened the way. From the life line: self-made. Broken: changed course and built again. Missing: writes the road while walking.
@@ -2022,7 +2032,7 @@ ${USLUP(dil, '"that Moon with this Saturn"', [
   "You say 'I don't mind, you pick', and ten minutes later the whole table is sitting in the place you had in mind from the start. That's Libra rising with Mars in Capricorn behind it, the politest steamroller anyone has ever met. People work it out on the way home, and they've had a lovely evening.",
   "March is when you stop answering the quick question. With Saturn leaning on your Sun, the colleague who only needs five minutes gets a short, friendly no at four in the afternoon, and you walk home oddly light, one stop further than you had to.",
 ], NOT_ACILIS)}
-- Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements.
+- Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements, and never name an aspect (opposition, square, trine, conjunction): say what the two do to each other ("Jupiter and Saturn pull at the two ends of the same table").
 - ${AY_ISIGI} Name the month.
 
 ${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.`;
@@ -2041,10 +2051,10 @@ Use only the numbers in the notes; never recalculate or invent one. Life Path is
 ${NOT_SORU} Without a question: the road they are on, what they want when nobody asks, how people meet them first, what this personal year is good for.
 
 ${USLUP(dil, '"a 7 road with a 3 heart"', [
-  "A 4 road with a 5 heart: you make the spreadsheet for the holiday, colours and all, and then you're the one who gets off the train a station early because the view was better there. Your friends have stopped asking for the plan. They ask where you are.",
-  "People meet your 1 first, so they hand you the microphone. Then they go home and get a message at midnight, because the 2 in you noticed who hadn't said a word all evening.",
+  "Your life path, the road you're on, is a 4, and the number of your heart is a 5: you make the spreadsheet for the holiday, colours and all, and then you're the one who gets off the train a station early because the view was better there. Your friends have stopped asking for the plan. They ask where you are.",
+  "The first thing people meet in you is a 1, so they hand you the microphone. Then they go home and get a message at midnight, because the 2 you were born on noticed who hadn't said a word all evening.",
 ], NOT_ACILIS)}
-- Name a number only when it adds colour, at most two per beat, and never do arithmetic out loud. ${AY_ISIGI}
+- A bare number means nothing to them ("you walk with a 1"). The first time one comes up, say which number it is and what it stands for ("your life path, the road you're on, is a 1"; "you were born on a 5"); after that "that 1" will do. At most two numbers per beat, and never do arithmetic out loud. ${AY_ISIGI}
 
 ${SINIR}`;
 
@@ -2582,6 +2592,7 @@ export class Oturum extends DurableObject {
       ilerle();
     };
     /** Sıradaki bölüm ya da null (henüz yazılmadı / bitti). */
+    const defterde = `is saved in their journal${DEFTER[o.dil] ? ` ("${DEFTER[o.dil]}" in the app)` : ""}`;
     const siradaki = () => {
       const N = yon.not;
       if (!N || N.bitti) return null;
@@ -2605,12 +2616,12 @@ export class Oturum extends DurableObject {
       }
       if (a.tip === "son") {
         const kapanis = a.az
-          ? "say in one short sentence that the reading is saved in their journal and that the two of you can go on from there any time"
+          ? `say in one short sentence that the reading ${defterde} and that the two of you can go on from there any time`
           : a.donus
             ? "say in a few words that you're going back to where you were in their reading"
             : N.konu
               ? "ask in one short sentence what else they'd like to look at"
-              : `say in one short sentence that the reading is saved in their journal and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
+              : `say in one short sentence that the reading ${defterde} and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
         yanitIste(`${a.metin ? `Close this part of the reading with exactly this line: «${a.metin}» Then ${kapanis}.` : `This part of the reading is told. Now ${kapanis}.`} Don't summarize and don't call a tool.`);
         return;
       }
@@ -3614,23 +3625,42 @@ function pcm16k(ab, hz) {
 // tablosunda depodaki yoluyla durur; GitHub iş akışı /ceviri/liste ve /ceviri/dosya'dan indirip dala yazar. Çeviriler
 // herkese açık arayüz metinleri olduğu için bu iki uç gizli değildir; yalnız okur.
 const CEVIRI_MODEL = "google/gemini-3.8-flash";
-const CEVIRI_TALIMAT = (dil) =>
+const CEVIRI_TALIMAT = (dil, kod) =>
   `You localize the user interface of Mantia, an astrology and live reading app (coffee cup, tea leaves, tarot, I Ching, birth charts), from English into ${dil}. ` +
   'Input: {"metinler":[{"k":"<English source>","n":"<optional note>"}]}. Output: {"<English source exactly as given>": <translation>} for every item. ' +
   "Keep UI strings about as short as the source and keep sentence case. If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
   '(English {"one":"{0} card","other":"{0} cards"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
   'A source without a placeholder is always a plain string with no placeholders, even if it starts with a number (for example "1 reading" is a plain string). ' +
   "Glossary: Mantia, Plus, Pro, Mantia Plus and Mantia Pro stay as they are; Placidus stays as it is; the guide names Selene, Orion and Nova stay. Use the established astrology terms of the target language for signs, planets, houses, aspects (conjunction, trine, square...), Ascendant, Midheaven, retrograde, transit, nakshatra, dasha, BaZi, Day Master, Nine Star Ki and Life Path; tarot card names as published in that language; I Ching hexagram names in their usual translation. " +
-  "Register: the warm, calm voice of a popular consumer app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je, Turkish sen; Japanese polite です/ます; Korean 해요체). Turkish: a reading is 'okuma', the guide is 'rehber', the journal is 'defter', the coffee cup is 'kahve fincanı'; Palm reading is 'El falı'. Readings are for reflection and entertainment; never sound fearful or certain. " +
+  `Register: the warm, calm voice of a popular consumer app in that language. Address the user as ${HITAP[kod] || "a friend"}, the same way in every string; only where two people are meant ("you both", "your charts") use the plural. The user's journal, a tab in the app, is always "${DEFTER[kod] || "Journal"}". ` +
+  (dil === "Turkish" ? "A reading is 'okuma', the guide is 'rehber', the journal is 'defter', the coffee cup is 'kahve fincanı'; Palm reading is 'El falı'. " : "") +
+  "Readings are for reflection and entertainment; never sound fearful or certain. " +
+  `Every translation is in ${dil}, in its own script, never in another language. ` +
   "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, placeholders like {0} and line breaks exactly.";
 const CEVIRI_PARCA = 120;
 const CEVIRI_GRUP = 40;
 const ceviriDilleri = (x) => (Array.isArray(x) && x.length ? x : Object.keys(DILLER)).filter((d) => d !== "en" && DILLER[d]);
+/** Çeviri modeli arada başka alfabeden harf katıyor ("Gl знания") ya da başka dilde yazıyor (Endonezce yerine Türkçe).
+ * Latin her dilde serbest (Mantia, WhatsApp), kaynakta geçen harf de; Türkçeye özgü harfler yalnız tr ve az'da.
+ * Uygulamanın sözlük denemesi (test/dil.test.ts) aynı kuralı kullanır. */
+const YAZI = {
+  el: "Greek", bg: "Cyrillic", mk: "Cyrillic", uk: "Cyrillic", ru: "Cyrillic", kk: "Cyrillic", hy: "Armenian", ka: "Georgian",
+  he: "Hebrew", hi: "Devanagari", th: "Thai", ja: "Han Hiragana Katakana", ko: "Hangul Han", "zh-Hant": "Han Bopomofo",
+};
+function ceviriYazisi(dil, k, x) {
+  const yazi = YAZI[dil] || "";
+  const izin = new RegExp(`[${["Latin", "Common", "Inherited", ...yazi.split(" ").filter(Boolean)].map((y) => `\\p{Script=${y}}`).join("")}]`, "u");
+  if ([...x.matchAll(/\p{L}/gu)].some(([h]) => !izin.test(h) && !k.includes(h))) return false;
+  if (dil !== "tr" && dil !== "az" && /[ığşİĞŞ]/.test(x) && !/[ığşİĞŞ]/.test(k)) return false;
+  if (!/^(Greek|Cyrillic|Armenian|Georgian)$/.test(yazi)) return true;
+  const harf = `(?=\\p{L})\\p{Script=${yazi}}`;
+  return !new RegExp(`\\p{Script=Latin}${harf}|${harf}\\p{Script=Latin}`, "u").test(x);
+}
 /** Çeviri yer tutucuları kaynakla uyuşmalı: düz metinde hepsi bulunur, hiçbir biçimde fazlası olmaz; çoğul nesne yalnız
  * kaynakta {0} varsa. Uyuşmayan çeviri eksik sayılır ve sonraki turda yeniden çevrilir ("1 reading" → "{0} Lesung" olmasın). */
-function ceviriGecerli(k, v) {
+function ceviriGecerli(k, v, dil) {
   const yt = new Set(String(k).match(/\{\d+\}/g) || []);
-  const fazlaYok = (x) => (x.match(/\{\d+\}/g) || []).every((y) => yt.has(y));
+  const fazlaYok = (x) => (x.match(/\{\d+\}/g) || []).every((y) => yt.has(y)) && ceviriYazisi(dil, String(k), x);
   if (typeof v === "string") return !!v.trim() && fazlaYok(v) && [...yt].every((y) => v.includes(y));
   if (!v || typeof v !== "object" || typeof v.other !== "string" || !yt.has("{0}")) return false;
   return Object.values(v).every((x) => typeof x === "string" && !!x.trim() && fazlaYok(x));
@@ -3652,7 +3682,7 @@ function ceviriParcalari(metinler) {
 }
 const ceviriGovde = (dil, parca) => ({
   messages: [
-    { role: "system", content: CEVIRI_TALIMAT(DILLER[dil] || dil) },
+    { role: "system", content: CEVIRI_TALIMAT(DILLER[dil] || dil, dil) },
     { role: "user", content: JSON.stringify(parca) },
   ],
   response_format: { type: "json_object" },
@@ -3678,7 +3708,7 @@ async function ceviriBaslat(env, istek) {
   for (const dil of diller) {
     // Yalnız hedef sözlükte eksik olanlar gider (artımlı); hepsi: true ise baştan.
     const var_ = istek.hepsi ? {} : await ceviriSozluk(dil);
-    const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_) || !ceviriGecerli(m.k, var_[m.k]));
+    const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_) || !ceviriGecerli(m.k, var_[m.k], dil));
     ceviriParcalari(eksik).forEach((p, i) => istekler.push({ custom_id: `arayuz|${dil}|${i}`, body: ceviriGovde(dil, p) }));
   }
   if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", diller };
@@ -3800,10 +3830,10 @@ async function ceviriKur(env, diller) {
   for (const dil of ceviriDilleri(diller)) {
     const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`arayuz|${dil}|%`).all();
     const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
-    const sozluk = Object.fromEntries(Object.entries(await ceviriSozluk(dil)).filter(([k, v]) => ceviriGecerli(k, v)));
+    const sozluk = Object.fromEntries(Object.entries(await ceviriSozluk(dil)).filter(([k, v]) => ceviriGecerli(k, v, dil)));
     for (const p of [...parca.keys()].sort((a, b) => a - b))
       for (const [k, v] of Object.entries(parca.get(p) || {}))
-        if (kume.has(k) && ceviriGecerli(k, v)) sozluk[k] = v;
+        if (kume.has(k) && ceviriGecerli(k, v, dil)) sozluk[k] = v;
     for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
     const veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
     await env.DB.prepare("INSERT OR REPLACE INTO ceviri_cikti (yol, veri, zaman) VALUES (?, ?, ?)").bind(`uygulama/src/diller/${dil}.json`, JSON.stringify(veri, null, 1), Date.now()).run();
