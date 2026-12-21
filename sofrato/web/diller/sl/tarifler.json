@@ -1,0 +1,6903 @@
+{
+ "surum": 2,
+ "raflar": [
+  {
+   "id": "viral",
+   "ad": "Trenutno viralno",
+   "alt": "Najbolj iskani recepti tega tedna"
+  },
+  {
+   "id": "ev",
+   "ad": "Domača kuhinja",
+   "alt": "Enolončnice, juhe, jedi z oljčnim oljem"
+  },
+  {
+   "id": "kahvalti",
+   "ad": "Zajtrk in brunch",
+   "alt": "Jajca, palačinke, vikend miza"
+  },
+  {
+   "id": "tatli",
+   "ad": "Sladice in peka peciva",
+   "alt": "Mlečne, v sirupu, kremne"
+  },
+  {
+   "id": "turk",
+   "ad": "Turška kuhinja",
+   "alt": "Regionalne specialitete in klasike"
+  },
+  {
+   "id": "dunya",
+   "ad": "Svetovne kuhinje",
+   "alt": "Italijanska, francoska, azijska"
+  },
+  {
+   "id": "fine",
+   "ad": "Fine dining",
+   "alt": "Kuharske tehnike, serviranje, priprava mesa"
+  },
+  {
+   "id": "hamur",
+   "ad": "Testo in peka",
+   "alt": "Kruh, burek, pica"
+  },
+  {
+   "id": "hizli",
+   "ad": "Hitro in preprosto",
+   "alt": "Na mizi v 30 minutah"
+  },
+  {
+   "id": "saglikli",
+   "ad": "Zdravo in lahko",
+   "alt": "Vegansko, brez glutena, lahko"
+  },
+  {
+   "id": "ozel",
+   "ad": "Za posebne priložnosti",
+   "alt": "Prazniki, novo leto, gostje"
+  },
+  {
+   "id": "kislik",
+   "ad": "Marmelada, vložnine, ozimnica",
+   "alt": "Dobrote v kozarcih"
+  },
+  {
+   "id": "okul",
+   "ad": "Kuharska šola",
+   "alt": "Kratke lekcije o tehnikah"
+  }
+ ],
+ "tarifler": [
+  {
+   "id": "menemen",
+   "baslik": "Menemen",
+   "alt": "Sočna klasika s paradižnikom in papriko",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 12,
+   "kisi": 2,
+   "renk": "#C8452D",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Ponev 24–26 cm",
+    "Kuhalnica",
+    "Nož in deska za rezanje"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "jajca",
+     "miktar": 4,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "zrel paradižnik",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "srednje velik",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "podolgovata zelena paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "maslo ali oljčno olje",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "sol",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "čili kosmiči",
+     "not": "po želji",
+     "olcekleme": false,
+     "ad_tr": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nareži papriko in paradižnik",
+     "anlatim": "Papriko nareži na tanke obročke. Paradižnik nareži na drobne kocke ali naribaj ter odstrani lupino.",
+     "kontrol": "So obročki paprike tanki in koščki paradižnika drobni?",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži papriko",
+     "anlatim": "Ponev segrej na zmernem ognju in dodaj maščobo. Papriko praži 2–3 minute, da se zmehča.",
+     "kontrol": "Je paprika mehka in temnejše barve? Se robovi ne žgejo?",
+     "hedef": "2–3 min",
+     "bak": true,
+     "kurtarma": [
+      "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Skuhaj paradižnik",
+     "anlatim": "Dodaj paradižnik in posoli. Občasno premešaj ter kuhaj 6–8 minut, da tekočina povre in se omaka zgosti.",
+     "kontrol": "Se je paradižnik razpustil? Je na dnu ponve še nekaj omake in ni preveč tekoče?",
+     "hedef": "6–8 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
+      "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
+     ]
+    },
+    {
+     "baslik": "Dodaj jajca",
+     "anlatim": "Zmanjšaj ogenj in jajca ubij neposredno v ponev. Rumenjake nežno razporedi; če mešaš manj, bo jed sočnejša, če preveč, bo suha. Kuhaj 2–3 minute.",
+     "kontrol": "Je beljak zakrknil? Ni jed preveč suha?",
+     "hedef": "2–3 min",
+     "bak": true,
+     "kurtarma": [
+      "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Odstavi z ognja, potresi s čili kosmiči in postrezi toplo.",
+     "kontrol": "Pokaži krožnik v kamero."
+    }
+   ]
+  },
+  {
+   "id": "mercimek-corbasi",
+   "baslik": "Lečna juha",
+   "alt": "Kremna, z limono, po gostilniško",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 40,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D9822B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "3-litrski lonec",
+    "Palični mešalnik",
+    "Cedilo",
+    "Zajemalka"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "rdeča leča",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "srednje velika",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "korenček",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "krompir",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "majhen, po želji",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "maslo ali oljčno olje",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "moka",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "paradižnikova ali paprikina mezga",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates ya da biber salçası"
+    },
+    {
+     "ad": "vroča voda ali jušna osnova",
+     "miktar": 6,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da et suyu"
+    },
+    {
+     "ad": "sol, črni poper, kumin",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "limona",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Operi lečo",
+     "anlatim": "Lečo peri na cedilu, dokler voda ne postane bistra. Preveri, da vmes ni kakšnega kamenčka.",
+     "kontrol": "Je voda postala bistra?",
+     "bak": true
+    },
+    {
+     "baslik": "Nareži zelenjavo",
+     "anlatim": "Čebulo, korenček in krompir grobo nareži. Ker boš juho zmiksal, oblika ni pomembna, naj bodo le podobne velikosti.",
+     "kontrol": "So koščki približno enako veliki?",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži čebulo",
+     "anlatim": "V loncu segrej maščobo na zmernem ognju. Čebulo praži 3–4 minute, da se zmehča in postekleni. Dodaj korenček in krompir ter praži še 2 minuti.",
+     "kontrol": "Je čebula posteklenela in se ne žge?",
+     "hedef": "3–4 min",
+     "bak": true,
+     "kurtarma": [
+      "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Prepraži moko in mezgo",
+     "anlatim": "Dodaj moko in mešaj 1 minuto, da zadiši. Dodaj mezgo in praži še 30 sekund.",
+     "kontrol": "Se je moka gladko povezala z maščobo brez grudic?",
+     "bak": true,
+     "kurtarma": [
+      "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Kuhaj na nizkem ognju",
+     "anlatim": "Dodaj lečo in vročo vodo ter premešaj. Ko zavre, zmanjšaj ogenj, lonec delno pokrij in kuhaj 20 minut.",
+     "kontrol": "Je zavrelo? Je ogenj zmanjšan in pokrovka priprta?",
+     "hedef": "20 min na nizkem ognju",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
+      "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Zmiksaj s paličnim mešalnikom",
+     "anlatim": "Leča in korenček morata biti povsem mehka. Ugasni ogenj, palični mešalnik potopi do dna lonca in miksaj do gladkega.",
+     "kontrol": "Je juha na žlici povsem gladka? Je gostota prava?",
+     "hedef": "gladko",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
+     ]
+    },
+    {
+     "baslik": "Začini",
+     "anlatim": "Okus umeri s soljo, poprom in kuminom. Po želji v ponvici razpusti maslo s čili kosmiči in prelij po vrhu. Postrezi z limono.",
+     "kontrol": "Si poskusil, je dovolj slano?"
+    }
+   ],
+   "guvenlik": [
+    "Ko miksaš vročo juho, naj bo glava paličnega mešalnika vedno potopljena v tekočino; če jo dvigneš, bo brizgnilo in te opeklo."
+   ]
+  },
+  {
+   "id": "firinda-palamut",
+   "baslik": "Pečena palamida",
+   "alt": "Na posteljici iz čebule, z limono, ravno ob pravem času",
+   "raf": "turk",
+   "raflar": [
+    "viral"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#3E6E8E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Pekač",
+    "Peka papir",
+    "Pečica",
+    "Kuhinjski termometer za meso (če ga imaš)"
+   ],
+   "alerjen": [
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "palamida",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "očiščena, razpolovljena",
+     "ad_tr": "palamut"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "narezana na obročke",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "paradižnik",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "narezan na kolobarje",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "zelena paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yeşil biber"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "limona",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "sol, črni poper, origano",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik"
+    },
+    {
+     "ad": "rukola in rdeča čebula",
+     "not": "za postrežbo, po želji",
+     "olcekleme": false,
+     "ad_tr": "roka ve kırmızı soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Segrej pečico",
+     "anlatim": "Pečico segrej na 200 °C, pri ventilacijski pa na 190 °C. Pekač obloži s peka papirjem.",
+     "kontrol": "Je pečica vklopljena in pekač pripravljen?",
+     "hedef": "200 °C"
+    },
+    {
+     "baslik": "Pripravi ribo",
+     "anlatim": "Palamidi operi pod hladno vodo in ju temeljito osuši s papirnato brisačo. Notranjo stran posoli ter potresi s poprom in origanom.",
+     "kontrol": "Je riba suha? So notranja kožica in ostanki krvi očiščeni?",
+     "bak": true
+    },
+    {
+     "baslik": "Pripravi zelenjavno posteljico",
+     "anlatim": "Čebulo razporedi po pekaču in jo pokapaj z oljčnim oljem. Ribi položi na čebulo s kožo navzdol, mednju pa razporedi paradižnik in papriko.",
+     "kontrol": "Se kosa ribe ne prekrivata in je med njima dovolj prostora?",
+     "bak": true
+    },
+    {
+     "baslik": "Peci v pečici",
+     "anlatim": "Pekač postavi na srednje vodilo pečice in peci 20 minut.",
+     "kontrol": "Je pekač na srednjem vodilu?",
+     "hedef": "20–25 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Preveri pečenost",
+     "anlatim": "Na najdebelejšem delu ribe preveri z vilicami: če se meso obarva belo in zlahka odstopa od kosti, je pečena. Če imaš termometer, mora središčna temperatura na najdebelejšem mestu doseči 63 °C.",
+     "kontrol": "Je meso neprosojno belo in zlahka odstopa? Koliko kaže termometer?",
+     "hedef": "63 °C",
+     "bak": true,
+     "kurtarma": [
+      "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Pokapaj z limoninim sokom ter postrezi z rukolo in rdečo čebulo.",
+     "kontrol": "Pokaži krožnik v kamero."
+    }
+   ],
+   "guvenlik": [
+    "Po delu s surovo ribo si roke in desko za rezanje temeljito umij z milom.",
+    "O pečenosti ne presojaj zgolj po videzu; uporabi preizkus z vilicami ali kuhinjski termometer."
+   ]
+  },
+  {
+   "id": "iki-kisilik-pankek",
+   "baslik": "Ameriške palačinke za 2 osebi",
+   "alt": "Puhaste, mehke, 6 kosov",
+   "raf": "kahvalti",
+   "raflar": [
+    "viral",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 14,
+   "kisi": 2,
+   "renk": "#D9A43B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Skleda",
+    "Metlica za stepanje",
+    "Ponev proti prijemanju",
+    "Lopatica",
+    "Zajemalka"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "moka",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "jajce",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "pecilni prašek",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "stopljeno maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "še malo za ponev",
+     "ad_tr": "eritilmiş tereyağı"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "med ali sadje",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "bal ya da meyve"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zmešaj suhe sestavine",
+     "anlatim": "V skledi zmešaj moko, sladkor, pecilni prašek in sol.",
+     "kontrol": "So se vse grudice razbile?"
+    },
+    {
+     "baslik": "Pripravi maso",
+     "anlatim": "Na sredini naredi vdolbinico. Dodaj jajce, mleko in stopljeno maslo. Z metlico mešaj le toliko, da se sestavine povežejo; nekaj manjših grudic lahko ostane.",
+     "kontrol": "Je masa gosta, a še vedno tekoča? Teče z žlice kot trak?",
+     "hedef": "gosta, tekoča",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa 1-2 kaşık süt ekle.",
+      "Çok sulu olduysa 1 kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "Pusti maso počivati",
+     "anlatim": "Maso pusti počivati 5 minut. Medtem segrej ponev na srednje nizkem ognju.",
+     "kontrol": "Je ponev na štedilniku in ogenj srednje nizek?",
+     "hedef": "5 min",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "Vlij prvo palačinko",
+     "anlatim": "Ponev narahlo premaži z maslom, odvečno maščobo obriši s papirnato brisačo. Vlij manjšo zajemalko mase. Ko na površini popokajo mehurčki in robovi postanejo matirani, palačinko obrni; približno 1,5–2 minuti.",
+     "kontrol": "So mehurčki popokali in pustili majhne luknjice? So robovi matirani?",
+     "hedef": "mehurčki",
+     "bak": true,
+     "kurtarma": [
+      "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
+      "Çevirirken dağılıyorsa biraz daha bekle."
+     ]
+    },
+    {
+     "baslik": "Opeci še drugo stran",
+     "anlatim": "Po obračanju peci še 1 minuto, nato preloži na krožnik. Enako nadaljuj s preostalo maso.",
+     "kontrol": "Sta obe strani lepo zlatorjavi?",
+     "bak": true
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Postrezi z medom ali sadjem.",
+     "kontrol": "Pokaži krožnik kameri."
+    }
+   ]
+  },
+  {
+   "id": "karnabahar-yemegi",
+   "baslik": "Karnabahar yemeği",
+   "alt": "S paradižnikovo mezgo, oljčnim oljem, zimska klasika",
+   "raf": "ev",
+   "raflar": [
+    "viral",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 14,
+   "kisi": 4,
+   "renk": "#8A8F3C",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Širok lonec",
+    "Nož in deska za rezanje",
+    "Kuhalnica"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "cvetača",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "srednje velika",
+     "ad_tr": "karnabahar"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "krompir",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "po želji",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradižnikova mezga",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "sol, črni poper, čili v kosmičih",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Očisti cvetačo",
+     "anlatim": "Odstrani liste in cvetačo razdeli na cvetke. Večje cvetke prereži na pol, da bodo vsi približno enake velikosti. Operi in odcedi.",
+     "kontrol": "So kosi približno enake velikosti?",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži čebulo",
+     "anlatim": "Čebulo nareži na kocke. V loncu jo na oljčnem olju praži na srednjem ognju 4–5 minut, da postekleni in se rahlo obarva.",
+     "kontrol": "Je čebula posteklenela in se ne žge?",
+     "hedef": "4–5 min",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži paradižnikovo mezgo",
+     "anlatim": "Dodaj paradižnikovo mezgo in jo praži 1 minuto, da zadiši.",
+     "kontrol": "Se je mezga povezala z oljem in nekoliko potemnela?",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Dodaj zelenjavo",
+     "anlatim": "Dodaj cvetačo in na kocke narezan krompir ter mešaj 2 minuti. Dodaj sol, črni poper in čili v kosmičih.",
+     "kontrol": "Je zelenjava lepo prekrita z mezgo?",
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj na nizkem ognju",
+     "anlatim": "Prilij toplo vodo. Ko zavre, zmanjšaj ogenj in pokrito kuhaj 20 minut.",
+     "kontrol": "Voda sega do polovice zelenjave? Je ogenj nizek?",
+     "hedef": "20 min",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Su çok azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Preveri, ali je kuhano",
+     "anlatim": "Če konica noža zlahka prodre v steblo cvetače, je jed kuhana. Odstavi z ognja, preden se razkuha, in pusti počivati 10 minut.",
+     "kontrol": "Se je cvetača zmehčala, ne da bi razpadla?",
+     "bak": true,
+     "kurtarma": [
+      "Hâlâ sertse 5 dakika daha pişir."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "baslik": "Sütlaç",
+   "alt": "V loncu, kremast, s cimetom",
+   "raf": "tatli",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 6,
+   "renk": "#B8925A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Lonec z debelim dnom",
+    "Kuhalnica",
+    "Mala skledica",
+    "Skledice za postrežbo"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "riž",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "okroglozrnati (baldo ali osmancık)",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "voda",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 1,
+     "birim": "litre",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "riževa moka ali jedilni škrob",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pirinç unu ya da nişasta"
+    },
+    {
+     "ad": "hladna voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "za riževo moko",
+     "ad_tr": "soğuk su"
+    },
+    {
+     "ad": "vanilijev sladkor",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "po želji",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "cimet",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Skuhaj riž",
+     "anlatim": "Riž operi. V loncu ga na nizkem ognju kuhaj z 1,5 skodelice vode, dokler ne popije vse tekočine.",
+     "kontrol": "Je voda povrela in riž postal mehak?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj mleko",
+     "anlatim": "Prilij mleko in med stalnim mešanjem na srednjem ognju segrej do vretja.",
+     "kontrol": "Je mleko začelo vreti? Pazi, da ne prekipi!",
+     "bak": true,
+     "kurtarma": [
+      "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Kuhaj na nizkem ognju",
+     "anlatim": "Ko zavre, zmanjšaj ogenj. Kuhaj 15 minut in vsakih nekaj minut dobro premešaj do dna.",
+     "kontrol": "Je ogenj nizek?",
+     "hedef": "15 min, občasno premešaj",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Dodaj sladkor",
+     "anlatim": "Dodaj sladkor in ob mešanju kuhaj še 5 minut.",
+     "kontrol": "Se je sladkor povsem stopil?"
+    },
+    {
+     "baslik": "Zgosti puding",
+     "anlatim": "Riževo moko gladko razmešaj s hladno vodo. V tankem curku jo med stalnim mešanjem vlivaj v lonec. Kuhaj še 5 minut, da se zgosti.",
+     "kontrol": "Ali mlečni riž lepo oblije hrbtno stran žlice?",
+     "hedef": "naj oblije žlico",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
+     ]
+    },
+    {
+     "baslik": "Razdeli v skledice",
+     "anlatim": "Vmešaj vanilijev sladkor in odstavi z ognja. Razdeli v skledice, ohladi na sobno temperaturo in nato postavi v hladilnik. Postrezi s cimetom.",
+     "kontrol": "Pokaži skledice kameri."
+    }
+   ],
+   "guvenlik": [
+    "Ko mleko vre, ne zapuščaj štedilnika; hitro lahko prekipi."
+   ]
+  },
+  {
+   "id": "carbonara",
+   "baslik": "Spagetti carbonara",
+   "alt": "Kremasız, yumurtalı, ipeksi sos",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 25,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#B07A2E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Büyük tencere",
+    "Geniş tava",
+    "Kase",
+    "Maşa"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "spagetti",
+     "miktar": 200,
+     "birim": "g"
+    },
+    {
+     "ad": "dana füme ya da pastırma",
+     "miktar": 100,
+     "birim": "g",
+     "not": "orijinali guanciale"
+    },
+    {
+     "ad": "yumurta sarısı",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "bütün yumurta",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "rendelenmiş pecorino ya da parmesan",
+     "miktar": 50,
+     "birim": "g"
+    },
+    {
+     "ad": "taze çekilmiş karabiber",
+     "not": "bol",
+     "olcekleme": false
+    },
+    {
+     "ad": "tuz",
+     "not": "makarna suyu için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Suyu kaynat",
+     "anlatim": "Büyük tencerede suyu kaynat ve tuzla.",
+     "kontrol": "Su fokur fokur kaynıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Sosu çırp",
+     "anlatim": "Kasede yumurta sarılarını, bütün yumurtayı ve peynirin çoğunu çırp. Bol karabiber ekle.",
+     "kontrol": "Koyu ve pürüzsüz bir krema gibi mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Fümeyi kızart",
+     "anlatim": "Fümeyi şerit doğra. Soğuk tavaya koy, orta ateşte yağı çıkıp kenarları kıtırlaşana kadar 4-5 dakika pişir. Ocağı kapat.",
+     "kontrol": "Kenarlar kıtır mı, yanmıyor mu?",
+     "hedef": "4-5 dk",
+     "bak": true
+    },
+    {
+     "baslik": "Makarnayı haşla",
+     "anlatim": "Spagettiyi paketteki süreden 1 dakika eksik haşla. Süzmeden önce 1 su bardağı makarna suyu ayır.",
+     "kontrol": "Makarna suyunu ayırdın mı?",
+     "hedef": "paket süresi - 1 dk",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Sosu bağla",
+     "anlatim": "Makarnayı tavaya al, ocak kapalı. 2-3 kaşık makarna suyu ekleyip karıştır. 30 saniye bekle, yumurtalı karışımı dök ve hızla karıştır. Gerekirse makarna suyuyla kremamsı kıvama getir.",
+     "kontrol": "Sos kremamsı mı? Yumurta pıhtılaşmadı mı?",
+     "hedef": "kremamsı, pütürsüz",
+     "bak": true,
+     "kurtarma": [
+      "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
+      "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Kalan peyniri ve karabiberi serp, hemen servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir."
+   ]
+  },
+  {
+   "id": "tereyagli-antrikot",
+   "baslik": "Tereyağlı antrikot",
+   "alt": "Mühürlenmiş kabuk, istediğin pişme derecesi",
+   "raf": "fine",
+   "raflar": [],
+   "seviye": "Usta",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 2,
+   "renk": "#7A2E2A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Döküm ya da kalın tabanlı tava",
+    "Maşa",
+    "Et termometresi",
+    "Kaşık"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "antrikot",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "2,5-3 cm kalınlıkta"
+    },
+    {
+     "ad": "ayçiçek ya da kanola yağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 30,
+     "birim": "g"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "ezilmiş"
+    },
+    {
+     "ad": "biberiye ya da kekik",
+     "miktar": 2,
+     "birim": "dal"
+    },
+    {
+     "ad": "iri tuz ve karabiber",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Eti hazırla",
+     "anlatim": "Etleri pişirmeden en az 20 dakika önce dolaptan çıkar. Kâğıt havluyla iyice kurula, iki yüzünü bol tuzla.",
+     "kontrol": "Etlerin yüzeyi kuru mu?",
+     "hedef": "en az 20 dk",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Tavayı kızdır",
+     "anlatim": "Tavayı yüksek ateşte iyice ısıt, yağı ekle. Yağ dalgalanıp ince duman çıkınca hazır.",
+     "kontrol": "Yağ dalgalanıyor mu, ince duman var mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Eti mühürle",
+     "anlatim": "Etleri tavaya koy ve 2-3 dakika hiç oynatma. Altı koyu kahverengi kabuk bağlayınca çevir, diğer yüzünü 2 dakika pişir.",
+     "kontrol": "Kabuk koyu ve eşit mi?",
+     "hedef": "koyu kabuk",
+     "bak": true,
+     "kurtarma": [
+      "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
+      "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "Tereyağıyla ıslat",
+     "anlatim": "Ateşi orta seviyeye al. Tereyağı, sarımsak ve biberiyeyi ekle. Tavayı hafif eğ, köpüren tereyağını kaşıkla 1-2 dakika etin üstüne dök.",
+     "kontrol": "Tereyağı köpürüyor ama yanmıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Derecesini ölç",
+     "anlatim": "Termometreyi etin en kalın yerine yandan sok. Orta az pişmiş 52-55 °C, orta pişmiş 57-60 °C, tam pişmiş 63 °C ve üstü. İstediğin dereceye gelince tavadan al.",
+     "kontrol": "Termometre kaç gösteriyor?",
+     "hedef": "istenen °C",
+     "bak": true
+    },
+    {
+     "baslik": "Dinlendir ve dilimle",
+     "anlatim": "Etleri tabağa al, 5 dakika dinlendir. Sonra liflerine dik dilimle.",
+     "kontrol": "Kesiti kameraya göster.",
+     "hedef": "5 dk",
+     "bekle_dk": 5,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pişme derecesi görüntüden tahmin edilmez; termometre kullanılır. Güvenli öneri en az 63 °C'dir.",
+    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+   ]
+  },
+  {
+   "id": "tiramisu-bardak",
+   "baslik": "Bardakta tiramisu",
+   "alt": "Yumurtasız, mascarponeli, 4 bardak",
+   "raf": "tatli",
+   "raflar": [
+    "viral",
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6B4A35",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Mikser",
+    "İki kase",
+    "Spatula",
+    "4 bardak ya da kâse",
+    "İnce elek"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mascarpone",
+     "miktar": 250,
+     "birim": "g"
+    },
+    {
+     "ad": "soğuk sıvı krema",
+     "miktar": 200,
+     "birim": "ml"
+    },
+    {
+     "ad": "pudra şekeri",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "demli espresso ya da sert kahve",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "soğumuş"
+    },
+    {
+     "ad": "kedi dili bisküvi",
+     "miktar": 12,
+     "birim": "adet"
+    },
+    {
+     "ad": "kakao",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kahveyi soğut",
+     "anlatim": "Kahveyi hazırla ve tamamen soğut. Sıcak kahve bisküviyi dağıtır.",
+     "kontrol": "Kahve soğudu mu?"
+    },
+    {
+     "baslik": "Kremayı çırp",
+     "anlatim": "Soğuk kremayı mikserle yumuşak tepe oluşana kadar çırp.",
+     "kontrol": "Teli kaldırınca tepenin ucu hafif eğiliyor mu?",
+     "hedef": "yumuşak tepe",
+     "bak": true,
+     "kurtarma": [
+      "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
+     ]
+    },
+    {
+     "baslik": "Mascarponeyi kat",
+     "anlatim": "Başka bir kasede mascarpone ve pudra şekerini spatulayla pürüzsüz olana kadar karıştır. Çırpılmış kremayı iki seferde, söndürmeden kat.",
+     "kontrol": "Karışım pürüzsüz ve hafif mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Bisküvileri ıslat",
+     "anlatim": "Bisküvileri kahveye 1-2 saniye batır, hemen çıkar. Bardakların dibine diz.",
+     "kontrol": "Bisküviler sırılsıklam olmadı mı?",
+     "bak": true,
+     "kurtarma": [
+      "Çok ıslandıysa sonrakileri daha kısa batır."
+     ]
+    },
+    {
+     "baslik": "Katları kur",
+     "anlatim": "Üstüne krema koy, bir kat daha bisküvi ve krema ile bitir.",
+     "kontrol": "Katlar düzgün mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Dinlendir",
+     "anlatim": "Buzdolabında en az 4 saat dinlendir. Servisten önce kakaoyu elekten serp.",
+     "kontrol": "Bardakları kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "sogan-dograma",
+   "baslik": "Soğan doğrama",
+   "alt": "Şef gibi küp küp, parmakları koruyarak",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 8,
+   "aktif_dk": 8,
+   "kisi": 1,
+   "renk": "#5E7A3A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Keskin şef bıçağı",
+    "Kesme tahtası",
+    "Nemli bez"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tahtayı sabitle",
+     "anlatim": "Tahtanın altına nemli bir bez koy ki kaymasın. Bıçağın keskin olsun; kör bıçak kayar ve keser.",
+     "kontrol": "Tahta sabit mi, kaymıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "İkiye böl ve soy",
+     "anlatim": "Soğanın sap ucunu kes, kök ucunu bırak. Kökten uca ikiye böl, kabuğunu soy.",
+     "kontrol": "Kök ucu duruyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Pençe tutuşu",
+     "anlatim": "Diğer elinin parmak uçlarını içe kıvır; boğumların bıçağa yol göstersin. Başparmağını parmakların arkasında tut.",
+     "kontrol": "Parmak uçları içe kıvrık mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Dikey kesikler",
+     "anlatim": "Yarım soğanı düz yüzü altta olacak şekilde koy. Köke kadar ama kökü kesmeden ince dikey kesikler at.",
+     "kontrol": "Kesikler eşit aralıklı mı, kök bütün mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Küp küp doğra",
+     "anlatim": "Şimdi kesiklere dik olarak, uçtan köke doğru ince dilimle; küçük küpler düşecek. Köke gelince dur.",
+     "kontrol": "Küpler aşağı yukarı aynı boyda mı?",
+     "hedef": "eşit küpler",
+     "bak": true
+    },
+    {
+     "baslik": "Sonucu göster",
+     "anlatim": "Doğradığın soğanı kameraya yakın göster; şef boyutlarına baksın.",
+     "kontrol": "Parçaların boyu eşit mi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Parmak uçlarını hiçbir zaman bıçağın önüne uzatma.",
+    "Düşen bıçağı tutmaya çalışma; geri çekil."
+   ]
+  },
+  {
+   "id": "spoonful",
+   "baslik": "Spoonful",
+   "alt": "Kakaolu kek, muhallebi ve ganaj: kaşık kaşık katmanlı tatlı",
+   "raf": "viral",
+   "raflar": [
+    "tatli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 75,
+   "aktif_dk": 40,
+   "kisi": 8,
+   "renk": "#5A3A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Fırın",
+    "20x30 cm borcam",
+    "Mikser ya da çırpma teli",
+    "Orta boy tencere",
+    "Isıya dayanıklı kase"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "yumurta",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "kek için"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "kek için"
+    },
+    {
+     "ad": "süt",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "kek için"
+    },
+    {
+     "ad": "sıvı yağ",
+     "miktar": 0.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "un",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "kek için"
+    },
+    {
+     "ad": "kakao",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kabartma tozu",
+     "miktar": 1,
+     "birim": "paket"
+    },
+    {
+     "ad": "süt",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "muhallebi için"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "not": "muhallebi için"
+    },
+    {
+     "ad": "un",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "muhallebi için"
+    },
+    {
+     "ad": "mısır nişastası",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "yumurta sarısı",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "muhallebi için"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "vanilin",
+     "miktar": 1,
+     "birim": "paket"
+    },
+    {
+     "ad": "soğuk süt",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "keki ıslatmak için"
+    },
+    {
+     "ad": "bitter çikolata",
+     "miktar": 200,
+     "birim": "g"
+    },
+    {
+     "ad": "sıvı krema",
+     "miktar": 200,
+     "birim": "ml"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Yumurta ve şekeri çırp",
+     "anlatim": "Fırını 170 °C'ye ısıt. Yumurtaları ve şekeri açık renk alıp köpük köpük olana kadar 4-5 dakika çırp.",
+     "kontrol": "Karışım açık renkli ve köpüklü mü?",
+     "hedef": "4-5 dk, açık renk",
+     "bak": true
+    },
+    {
+     "baslik": "Kek harcını tamamla",
+     "anlatim": "Sütü ve yağı ekleyip karıştır. Un, kakao ve kabartma tozunu eleyerek ekle, kaşıkla topak kalmayana kadar karıştır. Yağlanmış borcama dök.",
+     "kontrol": "Harç topaksız ve akışkan mı?",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
+     ]
+    },
+    {
+     "baslik": "Keki pişir",
+     "anlatim": "170 °C'de 25-30 dakika pişir. Ortasına batırdığın kürdan kuru çıkınca hazır. Fırından alıp ılımaya bırak.",
+     "kontrol": "Kürdan kuru çıkıyor mu?",
+     "hedef": "25-30 dk",
+     "bekle_dk": 25,
+     "bak": true,
+     "kurtarma": [
+      "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Muhallebiyi pişir",
+     "anlatim": "Tencerede süt, şeker, un, nişasta ve yumurta sarısını soğukken çırp. Orta ateşte sürekli karıştırarak, koyulaşıp kabarcık atana kadar 8-10 dakika pişir. Ocaktan alıp tereyağı ve vanilini ekle.",
+     "kontrol": "Muhallebi kaşığın arkasını kaplıyor mu, pütür var mı?",
+     "hedef": "kaşığı kaplasın",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
+     ]
+    },
+    {
+     "baslik": "Keki ıslat ve muhallebiyi dök",
+     "anlatim": "Ilık keki borcamda bırak, üstüne soğuk sütü kaşıkla eşit gezdir. Sıcak muhallebiyi hemen üstüne döküp spatulayla düzelt.",
+     "kontrol": "Kek her yerden ıslandı mı, muhallebi düz mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Ganajı hazırla",
+     "anlatim": "Çikolatayı doğrayıp kaseye al. Kremayı kenarları fokurdayana kadar ısıt, kaynatma. Çikolatanın üstüne dök, 2 dakika dokunmadan beklet, sonra ortadan dışa doğru yavaşça karıştır.",
+     "kontrol": "Ganaj parlak ve pürüzsüz mü?",
+     "hedef": "parlak, pürüzsüz",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
+      "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
+     ]
+    },
+    {
+     "baslik": "Ganajı dök ve dinlendir",
+     "anlatim": "Ganajı muhallebinin üstüne dök, borcamı sallayarak yay. Oda sıcaklığına gelince buzdolabına koy. En az 3 saat dinlenince kaşıkla servis et.",
+     "kontrol": "Ganaj tüm yüzeyi kapladı mı? Borcamı kameraya göster.",
+     "hedef": "en az 3 saat dolapta",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar."
+   ]
+  },
+  {
+   "id": "balli-susamli-tavuk",
+   "baslik": "Ballı susamlı tavuk",
+   "alt": "Çıtır kaplamalı, parlak soslu, 25 dakikada",
+   "raf": "viral",
+   "raflar": [
+    "hizli",
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C9822E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş tava",
+    "Kase",
+    "Kâğıt havlu"
+   ],
+   "alerjen": [
+    "susam",
+    "soya",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "tavuk göğsü",
+     "miktar": 400,
+     "birim": "g"
+    },
+    {
+     "ad": "mısır nişastası",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sıvı yağ",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "rendelenmiş"
+    },
+    {
+     "ad": "bal",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "soya sosu",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "elma sirkesi",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "su",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "susam",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "taze soğan",
+     "miktar": 2,
+     "birim": "dal"
+    },
+    {
+     "ad": "tuz, karabiber",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "pilav ya da erişte",
+     "not": "servis için, isteğe bağlı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tavuğu doğra ve kapla",
+     "anlatim": "Tavuğu 2-3 cm küp doğra, kâğıt havluyla kurula. Tuz, karabiber ve nişastayla her parça ince kaplanana kadar karıştır.",
+     "kontrol": "Her parça ince ve eşit kaplandı mı, kuru nişasta topağı kaldı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Sosu hazırla",
+     "anlatim": "Kasede bal, soya sosu, sirke, sarımsak ve suyu karıştır.",
+     "kontrol": "Bal eridi mi, sos akışkan mı?"
+    },
+    {
+     "baslik": "Tavuğu kızart",
+     "anlatim": "Tavayı orta-yüksek ateşte ısıt, yağı ekle. Tavuğu tek kat diz, 3 dakika oynatmadan pişir. Çevir, 2-3 dakika daha pişir. Tava kalabalıksa iki seferde pişir.",
+     "kontrol": "Parçalar altın rengi mi, tava kalabalık değil mi?",
+     "hedef": "altın rengi, 5-6 dk",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
+      "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "Pişmeyi kontrol et",
+     "anlatim": "En kalın parçayı ikiye kes: içi bembeyaz, suyu berrak olmalı. Termometre varsa 74 °C.",
+     "kontrol": "Kesitte pembe yer var mı?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse 2 dakika daha çevir."
+     ]
+    },
+    {
+     "baslik": "Sosla parlat",
+     "anlatim": "Ateşi orta seviyeye al. Sosu tavaya dök, 1-2 dakika karıştırarak sos koyulaşıp tavuğu parlak bir kat gibi sarana kadar pişir.",
+     "kontrol": "Sos koyulaşıp tavuğa yapıştı mı?",
+     "hedef": "parlak, koyu sos",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
+      "Sos sulu kaldıysa 30 saniye daha kaynat."
+     ]
+    },
+    {
+     "baslik": "Susamla servis et",
+     "anlatim": "Susamı serp, taze soğanı ince doğrayıp üstüne ekle. Pilav ya da erişteyle hemen servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Tavuk tam pişmeli: en kalın yerinde 74 °C, kesitte pembe kalmamalı.",
+    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+   ]
+  },
+  {
+   "id": "kadinbudu-kofte",
+   "baslik": "Kadınbudu köfte",
+   "alt": "Z rižem, obloženi z jajcem, neverjetno sočni",
+   "raf": "viral",
+   "raflar": [
+    "turk",
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 40,
+   "kisi": 4,
+   "renk": "#9C5B34",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Majhna kozica",
+    "Široka ponev",
+    "Globoka skleda",
+    "Papirnate brisače"
+   ],
+   "alerjen": [
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "mleta govedina",
+     "miktar": 500,
+     "birim": "g",
+     "not": "srednje mastna",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "riž",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "not": "okroglozrnati (baldo)",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "naribana",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "jajca",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "eno za maso, dve za paniranje",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "moka",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "za paniranje",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "sol, črni poper, kumin",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "not": "toliko, da prekrije dno ponve za približno 1 cm",
+     "olcekleme": false,
+     "ad_tr": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Skuhaj riž",
+     "anlatim": "Riž speri in ga kuhaj v 1 skodelici vode 10-12 minut. Odcedi in pusti, da se ohladi.",
+     "kontrol": "Je riž mehek, vendar se ni razkuhal v kašo?",
+     "hedef": "10-12 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži polovico mletega mesa",
+     "anlatim": "Polovico mletega mesa praži v ponvi 6-8 minut, da spusti in ponovno vsrka tekočino, nato ga ohladi. Sočnost kadınbudu polpetov izhaja prav iz kombinacije kuhanega in surovega mesa.",
+     "kontrol": "Je meso povrelo vso tekočino in ni več velikih grudic?",
+     "hedef": "da tekočina povre",
+     "bak": true,
+     "kurtarma": [
+      "Kıyma topaklanıyorsa tahta kaşıkla ez."
+     ]
+    },
+    {
+     "baslik": "Zmesi maso",
+     "anlatim": "Iz naribane čebule iztisni odvečni sok. Prepraženo in surovo meso, riž, čebulo, sesekljan peteršilj, 1 jajce in začimbe gneti 3-4 minute.",
+     "kontrol": "Se je masa lepo povezala in ne razpada?",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
+     ]
+    },
+    {
+     "baslik": "Oblikuj polpete",
+     "anlatim": "Navlaži si roke in zajemi za jajce veliko količino mase. Oblikuj ovalne, rahlo sploščene polpete debeline približno 2 cm.",
+     "kontrol": "So vsi polpeti enake velikosti in debeline?",
+     "bak": true
+    },
+    {
+     "baslik": "Povaljaj v moki in jajcih",
+     "anlatim": "Preostali 2 jajci razžvrkljaj s ščepcem soli. Polpete najprej povaljaj v moki, nato v jajcih ter pusti, da odvečno jajce odteče.",
+     "kontrol": "Je jajčni ovoj tanek in enakomeren?",
+     "bak": true
+    },
+    {
+     "baslik": "Ocvri",
+     "anlatim": "Olje segrej na srednjem ognju; ko vanj kapneš kapljico jajca, mora takoj zacvrčati. Polpete cvri 3-4 minute na vsaki strani do zlato rumene barve, nato jih preloži na papirnate brisače.",
+     "kontrol": "Je barva zlato rumena? Olje ni prevroče?",
+     "hedef": "3-4 min na vsaki strani",
+     "bak": true,
+     "kurtarma": [
+      "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
+      "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
+     ]
+    },
+    {
+     "baslik": "Preveri, ali so pečeni",
+     "anlatim": "Prvi polpet prereži na pol: v sredini ne sme biti več rožnat. Če imaš kuhinjski termometer, mora središčna temperatura doseči vsaj 71 °C.",
+     "kontrol": "Je prerez kje še rožnat?",
+     "hedef": "71 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Polpete polagaj v vroče olje v smeri stran od sebe; olje lahko brizga.",
+    "Če se vroče olje vname, nikoli ne uporabljaj vode: pokrij s pokrovko in ugasni kuhalnik.",
+    "Polovica mletega mesa je surova; polpetov ne postrezi, dokler niso v sredini popolnoma prepečeni."
+   ]
+  },
+  {
+   "id": "tepsi-ekmegi",
+   "baslik": "Tepsi ekmeği",
+   "alt": "Brez gnetenja, mehak in puhast, s črniko",
+   "raf": "viral",
+   "raflar": [
+    "hamur"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 120,
+   "aktif_dk": 20,
+   "kisi": 6,
+   "renk": "#C49A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velika skleda",
+    "Pekač za pečico (približno 30x40 cm)",
+    "Prozorna folija za živila ali čista kuhinjska krpa",
+    "Mreža za hlajenje"
+   ],
+   "alerjen": [
+    "gluten",
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mlačna voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "suhi kvas",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "moka",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "približno 500 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 6,
+     "birim": "yemek kaşığı",
+     "not": "2 žlici za testo, preostanek za pekač in po vrhu",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "črnika in sezam",
+     "not": "za posip",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ve susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktiviraj kvas",
+     "anlatim": "Vodo segrej le toliko, da je prijetno mlačna na dotik. Dodaj kvas in sladkor, premešaj ter pusti stati 5 minut.",
+     "kontrol": "Se je na površini naredila pena?",
+     "hedef": "5 min, pena",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
+     ]
+    },
+    {
+     "baslik": "Zmešaj testo",
+     "anlatim": "Dodaj moko, sol in 2 žlici oljčnega olja. S kuhalnico mešaj le toliko časa, da ni več suhe moke. Brez gnetenja; testo bo lepljivo in mehko.",
+     "kontrol": "Je kje ostala suha moka? Je testo lepljivo in mehko?",
+     "bak": true
+    },
+    {
+     "baslik": "Pusti vzhajati",
+     "anlatim": "Skledo pokrij. Na toplem mestu pusti vzhajati 45-60 minut, dokler testo ne naraste na dvojno količino.",
+     "kontrol": "Je testo podvojilo svojo prostornino in so na površini mehurčki?",
+     "hedef": "dvojna količina, 45-60 min",
+     "bekle_dk": 45,
+     "bak": true,
+     "kurtarma": [
+      "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
+     ]
+    },
+    {
+     "baslik": "Razporedi po pekaču",
+     "anlatim": "Pekač premaži z 2 žlicama oljčnega olja. Testo z naoljenimi rokami preloži na pekač in ga nežno raztegni proti robovom. Pusti počivati še 20 minut. Medtem pečico ogrej na 220 °C.",
+     "kontrol": "Je testo prekrilo pekač in doseglo kote?",
+     "hedef": "20 min počitka",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
+     ]
+    },
+    {
+     "baslik": "S prsti naredi vdolbinice",
+     "anlatim": "Konice prstov pomoči v olje in po celotni površini testa pritisni vdolbinice vse do dna pekača. Pokapljaj s preostankom olja ter posuj s črniko in sezamom.",
+     "kontrol": "So vdolbinice enakomerno razporejene po površini?",
+     "bak": true
+    },
+    {
+     "baslik": "Peci",
+     "anlatim": "Peci pri 220 °C 20-25 minut, dokler skorja ne postane zlato rjave barve.",
+     "kontrol": "Je vrh zlato rjav? Ali kruh zveni votlo, ko potrkaš po dnu?",
+     "hedef": "20-25 min, zlato rjava barva",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
+     ]
+    },
+    {
+     "baslik": "Ohladi in nareži",
+     "anlatim": "Kruh ohlajaj na rešetki 10 minut, nato ga nareži na kocke.",
+     "kontrol": "Pokaži prerez kameri: je sredica lepo zračna in porozna?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Ko pekač jemlješ iz pečice, vedno uporabi kuhinjske rokavice."
+   ]
+  },
+  {
+   "id": "kuru-fasulye",
+   "baslik": "Kuru fasulye",
+   "alt": "S paradižnikovo mezgo in maslom, kot v tradicionalni lokanti",
+   "raf": "ev",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#B5552F",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "4-litrski lonec",
+    "Cedilo"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "beli suhi fižol",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "namočen čez noč",
+     "ad_tr": "kuru fasulye"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "turška zelena paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "paprikina pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "sol, črni poper, mleti čili v kosmičih",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Predkuhaj fižol",
+     "anlatim": "Vodo, v kateri se je fižol namakal čez noč, odlij. Fižol kuhaj v obilici vrele vode 10 minut, nato ga odcedi. To bo zmanjšalo napenjanje.",
+     "kontrol": "Je voda zavrela in si posnel peno?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "kurtarma": [
+      "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
+     ]
+    },
+    {
+     "baslik": "Prepraži čebulo in papriko",
+     "anlatim": "V loncu segrej maslo in olje. Na kocke narezano čebulo praži 4-5 minut, dodaj narezano papriko in praži še 2 minuti.",
+     "kontrol": "Je čebula posteklenela in se ne žge?",
+     "hedef": "4-5 min",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži koncentrate",
+     "anlatim": "Dodaj paradižnikov koncentrat in paprikino pasto ter praži 1-2 minuti, da zadiši.",
+     "kontrol": "Se je mezga lepo povezala z maščobo in potemnela?",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Dodaj fižol in vodo",
+     "anlatim": "Dodaj fižol in dobro premešaj. Prilij vročo vodo; gladina vode naj bo za dva prsta nad fižolom. Soli zdaj še ne dodajaj, saj bi fižol zatrdel.",
+     "kontrol": "Je voda za dva prsta nad fižolom?",
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj na nizkem ognju",
+     "anlatim": "Ko zavre, zmanjšaj ogenj. Pokrito kuhaj 60-75 minut, dokler se fižol zlahka ne zmečka med prsti.",
+     "kontrol": "Je ogenj nizek? Je voda preveč povrela?",
+     "hedef": "60-75 min",
+     "bekle_dk": 60,
+     "kurtarma": [
+      "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
+     ]
+    },
+    {
+     "baslik": "Začini in preveri gostoto",
+     "anlatim": "Zrno fižola stisni med prsti; če se zlahka zmečka, je kuhan. Dodaj sol, poper in čili v kosmičih ter kuhaj še 5 minut. Omakca mora biti lepo gosta.",
+     "kontrol": "Je fižol mehek in se je omaka zgostila?",
+     "bak": true,
+     "kurtarma": [
+      "Suyu fazla azaldıysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
+     ]
+    },
+    {
+     "baslik": "Pusti počivati",
+     "anlatim": "Odstavi z ognja in pusti počivati 10 minut. Postrezi s turškim rižem in kislo zelenjavo (turşu).",
+     "kontrol": "Pokaži krožnik kameri.",
+     "hedef": "10 min",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "Fižol kuhaj tako dolgo, da je povsem mehek; premalo kuhan fižol lahko povzroči prebavne težave."
+   ]
+  },
+  {
+   "id": "zeytinyagli-taze-fasulye",
+   "baslik": "Zeytinyağlı taze fasulye",
+   "alt": "S paradižnikom, v lastnem soku, postreženo hladno",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6E8B3D",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široka posoda",
+    "Nož",
+    "Deska za rezanje"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "stročji fižol",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "taze fasulye"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "velika",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zrel paradižnik",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nariban",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "olivno olje",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Očisti fižol",
+     "anlatim": "Odreži konce in odstrani morebitne nitke. Nareži na 2–3 dele ali razpolovi po dolžini ter operi.",
+     "kontrol": "So konci in nitke odstranjeni?",
+     "bak": true
+    },
+    {
+     "baslik": "Zmehčaj čebulo",
+     "anlatim": "V posodi na olivnem olju 3–4 minute praži čebulo, narezano na polmesece, da se zmehča, vendar ne porjavi.",
+     "kontrol": "Je čebula mehka in ni zapečena?",
+     "hedef": "3–4 min",
+     "bak": true
+    },
+    {
+     "baslik": "Popraži fižol",
+     "anlatim": "Dodaj fižol in praži 3–4 minute, da dobi živo zeleno barvo.",
+     "kontrol": "Je barva fižola postala živahna?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj paradižnik",
+     "anlatim": "Dodaj nariban paradižnik, sladkor, sol in vročo vodo. Voda naj sega do polovice fižola, več ni potrebno.",
+     "kontrol": "Sega voda do polovice fižola?",
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj na nizkem ognju",
+     "anlatim": "Pokrij s pokrovko in na nizkem ognju kuhaj 35–40 minut, da se fižol zmehča. Ne mešaj; posodo raje občasno potresi.",
+     "kontrol": "Je ogenj nizek?",
+     "hedef": "35–40 min",
+     "bekle_dk": 35,
+     "kurtarma": [
+      "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Pusti, da se ohladi",
+     "anlatim": "Ko se fižol zmehča, ugasni štedilnik. V pokriti posodi ga ohladi na sobno temperaturo. Jedi na olivnem olju se jedo mlačne ali hladne.",
+     "kontrol": "Je fižol mehek, a ne razkuhan? Pokaži kameri.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "firinda-tavuk-patates",
+   "baslik": "Piščančje krače s krompirjem iz pečice",
+   "alt": "Iz enega pekača, začinjeno, s hrustljavimi robovi",
+   "raf": "ev",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 65,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C47A2C",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pečica",
+    "Velik pekač",
+    "Velika skleda",
+    "Kuhinjski termometer za meso (priporočeno)"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "piščančje krače",
+     "miktar": 8,
+     "birim": "adet",
+     "ad_tr": "tavuk baget"
+    },
+    {
+     "ad": "krompir",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "srednje velik",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "rdeča paprika roga",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "olivno olje",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "česen",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "strt",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "mleta rdeča paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "timijan",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kekik"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "črni poper",
+     "not": "po okusu",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi omako",
+     "anlatim": "Pečico ogrej na 200 °C. V veliki skledi zmešaj olivno olje, paradižnikov koncentrat, česen, začimbe in sol.",
+     "kontrol": "Je omaka gladka?"
+    },
+    {
+     "baslik": "Piščanca premaži z omako",
+     "anlatim": "Krače osuši s papirnato brisačo in jih premaži s polovico pripravljene omake.",
+     "kontrol": "Je vsaka krača prekrita z omako?",
+     "bak": true
+    },
+    {
+     "baslik": "Nareži zelenjavo",
+     "anlatim": "Krompir nareži na krhlje, čebulo in papriko pa na večje kose. Zmešaj s preostankom omake.",
+     "kontrol": "So krhlji krompirja enako debeli?",
+     "bak": true
+    },
+    {
+     "baslik": "Zloži v pekač",
+     "anlatim": "Zelenjavo v eni plasti razporedi po pekaču, nanjo v presledkih položi krače. Vodo previdno prilij ob robu pekača.",
+     "kontrol": "So sestavine v eni plasti in pekač ni prenatrpan?",
+     "bak": true,
+     "kurtarma": [
+      "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "Peci",
+     "anlatim": "Peci pri 200 °C 45–50 minut. Po 25 minutah krače obrni.",
+     "kontrol": "Se krače lepo zapekajo z obeh strani?",
+     "hedef": "45–50 min, na polovici obrni",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
+     ]
+    },
+    {
+     "baslik": "Preveri, ali je pečeno",
+     "anlatim": "Termometer vstavi v najdebelejši del krače ob kosti: temperatura mora biti 74 °C, mesni sok pa bister. Krompir mora nož zlahka predreti.",
+     "kontrol": "Kaj kaže termometer? Je ob kosti kaj rožnatega mesa?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Piščanec mora v najdebelejšem delu doseči 74 °C; ob kosti ne sme ostati rožnat.",
+    "Posodo, ki se je dotikala surovega piščanca, in roke umij z milom."
+   ]
+  },
+  {
+   "id": "cilbir",
+   "baslik": "Čilbir",
+   "alt": "Poširano jajce na česnovem jogurtu z vročim maslom",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 20,
+   "kisi": 2,
+   "renk": "#D8A23E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široka in globoka posoda",
+    "Majhne skodelice",
+    "Penovka",
+    "Mala ponva"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "jajce",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "zelo sveže",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "gosti grški jogurt",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "sobne temperature",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "česen",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "kis",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "za vodo za poširanje",
+     "ad_tr": "sirke"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "kosmiči pekoče rdeče paprike",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "koper ali suha meta",
+     "not": "po želji",
+     "olcekleme": false,
+     "ad_tr": "dereotu ya da kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi jogurt",
+     "anlatim": "Jogurt zmešaj s strtim česnom in ščepcem soli ter razdeli na dva krožnika. Jogurt ne sme biti mrzel, ampak sobne temperature.",
+     "kontrol": "Je jogurt gladek in lepo razporejen po krožnikih?"
+    },
+    {
+     "baslik": "Pripravi vodo",
+     "anlatim": "V široki posodi zavri 8–10 cm vode in dodaj kis. Zmanjšaj ogenj: voda naj le rahlo vzvalovi in ne vre močno.",
+     "kontrol": "Voda le rahlo brbota in ne vre divje?",
+     "hedef": "brez močnega vrenja",
+     "bak": true,
+     "kurtarma": [
+      "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
+     ]
+    },
+    {
+     "baslik": "Ubodi jajca v skodelico",
+     "anlatim": "Vsako jajce posebej ubij v majhno skodelico. Če ga prej spustiš skozi gosto cedilce, odstraniš voden beljak, da jajce ostane kompaktno.",
+     "kontrol": "Je rumenjak cel in ni koščkov lupine?",
+     "bak": true
+    },
+    {
+     "baslik": "Poširaj jajca",
+     "anlatim": "Z žlico v vodi nežno ustvari vrtinec in na sredino spusti jajce. Kuhaj 3 minute: beljak mora zakrkniti, rumenjak pa ostati tekoč. Naenkrat kuhaj največ 2 jajci.",
+     "kontrol": "Je beljak povsem zakrknil, rumenjak pa ostal mehek?",
+     "hedef": "3 min",
+     "bak": true,
+     "kurtarma": [
+      "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
+      "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
+     ]
+    },
+    {
+     "baslik": "Odcedi in postrezi",
+     "anlatim": "Jajce previdno vzemi s penovko, za trenutek položi na papirnato brisačo, da popije vodo. Nato položi na jogurt.",
+     "kontrol": "Se voda z jajca ni razlila po krožniku?",
+     "bak": true
+    },
+    {
+     "baslik": "Segrej maslo",
+     "anlatim": "V majhni ponvi stopi maslo. Ko se speni, jo odstavi z ognja in vmešaj kosmiče rdeče paprike. Prelij prek jajc, potresi s koprom in takoj postrezi.",
+     "kontrol": "Je maslo dobilo rdečkasto barvo in nima vonja po zažganem?",
+     "bak": true,
+     "kurtarma": [
+      "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Tekoč rumenjak ni popolnoma toplotno obdelan. Za nosečnice, dojenčke in osebe z oslabljenim imunskim sistemom kuhaj 4–5 minut, da rumenjak zakrkne."
+   ]
+  },
+  {
+   "id": "pisi",
+   "baslik": "Pişi",
+   "alt": "Kvašeno, puhasto, zvezda zajtrka",
+   "raf": "kahvalti",
+   "raflar": [
+    "hamur",
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 30,
+   "kisi": 4,
+   "renk": "#D9B26A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velika skleda",
+    "Globoka ponev",
+    "Penovka",
+    "Papirnate brisače"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "moka",
+     "miktar": 3.5,
+     "birim": "su bardağı",
+     "not": "približno 450 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "toplo mleko",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "suhi kvas",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "za testo",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "olje za cvrtje",
+     "not": "2 cm v ponvi",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktiviraj kvas",
+     "anlatim": "V toplo vodo in mleko vmešaj kvas ter sladkor in pusti stati 5 minut.",
+     "kontrol": "Je na površini nastala pena?",
+     "hedef": "5 min, pena",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
+     ]
+    },
+    {
+     "baslik": "Zamesi testo",
+     "anlatim": "Dodaj moko, sol in olje. Gneti 5–6 minut, da dobiš mehko in rahlo lepljivo testo.",
+     "kontrol": "Je testo gladko in mehko?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
+     ]
+    },
+    {
+     "baslik": "Pusti vzhajati",
+     "anlatim": "Pokrij skledo in jo postavi na toplo mesto za 45–60 minut, da testo podvoji svojo prostornino.",
+     "kontrol": "Se je testo podvojilo?",
+     "hedef": "dvojna velikost, 45–60 min",
+     "bekle_dk": 45,
+     "bak": true
+    },
+    {
+     "baslik": "Oblikuj kroglicе",
+     "anlatim": "Z naoljenimi rokami razdeli testo na približno 12 kosov v velikosti oreha. Pusti počivati na naoljeni delovni površini 10 minut.",
+     "kontrol": "So kroglice enake velikosti?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Segrej olje",
+     "anlatim": "V ponev vlij 2 cm olja in ga segrej na srednjem ognju. Ko vanj vržeš majhen košček testa, mora takoj narasti in priplavati na površje.",
+     "kontrol": "Je poskusni košček testa takoj priplaval na površje?",
+     "bak": true,
+     "kurtarma": [
+      "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
+      "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Raztegni in ocvri",
+     "anlatim": "Kroglico z naoljenimi prsti stanjšaj na velikost dlani in na sredini naredi majhno luknjico. Položi v olje in cvri vsako stran 1–1,5 minute do zlato rjave barve.",
+     "kontrol": "Je piši narasel in sta obe strani zlato rjavi?",
+     "hedef": "vsaka stran 1–1,5 min",
+     "bak": true,
+     "kurtarma": [
+      "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
+     ]
+    },
+    {
+     "baslik": "Odcedi in postrezi",
+     "anlatim": "Ocvrte pišije položi na papirnate brisače in postrezi tople.",
+     "kontrol": "Enega prelomi na pol in pokaži notranjost kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Testo polagaj v vroče olje v smeri stran od sebe.",
+    "Če se vroče olje vname, nikoli ne vlivaj vode: pokrij s pokrovko in ugasni štedilnik."
+   ]
+  },
+  {
+   "id": "irmik-helvasi",
+   "baslik": "Zdrobova halva",
+   "alt": "Pražena na maslu, z mlekom in pinjolami",
+   "raf": "tatli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#C8A060",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velika posoda",
+    "Mala kozica",
+    "Kuhalnica"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "pšenični zdrob",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 125,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "pinjole",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sladoled ali cimet",
+     "not": "za postrežbo, po želji",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Segrej sirup",
+     "anlatim": "V mali kozici segrej mleko, vodo in sladkor, da se sladkor raztopi. Ko zavre, zmanjšaj ogenj na minimum, da ostane vroče.",
+     "kontrol": "Se je sladkor stopil, je sirup vroč?"
+    },
+    {
+     "baslik": "Prepraži pinjole",
+     "anlatim": "V veliki posodi raztopi maslo in praži pinjole 1–2 minuti, da rahlo porjavijo.",
+     "kontrol": "So se pinjole rahlo obarvale in se niso zažgale?",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži zdrob",
+     "anlatim": "Dodaj zdrob. Praži na nizkem do srednjem ognju ob nenehnem mešanju 15–20 minut, da dobi svetlo rjavo barvo in lepo zadiši.",
+     "kontrol": "Je barva zdroba svetlo rjava, se povsod enakomerno praži?",
+     "hedef": "15–20 min, svetlo rjava barva",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
+      "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
+     ]
+    },
+    {
+     "baslik": "Prilij sirup",
+     "anlatim": "Ogenj naj ostane nizek. Z varne razdalje postopoma prilivaj vroč sirup; močno se bo penilo in parilo. Premešaj.",
+     "kontrol": "Je dodan ves sirup, so nastale grudice?",
+     "bak": true,
+     "kurtarma": [
+      "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
+     ]
+    },
+    {
+     "baslik": "Pokuhaj tekočino",
+     "anlatim": "Med mešanjem kuhaj 2–3 minute, da halva vsrka sirup in se začne ločevati od sten posode. Ugasni štedilnik.",
+     "kontrol": "Se halva ločuje od sten posode?",
+     "bak": true
+    },
+    {
+     "baslik": "Pusti počivati",
+     "anlatim": "Čez posodo položi papirnato brisačo in pokrij s pokrovko. Pusti počivati 10–15 minut, nato premešaj in postrezi rahlo, zrnato halvo.",
+     "kontrol": "Je halva lepo zrnata? Pokaži kameri.",
+     "hedef": "10–15 min",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Ko vročemu zdrobu dodajaš sirup, umakni roke in obraz stran od lonca; para in brizganje lahko povzročita opekline."
+   ]
+  },
+  {
+   "id": "san-sebastian-cheesecake",
+   "baslik": "Baskovska zažgana skutina torta",
+   "alt": "Zgoraj zapečena, znotraj kremasta, brez piškotnega dna",
+   "raf": "tatli",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 8,
+   "renk": "#8A5A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pečica",
+    "Pekač za torte s snemljivim obodom (20–22 cm)",
+    "Peka papir",
+    "Električni mešalnik ali metlica za sneg"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "kremni sir",
+     "miktar": 600,
+     "birim": "g",
+     "not": "sobne temperature",
+     "ad_tr": "krem peynir"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "približno 200 g",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "jajca",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "sobne temperature",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "sladka smetana",
+     "miktar": 300,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "moka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vanilijev sladkor",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi pekač",
+     "anlatim": "Pečico segrej na 220 °C z zgornjim in spodnjim grelcem. Peka papir zmoči in ožemi ter zmečkanega položi v pekač, tako da čez robove sega približno 5 cm.",
+     "kontrol": "Ali papir popolnoma pokriva dno in robove pekača?",
+     "bak": true
+    },
+    {
+     "baslik": "Zmešaj sir in sladkor",
+     "anlatim": "Kremni sir, sladkor in sol mešaj pri nizki hitrosti 1–2 minuti, da nastane gladka zmes.",
+     "kontrol": "Je sir gladek, so ostale kakšne grudice?",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
+     ]
+    },
+    {
+     "baslik": "Dodajaj jajca eno po eno",
+     "anlatim": "Jajca dodajaj eno za drugim; po vsakem premešaj le toliko, da se poveže. Ne stepaj preveč.",
+     "kontrol": "Je zmes gladka in ni preveč spenjena?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj smetano in moko",
+     "anlatim": "Vlij sladko smetano. Presej moko in vanilijev sladkor ter premešaj pri nizki hitrosti. Masa mora biti tekoča.",
+     "kontrol": "Je masa tekoča in gladka?",
+     "bak": true
+    },
+    {
+     "baslik": "Peci",
+     "anlatim": "Maso vlij v pekač. Peci na 220 °C približno 35–40 minut, da se vrh temno rjavo obarva. Ko pekač rahlo potreseš, morajo biti robovi čvrsti, sredina pa se mora tresti kot puding.",
+     "kontrol": "Je vrh temno rjav? Se sredina trese?",
+     "hedef": "35–40 min, sredina naj se trese",
+     "bekle_dk": 35,
+     "bak": true,
+     "kurtarma": [
+      "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
+      "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Ohladi in pusti počivati",
+     "anlatim": "Vzemi iz pečice in ohladi v pekaču na sobno temperaturo; sredina se bo malo sesedla, kar je povsem normalno. Nato postavi v hladilnik za vsaj 4 ure.",
+     "kontrol": "Se je torta ohladila na sobno temperaturo? Pokaži kameri.",
+     "hedef": "1–2 uri na sobni temperaturi, 4 ure v hladilniku",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pečica na 220 °C: pri jemanju pekača iz pečice vedno uporabi kuhinjske rokavice."
+   ]
+  },
+  {
+   "id": "magnolia",
+   "baslik": "Bananova magnolija",
+   "alt": "S piškoti, banano in rahlo kremo",
+   "raf": "tatli",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#E3C36B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Srednje velika kozica",
+    "Metlica za sneg ali mešalnik",
+    "Velika skleda",
+    "Kozarci za postrežbo"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mleko",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "moka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "koruzni škrob",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "jajčni rumenjak",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "vaniljev sladkor",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "sladka smetana",
+     "miktar": 200,
+     "birim": "ml",
+     "not": "zelo hladna",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "banana",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "muz"
+    },
+    {
+     "ad": "masleni piškoti",
+     "miktar": 150,
+     "birim": "g",
+     "ad_tr": "petibör bisküvi"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Skuhaj kremo",
+     "anlatim": "V kozici z metlico zmešaj hladno mleko, sladkor, moko, škrob in rumenjak. Kuhaj na srednjem ognju ob nenehnem mešanju 8-10 minut, da se zgosti. Vmešaj vaniljev sladkor.",
+     "kontrol": "Se krema oprime hrbtne strani žlice, je povsem gladka?",
+     "hedef": "da prekrije žlico",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
+     ]
+    },
+    {
+     "baslik": "Ohladi kremo",
+     "anlatim": "Kremo prestavi v skledo in jo postavi v ledeno kopel. Ob občasnem mešanju jo v 15-20 minutah popolnoma ohladi; topla krema bi namreč stopila smetano.",
+     "kontrol": "Je krema popolnoma hladna?",
+     "hedef": "15-20 min",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Stepi smetano",
+     "anlatim": "Hladno smetano stepaj 2-3 minute do mehkih vrhov. Ne stepaj predolgo, da se ne spremeni v maslo.",
+     "kontrol": "Ima smetana mehke vrhove, je ostala gladka in se ni sesirila?",
+     "bak": true,
+     "kurtarma": [
+      "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
+     ]
+    },
+    {
+     "baslik": "Združi",
+     "anlatim": "Ohlajeno kremo z metlico razmešaj do gladkega. Nato s spatulo v 2-3 korakih nežno vmešaj stepeno smetano, da ostane zračna.",
+     "kontrol": "Je krema lahka in gladka?",
+     "bak": true
+    },
+    {
+     "baslik": "Zloži v kozarce",
+     "anlatim": "Piškote zdrobi v vrečki. V kozarce po plasteh nalagaj piškote, kremo, rezine banane in spet kremo. Na vrh dodaj piškotne drobtine in banano.",
+     "kontrol": "So plasti lepo vidne? Pokaži en kozarec kameri.",
+     "bak": true
+    },
+    {
+     "baslik": "Počitek",
+     "anlatim": "Kozarce postavi v hladilnik za vsaj 2 uri in postrezi hladno.",
+     "kontrol": "So kozarci že v hladilniku?",
+     "hedef": "vsaj 2 uri v hladilniku"
+    }
+   ]
+  },
+  {
+   "id": "karniyarik",
+   "baslik": "Karnıyarık",
+   "alt": "Ocvrti jajčevci, mleta govedina, iz pečice",
+   "raf": "turk",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 80,
+   "aktif_dk": 45,
+   "kisi": 4,
+   "renk": "#6B3A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Globoka ponev",
+    "Druga ponev",
+    "Pekač",
+    "Papirnate brisače"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "jajčevci",
+     "miktar": 6,
+     "birim": "adet",
+     "not": "srednje veliki",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "mleta govedina",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "velika",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "podolgovata zelena paprika",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "2 za nadev, 2 za na vrh",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "zrel paradižnik",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "eden za nadev, eden za na vrh",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "česen",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "not": "1 žlica za nadev, pol za omako",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "olje za cvrtje",
+     "not": "za jajčevce",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    },
+    {
+     "ad": "sol, črni poper",
+     "not": "po okusu",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi jajčevce",
+     "anlatim": "Jajčevce olupi progasto (vsak drugi pas). Za 20 minut jih namoči v slano vodo, nato pa jih s papirnatimi brisačami temeljito osuši.",
+     "kontrol": "So jajčevci olupljeni progasto in dobro osušeni?",
+     "hedef": "20 min v slani vodi",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Ocvri jajčevce",
+     "anlatim": "Olje segrej na srednje močnem ognju. Jajčevce med obračanjem cvri 6-8 minut, da se z vseh strani zapečejo in zmehčajo, nato jih odcedi na papirnati brisači. Za lažjo različico jih premaži z oljem in peci 25 minut v pečici pri 220 °C.",
+     "kontrol": "So jajčevci z vseh strani lepo zapečeni in mehki?",
+     "bak": true,
+     "kurtarma": [
+      "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
+     ]
+    },
+    {
+     "baslik": "Pripravi nadev",
+     "anlatim": "V drugi ponvi 3-4 minute praži sesekljano čebulo. Dodaj mleto meso in praži 5-6 minut, da tekočina povre. Dodaj česen, 2 narezani papriki, 1 žlico paradižnikovega koncentrata, na kocke narezan paradižnik, sol in poper ter praži še 3-4 minute. Na koncu vmešaj peteršilj.",
+     "kontrol": "Je tekočina iz mesa povrela, nadev ni preveč voden?",
+     "bak": true
+    },
+    {
+     "baslik": "Napolni jajčevce",
+     "anlatim": "Pečico ogrej na 190 °C. Jajčevce razporedi v pekač, jih po dolgem zareži po sredini in z žlico razpri v obliki čolničkov. Napolni jih z nadevom, na vrh pa položi rezino paradižnika in papriko.",
+     "kontrol": "So jajčevci lepo odprti v čolničke, je nadev enakomerno razporejen?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj omako in speci",
+     "anlatim": "Preostali paradižnikov koncentrat raztopi v vroči vodi z malo soli in prelij po dnu pekača. Peci pri 190 °C 25-30 minut.",
+     "kontrol": "Je tekočina v pekaču povrela, so paradižniki na vrhu pečeni?",
+     "hedef": "25-30 min",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü erken kararıyorsa folyoyla ört."
+     ]
+    },
+    {
+     "baslik": "Počitek",
+     "anlatim": "Vzemi iz pečice in pusti počivati 10 minut. Postrezi z rižem in tzatzikijem oz. osvežilno kumarično omako.",
+     "kontrol": "Pokaži pekač kameri.",
+     "hedef": "10 min",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "Mokrih jajčevcev nikoli ne dajaj v vroče olje; dobro jih osuši, sicer bo olje brizgalo.",
+    "Če se vroče olje vname, ga ne gasi z vodo: pokrij s pokrovko in ugasni kuhalnik."
+   ]
+  },
+  {
+   "id": "hunkar-begendi",
+   "baslik": "Hünkâr beğendi",
+   "alt": "Kremni pire iz pečenih jajčevcev z mehkim mesom",
+   "raf": "turk",
+   "raflar": [
+    "fine",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#7A4A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Lonec z debelim dnom",
+    "Kozica za omako",
+    "Kuhinjska prijemalka",
+    "Metlica za sneg"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "goveje meso v kockah",
+     "miktar": 600,
+     "birim": "g",
+     "not": "lahko tudi jagnjetina",
+     "ad_tr": "dana kuşbaşı"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "podolgovata zelena paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "zrel paradižnik",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nariban",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "olje",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "jajčevci",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "za pečenje",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1 žlica za meso, 2 žlici za pire",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "moka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "toplo mleko",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "nariban poltrdi sir",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş kaşar"
+    },
+    {
+     "ad": "limona",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "za vodo za jajčevce",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "sol, poper, muškatni orešček",
+     "not": "po okusu",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zapeci meso",
+     "anlatim": "Lonec močno segrej, dodaj olje in 1 žlico masla. Meso v dveh delih na hitro popeci z vseh strani, 4-5 minut, da dobi lepo barvo.",
+     "kontrol": "Se meso lepo zapeka in ne spušča preveč vode?",
+     "bak": true,
+     "kurtarma": [
+      "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
+     ]
+    },
+    {
+     "baslik": "Čebula, mezga, paradižnik",
+     "anlatim": "Dodaj sesekljano čebulo in papriko ter praži 4-5 minut. Dodaj paradižnikov koncentrat, praži 1 minuto, nato vmešaj še nariban paradižnik.",
+     "kontrol": "Se je čebula zmehčala, je koncentrat lepo zadišal?",
+     "bak": true
+    },
+    {
+     "baslik": "Skuhaj meso",
+     "anlatim": "Prilij vročo vodo. Ko zavre, zmanjšaj ogenj in pokrito počasi kuhaj 75-90 minut, da se meso povsem zmehča. Sol dodaj v zadnje pol ure.",
+     "kontrol": "Je ogenj dovolj nizek, je še dovolj tekočine?",
+     "hedef": "75-90 min",
+     "bekle_dk": 75,
+     "kurtarma": [
+      "Su azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Opeci jajčevce",
+     "anlatim": "Medtem ko se meso kuha, jajčevce na več mestih prebodi z vilicami. Peci jih na plinskem plamenu 10-15 minut ali v pečici pri 250 °C 35-40 minut, pri tem pa jih obračaj s prijemalko, dokler lupina ne poogleni in se notranjost povsem ne zmehča.",
+     "kontrol": "Je lupina povsod počrnela, so se jajčevci povsem zmehčali?",
+     "bak": true,
+     "kurtarma": [
+      "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
+     ]
+    },
+    {
+     "baslik": "Očisti jajčevce",
+     "anlatim": "Jajčevce pusti 5 minut v zaprti posodi, da se sparita, nato ju olupi. Meso položi v vodo z limoninim sokom, da ne potemni. Nato dobro iztisni vodo in meso drobno sesekljaj z nožem.",
+     "kontrol": "Si odstranil vso zažgano lupino, je odvečna tekočina iztisnjena?",
+     "bak": true
+    },
+    {
+     "baslik": "Pripravi jajčevčev pire (beğendi)",
+     "anlatim": "Stopi 2 žlici masla in 1-2 minuti praži moko, da ne porjavi. Dodaj sesekljane jajčevce in mešaj 2 minuti. Postopoma prilivaj toplo mleko in ves čas mešaj z metlico. Ko se zgosti, dodaj nariban sir, sol in muškatni orešček.",
+     "kontrol": "Je pire gost in gladek, se je sir lepo stopil?",
+     "hedef": "gosto, gladko",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Fazla koyuysa bir iki kaşık süt ekle."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Na krožnik razporedi pire iz jajčevcev in v sredini naredi vdolbino. Na sredino položi meso z omako ter okrasi s peteršiljem.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Ko jajčevce pečeš neposredno na plamenu, jih obračaj s prijemalko; rok ne približuj ognju."
+   ]
+  },
+  {
+   "id": "manti",
+   "baslik": "Kayseri mantısı",
+   "alt": "Domači drobni mantı, česnov jogurt, maslena omaka",
+   "raf": "turk",
+   "raflar": [
+    "hamur",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 90,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Valjar",
+    "Velika delovna površina",
+    "Nož ali rezalnik za pico",
+    "Velik lonec",
+    "Penovka"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "moka",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "nekaj dodatne za valjanje",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "jajce",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "mleta govedina",
+     "miktar": 200,
+     "birim": "g",
+     "not": "bolj mastna",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "naribana in dobro ožeta",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "gost odcejen jogurt",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "česen",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "kosmiči čilija, suha meta, sumak",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "pul biber, kuru nane, sumak"
+    },
+    {
+     "ad": "črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zamesi testo",
+     "anlatim": "Zmešaj moko, jajce, sol in vodo. Gneti 8–10 minut, da dobiš čvrsto, a gladko testo.",
+     "kontrol": "Je testo gladko in nekoliko bolj čvrsto od ušesne mečice?",
+     "bak": true,
+     "kurtarma": [
+      "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
+      "Yapışıyorsa bir kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "Pusti počivati, pripravi nadev",
+     "anlatim": "Testo zavij v prozorno folijo in pusti počivati 30 minut. Medtem zmešaj mleto meso s čebulo, soljo in poprom.",
+     "kontrol": "Je mesni nadev dobro pregneten?",
+     "hedef": "30 min",
+     "bekle_dk": 30
+    },
+    {
+     "baslik": "Razvaljaj testo",
+     "anlatim": "Testo razdeli na dva dela. Na pomokani površini ga z valjarjem razvaljaj na debelino 1–2 mm; proti svetlobi mora biti rahlo prosojno.",
+     "kontrol": "Je debelina povsod enakomerna in tanka?",
+     "hedef": "1-2 mm",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
+      "Yapışıyorsa altına ve üstüne un serp."
+     ]
+    },
+    {
+     "baslik": "Nareži in napolni",
+     "anlatim": "Testo nareži na kvadratke velikosti 2x2 cm. Na sredino vsakega kvadratka položi košček nadeva, manjši od čičerike.",
+     "kontrol": "So kvadratki enaki in nadeva ni preveč?",
+     "bak": true
+    },
+    {
+     "baslik": "Zapri v culice",
+     "anlatim": "Združi vse štiri vogale kvadratka na sredini in jih stisni skupaj, da se zaprejo. Mantıje polagaj na pomokan pladenj tako, da se ne dotikajo.",
+     "kontrol": "So vsi mantıji tesno zaprti in nobeden ne ostaja odprt?",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
+     ]
+    },
+    {
+     "baslik": "Skuhaj",
+     "anlatim": "V velikem loncu zavri obilno osoljeno vodo. Dodaj mantıje in premešaj, da se ne sprimejo. Ko voda znova zavre, kuhaj 8–10 minut.",
+     "kontrol": "Poskusi en kos: je testo mehko in nadev kuhan?",
+     "hedef": "8-10 min",
+     "bekle_dk": 8,
+     "bak": true
+    },
+    {
+     "baslik": "Postrezi z omako",
+     "anlatim": "Jogurt zmešaj s strtim česnom. Stopi maslo, dodaj paradižnikov koncentrat ter kosmiče čilija in praži 30 sekund. Odcejene mantıje naloži na krožnike, prelij z jogurtom in masleno omako ter posuj z neto in sumakom.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Mesni nadev mora biti popolnoma kuhan; ne skrajšuj časa kuhanja."
+   ]
+  },
+  {
+   "id": "mercimek-koftesi",
+   "baslik": "Mercimek köftesi",
+   "alt": "Z bulgurjem, svežimi zelišči, v solatnih listih",
+   "raf": "turk",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D27F3E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Srednje velik lonec",
+    "Ponev",
+    "Velika skleda"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "rdeča leča",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "voda",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "fini bulgur",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "velika",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "paprikina pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "mlada čebula",
+     "miktar": 4,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "limona",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "sok",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "sol, kumin, kosmiči čilija",
+     "not": "po ena čajna žlička vsakega",
+     "olcekleme": false,
+     "ad_tr": "tuz, kimyon, pul biber"
+    },
+    {
+     "ad": "solata",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Skuhaj lečo",
+     "anlatim": "Oprano lečo zavri z vodo. Na majhnem ognju kuhaj 15–20 minut, da vpije vodo in se povsem razpusti.",
+     "kontrol": "Se je leča razpustila in v loncu ni več vode?",
+     "hedef": "15-20 min",
+     "bekle_dk": 15,
+     "bak": true,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
+     ]
+    },
+    {
+     "baslik": "Dodaj bulgur",
+     "anlatim": "Odstavi z ognja. Bulgur vmešaj v vročo lečo, pokrij s pokrovko in pusti stati 20 minut, da nabrekne.",
+     "kontrol": "Se je bulgur lepo premešal z lečo?",
+     "hedef": "20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Prepraži čebulo",
+     "anlatim": "Na oljčnem olju 5–6 minut praži drobno sesekljano čebulo, da postekleni. Dodaj paradižnikov koncentrat in paprikino pasto ter praži še 1–2 minuti.",
+     "kontrol": "Je čebula lepo zmehčana in sta se pasti enakomerno povezali z oljem?",
+     "bak": true
+    },
+    {
+     "baslik": "Pregneti",
+     "anlatim": "K mešanici leče in bulgurja dodaj praženo čebulo, začimbe, sol in limonin sok ter gneti 5 minut. Dodaj drobno sesekljano mlado čebulo in peteršilj ter dobro premešaj.",
+     "kontrol": "Je masa enotna in bulgur mehak?",
+     "bak": true,
+     "kurtarma": [
+      "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
+      "Bulgur hâlâ sertse 10 dakika daha demlendir."
+     ]
+    },
+    {
+     "baslik": "Oblikuj",
+     "anlatim": "Navlaži si roke. Vzemi kos mase v velikosti oreha in ga stisni v dlaneh, da oblikuješ podolgovate polpete z odtisi prstov.",
+     "kontrol": "So vsi kosi enake velikosti?",
+     "bak": true
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Polpete položi na liste solate in postrezi z rezino limone.",
+     "kontrol": "Pokaži krožnik kameri."
+    }
+   ]
+  },
+  {
+   "id": "mantarli-risotto",
+   "baslik": "Rižota z gobami",
+   "alt": "Kremasta, s parmezanom, potrpežljivo mešana",
+   "raf": "dunya",
+   "raflar": [
+    "fine"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 40,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#A08050",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široka ponev ali nizka kozica",
+    "Majhen lonec",
+    "Zajemalka",
+    "Kuhalnica"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "riž za rižoto",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "arborio ali carnaroli",
+     "ad_tr": "risotto pirinci"
+    },
+    {
+     "ad": "šampinjoni",
+     "miktar": 250,
+     "birim": "g",
+     "not": "lahko tudi mešane gobe",
+     "ad_tr": "kültür mantarı"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "majhna",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "česen",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1 žlica mrzlega za konec",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "suho belo vino",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "po želji; lahko nadomestiš z jušno osnovo",
+     "ad_tr": "kuru beyaz şarap"
+    },
+    {
+     "ad": "vroča zelenjavna jušna osnova",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu"
+    },
+    {
+     "ad": "nariban parmezan",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş parmesan"
+    },
+    {
+     "ad": "sol, poper, peteršilj",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ohranjaj jušno osnovo vročo",
+     "anlatim": "Zelenjavno jušno osnovo zavri v majhnem loncu, nato jo na najnižjem ognju ohranjaj vročo.",
+     "kontrol": "Je jušna osnova vroča?"
+    },
+    {
+     "baslik": "Popeci gobe",
+     "anlatim": "V široki ponvi na močnem ognju segrej oljčno olje in 1 žlico masla. Gobe razporedi v eni plasti, jih 3–4 minute pusti pri miru, nato jih med obračanjem popeci do zlato rjave barve. Posoli in prestavi na krožnik.",
+     "kontrol": "Se gobe lepo pečejo in niso spustile vode ter se začele kuhati?",
+     "bak": true,
+     "kurtarma": [
+      "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
+     ]
+    },
+    {
+     "baslik": "Prepraži čebulo in riž",
+     "anlatim": "V isti ponvi na 1 žlici masla 3 minute praži drobno sesekljano čebulo, da se zmehča, nato dodaj česen. Dodaj riž in ga praži 1–2 minuti, da zrna posteklenijo in postanejo rahlo prosojna ob robovih.",
+     "kontrol": "So riževa zrna svetleča in ob robovih rahlo prosojna?",
+     "bak": true
+    },
+    {
+     "baslik": "Odpari vino",
+     "anlatim": "Prilij vino in mešaj, dokler popolnoma ne izpari. Če vina ne uporabljaš, ta korak preskoči.",
+     "kontrol": "Je vino povsem povrelo?"
+    },
+    {
+     "baslik": "Kuhaj z zajemalko po zajemalko",
+     "anlatim": "Na srednjem ognju dodaj zajemalko vroče jušne osnove in pogosto mešaj. Ko riž tekočino vpije, dodaj naslednjo zajemalko. To traja približno 16–18 minut.",
+     "kontrol": "Riž lepo vpija tekočino in postaja kremast?",
+     "hedef": "16-18 min",
+     "bak": true,
+     "kurtarma": [
+      "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
+      "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
+     ]
+    },
+    {
+     "baslik": "Preveri teksturo",
+     "anlatim": "Ugrizni v zrno: zunaj mora biti mehko, v sredini pa mora ostati rahlo čvrsto (al dente). Ko rižoto streseš z zajemalke, se mora razliti kot val.",
+     "kontrol": "Je sredica zrna rahlo čvrsta in struktura lepo tekoča?",
+     "hedef": "čvrsta sredica, valovita tekstura",
+     "bak": true,
+     "kurtarma": [
+      "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Poveži z maslom in parmezanom",
+     "anlatim": "Odstavi z ognja. Dodaj hladno maslo in parmezan ter močno premešaj. Vmešaj gobe, pokrij s pokrovko in pusti počivati 1 minuto. Po okusu dodaj sol in poper ter takoj postrezi.",
+     "kontrol": "Je rižota sijoča in kremasta? Pokaži krožnik kameri.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "tavuklu-pad-thai",
+   "baslik": "Piščančji pad thai",
+   "alt": "Riževi rezanci, sladko-kisla omaka, arašidi",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C8763A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Vok ali velika ponev",
+    "Prijemalka",
+    "Skleda"
+   ],
+   "alerjen": [
+    "yer fıstığı",
+    "soya",
+    "yumurta",
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "ploščati riževi rezanci",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "yassı pirinç eriştesi"
+    },
+    {
+     "ad": "piščančje prsi",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "jajci",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "česen",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "mlada čebula",
+     "miktar": 3,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "fižolovi kalčki",
+     "miktar": 1,
+     "birim": "avuç",
+     "not": "če jih ni, na tanko narezano korenje",
+     "ad_tr": "fasulye filizi"
+    },
+    {
+     "ad": "praženi arašidi",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş yer fıstığı"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "tamarindova pasta",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "če je ni, 1,5 žlice limoninega soka",
+     "ad_tr": "demirhindi ezmesi"
+    },
+    {
+     "ad": "ribja omaka ali sojina omaka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "balık sosu ya da soya sosu"
+    },
+    {
+     "ad": "rjavi sladkor",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "esmer şeker"
+    },
+    {
+     "ad": "čili kosmiči",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "limeta ali limona",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "za postrežbo",
+     "ad_tr": "misket limonu ya da limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namoči rezance",
+     "anlatim": "Rezance namakaj v vroči vodi iz pipe 10–15 minut, da postanejo upogljivi, a še vedno čvrsti, nato jih odcedi. V ponvi se bodo še naprej kuhali.",
+     "kontrol": "Se rezanci upognejo, a so še vedno čvrsti na ugriz?",
+     "hedef": "10–15 min",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
+     ]
+    },
+    {
+     "baslik": "Zmešaj omako",
+     "anlatim": "Tamarind, ribjo omako, sladkor, čili kosmiče in 2 žlici vode mešaj, dokler se sladkor ne raztopi.",
+     "kontrol": "Se je sladkor raztopil? Je okus lepo uravnotežen med kislim, sladkim in slanim?"
+    },
+    {
+     "baslik": "Opreži piščanca",
+     "anlatim": "Ponev dobro segrej na močnem ognju in dodaj 2 žlici olja. Piščanca, narezanega na tanke trakove, praži z mešanjem 4–5 minut. Česen dodaj v zadnjih 30 sekundah.",
+     "kontrol": "Je piščanec povsod pobelil?",
+     "bak": true
+    },
+    {
+     "baslik": "Speci jajca",
+     "anlatim": "Piščanca potisni na rob ponve. Na prazen del dodaj 1 žlico olja in ubij jajci. Počakaj 30 sekund, nato zmešaj in speci.",
+     "kontrol": "So jajca zakrknila?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj rezance in omako",
+     "anlatim": "Dodaj rezance in omako. S prijemalko mešaj in obračaj 2–3 minute, da rezanci vpijejo omako in se zmehčajo.",
+     "kontrol": "So rezanci vpili omako in se ne sprijemajo v kepe?",
+     "bak": true,
+     "kurtarma": [
+      "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
+      "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "Postrezi s kalčki in arašidi",
+     "anlatim": "Dodaj fižolove kalčke in narezano mlado čebulo ter praži z mešanjem še 30 sekund. Preloži na krožnik ter postrezi z zdrobljenimi arašidi in krhljem limone.",
+     "kontrol": "Pokaži krožnik kameri."
+    }
+   ],
+   "guvenlik": [
+    "Če ima kdo alergijo na arašide, jih povsem izpusti in ponev temeljito pomij.",
+    "Piščanec mora biti povsem pečen; v trakovih ne sme ostati rožnatega mesa."
+   ]
+  },
+  {
+   "id": "tavuk-tikka-masala",
+   "baslik": "Piščančja tikka masala",
+   "alt": "Piščanec v jogurtu, začinjena paradižnikova omaka s smetano",
+   "raf": "dunya",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 35,
+   "kisi": 4,
+   "renk": "#C0502A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velika ponev",
+    "Skleda",
+    "Strgalnik"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "piščančja stegna ali prsi",
+     "miktar": 600,
+     "birim": "g",
+     "ad_tr": "tavuk but ya da göğüs"
+    },
+    {
+     "ad": "jogurt",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "yoğurt"
+    },
+    {
+     "ad": "limona",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "sok",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "garam masala ali kari v prahu",
+     "miktar": 2,
+     "birim": "tatlı kaşığı",
+     "not": "polovica za marinado",
+     "ad_tr": "garam masala ya da köri"
+    },
+    {
+     "ad": "kumin",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "mleta rdeča paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "kurkuma",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "zerdeçal"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olje ali maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ ya da tereyağı"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "večja",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "česen",
+     "miktar": 3,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "svež ingver",
+     "miktar": 1,
+     "birim": "parmak boyu",
+     "not": "nariban",
+     "ad_tr": "taze zencefil"
+    },
+    {
+     "ad": "pelati v koščkih",
+     "miktar": 400,
+     "birim": "g",
+     "not": "ali pasiran paradižnik",
+     "ad_tr": "konserve küp domates"
+    },
+    {
+     "ad": "sladka smetana",
+     "miktar": 100,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "svež koriander ali peteršilj",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "taze kişniş ya da maydanoz"
+    },
+    {
+     "ad": "kuhan riž",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "pirinç pilavı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Mariniraj piščanca",
+     "anlatim": "Piščanca nareži na 3 cm velike kocke. Zmešaj ga z jogurtom, limoninim sokom, polovico mešanice garam masala, kuminom, rdečo papriko, kurkumo in polovico soli. V hladilniku mariniraj vsaj 30 minut; še bolje 2–4 ure.",
+     "kontrol": "Je piščanec povsem prekrit z marinado?",
+     "hedef": "vsaj 30 min",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Popeci piščanca",
+     "anlatim": "V ponvi na močnem ognju segrej 1 žlico olja. Z mesa otresi odvečno marinado in ga v enem sloju položi v ponev. Peci 2–3 minute na vsaki strani, da se robovi rahlo zapečejo do temne barve. Znotraj se bo meso skuhalo v omaki. Preloži na krožnik.",
+     "kontrol": "So na robovih lepo zapečeni temni deli in ponev ni prenatrpana?",
+     "bak": true,
+     "kurtarma": [
+      "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "Čebula, česen in ingver",
+     "anlatim": "V isto ponev dodaj 2 žlici olja. Drobno sesekljano čebulo praži 6–8 minut, da dobi globoko zlato barvo. Dodaj česen in ingver ter mešaj 1 minuto.",
+     "kontrol": "Je čebula temno zlato rjava in česen se ne žge?",
+     "hedef": "6–8 min",
+     "bak": true
+    },
+    {
+     "baslik": "Skuhaj omako",
+     "anlatim": "Preostalo mešanico garam masala praži 30 sekund. Dodaj paradižnik in kuhaj na majhnem ognju 10–12 minut, da se omaka zgosti in se ob robovih začne izločati maščoba.",
+     "kontrol": "Se je omaka zgostila in se na robovih izloča maščoba?",
+     "hedef": "10–12 min",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Skuhaj piščanca v omaki",
+     "anlatim": "Dodaj smetano in piščanca. Kuhaj na majhnem ognju 8–10 minut, da se piščanec povsem skuha. Po okusu dosoli.",
+     "kontrol": "Prereži največji kos: je v notranjosti povsem bel?",
+     "hedef": "74 °C",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Sos çok koyulaştıysa birkaç kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Potresi s koriandrom in postrezi z rižem.",
+     "kontrol": "Pokaži krožnik kameri."
+    }
+   ],
+   "guvenlik": [
+    "Piščanec mora biti v omaki povsem kuhan: v najdebelejšem delu mora doseči 74 °C.",
+    "Marinade, v kateri je bilo surovo meso, ne vlivaj v omako."
+   ]
+  },
+  {
+   "id": "citir-derili-levrek",
+   "baslik": "Hrustljavi brancin",
+   "alt": "V ponvi hrustljavo zapečena koža, maslena omaka beurre blanc",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#4E7A8A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Litoželezna ponev ali ponev proti sprijemanju",
+    "Mala kozica za omako",
+    "Lopatka za ribe",
+    "Metlica za sneg",
+    "Papirnate brisače"
+   ],
+   "alerjen": [
+    "balık",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "brancinov file",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "s kožo, brez kosti",
+     "ad_tr": "levrek fileto"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "hladno maslo",
+     "miktar": 100,
+     "birim": "g",
+     "not": "narezano na kocke",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "šalotka",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "drobno sesekljana",
+     "ad_tr": "arpacık soğan"
+    },
+    {
+     "ad": "suho belo vino ali ribja osnova",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "kuru beyaz şarap ya da balık suyu"
+    },
+    {
+     "ad": "beli vinski kis",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "beyaz şarap sirkesi"
+    },
+    {
+     "ad": "limona",
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "drobnjak ali koper",
+     "not": "za okras",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da dereotu"
+    },
+    {
+     "ad": "sol, beli ali črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, beyaz ya da karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Osuši ribo",
+     "anlatim": "S hrbtno stranjo noža zgladi kožo in odstrani vlago. Obe strani fileja temeljito popivnaj s papirnato brisačo. Kožo plitvo zareži na 3–4 mestih, pri čemer pazi, da ne zarežeš v meso. Posoli.",
+     "kontrol": "Je koža povsem suha in so zareze le v koži?",
+     "bak": true
+    },
+    {
+     "baslik": "Uredukciraj osnovo za omako",
+     "anlatim": "V kozici zavri šalotko, vino in kis. Kuhaj 4–5 minut, da tekočina povre na 2–3 žlice. Ogenj zmanjšaj na minimum.",
+     "kontrol": "Je tekočina povrela na 2–3 žlice?",
+     "hedef": "naj ostaneta 2–3 žlici",
+     "bak": true,
+     "kurtarma": [
+      "Tamamen buharlaştıysa 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Vmešaj maslo",
+     "anlatim": "Na najmanjšem ognju postopoma dodajaj kocke hladnega masla (po eno ali dve naenkrat) in nenehno stepaj z metlico; ko se maslo raztopi, dodaj naslednje. Omaka mora biti kremasta in svetlo rumena ter ne sme nikoli zavreti. Začini s soljo in limono ter jo odstavi na toplo.",
+     "kontrol": "Je omaka kremasta ali se maščoba ločuje?",
+     "hedef": "kremasto, brez vretja",
+     "bak": true,
+     "kurtarma": [
+      "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
+      "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
+     ]
+    },
+    {
+     "baslik": "Segrej ponev",
+     "anlatim": "Ponev segrej na srednje močnem ognju in dodaj olje. Ko se olje začne rahlo valoviti, je pripravljeno.",
+     "kontrol": "Se olje valovi?",
+     "bak": true
+    },
+    {
+     "baslik": "Opeci kožno stran",
+     "anlatim": "Fileje položi v ponev s kožo navzdol, stran od sebe. Prvih 10 sekund rahlo pritiskaj z lopatko, da se koža ne zaviha. Brez premikanja peci 3–4 minute, dokler meso do treh četrtin ne pobeli.",
+     "kontrol": "Je koža plosko ob ponvi? Ali meso od robov navzgor postaja belo?",
+     "hedef": "3–4 min, tri četrtine",
+     "bak": true,
+     "kurtarma": [
+      "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
+      "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
+     ]
+    },
+    {
+     "baslik": "Obrni in zaključi",
+     "anlatim": "Obrni in peci mesno stran še 30–60 sekund. V najdebelejšem delu mora temperatura doseči 60–63 °C; meso postane neprosojno in se z vilicami zlahka razdeli.",
+     "kontrol": "Je meso postalo neprosojno in se z vilicami zlahka razpusti?",
+     "hedef": "60–63 °C",
+     "bak": true
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Omako razporedi po krožniku. Ribo položi s kožo navzgor, da se koža ne razmoči. Potresi z drobnjakom.",
+     "kontrol": "Je koža videti hrustljava? Pokaži krožnik kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Ribo polagaj v vroče olje stran od sebe; olje lahko brizga.",
+    "Riba mora postati povsem neprosojna; varno priporočilo je 63 °C."
+   ]
+  },
+  {
+   "id": "ordek-gogsu",
+   "baslik": "Račje prsi v pomarančni omaki",
+   "alt": "Hrustljava zapečena koža, sijoča pomarančna omaka",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 45,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#8A3A1E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Ponev z debelim dnom",
+    "Oster nož",
+    "Kuhinjski termometer za meso",
+    "Žlica"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "račje prsi",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "približno 300 g",
+     "ad_tr": "ördek göğsü"
+    },
+    {
+     "ad": "pomaranča",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "naribana lupinica ene, sok dveh",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "med",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "jabolčni ali rdeči vinski kis",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da kırmızı şarap sirkesi"
+    },
+    {
+     "ad": "piščančja osnova",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "tavuk suyu"
+    },
+    {
+     "ad": "hladno maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "timijan ali rožmarin",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "kekik ya da biberiye"
+    },
+    {
+     "ad": "groba sol in črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi meso",
+     "anlatim": "Račje prsi vzemi iz hladilnika 20 minut prej. Kožo križno zareži v razmakih 1 cm, pri čemer pazi, da ne zarežeš v meso. Popivnaj s papirnato brisačo in posoli z obeh strani.",
+     "kontrol": "So zareze le v koži, je meso ostalo nepoškodovano?",
+     "hedef": "20 min",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Razpusti kožo v hladni ponvi",
+     "anlatim": "Račje prsi položi s kožo navzdol v hladno in suho ponev ter prižgi srednje nizek ogenj. Pusti jih pri miru 12–15 minut, da se koža stanjša ter postane temno zlata in hrustljava. Odvečno stopljeno maščobo sproti pobiraj z žlico.",
+     "kontrol": "Je koža zlato rjava in stanjšana? Se je v ponvi nabralo preveč maščobe?",
+     "hedef": "12–15 min",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
+      "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
+     ]
+    },
+    {
+     "baslik": "Opeci mesno stran",
+     "anlatim": "Obrni in peci na mesni strani še 2–3 minute. Termometer vstavi s strani v najdebelejši del: 54–57 °C za rožnato sredico, 65 °C in več za povsem prepečeno.",
+     "kontrol": "Koliko kaže termometer?",
+     "hedef": "želena °C",
+     "bak": true
+    },
+    {
+     "baslik": "Pusti počivati",
+     "anlatim": "Račje prsi prestavi na krožnik in jih s kožo navzgor pusti počivati 8 minut.",
+     "kontrol": "Meso počiva?",
+     "hedef": "8 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Pripravi pomarančno omako",
+     "anlatim": "Iz ponve odlij večino maščobe in pusti le 1 žlico. Dodaj med in kis ter pusti, da se peni 30 sekund. Prilij pomarančni sok, dodaj lupinico, piščančjo osnovo in timijan; kuhaj 5–6 minut, da se omaka zreducira na polovico in lepo oprime žlice. Odstavi z ognja, z metlico vmešaj hladno maslo in posoli.",
+     "kontrol": "Je omaka sijoča in prekrije hrbtno stran žlice?",
+     "hedef": "da se zreducira na polovico",
+     "bak": true,
+     "kurtarma": [
+      "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
+      "Fazla koyulaştıysa bir iki kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Nareži in postrezi",
+     "anlatim": "Račje prsi poševno nareži na 1 cm debele rezine. Omako razlij po krožniku in rezine razporedi v pahljačo.",
+     "kontrol": "Je prerez enakomerno rožnat? Pokaži krožnik kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Varno priporočilo za perutnino je 74 °C; v restavracijah se račje prsi običajno postrežejo rožnate. Nosečnice in osebe z oslabljenim imunskim sistemom naj jih uživajo povsem prepečene.",
+    "Vroče maščobe ne zlivaj v odtok; ko se ohladi, jo zavrzi v zaprti posodi."
+   ]
+  },
+  {
+   "id": "cikolatali-sufle",
+   "baslik": "Čokoladni lava kolaček",
+   "alt": "Hrustljava zunanjost, tekoča temna čokoladna sredica",
+   "raf": "fine",
+   "raflar": [
+    "tatli",
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#3E2418",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pečica",
+    "4 modelčki za sufle (približno 150 ml)",
+    "Skleda in kozica za vodno kopel",
+    "Metlica za stepanje"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "temna čokolada",
+     "miktar": 120,
+     "birim": "g",
+     "not": "vsaj 55 % kakava",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 100,
+     "birim": "g",
+     "not": "še malo za modelčke",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "jajce",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "jajčni rumenjak",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "moka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kakav v prahu",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "za modelčke",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vanilijev sladoled",
+     "not": "za postrežbo, po želji",
+     "olcekleme": false,
+     "ad_tr": "vanilyalı dondurma"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi modelčke",
+     "anlatim": "Pečico segrej na 200 °C. Modelčke dobro namasti z maslom, jih posuj s kakavom v prahu in odvečnega otresi.",
+     "kontrol": "So modelčki povsod namaščeni in prekriti s kakavom?",
+     "bak": true
+    },
+    {
+     "baslik": "Stopi čokolado",
+     "anlatim": "Čokolado in maslo stopi nad vodno kopeljo v skledi, ki se ne sme dotikati vrele vode pod njo, ter medtem mešaj. Odstavi in pusti 5 minut, da se nekoliko ohladi.",
+     "kontrol": "Se je čokolada gladko stopila, se skleda ne dotika vode?",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
+     ]
+    },
+    {
+     "baslik": "Stepi jajca in sladkor",
+     "anlatim": "Celi jajci, rumenjaka, sladkor in sol stepaj 3–4 minute, da zmes postane svetla in penasta.",
+     "kontrol": "Je zmes svetla in zračna?",
+     "hedef": "3–4 min",
+     "bak": true
+    },
+    {
+     "baslik": "Združi sestavine",
+     "anlatim": "Mlačno čokolado vlij k jajčni zmesi. Presej moko in jo nežno vmešaj, da masa ne upade. Z maso napolni modelčke do treh četrtin.",
+     "kontrol": "Je masa gladka, so modelčki enakomerno napolnjeni?",
+     "bak": true
+    },
+    {
+     "baslik": "Peci",
+     "anlatim": "Peci na 200 °C 10–12 minut. Robovi morajo biti pečeni, sredina pa še rahlo majava in na videz vlažna.",
+     "kontrol": "So robovi čvrsti, se sredina še rahlo maje?",
+     "hedef": "10–12 min, rahlo majava sredina",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
+     ]
+    },
+    {
+     "baslik": "Zvrni iz modelčka",
+     "anlatim": "Počakaj 1 minuto. Z nožem previdno potegni ob robu, pokrij s krožnikom in zvrni. Takoj postrezi s sladoledom.",
+     "kontrol": "Je kolaček lepo odstopil v enem kosu? Zareži v sredino in pokaži tekočo čokolado.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Modelčki so zelo vroči; pri obračanju obvezno uporabi kuhinjske rokavice.",
+    "Sredica vsebuje delno toplotno obdelana jajca; za nosečnice in osebe z oslabljenim imunskim sistemom peci 2–3 minute dlje."
+   ]
+  },
+  {
+   "id": "ev-pizzasi",
+   "baslik": "Domača pica",
+   "alt": "Spočito testo, paradižnikova omaka, mocarela",
+   "raf": "hamur",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#B8432E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pečica",
+    "Pekač ali kamen za pico",
+    "Papir za peko",
+    "Velika skleda"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "moka",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "not": "približno 300 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "suhi kvas",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "1 žlica za testo, 1 žlica za omako",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "pelati ali pasiran paradižnik",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "konserve domates ya da rendelenmiş domates"
+    },
+    {
+     "ad": "česen",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "mocarela",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "mozzarella"
+    },
+    {
+     "ad": "sveža bazilika",
+     "not": "nekaj lističev",
+     "olcekleme": false,
+     "ad_tr": "taze fesleğen"
+    },
+    {
+     "ad": "origano in sol",
+     "not": "za omako",
+     "olcekleme": false,
+     "ad_tr": "kekik ve tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zamesi testo",
+     "anlatim": "Kvas raztopi v topli vodi. Dodaj moko, sol in 1 žlico oljčnega olja. Gneti 8–10 minut, da postane testo gladko in prožno.",
+     "kontrol": "Je testo gladko? Se ob pritisku s prstom počasi vrne nazaj?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
+     ]
+    },
+    {
+     "baslik": "Vzhajaj",
+     "anlatim": "Testo položi v naoljeno skledo, pokrij in pusti na toplem 60–90 minut, da se volumen podvoji.",
+     "kontrol": "Je testo naraslo na dvojno količino?",
+     "hedef": "60–90 min",
+     "bekle_dk": 60
+    },
+    {
+     "baslik": "Pripravi omako",
+     "anlatim": "Paradižnik zmešaj z naribanim česnom, soljo, origanom in 1 žlico oljčnega olja. Kuhanja ne potrebuje.",
+     "kontrol": "Je omaka preveč tekoča? Če je odvečna tekočina, jo odcedi."
+    },
+    {
+     "baslik": "Pripravi pečico in testo",
+     "anlatim": "Pečico nastavi na najvišjo temperaturo (250–275 °C) in vanjo položi pekač, da se segreva 20–30 minut. Medtem testo razdeli na dva dela, oblikuj krogli in ju pusti počivati 15 minut.",
+     "kontrol": "Se pečica in pekač segrevata že vsaj 20 minut?",
+     "hedef": "250–275 °C, 20–30 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Razvleci testo",
+     "anlatim": "Na pomokani površini s konicami prstov pritiskaj od sredine navzven in razvleci v krog premera 28 cm. Ob robu pusti 1–2 cm debel rob. Ne uporabljaj valjarja, saj bi iztisnil zračne mehurčke.",
+     "kontrol": "Je sredina tanka in rob rahlo privzdignjen? Je kje kakšna luknja?",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir.",
+      "Delindiyse kenardan biraz hamur alıp yamala."
+     ]
+    },
+    {
+     "baslik": "Dodaj nadev",
+     "anlatim": "Testo prestavi na pomokan papir za peko. Na tanko razmaži 3–4 žlice omake ter natrgaj in potresi mocarelo. Bodi varčen: preveč nadeva bo razmočilo pico.",
+     "kontrol": "Je omaka namazana na tanko in ne sega čisto do roba? Je nadeva ravno prav?",
+     "bak": true
+    },
+    {
+     "baslik": "Peci",
+     "anlatim": "Pico skupaj s papirjem za peko previdno potisni na razgret pekač. Peci 8–10 minut, da robovi narastejo in se mestoma zapečejo ter se sir lepo stopi in zapeni. Postrezi z lističi bazilike in kančkom oljčnega olja.",
+     "kontrol": "So robovi lepo zapečeni, je dno hrustljavo?",
+     "hedef": "8–10 min",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Pečica je segreta nad 250 °C: pekač in kamen za pico vedno prijemaj s kuhinjskimi rokavicami."
+   ]
+  },
+  {
+   "id": "peynirli-pogaca",
+   "baslik": "Peynirli poğača",
+   "alt": "Kvašena, mehka, z belim sirom",
+   "raf": "hamur",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D8A452",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velika skleda",
+    "Pekač",
+    "Papir za peko",
+    "Čopič"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta",
+    "susam"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "toplo mleko",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "suhi kvas",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "jajce",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "beljak za testo, rumenjak za premaz",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "moka",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "po potrebi še malo",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "beli slani sir",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "beyaz peynir"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "za premaz",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "črna kumina ali sezam",
+     "not": "za posip",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ya da susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktiviraj kvas",
+     "anlatim": "V toplo mleko vmešaj sladkor in kvas ter pusti stati 5 minut.",
+     "kontrol": "Se je na površini naredila pena?",
+     "hedef": "5 min",
+     "bekle_dk": 5,
+     "bak": true
+    },
+    {
+     "baslik": "Ugneti testo",
+     "anlatim": "Dodaj olje, beljak in sol. Postopoma dodajaj moko in gneti 5–6 minut, da dobiš mehko testo, ki se ne oprijema rok.",
+     "kontrol": "Je testo mehko in se ne lepi na roke?",
+     "bak": true,
+     "kurtarma": [
+      "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
+     ]
+    },
+    {
+     "baslik": "Pusti vzhajati",
+     "anlatim": "Pokrij in pusti na toplem 40–50 minut, da naraste na dvojno količino.",
+     "kontrol": "Je testo naraslo na dvojno velikost?",
+     "hedef": "40–50 min",
+     "bekle_dk": 40
+    },
+    {
+     "baslik": "Pripravi nadev",
+     "anlatim": "Sir zmečkaj z vilicami in zmešaj s sesekljanim peteršiljem.",
+     "kontrol": "Je nadev pripravljen?"
+    },
+    {
+     "baslik": "Oblikuj",
+     "anlatim": "Vzemi kos testa v velikosti mandarine in ga splošči v dlani. Na sredino položi 1 žličko nadeva, prepogni na pol in stisni robove, da dobiš polmesec. Polagaj na pekač s papirjem za peko z nekaj razmika.",
+     "kontrol": "So robovi dobro zatesnjeni in so poğače enake velikosti?",
+     "bak": true,
+     "kurtarma": [
+      "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
+     ]
+    },
+    {
+     "baslik": "Pusti počivati in premaži",
+     "anlatim": "Pečico segrej na 180 °C. Poğače pusti počivati 15–20 minut. Rumenjak razžvrkljaj z mlekom, premaži po vrhu ter posuj s črno kumino ali sezamom.",
+     "kontrol": "So poğače nekoliko narasle in enakomerno premazane?",
+     "hedef": "15–20 min",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "Speci",
+     "anlatim": "Peci na 180 °C približno 20–25 minut, da se lepo zlato rjavo obarvajo.",
+     "kontrol": "Je vrh zlato rjav in spodnji del lepo zapečen?",
+     "hedef": "20–25 min",
+     "bekle_dk": 20,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri jemanju pekača iz pečice uporabite kuhinjske rokavice."
+   ]
+  },
+  {
+   "id": "lahmacun",
+   "baslik": "Lahmacun",
+   "alt": "Tanko testo, mleti mesni nadev, v domači pečici",
+   "raf": "hamur",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#A9452A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pečica",
+    "Pekač",
+    "Valjar",
+    "Papir za peko",
+    "Kuhinjski sekljalnik ali oster nož"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "moka",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "še malo za valjanje",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "suhi kvas",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "mleto goveje meso",
+     "miktar": 250,
+     "birim": "g",
+     "not": "bolj mastno",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zrel paradižnik",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "olupljen",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "rdeča paprika (kapija)",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "zelena koničasta paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "česen",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "nekaj prihrani za postrežbo",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "paradižnikov koncentrat",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "paprikina pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "čili kosmiči, isot, črni poper, sol",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "pul biber, isot, karabiber, tuz"
+    },
+    {
+     "ad": "limona",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ugneti testo",
+     "anlatim": "Zmešaj sestavine za testo in gneti 6–8 minut, da dobiš mehko in gladko testo.",
+     "kontrol": "Je testo gladko in mehko?",
+     "bak": true
+    },
+    {
+     "baslik": "Oblikuj krogle in pusti počivati",
+     "anlatim": "Testo razdeli na 8 enakih kroglic. Pokrij in pusti počivati 30 minut.",
+     "kontrol": "So kroglice enako velike?",
+     "hedef": "30 min",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Pripravi nadev",
+     "anlatim": "Čebulo, paradižnik, papriki, česen in peteršilj zelo drobno sesekljaj ali na hitro zmelji v sekljalniku; ne sme nastati pire. Z mletim mesom, pastama in začimbami gneti 3–4 minute.",
+     "kontrol": "Je nadev mazljiv in ali morda spušča preveč vode?",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
+     ]
+    },
+    {
+     "baslik": "Segrej pečico",
+     "anlatim": "Pečico nastavi na najvišjo temperaturo (250–275 °C) in v njej 20 minut grej prazen pekač.",
+     "kontrol": "Se pečica in pekač dobro segrevata?",
+     "hedef": "250–275 °C, 20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Razvaljaj testo",
+     "anlatim": "Kroglico testa na pomokani površini z valjarjem razvaljaj na 2 mm debeline v oval premera približno 25 cm.",
+     "kontrol": "Je testo tanko in povsod enake debeline?",
+     "hedef": "2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Namaži nadev",
+     "anlatim": "Testo prestavi na papir za peko. 2–3 žlice nadeva z vlažnimi rokami ali hrbtno stranjo žlice na tanko razmaži čisto do robov.",
+     "kontrol": "Je nadev enakomerno in na tanko razmazan do roba?",
+     "bak": true
+    },
+    {
+     "baslik": "Speci",
+     "anlatim": "Skupaj s papirjem za peko potisni na vroč pekač. Peci 5–7 minut, da robovi porjavijo in se nadev speče. Pečene zlagaj drug na drugega in pokrij s čisto krpo, da ostanejo mehki.",
+     "kontrol": "So robovi zapečeni, je nadev kuhan in je lahmacun še vedno prožen?",
+     "hedef": "5–7 min",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Mesni nadev mora biti popolnoma pečen; ne sme ostati rožnat.",
+    "Pečica je zelo vroča: pekač prijemajte s kuhinjskimi rokavicami."
+   ]
+  },
+  {
+   "id": "aglio-olio",
+   "baslik": "Špageti s česnom in oljčnim oljem",
+   "alt": "Aglio e olio: štiri sestavine, 15 minut",
+   "raf": "hizli",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#C9A13E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velik lonec",
+    "Široka ponev",
+    "Kuhinjske klešče"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "špageti",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "oljčno olje",
+     "miktar": 5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "česen",
+     "miktar": 4,
+     "birim": "diş",
+     "not": "narezan na tanke lističe",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "čili kosmiči",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "sol",
+     "not": "za vodo za testenine",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zavri vodo",
+     "anlatim": "V velikem loncu zavri obilo vode in jo dobro posoli.",
+     "kontrol": "Voda močno vre?",
+     "bak": true
+    },
+    {
+     "baslik": "Skuhaj testenine",
+     "anlatim": "Špagete kuhaj 2 minuti manj od časa, navedenega na embalaži. Preden jih odcediš, prihrani 1 skodelico vode od kuhanja.",
+     "kontrol": "Si prihranil/-a vodo od kuhanja testenin?",
+     "hedef": "čas z embalaže - 2 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Na olju popraži česen",
+     "anlatim": "Medtem ko se testenine kuhajo, daj česen in oljčno olje v hladno ponev. Na nizkem do srednjem ognju praži 3–4 minute, da se česen obarva svetlo zlato. Dodaj čili kosmiče in po 10 sekundah ugasni ogenj.",
+     "kontrol": "Je česen svetlo zlate barve in se ni prežgal?",
+     "hedef": "svetlo zlata barva",
+     "bak": true,
+     "kurtarma": [
+      "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
+     ]
+    },
+    {
+     "baslik": "Poveži omako",
+     "anlatim": "Testenine s kleščami preloži v ponev in dodaj pol skodelice vode od kuhanja. Na srednjem ognju krepko mešaj 1–2 minuti, da se omaka lepo oprime testenin.",
+     "kontrol": "Se je omaka oprijela testenin in olje v ponvi ne ostaja ločeno?",
+     "hedef": "svetleča, povezana omaka",
+     "bak": true,
+     "kurtarma": [
+      "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
+      "Sulu kaldıysa 30 saniye daha çevir."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Vmešaj sesekljan peteršilj, pokapaj s kančkom surovega oljčnega olja in takoj postrezi.",
+     "kontrol": "Pokaži krožnik kameri."
+    }
+   ]
+  },
+  {
+   "id": "tavuk-sote",
+   "baslik": "Tavuk sote",
+   "alt": "Biberli, domatesli, 25 dakikada",
+   "raf": "hizli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 20,
+   "kisi": 3,
+   "renk": "#C8602E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş tava",
+    "Kesme tahtası",
+    "Kâğıt havlu"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "tavuk göğsü",
+     "miktar": 500,
+     "birim": "g"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "kapya biber",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "sivri biber",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "olgun domates",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 2,
+     "birim": "diş"
+    },
+    {
+     "ad": "sıvı yağ",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "tuz, karabiber, kekik, pul biber",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tavuğu doğra",
+     "anlatim": "Tavuğu kuşbaşı doğra, kâğıt havluyla kurula.",
+     "kontrol": "Parçalar aynı boyda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Tavuğu mühürle",
+     "anlatim": "Tavayı yüksek ateşte ısıt, yağı ekle. Tavuğu tek kat koy, 3 dakika oynatma; çevirip 2 dakika daha pişir. Kalabalıksa iki seferde pişir.",
+     "kontrol": "Tavuk kızarıyor mu, su salmıyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
+     ]
+    },
+    {
+     "baslik": "Sebzeleri ekle",
+     "anlatim": "Ateşi orta seviyeye al. Yarım ay doğranmış soğanı ve biberleri ekle, 4-5 dakika yumuşayana kadar çevir. Sarımsağı ekle.",
+     "kontrol": "Soğan ve biberler yumuşadı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Domatesi ekle",
+     "anlatim": "Küp doğranmış domatesi, tereyağını ve baharatları ekle. 5-6 dakika, domates dağılıp sos koyulaşana kadar pişir.",
+     "kontrol": "Sos koyulaştı mı?",
+     "hedef": "5-6 dk",
+     "bak": true
+    },
+    {
+     "baslik": "Pişmeyi kontrol et",
+     "anlatim": "En büyük parçayı ikiye kes: içi bembeyaz olmalı. Termometre varsa 74 °C.",
+     "kontrol": "Kesitte pembe yer var mı?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Pilav ya da bulgur pilavıyla servis et.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ],
+   "guvenlik": [
+    "Tavuk tam pişmeli: en kalın parçada 74 °C, pembe yer kalmamalı.",
+    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+   ]
+  },
+  {
+   "id": "salatalik-salatasi",
+   "baslik": "Susamlı salatalık salatası",
+   "alt": "Ezilmiş salatalık, soya ve susam, 10 dakikada",
+   "raf": "hizli",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 2,
+   "renk": "#5E9E5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kesme tahtası",
+    "Bıçak ya da oklava",
+    "Süzgeç",
+    "Kase"
+   ],
+   "alerjen": [
+    "soya",
+    "susam",
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "salatalık",
+     "miktar": 3,
+     "birim": "adet"
+    },
+    {
+     "ad": "tuz",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 1,
+     "birim": "diş"
+    },
+    {
+     "ad": "soya sosu",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "elma ya da pirinç sirkesi",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "susam yağı",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "not": "yoksa zeytinyağı"
+    },
+    {
+     "ad": "şeker ya da agave şurubu",
+     "miktar": 1,
+     "birim": "çay kaşığı"
+    },
+    {
+     "ad": "pul biber",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "kavrulmuş susam",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "taze soğan",
+     "miktar": 1,
+     "birim": "dal"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Salatalığı ez",
+     "anlatim": "Salatalıkları bıçağın düz yüzüyle ya da oklavayla hafifçe vurarak çatlat, sonra lokma lokma kes. Ezik yüzeyler sosu daha iyi tutar.",
+     "kontrol": "Salatalıklar çatladı mı, lokmalar eşit mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Suyunu al",
+     "anlatim": "Tuzla karıştır, süzgeçte 5 dakika beklet ve çıkan suyu dök.",
+     "kontrol": "Salatalık su saldı mı?",
+     "hedef": "5 dk",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "Sosu karıştır",
+     "anlatim": "Kasede ezilmiş sarımsak, soya sosu, sirke, susam yağı, şeker ve pul biberi karıştır.",
+     "kontrol": "Şeker eridi mi?"
+    },
+    {
+     "baslik": "Karıştır ve servis et",
+     "anlatim": "Salatalıkları sosla karıştır. Susam ve doğranmış taze soğan serp. Hemen ya da 10 dakika dolapta bekletip servis et.",
+     "kontrol": "Salatayı kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "kisir",
+   "baslik": "Kısır",
+   "alt": "İnce bulgurlu, nar ekşili, bol yeşillikli",
+   "raf": "saglikli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 6,
+   "renk": "#B8562E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş kase",
+    "Kesme tahtası",
+    "Mutfak eldiveni (isteğe bağlı)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "ince köftelik bulgur",
+     "miktar": 2,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "kaynar su",
+     "miktar": 1.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "domates salçası",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "biber salçası",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 0.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "nar ekşisi",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "limon",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "suyu"
+    },
+    {
+     "ad": "taze soğan",
+     "miktar": 5,
+     "birim": "dal"
+    },
+    {
+     "ad": "maydanoz",
+     "miktar": 1,
+     "birim": "demet"
+    },
+    {
+     "ad": "taze nane",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "yoksa 1 yemek kaşığı kuru nane"
+    },
+    {
+     "ad": "domates",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "salatalık",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "tuz, pul biber, kimyon",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "marul",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Bulguru şişir",
+     "anlatim": "Bulguru geniş kaseye al, salçaları ve kaynar suyu ekleyip karıştır. Üstünü kapat, 15-20 dakika şişmeye bırak.",
+     "kontrol": "Bulgur suyu çekti mi, yumuşadı mı?",
+     "hedef": "15-20 dk",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
+     ]
+    },
+    {
+     "baslik": "Yoğur",
+     "anlatim": "Zeytinyağı, nar ekşisi, limon suyu, tuz ve baharatları ekle. 3-4 dakika yoğur ki salça her taneye geçsin.",
+     "kontrol": "Bulgurun rengi her yerde aynı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Yeşillikleri doğra",
+     "anlatim": "Taze soğanı, maydanozu ve naneyi ince kıy. Domates ve salatalığı küçük küp doğra.",
+     "kontrol": "Yeşillikler ince kıyıldı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Karıştır ve tadına bak",
+     "anlatim": "Hepsini bulgura ekleyip nazikçe karıştır. Tadına bak, ekşi ve tuzu ayarla.",
+     "kontrol": "Tadına baktın mı, ekşi ve tuz yeterli mi?"
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Marul yapraklarıyla servis et. 15 dakika dolapta dinlenirse tadı oturur.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "firinda-nohut-sebze",
+   "baslik": "Fırında nohut ve kök sebze",
+   "alt": "Tek tepside, baharatlı, tahin soslu",
+   "raf": "saglikli",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 3,
+   "renk": "#C88A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Fırın",
+    "Büyük fırın tepsisi",
+    "Geniş kase",
+    "Küçük kase"
+   ],
+   "alerjen": [
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "haşlanmış nohut",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "konserve de olur, süzülmüş"
+    },
+    {
+     "ad": "tatlı patates ya da patates",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "havuç",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "kırmızı soğan",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "kabak",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 4,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kimyon",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tatlı toz biber",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tuz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tahin",
+     "miktar": 3,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "limon suyu",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 1,
+     "birim": "diş"
+    },
+    {
+     "ad": "su",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "not": "sos için"
+    },
+    {
+     "ad": "karabiber, maydanoz",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nohudu kurula",
+     "anlatim": "Fırını 210 °C'ye ısıt. Nohudu süz, kâğıt havluyla iyice kurula; çıtır olması buna bağlı. Ayrılan kabukları at.",
+     "kontrol": "Nohutlar kupkuru mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Sebzeleri doğra",
+     "anlatim": "Patates ve havucu 2 cm küp, soğanı iri dilim, kabağı yarım ay doğra. Sert sebzeler biraz daha küçük olsun.",
+     "kontrol": "Parçalar aşağı yukarı aynı boyda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Baharatla ve yay",
+     "anlatim": "Geniş kasede nohut ve sebzeleri zeytinyağı, kimyon, toz biber, tuz ve karabiberle karıştır. Tepsiye tek kat yay.",
+     "kontrol": "Tek kat mı, parçalar üst üste binmiyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "Fırınla",
+     "anlatim": "210 °C'de 30-35 dakika pişir, 15. dakikada karıştır.",
+     "kontrol": "Kenarlar kızardı mı, patates yumuşadı mı?",
+     "hedef": "30-35 dk, yarıda karıştır",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "Tahin sosunu yap",
+     "anlatim": "Tahin, limon suyu, ezilmiş sarımsak ve tuzu karıştır; önce koyulaşır, bu normal. Su ekleyerek akışkan krema kıvamına getir.",
+     "kontrol": "Sos akışkan ve pürüzsüz mü?",
+     "bak": true,
+     "kurtarma": [
+      "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
+     ]
+    },
+    {
+     "baslik": "Servis et",
+     "anlatim": "Sebzeleri tabağa al, sosu gezdir, kıyılmış maydanoz serp.",
+     "kontrol": "Tabağı kameraya göster."
+    }
+   ]
+  },
+  {
+   "id": "brokoli-corbasi",
+   "baslik": "Brokoli çorbası",
+   "alt": "Kremamsı, hafif, yemyeşil",
+   "raf": "saglikli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#5A8A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Orta boy tencere",
+    "El blenderi",
+    "Bıçak"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "brokoli",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "yaklaşık 500 g"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "patates",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "küçük boy"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sıcak sebze suyu ya da su",
+     "miktar": 4,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "süt",
+     "miktar": 1,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "tuz, karabiber, muskat",
+     "not": "göz kararı",
+     "olcekleme": false
+    },
+    {
+     "ad": "limon",
+     "not": "servis için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Brokoliyi ayıkla",
+     "anlatim": "Brokoliyi çiçeklerine ayır. Sapın sert kabuğunu soy, sapı da doğra; o da çorbaya girer.",
+     "kontrol": "Sap soyuldu mu, parçalar aynı boyda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Soğanı yumuşat",
+     "anlatim": "Tencerede yağları ısıt, doğranmış soğanı renk almadan 4 dakika yumuşat. Küp patatesi ekleyip 1 dakika çevir.",
+     "kontrol": "Soğan şeffaflaştı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Pişir",
+     "anlatim": "Brokoliyi ve sıcak suyu ekle. Kaynayınca ateşi kıs, kapağı aralık 12-15 dakika pişir. Fazla pişirme, rengi solar.",
+     "kontrol": "Brokoli sapı bıçakla kolay deliniyor mu, rengi hâlâ yeşil mi?",
+     "hedef": "12-15 dk",
+     "bekle_dk": 12,
+     "bak": true
+    },
+    {
+     "baslik": "Blenderdan geçir",
+     "anlatim": "Ocağı kapat, sütü ekle. Blenderi tencerenin dibine kadar daldırıp pürüzsüz olana kadar çek.",
+     "kontrol": "Çorba pürüzsüz mü?",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa sıcak su ekle.",
+      "Çok suluysa kapağı açık birkaç dakika kaynat."
+     ]
+    },
+    {
+     "baslik": "Tadını ayarla",
+     "anlatim": "Tuz, karabiber ve muskatla tatlandır. 2 dakika ısıt ama kaynatma; süt kesilebilir. Limonla servis et.",
+     "kontrol": "Tadına baktın mı, tuzu yeterli mi?"
+    }
+   ],
+   "guvenlik": [
+    "Sıcak çorbayı blenderdan geçirirken blenderin ucunu sıvının içinde tut; dışarı çıkarsa sıçratır ve yakar."
+   ]
+  },
+  {
+   "id": "firinda-butun-tavuk",
+   "baslik": "Fırında bütün tavuk",
+   "alt": "Yılbaşı sofrası: otlu tereyağı, çıtır deri, altında patates",
+   "raf": "ozel",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 110,
+   "aktif_dk": 25,
+   "kisi": 4,
+   "renk": "#B8742E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Fırın",
+    "Derin fırın tepsisi",
+    "Et termometresi",
+    "Mutfak ipi",
+    "Kesme tahtası"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "bütün piliç",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "1,6-1,8 kg"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 50,
+     "birim": "g",
+     "not": "oda sıcaklığında"
+    },
+    {
+     "ad": "sarımsak",
+     "miktar": 4,
+     "birim": "diş"
+    },
+    {
+     "ad": "biberiye ve kekik",
+     "not": "birkaç dal",
+     "olcekleme": false
+    },
+    {
+     "ad": "limon",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "iri tuz",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "toz kırmızı biber",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "küçük patates",
+     "miktar": 750,
+     "birim": "g"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 2,
+     "birim": "adet"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sıcak su",
+     "miktar": 0.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "karabiber",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tavuğu hazırla",
+     "anlatim": "Tavuğu 30 dakika önce dolaptan çıkar. Yıkamadan, içini ve dışını kâğıt havluyla iyice kurula.",
+     "kontrol": "Deri kupkuru mu?",
+     "hedef": "30 dk",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Otlu tereyağını karıştır",
+     "anlatim": "Tereyağını ezilmiş sarımsak, kıyılmış otlar, limon kabuğu rendesi, toz biber ve biraz tuzla karıştır.",
+     "kontrol": "Tereyağı yumuşak ve iyice karışmış mı?"
+    },
+    {
+     "baslik": "Deri altına sür",
+     "anlatim": "Parmaklarınla göğüs derisini etten yırtmadan ayır. Tereyağının yarısını deri altına, kalanını dışına sür. Her yerini tuz ve karabiberle. Limonu ikiye kesip içine koy, bacakları iple bağla.",
+     "kontrol": "Deri yırtılmadı mı, tereyağı eşit dağıldı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Tepsiyi kur",
+     "anlatim": "Fırını 200 °C'ye ısıt. Patates ve soğanı zeytinyağı ve tuzla tepsiye yay. Tavuğu göğsü yukarıda, ortaya koy. Suyu tepsiye dök.",
+     "kontrol": "Tavuk sebzelerin üstünde, ortada mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Fırınla",
+     "anlatim": "200 °C'de 70-80 dakika pişir; kabaca kilo başına 45 dakika. Yarı yolda tepsideki suyu deriye gezdir.",
+     "kontrol": "Deri altın rengi oluyor mu?",
+     "hedef": "70-80 dk",
+     "bekle_dk": 40,
+     "kurtarma": [
+      "Deri erken koyulaşırsa üstünü folyoyla ört.",
+      "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Pişmeyi ölç",
+     "anlatim": "Termometreyi butun en kalın yerine kemiğe değmeden sok: en az 74 °C olmalı. But ile gövde arasını kes: suyu berrak akmalı.",
+     "kontrol": "Termometre kaç gösteriyor? Suyu berrak mı?",
+     "hedef": "en az 74 °C",
+     "bak": true,
+     "kurtarma": [
+      "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
+     ]
+    },
+    {
+     "baslik": "Dinlendir ve parçala",
+     "anlatim": "Tavuğu tahtaya al, üstünü folyoyla gevşekçe örtüp 15 dakika dinlendir. Patatesler fırında beklesin. Sonra but, kanat ve göğüs olarak parçala.",
+     "kontrol": "Göğüs kesitini kameraya göster: sulu mu?",
+     "hedef": "15 dk",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Çiğ tavuğu yıkama; su mikropları mutfağa sıçratır. Kâğıt havluyla kurula.",
+    "Tavuk en kalın yerinde 74 °C olmalı.",
+    "Çiğ tavuğa değen ellerini, tahtayı ve bıçağı sabunla yıka."
+   ]
+  },
+  {
+   "id": "ic-pilav",
+   "baslik": "İç pilav",
+   "alt": "Praznični riž s korintami in pinjolami",
+   "raf": "ozel",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#B07A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Lonec z debelim dnom",
+    "Cedilo",
+    "Papirnate brisače"
+   ],
+   "alerjen": [
+    "kuruyemiş",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "riž baldo",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "pinjole",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "korinte",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "cimet, piment, črni poper",
+     "not": "po pol čajne žličke vsakega",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vroča voda ali piščančja jušna osnova",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "koper",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namoči riž",
+     "anlatim": "Riž namoči v mlačni slani vodi za 20 minut, nato ga spiraj, dokler voda ni popolnoma bistra, in dobro odcedi. Medtem korinte namoči v mlačno vodo.",
+     "kontrol": "Je voda od izpiranja povsem bistra?",
+     "hedef": "20 min",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Praži pinjole",
+     "anlatim": "V loncu segrej maslo in olje ter praži pinjole 1–2 minuti, da rahlo porjavijo.",
+     "kontrol": "So pinjole lepo zlato-rjave in ne zažgane?",
+     "bak": true
+    },
+    {
+     "baslik": "Praži čebulo",
+     "anlatim": "Dodaj drobno sesekljano čebulo in jo praži približno 5 minut, da se zmehča in postekleni.",
+     "kontrol": "Je čebula lepo posteklenela?",
+     "bak": true
+    },
+    {
+     "baslik": "Praži riž",
+     "anlatim": "Dodaj odcejen riž. Praži ga 3–4 minute, da zrna posteklenijo in se ločijo drugo od drugega.",
+     "kontrol": "So zrna posteklenela in se ne sprijemajo več?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj začimbe in vodo",
+     "anlatim": "Dodaj odcejene korinte, začimbe, sladkor in sol ter prilij vročo vodo. Ko zavre, zmanjšaj ogenj na minimum in pokrij s pokrovko. Brez mešanja kuhaj 15 minut, da riž vsrka vso tekočino.",
+     "kontrol": "Je ogenj na minimumu in lonec pokrit?",
+     "hedef": "15 min",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Kapağı açıp karıştırma; pilav lapa olur."
+     ]
+    },
+    {
+     "baslik": "Pusti počivati",
+     "anlatim": "Odstavi z ognja, pod pokrovko položi papirnato brisačo in pusti počivati 15 minut. Dodaj sesekljan koper in riž nežno premešaj od spodaj navzgor.",
+     "kontrol": "So zrna lepo ločena? Pokaži kameri.",
+     "hedef": "15 min",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "zeytinyagli-yaprak-sarma",
+   "baslik": "Zeytinyağlı yaprak sarma",
+   "alt": "Drobno zviti trtni listi s korintami in limono",
+   "raf": "ozel",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 150,
+   "aktif_dk": 75,
+   "kisi": 8,
+   "renk": "#4E6E3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Širok lonec",
+    "Ponev",
+    "Obrnjen krožnik, ki se prilega loncu",
+    "Cedilo"
+   ],
+   "alerjen": [
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vloženi trtni listi",
+     "miktar": 250,
+     "birim": "g",
+     "not": "približno 60 listov",
+     "ad_tr": "salamura asma yaprağı"
+    },
+    {
+     "ad": "riž baldo",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "čebula",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "srednje velika",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "olivno olje",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "polovica za nadev",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "pinjole",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "korinte",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "cimet, piment, črni poper, suha meta",
+     "not": "po pol čajne žličke vsakega",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber, kuru nane"
+    },
+    {
+     "ad": "koper in peteršilj",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "od vsakega nekaj",
+     "ad_tr": "dereotu ve maydanoz"
+    },
+    {
+     "ad": "limona",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "ena za sok, ena narezana na rezine",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "vroča voda",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "1 kozarec za nadev",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Blanširaj liste",
+     "anlatim": "Vložene trtne liste temeljito operi v obilo vode. V vreli vodi jih kuhaj 2–3 minute, odcedi, splakni s hladno vodo in jim odstrani peclje.",
+     "kontrol": "So se listi zmehčali in je odvečna sol izprana?",
+     "bak": true,
+     "kurtarma": [
+      "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
+     ]
+    },
+    {
+     "baslik": "Skuhaj nadev",
+     "anlatim": "V polovici olivnega olja praži pinjole 1 minuto, nato dodaj drobno sesekljano čebulo in praži 8–10 minut, da se zmehča. Dodaj opran riž in praži še 3 minute. Primešaj korinte, začimbe, sladkor, sol in 1 kozarec vroče vode; na šibkem ognju kuhaj 8–10 minut, da riž vsrka vodo. Odstavi, vmešaj sveža zelišča in pusti, da se ohladi do mlačnega.",
+     "kontrol": "Je riž vsrkal vodo in je še napol trd (al dente)?",
+     "hedef": "napol kuhano",
+     "bak": true
+    },
+    {
+     "baslik": "Zvij sarme",
+     "anlatim": "Položi list tako, da je rebrasta stran zgoraj, pecelj pa obrnjen proti tebi. Pri peclju položi 1 čajno žličko nadeva. Spodnji del enkrat prepogni čez nadev, zapogni stranska robova navznoter in tesno zvij v debelino prsta. Ne zvijaj pretesno, saj bo riž še narastel.",
+     "kontrol": "Je sarma debela za en prst in so stranice lepo zaprte?",
+     "bak": true,
+     "kurtarma": [
+      "Yaprak yırtıksa ikinci bir yaprakla yamala.",
+      "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
+     ]
+    },
+    {
+     "baslik": "Zloži v lonec",
+     "anlatim": "Dno lonca obloži s strganimi listi. Sarme tesno položi v krogih s spojenim delom obrnjenim navzdol. Prelij s preostalim olivnim oljem in limoninim sokom ter na vrh položi rezine limone.",
+     "kontrol": "So sarme tesno zložene in s spoji navzdol?",
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj",
+     "anlatim": "Sarme obteži z narobe obrnjenim krožnikom. Prilij vročo vodo do roba krožnika. Ko zavre, zmanjšaj ogenj in pokrito kuhaj 40–50 minut, dokler vsa voda ne povre.",
+     "kontrol": "Je voda povrela? Pokusi eno sarmo: je riž kuhan?",
+     "hedef": "40–50 min",
+     "bekle_dk": 40,
+     "bak": true,
+     "kurtarma": [
+      "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Ohladi",
+     "anlatim": "Odstavi z ognja in pusti, da se sarme s krožnikom vred popolnoma ohladijo v loncu. Postrezi hladno.",
+     "kontrol": "Zloži sarme na krožnik in pokaži kameri.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "ayva-receli",
+   "baslik": "Dunjina marmelada",
+   "alt": "Rožnate barve, s koščki sadja, popolna za ozimnico",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#C9604A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Širok lonec iz nerjavečega jekla",
+    "Strgalo ali oster nož",
+    "Gaza",
+    "Stekleni kozarci za vlaganje",
+    "Hladen krožnik"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "dunja",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "2 veliki",
+     "ad_tr": "ayva"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "približno 800 g",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "limona",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "sok",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "klinčki",
+     "miktar": 3,
+     "birim": "tane",
+     "not": "po želji",
+     "ad_tr": "karanfil"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nareži dunjo",
+     "anlatim": "Z dunj obriši dlačice in jih operi. Olupi jih, odstrani peščišča, peške pa zaveži v gazo. Dunjo nareži na tanke paličice debeline vžigalice ali jo grobo naribaj. Da ne potemni, jo polagaj v vodo z limoninim sokom.",
+     "kontrol": "So koščki dunje tanki in enakomerni?",
+     "bak": true
+    },
+    {
+     "baslik": "Zavri s sladkorjem",
+     "anlatim": "Odcejeno dunjo, vodo, sladkor in gazo s peškami daj v širok lonec. Na srednjem ognju mešaj, dokler se sladkor ne raztopi. Ko zavre, posnemi peno s površine.",
+     "kontrol": "Se je sladkor raztopil in si posnel/-a peno?",
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj na šibkem ognju",
+     "anlatim": "Zmanjšaj ogenj in pusti pokrovko priprto. Ob občasnem mešanju kuhaj 60–75 minut, dokler dunja ne dobi lepe rožnate barve in se sirup ne zgosti.",
+     "kontrol": "Je dunja postala rožnata in se sirup gosti?",
+     "hedef": "60–75 min, rožnata barva",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
+      "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
+     ]
+    },
+    {
+     "baslik": "Pripravi kozarce",
+     "anlatim": "Medtem ko se marmelada kuha, kozarce pomij s toplo milnico. Še vlažne postavi za 15 minut v pečico, ogreto na 120 °C; pokrovčke prekuhavaj 5 minut.",
+     "kontrol": "So kozarci sterilizirani?",
+     "hedef": "15 min",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Preveri gostoto",
+     "anlatim": "Na hladen krožnik kani kapljico sirupa, počakaj 30 sekund in jo potisni s prstom: če se površina naguba, je gostota prava. Dodaj limonin sok, kuhaj še 2 minuti in odstrani gazo s peškami.",
+     "kontrol": "Se kapljica na krožniku naguba?",
+     "hedef": "da se na krožniku naguba",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Napolni kozarce",
+     "anlatim": "Vročo marmelado nalij v vroče kozarce do 1 cm pod robom. Robove obriši s čisto krpo, kozarce tesno zapri s pokrovčki, jih obrni na glavo in pusti, da se ohladijo.",
+     "kontrol": "So robovi kozarcev čisti in pokrovčki tesno zaprti?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Vrel sladkorni sirup povzroča hude opekline; ob loncu bodi previden/-na in drži otroke stran.",
+    "Ne uživaj kozarca z napihnjenim pokrovom, peno ali sledovi plesni."
+   ]
+  },
+  {
+   "id": "portakal-receli",
+   "baslik": "Pomarančna marmelada",
+   "alt": "Z lupinico, razgrenjena, sijoča",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#E08A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Širok jeklen lonec",
+    "Oster nož",
+    "Gaza",
+    "Stekleni kozarci",
+    "Hladen krožnik"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "pomaranča",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "s tanko lupino, 4–5 kosov",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "približno 800 g",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "limona",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "sok",
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nareži pomaranče",
+     "anlatim": "Pomaranče s krtačko podrgni pod toplo vodo. Ne da bi jih olupil, jih razreži na četrtinke in nareži na tanke trakove. Peške zaveži v gazo.",
+     "kontrol": "So trakovi tanki in peške ločene?",
+     "bak": true
+    },
+    {
+     "baslik": "Odstrani grenčino",
+     "anlatim": "Trakove kuhaj v vreli vodi 10 minut, nato vodo odlij. To ponovi še dvakrat.",
+     "kontrol": "Si vodo zamenjal trikrat in se je lupinica zmehčala?",
+     "hedef": "3-krat po 10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Kuhaj s sladkorjem",
+     "anlatim": "V lonec daj pomaranče, sladkor, vodo in gazo s peškami. Ko se sladkor stopi, posnemi peno. Občasno premešaj in kuhaj na majhnem ognju 40–50 minut, da postanejo lupinice prosojne in se sirup zgosti.",
+     "kontrol": "So lupinice prosojne in se sirup gosti?",
+     "hedef": "40–50 min",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Pripravi kozarce",
+     "anlatim": "Medtem ko se marmelada kuha, kozarce operi s toplo milnico. Vlažne postavi za 15 minut v pečico, ogreto na 120 °C; pokrovčke prekuhavaj 5 minut.",
+     "kontrol": "So kozarci sterilizirani?",
+     "hedef": "15 min",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Preveri gostoto",
+     "anlatim": "Na hladen krožnik kani kapljico sirupa, po 30 sekundah jo potisni s prstom: če se naguba, je gostota prava. Dodaj limonin sok, kuhaj še 2 minuti in odstrani gazo.",
+     "kontrol": "Se kapljica na krožniku naguba?",
+     "hedef": "da se na krožniku naguba",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Napolni kozarce",
+     "anlatim": "Vročo marmelado vlij v vroče kozarce do 1 cm pod robom. Obriši robove, pokrovčke dobro privij, obrni na glavo in pusti, da se ohladi.",
+     "kontrol": "So robovi kozarcev čisti in pokrovčki tesno zaprti?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Vroč sladkorni sirup povzroči hude opekline; ob loncu bodi previden.",
+    "Kozarca z napihnjenim pokrovom, peno ali plesnijo ne uživaj."
+   ]
+  },
+  {
+   "id": "lahana-tursusu",
+   "baslik": "Lahana turşusu",
+   "alt": "Hrustljava, česnova, pripravljena v 10–15 dneh",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "renk": "#9AA05A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "3-litrski steklen kozarec",
+    "Velik nož",
+    "Velika skleda",
+    "Čista utež (majhen kozarček ali kamen)"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "belo zelje",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "srednje veliko, približno 1,5 kg",
+     "ad_tr": "beyaz lahana"
+    },
+    {
+     "ad": "korenje",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "česen",
+     "miktar": 5,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "rdeča pesa",
+     "miktar": 1,
+     "birim": "dilim",
+     "not": "za barvo, po želji",
+     "ad_tr": "kırmızı pancar"
+    },
+    {
+     "ad": "prekuhana in ohlajena voda",
+     "miktar": 1.5,
+     "birim": "litre",
+     "ad_tr": "kaynamış soğumuş su"
+    },
+    {
+     "ad": "kamena sol",
+     "miktar": 60,
+     "birim": "g",
+     "not": "nejodirana",
+     "ad_tr": "kaya tuzu"
+    },
+    {
+     "ad": "grozdni kis",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "üzüm sirkesi"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pripravi kozarec",
+     "anlatim": "Kozarec operi s toplo milnico, poplakni z vrelo vodo in pusti, da se posuši.",
+     "kontrol": "Je kozarec čist in suh?"
+    },
+    {
+     "baslik": "Nareži zelje",
+     "anlatim": "Dva zunanja lista prihrani za pokrivanje vrha. Zelje razreži na četrtinke, odstrani kocen in ga nareži na 2–3 cm široke trakove. Korenje nareži na kolobarje, česen pa olupi.",
+     "kontrol": "Je kocen odstranjen in so trakovi enakomerni?",
+     "bak": true
+    },
+    {
+     "baslik": "Pripravi slanico",
+     "anlatim": "V prekuhano in ohlajeno vodo dodaj kameno sol, kis in sladkor ter mešaj, dokler se sol ne stopi. Ne uporabljaj jodirane soli, saj zelje zmehča.",
+     "kontrol": "Se je sol popolnoma stopila?"
+    },
+    {
+     "baslik": "Naloži v kozarec",
+     "anlatim": "Zelje, korenje, česen in peso v plasteh tesno natlači v kozarec, tako da med njimi ni zračnih žepkov.",
+     "kontrol": "Je kozarec tesno napolnjen, brez praznih prostorov?",
+     "bak": true
+    },
+    {
+     "baslik": "Prilij slanico",
+     "anlatim": "Slanico vlij toliko, da sega za dva prsta čez zelje. Na vrh položi prihranjena lista in po potrebi obteži s čisto utežjo. Zelje mora vedno ostati povsem pod vodo.",
+     "kontrol": "Je zelje v celoti pod slanico?",
+     "bak": true,
+     "kurtarma": [
+      "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
+     ]
+    },
+    {
+     "baslik": "Pusti fermentirati",
+     "anlatim": "Pokrov le rahlo privij. Pusti stati 10–15 dni v temnem prostoru pri 18–22 °C. Če v prvih dneh nastajajo plini, pokrov za kratek čas odpri in spet zapri. Ko se prijetno skisa, postavi v hladilnik.",
+     "kontrol": "Si kozarec postavil na hladno in temno mesto?",
+     "hedef": "10–15 dni"
+    }
+   ],
+   "guvenlik": [
+    "Vložene zelenjave z napihnjenim pokrovom, neprijetnim vonjem, sluzasto tekočino ali plesnijo ne uživaj.",
+    "Zelje, ki kuka iz slanice, lahko splesni; vedno mora ostati pod tekočino."
+   ]
+  },
+  {
+   "id": "pirinc-pilavi",
+   "baslik": "Zrnat rižev pilav",
+   "alt": "Kuharska šola: namakanje, praženje in počitek",
+   "raf": "okul",
+   "raflar": [
+    "ev",
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D8C8A0",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Lonec z debelim dnom",
+    "Cedilo",
+    "Papirnata brisača"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "riž baldo",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "vroča voda ali piščančja osnova",
+     "miktar": 2.25,
+     "birim": "su bardağı",
+     "not": "1,5-kratna količina riža",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "rastlinsko olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namoči riž",
+     "anlatim": "Riž stresi v veliko tople vode s ščepcem soli in pusti stati 20 minut. Tako se zrna med kuhanjem ne bodo lomila.",
+     "kontrol": "Je riž popolnoma potopljen v vodi?",
+     "hedef": "20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Operi in odcedi",
+     "anlatim": "Riž 3–4-krat speri, da postane voda bistra, nato ga na cedilu dobro odcedi.",
+     "kontrol": "Je voda ob zadnjem splakovanju bistra?",
+     "bak": true
+    },
+    {
+     "baslik": "Prepraži",
+     "anlatim": "V loncu razpusti maščobo. Dodaj riž in ga na srednjem ognju praži 3–4 minute, dokler zrna ne postanejo prosojna in se lepo ločijo. Zrna se ne smejo prijemati kuhalnice.",
+     "kontrol": "So zrna postala prosojna in se ločijo med seboj?",
+     "bak": true,
+     "kurtarma": [
+      "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
+     ]
+    },
+    {
+     "baslik": "Dodaj vodo",
+     "anlatim": "Prilij vročo vodo in dodaj sol; razmerje naj bo 1,5-kratna količina riža. Enkrat premešaj, nato se ga ne dotikaj več. Ko zavre, zmanjšaj ogenj na minimum in lonec pokrij.",
+     "kontrol": "Je voda zavrela in je ogenj na minimumu?",
+     "bak": true
+    },
+    {
+     "baslik": "Pokuhaj vodo",
+     "anlatim": "Kuhaj 12–15 minut, dokler na površini ne nastanejo majhne luknjice in vsa voda ne izpari. Med kuhanjem ne odpiraj pokrovke in ne mešaj.",
+     "kontrol": "So na površini nastale luknjice in je voda izparela?",
+     "hedef": "12–15 min",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
+     ]
+    },
+    {
+     "baslik": "Pusti počivati",
+     "anlatim": "Ugasni štedilnik. Pod pokrovko položi papirnato brisačo in pusti počivati 15 minut. Nato riž z vilicami nežno privzdigni in prezrači od spodaj navzgor.",
+     "kontrol": "Je pilav lepo zrnat? Pokaži kameri.",
+     "hedef": "15 min",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "fransiz-omleti",
+   "baslik": "Francoska omleta",
+   "alt": "Kuharska šola: bleda zunanjost, kremasta sredica, zvita oblika",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#E8C860",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "20 cm ponev proti prijemanju",
+    "Silikonska lopatka ali vilice",
+    "Skleda"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "jajca",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "drobnjak ali peteršilj",
+     "not": "po želji",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da maydanoz"
+    },
+    {
+     "ad": "črni poper",
+     "not": "po želji",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Razžvrkljaj jajca",
+     "anlatim": "Jajca s ščepcem soli z vilicami žvrkljaj 30–40 sekund, da se rumenjaki in beljaki popolnoma povežejo v enotno barvo. Ne peni preveč.",
+     "kontrol": "Ni več beljakovih nitk, je barva povsem enotna?",
+     "bak": true
+    },
+    {
+     "baslik": "Segrej ponev",
+     "anlatim": "Ponev segrej na srednje nizkem ognju in dodaj maslo. Ko se maslo speni in se pena začne umirjati, a še ne porjavi, je pripravljeno.",
+     "kontrol": "Se maslo peni, vendar še ni dobilo barve?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
+     ]
+    },
+    {
+     "baslik": "Peci z mešanjem",
+     "anlatim": "Vlij jajca. Z lopatko hitro mešaj v majhnih krogih, medtem ko z drugo roko potresaš ponev. Nastati morajo drobne, kremaste grudice.",
+     "kontrol": "So nastale majhne, mehke grudice in je površina še vedno vlažna?",
+     "hedef": "30–45 s",
+     "bak": true
+    },
+    {
+     "baslik": "Poravnaj in učvrsti",
+     "anlatim": "Ko je površina še rahlo vlažna, prenehaj mešati. Jajca enakomerno razporedi po ponvi in pusti 10–15 sekund, da se dno učvrsti. Spodnja stran ne sme porjaveti.",
+     "kontrol": "Se je dno učvrstilo in ni porjavelo?",
+     "bak": true
+    },
+    {
+     "baslik": "Zvij v zvitek",
+     "anlatim": "Ponev nagni proti sebi in z lopatko tretjino omlete prepogni proti sredini. Nato ponev nagni proti krožniku ter omleto previdno zdrkni in zvrni čez preostali del, tako da rob ostane spodaj.",
+     "kontrol": "Je omleta lepo zvita in je rob na spodnji strani?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Postrezi",
+     "anlatim": "Po vrhu namaži malo masla in potresi z drobnjakom. Ko jo prerežeš, mora biti sredica kremasta.",
+     "kontrol": "Prereži omleto in pokaži sredico kameri.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kremasta omleta vsebuje delno toplotno obdelana jajca; za nosečnice in osebe z oslabljenim imunskim sistemom jo specite do konca."
+   ]
+  },
+  {
+   "id": "yumurta-haslama",
+   "baslik": "Kuhanje jajc",
+   "alt": "Kuharska šola: mehko, srednje, trdo kuhano in enostavno lupljenje",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#E0B040",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Majhna kozica",
+    "Žlica",
+    "Skleda z ledeno vodo"
+   ],
+   "alerjen": [
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "jajca",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "iz hladilnika",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "led in voda",
+     "not": "za ledeno kopel",
+     "olcekleme": false,
+     "ad_tr": "buz ve su"
+    },
+    {
+     "ad": "sol",
+     "not": "ščepec",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zavri vodo",
+     "anlatim": "V majhni kozici zavri toliko vode, da bodo jajca povsem pokrita. Nato ogenj nekoliko zmanjšaj, da voda le rahlo brbota.",
+     "kontrol": "Ali voda brbota?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj jajca",
+     "anlatim": "Jajca neposredno iz hladilnika z žlico eno za drugim previdno položi v vodo, da ne počijo. Takoj nastavi časovnik.",
+     "kontrol": "So jajca cela pristala v vodi?",
+     "bak": true,
+     "kurtarma": [
+      "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
+     ]
+    },
+    {
+     "baslik": "Izberi čas",
+     "anlatim": "Za mehko kuhana 6 minut: beljak je čvrst, rumenjak tekoč. Za srednje kuhana 8 minut: rumenjak je mehak in kremasto lepljiv. Za trdo kuhana 10–11 minut: rumenjak je povsem kuhan, a brez sivega kolobarja.",
+     "kontrol": "Kakšno stopnjo želiš? Je časovnik nastavljen?",
+     "hedef": "6, 8 ali 10–11 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Prestavi v ledeno vodo",
+     "anlatim": "Ko čas poteče, jajca takoj prestavi v ledeno vodo in jih pusti 2–3 minute. Tako se kuhanje ustavi, jajca pa se lažje lupijo.",
+     "kontrol": "So jajca v ledeni vodi?",
+     "hedef": "2–3 min",
+     "bekle_dk": 2
+    },
+    {
+     "baslik": "Olupi",
+     "anlatim": "Jajce na širšem delu rahlo udari ob pult, da lupina poči, nato pa ga povaljaj med dlanmi, da razpoka. Olupi ga pod tekočo vodo, tako da zajameš tudi kožico pod lupino.",
+     "kontrol": "Se lupina zlahka loči skupaj s kožico?",
+     "bak": true
+    },
+    {
+     "baslik": "Preveri strukturo",
+     "anlatim": "Eno jajce prereži na pol in poglej rumenjak.",
+     "kontrol": "Je rumenjak ravno prav kuhan? Je okrog rumenjaka sivo-zelen kolobar?",
+     "bak": true,
+     "kurtarma": [
+      "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Jajca s tekočim rumenjakom niso popolnoma toplotno obdelana; nosečnice, dojenčki in osebe z oslabljenim imunskim sistemom naj uživajo trdo kuhana jajca."
+   ]
+  },
+  {
+   "id": "serbest",
+   "baslik": "Tvoja jed",
+   "alt": "Povej, kaj kuhaš, in kuhar ti bo stal ob strani",
+   "raf": "",
+   "raflar": [],
+   "seviye": "Her seviye",
+   "sure_dk": 0,
+   "kisi": 0,
+   "renk": "#8C5A2B",
+   "malzemeler": [],
+   "adimlar": [
+    {
+     "baslik": "Opiši svojo jed",
+     "anlatim": "Kuharju povej, kaj pripravljaš, katere sestavine imaš pri roki in kje se ti je zataknilo. Pokaži pult ali lonec v kamero.",
+     "kontrol": "Ugotovi, kaj uporabnik kuha, in razumi njegovo vprašanje. Po potrebi prosi za bližnji posnetek lonca ali sestavin."
+    },
+    {
+     "baslik": "Kuhajta skupaj",
+     "anlatim": "Kuhar te bo vodil korak za korakom. Ko želiš, da si kaj ogleda, približaj kamero ali pritisni gumb Poglej.",
+     "kontrol": "Uporabnika vodi korak za korakom. Kjer je potrebno čakanje, nastavi časovnik."
+    }
+   ]
+  }
+ ],
+ "dil": "sl"
+}

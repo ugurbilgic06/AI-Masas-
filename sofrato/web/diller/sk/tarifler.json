@@ -1,0 +1,6992 @@
+{
+ "surum": 2,
+ "raflar": [
+  {
+   "id": "viral",
+   "ad": "Práve letí",
+   "alt": "Najvyhľadávanejšie recepty tohto týždňa"
+  },
+  {
+   "id": "ev",
+   "ad": "Domáca kuchyňa",
+   "alt": "Jedlá z jedného hrnca, polievky a zelenina na olivovom oleji"
+  },
+  {
+   "id": "kahvalti",
+   "ad": "Raňajky a brunch",
+   "alt": "Vajíčka, lievance, víkendový stôl"
+  },
+  {
+   "id": "tatli",
+   "ad": "Dezerty a pečenie",
+   "alt": "Mliečne, sirupové, krémové"
+  },
+  {
+   "id": "turk",
+   "ad": "Turecká kuchyňa",
+   "alt": "Regionálne špeciality a klasiky"
+  },
+  {
+   "id": "dunya",
+   "ad": "Svetové kuchyne",
+   "alt": "Talianska, francúzska, ázijská"
+  },
+  {
+   "id": "fine",
+   "ad": "Fine dining",
+   "alt": "Šéfkuchárske techniky, plating, príprava mäsa"
+  },
+  {
+   "id": "hamur",
+   "ad": "Pečivo a múčne jedlá",
+   "alt": "Chlieb, börek, pizza"
+  },
+  {
+   "id": "hizli",
+   "ad": "Rýchle a praktické",
+   "alt": "Na stole do 30 minút"
+  },
+  {
+   "id": "saglikli",
+   "ad": "Zdravé a diétne",
+   "alt": "Vegánske, bezlepkové, ľahké"
+  },
+  {
+   "id": "ozel",
+   "ad": "Sviatočný stôl",
+   "alt": "Sviatky, Silvester, pre hostí"
+  },
+  {
+   "id": "kislik",
+   "ad": "Džemy, nakladanie, na zimu",
+   "alt": "To najlepšie v pohári"
+  },
+  {
+   "id": "okul",
+   "ad": "Škola varenia",
+   "alt": "Krátke lekcie techník"
+  }
+ ],
+ "tarifler": [
+  {
+   "id": "menemen",
+   "baslik": "Menemen",
+   "alt": "Paradajková, papriková, dokonale jemná klasika",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 12,
+   "kisi": 2,
+   "renk": "#C8452D",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Panvica 24 – 26 cm",
+    "Drevená varecha",
+    "Nôž a doska na krájanie"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vajcia",
+     "miktar": 4,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "zrelé paradajky",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "stredne veľké",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "špicate zelené papriky",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "maslo alebo olivový olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "soľ",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "čili vločky (pul biber)",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nakrájaj papriku a paradajky",
+     "anlatim": "Papriky nakrájaj na tenké kolieska. Paradajky nakrájaj na malé kocky alebo nastrúhaj a zbav ich šupky.",
+     "kontrol": "Sú kolieska papriky tenké a kúsky paradajok malé?",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj papriky",
+     "anlatim": "Rozohrej panvicu na strednom ohni a pridaj tuk. Papriky opekaj za stáleho miešania 2 – 3 minúty, kým nezmäknú.",
+     "kontrol": "Zmäkli papriky a stmavla ich farba? Nepripaľujú sa im okraje?",
+     "hedef": "2 – 3 min",
+     "bak": true,
+     "kurtarma": [
+      "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Uvar paradajky",
+     "anlatim": "Pridaj paradajky a osoľ ich. Za občasného miešania var 6 – 8 minút, kým sa tekutina neodparí a zmes nezhustne.",
+     "kontrol": "Rozvarili sa paradajky? Zostala na dne panvice hustá omáčka namiesto prebytočnej vody?",
+     "hedef": "6 – 8 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
+      "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
+     ]
+    },
+    {
+     "baslik": "Pridaj vajcia",
+     "anlatim": "Zníž teplotu a rozbi vajcia priamo do panvice. Žĺtky len jemne rozmiešaj – ak budeš miešať málo, zostanú šťavnaté, ak príliš, vysušia sa. Var 2 – 3 minúty.",
+     "kontrol": "Zrazili sa bielky? Nevysušili sa vajcia príliš?",
+     "hedef": "2 – 3 min",
+     "bak": true,
+     "kurtarma": [
+      "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
+     ]
+    },
+    {
+     "baslik": "Servíruj",
+     "anlatim": "Odstráň z ohňa, posyp čili vločkami a podávaj horúce.",
+     "kontrol": "Ukáž tanier do kamery."
+    }
+   ]
+  },
+  {
+   "id": "mercimek-corbasi",
+   "baslik": "Mercimek çorbası",
+   "alt": "Zamatová polievka z červenej šošovice s citrónom",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 40,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D9822B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "3-litrový hrniec",
+    "Ponorný mixér",
+    "Sitko",
+    "Naberačka"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "červená šošovica",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "stredne veľká",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "mrkva",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "zemiak",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "malý, podľa chuti",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "maslo alebo olivový olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "paradajkový alebo paprikový pretlak",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates ya da biber salçası"
+    },
+    {
+     "ad": "horúca voda alebo vývar",
+     "miktar": 6,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da et suyu"
+    },
+    {
+     "ad": "soľ, čierne korenie, rímska rasca",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "citrón",
+     "not": "na servírovanie",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Prepláchni šošovicu",
+     "anlatim": "Šošovicu preplachuj na sitku, kým neodteká úplne číra voda. Skontroluj, či v nej nie sú kamienky.",
+     "kontrol": "Je odtekajúca voda číra?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakrájaj zeleninu",
+     "anlatim": "Cibuľu, mrkvu a zemiak nakrájaj nahrubo. Keďže sa polievka mixuje, na tvare nezáleží, no kúsky by mali byť podobne veľké.",
+     "kontrol": "Sú kúsky približne rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj cibuľu",
+     "anlatim": "V hrnci rozohrej tuk na strednom ohni. Cibuľu opekaj 3 – 4 minúty dosklovita a domäkka. Pridaj mrkvu so zemiakom a restuj ďalšie 2 minúty.",
+     "kontrol": "Zoskolovatie cibuľa a nepripaľuje sa?",
+     "hedef": "3 – 4 min",
+     "bak": true,
+     "kurtarma": [
+      "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Opraž múku a pretlak",
+     "anlatim": "Pridaj múku a miešaj asi 1 minútu, kým sa nerozvonia. Pridaj pretlak a restuj ešte 30 sekúnd.",
+     "kontrol": "Prepojila sa múka s tukom bez hrudiek?",
+     "bak": true,
+     "kurtarma": [
+      "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
+     ]
+    },
+    {
+     "baslik": "Var na miernom ohni",
+     "anlatim": "Pridaj šošovicu a horúcu vodu a premiešaj. Keď zovrie, zníž teplotu, prikry pokrievkou nechajúc malú škáru a var 20 minút.",
+     "kontrol": "Zovrela polievka? Je oheň stlmený a pokrievka pootvorená?",
+     "hedef": "20 min na miernom ohni",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
+      "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Rozmixuj dohladka",
+     "anlatim": "Šošovica a mrkva musia byť úplne mäkké. Vypni sporák, ponorný mixér ponor až na dno hrnca a rozmixuj polievku dohladka.",
+     "kontrol": "Je polievka na lyžici dokonale hladká? Má správne hustú konzistenciu?",
+     "hedef": "dohladka",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
+     ]
+    },
+    {
+     "baslik": "Dochuť",
+     "anlatim": "Dochuť soľou, čiernym korením a rímskou rascou. Ak chceš, prelej na záver trochou masla speneného s čili vločkami. Podávaj s citrónom.",
+     "kontrol": "Ochutnal/a si polievku, je dosť slaná?"
+    }
+   ],
+   "guvenlik": [
+    "Pri mixovaní horúcej polievky drž hlavicu ponorného mixéra ponorenú v tekutine; ak ju vytiahneš, polievka ťa môže oprskať a popáliť."
+   ]
+  },
+  {
+   "id": "firinda-palamut",
+   "baslik": "Pečená makrela atlantická (palamut)",
+   "alt": "Na cibuľovom lôžku, s citrónom, v plnej sezóne",
+   "raf": "turk",
+   "raflar": [
+    "viral"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#3E6E8E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Plech na pečenie",
+    "Papier na pečenie",
+    "Rúra",
+    "Teplomer na mäso (ak máš)"
+   ],
+   "alerjen": [
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "makrela východná (palamut)",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "vyčistená, pozdĺžne rozpolená",
+     "ad_tr": "palamut"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nakrájaná na kolieska",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "paradajka",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "nakrájaná na kolieska",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "zelená paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yeşil biber"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "soľ, čierne korenie, oregano",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik"
+    },
+    {
+     "ad": "rukola a červená cibuľa",
+     "not": "na podávanie, podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "roka ve kırmızı soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rozohrej rúru",
+     "anlatim": "Rúru predhrej na 200 °C, pri teplovzdušnom ohreve na 190 °C. Plech vysteľ papierom na pečenie.",
+     "kontrol": "Zapol/zapla si rúru, je plech pripravený?",
+     "hedef": "200 °C"
+    },
+    {
+     "baslik": "Priprav rybu",
+     "anlatim": "Rybku opláchni studenou vodou a dôkladne osuš papierovou utierkou. Vnútornú stranu osoľ a posyp čiernym korením a oreganom.",
+     "kontrol": "Je ryba suchá? Je zbavená vnútornej blany a zvyškov krvi?",
+     "bak": true
+    },
+    {
+     "baslik": "Vytvor zeleninové lôžko",
+     "anlatim": "Na plech rozlož cibuľu a pokvapkaj ju olivovým olejom. Na ňu polož rybu kožou nadol a pomedzi ňu poukladaj paradajky a papriku.",
+     "kontrol": "Neprekrývajú sa ryby, majú medzi sebou dostatok miesta?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč v rúre",
+     "anlatim": "Plech vlož na strednú mriežku rúry a peč 20 minút.",
+     "kontrol": "Je plech na strednej mriežke?",
+     "hedef": "20 – 25 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Skontroluj prepečenie",
+     "anlatim": "V najhrubšej časti skontroluj mäso vidličkou: ak je biele a ľahko sa oddeľuje od kosti, je hotové. Ak máš teplomer, najhrubšie miesto by malo mať 63 °C.",
+     "kontrol": "Je mäso matne biele a ľahko sa oddeľuje? Koľko ukazuje teplomer?",
+     "hedef": "63 °C",
+     "bak": true,
+     "kurtarma": [
+      "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Servíruj",
+     "anlatim": "Pokvapkaj citrónovou šťavou a podávaj s rukolou a červenou cibuľou.",
+     "kontrol": "Ukáž tanier do kamery."
+    }
+   ],
+   "guvenlik": [
+    "Po manipulácii so surovou rybou si dôkladne umy ruky aj dosku mydlom.",
+    "Stupeň prepečenia nehodnoť len podľa vzhľadu; použi test vidličkou alebo teplomer."
+   ]
+  },
+  {
+   "id": "iki-kisilik-pankek",
+   "baslik": "Lievance pre 2 osoby",
+   "alt": "Nadýchané, jemné, 6 kusov",
+   "raf": "kahvalti",
+   "raflar": [
+    "viral",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 14,
+   "kisi": 2,
+   "renk": "#D9A43B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Miska",
+    "Metlička na šľahanie",
+    "Panvica s nepriľnavým povrchom",
+    "Obracačka",
+    "Naberačka"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "hladká múka",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vajce",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "krupicový cukor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "kypriaci prášok",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "rozpustené maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "trochu navyše na panvicu",
+     "ad_tr": "eritilmiş tereyağı"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "med alebo ovocie",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "bal ya da meyve"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zmiešaj suché ingrediencie",
+     "anlatim": "V miske zmiešaj múku, cukor, kypriaci prášok a soľ.",
+     "kontrol": "Nezostali žiadne hrudky?"
+    },
+    {
+     "baslik": "Priprav cesto",
+     "anlatim": "V strede urob jamku. Pridaj vajce, mlieko a rozpustené maslo. Metličkou miešaj len toľko, kým sa suroviny nespoja; pár malých hrudiek môže zostať.",
+     "kontrol": "Je konzistencia hustá, ale tekutá? Steká z lyžice ako stuha?",
+     "hedef": "husté, tekuté",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa 1-2 kaşık süt ekle.",
+      "Çok sulu olduysa 1 kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "Nechaj cesto odpočívať",
+     "anlatim": "Nechaj cesto 5 minút odpočívať. Medzitým rozohrej panvicu na miernom až strednom ohni.",
+     "kontrol": "Je panvica na sporáku a plameň stredne slabý?",
+     "hedef": "5 min",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "Nalej prvý lievanec",
+     "anlatim": "Panvicu potri trochou masla, prebytok zotri papierovou utierkou. Nalej malú naberačku cesta. Keď na povrchu začnú praskať bublinky a okraje zmatnejú, otoč ho, približne po 1,5 až 2 minútach.",
+     "kontrol": "Popraskali bublinky a zanechali malé dierky? Zmatneli okraje?",
+     "hedef": "bublinky",
+     "bak": true,
+     "kurtarma": [
+      "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
+      "Çevirirken dağılıyorsa biraz daha bekle."
+     ]
+    },
+    {
+     "baslik": "Opeč druhú stranu",
+     "anlatim": "Po otočení opekaj ešte 1 minútu a prelož na tanier. Rovnakým spôsobom pokračuj so zvyšným cestom.",
+     "kontrol": "Sú obe strany zlatisté?",
+     "bak": true
+    },
+    {
+     "baslik": "Servíruj",
+     "anlatim": "Podávaj s medom alebo ovocím.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ]
+  },
+  {
+   "id": "karnabahar-yemegi",
+   "baslik": "Dusený karfiol na paradajkách",
+   "alt": "S paradajkovým pretlakom, olivovým olejom, zimná klasika",
+   "raf": "ev",
+   "raflar": [
+    "viral",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 14,
+   "kisi": 4,
+   "renk": "#8A8F3C",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Široký hrniec",
+    "Nôž a doska na krájanie",
+    "Drevená varecha"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "karfiol",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "stredne veľký",
+     "ad_tr": "karnabahar"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zemiaky",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "voliteľné",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "soľ, čierne korenie, čili vločky",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Očisti karfiol",
+     "anlatim": "Odstráň listy a karfiol rozober na ružičky. Väčšie ružičky prekroj na polovicu, aby boli všetky približne rovnako veľké. Umy a nechaj odkvapkať.",
+     "kontrol": "Sú kúsky rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj cibuľu",
+     "anlatim": "Cibuľu nakrájaj na kocky. V hrnci na olivovom oleji ju na strednom ohni restuj 4–5 minút dozlatista.",
+     "kontrol": "Je cibuľa zlatistá a nepripaľuje sa?",
+     "hedef": "4–5 min",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj pretlak",
+     "anlatim": "Pridaj paradajkový pretlak a restuj 1 minútu, kým sa nerozvonia.",
+     "kontrol": "Prepojil sa pretlak s olejom a stmavla jeho farba?",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Pridaj zeleninu",
+     "anlatim": "Pridaj karfiol a na kocky nakrájané zemiaky, miešaj 2 minúty. Pridaj soľ, čierne korenie a čili vločky.",
+     "kontrol": "Je zelenina obalená pretlakom?",
+     "bak": true
+    },
+    {
+     "baslik": "Dus na miernom ohni",
+     "anlatim": "Prilej horúcu vodu. Keď zovrie, zníž plameň a prikryté dus 20 minút.",
+     "kontrol": "Siaha voda do polovice zeleniny? Je plameň mierny?",
+     "hedef": "20 min",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Su çok azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Skontroluj uvarenie",
+     "anlatim": "Ak špička noža ľahko prejde hlúbikom karfiolu, je hotový. Odstav zo sporáka skôr, než sa začne rozpadať, a nechaj 10 minút odstáť.",
+     "kontrol": "Zmäkol karfiol bez toho, aby sa rozpadol?",
+     "bak": true,
+     "kurtarma": [
+      "Hâlâ sertse 5 dakika daha pişir."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "baslik": "Sütlaç",
+   "alt": "Pripravený v hrnci, krémový, so škoricou",
+   "raf": "tatli",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 6,
+   "renk": "#B8925A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Hrniec s hrubým dnom",
+    "Drevená varecha",
+    "Malá miska",
+    "Servírovacie misky"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "ryža",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "guľatozrnná",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "voda",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 1,
+     "birim": "litre",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "krupicový cukor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "ryžová múka alebo škrob",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pirinç unu ya da nişasta"
+    },
+    {
+     "ad": "studená voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "na rozmiešanie ryžovej múky",
+     "ad_tr": "soğuk su"
+    },
+    {
+     "ad": "vanilín",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "voliteľné",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "škorica",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Uvar ryžu",
+     "anlatim": "Ryžu prepláchni. V hrnci ju var s 1,5 pohárom vody na miernom ohni, kým nevsiakne všetku vodu.",
+     "kontrol": "Odparila sa voda a ryža zmäkla?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Pridaj mlieko",
+     "anlatim": "Prilej mlieko a za stáleho miešania priveď na strednom ohni do varu.",
+     "kontrol": "Začalo mlieko vrieť? Nekypí?",
+     "bak": true,
+     "kurtarma": [
+      "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Var na miernom ohni",
+     "anlatim": "Keď zovrie, zníž plameň. Za občasného premiešania až o dno var 15 minút.",
+     "kontrol": "Je plameň mierny?",
+     "hedef": "15 min, občas premiešaj",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "Pridaj cukor",
+     "anlatim": "Pridaj cukor a za stáleho miešania var ešte 5 minút.",
+     "kontrol": "Rozpustil sa cukor?"
+    },
+    {
+     "baslik": "Zahusti",
+     "anlatim": "Ryžovú múku dohladka rozmiešaj v studenej vode. Za stáleho miešania ju tenkým prúdom vlievaj do hrnca. Var ešte 5 minút, kým puding nezhustne.",
+     "kontrol": "Obalí sütlaç zadnú stranu lyžice?",
+     "hedef": "nech pokryje lyžicu",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
+     ]
+    },
+    {
+     "baslik": "Rozdeľ do misiek",
+     "anlatim": "Vmiešaj vanilín a odstav zo sporáka. Rozdeľ do misiek, nechaj vychladnúť na izbovú teplotu a potom vlož do chladničky. Podávaj posypané škoricou.",
+     "kontrol": "Ukáž misky na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Kým mlieko vrie, neodchádzaj od hrnca; môže ľahko vykypieť."
+   ]
+  },
+  {
+   "id": "carbonara",
+   "baslik": "Špagety carbonara",
+   "alt": "Hodvábna omáčka s vajcom, bez smotany",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 25,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#B07A2E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Veľký hrniec",
+    "Široká panvica",
+    "Miska",
+    "Kliešte na cestoviny"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "špagety",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "údené hovädzie alebo slanina",
+     "miktar": 100,
+     "birim": "g",
+     "not": "originál je guanciale",
+     "ad_tr": "dana füme ya da pastırma"
+    },
+    {
+     "ad": "žĺtok",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "celé vajce",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "bütün yumurta"
+    },
+    {
+     "ad": "nastrúhané pecorino alebo parmezán",
+     "miktar": 50,
+     "birim": "g",
+     "ad_tr": "rendelenmiş pecorino ya da parmesan"
+    },
+    {
+     "ad": "čerstvo namleté čierne korenie",
+     "not": "veľa",
+     "olcekleme": false,
+     "ad_tr": "taze çekilmiş karabiber"
+    },
+    {
+     "ad": "soľ",
+     "not": "do vody na cestoviny",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Daj zovrieť vodu",
+     "anlatim": "Vo veľkom hrnci priveď vodu do varu a osoľ ju.",
+     "kontrol": "Vrie voda prudkým varom?",
+     "bak": true
+    },
+    {
+     "baslik": "Vyšľahaj omáčku",
+     "anlatim": "V miske vyšľahaj žĺtky, celé vajce a väčšinu syra. Pridaj veľa čierneho korenia.",
+     "kontrol": "Je zmes hustá a hladká ako krém?",
+     "bak": true
+    },
+    {
+     "baslik": "Opeč mäso",
+     "anlatim": "Mäso nakrájaj na prúžky. Daj ho do studenej panvice a na strednom ohni opekaj 4–5 minút, kým nepustí tuk a okraje nebudú chrumkavé. Vypni sporák.",
+     "kontrol": "Sú okraje chrumkavé a nepripálené?",
+     "hedef": "4–5 min",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar cestoviny",
+     "anlatim": "Špagety uvar o 1 minútu kratšie, než je uvedené na obale. Pred scedením si odlož 1 hrnček vody z cestovín.",
+     "kontrol": "Odložil/a si si vodu z cestovín?",
+     "hedef": "čas z obalu - 1 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Spoj omáčku",
+     "anlatim": "Prelož špagety do panvice, sporák nechaj vypnutý. Pridaj 2–3 lyžice vody z cestovín a premiešaj. Počkaj 30 sekúnd, vlej vaječnú zmes a rýchlo miešaj. Podľa potreby pridaj ďalšiu vodu z cestovín, kým nevznikne krémová konzistencia.",
+     "kontrol": "Je omáčka krémová? Nezrazili sa vajcia?",
+     "hedef": "krémová, bez hrudiek",
+     "bak": true,
+     "kurtarma": [
+      "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
+      "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
+     ]
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Posyp zvyšným syrom, čiernym korením a ihneď podávaj.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Vajcia v omáčke nie sú úplne prevarené. Pre tehotné ženy a osoby so zníženou imunitou sa odporúča vajcia dôkladne tepelne upraviť."
+   ]
+  },
+  {
+   "id": "tereyagli-antrikot",
+   "baslik": "Entrecôte na masle",
+   "alt": "Opečená kôrka, prepečenie presne podľa teba",
+   "raf": "fine",
+   "raflar": [],
+   "seviye": "Usta",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 2,
+   "renk": "#7A2E2A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Liatinová panvica alebo panvica s hrubým dnom",
+    "Kliešte",
+    "Teplomer na mäso",
+    "Lyžica"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "entrecôte (vysoká roštenka)",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "hrúbka 2,5–3 cm",
+     "ad_tr": "antrikot"
+    },
+    {
+     "ad": "slnečnicový alebo repkový olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "ayçiçek ya da kanola yağı"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "roztlačený",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "rozmarín alebo tymian",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "biberiye ya da kekik"
+    },
+    {
+     "ad": "hrubozrnná soľ a čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav mäso",
+     "anlatim": "Mäso vyber z chladničky aspoň 20 minút pred prípravou. Papierovou utierkou ho dôkladne osuš a z oboch strán výdatne osoľ.",
+     "kontrol": "Je povrch mäsa suchý?",
+     "hedef": "aspoň 20 min",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Rozpáľ panvicu",
+     "anlatim": "Panvicu poriadne rozohrej na silnom ohni a pridaj olej. Keď sa olej zvlní a začne z neho jemne stúpať dym, je pripravená.",
+     "kontrol": "Vlní sa olej a stúpa jemný dym?",
+     "bak": true
+    },
+    {
+     "baslik": "Mäso prudko opeč",
+     "anlatim": "Vlož mäso do panvice a 2–3 minúty ním vôbec nehýb. Keď sa zospodu vytvorí tmavohnedá kôrka, otoč ho a opekaj z druhej strany 2 minúty.",
+     "kontrol": "Je kôrka tmavá a rovnomerná?",
+     "hedef": "tmavá kôrka",
+     "bak": true,
+     "kurtarma": [
+      "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
+      "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "Prelievaj maslom",
+     "anlatim": "Zníž plameň na stredný stupeň. Pridaj maslo, cesnak a rozmarín. Panvicu mierne nakloň a peniace maslo lyžicou 1–2 minúty prelievaj cez mäso.",
+     "kontrol": "Penie maslo bez toho, aby sa pálilo?",
+     "bak": true
+    },
+    {
+     "baslik": "Zmeraj teplotu",
+     "anlatim": "Z boku vpichni teplomer do najhrubšej časti mäsa. Medium rare: 52–55 °C, medium: 57–60 °C, well done: 63 °C a viac. Po dosiahnutí požadovanej teploty mäso vyber z panvice.",
+     "kontrol": "Koľko ukazuje teplomer?",
+     "hedef": "požadovaná teplota v °C",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj odpočinúť a nakrájaj",
+     "anlatim": "Mäso prelož na tanier a nechaj ho 5 minút odpočívať. Potom ho nakrájaj kolmo na svalové vlákna.",
+     "kontrol": "Ukáž rez na kameru.",
+     "hedef": "5 min",
+     "bekle_dk": 5,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Stupeň prepečenia sa neodhaduje podľa vzhľadu; používa sa teplomer. Bezpečné odporúčanie je najmenej 63 °C.",
+    "Ak sa rozpálený olej vznieti, nelej naň vodu: prikry ho pokrievkou a vypni sporák."
+   ]
+  },
+  {
+   "id": "tiramisu-bardak",
+   "baslik": "Tiramisu v pohári",
+   "alt": "Bez vajec, s mascarpone, 4 porcie",
+   "raf": "tatli",
+   "raflar": [
+    "viral",
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6B4A35",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Šľahač",
+    "Dve misky",
+    "Stierka",
+    "4 poháre alebo misky",
+    "Jemné sitko"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mascarpone",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "mascarpone"
+    },
+    {
+     "ad": "studená smotana na šľahanie",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "soğuk sıvı krema"
+    },
+    {
+     "ad": "práškový cukor",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pudra şekeri"
+    },
+    {
+     "ad": "silné espresso alebo silná káva",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "vychladnutá",
+     "ad_tr": "demli espresso ya da sert kahve"
+    },
+    {
+     "ad": "dlhé piškóty",
+     "miktar": 12,
+     "birim": "adet",
+     "ad_tr": "kedi dili bisküvi"
+    },
+    {
+     "ad": "kakao",
+     "not": "na servírovanie",
+     "olcekleme": false,
+     "ad_tr": "kakao"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nechaj vychladnúť kávu",
+     "anlatim": "Priprav kávu a nechaj ju úplne vychladnúť. Horúca káva by piškóty rozmočila.",
+     "kontrol": "Je káva vychladnutá?"
+    },
+    {
+     "baslik": "Vyšľahaj smotanu",
+     "anlatim": "Studenú smotanu vyšľahaj mixérom na mäkké špičky.",
+     "kontrol": "Keď vytiahneš metličku, ohýba sa špička mierne nadol?",
+     "hedef": "mäkké špičky",
+     "bak": true,
+     "kurtarma": [
+      "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
+     ]
+    },
+    {
+     "baslik": "Vmiešaj mascarpone",
+     "anlatim": "V druhej miske vymiešaj mascarpone s práškovým cukrom stierkou dohladka. Na dvakrát opatrne vmiešaj vyšľahanú smotanu tak, aby nespadla.",
+     "kontrol": "Je zmes hladká a nadýchaná?",
+     "bak": true
+    },
+    {
+     "baslik": "Namoč piškóty",
+     "anlatim": "Piškóty na 1–2 sekundy ponor do kávy a hneď ich vyber. Ulož ich na dno pohárov.",
+     "kontrol": "Nie sú piškóty príliš premočené?",
+     "bak": true,
+     "kurtarma": [
+      "Çok ıslandıysa sonrakileri daha kısa batır."
+     ]
+    },
+    {
+     "baslik": "Navrstvi poháre",
+     "anlatim": "Navrch daj vrstvu krému, potom ďalšiu vrstvu piškót a zakonči krémom.",
+     "kontrol": "Sú vrstvy úhľadné?",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj odležať",
+     "anlatim": "Nechaj chladiť v chladničke aspoň 4 hodiny. Pred podávaním popráš kakao cez sitko.",
+     "kontrol": "Ukáž poháre na kameru."
+    }
+   ]
+  },
+  {
+   "id": "sogan-dograma",
+   "baslik": "Krájanie cibule",
+   "alt": "Na kocky ako šéfkuchár, s bezpečnými prstami",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 8,
+   "aktif_dk": 8,
+   "kisi": 1,
+   "renk": "#5E7A3A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "Ostrý kuchársky nôž",
+    "Doska na krájanie",
+    "Vlhčená utierka"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "kuru soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zaisti dosku",
+     "anlatim": "Pod dosku na krájanie daj vlhkú utierku, aby sa nešmýkala. Uisti sa, že máš ostrý nôž; tupý nôž sa ľahko skĺzne a poreže ťa.",
+     "kontrol": "Je doska stabilná a nešmýka sa?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozkroj a ošúp",
+     "anlatim": "Zrež vrchnú časť cibule, ale koreňovú časť ponechaj. Rozkroj ju pozdĺžne cez koreň na polovicu a ošúp šupku.",
+     "kontrol": "Zostala koreňová časť neporušená?",
+     "bak": true
+    },
+    {
+     "baslik": "Pazúrový úchop",
+     "anlatim": "Končeky prstov druhej ruky zahni dovnútra ako pazúr; kĺby prstov tak bezpečne vedú čepeľ noža. Palec drž bezpečne za ostatnými prstami.",
+     "kontrol": "Sú končeky prstov zahnuté dovnútra?",
+     "bak": true
+    },
+    {
+     "baslik": "Zvislé zárezy",
+     "anlatim": "Polož polovicu cibule plochou stranou nadol. Urob do nej tenké zvislé zárezy smerom ku koreňu, ale koreň neprerež.",
+     "kontrol": "Sú zárezy rovnomerne od seba a koreň drží pokope?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakrájaj na kocky",
+     "anlatim": "Teraz krájaj kolmo na zárezy od špičky ku koreňu na jemné plátky; budú ti vznikať úhľadné malé kocky. Keď prídeš ku koreňu, zastav.",
+     "kontrol": "Sú kocky približne rovnako veľké?",
+     "hedef": "rovnomerné kocky",
+     "bak": true
+    },
+    {
+     "baslik": "Ukáž výsledok",
+     "anlatim": "Nakrájanú cibuľu ukáž zblízka na kameru, aby šéfkuchár mohol skontrolovať jej veľkosť.",
+     "kontrol": "Sú kúsky rovnomerne nakrájané?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nikdy nevystrkuj končeky prstov pred čepeľ noža.",
+    "Padajúci nôž sa nikdy nepokúšaj chytiť; radšej uskoč dozadu."
+   ]
+  },
+  {
+   "id": "spoonful",
+   "baslik": "Spoonful",
+   "alt": "Kakaový korpus, pudingový krém a ganache: vrstvený dezert na lyžičky",
+   "raf": "viral",
+   "raflar": [
+    "tatli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 75,
+   "aktif_dk": 40,
+   "kisi": 8,
+   "renk": "#5A3A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Zapekacia misa z jánskeho skla (20x30 cm)",
+    "Mixér alebo metlička na šľahanie",
+    "Stredne veľký hrniec",
+    "Žiaruvzdorná miska"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vajce",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "na korpus",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "na korpus",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "na korpus",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "na korpus",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kakao",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "kypriaci prášok do pečiva",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "na krém",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "not": "na krém",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "na krém",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kukuričný škrob",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "vaječný žĺtok",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "na krém",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "vanilínový cukor",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "studené mlieko",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "na pokvapkanie korpusu",
+     "ad_tr": "soğuk süt"
+    },
+    {
+     "ad": "horká čokoláda",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "smotana na šľahanie",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vyšľahaj vajcia s cukrom",
+     "anlatim": "Rúru predhrej na 170 °C. Vajcia s cukrom šľahaj 4–5 minút, kým zmes nezosvetlí a nenapení sa.",
+     "kontrol": "Je zmes svetlá a nadýchaná?",
+     "hedef": "4–5 min, svetlá farba",
+     "bak": true
+    },
+    {
+     "baslik": "Dokonči cesto na korpus",
+     "anlatim": "Pridaj mlieko a olej a premiešaj. Preosej múku, kakao a kypriaci prášok a varechou vymiešaj dohladka bez hrudiek. Nalej do vymastenej zapekacej misy.",
+     "kontrol": "Je cesto tekuté a bez hrudiek?",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
+     ]
+    },
+    {
+     "baslik": "Upeč korpus",
+     "anlatim": "Peč pri 170 °C približne 25–30 minút. Keď špáradlo zapichnuté do stredu vyjde suché, korpus je hotový. Vyber z rúry a nechaj vychladnúť na izbovú teplotu.",
+     "kontrol": "Vyšlo špáradlo úplne suché?",
+     "hedef": "25–30 min",
+     "bekle_dk": 25,
+     "bak": true,
+     "kurtarma": [
+      "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Uvar pudingový krém",
+     "anlatim": "V hrnci za studena metličkou rozmiešaj mlieko, cukor, múku, škrob a žĺtok. Za stáleho miešania var na strednom ohni 8–10 minút, kým krém nezhustne a nezačne bublať. Odstav z ohňa a vmiešaj maslo a vanilku.",
+     "kontrol": "Obalí krém zadnú stranu lyžice a je úplne hladký bez hrudiek?",
+     "hedef": "obalí lyžicu",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
+     ]
+    },
+    {
+     "baslik": "Polej korpus a navrstvi krém",
+     "anlatim": "Vlažný korpus nechaj v mise a lyžicou ho rovnomerne polej studeným mliekom. Hneď nato nalej horúci pudingový krém a povrch uhlaď stierkou.",
+     "kontrol": "Nasiakol korpus mliekom rovnomerne a je krém pekne uhladený?",
+     "bak": true
+    },
+    {
+     "baslik": "Priprav ganache",
+     "anlatim": "Čokoládu nasekaj nadrobno a vlož do misky. Smotanu zohrej, kým na okrajoch nezačne jemne bublať, ale nevar ju. Nalej ju na čokoládu, nechaj 2 minúty bez miešania postáť a potom pomaly vymiešaj od stredu k okrajom dohladka.",
+     "kontrol": "Je ganache lesklá a dokonale hladká?",
+     "hedef": "lesklá, hladká",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
+      "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
+     ]
+    },
+    {
+     "baslik": "Nalej ganache a nechaj odležať",
+     "anlatim": "Polevu ganache nalej na pudingovú vrstvu a jemným potrasením misy ju rovnomerne rozotrite. Po vychladnutí na izbovú teplotu vlož do chladničky. Nechaj chladiť aspoň 3 hodiny a podávaj naberaním na lyžice.",
+     "kontrol": "Pokryla ganache celý povrch? Ukáž zapekaciu misu na kameru.",
+     "hedef": "aspoň 3 hodiny v chladničke",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri nalievaní horúcej smotany a pudingového krému lejte smerom od seba; pri vyšplechnutí hrozí popálenie."
+   ]
+  },
+  {
+   "id": "balli-susamli-tavuk",
+   "baslik": "Kuracie kúsky na mede a sezame",
+   "alt": "S chrumkavou kôrkou a lesklou omáčkou za 25 minút",
+   "raf": "viral",
+   "raflar": [
+    "hizli",
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C9822E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká panvica",
+    "Miska",
+    "Papierové utierky"
+   ],
+   "alerjen": [
+    "susam",
+    "soya",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kuracie prsia",
+     "miktar": 400,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "kukuričný škrob",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "nastrúhaný",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "med",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "sójová omáčka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "jablčný ocot",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma sirkesi"
+    },
+    {
+     "ad": "voda",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "sezamové semienka",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "susam"
+    },
+    {
+     "ad": "jarná cibuľka",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "soľ a čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    },
+    {
+     "ad": "ryža alebo rezance",
+     "not": "na podávanie, voliteľné",
+     "olcekleme": false,
+     "ad_tr": "pilav ya da erişte"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nakrájaj a obaľ kura",
+     "anlatim": "Kuracie mäso nakrájaj na 2–3 cm kocky a osuš papierovou utierkou. Pridaj soľ, čierne korenie a škrob a premiešaj tak, aby bol každý kúsok jemne a rovnomerne obalený.",
+     "kontrol": "Je každý kúsok jemne a rovnomerne obalený bez suchých hrudiek škrobu?",
+     "bak": true
+    },
+    {
+     "baslik": "Priprav omáčku",
+     "anlatim": "V miske vymiešaj med, sójovú omáčku, ocot, cesnak a vodu.",
+     "kontrol": "Rozpustil sa med a je omáčka pekne tekutá?"
+    },
+    {
+     "baslik": "Opeč kuracie kúsky",
+     "anlatim": "Panvicu rozpáľ na stredne silnom ohni a pridaj olej. Kúsky mäsa poukladaj v jednej vrstve a opekaj 3 minúty bez hýbania. Otoč a opekaj ďalšie 2–3 minúty. Ak je panvica plná, opeč mäso na dve dávky.",
+     "kontrol": "Sú kúsky mäsa zlatisté a nie je panvica príliš preplnená?",
+     "hedef": "zlatistá farba, 5–6 min",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
+      "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "Skontroluj prepečenie",
+     "anlatim": "Najhrubší kúsok rozkroj na polovicu: vnútro musí byť úplne biele a šťava číra. Ak máš teplomer, vnútorná teplota by mala byť 74 °C.",
+     "kontrol": "Nie je mäso na reze ružové?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse 2 dakika daha çevir."
+     ]
+    },
+    {
+     "baslik": "Obal v lesklej omáčke",
+     "anlatim": "Zníž plameň na stredný stupeň. Do panvice nalej omáčku a za stáleho miešania var 1–2 minúty, kým nezhustne a neobalí mäso do lesklej glazúry.",
+     "kontrol": "Zhustla omáčka a pekne obalila mäso?",
+     "hedef": "lesklá, hustá omáčka",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
+      "Sos sulu kaldıysa 30 saniye daha kaynat."
+     ]
+    },
+    {
+     "baslik": "Posyp sezamom a podávaj",
+     "anlatim": "Posyp sezamovými semienkami a na jemno nakrájanou jarnou cibuľkou. Ihneď podávaj s ryžou alebo rezancami.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Kuracie mäso musí byť úplne prepečené: v najhrubšej časti musí dosiahnuť 74 °C a vo vnútri nesmie zostať ružové.",
+    "Dosku na krájanie a nôž, ktoré prišli do kontaktu so surovým kuracím mäsom, pred krájaním zeleniny dôkladne umy."
+   ]
+  },
+  {
+   "id": "kadinbudu-kofte",
+   "baslik": "Kadınbudu köfte",
+   "alt": "S ryžou, obalené vo vajíčku, jemnučké",
+   "raf": "viral",
+   "raflar": [
+    "turk",
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 40,
+   "kisi": 4,
+   "renk": "#9C5B34",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Malý hrniec",
+    "Široká panvica",
+    "Hlboká misa",
+    "Papierové utierky"
+   ],
+   "alerjen": [
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "mleté hovädzie mäso",
+     "miktar": 500,
+     "birim": "g",
+     "not": "stredne tučné",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "ryža",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "not": "baldo alebo guľatozrnná",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "nastrúhaná",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "petržlenová vňať",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "vajcia",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "jedno do zmesi, dve na obalenie",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "múka",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "na obalenie",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "soľ, čierne korenie, rímska rasca",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "rastlinný olej",
+     "not": "toľko, aby pokryl dno panvice do výšky 1 cm",
+     "olcekleme": false,
+     "ad_tr": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Uvar ryžu",
+     "anlatim": "Ryžu prepláchni a var v 1 pohári vody 10–12 minút. Sceď a nechaj vychladnúť.",
+     "kontrol": "Zmäkla ryža bez toho, aby sa rozvarila na kašu?",
+     "hedef": "10–12 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Opeč polovicu mletého mäsa",
+     "anlatim": "Polovicu mletého mäsa opekaj na panvici 6–8 minút, kým nepustí a znova nevtiahne šťavu, a nechaj vychladnúť. Jemnosť fašírok kadınbudu pochádza práve z kombinácie napoly tepelne upraveného a surového mäsa.",
+     "kontrol": "Odparila sa z mäsa všetka šťava? Nezostali v ňom veľké hrudky?",
+     "hedef": "nech sa tekutina odparí",
+     "bak": true,
+     "kurtarma": [
+      "Kıyma topaklanıyorsa tahta kaşıkla ez."
+     ]
+    },
+    {
+     "baslik": "Vymieste zmes",
+     "anlatim": "Z cibule vytlač prebytočnú šťavu. Opečené aj surové mäso, ryžu, cibuľu, nasekanú petržlenovú vňať, 1 vajce a koreniny mieste 3–4 minúty.",
+     "kontrol": "Spojila sa zmes pekne dokopy? Nerozpadáva sa?",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
+     ]
+    },
+    {
+     "baslik": "Vytvaruj fašírky",
+     "anlatim": "Navlhči si ruky a odoberaj kúsky vo veľkosti vajca. Vytvaruj oválne, mierne sploštené fašírky s hrúbkou približne 2 cm.",
+     "kontrol": "Majú fašírky rovnakú veľkosť a hrúbku?",
+     "bak": true
+    },
+    {
+     "baslik": "Obaľ v múke a vajci",
+     "anlatim": "Zvyšné 2 vajcia rozšľahaj so štipkou soli. Fašírky obaľ najprv v múke, potom vo vajci a nechaj prebytočné vajíčko odkvapkať.",
+     "kontrol": "Je vrstva obalu tenká a rovnomerná?",
+     "bak": true
+    },
+    {
+     "baslik": "Vysmaž",
+     "anlatim": "Olej rozohrej na strednom ohni; kvapka vajíčka v ňom musí okamžite zasyčať. Fašírky smaž z každej strany 3–4 minúty dozlatista a prelož ich na papierové utierky.",
+     "kontrol": "Majú zlatistú farbu? Nie je olej príliš horúci?",
+     "hedef": "3–4 min z každej strany",
+     "bak": true,
+     "kurtarma": [
+      "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
+      "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
+     ]
+    },
+    {
+     "baslik": "Skontroluj prepečenie",
+     "anlatim": "Prvú fašírku prekroj na polovicu: vo vnútri nesmie zostať ružová. Ak máš teplomer, stred by mal mať aspoň 71 °C.",
+     "kontrol": "Je rez bez ružových miest?",
+     "hedef": "71 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Fašírky vkladaj do rozpáleného oleja smerom od seba; olej môže prskať.",
+    "Ak sa rozpálený olej vznieti, nikdy ho nehas vodou: prikry ho pokrievkou a vypni sporák.",
+    "Polovica mletého mäsa ide do zmesi surová; nepodávaj fašírky, kým nie sú v strede úplne prepečené."
+   ]
+  },
+  {
+   "id": "tepsi-ekmegi",
+   "baslik": "Tepsi ekmeği",
+   "alt": "Bez miesenia, nadýchaný, s černuškou",
+   "raf": "viral",
+   "raflar": [
+    "hamur"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 120,
+   "aktif_dk": 20,
+   "kisi": 6,
+   "renk": "#C49A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká misa",
+    "Plech na pečenie (približne 30x40 cm)",
+    "Potravinová fólia alebo čistá utierka",
+    "Mriežka na chladnutie"
+   ],
+   "alerjen": [
+    "gluten",
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vlažná voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "sušené droždie",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "približne 500 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 6,
+     "birim": "yemek kaşığı",
+     "not": "2 lyžice do cesta, zvyšok na plech a povrch",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "černuška a sezam",
+     "not": "na posypanie",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ve susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktivuj droždie",
+     "anlatim": "Zohrej vodu tak, aby bola vlažná a nepálila na prste. Pridaj droždie a cukor, premiešaj a nechaj 5 minút postáť.",
+     "kontrol": "Vytvorila sa na povrchu pena?",
+     "hedef": "5 min, pena",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
+     ]
+    },
+    {
+     "baslik": "Vymiešaj cesto",
+     "anlatim": "Pridaj múku, soľ a 2 lyžice olivového oleja. Miešaj varechou, kým nezmiznú suché miesta múky. Nemusíš miesiť; cesto má byť lepkavé a mäkké.",
+     "kontrol": "Nezostala suchá múka? Je cesto lepkavé a mäkké?",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj vykysnúť",
+     "anlatim": "Misu prikry. Nechaj kysnúť na teplom mieste 45–60 minút, kým cesto nezdvojnásobí svoj objem.",
+     "kontrol": "Zdvojnásobilo cesto svoj objem? Má na povrchu bublinky?",
+     "hedef": "dvojnásobný objem, 45–60 min",
+     "bekle_dk": 45,
+     "bak": true,
+     "kurtarma": [
+      "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
+     ]
+    },
+    {
+     "baslik": "Rozotri na plech",
+     "anlatim": "Plech potri 2 lyžicami olivového oleja. Naolejovanými rukami prelož cesto na plech a jemne ho roztlač smerom k okrajom. Nechaj ešte 20 minút odpočívať. Medzitým predhrej rúru na 220 °C.",
+     "kontrol": "Pokrýva cesto celý plech až do rohov?",
+     "hedef": "20 min odpočinku",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
+     ]
+    },
+    {
+     "baslik": "Prstami urob jamky",
+     "anlatim": "Konce prstov namoč do oleja a po celom ceste povtláčaj jamky až ku dnu. Pokvapkaj zvyšným olejom a posyp černuškou a sezamom.",
+     "kontrol": "Sú jamky rovnomerne rozmiestnené po celom povrchu?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Peč pri 220 °C 20–25 minút, kým povrch nezíska zlatistú farbu.",
+     "kontrol": "Je povrch zlatistý? Znie chlieb pri poklepaní na spodok duto?",
+     "hedef": "20–25 min, zlatistá farba",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
+     ]
+    },
+    {
+     "baslik": "Nechaj vychladnúť a nakrájaj",
+     "anlatim": "Chlieb nechaj 10 minút chladnúť na mriežke a potom ho nakrájaj na štvorce.",
+     "kontrol": "Ukáž striedku na kameru: je pekne pórovitá?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri vyberaní plechu z rúry použi kuchynské chňapky."
+   ]
+  },
+  {
+   "id": "kuru-fasulye",
+   "baslik": "Kuru fasulye",
+   "alt": "S paradajkovo-paprikovým pretlakom, maslom, ako z reštaurácie",
+   "raf": "ev",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#B5552F",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "4-litrový hrniec",
+    "Sitko"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "suchá fazuľa",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "namočená cez noc",
+     "ad_tr": "kuru fasulye"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "špicatá zelená paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "papriková pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "soľ, čierne korenie, čili vločky pul biber",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Predvar fazuľu",
+     "anlatim": "Vodu z fazule namočenej cez noc zlej. Zalej ju čerstvou vodou, priveď do varu, povar 10 minút a sceď. Vďaka tomu bude menej nadúvať.",
+     "kontrol": "Vrie voda? Zobral/a si penu?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "kurtarma": [
+      "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
+     ]
+    },
+    {
+     "baslik": "Orestuj cibuľu a papriku",
+     "anlatim": "V hrnci rozohrej maslo a olej. Na kocky nakrájanú cibuľu opekaj 4–5 minút, pridaj nakrájanú papriku a restuj ďalšie 2 minúty.",
+     "kontrol": "Zosklovatela cibuľa bez pripálenia?",
+     "hedef": "4–5 min",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj pretlaky",
+     "anlatim": "Pridaj paradajkový pretlak a paprikovú pastu a opekaj 1–2 minúty, kým sa nerozvonia.",
+     "kontrol": "Spojil sa pretlak s tukom a zhustol?",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Pridaj fazuľu a vodu",
+     "anlatim": "Pridaj fazuľu a premiešaj. Zalej horúcou vodou tak, aby siahala približne dva prsty nad fazuľu. Soľ zatiaľ nepridávaj, fazuľa by stvrdla.",
+     "kontrol": "Siaha voda dva prsty nad fazuľu?",
+     "bak": true
+    },
+    {
+     "baslik": "Var na miernom ohni",
+     "anlatim": "Keď zmes zovrie, zníž plameň. Prikry pokrievkou a var 60–75 minút, kým fazuľa nezmäkne tak, že sa dá roztlačiť prstami.",
+     "kontrol": "Je plameň nízky? Neodparilo sa priveľa vody?",
+     "hedef": "60–75 min",
+     "bekle_dk": 60,
+     "kurtarma": [
+      "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
+     ]
+    },
+    {
+     "baslik": "Dochuť a uprav hustotu",
+     "anlatim": "Jedno zrnko roztlač medzi prstami; ak sa ľahko poddá, je uvarené. Pridaj soľ, čierne korenie a čili vločky a povar ešte 5 minút. Šťava by mala byť pekne hustá.",
+     "kontrol": "Je fazuľa mäkká a omáčka zahustená?",
+     "bak": true,
+     "kurtarma": [
+      "Suyu fazla azaldıysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
+     ]
+    },
+    {
+     "baslik": "Nechaj dôjsť",
+     "anlatim": "Odstav z ohňa a nechaj 10 minút postáť. Podávaj s ryžou a nakladanou zeleninou.",
+     "kontrol": "Ukáž naložený tanier na kameru.",
+     "hedef": "10 min",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "Suchú fazuľu var, kým nie je úplne mäkká; nedovarená fazuľa spôsobuje žalúdočné ťažkosti."
+   ]
+  },
+  {
+   "id": "zeytinyagli-taze-fasulye",
+   "baslik": "Zeytinyağlı taze fasulye",
+   "alt": "S paradajkami, vo vlastnej šťave, podávaná za studena",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6E8B3D",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široký hrniec",
+    "Nôž",
+    "Doska na krájanie"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "zelené fazuľové struky",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "taze fasulye"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "veľká",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zrelé paradajky",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nastrúhané",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Očisti fazuľku",
+     "anlatim": "Odrež konce a ak má vlákna, stiahni ich. Prelom alebo prekroj na 2–3 časti, prípadne pozdĺžne rozpoľ a umy.",
+     "kontrol": "Sú konce a vlákna odstránené?",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj zmäknúť cibuľu",
+     "anlatim": "V hrnci na olivovom oleji opekaj cibuľu nakrájanú na polkolieska 3–4 minúty dosklovita bez toho, aby zhnedla.",
+     "kontrol": "Zmäkla cibuľa bez pripálenia?",
+     "hedef": "3–4 min",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj fazuľku",
+     "anlatim": "Pridaj fazuľku a za stáleho miešania restuj 3–4 minúty, kým nezíska žiarivo zelenú farbu.",
+     "kontrol": "Získala fazuľka sviežu zelenú farbu?",
+     "bak": true
+    },
+    {
+     "baslik": "Pridaj paradajky",
+     "anlatim": "Pridaj nastrúhané paradajky, cukor, soľ a horúcu vodu. Voda by mala siahať do polovice výšky fazuľky, viac netreba.",
+     "kontrol": "Siaha voda do polovice fazuľky?",
+     "bak": true
+    },
+    {
+     "baslik": "Var na miernom ohni",
+     "anlatim": "Prikry pokrievkou a na miernom ohni dus 35–40 minút, kým fazuľka nezmäkne. Nemiešaj; občas len hrncom zatras.",
+     "kontrol": "Je plameň stiahnutý na minimum?",
+     "hedef": "35–40 min",
+     "bekle_dk": 35,
+     "kurtarma": [
+      "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Nechaj vychladnúť",
+     "anlatim": "Keď fazuľka zmäkne, vypni sporák. Nechaj ju pod pokrievkou vychladnúť na izbovú teplotu. Jedlá na olivovom oleji sa podávajú vlažné alebo studené.",
+     "kontrol": "Je fazuľka mäkká, ale nerozvarená? Ukáž ju na kameru.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "firinda-tavuk-patates",
+   "baslik": "Pečené kuracie stehná so zemiakmi",
+   "alt": "Z jedného plechu, korenené, s chrumkavými okrajmi",
+   "raf": "ev",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 65,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C47A2C",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Veľký plech na pečenie",
+    "Veľká misa",
+    "Teplomer na mäso (odporúča sa)"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "spodné kuracie stehná",
+     "miktar": 8,
+     "birim": "adet",
+     "ad_tr": "tavuk baget"
+    },
+    {
+     "ad": "zemiaky",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "stredne veľké",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "červená paprika (kápia)",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "prelisovaný",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "mletá červená paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "tymián",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kekik"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav marinádu",
+     "anlatim": "Rúru predhrej na 200 °C. Vo veľkej mise premiešaj olivový olej, paradajkový pretlak, cesnak, koreniny a soľ.",
+     "kontrol": "Je marináda hladká?"
+    },
+    {
+     "baslik": "Obal kura v marináde",
+     "anlatim": "Stehná osuš papierovou utierkou a obaľ ich v polovici pripravenej marinády.",
+     "kontrol": "Je každé stehno rovnomerne obalené marinádou?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakrájaj zeleninu",
+     "anlatim": "Zemiaky nakrájaj na mesiačiky, cibuľu a papriku na väčšie kúsky. Premiešaj so zvyšnou marinádou.",
+     "kontrol": "Sú mesiačiky zemiakov rovnako hrubé?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozlož na plech",
+     "anlatim": "Zeleninu rozprestri na plech v jednej vrstve a na ňu s odstupom poukladaj stehná. Z okraja plechu prilej vodu.",
+     "kontrol": "Sú suroviny v jednej vrstve a nie je plech preplnený?",
+     "bak": true,
+     "kurtarma": [
+      "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "Upeč v rúre",
+     "anlatim": "Peč pri 200 °C 45–50 minút. Po 25 minútach stehná obráť.",
+     "kontrol": "Opekajú sa stehná dočervena z oboch strán?",
+     "hedef": "45–50 min, v polovici obráť",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
+     ]
+    },
+    {
+     "baslik": "Skontroluj prepečenie",
+     "anlatim": "Vpichni teplomer do najhrubšej časti stehna blízko kosti: mal by ukázať 74 °C a vytekajúca šťava musí byť číra. Zemiaky by sa mali dať ľahko prepichnúť nožom.",
+     "kontrol": "Koľko ukazuje teplomer? Nie je mäso pri kosti ružové?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Kura musí mať v najhrubšej časti teplotu 74 °C; mäso pri kosti nesmie zostať ružové.",
+    "Nádoby a ruky, ktoré prišli do kontaktu so surovým kuracím mäsom, dôkladne umy mydlom."
+   ]
+  },
+  {
+   "id": "cilbir",
+   "baslik": "Çılbır",
+   "alt": "Pošírované vajcia na cesnakovom jogurte s preliatym horúcim maslom",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 20,
+   "kisi": 2,
+   "renk": "#D8A23E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široký a hlboký hrniec",
+    "Malé misky",
+    "Dierovaná lyžica",
+    "Malá panvica"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vajcia",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "veľmi čerstvé",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "hustý grécky jogurt",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "izbovej teploty",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "ocot",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "do vody na varenie",
+     "ad_tr": "sirke"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "vločky čili papričiek (pul biber)",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "kôpor alebo sušená mäta",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "dereotu ya da kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav jogurt",
+     "anlatim": "Jogurt vymiešaj s prelisovaným cesnakom a štipkou soli a rozotri na dva taniere. Jogurt by nemal byť ľadový, ale izbovej teploty.",
+     "kontrol": "Je jogurt krémovo hladký a rozotretý na tanieroch?"
+    },
+    {
+     "baslik": "Priprav vodu",
+     "anlatim": "V širokom hrnci nechaj zovrieť 8–10 cm vody a pridaj ocot. Stiahni plameň: voda by sa mala len jemne chvieť, nie prudko vrieť.",
+     "kontrol": "Voda sa len mierne chveje a nevrie prudko klokotom?",
+     "hedef": "bez prudkého vrenia",
+     "bak": true,
+     "kurtarma": [
+      "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
+     ]
+    },
+    {
+     "baslik": "Rozbi vajcia do misky",
+     "anlatim": "Každé vajce rozbi do samostatnej malej misky. Ak ho najprv scedíš cez jemné sitko, odtečie riedky bielok a vajce zostane krásne celistvé.",
+     "kontrol": "Je žĺtok neporušený a bez úlomkov škrupiny?",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar vajcia",
+     "anlatim": "Lyžicou jemne rozvír vodu, aby vznikol vír, a do jeho stredu vlej vajce. Var 3 minúty: bielok musí stuhnúť a žĺtok zostať tekutý. Naraz var maximálne 2 vajcia.",
+     "kontrol": "Je bielok celkom stuhnutý a žĺtok mäkký?",
+     "hedef": "3 min",
+     "bak": true,
+     "kurtarma": [
+      "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
+      "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
+     ]
+    },
+    {
+     "baslik": "Nechaj odkvapkať a naservíruj",
+     "anlatim": "Vajce vyber dierovanou lyžicou, na sekundu ho prilož k papierovej utierke, aby odsala vodu. Polož na jogurt.",
+     "kontrol": "Nestiekla voda z vajca na tanier?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozpáľ maslo",
+     "anlatim": "V malej panvici rozpusť maslo. Keď spení, odstav ho a vmiešaj čili vločky. Prelej cez vajcia, posyp kôprom a ihneď podávaj.",
+     "kontrol": "Má maslo peknú červenkastú farbu a nie je pripálené?",
+     "bak": true,
+     "kurtarma": [
+      "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Vajce s tekutým žĺtkom nie je úplne prepečené. Pre tehotné ženy, malé deti a ľudí s oslabenou imunitou var vajcia 4–5 minút, kým žĺtok nestuhne."
+   ]
+  },
+  {
+   "id": "pisi",
+   "baslik": "Pişi",
+   "alt": "Kysnuté, nadýchané, hviezda raňajok",
+   "raf": "kahvalti",
+   "raflar": [
+    "hamur",
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 30,
+   "kisi": 4,
+   "renk": "#D9B26A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká misa",
+    "Hlboká panvica",
+    "Dierovaná naberačka",
+    "Papierové utierky"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "hladká múka",
+     "miktar": 3.5,
+     "birim": "su bardağı",
+     "not": "približne 450 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vlažná voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "vlažné mlieko",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "sušené droždie",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "do cesta",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "olej na vyprážanie",
+     "not": "2 cm v panvici",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktivuj droždie",
+     "anlatim": "V malom hrnci zohrej mlieko, vodu a cukor, kým sa cukor nerozpustí. Keď zmes zovrie, zníž plameň na minimum a udržiavaj ju teplú.",
+     "kontrol": "Vytvorila sa na povrchu pena?",
+     "hedef": "5 min, pena",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
+     ]
+    },
+    {
+     "baslik": "Vymieste cesto",
+     "anlatim": "Pridaj múku, soľ a olej. Mieste 5 – 6 minút, kým nevznikne cesto mäkké ako ušný lalôčik a mierne lepkavé.",
+     "kontrol": "Je cesto hladké a mäkké?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
+     ]
+    },
+    {
+     "baslik": "Nechaj vykysnúť",
+     "anlatim": "Misu prikry a nechaj na teplom mieste 45 – 60 minút, kým cesto nezdvojnásobí svoj objem.",
+     "kontrol": "Zdvojnásobilo cesto svoj objem?",
+     "hedef": "dvojnásobný objem, 45 – 60 min",
+     "bekle_dk": 45,
+     "bak": true
+    },
+    {
+     "baslik": "Vytvaruj bochníčky",
+     "anlatim": "Naolejovanými rukami rozdeľ cesto na približne 12 častí vo veľkosti vlašského orecha. Nechaj ich na naolejovanej pracovnej doske 10 minút odpočívať.",
+     "kontrol": "Sú bochníčky rovnako veľké?",
+     "hedef": "10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Rozpáľ olej",
+     "anlatim": "Do panvice nalej 2 cm oleja a zohrej ho na strednom plameni. Keď vhodíš malý kúsok cesta, mal by okamžite vyplávať na povrch a nafúknuť sa.",
+     "kontrol": "Vyplával skúšobný kúsok cesta hneď na povrch?",
+     "bak": true,
+     "kurtarma": [
+      "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
+      "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Vytvaruj a vypraž",
+     "anlatim": "Naolejovanými prstami splošti bochníček na veľkosť dlane a v strede urob malú dierku. Vlož do oleja a smaž z každej strany 1 – 1,5 minúty dozlatista.",
+     "kontrol": "Nafúklo sa pişi a je z oboch strán zlatisté?",
+     "hedef": "z každej strany 1 – 1,5 min",
+     "bak": true,
+     "kurtarma": [
+      "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
+     ]
+    },
+    {
+     "baslik": "Nechaj odkvapkať a podávaj",
+     "anlatim": "Prelož pişi na papierovú utierku a podávaj horúce.",
+     "kontrol": "Prekroj jedno pişi na polovicu a ukáž vnútro na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Cesto vkladaj do horúceho oleja smerom od seba.",
+    "Ak sa horúci olej vznieti, nikdy nelej vodu: prikry ho pokrievkou a vypni sporák."
+   ]
+  },
+  {
+   "id": "irmik-helvasi",
+   "baslik": "İrmik helvası",
+   "alt": "Pražená na masle, s mliekom a píniovými orieškami",
+   "raf": "tatli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#C8A060",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široký hrniec",
+    "Malý hrniec",
+    "Drevená varecha"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "krupica",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 125,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "píniové oriešky",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "zmrzlina alebo mletá škorica",
+     "not": "na podávanie, podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zohrej sirup",
+     "anlatim": "Küçük tencerede süt, su ve şekeri şeker eriyene kadar ısıt. Kaynayınca ateşi en kısığa al, sıcak beklesin.",
+     "kontrol": "Rozpustil sa cukor, je sirup horúci?"
+    },
+    {
+     "baslik": "Opraž oriešky",
+     "anlatim": "V širokom hrnci rozpust maslo a oriešky restuj 1 – 2 minúty do ružovkasta.",
+     "kontrol": "Chytili oriešky ružovkastý nádych a neprihoreli?",
+     "bak": true
+    },
+    {
+     "baslik": "Opraž krupicu",
+     "anlatim": "Pridaj krupicu. Na miernom ohni za stáleho miešania praž 15 – 20 minút, kým nezíska svetlohnedú farbu a nerozvonia sa.",
+     "kontrol": "Má krupica svetlohnedú farbu, praží sa rovnomerne?",
+     "hedef": "15 – 20 min, svetlohnedá farba",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
+      "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
+     ]
+    },
+    {
+     "baslik": "Nalej sirup",
+     "anlatim": "Plameň nechaj na minime. Opatrne a z diaľky postupne prilievaj horúci sirup; bude veľmi peniť a dymiť parou. Miešaj.",
+     "kontrol": "Bol pridaný všetok sirup, nie sú v zmesi hrudky?",
+     "bak": true,
+     "kurtarma": [
+      "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
+     ]
+    },
+    {
+     "baslik": "Nechaj vsiaknuť tekutinu",
+     "anlatim": "Za stáleho miešania var 2 – 3 minúty, kým chalva nevsiakne sirup a nezačne sa odliepať od stien hrnca. Vypni sporák.",
+     "kontrol": "Oddeľuje sa chalva od stien hrnca?",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj dôjsť",
+     "anlatim": "Na hrniec polož papierovú utierku a prikry pokrievkou. Nechaj 10 – 15 minút dôjsť, potom premiešaj a podávaj sypkú.",
+     "kontrol": "Je chalva pekne sypká? Ukáž ju na kameru.",
+     "hedef": "10 – 15 min",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri nalievaní sirupu do horúcej krupice drž ruku a tvár ďalej od hrnca; para a prskanie môžu popáliť."
+   ]
+  },
+  {
+   "id": "san-sebastian-cheesecake",
+   "baslik": "San Sebastian cheesecake",
+   "alt": "Na povrchu pripečený, vnútri krémový, bez korpusu",
+   "raf": "tatli",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 8,
+   "renk": "#8A5A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Tortová forma s odnímateľným dnom 20 – 22 cm",
+    "Papier na pečenie",
+    "Mixér alebo šľahacia metlička"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "krémový syr",
+     "miktar": 600,
+     "birim": "g",
+     "not": "izbovej teploty",
+     "ad_tr": "krem peynir"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "približne 200 g",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "vajcia",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "izbovej teploty",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "smotana na šľahanie",
+     "miktar": 300,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vanilkový cukor",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav formu",
+     "anlatim": "Rúru predhrej na 220 °C na horný a dolný ohrev. Papier na pečenie namoč a vyžmýkaj, v pokrčenom stave ho vlož do formy tak, aby okraje prečnievali o 5 cm.",
+     "kontrol": "Pokrýva papier úplne dno aj steny formy?",
+     "bak": true
+    },
+    {
+     "baslik": "Zmiešaj syr s cukrom",
+     "anlatim": "Krémový syr, cukor a soľ miešaj pri nízkych otáčkach 1 – 2 minúty do hladka.",
+     "kontrol": "Je syr hladký a bez hrudiek?",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
+     ]
+    },
+    {
+     "baslik": "Pridávaj vajcia po jednom",
+     "anlatim": "Pridávaj vajcia jedno po druhom; po každom miešaj len toľko, aby sa spojilo. Nešľahaj do peny.",
+     "kontrol": "Je zmes hladká a nie je spenená?",
+     "bak": true
+    },
+    {
+     "baslik": "Pridaj smotanu a múku",
+     "anlatim": "Prilej smotanu. Preosej múku a vanilku a premiešaj pri nízkych otáčkach. Cesto bude tekuté.",
+     "kontrol": "Je cesto tekuté a hladké?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Nalej cesto do formy. Peč pri 220 °C 35 – 40 minút, kým povrch nie je tmavohnedý. Keď formou jemne zatrasieš, okraje by mali byť pevné a stred by sa mal chvieť ako želé.",
+     "kontrol": "Je vrch tmavohnedý? Chveje sa stred?",
+     "hedef": "35 – 40 min, stred sa musí triasť",
+     "bekle_dk": 35,
+     "bak": true,
+     "kurtarma": [
+      "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
+      "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Vychlaď a nechaj odpočívať",
+     "anlatim": "Vyber z rúry a nechaj vo forme vychladnúť na izbovú teplotu; stred trochu klesne, čo je normálne. Potom daj aspoň na 4 hodiny do chladničky.",
+     "kontrol": "Vychladol koláč na izbovú teplotu? Ukáž na kameru.",
+     "hedef": "1 – 2 hodiny pri izbovej teplote, 4 hodiny v chladničke",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Rúra je vyhriata na 220 °C: pri vyberaní formy použi kuchynské chňapky."
+   ]
+  },
+  {
+   "id": "magnolia",
+   "baslik": "Banánová magnolia",
+   "alt": "So sušienkami, banánom a jemným krémom",
+   "raf": "tatli",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#E3C36B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Stredne veľký hrniec",
+    "Metlička na šľahanie alebo mixér",
+    "Veľká misa",
+    "Servírovacie poháre"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mlieko",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kukuričný škrob",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "vaječný žĺtok",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "vanilínový cukor",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "smotana na šľahanie",
+     "miktar": 200,
+     "birim": "ml",
+     "not": "ľadovo vychladená",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "banán",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "muz"
+    },
+    {
+     "ad": "maslové sušienky",
+     "miktar": 150,
+     "birim": "g",
+     "ad_tr": "petibör bisküvi"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Uvar puding",
+     "anlatim": "V hrnci za studena vyšľahaj mlieko, cukor, múku, škrob a žĺtok. Za stáleho miešania na strednom ohni var 8–10 minút do zhustnutia. Vmiešaj vanilkový cukor.",
+     "kontrol": "Pokrýva puding zadnú stranu lyžice a je bez hrudiek?",
+     "hedef": "aby pokryl lyžicu",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
+     ]
+    },
+    {
+     "baslik": "Nechaj puding vychladnúť",
+     "anlatim": "Puding prelož do misy a vlož ju do ľadového vodného kúpeľa. Za občasného premiešania nechaj 15–20 minút úplne vychladnúť; teplý puding by šľahačku roztopil.",
+     "kontrol": "Je puding úplne studený?",
+     "hedef": "15–20 min",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Vyšľahaj šľahačku",
+     "anlatim": "Vychladenú smotanu šľahaj 2–3 minúty, kým sa nevytvoria mäkké špičky. Nešľahaj príliš dlho, inak sa zrazí na maslo.",
+     "kontrol": "Tvorí šľahačka jemné špičky a nie je zrazená?",
+     "bak": true,
+     "kurtarma": [
+      "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
+     ]
+    },
+    {
+     "baslik": "Spoj suroviny",
+     "anlatim": "Vychladnutý puding prešľahaj dohladka. Stierkou k nemu po častiach v 2–3 dávkach zľahka primiešaj vyšľahanú šľahačku tak, aby nespadla.",
+     "kontrol": "Je krém nadýchaný a hladký?",
+     "bak": true
+    },
+    {
+     "baslik": "Navrstvi do pohárov",
+     "anlatim": "Sušienky rozdrv vo vrecúšku. Do pohárov striedavo vrstvi sušienky, krém, plátky banánu a opäť krém. Na vrch daj drvené sušienky a kúsok banánu.",
+     "kontrol": "Sú vrstvy úhľadné? Ukáž jeden pohár na kameru.",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj odležať",
+     "anlatim": "Poháre nechaj aspoň 2 hodiny odležať v chladničke a podávaj studené.",
+     "kontrol": "Dal si poháre do chladničky?",
+     "hedef": "aspoň 2 hodiny v chladničke"
+    }
+   ]
+  },
+  {
+   "id": "karniyarik",
+   "baslik": "Karnıyarık",
+   "alt": "Vyprážaný baklažán plnený mletým mäsom, pečený v rúre",
+   "raf": "turk",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 80,
+   "aktif_dk": 45,
+   "kisi": 4,
+   "renk": "#6B3A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Hlboká panvica",
+    "Druhá panvica",
+    "Plech na pečenie",
+    "Papierové utierky"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "baklažán",
+     "miktar": 6,
+     "birim": "adet",
+     "not": "stredne veľký",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "mleté hovädzie mäso",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "veľká",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zelená špicatá paprika",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "2 do plnky, 2 na vrch",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "zrelé paradajky",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "jedna do plnky, jedna na vrch",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "not": "1 lyžica do plnky, polovica do omáčky",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "petržlenová vňať",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "olej na vyprážanie",
+     "not": "na baklažány",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    },
+    {
+     "ad": "soľ, čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav baklažány",
+     "anlatim": "Baklažány ošúp pozdĺžne na pásiky (na zebru). Nechaj ich 20 minút odstáť v slanej vode a potom ich papierovou utierkou dôkladne osuš.",
+     "kontrol": "Sú baklažány ošúpané na pásiky a dôkladne osušené?",
+     "hedef": "20 min v slanej vode",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Vypraž baklažány",
+     "anlatim": "Rozohrej olej na stredne vysokom ohni. Baklažány za otáčania smaž 6–8 minút, kým nezhnednú a nezmäknú zo všetkých strán, potom ich prelož na papierovú utierku. Ak chceš menej oleja, potri ich olejom a peč pri 220 °C v rúre 25 minút.",
+     "kontrol": "Sú baklažány zo všetkých strán opečené a mäkké?",
+     "bak": true,
+     "kurtarma": [
+      "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
+     ]
+    },
+    {
+     "baslik": "Uvar mäsovú plnku",
+     "anlatim": "Na druhej panvici orestuj nakrájanú cibuľu 3–4 minúty. Pridaj mleté mäso a opekaj 5–6 minút, kým sa neodparí šťava. Pridaj cesnak, 2 papriky, 1 lyžicu pretlaku, na kocky nakrájanú paradajku, soľ a korenie a var 3–4 minúty. Na záver vmiešaj petržlenovú vňať.",
+     "kontrol": "Odparila sa z mäsa šťava, nie je plnka príliš vodnatá?",
+     "bak": true
+    },
+    {
+     "baslik": "Naplň baklažány",
+     "anlatim": "Rúru predhrej na 190 °C. Baklažány poukladaj na plech, pozdĺžne ich v strede narež a lyžicou roztvor do tvaru lodičky. Naplň ich plnkou a na vrch polož plátok paradajky a papriku.",
+     "kontrol": "Sú baklažány roztvorené ako lodičky a je plnka rovnomerne rozdelená?",
+     "bak": true
+    },
+    {
+     "baslik": "Pridaj omáčku a upeč",
+     "anlatim": "Zvyšný pretlak rozmiešaj v horúcej vode so soľou a nalej na plech. Peč pri 190 °C približne 25–30 minút.",
+     "kontrol": "Ubúda tekutina na plechu a sú paradajky upečené?",
+     "hedef": "25–30 min",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü erken kararıyorsa folyoyla ört."
+     ]
+    },
+    {
+     "baslik": "Nechaj odpočinúť",
+     "anlatim": "Vyber z rúry a nechaj 10 minút odpočívať. Podávaj s ryžou a tzatziki (cacık).",
+     "kontrol": "Ukáž plech na kameru.",
+     "hedef": "10 min",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "Mokrý baklažán nedávaj do horúceho oleja; dôkladne ho osuš, olej inak prská.",
+    "Ak sa rozpálený olej vznieti, nikdy ho nehas vodou: prikry ho pokrievkou a vypni sporák."
+   ]
+  },
+  {
+   "id": "hunkar-begendi",
+   "baslik": "Hünkâr beğendi",
+   "alt": "Pečené baklažánové pyré s mäkučkým mäsom",
+   "raf": "turk",
+   "raflar": [
+    "fine",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#7A4A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Hrniec s hrubým dnom",
+    "Menší kastról",
+    "Kliešte",
+    "Metlička na šľahanie"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "hovädzie mäso na kocky",
+     "miktar": 600,
+     "birim": "g",
+     "not": "hodí sa aj jahňacie",
+     "ad_tr": "dana kuşbaşı"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zelená špicatá paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "zrelé paradajky",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nastrúhané",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "baklažán",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "na opečenie",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1 lyžica na mäso, 2 na pyré",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vlažné mlieko",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "strúhaný syr kaşar (alebo gouda)",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş kaşar"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "do vody na baklažán",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "soľ, čierne korenie, muškátový oriešok",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Sprudka opeč mäso",
+     "anlatim": "Rozpáľ hrniec na silnom ohni, pridaj rastlinný olej a 1 lyžicu masla. Mäso opeč v dvoch dávkach, každú 4–5 minút zo všetkých strán, kým nezhnedne.",
+     "kontrol": "Opeká sa mäso pekne dohneda bez toho, aby púšťalo priveľa vody a dusilo sa?",
+     "bak": true,
+     "kurtarma": [
+      "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
+     ]
+    },
+    {
+     "baslik": "Cibuľa, pretlak a paradajky",
+     "anlatim": "Pridaj nakrájanú cibuľu a papriku a restuj 4–5 minút. Pridaj pretlak, minútu restuj a potom vmiešaj nastrúhané paradajky.",
+     "kontrol": "Zmäkla cibuľa a rozvoňal sa pretlak?",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar mäso",
+     "anlatim": "Prilej horúcu vodu. Keď zovrie, zníž plameň, prikry pokrievkou a var 75–90 minút, kým mäso nebude mäkučké ako maslo. Soľ pridaj až v poslednej polhodine.",
+     "kontrol": "Je plameň na minime a ubudla tekutina primerane?",
+     "hedef": "75–90 min",
+     "bekle_dk": 75,
+     "kurtarma": [
+      "Su azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Opeč baklažány",
+     "anlatim": "Kým sa mäso varí, poprepichuj baklažány vidličkou na niekoľkých miestach. Za otáčania kliešťami ich opeč buď nad plameňom horáka 10–15 minút, alebo v rúre pri 250 °C 35–40 minút, kým šupka celkom neohorí a vnútro nezmäkne.",
+     "kontrol": "Je šupka všade zuhoľnatená a baklažán úplne zmäknutý?",
+     "bak": true,
+     "kurtarma": [
+      "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
+     ]
+    },
+    {
+     "baslik": "Očisti baklažán",
+     "anlatim": "Baklažány vlož na 5 minút do uzatvárateľnej nádoby zapariť, potom ich ošúp. Dužinu vlož do citrónovej vody, aby nestmavla. Následne z nej dôkladne vytlač prebytočnú tekutinu a nasekaj ju nadrobno.",
+     "kontrol": "Nezostali tam kúsky ohorenej šupky a je prebytočná voda dobre vytlačená?",
+     "bak": true
+    },
+    {
+     "baslik": "Priprav beğendi (pyré)",
+     "anlatim": "Rozpusť 2 lyžice masla a 1–2 minúty na ňom opraž múku tak, aby nestmavla. Pridaj baklažán a 2 minúty miešaj. Za stáleho šľahania metličkou postupne prilievaj vlažné mlieko. Keď zmes zhustne, pridaj nastrúhaný syr, soľ a muškátový oriešok.",
+     "kontrol": "Je pyré husté a hladké, a rozpustil sa syr?",
+     "hedef": "husté, hladké",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Fazla koyuysa bir iki kaşık süt ekle."
+     ]
+    },
+    {
+     "baslik": "Servíruj",
+     "anlatim": "Baklažánové pyré rozotri na tanier tak, aby v strede vznikla priehlbina. Do stredu naservíruj mäso so šťavou a ozdob petržlenovou vňaťou.",
+     "kontrol": "Ukáž naservírovaný tanier na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri pečení nad plameňom otáčaj baklažán kliešťami; nesiahaj rukou do ohňa."
+   ]
+  },
+  {
+   "id": "manti",
+   "baslik": "Kayseri mantısı",
+   "alt": "Ručne vaľkané drobné taštičky mantı, cesnakový jogurt a maslová omáčka",
+   "raf": "turk",
+   "raflar": [
+    "hamur",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 90,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Valček na cesto",
+    "Veľká pracovná doska",
+    "Nôž alebo krájač na pizzu",
+    "Veľký hrniec",
+    "Dierovaná lyžica"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "hladká múka",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "trochu navyše na pomúčenie",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vajce",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "vlažná voda",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "mleté hovädzie mäso",
+     "miktar": 200,
+     "birim": "g",
+     "not": "mastnejšie",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "nastrúhaná, šťava vytlačená",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "hustý biely jogurt",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "čili vločky (pul biber), sušená mäta, škumpa (sumac)",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "pul biber, kuru nane, sumak"
+    },
+    {
+     "ad": "čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vymieste cesto",
+     "anlatim": "Zmiešaj múku, vajce, soľ a vodu. Miešaj a hniesť 8–10 minút, kým nevznikne tuhé, ale hladké cesto.",
+     "kontrol": "Je cesto hladké a o niečo tuhšie než ušný lalôčik?",
+     "bak": true,
+     "kurtarma": [
+      "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
+      "Yapışıyorsa bir kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "Nechaj odpočinúť a priprav plnku",
+     "anlatim": "Zabaľ cesto do potravinovej fólie a nechaj ho 30 minút odpočívať. Medzitým vymieste mleté mäso s cibuľou, soľou a čiernym korením.",
+     "kontrol": "Je mäsová plnka dobre vymiesená?",
+     "hedef": "30 min",
+     "bekle_dk": 30
+    },
+    {
+     "baslik": "Vyvaľkaj cesto",
+     "anlatim": "Rozdeľ cesto na dve polovice. Na pomúčenej doske ho valčekom vyvaľkaj na hrúbku 1–2 mm; proti svetlu by malo jemne presvitať.",
+     "kontrol": "Je hrúbka všade rovnomerná a tenká?",
+     "hedef": "1–2 mm",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
+      "Yapışıyorsa altına ve üstüne un serp."
+     ]
+    },
+    {
+     "baslik": "Nakrájaj a naplň",
+     "anlatim": "Nakrájaj cesto na štvorčeky s rozmermi 2x2 cm. Do stredu každého štvorčeka daj kúsok plnky menší ako cícer.",
+     "kontrol": "Sú štvorčeky rovnomerné a nie je plnky priveľa?",
+     "bak": true
+    },
+    {
+     "baslik": "Zabaľ do batôžkov",
+     "anlatim": "Spoj všetky štyri rohy štvorčeka v strede a pevne ich stlač. Poukladaj mantı na pomúčený plech tak, aby sa navzájom nedotýkali.",
+     "kontrol": "Sú taštičky pevne uzatvorené, nezostala žiadna otvorená?",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
+     ]
+    },
+    {
+     "baslik": "Uvar",
+     "anlatim": "Vo veľkom hrnci daj zovrieť dostatočné množstvo osolenej vody. Vlož mantı a premiešaj, aby sa nezlepili. Keď voda opäť zovrie, var 8–10 minút.",
+     "kontrol": "Ochutnaj jednu taštičku: je cesto mäkké a plnka prevarená?",
+     "hedef": "8–10 min",
+     "bekle_dk": 8,
+     "bak": true
+    },
+    {
+     "baslik": "Podávaj s omáčkou",
+     "anlatim": "Rozmiešaj jogurt s prelisovaným cesnakom. Rozpusť maslo, pridaj paradajkový pretlak s čili vločkami a 30 sekúnd orestuj. Scedené mantı rozdeľ na taniere, polej jogurtom a maslovou omáčkou a posyp mätou a škumpou.",
+     "kontrol": "Ukáž tanier na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Mletá mäsová plnka musí byť úplne prevarená; neskracuj čas varenia."
+   ]
+  },
+  {
+   "id": "mercimek-koftesi",
+   "baslik": "Mercimek köftesi",
+   "alt": "Šošovicovo-bulgurové fašírky s bylinkami v šalátovom liste",
+   "raf": "turk",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D27F3E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Stredne veľký hrniec",
+    "Panvica",
+    "Veľká misa"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "červená šošovica",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "voda",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "jemný bulgur",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "veľká",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "papriková pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "jarná cibuľka",
+     "miktar": 4,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "hladkolistá petržlenová vňať",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "šťava",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "soľ, mletá rímska rasca, čili vločky (pul biber)",
+     "not": "po jednej čajovej lyžičke",
+     "olcekleme": false,
+     "ad_tr": "tuz, kimyon, pul biber"
+    },
+    {
+     "ad": "hlávkový šalát",
+     "not": "na servírovanie",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Uvar šošovicu",
+     "anlatim": "Prepláchnutú šošovicu priveď do varu s vodou. Var na miernom ohni 15–20 minút, kým nevsiakne vodu a úplne sa nerozvarí.",
+     "kontrol": "Rozvarila sa šošovica a nezostala v hrnci žiadna voda?",
+     "hedef": "15–20 min",
+     "bekle_dk": 15,
+     "bak": true,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
+     ]
+    },
+    {
+     "baslik": "Pridaj bulgur",
+     "anlatim": "Vypni sporák. Do horúcej šošovice vmiešaj bulgur, prikry pokrievkou a nechaj 20 minút dôjsť a napučať.",
+     "kontrol": "Je bulgur dobre premiešaný so šošovicou?",
+     "hedef": "20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Orestuj cibuľu",
+     "anlatim": "Na olivovom oleji orestuj nadrobno nakrájanú cibuľu 5–6 minút dozlatista. Pridaj paradajkový pretlak a paprikovú pastu a restuj ďalšie 1–2 minúty.",
+     "kontrol": "Zoslovla cibuľa a prepojili sa pretlaky s olejom?",
+     "bak": true
+    },
+    {
+     "baslik": "Vymieste zmes",
+     "anlatim": "K šošovici s bulgurom pridaj orestovanú cibuľu, koreniny, soľ a citrónovú šťavu a hniesť 5 minút. Pridaj najemno nasekanú jarnú cibuľku a petržlenovú vňať a dobre premiešaj.",
+     "kontrol": "Spojila sa zmes pekne dokopy a zmäkol bulgur?",
+     "bak": true,
+     "kurtarma": [
+      "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
+      "Bulgur hâlâ sertse 10 dakika daha demlendir."
+     ]
+    },
+    {
+     "baslik": "Vytvaruj fašírky",
+     "anlatim": "Navlhči si ruky. Odoberaj kúsky vo veľkosti vlašského orecha a stlačením v dlani vytvaruj podlhovasté fašírky s odtlačkami prstov.",
+     "kontrol": "Sú fašírky rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Poukladaj fašírky na šalátové listy a podávaj s mesiačikmi citróna.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ]
+  },
+  {
+   "id": "mantarli-risotto",
+   "baslik": "Hubové rizoto",
+   "alt": "Krémové, parmezánové, trpezlivo miešané",
+   "raf": "dunya",
+   "raflar": [
+    "fine"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 40,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#A08050",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široká panvica alebo plytký hrniec",
+    "Menší hrniec",
+    "Naberačka",
+    "Drevená varecha"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "ryža na rizoto",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "arborio alebo carnaroli",
+     "ad_tr": "risotto pirinci"
+    },
+    {
+     "ad": "šampiňóny",
+     "miktar": 250,
+     "birim": "g",
+     "not": "môžu byť aj lesné huby",
+     "ad_tr": "kültür mantarı"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "malá",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1 lyžica na záver, studené",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "suché biele víno",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "voliteľné; inak zeleninový vývar",
+     "ad_tr": "kuru beyaz şarap"
+    },
+    {
+     "ad": "horúci zeleninový vývar",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu"
+    },
+    {
+     "ad": "nastrúhaný parmezán",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş parmesan"
+    },
+    {
+     "ad": "soľ, čierne korenie, petržlenová vňať",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Udržiavaj vývar horúci",
+     "anlatim": "Zeleninový vývar priveď v menšom hrnci do varu a potom ho na miernom ohni udržiavaj stále horúci.",
+     "kontrol": "Je vývar horúci?"
+    },
+    {
+     "baslik": "Opeč huby",
+     "anlatim": "V širokej panvici rozohrej na vysokej teplote olivový olej a 1 lyžicu masla. Rozlož huby v jednej vrstve a opekaj ich 3–4 minúty bez miešania, potom ich premiešaj a opeč dozlatista. Osoľ a prelož na tanier.",
+     "kontrol": "Opekajú sa huby pekne dozlatista bez toho, aby pustili vodu a dusili sa?",
+     "bak": true,
+     "kurtarma": [
+      "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
+     ]
+    },
+    {
+     "baslik": "Orestuj cibuľu a ryžu",
+     "anlatim": "V tej istej panvici rozpusť 1 lyžicu masla a nechaj na ňom 3 minúty zmäknúť nadrobno nakrájanú cibuľu, potom pridaj cesnak. Pridaj ryžu a restuj 1–2 minúty, kým sa zrnká nelesknú a ich okraje nie sú polopriehľadné.",
+     "kontrol": "Sú zrnká ryže lesklé a na okrajoch polopriehľadné?",
+     "bak": true
+    },
+    {
+     "baslik": "Odpar víno",
+     "anlatim": "Prilej víno a miešaj, kým sa úplne neodparí. Ak víno nepoužívaš, tento krok vynechaj.",
+     "kontrol": "Odparilo sa víno úplne?"
+    },
+    {
+     "baslik": "Var po naberačkách",
+     "anlatim": "Na strednom ohni pridaj jednu naberačku horúceho vývaru a často miešaj. Keď ryža tekutinu vsiakne, pridaj ďalšiu naberačku. Trvá to približne 16–18 minút.",
+     "kontrol": "Vpíja ryža vývar a získava krémovú konzistenciu?",
+     "hedef": "16–18 min",
+     "bak": true,
+     "kurtarma": [
+      "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
+      "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
+     ]
+    },
+    {
+     "baslik": "Skontroluj konzistenciu",
+     "anlatim": "Zahryzni do zrnka: zvonka by malo byť mäkké, no v strede by malo zostať jemne pevné (al dente). Pri nabratí by malo rizoto jemne vlniť a roztekať sa.",
+     "kontrol": "Je stred zrnka jemne pevný a rizoto vláčne a tekuté?",
+     "hedef": "stred al dente, vlnitá krémová konzistencia",
+     "bak": true,
+     "kurtarma": [
+      "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Zjemni maslom a parmezánom",
+     "anlatim": "Odstav z ohňa. Pridaj studené maslo a parmezán a rázne premiešaj. Vmiešaj huby, prikry pokrievkou a nechaj 1 minútu odpočinúť. Dochuť soľou a čiernym korením a ihneď podávaj.",
+     "kontrol": "Je rizoto lesklé a krémové? Ukáž tanier na kameru.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "tavuklu-pad-thai",
+   "baslik": "Kuracie pad thai",
+   "alt": "Ryžové rezance, sladkokyslá omáčka, arašidy",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C8763A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Wok alebo široká panvica",
+    "Kliešte",
+    "Miska"
+   ],
+   "alerjen": [
+    "yer fıstığı",
+    "soya",
+    "yumurta",
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "ploché ryžové rezance",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "yassı pirinç eriştesi"
+    },
+    {
+     "ad": "kuracie prsia",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "vajcia",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "jarná cibuľka",
+     "miktar": 3,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "fazuľové klíčky",
+     "miktar": 1,
+     "birim": "avuç",
+     "not": "prípadne na jemno nakrájaná mrkva",
+     "ad_tr": "fasulye filizi"
+    },
+    {
+     "ad": "pražené arašidy",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş yer fıstığı"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "tamarindová pasta",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "prípadne 1,5 lyžice citrónovej šťavy",
+     "ad_tr": "demirhindi ezmesi"
+    },
+    {
+     "ad": "rybia omáčka alebo sójová omáčka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "balık sosu ya da soya sosu"
+    },
+    {
+     "ad": "hnedý cukor",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "esmer şeker"
+    },
+    {
+     "ad": "vločky čili",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "limetka alebo citrón",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "na podávanie",
+     "ad_tr": "misket limonu ya da limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namoč rezance",
+     "anlatim": "Rezance namoč do teplej vody z vodovodu na 10–15 minút, kým nebudú ohybné, no stále pevné, a potom ich sceď. Na panvici sa ešte dovaria.",
+     "kontrol": "Dajú sa rezance ohnúť, ale sú stále pevné?",
+     "hedef": "10–15 min",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
+     ]
+    },
+    {
+     "baslik": "Zmiešaj omáčku",
+     "anlatim": "Tamarind, rybiu omáčku, cukor, čili vločky a 2 lyžice vody miešaj, kým sa cukor nerozpustí.",
+     "kontrol": "Rozpustil sa cukor? Je chuť vyvážená medzi kyslou, sladkou a slanou?"
+    },
+    {
+     "baslik": "Orestuj kura",
+     "anlatim": "Panvicu poriadne rozohrej na vysokej teplote a pridaj 2 lyžice oleja. Kura nakrájané na tenké pásiky opekaj za stáleho miešania 4–5 minút. Cesnak pridaj na posledných 30 sekúnd.",
+     "kontrol": "Je kura zo všetkých strán biele?",
+     "bak": true
+    },
+    {
+     "baslik": "Urob vajcia",
+     "anlatim": "Kura posuň na okraj panvice. Na prázdne miesto daj 1 lyžicu oleja a rozbi tam vajcia. Počkaj 30 sekúnd a potom ich miešaním upeč.",
+     "kontrol": "Zrazili sa vajcia?",
+     "bak": true
+    },
+    {
+     "baslik": "Pridaj rezance a omáčku",
+     "anlatim": "Pridaj rezance a omáčku. Kliešťami ich 2–3 minúty premiešavaj, kým rezance nenasajú omáčku a nezmäknú.",
+     "kontrol": "Nasiakli rezance omáčku a nezlepujú sa do hrúd?",
+     "bak": true,
+     "kurtarma": [
+      "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
+      "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "Podávaj s klíčkami a arašidmi",
+     "anlatim": "Pridaj fazuľové klíčky a nakrájanú jarnú cibuľku a 30 sekúnd premiešavaj. Prelož na tanier a podávaj s drvenými arašidmi a mesiačikom citróna.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Ak má niekto alergiu na arašidy, úplne ich vynechaj a panvicu dôkladne umy.",
+    "Kura musí byť úplne prepečené; pásiky nesmú zostať ružové."
+   ]
+  },
+  {
+   "id": "tavuk-tikka-masala",
+   "baslik": "Kuracie tikka masala",
+   "alt": "Kuracie mäso v jogurte, korenistá paradajková omáčka so smotanou",
+   "raf": "dunya",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 35,
+   "kisi": 4,
+   "renk": "#C0502A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široká panvica",
+    "Miska",
+    "Strúhadlo"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kuracie stehná alebo prsia",
+     "miktar": 600,
+     "birim": "g",
+     "ad_tr": "tavuk but ya da göğüs"
+    },
+    {
+     "ad": "jogurt",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "yoğurt"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "šťava",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "garam masala alebo karí korenie",
+     "miktar": 2,
+     "birim": "tatlı kaşığı",
+     "not": "polovica do marinády",
+     "ad_tr": "garam masala ya da köri"
+    },
+    {
+     "ad": "rasca rímska",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "mletá červená paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "kurkuma",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "zerdeçal"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "rastlinný olej alebo maslo",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ ya da tereyağı"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "veľká",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 3,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "čerstvý zázvor",
+     "miktar": 1,
+     "birim": "parmak boyu",
+     "not": "nastrúhaný",
+     "ad_tr": "taze zencefil"
+    },
+    {
+     "ad": "krájané paradajky v konzerve",
+     "miktar": 400,
+     "birim": "g",
+     "not": "alebo nastrúhané paradajky",
+     "ad_tr": "konserve küp domates"
+    },
+    {
+     "ad": "smotana na varenie",
+     "miktar": 100,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "čerstvý koriander alebo petržlenová vňať",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "taze kişniş ya da maydanoz"
+    },
+    {
+     "ad": "dusená ryža",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "pirinç pilavı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namarínuj kura",
+     "anlatim": "Kura nakrájaj na 3 cm kocky. Zmiešaj s jogurtom, citrónovou šťavou, polovicou garam masaly, rímskou rascou, červenou paprikou, kurkumou a polovicou soli. Nechaj v chladničke aspoň 30 minút; 2–4 hodiny sú ešte lepšie.",
+     "kontrol": "Je kura zo všetkých strán obalené v marináde?",
+     "hedef": "aspoň 30 min",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Opeč kura",
+     "anlatim": "V panvici rozohrej 1 lyžicu oleja na vysokej teplote. Otrep prebytočnú marinádu a poukladaj kura v jednej vrstve. Každú stranu opekaj 2–3 minúty, kým okraje nezhnednú. Vnútro sa dovarí v omáčke. Prelož na tanier.",
+     "kontrol": "Sú okraje tmavo opečené a nie je panvica preplnená?",
+     "bak": true,
+     "kurtarma": [
+      "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "Cibuľa, cesnak a zázvor",
+     "anlatim": "Do rovnakej panvice pridaj 2 lyžice oleja. Nadrobno nakrájanú cibuľu opekaj 6–8 minút dozlatista až dotmava. Pridaj cesnak so zázvorom a miešaj 1 minútu.",
+     "kontrol": "Má cibuľa sýtu zlatistú farbu a neprihára cesnak?",
+     "hedef": "6–8 min",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar omáčku",
+     "anlatim": "Zvyšnú garam masalu opekaj 30 sekúnd. Pridaj paradajky a na miernom ohni var 10–12 minút, kým omáčka nezhustne a po okrajoch sa nezačne oddeľovať tuk.",
+     "kontrol": "Zhustla omáčka a oddeľuje sa po okrajoch tuk?",
+     "hedef": "10–12 min",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Povar kura v omáčke",
+     "anlatim": "Pridaj smotanu a kura. Na miernom ohni var 8–10 minút, kým kura nie je úplne hotové. Dochuť soľou.",
+     "kontrol": "Rozkroj najväčší kúsok: je vnútro biele?",
+     "hedef": "74 °C",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Sos çok koyulaştıysa birkaç kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Posyp koriandrom a podávaj s ryžou.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Kura sa musí v omáčke úplne prevariť: najhrubší kúsok musí mať 74 °C.",
+    "Marinádu, v ktorej ležalo surové kura, nepridávaj do omáčky."
+   ]
+  },
+  {
+   "id": "citir-derili-levrek",
+   "baslik": "Morský vlk s chrumkavou kožou",
+   "alt": "Na panvici dochrumkava opečená koža, maslová omáčka beurre blanc",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#4E7A8A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Liatinová alebo nepriľnavá panvica",
+    "Malý hrniec na omáčku",
+    "Obracačka na ryby",
+    "Metlička na šľahanie",
+    "Papierové utierky"
+   ],
+   "alerjen": [
+    "balık",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "filety z morského vlka",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "s kožou, bez kostí",
+     "ad_tr": "levrek fileto"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "studené maslo",
+     "miktar": 100,
+     "birim": "g",
+     "not": "nakrájané na kocky",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "šalotka",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "nakrájaná najemno",
+     "ad_tr": "arpacık soğan"
+    },
+    {
+     "ad": "suché biele víno alebo rybí vývar",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "kuru beyaz şarap ya da balık suyu"
+    },
+    {
+     "ad": "biely vínny ocot",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "beyaz şarap sirkesi"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "pažítka alebo kôpor",
+     "not": "na ozdobu",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da dereotu"
+    },
+    {
+     "ad": "soľ, biele alebo čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, beyaz ya da karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Osuš rybu",
+     "anlatim": "Chrbtom noža zotri z kože prebytočnú vlhkosť. Obe strany filety dôkladne osuš papierovými utierkami. Kožu na 3–4 miestach jemne narež, no nezarež do mäsa. Osoľ.",
+     "kontrol": "Je koža úplne suchá a sú zárezy iba v koži?",
+     "bak": true
+    },
+    {
+     "baslik": "Zredukuj základ omáčky",
+     "anlatim": "V hrnci priveď do varu šalotku, víno a ocot. Za 4–5 minút zredukuj tekutinu na 2–3 lyžice. Stiahni plameň na minimum.",
+     "kontrol": "Zredukovala sa tekutina na 2–3 lyžice?",
+     "hedef": "nechaj 2–3 lyžice",
+     "bak": true,
+     "kurtarma": [
+      "Tamamen buharlaştıysa 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Zašľahaj maslo",
+     "anlatim": "Na najmiernejšom ohni postupne pridávaj kocky studeného masla po jednej až dvoch a neustále šľahaj; ďalšiu pridaj až vtedy, keď sa predošlá rozpustí. Omáčka musí byť krémová a svetložltá, nikdy nesmie zovrieť. Dochuť soľou a citrónom, odstav a udržiavaj v teple.",
+     "kontrol": "Je omáčka krémová a neoddeľuje sa tuk?",
+     "hedef": "krémová, bez varu",
+     "bak": true,
+     "kurtarma": [
+      "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
+      "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
+     ]
+    },
+    {
+     "baslik": "Rozohrej panvicu",
+     "anlatim": "Panvicu rozohrej na stredne vysokej teplote a pridaj olej. Keď sa na oleji tvoria vlnky, je pripravená.",
+     "kontrol": "Tvoria sa na oleji vlnky?",
+     "bak": true
+    },
+    {
+     "baslik": "Opeč kožu",
+     "anlatim": "Filety vlož do panvice kožou nadol smerom od seba. Prvých 10 sekúnd ich zľahka pritlač obracačkou, aby sa koža neskrútila. Opekaj bez hýbania 3–4 minúty, kým mäso do troch štvrtín nezbelie.",
+     "kontrol": "Leží koža na panvici rovno? Bieli mäso od okrajov smerom nahor?",
+     "hedef": "3–4 min, do troch štvrtín",
+     "bak": true,
+     "kurtarma": [
+      "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
+      "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
+     ]
+    },
+    {
+     "baslik": "Obráť a dokonči",
+     "anlatim": "Obráť a stranu s mäsom opekaj 30–60 sekúnd. V najhrubšej časti by mala byť teplota 60–63 °C; mäso zmatnie a ľahko sa oddeľuje vidličkou.",
+     "kontrol": "Zmatnelo mäso a oddeľuje sa ľahko vidličkou?",
+     "hedef": "60–63 °C",
+     "bak": true
+    },
+    {
+     "baslik": "Naservíruj",
+     "anlatim": "Omáčku rozotri na tanier. Rybu polož kožou nahor, aby nezmäkla. Posyp pažítkou.",
+     "kontrol": "Vyzerá koža chrumkavo? Ukáž tanier na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Rybu vkladaj do horúceho oleja smerom od seba; olej prská.",
+    "Mäso ryby musí byť úplne matné; bezpečná odporúčaná teplota je 63 °C."
+   ]
+  },
+  {
+   "id": "ordek-gogsu",
+   "baslik": "Kačacie prsia na pomarančoch",
+   "alt": "Vyškvarená chrumkavá koža, lesklá pomarančová omáčka",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 45,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#8A3A1E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Panvica s hrubým dnom",
+    "Ostrý nôž",
+    "Teplomer na mäso",
+    "Lyžica"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kačacie prsia",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "cca 300 g",
+     "ad_tr": "ördek göğsü"
+    },
+    {
+     "ad": "pomaranč",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "nastrúhaná kôra z jedného, šťava z dvoch",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "med",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "jablčný alebo červený vínny ocot",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da kırmızı şarap sirkesi"
+    },
+    {
+     "ad": "kurací vývar",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "tavuk suyu"
+    },
+    {
+     "ad": "studené maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "tymian alebo rozmarín",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "kekik ya da biberiye"
+    },
+    {
+     "ad": "hrubá soľ a čierne korenie",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav mäso",
+     "anlatim": "Kačacie prsia vyber z chladničky 20 minút vopred. Kožu narež šikmo do mriežky s odstupom 1 cm bez toho, aby si zarezala do mäsa. Osuš papierovou utierkou a z oboch strán osoľ.",
+     "kontrol": "Sú zárezy len v koži a mäso ostalo neporušené?",
+     "hedef": "20 min.",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Vyškvar kožu na studenej panvici",
+     "anlatim": "Polož prsia kožou nadol do studenej a suchej panvice a zapni stredne nízky plameň. Nechaj piecť 12 – 15 minút bez hýbania, kým sa koža nestenčí a nebude tmavozlatistá a chrumkavá. Vytopený tuk priebežne odoberaj lyžicou.",
+     "kontrol": "Je koža zlatistá a tenká? Nenazbieralo sa na panvici príliš veľa tuku?",
+     "hedef": "12 – 15 min.",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
+      "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
+     ]
+    },
+    {
+     "baslik": "Opeč stranu s mäsom",
+     "anlatim": "Otoč a opekaj zo strany mäsa 2 – 3 minúty. Teplomer zasuň z boku do najhrubšej časti: 54 – 57 °C znamená ružové (medium rare), 65 °C a viac prepečené.",
+     "kontrol": "Koľko ukazuje teplomer?",
+     "hedef": "požadovaná °C",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj odpočinúť",
+     "anlatim": "Prelož prsia na tanier a nechaj ich 8 minút odpočívať kožou nahor.",
+     "kontrol": "Odpočívajú prsia?",
+     "hedef": "8 min.",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Priprav pomarančovú omáčku",
+     "anlatim": "Väčšinu tuku z panvice vylej a nechaj len 1 lyžicu. Pridaj med a ocot a nechaj 30 sekúnd speniť. Pridaj pomarančovú šťavu, kôru, kurací vývar a tymian; povar 5 – 6 minút, kým omáčka nezredukuje na polovicu a neobalí lyžicu. Odstav z ohňa, zašľahaj studené maslo a dochuť soľou.",
+     "kontrol": "Je omáčka lesklá a obalí zadnú stranu lyžice?",
+     "hedef": "zredukovať na polovicu",
+     "bak": true,
+     "kurtarma": [
+      "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
+      "Fazla koyulaştıysa bir iki kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "Nakrájaj a naservíruj",
+     "anlatim": "Kačacie prsia nakrájaj našikmo na 1 cm hrubé plátky. Omáčku rozotri na tanier a plátky poukladaj do vejára.",
+     "kontrol": "Je rez rovnomerne ružový? Ukáž tanier na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Bezpečné odporúčanie pre hydinové mäso je 74 °C; v reštauráciách sa kačacie prsia podávajú doružova. Tehotné ženy a osoby so zníženou imunitou by ich mali konzumovať úplne prepečené.",
+    "Horúci tuk nevylievaj do výlevky; po vychladnutí ho vyhoď v uzavretej nádobe."
+   ]
+  },
+  {
+   "id": "cikolatali-sufle",
+   "baslik": "Lávový čokoládový koláčik",
+   "alt": "Chrumkavý povrch, tekutá horká čokoláda vo vnútri",
+   "raf": "fine",
+   "raflar": [
+    "tatli",
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#3E2418",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "4 formičky na suflé (cca 150 ml)",
+    "Miska a hrniec na vodný kúpeľ",
+    "Metlička na šľahanie"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "horká čokoláda",
+     "miktar": 120,
+     "birim": "g",
+     "not": "najmenej 55 % kakaa",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 100,
+     "birim": "g",
+     "not": "trocha navyše na formičky",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "vajcia",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "vaječné žĺtky",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kakao",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "na formičky",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vanilková zmrzlina",
+     "not": "na podávanie, podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "vanilyalı dondurma"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav si formičky",
+     "anlatim": "Rúru predhrej na 200 °C. Formičky vymasti maslom, vysyp kakaom a prebytok vyklep.",
+     "kontrol": "Sú formičky všade vymastené a vysypané kakaom?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozpusť čokoládu",
+     "anlatim": "Čokoládu a maslo rozpusti za stáleho miešania v miske položenej nad vriacou vodou, pričom dno sa nesmie dotýkať vody. Odstav z tepla a nechaj 5 minút chladnúť.",
+     "kontrol": "Rozpustila sa čokoláda dohladka a nedotýka sa miska vody?",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
+     ]
+    },
+    {
+     "baslik": "Vyšľahaj vajcia s cukrom",
+     "anlatim": "Vajcia, žĺtky, cukor a soľ šľahaj 3 – 4 minúty do svetlej a nadýchanej peny.",
+     "kontrol": "Je zmes svetlá a nadýchaná?",
+     "hedef": "3 – 4 min.",
+     "bak": true
+    },
+    {
+     "baslik": "Spoj suroviny",
+     "anlatim": "Vlažnú čokoládu pridaj k vaječnej zmesi. Preosej múku a opatrne ju vmiešaj bez straty objemu. Formičky naplň do troch štvrtín.",
+     "kontrol": "Je cesto hladké a formičky rovnomerne naplnené?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Peč pri 200 °C 10 – 12 minút. Okraje by mali byť upečené a stred jemne trasľavý a vlhký na pohľad.",
+     "kontrol": "Sú okraje pevné a stred sa trasie?",
+     "hedef": "10 – 12 min., trasľavý stred",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
+     ]
+    },
+    {
+     "baslik": "Vyklop z formičky",
+     "anlatim": "Nechaj 1 minútu postáť. Nožom prebehni po okrajoch, prikry tanierom a vyklop. Ihneď podávaj so zmrzlinou.",
+     "kontrol": "Vyklopilo sa suflé vcelku? Rozkroj stred a predveď tekuté vnútro.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Formičky sú veľmi horúce; pri vyklápaní použi kuchynské chňapky.",
+    "Stred obsahuje nedovarené vajcia; pre tehotné ženy a ľudí so zníženou imunitou peč o 2 – 3 minúty dlhšie."
+   ]
+  },
+  {
+   "id": "ev-pizzasi",
+   "baslik": "Domáca pizza",
+   "alt": "Odpočinuté cesto, paradajková omáčka, mozzarella",
+   "raf": "hamur",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#B8432E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Plech na pečenie alebo kameň na pizzu",
+    "Papier na pečenie",
+    "Veľká misa"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "hladká múka",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "not": "cca 300 g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vlažná voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "sušené droždie",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "1 do cesta, 1 do omáčky",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "konzervované alebo drvené paradajky",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "konserve domates ya da rendelenmiş domates"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "mozzarella",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "mozzarella"
+    },
+    {
+     "ad": "čerstvá bazalka",
+     "not": "pár lístkov",
+     "olcekleme": false,
+     "ad_tr": "taze fesleğen"
+    },
+    {
+     "ad": "oregano a soľ",
+     "not": "do omáčky",
+     "olcekleme": false,
+     "ad_tr": "kekik ve tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vymies cesto",
+     "anlatim": "Droždie rozpusti vo vlažnej vode. Pridaj múku, soľ a 1 lyžicu olivového oleja. Mies 8 – 10 minút, kým nebude cesto hladké a pružné.",
+     "kontrol": "Je cesto hladké? Vráti sa pomaly späť, keď doň zatlačíš prstom?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
+     ]
+    },
+    {
+     "baslik": "Nechaj vykysnúť",
+     "anlatim": "Vlož do naolejovanej misy, zakry a nechaj na teplom mieste kysnúť 60 – 90 minút, kým nezdvojnásobí svoj objem.",
+     "kontrol": "Zdvojnásobilo cesto svoj objem?",
+     "hedef": "60 – 90 min.",
+     "bekle_dk": 60
+    },
+    {
+     "baslik": "Priprav omáčku",
+     "anlatim": "Paradajky zmiešaj s prelisovaným cesnakom, soľou, oreganom a 1 lyžicou olivového oleja. Variť netreba.",
+     "kontrol": "Je omáčka príliš riedka? Ak pustila veľa vody, zlej ju."
+    },
+    {
+     "baslik": "Priprav rúru a cesto",
+     "anlatim": "Rúru vyhrej na maximum (250 – 275 °C) a plech v nej nahrievaj 20 – 30 minút. Medzitým rozdeľ cesto na dve časti, vytvaruj z nich gule a nechaj 15 minút odpočívať.",
+     "kontrol": "Nahrieva sa rúra a plech aspoň 20 minút?",
+     "hedef": "250 – 275 °C, 20 – 30 min.",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Vytvaruj cesto",
+     "anlatim": "Na pomúčenej doske roztiahni cesto končekmi prstov od stredu k okrajom do kruhu s priemerom 28 cm. Po obvode nechaj 1 – 2 cm vyvýšený okraj. Valček nepoužívaj, vytlačil by si z neho vzduch.",
+     "kontrol": "Je stred tenký a okraj vyvýšený? Nie sú v ňom diery?",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir.",
+      "Delindiyse kenardan biraz hamur alıp yamala."
+     ]
+    },
+    {
+     "baslik": "Pridaj oblohu",
+     "anlatim": "Cesto prenes na pomúčený papier na pečenie. Tenko rozotri 3 – 4 lyžice omáčky a natrhaj naň mozzarellu. Nepreháňaj to: príliš veľa surovín pizzu rozmočí.",
+     "kontrol": "Je vrstva omáčky tenká a nezasahuje až k okrajom? Je oblohy primerane?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Pizzu spolu s papierom na pečenie zošmykni na rozpálený plech. Peč 8 – 10 minút, kým sa okraje nenafúknu a miestami neopečú dohneda a syr nebude bublať. Podávaj s bazalkou a kvapkou olivového oleja.",
+     "kontrol": "Sú okraje prepečené a spodok chrumkavý?",
+     "hedef": "8 – 10 min.",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Rúra má viac ako 250 °C: s plechom a kameňom manipuluj len v chňapkách."
+   ]
+  },
+  {
+   "id": "peynirli-pogaca",
+   "baslik": "Peynirli poğaça",
+   "alt": "Kysnuté, mäkučké, s bielym syrom",
+   "raf": "hamur",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D8A452",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká misa",
+    "Plech na pečenie",
+    "Papier na pečenie",
+    "Mašlovačka"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta",
+    "susam"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vlažné mlieko",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "sušené droždie",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 g",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "vajce",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "bielok do cesta, žĺtok na potretie",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "hladká múka",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "podľa potreby trochu navyše",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "biely syr (balkánsky alebo feta)",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "beyaz peynir"
+    },
+    {
+     "ad": "petržlenová vňať",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "na potretie",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "černuška alebo sezam",
+     "not": "na posypanie",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ya da susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Aktivuj droždie",
+     "anlatim": "Do vlažného mlieka vmiešaj cukor a droždie, nechaj 5 minút odstáť.",
+     "kontrol": "Vytvorila sa na povrchu pena?",
+     "hedef": "5 min",
+     "bekle_dk": 5,
+     "bak": true
+    },
+    {
+     "baslik": "Vymieste cesto",
+     "anlatim": "Pridaj olej, vaječný bielok a soľ. Postupne prisypávaj múku a mieste 5-6 minút, kým nevznikne mäkké, nelepivé cesto.",
+     "kontrol": "Je cesto mäkké a nelepí sa na ruky?",
+     "bak": true,
+     "kurtarma": [
+      "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
+     ]
+    },
+    {
+     "baslik": "Nechaj nakysnúť",
+     "anlatim": "Prikry a nechaj na teplom mieste kysnúť 40-50 minút, kým nezdvojnásobí svoj objem.",
+     "kontrol": "Zdvojnásobilo cesto svoj objem?",
+     "hedef": "40-50 min",
+     "bekle_dk": 40
+    },
+    {
+     "baslik": "Priprav plnku",
+     "anlatim": "Syr roztlač vidličkou a zmiešaj s jemne nasekanou petržlenovou vňaťou.",
+     "kontrol": "Je plnka hotová?"
+    },
+    {
+     "baslik": "Vytvaruj",
+     "anlatim": "Odober kúsok veľkosti mandarínky a v dlani ho splošti. Do stredu daj 1 lyžičku plnky, prelož napoly a okraje pritlač, aby vznikol polmesiac. Poukladaj na plech vystlaný papierom na pečenie s medzerami medzi sebou.",
+     "kontrol": "Sú okraje dobre uzavreté a poğače rovnako veľké?",
+     "bak": true,
+     "kurtarma": [
+      "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
+     ]
+    },
+    {
+     "baslik": "Nechaj podkysnúť a potri",
+     "anlatim": "Rúru predhrej na 180 °C. Poğače nechaj 15-20 minút odpočívať. Žĺtok vyšľahaj s mliekom, potri vrch a posyp černuškou alebo sezamom.",
+     "kontrol": "Poğače trochu podkysli a sú rovnomerne potreté?",
+     "hedef": "15-20 min",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Peč pri 180 °C približne 20-25 minút, kým povrch nezíska zlatistú farbu.",
+     "kontrol": "Je vrch zlatistý a spodok prepečený?",
+     "hedef": "20-25 min",
+     "bekle_dk": 20,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Pri vyberaní plechu použi kuchynské chňapky."
+   ]
+  },
+  {
+   "id": "lahmacun",
+   "baslik": "Lahmacun",
+   "alt": "Tenučké cesto, mleté mäso, pečené v domácej rúre",
+   "raf": "hamur",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#A9452A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Plech na pečenie",
+    "Valček na cesto",
+    "Papier na pečenie",
+    "Kuchynský sekáčik alebo ostrý nôž"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "hladká múka",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "trochu navyše na vaľkanie",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vlažná voda",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "sušené droždie",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "mleté hovädzie mäso",
+     "miktar": 250,
+     "birim": "g",
+     "not": "mastnejšie",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zrelá paradajka",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "olúpaná",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "červená kápia",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "zelená špicatá paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "petržlenová vňať",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "trochu odlož na podávanie",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "papriková pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "čili vločky (pul biber), isot, mleté čierne korenie, soľ",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "pul biber, isot, karabiber, tuz"
+    },
+    {
+     "ad": "citrón",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vymieste cesto",
+     "anlatim": "Zmiešaj suroviny na cesto a mieste 6-8 minút, kým nevznikne mäkké a hladké cesto.",
+     "kontrol": "Je cesto hladké a vláčne?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozdeľ na bochníčky a nechaj odpočinúť",
+     "anlatim": "Cesto rozdeľ na 8 rovnakých bochníčkov. Prikryté nechaj 30 minút odpočívať.",
+     "kontrol": "Sú bochníčky rovnako veľké?",
+     "hedef": "30 min",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Priprav mäsovú zmes",
+     "anlatim": "Cibuľu, paradajku, papriky, cesnak a petržlenovú vňať nasekaj nadrobno alebo krátko premixuj v sekáčiku; nesmie vzniknúť kaša. Spolu s mletým mäsom, pastami a koreninami premiiesuj 3-4 minúty.",
+     "kontrol": "Dá sa zmes ľahko rozotierať a nepúšťa príliš veľa vody?",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
+     ]
+    },
+    {
+     "baslik": "Rozpáľ rúru",
+     "anlatim": "Rúru nastav na najvyšší výkon (250-275 °C) a nechaj v nej plech nahrievať 20 minút.",
+     "kontrol": "Nahrievajú sa rúra aj plech?",
+     "hedef": "250-275 °C, 20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Rozvaľkaj cesto",
+     "anlatim": "Na pomúčenej doske rozvaľkaj bochníček valčekom na hrúbku 2 mm do oválu s priemerom približne 25 cm.",
+     "kontrol": "Je cesto tenké a všade rovnomerne rozvaľkané?",
+     "hedef": "2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Rozotri zmes",
+     "anlatim": "Cesto presuň na papier na pečenie. Mokrými rukami alebo zadnou stranou lyžice rovnomerne rozotri 2-3 lyžice zmesi v tenkej vrstve až po okraje.",
+     "kontrol": "Je zmes nanesená tenko a rovnomerne až po okraj?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Spolu s papierom zosun na rozpálený plech. Peč 5-7 minút, kým okraje nezhnednú a mäsová zmes sa neprepečie. Upečené kúsky ukladaj na seba a prikry čistou utierkou, aby zostali mäkké.",
+     "kontrol": "Sú okraje chrumkavé, zmes prepečená a lahmacun stále ohybný?",
+     "hedef": "5-7 min",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Mleté mäso sa musí dôkladne prepiecť; nesmie zostať ružové.",
+    "Rúra je veľmi horúca: plech chytej výlučne v kuchynských chňapkách."
+   ]
+  },
+  {
+   "id": "aglio-olio",
+   "baslik": "Špagety s cesnakom a olivovým olejom",
+   "alt": "Aglio e olio: štyri suroviny, 15 minút",
+   "raf": "hizli",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#C9A13E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľký hrniec",
+    "Široká panvica",
+    "Kuchynské kliešte"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "špagety",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 4,
+     "birim": "diş",
+     "not": "nakrájaný na tenké plátky",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "čili vločky",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "petržlenová vňať",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "soľ",
+     "not": "do vody na cestoviny",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Daj zovrieť vodu",
+     "anlatim": "Vo veľkom hrnci nechaj zovrieť dostatok vody a výdatne ju osoľ.",
+     "kontrol": "Vrie voda prudkým varom?",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar cestoviny",
+     "anlatim": "Špagety var o 2 minúty kratšie, než uvádza návod na obale. Pred scedením si odlož 1 hrnček vody z cestovín.",
+     "kontrol": "Odložil/a si si vodu z cestovín?",
+     "hedef": "čas na obale - 2 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Opeč cesnak na oleji",
+     "anlatim": "Kým sa cestoviny varia, daj cesnak a olivový olej do studenej panvice. Na miernom ohni restuj 3-4 minúty, kým cesnak nezíska svetlozlatistú farbu. Pridaj čili vločky a po 10 sekundách panvicu odstav.",
+     "kontrol": "Má cesnak svetlozlatistú farbu a nepripálil sa?",
+     "hedef": "svetlozlatistá farba",
+     "bak": true,
+     "kurtarma": [
+      "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
+     ]
+    },
+    {
+     "baslik": "Spoj omáčku",
+     "anlatim": "Kliešťami prelož cestoviny do panvice a prilej pol hrnčeka vody z cestovín. Na strednom ohni intenzívne miešaj 1-2 minúty, kým sa omáčka pekne neprichytí na cestoviny.",
+     "kontrol": "Obalila omáčka cestoviny a neoddeľuje sa olej v panvici?",
+     "hedef": "lesklá, spojená omáčka",
+     "bak": true,
+     "kurtarma": [
+      "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
+      "Sulu kaldıysa 30 saniye daha çevir."
+     ]
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Vmiešaj nasekanú petržlenovú vňať, pokvapkaj trochou čerstvého olivového oleja a ihneď podávaj.",
+     "kontrol": "Ukáž tanier do kamery."
+    }
+   ]
+  },
+  {
+   "id": "tavuk-sote",
+   "baslik": "Tavuk sote",
+   "alt": "S paprikou a paradajkami, hotové za 25 minút",
+   "raf": "hizli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 20,
+   "kisi": 3,
+   "renk": "#C8602E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká panvica",
+    "Doska na krájanie",
+    "Papierové utierky"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kuracie prsia",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "červená kápia",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "zelená špicatá paprika",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "zrelé paradajky",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "soľ, mleté čierne korenie, tymian, drvené čili vločky",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nakrájajte kuracie mäso",
+     "anlatim": "Kuracie mäso nakrájajte na kocky a osušte papierovou utierkou.",
+     "kontrol": "Sú kúsky približne rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Opečte kuracie mäso",
+     "anlatim": "Rozpáľte panvicu na vysokom ohni a pridajte olej. Mäso rozložte v jednej vrstve a 3 minúty ním nehýbte; potom otočte a opekajte ďalšie 2 minúty. Ak máte menšiu panvicu, opečte ho v dvoch dávkach.",
+     "kontrol": "Mäso sa pekne opeká a nepúšťa príliš veľa vody?",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
+     ]
+    },
+    {
+     "baslik": "Pridajte zeleninu",
+     "anlatim": "Znížte plameň na stredný. Pridajte cibuľu nakrájanú na polkolieska a papriku, restujte 4–5 minút do zmäknutia. Pridajte cesnak.",
+     "kontrol": "Zmäkli cibuľa a paprika?",
+     "bak": true
+    },
+    {
+     "baslik": "Pridajte paradajky",
+     "anlatim": "Pridajte paradajky nakrájané na kocky, maslo a korenie. Varte 5–6 minút, kým sa paradajky nerozvaria a omáčka nezhustne.",
+     "kontrol": "Omáčka zhustla?",
+     "hedef": "5–6 min",
+     "bak": true
+    },
+    {
+     "baslik": "Skontrolujte prepečenie",
+     "anlatim": "Najväčší kúsok rozkrojte na polovicu: vnútri musí byť úplne biely. Ak máte teplomer, cieľová teplota je 74 °C.",
+     "kontrol": "Nie je mäso na reze ružové?",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "Podávajte",
+     "anlatim": "Podávajte s ryžou alebo bulgurom.",
+     "kontrol": "Ukážte tanier na kameru."
+    }
+   ],
+   "guvenlik": [
+    "Kuracie mäso musí byť úplne prepečené: v najhrubšej časti 74 °C, nesmie zostať ružové.",
+    "Dosku a nôž, ktoré prišli do kontaktu so surovým kuracím mäsom, pred krájaním zeleniny dôkladne umyte."
+   ]
+  },
+  {
+   "id": "salatalik-salatasi",
+   "baslik": "Uhorkový šalát so sezamom",
+   "alt": "Rozdrvené uhorky, sójová omáčka a sezam, hotové za 10 minút",
+   "raf": "hizli",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 2,
+   "renk": "#5E9E5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Doska na krájanie",
+    "Nôž alebo valček",
+    "Sitko",
+    "Misa"
+   ],
+   "alerjen": [
+    "soya",
+    "susam",
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "uhorky",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "sójová omáčka",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "jablčný alebo ryžový ocot",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da pirinç sirkesi"
+    },
+    {
+     "ad": "sezamový olej",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "not": "ak nemáte, použite olivový olej",
+     "ad_tr": "susam yağı"
+    },
+    {
+     "ad": "cukor alebo agávový sirup",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "şeker ya da agave şurubu"
+    },
+    {
+     "ad": "čili vločky",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "pražený sezam",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş susam"
+    },
+    {
+     "ad": "jarná cibuľka",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rozdrvte uhorky",
+     "anlatim": "Uhorky jemne pobúchajte plochou stranou noža alebo valčekom, aby popraskali, a potom ich nakrájajte na kúsky na jedno sústo. Popraskaný povrch lepšie absorbuje zálievku.",
+     "kontrol": "Sú uhorky popraskané a kúsky rovnomerne nakrájané?",
+     "bak": true
+    },
+    {
+     "baslik": "Zbavte ich prebytočnej vody",
+     "anlatim": "Zmiešajte so soľou, nechajte 5 minút odkvapkať v sitku a vytekajúcu vodu vylejte.",
+     "kontrol": "Pustili uhorky vodu?",
+     "hedef": "5 min",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "Pripravte zálievku",
+     "anlatim": "V mise vymiešajte prelisovaný cesnak, sójovú omáčku, ocot, sezamový olej, cukor a čili vločky.",
+     "kontrol": "Rozpustil sa cukor?"
+    },
+    {
+     "baslik": "Premiešajte a podávajte",
+     "anlatim": "Uhorky premiešajte so zálievkou. Posypte sezamom a nakrájanou jarnou cibuľkou. Podávajte ihneď, alebo po 10 minútach odležania v chladničke.",
+     "kontrol": "Ukážte šalát na kameru."
+    }
+   ]
+  },
+  {
+   "id": "kisir",
+   "baslik": "Kısır",
+   "alt": "Z jemného bulguru, s granátovým sirupom a množstvom byliniek",
+   "raf": "saglikli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 6,
+   "renk": "#B8562E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Veľká misa",
+    "Doska na krájanie",
+    "Kuchynské rukavice (voliteľné)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "jemný bulgur (köftelik)",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "vriaca voda",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "kaynar su"
+    },
+    {
+     "ad": "paradajkový pretlak",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "papriková pasta",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "sirup z granátového jablka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "nar ekşisi"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "šťava",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "jarná cibuľka",
+     "miktar": 5,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "hladkolistá petržlenová vňať",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "čerstvá mäta",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "prípadne 1 lyžica sušenej mäty",
+     "ad_tr": "taze nane"
+    },
+    {
+     "ad": "paradajky",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "uhorka",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "soľ, čili vločky, rímska rasca",
+     "not": "podľa chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, pul biber, kimyon"
+    },
+    {
+     "ad": "rímsky šalát",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nechajte napučať bulgur",
+     "anlatim": "Nasypte bulgur do veľkej misy, pridajte paradajkový pretlak, paprikovú pastu a vriacu vodu a premiešajte. Prikryte a nechajte 15–20 minút napučať.",
+     "kontrol": "Vsiakol bulgur vodu a zmäkol?",
+     "hedef": "15–20 min",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
+     ]
+    },
+    {
+     "baslik": "Premiešajte a premasírujte",
+     "anlatim": "Pridajte olivový olej, sirup z granátového jablka, citrónovú šťavu, soľ a koreniny. Hnette 3–4 minúty, aby sa pasta rovnomerne dostala do každého zrnka.",
+     "kontrol": "Má bulgur všade jednotnú farbu?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakrájajte bylinky a zeleninu",
+     "anlatim": "Jarnú cibuľku, petržlenovú vňať a mätu nasekajte nadrobno. Paradajky a uhorku nakrájajte na malé kocky.",
+     "kontrol": "Sú bylinky nasekané nadrobno?",
+     "bak": true
+    },
+    {
+     "baslik": "Premiešajte a ochutnajte",
+     "anlatim": "Všetko pridajte k bulguru a jemne premiešajte. Ochutnajte a podľa potreby dolaďte kyslosť a soľ.",
+     "kontrol": "Ochutnali ste? Je šalát dostatočne kyselkavý a slaný?"
+    },
+    {
+     "baslik": "Podávajte",
+     "anlatim": "Podávajte na listoch rímskeho šalátu. Ak ho necháte 15 minút odležať v chladničke, chute sa krásne prepoja.",
+     "kontrol": "Ukážte tanier na kameru."
+    }
+   ]
+  },
+  {
+   "id": "firinda-nohut-sebze",
+   "baslik": "Pečený cícer s koreňovou zeleninou",
+   "alt": "Z jedného plechu, korenené, s tahini dresingom",
+   "raf": "saglikli",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 3,
+   "renk": "#C88A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Veľký plech na pečenie",
+    "Veľká misa",
+    "Malá miska"
+   ],
+   "alerjen": [
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "varený cícer",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "môže byť aj z konzervy, scedený",
+     "ad_tr": "haşlanmış nohut"
+    },
+    {
+     "ad": "sladké zemiaky alebo zemiaky",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "tatlı patates ya da patates"
+    },
+    {
+     "ad": "mrkva",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "červená cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kırmızı soğan"
+    },
+    {
+     "ad": "cuketa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kabak"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "rímska rasca",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "sladká mletá paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tatlı toz biber"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "tahini",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tahin"
+    },
+    {
+     "ad": "citrónová šťava",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "limon suyu"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "voda",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "not": "na dresing",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "čierne korenie, petržlenová vňať",
+     "not": "od oka",
+     "olcekleme": false,
+     "ad_tr": "karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Osuš cícer",
+     "anlatim": "Rúru predhrej na 210 °C. Cícer sceď a dôkladne osuš papierovou utierkou; od toho závisí jeho chrumkavosť. Uvoľnené šupky vyhoď.",
+     "kontrol": "Je cícer úplne suchý?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakrájaj zeleninu",
+     "anlatim": "Zemiaky a mrkvu nakrájaj na 2 cm kocky, cibuľu na hrubšie mesiačiky a cuketu na polkolieska. Tvrdšia zelenina by mala byť o niečo menšia.",
+     "kontrol": "Sú kúsky približne rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Okořeň a rozlož",
+     "anlatim": "Vo veľkej mise premiešaj cícer a zeleninu s olivovým olejom, rímskou rascou, mletou paprikou, soľou a čiernym korením. Rozlož na plech v jednej vrstve.",
+     "kontrol": "Je všetko v jednej vrstve a neprekrývajú sa kúsky?",
+     "bak": true,
+     "kurtarma": [
+      "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Peč pri 210 °C 30–35 minút, v 15. minúte premiešaj.",
+     "kontrol": "Sú okraje opečnené a zemiaky mäkké?",
+     "hedef": "30–35 min, v polovici premiešaj",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "Priprav tahini dresing",
+     "anlatim": "Zmiešaj tahini, citrónovú šťavu, pretlačený cesnak a soľ; najprv zmes zhustne, to je normálne. Postupne pridávaj vodu, kým nezískaš tekutú krémovú konzistenciu.",
+     "kontrol": "Je dresing hladký a tekutý?",
+     "bak": true,
+     "kurtarma": [
+      "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
+     ]
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Zeleninu naservíruj na tanier, polej dresingom a posyp nasekanou petržlenovou vňaťou.",
+     "kontrol": "Ukáž tanier na kameru."
+    }
+   ]
+  },
+  {
+   "id": "brokoli-corbasi",
+   "baslik": "Brokolicová polievka",
+   "alt": "Krémová, ľahká a sviežo zelená",
+   "raf": "saglikli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#5A8A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Stredne veľký hrniec",
+    "Ponorný mixér",
+    "Nôž"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "brokolica",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "približne 500 g",
+     "ad_tr": "brokoli"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "zemiak",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "menší kus",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "horúci zeleninový vývar alebo voda",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu ya da su"
+    },
+    {
+     "ad": "mlieko",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "soľ, čierne korenie, muškátový oriešok",
+     "not": "od oka",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    },
+    {
+     "ad": "citrón",
+     "not": "na podávanie",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Očisti brokolicu",
+     "anlatim": "Brokolicu rozober na ružičky. Drevnatú šupku hlúbika ošúp a hlúbik nakrájaj; ide tiež do polievky.",
+     "kontrol": "Je hlúbik ošúpaný a kúsky rovnako veľké?",
+     "bak": true
+    },
+    {
+     "baslik": "Opraž cibuľu",
+     "anlatim": "V hrnci zohrej maslo s olejom a nakrájanú cibuľu nechaj 4 minúty zmäknúť bez toho, aby zhnedla. Pridaj na kocky nakrájaný zemiak a 1 minútu orestuj.",
+     "kontrol": "Je cibuľa sklovitá?",
+     "bak": true
+    },
+    {
+     "baslik": "Uvar",
+     "anlatim": "Pridaj brokolicu a zalej horúcou vodou či vývarom. Keď zovrie, stíš plameň a var s pootvorenou pokrievkou 12–15 minút. Nevar príliš dlho, inak stratí farbu.",
+     "kontrol": "Dá sa do hlúbika ľahko pichnúť nožom a je farba stále pekne zelená?",
+     "hedef": "12–15 min",
+     "bekle_dk": 12,
+     "bak": true
+    },
+    {
+     "baslik": "Rozmixuj",
+     "anlatim": "Vypni sporák a prilej mlieko. Ponorný mixér ponor až na dno hrnca a rozmixuj polievku dohladka.",
+     "kontrol": "Je polievka úplne hladká?",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa sıcak su ekle.",
+      "Çok suluysa kapağı açık birkaç dakika kaynat."
+     ]
+    },
+    {
+     "baslik": "Dolaď chuť",
+     "anlatim": "Ochuť soľou, čiernym korením a muškátovým orieškom. Zohrievaj ešte 2 minúty, ale nevar, aby sa mlieko nezrazilo. Podávaj s citrónom.",
+     "kontrol": "Ochutnal/a si polievku? Je dosť slaná?"
+    }
+   ],
+   "guvenlik": [
+    "Pri mixovaní horúcej polievky drž hlavicu ponorného mixéra stále ponorenú; ak ju vytiahneš, polievka vyšplechne a popáli ťa."
+   ]
+  },
+  {
+   "id": "firinda-butun-tavuk",
+   "baslik": "Pečené celé kura",
+   "alt": "Sviatočná večera: bylinkové maslo, chrumkavá koža a pod ním zemiaky",
+   "raf": "ozel",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 110,
+   "aktif_dk": 25,
+   "kisi": 4,
+   "renk": "#B8742E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Rúra",
+    "Hlboký plech na pečenie",
+    "Teplomer na mäso",
+    "Kuchynský špagát",
+    "Doska na krájanie"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "celé kura",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "1,6–1,8 kg",
+     "ad_tr": "bütün piliç"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 50,
+     "birim": "g",
+     "not": "izbovej teploty",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 4,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "rozmarín a tymian",
+     "not": "pár vetvičiek",
+     "olcekleme": false,
+     "ad_tr": "biberiye ve kekik"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "hrubozrnná soľ",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "iri tuz"
+    },
+    {
+     "ad": "mletá červená paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "malé zemiaky",
+     "miktar": 750,
+     "birim": "g",
+     "ad_tr": "küçük patates"
+    },
+    {
+     "ad": "cibuľa",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "horúca voda",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "čierne korenie",
+     "not": "od oka",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav kura",
+     "anlatim": "Vyber kura z chladničky 30 minút vopred. Bez umývania ho zvnútra aj zvonku dôkladne osuš papierovou utierkou.",
+     "kontrol": "Je koža úplne suchá?",
+     "hedef": "30 min",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "Priprav bylinkové maslo",
+     "anlatim": "Zmiešaj maslo s pretlačeným cesnakom, nasekanými bylinkami, nastrúhanou citrónovou kôrou, mletou paprikou a trochou soli.",
+     "kontrol": "Je maslo mäkké a dobre premiešané?"
+    },
+    {
+     "baslik": "Votri pod kožu",
+     "anlatim": "Prstami opatrne oddeľ kožu na prsiach od mäsa tak, aby si ju neroztrhol/la. Polovicu masla natri pod kožu a zvyšok na povrch. Celé kura osoľ a okoreň. Citrón prekroj na polovicu, vlož do dutiny kuraťa a nohy zviaž špagátom.",
+     "kontrol": "Zostala koža celá a je maslo nanesené rovnomerne?",
+     "bak": true
+    },
+    {
+     "baslik": "Priprav plech",
+     "anlatim": "Rúru predhrej na 200 °C. Zemiaky a cibuľu premiešaj s olivovým olejom a soľou a rozlož na plech. Do stredu polož kura prsiami nahor. Na plech prilej vodu.",
+     "kontrol": "Je kura v strede a položené na zelenine?",
+     "bak": true
+    },
+    {
+     "baslik": "Upeč",
+     "anlatim": "Peč pri 200 °C 70–80 minút; približne 45 minút na každý kilogram váhy. V polovici pečenia prelej kožu výpekom z plechu.",
+     "kontrol": "Chytá koža zlatistú farbu?",
+     "hedef": "70–80 min",
+     "bekle_dk": 40,
+     "kurtarma": [
+      "Deri erken koyulaşırsa üstünü folyoyla ört.",
+      "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Skontroluj prepečenie",
+     "anlatim": "Zapichni teplomer do najhrubšej časti stehna tak, aby sa nedotýkal kosti: teplota musí byť aspoň 74 °C. Narež mäso medzi stehnom a trupom: vytekajúca šťava musí byť číra.",
+     "kontrol": "Koľko ukazuje teplomer? Je šťava číra?",
+     "hedef": "aspoň 74 °C",
+     "bak": true,
+     "kurtarma": [
+      "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
+     ]
+    },
+    {
+     "baslik": "Nechaj odpočinúť a naporciuj",
+     "anlatim": "Prelož kura na dosku, voľne prikry alobalom a nechaj 15 minút odpočívať. Zemiaky zatiaľ nechaj v rúre. Potom kura naporciuj na stehná, krídla a prsia.",
+     "kontrol": "Ukáž rez prsiami na kameru: je mäso šťavnaté?",
+     "hedef": "15 min",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Surové kura neumývaj; voda rozprskne baktérie po kuchyni. Dôkladne ho osuš papierovou utierkou.",
+    "V najhrubšej časti musí mať kura teplotu 74 °C.",
+    "Ruky, dosku na krájanie aj nôž, ktoré sa dotkli surového kuraťa, umy mydlom."
+   ]
+  },
+  {
+   "id": "ic-pilav",
+   "baslik": "İç pilav",
+   "alt": "Kuş üzümlü, dolmalık fıstıklı, bayram sofrası pilavı",
+   "raf": "ozel",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#B07A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kalın tabanlı tencere",
+    "Süzgeç",
+    "Kâğıt havlu"
+   ],
+   "alerjen": [
+    "kuruyemiş",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "baldo pirinç",
+     "miktar": 2,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "dolmalık fıstık",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kuş üzümü",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 1,
+     "birim": "adet"
+    },
+    {
+     "ad": "tereyağı",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "sıvı yağ",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tarçın, yenibahar, karabiber",
+     "not": "yarımşar tatlı kaşığı",
+     "olcekleme": false
+    },
+    {
+     "ad": "tuz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "sıcak su ya da tavuk suyu",
+     "miktar": 3,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "dereotu",
+     "miktar": 0.5,
+     "birim": "demet"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pirinci ıslat",
+     "anlatim": "Pirinci ılık tuzlu suda 20 dakika beklet, sonra suyu berraklaşana kadar yıka ve süz. Bu arada kuş üzümünü ılık suya koy.",
+     "kontrol": "Yıkama suyu berraklaştı mı?",
+     "hedef": "20 dk",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "Fıstığı kavur",
+     "anlatim": "Tencerede yağları ısıt, fıstığı 1-2 dakika pembeleşene kadar kavur.",
+     "kontrol": "Fıstık pembeleşti mi, kararmadı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Soğanı kavur",
+     "anlatim": "İnce doğranmış soğanı ekle, 5 dakika yumuşayıp pembeleşene kadar kavur.",
+     "kontrol": "Soğan pembeleşti mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Pirinci kavur",
+     "anlatim": "Süzülmüş pirinci ekle. 3-4 dakika, taneler şeffaflaşıp birbirinden ayrılana kadar kavur.",
+     "kontrol": "Taneler şeffaflaştı mı, birbirine yapışmıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Baharat ve suyu ekle",
+     "anlatim": "Süzülmüş üzümü, baharatları, şekeri ve tuzu ekle, sıcak suyu dök. Kaynayınca ateşi en kısığa al, kapağı kapat. Suyunu çekene kadar 15 dakika pişir, karıştırma.",
+     "kontrol": "Ateş en kısıkta mı, kapak kapalı mı?",
+     "hedef": "15 dk",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Kapağı açıp karıştırma; pilav lapa olur."
+     ]
+    },
+    {
+     "baslik": "Demlendir",
+     "anlatim": "Ocağı kapat, kapağın altına kâğıt havlu koy, 15 dakika demlendir. Kıyılmış dereotunu ekleyip alttan üste karıştır.",
+     "kontrol": "Pilav tane tane mi? Kameraya göster.",
+     "hedef": "15 dk",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "zeytinyagli-yaprak-sarma",
+   "baslik": "Zeytinyağlı yaprak sarma",
+   "alt": "İnce sarılmış, kuş üzümlü, limonlu",
+   "raf": "ozel",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 150,
+   "aktif_dk": 75,
+   "kisi": 8,
+   "renk": "#4E6E3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş tencere",
+    "Tava",
+    "Tencereye sığan ters tabak",
+    "Süzgeç"
+   ],
+   "alerjen": [
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "salamura asma yaprağı",
+     "miktar": 250,
+     "birim": "g",
+     "not": "yaklaşık 60 yaprak"
+    },
+    {
+     "ad": "baldo pirinç",
+     "miktar": 1.5,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "kuru soğan",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "orta boy"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "yarısı iç için"
+    },
+    {
+     "ad": "dolmalık fıstık",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "kuş üzümü",
+     "miktar": 2,
+     "birim": "yemek kaşığı"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tuz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tarçın, yenibahar, karabiber, kuru nane",
+     "not": "yarımşar tatlı kaşığı",
+     "olcekleme": false
+    },
+    {
+     "ad": "dereotu ve maydanoz",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "her birinden"
+    },
+    {
+     "ad": "limon",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "biri suyu, biri dilim"
+    },
+    {
+     "ad": "sıcak su",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "1'i iç için"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Yaprakları haşla",
+     "anlatim": "Salamura yaprakları bol suda yıka. Kaynar suda 2-3 dakika haşla, süzüp soğuk sudan geçir, saplarını kes.",
+     "kontrol": "Yapraklar yumuşadı mı, tuzu gitti mi?",
+     "bak": true,
+     "kurtarma": [
+      "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
+     ]
+    },
+    {
+     "baslik": "İç harcı pişir",
+     "anlatim": "Zeytinyağının yarısında fıstığı 1 dakika, ince doğranmış soğanı 8-10 dakika yumuşayana kadar kavur. Yıkanmış pirinci ekleyip 3 dakika çevir. Üzüm, baharatlar, şeker, tuz ve 1 su bardağı sıcak suyu ekle; kısık ateşte suyunu çekene kadar 8-10 dakika pişir. Ocaktan al, yeşillikleri ekle, ılıt.",
+     "kontrol": "Pirinç suyu çekti mi, hâlâ yarı diri mi?",
+     "hedef": "yarı pişmiş",
+     "bak": true
+    },
+    {
+     "baslik": "Sar",
+     "anlatim": "Yaprağı damarlı yüzü yukarıda, sapı sana bakacak şekilde koy. Sap tarafına 1 tatlı kaşığı iç koy. Alttan bir kez kapat, yanları içe katla ve parmak kalınlığında sar. Çok sıkma; pirinç şişecek.",
+     "kontrol": "Sarma parmak kalınlığında mı, yanlar kapalı mı?",
+     "bak": true,
+     "kurtarma": [
+      "Yaprak yırtıksa ikinci bir yaprakla yamala.",
+      "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
+     ]
+    },
+    {
+     "baslik": "Tencereye diz",
+     "anlatim": "Tencerenin dibine yırtık yaprakları ser. Sarmaları ek yeri altta, sıkı sıkı daire şeklinde diz. Kalan zeytinyağını ve limon suyunu gezdir, üstüne limon dilimlerini koy.",
+     "kontrol": "Sarmalar sıkı mı, ek yerleri altta mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Pişir",
+     "anlatim": "Sarmaların üstüne ters bir tabak kapat. Sıcak suyu tabağın hizasına kadar ekle. Kaynayınca ateşi kıs, kapağı kapalı suyunu çekene kadar 40-50 dakika pişir.",
+     "kontrol": "Su azaldı mı? Bir sarmayı tat: pirinç pişti mi?",
+     "hedef": "40-50 dk",
+     "bekle_dk": 40,
+     "bak": true,
+     "kurtarma": [
+      "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Soğut",
+     "anlatim": "Ocaktan al, tabağıyla birlikte tencerede soğumaya bırak. Soğuk servis et.",
+     "kontrol": "Sarmaları tabağa dizip kameraya göster.",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "ayva-receli",
+   "baslik": "Ayva reçeli",
+   "alt": "Pembe renkli, tane tane, kış kavanozu",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#C9604A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş çelik tencere",
+    "Rende ya da keskin bıçak",
+    "Tülbent",
+    "Cam kavanozlar",
+    "Soğuk tabak"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "ayva",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "2 büyük boy"
+    },
+    {
+     "ad": "toz şeker",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "yaklaşık 800 g"
+    },
+    {
+     "ad": "su",
+     "miktar": 2,
+     "birim": "su bardağı"
+    },
+    {
+     "ad": "limon",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "suyu"
+    },
+    {
+     "ad": "karanfil",
+     "miktar": 3,
+     "birim": "tane",
+     "not": "isteğe bağlı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ayvayı doğra",
+     "anlatim": "Ayvaların tüyünü silip yıka. Kabuklarını soy, çekirdek yatağını çıkar; çekirdekleri tülbende bağla. Ayvayı kibrit çöpü inceliğinde doğra ya da iri rendele. Kararmasın diye limonlu suya al.",
+     "kontrol": "Ayva parçaları ince ve eşit mi?",
+     "bak": true
+    },
+    {
+     "baslik": "Şekerle kaynat",
+     "anlatim": "Süzülmüş ayvayı, suyu, şekeri ve çekirdek tülbendini geniş tencereye al. Orta ateşte şeker eriyene kadar karıştır. Kaynayınca köpüğünü al.",
+     "kontrol": "Şeker eridi mi, köpüğü aldın mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Kısık ateşte pişir",
+     "anlatim": "Ateşi kıs, kapağı aralık bırak. Ara ara karıştırarak ayva pembeleşip şerbet koyulaşana kadar 60-75 dakika pişir.",
+     "kontrol": "Ayva pembeleşti mi, şerbet koyulaşıyor mu?",
+     "hedef": "60-75 dk, pembe renk",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
+      "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
+     ]
+    },
+    {
+     "baslik": "Kavanozları hazırla",
+     "anlatim": "Reçel pişerken kavanozları sıcak sabunlu suyla yıka. Islakken 120 °C fırında 15 dakika beklet; kapakları 5 dakika kaynat.",
+     "kontrol": "Kavanozlar sterilize edildi mi?",
+     "hedef": "15 dk",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Kıvamı kontrol et",
+     "anlatim": "Soğuk bir tabağa bir damla şerbet koy, 30 saniye bekle, parmağınla it: yüzeyi kırışıyorsa kıvam tamam. Limon suyunu ekle, 2 dakika daha kaynat, tülbendi çıkar.",
+     "kontrol": "Tabaktaki damla kırışıyor mu?",
+     "hedef": "tabakta kırışsın",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Kavanozla",
+     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
+     "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kaynayan şeker şerbeti çok yakar; tencerenin başında dikkatli ol, çocukları uzak tut.",
+    "Kapağı şişmiş, köpüren ya da küflenmiş kavanozu tüketme."
+   ]
+  },
+  {
+   "id": "portakal-receli",
+   "baslik": "Pomarančový džem",
+   "alt": "S kôrou, zbavený horkosti, žiarivo lesklý",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#E08A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široký nerezový hrniec",
+    "Ostrý nôž",
+    "Gáza",
+    "Sklenené poháre",
+    "Vychladený tanierik"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "pomaranč",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "s tenkou kôrou, 4 – 5 ks",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "približne 800 g",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "voda",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "citrón",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "šťava",
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Nakrájaj pomaranče",
+     "anlatim": "Pomaranče vydrhni kefkou vo vlažnej vode. Bez lúpania ich rozkroj na štvrtiny a nakrájaj na tenké pásiky. Jadierka zaviaž do gázy.",
+     "kontrol": "Sú pásiky tenké a jadierka oddelené?",
+     "bak": true
+    },
+    {
+     "baslik": "Zbav ich horkosti",
+     "anlatim": "Pásiky povar vo väčšom množstve vody 10 minút a vodu zlej. Tento postup zopakuj ešte dvakrát.",
+     "kontrol": "Vymenil si vodu trikrát a zmäkla kôra?",
+     "hedef": "3-krát 10 min",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "Var s cukrom",
+     "anlatim": "Pomaranče, cukor, vodu a vrecúško s jadierkami daj do hrnca. Keď sa cukor rozpustí, pozberaj penu. Var na miernom ohni za občasného miešania 40 – 50 minút, kým kôra nespriesvitnie a sirup nezhustne.",
+     "kontrol": "Spriesvitnela kôra a hustne sirup?",
+     "hedef": "40 – 50 min",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "Priprav si poháre",
+     "anlatim": "Kým sa džem varí, umy poháre horúcou saponátovou vodou. Ešte mokré ich vlož na 15 minút do rúry vyhriatej na 120 °C; viečka povar 5 minút.",
+     "kontrol": "Sú poháre vysterilizované?",
+     "hedef": "15 min",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "Skontroluj hustotu",
+     "anlatim": "Kvapni kvapku sirupu na studený tanierik a po 30 sekundách do nej jemne zatlač prstom: ak sa zvráskavie, hustota je správna. Pridaj citrónovú šťavu, povar ešte 2 minúty a gázu vyber.",
+     "kontrol": "Vráskavie sa kvapka na tanieriku?",
+     "hedef": "nech sa na tanieriku zvráskavie",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Naplň poháre",
+     "anlatim": "Horúci džem nalej do vyhriatych pohárov tak, aby pod okrajom zostal 1 cm voľného miesta. Okraje utri, viečka pevne dotiahni, otoč poháre dnom nahor a nechaj vychladnúť.",
+     "kontrol": "Sú hrdlá pohárov čisté a viečka pevne dotiahnuté?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Vriaci cukrový sirup môže spôsobiť vážne popáleniny; pri hrnci buď opatrný.",
+    "Pohár s vydutým viečkom, penou alebo plesňou nekonzumuj."
+   ]
+  },
+  {
+   "id": "lahana-tursusu",
+   "baslik": "Nakladaná kapusta",
+   "alt": "Chrumkavá, cesnaková, hotová za 10 – 15 dní",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "renk": "#9AA05A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "3-litrový sklenený pohár",
+    "Veľký nôž",
+    "Veľká misa",
+    "Čisté závažie (menší pohár alebo kameň)"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "biela kapusta",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "stredne veľká, približne 1,5 kg",
+     "ad_tr": "beyaz lahana"
+    },
+    {
+     "ad": "mrkva",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "cesnak",
+     "miktar": 5,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "červená repa",
+     "miktar": 1,
+     "birim": "dilim",
+     "not": "pre farbu, voliteľné",
+     "ad_tr": "kırmızı pancar"
+    },
+    {
+     "ad": "prevarená a vychladnutá voda",
+     "miktar": 1.5,
+     "birim": "litre",
+     "ad_tr": "kaynamış soğumuş su"
+    },
+    {
+     "ad": "kamenná soľ",
+     "miktar": 60,
+     "birim": "g",
+     "not": "nejódovaná",
+     "ad_tr": "kaya tuzu"
+    },
+    {
+     "ad": "vínny ocot",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "üzüm sirkesi"
+    },
+    {
+     "ad": "kryštálový cukor",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priprav si pohár",
+     "anlatim": "Pohár umy teplou saponátovou vodou, prepláchni vriacou vodou a nechaj uschnúť.",
+     "kontrol": "Je pohár čistý a suchý?"
+    },
+    {
+     "baslik": "Nakrájaj kapustu",
+     "anlatim": "Oddeľ dva vonkajšie listy a odlož si ich na neskoršie zakrytie vrchu. Kapustu rozkroj na štvrtiny, vyrež hlúb a nakrájaj na pásy široké 2 – 3 cm. Mrkvu nakrájaj na kolieska a cesnak ošúp.",
+     "kontrol": "Je hlúb vyrezaný a pásy rovnomerné?",
+     "bak": true
+    },
+    {
+     "baslik": "Priprav nálev",
+     "anlatim": "Do prevarenej a vychladnutej vody pridaj kamennú soľ, ocot a cukor. Miešaj, kým sa soľ nerozpustí. Nepoužívaj jódovanú soľ; zelenina by zmäkla.",
+     "kontrol": "Rozpustila sa soľ úplne?"
+    },
+    {
+     "baslik": "Natlač do pohára",
+     "anlatim": "Kapustu, mrkvu, cesnak a repu vrstvi do pohára a pevne stláčaj, aby medzi nimi nezostali žiadne vzduchové medzery.",
+     "kontrol": "Je pohár natlačený natesno a bez medzier?",
+     "bak": true
+    },
+    {
+     "baslik": "Nalej nálev",
+     "anlatim": "Nalej nálev tak, aby siahal na dva prsty nad kapustu. Úplne navrch polož odložené listy a v prípade potreby zaťaž čistým závažím. Kapusta musí byť stále celá pod hladinou.",
+     "kontrol": "Je kapusta úplne ponorená v náleve?",
+     "bak": true,
+     "kurtarma": [
+      "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
+     ]
+    },
+    {
+     "baslik": "Nechaj kvasiť",
+     "anlatim": "Viečko uzavri len voľne. Nechaj stáť na tmavom mieste pri teplote 18 – 22 °C po dobu 10 – 15 dní. Ak sa v prvých dňoch tvorí plyn, viečko nakrátko pootvor a znova privri. Keď získa kyslú chuť, prelož pohár do chladničky.",
+     "kontrol": "Umiestnil si pohár na chladné a tmavé miesto?",
+     "hedef": "10 – 15 dní"
+    }
+   ],
+   "guvenlik": [
+    "Pohár s vydutým viečkom, nepríjemným zápachom, slizom alebo plesňou nekonzumuj.",
+    "Kapusta, ktorá vytŕča nad nálev, môže splesnivieť; musí byť stále celá pod hladinou."
+   ]
+  },
+  {
+   "id": "pirinc-pilavi",
+   "baslik": "Nadýchaná ryža pilav",
+   "alt": "Škola varenia: namáčanie, restovanie a odpočinok",
+   "raf": "okul",
+   "raflar": [
+    "ev",
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D8C8A0",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Hrniec s hrubým dnom",
+    "Sitko",
+    "Papierová utierka"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "ryža baldo",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "horúca voda alebo kurací vývar",
+     "miktar": 2.25,
+     "birim": "su bardağı",
+     "not": "1,5-násobok objemu ryže",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "rastlinný olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "soľ",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Namoč ryžu",
+     "anlatim": "Ryžu namoč na 20 minút do dostatočného množstva vlažnej vody so štipkou soli. Vďaka tomu sa zrnká pri varení nepolámu.",
+     "kontrol": "Je ryža celá ponorená vo vode?",
+     "hedef": "20 min",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "Prepláchni a sceď",
+     "anlatim": "Preplachuj 3 – 4-krát, kým voda nezostane úplne číra, a nechaj na sitku dôkladne odkvapkať.",
+     "kontrol": "Je voda po poslednom prepláchnutí číra?",
+     "bak": true
+    },
+    {
+     "baslik": "Orestuj",
+     "anlatim": "V hrnci rozpusť tuky. Pridaj ryžu a restuj na strednom ohni 3 – 4 minúty, kým zrnká nespriesvitnejú a nezačnú sa od seba oddeľovať. Zrnká by sa nemali lepiť na varechu.",
+     "kontrol": "Spriesvitneli zrnká a oddeľujú sa od seba?",
+     "bak": true,
+     "kurtarma": [
+      "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
+     ]
+    },
+    {
+     "baslik": "Pridaj tekutinu",
+     "anlatim": "Pridaj horúcu vodu a soľ; pomer je 1,5-násobok objemu ryže. Raz premiešaj a potom už nechaj tak. Keď zovrie, zníž plameň na minimum a prikry pokrievkou.",
+     "kontrol": "Zovrela tekutina a je plameň stiahnutý na minimum?",
+     "bak": true
+    },
+    {
+     "baslik": "Nechaj vsiaknuť vodu",
+     "anlatim": "Var 12 – 15 minút, kým sa na povrchu nevytvoria drobné jamky a voda sa úplne neodparí. Pokrievku neodkrývaj a ryžu nemiešaj.",
+     "kontrol": "Vytvorili sa na povrchu jamky a vsiakla všetka voda?",
+     "hedef": "12 – 15 min",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
+     ]
+    },
+    {
+     "baslik": "Nechaj dôjsť",
+     "anlatim": "Vypni sporák. Pod pokrievku vlož papierovú utierku a nechaj ryžu 15 minút dôjsť. Potom ju vidličkou jemne odspodu prekypri.",
+     "kontrol": "Oddeľujú sa zrnká pekne od seba? Ukáž to na kameru.",
+     "hedef": "15 min",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "fransiz-omleti",
+   "baslik": "Francúzska omeleta",
+   "alt": "Škola varenia: svetlý povrch, krémové vnútro, zatočená do rolky",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#E8C860",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "20 cm nepriľnavá panvica",
+    "Silikónová stierka alebo vidlička",
+    "Miska"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vajcia",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "maslo",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "pažítka alebo petržlenová vňať",
+     "not": "voliteľné",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da maydanoz"
+    },
+    {
+     "ad": "čierne korenie",
+     "not": "voliteľné",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rozšľahaj vajcia",
+     "anlatim": "Vajcia so štipkou soli šľahaj vidličkou 30–40 sekúnd, kým sa žĺtky a bielky úplne nespoja do jednotnej farby. Nesprav penu.",
+     "kontrol": "Nezostali žiadne biele vlákna a farba je jednotná?",
+     "bak": true
+    },
+    {
+     "baslik": "Rozohrej panvicu",
+     "anlatim": "Panvicu rozohrej na miernom plameni a pridaj maslo. Keď maslo spení a pena začne opadávať, bez toho, aby zhnedlo, panvica je pripravená.",
+     "kontrol": "Maslo pení, ale nechytá farbu?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
+     ]
+    },
+    {
+     "baslik": "Peč za stáleho miešania",
+     "anlatim": "Vylej vajcia. Stierkou rob rýchle malé krúžky a zároveň panvicou potriasaj. Vytvoria sa drobné, krémové kúsky zrazeniny.",
+     "kontrol": "Vytvorili sa drobné jemné kúsky a povrch je stále vlhký?",
+     "hedef": "30–45 s",
+     "bak": true
+    },
+    {
+     "baslik": "Urovnaj a nechaj zatiahnuť",
+     "anlatim": "Kým je povrch ešte trochu tekutý, prestaň miešať. Vajcia rovnomerne rozotri po panvici a nechaj spodok 10–15 sekúnd zatiahnuť. Spodná strana nesmie chytiť farbu.",
+     "kontrol": "Spodok sa zatiahol a nezhnedol?",
+     "bak": true
+    },
+    {
+     "baslik": "Zatoč do rolky",
+     "anlatim": "Nakloň panvicu k sebe a stierkou prelož tretinu omelety do stredu. Nakloň panvicu smerom k tanieru, omeletu opatrne zošuchni a pretoč cez zvyšnú časť tak, aby spoj zostal naspodku.",
+     "kontrol": "Je omeleta zrolovaná a spojom nadol?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "Podávaj",
+     "anlatim": "Navrch potri trochu masla a posyp pažítkou. Po rozkrojení musí byť vnútro krásne krémové.",
+     "kontrol": "Rozkroj omeletu a ukáž vnútro na kameru.",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Omeleta s krémovým vnútrom obsahuje nie celkom tepelne upravené vajcia; tehotné ženy a ľudia s oslabenou imunitou by ju mali prepiecť úplne."
+   ]
+  },
+  {
+   "id": "yumurta-haslama",
+   "baslik": "Varenie vajec",
+   "alt": "Škola varenia: namäkko, na hniličku, natvrdo a jednoduché lúpanie",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#E0B040",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Malý hrniec",
+    "Lyžica",
+    "Miska s ľadovou vodou"
+   ],
+   "alerjen": [
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vajcia",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "z chladničky",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "ľad a voda",
+     "not": "na ľadový kúpeľ",
+     "olcekleme": false,
+     "ad_tr": "buz ve su"
+    },
+    {
+     "ad": "soľ",
+     "not": "štipka",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Priveď vodu do varu",
+     "anlatim": "V malom hrnci priveď do varu toľko vody, aby boli vajcia pohodlne ponorené. Potom plameň mierne stíš, aby voda len jemne vrela.",
+     "kontrol": "Voda vrie?",
+     "bak": true
+    },
+    {
+     "baslik": "Vlož vajcia",
+     "anlatim": "Vajcia priamo z chladničky vkladaj do vody po jednom pomocou lyžice, aby nepraskli. Okamžite spusti časovač.",
+     "kontrol": "Dostali sa vajcia do vody bez prasknutia?",
+     "bak": true,
+     "kurtarma": [
+      "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
+     ]
+    },
+    {
+     "baslik": "Zvoľ si čas varenia",
+     "anlatim": "Namäkko 6 minút: bielok je pevný, žĺtok tekutý. Na hniličku 8 minút: žĺtok je mäkký a gélovitý. Natvrdo 10–11 minút: žĺtok je úplne uvarený, ale bez sivasto-zeleného okraja.",
+     "kontrol": "Akú konzistenciu si želáš? Máš spustený časovač?",
+     "hedef": "6, 8 alebo 10–11 min",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "Prelož do ľadovej vody",
+     "anlatim": "Po uplynutí času vajcia ihneď prelož do ľadovej vody a nechaj ich tam 2–3 minúty. Tým zastavíš varenie a škrupina pôjde ľahšie dole.",
+     "kontrol": "Sú vajcia v ľadovej vode?",
+     "hedef": "2–3 min",
+     "bekle_dk": 2
+    },
+    {
+     "baslik": "Ošúp",
+     "anlatim": "Vajce jemne ťukni širším koncom o pracovnú dosku a pováľaj v dlaniach, aby škrupina popraskala. Ošúp ho pod tečúcou vodou tak, že podoberieš podškrupinovú blanu.",
+     "kontrol": "Oddeľuje sa škrupina ľahko spolu s blanou?",
+     "bak": true
+    },
+    {
+     "baslik": "Skontroluj konzistenciu",
+     "anlatim": "Jedno vajce prekroj na polovicu a skontroluj jeho vnútro.",
+     "kontrol": "Má žĺtok požadovanú konzistenciu? Nemá sivasto-zelený okraj?",
+     "bak": true,
+     "kurtarma": [
+      "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "Tekutý žĺtok nie je úplne tepelne upravený; tehotné ženy, malé deti a ľudia s oslabenou imunitou by mali konzumovať vajcia uvarené natvrdo."
+   ]
+  },
+  {
+   "id": "serbest",
+   "baslik": "Vlastné varenie",
+   "alt": "Povedz, čo varíš, a šéfkuchár ti bude po ruke",
+   "raf": "",
+   "raflar": [],
+   "seviye": "Her seviye",
+   "sure_dk": 0,
+   "kisi": 0,
+   "renk": "#8C5A2B",
+   "malzemeler": [],
+   "adimlar": [
+    {
+     "baslik": "Opíš svoje jedlo",
+     "anlatim": "Povedz šéfkuchárovi, čo varíš, aké suroviny máš k dispozícii a kde si sa zasekol. Ukáž pracovnú dosku alebo hrniec na kameru.",
+     "kontrol": "Pochop, čo používateľ varí a akú má otázku. V prípade potreby požiadaj o detailnejší záber hrnca alebo surovín."
+    },
+    {
+     "baslik": "Varte spolu",
+     "anlatim": "Nechaj sa viesť šéfkuchárom krok za krokom. Keď chceš, aby sa na niečo pozrel, priblíž kameru alebo stlač tlačidlo Pozrieť.",
+     "kontrol": "Sprevádzaj používateľa krok za krokom. Tam, kde je potrebné čakať, nastav časovač."
+    }
+   ]
+  }
+ ],
+ "dil": "sk"
+}

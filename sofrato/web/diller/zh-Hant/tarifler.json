@@ -1,0 +1,7020 @@
+{
+ "surum": 2,
+ "raflar": [
+  {
+   "id": "viral",
+   "ad": "目前最熱門",
+   "alt": "本週最多人搜尋的食譜"
+  },
+  {
+   "id": "ev",
+   "ad": "家常料理",
+   "alt": "燉煮料理、湯品與橄欖油風味冷盤"
+  },
+  {
+   "id": "kahvalti",
+   "ad": "早餐與早午餐",
+   "alt": "蛋料理、鬆餅與週末早午餐時光"
+  },
+  {
+   "id": "tatli",
+   "ad": "甜點與烘焙點心",
+   "alt": "奶香、糖漿與鮮奶油風味甜點"
+  },
+  {
+   "id": "turk",
+   "ad": "土耳其料理",
+   "alt": "在地特色與經典美饌"
+  },
+  {
+   "id": "dunya",
+   "ad": "異國料理",
+   "alt": "義大利、法式與亞洲風味"
+  },
+  {
+   "id": "fine",
+   "ad": "精緻料理",
+   "alt": "主廚技巧、擺盤與牛排肉品熟成烹調"
+  },
+  {
+   "id": "hamur",
+   "ad": "麵點與烘焙",
+   "alt": "麵包、土耳其千層酥餅與披薩"
+  },
+  {
+   "id": "hizli",
+   "ad": "快速省時",
+   "alt": "30 分鐘輕鬆上桌"
+  },
+  {
+   "id": "saglikli",
+   "ad": "健康輕食",
+   "alt": "純素、無麩質與清爽無負擔"
+  },
+  {
+   "id": "ozel",
+   "ad": "節慶聚餐",
+   "alt": "佳節、跨年與宴會待客首選"
+  },
+  {
+   "id": "kislik",
+   "ad": "果醬、醃漬與常備保存食",
+   "alt": "美味密封罐裝常備菜"
+  },
+  {
+   "id": "okul",
+   "ad": "主廚廚藝教室",
+   "alt": "實用技巧短課程"
+  }
+ ],
+ "tarifler": [
+  {
+   "id": "menemen",
+   "baslik": "Menemen 土耳其蕃茄炒蛋",
+   "alt": "蕃茄與青椒交織出的滑嫩經典",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 12,
+   "kisi": 2,
+   "renk": "#C8452D",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "24-26 公分平底鍋",
+    "木匙",
+    "刀具與砧板"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "雞蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "成熟蕃茄",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "青辣椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "奶油或橄欖油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "鹽",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "阿勒頗辣椒片",
+     "not": "隨喜好添加",
+     "olcekleme": false,
+     "ad_tr": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切辣椒與蕃茄",
+     "anlatim": "將青辣椒切成薄圈。蕃茄去皮後切成小丁或磨成泥。",
+     "kontrol": "辣椒圈是否切得夠薄？蕃茄丁是否夠小？",
+     "bak": true
+    },
+    {
+     "baslik": "炒青辣椒",
+     "anlatim": "平底鍋以中火加熱，倒入油。放入青辣椒翻炒 2-3 分鐘至變軟。",
+     "kontrol": "辣椒變軟、顏色變深了嗎？邊緣有沒有燒焦？",
+     "hedef": "2-3 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
+     ]
+    },
+    {
+     "baslik": "煮蕃茄",
+     "anlatim": "加入蕃茄丁並撒鹽調味。偶爾攪拌一下，煮 6-8 分鐘至水分收乾且質地濃稠。",
+     "kontrol": "蕃茄變軟融化了嗎？鍋底是否留有些許濃稠醬汁，而且不會太水？",
+     "hedef": "6-8 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
+      "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
+     ]
+    },
+    {
+     "baslik": "加入雞蛋",
+     "anlatim": "轉小火，直接將蛋打入鍋中。輕輕撥散蛋黃；少攪拌會較濕潤，多攪拌則偏乾爽。煮 2-3 分鐘。",
+     "kontrol": "蛋白熟了嗎？質地是否剛好，沒有過乾？",
+     "hedef": "2-3 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
+     ]
+    },
+    {
+     "baslik": "盛盤享用",
+     "anlatim": "熄火起鍋，撒上辣椒片，趁熱享用。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ]
+  },
+  {
+   "id": "mercimek-corbasi",
+   "baslik": "扁豆濃湯",
+   "alt": "口感滑順、檸檬提味，經典小館風味",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 40,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D9822B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "3 公升湯鍋",
+    "手持調理棒",
+    "濾網",
+    "湯勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "紅扁豆",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "紅蘿蔔",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "馬鈴薯",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小型，隨喜好添加",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "奶油或橄欖油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "蕃茄糊或甜椒糊",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates ya da biber salçası"
+    },
+    {
+     "ad": "熱水或高湯",
+     "miktar": 6,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da et suyu"
+    },
+    {
+     "ad": "鹽、黑胡椒、孜然粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "檸檬",
+     "not": "佐餐用",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "洗扁豆",
+     "anlatim": "將扁豆放入濾網中沖洗，直到洗米水般的混濁變為清澈。順便檢查挑出雜石。",
+     "kontrol": "水洗到清澈了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "切蔬菜",
+     "anlatim": "將洋蔥、紅蘿蔔和馬鈴薯粗略切塊。之後會用調理棒攪打，形狀不拘，大小差不多即可。",
+     "kontrol": "食材塊大小大致均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "炒洋蔥",
+     "anlatim": "在湯鍋中以中火加熱油脂。加入洋蔥翻炒 3-4 分鐘至變軟且呈半透明狀。加入紅蘿蔔和馬鈴薯，再翻炒 2 分鐘。",
+     "kontrol": "洋蔥呈現半透明狀且沒有燒焦嗎？",
+     "hedef": "3-4 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "炒麵粉與糊醬",
+     "anlatim": "加入麵粉，攪拌炒香約 1 分鐘。接著加入蕃茄糊，再翻炒 30 秒。",
+     "kontrol": "麵粉與油脂是否均勻融合、沒有結塊？",
+     "bak": true,
+     "kurtarma": [
+      "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
+     ]
+    },
+    {
+     "baslik": "轉小火慢燉",
+     "anlatim": "加入扁豆與熱水，攪拌均勻。煮滾後轉小火，鍋蓋微開留縫，慢燉 20 分鐘。",
+     "kontrol": "湯滾了嗎？火候轉小火了嗎？鍋蓋有留縫隙嗎？",
+     "hedef": "小火 20 分鐘",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
+      "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "打成濃湯",
+     "anlatim": "確認扁豆和紅蘿蔔已完全軟爛。熄火，將調理棒伸入鍋底，攪打至質地細緻滑順。",
+     "kontrol": "舀起時質地是否滑順無顆粒？稠度夠濃郁嗎？",
+     "hedef": "質地滑順",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
+     ]
+    },
+    {
+     "baslik": "調味盛盤",
+     "anlatim": "用鹽、黑胡椒和孜然粉調味。喜歡的話，可以用小鍋將奶油與辣椒片加熱融化，淋在湯上。搭配檸檬角享用。",
+     "kontrol": "試吃過味道了嗎？鹹度剛好嗎？"
+    }
+   ],
+   "guvenlik": [
+    "用手持調理棒攪打熱湯時，攪打頭務必完全浸入液體中；若露出來會造成噴濺燙傷。"
+   ]
+  },
+  {
+   "id": "firinda-palamut",
+   "baslik": "烤狐鰹魚",
+   "alt": "洋蔥鋪底、檸檬提鮮，當令的極致美味",
+   "raf": "turk",
+   "raflar": [
+    "viral"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#3E6E8E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "烤盤",
+    "烘焙紙",
+    "烤箱",
+    "食物探針溫度計（若有）"
+   ],
+   "alerjen": [
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "狐鰹魚",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "清理乾淨並對剖",
+     "ad_tr": "palamut"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "切成洋蔥圈",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "蕃茄",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "切厚片",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "青椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yeşil biber"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "鹽、黑胡椒、牛至",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik"
+    },
+    {
+     "ad": "芝麻菜與紅洋蔥",
+     "not": "佐餐用，隨喜好添加",
+     "olcekleme": false,
+     "ad_tr": "roka ve kırmızı soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "預熱烤箱",
+     "anlatim": "將烤箱預熱至 200 °C，旋風模式則設定為 190 °C。在烤盤上鋪好烘焙紙。",
+     "kontrol": "烤箱開啟預熱了嗎？烤盤準備好了嗎？",
+     "hedef": "200 °C"
+    },
+    {
+     "baslik": "處理魚肉",
+     "anlatim": "用冷水沖洗狐鰹魚，並用廚房紙巾徹底擦乾。在魚肉面撒上鹽、黑胡椒和牛至調味。",
+     "kontrol": "魚肉表面擦乾了嗎？內膜和血漬是否有清理乾淨？",
+     "bak": true
+    },
+    {
+     "baslik": "鋪設蔬菜底",
+     "anlatim": "將洋蔥圈鋪在烤盤上，淋上橄欖油。將魚肉魚皮朝下放在洋蔥上，並在魚身周圍擺放蕃茄片與青椒。",
+     "kontrol": "魚肉之間有留間隙、沒有重疊在一起嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "放入烤箱烘烤",
+     "anlatim": "將烤盤放入烤箱中層，烘烤 20 分鐘。",
+     "kontrol": "烤盤放在烤箱中層嗎？",
+     "hedef": "20-25 分鐘",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "檢查熟度",
+     "anlatim": "用叉子戳進魚肉最厚的地方測試：若魚肉呈不透明白色且能輕易自魚骨剝離，即表示已熟。若有料理溫度計，中心最厚處應達 63 °C。",
+     "kontrol": "魚肉呈不透明白色且容易散開嗎？溫度計顯示幾度？",
+     "hedef": "63 °C",
+     "bak": true,
+     "kurtarma": [
+      "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "盛盤享用",
+     "anlatim": "擠上檸檬汁，搭配芝麻菜與紅洋蔥一起盛盤上桌。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ],
+   "guvenlik": [
+    "處理完生魚後，請務必用肥皂清洗雙手和砧板。",
+    "熟度不能僅憑外觀判斷；請使用叉子測試或料理溫度計確認。"
+   ]
+  },
+  {
+   "id": "iki-kisilik-pankek",
+   "baslik": "兩人份鬆餅",
+   "alt": "蓬鬆柔軟，共6片",
+   "raf": "kahvalti",
+   "raflar": [
+    "viral",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 14,
+   "kisi": 2,
+   "renk": "#D9A43B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "調理碗",
+    "打蛋器",
+    "不沾平底鍋",
+    "鍋鏟",
+    "湯勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "麵粉",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "泡打粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "融化無鹽奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "潤鍋用另備少許",
+     "ad_tr": "eritilmiş tereyağı"
+    },
+    {
+     "ad": "鹽",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "蜂蜜或新鮮水果",
+     "not": "搭配食用",
+     "olcekleme": false,
+     "ad_tr": "bal ya da meyve"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "混合乾性材料",
+     "anlatim": "在調理碗中混合麵粉、砂糖、泡打粉和鹽。",
+     "kontrol": "沒有結塊了嗎？"
+    },
+    {
+     "baslik": "調製麵糊",
+     "anlatim": "在粉類中間挖個小坑，倒入雞蛋、牛奶和融化奶油。用打蛋器輕輕攪拌至剛好融合即可，帶有一點小顆粒沒關係。",
+     "kontrol": "質地濃稠但具有流動性嗎？從湯匙滴落時會像緞帶一樣摺疊嗎？",
+     "hedef": "濃稠且具流動感",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa 1-2 kaşık süt ekle.",
+      "Çok sulu olduysa 1 kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "靜置麵糊",
+     "anlatim": "讓麵糊靜置5分鐘。這段時間以中小火預熱平底鍋。",
+     "kontrol": "鍋子已放在爐上、火候維持中小火了嗎？",
+     "hedef": "5分鐘",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "煎第一片鬆餅",
+     "anlatim": "在鍋中抹上一層薄薄的奶油，多餘的用廚房紙巾擦掉。舀入一小勺麵糊。待表面冒出氣泡破裂且邊緣變乾無光澤時即可翻面，約需1.5至2分鐘。",
+     "kontrol": "氣泡破掉後留下了小孔洞嗎？邊緣變乾無光澤了嗎？",
+     "hedef": "表面冒出氣泡",
+     "bak": true,
+     "kurtarma": [
+      "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
+      "Çevirirken dağılıyorsa biraz daha bekle."
+     ]
+    },
+    {
+     "baslik": "煎另一面",
+     "anlatim": "翻面後再煎1分鐘，即可起鍋盛盤。剩下的麵糊依此類推繼續煎製。",
+     "kontrol": "兩面都呈現金黃色了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "搭配蜂蜜或新鮮水果即可享用。",
+     "kontrol": "將成品展示在鏡頭前。"
+    }
+   ]
+  },
+  {
+   "id": "karnabahar-yemegi",
+   "baslik": "土耳其番茄燉白花椰菜（Karnabahar yemeği）",
+   "alt": "番茄糊佐橄欖油，經典冬季家常菜",
+   "raf": "ev",
+   "raflar": [
+    "viral",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 14,
+   "kisi": 4,
+   "renk": "#8A8F3C",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "寬底深鍋",
+    "刀與砧板",
+    "木匙"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "白花椰菜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "karnabahar"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "馬鈴薯",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "依個人喜好",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "鹽、黑胡椒、乾辣椒片",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理白花椰菜",
+     "anlatim": "摘除葉片，掰成小朵。較大的花朵切半，讓所有小朵大小大致相同。洗淨並瀝乾。",
+     "kontrol": "每塊的大小都差不多嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "炒洋蔥",
+     "anlatim": "洋蔥切丁。在鍋中倒入橄欖油，以中火翻炒4-5分鐘，直到洋蔥變軟呈微透明微黃。",
+     "kontrol": "洋蔥變軟微黃了嗎？注意沒有燒焦吧？",
+     "hedef": "4-5分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "炒香番茄糊",
+     "anlatim": "加入番茄糊翻炒1分鐘，直到香氣散發出來。",
+     "kontrol": "番茄糊是否與油脂均勻融合、顏色變深了？",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "加入蔬菜",
+     "anlatim": "加入白花椰菜和切丁的馬鈴薯，翻炒2分鐘。加入鹽、黑胡椒和乾辣椒片調味。",
+     "kontrol": "蔬菜都均勻裹上番茄糊了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "轉小火慢燉",
+     "anlatim": "倒入熱水。煮滾後轉小火，蓋上鍋蓋燉煮20分鐘。",
+     "kontrol": "水量大約淹到蔬菜的一半高嗎？火候有轉小火嗎？",
+     "hedef": "20分鐘",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Su çok azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "確認熟度",
+     "anlatim": "用刀尖刺入白花椰菜的菜梗，若能輕鬆刺入就代表熟了。在花椰菜煮爛散開前離火，蓋著鍋蓋燜10分鐘。",
+     "kontrol": "白花椰菜軟嫩且外形完整沒有爛開嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Hâlâ sertse 5 dakika daha pişir."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "baslik": "土耳其米布丁（Sütlaç）",
+   "alt": "鍋煮綿密，散發肉桂香",
+   "raf": "tatli",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 6,
+   "renk": "#B8925A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "厚底湯鍋",
+    "木匙",
+    "小碗",
+    "點心碗"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "白米",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "圓粒米為佳",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "litre",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "在來米粉或玉米澱粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pirinç unu ya da nişasta"
+    },
+    {
+     "ad": "冷水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "用於化開米粉/澱粉",
+     "ad_tr": "soğuk su"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "依個人喜好",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "肉桂粉",
+     "not": "撒在表面食用",
+     "olcekleme": false,
+     "ad_tr": "tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮米",
+     "anlatim": "將白米洗淨。放入鍋中加入1.5米杯水，以小火煮至水分收乾。",
+     "kontrol": "水分減少、米粒變軟了嗎？",
+     "hedef": "10分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "加入牛奶",
+     "anlatim": "倒入牛奶，轉中火並不時攪拌直到煮沸。",
+     "kontrol": "牛奶開始沸騰了嗎？小心不要溢出來喔！",
+     "bak": true,
+     "kurtarma": [
+      "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "轉小火慢煮",
+     "anlatim": "煮沸後轉小火。每隔幾分鐘貼著鍋底攪拌一次，慢煮15分鐘。",
+     "kontrol": "火候保持在小火嗎？",
+     "hedef": "15分鐘，不時攪拌",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "加糖",
+     "anlatim": "加入細砂糖，邊攪拌邊再煮5分鐘。",
+     "kontrol": "砂糖都完全融化了嗎？"
+    },
+    {
+     "baslik": "勾芡濃稠",
+     "anlatim": "將米粉（或澱粉）與冷水調勻至滑順無顆粒。細流倒入鍋中，同時不斷攪拌。繼續煮5分鐘直到質地濃稠。",
+     "kontrol": "米布丁能在湯匙背面附著一層薄膜了嗎？",
+     "hedef": "質地濃稠，可附著於湯匙",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
+     ]
+    },
+    {
+     "baslik": "分裝盛碗",
+     "anlatim": "加入香草精拌勻後熄火。分裝入各個點心碗中，先於室溫冷卻，再移入冰箱冷藏。享用前撒上肉桂粉。",
+     "kontrol": "將裝好碗的成品展示在鏡頭前。"
+    }
+   ],
+   "guvenlik": [
+    "牛奶煮沸時千萬不要離開鍋旁，以免溢出。"
+   ]
+  },
+  {
+   "id": "carbonara",
+   "baslik": "卡波納拉義大利麵",
+   "alt": "無鮮奶油、蛋香濃郁的絲滑醬汁",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 25,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#B07A2E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "大湯鍋",
+    "寬口平底鍋",
+    "攪拌盆",
+    "料理夾"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "直麵（Spaghetti）",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "煙燻牛肉或風乾牛肉",
+     "miktar": 100,
+     "birim": "g",
+     "not": "傳統做法使用義式風乾豬頰肉（guanciale）",
+     "ad_tr": "dana füme ya da pastırma"
+    },
+    {
+     "ad": "蛋黃",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "全蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "bütün yumurta"
+    },
+    {
+     "ad": "現磨佩科里諾乳酪或帕馬森乳酪",
+     "miktar": 50,
+     "birim": "g",
+     "ad_tr": "rendelenmiş pecorino ya da parmesan"
+    },
+    {
+     "ad": "現磨黑胡椒",
+     "not": "多量",
+     "olcekleme": false,
+     "ad_tr": "taze çekilmiş karabiber"
+    },
+    {
+     "ad": "鹽",
+     "not": "煮麵用水",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮滾水",
+     "anlatim": "在大湯鍋中加水煮沸並加入鹽。",
+     "kontrol": "水是否有滾沸冒泡？",
+     "bak": true
+    },
+    {
+     "baslik": "調配醬汁",
+     "anlatim": "在攪拌盆中加入蛋黃、全蛋及大部分的乳酪拌勻。撒入大量黑胡椒。",
+     "kontrol": "質地是否呈現濃稠滑順的乳狀？",
+     "bak": true
+    },
+    {
+     "baslik": "煎香肉品",
+     "anlatim": "將煙燻肉切成條狀。放入冷鍋中，以中火煎 4-5 分鐘，直到油脂逼出且邊緣變脆。接著關火。",
+     "kontrol": "邊緣是否香脆且沒有燒焦？",
+     "hedef": "4-5 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "煮麵條",
+     "anlatim": "將直麵煮至比包裝建議時間少 1 分鐘。瀝乾前先保留 1 杯煮麵水。",
+     "kontrol": "煮麵水留下來了嗎？",
+     "hedef": "包裝時間 - 1 分鐘",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "乳化拌炒",
+     "anlatim": "關火狀態下，將煮好的麵條放入平底鍋中。加入 2-3 匙煮麵水拌勻。靜置 30 秒，倒入蛋黃糊迅速攪拌。若有需要，可再加點煮麵水調至滑順的奶醬狀。",
+     "kontrol": "醬汁是否滑順？雞蛋沒有結塊變熟吧？",
+     "hedef": "滑順無顆粒",
+     "bak": true,
+     "kurtarma": [
+      "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
+      "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
+     ]
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "撒上剩餘的乳酪與黑胡椒，立即上桌享用。",
+     "kontrol": "將成品端到鏡頭前展示。"
+    }
+   ],
+   "guvenlik": [
+    "醬汁中的雞蛋並未完全煮熟。孕婦及免疫力較弱者建議食用全熟雞蛋。"
+   ]
+  },
+  {
+   "id": "tereyagli-antrikot",
+   "baslik": "奶油香煎肋眼牛排",
+   "alt": "焦香外皮，掌握理想熟度",
+   "raf": "fine",
+   "raflar": [],
+   "seviye": "Usta",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 2,
+   "renk": "#7A2E2A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "鑄鐵鍋或厚底平底鍋",
+    "料理夾",
+    "料理溫度計",
+    "湯匙"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "肋眼牛排",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "厚度約 2.5-3 公分",
+     "ad_tr": "antrikot"
+    },
+    {
+     "ad": "葵花油或芥花油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "ayçiçek ya da kanola yağı"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "拍碎",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "迷迭香或百里香",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "biberiye ya da kekik"
+    },
+    {
+     "ad": "粗鹽與黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備牛肉",
+     "anlatim": "烹調前至少 20 分鐘將牛排從冰箱取出回溫。用廚房紙巾徹底擦乾表面水分，兩面均勻撒上充足的鹽。",
+     "kontrol": "牛排表面是否完全擦乾？",
+     "hedef": "至少 20 分鐘",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "熱鍋熱油",
+     "anlatim": "大火將平底鍋徹底燒熱後倒入油。當油面泛起油紋並冒出微煙時即可下鍋。",
+     "kontrol": "油面是否泛起油紋並冒微煙？",
+     "bak": true
+    },
+    {
+     "baslik": "煎香表面",
+     "anlatim": "將牛排放入鍋中，靜置煎 2-3 分鐘不要翻動。待底部煎出深褐色焦香外皮後翻面，再煎 2 分鐘。",
+     "kontrol": "焦褐脆皮是否均勻深邃？",
+     "hedef": "深褐色外皮",
+     "bak": true,
+     "kurtarma": [
+      "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
+      "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "奶油淋油法",
+     "anlatim": "將火轉至中火。加入奶油、大蒜與迷迭香。鍋身微微傾斜，用湯匙舀起冒泡的融化奶油淋在牛排上，持續 1-2 分鐘。",
+     "kontrol": "奶油是否冒泡且沒有燒焦？",
+     "bak": true
+    },
+    {
+     "baslik": "測量熟度",
+     "anlatim": "將溫度計由側面插入牛排最厚處。三分熟約 52-55 °C、五分熟約 57-60 °C、全熟約 63 °C 以上。達到理想溫度即可起鍋。",
+     "kontrol": "溫度計顯示幾度？",
+     "hedef": "理想的 °C",
+     "bak": true
+    },
+    {
+     "baslik": "靜置切片",
+     "anlatim": "將牛排移至盤中，靜置休息 5 分鐘。接著逆著紋理切片。",
+     "kontrol": "將切面展示在鏡頭前。",
+     "hedef": "5 分鐘",
+     "bekle_dk": 5,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "熟度無法單憑肉眼判斷，請使用料理溫度計。安全建議中心溫度至少需達 63 °C。",
+    "若熱油起火，切勿用水澆淋：請立即蓋上鍋蓋並關閉爐火。"
+   ]
+  },
+  {
+   "id": "tiramisu-bardak",
+   "baslik": "杯裝提拉米蘇",
+   "alt": "無蛋配方，馬斯卡彭風味，4 杯份",
+   "raf": "tatli",
+   "raflar": [
+    "viral",
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6B4A35",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "電動打蛋器",
+    "攪拌盆 2 個",
+    "刮刀",
+    "4 個玻璃杯或小碗",
+    "細濾網"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "馬斯卡彭乳酪",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "mascarpone"
+    },
+    {
+     "ad": "冰動物性鮮奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "soğuk sıvı krema"
+    },
+    {
+     "ad": "糖粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pudra şekeri"
+    },
+    {
+     "ad": "濃縮義式咖啡或濃咖啡",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "放涼",
+     "ad_tr": "demli espresso ya da sert kahve"
+    },
+    {
+     "ad": "手指餅乾",
+     "miktar": 12,
+     "birim": "adet",
+     "ad_tr": "kedi dili bisküvi"
+    },
+    {
+     "ad": "無糖可可粉",
+     "not": "裝飾用",
+     "olcekleme": false,
+     "ad_tr": "kakao"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "放涼咖啡",
+     "anlatim": "煮好咖啡並徹底放涼。熱咖啡會使手指餅乾過於軟爛糊碎。",
+     "kontrol": "咖啡是否完全變涼？"
+    },
+    {
+     "baslik": "打發鮮奶油",
+     "anlatim": "用打蛋器將冰鮮奶油打發至出現軟性發泡。",
+     "kontrol": "提起打蛋網時，尖端是否微微垂下？",
+     "hedef": "軟性發泡",
+     "bak": true,
+     "kurtarma": [
+      "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
+     ]
+    },
+    {
+     "baslik": "拌入馬斯卡彭",
+     "anlatim": "在另一個盆中用刮刀將馬斯卡彭乳酪與糖粉攪拌至滑順。分兩次輕柔切拌入打發鮮奶油，避免消泡。",
+     "kontrol": "質地是否均勻滑順且質地蓬鬆？",
+     "bak": true
+    },
+    {
+     "baslik": "浸泡餅乾",
+     "anlatim": "將手指餅乾浸入咖啡中約 1-2 秒，迅速取出。鋪在玻璃杯底部。",
+     "kontrol": "餅乾沒有泡到太軟爛散開吧？",
+     "bak": true,
+     "kurtarma": [
+      "Çok ıslandıysa sonrakileri daha kısa batır."
+     ]
+    },
+    {
+     "baslik": "組裝分層",
+     "anlatim": "鋪上一層乳酪餡，再鋪一層手指餅乾，最後以乳酪餡覆蓋頂部。",
+     "kontrol": "分層是否分明整齊？",
+     "bak": true
+    },
+    {
+     "baslik": "冷藏凝固",
+     "anlatim": "放入冰箱冷藏至少 4 小時。享用前用細濾網撒上可可粉。",
+     "kontrol": "將甜點杯端到鏡頭前展示。"
+    }
+   ]
+  },
+  {
+   "id": "sogan-dograma",
+   "baslik": "切洋蔥",
+   "alt": "像主廚一樣切出均勻洋蔥丁，同時保護手指",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 8,
+   "aktif_dk": 8,
+   "kisi": 1,
+   "renk": "#5E7A3A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "鋒利的主廚刀",
+    "砧板",
+    "濕抹布"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "kuru soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "固定砧板",
+     "anlatim": "在砧板下方墊一條濕抹布防止滑動。確保刀子夠鋒利；鈍刀容易滑開反而會切到手。",
+     "kontrol": "砧板穩固不滑動了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "對半切開並去皮",
+     "anlatim": "切除洋蔥頂部蒂頭，保留根部。從根部對半切開，剝除外皮。",
+     "kontrol": "根部有完整保留嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "爪形手勢",
+     "anlatim": "將另一隻手的指尖向內彎曲成爪狀，讓指關節為刀面引路。大拇指收在其他手指後方。",
+     "kontrol": "指尖都有好好向內彎曲嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "垂直劃刀",
+     "anlatim": "將半顆洋蔥切面朝下平放。朝根部方向劃出細緻的垂直切口，注意不要切斷根部。",
+     "kontrol": "切口間距均勻嗎？根部依然相連嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "切成洋蔥丁",
+     "anlatim": "現在與先前的切口垂直，從前端往根部細細切片，細小的洋蔥丁就會自然散落。切到靠近根部時停刀。",
+     "kontrol": "洋蔥丁大小大致均勻嗎？",
+     "hedef": "大小均勻的洋蔥丁",
+     "bak": true
+    },
+    {
+     "baslik": "展示成品",
+     "anlatim": "將切好的洋蔥靠近鏡頭展示，讓主廚看看切丁的大小。",
+     "kontrol": "洋蔥丁的大小均勻嗎？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "絕不要把指尖伸到刀刃前方。",
+    "掉落的刀子千萬不要用手去接；請立刻後退。"
+   ]
+  },
+  {
+   "id": "spoonful",
+   "baslik": "Spoonful 可可奶皇甘納許蛋糕",
+   "alt": "可可海綿蛋糕、香滑奶皇醬與甘納許：層次豐富的一匙甜點",
+   "raf": "viral",
+   "raflar": [
+    "tatli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 75,
+   "aktif_dk": 40,
+   "kisi": 8,
+   "renk": "#5A3A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "20x30 公分耐熱玻璃烤盤",
+    "電動攪拌機或手動打蛋器",
+    "中型湯鍋",
+    "耐熱碗"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "雞蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "製作蛋糕用",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "製作蛋糕用",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "製作蛋糕用",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "製作蛋糕用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "無糖可可粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "泡打粉",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "製作奶皇醬用",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "not": "製作奶皇醬用",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "製作奶皇醬用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "玉米澱粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "蛋黃",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "製作奶皇醬用",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "香草糖粉",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "冰牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "浸潤蛋糕用",
+     "ad_tr": "soğuk süt"
+    },
+    {
+     "ad": "苦甜黑巧克力",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "鮮奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "打發雞蛋與細砂糖",
+     "anlatim": "烤箱預熱至 170 °C。將雞蛋與細砂糖攪打 4-5 分鐘，直到顏色變淺且呈現濃稠泡沫狀。",
+     "kontrol": "蛋糊顏色變淺且充滿細緻泡沫了嗎？",
+     "hedef": "4-5 分鐘，顏色變淺",
+     "bak": true
+    },
+    {
+     "baslik": "完成蛋糕麵糊",
+     "anlatim": "加入牛奶與植物油拌勻。將麵粉、可可粉與泡打粉過篩加入，用刮刀或湯匙拌勻至無粉粒。倒入抹好油的烤盤中。",
+     "kontrol": "麵糊順滑流動且無粉粒結塊嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
+     ]
+    },
+    {
+     "baslik": "烘烤蛋糕",
+     "anlatim": "以 170 °C 烘烤 25-30 分鐘。將竹籤插入蛋糕中心，拔出時乾淨無沾黏即完成。出爐靜置放涼至微溫。",
+     "kontrol": "竹籤拔出時是乾淨的嗎？",
+     "hedef": "25-30 分鐘",
+     "bekle_dk": 25,
+     "bak": true,
+     "kurtarma": [
+      "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "煮奶皇醬",
+     "anlatim": "在湯鍋中趁冷加入牛奶、糖、麵粉、玉米澱粉和蛋黃攪打均勻。以中火加熱並持續攪拌，煮約 8-10 分鐘至濃稠且開始冒泡。離火後加入奶油與香草糖粉拌勻。",
+     "kontrol": "奶皇醬能附著在湯匙背面嗎？質地是否滑順無顆粒？",
+     "hedef": "能附著在湯匙背面",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
+     ]
+    },
+    {
+     "baslik": "浸潤蛋糕並倒入奶皇醬",
+     "anlatim": "將微溫的蛋糕留在烤盤中，用湯匙將冰牛奶均勻淋在表面。趁熱立刻倒入煮好的奶皇醬，並用抹刀抹平整。",
+     "kontrol": "蛋糕各處都有吸飽牛奶嗎？奶皇醬表面平整嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "製作甘納許",
+     "anlatim": "將巧克力切碎放入碗中。加熱鮮奶油至邊緣微滾即可，切勿大滾。將熱鮮奶油淋在巧克力上，靜置 2 分鐘不要攪動，接著由中心慢慢向外輕柔攪拌均勻。",
+     "kontrol": "甘納許質地光澤滑順嗎？",
+     "hedef": "光澤、滑順",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
+      "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
+     ]
+    },
+    {
+     "baslik": "淋上甘納許並冷藏靜置",
+     "anlatim": "將甘納許倒在奶皇醬上，輕輕晃動烤盤使其平整鋪滿。降至室溫後放入冰箱冷藏。冷藏至少 3 小時後即可用湯匙挖著享用。",
+     "kontrol": "甘納許是否覆蓋了整個表面？將烤盤展示給鏡頭看。",
+     "hedef": "冷藏至少 3 小時",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "倒熱鮮奶油和奶皇醬時請朝身體反方向倒入，以免噴濺燙傷。"
+   ]
+  },
+  {
+   "id": "balli-susamli-tavuk",
+   "baslik": "蜜汁芝麻雞",
+   "alt": "裹粉酥脆、醬汁亮澤，25 分鐘搞定",
+   "raf": "viral",
+   "raflar": [
+    "hizli",
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C9822E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大平底鍋",
+    "調理碗",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "susam",
+    "soya",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "雞胸肉",
+     "miktar": 400,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "玉米澱粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "磨泥",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "蜂蜜",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "醬油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "蘋果醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma sirkesi"
+    },
+    {
+     "ad": "水",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "白芝麻",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "susam"
+    },
+    {
+     "ad": "青蔥",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "鹽、黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    },
+    {
+     "ad": "白飯或麵條",
+     "not": "佐餐用，可依喜好準備",
+     "olcekleme": false,
+     "ad_tr": "pilav ya da erişte"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切雞肉並裹粉",
+     "anlatim": "將雞肉切成 2-3 公分小塊，用廚房紙巾吸乾水分。加入鹽、黑胡椒與玉米澱粉抓勻，讓每塊雞肉都薄薄裹上一層澱粉。",
+     "kontrol": "每塊雞肉都有均勻裹上薄粉嗎？有沒有結塊未勻的乾澱粉？",
+     "bak": true
+    },
+    {
+     "baslik": "調製醬汁",
+     "anlatim": "在碗中將蜂蜜、醬油、蘋果醋、蒜泥與水攪拌均勻。",
+     "kontrol": "蜂蜜完全融化了嗎？醬汁質地順暢流動嗎？"
+    },
+    {
+     "baslik": "煎雞肉",
+     "anlatim": "將平底鍋以中大火加熱，倒入油。將雞肉單層排開，先不要翻動煎 3 分鐘。翻面後再煎 2-3 分鐘。若鍋子空間不夠請分批煎。",
+     "kontrol": "雞肉表面呈現金黃色了嗎？鍋內沒有太擁擠吧？",
+     "hedef": "金黃酥脆，5-6 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
+      "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "確認熟度",
+     "anlatim": "將最厚的一塊雞肉切開確認：肉質應呈純白色，肉汁清澈。若有溫度計，中心溫度應達 74 °C。",
+     "kontrol": "切面還有任何粉紅色嗎？",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse 2 dakika daha çevir."
+     ]
+    },
+    {
+     "baslik": "裹上亮澤醬汁",
+     "anlatim": "轉中火。將醬汁倒入鍋中，拌炒 1-2 分鐘，直到醬汁濃稠並如亮澤薄膜般均勻裹住雞肉。",
+     "kontrol": "醬汁是否變濃稠並緊緊裹在雞肉上了？",
+     "hedef": "光亮、濃稠醬汁",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
+      "Sos sulu kaldıysa 30 saniye daha kaynat."
+     ]
+    },
+    {
+     "baslik": "撒上芝麻上菜",
+     "anlatim": "撒上白芝麻與切碎的青蔥。搭配白飯或麵條趁熱上桌。",
+     "kontrol": "將盛好盤的餐點展示給鏡頭看。"
+    }
+   ],
+   "guvenlik": [
+    "雞肉必須徹底煮熟：最厚處中心溫度須達 74 °C，切開不得殘留粉紅色。",
+    "接觸過生雞肉的砧板與刀具，未徹底清洗前請勿用來切蔬菜。"
+   ]
+  },
+  {
+   "id": "kadinbudu-kofte",
+   "baslik": "Kadınbudu köfte",
+   "alt": "米飯內餡、裹上蛋液、極致軟嫩",
+   "raf": "viral",
+   "raflar": [
+    "turk",
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 40,
+   "kisi": 4,
+   "renk": "#9C5B34",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "小湯鍋",
+    "大平底鍋",
+    "深碗",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "牛絞肉",
+     "miktar": 500,
+     "birim": "g",
+     "not": "中等肥瘦",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "白米",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "not": "短圓米（Baldo）",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "磨成泥或細絲",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "1 顆拌入肉餡，2 顆裹粉用",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "裹粉用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "鹽、黑胡椒粉、孜然粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "植物油",
+     "not": "油深約覆蓋鍋底 1 公分",
+     "olcekleme": false,
+     "ad_tr": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮白米",
+     "anlatim": "倒掉浸泡了一夜的豆水。在鍋中加入大量清水煮沸，燙煮白豆 10 分鐘後瀝乾。這能有效減少脹氣發生的機率。",
+     "kontrol": "米粒變軟了嗎？有沒有變成糊狀？",
+     "hedef": "10-12 分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "炒熟一半絞肉",
+     "anlatim": "取一半絞肉入鍋炒 6-8 分鐘，直到出水並完全收乾，然後放涼。Kadınbudu 肉丸之所以如此軟嫩多汁，秘訣就在於半熟半生的絞肉組合。",
+     "kontrol": "絞肉的水分收乾了嗎？還有大肉塊嗎？",
+     "hedef": "水分收乾",
+     "bak": true,
+     "kurtarma": [
+      "Kıyma topaklanıyorsa tahta kaşıkla ez."
+     ]
+    },
+    {
+     "baslik": "揉捏肉餡",
+     "anlatim": "擠乾洋蔥的水分。將炒熟的絞肉、生絞肉、米飯、洋蔥、切碎的歐芹、1 顆雞蛋與調味料混合，揉捏 3-4 分鐘至產生黏性。",
+     "kontrol": "肉餡是否均勻黏合、不易散開？",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
+     ]
+    },
+    {
+     "baslik": "整形成形",
+     "anlatim": "雙手沾濕，取雞蛋大小的肉餡，捏成厚度約 2 公分的微扁橢圓形。",
+     "kontrol": "每個肉丸的大小和厚度是否一致？",
+     "bak": true
+    },
+    {
+     "baslik": "裹上麵粉與蛋液",
+     "anlatim": "將剩餘的 2 顆雞蛋加一小撮鹽打散。肉丸先均勻沾上一層薄麵粉，再裹上蛋液，瀝掉多餘蛋液。",
+     "kontrol": "外層裹粉是否均勻輕薄？",
+     "bak": true
+    },
+    {
+     "baslik": "下鍋油煎",
+     "anlatim": "以中火熱油；滴入一滴蛋液能立刻滋滋作響即可。放入肉丸，每面煎 3-4 分鐘至金黃酥脆，起鍋瀝在廚房紙巾上。",
+     "kontrol": "顏色是否呈金黃色？油溫會不會太高？",
+     "hedef": "每面 3-4 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
+      "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
+     ]
+    },
+    {
+     "baslik": "檢查熟度",
+     "anlatim": "將第一顆肉丸切半：中心不能殘留粉紅色。若有料理溫度計，中心溫度至少需達 71 °C。",
+     "kontrol": "切面還有粉紅色嗎？",
+     "hedef": "71 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "將肉丸放入熱油時請朝遠離自己的方向下鍋，以免熱油噴濺。",
+    "若熱油起火，切勿澆水：應蓋上鍋蓋並關閉爐火。",
+    "肉餡中有一半是生絞肉，肉丸中心未徹底熟透前切勿端上桌。"
+   ]
+  },
+  {
+   "id": "tepsi-ekmegi",
+   "baslik": "烤盤麵包",
+   "alt": "免揉、蓬鬆、香脆黑種草籽",
+   "raf": "viral",
+   "raflar": [
+    "hamur"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 120,
+   "aktif_dk": 20,
+   "kisi": 6,
+   "renk": "#C49A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大攪拌盆",
+    "烤盤（約 30x40 公分）",
+    "保鮮膜或乾淨布巾",
+    "冷卻架"
+   ],
+   "alerjen": [
+    "gluten",
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "溫水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "乾酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "約 500 克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 6,
+     "birim": "yemek kaşığı",
+     "not": "2 匙加入麵團，其餘抹在烤盤與表面",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "黑種草籽與白芝麻",
+     "not": "表面裝飾用",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ve susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "喚醒酵母",
+     "anlatim": "將水溫調至指尖觸碰不燙手的微溫狀態。加入酵母和糖攪拌均勻，靜置 5 分鐘。",
+     "kontrol": "表面起泡了嗎？",
+     "hedef": "5 分鐘，表面起泡",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
+     ]
+    },
+    {
+     "baslik": "攪拌麵團",
+     "anlatim": "加入麵粉、鹽和 2 匙橄欖油。用湯匙攪拌至看不到乾粉即可。完全不需要揉麵；麵團質地會相當黏手且柔軟。",
+     "kontrol": "還有殘留乾粉嗎？麵團是否黏手且柔軟？",
+     "bak": true
+    },
+    {
+     "baslik": "發酵",
+     "anlatim": "蓋上盆子。放在溫暖處發酵 45-60 分鐘，直到麵團膨脹至原本的兩倍大。",
+     "kontrol": "麵團膨脹到兩倍大了嗎？表面有氣泡嗎？",
+     "hedef": "兩倍大，45-60 分鐘",
+     "bekle_dk": 45,
+     "bak": true,
+     "kurtarma": [
+      "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
+     ]
+    },
+    {
+     "baslik": "鋪入烤盤",
+     "anlatim": "在烤盤上塗抹 2 匙橄欖油。雙手抹油，將麵團移入烤盤，輕柔地推開鋪滿角落。再靜置鬆弛 20 分鐘。此時將烤箱預熱至 220 °C。",
+     "kontrol": "麵團是否鋪滿烤盤並延伸到角落？",
+     "hedef": "靜置 20 分鐘",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
+     ]
+    },
+    {
+     "baslik": "指尖按壓出坑洞",
+     "anlatim": "指尖沾上橄欖油，均勻用力按壓麵團表面至底部形成坑洞。淋上剩餘的橄欖油，撒上黑種草籽和白芝麻。",
+     "kontrol": "按壓的凹洞是否均勻分布在表面？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "放入 220 °C 的烤箱烤 20-25 分鐘，直到表面呈現誘人的金黃色。",
+     "kontrol": "表面烤成金黃色了嗎？輕敲底部是否有空洞沉穩的聲音？",
+     "hedef": "20-25 分鐘，金黃色",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
+     ]
+    },
+    {
+     "baslik": "放涼切塊",
+     "anlatim": "將麵包移至冷卻架上放涼 10 分鐘，然後切成方形小塊。",
+     "kontrol": "將切面朝向鏡頭：內部孔洞是否漂亮蓬鬆？",
+     "hedef": "10 分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "從烤箱取出烤盤時，請務必戴上防燙手套。"
+   ]
+  },
+  {
+   "id": "kuru-fasulye",
+   "baslik": "土耳其燉白豆",
+   "alt": "番茄糊醬香、濃郁奶油、餐館經典風味",
+   "raf": "ev",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#B5552F",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "4 公升湯鍋",
+    "濾網"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "白豆",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "提前浸泡一晚",
+     "ad_tr": "kuru fasulye"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "綠尖椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "土耳其甜椒醬",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "鹽、黑胡椒粉、阿勒頗辣椒片",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "預煮白豆",
+     "anlatim": "Bir gece ıslattığın fasulyenin suyunu dök. Bol suda kaynat, 10 dakika haşla ve süz. Bu, gaz yapmasını azaltır.",
+     "kontrol": "水滾了嗎？有沒有撈除浮沫？",
+     "hedef": "10 分鐘",
+     "bekle_dk": 10,
+     "kurtarma": [
+      "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
+     ]
+    },
+    {
+     "baslik": "炒香洋蔥與青椒",
+     "anlatim": "在鍋中加熱奶油與植物油。加入切丁的洋蔥翻炒 4-5 分鐘，再加入切碎的青椒拌炒 2 分鐘。",
+     "kontrol": "洋蔥變軟呈半透明了嗎？有沒有炒焦？",
+     "hedef": "4-5 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "炒香醬料",
+     "anlatim": "加入番茄糊與甜椒醬，翻炒 1-2 分鐘直到香氣散發出來。",
+     "kontrol": "醬料是否與油脂充分融合、質地變濃稠？",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "加入白豆與熱水",
+     "anlatim": "倒入白豆翻拌均勻。倒入熱水，水量需高出豆子約兩指寬（約 3-4 公分）。此時先不要加鹽，否則豆皮會變硬煮不透。",
+     "kontrol": "水位是否有高出豆子兩指寬？",
+     "bak": true
+    },
+    {
+     "baslik": "轉小火慢燉",
+     "anlatim": "煮滾後轉微火。蓋上鍋蓋燉煮 60-75 分鐘，直到豆子用手指就能輕易捏碎的軟綿程度。",
+     "kontrol": "爐火是否維持小火？湯汁有沒有變太少？",
+     "hedef": "60-75 分鐘",
+     "bekle_dk": 60,
+     "kurtarma": [
+      "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
+     ]
+    },
+    {
+     "baslik": "調味與調整濃稠度",
+     "anlatim": "拿一顆豆子用手指捏捏看；若能輕鬆捏碎就代表熟透了。加入鹽、黑胡椒粉和辣椒片，再滾煮 5 分鐘。此時湯汁應該變得濃醇黏稠。",
+     "kontrol": "白豆口感夠軟綿嗎？湯汁變濃郁了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Suyu fazla azaldıysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
+     ]
+    },
+    {
+     "baslik": "靜置悶透",
+     "anlatim": "關火離火，靜置悶 10 分鐘讓風味融合。搭配土耳其米飯（Pilav）和醃菜一起享用。",
+     "kontrol": "將盛盤好的料理展示給鏡頭看。",
+     "hedef": "10 分鐘",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "白豆必須燉煮至徹底軟綿；未熟透的豆子容易引起腸胃不適。"
+   ]
+  },
+  {
+   "id": "zeytinyagli-taze-fasulye",
+   "baslik": "橄欖油燜四季豆（Zeytinyağlı taze fasulye）",
+   "alt": "番茄原汁燜煮，冷食尤佳",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6E8B3D",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "平底寬口鍋",
+    "刀",
+    "砧板"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "四季豆",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "taze fasulye"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大顆",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "磨成泥",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理四季豆",
+     "anlatim": "切除頭尾兩端，若有粗絲則撕除。折成2-3段或縱向剖半，洗淨備用。",
+     "kontrol": "頭尾和粗絲都處理乾淨了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "炒軟洋蔥",
+     "anlatim": "在鍋中倒入橄欖油，加入切成半月形的洋蔥絲炒3-4分鐘，使其變軟但不上色。",
+     "kontrol": "洋蔥變軟且沒有煎焦變黃嗎？",
+     "hedef": "3-4 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "拌炒四季豆",
+     "anlatim": "加入四季豆翻炒3-4分鐘，炒至顏色轉為鮮綠。",
+     "kontrol": "四季豆的顏色變鮮綠了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "加入番茄",
+     "anlatim": "倒入番茄泥、糖、鹽和熱水。水量大約淹到四季豆的一半即可，不用太多。",
+     "kontrol": "水深有到四季豆的一半高度嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "轉小火慢燉",
+     "anlatim": "蓋上鍋蓋，以小火燉煮35-40分鐘直到四季豆熟軟。中途不要攪動，偶爾輕搖鍋身即可。",
+     "kontrol": "火候維持在小火嗎？",
+     "hedef": "35-40 分鐘",
+     "bekle_dk": 35,
+     "kurtarma": [
+      "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "靜置放涼",
+     "anlatim": "四季豆煮軟後即可關火。蓋著鍋蓋在鍋中靜置，冷卻至室溫。橄欖油蔬菜料理通常溫熱或放涼後食用。",
+     "kontrol": "四季豆熟軟但依然完整沒爛碎嗎？對著鏡頭展示一下。",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "firinda-tavuk-patates",
+   "baslik": "烤箱香料雞腿排與馬鈴薯",
+   "alt": "一盤搞定，香料入味，邊緣焦脆",
+   "raf": "ev",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 65,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C47A2C",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "大烤盤",
+    "大調理盆",
+    "食物溫度計（建議準備）"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "棒棒腿",
+     "miktar": 8,
+     "birim": "adet",
+     "ad_tr": "tavuk baget"
+    },
+    {
+     "ad": "馬鈴薯",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "紅甜椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "壓成泥",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "紅椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "百里香",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kekik"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "調製醬汁",
+     "anlatim": "烤箱預熱至 200 °C。在大調理盆中加入橄欖油、番茄糊、蒜泥、香料和鹽拌勻。",
+     "kontrol": "醬汁攪拌滑順了嗎？"
+    },
+    {
+     "baslik": "雞腿裹醬",
+     "anlatim": "用廚房紙巾擦乾棒棒腿表面水分，沾裹上一半份量的醬汁。",
+     "kontrol": "每隻棒棒腿都均勻裹上醬汁了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "切蔬菜並拌醬",
+     "anlatim": "馬鈴薯切成楔形塊（滾刀塊），洋蔥和甜椒切大塊。與剩下的醬汁充分拌勻。",
+     "kontrol": "馬鈴薯塊厚度一致嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "排入烤盤",
+     "anlatim": "蔬菜在烤盤中鋪成單層，棒棒腿間隔排在蔬菜上方。從烤盤邊緣淋入熱水。",
+     "kontrol": "食材有沒有平鋪成單層、烤盤不會太擁擠嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "進烤箱烘烤",
+     "anlatim": "放入以 200 °C 烤 45-50 分鐘。烤到第 25 分鐘時將棒棒腿翻面。",
+     "kontrol": "棒棒腿兩面都有烤出漂亮的焦色嗎？",
+     "hedef": "45-50 分鐘，中途翻面",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
+     ]
+    },
+    {
+     "baslik": "確認熟度",
+     "anlatim": "將食物溫度計插入棒棒腿靠近骨頭的最厚處：溫度需達 74 °C，流出的肉汁必須清澈。用刀尖應能輕鬆刺穿馬鈴薯。",
+     "kontrol": "溫度計顯示幾度？骨頭旁還有粉紅色嗎？",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "雞肉最厚處的中心溫度必須達到 74 °C；骨頭邊緣不可呈現粉紅色。",
+    "接觸過生雞肉的容器與雙手請務必用肥皂洗淨。"
+   ]
+  },
+  {
+   "id": "cilbir",
+   "baslik": "土耳其水波蛋佐優格（Çılbır）",
+   "alt": "蒜味優格配水波蛋，淋上香熱辣椒奶油",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 20,
+   "kisi": 2,
+   "renk": "#D8A23E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大而深的鍋子",
+    "小碗",
+    "漏勺",
+    "小平底鍋"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "雞蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "新鮮度極佳",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "希臘優格",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "室溫",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "煮蛋用水",
+     "ad_tr": "sirke"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "阿勒頗辣椒片（pul biber）",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "鹽",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "蒔蘿或乾燥薄荷",
+     "not": "可隨喜好添加",
+     "olcekleme": false,
+     "ad_tr": "dereotu ya da kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備優格醬",
+     "anlatim": "將優格與蒜泥及一小撮鹽攪打均勻，分裝平鋪在兩個盤子裡。優格不能冰冷，需維持在室溫。",
+     "kontrol": "優格口感滑順且平鋪在盤中了嗎？"
+    },
+    {
+     "baslik": "煮水",
+     "anlatim": "在深鍋中倒入約8-10公分深的水煮滾，加入醋。轉小火：水面微微起微泡波動即可，不可劇烈沸騰。",
+     "kontrol": "水面是微微起泡、沒有劇烈翻滾嗎？",
+     "hedef": "微沸不翻滾",
+     "bak": true,
+     "kurtarma": [
+      "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
+     ]
+    },
+    {
+     "baslik": "雞蛋打入小碗",
+     "anlatim": "把每顆蛋分別打進獨立的小碗中。若先用細濾網過濾掉稀薄水狀的蛋白，煮出來的蛋形會更完整圓潤。",
+     "kontrol": "蛋黃完整無破損、沒有殘留蛋殼嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "煮水波蛋",
+     "anlatim": "用湯匙順時針攪動水面形成小漩渦，將蛋輕輕滑入漩渦中心。煮3分鐘：煮到蛋白凝固、蛋黃仍呈流心狀。一次最多只煮2顆蛋。",
+     "kontrol": "蛋白完全凝結成形、蛋黃依然柔軟嗎？",
+     "hedef": "3 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
+      "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
+     ]
+    },
+    {
+     "baslik": "瀝乾並擺盤",
+     "anlatim": "用漏勺撈出水波蛋，在廚房紙巾上輕點一秒吸乾水分。將蛋放在鋪好的優格上。",
+     "kontrol": "蛋上的多餘水分沒有滴得盤子濕漉漉的吧？",
+     "bak": true
+    },
+    {
+     "baslik": "加熱辣椒奶油",
+     "anlatim": "在小平底鍋中融化奶油。起泡時離火，倒入辣椒片拌勻。趁熱淋在水波蛋上，撒上蒔蘿，立即享用。",
+     "kontrol": "奶油呈現漂亮的紅亮色澤、沒有燒焦的氣味嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "蛋黃呈流心狀態代表未完全煮熟。孕婦、嬰幼兒及免疫力較弱者，請煮4-5分鐘至蛋黃完全凝固。"
+   ]
+  },
+  {
+   "id": "pisi",
+   "baslik": "Pişi 土耳其炸麵餅",
+   "alt": "酵母發酵、蓬鬆輕盈，早餐的靈魂主角",
+   "raf": "kahvalti",
+   "raflar": [
+    "hamur",
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 30,
+   "kisi": 4,
+   "renk": "#D9B26A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大攪拌盆",
+    "深平底鍋",
+    "漏勺",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "中筋麵粉",
+     "miktar": 3.5,
+     "birim": "su bardağı",
+     "not": "約 450 克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "溫水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "溫牛奶",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "乾酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "拌入麵糰用",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "油炸用油",
+     "not": "鍋內約 2 公分高",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "喚醒酵母",
+     "anlatim": "將溫水與溫牛奶倒入碗中，加入酵母與細砂糖拌勻，靜置 5 分鐘。",
+     "kontrol": "表面是否有產生細緻泡沫？",
+     "hedef": "5 分鐘，起泡",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
+     ]
+    },
+    {
+     "baslik": "揉麵糰",
+     "anlatim": "加入麵粉、鹽與植物油。揉麵 5-6 分鐘，直到麵糰如耳垂般柔軟且微帶黏性。",
+     "kontrol": "麵糰是否光滑柔軟？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
+     ]
+    },
+    {
+     "baslik": "發酵",
+     "anlatim": "蓋上攪拌盆，放在溫暖處靜置發酵 45-60 分鐘，直到麵糰膨脹至兩倍大。",
+     "kontrol": "麵糰是否膨脹至兩倍大？",
+     "hedef": "兩倍大，45-60 分鐘",
+     "bekle_dk": 45,
+     "bak": true
+    },
+    {
+     "baslik": "分切滾圓",
+     "anlatim": "雙手抹少許油，將麵糰分成核桃大小、約 12 份小麵糰。放在抹了油的工作檯上鬆弛 10 分鐘。",
+     "kontrol": "麵糰大小是否均勻？",
+     "hedef": "10 分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "熱油",
+     "anlatim": "平底鍋倒入約 2 公分深的油，以中火加熱。丟入一小塊麵糰測試，若能立即蓬起並浮上油面即可。",
+     "kontrol": "試炸的麵糰是否立刻浮上油面？",
+     "bak": true,
+     "kurtarma": [
+      "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
+      "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "塑形與油炸",
+     "anlatim": "手指抹油，將小麵糰壓平成手掌大小，正中間戳一個小洞。放入油鍋中，每面炸 1-1.5 分鐘至金黃色。",
+     "kontrol": "Pişi 是否膨起，兩面皆呈金黃色？",
+     "hedef": "每面 1-1.5 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
+     ]
+    },
+    {
+     "baslik": "瀝油與享用",
+     "anlatim": "將炸好的 pişi 撈起放在廚房紙巾上吸油，趁熱享用。",
+     "kontrol": "切開一個 pişi，將內部組織對著鏡頭展示。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "將麵糰放入熱油時，請順著遠離自己的方向輕輕滑入。",
+    "熱油若起火絕不能澆水：請立即蓋上鍋蓋，並關閉爐火。"
+   ]
+  },
+  {
+   "id": "irmik-helvasi",
+   "baslik": "İrmik helvası 粗粒小麥哈爾瓦",
+   "alt": "奶油翻炒，濃郁奶香與松子香氣",
+   "raf": "tatli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#C8A060",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬底深鍋",
+    "小湯鍋",
+    "木匙"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "粗粒小麥粉（semolina）",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 125,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "冰淇淋或肉桂粉",
+     "not": "佐餐用，可依喜好添加",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "加熱糖漿",
+     "anlatim": "在小湯鍋中倒入牛奶、水和糖，加熱至糖完全溶解。煮沸後轉至最小火，保溫備用。",
+     "kontrol": "糖是否完全溶解，糖漿是否保持溫熱？"
+    },
+    {
+     "baslik": "炒香松子",
+     "anlatim": "在寬底深鍋中融化奶油，加入松子翻炒 1-2 分鐘至微微上色泛金黃。",
+     "kontrol": "松子是否微微上色且未燒焦？",
+     "bak": true
+    },
+    {
+     "baslik": "翻炒粗粒小麥粉",
+     "anlatim": "加入粗粒小麥粉。以中小火不停翻炒 15-20 分鐘，直到顏色轉為淺褐色並散發出濃郁香氣。",
+     "kontrol": "小麥粉顏色是否呈淺褐色，整體受熱是否均勻？",
+     "hedef": "15-20 分鐘，淺褐色",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
+      "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
+     ]
+    },
+    {
+     "baslik": "倒入糖漿",
+     "anlatim": "保持小火。人稍微退後保持距離，緩緩分次倒入熱糖漿；此時會劇烈起泡並冒出大量蒸氣。持續攪拌。",
+     "kontrol": "糖漿是否全部倒入，是否有結塊？",
+     "bak": true,
+     "kurtarma": [
+      "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
+     ]
+    },
+    {
+     "baslik": "收汁",
+     "anlatim": "邊煮邊攪拌 2-3 分鐘，直到哈爾瓦完全吸收糖漿並開始離鍋不沾黏。關火。",
+     "kontrol": "哈爾瓦是否能順利脫離鍋壁？",
+     "bak": true
+    },
+    {
+     "baslik": "燜蒸",
+     "anlatim": "在鍋口鋪一張廚房紙巾，再蓋上鍋蓋。燜蒸 10-15 分鐘，之後輕輕拌勻，盛盤時質地鬆散分明。",
+     "kontrol": "哈爾瓦質地是否粒粒分明？對著鏡頭展示。",
+     "hedef": "10-15 分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "將糖漿倒入滾燙的粗粒小麥粉時，手與臉部請遠離鍋口；熱氣與噴濺極易燙傷。"
+   ]
+  },
+  {
+   "id": "san-sebastian-cheesecake",
+   "baslik": "聖塞巴斯汀巴斯克乳酪蛋糕",
+   "alt": "焦香表面、流心奶香、無餅乾底",
+   "raf": "tatli",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 8,
+   "renk": "#8A5A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "20-22 公分分離式圓模",
+    "烘焙紙",
+    "電動攪拌機或打蛋器"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "奶油乳酪",
+     "miktar": 600,
+     "birim": "g",
+     "not": "室溫軟化",
+     "ad_tr": "krem peynir"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "約 200 克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "室溫",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "鮮奶油",
+     "miktar": 300,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "低筋麵粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "鹽",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備烤模",
+     "anlatim": "烤箱預熱至 220 °C，開啟上下火模式。將烘焙紙沾濕後擰乾，以自然皺褶鋪入烤模中，邊緣高出模具約 5 公分。",
+     "kontrol": "烘焙紙是否完全包覆烤模底部與邊緣？",
+     "bak": true
+    },
+    {
+     "baslik": "攪打乳酪與糖",
+     "anlatim": "將奶油乳酪、糖與鹽以低速攪打 1-2 分鐘，直到質地滑順無顆粒。",
+     "kontrol": "乳酪是否滑順，是否還有殘留結塊？",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
+     ]
+    },
+    {
+     "baslik": "逐顆加入雞蛋",
+     "anlatim": "雞蛋一顆一顆加入；每加一顆都攪拌至完全融合即可。避免過度攪打起泡。",
+     "kontrol": "麵糊是否滑順且未充斥過多氣泡？",
+     "bak": true
+    },
+    {
+     "baslik": "加入鮮奶油與麵粉",
+     "anlatim": "倒入鮮奶油。篩入低筋麵粉與香草精，以低速拌勻。麵糊質地應呈現流動狀。",
+     "kontrol": "麵糊是否呈現流動且滑順的狀態？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "將麵糊倒入烤模。以 220 °C 烘烤 35-40 分鐘，直到表面呈現深焦糖褐色。輕輕晃動烤模時，邊緣已凝固、中心像果凍般微微晃動即可。",
+     "kontrol": "表面是否呈深褐色？中心是否微微晃動？",
+     "hedef": "35-40 分鐘，中心微晃",
+     "bekle_dk": 35,
+     "bak": true,
+     "kurtarma": [
+      "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
+      "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "冷卻與熟成",
+     "anlatim": "出爐後連同烤模放在室溫下冷卻；中心略微下陷屬正常現象。冷卻後移入冰箱冷藏至少 4 小時。",
+     "kontrol": "蛋糕是否已降至室溫？對著鏡頭展示。",
+     "hedef": "室溫 1-2 小時，冷藏 4 小時",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "烤箱溫度高達 220 °C：取出烤模時務必佩戴隔熱手套。"
+   ]
+  },
+  {
+   "id": "magnolia",
+   "baslik": "香蕉木蘭布丁",
+   "alt": "酥脆餅乾、新鮮香蕉與輕盈奶香卡士達",
+   "raf": "tatli",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#E3C36B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中型湯鍋",
+    "打蛋器或電動攪拌機",
+    "大攪拌盆",
+    "甜點杯"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "牛奶",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "玉米澱粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "蛋黃",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "鮮奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "not": "冰透的",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "香蕉",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "muz"
+    },
+    {
+     "ad": "原味牛奶餅乾",
+     "miktar": 150,
+     "birim": "g",
+     "ad_tr": "petibör bisküvi"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮卡士達奶醬",
+     "anlatim": "將牛奶、糖、麵粉、玉米澱粉和蛋黃在冷鍋中攪拌均勻。以中火持續攪拌加熱 8-10 分鐘，直到質地變得濃稠。離火後拌入香草精。",
+     "kontrol": "奶醬能薄薄掛在湯匙背面嗎？有沒有顆粒硬塊？",
+     "hedef": "能附著在湯匙背面",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
+     ]
+    },
+    {
+     "baslik": "冷卻奶醬",
+     "anlatim": "將奶醬倒入大盆中，隔冰水降溫。偶爾攪拌一下，在 15-20 分鐘內讓它完全冷卻；熱的奶醬會讓鮮奶油融化。",
+     "kontrol": "奶醬已經完全冷透了嗎？",
+     "hedef": "15-20 分鐘",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "打發鮮奶油",
+     "anlatim": "將冰透的鮮奶油打發約 2-3 分鐘，直到出現柔滑微挺的軟峰。不要過度攪打，否則會油水分離變成奶油。",
+     "kontrol": "鮮奶油呈現軟峰狀態嗎？有沒有結粒現象？",
+     "bak": true,
+     "kurtarma": [
+      "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
+     ]
+    },
+    {
+     "baslik": "混合拌勻",
+     "anlatim": "先用打蛋器將冷透的奶醬攪打至滑順。分 2-3 次加入打發的鮮奶油，用刮刀以輕柔翻拌的手法拌勻，避免消泡。",
+     "kontrol": "奶醬輕盈又滑順嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "裝杯組裝",
+     "anlatim": "把餅乾放進保鮮袋壓碎。在杯中依序鋪上餅乾碎、奶醬、香蕉切片，再鋪上一層奶醬。頂部最後裝飾餅乾碎與香蕉片。",
+     "kontrol": "層次分明整齊嗎？拿起一杯展示給鏡頭看。",
+     "bak": true
+    },
+    {
+     "baslik": "冷藏定型",
+     "anlatim": "將甜點杯放入冰箱冷藏至少 2 小時，冰涼後享用風味最佳。",
+     "kontrol": "甜點杯都放進冰箱了嗎？",
+     "hedef": "冷藏至少 2 小時"
+    }
+   ]
+  },
+  {
+   "id": "karniyarik",
+   "baslik": "Karnıyarık",
+   "alt": "炸茄子鑲香炒牛絞肉，烤至香濃軟嫩",
+   "raf": "turk",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 80,
+   "aktif_dk": 45,
+   "kisi": 4,
+   "renk": "#6B3A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "深炒鍋",
+    "第二支平底鍋",
+    "烤盤",
+    "廚房紙巾"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "土耳其長茄",
+     "miktar": 6,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "牛絞肉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大顆",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "青辣椒",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "2 根切丁入餡，2 根頂部裝飾",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "完熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "1 顆切丁入餡，1 顆切片裝飾",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "not": "1 大匙入餡，半大匙調醬汁",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "平葉歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "油炸用食用油",
+     "not": "炸茄子用",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    },
+    {
+     "ad": "鹽、黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備茄子",
+     "anlatim": "將茄子間隔削皮呈斑馬紋狀。泡入鹽水中浸泡 20 分鐘，取出後用廚房紙巾徹底擦乾水分。",
+     "kontrol": "茄子削成條紋狀了嗎？表面有徹底擦乾嗎？",
+     "hedef": "鹽水浸泡 20 分鐘",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "煎炸茄子",
+     "anlatim": "以中大火加熱炸油。放入茄子並翻動，炸 6-8 分鐘至各面金黃軟嫩，起鍋放在廚房紙巾上瀝油。想少油的話，可在茄子表面刷油，放入 220 °C 烤箱烘烤 25 分鐘。",
+     "kontrol": "茄子每面都炸到金黃軟嫩了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
+     ]
+    },
+    {
+     "baslik": "炒肉餡",
+     "anlatim": "在另一支鍋中將切碎的洋蔥拌炒 3-4 分鐘。加入牛絞肉，炒 5-6 分鐘至水分收乾。加入蒜末、2 根切碎的辣椒、1 大匙番茄糊、番茄丁、鹽與黑胡椒，續煮 3-4 分鐘。最後拌入切碎的歐芹。",
+     "kontrol": "絞肉的水分收乾了嗎？肉餡不會湯湯水水的吧？",
+     "bak": true
+    },
+    {
+     "baslik": "填入餡料",
+     "anlatim": "烤箱預熱至 190 °C。將茄子排在烤盤上，中間縱向劃一刀，用湯匙輕輕撥開成小舟狀。填入滿滿的肉餡，頂部擺上番茄片和青辣椒。",
+     "kontrol": "茄子有撐開成小舟狀嗎？肉餡分量均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "淋醬烘烤",
+     "anlatim": "將剩下的半大匙番茄糊加鹽溶於熱水中，淋入烤盤底部。放入烤箱以 190 °C 烤 25-30 分鐘。",
+     "kontrol": "烤盤底部的湯汁有收濃嗎？上面的番茄烤熟了嗎？",
+     "hedef": "烘烤 25-30 分鐘",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü erken kararıyorsa folyoyla ört."
+     ]
+    },
+    {
+     "baslik": "靜置片刻",
+     "anlatim": "出爐後靜置 10 分鐘。搭配土耳其米飯和黃瓜優格醬（Cacık）一起享用。",
+     "kontrol": "將整盤烤好的成品展示給鏡頭看。",
+     "hedef": "靜置 10 分鐘",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "潮濕的茄子千萬不要直接下熱油鍋；務必徹底擦乾，否則油會嚴重噴濺。",
+    "若熱油起火，切勿潑水：立刻蓋上鍋蓋並關閉瓦斯爐火。"
+   ]
+  },
+  {
+   "id": "hunkar-begendi",
+   "baslik": "Hünkâr beğendi",
+   "alt": "煙燻碳香茄泥配上如軟糖般柔嫩的燉牛肉",
+   "raf": "turk",
+   "raflar": [
+    "fine",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#7A4A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底燉鍋",
+    "單柄醬汁鍋",
+    "料理夾",
+    "打蛋器"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "牛肋條或牛肩肉塊",
+     "miktar": 600,
+     "birim": "g",
+     "not": "羊肉亦可",
+     "ad_tr": "dana kuşbaşı"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "青辣椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "完熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "磨成泥",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "土耳其長茄",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "需燒烤去皮",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1 大匙炒肉，2 大匙煮茄泥",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "溫牛奶",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "卡薩爾乳酪絲（或莫札瑞拉乳酪）",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş kaşar"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "泡茄子防變黑用",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "鹽、黑胡椒、肉豆蔻粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煎封肉塊",
+     "anlatim": "以大火燒熱燉鍋，加入植物油與 1 大匙奶油。肉塊分兩批下鍋，每面各煎 4-5 分鐘至表面焦香金黃。",
+     "kontrol": "肉塊有煎出焦香金黃色嗎？沒有出水變成水煮吧？",
+     "bak": true,
+     "kurtarma": [
+      "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
+     ]
+    },
+    {
+     "baslik": "炒香洋蔥、番茄糊與番茄泥",
+     "anlatim": "加入切碎的洋蔥和青辣椒，翻炒 4-5 分鐘。加入番茄糊炒香 1 分鐘，接著倒入番茄泥拌勻。",
+     "kontrol": "洋蔥炒軟了嗎？番茄糊的香氣散發出來了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "燉煮肉塊",
+     "anlatim": "倒入熱水。煮滾後轉小火，蓋上鍋蓋慢燉 75-90 分鐘，直到肉質像土耳其軟糖般入口即化。鹽在最後半小時再加入調味。",
+     "kontrol": "火候轉小火了嗎？湯汁量還足夠嗎？",
+     "hedef": "慢燉 75-90 分鐘",
+     "bekle_dk": 75,
+     "kurtarma": [
+      "Su azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "火烤茄子",
+     "anlatim": "燉肉的同時，用叉子在茄子上刺幾個洞。放在瓦斯爐直火上烤 10-15 分鐘，或放入 250 °C 烤箱烤 35-40 分鐘；期間用夾子翻面，直到外皮完全焦黑炭化、內部徹底塌陷變軟。",
+     "kontrol": "茄子外皮完全焦黑炭化了嗎？茄身徹底變軟塌陷了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
+     ]
+    },
+    {
+     "baslik": "處理茄肉",
+     "anlatim": "將烤好的茄子放入有蓋容器中燜 5 分鐘使其出汗，接著剝去外皮。將茄肉放入檸檬水中浸泡防止發黑。接著徹底擠乾水分，用刀剁成細泥。",
+     "kontrol": "焦黑的外皮都剝乾淨了嗎？水分有徹底擠乾嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "調製起司茄泥（Beğendi）",
+     "anlatim": "融化 2 大匙奶油，加入麵粉炒 1-2 分鐘（勿使其上色）。加入茄泥拌炒 2 分鐘。一邊慢慢倒入溫牛奶，一邊用打蛋器攪拌。質地變濃稠後，離火加入乳酪絲、鹽與肉豆蔻粉拌勻。",
+     "kontrol": "茄泥濃稠滑順嗎？乳酪完全融化了嗎？",
+     "hedef": "濃稠且滑順",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Fazla koyuysa bir iki kaşık süt ekle."
+     ]
+    },
+    {
+     "baslik": "盛盤組合",
+     "anlatim": "將茄泥盛入盤中並鋪平，中間壓出一個凹洞。將燉肉連同醬汁盛入凹洞中，撒上新鮮歐芹裝飾即可上桌。",
+     "kontrol": "端起擺好盤的料理展示給鏡頭看。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "在爐火上直火烤茄子時，務必用料理夾翻動；切勿將手直接伸向火焰。"
+   ]
+  },
+  {
+   "id": "manti",
+   "baslik": "Kayseri Mantısı",
+   "alt": "手工迷你餃子、蒜香優格、香濃奶油醬",
+   "raf": "turk",
+   "raflar": [
+    "hamur",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 90,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "擀麵棍",
+    "寬敞的工作檯",
+    "刀子或披薩滾刀",
+    "大湯鍋",
+    "漏勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "中筋麵粉",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "擀麵用需額外準備一些",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "溫水",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "牛絞肉",
+     "miktar": 200,
+     "birim": "g",
+     "not": "帶油脂",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "磨泥並擠乾水分",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "希臘優格",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "土耳其辣椒片、乾薄荷碎、鹽膚木粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "pul biber, kuru nane, sumak"
+    },
+    {
+     "ad": "黑胡椒粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉麵糰",
+     "anlatim": "將麵粉、雞蛋、鹽和水混合。揉麵約 8-10 分鐘，直到形成偏硬但光滑均勻的麵糰。",
+     "kontrol": "麵糰是否光滑，且觸感比耳垂稍微偏硬？",
+     "bak": true,
+     "kurtarma": [
+      "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
+      "Yapışıyorsa bir kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "醒麵與準備內餡",
+     "anlatim": "用保鮮膜將麵糰包好，靜置醒麵 30 分鐘。這段時間將絞肉、洋蔥泥、鹽和黑胡椒抓揉均勻備用。",
+     "kontrol": "肉餡是否攪拌均勻入味了？",
+     "hedef": "30 分鐘",
+     "bekle_dk": 30
+    },
+    {
+     "baslik": "擀開麵糰",
+     "anlatim": "將麵糰分成兩半。在撒了手粉的檯面上用擀麵棍擀成 1-2 毫米薄；對著光看時應微透光。",
+     "kontrol": "麵皮厚度是否均勻且夠薄？",
+     "hedef": "1-2 毫米",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
+      "Yapışıyorsa altına ve üstüne un serp."
+     ]
+    },
+    {
+     "baslik": "切塊與填餡",
+     "anlatim": "將麵皮切成 2x2 公分的小方塊。在每個方塊中央放上比鷹嘴豆還小的一小點肉餡。",
+     "kontrol": "方塊大小是否一致？肉餡有沒有放太多？",
+     "bak": true
+    },
+    {
+     "baslik": "捏成小包袱狀",
+     "anlatim": "將小方塊的四個角拉到中間捏緊封口。將捏好的 Mantı 擺在撒了麵粉的烤盤上，彼此不要碰在一起。",
+     "kontrol": "Mantı 是否都封緊了？有沒有開口漏餡的？",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
+     ]
+    },
+    {
+     "baslik": "下鍋水煮",
+     "anlatim": "在大鍋中煮沸大量加了鹽的水。放入 Mantı，輕輕攪拌避免黏底。水再次沸騰後，煮 8-10 分鐘。",
+     "kontrol": "試吃一顆 Mantı：麵皮變軟了嗎？內餡熟透了嗎？",
+     "hedef": "8-10 分鐘",
+     "bekle_dk": 8,
+     "bak": true
+    },
+    {
+     "baslik": "淋醬盛盤",
+     "anlatim": "將優格與蒜泥攪拌均勻。融化奶油，加入番茄糊和辣椒片拌炒 30 秒。撈出瀝乾的 Mantı 裝盤，淋上蒜香優格和香濃奶油醬，再撒上乾薄荷與鹽膚木粉。",
+     "kontrol": "把做好的餐盤秀給鏡頭看看吧！",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "絞肉內餡必須完全熟透；請勿縮短水煮時間。"
+   ]
+  },
+  {
+   "id": "mercimek-koftesi",
+   "baslik": "Mercimek Köftesi",
+   "alt": "紅扁豆布格麥小糰、香草、萵苣生菜包著吃",
+   "raf": "turk",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D27F3E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中型湯鍋",
+    "平底鍋",
+    "大攪拌盆"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "紅扁豆",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "水",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "細碎布格麥（細小麥碎）",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大顆",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "紅椒泥",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "青蔥",
+     "miktar": 4,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "歐芹（巴西里）",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "取檸檬汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "鹽、孜然粉、土耳其辣椒片",
+     "not": "各 1 茶匙",
+     "olcekleme": false,
+     "ad_tr": "tuz, kimyon, pul biber"
+    },
+    {
+     "ad": "萵苣生菜",
+     "not": "搭配盛盤用",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮熟紅扁豆",
+     "anlatim": "將洗淨的紅扁豆加水煮沸。轉小火煮 15-20 分鐘，直到水分被吸乾、扁豆軟爛化開。",
+     "kontrol": "扁豆軟爛化開了嗎？鍋裡還有多餘的水嗎？",
+     "hedef": "15-20 分鐘",
+     "bekle_dk": 15,
+     "bak": true,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
+     ]
+    },
+    {
+     "baslik": "加入布格麥",
+     "anlatim": "關火。將細碎布格麥拌入熱騰騰的紅扁豆中，蓋上鍋蓋悶 20 分鐘吸收熱氣與水分。",
+     "kontrol": "布格麥完全拌入扁豆泥中了嗎？",
+     "hedef": "20 分鐘",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "炒香洋蔥",
+     "anlatim": "在平底鍋中熱橄欖油，將洋蔥碎炒約 5-6 分鐘至微焦變軟。加入番茄糊與紅椒泥，再拌炒 1-2 分鐘。",
+     "kontrol": "洋蔥炒軟上色了嗎？番茄紅椒泥是否與油脂充分融合？",
+     "bak": true
+    },
+    {
+     "baslik": "揉勻材料",
+     "anlatim": "將炒好的洋蔥泥、各式香料、鹽和檸檬汁加入扁豆布格麥中，揉捏 5 分鐘。最後加入切碎的青蔥和歐芹拌勻。",
+     "kontrol": "餡料完全揉勻了嗎？布格麥變軟順口了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
+      "Bulgur hâlâ sertse 10 dakika daha demlendir."
+     ]
+    },
+    {
+     "baslik": "捏製成型",
+     "anlatim": "雙手沾濕。取核桃大小的餡料，在手掌中輕輕握緊，壓出手指握痕的長條肉丸狀。",
+     "kontrol": "每個丸子的大小是否一致？",
+     "bak": true
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "將做好的丸子擺在萵苣葉上，附上檸檬角一同享用。",
+     "kontrol": "把做好的餐盤秀給鏡頭看看吧！"
+    }
+   ]
+  },
+  {
+   "id": "mantarli-risotto",
+   "baslik": "蘑菇燉飯",
+   "alt": "濃郁奶香、帕馬森乾酪、耐心慢攪的心機燉飯",
+   "raf": "dunya",
+   "raflar": [
+    "fine"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 40,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#A08050",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "平底深炒鍋或淺湯鍋",
+    "小型湯鍋",
+    "湯勺",
+    "木匙"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "義大利燉飯米",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "Arborio 或 Carnaroli 米",
+     "ad_tr": "risotto pirinci"
+    },
+    {
+     "ad": "白洋菇",
+     "miktar": 250,
+     "birim": "g",
+     "not": "綜合菇類亦可",
+     "ad_tr": "kültür mantarı"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小顆",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "保留 1 份冰涼的最後使用",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "不甜白酒",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "可依喜好添加；亦可用蔬菜高湯取代",
+     "ad_tr": "kuru beyaz şarap"
+    },
+    {
+     "ad": "熱蔬菜高湯",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu"
+    },
+    {
+     "ad": "現磨帕馬森乾酪粉",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş parmesan"
+    },
+    {
+     "ad": "鹽、黑胡椒、歐芹（巴西里）",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "保持高湯溫熱",
+     "anlatim": "在小湯鍋中煮沸蔬菜高湯，然後轉微火維持微滾保溫狀態。",
+     "kontrol": "高湯是否維持溫熱？"
+    },
+    {
+     "baslik": "煎香蘑菇",
+     "anlatim": "在寬平底鍋中以大火加熱橄欖油和 1 匙奶油。將蘑菇鋪平單層，靜置不翻動 3-4 分鐘，翻面煎至金黃。撒少許鹽，起鍋備用。",
+     "kontrol": "蘑菇有煎出金黃香氣嗎？有沒有出水變成水煮狀態？",
+     "bak": true,
+     "kurtarma": [
+      "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
+     ]
+    },
+    {
+     "baslik": "炒香洋蔥與米粒",
+     "anlatim": "在同一個鍋中融化 1 匙奶油，將洋蔥碎炒軟 3 分鐘，再加入蒜末。倒入生米，拌炒 1-2 分鐘，直到米粒油亮、邊緣呈現半透明狀。",
+     "kontrol": "米粒是否泛著油光、邊緣微微半透明？",
+     "bak": true
+    },
+    {
+     "baslik": "收乾白酒",
+     "anlatim": "倒入白酒，持續攪拌直到酒精與水分完全蒸發。若不加白酒可略過此步驟。",
+     "kontrol": "白酒是否完全收乾了？"
+    },
+    {
+     "baslik": "逐勺加入高湯燉煮",
+     "anlatim": "轉中火，加入一勺熱高湯，勤加攪拌。待米粒吸收水分後，再補入下一勺高湯。整個過程大約需 16-18 分鐘。",
+     "kontrol": "米粒有持續吸收水分嗎？質地是否開始變得濃稠？",
+     "hedef": "16-18 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
+      "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
+     ]
+    },
+    {
+     "baslik": "檢查熟度與口感",
+     "anlatim": "試咬一顆米粒：外層軟嫩，米心應保留一點點米芯口感（Al dente）。從湯勺滑落時應像波浪般流動展開。",
+     "kontrol": "米心是否帶點彈牙嚼勁？質地是否流暢如波浪？",
+     "hedef": "米心微硬彈牙、如波浪般流動的質地",
+     "bak": true,
+     "kurtarma": [
+      "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "拌入奶油與乾酪乳化",
+     "anlatim": "關火。加入冰涼奶油與帕馬森乾酪，快速用力攪拌至乳化濃郁。拌入煎好的蘑菇，蓋上鍋蓋靜置 1 分鐘。以鹽和黑胡椒調整調味，立即趁熱盛盤享用。",
+     "kontrol": "燉飯表面是否呈現迷人光澤與奶油般滑順？把做好的餐盤秀給鏡頭看看吧！",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "tavuklu-pad-thai",
+   "baslik": "泰式雞肉炒河粉",
+   "alt": "寬米粉、酸甜醬汁、花生碎",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C8763A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "炒鍋或寬平底鍋",
+    "料理夾",
+    "碗"
+   ],
+   "alerjen": [
+    "yer fıstığı",
+    "soya",
+    "yumurta",
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "泰式寬米粉",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "yassı pirinç eriştesi"
+    },
+    {
+     "ad": "雞胸肉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "青蔥",
+     "miktar": 3,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "豆芽菜",
+     "miktar": 1,
+     "birim": "avuç",
+     "not": "沒有的話可用胡蘿蔔絲代替",
+     "ad_tr": "fasulye filizi"
+    },
+    {
+     "ad": "熟花生碎",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş yer fıstığı"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "羅望子醬",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "沒有的話可用 1.5 大匙檸檬汁代替",
+     "ad_tr": "demirhindi ezmesi"
+    },
+    {
+     "ad": "魚露或醬油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "balık sosu ya da soya sosu"
+    },
+    {
+     "ad": "黑糖或二砂",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "esmer şeker"
+    },
+    {
+     "ad": "粗辣椒粉",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "青檸或黃檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "擺盤佐餐用",
+     "ad_tr": "misket limonu ya da limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡米粉",
+     "anlatim": "將米粉泡在溫水（熱水龍頭水）中 10-15 分鐘，直到可以彎曲但仍帶有米芯硬度，然後瀝乾。下鍋後還會繼續煮熟。",
+     "kontrol": "米粉能彎曲但質地依然有彈性偏硬嗎？",
+     "hedef": "10-15 分鐘",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
+     ]
+    },
+    {
+     "baslik": "調製醬汁",
+     "anlatim": "將羅望子醬、魚露、糖、粗辣椒粉和 2 匙水混合攪拌，直到糖完全溶解。",
+     "kontrol": "糖溶解了嗎？酸、甜、鹹的味道是否有達到平衡？"
+    },
+    {
+     "baslik": "炒雞肉",
+     "anlatim": "大火充分熱鍋，加入 2 匙油。將切成細條的雞肉翻炒 4-5 分鐘。最後 30 秒加入蒜碎拌炒。",
+     "kontrol": "雞肉表面是否全部變白熟透？",
+     "bak": true
+    },
+    {
+     "baslik": "炒蛋",
+     "anlatim": "將雞肉推到鍋邊。在空出的一側加入 1 匙油，打入雞蛋。靜置 30 秒，然後炒成蛋碎。",
+     "kontrol": "蛋液凝固了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "加入米粉與醬汁",
+     "anlatim": "加入米粉與醬汁。用料理夾翻拌 2-3 分鐘，直到米粉吸收醬汁並變軟。",
+     "kontrol": "米粉有吸飽醬汁且沒有結塊嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
+      "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "加豆芽與花生碎盛盤",
+     "anlatim": "加入豆芽菜和切段的青蔥，快速翻炒 30 秒。盛盤後撒上花生碎，搭配檸檬角享用。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ],
+   "guvenlik": [
+    "如果對花生過敏，請完全省略花生並將鍋子徹底清洗乾淨。",
+    "雞肉必須完全熟透，切成條狀的肉塊內部不得帶有粉紅色。"
+   ]
+  },
+  {
+   "id": "tavuk-tikka-masala",
+   "baslik": "印度香料烤雞咖哩（Chicken Tikka Masala）",
+   "alt": "優格醃烤雞肉、香濃番茄鮮奶油醬",
+   "raf": "dunya",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 35,
+   "kisi": 4,
+   "renk": "#C0502A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬平底鍋",
+    "碗",
+    "刨絲器"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "去骨雞腿肉或雞胸肉",
+     "miktar": 600,
+     "birim": "g",
+     "ad_tr": "tavuk but ya da göğüs"
+    },
+    {
+     "ad": "原味優格",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "yoğurt"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "葛拉姆馬薩拉（綜合辛香料粉）或咖哩粉",
+     "miktar": 2,
+     "birim": "tatlı kaşığı",
+     "not": "一半用於醃肉",
+     "ad_tr": "garam masala ya da köri"
+    },
+    {
+     "ad": "孜然粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "紅椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "薑黃粉",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "zerdeçal"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "食用油或奶油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ ya da tereyağı"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大顆",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 3,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "生薑",
+     "miktar": 1,
+     "birim": "parmak boyu",
+     "not": "磨泥",
+     "ad_tr": "taze zencefil"
+    },
+    {
+     "ad": "番茄碎罐頭",
+     "miktar": 400,
+     "birim": "g",
+     "not": "或新鮮番茄碎",
+     "ad_tr": "konserve küp domates"
+    },
+    {
+     "ad": "動物性鮮奶油",
+     "miktar": 100,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "新鮮香菜或歐芹",
+     "not": "點綴用",
+     "olcekleme": false,
+     "ad_tr": "taze kişniş ya da maydanoz"
+    },
+    {
+     "ad": "白飯",
+     "not": "佐餐用",
+     "olcekleme": false,
+     "ad_tr": "pirinç pilavı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "醃製雞肉",
+     "anlatim": "將雞肉切成 3 公分立方塊。與優格、檸檬汁、半份葛拉姆馬薩拉、孜然粉、紅椒粉、薑黃粉及半份鹽充分混合。放入冰箱冷藏至少 30 分鐘；冷藏 2-4 小時風味更佳。",
+     "kontrol": "雞肉是否均勻裹上醃料？",
+     "hedef": "至少 30 分鐘",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "煎香雞肉",
+     "anlatim": "在鍋中以大火加熱 1 匙油。稍微抖掉雞肉上多餘的醃醬，單層平鋪入鍋。每面煎 2-3 分鐘，直到邊緣帶點焦黃。內部會在稍後的醬汁中煮熟。先取出裝盤備用。",
+     "kontrol": "邊緣是否有焦香色澤，鍋中肉塊是否沒有過度擁擠？",
+     "bak": true,
+     "kurtarma": [
+      "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "炒香洋蔥、蒜碎與薑泥",
+     "anlatim": "在同一個鍋中加入 2 匙油。將切碎的洋蔥炒 6-8 分鐘至深金黃色。加入蒜碎和薑泥，翻炒 1 分鐘。",
+     "kontrol": "洋蔥呈現深金黃色了嗎？大蒜有沒有燒焦？",
+     "hedef": "6-8 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "熬煮醬汁",
+     "anlatim": "加入剩餘的葛拉姆馬薩拉拌炒 30 秒。加入番茄碎，轉小火煮 10-12 分鐘，直到醬汁濃稠且邊緣析出油脂。",
+     "kontrol": "醬汁變濃稠了嗎？邊緣是否有油脂分離出來？",
+     "hedef": "10-12 分鐘",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "將雞肉在醬汁中煨熟",
+     "anlatim": "加入鮮奶油與雞肉。以小火慢燉 8-10 分鐘，直到雞肉完全熟透。試吃並調整鹽味。",
+     "kontrol": "切開最大塊的雞肉：內部完全變白了嗎？",
+     "hedef": "74 °C",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Sos çok koyulaştıysa birkaç kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "盛盤享用",
+     "anlatim": "撒上新鮮香菜，搭配米飯盛盤上桌。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ],
+   "guvenlik": [
+    "雞肉在醬汁中必須完全煮熟：最厚部位的中心溫度須達 74 °C。",
+    "醃過生雞肉的剩餘醃醬請勿直接倒入醬汁中。"
+   ]
+  },
+  {
+   "id": "citir-derili-levrek",
+   "baslik": "香煎脆皮海鱸魚",
+   "alt": "香脆魚皮、經典法式白奶油醬（Beurre Blanc）",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#4E7A8A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "鑄鐵鍋或不沾平底鍋",
+    "小型單柄醬汁鍋",
+    "魚鏟",
+    "打蛋器",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "balık",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "海鱸魚排",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "帶皮去刺",
+     "ad_tr": "levrek fileto"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "冰無鹽奶油",
+     "miktar": 100,
+     "birim": "g",
+     "not": "切小丁",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "紅蔥頭",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "切細碎",
+     "ad_tr": "arpacık soğan"
+    },
+    {
+     "ad": "不甜白酒或魚高湯",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "kuru beyaz şarap ya da balık suyu"
+    },
+    {
+     "ad": "白葡萄酒醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "beyaz şarap sirkesi"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "蝦夷蔥或蒔蘿",
+     "not": "裝飾用",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da dereotu"
+    },
+    {
+     "ad": "鹽、白胡椒粉或黑胡椒粒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, beyaz ya da karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "擦乾魚肉",
+     "anlatim": "用刀背輕輕刮拭魚皮刮除多餘水分。用廚房紙巾徹底擦乾魚排正反兩面。在魚皮上淺劃 3-4 刀，注意不要切入魚肉。撒上適量鹽調味。",
+     "kontrol": "魚皮是否完全乾燥？切痕是否僅劃在表皮上？",
+     "bak": true
+    },
+    {
+     "baslik": "濃縮醬汁基底",
+     "anlatim": "在小單柄鍋中將紅蔥頭、白酒和白酒醋煮沸。濃縮煮 4-5 分鐘，直到鍋內剩約 2-3 大匙液體。將火轉至微火。",
+     "kontrol": "液體是否濃縮至 2-3 匙的量？",
+     "hedef": "濃縮至剩 2-3 匙",
+     "bak": true,
+     "kurtarma": [
+      "Tamamen buharlaştıysa 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "乳化奶油（蒙特醬汁）",
+     "anlatim": "在極微火下，一兩塊一兩塊地加入冰奶油丁，並用打蛋器持續攪拌；待前一塊完全融化再加下一塊。醬汁應呈現柔順乳霜狀與淡黃色，切勿煮滾。用少許鹽和檸檬汁調味，離火後保溫備用。",
+     "kontrol": "醬汁是否呈滑順乳狀？有沒有油水分離？",
+     "hedef": "質地如絲滑乳霜，切勿煮沸",
+     "bak": true,
+     "kurtarma": [
+      "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
+      "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
+     ]
+    },
+    {
+     "baslik": "熱鍋",
+     "anlatim": "用中大火加熱平底鍋，倒入油。當油面出現微微波紋時即表示油溫足夠。",
+     "kontrol": "油面有出現細緻波紋了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "煎魚皮面",
+     "anlatim": "將魚排皮面朝下、朝遠離自己的方向放入鍋中。前 10 秒用鍋鏟輕輕按壓，防止魚皮捲起。靜置煎 3-4 分鐘不要翻動，直到魚肉厚度約四分之三都變白熟透。",
+     "kontrol": "魚皮是否平整貼在鍋面？魚肉邊緣是否由下往上逐漸變白？",
+     "hedef": "3-4 分鐘，熟度達四分之三",
+     "bak": true,
+     "kurtarma": [
+      "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
+      "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
+     ]
+    },
+    {
+     "baslik": "翻面完成煎製",
+     "anlatim": "翻面，將魚肉面煎 30-60 秒即可起鍋。最厚部位溫度應達 60-63 °C；魚肉呈現完全不透明，用叉子輕撥即可順利分開。",
+     "kontrol": "魚肉變不透明了嗎？用叉子是否容易分開？",
+     "hedef": "60-63 °C",
+     "bak": true
+    },
+    {
+     "baslik": "盛盤",
+     "anlatim": "將白奶油醬鋪在盤底。將煎好的海鱸魚皮面朝上擺放，以保持魚皮酥脆。撒上蝦夷蔥碎點綴。",
+     "kontrol": "魚皮看起來酥脆誘人嗎？將成品展示給鏡頭看。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "放入熱油時請朝遠離自己的方向下魚片，以免熱油噴濺。",
+    "魚肉必須完全轉為不透明白色；安全建議溫度為 63 °C。"
+   ]
+  },
+  {
+   "id": "ordek-gogsu",
+   "baslik": "法式橙汁鴨胸",
+   "alt": "逼出油脂的酥脆鴨皮，佐明亮酸甜香橙醬",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 45,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#8A3A1E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底平底鍋",
+    "鋒利的刀",
+    "肉類溫度計",
+    "湯匙"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鴨胸",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "約 300 克",
+     "ad_tr": "ördek göğsü"
+    },
+    {
+     "ad": "柳橙",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "1 顆刨皮屑，2 顆榨汁",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "蜂蜜",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "蘋果醋或紅酒醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da kırmızı şarap sirkesi"
+    },
+    {
+     "ad": "雞高湯",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "tavuk suyu"
+    },
+    {
+     "ad": "冰奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "百里香或迷迭香",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "kekik ya da biberiye"
+    },
+    {
+     "ad": "粗鹽與黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理鴨胸",
+     "anlatim": "提早 20 分鐘將鴨胸從冰箱取出回溫。在鴨皮上斜切菱格紋，刀距約 1 公分，注意不要切到肉。用廚房紙巾擦乾表面水分，兩面均勻抹上鹽。",
+     "kontrol": "刀痕是否只切在皮層，完全沒傷到鴨肉？",
+     "hedef": "20 分鐘",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "冷鍋慢煎逼出鴨油",
+     "anlatim": "將鴨胸皮朝下放入乾燥的冷鍋中，開中小火。靜置煎 12-15 分鐘不要翻動，直到鴨皮變薄、呈現深金黃色且酥脆。期間可用湯匙盛出滲出的大量鴨油。",
+     "kontrol": "鴨皮是否已呈金黃色且皮層變薄？鍋中是否有過多鴨油需要盛出？",
+     "hedef": "12-15 分鐘",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
+      "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
+     ]
+    },
+    {
+     "baslik": "煎熟肉面",
+     "anlatim": "翻面，肉朝下煎 2-3 分鐘。將肉類溫度計從最厚處的側面插入：54-57 °C 為粉嫩三分熟，65 °C 以上為全熟。",
+     "kontrol": "溫度計顯示的溫度是多少？",
+     "hedef": "達到理想溫度",
+     "bak": true
+    },
+    {
+     "baslik": "靜置",
+     "anlatim": "將鴨胸取出放在盤中，皮朝上靜置 8 分鐘鎖住肉汁。",
+     "kontrol": "鴨胸是否正在靜置休息？",
+     "hedef": "8 分鐘",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "製作香橙醬汁",
+     "anlatim": "倒出鍋中多餘的油，只留 1 匙。加入蜂蜜和醋，煮 30 秒至起泡。加入柳橙汁、柳橙皮屑、高湯和百里香；大火煮沸 5-6 分鐘，直到湯汁濃縮剩一半並能裹住湯匙背面。離火，迅速攪入冰奶油拌勻，加鹽調味。",
+     "kontrol": "醬汁是否光澤透亮，能在湯匙背面薄薄掛上一層？",
+     "hedef": "濃縮至一半",
+     "bak": true,
+     "kurtarma": [
+      "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
+      "Fazla koyulaştıysa bir iki kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "切片與擺盤",
+     "anlatim": "將鴨胸斜切成約 1 公分厚的薄片。在盤底均勻鋪上香橙醬汁，將鴨胸肉片如扇形般排開擺盤。",
+     "kontrol": "切面是否呈現均勻的粉紅色？端起盤子向鏡頭展示成果。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "禽肉建議安全熟度為 74 °C；餐廳通常會將鴨胸烹調至粉嫩熟度。孕婦及免疫力較弱者建議完全煮熟後再食用。",
+    "切勿將滾燙的熱油直接倒入水槽；待油冷卻後裝入密封容器再丟棄。"
+   ]
+  },
+  {
+   "id": "cikolatali-sufle",
+   "baslik": "熔岩巧克力蛋糕",
+   "alt": "外層鬆軟如蛋糕，切開流出濃郁苦甜黑巧克力",
+   "raf": "fine",
+   "raflar": [
+    "tatli",
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#3E2418",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "4 個舒芙蕾烤碗（約 150 毫升）",
+    "隔水加熱用調理盆與湯鍋",
+    "打蛋器"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "黑巧克力",
+     "miktar": 120,
+     "birim": "g",
+     "not": "可可含量至少 55%",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 100,
+     "birim": "g",
+     "not": "塗抹烤模另需少許",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "蛋黃",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "麵粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "可可粉",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "塗烤模防沾用",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "鹽",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "香草冰淇淋",
+     "not": "佐餐用，可依喜好添加",
+     "olcekleme": false,
+     "ad_tr": "vanilyalı dondurma"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備烤模",
+     "anlatim": "將烤箱預熱至 200 °C。在模具內側均勻塗抹奶油，撒上一層可可粉，並倒出多餘的可可粉。",
+     "kontrol": "烤模內側是否每個角落都塗滿奶油並裹上可可粉？",
+     "bak": true
+    },
+    {
+     "baslik": "融化巧克力",
+     "anlatim": "將巧克力和奶油放入碗中，架在裝有微滾熱水的鍋上隔水加熱，注意碗底不可碰到水，邊攪拌至完全融化。離火後靜置放涼約 5 分鐘。",
+     "kontrol": "巧克力是否已融化滑順？碗底有沒有碰到水？",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
+     ]
+    },
+    {
+     "baslik": "攪打蛋與糖",
+     "anlatim": "將全蛋、蛋黃、細砂糖和鹽攪打 3-4 分鐘，直到質地膨鬆、顏色變淺。",
+     "kontrol": "蛋糊顏色是否變淺且體積明顯變大？",
+     "hedef": "3-4 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "混合麵糊",
+     "anlatim": "將微溫的巧克力倒入蛋糊中。篩入麵粉，輕柔翻拌均勻，避免消泡。將麵糊倒入模具至七分滿。",
+     "kontrol": "麵糊質地是否均勻滑順？各烤模裝的分量是否一致？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "以 200 °C 烘烤 10-12 分鐘。邊緣應已凝固成形，中心仍微晃且表面帶有濕潤感。",
+     "kontrol": "邊緣是否已定型？中心是否還會微微晃動？",
+     "hedef": "10-12 分鐘，中心微晃",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
+     ]
+    },
+    {
+     "baslik": "脫模",
+     "anlatim": "出爐後靜置 1 分鐘。用小刀輕輕沿著模具邊緣劃一圈，倒扣在盤子上脫模。可立即搭配冰淇淋享用。",
+     "kontrol": "舒芙蕾是否完整脫模？切開中心看看熔岩流心效果。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "烤模非常燙；倒扣脫模時請務必使用隔熱手套。",
+    "蛋糕中心含有未完全熟透的雞蛋；孕婦及免疫力較弱者建議多烤 2-3 分鐘至全熟。"
+   ]
+  },
+  {
+   "id": "ev-pizzasi",
+   "baslik": "自製披薩",
+   "alt": "發酵麵團、濃郁番茄醬汁、莫札瑞拉起司",
+   "raf": "hamur",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#B8432E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "烤盤或披薩石板",
+    "烘焙紙",
+    "大調理盆"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "麵粉",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "not": "約 300 克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "溫水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "乾酵母",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "1 匙入麵團，1 匙入醬汁",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄罐頭或番茄泥",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "konserve domates ya da rendelenmiş domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "莫札瑞拉起司",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "mozzarella"
+    },
+    {
+     "ad": "新鮮羅勒",
+     "not": "數片",
+     "olcekleme": false,
+     "ad_tr": "taze fesleğen"
+    },
+    {
+     "ad": "奧勒岡葉與鹽",
+     "not": "醬汁調味用",
+     "olcekleme": false,
+     "ad_tr": "kekik ve tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉麵團",
+     "anlatim": "將酵母放入溫水中融化。加入麵粉、鹽和 1 匙橄欖油。揉麵 8-10 分鐘，直到麵團光滑且富彈性。",
+     "kontrol": "麵團表面是否光滑？用手指按壓是否會緩慢回彈？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
+     ]
+    },
+    {
+     "baslik": "發酵",
+     "anlatim": "放入抹了油的碗中，蓋上蓋子或保鮮膜，放在溫暖處發酵 60-90 分鐘，直到體積膨脹至兩倍大。",
+     "kontrol": "麵團是否已膨脹至兩倍大？",
+     "hedef": "60-90 分鐘",
+     "bekle_dk": 60
+    },
+    {
+     "baslik": "調製醬汁",
+     "anlatim": "將番茄泥與蒜泥、鹽、奧勒岡葉和 1 匙橄欖油混合均勻。無需加熱烹煮。",
+     "kontrol": "醬汁是否過水？若水分太多請先瀝乾部分水分。"
+    },
+    {
+     "baslik": "預熱烤箱與準備麵團",
+     "anlatim": "烤箱調至最高溫（250-275 °C），將烤盤放入預熱 20-30 分鐘。期間將麵團分成兩等份揉成球狀，靜置鬆弛 15 分鐘。",
+     "kontrol": "烤箱與烤盤是否已充分預熱至少 20 分鐘？",
+     "hedef": "250-275 °C，20-30 分鐘",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "推開餅皮",
+     "anlatim": "在撒了麵粉的料理台上，用指腹由中心向外推壓，展開成直徑 28 公分的圓形餅皮。外圍保留 1-2 公分隆起的餅邊。切勿使用擀麵棍，否則會壓出氣孔。",
+     "kontrol": "中心是否薄厚適中、邊緣自然隆起？有沒有破損破洞？",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir.",
+      "Delindiyse kenardan biraz hamur alıp yamala."
+     ]
+    },
+    {
+     "baslik": "鋪上配料",
+     "anlatim": "將餅皮移至撒了薄粉的烘焙紙上。均勻抹上 3-4 匙醬汁，撕碎莫札瑞拉起司鋪在表面。配料要克制：放太多會讓披薩濕軟。",
+     "kontrol": "醬汁是否薄薄一層且沒有溢出到邊緣？配料分量是否適中？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "連同烘焙紙將披薩滑入滾燙的烤盤上。烤 8-10 分鐘，直到邊緣膨起微焦、起司冒泡融化。出爐後放上羅勒葉，淋上一圈橄欖油即可享用。",
+     "kontrol": "餅皮邊緣是否金黃焦香？底部是否酥脆？",
+     "hedef": "8-10 分鐘",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "烤箱溫度高達 250 °C 以上：拿取烤盤或石板時請務必配戴隔熱手套。"
+   ]
+  },
+  {
+   "id": "peynirli-pogaca",
+   "baslik": "Peynirli Poğaça 起司鹹麵包",
+   "alt": "酵母發酵、鬆軟綿密、包入白起司",
+   "raf": "hamur",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D8A452",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大調理盆",
+    "烤盤",
+    "烘焙紙",
+    "料理刷"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta",
+    "susam"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "溫牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "乾酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10 克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "雞蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "蛋白加入麵糰，蛋黃留作刷表面",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "麵粉",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "視情況可多加少許",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "白起司（Beyaz Peynir）",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "beyaz peynir"
+    },
+    {
+     "ad": "歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "刷表面用",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "黑種草籽或白芝麻",
+     "not": "撒在表面用",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ya da susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "喚醒酵母",
+     "anlatim": "將糖與乾酵母加入溫牛奶中拌勻，靜置 5 分鐘。",
+     "kontrol": "表面有產生細小泡沫了嗎？",
+     "hedef": "5 分鐘",
+     "bekle_dk": 5,
+     "bak": true
+    },
+    {
+     "baslik": "揉製麵糰",
+     "anlatim": "加入植物油、蛋白與鹽。接著分次加入麵粉，揉約 5-6 分鐘，直到成為柔軟、不黏手的光滑麵糰。",
+     "kontrol": "麵糰是否柔軟且不黏手呢？",
+     "bak": true,
+     "kurtarma": [
+      "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
+     ]
+    },
+    {
+     "baslik": "進行發酵",
+     "anlatim": "蓋上保鮮膜或布，放在溫暖處發酵 40-50 分鐘，直到膨脹至兩倍大。",
+     "kontrol": "麵糰有膨脹到兩倍大嗎？",
+     "hedef": "40-50 分鐘",
+     "bekle_dk": 40
+    },
+    {
+     "baslik": "製作內餡",
+     "anlatim": "用叉子將起司壓碎，與切碎的歐芹充分拌勻。",
+     "kontrol": "起司餡料準備好了嗎？"
+    },
+    {
+     "baslik": "包餡整形",
+     "anlatim": "取一顆橘子大小的麵糰，在掌心壓平。中間放上 1 茶匙餡料，對折並壓緊邊緣，整成半月形。排在鋪好烘焙紙的烤盤上，彼此保留適當間距。",
+     "kontrol": "邊緣有確實捏緊嗎？每個大小有一致嗎？",
+     "bak": true,
+     "kurtarma": [
+      "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
+     ]
+    },
+    {
+     "baslik": "二次發酵與刷蛋液",
+     "anlatim": "將烤箱預熱至 180 °C。讓麵包靜置鬆弛 15-20 分鐘。將蛋黃與牛奶打勻後刷在麵包表面，最後撒上黑種草籽或芝麻。",
+     "kontrol": "麵包有稍微膨脹嗎？蛋液塗抹得均勻嗎？",
+     "hedef": "15-20 分鐘",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "以 180 °C 烘烤 20-25 分鐘，直到表面呈現誘人的金黃色。",
+     "kontrol": "表面金黃、底部烤上色了嗎？",
+     "hedef": "20-25 分鐘",
+     "bekle_dk": 20,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "端出烤盤時請務必戴上防燙手套。"
+   ]
+  },
+  {
+   "id": "lahmacun",
+   "baslik": "Lahmacun 土耳其薄餅",
+   "alt": "薄脆餅皮、香濃絞肉餡、家用烤箱輕鬆做",
+   "raf": "hamur",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#A9452A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "烤盤",
+    "擀麵棍",
+    "烘焙紙",
+    "食物調理機或利刀"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "麵粉",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "擀麵時另備少許手粉",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "溫水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "乾酵母",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "牛絞肉",
+     "miktar": 250,
+     "birim": "g",
+     "not": "帶油脂",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "去皮",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "紅甜椒",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "青辣椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "留少許盛盤時用",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "甜椒醬",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "辣椒片（Pul Biber）、黑辣椒碎（İsot）、黑胡椒、鹽",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "pul biber, isot, karabiber, tuz"
+    },
+    {
+     "ad": "檸檬",
+     "not": "搭配盛盤用",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉製麵糰",
+     "anlatim": "將所有麵糰材料混合，揉約 6-8 分鐘，直到麵糰質地柔軟光滑。",
+     "kontrol": "麵糰質地光滑柔軟了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "分劑子與鬆弛",
+     "anlatim": "將麵糰均分成 8 份小麵劑子。蓋上布靜置鬆弛 30 分鐘。",
+     "kontrol": "每個麵劑子大小均勻嗎？",
+     "hedef": "30 分鐘",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "製作肉餡",
+     "anlatim": "將洋蔥、番茄、各式辣椒、大蒜和歐芹極細切碎，或用調理機快速點放攪碎（切勿打成泥）。加入牛絞肉、番茄糊、甜椒醬與各式調味料，手抓揉捏 3-4 分鐘至入味均勻。",
+     "kontrol": "肉餡呈現好抹開的質地嗎？有沒有過度出水？",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
+     ]
+    },
+    {
+     "baslik": "預熱烤箱",
+     "anlatim": "將烤箱轉至最高溫（250-275 °C），將烤盤留在烤箱內一同預熱 20 分鐘。",
+     "kontrol": "烤箱與烤盤都充分加熱了嗎？",
+     "hedef": "250-275 °C，20 分鐘",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "擀開麵皮",
+     "anlatim": "在灑有薄粉的工作檯上，用擀麵棍將麵劑子擀成厚度約 2 毫米、長約 25 公分的橢圓形薄片。",
+     "kontrol": "麵皮夠薄、厚薄均勻嗎？",
+     "hedef": "2 毫米",
+     "bak": true
+    },
+    {
+     "baslik": "抹上肉餡",
+     "anlatim": "將麵皮移至烘焙紙上。取 2-3 大匙肉餡，用沾濕的手或湯匙背面，薄薄地均勻抹滿整張麵皮，邊緣也要抹到。",
+     "kontrol": "肉餡是否均勻薄塗，且一路延伸至邊緣呢？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "連同烘焙紙一起滑入預熱好的滾燙烤盤上。烤 5-7 分鐘，直到邊緣烤至金黃酥脆、肉餡熟透。烤好後層層疊放並蓋上乾淨毛巾，保持餅皮柔軟。",
+     "kontrol": "邊緣金黃酥脆、肉餡熟透，而且餅皮依然保有韌度嗎？",
+     "hedef": "5-7 分鐘",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "肉餡必須完全熟透，切勿殘留粉紅色。",
+    "烤箱溫度極高：請務必戴上防燙手套拿取烤盤。"
+   ]
+  },
+  {
+   "id": "aglio-olio",
+   "baslik": "蒜香橄欖油義大利麵",
+   "alt": "經典蒜辣麵：四種食材，15 分鐘搞定",
+   "raf": "hizli",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#C9A13E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大湯鍋",
+    "深平底鍋",
+    "料理夾"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "直義大利麵",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 4,
+     "birim": "diş",
+     "not": "切薄片",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "辣椒片",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "鹽",
+     "not": "煮麵水用",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮水",
+     "anlatim": "在大湯鍋中倒入充足的水煮滾，並加入足量的鹽。",
+     "kontrol": "水大滾沸騰了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "煮義大利麵",
+     "anlatim": "將直麵下鍋，煮的時間比包裝指示少 2 分鐘。瀝乾撈起前，先保留 1 杯煮麵水備用。",
+     "kontrol": "記得留下煮麵水了嗎？",
+     "hedef": "包裝建議時間 - 2 分鐘",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "油煸蒜片",
+     "anlatim": "趁煮麵時，將蒜片與橄欖油冷鍋放入平底鍋中。以中小火慢煸 3-4 分鐘，直到蒜片呈現淺金色。加入辣椒片，煸約 10 秒後即可熄火。",
+     "kontrol": "蒜片呈現淡金黃色嗎？沒有焦黑吧？",
+     "hedef": "淡金黃色",
+     "bak": true,
+     "kurtarma": [
+      "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
+     ]
+    },
+    {
+     "baslik": "乳化醬汁",
+     "anlatim": "用料理夾將義大利麵夾入平底鍋中，加入半杯煮麵水。開中火，快速有力地翻拌 1-2 分鐘，直到醬汁完全乳化並裹在麵條上。",
+     "kontrol": "醬汁有好好附著在麵條上嗎？鍋底沒有油水分離吧？",
+     "hedef": "光亮乳化的均勻醬汁料",
+     "bak": true,
+     "kurtarma": [
+      "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
+      "Sulu kaldıysa 30 saniye daha çevir."
+     ]
+    },
+    {
+     "baslik": "盛盤",
+     "anlatim": "拌入切碎的歐芹，淋上一圈特級初榨橄欖油，立即趁熱享用！",
+     "kontrol": "把做好的成品展示在鏡頭前吧！"
+    }
+   ]
+  },
+  {
+   "id": "tavuk-sote",
+   "baslik": "土耳其番茄彩椒炒雞肉（Tavuk Sote）",
+   "alt": "彩椒、番茄，25 分鐘搞定",
+   "raf": "hizli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 20,
+   "kisi": 3,
+   "renk": "#C8602E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬底平底鍋",
+    "砧板",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "雞胸肉",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "紅甜椒",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "青辣椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "鹽、黑胡椒、牛至、阿勒頗辣椒片（pul biber）",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切雞肉",
+     "anlatim": "將雞肉切成一口大小的丁狀，用廚房紙巾吸乾水分。",
+     "kontrol": "肉塊大小是否均勻？",
+     "bak": true
+    },
+    {
+     "baslik": "煎香雞肉",
+     "anlatim": "大火熱鍋，倒入油。將雞肉平鋪單層下鍋，煎 3 分鐘先不要翻動；翻面後再煎 2 分鐘。如果份量多，請分批煎。",
+     "kontrol": "雞肉有煎到金黃上色、沒有出水嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
+     ]
+    },
+    {
+     "baslik": "加入蔬菜",
+     "anlatim": "轉中火。加入切半月形的洋蔥與辣椒，翻炒 4-5 分鐘至變軟。加入大蒜。",
+     "kontrol": "洋蔥和辣椒變軟了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "加入番茄",
+     "anlatim": "加入切丁的番茄、奶油和香料。煮 5-6 分鐘，直到番茄煮爛、醬汁變濃稠。",
+     "kontrol": "醬汁變濃稠了嗎？",
+     "hedef": "5-6 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "檢查熟度",
+     "anlatim": "把最大塊的雞肉切半：中心必須完全呈白色。若有食物溫度計，確認達到 74 °C。",
+     "kontrol": "切面還有粉紅色嗎？",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "搭配米飯或布格麥飯（bulgur pilavı）一起享用。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ],
+   "guvenlik": [
+    "雞肉必須完全熟透：最厚處需達到 74 °C，裡面不能有任何粉紅色。",
+    "接觸過生雞肉的砧板和刀具，未徹底清洗前切勿用來切蔬菜。"
+   ]
+  },
+  {
+   "id": "salatalik-salatasi",
+   "baslik": "芝麻涼拌拍黃瓜",
+   "alt": "拍黃瓜、醬油與芝麻，10 分鐘搞定",
+   "raf": "hizli",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 2,
+   "renk": "#5E9E5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "砧板",
+    "菜刀或擀麵棍",
+    "濾網",
+    "調理碗"
+   ],
+   "alerjen": [
+    "soya",
+    "susam",
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "小黃瓜",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "醬油",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "蘋果醋或白醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da pirinç sirkesi"
+    },
+    {
+     "ad": "香油",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "not": "若無可用橄欖油代替",
+     "ad_tr": "susam yağı"
+    },
+    {
+     "ad": "糖或龍舌蘭糖漿",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "şeker ya da agave şurubu"
+    },
+    {
+     "ad": "辣椒片",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "熟白芝麻",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş susam"
+    },
+    {
+     "ad": "青蔥",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "拍裂黃瓜",
+     "anlatim": "用刀面或擀麵棍輕輕拍裂小黃瓜，接著切成適口大小。拍裂的表面能更好地吸收醬汁。",
+     "kontrol": "黃瓜拍裂了嗎？大小均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "醃漬去水",
+     "anlatim": "加鹽拌勻，放在濾網中靜置 5 分鐘，瀝乾釋出的水分。",
+     "kontrol": "黃瓜有出水了嗎？",
+     "hedef": "5 分鐘",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "調製醬汁",
+     "anlatim": "在碗中將蒜末、醬油、醋、香油、糖和辣椒片攪拌均勻。",
+     "kontrol": "糖融化了嗎？"
+    },
+    {
+     "baslik": "拌勻上桌",
+     "anlatim": "將黃瓜與醬汁拌勻。撒上白芝麻與蔥花。可以直接享用，或放入冰箱冷藏 10 分鐘後再上桌。",
+     "kontrol": "將沙拉展示給鏡頭看。"
+    }
+   ]
+  },
+  {
+   "id": "kisir",
+   "baslik": "Kısır（土耳其細麥沙拉）",
+   "alt": "細布格麥、紅石榴糖漿與滿滿香草",
+   "raf": "saglikli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 6,
+   "renk": "#B8562E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大調理碗",
+    "砧板",
+    "料理手套（可選）"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "細布格麥（köftelik bulgur）",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "滾水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "kaynar su"
+    },
+    {
+     "ad": "番茄糊",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "甜椒醬（biber salçası）",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "紅石榴糖漿（nar ekşisi）",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "nar ekşisi"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "青蔥",
+     "miktar": 5,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "歐芹",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "新鮮薄荷",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "若無可用 1 大匙乾薄荷代替",
+     "ad_tr": "taze nane"
+    },
+    {
+     "ad": "番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "小黃瓜",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "鹽、阿勒頗辣椒片（pul biber）、小茴香粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, pul biber, kimyon"
+    },
+    {
+     "ad": "萵苣生菜",
+     "not": "供盛盤食用",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡布格麥",
+     "anlatim": "將布格麥放入大碗中，加入番茄糊、甜椒醬與滾水攪拌均勻。蓋上蓋子，靜置 15-20 分鐘讓其吸水膨脹。",
+     "kontrol": "布格麥吸飽水分、變軟了嗎？",
+     "hedef": "15-20 分鐘",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
+     ]
+    },
+    {
+     "baslik": "揉拌入味",
+     "anlatim": "加入橄欖油、紅石榴糖漿、檸檬汁、鹽和香料。抓拌 3-4 分鐘，讓醬料均勻包裹每一顆麥粒。",
+     "kontrol": "布格麥的顏色分佈均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "切配蔬菜",
+     "anlatim": "將青蔥、歐芹和薄荷切細碎。番茄與小黃瓜切成小丁。",
+     "kontrol": "香草有切得夠細碎嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "拌勻並試味",
+     "anlatim": "將所有蔬菜丁加入布格麥中輕輕拌勻。嚐一下味道，依喜好調整酸度與鹽分。",
+     "kontrol": "嚐過味道了嗎？酸度與鹹度夠嗎？"
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "搭配生菜葉盛盤享用。放入冰箱冷藏靜置 15 分鐘風味更佳。",
+     "kontrol": "將成品展示給鏡頭看。"
+    }
+   ]
+  },
+  {
+   "id": "firinda-nohut-sebze",
+   "baslik": "烤鷹嘴豆與根莖蔬菜",
+   "alt": "一盤搞定、香料風味、淋上芝麻醬",
+   "raf": "saglikli",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 3,
+   "renk": "#C88A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "大烤盤",
+    "大碗",
+    "小碗"
+   ],
+   "alerjen": [
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "煮熟的鷹嘴豆",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "罐裝亦可，瀝乾水分",
+     "ad_tr": "haşlanmış nohut"
+    },
+    {
+     "ad": "地瓜或馬鈴薯",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "tatlı patates ya da patates"
+    },
+    {
+     "ad": "胡蘿蔔",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "紫洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kırmızı soğan"
+    },
+    {
+     "ad": "櫛瓜",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kabak"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "孜然粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "甜椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tatlı toz biber"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "塔希尼芝麻醬（tahin）",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tahin"
+    },
+    {
+     "ad": "檸檬汁",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "limon suyu"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "水",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "not": "調醬用",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "黑胡椒、巴西里",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "擦乾鷹嘴豆",
+     "anlatim": "烤箱預熱至 210 °C。將鷹嘴豆瀝乾，用廚房紙巾徹底擦乾；口感要酥脆全靠這個步驟。脫落的豆皮順手挑掉。",
+     "kontrol": "鷹嘴豆完全乾透了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "切蔬菜",
+     "anlatim": "馬鈴薯和胡蘿蔔切成 2 公分小塊，洋蔥切粗絲，櫛瓜切半月片。質地較硬的蔬菜可以切得稍微小一點。",
+     "kontrol": "切塊的大小大致相同嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "拌香料並鋪平",
+     "anlatim": "在大碗中將鷹嘴豆與蔬菜拌入橄欖油、孜然粉、甜椒粉、鹽與黑胡椒。平鋪在烤盤上，排成單層。",
+     "kontrol": "有沒有排成單層、彼此不重疊？",
+     "bak": true,
+     "kurtarma": [
+      "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "以 210 °C 烤 30-35 分鐘，烤到第 15 分鐘時翻動一下。",
+     "kontrol": "邊緣是否烤得焦香微脆、馬鈴薯變鬆軟了嗎？",
+     "hedef": "30-35 分鐘，中途翻面一次",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "調製芝麻醬",
+     "anlatim": "將芝麻醬、檸檬汁、蒜泥和鹽攪拌均勻；一開始會變濃稠，這是正常的。慢慢加水調整，攪拌成具流動性的滑順乳霜狀。",
+     "kontrol": "醬汁是否滑順且有流動性？",
+     "bak": true,
+     "kurtarma": [
+      "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
+     ]
+    },
+    {
+     "baslik": "擺盤上菜",
+     "anlatim": "將烤蔬菜盛盤，淋上調好的芝麻醬，撒上切碎的巴西里葉。",
+     "kontrol": "把成品拿到鏡頭前展示一下。"
+    }
+   ]
+  },
+  {
+   "id": "brokoli-corbasi",
+   "baslik": "綠花椰濃湯",
+   "alt": "奶香滑順、清爽、色澤翠綠",
+   "raf": "saglikli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#5A8A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中型湯鍋",
+    "手持攪拌棒",
+    "刀"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "綠花椰菜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "約 500 克",
+     "ad_tr": "brokoli"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "馬鈴薯",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小顆",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "熱蔬菜高湯或水",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu ya da su"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "鹽、黑胡椒、肉豆蔻粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    },
+    {
+     "ad": "檸檬",
+     "not": "佐餐用",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理綠花椰菜",
+     "anlatim": "將綠花椰菜切成小朵。削去菜梗外層粗硬的皮，再把菜梗切塊；菜梗也可以一起煮湯。",
+     "kontrol": "菜梗削皮了嗎？切塊大小是否差不多？",
+     "bak": true
+    },
+    {
+     "baslik": "炒軟洋蔥",
+     "anlatim": "在湯鍋中加熱油脂，加入洋蔥丁炒約 4 分鐘至變軟，但不要炒到變褐色。加入馬鈴薯丁拌炒 1 分鐘。",
+     "kontrol": "洋蔥變透明了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "燉煮",
+     "anlatim": "放入綠花椰菜並倒入熱水。煮滾後轉小火，微開鍋蓋慢煮 12-15 分鐘。不要煮太久，否則顏色會變暗。",
+     "kontrol": "菜梗能用刀輕鬆刺穿嗎？顏色還保持鮮綠嗎？",
+     "hedef": "12-15 分鐘",
+     "bekle_dk": 12,
+     "bak": true
+    },
+    {
+     "baslik": "攪打成濃湯",
+     "anlatim": "關火，倒入牛奶。將手持攪拌棒沉到底部，攪打至完全細緻無顆粒。",
+     "kontrol": "濃湯質地是否細緻滑順？",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa sıcak su ekle.",
+      "Çok suluysa kapağı açık birkaç dakika kaynat."
+     ]
+    },
+    {
+     "baslik": "調味",
+     "anlatim": "加入鹽、黑胡椒和肉豆蔻粉調味。加熱 2 分鐘但切勿煮滾；否則牛奶可能會結塊。佐以檸檬角享用。",
+     "kontrol": "試吃過了嗎？鹹度夠不夠？"
+    }
+   ],
+   "guvenlik": [
+    "用手持攪拌棒攪打熱湯時，刀頭務必浸在液體中；要是露在外面會噴濺燙傷。"
+   ]
+  },
+  {
+   "id": "firinda-butun-tavuk",
+   "baslik": "爐烤全雞",
+   "alt": "節慶盛宴：香草奶油、酥脆雞皮、底層吸滿肉汁的馬鈴薯",
+   "raf": "ozel",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 110,
+   "aktif_dk": 25,
+   "kisi": 4,
+   "renk": "#B8742E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "深烤盤",
+    "料理溫度計",
+    "棉繩",
+    "砧板"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "全雞",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "1.6-1.8 公斤",
+     "ad_tr": "bütün piliç"
+    },
+    {
+     "ad": "奶油",
+     "miktar": 50,
+     "birim": "g",
+     "not": "室溫軟化",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 4,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "迷迭香與百里香",
+     "not": "數枝",
+     "olcekleme": false,
+     "ad_tr": "biberiye ve kekik"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "粗鹽",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "iri tuz"
+    },
+    {
+     "ad": "紅椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "小馬鈴薯",
+     "miktar": 750,
+     "birim": "g",
+     "ad_tr": "küçük patates"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "黑胡椒",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理全雞",
+     "anlatim": "提早 30 分鐘將全雞從冰箱取出。不要水洗，直接用廚房紙巾將全雞內外徹底擦乾。",
+     "kontrol": "雞皮摸起來完全乾爽了嗎？",
+     "hedef": "30 分鐘",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "拌勻香草奶油",
+     "anlatim": "將軟化的奶油與蒜泥、切碎的香草、檸檬皮屑、紅椒粉和少許鹽拌勻。",
+     "kontrol": "奶油是否質地柔軟且攪拌均勻了？"
+    },
+    {
+     "baslik": "將奶油抹入雞皮下",
+     "anlatim": "用手指小心地將雞胸處的雞皮與雞肉分離，注意不要撕破。將一半的香草奶油抹入皮下，剩餘的抹在表皮上。全雞內外均勻撒上鹽和黑胡椒。將檸檬對半切開塞入雞腔內，再用棉繩將兩隻雞腿綁緊固定。",
+     "kontrol": "雞皮沒有破掉吧？奶油抹得均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "排盤準備入爐",
+     "anlatim": "烤箱預熱至 200 °C。將馬鈴薯和洋蔥拌入橄欖油與鹽後鋪在烤盤上。將全雞胸部朝上放在正中間，並在烤盤底部倒入熱水。",
+     "kontrol": "全雞是否平穩地放在蔬菜正中間？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "以 200 °C 烤 70-80 分鐘；大約每公斤烘烤 45 分鐘。烤到一半時，舀起烤盤裡的肉汁淋在雞皮上。",
+     "kontrol": "雞皮是否開始轉為漂亮的金黃色？",
+     "hedef": "70-80 分鐘",
+     "bekle_dk": 40,
+     "kurtarma": [
+      "Deri erken koyulaşırsa üstünü folyoyla ört.",
+      "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "檢查熟度",
+     "anlatim": "將料理溫度計插入雞腿肉最厚處，注意不要碰到骨頭：溫度必須至少達到 74 °C。在雞腿與身體交界處劃一刀：流出的肉汁必須是清澈的。",
+     "kontrol": "溫度計顯示幾度？流出的肉汁清澈嗎？",
+     "hedef": "至少 74 °C",
+     "bak": true,
+     "kurtarma": [
+      "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
+     ]
+    },
+    {
+     "baslik": "靜置與分切",
+     "anlatim": "將烤雞移至砧板上，表面輕輕覆蓋一層鋁箔紙，靜置 15 分鐘。馬鈴薯留在烤箱內保溫。接著將全雞分切成雞腿、雞翅與雞胸即可享用。",
+     "kontrol": "把切開的雞胸斷面展示給鏡頭看：肉汁飽滿嗎？",
+     "hedef": "15 分鐘",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "切勿用水清洗生雞肉；水花會把細菌噴濺到廚房各處。請用廚房紙巾擦乾即可。",
+    "全雞最厚部位的中心溫度必須達到 74 °C。",
+    "接觸過生雞肉的雙手、砧板和刀具，請務必用肥皂徹底洗淨。"
+   ]
+  },
+  {
+   "id": "ic-pilav",
+   "baslik": "İç pilav 土耳其香料飯",
+   "alt": "加入黑醋栗乾與松子的節慶餐桌香料飯",
+   "raf": "ozel",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#B07A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底湯鍋",
+    "濾網",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "kuruyemiş",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Baldo米",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "黑醋栗乾",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "肉桂粉、多香果粉、黑胡椒粉",
+     "not": "各半茶匙",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "熱水或熱雞高湯",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "蒔蘿",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡米粒",
+     "anlatim": "將米浸泡在溫鹽水中20分鐘，接著沖洗至洗米水變清澈後瀝乾。同時，將黑醋栗乾泡入溫水中備用。",
+     "kontrol": "洗米水變清澈了嗎？",
+     "hedef": "20分鐘",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "炒香松子",
+     "anlatim": "在鍋中加熱奶油與植物油，加入松子翻炒1-2分鐘，直到表面微微金黃。",
+     "kontrol": "松子變微金黃色了嗎？注意別炒焦囉！",
+     "bak": true
+    },
+    {
+     "baslik": "拌炒洋蔥",
+     "anlatim": "加入切碎的洋蔥，翻炒約5分鐘至變軟且略帶金黃。",
+     "kontrol": "洋蔥變軟並帶金黃色了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "炒米",
+     "anlatim": "倒入瀝乾的米。翻炒3-4分鐘，直到米粒呈現半透明且粒粒分明。",
+     "kontrol": "米粒變半透明、沒有黏在一起了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "加入香料與水",
+     "anlatim": "加入瀝乾的黑醋栗乾、香料、糖和鹽，倒入熱水。煮沸後轉至最小火，蓋上鍋蓋。燜煮15分鐘至水分收乾，期間請勿攪動。",
+     "kontrol": "火候調到最小了嗎？鍋蓋有蓋緊嗎？",
+     "hedef": "15分鐘",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Kapağı açıp karıştırma; pilav lapa olur."
+     ]
+    },
+    {
+     "baslik": "燜飯",
+     "anlatim": "關火，在鍋蓋下鋪一張廚房紙巾，燜15分鐘。接著撒入切碎的蒔蘿，由下往上輕輕拌勻。",
+     "kontrol": "米飯有粒粒分明嗎？對著鏡頭展示看看吧！",
+     "hedef": "15分鐘",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "zeytinyagli-yaprak-sarma",
+   "baslik": "橄欖油葡萄葉飯卷（Zeytinyağlı yaprak sarma）",
+   "alt": "小巧精緻、帶有黑醋栗乾香氣與檸檬酸甜",
+   "raf": "ozel",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 150,
+   "aktif_dk": 75,
+   "kisi": 8,
+   "renk": "#4E6E3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬底湯鍋",
+    "平底鍋",
+    "能放入鍋中的平盤（倒扣用）",
+    "濾網"
+   ],
+   "alerjen": [
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鹽漬葡萄葉",
+     "miktar": 250,
+     "birim": "g",
+     "not": "約60片",
+     "ad_tr": "salamura asma yaprağı"
+    },
+    {
+     "ad": "Baldo米",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "洋蔥",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "中型",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "半量用於內餡",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "黑醋栗乾",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "肉桂粉、多香果粉、黑胡椒粉、乾燥薄荷碎",
+     "not": "各半茶匙",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber, kuru nane"
+    },
+    {
+     "ad": "蒔蘿與歐芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "各少許",
+     "ad_tr": "dereotu ve maydanoz"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "1顆榨汁，1顆切片",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "熱水",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "1杯用於內餡",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "燙葡萄葉",
+     "anlatim": "將鹽漬葡萄葉用大量清水沖洗乾淨。放入滾水中汆燙2-3分鐘，撈出瀝乾並過冷水，最後切掉葉柄。",
+     "kontrol": "葡萄葉變軟了嗎？多餘的鹹味洗掉了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
+     ]
+    },
+    {
+     "baslik": "炒製內餡",
+     "anlatim": "取一半的橄欖油熱鍋，將松子炒1分鐘，加入切碎的洋蔥炒8-10分鐘至軟透。加入洗淨的米翻炒3分鐘。接著加入黑醋栗乾、香料、糖、鹽和1杯熱水；以小火煮8-10分鐘至水分收乾。離火，拌入切碎的香草，放涼至微溫。",
+     "kontrol": "米粒吸收水分了嗎？是否仍保有一點米心？",
+     "hedef": "半熟狀態",
+     "bak": true
+    },
+    {
+     "baslik": "包卷",
+     "anlatim": "將葡萄葉葉脈凸起面朝上鋪平，葉柄端朝向自己。在靠近葉柄處放上1茶匙內餡。從底部往上折一次，兩側往內折疊，然後卷成手指粗細的細卷。不要卷太緊，米粒煮熟後會膨脹。",
+     "kontrol": "卷起來大約是手指粗細嗎？兩端都有收好封口嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Yaprak yırtıksa ikinci bir yaprakla yamala.",
+      "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
+     ]
+    },
+    {
+     "baslik": "排入鍋中",
+     "anlatim": "在鍋底鋪上破損的葡萄葉。將卷好的飯卷收口朝下，緊密地以同心圓方式排入鍋中。淋上剩餘的橄欖油和檸檬汁，最上方鋪上檸檬片。",
+     "kontrol": "飯卷排得夠緊密嗎？收口都朝下了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "燉煮",
+     "anlatim": "在飯卷上方倒扣一個耐熱平盤壓住。加入熱水至接近盤子邊緣的高度。煮沸後轉小火，蓋上鍋蓋燜煮40-50分鐘，直到水分收乾。",
+     "kontrol": "水分減少了嗎？試吃一卷看看：米飯熟透了嗎？",
+     "hedef": "40-50分鐘",
+     "bekle_dk": 40,
+     "bak": true,
+     "kurtarma": [
+      "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "冷卻",
+     "anlatim": "離火，盤子留在鍋內，直接在鍋中靜置放涼。冷卻後即可享用。",
+     "kontrol": "將飯卷擺盤並展示在鏡頭前吧！",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "ayva-receli",
+   "baslik": "榅桲果醬",
+   "alt": "粉嫩透亮、果粒分明的冬日蜜藏",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#C9604A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬口不鏽鋼鍋",
+    "刨絲器或鋒利廚刀",
+    "豆漿布或棉布",
+    "玻璃密封罐",
+    "冰鎮過的小盤子"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "榅桲",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "2顆大顆",
+     "ad_tr": "ayva"
+    },
+    {
+     "ad": "細砂糖",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "約800公克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "榨汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "丁香",
+     "miktar": 3,
+     "birim": "tane",
+     "not": "可依喜好添加",
+     "ad_tr": "karanfil"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "處理榅桲",
+     "anlatim": "擦去榅桲表面的絨毛並洗淨。削皮、去果核；將果核收集起來用棉布包好綁緊。將果肉切成火柴棒粗細的細絲或粗刨成絲。隨即泡入檸檬水中以防變黑。",
+     "kontrol": "果肉切得均勻細緻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "加糖煮沸",
+     "anlatim": "將瀝乾的榅桲、水、砂糖和果核布包放入寬口鍋中。以中火加熱並攪拌至糖完全融化。煮沸後撇去表面浮沫。",
+     "kontrol": "糖都融化了嗎？浮沫撇乾淨了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "小火慢熬",
+     "anlatim": "轉小火，鍋蓋微開留一道縫隙。不時攪拌，慢熬60-75分鐘，直到果肉轉為粉紅色且糖漿變濃稠。",
+     "kontrol": "榅桲呈現漂亮的粉紅色了嗎？糖漿開始變濃稠了嗎？",
+     "hedef": "60-75分鐘，呈現粉紅色",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
+      "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
+     ]
+    },
+    {
+     "baslik": "消毒果醬罐",
+     "anlatim": "熬煮果醬時，用熱肥皂水清洗玻璃罐。趁濕放入預熱至120 °C的烤箱烘乾消毒15分鐘；瓶蓋則放入滾水中煮5分鐘。",
+     "kontrol": "果醬罐完成消毒了嗎？",
+     "hedef": "15分鐘",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "測試濃稠度",
+     "anlatim": "在冰盤子上滴上一滴糖漿，靜置30秒後用手指輕推：若表面產生皺褶，表示濃稠度剛剛好。加入檸檬汁，再煮2分鐘後取出果核布包。",
+     "kontrol": "盤子上的果醬滴有推起微皺的薄膜嗎？",
+     "hedef": "在冰盤上呈現皺褶狀",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "裝罐保存",
+     "anlatim": "將滾燙的果醬趁熱倒入溫熱的消毒罐中，裝至離罐口約1公分滿。用乾淨抹布擦淨罐口，轉緊瓶蓋，倒扣放置冷卻。",
+     "kontrol": "罐口擦乾淨了嗎？蓋子有鎖緊嗎？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "沸騰的糖漿溫度極高，容易燙傷；請留在爐邊小心看顧，並讓孩童保持距離。",
+    "若果醬罐蓋子凸起、起泡或發霉，請勿食用。"
+   ]
+  },
+  {
+   "id": "portakal-receli",
+   "baslik": "香橙果醬",
+   "alt": "帶皮去苦，晶瑩剔透",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#E08A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬口不鏽鋼鍋",
+    "鋒利廚刀",
+    "豆包布／紗布",
+    "玻璃密封罐",
+    "冰盤"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "柳橙",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "薄皮，4-5 顆",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "約 800 公克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "檸檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "榨汁",
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切橙片",
+     "anlatim": "用溫水和刷子洗淨柳橙。不削皮直接切成四瓣，再切成細條狀。把橙籽收集起來用紗布包好。",
+     "kontrol": "柳橙是否切得夠細、橙籽都挑出來了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "去除苦味",
+     "anlatim": "將柳橙條放入大量滾水中煮 10 分鐘，將水倒掉。重複此步驟兩次。",
+     "kontrol": "是否已換水三次，橙皮變軟了嗎？",
+     "hedef": "滾煮 3 次，每次 10 分鐘",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "加糖熬煮",
+     "anlatim": "將柳橙條、糖、水和裝有橙籽的紗布包放入鍋中。糖融化後撈除表面浮沫。轉小火慢煮 40-50 分鐘，期間偶爾攪拌，直到橙皮變得半透明、糖漿濃稠。",
+     "kontrol": "橙皮呈半透明狀了嗎？糖漿開始變濃稠了嗎？",
+     "hedef": "40-50 分鐘",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "準備玻璃罐",
+     "anlatim": "果醬熬煮期間，用溫熱的肥皂水清洗玻璃罐。洗淨後趁濕放入 120 °C 的烤箱烘乾消毒 15 分鐘；瓶蓋放入沸水煮 5 分鐘。",
+     "kontrol": "玻璃罐是否已完成消毒？",
+     "hedef": "15 分鐘",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "測試濃稠度",
+     "anlatim": "滴一滴糖漿在冰盤上，靜置 30 秒後用手指輕推：若表面產生皺褶即表示熬煮完成。加入檸檬汁，再煮 2 分鐘，取出紗布包。",
+     "kontrol": "盤上的糖漿推開會起皺摺嗎？",
+     "hedef": "滴在冰盤上會起皺褶",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "裝罐密封",
+     "anlatim": "將熱果醬裝入溫熱的罐中，裝至離瓶口約 1 公分處。擦淨瓶口邊緣，旋緊瓶蓋，倒扣放置冷卻。",
+     "kontrol": "瓶口邊緣乾淨嗎？瓶蓋旋緊了嗎？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "滾燙的糖漿極易燙傷，在鍋邊操作時請格外小心。",
+    "若瓶蓋鼓起、起泡或發霉，請勿食用。"
+   ]
+  },
+  {
+   "id": "lahana-tursusu",
+   "baslik": "高麗菜泡菜",
+   "alt": "爽脆蒜香，10-15 天即可享用",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "renk": "#9AA05A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "3 公升玻璃罐",
+    "大廚刀",
+    "大攪拌盆",
+    "乾淨的重物（小玻璃罐或壓石）"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "高麗菜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中型，約 1.5 公斤",
+     "ad_tr": "beyaz lahana"
+    },
+    {
+     "ad": "胡蘿蔔",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 5,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "甜菜根",
+     "miktar": 1,
+     "birim": "dilim",
+     "not": "染色用，可依喜好添加",
+     "ad_tr": "kırmızı pancar"
+    },
+    {
+     "ad": "煮沸後放涼的水",
+     "miktar": 1.5,
+     "birim": "litre",
+     "ad_tr": "kaynamış soğumuş su"
+    },
+    {
+     "ad": "天然粗鹽",
+     "miktar": 60,
+     "birim": "g",
+     "not": "無碘鹽",
+     "ad_tr": "kaya tuzu"
+    },
+    {
+     "ad": "葡萄醋",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "üzüm sirkesi"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "準備玻璃罐",
+     "anlatim": "用溫熱的肥皂水清洗玻璃罐，以滾水燙過消毒，瀝乾備用。",
+     "kontrol": "玻璃罐是否乾淨且完全乾燥？"
+    },
+    {
+     "baslik": "切高麗菜",
+     "anlatim": "剝下兩片最外層的菜葉留作最後壓頂使用。高麗菜切成四瓣，切除菜芯，再切成 2-3 公分寬的片狀。胡蘿蔔切圓片，大蒜去皮。",
+     "kontrol": "菜芯切除了嗎？菜片大小均勻嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "調製鹽水",
+     "anlatim": "在煮沸放涼的水中加入天然粗鹽、醋和糖，攪拌至鹽完全溶解。請勿使用加碘鹽，否則泡菜會變軟不脆。",
+     "kontrol": "鹽是否完全溶解了？"
+    },
+    {
+     "baslik": "裝罐壓實",
+     "anlatim": "將高麗菜、胡蘿蔔、大蒜和甜菜根一層層交替放入罐中，用力向下壓緊，不留空隙。",
+     "kontrol": "罐中蔬菜是否壓緊壓實、沒有多餘空隙？",
+     "bak": true
+    },
+    {
+     "baslik": "倒入鹽水",
+     "anlatim": "倒入鹽水，直到高出蔬菜約兩指高。最上方鋪上預留的外層菜葉，必要時用乾淨的重物壓住。蔬菜必須始終保持在液面以下。",
+     "kontrol": "高麗菜是否完全浸沒在鹽水下？",
+     "bak": true,
+     "kurtarma": [
+      "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
+     ]
+    },
+    {
+     "baslik": "靜置發酵",
+     "anlatim": "瓶蓋輕輕旋上，無須鎖死。放置於 18-22 °C 的陰涼避光處 10-15 天。前幾天若產氣膨脹，可短暫開蓋排氣後再蓋上。酸味達到理想程度後即可移至冰箱冷藏。",
+     "kontrol": "罐子是否放置在陰涼避光處？",
+     "hedef": "10-15 天"
+    }
+   ],
+   "guvenlik": [
+    "若瓶蓋鼓起、散發異味、表面出現黏液或發霉，切勿食用。",
+    "浮出鹽水表面的高麗菜容易發霉；請確保蔬菜全程浸沒在液面下。"
+   ]
+  },
+  {
+   "id": "pirinc-pilavi",
+   "baslik": "粒粒分明的土耳其飯",
+   "alt": "大廚秘笈：浸泡、翻炒與燜蒸",
+   "raf": "okul",
+   "raflar": [
+    "ev",
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D8C8A0",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底平底鍋或平底燉鍋",
+    "濾網",
+    "廚房紙巾"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Baldo 米",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "熱水或高湯",
+     "miktar": 2.25,
+     "birim": "su bardağı",
+     "not": "米量的 1.5 倍",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡白米",
+     "anlatim": "將白米放入大量溫水中，加入一撮鹽，浸泡 20 分鐘。這樣煮出來的米粒不易碎斷。",
+     "kontrol": "米粒是否完全浸泡在水中？",
+     "hedef": "20 分鐘",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "洗淨瀝乾",
+     "anlatim": "用清水洗米 3-4 次直到水質清澈，接著用濾網徹底瀝乾水分。",
+     "kontrol": "最後洗米的水是否清澈了？",
+     "bak": true
+    },
+    {
+     "baslik": "翻炒",
+     "anlatim": "在鍋中融化奶油與植物油。倒入瀝乾的米，以中火翻炒 3-4 分鐘，直到米粒略呈半透明且顆顆分開。米粒不應黏在湯匙上。",
+     "kontrol": "米粒是否呈現半透明且彼此分開了？",
+     "bak": true,
+     "kurtarma": [
+      "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
+     ]
+    },
+    {
+     "baslik": "加水",
+     "anlatim": "加入熱水（或高湯）與鹽；水量為米量的 1.5 倍。輕輕拌勻一次，之後請勿攪動。煮滾後轉至最小火，蓋上鍋蓋。",
+     "kontrol": "水煮滾了嗎？是否已轉至最小火？",
+     "bak": true
+    },
+    {
+     "baslik": "收乾水分",
+     "anlatim": "煮約 12-15 分鐘，直到米飯表面出現小孔洞且水分完全收乾。過程中切勿開蓋攪拌。",
+     "kontrol": "米飯表面出現小孔洞了嗎？水分是否完全收乾？",
+     "hedef": "12-15 分鐘",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
+     ]
+    },
+    {
+     "baslik": "燜蒸",
+     "anlatim": "關火。在鍋蓋下鋪一張廚房紙巾吸附水氣，燜蒸 15 分鐘。之後用叉子由下往上輕輕翻鬆米飯。",
+     "kontrol": "米飯是否粒粒分明？展示給鏡頭看看吧。",
+     "hedef": "15 分鐘",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "fransiz-omleti",
+   "baslik": "法式歐姆蛋",
+   "alt": "廚藝學校技巧：外表不焦黃、內餡滑嫩爆漿、經典捲法",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#E8C860",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "20公分不沾平底鍋",
+    "矽膠刮刀或叉子",
+    "調理碗"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "雞蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "無鹽奶油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "鹽",
+     "not": "少許",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "蝦夷蔥或巴西里",
+     "not": "可依個人喜好添加",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da maydanoz"
+    },
+    {
+     "ad": "黑胡椒",
+     "not": "可依個人喜好添加",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "打散雞蛋",
+     "anlatim": "將雞蛋與少許鹽用叉子打散約 30–40 秒，直到蛋白與蛋黃完全融合、顏色均勻。切勿打出氣泡。",
+     "kontrol": "沒有殘留的蛋白筋絡、顏色均勻了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "熱鍋",
+     "anlatim": "以中小火加熱平底鍋，放入奶油。當奶油起泡並開始消泡時即可，切勿讓奶油變焦變黃。",
+     "kontrol": "奶油冒泡但沒有變焦黃嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
+     ]
+    },
+    {
+     "baslik": "攪拌加熱",
+     "anlatim": "倒入蛋液。用刮刀快速畫小圈攪拌，同時輕搖平底鍋，形成細緻滑嫩的微小蛋花凝塊。",
+     "kontrol": "是否已形成微小柔軟的凝塊，且表面依舊濕潤？",
+     "hedef": "30–45秒",
+     "bak": true
+    },
+    {
+     "baslik": "整平定型",
+     "anlatim": "趁表面還帶有些許濕潤時停止攪拌。將蛋液平整鋪在鍋底，靜置 10–15 秒讓底部稍微定型。底面絕不能焦黃。",
+     "kontrol": "底部定型且沒有焦黃嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "捲起",
+     "anlatim": "將平底鍋朝自己傾斜，用刮刀將歐姆蛋的三分之一往中間折。接著將鍋子朝盤子傾斜，順勢把歐姆蛋滑出並翻折覆蓋，讓收口朝下擺放。",
+     "kontrol": "歐姆蛋捲起來了嗎？收口朝下嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "盛盤上桌",
+     "anlatim": "在表層抹上一點奶油，撒上蝦夷蔥。切開時內部應呈現絲滑濃郁的半熟狀態。",
+     "kontrol": "切開歐姆蛋，將內部狀態對準鏡頭展示。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "內餡滑嫩的歐姆蛋含有未全熟的雞蛋；孕婦及免疫力較弱者請務必完全煮熟。"
+   ]
+  },
+  {
+   "id": "yumurta-haslama",
+   "baslik": "水煮蛋",
+   "alt": "廚藝學校技巧：溫泉蛋、溏心蛋、全熟蛋與超好剝蛋殼秘訣",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#E0B040",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "單柄小湯鍋",
+    "湯匙",
+    "冰水碗"
+   ],
+   "alerjen": [
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "雞蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "冷藏溫度",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "冰塊與水",
+     "not": "製作冰水用",
+     "olcekleme": false,
+     "ad_tr": "buz ve su"
+    },
+    {
+     "ad": "鹽",
+     "not": "少許",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮滾水",
+     "anlatim": "在小湯鍋中倒入足以輕鬆淹過雞蛋的水量，煮至沸騰。接著稍微轉小火，保持微滾狀態。",
+     "kontrol": "水滾了嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "下蛋",
+     "anlatim": "用湯匙將剛從冰箱取出的雞蛋一顆顆輕輕放入水中，避免破裂。放完後立即啟動計時器。",
+     "kontrol": "雞蛋有完好無損地下鍋嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
+     ]
+    },
+    {
+     "baslik": "選擇熟度時間",
+     "anlatim": "半熟流心蛋煮 6 分鐘：蛋白凝固、蛋黃呈流動狀。溏心蛋煮 8 分鐘：蛋黃軟嫩呈果凍凝膠狀。全熟蛋煮 10–11 分鐘：蛋黃完全熟透且不產生灰綠色圈圈。",
+     "kontrol": "你想要哪種熟度？計時器設定好了嗎？",
+     "hedef": "6、8 或 10–11 分鐘",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "泡入冰水",
+     "anlatim": "時間一到，立刻將雞蛋撈起放入冰水中，靜置 2–3 分鐘。這能停止烹調並讓蛋殼非常好剝。",
+     "kontrol": "雞蛋都泡在冰水裡了嗎？",
+     "hedef": "2–3 分鐘",
+     "bekle_dk": 2
+    },
+    {
+     "baslik": "剝殼",
+     "anlatim": "將雞蛋較鈍的一端在流理台上輕敲出裂痕，接著在掌心輕輕滾動壓碎蛋殼。在細水流下連同薄膜一起剝除。",
+     "kontrol": "蛋殼是否連同蛋膜輕鬆分離了？",
+     "bak": true
+    },
+    {
+     "baslik": "檢查熟度",
+     "anlatim": "將一顆蛋對半切開，檢查蛋黃的熟度。",
+     "kontrol": "蛋黃是你要的熟度嗎？周圍有灰綠色的圈圈嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "蛋黃流動的蛋未完全煮熟；孕婦、嬰幼兒及免疫力較弱者建議食用全熟蛋。"
+   ]
+  },
+  {
+   "id": "serbest",
+   "baslik": "自由料理",
+   "alt": "告訴我你在做什麼，大廚隨時在身邊協助你",
+   "raf": "",
+   "raflar": [],
+   "seviye": "Her seviye",
+   "sure_dk": 0,
+   "kisi": 0,
+   "renk": "#8C5A2B",
+   "malzemeler": [],
+   "adimlar": [
+    {
+     "baslik": "描述你的料理",
+     "anlatim": "告訴主廚你正在煮什麼、手邊有哪些食材，以及遇到了什麼難題。將鏡頭對準你的流理台或鍋子。",
+     "kontrol": "了解使用者正在做的料理與問題。如有需要，請使用者將鏡頭拉近拍攝鍋中或食材。"
+    },
+    {
+     "baslik": "一起下廚",
+     "anlatim": "讓主廚一步步引導你。想讓主廚看特定步驟時，請將相機靠近或按下「查看」按鈕。",
+     "kontrol": "一步一步陪伴使用者操作。在需要等待的步驟設定計時器。"
+    }
+   ]
+  }
+ ],
+ "dil": "zh-Hant"
+}

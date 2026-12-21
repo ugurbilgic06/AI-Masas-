@@ -1,0 +1,7020 @@
+{
+ "surum": 2,
+ "raflar": [
+  {
+   "id": "viral",
+   "ad": "热门爆款",
+   "alt": "本周搜索最多的食谱"
+  },
+  {
+   "id": "ev",
+   "ad": "家常美味",
+   "alt": "炖菜、靓汤、橄榄油冷盘"
+  },
+  {
+   "id": "kahvalti",
+   "ad": "早餐与早午餐",
+   "alt": "鸡蛋料理、松饼、周末餐桌"
+  },
+  {
+   "id": "tatli",
+   "ad": "甜点与烘焙",
+   "alt": "奶香、糖浆浸润、浓郁奶油"
+  },
+  {
+   "id": "turk",
+   "ad": "土耳其风味",
+   "alt": "地方特色与经典名菜"
+  },
+  {
+   "id": "dunya",
+   "ad": "环球美食",
+   "alt": "意式、法式、亚洲风味"
+  },
+  {
+   "id": "fine",
+   "ad": "精致料理",
+   "alt": "主厨技法、精美摆盘、完美煎肉"
+  },
+  {
+   "id": "hamur",
+   "ad": "面点与烘烤",
+   "alt": "面包、咸派馅饼、披萨"
+  },
+  {
+   "id": "hizli",
+   "ad": "快手简餐",
+   "alt": "30分钟即可开饭"
+  },
+  {
+   "id": "saglikli",
+   "ad": "健康与轻食",
+   "alt": "纯素、无麸质、低负担"
+  },
+  {
+   "id": "ozel",
+   "ad": "节日与宴席",
+   "alt": "传统节日、新年、招待贵宾"
+  },
+  {
+   "id": "kislik",
+   "ad": "果酱、腌菜与储冬",
+   "alt": "密封在玻璃罐中的美味"
+  },
+  {
+   "id": "okul",
+   "ad": "名厨学堂",
+   "alt": "实用烹饪技巧短课"
+  }
+ ],
+ "tarifler": [
+  {
+   "id": "menemen",
+   "baslik": "Menemen 土耳其番茄炒蛋",
+   "alt": "番茄与青椒交融的软嫩经典",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 12,
+   "kisi": 2,
+   "renk": "#C8452D",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "24-26厘米平底锅",
+    "木勺",
+    "刀和砧板"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鸡蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "细长青椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "黄油或橄榄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "盐",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "阿勒颇辣椒碎",
+     "not": "可选",
+     "olcekleme": false,
+     "ad_tr": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切青椒和番茄",
+     "anlatim": "青椒切成细圈。番茄去皮，切小丁或擦成泥。",
+     "kontrol": "青椒圈切得够细吗？番茄丁切得够小吗？",
+     "bak": true
+    },
+    {
+     "baslik": "煸炒青椒",
+     "anlatim": "平底锅开中火预热，倒入油。翻炒青椒2-3分钟，直至变软。",
+     "kontrol": "青椒变软、颜色变深了吗？边缘没有烧焦吧？",
+     "hedef": "2-3分钟",
+     "bak": true,
+     "kurtarma": [
+      "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
+     ]
+    },
+    {
+     "baslik": "翻炒番茄",
+     "anlatim": "倒入番茄并加盐。时不时翻拌一下，煮6-8分钟，直到汤汁收浓。",
+     "kontrol": "番茄煮软烂了吗？锅底是否留有适量浓稠酱汁，且不会太稀？",
+     "hedef": "6-8分钟",
+     "bak": true,
+     "kurtarma": [
+      "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
+      "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
+     ]
+    },
+    {
+     "baslik": "加入鸡蛋",
+     "anlatim": "转小火，把鸡蛋直接打入锅中。轻轻划散蛋黄；少拌一些口感较嫩多汁，拌得过多口感偏干。煮2-3分钟。",
+     "kontrol": "蛋白凝固了吗？没有炒太干吧？",
+     "hedef": "2-3分钟",
+     "bak": true,
+     "kurtarma": [
+      "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
+     ]
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "关火离灶，撒上辣椒碎，趁热享用。",
+     "kontrol": "把装盘后的成品展示给镜头看。"
+    }
+   ]
+  },
+  {
+   "id": "mercimek-corbasi",
+   "baslik": "扁豆汤",
+   "alt": "细腻顺滑、微酸开胃的餐厅经典风味",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 40,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D9822B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "3升汤锅",
+    "手持式料理棒",
+    "滤网",
+    "汤勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "红扁豆",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "胡萝卜",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "土豆",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小个，可选",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "黄油或橄榄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı ya da zeytinyağı"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "番茄酱或甜椒酱",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates ya da biber salçası"
+    },
+    {
+     "ad": "热水或高汤",
+     "miktar": 6,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da et suyu"
+    },
+    {
+     "ad": "盐、黑胡椒粉、孜然粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "柠檬",
+     "not": "佐餐用",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "清洗红扁豆",
+     "anlatim": "把红扁豆放入滤网中冲洗，直到滤出的水变清澈。顺便挑出杂质或小石子。",
+     "kontrol": "水变清澈了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切蔬菜",
+     "anlatim": "把洋葱、胡萝卜和土豆大致切块。之后会打碎成泥，形状不重要，大小差不多即可。",
+     "kontrol": "蔬菜块大小大致均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒洋葱",
+     "anlatim": "锅中开中火热油。加入洋葱翻炒3-4分钟，至变软呈半透明状。加入胡萝卜和土豆，再翻炒2分钟。",
+     "kontrol": "洋葱变半透明了吗？没有焦吧？",
+     "hedef": "3-4分钟",
+     "bak": true,
+     "kurtarma": [
+      "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "炒面粉和酱料",
+     "anlatim": "加入面粉，翻炒1分钟炒出香味。加入番茄酱或甜椒酱，再炒30秒。",
+     "kontrol": "面粉是否与油脂完全融合且没有结块？",
+     "bak": true,
+     "kurtarma": [
+      "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
+     ]
+    },
+    {
+     "baslik": "小火慢炖",
+     "anlatim": "加入红扁豆和热水，搅拌均匀。煮沸后转小火，锅盖留一条小缝，慢炖20分钟。",
+     "kontrol": "沸腾了吗？火候调小了吗，锅盖有留缝吗？",
+     "hedef": "小火煮20分钟",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
+      "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "搅打成泥",
+     "anlatim": "红扁豆和胡萝卜此时应该完全软烂。关火，把料理棒插到锅底，搅打至浓汤顺滑无颗粒。",
+     "kontrol": "用勺子舀起时足够细腻顺滑吗？浓稠度合适吗？",
+     "hedef": "顺滑无颗粒",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
+     ]
+    },
+    {
+     "baslik": "调味",
+     "anlatim": "加盐、黑胡椒粉和孜然粉调味。如果喜欢，可在小平底锅里用黄油热香辣椒碎淋在汤面上。搭配柠檬角享用。",
+     "kontrol": "尝过味道了吗，咸淡合适吗？"
+    }
+   ],
+   "guvenlik": [
+    "用手持料理棒搅拌热汤时，搅拌头务必完全浸在液体中；一旦露出来会溅出造成烫伤。"
+   ]
+  },
+  {
+   "id": "firinda-palamut",
+   "baslik": "烤狐鲣",
+   "alt": "洋葱打底、柠檬提鲜，当季绝佳风味",
+   "raf": "turk",
+   "raflar": [
+    "viral"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#3E6E8E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "烤盘",
+    "烘焙纸",
+    "烤箱",
+    "肉类温度计（如有）"
+   ],
+   "alerjen": [
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "狐鲣",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "已处理干净，对半剖开",
+     "ad_tr": "palamut"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "切圈",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "番茄",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "切片",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "青椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yeşil biber"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "盐、黑胡椒粉、百里香",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik"
+    },
+    {
+     "ad": "芝麻菜和紫洋葱",
+     "not": "佐餐搭配，可选",
+     "olcekleme": false,
+     "ad_tr": "roka ve kırmızı soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "预热烤箱",
+     "anlatim": "烤箱预热至200 °C，若使用热风对流模式则设为190 °C。烤盘上铺好烘焙纸。",
+     "kontrol": "烤箱打开了吗？烤盘准备好了吗？",
+     "hedef": "200 °C"
+    },
+    {
+     "baslik": "处理鱼肉",
+     "anlatim": "用冷水冲洗狐鲣，拿厨房纸巾彻底擦干。鱼肉内侧抹上盐，撒上黑胡椒粉和百里香。",
+     "kontrol": "鱼肉表面干爽吗？内侧黑膜和血水清理干净了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "铺垫蔬菜",
+     "anlatim": "洋葱圈铺在烤盘上，淋上橄榄油。把鱼肉鱼皮朝下摆在洋葱上，在空隙处放上番茄片和青椒。",
+     "kontrol": "鱼块没有重叠吧？彼此之间有留出空隙吗？",
+     "bak": true
+    },
+    {
+     "baslik": "放入烤箱烘烤",
+     "anlatim": "将烤盘放入烤箱中层，烘烤20分钟。",
+     "kontrol": "烤盘放在中层了吗？",
+     "hedef": "20-25分钟",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "用叉子轻拨鱼肉最厚的地方：若鱼肉完全变白且能轻易脱骨，即表示烤熟了。如有温度计，最厚处内部温度应达到63 °C。",
+     "kontrol": "鱼肉呈不透明的白色且容易拨开吗？温度计显示多少度？",
+     "hedef": "63 °C",
+     "bak": true,
+     "kurtarma": [
+      "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "淋上新鲜柠檬汁，搭配芝麻菜和紫洋葱一起享用。",
+     "kontrol": "把装盘后的成品展示给镜头看。"
+    }
+   ],
+   "guvenlik": [
+    "接触生鱼后，务必用肥皂彻底清洗双手和砧板。",
+    "切勿单凭外观判断熟度；请用叉子测试或使用肉类温度计。"
+   ]
+  },
+  {
+   "id": "iki-kisilik-pankek",
+   "baslik": "双人份松饼",
+   "alt": "蓬松绵软，共6个",
+   "raf": "kahvalti",
+   "raflar": [
+    "viral",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 20,
+   "aktif_dk": 14,
+   "kisi": 2,
+   "renk": "#D9A43B",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "大碗",
+    "蛋抽",
+    "不粘平底锅",
+    "锅铲",
+    "汤勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "泡打粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "融化黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "另备少许用于抹锅",
+     "ad_tr": "eritilmiş tereyağı"
+    },
+    {
+     "ad": "盐",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "蜂蜜或水果",
+     "not": "搭配食用",
+     "olcekleme": false,
+     "ad_tr": "bal ya da meyve"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "混合干性材料",
+     "anlatim": "在大碗中将面粉、白砂糖、泡打粉和盐搅拌均匀。",
+     "kontrol": "没有面粉疙瘩了吗？"
+    },
+    {
+     "baslik": "调制面糊",
+     "anlatim": "在粉类中间挖一个坑。加入鸡蛋、牛奶和融化的黄油。用蛋抽轻轻搅拌至刚刚融合即可；留有少许小面疙瘩也没关系。",
+     "kontrol": "面糊浓稠但仍具流动性吗？从勺子上滑落时会呈缎带状吗？",
+     "hedef": "浓稠且具流动性",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa 1-2 kaşık süt ekle.",
+      "Çok sulu olduysa 1 kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "静置面糊",
+     "anlatim": "让面糊静置5分钟。趁此时用中小火预热平底锅。",
+     "kontrol": "锅已经上灶了吗？火候是中小火吗？",
+     "hedef": "5分钟",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "煎第一个松饼",
+     "anlatim": "在平底锅中涂抹薄薄一层黄油，多余的用厨房纸巾擦掉。舀入一小勺面糊。待表面气泡破裂、边缘变干哑时翻面，约需1.5至2分钟。",
+     "kontrol": "气泡破裂后留下小孔了吗？边缘开始变干哑了吗？",
+     "hedef": "冒出气泡",
+     "bak": true,
+     "kurtarma": [
+      "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
+      "Çevirirken dağılıyorsa biraz daha bekle."
+     ]
+    },
+    {
+     "baslik": "煎另一面",
+     "anlatim": "翻面后再煎1分钟，盛入盘中。剩余面糊按同样方法煎完。",
+     "kontrol": "两面都呈金黄色了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "搭配蜂蜜或新鲜水果享用。",
+     "kontrol": "把盘子展示给镜头看看。"
+    }
+   ]
+  },
+  {
+   "id": "karnabahar-yemegi",
+   "baslik": "土耳其炖菜花",
+   "alt": "茄汁橄榄油风味，冬日经典家常菜",
+   "raf": "ev",
+   "raflar": [
+    "viral",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 14,
+   "kisi": 4,
+   "renk": "#8A8F3C",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "阔口煮锅",
+    "菜刀和砧板",
+    "木勺"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "菜花",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "karnabahar"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "土豆",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "可选",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "热水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "盐、黑胡椒粉、阿勒颇辣椒碎",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理菜花",
+     "anlatim": "摘去叶子，掰成小朵。较大的花朵切成两半，尽量保持大小均匀。清洗干净并沥干水分。",
+     "kontrol": "每块的大小差不多吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒洋葱",
+     "anlatim": "洋葱切丁。锅中倒入橄榄油，中火翻炒4-5分钟，直到洋葱变软微透。",
+     "kontrol": "洋葱变软微透了吗？没有炒糊吧？",
+     "hedef": "4-5分钟",
+     "bak": true
+    },
+    {
+     "baslik": "炒香番茄膏",
+     "anlatim": "加入番茄膏，翻炒1分钟炒出香味。",
+     "kontrol": "番茄膏与油充分融合、颜色变深了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "加入蔬菜",
+     "anlatim": "加入菜花和切丁的土豆，翻炒2分钟。加入盐、黑胡椒粉和阿勒颇辣椒碎调味。",
+     "kontrol": "蔬菜表面都裹上番茄膏了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "慢火慢炖",
+     "anlatim": "倒入热水。煮沸后转小火，盖上锅盖焖煮20分钟。",
+     "kontrol": "水量没过蔬菜一半了吗？火候调到小火了吗？",
+     "hedef": "20分钟",
+     "bekle_dk": 20,
+     "kurtarma": [
+      "Su çok azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "用刀尖能轻松刺入菜花茎部就说明熟了。在煮烂散开前关火，静置焖10分钟。",
+     "kontrol": "菜花变软但形态完整没有散烂吗？",
+     "bak": true,
+     "kurtarma": [
+      "Hâlâ sertse 5 dakika daha pişir."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "baslik": "Sütlaç（土耳其米布丁）",
+   "alt": "锅煮慢炖，浓醇顺滑，肉桂香浓",
+   "raf": "tatli",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 6,
+   "renk": "#B8925A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "厚底奶锅",
+    "木勺",
+    "小碗",
+    "甜品碗"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "大米",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "圆粒大米或短粒米",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "litre",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "粘米粉或淀粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pirinç unu ya da nişasta"
+    },
+    {
+     "ad": "凉水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "用于化开粘米粉",
+     "ad_tr": "soğuk su"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "可选",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "肉桂粉",
+     "not": "装饰撒粉",
+     "olcekleme": false,
+     "ad_tr": "tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮大米",
+     "anlatim": "大米淘洗干净。锅中加入1.5杯水，开小火慢煮至水分收干、大米软烂。",
+     "kontrol": "水快煮干了吗？米饭软烂了吗？",
+     "hedef": "10分钟",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "加牛奶",
+     "anlatim": "倒入牛奶，开中火并不停搅拌，直至煮沸。",
+     "kontrol": "牛奶开始沸腾了吗？注意别溢锅！",
+     "bak": true,
+     "kurtarma": [
+      "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "小火慢炖",
+     "anlatim": "煮沸后转小火。每隔几分钟用勺子抄底搅拌一次，慢煮15分钟。",
+     "kontrol": "火候调成小火了吗？",
+     "hedef": "15分钟，间歇搅拌",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
+     ]
+    },
+    {
+     "baslik": "加糖调味",
+     "anlatim": "加入白砂糖，边搅拌边继续煮5分钟。",
+     "kontrol": "糖完全融化了吗？"
+    },
+    {
+     "baslik": "勾芡浓稠",
+     "anlatim": "用凉水将粘米粉调匀至无结块。细流缓缓淋入锅中，同时不停搅拌。继续慢煮5分钟至质地浓稠。",
+     "kontrol": "米布丁能挂在勺子背面了吗？",
+     "hedef": "能挂勺起糊",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
+     ]
+    },
+    {
+     "baslik": "分装冷藏",
+     "anlatim": "加入香草精后离火。分装入小碗中，室温冷却后再放入冰箱冷藏。撒上肉桂粉即可享用。",
+     "kontrol": "把甜品碗展示给镜头看看。"
+    }
+   ],
+   "guvenlik": [
+    "牛奶煮沸时切勿离开锅边，极易溢锅。"
+   ]
+  },
+  {
+   "id": "carbonara",
+   "baslik": "培根蛋面",
+   "alt": "无需稀奶油，蛋香浓郁的丝滑酱汁",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 25,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#B07A2E",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "大汤锅",
+    "大号平底锅",
+    "小碗",
+    "食物夹"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "意大利面",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "烟熏牛肉片或培根",
+     "miktar": 100,
+     "birim": "g",
+     "not": "正宗做法使用意大利风干猪面颊肉（guanciale）",
+     "ad_tr": "dana füme ya da pastırma"
+    },
+    {
+     "ad": "蛋黄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "全蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "bütün yumurta"
+    },
+    {
+     "ad": "佩科里诺或帕玛森芝士碎",
+     "miktar": 50,
+     "birim": "g",
+     "ad_tr": "rendelenmiş pecorino ya da parmesan"
+    },
+    {
+     "ad": "现磨黑胡椒",
+     "not": "大量",
+     "olcekleme": false,
+     "ad_tr": "taze çekilmiş karabiber"
+    },
+    {
+     "ad": "盐",
+     "not": "用于煮面水",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "烧开水",
+     "anlatim": "大锅加水烧开，并加入适量盐。",
+     "kontrol": "水是否已经完全沸腾？",
+     "bak": true
+    },
+    {
+     "baslik": "搅拌蛋液酱汁",
+     "anlatim": "在碗中加入蛋黄、全蛋和大部分芝士碎，充分搅打均匀。加入大量黑胡椒。",
+     "kontrol": "质地是否像浓稠顺滑的奶油一样？",
+     "bak": true
+    },
+    {
+     "baslik": "煎香肉片",
+     "anlatim": "将肉切成条状。冷锅下肉，开中火煎4-5分钟，直到油脂析出、边缘微脆。关火。",
+     "kontrol": "边缘是否酥脆且没有烧焦？",
+     "hedef": "4-5分钟",
+     "bak": true
+    },
+    {
+     "baslik": "煮面",
+     "anlatim": "煮意大利面，时间比包装说明少1分钟。捞出前舀出1杯煮面水备用。",
+     "kontrol": "煮面水留出来了吗？",
+     "hedef": "包装时间 - 1分钟",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "乳化酱汁",
+     "anlatim": "在关火状态下将面条放入煎肉锅中。加入2-3勺煮面水搅拌。等待30秒后，倒入蛋液快速搅拌。如有需要，可再加一点煮面水调整至顺滑浓稠的奶油状。",
+     "kontrol": "酱汁呈奶油状了吗？鸡蛋没有结块吧？",
+     "hedef": "如奶油般顺滑无颗粒",
+     "bak": true,
+     "kurtarma": [
+      "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
+      "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
+     ]
+    },
+    {
+     "baslik": "装盘享用",
+     "anlatim": "撒上剩余的芝士碎和黑胡椒，趁热立即上桌。",
+     "kontrol": "将盘子对准镜头展示。"
+    }
+   ],
+   "guvenlik": [
+    "酱汁中的鸡蛋未完全熟透。孕妇及免疫力较弱的人群建议食用全熟鸡蛋。"
+   ]
+  },
+  {
+   "id": "tereyagli-antrikot",
+   "baslik": "黄油香煎肉眼牛排",
+   "alt": "外焦里嫩，熟度随心掌控",
+   "raf": "fine",
+   "raflar": [],
+   "seviye": "Usta",
+   "sure_dk": 50,
+   "aktif_dk": 18,
+   "kisi": 2,
+   "renk": "#7A2E2A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "铸铁锅或厚底平底锅",
+    "食物夹",
+    "肉类温度计",
+    "勺子"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "肉眼牛排",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "厚度2.5-3厘米",
+     "ad_tr": "antrikot"
+    },
+    {
+     "ad": "葵花籽油或芥花籽油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "ayçiçek ya da kanola yağı"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "压扁",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "迷迭香或百里香",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "biberiye ya da kekik"
+    },
+    {
+     "ad": "粗盐与黑胡椒",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "准备牛排",
+     "anlatim": "烹饪前至少提前20分钟将牛排从冰箱取出回温。用厨房纸巾彻底吸干表面水分，两面均匀撒上足量的盐。",
+     "kontrol": "牛肉表面完全干燥了吗？",
+     "hedef": "至少20分钟",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "热锅",
+     "anlatim": "大火将锅充分烧热，倒入油。当油面泛起波纹并开始微冒轻烟时，即可下锅。",
+     "kontrol": "油面起波纹、冒轻烟了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "高温封边煎香",
+     "anlatim": "将牛排放入锅中，静置煎2-3分钟不要翻动。待底部煎出深褐色硬壳后翻面，另一面继续煎2分钟。",
+     "kontrol": "焦褐外壳颜色是否深且均匀？",
+     "hedef": "煎出深色焦香外壳",
+     "bak": true,
+     "kurtarma": [
+      "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
+      "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "淋黄油香料",
+     "anlatim": "转中火。加入黄油、大蒜和迷迭香。锅身微微倾斜，用勺子不断把起泡的融化黄油淋在牛排上，持续1-2分钟。",
+     "kontrol": "黄油是否保持起泡且没有变黑烧焦？",
+     "bak": true
+    },
+    {
+     "baslik": "测量熟度温度",
+     "anlatim": "将肉类温度计从牛排侧面插入最厚的部位。三分熟52-55 °C，五分熟57-60 °C，全熟63 °C以上。达到理想熟度后即可出锅。",
+     "kontrol": "温度计显示多少度？",
+     "hedef": "达到目标°C",
+     "bak": true
+    },
+    {
+     "baslik": "静置切片",
+     "anlatim": "将牛排移至盘中，静置醒肉5分钟。然后逆着肉纹纤维切片。",
+     "kontrol": "将切面对准镜头展示。",
+     "hedef": "5分钟",
+     "bekle_dk": 5,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "肉的熟度无法仅凭外观准确判断，请使用温度计测定。安全建议内部温度至少达到63 °C。",
+    "高温热油如果起火，切勿浇水：请立即盖上锅盖并关火。"
+   ]
+  },
+  {
+   "id": "tiramisu-bardak",
+   "baslik": "杯装提拉米苏",
+   "alt": "无生蛋配方，马斯卡彭风味，4杯份",
+   "raf": "tatli",
+   "raflar": [
+    "viral",
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6B4A35",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "电动打蛋器",
+    "两个大碗",
+    "硅胶刮刀",
+    "4个玻璃杯或甜品碗",
+    "细孔滤网"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "马斯卡彭芝士",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "mascarpone"
+    },
+    {
+     "ad": "冷藏淡奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "soğuk sıvı krema"
+    },
+    {
+     "ad": "糖粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "pudra şekeri"
+    },
+    {
+     "ad": "浓缩咖啡或浓黑咖啡",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "放凉",
+     "ad_tr": "demli espresso ya da sert kahve"
+    },
+    {
+     "ad": "手指饼干",
+     "miktar": 12,
+     "birim": "adet",
+     "ad_tr": "kedi dili bisküvi"
+    },
+    {
+     "ad": "可可粉",
+     "not": "装饰用",
+     "olcekleme": false,
+     "ad_tr": "kakao"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "冷却咖啡",
+     "anlatim": "冲泡好咖啡并使其完全冷却。热咖啡容易让饼干软烂碎裂。",
+     "kontrol": "咖啡彻底变凉了吗？"
+    },
+    {
+     "baslik": "打发淡奶油",
+     "anlatim": "用打蛋器将冰镇淡奶油打发至出现软尖峰状（湿性发泡）。",
+     "kontrol": "提起打蛋头时尖角是否会微微弯曲？",
+     "hedef": "软尖峰（湿性发泡）",
+     "bak": true,
+     "kurtarma": [
+      "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
+     ]
+    },
+    {
+     "baslik": "拌入马斯卡彭芝士",
+     "anlatim": "在另一个碗中，用刮刀将马斯卡彭芝士和糖粉搅拌至顺滑。分两次轻轻切拌加入打发好的淡奶油，注意手法防止消泡。",
+     "kontrol": "糊状物是否细腻轻盈？",
+     "bak": true
+    },
+    {
+     "baslik": "浸湿饼干",
+     "anlatim": "将手指饼干浸入咖啡液中1-2秒，立刻取出。掰断铺在杯底。",
+     "kontrol": "饼干没有吸水过多软烂吧？",
+     "bak": true,
+     "kurtarma": [
+      "Çok ıslandıysa sonrakileri daha kısa batır."
+     ]
+    },
+    {
+     "baslik": "组装分层",
+     "anlatim": "在饼干上铺一层芝士糊，再加一层浸泡过咖啡的手指饼干，最后以芝士糊封顶。",
+     "kontrol": "分层是否整齐？",
+     "bak": true
+    },
+    {
+     "baslik": "冷藏定型",
+     "anlatim": "放入冰箱冷藏静置至少4小时。上桌前用滤网在表面筛上一层可可粉。",
+     "kontrol": "将成品杯子对准镜头展示。"
+    }
+   ]
+  },
+  {
+   "id": "sogan-dograma",
+   "baslik": "切洋葱",
+   "alt": "像大厨一样切丁，同时保护好手指",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 8,
+   "aktif_dk": 8,
+   "kisi": 1,
+   "renk": "#5E7A3A",
+   "eklendi": "2026-12-20",
+   "ekipman": [
+    "锋利的主厨刀",
+    "砧板",
+    "湿布"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "kuru soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "固定砧板",
+     "anlatim": "在砧板下方垫一块湿布以防滑动。确保刀刃锋利；钝刀容易打滑而切到手。",
+     "kontrol": "砧板固定好了吗，会滑动吗？",
+     "bak": true
+    },
+    {
+     "baslik": "对半切开并去皮",
+     "anlatim": "切掉洋葱的茎端，保留根部。从根部到茎端对半切开，剥去外皮。",
+     "kontrol": "根部还保留着吗？",
+     "bak": true
+    },
+    {
+     "baslik": "猫爪手势",
+     "anlatim": "另一只手的指尖向内弯曲成爪状；用指关节贴着刀面引导切刀。大拇指藏在其他手指后方。",
+     "kontrol": "指尖都往里扣好了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切竖刀",
+     "anlatim": "将半个洋葱切面朝下平放。朝着根部方向切出细密的竖刀，但注意不要切断根部。",
+     "kontrol": "刀口间距均匀吗，根部还连着吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切成洋葱丁",
+     "anlatim": "现在与刚才的刀口垂直，从顶端向根部切出薄片，细小的洋葱丁就会自然散落。切到根部时停下。",
+     "kontrol": "洋葱丁大小大致均匀吗？",
+     "hedef": "切成均匀的小丁",
+     "bak": true
+    },
+    {
+     "baslik": "展示成果",
+     "anlatim": "将切好的洋葱靠近镜头展示，让大厨检查一下大小。",
+     "kontrol": "切块的大小均匀吗？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "切记不要把指尖伸到刀刃前方。",
+    "刀掉落时千万不要用手去接，立刻后退退开。"
+   ]
+  },
+  {
+   "id": "spoonful",
+   "baslik": "Spoonful 勺子蛋糕",
+   "alt": "可可海绵蛋糕、卡仕达布丁与甘纳许：一勺接一勺的多层甜点",
+   "raf": "viral",
+   "raflar": [
+    "tatli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 75,
+   "aktif_dk": 40,
+   "kisi": 8,
+   "renk": "#5A3A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "20x30 厘米耐热玻璃烤盘",
+    "电动打蛋器或手动打蛋器",
+    "中号汤锅",
+    "耐热碗"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鸡蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "制作蛋糕用",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "制作蛋糕用",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "制作蛋糕用",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "制作蛋糕用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "可可粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "泡打粉",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "制作布丁用",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "not": "制作布丁用",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "制作布丁用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "玉米淀粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "蛋黄",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "制作布丁用",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "香草糖霜",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "冷牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "浸润蛋糕用",
+     "ad_tr": "soğuk süt"
+    },
+    {
+     "ad": "黑巧克力",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "淡奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "打发鸡蛋和白糖",
+     "anlatim": "将烤箱预热至 170 °C。将鸡蛋和白糖搅打 4-5 分钟，直至颜色变浅且充满丰富的泡沫。",
+     "kontrol": "混合物颜色变浅且呈起泡状态了吗？",
+     "hedef": "4-5 分钟，颜色变浅",
+     "bak": true
+    },
+    {
+     "baslik": "完成蛋糕糊",
+     "anlatim": "加入牛奶和油搅拌均匀。筛入面粉、可可粉和泡打粉，用勺子翻拌至没有干粉颗粒。倒入刷好油的烤盘中。",
+     "kontrol": "面糊是否顺滑无颗粒且具有流动性？",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
+     ]
+    },
+    {
+     "baslik": "烘烤蛋糕",
+     "anlatim": "在 170 °C 下烘烤 25-30 分钟。插入中心的牙签拔出时干爽即可出炉。从烤箱取出后静置至温热。",
+     "kontrol": "牙签拔出来是干净干爽的吗？",
+     "hedef": "25-30 分钟",
+     "bekle_dk": 25,
+     "bak": true,
+     "kurtarma": [
+      "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "熬煮布丁糊",
+     "anlatim": "在锅中趁冷加入牛奶、白糖、面粉、淀粉和蛋黄搅拌均匀。开中火不断搅拌，加热 8-10 分钟至质地浓稠且冒泡。离火后加入黄油和香草糖霜拌匀。",
+     "kontrol": "布丁糊能挂在勺背上吗，是否有结块？",
+     "hedef": "能挂在勺背上",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
+     ]
+    },
+    {
+     "baslik": "浸润蛋糕并倒入布丁糊",
+     "anlatim": "将温热的蛋糕留在烤盘中，用勺子在表面均匀淋上冷牛奶。趁热立即倒上刚熬好的布丁糊，并用刮刀抹平表面。",
+     "kontrol": "蛋糕各处都浸润到了吗，布丁层抹平了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "制作甘纳许",
+     "anlatim": "将巧克力切碎放入碗中。把淡奶油加热至边缘微沸，切勿完全煮沸。将热奶油倒在巧克力上，静置 2 分钟不要碰，然后由内向外慢慢搅拌顺滑。",
+     "kontrol": "甘纳许是否光亮顺滑？",
+     "hedef": "光亮、顺滑",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
+      "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
+     ]
+    },
+    {
+     "baslik": "淋上甘纳许并冷藏",
+     "anlatim": "将甘纳许倒在布丁层上，轻轻晃动烤盘使其均匀铺开。待降至室温后放入冰箱冷藏。冷藏静置至少 3 小时后，即可用勺子挖着享用。",
+     "kontrol": "甘纳许是否完全覆盖了表面？把烤盘展示给镜头看看。",
+     "hedef": "冷藏至少 3 小时",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "倒入热奶油和布丁糊时要朝远离身体的方向倒；如果溅出来容易烫伤。"
+   ]
+  },
+  {
+   "id": "balli-susamli-tavuk",
+   "baslik": "蜜汁芝麻鸡",
+   "alt": "酥脆外皮裹上光亮酱汁，25 分钟轻松搞定",
+   "raf": "viral",
+   "raflar": [
+    "hizli",
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C9822E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大平底锅",
+    "碗",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "susam",
+    "soya",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鸡胸肉",
+     "miktar": 400,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "玉米淀粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "磨成泥",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "蜂蜜",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "生抽",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "苹果醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma sirkesi"
+    },
+    {
+     "ad": "水",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "芝麻",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "susam"
+    },
+    {
+     "ad": "小葱",
+     "miktar": 2,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "盐和黑胡椒碎",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    },
+    {
+     "ad": "米饭或面条",
+     "not": "搭配食用，可选",
+     "olcekleme": false,
+     "ad_tr": "pilav ya da erişte"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切鸡肉并裹粉",
+     "anlatim": "将鸡肉切成 2-3 厘米见方的块，用厨房纸巾吸干水分。加入盐、黑胡椒和淀粉拌匀，直到每块鸡肉表面都均匀裹上一层薄薄的淀粉。",
+     "kontrol": "每块鸡肉都均匀薄薄裹上粉了吗，是否有结块的干淀粉？",
+     "bak": true
+    },
+    {
+     "baslik": "调制酱汁",
+     "anlatim": "在碗中将蜂蜜、生抽、醋、蒜泥和水搅拌均匀。",
+     "kontrol": "蜂蜜化开了吗，酱汁有流动性吗？"
+    },
+    {
+     "baslik": "煎鸡肉",
+     "anlatim": "将平底锅以中大火烧热，倒入油。将鸡肉平铺单层下锅，静置煎 3 分钟不要翻动。翻面后再煎 2-3 分钟。如果锅里太满，可分两批煎熟。",
+     "kontrol": "鸡肉块呈金黄色了吗，锅里会不会太拥挤？",
+     "hedef": "煎至金黄，约 5-6 分钟",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
+      "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
+     ]
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "切开最厚的一块鸡肉：内部必须全白无血丝，渗出的肉汁清澈。如有温度计，中心温度应达到 74 °C。",
+     "kontrol": "切面还有粉色的地方吗？",
+     "hedef": "74 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse 2 dakika daha çevir."
+     ]
+    },
+    {
+     "baslik": "裹汁上色",
+     "anlatim": "将火调至中火。将调好的酱汁倒入锅中，翻炒 1-2 分钟，直到酱汁变浓稠并像一层光亮的薄膜一样裹匀鸡肉。",
+     "kontrol": "酱汁浓稠并均匀裹在鸡肉上了吗？",
+     "hedef": "光亮、浓稠的酱汁",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
+      "Sos sulu kaldıysa 30 saniye daha kaynat."
+     ]
+    },
+    {
+     "baslik": "撒芝麻装盘",
+     "anlatim": "撒上熟芝麻，再撒上切碎的小葱花。搭配米饭或面条即可趁热享用。",
+     "kontrol": "将装好盘的菜肴展示给镜头看。"
+    }
+   ],
+   "guvenlik": [
+    "鸡肉必须完全熟透：最厚处的中心温度需达到 74 °C，切面不能带粉色。",
+    "接触过生鸡肉的砧板和刀具，清洗前不可用来切蔬菜。"
+   ]
+  },
+  {
+   "id": "kadinbudu-kofte",
+   "baslik": "Kadınbudu köfte",
+   "alt": "米饭入馅、裹满蛋液、软嫩多汁",
+   "raf": "viral",
+   "raflar": [
+    "turk",
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 40,
+   "kisi": 4,
+   "renk": "#9C5B34",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "小煮锅",
+    "大平底锅",
+    "深碗",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "牛绞肉",
+     "miktar": 500,
+     "birim": "g",
+     "not": "中等肥瘦",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "大米",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "not": "巴尔多圆粒米（Baldo）",
+     "ad_tr": "pirinç"
+    },
+    {
+     "ad": "黄洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "擦成丝或泥",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "1个拌入肉馅，2个用于裹糊",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "裹粉用",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "盐、黑胡椒粉、孜然粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kimyon"
+    },
+    {
+     "ad": "食用油",
+     "not": "油量足以铺满锅底约1厘米深",
+     "olcekleme": false,
+     "ad_tr": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮大米",
+     "anlatim": "大米淘洗干净，加入1杯水煮10-12分钟。沥干水分并晾凉。",
+     "kontrol": "大米变软了吗？有没有煮成糊状？",
+     "hedef": "10-12 dk",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "炒熟半数绞肉",
+     "anlatim": "将一半牛绞肉放入锅中翻炒6-8分钟，直至出水并完全收干，然后晾凉。Kadınbudu肉丸格外软嫩的秘密，就在于一半熟肉、一半生肉的搭配。",
+     "kontrol": "肉馅水分收干了吗？还有大肉块吗？",
+     "hedef": "水分收干",
+     "bak": true,
+     "kurtarma": [
+      "Kıyma topaklanıyorsa tahta kaşıkla ez."
+     ]
+    },
+    {
+     "baslik": "揉拌肉馅",
+     "anlatim": "挤出洋葱多余的汁水。将炒熟的绞肉、生绞肉、米饭、洋葱、切碎的欧芹、1个鸡蛋以及调料一起揉拌3-4分钟。",
+     "kontrol": "肉馅是否充分抱团、不易散开？",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
+     ]
+    },
+    {
+     "baslik": "整形",
+     "anlatim": "双手沾湿，取鸡蛋大小的一块肉馅。整理成椭圆形、略微扁平、厚度约2厘米的肉丸饼。",
+     "kontrol": "肉丸的大小和厚度是否一致？",
+     "bak": true
+    },
+    {
+     "baslik": "裹面粉与蛋液",
+     "anlatim": "将剩下的2个鸡蛋加一小撮盐打散。肉丸先均匀裹上一层薄薄的面粉，再浸入蛋液中，沥去多余蛋液。",
+     "kontrol": "外壳裹层是否轻薄且均匀？",
+     "bak": true
+    },
+    {
+     "baslik": "煎炸",
+     "anlatim": "中火热油；滴入一滴蛋液能立刻嗞嗞作响即可。下入肉丸，每面煎炸3-4分钟至金黄色，捞出放在厨房纸巾上吸油。",
+     "kontrol": "颜色是否呈金黄色？油温会不会过高？",
+     "hedef": "每面3-4分钟",
+     "bak": true,
+     "kurtarma": [
+      "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
+      "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
+     ]
+    },
+    {
+     "baslik": "检查生熟度",
+     "anlatim": "切开第一个肉丸：中心不应带有粉色。若有食品温度计，中心温度应至少达到71 °C。",
+     "kontrol": "切面还有粉色生肉吗？",
+     "hedef": "71 °C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "将肉丸放入热油时请朝远离自己的方向下锅，防止热油飞溅。",
+    "热油万一起火，切勿浇水：应立即盖上锅盖并关闭灶火。",
+    "肉馅有一半是生的；肉丸中心未彻底熟透前切勿食用。"
+   ]
+  },
+  {
+   "id": "tepsi-ekmegi",
+   "baslik": "烤盘面包",
+   "alt": "免揉、松软多孔、黑种草籽芳香",
+   "raf": "viral",
+   "raflar": [
+    "hamur"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 120,
+   "aktif_dk": 20,
+   "kisi": 6,
+   "renk": "#C49A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大搅拌碗",
+    "烤盘（约30x40厘米）",
+    "保鲜膜或干净的布",
+    "晾网"
+   ],
+   "alerjen": [
+    "gluten",
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "温水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "约500克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 6,
+     "birim": "yemek kaşığı",
+     "not": "2勺揉入面团，其余用于抹烤盘和淋在表面",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "黑种草籽与熟白芝麻",
+     "not": "撒在表面用",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ve susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "激活酵母",
+     "anlatim": "将水加热至指尖微温不烫的温度。加入酵母和白糖搅拌均匀，静置5分钟。",
+     "kontrol": "表面起泡沫了吗？",
+     "hedef": "5分钟，起泡",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
+     ]
+    },
+    {
+     "baslik": "混合面团",
+     "anlatim": "加入面粉、盐和2勺橄榄油。用勺子翻拌至没有干粉。无需揉面；面团应该粘手且非常柔软。",
+     "kontrol": "还有干粉残留吗？面团是否粘手且柔软？",
+     "bak": true
+    },
+    {
+     "baslik": "基础发酵",
+     "anlatim": "盖上碗口。放在温暖处发酵45-60分钟，直至面团膨胀至两倍大。",
+     "kontrol": "面团是否发至两倍大？表面是否有小气泡？",
+     "hedef": "两倍大，45-60分钟",
+     "bekle_dk": 45,
+     "bak": true,
+     "kurtarma": [
+      "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
+     ]
+    },
+    {
+     "baslik": "铺入烤盘",
+     "anlatim": "在烤盘中抹上2勺橄榄油。双手沾油，将面团移入烤盘，轻柔地向四周推开铺满。再静置醒发20分钟。在此期间将烤箱预热至220 °C。",
+     "kontrol": "面团是否铺满烤盘并延伸到四角？",
+     "hedef": "醒发20分钟",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
+     ]
+    },
+    {
+     "baslik": "指尖按压小坑",
+     "anlatim": "指尖蘸油，在面团各处用力戳按出直达盘底的小坑。淋上剩余的橄榄油，撒上黑种草籽和芝麻。",
+     "kontrol": "小坑是否均匀分布在整个表面？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "放入预热至220 °C的烤箱，烘烤20-25分钟，直至表面金黄酥脆。",
+     "kontrol": "表面呈现金黄色了吗？敲击底部是否有空洞的声音？",
+     "hedef": "20-25分钟，表面金黄",
+     "bekle_dk": 20,
+     "bak": true,
+     "kurtarma": [
+      "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
+     ]
+    },
+    {
+     "baslik": "晾凉并切块",
+     "anlatim": "将面包放在晾网上散热10分钟，然后切成方块即可享用。",
+     "kontrol": "切面展示给镜头：内部气孔是否均匀丰富？",
+     "hedef": "10分钟",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "从烤箱中取出烤盘时请务必使用隔热手套。"
+   ]
+  },
+  {
+   "id": "kuru-fasulye",
+   "baslik": "Kuru fasulye炖白芸豆",
+   "alt": "浓郁茄膏、黄油醇香、土耳其小馆风味",
+   "raf": "ev",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#B5552F",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "4升汤锅",
+    "滤网"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "干白芸豆",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "提前浸泡一晚",
+     "ad_tr": "kuru fasulye"
+    },
+    {
+     "ad": "黄洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "土耳其尖椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "土耳其甜椒膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "热水",
+     "miktar": 5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "盐、黑胡椒粉、阿勒颇辣椒碎（Pul biber）",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "预煮白芸豆",
+     "anlatim": "倒掉浸泡一晚的芸豆水。加入大量清水煮沸，焯水煮10分钟后捞出沥干。这样可以有效减少胀气。",
+     "kontrol": "水烧开了吗？浮沫撇干净了吗？",
+     "hedef": "10分钟",
+     "bekle_dk": 10,
+     "kurtarma": [
+      "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
+     ]
+    },
+    {
+     "baslik": "煸炒洋葱与尖椒",
+     "anlatim": "在锅中烧热黄油和食用油。下入切丁的洋葱煸炒4-5分钟，倒入切好的尖椒再翻炒2分钟。",
+     "kontrol": "洋葱变软微黄了吗？有没有焦？",
+     "hedef": "4-5分钟",
+     "bak": true
+    },
+    {
+     "baslik": "煸炒酱膏",
+     "anlatim": "加入番茄膏和甜椒膏，翻炒1-2分钟直至散发出浓郁香气。",
+     "kontrol": "酱膏是否充分融入油脂并变得浓稠？",
+     "bak": true,
+     "kurtarma": [
+      "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "加入白芸豆与热水",
+     "anlatim": "倒入白芸豆翻拌均匀。加入热水，水量需高出豆子两指节。先不要加盐，否则豆子不易煮软。",
+     "kontrol": "水位高出豆子两指左右吗？",
+     "bak": true
+    },
+    {
+     "baslik": "微火慢炖",
+     "anlatim": "煮沸后转小火。盖上锅盖，慢炖60-75分钟，直到豆子软烂到指尖能轻轻捏碎。",
+     "kontrol": "火候是否保持微沸？汤汁变少了吗？",
+     "hedef": "60-75分钟",
+     "bekle_dk": 60,
+     "kurtarma": [
+      "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
+     ]
+    },
+    {
+     "baslik": "调味与收汁",
+     "anlatim": "取一颗豆子用手指按压；如果能轻松捏碎就代表熟透了。加入盐、黑胡椒粉和辣椒碎，继续煮5分钟。汤汁此时应已变得浓郁稠厚。",
+     "kontrol": "豆子足够软糯吗？汤汁变浓稠了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Suyu fazla azaldıysa biraz sıcak su ekle.",
+      "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
+     ]
+    },
+    {
+     "baslik": "焖透出锅",
+     "anlatim": "关火离灶，加盖焖10分钟。搭配土耳其米饭和腌菜一起享用风味最佳。",
+     "kontrol": "将装盘成果展示给镜头。",
+     "hedef": "10分钟",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "白芸豆必须彻底炖至软烂；未煮透的豆子容易引起肠胃不适。"
+   ]
+  },
+  {
+   "id": "zeytinyagli-taze-fasulye",
+   "baslik": "橄榄油焖四季豆",
+   "alt": "番茄原汁焖煮，冷食风味最佳",
+   "raf": "ev",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#6E8B3D",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "阔口平底炖锅",
+    "刀",
+    "砧板"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "四季豆",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "taze fasulye"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大个",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "成熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "擦成泥",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "白糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "热水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理四季豆",
+     "anlatim": "掐去两头，撕去老筋。掰成2至3段或顺长对剖，洗净备用。",
+     "kontrol": "两端和豆筋都处理干净了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒软洋葱",
+     "anlatim": "锅中倒入橄榄油，加入切成半月形的洋葱丝，翻炒3-4分钟使其变软，注意不要炒上色。",
+     "kontrol": "洋葱炒软且未变黄焦脆吗？",
+     "hedef": "3-4分钟",
+     "bak": true
+    },
+    {
+     "baslik": "翻炒四季豆",
+     "anlatim": "倒入四季豆，翻炒3-4分钟，直至颜色变得鲜绿。",
+     "kontrol": "四季豆的颜色是否变得鲜亮诱人？",
+     "bak": true
+    },
+    {
+     "baslik": "加入番茄",
+     "anlatim": "加入擦好的番茄泥、糖、盐和热水。水量漫过四季豆一半即可，无需过多。",
+     "kontrol": "水量达到四季豆高度的一半了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "小火慢焖",
+     "anlatim": "盖上锅盖，转小火焖煮35-40分钟，直至四季豆软烂。期间不要搅拌，偶尔轻晃锅身即可。",
+     "kontrol": "火候调到最小了吗？",
+     "hedef": "35-40分钟",
+     "bekle_dk": 35,
+     "kurtarma": [
+      "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "静置冷却",
+     "anlatim": "四季豆煮软后关火。盖上锅盖，留在锅中自然冷却至室温。橄榄油冷盘温热或凉透食用风味最佳。",
+     "kontrol": "四季豆是否软烂但未碎散？给镜头展示一下。",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "firinda-tavuk-patates",
+   "baslik": "烤箱土豆烤鸡琵琶腿",
+   "alt": "一盘搞定，浓郁香料，边角焦脆",
+   "raf": "ev",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 65,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C47A2C",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "大烤盘",
+    "大碗",
+    "肉类温度计（推荐）"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鸡琵琶腿",
+     "miktar": 8,
+     "birim": "adet",
+     "ad_tr": "tavuk baget"
+    },
+    {
+     "ad": "土豆",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "红甜椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "not": "压成泥",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "红辣椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "牛至叶碎",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kekik"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "热水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "黑胡椒粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "调配酱汁",
+     "anlatim": "烤箱预热至200°C。在大碗中混合橄榄油、番茄膏、蒜泥、香料和盐，搅拌均匀。",
+     "kontrol": "酱汁是否搅拌至顺滑？"
+    },
+    {
+     "baslik": "鸡腿裹酱",
+     "anlatim": "用厨房纸巾吸干鸡琵琶腿表面的水分，裹上一半的酱汁。",
+     "kontrol": "每只鸡腿都均匀裹上酱汁了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切配蔬菜",
+     "anlatim": "土豆切成滚刀角块，洋葱和甜椒切大块。放入盛有剩余酱汁的碗中抓拌均匀。",
+     "kontrol": "土豆块的大小是否均匀？",
+     "bak": true
+    },
+    {
+     "baslik": "摆盘入盘",
+     "anlatim": "将蔬菜平铺在烤盘底部，鸡腿间隔摆在蔬菜上方。从烤盘边缘轻轻淋入热水。",
+     "kontrol": "食材是否平铺未叠堆，烤盘空间是否适度？",
+     "bak": true,
+     "kurtarma": [
+      "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "放入200°C烤箱烘烤45-50分钟。第25分钟时将鸡腿翻个面。",
+     "kontrol": "鸡腿两面都烤出漂亮的焦黄色了吗？",
+     "hedef": "45-50分钟，中途翻面",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
+     ]
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "将温度计插入鸡腿靠近骨头最厚的部位：应达到74°C，流出的肉汁应清澈无血色。土豆应用刀尖可轻松扎透。",
+     "kontrol": "温度计显示多少度？骨头旁还有粉红色吗？",
+     "hedef": "74°C",
+     "bak": true,
+     "kurtarma": [
+      "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "鸡肉最厚部位的中心温度必须达到74°C；靠近骨头处不得带血或粉色。",
+    "接触过生鸡肉的器具和双手必须用肥皂彻底清洗。"
+   ]
+  },
+  {
+   "id": "cilbir",
+   "baslik": "Çılbır 土耳其酸奶水波蛋",
+   "alt": "蒜香酸奶铺底，配溏心水波蛋与热焦香黄油",
+   "raf": "kahvalti",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 20,
+   "kisi": 2,
+   "renk": "#D8A23E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "阔口深煮锅",
+    "小碗",
+    "漏勺",
+    "小煎锅"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鸡蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "需极其新鲜",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "浓缩希腊酸奶",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "not": "室温",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "煮蛋用水",
+     "ad_tr": "sirke"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "阿勒颇辣椒碎片",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "盐",
+     "not": "少许",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "莳萝或干薄荷",
+     "not": "可选",
+     "olcekleme": false,
+     "ad_tr": "dereotu ya da kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "调制酸奶",
+     "anlatim": "酸奶中加入蒜泥和少许盐搅拌均匀，平铺在两个盘中。酸奶切忌冰凉，需处于室温状态。",
+     "kontrol": "酸奶是否顺滑且均匀铺在盘底？"
+    },
+    {
+     "baslik": "烧水备用",
+     "anlatim": "深锅中加水深约8-10厘米烧开，加入醋。转小火：保持水面微沸冒小泡，切勿剧烈翻滚。",
+     "kontrol": "水面是微颤冒小泡、没有大滚翻腾吗？",
+     "hedef": "保持微沸不剧烈翻滚",
+     "bak": true,
+     "kurtarma": [
+      "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
+     ]
+    },
+    {
+     "baslik": "打蛋入碗",
+     "anlatim": "将每只鸡蛋分别打入独立的小碗中。如果先用细漏网滤掉稀薄的蛋清，水波蛋造型会更圆整紧实。",
+     "kontrol": "蛋黄是否完整无破损？没有蛋壳碎片吧？",
+     "bak": true
+    },
+    {
+     "baslik": "煮水波蛋",
+     "anlatim": "用勺子在水中顺时针搅出漩涡，将鸡蛋滑入漩涡中心。煮3分钟：至蛋白完全凝固，蛋黄依然保持流心。每锅最多同时煮2只蛋。",
+     "kontrol": "蛋白是否完全凝固，蛋黄触感是否柔软流心？",
+     "hedef": "3分钟",
+     "bak": true,
+     "kurtarma": [
+      "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
+      "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
+     ]
+    },
+    {
+     "baslik": "沥水装盘",
+     "anlatim": "用漏勺捞出水波蛋，在厨房纸巾上轻碰一下吸去多余水分。轻放在酸奶上。",
+     "kontrol": "鸡蛋多余的水分没有流到盘子里吧？",
+     "bak": true
+    },
+    {
+     "baslik": "泼热黄油",
+     "anlatim": "在小煎锅中融化黄油。起泡后离火，加入辣椒碎片激发出香味。淋在水波蛋上，撒上莳萝，趁热立即享用。",
+     "kontrol": "黄油是否泛着红润色泽，闻起来没有焦糊味吧？",
+     "bak": true,
+     "kurtarma": [
+      "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "溏心蛋黄未完全熟透。孕妇、婴幼儿及免疫力低下人群请煮4-5分钟至蛋黄彻底凝固。"
+   ]
+  },
+  {
+   "id": "pisi",
+   "baslik": "Pişi 油饼",
+   "alt": "发酵蓬松，早餐的亮点",
+   "raf": "kahvalti",
+   "raflar": [
+    "hamur",
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 30,
+   "kisi": 4,
+   "renk": "#D9B26A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大碗",
+    "深平底锅",
+    "漏勺",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 3.5,
+     "birim": "su bardağı",
+     "not": "约450克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "温水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "温牛奶",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "白糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "用于和面",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "炸制用植物油",
+     "not": "锅中油深约2厘米",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "激活酵母",
+     "anlatim": "将温水和温牛奶与酵母和糖混合，静置5分钟。",
+     "kontrol": "表面起泡沫了吗？",
+     "hedef": "5分钟，起泡",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
+     ]
+    },
+    {
+     "baslik": "揉面",
+     "anlatim": "加入面粉、盐和油。揉面5-6分钟，直到面团达到耳垂般的柔软度且略微黏手。",
+     "kontrol": "面团光滑且柔软吗？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
+     ]
+    },
+    {
+     "baslik": "发酵",
+     "anlatim": "盖上碗口，放在温暖处发酵45-60分钟，直到面团体积膨胀至两倍大。",
+     "kontrol": "面团膨胀到两倍大吃了吗？",
+     "hedef": "两倍大，45-60分钟",
+     "bekle_dk": 45,
+     "bak": true
+    },
+    {
+     "baslik": "分剂子",
+     "anlatim": "双手抹油，将面团分成核桃大小的小剂子，约12等份。在抹了油的操作台上松弛10分钟。",
+     "kontrol": "面剂子大小一致吗？",
+     "hedef": "10分钟",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "热油",
+     "anlatim": "锅中倒入2厘米深油，中小火加热。扔入一小块面团测试，它应该立即膨胀并浮起。",
+     "kontrol": "试炸的面团立刻浮上来了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
+      "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "擀薄与炸制",
+     "anlatim": "用抹油的手指将面剂子按压变薄至手掌大小，中间戳一个小洞。放入油锅中，每面炸1-1.5分钟至金黄。",
+     "kontrol": "Pişi 膨胀起来了吗？两面都是金黄色吗？",
+     "hedef": "每面1-1.5分钟",
+     "bak": true,
+     "kurtarma": [
+      "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
+     ]
+    },
+    {
+     "baslik": "沥油装盘",
+     "anlatim": "将炸好的 pişi 捞出放在厨房纸巾上吸油，趁热享用。",
+     "kontrol": "把一个 pişi 撕成两半，向镜头展示内部结构。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "将面团向身体外侧、远离自己的方向放入热油中。",
+    "若热油起火，切勿泼水：应盖上锅盖，关闭炉灶。"
+   ]
+  },
+  {
+   "id": "irmik-helvasi",
+   "baslik": "İrmik helvası",
+   "alt": "黄油慢炒，奶香浓郁，松仁点缀",
+   "raf": "tatli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#C8A060",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大号煮锅",
+    "小奶锅",
+    "木勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "粗粒小麦粉",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 125,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "白糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "冰淇淋或肉桂粉",
+     "not": "佐餐用，可选用",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "加热糖水",
+     "anlatim": "在小奶锅中倒入牛奶、水和白糖，加热至白糖完全溶解。煮沸后转至微火保温备用。",
+     "kontrol": "白糖融化了吗，糖水保持温热吗？"
+    },
+    {
+     "baslik": "炒松子",
+     "anlatim": "在大煮锅中融化黄油，放入松子煸炒1-2分钟直至微微变色上金黄。",
+     "kontrol": "松子炒出微金黄色且没有焦糊吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒粗粒小麦粉",
+     "anlatim": "加入粗粒小麦粉。用中小火不停翻炒15-20分钟，直到颜色变为浅褐色并散发出浓郁香气。",
+     "kontrol": "小麦粉变成浅褐色了吗？受热是否均匀？",
+     "hedef": "15-20分钟，呈浅褐色",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
+      "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
+     ]
+    },
+    {
+     "baslik": "倒入糖水",
+     "anlatim": "保持小火。人站开一些，分次少量倒入热糖水；锅中会剧烈冒泡并产生大量蒸气。不断搅拌。",
+     "kontrol": "糖水都倒进去了吗？有没有结块？",
+     "bak": true,
+     "kurtarma": [
+      "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
+     ]
+    },
+    {
+     "baslik": "收汁收干",
+     "anlatim": "继续搅拌熬煮2-3分钟，直到麦粉充分吸收糖水并不再粘锅离边。关火。",
+     "kontrol": "哈尔瓦甜点能轻松脱离锅壁吗？",
+     "bak": true
+    },
+    {
+     "baslik": "焖制",
+     "anlatim": "在锅口铺一张厨房纸巾，然后盖上锅盖。静置焖制10-15分钟，之后搅拌至松散起粒即可食用。",
+     "kontrol": "哈尔瓦质地粒粒分明吗？展示给镜头看。",
+     "hedef": "10-15分钟",
+     "bekle_dk": 10,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "将糖水倒入滚烫的粗粒小麦粉时，手和脸要远离锅口；蒸气和热油飞溅极易烫伤。"
+   ]
+  },
+  {
+   "id": "san-sebastian-cheesecake",
+   "baslik": "圣塞巴斯蒂安芝士蛋糕",
+   "alt": "焦香表层，流心绵密，无需饼底",
+   "raf": "tatli",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 15,
+   "kisi": 8,
+   "renk": "#8A5A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "20-22厘米活底圆形烤模",
+    "烘焙油纸",
+    "电动打蛋器或手动打蛋网"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "奶油芝士",
+     "miktar": 600,
+     "birim": "g",
+     "not": "室温软化",
+     "ad_tr": "krem peynir"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "约200克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "室温",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "淡奶油",
+     "miktar": 300,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "低筋面粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "盐",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "准备烤模",
+     "anlatim": "将烤箱预热至 220 °C，上下火模式。把烘焙油纸揉皱后沾水拧干，自然铺入烤模中，边缘高出模具约5厘米。",
+     "kontrol": "油纸是否完全贴合模具底部及四周边缘？",
+     "bak": true
+    },
+    {
+     "baslik": "混合芝士与糖",
+     "anlatim": "将奶油芝士、白糖和盐用低速搅拌1-2分钟，直至细腻顺滑无颗粒。",
+     "kontrol": "芝士糊顺滑了吗？是否还有颗粒块？",
+     "bak": true,
+     "kurtarma": [
+      "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
+     ]
+    },
+    {
+     "baslik": "逐个加入鸡蛋",
+     "anlatim": "逐个加入鸡蛋，每加一个都要搅拌至刚好融合再加下一个。避免打发产生过多气泡。",
+     "kontrol": "面糊质地均匀顺滑、没有过多泡沫吗？",
+     "bak": true
+    },
+    {
+     "baslik": "加入淡奶油和面粉",
+     "anlatim": "倒入淡奶油。筛入面粉和香草精，低速搅拌均匀。面糊质地应呈流动状。",
+     "kontrol": "面糊呈顺滑流动的状态吗？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "将面糊倒入模具中。以 220 °C 烘烤35-40分钟，直到表面呈现深棕色。轻晃模具时，边缘凝固、中心如布丁般轻轻晃动即可。",
+     "kontrol": "表面烤出深褐色了吗？中心还微微晃动吗？",
+     "hedef": "35-40分钟，中心微晃",
+     "bekle_dk": 35,
+     "bak": true,
+     "kurtarma": [
+      "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
+      "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "冷却与冷藏",
+     "anlatim": "从烤箱取出，留在模具中自然冷却至室温；蛋糕中心略微下陷是正常现象。随后移入冰箱冷藏至少4小时。",
+     "kontrol": "蛋糕已经降至室温了吗？向镜头展示一下。",
+     "hedef": "室温放凉1-2小时，冷藏4小时",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "烤箱温度高达 220 °C：取模具时务必佩戴防烫手套。"
+   ]
+  },
+  {
+   "id": "magnolia",
+   "baslik": "香蕉布丁杯 (Magnolia)",
+   "alt": "饼干、香蕉与轻盈奶霜",
+   "raf": "tatli",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#E3C36B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中号汤锅",
+    "手动打蛋器或电动打蛋器",
+    "大碗",
+    "甜品杯"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "牛奶",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "中筋面粉",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "玉米淀粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
+    },
+    {
+     "ad": "蛋黄",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "香草精",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "vanilin"
+    },
+    {
+     "ad": "淡奶油",
+     "miktar": 200,
+     "birim": "ml",
+     "not": "冰镇冷藏",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "香蕉",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "muz"
+    },
+    {
+     "ad": "原味黄油饼干 (Petibör)",
+     "miktar": 150,
+     "birim": "g",
+     "ad_tr": "petibör bisküvi"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮制布丁奶酱",
+     "anlatim": "冷锅中加入牛奶、糖、面粉、淀粉和蛋黄，搅拌均匀。开中火并不停搅拌，煮8-10分钟至浓稠。最后加入香草精。",
+     "kontrol": "奶酱能挂在勺背上吗，里面有结块吗？",
+     "hedef": "能挂住勺背",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
+     ]
+    },
+    {
+     "baslik": "冷却奶酱",
+     "anlatim": "把奶酱倒入大碗中，将大碗坐入冰水中。中途不时搅拌，使其在15-20分钟内完全冷却；热奶酱会融化淡奶油。",
+     "kontrol": "奶酱完全凉透了吗？",
+     "hedef": "15-20分钟",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "打发淡奶油",
+     "anlatim": "将冷藏的淡奶油打发2-3分钟，至出现软尖角（湿性发泡）。切勿过度打发，否则会变成黄油。",
+     "kontrol": "淡奶油呈现软尖角了吗，有没有起颗粒？",
+     "bak": true,
+     "kurtarma": [
+      "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
+     ]
+    },
+    {
+     "baslik": "混合",
+     "anlatim": "将冷却的奶酱搅打至顺滑。分2-3次加入打发的淡奶油，用刮刀轻柔翻拌，避免消泡。",
+     "kontrol": "奶霜质地轻盈且顺滑吗？",
+     "bak": true
+    },
+    {
+     "baslik": "分层装杯",
+     "anlatim": "将饼干装入保鲜袋中压碎。在杯中依次铺上饼干碎、奶霜、香蕉片，再挤上一层奶霜。顶层撒上饼干碎并放上香蕉装饰。",
+     "kontrol": "分层清晰整齐吗？举起一个杯子对准镜头看看。",
+     "bak": true
+    },
+    {
+     "baslik": "冷藏静置",
+     "anlatim": "将甜品杯放入冰箱冷藏至少2小时，冰镇后享用。",
+     "kontrol": "杯子放进冰箱了吗？",
+     "hedef": "冷藏至少2小时"
+    }
+   ]
+  },
+  {
+   "id": "karniyarik",
+   "baslik": "Karnıyarık（土耳其肉馅酿茄子）",
+   "alt": "炸茄子、牛肉碎夹馅，烤箱慢烤",
+   "raf": "turk",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 80,
+   "aktif_dk": 45,
+   "kisi": 4,
+   "renk": "#6B3A5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "深平底锅",
+    "第二口平底锅",
+    "烤盘",
+    "厨房纸巾"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "长茄子",
+     "miktar": 6,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "牛肉馅",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大号",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "青尖椒",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "2个入馅，2个铺表面",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "熟透的番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "1个入馅，1个铺表面",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "not": "1勺入馅，半勺调酱汁",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "热水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "炸油",
+     "not": "用于炸茄子",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
+    },
+    {
+     "ad": "盐、黑胡椒",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理茄子",
+     "anlatim": "将茄子间隔削皮成斑马纹。在盐水中浸泡20分钟，随后用厨房纸巾彻底擦干水分。",
+     "kontrol": "茄子削成斑马纹了吗，是否彻底擦干了？",
+     "hedef": "盐水浸泡20分钟",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "炸茄子",
+     "anlatim": "中高火烧热油。下入茄子翻动慢炸6-8分钟，直到通体金黄软烂，捞出放在厨房纸巾上沥油。如果想少油，可刷油后放入220 °C烤箱烘烤25分钟。",
+     "kontrol": "茄子各面都煎炸金黄、变软烂了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
+     ]
+    },
+    {
+     "baslik": "炒制肉馅",
+     "anlatim": "在另一口锅中翻炒洋葱碎3-4分钟。加入牛肉馅，炒5-6分钟至水分收干。加入大蒜、2个切碎的尖椒、1勺番茄膏、番茄丁、盐和黑胡椒，继续翻炒3-4分钟。关火拌入欧芹碎。",
+     "kontrol": "牛肉馅的水分收干了吗，肉馅是不是没有过多汤汁？",
+     "bak": true
+    },
+    {
+     "baslik": "酿入茄子",
+     "anlatim": "烤箱预热至190 °C。将茄子排在烤盘中，中间纵向划一刀，用勺子轻轻向两边拨开呈小船状。填入满满的肉馅，表面各放上一片番茄和一个尖椒。",
+     "kontrol": "茄子开成小船状了吗，肉馅分布均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "淋酱入烤箱",
+     "anlatim": "将剩余的半勺番茄膏和盐溶于热水中，淋入烤盘底部。在190 °C下烘烤25-30分钟。",
+     "kontrol": "烤盘里的汤汁收浓了吗，番茄烤熟了吗？",
+     "hedef": "25-30分钟",
+     "bekle_dk": 25,
+     "kurtarma": [
+      "Üstü erken kararıyorsa folyoyla ört."
+     ]
+    },
+    {
+     "baslik": "静置出炉",
+     "anlatim": "从烤箱取出后静置10分钟。搭配土耳其米饭和黄瓜酸奶（Cacık）享用。",
+     "kontrol": "把烤盘举起对准镜头看看。",
+     "hedef": "10分钟",
+     "bekle_dk": 10
+    }
+   ],
+   "guvenlik": [
+    "切勿将湿茄子放入热油中；务必彻底擦干，否则会剧烈溅油。",
+    "如遇热油起火，绝不能浇水：盖上锅盖，关闭炉火。"
+   ]
+  },
+  {
+   "id": "hunkar-begendi",
+   "baslik": "Hünkârbeğendi（苏丹的喜悦：炖肉配茄子泥）",
+   "alt": "烟熏风味茄子奶糊，软烂如饴的酥软牛肉",
+   "raf": "turk",
+   "raflar": [
+    "fine",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#7A4A2E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底炖锅",
+    "酱汁小锅",
+    "厨房夹",
+    "手动打蛋器"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "牛肉块",
+     "miktar": 600,
+     "birim": "g",
+     "not": "也可用羊肉",
+     "ad_tr": "dana kuşbaşı"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "青尖椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "熟透的番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "磨成泥",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "热水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "长茄子",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "用于炙烤",
+     "ad_tr": "kemer patlıcan"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "1份炖肉用，2份做茄泥用",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "中筋面粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "温牛奶",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "擦丝卡萨尔奶酪（Kaşar）",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş kaşar"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "用于泡茄子的水",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "盐、黑胡椒、肉豆蔻粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煎封牛肉",
+     "anlatim": "大火烧热锅，加入植物油和1勺黄油。分两批下入牛肉块，每面煎至上色焦香，约4-5分钟。",
+     "kontrol": "肉块煎出焦香外壳了吗，有没有出水变成水煮？",
+     "bak": true,
+     "kurtarma": [
+      "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
+     ]
+    },
+    {
+     "baslik": "加洋葱、番茄膏和番茄",
+     "anlatim": "加入切碎的洋葱和尖椒，翻炒4-5分钟。加入番茄膏炒香1分钟，再加入擦碎的番茄泥。",
+     "kontrol": "洋葱炒软了吗，番茄膏的香气炒出来了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炖煮牛肉",
+     "anlatim": "倒入热水。煮沸后转小火，盖上锅盖慢炖75-90分钟，直到牛肉软烂入口即化。在最后半小时再加盐调味。",
+     "kontrol": "火候调成微沸小火了吗，汤汁收得如何？",
+     "hedef": "75-90分钟",
+     "bekle_dk": 75,
+     "kurtarma": [
+      "Su azaldıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "炙烤茄子",
+     "anlatim": "炖肉的同时，用叉子在茄子身上扎几个孔。在燃气灶明火上烤10-15分钟，或放入250 °C烤箱烤35-40分钟，用夹子翻面，直到外皮完全碳化发黑、内部彻底变软。",
+     "kontrol": "表皮四周都烤至焦黑了吗，茄子变软塌下来了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
+     ]
+    },
+    {
+     "baslik": "剥取茄肉",
+     "anlatim": "将烤好的茄子放入带盖容器中焖蒸5分钟，然后撕去焦黑外皮。将茄肉泡入柠檬水中以防变黑。随后彻底挤干水分，用刀剁成细泥。",
+     "kontrol": "焦皮清理干净了吗，水分彻底挤干了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "制作茄子奶糊（Beğendi）",
+     "anlatim": "融化2勺黄油，加入面粉翻炒1-2分钟至去生粉味（不上色）。加入剁碎的茄肉翻炒2分钟。一边缓缓倒入温牛奶，一边用打蛋器快速搅打。煮至浓稠后，加入擦丝奶酪、盐和肉豆蔻粉。",
+     "kontrol": "茄泥糊浓稠顺滑吗，奶酪完全融化了吗？",
+     "hedef": "浓稠且顺滑",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
+      "Fazla koyuysa bir iki kaşık süt ekle."
+     ]
+    },
+    {
+     "baslik": "装盘",
+     "anlatim": "将茄子奶糊铺在盘中，中间用勺子压出一个浅坑。将炖肉连同浓郁酱汁盛在中间，撒上欧芹碎装饰。",
+     "kontrol": "端起盘子对准镜头展示一下。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "在明火上炙烤时，务必用厨房夹翻动茄子；切勿将手伸向火焰。"
+   ]
+  },
+  {
+   "id": "manti",
+   "baslik": "Kayseri mantısı",
+   "alt": "手工迷你小饺子，配蒜香酸奶和黄油红油酱",
+   "raf": "turk",
+   "raflar": [
+    "hamur",
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 120,
+   "aktif_dk": 90,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "细长擀面杖",
+    "宽敞的操作台",
+    "小刀或披萨滚刀",
+    "大煮锅",
+    "漏勺"
+   ],
+   "alerjen": [
+    "gluten",
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "擀面时需额外准备少许",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "温水",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "牛绞肉",
+     "miktar": 200,
+     "birim": "g",
+     "not": "带肥肉",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "磨碎并挤干水分",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "希腊酸奶（过滤酸奶）",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "süzme yoğurt"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "阿勒颇辣椒碎片、干薄荷碎、盐肤木粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "pul biber, kuru nane, sumak"
+    },
+    {
+     "ad": "黑胡椒粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉面",
+     "anlatim": "混合面粉、鸡蛋、盐和水。揉面8-10分钟，直至形成偏硬但光滑的面团。",
+     "kontrol": "面团是否光滑且比耳垂稍硬？",
+     "bak": true,
+     "kurtarma": [
+      "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
+      "Yapışıyorsa bir kaşık un ekle."
+     ]
+    },
+    {
+     "baslik": "醒面，准备馅料",
+     "anlatim": "面团包上保鲜膜，醒发30分钟。与此同时，将牛绞肉与洋葱、盐和黑胡椒粉一起抓揉均匀。",
+     "kontrol": "馅料拌匀起胶了吗？",
+     "hedef": "30分钟",
+     "bekle_dk": 30
+    },
+    {
+     "baslik": "擀开面皮",
+     "anlatim": "将面团一分为二。在撒了面粉的操作台上，用擀面杖擀至1-2毫米厚；对着光看应能微透光。",
+     "kontrol": "厚度是否处处均匀且足够薄？",
+     "hedef": "1-2毫米",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
+      "Yapışıyorsa altına ve üstüne un serp."
+     ]
+    },
+    {
+     "baslik": "切块并填馅",
+     "anlatim": "将面皮切成2x2厘米的小方块。每个方块中心放入比鹰嘴豆还小的一小撮肉馅。",
+     "kontrol": "方块大小是否均匀？馅料有没有过多？",
+     "bak": true
+    },
+    {
+     "baslik": "捏成小包裹",
+     "anlatim": "将方块的四个角在正中间捏合在一起，按紧封口。将包好的mantı摆在撒了面粉的托盘上，互不粘连。",
+     "kontrol": "mantı是否都封紧了？有没有开口的？",
+     "bak": true,
+     "kurtarma": [
+      "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
+     ]
+    },
+    {
+     "baslik": "煮制",
+     "anlatim": "在大锅中烧开足量的加盐热水。下入mantı并搅拌以防粘连。水再次沸腾后，煮8-10分钟。",
+     "kontrol": "尝一个看看：面皮软了吗？肉馅熟透了吗？",
+     "hedef": "8-10分钟",
+     "bekle_dk": 8,
+     "bak": true
+    },
+    {
+     "baslik": "淋酱装盘",
+     "anlatim": "酸奶与蒜泥搅拌顺滑。融化黄油，加入番茄膏和辣椒碎翻炒30秒。捞出沥干的mantı装盘，淋上蒜香酸奶和黄油酱，撒上干薄荷碎和盐肤木粉。",
+     "kontrol": "将盘子展示给摄像头看看。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "肉馅必须彻底熟透；请勿缩短水煮时间。"
+   ]
+  },
+  {
+   "id": "mercimek-koftesi",
+   "baslik": "Mercimek köftesi",
+   "alt": "红扁豆碎小麦丸子，拌鲜香草，配生菜叶",
+   "raf": "turk",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 60,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D27F3E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中号汤锅",
+    "平底煎锅",
+    "大搅拌碗"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "红扁豆",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "kırmızı mercimek"
+    },
+    {
+     "ad": "水",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "细碎小麦粒（丸子用）",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大号",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "甜椒膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "小葱",
+     "miktar": 4,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "盐、孜然粉、阿勒颇辣椒碎",
+     "not": "各1茶匙",
+     "olcekleme": false,
+     "ad_tr": "tuz, kimyon, pul biber"
+    },
+    {
+     "ad": "生菜",
+     "not": "配餐用",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "煮红扁豆",
+     "anlatim": "洗净的红扁豆加水煮沸。转小火煮15-20分钟，直到水分收干、扁豆完全煮化成泥。",
+     "kontrol": "红扁豆彻底软烂成泥了吗？锅里还有残留多余水分吗？",
+     "hedef": "15-20分钟",
+     "bekle_dk": 15,
+     "bak": true,
+     "kurtarma": [
+      "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
+     ]
+    },
+    {
+     "baslik": "加入碎小麦粒",
+     "anlatim": "关火。将细碎小麦粒拌入滚烫的扁豆泥中，盖上锅盖焖20分钟。",
+     "kontrol": "碎小麦粒与扁豆泥充分混合了吗？",
+     "hedef": "20分钟",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "炒洋葱",
+     "anlatim": "用橄榄油翻炒洋葱碎5-6分钟至微微变金黄。加入番茄膏和甜椒膏，再翻炒1-2分钟出香气。",
+     "kontrol": "洋葱变软上色了吗？酱膏与油脂充分融合了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "揉匀",
+     "anlatim": "将炒好的洋葱酱料、香料、盐和柠檬汁倒入扁豆小麦泥中，揉拌5分钟。加入切细的小葱和欧芹碎，抓拌均匀。",
+     "kontrol": "料团是否均匀成型？碎小麦粒变软了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
+      "Bulgur hâlâ sertse 10 dakika daha demlendir."
+     ]
+    },
+    {
+     "baslik": "捏制成型",
+     "anlatim": "双手蘸湿。取核桃大小的料团，在手心用力一捏，挤出带有指痕的长条形小丸子。",
+     "kontrol": "每个小丸子大小是否一致？",
+     "bak": true
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "将丸子码在生菜叶上，佐以柠檬角享用。",
+     "kontrol": "将盘子展示给摄像头看看。"
+    }
+   ]
+  },
+  {
+   "id": "mantarli-risotto",
+   "baslik": "蘑菇意式烩饭",
+   "alt": "浓郁奶油质感，满满帕玛森，耐心慢搅的美味",
+   "raf": "dunya",
+   "raflar": [
+    "fine"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 40,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#A08050",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大号平底锅或浅口炖锅",
+    "小汤锅",
+    "汤勺",
+    "木铲"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "意式烩饭米",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "Arborio或Carnaroli米",
+     "ad_tr": "risotto pirinci"
+    },
+    {
+     "ad": "白蘑菇（口蘑）",
+     "miktar": 250,
+     "birim": "g",
+     "not": "混合杂菌亦可",
+     "ad_tr": "kültür mantarı"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小号",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "留1份冰镇的最后使用",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "干白葡萄酒",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "not": "可选用；亦可用蔬菜高汤代替",
+     "ad_tr": "kuru beyaz şarap"
+    },
+    {
+     "ad": "热蔬菜高汤",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu"
+    },
+    {
+     "ad": "帕玛森奶酪碎",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş parmesan"
+    },
+    {
+     "ad": "盐、黑胡椒粉、欧芹碎",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "高汤保温",
+     "anlatim": "在小锅中将蔬菜高汤煮沸，然后转最小火保持微温待用。",
+     "kontrol": "高汤一直是热的吗？"
+    },
+    {
+     "baslik": "煎炒蘑菇",
+     "anlatim": "在大平底锅中用大火加热橄榄油和1汤匙黄油。将蘑菇铺成单层，静置煎3-4分钟不要翻动，随后翻面煎至金黄。撒少许盐后盛出备用。",
+     "kontrol": "蘑菇是煎出焦香金黄色，而不是出水煮熟了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
+     ]
+    },
+    {
+     "baslik": "炒洋葱和米",
+     "anlatim": "在同一个锅中放入1汤匙黄油，炒软洋葱碎约3分钟，加入蒜蓉。倒入生米，翻炒1-2分钟，直到米粒表面泛着油光、边缘微呈半透明状。",
+     "kontrol": "米粒是否泛光且边缘略带半透明？",
+     "bak": true
+    },
+    {
+     "baslik": "烹入白葡萄酒",
+     "anlatim": "倒入白葡萄酒，翻炒直至酒精和液体完全蒸发。如果不使用酒，可跳过此步。",
+     "kontrol": "白葡萄酒是否已被完全收干？"
+    },
+    {
+     "baslik": "分次加高汤慢煮",
+     "anlatim": "保持中火，加入一勺热高汤，不时搅拌。待米粒将高汤吸收干后，再加下一勺。全程大约需要16-18分钟。",
+     "kontrol": "米粒是否正在充分吸水？质地是否开始变浓稠呈奶油状？",
+     "hedef": "16-18分钟",
+     "bak": true,
+     "kurtarma": [
+      "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
+      "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
+     ]
+    },
+    {
+     "baslik": "检查熟度与稠度",
+     "anlatim": "尝一颗米粒：外部应当软糯，中心仍保留一处轻微有嚼劲的米芯。倾斜勺子倒下时，烩饭应像波浪般缓缓流淌展开（all'onda）。",
+     "kontrol": "米芯是否微带嚼劲（al dente）？整体质感是否自然流淌？",
+     "hedef": "米芯微带嚼劲，质地如波浪流淌",
+     "bak": true,
+     "kurtarma": [
+      "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "乳化收尾（Mantecatura）",
+     "anlatim": "关火。加入冰黄油和帕玛森奶酪碎，用力快速搅拌乳化。拌入炒好的蘑菇，盖上锅盖静置焖1分钟。最后依个人口味调入适量盐和黑胡椒，立即开动享用。",
+     "kontrol": "烩饭是否呈现光泽而顺滑的奶油质感？将盘子展示给摄像头看看。",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "tavuklu-pad-thai",
+   "baslik": "鸡肉泰式炒河粉",
+   "alt": "宽米粉、酸甜酱汁、花生碎",
+   "raf": "dunya",
+   "raflar": [
+    "hizli"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 25,
+   "kisi": 2,
+   "renk": "#C8763A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中式炒锅或大平底锅",
+    "料理夹",
+    "小碗"
+   ],
+   "alerjen": [
+    "yer fıstığı",
+    "soya",
+    "yumurta",
+    "balık"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "扁米粉（河粉）",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "yassı pirinç eriştesi"
+    },
+    {
+     "ad": "鸡胸肉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "小葱",
+     "miktar": 3,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "绿豆芽",
+     "miktar": 1,
+     "birim": "avuç",
+     "not": "若没有可用胡萝卜丝代替",
+     "ad_tr": "fasulye filizi"
+    },
+    {
+     "ad": "烤花生碎",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş yer fıstığı"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "酸豆酱（罗望子酱）",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "若没有可用1.5汤匙柠檬汁代替",
+     "ad_tr": "demirhindi ezmesi"
+    },
+    {
+     "ad": "鱼露或生抽",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "balık sosu ya da soya sosu"
+    },
+    {
+     "ad": "红糖",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "esmer şeker"
+    },
+    {
+     "ad": "辣椒碎",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "青柠或柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "装盘用",
+     "ad_tr": "misket limonu ya da limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡米粉",
+     "anlatim": "将米粉浸泡在温热的自来水中10-15分钟，直到变软可弯曲但仍带韧劲，然后沥干水分。下锅后还会继续变软。",
+     "kontrol": "米粉变软可弯曲但仍有韧劲吗？",
+     "hedef": "10-15分钟",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
+     ]
+    },
+    {
+     "baslik": "调制酱汁",
+     "anlatim": "将酸豆酱、鱼露、红糖、辣椒碎和2汤匙水搅拌均匀，直至红糖完全融化。",
+     "kontrol": "糖融化了吗？味道在酸、甜、咸之间达到平衡了吗？"
+    },
+    {
+     "baslik": "翻炒鸡肉",
+     "anlatim": "大火充分热锅，加入2汤匙油。倒入切细条的鸡肉翻炒4-5分钟。在最后30秒加入蒜末。",
+     "kontrol": "鸡肉表面都变白了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒鸡蛋",
+     "anlatim": "把鸡肉推到锅边。在空出来的地方加1汤匙油，打入鸡蛋。静置30秒，然后搅炒至凝固。",
+     "kontrol": "鸡蛋凝固成块了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "下米粉和酱汁",
+     "anlatim": "加入泡好的米粉和调好的酱汁。用料理夹翻拌2-3分钟，直到米粉吸收酱汁并变软。",
+     "kontrol": "米粉充分吸收酱汁了吗？有没有结块？",
+     "bak": true,
+     "kurtarma": [
+      "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
+      "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "加豆芽出锅装盘",
+     "anlatim": "加入绿豆芽和小葱段，翻炒30秒。盛入盘中，撒上花生碎，搭配青柠角即可上桌。",
+     "kontrol": "把装好盘的料理展示给镜头看。"
+    }
+   ],
+   "guvenlik": [
+    "如对花生过敏，请完全去除花生并彻底清洗锅具。",
+    "鸡肉必须完全熟透，肉条内部不能残留粉红色。"
+   ]
+  },
+  {
+   "id": "tavuk-tikka-masala",
+   "baslik": "咖喱烤鸡（Tikka Masala）",
+   "alt": "酸奶腌鸡块、浓香番茄香料奶油咖喱汁",
+   "raf": "dunya",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 35,
+   "kisi": 4,
+   "renk": "#C0502A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大平底锅",
+    "大碗",
+    "擦菜板"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "去骨鸡腿肉或鸡胸肉",
+     "miktar": 600,
+     "birim": "g",
+     "ad_tr": "tavuk but ya da göğüs"
+    },
+    {
+     "ad": "原味酸奶",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "yoğurt"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "印度综合香料（Garam Masala）或咖喱粉",
+     "miktar": 2,
+     "birim": "tatlı kaşığı",
+     "not": "一半用于腌制",
+     "ad_tr": "garam masala ya da köri"
+    },
+    {
+     "ad": "孜然粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "红椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "姜黄粉",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "zerdeçal"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "食用油或黄油",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ ya da tereyağı"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "大号",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 3,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "生姜",
+     "miktar": 1,
+     "birim": "parmak boyu",
+     "not": "擦碎",
+     "ad_tr": "taze zencefil"
+    },
+    {
+     "ad": "番茄碎罐头",
+     "miktar": 400,
+     "birim": "g",
+     "not": "或新鲜番茄碎",
+     "ad_tr": "konserve küp domates"
+    },
+    {
+     "ad": "淡奶油",
+     "miktar": 100,
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
+    },
+    {
+     "ad": "新鲜香菜或欧芹",
+     "not": "装盘用",
+     "olcekleme": false,
+     "ad_tr": "taze kişniş ya da maydanoz"
+    },
+    {
+     "ad": "米饭",
+     "not": "佐餐用",
+     "olcekleme": false,
+     "ad_tr": "pirinç pilavı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "腌制鸡肉",
+     "anlatim": "将鸡肉切成3厘米见方的块。与酸奶、柠檬汁、一半的印度综合香料、孜然粉、红椒粉、姜黄粉和一半的盐拌匀。放入冰箱冷藏至少30分钟；腌制2-4小时风味更佳。",
+     "kontrol": "鸡块每一面都均匀裹上腌料了吗？",
+     "hedef": "至少30分钟",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "煎香鸡块",
+     "anlatim": "平底锅中倒入1汤匙油，大火烧热。抖落多余腌料，将鸡块平铺在锅中。每面煎2-3分钟，直到边缘微焦。内部稍后会在酱汁中煮熟。盛出备用。",
+     "kontrol": "鸡块边缘是否有漂亮的焦边？锅里没有塞得太满吧？",
+     "bak": true,
+     "kurtarma": [
+      "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
+     ]
+    },
+    {
+     "baslik": "炒香葱姜蒜",
+     "anlatim": "在同一个锅中加入2汤匙油。加入切细丁的洋葱，翻炒6-8分钟直至呈深金黄色。加入蒜末和姜末，翻炒1分钟炒出香味。",
+     "kontrol": "洋葱呈深金黄色了吗？大蒜没有糊吧？",
+     "hedef": "6-8分钟",
+     "bak": true
+    },
+    {
+     "baslik": "熬煮酱汁",
+     "anlatim": "加入剩余的综合香料翻炒30秒。倒入番茄碎，转小火慢炖10-12分钟，直到酱汁变稠、边缘析出红油。",
+     "kontrol": "酱汁变浓稠了吗？边缘是否有油脂析出？",
+     "hedef": "10-12分钟",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "加入鸡肉焖煮",
+     "anlatim": "倒入淡奶油和煎好的鸡块。小火慢煮8-10分钟，直至鸡肉完全熟透。根据口味加盐调味。",
+     "kontrol": "切开最大的一块鸡肉：里面全白熟透了吗？",
+     "hedef": "74 °C",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Sos çok koyulaştıysa birkaç kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "撒上香菜碎，搭配米饭一同享用。",
+     "kontrol": "把装好盘的料理展示给镜头看。"
+    }
+   ],
+   "guvenlik": [
+    "鸡肉必须在酱汁中完全煮熟：最厚部位内部温度需达到74 °C。",
+    "腌过生鸡肉的剩余汁液切勿直接倒入酱汁中。"
+   ]
+  },
+  {
+   "id": "citir-derili-levrek",
+   "baslik": "脆皮海鲈鱼",
+   "alt": "香煎脆皮鱼排、经典法式白黄油酱",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#4E7A8A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "铸铁锅或不粘平底锅",
+    "小酱汁锅",
+    "鱼铲",
+    "手动打蛋器",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "balık",
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "海鲈鱼柳",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "带皮、去刺",
+     "ad_tr": "levrek fileto"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "冰黄油",
+     "miktar": 100,
+     "birim": "g",
+     "not": "切小块",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "干葱（红葱头）",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "切细碎",
+     "ad_tr": "arpacık soğan"
+    },
+    {
+     "ad": "干白葡萄酒或鱼高汤",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "kuru beyaz şarap ya da balık suyu"
+    },
+    {
+     "ad": "白葡萄酒醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "beyaz şarap sirkesi"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "细香葱或莳萝",
+     "not": "装饰用",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da dereotu"
+    },
+    {
+     "ad": "盐、白胡椒粉或黑胡椒粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, beyaz ya da karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "擦干鱼身",
+     "anlatim": "用刀背轻轻刮除鱼皮表面多余的水分。用厨房纸巾将鱼柳两面彻底吸干。在鱼皮表面轻划3-4刀浅口，切记不要切到鱼肉。撒盐调味。",
+     "kontrol": "鱼皮是否完全干爽？刀口只切破了鱼皮吗？",
+     "bak": true
+    },
+    {
+     "baslik": "浓缩酱汁基底",
+     "anlatim": "在小酱汁锅中放入干葱碎、白葡萄酒和白葡萄酒醋煮沸。大火收汁4-5分钟，直到液体浓缩至仅剩2-3汤匙。随后转为极小火。",
+     "kontrol": "液体浓缩到只剩2-3汤匙了吗？",
+     "hedef": "浓缩至2-3汤匙",
+     "bak": true,
+     "kurtarma": [
+      "Tamamen buharlaştıysa 2 kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "乳化黄油",
+     "anlatim": "保持微小火，每次加入一两块冰黄油，用打蛋器不停搅拌；等完全融化后再加下一批。酱汁应呈现顺滑乳状和浅黄色，切勿煮沸。加入盐和少许柠檬汁调味，离火保温备用。",
+     "kontrol": "酱汁质地像奶油般顺滑吗？有没有油水分离？",
+     "hedef": "顺滑乳化、切勿煮沸",
+     "bak": true,
+     "kurtarma": [
+      "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
+      "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
+     ]
+    },
+    {
+     "baslik": "加热平底锅",
+     "anlatim": "平底锅用中大火加热，倒入食用油。油面出现波纹时即可下锅。",
+     "kontrol": "油面开始泛起波纹了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "煎鱼皮面",
+     "anlatim": "将鱼柳皮朝下，朝远离自己的方向放入锅中。前10秒用铲子轻轻按压，防止鱼皮卷曲。保持不动煎3-4分钟，直到鱼肉侧面四分之三高度变白。",
+     "kontrol": "鱼皮平整贴在锅底吗？鱼肉是否从边缘向上大部分变白？",
+     "hedef": "3-4分钟，泛白达四分之三",
+     "bak": true,
+     "kurtarma": [
+      "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
+      "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
+     ]
+    },
+    {
+     "baslik": "翻面出锅",
+     "anlatim": "翻面，继续煎鱼肉面30-60秒。最厚处内部温度应达到60-63 °C；鱼肉完全变成不透明状，用叉子可以轻松拨开分层。",
+     "kontrol": "鱼肉变成不透明了吗？用叉子容易拨散吗？",
+     "hedef": "60-63 °C",
+     "bak": true
+    },
+    {
+     "baslik": "装盘",
+     "anlatim": "在盘底铺上白黄油酱。将煎好的鱼柳皮朝上放上，以免浸湿酥皮。撒上细香葱碎点缀。",
+     "kontrol": "鱼皮看起来金黄酥脆吗？把装好盘的料理展示给镜头看。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "将鱼肉放入热油中时，请朝远离自己的方向顺滑放入，防止热油溅出烫伤。",
+    "鱼肉必须完全变成不透明状；食品安全建议中心温度为63 °C。"
+   ]
+  },
+  {
+   "id": "ordek-gogsu",
+   "baslik": "橙香法式鸭胸",
+   "alt": "酥脆逼油鸭皮搭配明亮橙香酱汁",
+   "raf": "fine",
+   "raflar": [
+    "ozel"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 45,
+   "aktif_dk": 35,
+   "kisi": 2,
+   "renk": "#8A3A1E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底平底锅",
+    "锋利的刀",
+    "肉类温度计",
+    "勺子"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鸭胸肉",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "约 300 克",
+     "ad_tr": "ördek göğsü"
+    },
+    {
+     "ad": "橙子",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "1个擦出皮屑，2个榨汁",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "蜂蜜",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
+    },
+    {
+     "ad": "苹果醋或红酒醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da kırmızı şarap sirkesi"
+    },
+    {
+     "ad": "鸡高汤",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "tavuk suyu"
+    },
+    {
+     "ad": "冷藏黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soğuk tereyağı"
+    },
+    {
+     "ad": "百里香或迷迭香",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "kekik ya da biberiye"
+    },
+    {
+     "ad": "粗盐和黑胡椒",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理鸭胸",
+     "anlatim": "将鸭胸提前 20 分钟从冰箱取出。在鸭皮上切间隔 1 厘米的菱形划痕，注意不要切到肉。用厨房纸巾吸干水分，两面撒盐调味。",
+     "kontrol": "划痕是否只在鸭皮上，没有划破肉？",
+     "hedef": "20 分钟",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "冷锅逼出鸭皮油脂",
+     "anlatim": "将鸭胸皮朝下放入干燥的冷平底锅中，开中小火。保持不动煎 12-15 分钟，直至鸭皮变薄、呈深金黄色且酥脆。中途适时用勺子舀出渗出的多余鸭油。",
+     "kontrol": "鸭皮是否呈金黄色并变薄？锅里有多余鸭油积聚吗？",
+     "hedef": "12-15 分钟",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
+      "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
+     ]
+    },
+    {
+     "baslik": "煎肉那一面",
+     "anlatim": "翻面，将鸭肉那一面煎 2-3 分钟。将温度计从侧面插入最厚处：54-57 °C 为粉嫩多汁，65 °C 及以上为全熟。",
+     "kontrol": "温度计显示多少度？",
+     "hedef": "达到目标温度",
+     "bak": true
+    },
+    {
+     "baslik": "静置鸭胸",
+     "anlatim": "将鸭胸移至盘中，鸭皮朝上静置 8 分钟。",
+     "kontrol": "鸭胸正在静置吗？",
+     "hedef": "8 分钟",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "制作橙香酱汁",
+     "anlatim": "倒出锅中大部分鸭油，仅留 1 勺。加入蜂蜜和醋，煮至起泡 30 秒。加入橙汁、橙皮屑、鸡高汤和百里香；沸腾慢熬 5-6 分钟，直至汤汁减半并能在勺背挂糊。离火，一边搅拌一边加入冷藏黄油乳化，加盐调味。",
+     "kontrol": "酱汁是否有光泽？能在勺背挂上一层薄糊吗？",
+     "hedef": "汤汁减半",
+     "bak": true,
+     "kurtarma": [
+      "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
+      "Fazla koyulaştıysa bir iki kaşık su ekle."
+     ]
+    },
+    {
+     "baslik": "切片摆盘",
+     "anlatim": "将鸭胸斜切成 1 厘米厚的薄片。将酱汁铺在盘底，将鸭胸肉片如折扇般码放其上。",
+     "kontrol": "切面呈现均匀的粉红色吗？把摆好的盘子展示给镜头看吧。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "禽肉的安全食用建议为 74 °C；餐厅通常将鸭胸烹饪至粉嫩色泽。孕妇及免疫力低下人群请务必全熟食用。",
+    "切勿将热油倒入水槽；冷却后装入密封容器再丢弃。"
+   ]
+  },
+  {
+   "id": "cikolatali-sufle",
+   "baslik": "熔岩巧克力蛋糕",
+   "alt": "外层松软蛋糕，内芯浓郁流心黑巧克力",
+   "raf": "fine",
+   "raflar": [
+    "tatli",
+    "ozel"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 30,
+   "aktif_dk": 20,
+   "kisi": 4,
+   "renk": "#3E2418",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "4 个舒芙蕾模具（约 150 毫升）",
+    "隔水加热用的大碗与汤锅",
+    "手动打蛋器"
+   ],
+   "alerjen": [
+    "süt",
+    "yumurta",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "黑巧克力",
+     "miktar": 120,
+     "birim": "g",
+     "not": "可可含量至少 55%",
+     "ad_tr": "bitter çikolata"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 100,
+     "birim": "g",
+     "not": "另需少量用于涂抹模具",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "蛋黄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 0.33,
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "低筋面粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "可可粉",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "用于撒在模具内壁",
+     "ad_tr": "kakao"
+    },
+    {
+     "ad": "盐",
+     "not": "一小撮",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "香草冰淇淋",
+     "not": "配餐用，可选用",
+     "olcekleme": false,
+     "ad_tr": "vanilyalı dondurma"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "准备模具",
+     "anlatim": "将烤箱预热至 200 °C。在模具内壁均匀刷上黄油，倒入可可粉转动使其挂满内壁，倒出多余的可可粉。",
+     "kontrol": "模具内壁每个角落都抹好黄油并均匀裹上可可粉了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "融化巧克力",
+     "anlatim": "将巧克力和黄油放入碗中，架在盛有微沸热水的锅上隔水加热，注意碗底不要接触水面，搅拌至完全融化。离火，静置 5 分钟晾至微温。",
+     "kontrol": "巧克力是否融化顺滑？碗底是否没有接触到水？",
+     "bak": true,
+     "kurtarma": [
+      "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
+     ]
+    },
+    {
+     "baslik": "搅打鸡蛋和糖",
+     "anlatim": "将全蛋、蛋黄、白糖和盐混合，搅打 3-4 分钟，直至颜色变浅且质地蓬松。",
+     "kontrol": "蛋糊颜色变浅、体积膨胀了吗？",
+     "hedef": "3-4 分钟",
+     "bak": true
+    },
+    {
+     "baslik": "混合面糊",
+     "anlatim": "将微温的巧克力糊倒入蛋糊中。筛入面粉，轻柔翻拌均匀避免消泡。将面糊倒入模具中至四分之三满。",
+     "kontrol": "面糊是否细腻顺滑？每个模具装入的分量是否均匀？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "放入 200 °C 烤箱烘烤 10-12 分钟。边缘应已凝固成型，中心略微湿润且轻晃会有微微颤动感。",
+     "kontrol": "边缘是否已定型，中心是否微微颤动？",
+     "hedef": "10-12 分钟，中心微微颤动",
+     "bekle_dk": 10,
+     "bak": true,
+     "kurtarma": [
+      "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
+     ]
+    },
+    {
+     "baslik": "脱模装盘",
+     "anlatim": "出炉后静置 1 分钟。用小刀沿边缘轻轻划一圈，倒扣在盘子上脱模。搭配冰淇淋立即享用。",
+     "kontrol": "蛋糕完整脱模了吗？切开中心展示诱人的流心效果吧。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "模具极其烫手；倒扣脱模时请务必佩戴隔热手套。",
+    "蛋糕中心含有未完全凝固的鸡蛋；孕妇及免疫力低下人群请多烘烤 2-3 分钟至全熟。"
+   ]
+  },
+  {
+   "id": "ev-pizzasi",
+   "baslik": "家常意式披萨",
+   "alt": "充分松弛的面团、番茄酱汁与马苏里拉芝士",
+   "raf": "hamur",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 30,
+   "kisi": 2,
+   "renk": "#B8432E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "烤盘或披萨石板",
+    "烘焙油纸",
+    "大搅拌碗"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "not": "约 300 克",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "温水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "1 勺用于面团，1 勺用于酱汁",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "番茄罐头或番茄碎",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "konserve domates ya da rendelenmiş domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "马苏里拉芝士",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "mozzarella"
+    },
+    {
+     "ad": "新鲜罗勒叶",
+     "not": "数片",
+     "olcekleme": false,
+     "ad_tr": "taze fesleğen"
+    },
+    {
+     "ad": "牛至与盐",
+     "not": "用于调制酱汁",
+     "olcekleme": false,
+     "ad_tr": "kekik ve tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉制面团",
+     "anlatim": "将酵母在温水中化开。加入面粉、盐和 1 勺橄榄油。揉面 8-10 分钟，直至面团光滑且富有弹性。",
+     "kontrol": "面团光滑吗？用手指按压后会缓慢回弹吗？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
+     ]
+    },
+    {
+     "baslik": "发酵面团",
+     "anlatim": "将面团放入抹了油的碗中，加盖保鲜膜，置于温暖处发酵 60-90 分钟，直至体积膨胀至两倍大。",
+     "kontrol": "面团发酵到两倍大了吗？",
+     "hedef": "60-90 分钟",
+     "bekle_dk": 60
+    },
+    {
+     "baslik": "调制酱汁",
+     "anlatim": "将番茄与蒜泥、盐、牛至和 1 勺橄榄油拌匀。无需加热熬煮。",
+     "kontrol": "酱汁水分是否偏多？如果有太多多余汁水请沥干滤除。"
+    },
+    {
+     "baslik": "预热烤箱与松弛面团",
+     "anlatim": "将烤箱调至最高温（250-275 °C），将烤盘放入其中一同预热 20-30 分钟。在此期间将面团分成两等份揉圆，静置松弛 15 分钟。",
+     "kontrol": "烤箱和烤盘是否已预热了至少 20 分钟？",
+     "hedef": "250-275 °C，20-30 分钟",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "延展面饼",
+     "anlatim": "在撒了干粉的操作台上，用指腹由中心向外按压推开，整形成 28 厘米的圆形面饼。边缘保留 1-2 厘米略微隆起的饼边。请勿使用擀面杖，否则会压跑气孔。",
+     "kontrol": "是否中心较薄、边缘微隆？面饼上有破洞吗？",
+     "bak": true,
+     "kurtarma": [
+      "Hamur geri çekiliyorsa 5 dakika dinlendir.",
+      "Delindiyse kenardan biraz hamur alıp yamala."
+     ]
+    },
+    {
+     "baslik": "铺放配料",
+     "anlatim": "将面饼移到撒了薄粉的烘焙油纸上。均匀涂抹薄薄 3-4 勺酱汁，撕碎马苏里拉芝士撒在表面。配料宜少不宜多：料太多会使面饼变得软烂湿黏。",
+     "kontrol": "酱汁是否薄薄一层且留出了饼边？配料是否适量没有过多？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "连同烘焙纸一起将披萨滑入滚烫的烤盘中。烘烤 8-10 分钟，直至饼边鼓起、局部出现焦斑、芝士咕嘟冒泡。出炉后撒上罗勒叶，淋一圈橄榄油即可享用。",
+     "kontrol": "饼边上色金黄酥脆了吗？饼底是否烤透香脆？",
+     "hedef": "8-10 分钟",
+     "bekle_dk": 8,
+     "bak": true,
+     "kurtarma": [
+      "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "烤箱温度高达 250 °C 以上：拿取烤盘或披萨石板时务必佩戴隔热手套。"
+   ]
+  },
+  {
+   "id": "peynirli-pogaca",
+   "baslik": "奶酪面包配干酪馅 (Peynirli Poğaça)",
+   "alt": "发酵松软，白奶酪夹心",
+   "raf": "hamur",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 100,
+   "aktif_dk": 30,
+   "kisi": 6,
+   "renk": "#D8A452",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大碗",
+    "烤盘",
+    "烘焙纸",
+    "烘焙刷"
+   ],
+   "alerjen": [
+    "gluten",
+    "süt",
+    "yumurta",
+    "susam"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "温牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "paket",
+     "not": "10克",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "鸡蛋",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "蛋白加入面团，蛋黄刷在表面",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "需要时可多加一些",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "土耳其白奶酪（或菲达奶酪）",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "beyaz peynir"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "not": "用于表面涂抹",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "黑种草籽或白芝麻",
+     "not": "撒在表面",
+     "olcekleme": false,
+     "ad_tr": "çörek otu ya da susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "激活酵母",
+     "anlatim": "将糖和干酵母加入温牛奶中搅拌均匀，静置5分钟。",
+     "kontrol": "表面起泡沫了吗？",
+     "hedef": "5分钟",
+     "bekle_dk": 5,
+     "bak": true
+    },
+    {
+     "baslik": "揉面",
+     "anlatim": "加入植物油、蛋白和盐。分次倒入面粉，揉面5-6分钟，直到形成柔软且不粘手的面团。",
+     "kontrol": "面团柔软且不粘手吗？",
+     "bak": true,
+     "kurtarma": [
+      "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
+     ]
+    },
+    {
+     "baslik": "发酵",
+     "anlatim": "盖上保鲜膜或湿布，放在温暖处发酵40-50分钟，直到体积膨胀至两倍大。",
+     "kontrol": "面团发酵到两倍大了吗？",
+     "hedef": "40-50分钟",
+     "bekle_dk": 40
+    },
+    {
+     "baslik": "准备馅料",
+     "anlatim": "用叉子将奶酪压碎，与切碎的欧芹拌匀。",
+     "kontrol": "馅料准备好了吗？"
+    },
+    {
+     "baslik": "包馅塑形",
+     "anlatim": "揪出蜜柑大小的面团，在手心压平。中间放上1茶匙馅料，对折并按紧边缘捏成半月形。间隔摆入铺有烘焙纸的烤盘中。",
+     "kontrol": "边缘按紧实了吗？面包生胚大小均匀吗？",
+     "bak": true,
+     "kurtarma": [
+      "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
+     ]
+    },
+    {
+     "baslik": "醒发与刷面",
+     "anlatim": "烤箱预热至180 °C。让面团生胚醒发15-20分钟。将蛋黄与少许牛奶打匀后刷在表面，撒上黑种草籽或白芝麻。",
+     "kontrol": "生胚稍稍膨胀了吗？蛋液刷得均匀吗？",
+     "hedef": "15-20分钟",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "放入180 °C的烤箱烤20-25分钟，直到表面呈金黄色。",
+     "kontrol": "表面金黄、底部上色烤熟了吗？",
+     "hedef": "20-25分钟",
+     "bekle_dk": 20,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "端取烤盘时请佩戴隔热手套。"
+   ]
+  },
+  {
+   "id": "lahmacun",
+   "baslik": "土耳其肉馅薄饼 (Lahmacun)",
+   "alt": "薄脆饼皮配香浓肉馅，家用烤箱轻松搞定",
+   "raf": "hamur",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 90,
+   "aktif_dk": 50,
+   "kisi": 4,
+   "renk": "#A9452A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "烤盘",
+    "擀面杖",
+    "烘焙纸",
+    "食物料理机或锋利的刀"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "擀面时需额外备一些",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "温水",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "细砂糖",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "牛肉馅",
+     "miktar": 250,
+     "birim": "g",
+     "not": "带肥肉",
+     "ad_tr": "dana kıyma"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "去皮",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "红甜椒",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "青尖椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "留少许上桌搭配",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "甜椒酱",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "辣椒片、伊索特辣椒碎、黑胡椒粉、盐",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "pul biber, isot, karabiber, tuz"
+    },
+    {
+     "ad": "柠檬",
+     "not": "用于挤汁佐餐",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "揉面",
+     "anlatim": "混合所有面团食材，揉面6-8分钟，直到形成柔软光滑的面团。",
+     "kontrol": "面团光滑且柔软了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "分剂松弛",
+     "anlatim": "将面团均分成8个小剂子。盖上布或保鲜膜，松弛30分钟。",
+     "kontrol": "剂子大小均匀吗？",
+     "hedef": "30分钟",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "调制肉馅",
+     "anlatim": "洋葱、番茄、辣椒、大蒜和欧芹彻底切细碎，或用料理机分次点动打碎，注意不要打成泥。加入肉馅、番茄膏、甜椒酱和香料抓揉3-4分钟。",
+     "kontrol": "肉馅容易抹开吗？有没有出水过多？",
+     "bak": true,
+     "kurtarma": [
+      "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
+     ]
+    },
+    {
+     "baslik": "预热烤箱",
+     "anlatim": "将烤箱调至最高温（250-275 °C），并将烤盘留在烤箱内预热20分钟。",
+     "kontrol": "烤箱和烤盘充分预热了吗？",
+     "hedef": "250-275 °C，20分钟",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "擀面皮",
+     "anlatim": "在撒了干面粉的操作台上，用擀面杖将剂子擀成厚约2毫米、长约25厘米的椭圆形薄饼。",
+     "kontrol": "面皮是否薄且厚薄均匀？",
+     "hedef": "2毫米",
+     "bak": true
+    },
+    {
+     "baslik": "涂抹肉馅",
+     "anlatim": "将面皮移到烘焙纸上。用湿手或勺背取2-3汤匙肉馅，均匀且薄薄地抹满面皮直至边缘。",
+     "kontrol": "肉馅是否薄且均匀铺到了边缘？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "连同烘焙纸一起滑入滚烫的烤盘中。烤5-7分钟，直到边缘微黄焦脆、肉馅全熟。出炉后叠放并用干净的布盖住，以保持饼皮软嫩。",
+     "kontrol": "边缘金黄酥脆、肉馅熟透了吗？薄饼仍然柔软有弹性吗？",
+     "hedef": "5-7分钟",
+     "bekle_dk": 5,
+     "bak": true,
+     "kurtarma": [
+      "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "肉馅必须彻底烤熟，不能留有粉色。",
+    "烤箱极烫：请务必戴上隔热手套拿取烤盘。"
+   ]
+  },
+  {
+   "id": "aglio-olio",
+   "baslik": "蒜香橄榄油意面",
+   "alt": "经典蒜油意面：四种食材，15分钟搞定",
+   "raf": "hizli",
+   "raflar": [
+    "dunya"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#C9A13E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大煮锅",
+    "大平底煎锅",
+    "料理夹"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "意大利直面 (Spaghetti)",
+     "miktar": 200,
+     "birim": "g",
+     "ad_tr": "spagetti"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 4,
+     "birim": "diş",
+     "not": "切薄片",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "辣椒碎",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "盐",
+     "not": "煮面用水",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "烧水",
+     "anlatim": "在大锅中倒入足量水烧开，并加入足量盐。",
+     "kontrol": "水是否彻底沸腾翻滚？",
+     "bak": true
+    },
+    {
+     "baslik": "煮面",
+     "anlatim": "将意面煮至比包装建议时间少2分钟。捞出沥干前，先留出1碗煮面水。",
+     "kontrol": "留好煮面水了吗？",
+     "hedef": "包装说明时间 - 2分钟",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "低温煎蒜",
+     "anlatim": "在煮面同时，将蒜片和橄榄油放入冷平底锅中。用中小火煎3-4分钟，直到大蒜呈淡金黄色。撒入辣椒碎，10秒后关火。",
+     "kontrol": "蒜片呈淡金色了吗？没有变焦发黑吧？",
+     "hedef": "浅金黄色",
+     "bak": true,
+     "kurtarma": [
+      "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
+     ]
+    },
+    {
+     "baslik": "乳化酱汁",
+     "anlatim": "用夹子将意面捞入平底锅中，加入半碗煮面水。开中火用力翻拌晃动锅子1-2分钟，直到酱汁充分乳化并挂在面上。",
+     "kontrol": "酱汁充分裹在面上了吗？锅底还有没有分离的油脂？",
+     "hedef": "光亮且乳化挂汁",
+     "bak": true,
+     "kurtarma": [
+      "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
+      "Sulu kaldıysa 30 saniye daha çevir."
+     ]
+    },
+    {
+     "baslik": "装盘出锅",
+     "anlatim": "撒入切碎的欧芹，淋上一圈特级初榨生橄榄油，立即上桌享用。",
+     "kontrol": "把成品盘展示给镜头看看。"
+    }
+   ]
+  },
+  {
+   "id": "tavuk-sote",
+   "baslik": "土耳其番茄彩椒炒鸡肉 (Tavuk sote)",
+   "alt": "配彩椒和番茄，25分钟快炒",
+   "raf": "hizli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 25,
+   "aktif_dk": 20,
+   "kisi": 3,
+   "renk": "#C8602E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "宽口平底锅",
+    "案板",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鸡胸肉",
+     "miktar": 500,
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "红彩椒",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kapya biber"
+    },
+    {
+     "ad": "青尖椒",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "熟番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 2,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "盐、黑胡椒粉、牛至碎、阿勒颇辣椒片",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik, pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切鸡肉",
+     "anlatim": "将鸡肉切成小块，用厨房纸巾擦干表面水分。",
+     "kontrol": "鸡肉块大小均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "煎封鸡肉",
+     "anlatim": "大火热锅，倒入油。将鸡肉平铺一层入锅，静置3分钟不要翻动；翻面再煎2分钟。如果肉量多，分批煎制。",
+     "kontrol": "鸡肉煎出金黄色焦边了吗，有没有出很多水？",
+     "bak": true,
+     "kurtarma": [
+      "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
+     ]
+    },
+    {
+     "baslik": "加入蔬菜",
+     "anlatim": "转中火。加入切成半月形的洋葱和辣椒，翻炒4-5分钟至变软。加入蒜末。",
+     "kontrol": "洋葱和辣椒变软了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "加入番茄",
+     "anlatim": "加入切块的番茄、黄油和调料。煮5-6分钟，直至番茄软烂出汁、酱汁浓稠。",
+     "kontrol": "酱汁变浓稠了吗？",
+     "hedef": "5-6分钟",
+     "bak": true
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "切开最大的一块鸡肉：肉质内部必须呈纯白色。如果有温度计，测温应达74°C。",
+     "kontrol": "切开处还有粉红色吗？",
+     "hedef": "74°C",
+     "bak": true,
+     "kurtarma": [
+      "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
+     ]
+    },
+    {
+     "baslik": "装盘上菜",
+     "anlatim": "搭配米饭或布格麦抓饭享用。",
+     "kontrol": "把装好盘的菜展示给镜头看一下。"
+    }
+   ],
+   "guvenlik": [
+    "鸡肉必须彻底煮熟：最厚部位达到74°C，且完全无粉红色生肉。",
+    "切过生鸡肉的案板和刀在清洗干净前切勿用来切蔬菜。"
+   ]
+  },
+  {
+   "id": "salatalik-salatasi",
+   "baslik": "芝麻拍黄瓜",
+   "alt": "拍黄瓜配酱油与芝麻，10分钟快手完成",
+   "raf": "hizli",
+   "raflar": [
+    "saglikli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 2,
+   "renk": "#5E9E5A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "案板",
+    "菜刀或擀面杖",
+    "滤网篮",
+    "搅拌碗"
+   ],
+   "alerjen": [
+    "soya",
+    "susam",
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "黄瓜",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "盐",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "生抽",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
+    },
+    {
+     "ad": "苹果醋或米醋",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da pirinç sirkesi"
+    },
+    {
+     "ad": "芝麻香油",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "not": "没有可用橄榄油代替",
+     "ad_tr": "susam yağı"
+    },
+    {
+     "ad": "糖或龙舌兰糖浆",
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad_tr": "şeker ya da agave şurubu"
+    },
+    {
+     "ad": "辣椒片",
+     "miktar": 0.5,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
+    },
+    {
+     "ad": "熟白芝麻",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş susam"
+    },
+    {
+     "ad": "小葱",
+     "miktar": 1,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "拍黄瓜",
+     "anlatim": "用刀背或擀面杖轻轻拍裂黄瓜，然后切成一口大小的块。拍碎的断面能更好地吸收酱汁。",
+     "kontrol": "黄瓜拍裂了吗，块头大小均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "腌制沥水",
+     "anlatim": "加盐拌匀，放在滤网中静置5分钟，倒掉渗出的水分。",
+     "kontrol": "黄瓜出水了吗？",
+     "hedef": "5分钟",
+     "bekle_dk": 5
+    },
+    {
+     "baslik": "调制酱汁",
+     "anlatim": "在碗中混匀蒜泥、生抽、醋、芝麻香油、糖和辣椒片。",
+     "kontrol": "糖融化了吗？"
+    },
+    {
+     "baslik": "拌匀装盘",
+     "anlatim": "将黄瓜与酱汁充分拌匀。撒上熟芝麻和葱花。可以直接享用，也可冷藏10分钟后再上桌。",
+     "kontrol": "把做好的沙拉展示给镜头看一下。"
+    }
+   ]
+  },
+  {
+   "id": "kisir",
+   "baslik": "Kısır",
+   "alt": "细麦碎搭配红石榴糖浆与丰富鲜草碎",
+   "raf": "saglikli",
+   "raflar": [
+    "turk",
+    "hizli"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 15,
+   "kisi": 6,
+   "renk": "#B8562E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大拌碗",
+    "案板",
+    "一次性厨房手套（可选）"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "细布格麦（细小麦碎）",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
+    },
+    {
+     "ad": "开水",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "kaynar su"
+    },
+    {
+     "ad": "番茄膏",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
+    },
+    {
+     "ad": "甜椒酱 (biber salçası)",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
+    },
+    {
+     "ad": "特级初榨橄榄油",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "红石榴糖浆 (nar ekşisi)",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "nar ekşisi"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "小葱",
+     "miktar": 5,
+     "birim": "dal",
+     "ad_tr": "taze soğan"
+    },
+    {
+     "ad": "欧芹",
+     "miktar": 1,
+     "birim": "demet",
+     "ad_tr": "maydanoz"
+    },
+    {
+     "ad": "新鲜薄荷",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "没有可用1汤匙干薄荷碎代替",
+     "ad_tr": "taze nane"
+    },
+    {
+     "ad": "番茄",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "domates"
+    },
+    {
+     "ad": "黄瓜",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "salatalık"
+    },
+    {
+     "ad": "盐、阿勒颇辣椒片、孜然粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, pul biber, kimyon"
+    },
+    {
+     "ad": "球生菜叶",
+     "not": "装盘用",
+     "olcekleme": false,
+     "ad_tr": "marul"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡布格麦",
+     "anlatim": "将细布格麦放入大碗中，加入番茄膏、甜椒酱和开水拌匀。盖上盖子，静置15-20分钟使其吸水泡胀。",
+     "kontrol": "布格麦吸干水分变软了吗？",
+     "hedef": "15-20分钟",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
+     ]
+    },
+    {
+     "baslik": "揉拌入味",
+     "anlatim": "加入橄榄油、红石榴糖浆、柠檬汁、盐和各种香料。揉拌3-4分钟，让酱料均匀裹附在每一粒麦碎上。",
+     "kontrol": "布格麦的颜色整体均匀了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切新鲜配料",
+     "anlatim": "将小葱、欧芹和薄荷切细碎。番茄和黄瓜切成小丁。",
+     "kontrol": "香草碎切得足够细吗？",
+     "bak": true
+    },
+    {
+     "baslik": "拌匀调味",
+     "anlatim": "将所有蔬菜碎加入布格麦中轻轻拌匀。尝尝味道，根据喜好调整酸度和咸度。",
+     "kontrol": "尝过味道了吗，酸味和咸味够不够？"
+    },
+    {
+     "baslik": "装盘上菜",
+     "anlatim": "配上生菜叶一同享用。放入冰箱冷藏静置15分钟，风味会更加融合出彩。",
+     "kontrol": "把装好盘的菜展示给镜头看一下。"
+    }
+   ]
+  },
+  {
+   "id": "firinda-nohut-sebze",
+   "baslik": "烤鹰嘴豆与根茎蔬菜",
+   "alt": "一盘搞定、浓郁香料、芝麻酱汁",
+   "raf": "saglikli",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 3,
+   "renk": "#C88A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "大烤盘",
+    "大碗",
+    "小碗"
+   ],
+   "alerjen": [
+    "susam"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "熟鹰嘴豆",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "not": "也可用罐头，沥干水分",
+     "ad_tr": "haşlanmış nohut"
+    },
+    {
+     "ad": "红薯或土豆",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "tatlı patates ya da patates"
+    },
+    {
+     "ad": "胡萝卜",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "紫洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kırmızı soğan"
+    },
+    {
+     "ad": "西葫芦",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kabak"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "孜然粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "甜椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tatlı toz biber"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "芝麻酱（Tahini）",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tahin"
+    },
+    {
+     "ad": "柠檬汁",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "limon suyu"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "水",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "not": "用于酱汁",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "黑胡椒、欧芹",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "karabiber, maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "擦干鹰嘴豆",
+     "anlatim": "将烤箱预热至 210 °C。将鹰嘴豆沥干，用厨房纸巾彻底擦干水分；这是口感香脆的关键。剥落的豆皮直接扔掉。",
+     "kontrol": "鹰嘴豆完全干透了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "切蔬菜",
+     "anlatim": "将土豆和胡萝卜切成 2 厘米见方的块，洋葱切厚片，西葫芦切半月形片。质地较硬的蔬菜可以切得稍微小一点。",
+     "kontrol": "蔬菜块的大小大致均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "调味并铺开",
+     "anlatim": "在大碗中将鹰嘴豆和蔬菜与橄榄油、孜然粉、甜椒粉、盐和黑胡椒拌匀。在烤盘上平铺成一层。",
+     "kontrol": "是否平铺成了一层，食材没有重叠？",
+     "bak": true,
+     "kurtarma": [
+      "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
+     ]
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "在 210 °C 下烤 30-35 分钟，在第 15 分钟时翻拌一次。",
+     "kontrol": "边缘是否微焦变脆，土豆是否变软？",
+     "hedef": "30-35 分钟，中途翻拌",
+     "bekle_dk": 15,
+     "bak": true
+    },
+    {
+     "baslik": "调制芝麻酱汁",
+     "anlatim": "将芝麻酱、柠檬汁、蒜泥和盐混合；起初会变稠，这是正常现象。慢慢加水搅拌，直至调成具有流动性的顺滑奶油状。",
+     "kontrol": "酱汁顺滑且具有流动性吗？",
+     "bak": true,
+     "kurtarma": [
+      "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
+     ]
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "将烤好的蔬菜盛入盘中，淋上酱汁，撒上切碎的欧芹。",
+     "kontrol": "把装好盘的菜品展示给镜头看。"
+    }
+   ]
+  },
+  {
+   "id": "brokoli-corbasi",
+   "baslik": "西兰花浓汤",
+   "alt": "顺滑如霜、清新爽口、翠绿诱人",
+   "raf": "saglikli",
+   "raflar": [
+    "ev"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 35,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#5A8A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "中号汤锅",
+    "手持料理棒",
+    "刀"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "西兰花",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "约 500 克",
+     "ad_tr": "brokoli"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "土豆",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "小个",
+     "ad_tr": "patates"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "热蔬菜高汤或水",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu ya da su"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "盐、黑胡椒、肉豆蔻粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    },
+    {
+     "ad": "柠檬",
+     "not": "供上桌食用",
+     "olcekleme": false,
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理西兰花",
+     "anlatim": "将西兰花切成小朵。削去菜梗坚硬的外皮，将菜梗也切成块；它同样要放进汤里煮。",
+     "kontrol": "菜梗去皮了吗，所有块状大小一致吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒软洋葱",
+     "anlatim": "在锅中加热黄油和橄榄油，将切碎的洋葱煸炒 4 分钟至变软，注意不要炒上色。加入土豆丁，翻炒 1 分钟。",
+     "kontrol": "洋葱炒至半透明了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "煮汤",
+     "anlatim": "加入西兰花和热水。煮沸后转小火，半掩锅盖煮 12-15 分钟。切勿煮过头，否则颜色会变暗发黄。",
+     "kontrol": "西兰花梗能用刀尖轻松扎透吗？颜色是否依然翠绿？",
+     "hedef": "12-15 分钟",
+     "bekle_dk": 12,
+     "bak": true
+    },
+    {
+     "baslik": "搅打成浓汤",
+     "anlatim": "关火，倒入牛奶。将料理棒一插到底，搅打至汤汁细腻顺滑。",
+     "kontrol": "汤汁顺滑细腻吗？",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyuysa sıcak su ekle.",
+      "Çok suluysa kapağı açık birkaç dakika kaynat."
+     ]
+    },
+    {
+     "baslik": "调味",
+     "anlatim": "加入盐、黑胡椒和肉豆蔻粉调味。加热 2 分钟，但不要煮沸，以免牛奶结块起絮。搭配柠檬角上桌。",
+     "kontrol": "尝过味道了吗，咸淡合适吗？"
+    }
+   ],
+   "guvenlik": [
+    "用手持料理棒搅拌热汤时，请始终将搅拌头浸没在液体中；如果露出来，热汤会飞溅导致烫伤。"
+   ]
+  },
+  {
+   "id": "firinda-butun-tavuk",
+   "baslik": "烤整鸡",
+   "alt": "节日餐桌主角：香草黄油、酥脆鸡皮、搭配香烤土豆",
+   "raf": "ozel",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 110,
+   "aktif_dk": 25,
+   "kisi": 4,
+   "renk": "#B8742E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "烤箱",
+    "深烤盘",
+    "肉类温度计",
+    "厨房棉线",
+    "砧板"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "整鸡",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "1.6-1.8 公斤",
+     "ad_tr": "bütün piliç"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 50,
+     "birim": "g",
+     "not": "室温软化",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 4,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "迷迭香和百里香",
+     "not": "数枝",
+     "olcekleme": false,
+     "ad_tr": "biberiye ve kekik"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "粗盐",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "iri tuz"
+    },
+    {
+     "ad": "辣椒粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
+    },
+    {
+     "ad": "小土豆",
+     "miktar": 750,
+     "birim": "g",
+     "ad_tr": "küçük patates"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "热水",
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
+    },
+    {
+     "ad": "黑胡椒",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "处理整鸡",
+     "anlatim": "提前 30 分钟将鸡肉从冰箱中取出。不要用水洗，用厨房纸巾将内外彻底擦干。",
+     "kontrol": "鸡皮完全干透了吗？",
+     "hedef": "30 分钟",
+     "bekle_dk": 30,
+     "bak": true
+    },
+    {
+     "baslik": "调制香草黄油",
+     "anlatim": "将黄油与蒜泥、切碎的新鲜香草、柠檬皮屑、辣椒粉和少许盐搅拌均匀。",
+     "kontrol": "黄油是否柔软且混合均匀？"
+    },
+    {
+     "baslik": "涂抹皮下",
+     "anlatim": "用手指小心地将鸡胸皮与肉分离，注意不要撕破。将一半黄油塞入皮下抹匀，剩余部分涂抹在鸡身表面。在整鸡内外均匀撒上盐和黑胡椒。柠檬对半切开塞入鸡腹中，用棉线将鸡腿绑紧。",
+     "kontrol": "鸡皮破了吗？黄油涂抹均匀了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "准备烤盘",
+     "anlatim": "将烤箱预热至 200 °C。将土豆和洋葱与橄榄油、盐拌匀后铺在烤盘中。将整鸡胸部朝上放在正中央。将水倒入烤盘底部。",
+     "kontrol": "整鸡是否置于蔬菜上方正中？",
+     "bak": true
+    },
+    {
+     "baslik": "烘烤",
+     "anlatim": "在 200 °C 下烤 70-80 分钟；大致为每公斤需要 45 分钟。烤到一半时，将烤盘里的汤汁淋在鸡皮上。",
+     "kontrol": "鸡皮开始变成诱人的金黄色了吗？",
+     "hedef": "70-80 分钟",
+     "bekle_dk": 40,
+     "kurtarma": [
+      "Deri erken koyulaşırsa üstünü folyoyla ört.",
+      "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "测量熟度",
+     "anlatim": "将温度计插入鸡腿最厚处，注意不要碰到骨头：温度必须至少达到 74 °C。划开鸡腿与鸡身连接处：流出的汁水必须清亮无血水。",
+     "kontrol": "温度计显示多少度？汁水清澈吗？",
+     "hedef": "至少 74 °C",
+     "bak": true,
+     "kurtarma": [
+      "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
+     ]
+    },
+    {
+     "baslik": "静置并切件",
+     "anlatim": "将烤鸡移至砧板上，用锡纸松松地盖住，静置 15 分钟。土豆留在烤箱中保温。随后将整鸡分割成鸡腿、鸡翅和鸡胸肉。",
+     "kontrol": "将鸡胸肉切面展示给镜头：多汁吗？",
+     "hedef": "15 分钟",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "切勿清洗生鸡肉；水花会将细菌飞溅到厨房各处。请用厨房纸巾擦干。",
+    "鸡肉最厚处的内部温度必须达到 74 °C。",
+    "接触过生鸡肉的手、砧板和刀具，请务必用肥皂彻底清洗。"
+   ]
+  },
+  {
+   "id": "ic-pilav",
+   "baslik": "İç pilav 香料坚果饭",
+   "alt": "加入黑醋栗干与松子，节庆餐桌上的经典米饭",
+   "raf": "ozel",
+   "raflar": [
+    "turk"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 60,
+   "aktif_dk": 25,
+   "kisi": 6,
+   "renk": "#B07A3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底锅",
+    "滤网",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "kuruyemiş",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Baldo 大米",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "黑醋栗干",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "植物油",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "肉桂粉、多香果粉、黑胡椒粉",
+     "not": "各半茶匙",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "热水或鸡汤",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "莳萝",
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad_tr": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡大米",
+     "anlatim": "将大米浸入温盐水中静置 20 分钟，然后反复淘洗至水变清亮，沥干水分。与此同时，将黑醋栗干放入温水中浸泡备用。",
+     "kontrol": "淘米水是否已经清亮了？",
+     "hedef": "20 分钟",
+     "bekle_dk": 20,
+     "bak": true
+    },
+    {
+     "baslik": "炒松子",
+     "anlatim": "在锅中加热黄油和植物油，放入松子翻炒 1-2 分钟，直到表面呈微微的金粉色。",
+     "kontrol": "松子变粉金了吗，有没有炒焦？",
+     "bak": true
+    },
+    {
+     "baslik": "炒洋葱",
+     "anlatim": "加入切碎的洋葱，翻炒 5 分钟，直至洋葱变软且微微泛黄。",
+     "kontrol": "洋葱炒至微黄了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒米",
+     "anlatim": "倒入沥干的大米。翻炒 3-4 分钟，直到米粒微透并粒粒分明。",
+     "kontrol": "米粒变通透了吗，是否不再相互粘连？",
+     "bak": true
+    },
+    {
+     "baslik": "加香料与水焖煮",
+     "anlatim": "加入沥干的醋栗干、各种香料、糖和盐，倒入热水。煮沸后将火调至最小，盖上锅盖。无需翻动，小火焖煮 15 分钟，直至水分完全收干。",
+     "kontrol": "火候是否调至最小，锅盖盖严了吗？",
+     "hedef": "15 分钟",
+     "bekle_dk": 15,
+     "kurtarma": [
+      "Kapağı açıp karıştırma; pilav lapa olur."
+     ]
+    },
+    {
+     "baslik": "焖饭出锅",
+     "anlatim": "关火，在锅盖下方垫一张厨房纸巾，焖 15 分钟。揭盖后加入切碎的莳萝，自下而上轻轻翻拌均匀。",
+     "kontrol": "米饭粒粒分明吗？拿给镜头看看。",
+     "hedef": "15 分钟",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "zeytinyagli-yaprak-sarma",
+   "baslik": "橄榄油葡萄叶卷 (Zeytinyağlı yaprak sarma)",
+   "alt": "纤细精致，融合黑醋栗干与柠檬清香",
+   "raf": "ozel",
+   "raflar": [
+    "turk",
+    "saglikli"
+   ],
+   "seviye": "Usta",
+   "sure_dk": 150,
+   "aktif_dk": 75,
+   "kisi": 8,
+   "renk": "#4E6E3A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "阔口深锅",
+    "平底煎锅",
+    "能倒扣放入锅中的平盘",
+    "滤网"
+   ],
+   "alerjen": [
+    "kuruyemiş"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "腌渍葡萄叶",
+     "miktar": 250,
+     "birim": "g",
+     "not": "约 60 片",
+     "ad_tr": "salamura asma yaprağı"
+    },
+    {
+     "ad": "Baldo 大米",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "洋葱",
+     "miktar": 3,
+     "birim": "adet",
+     "not": "中等大小",
+     "ad_tr": "kuru soğan"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "not": "一半用于内馅",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "松子",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
+    },
+    {
+     "ad": "黑醋栗干",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "肉桂粉、多香果粉、黑胡椒粉、干薄荷碎",
+     "not": "各半茶匙",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber, kuru nane"
+    },
+    {
+     "ad": "莳萝与欧芹",
+     "miktar": 0.5,
+     "birim": "demet",
+     "not": "各一把",
+     "ad_tr": "dereotu ve maydanoz"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "一个榨汁，一个切片",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "热水",
+     "miktar": 3,
+     "birim": "su bardağı",
+     "not": "1 杯用于内馅",
+     "ad_tr": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "焯烫葡萄叶",
+     "anlatim": "将腌渍葡萄叶用大量清水洗净。放入沸水中焯烫 2-3 分钟，捞出沥干后过一遍冷水，切去叶柄。",
+     "kontrol": "叶子变软了吗，多余的咸味去除了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
+     ]
+    },
+    {
+     "baslik": "炒制内馅",
+     "anlatim": "热锅倒入一半橄榄油，松子翻炒 1 分钟，再加入洋葱碎炒 8-10 分钟至软烂。加入洗净的大米翻炒 3 分钟。放入醋栗干、各种香料、糖、盐和 1 杯热水；转小火焖煮 8-10 分钟直到水分收干。关火，拌入切碎的香草，晾至温凉。",
+     "kontrol": "大米收干水分了吗，是不是依然保持半生熟的状态？",
+     "hedef": "半熟状态",
+     "bak": true
+    },
+    {
+     "baslik": "包裹葡萄叶",
+     "anlatim": "平铺葡萄叶，粗糙叶脉面朝上，叶柄端朝向自己。在靠近叶柄处放上 1 茶匙内馅。将底端向上折起盖住内馅，两侧向内翻折，然后顺势卷成手指粗细的长条。不要卷得太紧，米粒煮时会膨胀。",
+     "kontrol": "卷好的叶卷有手指粗细吗，两侧是否都封好了？",
+     "bak": true,
+     "kurtarma": [
+      "Yaprak yırtıksa ikinci bir yaprakla yamala.",
+      "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
+     ]
+    },
+    {
+     "baslik": "排入锅中",
+     "anlatim": "锅底铺上一层破损的葡萄叶防焦。将卷好的叶卷接缝朝下，紧密地顺着锅底码成同心圆圈。淋上剩余的橄榄油和柠檬汁，表面铺上柠檬片。",
+     "kontrol": "叶卷摆放得紧密吗，收口处是否都朝下？",
+     "bak": true
+    },
+    {
+     "baslik": "焖煮",
+     "anlatim": "在叶卷上方倒扣一个平盘压紧。倒入热水，水位与盘子平齐即可。大火煮沸后转小火，盖上锅盖慢炖 40-50 分钟，直至汤汁收干。",
+     "kontrol": "汤汁见底了吗？尝一个试试：米饭熟透了吗？",
+     "hedef": "40-50 分钟",
+     "bekle_dk": 40,
+     "bak": true,
+     "kurtarma": [
+      "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "冷却",
+     "anlatim": "关火，不用拿掉盘子，让叶卷直接在锅中自然冷却。冷却后上桌风味最佳。",
+     "kontrol": "把叶卷摆好盘，展示给镜头看看。",
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "ayva-receli",
+   "baslik": "榅桲果酱 (Ayva reçeli)",
+   "alt": "粉嫩透亮，果粒分明，封存整个冬日的甘甜",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#C9604A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "阔口不锈钢锅",
+    "擦丝器或锋利的厨刀",
+    "纱布包",
+    "玻璃密封罐",
+    "冰镇过的平盘"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "榅桲",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "2 个大果",
+     "ad_tr": "ayva"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "约 800 克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "取汁",
+     "ad_tr": "limon"
+    },
+    {
+     "ad": "丁香",
+     "miktar": 3,
+     "birim": "tane",
+     "not": "根据喜好选用",
+     "ad_tr": "karanfil"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切处理榅桲",
+     "anlatim": "擦去榅桲表面的绒毛后洗净。削皮并切除果核；将收集的果核包裹进纱布袋中绑紧。将果肉切成火柴棍粗细的细丝或用粗孔擦丝器擦丝。立即泡入柠檬水中以防氧化发黑。",
+     "kontrol": "榅桲丝是否细长且均匀？",
+     "bak": true
+    },
+    {
+     "baslik": "加糖煮沸",
+     "anlatim": "将沥干水分的榅桲丝、水、糖和装有果核的纱布袋一同放入阔口锅中。开中火加热，不断搅拌至白糖完全溶解。煮沸后撇去表面浮沫。",
+     "kontrol": "白糖完全融化了吗，表面的浮沫撇净了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "小火慢熬",
+     "anlatim": "调至小火，锅盖虚掩留一条缝。其间不时搅拌，慢熬 60-75 分钟，直至榅桲果肉呈现出诱人的粉红色、糖浆变得浓稠。",
+     "kontrol": "榅桲呈现粉红色了吗，糖浆开始浓缩变稠了吗？",
+     "hedef": "60-75 分钟，呈现透亮粉色",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
+      "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
+     ]
+    },
+    {
+     "baslik": "准备果酱瓶",
+     "anlatim": "在果酱熬煮期间，用热肥皂水将玻璃瓶彻底洗净。趁湿放进预热至 120 °C 的烤箱中烘烤 15 分钟消毒；瓶盖放入沸水中煮 5 分钟。",
+     "kontrol": "果酱罐和瓶盖都彻底杀菌了吗？",
+     "hedef": "15 分钟",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "测试浓稠度",
+     "anlatim": "取冷藏过的冰盘滴上一滴糖浆，静置 30 秒后用手指轻轻推一下：如果表面出现褶皱，说明凝胶状态正好。加入柠檬汁，再煮 2 分钟，捞出果核纱布袋。",
+     "kontrol": "盘子上的糖浆滴推开时会起褶皱吗？",
+     "hedef": "在盘上形成微皱薄膜",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "装瓶密封",
+     "anlatim": "趁热将果酱灌入温热干燥的玻璃瓶中，留出约 1 厘米的顶隙。用干净棉布擦净瓶口边缘，迅速旋紧瓶盖，倒扣放置直至完全冷却。",
+     "kontrol": "瓶口边缘擦干净了吗，瓶盖拧紧了吗？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "沸腾的浓糖浆温度极高，极易造成烫伤；守在炉旁请加倍小心，务必让儿童远离。",
+    "若瓶盖凸起、产生气泡或出现霉斑，切勿食用。"
+   ]
+  },
+  {
+   "id": "portakal-receli",
+   "baslik": "橙子果酱",
+   "alt": "带皮、去苦、晶莹透亮",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 120,
+   "aktif_dk": 40,
+   "renk": "#E08A2A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底大不锈钢锅",
+    "锋利的刀",
+    "纱布",
+    "玻璃密封罐",
+    "冰镇小碟"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "橙子",
+     "miktar": 1,
+     "birim": "kg",
+     "not": "薄皮，4-5个",
+     "ad_tr": "portakal"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "约800克",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "水",
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "柠檬",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "挤汁",
+     "ad_tr": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "橙子切条",
+     "anlatim": "用温水和刷子将橙子彻底刷洗干净。不要去皮，切成四瓣，再切成细条。将橙子籽收集起来用纱布包好扎紧。",
+     "kontrol": "橙皮切得够细吗？籽都剔出来了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "去苦涩味",
+     "anlatim": "将橙皮条放入大量清水中煮沸10分钟，倒掉苦水。重复此过程两次。",
+     "kontrol": "一共换水煮了3次吗？橙皮变软了吗？",
+     "hedef": "重复3次，每次10分钟",
+     "bekle_dk": 10,
+     "bak": true
+    },
+    {
+     "baslik": "加糖熬煮",
+     "anlatim": "将橙皮条、白砂糖、水和纱布籽包一同放入锅中。糖融化后撇去表面浮沫。转小火并不时搅拌，熬煮40-50分钟，直至果皮晶莹剔透、糖浆变稠。",
+     "kontrol": "橙皮变透明了吗？糖浆是否开始变浓稠？",
+     "hedef": "40-50分钟",
+     "bekle_dk": 30,
+     "bak": true,
+     "kurtarma": [
+      "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
+     ]
+    },
+    {
+     "baslik": "准备果酱罐",
+     "anlatim": "熬果酱的同时，用温热的肥皂水清洗玻璃罐。洗净后趁湿放入120°C的烤箱烘干消毒15分钟；盖子用沸水煮5分钟。",
+     "kontrol": "果酱罐彻底消毒了吗？",
+     "hedef": "15分钟",
+     "bekle_dk": 15
+    },
+    {
+     "baslik": "检查稠度",
+     "anlatim": "舀一滴糖浆滴在冰镇小碟上，静置30秒后用手指推一下：若表面起皱，则说明稠度刚好。加入柠檬汁，再煮2分钟，取出纱布包。",
+     "kontrol": "碟中的糖浆推开会起皱吗？",
+     "hedef": "碟中滴落会起皱",
+     "bak": true,
+     "kurtarma": [
+      "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
+     ]
+    },
+    {
+     "baslik": "装罐密封",
+     "anlatim": "趁热将果酱装入温热的罐中，瓶口预留1厘米空间。擦净瓶口边缘，拧紧盖子，倒扣放置直至完全冷却。",
+     "kontrol": "瓶口边缘擦干净了吗？盖子拧紧了吗？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "煮沸的糖浆温度极高，守在锅旁时务必小心。",
+    "盖子鼓起、起泡或发霉的罐装果酱切勿食用。"
+   ]
+  },
+  {
+   "id": "lahana-tursusu",
+   "baslik": "卷心菜泡菜",
+   "alt": "爽脆多汁、蒜香浓郁，10-15天腌成",
+   "raf": "kislik",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 30,
+   "aktif_dk": 30,
+   "renk": "#9AA05A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "3升装玻璃泡菜坛",
+    "大厨刀",
+    "大搅拌碗",
+    "干净重物（小玻璃罐或洗净的石头）"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "卷心菜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "中等大小，约1.5千克",
+     "ad_tr": "beyaz lahana"
+    },
+    {
+     "ad": "胡萝卜",
+     "miktar": 1,
+     "birim": "adet",
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "大蒜",
+     "miktar": 5,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "红甜菜根",
+     "miktar": 1,
+     "birim": "dilim",
+     "not": "增色用，可选用",
+     "ad_tr": "kırmızı pancar"
+    },
+    {
+     "ad": "凉开水",
+     "miktar": 1.5,
+     "birim": "litre",
+     "ad_tr": "kaynamış soğumuş su"
+    },
+    {
+     "ad": "粗粒岩盐",
+     "miktar": 60,
+     "birim": "g",
+     "not": "无碘盐",
+     "ad_tr": "kaya tuzu"
+    },
+    {
+     "ad": "葡萄醋",
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad_tr": "üzüm sirkesi"
+    },
+    {
+     "ad": "白砂糖",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "toz şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "准备泡菜罐",
+     "anlatim": "用温热的肥皂水清洗玻璃罐，再用开水烫过杀菌，倒扣晾干备用。",
+     "kontrol": "泡菜罐干净且干燥了吗？"
+    },
+    {
+     "baslik": "切卷心菜",
+     "anlatim": "剥下两片完整的菜叶留着封顶用。将卷心菜切成四等份，切去坚硬的菜芯，再切成2-3厘米宽的菜条。胡萝卜切圆片，大蒜去皮。",
+     "kontrol": "菜芯去掉了吗？菜条切得均匀吗？",
+     "bak": true
+    },
+    {
+     "baslik": "调配盐水",
+     "anlatim": "在凉开水中加入无碘粗盐、醋和白糖，充分搅拌直至盐粒完全溶解。切勿使用加碘盐，否则会导致泡菜变软发烂。",
+     "kontrol": "盐完全溶解了吗？"
+    },
+    {
+     "baslik": "装入泡菜罐",
+     "anlatim": "将卷心菜、胡萝卜、大蒜和甜菜根一层层交替码入罐中，用力向下压实，确保内部不留空隙。",
+     "kontrol": "食材压得足够紧实吗？是否有明显空隙？",
+     "bak": true
+    },
+    {
+     "baslik": "注入盐水",
+     "anlatim": "倒入调好的盐水，水位需高出蔬菜两指宽。把留出的菜叶盖在最上面，必要时压上干净的重物。卷心菜必须始终完全浸入水中。",
+     "kontrol": "卷心菜是否全部浸没在盐水之下？",
+     "bak": true,
+     "kurtarma": [
+      "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
+     ]
+    },
+    {
+     "baslik": "静置发酵",
+     "anlatim": "轻轻盖上盖子，不要拧死。放置在18-22°C的阴凉避光处发酵10-15天。前几天若产生气体，可短暂开盖排气。酸味适口后即可放入冰箱冷藏保存。",
+     "kontrol": "是否将泡菜罐放在了阴凉避光处？",
+     "hedef": "10-15天"
+    }
+   ],
+   "guvenlik": [
+    "盖子鼓起、有异味、发黏或发霉的泡菜切勿食用。",
+    "露出盐水表面的卷心菜容易霉变；必须时刻浸没在液体中。"
+   ]
+  },
+  {
+   "id": "pirinc-pilavi",
+   "baslik": "粒粒分明的土耳其米饭",
+   "alt": "大厨秘诀：浸泡、翻炒与焖透",
+   "raf": "okul",
+   "raflar": [
+    "ev",
+    "turk"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 45,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#D8C8A0",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "厚底平底锅",
+    "细网滤勺",
+    "厨房纸巾"
+   ],
+   "alerjen": [
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "巴尔多米（Baldo）",
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
+    },
+    {
+     "ad": "热水或鸡汤",
+     "miktar": 2.25,
+     "birim": "su bardağı",
+     "not": "米量的1.5倍",
+     "ad_tr": "sıcak su ya da tavuk suyu"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "食用油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "浸泡大米",
+     "anlatim": "将米浸泡在充足的温水中，加入一撮盐，静置20分钟。这样煮制时米粒不易断碎。",
+     "kontrol": "米完全浸入水中了吗？",
+     "hedef": "20分钟",
+     "bekle_dk": 20
+    },
+    {
+     "baslik": "冲洗沥干",
+     "anlatim": "淘洗大米3-4次，直到水变清澈，然后在滤勺中彻底沥干水分。",
+     "kontrol": "最后淘米的水清澈了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "炒米",
+     "anlatim": "在锅中加热融化黄油与食用油。倒入沥干的米，用中火翻炒3-4分钟，直到米粒微透、颗颗分明。米粒不应粘在锅铲上。",
+     "kontrol": "米粒是否变透明、颗颗散开？",
+     "bak": true,
+     "kurtarma": [
+      "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
+     ]
+    },
+    {
+     "baslik": "加水加盐",
+     "anlatim": "加入热水和盐（水量严格按照米量的1.5倍）。轻轻搅匀一次，之后就不要再翻动。水煮沸后立即转至最小火，盖上锅盖。",
+     "kontrol": "水开了吗？火力调到最小了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "收汁煮透",
+     "anlatim": "保持微火煮12-15分钟，直到表面出现细小的气孔、水分完全收干。期间切勿揭盖搅拌。",
+     "kontrol": "米饭表面出现小孔了吗？汤汁收干了吗？",
+     "hedef": "12-15分钟",
+     "bekle_dk": 12,
+     "bak": true,
+     "kurtarma": [
+      "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
+     ]
+    },
+    {
+     "baslik": "保温焖香",
+     "anlatim": "关火。在锅口铺上一层厨房纸巾后再盖严锅盖，静置焖15分钟。最后用叉子自下而上轻轻挑散米饭。",
+     "kontrol": "米饭粒粒分明了吗？展示给镜头看看。",
+     "hedef": "15分钟",
+     "bekle_dk": 15,
+     "bak": true
+    }
+   ]
+  },
+  {
+   "id": "fransiz-omleti",
+   "baslik": "法式欧姆蛋",
+   "alt": "厨艺进阶：外表金黄不焦、内里滑嫩、完美卷边",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#E8C860",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "20厘米不粘锅",
+    "硅胶刮刀或叉子",
+    "小碗"
+   ],
+   "alerjen": [
+    "yumurta",
+    "süt"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鸡蛋",
+     "miktar": 3,
+     "birim": "adet",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "黄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "盐",
+     "not": "少许",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "细香葱或欧芹",
+     "not": "可选",
+     "olcekleme": false,
+     "ad_tr": "frenk soğanı ya da maydanoz"
+    },
+    {
+     "ad": "黑胡椒",
+     "not": "可选",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "打散鸡蛋",
+     "anlatim": "将鸡蛋加入少许盐，用叉子打散30-40秒，直至蛋黄与蛋白完全融合、颜色均匀。不要打出大量泡沫。",
+     "kontrol": "没有残留的蛋白条絮、颜色均匀了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "热锅",
+     "anlatim": "将平底锅用中小火加热，放入黄油。待黄油起泡且泡沫开始消退、尚未上色变焦时即可。",
+     "kontrol": "黄油开始冒泡但还没有变焦变色吗？",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
+     ]
+    },
+    {
+     "baslik": "边搅拌边煎",
+     "anlatim": "倒入蛋液。用刮刀快速画小圈搅拌，同时轻轻晃动平底锅，让蛋液形成细小嫩滑的蛋碎凝块。",
+     "kontrol": "形成了细小柔软的蛋碎、表面依然湿润吗？",
+     "hedef": "30-45秒",
+     "bak": true
+    },
+    {
+     "baslik": "摊平定型",
+     "anlatim": "当表面仍稍有湿润时停止搅拌。将蛋液在锅中抹平，让底部受热定型10-15秒。底部切勿煎出焦色。",
+     "kontrol": "底部已经定型且没有焦色吗？",
+     "bak": true
+    },
+    {
+     "baslik": "卷起成形",
+     "anlatim": "将平底锅朝自己的方向倾斜，用刮刀把蛋饼的三分之一折向中间。接着将锅倾向盘子，顺势将蛋饼滑落翻卷覆盖剩余部分，使接缝朝下。",
+     "kontrol": "欧姆蛋卷好了吗，接缝在底部吗？",
+     "bak": true,
+     "kurtarma": [
+      "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
+     ]
+    },
+    {
+     "baslik": "装盘上桌",
+     "anlatim": "在表面涂上少许黄油，撒上细香葱。切开时内里应当滑嫩浓郁。",
+     "kontrol": "切开欧姆蛋，将切面展示给摄像头看。",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "内里呈奶油般半熟状态的欧姆蛋含有未全熟的鸡蛋；孕妇及免疫力较弱者请务必彻底煮熟后食用。"
+   ]
+  },
+  {
+   "id": "yumurta-haslama",
+   "baslik": "水煮蛋",
+   "alt": "厨艺进阶：溏心、半熟、全熟及轻松剥壳技巧",
+   "raf": "okul",
+   "raflar": [
+    "kahvalti"
+   ],
+   "seviye": "Çırak",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 2,
+   "renk": "#E0B040",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "小汤锅",
+    "汤匙",
+    "冰水碗"
+   ],
+   "alerjen": [
+    "yumurta"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "鸡蛋",
+     "miktar": 4,
+     "birim": "adet",
+     "not": "刚从冰箱取出的冷藏蛋",
+     "ad_tr": "yumurta"
+    },
+    {
+     "ad": "冰块和水",
+     "not": "用于准备冰水",
+     "olcekleme": false,
+     "ad_tr": "buz ve su"
+    },
+    {
+     "ad": "盐",
+     "not": "少许",
+     "olcekleme": false,
+     "ad_tr": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "烧开水",
+     "anlatim": "在小汤锅中加入足量能轻松没过鸡蛋的水并烧开。随后稍微调小火力，保持微沸状态。",
+     "kontrol": "水烧开了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "放入鸡蛋",
+     "anlatim": "用汤匙将冷藏鸡蛋逐个轻轻放入水中，避免磕碰破裂。随即开始计时。",
+     "kontrol": "鸡蛋完好无损地下锅了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
+     ]
+    },
+    {
+     "baslik": "选择熟度",
+     "anlatim": "溏心流心蛋煮6分钟：蛋白刚凝固，蛋黄呈流动状。半熟溏心蛋煮8分钟：蛋黄软嫩如啫喱。全熟蛋煮10-11分钟：蛋黄完全凝固且边缘不发青灰。",
+     "kontrol": "你想要哪种熟度？计时器设置好了吗？",
+     "hedef": "6分钟、8分钟或10-11分钟",
+     "bekle_dk": 8
+    },
+    {
+     "baslik": "浸入冰水",
+     "anlatim": "时间一到，立即将鸡蛋捞出放入冰水中浸泡2-3分钟。这样可以中止余热受热，而且更容易剥壳。",
+     "kontrol": "鸡蛋泡在冰水里了吗？",
+     "hedef": "2-3分钟",
+     "bekle_dk": 2
+    },
+    {
+     "baslik": "剥壳",
+     "anlatim": "将鸡蛋较圆的一头在台面上轻敲出裂痕，用手掌轻轻按压滚动压碎蛋壳。在流动的细水下，顺着内膜轻松揭去蛋壳。",
+     "kontrol": "蛋壳能连同薄膜一起轻松脱落吗？",
+     "bak": true
+    },
+    {
+     "baslik": "检查熟度",
+     "anlatim": "切开一颗鸡蛋，查看内部熟度。",
+     "kontrol": "蛋黄达到你期望的熟度了吗？周围有没有出现灰绿圈？",
+     "bak": true,
+     "kurtarma": [
+      "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
+     ]
+    }
+   ],
+   "guvenlik": [
+    "蛋黄流心的鸡蛋未完全熟透；孕妇、婴儿及免疫力较弱者建议食用全熟蛋。"
+   ]
+  },
+  {
+   "id": "serbest",
+   "baslik": "随心烹饪",
+   "alt": "告诉我你在做什么，大厨时刻陪伴你左右",
+   "raf": "",
+   "raflar": [],
+   "seviye": "Her seviye",
+   "sure_dk": 0,
+   "kisi": 0,
+   "renk": "#8C5A2B",
+   "malzemeler": [],
+   "adimlar": [
+    {
+     "baslik": "介绍你的料理",
+     "anlatim": "告诉大厨你正在做什么、手头有哪些食材，以及遇到了什么难题。将操作台或锅具展示在镜头前。",
+     "kontrol": "了解用户正在烹饪什么以及具体疑问。如有需要，可引导用户拉近镜头查看锅内情况或食材。"
+    },
+    {
+     "baslik": "一起下厨",
+     "anlatim": "让大厨逐步引导你。需要大厨查看某样东西时，把镜头凑近或点击“查看”按钮。",
+     "kontrol": "逐步陪伴用户完成烹饪。在需要等待的环节协助开启计时器。"
+    }
+   ]
+  }
+ ],
+ "dil": "zh"
+}
