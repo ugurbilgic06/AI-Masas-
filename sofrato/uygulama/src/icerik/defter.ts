@@ -1,6 +1,7 @@
 // Pişirme defteri, unvan ve rozetler. Saf işlevler: defter yalnız telefonda durur, sunucuya bir şey gitmez.
 
 import { m, t } from "../dil/dil";
+import { bitenDersler, OKUL_DERSLERI } from "./okul";
 
 export type DefterKaynagi = "plan" | "dolap" | "desen";
 
@@ -54,6 +55,8 @@ export type DefterOzeti = {
   /** Pişirilen farklı raf sayısı. */
   rafSayisi: number;
   kaynak: Record<DefterKaynagi, number>;
+  /** Bitirilen farklı Şef okulu dersi. */
+  okul: number;
 };
 
 export function defterOzeti(k: DefterKaydi[], simdi = Date.now()): DefterOzeti {
@@ -92,7 +95,7 @@ export function defterOzeti(k: DefterKaydi[], simdi = Date.now()): DefterOzeti {
     seri += 1;
     g = oncekiGun(g);
   }
-  return { tabak: k.length, farkli: tarifler.size, dk, seri, enUzunSeri, raf, rafSayisi: Object.keys(raf).length, kaynak };
+  return { tabak: k.length, farkli: tarifler.size, dk, seri, enUzunSeri, raf, rafSayisi: Object.keys(raf).length, kaynak, okul: bitenDersler(tarifler) };
 }
 
 // ---------- unvan ----------
@@ -129,7 +132,7 @@ export function unvan(o: DefterOzeti): UnvanDurumu {
 
 // ---------- rozetler ----------
 /** Rozet simgeleri (Simge bileşenindeki adlar). */
-export type RozetSimgesi = "tabak" | "alev" | "gunes" | "kasik" | "hamur" | "dunya" | "yildiz" | "kategori" | "dolap" | "kalem" | "takvim" | "saat";
+export type RozetSimgesi = "tabak" | "alev" | "gunes" | "kasik" | "hamur" | "dunya" | "yildiz" | "kategori" | "dolap" | "kalem" | "takvim" | "saat" | "sef" | "rozet";
 
 export type Rozet = {
   id: string;
@@ -157,6 +160,8 @@ export const ROZETLER: Rozet[] = [
   { id: "kendi", ad: t("Kendi tarifin"), aciklama: t("Kendi tarifini şefle pişir."), simge: "kalem", hedef: 1, deger: (o) => o.kaynak.desen },
   { id: "plan", ad: t("Plana sadık"), aciklama: t("Haftalık menünden beş yemek pişir."), simge: "takvim", hedef: 5, deger: (o) => o.kaynak.plan },
   { id: "saat", ad: t("Şefle bir saat"), aciklama: t("Şefle toplam 60 dakika pişir."), simge: "saat", hedef: 60, deger: (o) => o.dk },
+  { id: "ilk-ders", ad: t("İlk ders"), aciklama: t("Şef okulunda bir dersi bitir."), simge: "sef", hedef: 1, deger: (o) => o.okul },
+  { id: "mezun", ad: t("Şef okulu mezunu"), aciklama: t("Şef okulundaki bütün dersleri bitir."), simge: "rozet", hedef: OKUL_DERSLERI.length, deger: (o) => o.okul },
 ];
 
 export type RozetDurumu = { rozet: Rozet; deger: number; kazanildi: boolean; oran: number };

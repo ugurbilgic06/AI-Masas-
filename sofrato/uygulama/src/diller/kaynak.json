@@ -358,6 +358,10 @@
    "n": "ekran: ekranlar/Sor.svelte"
   },
   {
+   "k": "Bitti",
+   "n": "ekran: ekranlar/Okul.svelte"
+  },
+  {
    "k": "Boş gün kalmadı.",
    "n": "ekran: cekirdek/plan.svelte.ts"
   },
@@ -558,8 +562,16 @@
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
+   "k": "Bütün dersleri bitirdin.",
+   "n": "ekran: ekranlar/Okul.svelte"
+  },
+  {
    "k": "Bütün tarifler",
    "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Bıçak işleri",
+   "n": "ekran: icerik/okul.ts"
   },
   {
    "k": "Canlı kamera önizlemesi",
@@ -695,7 +707,35 @@
   },
   {
    "k": "Ders {0}",
-   "n": "{0} = String(i + 1).padStart(2, \"0\") · ekran: ekranlar/Mutfak.svelte"
+   "n": "{0} = String(dersSirasi(p.id) || i + 1).padSta | {0} = dersNo(d.no) · ekran: ekranlar/Mutfak.svelte, ekranlar/Okul.svelte"
+  },
+  {
+   "k": "Ders {0}: {1}",
+   "n": "{0} = dersNo(d.no); {1} = d.tarif.baslik · ekran: tasarim/bilesenler/OkulKarnesi.svelte"
+  },
+  {
+   "k": "Ders {0}: {1}, bitti",
+   "n": "{0} = dersNo(d.no); {1} = d.tarif.baslik · ekran: tasarim/bilesenler/OkulKarnesi.svelte"
+  },
+  {
+   "k": "Derse başla",
+   "n": "ekran: ekranlar/Okul.svelte, ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Derse devam et",
+   "n": "ekran: ekranlar/Okul.svelte"
+  },
+  {
+   "k": "Dersi bitirdin!",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Dersi yeniden al",
+   "n": "ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "n": "ekran: ekranlar/Okul.svelte"
   },
   {
    "k": "Destek ve iletişim",
@@ -852,6 +892,10 @@
   {
    "k": "Elindekilerle ne pişirebileceğini Dolap'a sor",
    "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Elle yoğurmak ve tabağı şık sunmak.",
+   "n": "ekran: icerik/okul.ts"
   },
   {
    "k": "Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.",
@@ -1118,6 +1162,10 @@
    "n": "ekran: icerik/defter.ts"
   },
   {
+   "k": "Hamur ve tabak",
+   "n": "ekran: icerik/okul.ts"
+  },
+  {
    "k": "Hangi malzemeler olmasın?",
    "n": "ekran: ekranlar/Onay.svelte"
   },
@@ -1188,6 +1236,10 @@
   {
    "k": "Hızlı ekle",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Isıyı okumak: yumurta, pilav ve sos.",
+   "n": "ekran: icerik/okul.ts"
   },
   {
    "k": "Işık yeterli",
@@ -1268,6 +1320,10 @@
   {
    "k": "Kapat",
    "n": "ekran: ekranlar/Sor.svelte, tasarim/bilesenler/AdimFotosu.svelte, tasarim/bilesenler/Yaprak.svelte"
+  },
+  {
+   "k": "Karnen",
+   "n": "ekran: tasarim/bilesenler/OkulKarnesi.svelte"
   },
   {
    "k": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
@@ -1410,6 +1466,10 @@
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.",
+   "n": "ekran: ekranlar/Okul.svelte"
+  },
+  {
    "k": "Kıvam tutmadı",
    "n": "ekran: icerik/acil.ts"
   },
@@ -1518,6 +1578,10 @@
    "n": "ekran: icerik/malzemeler.ts"
   },
   {
+   "k": "Mezuniyete {0} ders kaldı",
+   "n": "{0} = ozet.toplam - ozet.biten · ekran: tasarim/bilesenler/OkulKarnesi.svelte"
+  },
+  {
    "k": "Mikrofon izni olmadan şefle konuşulamaz. Telefonun ayarlarından Sofrato'ya mikrofon izni verip tekrar dene.",
    "n": "ekran: ders/sohbet.svelte.ts"
   },
@@ -1616,6 +1680,10 @@
   {
    "k": "Notu sil: {0}",
    "n": "{0} = n.metin · ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Ocak başı",
+   "n": "ekran: icerik/okul.ts"
   },
   {
    "k": "Okundu · {0} adım",
@@ -1986,6 +2054,10 @@
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
+   "k": "Sıradaki ders",
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Okul.svelte"
+  },
+  {
    "k": "Tabak",
    "n": "ekran: ekranlar/Defter.svelte"
   },
@@ -2244,6 +2316,10 @@
   {
    "k": "Toplam {0}",
    "n": "{0} = sureYazi(toplamSure) · ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Tutuş, pençe eli ve eşit doğrama.",
+   "n": "ekran: icerik/okul.ts"
   },
   {
    "k": "Tuz, baharatlar, yağ, un, şeker, salça",
@@ -2635,7 +2711,7 @@
   },
   {
    "k": "{0} dk",
-   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
+   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = d.tarif.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "{0} dk bekleme",
@@ -2891,7 +2967,11 @@
   },
   {
    "k": "{0}/{1} adım",
-   "n": "{0} = il.tamam.length; {1} = n · ekran: ekranlar/DersSonu.svelte"
+   "n": "{0} = il.tamam.length; {1} = n | {0} = d.tamam.length; {1} = d.toplam · ekran: ekranlar/DersSonu.svelte, ekranlar/Okul.svelte"
+  },
+  {
+   "k": "{0}/{1} ders",
+   "n": "{0} = ozet.biten; {1} = ozet.toplam · ekran: tasarim/bilesenler/OkulKarnesi.svelte"
   },
   {
    "k": "{0}/{1} hazır",
@@ -3038,6 +3118,10 @@
    "n": "ekran: ekranlar/DersSonu.svelte, paneller/PaylasPaneli.svelte"
   },
   {
+   "k": "İlk ders",
+   "n": "ekran: icerik/defter.ts"
+  },
+  {
    "k": "İlk tabak",
    "n": "ekran: icerik/defter.ts"
   },
@@ -3052,6 +3136,10 @@
   {
    "k": "İptal?",
    "n": "ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "İstediğin dersi yeniden alabilirsin; şef her seferinde yeni bir ayrıntıya bakar.",
+   "n": "ekran: ekranlar/Okul.svelte"
   },
   {
    "k": "İstersen ne olduğunu kısaca yaz",
@@ -3148,6 +3236,30 @@
   {
    "k": "Şef not aldı: {0}",
    "n": "{0} = d.hatirlandi · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Şef okulu",
+   "n": "ekran: ekranlar/Okul.svelte, tasarim/bilesenler/OkulKarnesi.svelte"
+  },
+  {
+   "k": "Şef okulu mezunu",
+   "n": "ekran: icerik/defter.ts, tasarim/bilesenler/OkulKarnesi.svelte"
+  },
+  {
+   "k": "Şef okulu · Ders {0}",
+   "n": "{0} = String(dersNo).padStart(2, \"0\") · ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Şef okuluna dön",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Şef okulunda bir dersi bitir.",
+   "n": "ekran: icerik/defter.ts"
+  },
+  {
+   "k": "Şef okulundaki bütün dersleri bitir.",
+   "n": "ekran: icerik/defter.ts"
   },
   {
    "k": "Şef tarifi okuyor",

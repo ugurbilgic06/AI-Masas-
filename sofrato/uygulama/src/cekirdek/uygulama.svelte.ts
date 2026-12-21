@@ -25,7 +25,7 @@ import { hafizaMetni, notuEkle } from "../icerik/hafiza";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
-export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra";
+export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra" | "okul";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
@@ -148,11 +148,14 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 }
 
 // ---------- gezinti ----------
-/** Tarif sofra ekranından açıldıysa geri tuşu oraya döner. */
+/** Tarif sofra ya da Şef okulu ekranından açıldıysa geri tuşu oraya döner. */
 let tarifDonusu: Ekran | null = null;
+const DONULEN = new Set<Ekran>(["sofra", "okul"]);
 
-export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif) {
-  if (ekran === "tarif" && (ui.ekran === "sofra" || sekmeMi(ui.ekran))) tarifDonusu = ui.ekran === "sofra" ? "sofra" : null;
+/** donus verilirse tariften geri tuşu o ekrana döner (ör. ders sonundan açılan sıradaki ders → Şef okulu). */
+export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran | null) {
+  if (ekran === "tarif" && donus !== undefined) tarifDonusu = donus;
+  else if (ekran === "tarif" && (DONULEN.has(ui.ekran) || sekmeMi(ui.ekran))) tarifDonusu = DONULEN.has(ui.ekran) ? ui.ekran : null;
   ui.panel = null;
   ui.tarif = tarif;
   ui.ekran = ekran;
@@ -227,7 +230,7 @@ export function geri() {
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
   if (ui.ekran === "tarif") return git(tarifDonusu ?? ui.sekme, null);
-  if (ui.ekran === "sofra") return git(ui.sekme, null);
+  if (ui.ekran === "sofra" || ui.ekran === "okul") return git(ui.sekme, null);
   if (ui.ekran === "hazirlik") return git("tarif");
   if (ui.ekran === "defter") return git("hesap");
   if (ui.ekran !== "mutfak") return git("mutfak");

@@ -33,6 +33,7 @@
   import { tarifFoto } from "../icerik/gorseller";
   import { rafOzetleri } from "../icerik/kesfet";
   import { raftaMi, SERBEST, yeniMi } from "../icerik/tipler";
+  import { dersSirasi } from "../icerik/okul";
   import type { Tarif } from "../icerik/tipler";
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -107,6 +108,7 @@
   let favoriListe = $derived(favoriTarifler().slice(0, 12));
   // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
   const VITRIN = ["viral", "hizli", "ev", "okul"];
+  const okulSirasi = (id: string) => dersSirasi(id) || 99;
   let raflar = $derived.by(() => {
     // Mutfak profiline uymayanlar (kaçınılan malzeme, diyet) vitrine çıkmaz; Keşfet'te hepsi görülebilir.
     const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST && profileUyar(p));
@@ -115,7 +117,10 @@
       .map((raf) => ({
         raf,
         // Yeni eklenenler (Yeni rozetli) şeridin başına; kendi aralarında katalog sırası korunur.
-        tarifler: tarifler.filter((p) => raftaMi(p, raf.id)).sort((a, b) => Number(yeniMi(b)) - Number(yeniMi(a)))
+        // Şef okulu dersleri okul sırasıyla (Ders 01, 02 ...) durur.
+        tarifler: tarifler
+          .filter((p) => raftaMi(p, raf.id))
+          .sort(raf.id === "okul" ? (a, b) => okulSirasi(a.id) - okulSirasi(b.id) : (a, b) => Number(yeniMi(b)) - Number(yeniMi(a)))
       }))
       .filter((grup) => grup.tarifler.length > 0);
   });
@@ -173,7 +178,7 @@
 
           <span class="kart-metin">
             {#if okul}
-              <span class="ders-no mono"> {t("Ders {0}", String(i + 1).padStart(2, "0"))} </span>
+              <span class="ders-no mono"> {t("Ders {0}", String(dersSirasi(p.id) || i + 1).padStart(2, "0"))} </span>
             {/if}
             <span class="kart-isim">{p.baslik}</span>
             {#if bilgi(p)}
@@ -396,12 +401,19 @@
       aria-labelledby={"raf-" + grup.raf.id}
     >
       <div class="raf-baslik">
-        <div class="raf-isim">
-          {#if okul}
-            <Simge ad="sef" boyut={28} kalinlik={1.5} />
-          {/if}
-          <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
-        </div>
+        {#if okul}
+          <div class="kategori-baslik okul-ust">
+            <div class="raf-isim">
+              <Simge ad="sef" boyut={28} kalinlik={1.5} />
+              <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
+            </div>
+            <button class="bag" onclick={() => git("okul", null)}>{t("Tümü")}</button>
+          </div>
+        {:else}
+          <div class="raf-isim">
+            <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
+          </div>
+        {/if}
         {#if grup.raf.alt}
           <p>{grup.raf.alt}</p>
         {/if}
@@ -782,6 +794,14 @@
 
   .okul .raf-baslik p {
     color: var(--kamera-ikincil);
+  }
+
+  .okul-ust {
+    align-items: center;
+  }
+
+  .okul .bag {
+    color: var(--kamera-vurgu);
   }
 
   .okul .kart-yeri {

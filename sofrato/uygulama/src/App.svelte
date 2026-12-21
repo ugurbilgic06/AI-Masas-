@@ -18,6 +18,7 @@
   import Defter from "./ekranlar/Defter.svelte";
   import Sor from "./ekranlar/Sor.svelte";
   import Sofra from "./ekranlar/Sofra.svelte";
+  import Okul from "./ekranlar/Okul.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
@@ -83,6 +84,8 @@
     <Defter />
   {:else if ekran === "sofra"}
     <Sofra />
+  {:else if ekran === "okul"}
+    <Okul />
   {/if}
 
   {#if sekme}

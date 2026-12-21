@@ -6561,6 +6561,465 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Bıçak tutuşu",
+   "alt": "Bıçağı doğru kavra, tahtayı sabitle, parmaklarını koru",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Şef bıçağı",
+    "Kesme tahtası",
+    "Nemli bez"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "havuç",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "çalışmak için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tahtayı sabitle",
+     "anlatim": "Tahtanın altına nemli bir bez ser, tahtayı tezgâhın kenarına paralel önüne koy. Bastırınca kaymamalı.",
+     "kontrol": "Tahta sabit mi, bastırınca kayıyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Sapı kavra",
+     "anlatim": "Bıçağı tutan elinin başparmağıyla işaret parmağının yan yüzü, sapın hemen önünden bıçağın iki yanını sıkıştırsın; kalan üç parmak sapı sarsın. İşaret parmağını bıçağın sırtına uzatma.",
+     "kontrol": "Başparmak ve işaret parmağı bıçağın iki yanında mı, kalan parmaklar sapı sarıyor mu?",
+     "hedef": "kıskaç tutuş",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Pençe eli",
+     "anlatim": "Öbür elinin parmak uçlarını içe kıvır, tırnakların aşağı baksın. Bıçağın yan yüzü parmak boğumlarına yaslansın; başparmak parmakların arkasında kalsın.",
+     "kontrol": "Parmak uçları içe kıvrık mı, başparmak geride mi?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Sabit taban aç",
+     "anlatim": "Havucu uzunlamasına ikiye böl, kesik yüzünü tahtaya yatır. Yuvarlak sebze tahtada yuvarlanmamalı.",
+     "kontrol": "Havuç kesik yüzü üstünde, sabit duruyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Sallayarak dilimle",
+     "anlatim": "Bıçağın ucu tahtada kalsın, sapı aşağı ve ileri indirerek dilimle. Pençe eli her kesişte biraz geri çekilir. Önce eşitlik, hız sonra gelir.",
+     "kontrol": "Bıçağın ucu tahtadan kalkıyor mu, dilimler aşağı yukarı eşit mi?",
+     "hedef": "20 eşit dilim",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Sonucu göster",
+     "anlatim": "Dilimleri tahtada yan yana diz ve kameraya yakından göster.",
+     "kontrol": "Dilimlerin kalınlığı eşit mi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Düşen bıçağı tutmaya çalışma; geri çekil.",
+    "Keskin bıçak kör bıçaktan güvenlidir; kör bıçak kayar.",
+    "Bıçağı köpüklü suyun içinde bırakma; yıka, kurula, yerine koy."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Jülyen doğrama",
+   "alt": "Kibrit çöpü inceliğinde, eşit sebze çubukları",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Şef bıçağı",
+    "Kesme tahtası",
+    "Nemli bez",
+    "Sebze soyacağı"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "havuç",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false
+    },
+    {
+     "ad": "kabak",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "isteğe bağlı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Boyla",
+     "anlatim": "Havucu soy, iki ucunu kes. 5-6 santim boyunda parçalara böl.",
+     "kontrol": "Parçalar aşağı yukarı aynı boyda mı?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Düz yüz aç",
+     "anlatim": "Parçanın bir yanından ince bir dilim keserek düz bir yüz aç, o yüzü tahtaya yatır. Artık yuvarlanmaz.",
+     "kontrol": "Parça tahtada sallanmadan duruyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "İnce dilimle",
+     "anlatim": "Pençe tutuşuyla 2-3 milimetre kalınlığında, eşit dilimler kes.",
+     "kontrol": "Dilimler 2-3 mm mi, kalınlıklar eşit mi?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Üst üste koy",
+     "anlatim": "Dilimlerden üç dördünü kenarları hizalı biçimde üst üste koy.",
+     "kontrol": "Yığın düzgün ve sabit mi?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Çubuk kes",
+     "anlatim": "Yığını yine 2-3 milimetre aralıkla uzunlamasına keserek ince çubuklara ayır.",
+     "kontrol": "Çubuklar kibrit çöpü inceliğinde ve eşit mi?",
+     "hedef": "2×2 mm çubuklar",
+     "bak": true
+    },
+    {
+     "baslik": "Sonucu göster",
+     "anlatim": "Çubukları tahtaya bir avuç hâlinde yay, kameraya yakından göster.",
+     "kontrol": "Kalınlık ve boy eşit mi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Parmak uçlarını hiçbir zaman bıçağın önüne uzatma.",
+    "Kısa kalan son parçayı bitirmeye zorlama; artığı çorbaya ayır."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Beşamel sos",
+   "alt": "Topaksız ve ipeksi: tereyağı, un ve süt",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Küçük tencere",
+    "Tel çırpıcı",
+    "Tahta kaşık"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "tereyağı",
+     "miktar": 30,
+     "birim": "g"
+    },
+    {
+     "ad": "un",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "silme"
+    },
+    {
+     "ad": "süt",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "oda sıcaklığında"
+    },
+    {
+     "ad": "tuz, karabiber, muskat",
+     "not": "göz kararı",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tereyağını erit",
+     "anlatim": "Tencereyi kısık-orta ateşe koy, tereyağını erit. Köpürsün ama renk almasın.",
+     "kontrol": "Tereyağı eridi mi, rengi açık mı?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Unu kavur",
+     "anlatim": "Unu ekle, tahta kaşıkla sürekli karıştırarak 1-2 dakika kavur. Çiğ un kokusu gitmeli, renk açık kalmalı.",
+     "kontrol": "Un ve yağ pürüzsüz bir macun oldu mu, rengi açık sarı mı?",
+     "hedef": "1-2 dk",
+     "bak": true
+    },
+    {
+     "baslik": "Sütü azar azar ekle",
+     "anlatim": "Telle çırparken sütün üçte birini ekle. Koyulaşıp pürüzsüzleşince kalanını iki seferde ekle; her seferinde iyice çırp.",
+     "kontrol": "Topak var mı? Çırpıcı tencerenin dibini ve kenarlarını dolaşıyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Kıvamına getir",
+     "anlatim": "Ateşi kıs, sürekli karıştırarak 3-4 dakika pişir. Sos kaşığın arkasını kaplamalı.",
+     "kontrol": "Kaşığın arkasına parmakla çizgi çekince çizgi kapanmıyor mu?",
+     "hedef": "3-4 dk",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Tatlandır",
+     "anlatim": "Tuz, karabiber ve bir tutam muskat ekle, karıştır ve tadına bak.",
+     "kontrol": "Tuzu yerinde mi?"
+    },
+    {
+     "baslik": "Akışını göster",
+     "anlatim": "Kaşıkla biraz alıp yavaşça geri dök; akışını kameraya göster.",
+     "kontrol": "Sos parlak ve pürüzsüz akıyor mu, topak var mı?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kaynayan beşamel sıçrar; yüzünü tencereden uzak tut, karıştırırken uzun saplı kaşık kullan."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Hamur yoğurma",
+   "alt": "Mayalı hamuru elle yoğur, pencere testini geç",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş kap",
+    "Tezgâh ya da büyük tahta",
+    "Hamur kazıyıcı (varsa)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "un",
+     "miktar": 250,
+     "birim": "g"
+    },
+    {
+     "ad": "ılık su",
+     "miktar": 160,
+     "birim": "ml"
+    },
+    {
+     "ad": "kuru maya",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "tuz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı"
+    },
+    {
+     "ad": "zeytinyağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Topla",
+     "anlatim": "Unu, mayayı ve tuzu kapta karıştır. Suyu ve yağı ekle, kuru un kalmayana dek elinle topla.",
+     "kontrol": "Kapta kuru un kaldı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Tezgâha al",
+     "anlatim": "Hamuru tezgâha al. Un serpmeden başla; ilk dakikalarda yapışması normal.",
+     "kontrol": "Hamur tezgâhta mı, eller hazır mı?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "İt, katla, çevir",
+     "anlatim": "Avucunun topuğuyla hamuru ileri doğru it, geri katla, çeyrek tur çevir. Kolunun ağırlığını kullanarak bu ritmi sürdür.",
+     "kontrol": "Avuç topuğuyla mı itiyor, parmak uçlarıyla mı? Hamur her seferinde katlanıp çevriliyor mu?",
+     "hedef": "8-10 dk",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Pencere testi",
+     "anlatim": "Ceviz büyüklüğünde bir parça kopar, parmaklarınla yavaşça gerdir. Yırtılmadan ışık geçirecek kadar inceliyorsa hamur hazır.",
+     "kontrol": "Parça yırtılmadan ince bir zar oluyor mu?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Top yap",
+     "anlatim": "Kenarlarını alta toplayarak hamura pürüzsüz bir top şekli ver. Yağlanmış kaba koy, üstünü ört; ılık yerde iki katına çıkana dek mayalanır.",
+     "kontrol": "Hamurun üstü pürüzsüz ve gergin mi?",
+     "hedef": "iki katı (yaklaşık 1 saat)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Tabağa sunum",
+   "alt": "Yükseklik, renk ve boşlukla şık bir tabak",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş, düz ve sade bir tabak",
+    "Kaşık",
+    "Kâğıt havlu",
+    "Maşa ya da çatal"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "tavuk ya da patates",
+     "not": "pişmiş; evde ne pişirdiysen o da olur",
+     "olcekleme": false
+    },
+    {
+     "ad": "maydanoz ya da dereotu",
+     "not": "birkaç dal",
+     "olcekleme": false
+    },
+    {
+     "ad": "yoğurt",
+     "not": "isteğe bağlı; sos için",
+     "olcekleme": false
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tabağı seç",
+     "anlatim": "Yemeğe göre büyük, düz ve sade bir tabak seç. Tabağın yaklaşık üçte biri boş kalacak.",
+     "kontrol": "Tabak temiz mi, yemeğe göre yeterince büyük mü?",
+     "bak": true
+    },
+    {
+     "baslik": "Ana öğeyi yerleştir",
+     "anlatim": "Ana öğeyi tabağın ortasının biraz önüne, sana bakan tarafa koy. Tabağın kenarına dayanmasın.",
+     "kontrol": "Ana öğe önde mi, kenara değmiyor mu?",
+     "bak": true
+    },
+    {
+     "baslik": "Yükseklik ver",
+     "anlatim": "Pilav ya da püreyi kaşıkla toplu bir öbek yap, ana öğeyi ona yasla. Yükseklik tabağı canlandırır.",
+     "kontrol": "Tabakta yükseklik var mı, her şey yassı mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Renk ve tek sayı",
+     "anlatim": "Sebze ya da garnitürü tek sayıda, üç ya da beş parça yerleştir. Yeşilliği en son, az ve yemekte olan bir otla koy.",
+     "kontrol": "Renk dengesi var mı, garnitür tek sayıda mı?",
+     "bak": true
+    },
+    {
+     "baslik": "Sosu kontrollü koy",
+     "anlatim": "Sosu yemeğin üstüne dökme. Kaşığın arkasıyla yanına bir damla koyup çekerek iz bırak ya da altına ince bir yatak yap.",
+     "kontrol": "Sos dağınık mı, kontrollü mü?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Kenarı temizle ve göster",
+     "anlatim": "Tabağın kenarını nemli kâğıt havluyla sil. Tabağı kameraya biraz yukarıdan ve önden göster.",
+     "kontrol": "Kenarlar temiz mi, tabakta nefes alan bir boşluk var mı?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Kendi yemeğin",
    "alt": "Ne pişirdiğini söyle, şef yanında olsun",

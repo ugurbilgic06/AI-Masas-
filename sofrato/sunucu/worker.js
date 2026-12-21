@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.11.0";
+const SURUM = "0.12.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -404,8 +404,21 @@ ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.gor ? gorSefNotu(tarif.gor) : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+`}${tarif.raf === OKUL ? okulMetni(tarif) : ""}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.gor ? gorSefNotu(tarif.gor) : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
+
+// ---------- Şef okulu: teknik ders kipi ----------
+// Raf "okul" tarifleri birer teknik derstir (bıçak tutuşu, doğrama, omlet, pilav, beşamel, hamur, tabağa sunum).
+// Şef sonuçtan çok tekniğe bakar: tutuş, el ve parmak konumu, hız, ısı ve kıvam; gördüğünü yerinde, tek tek düzeltir.
+const OKUL = "okul";
+const okulMetni = (tarif) => `Bu bir ŞEF OKULU dersi (${tarif.baslik}): amaç yemekten çok tekniği öğretmek. Ders kipi:
+- Her adımda önce tekniği bir iki kısa cümleyle tarif et, sonra kullanıcının yapmasını iste ve ellerini izle.
+- Kameradan tutuşa, el ve parmak konumuna, bıçağın açısına, hıza ve ritme, ateşe ve kıvama bak. Bir seferde tek şeyi düzelt: önce iyi olanı kısaca söyle, sonra tek somut düzeltme ver (örnek: "İşaret parmağını bıçağın sırtından al, yandan kavra.").
+- Eller ya da tezgâh görünmüyorsa veya kare bulanıksa tahmin etme: telefonu tezgâhın karşısına yaslamasını, ellerini kadraja almasını iste ya da yakin_cekim_iste aracını çağır.
+- Hızdan önce doğruluk ve güvenlik gelir. Kullanıcı hızlanınca tutuş ya da pençe eli bozuluyorsa yavaşlamasını iste.
+- Adımın kontrolünü gözünle doğrulamadan adimi_tamamla çağırma. Kullanıcı zorlanırsa adımı küçük parçalara böl, bir kez daha dene ve ilerlemesini öv.
+- Ders bitince öğrendiğini tek cümleyle özetle ve bu tekniği hangi yemeklerde kullanacağını söyle.
+`;
 
 // ---------- Şefe sor: pişirmeden önce sesle ne pişireceğine karar verme ----------
 // Kamera kapalı, yalnız ses. Şef katalogdan uyan tarifleri ekrana getirir (tarifleri_goster), kullanıcı seçince açar
@@ -2833,6 +2846,8 @@ export class Oturum extends DurableObject {
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. ${tarif.sofra.yemekler.length} yemeği${tarif.sofra.servis ? ` saat ${tarif.sofra.servis} servisine` : ""} birlikte yetiştireceğinizi söyle, telefonu tezgâhı ve ocağı görecek şekilde yerleştirmesini iste, sonra ilk adımı kısaca anlat.`
         : tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
+        : tarif.raf === OKUL
+        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. Bugünkü dersin ${tarif.baslik} olduğunu ve ellerine bakıp tekniğini yerinde düzelteceğini söyle. Telefonu tezgâhın karşısına, ellerini ve tahtayı görecek şekilde yaslamasını iste; sonra şu anki adımı kısaca anlat.`
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
       else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu.${o.dondu > 0 ? " Kullanıcı bu arada uygulamadan uzak kaldı." : ""} Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
@@ -2927,7 +2942,7 @@ export class Oturum extends DurableObject {
           if (x.name === "adimi_tamamla") {
             const yeni = o.adim + 1;
             if (yeni >= tarif.adimlar.length) {
-              cikti = { durum: "tarif_bitti", mesaj: tarif.sofra ? "Sofradaki bütün yemeklerin adımları tamamlandı. Çalışan zamanlayıcı varsa onları bitir; kullanıcıyı tebrik et, servis sırası için kısa bir öneri ver ve sofrayı kameraya göstermesini iste." : "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
+              cikti = { durum: "tarif_bitti", mesaj: tarif.sofra ? "Sofradaki bütün yemeklerin adımları tamamlandı. Çalışan zamanlayıcı varsa onları bitir; kullanıcıyı tebrik et, servis sırası için kısa bir öneri ver ve sofrayı kameraya göstermesini iste." : tarif.raf === OKUL ? "Dersin bütün adımları tamamlandı. Kullanıcıyı tebrik et, bu derste en iyi yaptığı şeyi ve bir sonraki sefere tek bir ipucunu söyle; sonucu kameraya göstermesini iste." : "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
               o.adim = tarif.adimlar.length - 1;
               gecmisEkle("uyg", "Bütün adımlar tamamlandı.");
               gonder({ type: "sofrato.arac", ad: "tarif_bitti" });
@@ -3701,10 +3716,20 @@ async function ceviriBaslat(env, istek) {
   const tumu = (Array.isArray(istek.diller) && istek.diller.length ? istek.diller : Object.keys(DILLER)).filter((d) => DILLER[d]);
   const grupBoyu = Math.max(1, Number(istek.grup) || CEVIRI_GRUP[tur] || 40);
   const diller = tumu.slice(0, grupBoyu);
+  const kaynak = await ceviriKaynak(tur);
+  let parcalar = ceviriParcalari(tur, kaynak);
+  // Yalnız seçili tarifler (ör. yeni eklenen dersler): parçalar yalnız onlardan kurulur ve bu işe özgü sıralarla
+  // (zaman damgası × 100 + sıra) saklanır. Dosya kurulurken bütün parçalar anahtarlarıyla birleştiği için öteki
+  // tariflerin çevirileri yerinde kalır; aynı tarif yeniden çevrilirse en yeni parça geçerli olur.
+  let taban = 0;
+  if (tur === "tarif" && Array.isArray(istek.tarifler) && istek.tarifler.length) {
+    const secili = new Set(istek.tarifler.map(String));
+    parcalar = ceviriParcalari("tarif", { raflar: [], tarifler: (kaynak.tarifler || []).filter((t) => secili.has(t.id)) }).slice(1);
+    if (!parcalar.length) return { ok: false, neden: "seçili tarif katalogda yok", tur };
+    taban = (istek.taban ??= Math.floor(Date.now() / 1000) * 100);
+  }
   if (tumu.length > grupBoyu)
     await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, 'ceviri_sira', ?)").bind(Date.now(), JSON.stringify({ ...istek, diller: tumu.slice(grupBoyu) })).run();
-  const kaynak = await ceviriKaynak(tur);
-  const parcalar = ceviriParcalari(tur, kaynak);
   // Arayüzde yalnız hedef sözlükte eksik olanlar gider (artımlı).
   const istekler = [];
   for (const dil of diller) {
@@ -3715,7 +3740,7 @@ async function ceviriBaslat(env, istek) {
       const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
       liste = ceviriParcalari("arayuz", { metinler: eksik });
     }
-    liste.forEach((p, i) => istekler.push({ custom_id: `${tur}|${dil}|${i}`, body: ceviriGovde(tur, dil, p) }));
+    liste.forEach((p, i) => istekler.push({ custom_id: `${tur}|${dil}|${taban + i}`, body: ceviriGovde(tur, dil, p) }));
   }
   if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", tur, diller };
   const sonuc = [];
@@ -3893,7 +3918,7 @@ async function ceviriKur(env, tur, diller) {
   const kaynak = await ceviriKaynak(tur);
   const eksik = [];
   for (const dil of diller) {
-    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`${tur}|${dil}|%`).all();
+    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ? ORDER BY zaman").bind(`${tur}|${dil}|%`).all();
     const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
     let yol;
     let veri;

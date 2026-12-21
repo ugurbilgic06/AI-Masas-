@@ -24,6 +24,7 @@
   import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
   import { desenMi, etiketAdi } from "../icerik/tipler";
+  import { dersSirasi } from "../icerik/okul";
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
   import {
@@ -69,12 +70,18 @@
     !bitti && (ilerleme.adim > 0 || ilerleme.tamam.length > 0)
   );
 
+  // Şef okulu dersi: başlığın üstünde ders numarası, düğmede "Derse başla".
+  let dersNo = $derived(dersSirasi(p.id));
   let eylem = $derived(
     bitti
-      ? t("Yeniden pişir")
+      ? dersNo
+        ? t("Dersi yeniden al")
+        : t("Yeniden pişir")
       : basladi
         ? t("{0}. adımdan devam et", sira + 1)
-        : t("Şefle pişir")
+        : dersNo
+          ? t("Derse başla")
+          : t("Şefle pişir")
   );
 
   let bilgiler = $derived.by(() => {
@@ -142,6 +149,9 @@
 
     <article class="sayfa">
       <header class="tarif-baslik">
+        {#if dersNo}
+          <p class="ders-etiketi mono">{t("Şef okulu · Ders {0}", String(dersNo).padStart(2, "0"))}</p>
+        {/if}
         <h1 class="h1">{p.baslik}</h1>
         {#if p.alt}
           <p>{p.alt}</p>
@@ -432,6 +442,16 @@
 </div>
 
 <style>
+  /* .tarif-baslik p kuralını ezer: küçük, vurgu renginde üst etiket. */
+  .tarif-baslik .ders-etiketi {
+    margin: 0 auto 7px;
+    color: var(--vurgu-yazi);
+    font-size: 13px;
+    font-weight: 720;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
   .tarif {
     display: flex;
     flex-direction: column;

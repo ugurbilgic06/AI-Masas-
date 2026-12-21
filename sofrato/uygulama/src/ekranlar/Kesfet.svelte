@@ -297,7 +297,7 @@
                 type="button"
                 class={["kategori", { bos: ozet.sayi === 0 }]}
                 disabled={ozet.sayi === 0}
-                onclick={() => kategoriSec(ozet.raf.id)}
+                onclick={() => (ozet.raf.id === "okul" ? git("okul", null) : kategoriSec(ozet.raf.id))}
               >
                 {#if ozet.sayi > 0}
                   <span

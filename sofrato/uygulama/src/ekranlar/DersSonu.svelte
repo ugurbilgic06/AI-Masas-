@@ -10,6 +10,9 @@
   import type { Sonuc } from "../ders/motor.svelte";
   import { kayitAc, kayitBul, puanVer, rozetBul, unvanDurumu } from "../cekirdek/defter.svelte";
   import { kaydet, kayit } from "../cekirdek/uygulama.svelte";
+  import { okulOzeti, sonrakiDers } from "../cekirdek/okul.svelte";
+  import { okulDersiMi } from "../icerik/okul";
+  import OkulKarnesi from "../tasarim/bilesenler/OkulKarnesi.svelte";
 
   const s = ders.sonuc as Sonuc;
   const p = ders.tarif;
@@ -26,13 +29,16 @@
   const teklif = $derived(kota && !aboneMi() && satisMumkun());
   const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
 
+  // Şef okulu dersi bitince: başlık, küçük karne (ilk kez bitirilen dersin damgası basılır) ve sıradaki ders.
+  const okulDersi = !!p && s.tarifBitti && okulDersiMi(p.id);
+
   const baslik = $derived.by(() => {
     if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
     if (s.kod === "izin") return t("Kamera izni gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
     if (engel) return t("Pişirme durdu.");
-    if (s.tarifBitti) return t("Afiyet olsun!");
+    if (s.tarifBitti) return okulDersi ? t("Dersi bitirdin!") : t("Afiyet olsun!");
     if (acil) return t("Umarım yemeğin kurtuldu.");
     if (s.ilerlenen > 0) return t("{0} adım ilerledin.", s.ilerlenen);
     if (s.sureDk > 0) return t("Şefle {0} dakika pişirdin.", s.sureDk);
@@ -72,6 +78,10 @@
     kayit.rozet_gorulen = [...new Set([...(kayit.rozet_gorulen ?? []), ...yeniRozetler.map((r) => r.id)])];
     kaydet();
   }
+
+  const okul = okulDersi ? okulOzeti() : null;
+  const sonraki = okulDersi ? sonrakiDers(p?.id) : null;
+  const ilkKez = !!okul && !!defterKaydi && okul.dersler.find((d) => d.tarif.id === p?.id)?.bitti === kayitBul(defterKaydi.id)?.zaman;
 
   // Acil şef bitince (kopma, izin ve duraklatma dışında) aynı 3 dakikayı yinelemek yerine şefle serbest pişirmeye geçilir.
   const acilDevam = acil && !["izin", "baglanti", "arka_plan"].includes(s.kod);
@@ -188,6 +198,12 @@
       </section>
     {/if}
 
+    {#if okul}
+      <div class="okul-karnesi">
+        <OkulKarnesi ozet={okul} kucuk yeni={ilkKez ? (p?.id ?? null) : null} />
+      </div>
+    {/if}
+
     {#if defterKaydi}
       <section class="defter" aria-labelledby="defter-baslik">
         <h3 class="h3" id="defter-baslik"><Simge ad="defter" boyut={19} />{t("Defterine eklendi")}</h3>
@@ -260,7 +276,14 @@
 
   {#if !(teklif && p)}
     <div class="alt-alan">
-      {#if s.tarifBitti && p}
+      {#if okulDersi}
+        {#if sonraki}
+          <button class="dugme" onclick={() => sonraki && git("tarif", sonraki.tarif, "okul")}>
+            {t("Sıradaki ders")}<Simge ad="ileri" boyut={24} />
+          </button>
+        {/if}
+        <button class={["dugme", { ince: !!sonraki }]} onclick={() => git("okul", null)}>{t("Şef okuluna dön")}</button>
+      {:else if s.tarifBitti && p}
         <button class="dugme" onclick={() => paylasimAc(p, s.kare)}> {t("Tabağını paylaş")}<Simge ad="paylas" boyut={24} />
         </button>
         <button class="dugme ince" onclick={() => git("mutfak")}>{t("Yeni tarif seç")}</button>
@@ -549,6 +572,10 @@
     color: var(--ikincil);
     font-size: 15px;
     line-height: 1.5;
+  }
+
+  .okul-karnesi {
+    margin-top: 20px;
   }
 
   .rozetler {
