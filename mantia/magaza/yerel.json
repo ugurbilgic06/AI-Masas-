@@ -1,5 +1,5 @@
 {
-  "_not": "Mantia mağaza sayfalarının yerel dilleri (Avrupa ilk dalga). Kaynak liste.en.json; Gemini 3.8 Flash ile çevrildi (21 Ara 2026), elle düzeltildi. Açıklamalarda dolar fiyatı yok (fiyatlar mağazada ülkeye göre). Uzunluklar denetle.mjs ile denetlenir. asc ve play: mağazanın yerel kodu; ayni_kullan: aynı metnin konduğu ek yerel kodlar.",
+  "_not": "Mantia mağaza sayfalarının yerel dilleri (Avrupa ilk dalga; Türkçe 21 Ara 12.25 kararıyla, Türkiye mağazası kapalı). Kaynak liste.en.json; Gemini 3.8 Flash ile çevrildi (21 Ara 2026), elle düzeltildi. Açıklamalarda dolar fiyatı yok (fiyatlar mağazada ülkeye göre). Uzunluklar denetle.mjs ile denetlenir. asc ve play: mağazanın yerel kodu; ayni_kullan: aynı metnin konduğu ek yerel kodlar.",
   "diller": {
     "de": {
       "asc": "de-DE", "play": "de-DE",
@@ -239,6 +239,26 @@
         "mantia_plus_aylik": { "ad": "Mantia Plus", "aciklama": "20 liveminutter per måned og daglige tolkninger" },
         "mantia_dk_15": { "ad": "15 minutter", "aciklama": "15 liveminutter med guide som aldri utløper" },
         "mantia_dk_45": { "ad": "45 minutter", "aciklama": "45 liveminutter med guide som aldri utløper" }
+      }
+    },
+    "tr": {
+      "asc": "tr", "play": "tr-TR",
+      "ad": "Mantia: Astroloji & Tarot",
+      "alt_baslik": "Kahve fincanı & doğum haritası",
+      "tanitim_metni": "Kahve fincanını, tarot kartlarını, I Ching paralarını ya da avucunu kameraya göster; doğum haritanı bilen canlı yapay zekâ rehberinle konuş.",
+      "anahtar_sozcukler": "kahve falı,el falı,telve,günlük burç,yükselen,numeroloji,i ching,vedik,çin burcu,ay burcu,uyum,retro",
+      "aciklama": "Mantia, gökyüzü ve çevrendeki semboller için canlı bir okuma arkadaşı. Kameranı kahve fincanına, çay yapraklarına, tarot kartlarına, I Ching paralarına ya da avucuna çevir; rehberin seninle birlikte bakar ve gerçek bir sohbette sesli olarak yorumlar.\n\nKAMERA VE SESLE CANLI OKUMALAR\n• Türk, Yunan, Ermeni ve Arap geleneğinden kahve fincanı ve çay yaprağı okumaları\n• Kendi destenle tarot ya da kartları Mantia çeksin\n• Üç parayla, çizgi çizgi I Ching\n• Kalp, akıl, hayat ve kader çizgilerinle el falı\n• Gökyüzünde neler olup bittiğine dair doğum haritası ve numeroloji sohbetleri\nRehberini seç: sıcacık Selene, ayakları yere basan Orion ya da oyunbaz Nova. Rehberin haritanı bilir, bulduğu sembolleri ve kartları kaydeder, defterine kısa bir özet bırakır. Önceki okumalarını hatırlar; defterindeki her okumaya kaldığın yerden devam edebilirsin.\nBir okumayı, günlük burç yorumunu, bir uyum sonucunu ya da haritanı hikâye kartı olarak WhatsApp, Instagram, TikTok, Facebook veya X'te paylaş.\n\nHARİTAN, ÜÇ AÇIDAN\n• Placidus evleri ve açılarıyla Batı doğum haritası\n• Ay burcun ve nakşatranla Vedik (yıldızsal) harita\n• Çin burcu ve BaZi / Saju dört sütun\n• Numeroloji ve doğduğun gecenin gökyüzü, kaydedebileceğin bir yıldız haritası olarak\nHaritalar telefonunda hesaplanır.\n\nHER GÜN GÖKYÜZÜN\n• Her burç için ücretsiz günlük burç yorumu\n• Ay evreleri, retrolar ve kendi haritana dokunan transitler\n• Plus ya da Pro ile: kendi haritana göre yazılan günlük yorum, sevgilin, arkadaşların ve ailenle tam uyum okumaları\n\nPLANLAR VE DAKİKALAR\nHaritaların, günlük burç yorumu, yıldız haritası ve defterin ücretsiz; kısa bir canlı okumayı da ücretsiz deneyebilirsin. Mantia Plus ayda 20, Mantia Pro ayda 60 canlı dakika içerir; ikisi de aylık ya da yıllık alınabilir. 15 ve 45 dakikalık ek paketlerin süresi dolmaz. Güncel fiyatlar uygulamada ve mağazada gösterilir.\n\nAbonelikler, geçerli dönemin bitiminden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. Aboneliklerini istediğin zaman hesap ayarlarından yönetebilir ya da iptal edebilirsin.\n\nLÜTFEN DİKKAT\nMantia eğlence ve kendini keşfetmek içindir. Okumalar geleceği önceden bildirmez; tıbbi, hukuki, mali ya da psikolojik tavsiye değildir. Rehberler yapay zekâ sesleridir; gerçek kişi ya da medyum değildir. Kamera görüntüleri yalnız canlı okuma sırasında yapay zekâya gider ve sunucularımızda saklanmaz. Mantia 18 yaş ve üzeri yetişkinler içindir ve her ülkede sunulmaz.\n\nKullanım Koşulları: https://mantia.vardan.systems/terms\nGizlilik Politikası: https://mantia.vardan.systems/privacy",
+      "yenilikler": "Mantia'ya hoş geldin.",
+      "play_baslik": "Mantia: Astroloji & Tarot",
+      "play_kisa": "Fincanını, kartlarını ya da avucunu haritanı bilen canlı YZ rehberine göster.",
+      "grup_adi": "Mantia üyeliği",
+      "urunler": {
+        "mantia_pro_yillik": { "ad": "Mantia Pro, yıllık", "aciklama": "Ayda 60 canlı dakika, yıllık ödeme" },
+        "mantia_pro_aylik": { "ad": "Mantia Pro", "aciklama": "Ayda 60 canlı dakika ve günlük yorumlar" },
+        "mantia_plus_yillik": { "ad": "Mantia Plus, yıllık", "aciklama": "Ayda 20 canlı dakika, yıllık ödeme" },
+        "mantia_plus_aylik": { "ad": "Mantia Plus", "aciklama": "Ayda 20 canlı dakika ve günlük yorumlar" },
+        "mantia_dk_15": { "ad": "15 dakika", "aciklama": "Süresi dolmayan 15 canlı rehber dakikası" },
+        "mantia_dk_45": { "ad": "45 dakika", "aciklama": "Süresi dolmayan 45 canlı rehber dakikası" }
       }
     }
   }

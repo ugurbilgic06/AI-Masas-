@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.0";
+const SURUM = "0.4.1";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -90,10 +90,11 @@ const KISA_YOL = {
   "/sources": "/sources.html",
 };
 
-// Rehberin konuştuğu ve arayüzün çevrildiği diller. Kaynak dil İngilizce; Türkçe sürüm yok (Türkiye kapalı).
+// Rehberin konuştuğu ve arayüzün çevrildiği diller. Kaynak dil İngilizce. Türkçe arayüz yurt dışındaki Türkçe konuşanlar
+// için var (Mirac 21 Ara 12.25); Türkiye'de uygulama ve satış kapalı kalır.
 const DILLER = {
   en: "English", es: "Spanish (neutral, friendly to Latin America and Spain)", pt: "Portuguese (Brazil)", de: "German", fr: "French (France)",
-  it: "Italian", nl: "Dutch", pl: "Polish", ro: "Romanian", el: "Greek", bg: "Bulgarian", hr: "Croatian", sr: "Serbian (Latin script)",
+  it: "Italian", nl: "Dutch", pl: "Polish", ro: "Romanian", tr: "Turkish", el: "Greek", bg: "Bulgarian", hr: "Croatian", sr: "Serbian (Latin script)",
   sl: "Slovenian", mk: "Macedonian", sq: "Albanian", bs: "Bosnian", hy: "Armenian", cs: "Czech", sk: "Slovak", hu: "Hungarian",
   sv: "Swedish", da: "Danish", nb: "Norwegian Bokmål", fi: "Finnish", lt: "Lithuanian", lv: "Latvian", et: "Estonian", uk: "Ukrainian",
   ru: "Russian", ka: "Georgian", ca: "Catalan", ja: "Japanese", ko: "Korean", "zh-Hant": "Chinese (Traditional, Taiwan)", th: "Thai",
@@ -2432,7 +2433,7 @@ const CEVIRI_TALIMAT = (dil) =>
   '(English {"one":"{0} card","other":"{0} cards"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
   'A source without a placeholder is always a plain string with no placeholders, even if it starts with a number (for example "1 reading" is a plain string). ' +
   "Glossary: Mantia, Plus, Pro, Mantia Plus and Mantia Pro stay as they are; Placidus stays as it is; the guide names Selene, Orion and Nova stay. Use the established astrology terms of the target language for signs, planets, houses, aspects (conjunction, trine, square...), Ascendant, Midheaven, retrograde, transit, nakshatra, dasha, BaZi, Day Master, Nine Star Ki and Life Path; tarot card names as published in that language; I Ching hexagram names in their usual translation. " +
-  "Register: the warm, calm voice of a popular consumer app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). Readings are for reflection and entertainment; never sound fearful or certain. " +
+  "Register: the warm, calm voice of a popular consumer app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je, Turkish sen; Japanese polite です/ます; Korean 해요체). Turkish: a reading is 'okuma', the guide is 'rehber', the journal is 'defter', the coffee cup is 'kahve fincanı'; Palm reading is 'El falı'. Readings are for reflection and entertainment; never sound fearful or certain. " +
   "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, placeholders like {0} and line breaks exactly.";
 const CEVIRI_PARCA = 120;
 const CEVIRI_GRUP = 40;

@@ -2,7 +2,8 @@
 // gelir, sözlükte yoksa İngilizce kalır. Sözlükler src/diller/<kod>.json (sunucudaki toplu çeviri işi üretir;
 // kaynak listesi src/diller/kaynak.json, `npm run metinler` çıkarır). Yalnız seçili dil yüklenir; dil değişince
 // uygulama yeniden açılır, bu yüzden t() modül düzeyinde de güvenle çağrılır (main.ts sözlüğü önce yükler).
-// Türkçe sürüm yok: Türkiye'de falcılık suç (677 sayılı kanun), uygulama orada yayınlanmaz.
+// Türkçe arayüz yurt dışındaki Türkçe konuşanlar için var (Mirac 21 Ara 12.25). Türkiye'de falcılık suç (677 sayılı
+// kanun): uygulama orada yayınlanmaz, sunucu Türkiye'den gelen bağlantıyı kapalı ülke sayar.
 
 export type DilKodu = (typeof DILLER)[number]["kod"];
 
@@ -17,6 +18,7 @@ export const DILLER = [
   { kod: "nl", ad: "Nederlands" },
   { kod: "pl", ad: "Polski" },
   { kod: "ro", ad: "Română" },
+  { kod: "tr", ad: "Türkçe" },
   { kod: "ru", ad: "Русский" },
   { kod: "uk", ad: "Українська" },
   { kod: "he", ad: "עברית" },

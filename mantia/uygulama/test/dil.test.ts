@@ -11,7 +11,7 @@ describe("dil", () => {
     expect(dilEslestir("zh-Hans-CN")).toBeNull();
     expect(dilEslestir("iw")).toBe("he");
     expect(dilEslestir("no")).toBe("nb");
-    expect(dilEslestir("tr-TR")).toBeNull();
+    expect(dilEslestir("tr-TR")).toBe("tr");
     expect(dilEslestir("xx")).toBeNull();
   });
 
