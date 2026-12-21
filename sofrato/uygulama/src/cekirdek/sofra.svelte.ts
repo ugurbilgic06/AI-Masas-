@@ -120,18 +120,18 @@ export const servisZamani = (): Date => new Date(etkinServis(kayit.sofra?.servis
 /** 0 bugün, 1 yarın … */
 export const servisGunu = (): number => Math.max(0, Math.round((bugunBasi(servisZamani()) - bugunBasi()) / 864e5));
 
-/** "Bugün 20.00", "Yarın 13.30", "Cumartesi 19.00". */
-export function servisYazisi(): string {
-  const d = servisZamani();
-  const g = servisGunu();
-  const gun = g === 0 ? t("Bugün") : g === 1 ? t("Yarın") : new Intl.DateTimeFormat(yerel(), { weekday: "long" }).format(d);
-  return `${gun} ${saatDakika(d)}`;
-}
-
-/** Ana sayfa ve haftalık menüdeki Sofra kur kartının alt yazısı. */
+/** Ana sayfa ve haftalık menüdeki Sofra kur kartının alt yazısı. Gün cümlenin içinde geçtiği için her durum ayrı
+ * yazı: "Bugün"/"Yarın" etiketi araya konunca İngilizcede "serving at Tomorrow 08:00 PM" çıkıyordu. */
 export function sofraOzeti(): string {
   const n = sofraTarifleri().length;
-  return n ? t("{0} yemek, servis {1}", n, servisYazisi()) : t("Misafir, yılbaşı, bayram: 2-4 yemek tek planda.");
+  if (!n) return t("Misafir, yılbaşı, bayram: 2-4 yemek tek planda.");
+  const d = servisZamani();
+  const g = servisGunu();
+  const saat = saatDakika(d);
+  if (g === 0) return t("{0} yemek, servis bugün {1}", n, saat);
+  if (g === 1) return t("{0} yemek, servis yarın {1}", n, saat);
+  const gunAdi = new Intl.DateTimeFormat(yerel(), { weekday: "long" }).format(d);
+  return t("{0} yemek, servis {1} {2}", n, gunAdi, saat);
 }
 
 export function servisGunuSec(gun: number) {

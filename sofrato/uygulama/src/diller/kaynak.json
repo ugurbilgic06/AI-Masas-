@@ -519,7 +519,7 @@
   },
   {
    "k": "Bugün",
-   "n": "ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Plan.svelte"
+   "n": "ekran: cekirdek/yardimci.ts, ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Bugün menüde",
@@ -2503,7 +2503,7 @@
   },
   {
    "k": "Yarın",
-   "n": "ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Sofra.svelte"
+   "n": "ekran: cekirdek/yardimci.ts, ekranlar/Sofra.svelte, paneller/GunSecPaneli.svelte"
   },
   {
    "k": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
@@ -2978,8 +2978,16 @@
    "n": "ekran: icerik/olcu.ts"
   },
   {
-   "k": "{0} yemek, servis {1}",
-   "n": "{0} = n; {1} = servisYazisi() · ekran: cekirdek/sofra.svelte.ts"
+   "k": "{0} yemek, servis bugün {1}",
+   "n": "{0} = n; {1} = saat · ekran: cekirdek/sofra.svelte.ts"
+  },
+  {
+   "k": "{0} yemek, servis yarın {1}",
+   "n": "{0} = n; {1} = saat · ekran: cekirdek/sofra.svelte.ts"
+  },
+  {
+   "k": "{0} yemek, servis {1} {2}",
+   "n": "{0} = n; {1} = gunAdi; {2} = saat · ekran: cekirdek/sofra.svelte.ts"
   },
   {
    "k": "{0} yıldız",

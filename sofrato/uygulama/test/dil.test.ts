@@ -3,6 +3,7 @@ import { dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
 import { listeYaz, uyumsuzlukMetni } from "../src/icerik/profil";
 import { sadelestir } from "../src/icerik/kesfet";
 import { etiketAdi } from "../src/icerik/tipler";
+import { saatDakika } from "../src/cekirdek/yardimci";
 
 afterEach(() => dilKur("tr", {}));
 
@@ -29,6 +30,14 @@ describe("dil", () => {
     expect(t("{0} adım", 1)).toBe("1 step");
     expect(t("{0} adım", 5)).toBe("5 steps");
     expect(t("Bilinmeyen")).toBe("Bilinmeyen");
+  });
+
+  it("saat: Türkçede noktalı, 12 saatlik yerelde başta sıfır yok", () => {
+    const d = new Date(2026, 11, 22, 20, 0);
+    expect(saatDakika(d)).toBe("20.00");
+    expect(saatDakika(new Date(2026, 11, 22, 9, 5))).toBe("09.05");
+    dilKur("en", {});
+    expect(saatDakika(d).replace(/\s/g, " ")).toBe("8:00 PM");
   });
 
   it("tb yalnız <b> bırakır", () => {

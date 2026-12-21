@@ -155,9 +155,19 @@ export function gunAdi(z: Date, simdi: Date): string {
   return z.toLocaleDateString(yerel(), { weekday: "long" });
 }
 
-/** Saat ve dakika: Türkçede "18.30", diğer dillerde yerel biçim ("6:30 PM", "18:30"). */
+const saatBicimi = new Map<string, Intl.DateTimeFormat>();
+
+/** Saat ve dakika: Türkçede "18.30", diğer dillerde yerel biçim ("6:30 PM", "18:30"). 12 saatlik yerellerde saat
+ * başında sıfır olmaz ("08:00 PM" değil "8:00 PM"); 24 saatliklerde kalır ("09.00"). */
 export function saatDakika(d: Date): string {
-  const s = d.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" });
+  const yer = yerel();
+  let b = saatBicimi.get(yer);
+  if (!b) {
+    const dongu = new Intl.DateTimeFormat(yer, { hour: "numeric" }).resolvedOptions().hourCycle;
+    b = new Intl.DateTimeFormat(yer, { hour: dongu === "h11" || dongu === "h12" ? "numeric" : "2-digit", minute: "2-digit" });
+    saatBicimi.set(yer, b);
+  }
+  const s = b.format(d);
   return turkceMi() ? s.replace(":", ".") : s;
 }
 
