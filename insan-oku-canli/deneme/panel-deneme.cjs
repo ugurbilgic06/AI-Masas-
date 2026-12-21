@@ -1,4 +1,4 @@
-// Panel özeti denemesi (0.3.4, 2. sürüm 0.3.5): yerel wrangler dev (PANEL_IP=127.0.0.1) ile.
+// Panel özeti denemesi (0.3.4, 2. sürüm 0.3.5, yeni kapısı 0.3.6): yerel wrangler dev (PANEL_IP=127.0.0.1) ile.
 // Sayım kuralları: tekil cihaz/gün, yokla=1, web, oztest cihazı ve test- üyeliği sayılmaz; ilk=1 ilk görülen sayılır.
 // 2. sürüm için yerel D1'e örnek prova satırları yazılır ve sonda silinir (WRANGLER ortam değişkeni wrangler yolunu verir).
 const { execFileSync } = require("child_process");
@@ -90,7 +90,23 @@ const ozet = (ip, ek = "") => fetch(`${TABAN}/api/panel-ozet${ek}`, { headers: i
   const b2v = g2[34] || {};
   const b1 = (await (await ozet("127.0.0.1")).json()).gunler.find((g) => g.gun === gun()) || {};
   yaz("v2: aktif 1. sürümle aynı", b2v.aktif && b2v.aktif.ios === b1.ios && b2v.aktif.android === b1.android, JSON.stringify(b2v.aktif));
-  yaz("v2: yeni ölçülüyor (ilk gönderildi) ve 1. sürümle aynı", b2v.yeni && b2v.yeni.ios === b1.ilk_ios && b2v.yeni.android === b1.ilk_android, JSON.stringify(b2v.yeni));
+  // 0.3.6: "yeni" yalnız ayardaki yeni_ios / yeni_android gününden itibaren sayılır (ilk gelse de ayar boşken null)
+  yaz("v2: yeni ayar boşken null (ilk gelse de)", b2v.yeni === null, JSON.stringify(b2v.yeni));
+  const ayarla = (alanlar) => fetch(`${TABAN}/yonetim/ayar?kod=yerel`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const bugunV2 = async () => ((await v2()).gunler || [])[34] || {};
+  await ayarla({ yeni_ios: gun(), yeni_android: gun() });
+  const y1 = await bugunV2();
+  yaz("v2: yeni ayarlanınca 1. sürümün ilk sayısıyla aynı", y1.yeni && y1.yeni.ios === b1.ilk_ios && y1.yeni.android === b1.ilk_android, JSON.stringify(y1.yeni));
+  await ayarla({ yeni_ios: gun(Date.now() + 86400e3), yeni_android: "-" });
+  const y2 = await bugunV2();
+  yaz("v2: başlangıcı yarın olan ve boşaltılan platform null", y2.yeni === null, JSON.stringify(y2.yeni));
+  await ayarla({ yeni_ios: gun() });
+  const y3 = await bugunV2();
+  yaz("v2: tek platform açıkken öteki null", y3.yeni && Number.isInteger(y3.yeni.ios) && y3.yeni.android === null, JSON.stringify(y3.yeni));
+  await ayarla({ yeni_ios: "yarin" });
+  const y4 = await bugunV2();
+  yaz("v2: tarih biçimi bozuk ayar boşalır", y4.yeni === null, JSON.stringify(y4.yeni));
+  await ayarla({ yeni_ios: "-", yeni_android: "-" });
   const kb0 = kocBugun(k0), kb1 = kocBugun(k1);
   yaz("v2: koç kişi +2, prova +3, dakika +3", kb1.kisi - kb0.kisi === 2 && kb1.adet - kb0.adet === 3 && Math.abs(kb1.dakika - kb0.dakika - 3) < 0.05, `${JSON.stringify(kb0)} → ${JSON.stringify(kb1)}`);
   yaz("v2: ekip_dahil ve adlar", k1.ekip_dahil === true && typeof k1.adlar?.koc === "string" && k1.adlar.koc.length <= 30, JSON.stringify(k1.adlar));

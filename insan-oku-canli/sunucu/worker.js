@@ -12,9 +12,11 @@
 //        başına /api/hak'a gelen tekil cihaz (iOS/Android), ilk görülen cihaz ve başlayan prova sayısı. Tekil sayım günün
 //        rastgele tuzuyla cihaz özetinden yapılır; özetler ve tuz gün bitince silinir, yalnız sayılar kalır.
 // 0.3.5: panel özeti 2. sürüm (?v=2): son 35 gün; aktif, yeni (ölçülemiyorsa null), koç kullanımı (kişi, prova, dakika).
+// 0.3.6: 2. sürümde "yeni" ayardaki yeni_ios / yeni_android gününden sayılır (ilk=1 gönderen uygulama mağazada
+//        yayına girdikten sonraki gün); öncesi null. TestFlight ve simülatör kurulumları "yeni"yi ölçülmüş göstermez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.5";
+const SURUM = "0.3.6";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -53,6 +55,11 @@ const VARSAYILAN = {
   // Öneri belgesi (Mirac 20 Ara planı onayladı): Yeni Zelanda biyometri kodu ve ABD eyalet yasaları yüzünden
   // hukuk görüşüne kadar kapalı. Yalnız uygulama yolunu kapatır (deneme kodları açık). '-' ile boşaltılır.
   kapali_ulkeler: "NZ,US",
+  // Vardan paneli (0.3.6): "yeni" sayısının geçerli olduğu ilk Türkiye günü (YYYY-AA-GG), platform başına. İlk açılışı
+  // bildiren (ilk=1) uygulama sürümü o mağazada yayına girdikten SONRAKİ gün yazılır; boşsa yeni null ('-' boşaltır).
+  // Böylece eski sürümü indirenler varken TestFlight ve simülatör kurulumları "yeni"yi ölçülmüş göstermez.
+  yeni_ios: "",
+  yeni_android: "",
 };
 
 const MESAJ = {
@@ -819,15 +826,15 @@ async function panelVeri(env) {
 // eskiden yeniye; ölçülmeyen alan null, 0 ölçülmüş sıfırdır. olcum_bas: ölçümün başladığı gün (panel_gun'un ilk günü,
 // o gün yarım ölçülmüştür); öncesindeki günlerde alanlar null.
 // aktif: uygulamanın /api/hak'a sorduğu tekil cihaz (iOS/Android). Web yok: sitedeki koç yalnız ekip kodlarıyla açılır.
-// yeni: uygulamanın ilk=0|1 gönderdiği günlerden itibaren; öncesi null. Kayıt bu sunucuda tutulmaz (oyun sunucusunda):
-// alan yok. kullanim.koc: uygulamadan başlayan provalar; kisi tekil cihaz, adet prova, dakika bir ondalıkla.
+// yeni (0.3.6): ilk=1 gönderen tekil cihaz; platform başına ayardaki yeni_ios / yeni_android gününden itibaren, öncesi
+// ve ayar boşken null. Kayıt bu sunucuda tutulmaz (oyun sunucusunda): alan yok. kullanim.koc: uygulamadan başlayan provalar; kisi tekil cihaz, adet prova, dakika bir ondalıkla.
 // Ekibin gerçek telefondaki denemeleri ayrılamaz: ekip_dahil true (oztest cihazı ve test- üyeliği yine sayılmaz).
 const PANEL_GUN_SAYISI = 35;
 const PANEL_ADLAR = { koc: "Beden Dili Koçu" };
 async function panelVeri2(env) {
   const simdi = Date.now();
   const ilkGun = gun(simdi - (PANEL_GUN_SAYISI - 1) * 86400e3);
-  const [satirlar, provalar, bas] = await env.DB.batch([
+  const [[satirlar, provalar, bas], a] = await Promise.all([env.DB.batch([
     env.DB.prepare("SELECT gun, ios, android, ilk_ios, ilk_android, ilk_olcum FROM panel_gun WHERE gun >= ?").bind(ilkGun),
     env.DB.prepare(
       "SELECT strftime('%Y-%m-%d', basla / 1000 + 10800, 'unixepoch') AS gun, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, " +
@@ -835,8 +842,9 @@ async function panelVeri2(env) {
         "AND COALESCE(cihaz, '') NOT LIKE 'oztest%' AND COALESCE(hesap, '') NOT LIKE 'test-%' GROUP BY 1"
     ).bind(Date.parse(ilkGun + "T00:00:00+03:00")),
     env.DB.prepare("SELECT MIN(gun) AS g FROM panel_gun"),
-  ]);
+  ]), merkez(env).ayarlar()]);
   const olcumBas = (bas.results || [])[0]?.g || null;
+  const yeniBas = { ios: a.yeni_ios || "", android: a.yeni_android || "" };
   const pg = new Map((satirlar.results || []).map((r) => [r.gun, r]));
   const koc = new Map((provalar.results || []).map((r) => [r.gun, r]));
   const gunler = [];
@@ -845,10 +853,12 @@ async function panelVeri2(env) {
     const olculdu = !!olcumBas && g >= olcumBas;
     const p = pg.get(g);
     const k = koc.get(g);
+    const yeniPf = (pf) => (olculdu && yeniBas[pf] && g >= yeniBas[pf] ? p?.["ilk_" + pf] || 0 : null);
+    const yi = yeniPf("ios"), ya = yeniPf("android");
     gunler.push({
       gun: g,
       aktif: olculdu ? { ios: p?.ios || 0, android: p?.android || 0 } : null,
-      yeni: p?.ilk_olcum ? { ios: p.ilk_ios, android: p.ilk_android } : null,
+      yeni: yi === null && ya === null ? null : { ios: yi, android: ya },
       kullanim: { koc: olculdu ? { kisi: k?.kisi || 0, adet: k?.adet || 0, dakika: Math.round((k?.sn || 0) / 6) / 10 } : null },
     });
   }
@@ -1028,6 +1038,7 @@ export class Merkez extends DurableObject {
     if (yeni.web_surum === "-") a.web_surum = "";
     if (yeni.kodlar === "-") a.kodlar = "";
     if (yeni.kapali_ulkeler === "-") a.kapali_ulkeler = "";
+    for (const k of ["yeni_ios", "yeni_android"]) if (yeni[k] === "-" || !/^(\d{4}-\d{2}-\d{2})?$/.test(a[k] || "")) a[k] = "";
     a.kodlar = kodlariYaz(kodlariCoz(a.kodlar));
     await this.ctx.storage.put("ayarlar", a);
     const { kodlar, ...gorunen } = a;

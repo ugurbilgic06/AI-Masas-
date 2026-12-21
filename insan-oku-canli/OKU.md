@@ -194,7 +194,7 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
 - Ek paket ürünleri (`com.insanoku.app.canli10`, `com.insanoku.app.canli30`) iki mağazada ve RevenueCat'te.
 - Canlı hoca NZ ve ABD'de hukuk görüşüne kadar kapalı.
 
-## Vardan paneli özeti (sunucu 0.3.4, 2. sürüm 0.3.5)
+## Vardan paneli özeti (sunucu 0.3.4, 2. sürüm 0.3.5, yeni kapısı 0.3.6)
 
 - `GET /api/panel-ozet`: yalnız `CF-Connecting-IP` 178.105.28.169 (esystems, IPv4) olan isteğe yanıt verir; başka IP ve
   POST bilinmeyen yol gibi 404 alır. Anahtar yok. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur:
@@ -213,10 +213,14 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
   "yeni":{"ios","android"}|null,"kullanim":{"koc":{"kisi","adet","dakika"}}}],"adlar":{"koc":"Beden Dili Koçu"}}`.
   Son 35 Türkiye günü, eskiden yeniye, her gün bir satır; `olcum_bas` (panel_gun'un ilk günü, o gün yarım) öncesinde
   `aktif` ve `kullanim.koc` null. `aktif` = 1. sürümün ios/android sayısı (web yok: sitedeki koç yalnız ekip koduyla
-  açılır). `yeni` = `ilk_*` (ölçülmeyen gün null). `kayit` alanı yok: oyuncu kaydı oyun sunucusunda. `kullanim.koc`:
+  açılır). `yeni` (0.3.6) = `ilk=1` gönderen tekil cihaz, platform başına ayardaki `yeni_ios` / `yeni_android`
+  gününden (YYYY-AA-GG) itibaren; öncesi ve ayar boşken null (`{"ios":3,"android":null}` olabilir). Ayar, ilk açılışı
+  bildiren uygulama sürümü (1.2.1) o mağazada yayına girdikten SONRAKİ gün yazılır: `{"is":"ayar","ayar":{"yeni_ios":
+  "<gün>"}}` ('-' boşaltır). Böylece eski sürümü indirenler varken TestFlight ve simülatör kurulumları "yeni"yi
+  ölçülmüş göstermez. `kayit` alanı yok: oyuncu kaydı oyun sunucusunda. `kullanim.koc`:
   o gün uygulamadan (ios/android) başlayan provalar; `kisi` tekil cihaz, `adet` prova, `dakika` `sure_sn` toplamı
   (bir ondalık); `oztest` cihazı ve `test-` üyeliği sayılmaz. Ekibin gerçek telefondaki denemeleri ayrılamaz:
   `ekip_dahil: true`. Bölüm anahtarı `[a-z0-9_]{2,30}`, en çok 12 bölüm, `adlar` Türkçe ≤30 harf.
 - Canlıdan örnek: `iste` `{"is":"panel_ozet"}` (2. sürüm için `"v":2`) → `kayit` `tur='panel_ozet'`.
-  Göç: `sunucu/goc-panel.sql`. Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`, 27 kontrol; örnek
+  Göç: `sunucu/goc-panel.sql`. Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`, 31 kontrol; örnek
   provaları `WRANGLER` ile yerel D1'e yazar ve siler).
