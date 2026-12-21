@@ -334,6 +334,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Bir notaya dokun: yerini gör, sesini duy.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
+  },
+  {
    "k": "Bir sorun oldu. Tekrar dene.",
    "n": "ekran: ders/alistirma.svelte.ts"
   },
@@ -451,7 +455,7 @@
   },
   {
    "k": "Buldun, biraz tut",
-   "n": "ekran: ders/BulPaneli.svelte"
+   "n": "ekran: ders/BulPaneli.svelte, tasarim/bilesenler/SapResmi.svelte"
   },
   {
    "k": "Bunlar da sana uygun",
@@ -1154,6 +1158,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Kesik çizgiler ara (koma) perdeleridir.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
+  },
+  {
    "k": "Keskin, tiz ses.",
    "n": "ekran: muzik/vurmali.ts"
   },
@@ -1319,7 +1327,7 @@
   },
   {
    "k": "Notayı çal ve tut",
-   "n": "ekran: ders/BulPaneli.svelte"
+   "n": "ekran: ders/BulPaneli.svelte, tasarim/bilesenler/SapResmi.svelte"
   },
   {
    "k": "Notu sil",
@@ -1378,12 +1386,28 @@
    "n": "ekran: muzik/vurmali.ts"
   },
   {
+   "k": "Parmaklar: 1 işaret, 2 orta, 3 yüzük, 4 serçe",
+   "n": "ekran: ekranlar/Ders.svelte, tasarim/bilesenler/ElResmi.svelte"
+  },
+  {
+   "k": "Parmağını gövdeye doğru kaydır.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
+  },
+  {
+   "k": "Parmağını sapın başına doğru kaydır.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
+  },
+  {
    "k": "Pedal",
    "n": "ekran: muzik/vurmali.ts"
   },
   {
    "k": "Pedala bas ve bırak.",
    "n": "ekran: muzik/vurmali.ts"
+  },
+  {
+   "k": "Perde telinin hemen gerisine bas.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
   },
   {
    "k": "Pes",
@@ -1452,6 +1476,10 @@
   {
    "k": "Sana uygun {0} enstrüman",
    "n": "{0} = sonuc.length · ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Sarı çubuk parmağının şimdiki yerini gösterir.",
+   "n": "ekran: tasarim/bilesenler/SapResmi.svelte"
   },
   {
    "k": "Satın alma tamamlanamadı. Biraz sonra tekrar dene.",
@@ -1704,6 +1732,10 @@
   {
    "k": "Teller",
    "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Teller: dokun, adını gör, sesini duy",
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Tellere dokunmak",
@@ -2078,6 +2110,10 @@
    "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "{0} boş",
+   "n": "{0} = ozel · ekran: muzik/sap.ts"
+  },
+  {
    "k": "{0} dakika",
    "n": "{0} = dk · ekran: tasarim/bilesenler/Teklif.svelte"
   },
@@ -2178,6 +2214,18 @@
    "n": "{0} = c.etiket · ekran: ekranlar/Koleksiyon.svelte"
   },
   {
+   "k": "{0} teli",
+   "n": "{0} = tel · ekran: muzik/sap.ts"
+  },
+  {
+   "k": "{0} teli boş",
+   "n": "{0} = tel · ekran: muzik/sap.ts"
+  },
+  {
+   "k": "{0} teli, {1}. parmak",
+   "n": "{0} = tel; {1} = k.parmak · ekran: muzik/sap.ts"
+  },
+  {
    "k": "{0} uzun notada perde oynadı",
    "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
   },
@@ -2223,11 +2271,15 @@
   },
   {
    "k": "{0}. tel boş",
-   "n": "{0} = tel · ekran: tasarim/bilesenler/AkorSekli.svelte"
+   "n": "{0} = no | {0} = tel · ekran: muzik/sap.ts, tasarim/bilesenler/AkorSekli.svelte"
+  },
+  {
+   "k": "{0}. tel {1}. perde",
+   "n": "{0} = no; {1} = k.perde · ekran: muzik/sap.ts"
   },
   {
    "k": "{0}. tel {1}. perde, {2}. parmak",
-   "n": "{0} = tel; {1} = c; {2} = parmaklar[i] · ekran: tasarim/bilesenler/AkorSekli.svelte"
+   "n": "{0} = no; {1} = k.perde; {2} = k.parmak | {0} = tel; {1} = c; {2} = parmaklar[i] · ekran: muzik/sap.ts, tasarim/bilesenler/AkorSekli.svelte"
   },
   {
    "k": "{0}. tel çalınmaz",

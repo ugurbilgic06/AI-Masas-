@@ -4,7 +4,17 @@
   import { t } from "../../dil/dil";
   import type { AkorSekli } from "../../icerik/tipler";
 
-  let { ad, sekil, solak = false, durum, boyut = 132 }: { ad: string; sekil: AkorSekli; solak?: boolean; durum?: "dogru" | "yakin" | "yanlis" | "sessiz"; boyut?: number } = $props();
+  type Props = {
+    ad: string;
+    sekil: AkorSekli;
+    solak?: boolean;
+    durum?: "dogru" | "yakin" | "yanlis" | "sessiz";
+    /** Şu an çalınan akor (örnek, birlikte, sen çal). */
+    etkin?: boolean;
+    boyut?: number;
+  };
+
+  let { ad, sekil, solak = false, durum, etkin = false, boyut = 132 }: Props = $props();
 
   const perdeler = $derived(sekil.perde.split(""));
   const parmaklar = $derived(sekil.parmak.split(""));
@@ -32,7 +42,7 @@
   );
 </script>
 
-<figure class={["sekil", durum]} style:width="{boyut}px">
+<figure class={["sekil", durum, { etkin }]} style:width="{boyut}px">
   <figcaption>{ad}</figcaption>
   <svg viewBox="0 0 {W} {H}" role="img" aria-label="{ad}: {aciklama}">
     <line x1={x0} x2={x1} y1={y0} y2={y0} class="esik" />
@@ -115,6 +125,11 @@
     font-size: 10.5px;
     font-weight: 700;
     text-anchor: middle;
+  }
+
+  .etkin {
+    border-color: var(--vurgu-ustu);
+    box-shadow: 0 0 0 3px var(--vurgu);
   }
 
   .dogru {

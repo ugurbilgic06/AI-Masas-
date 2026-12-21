@@ -38,6 +38,27 @@ def yer(enst, *konumlar):
     return "; ".join(parca)
 
 
+def sap(enst, notalar, yerler):
+    """Aynı nota iki telde çalınabiliyorsa dersin seçtiği yer (uygulamadaki sap resmi; yoksa eşiğe en yakın yer).
+    yerler: {"D2": "3:5"} ya da notalarla aynı sırada liste ("-" seçilmemiş). "3:5" 3. tel 5. perde, "5:2:2" sonda parmak;
+    bağlamada "alt:5" (yarım ses). Çıktı "tel sırası:yarım ses[:parmak]"; sıra akorttaki gibi 0'dan. Akorttan denetlenir."""
+    t = teller(enst)
+    n = notalar.split()
+    liste = [yerler.get(x, "-") for x in n] if isinstance(yerler, dict) else yerler
+    assert len(liste) == len(n), (enst, notalar)
+    cikti = []
+    for nota, k in zip(n, liste):
+        if k == "-":
+            cikti.append("-")
+            continue
+        tel, perde, *parmak = k.split(":")
+        i = {"alt": 0, "orta": 1, "ust": 2}[tel] if not tel.isdigit() else len(t) - int(tel)
+        assert midi(t[i]) + int(perde) == midi(nota), f"{enst}: {nota} {k} tutmuyor ({t[i]})"
+        cikti.append(":".join([str(i), perde, *parmak]))
+    assert any(x != "-" for x in cikti), (enst, notalar, "boş konum")
+    return " ".join(cikti)
+
+
 AKOR_ARALIK = {"": [0, 4, 7], "m": [0, 3, 7], "7": [0, 4, 7, 10], "m7": [0, 3, 7, 10], "maj7": [0, 4, 7, 11], "sus2": [0, 2, 7], "sus4": [0, 5, 7], "5": [0, 7]}
 
 
@@ -101,7 +122,7 @@ def akort(baslik, anlatim, kontrol, kurtarma, bak="Hangi burguyu çevirdiği ve 
     return {"tur": "akort", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu, "hedef": {}}
 
 
-def nota(baslik, notalar, anlatim, kontrol, kurtarma, tempo=60, sureler=None, yer=None, eslik=None, bak=None, ipucu=None):
+def nota(baslik, notalar, anlatim, kontrol, kurtarma, tempo=60, sureler=None, yer=None, eslik=None, bak=None, ipucu=None, konum=None):
     n = notalar.split()
     for x in n:
         if x != "-":
@@ -111,6 +132,9 @@ def nota(baslik, notalar, anlatim, kontrol, kurtarma, tempo=60, sureler=None, ye
     h = {"notalar": notalar, "tempo": tempo}
     if sureler:
         h["sureler"] = sureler
+    if konum:
+        assert len(konum.split()) == len(n), baslik
+        h["konum"] = konum
     if yer:
         h["yer"] = yer
     if eslik:
@@ -118,10 +142,13 @@ def nota(baslik, notalar, anlatim, kontrol, kurtarma, tempo=60, sureler=None, ye
     return {"tur": "nota", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu, "hedef": h}
 
 
-def bul(baslik, notalar, anlatim, kontrol, kurtarma, yer=None, bak=None, ipucu=None):
+def bul(baslik, notalar, anlatim, kontrol, kurtarma, yer=None, bak=None, ipucu=None, konum=None):
     for x in notalar.split():
         midi(x)
     h = {"notalar": notalar}
+    if konum:
+        assert len(konum.split()) == len(notalar.split()), baslik
+        h["konum"] = konum
     if yer:
         h["yer"] = yer
     return {"tur": "bul", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu, "hedef": h}
@@ -136,15 +163,32 @@ def akor(baslik, akorlar, anlatim, kontrol, kurtarma, olcu=4, vurus="A A A A", t
     return {"tur": "akor", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu, "hedef": h}
 
 
-def ritim(baslik, vurus, anlatim, kontrol, kurtarma, tempo=60, olcu=4, tel=None, bak=None, ipucu=None):
+def resim(akorlar=None, notalar=None, konum=None, birlikte=False):
+    """Ritim ve serbest alıştırmada ekrandaki resim (akor şekilleri ya da sapta notalar); ritimde örnek ses de bundan çalar.
+    Birden çok nota her ölçüde sırayla, birlikte=True ise aynı anda çalınır."""
+    assert bool(akorlar) != bool(notalar)
+    for x in (akorlar or "").split():
+        akor_sinif(x)
+    for x in (notalar or "").split():
+        midi(x)
+    r = {"akorlar": akorlar, "notalar": notalar, "konum": konum, "birlikte": birlikte or None}
+    return {k: v for k, v in r.items() if v}
+
+
+def ritim(baslik, vurus, anlatim, kontrol, kurtarma, tempo=60, olcu=4, tel=None, bak=None, ipucu=None, resim=None):
     h = {"vurus": vurus, "tempo": tempo, "olcu": olcu}
     if tel:
         h["tel"] = tel
+    if resim:
+        h["resim"] = resim
     return {"tur": "ritim", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu, "hedef": h}
 
 
-def serbest(baslik, anlatim, kontrol, sure_sn=60, bak=None, ipucu=None):
-    return {"tur": "serbest", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": None, "ipucu": ipucu, "hedef": {"sure_sn": sure_sn}}
+def serbest(baslik, anlatim, kontrol, sure_sn=60, bak=None, ipucu=None, resim=None):
+    h = {"sure_sn": sure_sn}
+    if resim:
+        h["resim"] = resim
+    return {"tur": "serbest", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": None, "ipucu": ipucu, "hedef": h}
 
 
 def tekrarla(s, n):
@@ -217,12 +261,12 @@ ders("gitar", 1, "Gitarla tanış: tutuş ve boş teller", "Meet the guitar: pos
          "Raporda altı nota da doğru sırada; zamanlama ortalaması 100 ms'nin altında.",
          "Komşu tel de çınlıyorsa vuruşu küçült: pena teli geçip bir sonraki telin üstünde dursun.",
          tempo=60, yer=yer("gitar", "E2@6:0", "A2@5:0", "D3@4:0", "G3@3:0", "B3@2:0", "E4@1:0"),
-         bak="Pena tek teli mi geçiyor, komşu tele çarpıyor mu; sol el tellere değmiyor mu.", ipucu="Mi La Re Sol Si Mi"),
+         bak="Pena tek teli mi geçiyor, komşu tele çarpıyor mu; sol el tellere değmiyor mu."),
     ritim("Metronomla düz vuruş", "A A A A",
           "6. teli (kalın Mi) metronomla birlikte her vuruşta bir kez aşağı çal. Dört ölçü boyunca hızlanma ya da yavaşlama olmasın; ayağınla tempoyu tutmak işe yarar.",
           "Raporda 16 vuruşun en az 14'ü zamanında (±80 ms).",
           "Hızlanıyorsan metronomun sesini aç ve içinden 'bir, iki, üç, dört' say.",
-          tempo=60, olcu=4, tel="6. tel (Mi) boş", bak="Ayağıyla ya da başıyla tempo tutuyor mu; vuruş bilekten mi."),
+          tempo=60, olcu=4, tel="6. tel (Mi) boş", resim=resim(notalar="E2"), bak="Ayağıyla ya da başıyla tempo tutuyor mu; vuruş bilekten mi."),
 ])
 
 ders("gitar", 2, "İlk akor: Mi minör (Em)", "First chord: E minor (Em)", "Sol el parmak uçları ve ilk akor", 12, [
@@ -235,7 +279,7 @@ ders("gitar", 2, "İlk akor: Mi minör (Em)", "First chord: E minor (Em)", "Sol 
          "Orta parmağını 5. telin 2. perdesine, yüzük parmağını 4. telin 2. perdesine koy. Önce 5. teli, sonra 4. teli ayrı ayrı çal; ikisi de net çınlasın.",
          "Raporda Si ve Mi doğru, net (boğuk ya da vızıltılı değil).",
          "Vızıltı varsa parmağı perde teline yaklaştırıp biraz daha bastır. Boğuksa parmak komşu tele değiyordur, parmağı dikleştir.",
-         tempo=60, yer=yer("gitar", "B2@5:2", "E3@4:2"), bak="Orta parmak 5. telde, yüzük 4. telde mi; parmaklar perdenin gerisinde mi."),
+         tempo=60, yer=yer("gitar", "B2@5:2", "E3@4:2"), konum=sap("gitar", "B2 E3", ["5:2:2", "4:2:3"]), bak="Orta parmak 5. telde, yüzük 4. telde mi; parmaklar perdenin gerisinde mi."),
     akor("Em: dört aşağı vuruş", "Em",
          "Parmakların yerindeyken altı telin hepsini yukarıdan aşağı tek hareketle çal. Her vuruşta bir kez aşağı; akor çınlamayı sürdürsün.",
          "Raporda Em tanındı ve altı tel de net; vuruşların en az %80'i zamanında.",
@@ -248,7 +292,7 @@ ders("gitar", 2, "İlk akor: Mi minör (Em)", "First chord: E minor (Em)", "Sol 
          olcu=4, vurus="A A A A", tempo=60, tekrar=4, yer=sekilYaz("gitar", "Em")),
     serbest("Em ile kendi ritmin",
             "Em akorunu bir dakika boyunca istediğin gibi çal: yavaş, hızlı, yumuşak, güçlü. Tek bir akorla bile müzik yapılabildiğini duy.",
-            "Öğrenci bir dakika durmadan çaldı; akor net."),
+            "Öğrenci bir dakika durmadan çaldı; akor net.", resim=resim(akorlar="Em")),
 ])
 
 ders("gitar", 3, "La minör (Am) ve ilk geçiş", "A minor (Am) and your first chord change", "Üç parmaklı akor ve Em'den Am'ye geçiş", 12, [
@@ -269,7 +313,7 @@ ders("gitar", 3, "La minör (Am) ve ilk geçiş", "A minor (Am) and your first c
          olcu=2, vurus="A A", tempo=60, tekrar=4),
     serbest("Em ve Am ile çal",
             "İki akoru istediğin sırayla ve ritimle çal; metronoma uy. Hüzünlü bir hava çıktığını fark et: iki akor da minör.",
-            "Öğrenci iki akor arasında durmadan geçebildi."),
+            "Öğrenci iki akor arasında durmadan geçebildi.", resim=resim(akorlar="Em Am")),
 ])
 
 ders("gitar", 4, "Do (C) ve Sol (G) majör", "C and G major", "İki majör akor ve ortak parmakla geçiş", 14, [
@@ -310,18 +354,18 @@ ders("gitar", 5, "Re majör (D) ve vuruş deseni", "D major and a strumming patt
           "Kol bir sarkaç gibi hep hareket etsin: vuruşta aşağı, aradaki 've'de yukarı. Yukarı vuruşta yalnız ince üç dört teli geçmen yeter.",
           "Raporda vuruşların en az %80'i zamanında, aşağı ve yukarı vuruşlar eşit aralıklı.",
           "Yukarı vuruşlar erken geliyorsa içinden 'bir ve iki ve' say; kol hiç durmasın.",
-          tempo=60, olcu=4, tel="Em akoru", bak="Kol sürekli hareket ediyor mu; yukarı vuruşta bilek mi çalışıyor."),
+          tempo=60, olcu=4, tel="Em akoru", resim=resim(akorlar="Em"), bak="Kol sürekli hareket ediyor mu; yukarı vuruşta bilek mi çalışıyor."),
     ritim("En çok kullanılan desen", DESEN,
           "Desen: aşağı, (boş), aşağı yukarı, (boş) yukarı, aşağı yukarı. Boş yerde de kol hareket eder ama telleri geçmez.",
           "Raporda desenin vuruşlarının en az %80'i zamanında ve tempo sabit.",
           "Desen karışıyorsa önce yalnız aşağı vuruşları çal, sonra yukarıları ekle.",
-          tempo=70, olcu=4, tel="Em akoru"),
+          tempo=70, olcu=4, tel="Em akoru", resim=resim(akorlar="Em")),
     akor("G D Em C desenle", "G D Em C",
          "Bu dört akorluk dizi sayısız popüler şarkının iskeletidir. Her akorda bir ölçü desen çal.",
          "Raporda dört akor doğru; desen çoğunlukla korunuyor.",
          "Geçişte desen bozuluyorsa her ölçünün son yukarı vuruşunu boş tel olarak bırak ve o anda akoru değiştir.",
          olcu=4, vurus=DESEN, tempo=70, tekrar=2),
-    serbest("Dizi senin", "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.", "Öğrenci desenle birlikte akor değiştirebiliyor."),
+    serbest("Dizi senin", "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.", "Öğrenci desenle birlikte akor değiştirebiliyor.", resim=resim(akorlar="G D Em C")),
 ])
 
 ders("gitar", 6, "İlk ezgi: Neşeye Övgü", "First melody: Ode to Joy", "Tek notayla ezgi çalmak", 12, [
@@ -338,7 +382,7 @@ ders("gitar", 6, "İlk ezgi: Neşeye Övgü", "First melody: Ode to Joy", "Tek n
     nota("Tamamı, biraz daha hızlı", f"{ODE_1} {ODE_2}", "İki cümleyi arka arkaya, tempo 80'de çal.",
          "Raporda 30 notanın en az 26'sı doğru, tempo sabit.", "Hızda hata artıyorsa 70'e in; iki temiz turdan sonra 80'e çık.",
          tempo=80, sureler=f"{ODE_S} {ODE_S}"),
-    serbest("Kendi ezgin", "Bu beş notayla kendi kısa ezgini uydur ve çal. Ezginin Do'da bitmesi kulağa 'bitti' hissi verir.", "Öğrenci kendi ezgisini çaldı."),
+    serbest("Kendi ezgin", "Bu beş notayla kendi kısa ezgini uydur ve çal. Ezginin Do'da bitmesi kulağa 'bitti' hissi verir.", "Öğrenci kendi ezgisini çaldı.", resim=resim(notalar="C4 D4 E4 F4 G4")),
 ])
 
 # =====================================================================
@@ -368,7 +412,7 @@ ders("bas-gitar", 1, "Bas gitarla tanış: tutuş ve boş teller", "Meet the bas
           "Kalın Mi telini metronomla her vuruşta bir kez çal; işaret ve orta parmak sırayla. Notalar birbirine eşit uzunlukta olsun.",
           "Raporda 16 vuruşun en az 14'ü zamanında (±60 ms).",
           "Hızlanıyorsan metronomun sesini aç; her vuruşu metronomun tıkıyla aynı anda duymaya çalış.",
-          tempo=70, olcu=4, tel="4. tel (Mi) boş, işaret ve orta parmak sırayla"),
+          tempo=70, olcu=4, tel="4. tel (Mi) boş, işaret ve orta parmak sırayla", resim=resim(notalar="E1")),
 ])
 
 ders("bas-gitar", 2, "Sol el: parmak başına bir perde", "Fretting hand: one finger per fret", "Kromatik alıştırma ve sol el düzeni", 12, [
@@ -419,25 +463,28 @@ ders("bas-gitar", 4, "Kök ve beşli", "Root and fifth", "En çok kullanılan ba
          yer=yer("bas-gitar", "D2@2:0", "A2@1:2")),
     nota("Sol ve Do'da kök-beşli", "G1 D2 G1 D2 C2 G2 C2 G2", "Aynı kalıp perdeli köklerle: el şekli aynı kalır, sadece yer değişir.",
          "Raporda sekiz notanın en az yedisi doğru.", "Kök ile beşlinin el şeklini koru: bir tel ince, iki perde ileri.", tempo=70,
-         yer=yer("bas-gitar", "G1@4:3", "D2@3:5", "C2@3:3", "G2@2:5")),
+         yer=yer("bas-gitar", "G1@4:3", "D2@3:5", "C2@3:3", "G2@2:5"),
+         konum=sap("bas-gitar", "G1 D2 G1 D2 C2 G2 C2 G2", {"D2": "3:5", "G2": "2:5"})),
     nota("Dört akorda kök-beşli", "G1 D2 G1 D2 D2 A2 D2 A2 E1 B1 E1 B1 C2 G2 C2 G2",
          "G, D, Em ve C akorlarının altında kök-beşli. Gitarcı bu diziyi çalarken sen bunu çalarsın.",
          "Raporda 16 notanın en az 14'ü doğru, tempo sabit.", "Takılan geçişi ayrıca çalış, sonra diziye dön.", tempo=70,
-         yer=yer("bas-gitar", "E1@4:0", "B1@3:2")),
+         yer=yer("bas-gitar", "E1@4:0", "B1@3:2"),
+         # Sol'un ve Do'nun beşlisi perdeli kalıpla (önceki adım); Re kök olarak boş tel.
+         konum=sap("bas-gitar", "G1 D2 G1 D2 D2 A2 D2 A2 E1 B1 E1 B1 C2 G2 C2 G2", "- 3:5 - 3:5 - - - - - - - - - 2:5 - 2:5".split())),
 ])
 
 ders("bas-gitar", 5, "Sekizlikler ve sabit tempo", "Eighth notes and steady time", "Metronomla güçlü bir ritim duygusu", 10, [
     ritim("Mi telinde sekizlik", "V V V V V V V V",
           "Her vuruşta iki nota, işaret-orta sırayla. Notalar eşit uzunlukta ve eşit güçte olsun.",
           "Raporda sekizliklerin en az %85'i zamanında (±50 ms).", "Bir parmak daha güçlü çalıyorsa yavaşla ve iki parmağın sesini eşitle.",
-          tempo=70, olcu=4, tel="4. tel (Mi) boş"),
+          tempo=70, olcu=4, tel="4. tel (Mi) boş", resim=resim(notalar="E1")),
     ritim("Tempo 90", "V V V V V V V V", "Aynı alıştırma, tempo 90. Omuz ve bilek gevşek kalsın.",
-          "Raporda sekizliklerin en az %80'i zamanında.", "Kasılıyorsan 80'e in.", tempo=90, olcu=4, tel="4. tel (Mi) boş"),
+          "Raporda sekizliklerin en az %80'i zamanında.", "Kasılıyorsan 80'e in.", tempo=90, olcu=4, tel="4. tel (Mi) boş", resim=resim(notalar="E1")),
     nota("Sekizlikle dört akor", " ".join(tekrarla(n, 8) for n in ["A1", "F1", "C2", "G1"]),
          "La, Fa, Do, Sol: her birinde bir ölçü sekizlik. Sol eli bir sonraki notaya son sekizlikte hazırla.",
          "Raporda notaların en az %85'i doğru ve zamanında.", "Fa: Mi telinin 1. perdesi, işaret parmağı.",
          tempo=80, sureler=" ".join(["0.5"] * 32), yer=yer("bas-gitar", "A1@3:0", "F1@4:1", "C2@3:3", "G1@4:3")),
-    serbest("Kendi bas çizgin", "Bildiğin kök notalarla metronom eşliğinde kendi bas çizgini çal; kök-beşli ve sekizlikleri karıştır.", "Öğrenci tempoyu koruyarak kendi çizgisini çaldı.", sure_sn=90),
+    serbest("Kendi bas çizgin", "Bildiğin kök notalarla metronom eşliğinde kendi bas çizgini çal; kök-beşli ve sekizlikleri karıştır.", "Öğrenci tempoyu koruyarak kendi çizgisini çaldı.", sure_sn=90, resim=resim(notalar="E1 F1 G1 A1 C2 D2")),
 ])
 
 ders("bas-gitar", 6, "Do majör dizisi ve ilk yürüyüş", "C major scale and a first walking line", "Dizi ve basit bas yürüyüşü", 12, [
@@ -572,7 +619,7 @@ ders("keman", 2, "Dört boş tel ve tel geçişi", "Four open strings and string
          bak="Tel değiştirirken dirsek yüksekliği değişiyor mu."),
     ritim("Aşağı-yukarı yay", "A Y A Y", "Her vuruşta yay yönü değişir: aşağı, yukarı. Yayın ortasını kullan, eşit uzunlukta.",
           "Raporda vuruşların en az %85'i zamanında ve sesler eşit uzunlukta.", "Yukarı yay kısa kalıyorsa yayın ortasından başla ve iki yönde aynı uzunluğu kullan.",
-          tempo=60, olcu=4, tel="La teli boş"),
+          tempo=60, olcu=4, tel="La teli boş", resim=resim(notalar="A4")),
     nota("Re ve La arasında geçiş", "D4 D4 A4 A4 D4 D4 A4 A4", "İki tel arasında yalnız dirseğin yüksekliği değişir; yay yönünü bozma.",
          "Raporda sekiz notanın en az yedisi doğru ve temiz.", "Geçişte iki tel birden çalıyorsa geçişi yayın yön değiştirdiği ana denk getir.", tempo=60),
     nota("Dört telde gezinti", "A4 A4 E5 E5 A4 A4 D4 D4 G3 G3 D4 D4 A4 A4", "La, Mi, La, Re, Sol, Re, La: her telde iki yay.",
@@ -623,7 +670,7 @@ ders("keman", 6, "Neşeye Övgü (Re majör)", "Ode to Joy in D major", "İki te
     nota("Tamamı", "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4 E4 E4 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4 D4 D4",
          "İki cümle arka arkaya, tempo 72.", "Raporda notaların en az %85'i doğru, perde sapması ortalama 15 sentin altında.", "Perde kayıyorsa tempoyu 60'a indir.",
          tempo=72, sureler=f"{ODE_S} {ODE_S}"),
-    serbest("Temiz ses", "Bildiğin bir ezgiyi seç ve yalnız güzel sese odaklanarak çal: yay köprüye paralel, ses eşit.", "Öğrenci ezgiyi temiz ve dengeli sesle çaldı."),
+    serbest("Temiz ses", "Bildiğin bir ezgiyi seç ve yalnız güzel sese odaklanarak çal: yay köprüye paralel, ses eşit.", "Öğrenci ezgiyi temiz ve dengeli sesle çaldı.", resim=resim(notalar="D4 E4 F#4 G4 A4 B4 C#5 D5 E5 F#5")),
 ])
 
 # =====================================================================
@@ -645,7 +692,7 @@ ders("ukulele", 1, "Ukuleleyle tanış: tutuş ve akort", "Meet the ukulele: hol
     nota("Dört boş tel", "G4 C4 E4 A4", "Üstten alta her teli metronomla bir kez çal: Sol, Do, Mi, La.",
          "Raporda dört nota doğru sırada.", "Sol teli Do'dan daha tiz çıkar, bu doğru.", tempo=60, yer=yer("ukulele", "G4@4:0", "C4@3:0", "E4@2:0", "A4@1:0")),
     ritim("Boş tellerle düz vuruş", "A A A A", "Dört teli birlikte her vuruşta bir kez aşağı çal. Dört ölçü boyunca tempo sabit kalsın.",
-          "Raporda 16 vuruşun en az 14'ü zamanında.", "Hızlanıyorsan metronomu aç ve içinden say.", tempo=70, olcu=4, tel="Dört boş tel birlikte"),
+          "Raporda 16 vuruşun en az 14'ü zamanında.", "Hızlanıyorsan metronomu aç ve içinden say.", tempo=70, olcu=4, tel="Dört boş tel birlikte", resim=resim(notalar="G4 C4 E4 A4", birlikte=True)),
 ])
 
 ders("ukulele", 2, "İlk akor: Do (C)", "First chord: C", "Tek parmakla ilk akor", 10, [
@@ -654,7 +701,7 @@ ders("ukulele", 2, "İlk akor: Do (C)", "First chord: C", "Tek parmakla ilk akor
          olcu=4, vurus="A A A A", tempo=60, tekrar=4, yer=sekilYaz("ukulele", "C")),
     akor("Do: kaldır ve yeniden koy", "C", "Bir ölçü çal, parmağı kaldır, yeniden koy ve çal. Parmak her seferinde aynı yere düşsün.",
          "Raporda akor her ölçü başında net.", "Parmak yer bulamıyorsa önce perdeye bakarak koy, sonra bakmadan dene.", olcu=4, vurus="A A A A", tempo=60, tekrar=4),
-    serbest("Do ile ritim oyunu", "Do akorunu farklı ritimlerle çal: yavaş, hızlı, bazen yukarı vuruş ekleyerek.", "Öğrenci bir dakika durmadan çaldı."),
+    serbest("Do ile ritim oyunu", "Do akorunu farklı ritimlerle çal: yavaş, hızlı, bazen yukarı vuruş ekleyerek.", "Öğrenci bir dakika durmadan çaldı.", resim=resim(akorlar="C")),
 ])
 
 ders("ukulele", 3, "La minör (Am) ve Fa (F)", "A minor and F", "İki yeni akor ve ortak parmak", 12, [
@@ -681,12 +728,12 @@ ders("ukulele", 4, "Sol (G) ve dört akor dizisi", "G and a four-chord progressi
 
 ders("ukulele", 5, "Vuruş deseni", "Strumming pattern", "Aşağı-yukarı ve en çok kullanılan desen", 12, [
     ritim("Aşağı ve yukarı", "A Y A Y A Y A Y", "El bir sarkaç gibi hep hareket etsin: vuruşta aşağı, aradaki 've'de yukarı.",
-          "Raporda vuruşların en az %80'i zamanında.", "Yukarı vuruşlar güçsüzse parmağın etli kısmıyla biraz daha bastır.", tempo=60, olcu=4, tel="C akoru"),
+          "Raporda vuruşların en az %80'i zamanında.", "Yukarı vuruşlar güçsüzse parmağın etli kısmıyla biraz daha bastır.", tempo=60, olcu=4, tel="C akoru", resim=resim(akorlar="C")),
     ritim("En çok kullanılan desen", DESEN, "Desen: aşağı, (boş), aşağı yukarı, (boş) yukarı, aşağı yukarı. Boş yerde el hareket eder ama telleri geçmez.",
-          "Raporda desenin vuruşlarının en az %80'i zamanında.", "Önce sesli söyle: 'aşağı, aşağı-yukarı, yukarı-aşağı-yukarı'.", tempo=70, olcu=4, tel="C akoru"),
+          "Raporda desenin vuruşlarının en az %80'i zamanında.", "Önce sesli söyle: 'aşağı, aşağı-yukarı, yukarı-aşağı-yukarı'.", tempo=70, olcu=4, tel="C akoru", resim=resim(akorlar="C")),
     akor("C G Am F desenle", "C G Am F", "Dört akor, her birinde bir ölçü desen.", "Raporda dört akor doğru ve desen çoğunlukla korunuyor.",
          "Desen geçişte bozuluyorsa son yukarı vuruşu boş tellerle çal ve o anda akoru değiştir.", olcu=4, vurus=DESEN, tempo=70, tekrar=2),
-    serbest("Dizi ve desen senin", "Bildiğin akorlarla kendi sıralamanı seç ve desenle iki dakika çal.", "Öğrenci desenle akor değiştirebiliyor.", sure_sn=120),
+    serbest("Dizi ve desen senin", "Bildiğin akorlarla kendi sıralamanı seç ve desenle iki dakika çal.", "Öğrenci desenle akor değiştirebiliyor.", sure_sn=120, resim=resim(akorlar="C Am F G")),
 ])
 
 ders("ukulele", 6, "İlk ezgi: Parla Parla Küçük Yıldız", "First melody: Twinkle, Twinkle", "Tek notayla ezgi", 12, [
@@ -702,6 +749,12 @@ ders("ukulele", 6, "İlk ezgi: Parla Parla Küçük Yıldız", "First melody: Tw
 # =====================================================================
 # BAĞLAMA (bozuk düzen; oktavsız değerlendirme; perde numarası yerine telefonla notayı bulma)
 # =====================================================================
+# 3, 5 ve 6. derslerde ezgi alt telde kalır: Re, orta telin boşu değil alt telde basılır.
+RE_ALTTA = {"D4": "alt:5"}
+BG_EZGI = "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3"
+BG_EZGI_CIFT = " ".join(f"{n} {n}" for n in BG_EZGI.split())
+BG_HAVA_1 = "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3"
+BG_HAVA_2 = "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3"
 BG_NOT = "Bağlamada perdeler sık ve koma sesleri vardır; bu derslerde perde numarası yerine telefonun gösterdiği nota adıyla ilerliyoruz."
 ders("baglama", 1, "Bağlamayla tanış: tutuş ve tezene", "Meet the bağlama: hold and plectrum", "Oturuş, tezene, bozuk düzen akordu", 10, [
     durus("Oturuş ve tutuş",
@@ -721,18 +774,18 @@ ders("baglama", 1, "Bağlamayla tanış: tutuş ve tezene", "Meet the bağlama: 
     nota("Üç tel grubu", "A3 D4 G3", "Alt teller, orta teller ve üst teller: La, Re, Sol. Her grubu tezeneyle bir kez aşağı çal.",
          "Raporda üç nota doğru sırada.", "Yanlış grup çalıyorsa tezeneyle önce teli bul, sonra çal.", tempo=60, yer="Alt teller La, orta teller Re, üst teller Sol"),
     ritim("Alt tellerde düz tezene", "A A A A", "Alt telleri metronomla her vuruşta bir kez aşağı tezeneyle çal; dört ölçü boyunca tempo sabit.",
-          "Raporda 16 vuruşun en az 14'ü zamanında.", "Hızlanıyorsan ayağınla tempo tut.", tempo=60, olcu=4, tel="Alt teller (La) boş"),
+          "Raporda 16 vuruşun en az 14'ü zamanında.", "Hızlanıyorsan ayağınla tempo tut.", tempo=60, olcu=4, tel="Alt teller (La) boş", resim=resim(notalar="A3")),
 ])
 
 ders("baglama", 2, "Aşağı-yukarı tezene", "Down-up plectrum strokes", "Tezenenin iki yönü ve ilk desen", 10, [
     ritim("Aşağı-yukarı", "A Y A Y", "Tezene aşağı inerken de yukarı çıkarken de teli çalar; iki vuruş eşit güçte olsun.",
-          "Raporda vuruşların en az %85'i zamanında ve eşit aralıklı.", "Yukarı tezene zayıfsa bileği yukarı doğru da aynı genişlikte oynat.", tempo=60, olcu=4, tel="Alt teller boş"),
+          "Raporda vuruşların en az %85'i zamanında ve eşit aralıklı.", "Yukarı tezene zayıfsa bileği yukarı doğru da aynı genişlikte oynat.", tempo=60, olcu=4, tel="Alt teller boş", resim=resim(notalar="A3")),
     ritim("Sekizlik tezene", "A Y A Y A Y A Y", "Her vuruşta iki tezene: aşağı, yukarı. El hiç durmasın.", "Raporda vuruşların en az %80'i zamanında.",
-          "Kasılıyorsan tempoyu 60'a indir.", tempo=70, olcu=4, tel="Alt teller boş"),
+          "Kasılıyorsan tempoyu 60'a indir.", tempo=70, olcu=4, tel="Alt teller boş", resim=resim(notalar="A3")),
     ritim("Bütün teller birlikte", "A Y A Y", "Şimdi tezene üç tel grubunu birlikte geçsin. Sesin dolgunlaştığını duy.", "Raporda vuruşların en az %85'i zamanında.",
-          "Teller dengesiz çınlıyorsa tezeneyi tellere daha paralel tut.", tempo=60, olcu=4, tel="Bütün teller boş"),
+          "Teller dengesiz çınlıyorsa tezeneyi tellere daha paralel tut.", tempo=60, olcu=4, tel="Bütün teller boş", resim=resim(notalar="A3 D4 G3", birlikte=True)),
     ritim("İlk tezene deseni", "A - A Y A - A Y", "Aşağı, (bekle), aşağı-yukarı. Halk müziğinde sık duyulan bir hareket.", "Raporda desenin en az %80'i zamanında.",
-          "Bekleme yerinde el durmasın, tezene teli geçmeden havada insin.", tempo=70, olcu=4, tel="Alt teller boş"),
+          "Bekleme yerinde el durmasın, tezene teli geçmeden havada insin.", tempo=70, olcu=4, tel="Alt teller boş", resim=resim(notalar="A3")),
 ])
 
 ders("baglama", 3, "Alt telde ilk notalar: La Si Do Re", "First notes on the lower strings", "Telefonla nota bulma ve ilk ezgi", 12, [
@@ -740,11 +793,13 @@ ders("baglama", 3, "Alt telde ilk notalar: La Si Do Re", "First notes on the low
         "Raporda Si ±20 sent içinde.", "Si bemol (Si♭) görünüyorsa bir perde daha ilerle. Aradaki koma perdesinde ibre Si'nin biraz altında kalır; bir sonraki perdeyi dene.",
         yer="Alt teller; sapın başından gövdeye doğru"),
     bul("Do ve Re'yi bul", "C4 D4", "Aynı yolla Si'den sonra Do'yu, sonra Re'yi bul. Bulduğun perdeleri akılda tut.",
-        "Raporda Do ve Re ±20 sent içinde.", "Re'yi doğrulamak için orta teli boş çal: o da Re.", yer="Alt teller"),
+        "Raporda Do ve Re ±20 sent içinde.", "Re'yi doğrulamak için orta teli boş çal: o da Re.", yer="Alt teller", konum=sap("baglama", "C4 D4", RE_ALTTA)),
     nota("La Si Do Re ve geri", "A3 B3 C4 D4 C4 B3 A3", "Bulduğun notaları sırayla çal; her notada bir aşağı tezene.",
-         "Raporda yedi notanın en az altısı doğru.", "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.", tempo=60),
-    nota("Isınma ezgisi", "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3", "Bu uygulama için yazılmış kısa bir ezgi; dört notanın içinde gezinir.",
-         "Raporda 14 notanın en az 12'si doğru.", "Önce tempo 50'de çal.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 2 2"),
+         "Raporda yedi notanın en az altısı doğru.", "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.", tempo=60,
+         konum=sap("baglama", "A3 B3 C4 D4 C4 B3 A3", RE_ALTTA)),
+    nota("Isınma ezgisi", BG_EZGI, "Bu uygulama için yazılmış kısa bir ezgi; dört notanın içinde gezinir.",
+         "Raporda 14 notanın en az 12'si doğru.", "Önce tempo 50'de çal.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 2 2",
+         konum=sap("baglama", BG_EZGI, RE_ALTTA)),
 ])
 
 ders("baglama", 4, "Orta tel ve iki telde dizi", "The middle strings and a scale on two strings", "Re telinde notalar ve teller arası geçiş", 12, [
@@ -758,22 +813,25 @@ ders("baglama", 4, "Orta tel ve iki telde dizi", "The middle strings and a scale
 
 ders("baglama", 5, "Notalarda tezene", "Plectrum patterns on melody notes", "Her notaya aşağı-yukarı tezene", 12, [
     nota("Her notada iki tezene", "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3", "Her notayı aşağı-yukarı iki tezeneyle çal; parmak iki tezene boyunca yerinde.",
-         "Raporda notaların en az %85'i doğru ve sekizlikler eşit.", "Yukarı tezenede nota kayboluyorsa parmağın basıncını koru.", tempo=70, sureler=" ".join(["0.5"] * 14)),
-    nota("Isınma ezgisi, çift tezene", " ".join(f"{n} {n}" for n in "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3".split()),
-         "Geçen dersin ezgisi, her notada aşağı-yukarı.", "Raporda notaların en az %85'i doğru.", "Önce tempo 60.", tempo=70, sureler=" ".join(["0.5"] * 28)),
+         "Raporda notaların en az %85'i doğru ve sekizlikler eşit.", "Yukarı tezenede nota kayboluyorsa parmağın basıncını koru.", tempo=70, sureler=" ".join(["0.5"] * 14),
+         konum=sap("baglama", "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3", RE_ALTTA)),
+    nota("Isınma ezgisi, çift tezene", BG_EZGI_CIFT,
+         "Geçen dersin ezgisi, her notada aşağı-yukarı.", "Raporda notaların en az %85'i doğru.", "Önce tempo 60.", tempo=70, sureler=" ".join(["0.5"] * 28),
+         konum=sap("baglama", BG_EZGI_CIFT, RE_ALTTA)),
     ritim("Desenli tezene", "A - A Y A - A Y", "Alt tellerde öğrendiğin deseni bu kez La ve Re notalarında dene: bir ölçü La, bir ölçü Re.",
-          "Raporda desenin en az %80'i zamanında.", "Nota değişince desen bozuluyorsa değişikliği ölçü başına sakla.", tempo=70, olcu=4, tel="Alt teller La, sonra orta teller Re"),
+          "Raporda desenin en az %80'i zamanında.", "Nota değişince desen bozuluyorsa değişikliği ölçü başına sakla.", tempo=70, olcu=4, tel="Alt teller La, sonra orta teller Re", resim=resim(notalar="A3 D4")),
 ])
 
 ders("baglama", 6, "Çırak ezgisi: tezene ve notalar birlikte", "Apprentice tune: notes and strokes together", "Sekiz ölçülük ezgi", 12, [
-    nota("Ezginin ilk yarısı", "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3", "Bu uygulama için yazılmış sekiz ölçülük bir ezginin ilk dört ölçüsü.",
-         "Raporda 15 notanın en az 13'ü doğru.", "Mi orta telde; Re'den Mi'ye geçerken orta tele geç.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"),
-    nota("Ezginin ikinci yarısı", "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3", "Son dört ölçü La'ya iner.", "Raporda 13 notanın en az 11'i doğru.",
-         "Son La'yı uzun çınlat.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 4"),
-    nota("Tamamı", "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3", "Sekiz ölçü arka arkaya, tempo 70.",
+    nota("Ezginin ilk yarısı", BG_HAVA_1, "Bu uygulama için yazılmış sekiz ölçülük bir ezginin ilk dört ölçüsü.",
+         "Raporda 15 notanın en az 13'ü doğru.", "Mi orta telde; Re'den Mi'ye geçerken orta tele geç.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2",
+         konum=sap("baglama", BG_HAVA_1, RE_ALTTA)),
+    nota("Ezginin ikinci yarısı", BG_HAVA_2, "Son dört ölçü La'ya iner.", "Raporda 13 notanın en az 11'i doğru.",
+         "Son La'yı uzun çınlat.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 4", konum=sap("baglama", BG_HAVA_2, RE_ALTTA)),
+    nota("Tamamı", f"{BG_HAVA_1} {BG_HAVA_2}", "Sekiz ölçü arka arkaya, tempo 70.",
          "Raporda notaların en az %85'i doğru, tempo sabit.", "Ortada takılıyorsan iki yarıyı ayrı ayrı bir kez daha çal.", tempo=70,
-         sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"),
-    serbest("Kendi havan", "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.", "Öğrenci kendi havasını çaldı.", sure_sn=90),
+         sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4", konum=sap("baglama", f"{BG_HAVA_1} {BG_HAVA_2}", RE_ALTTA)),
+    serbest("Kendi havan", "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.", "Öğrenci kendi havasını çaldı.", sure_sn=90, resim=resim(notalar="A3 B3 C4 D4 E4", konum=sap("baglama", "A3 B3 C4 D4 E4", RE_ALTTA))),
 ])
 
 # ---------- denetim ve yazım ----------

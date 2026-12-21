@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Ders: alıştırmalar sırayla. Her alıştırmada anlatım, görsel (nota dizisi, akor şekli, klavye, vuruş deseni),
+  // Ders: alıştırmalar sırayla. Her alıştırmada anlatım, görsel (nota dizisi, akor şekli, klavye, sap, vuruş deseni),
   // tempo ve örnek; "Birlikte çal" rehber sesle (ölçmeden), "Çal" ile telefon dinler ve değerlendirir. Canlı hoca açıksa
   // üstte sahne şeridi: hoca göster (örnek), birlikte çal, sen çal (dinle) düzeniyle yürütür, telefonun raporuyla
   // düzeltir. "tanis-<enstrüman>" dersinde listede alıştırma yok: hoca desen ya da notalar verdikçe ekranda
@@ -14,6 +14,8 @@
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
   import { akorOkunusu, notaAdi, notaMidi, notalar as notaListesi } from "../muzik/nota";
+  import { bosTeller, konumlar, sapTuru, yerMetni } from "../muzik/sap";
+  import { notaSesi, tiniBul } from "../muzik/sentez";
   import { desenCoz, desenYazimi, vurusAdi, vurusSesi, vurusTarifi } from "../muzik/vurmali";
   import type { Adim } from "../icerik/tipler";
   import { Alistirma } from "../ders/alistirma.svelte";
@@ -24,12 +26,14 @@
   import BulPaneli from "../ders/BulPaneli.svelte";
   import CanliKatman from "../ders/CanliKatman.svelte";
   import AkorSekli from "../tasarim/bilesenler/AkorSekli.svelte";
+  import ElResmi from "../tasarim/bilesenler/ElResmi.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import { PATLAMA } from "../tasarim/resimler";
   import Klavye from "../tasarim/bilesenler/Klavye.svelte";
   import NotaDizisi from "../tasarim/bilesenler/NotaDizisi.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import RitimDeseni from "../tasarim/bilesenler/RitimDeseni.svelte";
+  import SapResmi from "../tasarim/bilesenler/SapResmi.svelte";
   import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
   import VurusRehberi from "../tasarim/bilesenler/VurusRehberi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -84,6 +88,33 @@
     if (!p || alistirma.vurus < 0) return null;
     return p.akorlar.find((a) => alistirma.vurus >= a.bas && alistirma.vurus < a.bas + a.sure)?.ad ?? null;
   });
+  /** Çalınan notanın dizideki sırası (çalmıyorken -1). */
+  const notaSirasi = $derived.by(() => {
+    const v = alistirma.konum;
+    return v < 0 ? -1 : (calisPlan?.notalar.findIndex((n) => v >= n.t && v < n.t + n.sure) ?? -1);
+  });
+  // Telli çalgıda sap resmi: her notanın teli ve yeri. Birlikte çalmada dizi iki tur döner, yerler aynı kalır.
+  const sapYerleri = $derived(adim?.tur === "nota" || adim?.tur === "bul" ? konumlar(notaListesi(h.notalar), e, h.konum) : []);
+  const sapVar = $derived(sapYerleri.some(Boolean));
+  const sapYeri = (i: number) => sapYerleri[i % sapYerleri.length] ?? null;
+  const etkinYer = $derived(notaSirasi < 0 ? null : sapYeri(notaSirasi));
+  const sonrakiYer = $derived.by(() => {
+    if (alistirma.hal !== "sayim" && notaSirasi < 0) return null;
+    for (let i = notaSirasi + 1; i < (calisPlan?.notalar.length ?? 0); i++) if (sapYeri(i)) return sapYeri(i);
+    return null;
+  });
+  // Ritim ve serbest alıştırmanın resmi: akor şekilleri ya da çalınacak teller.
+  const resimAkorlari = $derived(h.resim?.akorlar?.split(/\s+/).filter((ad) => sekiller[ad]) ?? []);
+  const resimYerleri = $derived(konumlar(notaListesi(h.resim?.notalar), e, h.resim?.konum).filter((k) => !!k));
+  const ritimTeli = $derived.by(() => {
+    const v = alistirma.konum;
+    const kutular = h.vurus?.split(/\s+/).filter(Boolean) ?? [];
+    if (adim?.tur !== "ritim" || v < 0 || !kutular.length || !resimYerleri.length) return null;
+    const olcu = h.olcu ?? 4;
+    const no = Math.floor((v * kutular.length) / olcu + 1e-6);
+    if (kutular[no % kutular.length] === "-") return null;
+    return { no, yerler: h.resim?.birlikte ? resimYerleri : [resimYerleri[Math.floor(v / olcu) % resimYerleri.length]] };
+  });
   const akorDurumu = $derived.by(() => {
     const s = alistirma.sonuc;
     const p = alistirma.plan;
@@ -132,6 +163,7 @@
     metronom.durdur();
     const adimNo = no;
     const hocadan = !!gecici;
+    resimGorunsun();
     const s = await alistirma.baslat({ tempo, tekrar });
     if (s && !hocadan) sonucKaydet(s, adimNo);
     return s;
@@ -204,15 +236,26 @@
     hoca?.yerelSes(1200);
   }
 
-  /** Ekrandaki öğe görünsün (canlı hoca paneli üstte yer kaplıyor). */
-  /** Öğeyi canlı hocanın yapışkan şeridinin altına getirir (şerit üstünü örtmesin); zaten tam görünüyorsa kaydırmaz. */
-  function gorunsun(secici: string) {
-    const el = kaydirici?.querySelector<HTMLElement>(secici);
+  /** Öğrenci sap resminde bir notaya dokundu: sesi çalar; canlı hoca o sesi öğrencinin çalışı sanmasın. */
+  function notaCal(midi: number) {
+    if (calisiyor || alistirma.hal === "degerlendiriliyor" || !e) return;
+    const motor = sesMotoru();
+    const sr = motor.ctx.sampleRate;
+    motor.zamanla(notaSesi(midi, 1.6, sr, tiniBul(e.id, e.aile), 0.7, midi), sr, motor.simdi + 0.03);
+    hoca?.yerelSes(1800);
+  }
+
+  /** Alıştırmanın resmini (vuruş rehberi, sap, akor şekli, klavye) canlı hocanın yapışkan şeridiyle alttaki düğmelerin
+   *  arasına getirir (ikisi de üstünü örtmesin); zaten tam görünüyorsa kaydırmaz. */
+  function resimGorunsun() {
+    const el = kaydirici?.querySelector<HTMLElement>(".gorsel :is(.bul, .rehber, .sap, .akorlar, .klavye), .tanis-rehber :is(.rehber, .sap)");
     if (!el || !kaydirici) return;
     const kutu = kaydirici.getBoundingClientRect();
-    const ust = Math.max(kutu.top, kaydirici.querySelector<HTMLElement>(".sahne")?.getBoundingClientRect().bottom ?? kutu.top);
+    const cubuk = kutu.top + parseFloat(getComputedStyle(kaydirici).paddingTop);
+    const ust = Math.max(cubuk, kaydirici.querySelector<HTMLElement>(".sahne")?.getBoundingClientRect().bottom ?? cubuk);
+    const alt = Math.min(kutu.bottom, kaydirici.querySelector<HTMLElement>(".alt-alan")?.getBoundingClientRect().top ?? kutu.bottom);
     const r = el.getBoundingClientRect();
-    if (r.top >= ust + 8 && r.bottom <= kutu.bottom - 8) return;
+    if (r.top >= ust + 8 && r.bottom <= alt - 8) return;
     kaydirici.scrollBy({ top: r.top - ust - 12, behavior: "smooth" });
   }
 
@@ -225,7 +268,7 @@
     metronom.durdur();
     if (alistirma.ornekCaliyor) alistirma.ornekDurdur();
     const n = Math.max(1, Math.min(6, Math.round(tekrar ?? 3)));
-    gorunsun(".rehber");
+    resimGorunsun();
     await new Promise((c) => setTimeout(c, 450));
     const bas = Date.now();
     for (let i = 0; i < n; i++) {
@@ -253,6 +296,7 @@
       return;
     }
     const sure = alistirma.ornekCal();
+    if (sure) resimGorunsun();
     if (!sure || !hoca) return;
     kendiGosterim = "ornek";
     hoca.ogrenciGosterimi("ornek", true);
@@ -270,6 +314,7 @@
     sesMotoru();
     metronom.durdur();
     if (alistirma.ornekCaliyor) alistirma.ornekDurdur();
+    resimGorunsun();
     if (hoca) {
       kendiGosterim = "birlikte";
       hoca.ogrenciGosterimi("birlikte", true);
@@ -333,7 +378,7 @@
     if (!a) return "";
     const baslik = a.baslik;
     if (a.tur === "vurmali" && vDesen) return `"${baslik}" deseni ${desenYazimi(vDesen)}${vDesen.olcu ? ` (${vDesen.olcu})` : ""}, tempo ${tempo ?? alistirma.gecerliTempo}, ${tekrar ?? 1} tur; ekranda imleçle gösterildi`;
-    if (a.tur === "nota" && a.hedef?.notalar) return `"${baslik}" notaları ${a.hedef.notalar}, tempo ${tempo ?? alistirma.gecerliTempo}; ekranda gösterildi`;
+    if (a.tur === "nota" && a.hedef?.notalar) return `"${baslik}" notaları ${a.hedef.notalar}, tempo ${tempo ?? alistirma.gecerliTempo}; ekranda ${sapVar && e ? `sapın resminde yerleri yandı (${yerMetni(sapYerleri, e)})` : "gösterildi"}`;
     return `"${baslik}" (${a.tur})`;
   }
 
@@ -412,7 +457,7 @@
           if (hata) return { hata };
           // Hocanın temposu ekranda da görünsün (öğrenci sonra aynı tempoda çalar).
           if (tempo && zamanli) alistirma.tempo = tempo;
-          if (adim?.tur === "vurmali") gorunsun(".rehber");
+          resimGorunsun();
           return ornekBekle(tempo, tekrar);
         },
         birlikte: async (tempo, tekrar, ek) => {
@@ -421,7 +466,7 @@
           if (!zamanli || adim?.tur === "serbest") return { hata: "Bu alıştırmada birlikte çalma yok (yalnız notalı, akorlu, ritim ve vurmalı alıştırmalarda)." };
           metronom.durdur();
           if (tempo) alistirma.tempo = tempo;
-          if (adim?.tur === "vurmali") gorunsun(".rehber");
+          resimGorunsun();
           const bas = Date.now();
           const sure = await alistirma.birlikte({ tempo, tekrar });
           if (sure == null) {
@@ -493,6 +538,25 @@
   }
 </script>
 
+<!-- Tek akorda yanına hangi parmakların bastığını gösteren el. -->
+{#snippet parmaklar(ad: string)}
+  <div class="parmaklar">
+    <ElResmi yanan={sekiller[ad].parmak.split("").map(Number)} ayna={solak} />
+    <span class="kucuk soluk-yazi">{t("Parmaklar: 1 işaret, 2 orta, 3 yüzük, 4 serçe")}</span>
+  </div>
+{/snippet}
+
+{#snippet resim()}
+  {#if resimAkorlari.length}
+    <div class="akorlar">
+      {#each resimAkorlari as ad (ad)}<AkorSekli {ad} sekil={sekiller[ad]} {solak} boyut={resimAkorlari.length > 2 ? 104 : 132} />{/each}
+      {#if resimAkorlari.length === 1}{@render parmaklar(resimAkorlari[0])}{/if}
+    </div>
+  {:else if e && resimYerleri.length}
+    <SapResmi enst={e} ad={ui.adlandirma} yerler={resimYerleri} etkin={ritimTeli?.yerler} vurusNo={ritimTeli?.no ?? 0} {solak} cal={notaCal} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} />
+  {/if}
+{/snippet}
+
 <main class="ekran ders" bind:this={kaydirici}>
   <div class="ust-cubuk">
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
@@ -527,6 +591,11 @@
           <div class="tanis-rehber">
             <h2 class="h3">{t("Vuruşlar: dokun, yerini gör, sesini duy")}</h2>
             <VurusRehberi enstId={e.id} {solak} cal={rehberDokun} etkin={rehberGoster ? [rehberGoster.h] : null} vurusNo={rehberGoster?.no ?? 0} />
+          </div>
+        {:else if sapTuru(e)}
+          <div class="tanis-rehber">
+            <h2 class="h3">{t("Teller: dokun, adını gör, sesini duy")}</h2>
+            <SapResmi enst={e} ad={ui.adlandirma} yerler={bosTeller(e)} {solak} cal={notaCal} />
           </div>
         {/if}
         <div class="sorular">
@@ -584,20 +653,23 @@
 
       <section class="gorsel">
         {#if alistirma.hal === "sayim"}
-          <div class="sayim" aria-live="assertive"><span>{alistirma.sayim}</span></div>
+          <!-- Resmin köşesinde: öğrenci sayarken ilk notanın yerini görüp parmağını hazırlasın. -->
+          <div class="sayim" aria-live="assertive">{#key alistirma.sayim}<span>{alistirma.sayim}</span>{/key}</div>
         {/if}
 
         {#if adim.tur === "nota" && calisPlan}
           {#if piyano}
-            <Klavye notalar={[...new Set(calisPlan.notalar.map((n) => n.midi).filter((m) => m != null))]} etkin={calisPlan.notalar.find((n) => alistirma.vurus >= n.t && alistirma.vurus < n.t + n.sure)?.midi ?? null} ad={ui.adlandirma} />
+            <Klavye notalar={[...new Set(calisPlan.notalar.map((n) => n.midi).filter((m) => m != null))]} etkin={calisPlan.notalar[notaSirasi]?.midi ?? null} ad={ui.adlandirma} />
+          {:else if sapVar}
+            <SapResmi enst={e} ad={ui.adlandirma} yerler={sapYerleri} etkin={etkinYer ? [etkinYer] : null} vurusNo={notaSirasi} sonraki={sonrakiYer} {solak} cal={notaCal} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} />
           {/if}
-          <NotaDizisi notalar={calisPlan.notalar} ad={ui.adlandirma} vurus={alistirma.vurus} isaretler={alistirma.sonuc?.isaretler} />
+          <NotaDizisi notalar={calisPlan.notalar} ad={ui.adlandirma} vurus={alistirma.konum} isaretler={alistirma.sonuc?.isaretler} />
           {#if h.eslik}<p class="kucuk soluk-yazi">{t("Sol el eşliği: {0}", notaListesi(h.eslik).map((m) => (m == null ? "·" : notaAdi(m, ui.adlandirma))).join(" "))}</p>{/if}
         {:else if adim.tur === "akor"}
           <div class="akorlar">
             {#each akorAdlari as ad (ad)}
               {#if sekiller[ad]}
-                <AkorSekli {ad} sekil={sekiller[ad]} solak={ui.kayit.ayar.el === "sol"} durum={akorDurumu[ad]} />
+                <AkorSekli {ad} sekil={sekiller[ad]} {solak} durum={akorDurumu[ad]} etkin={etkinAkor === ad} />
               {:else if piyano && ui.katalog.piyano_akor[ad]}
                 <div class={["piyano-akor", akorDurumu[ad], { etkin: etkinAkor === ad }]}>
                   <b>{ad}</b>
@@ -607,6 +679,7 @@
                 <span class="akor-adi">{ad}</span>
               {/if}
             {/each}
+            {#if akorAdlari.length === 1 && sekiller[akorAdlari[0]]}{@render parmaklar(akorAdlari[0])}{/if}
           </div>
           {#if akorAdlari.length > 1 || etkinAkor}
             <p class="akor-sirasi" aria-label={t("Akor sırası")}>
@@ -616,26 +689,27 @@
               <span class="soluk-yazi">· {akorAdlari.map((a) => akorOkunusu(a, ui.adlandirma, dil())).join(", ")}</span>
             </p>
           {/if}
-          {#if h.vurus}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />{/if}
+          {#if h.vurus}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />{/if}
         {:else if adim.tur === "vurmali" && vDesen}
           <VurusDeseni desen={vDesen} konum={alistirma.konum} enstId={e.id} tempo={alistirma.gecerliTempo} {solak} cal={rehberDokun} kilitli={calisiyor || alistirma.hal === "degerlendiriliyor"} zorla={rehberGoster} />
         {:else if adim.tur === "ritim" && h.vurus}
-          <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />
-          {#if h.tel}<p class="kucuk soluk-yazi">{h.tel}</p>{/if}
+          {@render resim()}
+          <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />
         {:else if adim.tur === "akort"}
           <AkortPaneli enst={e} bitir={(r, b) => olcumBitti(r, b, b ? t("Akort tamam") : t("Akort ölçüldü"))} />
         {:else if adim.tur === "bul" && h.notalar}
           {#key no}
-            <BulPaneli enst={e} hedefler={h.notalar.split(/\s+/).filter(Boolean)} bitir={(r, b) => olcumBitti(r, b, b ? t("Buldun!") : t("Bir dahaki sefere"))} />
+            <BulPaneli enst={e} hedefler={h.notalar.split(/\s+/).filter(Boolean)} konum={h.konum} {solak} duyuldu={resimGorunsun} bitir={(r, b) => olcumBitti(r, b, b ? t("Buldun!") : t("Bir dahaki sefere"))} />
           {/key}
         {:else if adim.tur === "serbest"}
+          {@render resim()}
           <div class="serbest">
             <span class="sure sayi">{calisiyor ? Math.max(0, Math.ceil((1 - alistirma.ilerleme) * (h.sure_sn ?? 60))) : (h.sure_sn ?? 60)}</span>
             <span class="soluk-yazi">{t("saniye")}</span>
           </div>
         {/if}
 
-        {#if h.yer && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "bul")}
+        {#if h.yer && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "bul") && !sapVar}
           <p class="yer"><b>{t("Nerede:")}</b> {adimYeri(adim)}</p>
         {/if}
 
@@ -890,24 +964,53 @@
   .sayim {
     position: absolute;
     z-index: 5;
-    inset: -6px;
+    top: -8px;
+    right: -6px;
     display: grid;
     place-items: center;
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--kagit) 86%, transparent);
+    width: 82px;
+    height: 82px;
+    border: 3px solid var(--vurgu-ustu);
+    border-radius: 50%;
+    background: var(--vurgu);
+    color: var(--vurgu-ustu);
   }
 
   .sayim span {
     font-family: var(--baslik);
-    font-size: 120px;
+    font-size: 54px;
+    font-weight: 800;
     line-height: 1;
-    color: var(--vurgu-yazi);
+    animation: sayim-vur 200ms ease-out;
+  }
+
+  @keyframes sayim-vur {
+    from {
+      transform: scale(1.35);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sayim span {
+      animation: none;
+    }
   }
 
   .akorlar {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+
+  .parmaklar {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    min-width: 120px;
+    max-width: 200px;
+    text-align: center;
   }
 
   .piyano-akor {

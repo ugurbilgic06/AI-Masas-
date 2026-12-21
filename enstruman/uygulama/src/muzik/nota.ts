@@ -47,12 +47,12 @@ export function adCevir(bilimsel: string, a: Adlandirma = "solfej", oktav = true
 /** İki perde arasındaki fark (sent). */
 export const sentFarki = (olculenMidi: number, hedefMidi: number): number => (olculenMidi - hedefMidi) * 100;
 
-/** Oktavı yok sayarak en yakın fark (sent, -600..600): bağlamada alt tellerin oktav teli yüzünden. */
+/** Oktavı yok sayarak en yakın fark (yarım ses, -6..6): bağlamada alt tellerin oktav teli yüzünden. */
 export function sinifFarki(olculenMidi: number, hedefMidi: number): number {
   let d = (olculenMidi - hedefMidi) % 12;
   if (d > 6) d -= 12;
   if (d < -6) d += 12;
-  return d * 100;
+  return d;
 }
 
 // ---------- akorlar ----------

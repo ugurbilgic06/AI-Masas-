@@ -12,7 +12,7 @@ import { ui } from "../cekirdek/uygulama.svelte";
 import { titres, Uyanik } from "../cekirdek/platform";
 import { sesAraligi } from "../icerik/katalog";
 import type { Adim, Enstruman } from "../icerik/tipler";
-import { degerlendir, gecikmeBul, planKur, planSuresi, type Plan, type Sonuc } from "../muzik/degerlendir";
+import { akorNotalari, degerlendir, gecikmeBul, planKur, planSuresi, type Plan, type Sonuc } from "../muzik/degerlendir";
 import { Cozumleyici, enstrumanAyari } from "../muzik/ozellik";
 import { akorSesi, notaSesi, tiniBul } from "../muzik/sentez";
 import { notaMidi, notalar as notaListesi } from "../muzik/nota";
@@ -235,10 +235,11 @@ export class Alistirma {
       for (const n of plan.notalar) if (n.midi != null) motor.zamanla(notaSesi(n.midi, Math.max(0.25, n.sure * b * 0.98), sr, tini, kazanc, n.midi), sr, t0 + n.t * b);
       for (const n of plan.eslik) if (n.midi != null) motor.zamanla(notaSesi(n.midi, Math.max(0.25, n.sure * b * 0.98), sr, tini, kazanc * 0.6, n.midi + 3), sr, t0 + n.t * b);
     } else if (plan.tur === "akor" || plan.tur === "ritim") {
-      const ritimNotasi = this.ritimNotasi();
+      const ritim = this.ritimNotalari();
+      const olcu = Math.max(1, this.adim()?.hedef?.olcu ?? 4);
       for (const v of plan.vuruslar) {
         const akor = plan.akorlar.find((x) => v.vurus >= x.bas - 1e-6 && v.vurus < x.bas + x.sure);
-        const notalar = akor?.notalar.length ? akor.notalar : ritimNotasi;
+        const notalar = akor?.notalar.length ? akor.notalar : ritim[Math.floor(v.vurus / olcu + 1e-6) % ritim.length];
         const sure = Math.max(0.2, (plan.akorlar.length ? 1 : 0.9) * b);
         const y = notalar.length > 1 ? akorSesi(notalar, sure, sr, tini, v.tur, v.tur === "Y" ? kazanc * 0.8 : kazanc) : notaSesi(notalar[0], sure, sr, tini, kazanc);
         motor.zamanla(y, sr, t0 + v.vurus * b);
@@ -359,19 +360,14 @@ export class Alistirma {
     cz?.(tamam ? Math.max(0, (Date.now() - this.baslaT) / 1000) : null);
   }
 
-  /** Ritim alıştırmasının telinin sesi (hedef.tel'deki ilk nota adı ya da en kalın tel). */
-  private ritimNotasi(): number[] {
-    const teller = this.enst?.akortlar?.[0]?.teller ?? [];
-    const tel = this.adim()?.hedef?.tel ?? "";
-    const m = /(\d)\. tel/.exec(tel);
-    if (m && teller.length) {
-      const i = teller.length - parseInt(m[1], 10);
-      const n = notaMidi(teller[i] ?? "");
-      if (n != null) return [n];
-    }
-    if (/dört|four|boş tellerle|birlikte/i.test(tel) && teller.length) return teller.map((x) => notaMidi(x)!).filter((x) => x != null);
-    const ilk = notaMidi(teller[0] ?? "");
-    return [ilk ?? 52];
+  /** Ritim alıştırmasında çalınan sesler, ölçü ölçü (alıştırmanın resmindeki akor ya da teller); resmi yoksa en kalın tel. */
+  private ritimNotalari(): number[][] {
+    const r = this.adim()?.hedef?.resim;
+    const akor = r?.akorlar ? akorNotalari(r.akorlar.split(/\s+/)[0], this.enst, ui.katalog).notalar : [];
+    if (akor.length) return [akor];
+    const notalar = notaListesi(r?.notalar).filter((x): x is number => x != null);
+    if (notalar.length) return r?.birlikte ? [notalar] : notalar.map((x) => [x]);
+    return [[notaMidi(this.enst?.akortlar?.[0]?.teller[0] ?? "") ?? 52]];
   }
 
   ornekDurdur() {

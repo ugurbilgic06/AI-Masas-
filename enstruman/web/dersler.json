@@ -112,7 +112,6 @@
      "bak": "Pena tek teli mi geçiyor, komşu tele çarpıyor mu; sol el tellere değmiyor mu.",
      "kontrol": "Raporda altı nota da doğru sırada; zamanlama ortalaması 100 ms'nin altında.",
      "kurtarma": "Komşu tel de çınlıyorsa vuruşu küçült: pena teli geçip bir sonraki telin üstünde dursun.",
-     "ipucu": "Mi La Re Sol Si Mi",
      "hedef": {
       "notalar": "E2 A2 D3 G3 B3 E4",
       "tempo": 60,
@@ -121,7 +120,6 @@
      "en": {
       "baslik": "The six open strings",
       "anlatim": "From the thickest string (string 6) to the thinnest, play each string once with the metronome: E, A, D, G, B, E. Saying each string's name in your head helps you remember.",
-      "ipucu": "E A D G B E",
       "bak": "Does the pick hit only one string or also the next one; is the left hand off the strings?",
       "kurtarma": "If the next string rings too, make the stroke smaller: the pick passes the string and stops on the next one.",
       "yer": "E: string 6 open; A: string 5 open; D: string 4 open; G: string 3 open; B: string 2 open; E: string 1 open"
@@ -138,7 +136,10 @@
       "vurus": "A A A A",
       "tempo": 60,
       "olcu": 4,
-      "tel": "6. tel (Mi) boş"
+      "tel": "6. tel (Mi) boş",
+      "resim": {
+       "notalar": "E2"
+      }
      },
      "en": {
       "baslik": "Steady strokes with the metronome",
@@ -184,6 +185,7 @@
      "hedef": {
       "notalar": "B2 E3",
       "tempo": 60,
+      "konum": "1:2:2 2:2:3",
       "yer": "Si: 5. tel 2. perde; Mi: 4. tel 2. perde"
      },
      "en": {
@@ -244,7 +246,10 @@
      "anlatim": "Em akorunu bir dakika boyunca istediğin gibi çal: yavaş, hızlı, yumuşak, güçlü. Tek bir akorla bile müzik yapılabildiğini duy.",
      "kontrol": "Öğrenci bir dakika durmadan çaldı; akor net.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "akorlar": "Em"
+      }
      },
      "en": {
       "baslik": "Your own rhythm with Em",
@@ -333,7 +338,10 @@
      "anlatim": "İki akoru istediğin sırayla ve ritimle çal; metronoma uy. Hüzünlü bir hava çıktığını fark et: iki akor da minör.",
      "kontrol": "Öğrenci iki akor arasında durmadan geçebildi.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "akorlar": "Em Am"
+      }
      },
      "en": {
       "baslik": "Play with Em and Am",
@@ -497,7 +505,10 @@
       "vurus": "A Y A Y A Y A Y",
       "tempo": 60,
       "olcu": 4,
-      "tel": "Em akoru"
+      "tel": "Em akoru",
+      "resim": {
+       "akorlar": "Em"
+      }
      },
      "en": {
       "baslik": "Down and up",
@@ -516,7 +527,10 @@
       "vurus": "A - A Y - Y A Y",
       "tempo": 70,
       "olcu": 4,
-      "tel": "Em akoru"
+      "tel": "Em akoru",
+      "resim": {
+       "akorlar": "Em"
+      }
      },
      "en": {
       "baslik": "The most common pattern",
@@ -549,7 +563,10 @@
      "anlatim": "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.",
      "kontrol": "Öğrenci desenle birlikte akor değiştirebiliyor.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "akorlar": "G D Em C"
+      }
      },
      "en": {
       "baslik": "Your progression",
@@ -644,7 +661,10 @@
      "anlatim": "Bu beş notayla kendi kısa ezgini uydur ve çal. Ezginin Do'da bitmesi kulağa 'bitti' hissi verir.",
      "kontrol": "Öğrenci kendi ezgisini çaldı.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "notalar": "C4 D4 E4 F4 G4"
+      }
      },
      "en": {
       "baslik": "Your own melody",
@@ -735,7 +755,10 @@
       "vurus": "V V V V",
       "tempo": 70,
       "olcu": 4,
-      "tel": "4. tel (Mi) boş, işaret ve orta parmak sırayla"
+      "tel": "4. tel (Mi) boş, işaret ve orta parmak sırayla",
+      "resim": {
+       "notalar": "E1"
+      }
      },
      "en": {
       "baslik": "Steady quarter notes on the E string",
@@ -961,6 +984,7 @@
      "hedef": {
       "notalar": "G1 D2 G1 D2 C2 G2 C2 G2",
       "tempo": 70,
+      "konum": "- 1:5 - 1:5 - 2:5 - 2:5",
       "yer": "Sol: 4. tel 3. perde; Re: 3. tel 5. perde; Do: 3. tel 3. perde; Sol: 2. tel 5. perde"
      },
      "en": {
@@ -979,6 +1003,7 @@
      "hedef": {
       "notalar": "G1 D2 G1 D2 D2 A2 D2 A2 E1 B1 E1 B1 C2 G2 C2 G2",
       "tempo": 70,
+      "konum": "- 1:5 - 1:5 - - - - - - - - - 2:5 - 2:5",
       "yer": "Mi: 4. tel boş; Si: 3. tel 2. perde"
      },
      "en": {
@@ -1011,7 +1036,10 @@
       "vurus": "V V V V V V V V",
       "tempo": 70,
       "olcu": 4,
-      "tel": "4. tel (Mi) boş"
+      "tel": "4. tel (Mi) boş",
+      "resim": {
+       "notalar": "E1"
+      }
      },
      "en": {
       "baslik": "Eighth notes on the E string",
@@ -1029,7 +1057,10 @@
       "vurus": "V V V V V V V V",
       "tempo": 90,
       "olcu": 4,
-      "tel": "4. tel (Mi) boş"
+      "tel": "4. tel (Mi) boş",
+      "resim": {
+       "notalar": "E1"
+      }
      },
      "en": {
       "baslik": "Tempo 90",
@@ -1062,7 +1093,10 @@
      "anlatim": "Bildiğin kök notalarla metronom eşliğinde kendi bas çizgini çal; kök-beşli ve sekizlikleri karıştır.",
      "kontrol": "Öğrenci tempoyu koruyarak kendi çizgisini çaldı.",
      "hedef": {
-      "sure_sn": 90
+      "sure_sn": 90,
+      "resim": {
+       "notalar": "E1 F1 G1 A1 C2 D2"
+      }
      },
      "en": {
       "baslik": "Your own bass line",
@@ -1745,7 +1779,10 @@
       "vurus": "A Y A Y",
       "tempo": 60,
       "olcu": 4,
-      "tel": "La teli boş"
+      "tel": "La teli boş",
+      "resim": {
+       "notalar": "A4"
+      }
      },
      "en": {
       "baslik": "Down-up bows",
@@ -2096,7 +2133,10 @@
      "anlatim": "Bildiğin bir ezgiyi seç ve yalnız güzel sese odaklanarak çal: yay köprüye paralel, ses eşit.",
      "kontrol": "Öğrenci ezgiyi temiz ve dengeli sesle çaldı.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "notalar": "D4 E4 F#4 G4 A4 B4 C#5 D5 E5 F#5"
+      }
      },
      "en": {
       "baslik": "Clean sound",
@@ -2187,7 +2227,11 @@
       "vurus": "A A A A",
       "tempo": 70,
       "olcu": 4,
-      "tel": "Dört boş tel birlikte"
+      "tel": "Dört boş tel birlikte",
+      "resim": {
+       "notalar": "G4 C4 E4 A4",
+       "birlikte": true
+      }
      },
      "en": {
       "baslik": "Steady strumming on open strings",
@@ -2254,7 +2298,10 @@
      "anlatim": "Do akorunu farklı ritimlerle çal: yavaş, hızlı, bazen yukarı vuruş ekleyerek.",
      "kontrol": "Öğrenci bir dakika durmadan çaldı.",
      "hedef": {
-      "sure_sn": 60
+      "sure_sn": 60,
+      "resim": {
+       "akorlar": "C"
+      }
      },
      "en": {
       "baslik": "Rhythm game with C",
@@ -2487,7 +2534,10 @@
       "vurus": "A Y A Y A Y A Y",
       "tempo": 60,
       "olcu": 4,
-      "tel": "C akoru"
+      "tel": "C akoru",
+      "resim": {
+       "akorlar": "C"
+      }
      },
      "en": {
       "baslik": "Down and up",
@@ -2505,7 +2555,10 @@
       "vurus": "A - A Y - Y A Y",
       "tempo": 70,
       "olcu": 4,
-      "tel": "C akoru"
+      "tel": "C akoru",
+      "resim": {
+       "akorlar": "C"
+      }
      },
      "en": {
       "baslik": "The most common pattern",
@@ -2538,7 +2591,10 @@
      "anlatim": "Bildiğin akorlarla kendi sıralamanı seç ve desenle iki dakika çal.",
      "kontrol": "Öğrenci desenle akor değiştirebiliyor.",
      "hedef": {
-      "sure_sn": 120
+      "sure_sn": 120,
+      "resim": {
+       "akorlar": "C Am F G"
+      }
      },
      "en": {
       "baslik": "Your own progression and pattern",
@@ -2711,7 +2767,10 @@
       "vurus": "A A A A",
       "tempo": 60,
       "olcu": 4,
-      "tel": "Alt teller (La) boş"
+      "tel": "Alt teller (La) boş",
+      "resim": {
+       "notalar": "A3"
+      }
      },
      "en": {
       "baslik": "Steady strokes on the bottom strings",
@@ -2742,7 +2801,10 @@
       "vurus": "A Y A Y",
       "tempo": 60,
       "olcu": 4,
-      "tel": "Alt teller boş"
+      "tel": "Alt teller boş",
+      "resim": {
+       "notalar": "A3"
+      }
      },
      "en": {
       "baslik": "Down-up",
@@ -2760,7 +2822,10 @@
       "vurus": "A Y A Y A Y A Y",
       "tempo": 70,
       "olcu": 4,
-      "tel": "Alt teller boş"
+      "tel": "Alt teller boş",
+      "resim": {
+       "notalar": "A3"
+      }
      },
      "en": {
       "baslik": "Eighth-note strokes",
@@ -2778,7 +2843,11 @@
       "vurus": "A Y A Y",
       "tempo": 60,
       "olcu": 4,
-      "tel": "Bütün teller boş"
+      "tel": "Bütün teller boş",
+      "resim": {
+       "notalar": "A3 D4 G3",
+       "birlikte": true
+      }
      },
      "en": {
       "baslik": "All strings together",
@@ -2796,7 +2865,10 @@
       "vurus": "A - A Y A - A Y",
       "tempo": 70,
       "olcu": 4,
-      "tel": "Alt teller boş"
+      "tel": "Alt teller boş",
+      "resim": {
+       "notalar": "A3"
+      }
      },
      "en": {
       "baslik": "Your first plectrum pattern",
@@ -2842,6 +2914,7 @@
      "kurtarma": "Re'yi doğrulamak için orta teli boş çal: o da Re.",
      "hedef": {
       "notalar": "C4 D4",
+      "konum": "- 0:5",
       "yer": "Alt teller"
      },
      "en": {
@@ -2859,7 +2932,8 @@
      "kurtarma": "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.",
      "hedef": {
       "notalar": "A3 B3 C4 D4 C4 B3 A3",
-      "tempo": 60
+      "tempo": 60,
+      "konum": "- - - 0:5 - - -"
      },
      "en": {
       "baslik": "A B C D and back",
@@ -2876,7 +2950,8 @@
      "hedef": {
       "notalar": "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2",
+      "konum": "- - - - 0:5 - - - - - 0:5 - - -"
      },
      "en": {
       "baslik": "Warm-up melody",
@@ -2968,7 +3043,8 @@
      "hedef": {
       "notalar": "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
-      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "konum": "- - - - - - 0:5 0:5 - - - - - -"
      },
      "en": {
       "baslik": "Two strokes per note",
@@ -2985,7 +3061,8 @@
      "hedef": {
       "notalar": "A3 A3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
-      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "konum": "- - - - - - - - 0:5 0:5 - - - - - - - - - - 0:5 0:5 - - - - - -"
      },
      "en": {
       "baslik": "Warm-up melody with double strokes",
@@ -3003,7 +3080,10 @@
       "vurus": "A - A Y A - A Y",
       "tempo": 70,
       "olcu": 4,
-      "tel": "Alt teller La, sonra orta teller Re"
+      "tel": "Alt teller La, sonra orta teller Re",
+      "resim": {
+       "notalar": "A3 D4"
+      }
      },
      "en": {
       "baslik": "Patterned strokes",
@@ -3033,7 +3113,8 @@
      "hedef": {
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2",
+      "konum": "- - - 0:5 - 0:5 - - - 0:5 - 0:5 - - -"
      },
      "en": {
       "baslik": "First half of the melody",
@@ -3050,7 +3131,8 @@
      "hedef": {
       "notalar": "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4",
+      "konum": "0:5 - - - 0:5 - 0:5 - - - - - -"
      },
      "en": {
       "baslik": "Second half of the melody",
@@ -3067,7 +3149,8 @@
      "hedef": {
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 70,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4",
+      "konum": "- - - 0:5 - 0:5 - - - 0:5 - 0:5 - - - 0:5 - - - 0:5 - 0:5 - - - - - -"
      },
      "en": {
       "baslik": "All of it",
@@ -3081,7 +3164,11 @@
      "anlatim": "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.",
      "kontrol": "Öğrenci kendi havasını çaldı.",
      "hedef": {
-      "sure_sn": 90
+      "sure_sn": 90,
+      "resim": {
+       "notalar": "A3 B3 C4 D4 E4",
+       "konum": "- - - 0:5 -"
+      }
      },
      "en": {
       "baslik": "Your own tune",

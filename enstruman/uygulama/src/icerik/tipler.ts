@@ -45,8 +45,21 @@ export type Enstruman = {
   tasinir: boolean;
 };
 
+/** Ritim ve serbest alıştırmada gösterilen resim: akor şekilleri ya da sapta notalar. Örnek ses de bundan çalar. */
+export type AlistirmaResmi = {
+  akorlar?: string;
+  notalar?: string;
+  konum?: string;
+  /** Teller aynı anda çalınır; yoksa birden çok nota her ölçüde sırayla. */
+  birlikte?: boolean;
+};
+
 export type Hedef = {
   notalar?: string;
+  /** Telli çalgıda notaların sapta yeri, notalarla aynı sırada: "tel:perde" ya da "tel:perde:parmak" (tel akorttaki sırası, 0'dan);
+   *  "-" ya da yoksa uygulama en yakın yeri bulur (muzik/sap.ts). */
+  konum?: string;
+  resim?: AlistirmaResmi;
   sureler?: string;
   tempo?: number;
   yer?: string;
