@@ -99,8 +99,9 @@ const durum = (dil, ad, ek = {}) => {
 };
 
 const EKRANLAR = [
-  { ad: "canli", ses: "sessiz", git: { ad: "ders", id: "gitar-1", adim: 3, canli: true }, canli: true,
-    kayit: { ilerleme: { "gitar-1": { tamam: [0, 1, 2], adim: 3 } }, son_ders: "gitar-1" } },
+  // Hocanın düzeltmesi ("parmağını perde teline yaklaştır") sap resmindeki notalarla birlikte görünsün.
+  { ad: "canli", ses: "sessiz", git: { ad: "ders", id: "gitar-6", adim: 0, canli: true }, canli: true,
+    kayit: { ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-6": { tamam: [], adim: 0 } }, son_ders: "gitar-6" } },
   { ad: "bul", ses: "do4", git: { ad: "ders", id: "piyano-1", adim: 2 }, bul: true, kayit: { ilerleme: { "piyano-1": { tamam: [0, 1], adim: 2 } } } },
   { ad: "calis", ses: "sessiz", git: { ad: "calis" } },
   { ad: "kesfet", ses: "sessiz", git: { ad: "kesfet" } },

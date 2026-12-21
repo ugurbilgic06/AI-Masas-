@@ -1,7 +1,9 @@
 <script lang="ts">
   // Canlı hoca şeridi (yön A): dersin üstünde pembe hoca kartı, yazı her görünümde çam yeşili. Durum hapı, kalan
-  // dakika, mikrofonu kapat, duraklat (süre işlemez), bitir; altyazı ve kamera önizlemesi (çerçeve köşeleriyle);
-  // duruş, yakın çekim, kamera çevirme. Hazırlıkta "Hocayı çağır" (iOS'ta ses ve kamera bir dokunuşla açılır).
+  // dakika, mikrofonu kapat, duraklat (süre işlemez), bitir; altyazı ve kamera önizlemesi (çerçeve köşeleriyle, üstünde
+  // kamera çevirme); duruş ve yakın çekim. Şerit alçak kalır ki alıştırmanın resmi altında bütün görünsün: düğmeler tek
+  // sırada (sığmazsa yana kayar), uzun altyazı küçülür. Hazırlıkta "Hocayı çağır" (iOS'ta ses ve kamera bir dokunuşla
+  // açılır).
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -61,7 +63,7 @@
         {#if hoca.not}
           <p class="not">{hoca.not}</p>
         {:else if hoca.altyazi}
-          <p class="altyazi">{hoca.altyazi}</p>
+          <p class={["altyazi", { uzun: hoca.altyazi.length > 72 }]}>{hoca.altyazi}</p>
         {:else if hoca.hal === "canli"}
           <p class="soluk">
             {hoca.alt === "caliyor"
@@ -81,6 +83,7 @@
       <!-- svelte-ignore a11y_media_has_caption -->
       <video bind:this={video} class={{ ayna: hoca.ayna }} muted playsinline></video>
       <svg class="cerceve" viewBox="0 0 84 112" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22V12q0-4 4-4h10M62 8h10q4 0 4 4v10M76 90v10q0 4-4 4H62M22 104H12q-4 0-4-4V90" /></svg>
+      {#if hoca.hal === "canli"}<button type="button" class="cevir" aria-label={t("Kamerayı çevir")} onclick={() => hoca.kameraCevir()}><span><Simge ad="kamera" boyut={17} /></span></button>{/if}
       {#if hoca.yakinSayim}<span class="sayim">{hoca.yakinSayim}</span>{/if}
       {#if hoca.flas}<span class="flas"></span>{/if}
     </div>
@@ -90,12 +93,12 @@
     <div class="eylemler">
       <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
       <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="dur" boyut={20} /></button>
-      <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}><Simge ad="el" boyut={17} />{t("Duruşuma bak")}</button>
-      {#if hoca.kameraAcik}
-        <button type="button" class="kucuk-dugme" onclick={() => hoca.yakindanBak()}><Simge ad="ara" boyut={17} />{t("Yakından göster")}</button>
-        <button type="button" class="kucuk-dugme" aria-label={t("Kamerayı çevir")} onclick={() => hoca.kameraCevir()}><Simge ad="kamera" boyut={18} /></button>
+      {#if hoca.alt === "konusuyor"}
+        <button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>
+      {:else}
+        <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}><Simge ad="el" boyut={17} />{t("Duruşuma bak")}</button>
       {/if}
-      {#if hoca.alt === "konusuyor"}<button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>{/if}
+      {#if hoca.kameraAcik}<button type="button" class="kucuk-dugme" onclick={() => hoca.yakindanBak()}><Simge ad="ara" boyut={17} />{t("Yakından göster")}</button>{/if}
     </div>
   {/if}
 </section>
@@ -258,6 +261,11 @@
     letter-spacing: -0.01em;
   }
 
+  .altyazi.uzun {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
   .not {
     padding: 10px 12px;
     border-radius: 14px;
@@ -350,15 +358,44 @@
     opacity: 0.85;
   }
 
+  /* Dokunma alanı 44 piksel, görünen daire küçük (önizlemeyi örtmesin). */
+  .cevir {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .cevir span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid #102e28;
+    border-radius: 50%;
+    background: #fffef9;
+    color: #102e28;
+  }
+
   .eylemler {
     display: flex;
-    flex-wrap: wrap;
     gap: 6px;
-    margin-top: 12px;
+    margin: 12px calc(-1 * var(--kenar)) 0;
+    padding-inline: var(--kenar);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .eylemler::-webkit-scrollbar {
+    display: none;
   }
 
   .kucuk-dugme {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: 6px;
     min-height: 44px;

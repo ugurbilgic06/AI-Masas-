@@ -251,7 +251,7 @@
     const el = kaydirici?.querySelector<HTMLElement>(".gorsel :is(.bul, .rehber, .sap, .akorlar, .klavye), .tanis-rehber :is(.rehber, .sap)");
     if (!el || !kaydirici) return;
     const kutu = kaydirici.getBoundingClientRect();
-    const cubuk = kutu.top + parseFloat(getComputedStyle(kaydirici).paddingTop);
+    const cubuk = kutu.top + (parseFloat(getComputedStyle(kaydirici).getPropertyValue("--ust")) || 0);
     const ust = Math.max(cubuk, kaydirici.querySelector<HTMLElement>(".sahne")?.getBoundingClientRect().bottom ?? cubuk);
     const alt = Math.min(kutu.bottom, kaydirici.querySelector<HTMLElement>(".alt-alan")?.getBoundingClientRect().top ?? kutu.bottom);
     const r = el.getBoundingClientRect();
@@ -833,6 +833,15 @@
   .ders {
     display: flex;
     flex-direction: column;
+    /* Hoca şeridi uzayınca altındaki resim de insin; Android kaydırmayı sabitleyip resmi şeridin altında bırakıyordu. */
+    overflow-anchor: none;
+    /* Durum çubuğunun payı başlıkta: kaydırıcının iç boşluğu yapışkan şeridin üstüne bir kez daha ekleniyordu. */
+    padding-top: 0;
+  }
+
+  .ders > .ust-cubuk {
+    min-height: calc(var(--ust) + 60px);
+    padding-top: calc(var(--ust) + 8px);
   }
 
   .ders > .sayfa {
