@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.12.0";
+const SURUM = "0.12.1";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -707,6 +707,10 @@ const magazaIos = (ayar, kod) =>
 const magazaAndroid = (ayar, kod) =>
   !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
 
+// Sitede mağaza durumu: yalnız açık olan mağaza "...'da" yazar, kapalı olan "yakında".
+const magazaYazisi = (ios, android) =>
+  ios && android ? "App Store'da ve Google Play'de" : ios ? "App Store'da, yakında Google Play'de" : android ? "Google Play'de, yakında App Store'da" : "Yakında App Store ve Google Play'de";
+
 async function baglanti(req, env, ctx, ham, say = true) {
   let kod = ham || "";
   try { kod = decodeURIComponent(kod); } catch {}
@@ -796,10 +800,8 @@ function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
     iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
     androidGoster ? `<a class="dugme${iosGoster ? " ikincil" : ""}" href="${kacis(android)}">Google Play'den indir</a>` : "",
   ].join("");
-  const kendi = masaustu ? ios || android : platform === "ios" ? ios : android;
-  const not = !kendi
-    ? `<p class="yakinda">${masaustu || (!ios && !android) ? "Yakında App Store ve Google Play'de" : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}`}</p>`
-    : masaustu ? `<p class="yakinda">Atölyem telefonun kamerasıyla çalışır; telefonundan indir</p>` : "";
+  // Hangi mağazada olduğu her zaman yazar (ör. "App Store'da, yakında Google Play'de"); bilgisayarda bir de telefon notu.
+  const not = `<p class="yakinda">${magazaYazisi(ios, android)}${masaustu && (ios || android) ? ". Atölyem telefonun kamerasıyla çalışır; telefonundan indir." : ""}</p>`;
   const projelerHtml = listeProjeleri(liste)
     .map((p) => `<li><a href="/p/${kacis(p.id)}">${projeResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(projeMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
     .join("");
@@ -835,12 +837,12 @@ async function projeSayfasi(env, id) {
       govde: `<main class="proje"><div class="kap"><span class="etiket">404</span><h1>Bu proje yok.</h1><p class="alt"><a href="/">Bütün projeler</a></p></div></main>`,
     });
   const ayar = await merkez(env).ayarlar();
-  const magazaAcik = +ayar.magaza_ios || +ayar.magaza_android;
+  const ios = +ayar.magaza_ios, android = +ayar.magaza_android;
   const renk = siteRenk(p.renk);
   const iki = (i) => String(i + 1).padStart(2, "0");
   const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
-    magazaAcik ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : `<p class="yakinda">Yakında App Store ve Google Play'de</p>`
-  }</div>`;
+    ios || android ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : ""
+  }<p class="yakinda">${magazaYazisi(ios, android)}</p></div>`;
   const foto = fotoluMu(p) ? `${ALAN}/projeler/${p.id}.jpg` : null;
   const ld = {
     "@context": "https://schema.org",
