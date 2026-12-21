@@ -1,11 +1,11 @@
 <script lang="ts">
   // İlk açılış: Mantia'yı tanıtır, ardından yapay zekâ bildirimi, eğlence ve yansıtma çerçevesi, gizlilik ve 18+ onayı.
-  import { t } from "../dil/dil";
+  import { t, dil, dilSecenekleri } from "../dil/dil";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
   import Marka from "../tasarim/bilesenler/Marka.svelte";
-  import { durum, onayVer } from "../cekirdek/uygulama.svelte";
+  import { durum, onayVer, panelAc } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
 
@@ -13,13 +13,22 @@
   let yas = $state(false);
   let anladim = $state(false);
   const ucretsizDk = $derived(Math.max(1, Math.round((durum.hak_sn || 180) / 60)));
+  // Dil seçimi ilk ekranda (Mirac 21 Ara 12.34): cihaz dili kendiliğinden seçilir, o ülkede başka dil konuşan buradan değiştirir.
+  const diller = dilSecenekleri();
+  const dilAdi = diller.find((d) => d.kod === dil())?.ad ?? "English";
 </script>
 
 {#if adim === 1}
   <div class="ekran giris">
     <div class="akis">
-      <div class="sahne">
+      <div class={["sahne", { dilli: diller.length > 1 }]}>
         <Yildizlar adet={110} tohum={11} />
+        {#if diller.length > 1}
+          <button class="dil-dugme" onclick={() => panelAc("dil")} aria-label={`${t("Language")}: ${dilAdi}`}>
+            <Simge ad="dunya" boyut={17} />
+            <span>{dilAdi}</span>
+          </button>
+        {/if}
         <div class="sahne-icerik">
           <Marka boyut={44} />
           <p class="slogan">{t("Your cup, your cards, your sky.")}</p>
@@ -158,6 +167,34 @@
   border-radius: 0 0 2.25rem 2.25rem;
   background: var(--gok-sahne);
   color: var(--gok-yazi);
+}
+
+.sahne.dilli {
+  padding-top: calc(var(--ust) + 3.75rem);
+}
+
+.dil-dugme {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ust) + 0.625rem);
+  inset-inline-end: calc(var(--kenar) - 0.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  max-width: calc(100% - 2 * var(--kenar));
+  padding-inline: 0.75rem 0.9375rem;
+  border: 1px solid var(--gok-ince);
+  border-radius: 99px;
+  background: var(--gok-yuzey);
+  color: var(--gok-yazi);
+  font-size: 0.9375rem;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.dil-dugme span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sahne::before,
