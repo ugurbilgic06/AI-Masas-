@@ -29,4 +29,32 @@ const adSozcukleri = new Set(`${l.app_store.ad} ${l.app_store.alt_baslik}`.toLow
 const yinelenen = l.app_store.anahtar_sozcukler.split(",").filter((k) => k.split(" ").every((s) => adSozcukleri.has(s)));
 if (yinelenen.length) { hata++; console.log("YİNELENEN anahtar sözcük:", yinelenen.join(", ")); }
 if (/[A-Z]/.test(l.app_store.anahtar_sozcukler)) console.log("not: anahtar sözcükler küçük harf olmalı");
+// Yerel mağaza sayfaları (yerel.json): aynı sınırlar, eksik alan ve ad ile alt başlığı yineleyen anahtar sözcük.
+const sade = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const y = JSON.parse(readFileSync(new URL("./yerel.json", import.meta.url), "utf8"));
+const urunKimlikleri = l.urunler.map((u) => u.kimlik);
+for (const [dil, d] of Object.entries(y.diller)) {
+  const alanlar = [["ad", 30], ["alt_baslik", 30], ["tanitim_metni", 170], ["anahtar_sozcukler", 100], ["aciklama", 4000], ["yenilikler", 4000], ["play_baslik", 30], ["play_kisa", 80], ["grup_adi", 30]];
+  const sorun = [];
+  for (const [alan, sinir] of alanlar) {
+    const n = [...(d[alan] ?? "")].length;
+    if (!n) sorun.push(`${alan} yok`);
+    else if (n > sinir) sorun.push(`${alan} ${n}/${sinir}`);
+  }
+  for (const k of urunKimlikleri) {
+    const u = d.urunler?.[k];
+    if (!u?.ad || !u?.aciklama) sorun.push(`${k} eksik`);
+    else {
+      if ([...u.ad].length > 30) sorun.push(`${k}.ad ${[...u.ad].length}/30`);
+      if ([...u.aciklama].length > 55) sorun.push(`${k}.aciklama ${[...u.aciklama].length}/55`);
+    }
+  }
+  const adSoz = new Set(sade(`${d.ad} ${d.alt_baslik}`).split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  const tekrar = d.anahtar_sozcukler.split(",").filter((k) => sade(k).split(" ").every((s) => adSoz.has(s)));
+  if (tekrar.length) sorun.push("yinelenen anahtar sözcük: " + tekrar.join(", "));
+  if (/ ,|, /.test(d.anahtar_sozcukler)) sorun.push("anahtar sözcüklerde virgül çevresinde boşluk");
+  if (/\$\d/.test(d.aciklama)) sorun.push("açıklamada dolar fiyatı");
+  if (sorun.length) hata++;
+  console.log(`${sorun.length ? "SORUN" : "tamam"} ${dil.padEnd(3)} ad ${[...d.ad].length}/30, alt ${[...d.alt_baslik].length}/30, anahtar ${[...d.anahtar_sozcukler].length}/100, açıklama ${[...d.aciklama].length}/4000${sorun.length ? "  " + sorun.join("; ") : ""}`);
+}
 process.exit(hata ? 1 : 0);
