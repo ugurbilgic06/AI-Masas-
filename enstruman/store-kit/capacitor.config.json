@@ -1,0 +1,30 @@
+{
+  "appId": "com.vardan.enstruman",
+  "appName": "Enstrüman",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "hostname": "localhost"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F6F4EF",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "backgroundColor": "#F6F4EF"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#F6F4EF",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#F6F4EF",
+      "overlaysWebView": false
+    }
+  }
+}

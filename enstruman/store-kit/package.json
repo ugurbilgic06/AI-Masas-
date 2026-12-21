@@ -1,0 +1,26 @@
+{
+  "name": "enstruman-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enstrüman iOS ve Android uygulaması (enstruman/uygulama arayüzünün Capacitor kabuğu). Kod adı; marka adı sonra.",
+  "scripts": {
+    "web": "bash scripts/web-kopyala.sh",
+    "sync": "bash scripts/web-kopyala.sh && npx cap sync",
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor '#2D3E8F' --iconBackgroundColorDark '#2D3E8F' --splashBackgroundColor '#F6F4EF' --splashBackgroundColorDark '#11121A'",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}
