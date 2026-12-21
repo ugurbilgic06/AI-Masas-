@@ -1,4 +1,4 @@
-// Willow Workshop sitesi (willow.vardan.systems): Atölyem'in İngilizce yüzünün tanıtım ve yasal sayfaları.
+// My Workshop sitesi (willow.vardan.systems): Atölyem'in İngilizce yüzünün tanıtım ve yasal sayfaları.
 // Alan adı yok (Mirac 20 Ara 2026: önce uygulamalar çıksın); sayfalar Vardan alt alan adında durur.
 // Dosyalar Atölyem sitesindeki gibi depodaki daldan (raw.githubusercontent) okunur: içerik değişikliği push ile yayına girer,
 // bu dosya yalnız yönlendirme ve başlıklar değişince yeniden yüklenir. Uygulamanın API'si atolyem.vardan.systems'ta kalır.

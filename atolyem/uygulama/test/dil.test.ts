@@ -92,7 +92,7 @@ describe("İngilizce arayüz", () => {
 
   it("ABD: marka, yer tutucu, çoğul ve ilmek adları", async () => {
     const d = await yukle("en", "us");
-    expect(d.MARKA).toBe("Willow Workshop");
+    expect(d.MARKA).toBe("My Workshop");
     expect(d.YEREL).toBe("en-US");
     expect(d.ICERIK_DILI).toBe("en-US");
     expect(d.t("{n} dk", { n: 5 })).toBe("5 min");

@@ -423,7 +423,7 @@ function oturumAyari(proje, adim, devam, ayar, ozet, hoca, dil = "tr") {
   return { type: "session.update", session: s };
 }
 
-// ---------- İngilizce (Willow Workshop) ----------
+// ---------- İngilizce (My Workshop) ----------
 // Uygulama (1.1+) İngilizceyken dil=en-US ya da en-GB gönderir; dil hem İngilizceyi hem örgü terim sistemini (ABD /
 // İngiltere) söyler. Türkçe akış hiç değişmez: aşağıdakiler yalnız İngilizce derste ve istekte kullanılır. Hoca
 // metinlerinin kaynağı global/icerik/hoca-en.mjs; araç adları ve parametreleri Türkçeyle aynı (uygulama adla tanır).
@@ -464,7 +464,7 @@ function adimMetniEn(proje, i) {
 function talimatEn(proje, adim, devam, ozet, dil) {
   const t = EN_TERIMLER[dil] || EN_TERIMLER["en-US"];
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (goal: ${a.hedef})` : ""}`).join("\n");
-  return `You are the live craft teacher in the Willow Workshop app. You watch the user through their phone camera and teach knitting, crochet and amigurumi. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
+  return `You are the live craft teacher in the My Workshop app. You watch the user through their phone camera and teach knitting, crochet and amigurumi. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
 
 How you speak:
 - Speak English: warm, patient and plain. Say two or three short sentences at most, then wait for the user to try. Don't lecture.
@@ -525,7 +525,7 @@ const ARACLAR_EN = [
 
 // Ders içindeki yanıt istekleri ve araç sonuçları (Türkçeleri Oturum.baslat içinde).
 const EN_DERS = {
-  selam: "Greet the user in one short sentence and say that you are Willow Workshop's AI teacher. Ask them to set up the phone so you can see their hands and their work. Then briefly explain the current step.",
+  selam: "Greet the user in one short sentence and say that you are My Workshop's AI teacher. Ask them to set up the phone so you can see their hands and their work. Then briefly explain the current step.",
   yakin: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count the stitches if needed, and say so if you're not sure.`,
   kontrol: (proje, adim) => `Look at my work and give me a short assessment for the current step. ${adimMetniEn(proje, adim)}`,
   adim: (proje, n) => `I moved to step ${n + 1} in the app. ${adimMetniEn(proje, n)} Explain this step briefly and ask me to try it.`,
@@ -540,7 +540,7 @@ const EN_DERS = {
 
 // Kullanıcıya giden Türkçe hata ve durum metinlerinin İngilizcesi (ders, davet, desen). Sözlükte olmayan metin olduğu gibi gider.
 const EN_METIN = {
-  "Atölyem yalnız telefon uygulamasında çalışır.": "Willow Workshop only works in the phone app.",
+  "Atölyem yalnız telefon uygulamasında çalışır.": "My Workshop only works in the phone app.",
   "Geçersiz cihaz.": "Invalid device.",
   "Beklenmeyen bir sorun oldu. Tekrar dene.": "Something unexpected went wrong. Please try again.",
   "Bu atölye şu an kapalı.": "This workshop isn't open right now.",
@@ -593,7 +593,7 @@ async function projelerDil(env, dil) {
 // "Kendi desenin" İngilizce: JSON şeması ve alan adları Türkçeyle aynı; dal ve seviye kodları da aynı kalır.
 function desenTalimatEn(dil) {
   const t = EN_TERIMLER[dil] || EN_TERIMLER["en-US"];
-  return `You are an experienced knitting and crochet teacher. The user has sent photos of a pattern: a magazine or book page, handwritten notes or a screenshot. It may be in English or another language, abbreviated or charted. Your job is to turn it into an English recipe, in ${t.ad} terms, that Willow Workshop's live teacher can teach step by step through the camera.
+  return `You are an experienced knitting and crochet teacher. The user has sent photos of a pattern: a magazine or book page, handwritten notes or a screenshot. It may be in English or another language, abbreviated or charted. Your job is to turn it into an English recipe, in ${t.ad} terms, that My Workshop's live teacher can teach step by step through the camera.
 
 Rules:
 - Use only what is written or drawn in the photos. Don't invent measurements, stitch counts or steps. List anything you can't read or aren't sure about in "belirsiz", briefly (5 items at most).

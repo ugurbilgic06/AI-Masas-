@@ -7,7 +7,7 @@ const CUMLELER = [
   "İlmeklerin düzgün görünüyor. Tığı biraz daha dik tut, ip daha rahat kayar.",
   "Bu turda on beş ilmek olmalı. Saydım, şu an yedinci ilmektesin.",
 ];
-// İngilizce derste (Willow Workshop) hoca İngilizce konuşur; araç argümanları da İngilizce.
+// İngilizce derste (My Workshop) hoca İngilizce konuşur; araç argümanları da İngilizce.
 const SENTENCES = [
   "Nice. Now work a second single crochet into the same stitch, that's your increase.",
   "Your stitches look even. Hold the hook a little more upright and the yarn will slide easier.",
@@ -98,9 +98,9 @@ function baglanti(ws) {
     if (x.type === "session.update") {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
-      ingilizce = (x.session.instructions || "").startsWith("You are the live craft teacher in the Willow Workshop app.");
+      ingilizce = (x.session.instructions || "").startsWith("You are the live craft teacher in the My Workshop app.");
       { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/desen fotoğrafından okundu/.test(t)) log("desen-notu"); const r = t.match(/bakarak (.+?) öğretiyorsun/); if (r) log("rol", r[1]);
-        // İngilizce ders (Willow Workshop): proje, adım ve terim sistemi
+        // İngilizce ders (My Workshop): proje, adım ve terim sistemi
         const pe = t.match(/Project: [^\n]*/), ne = t.match(/Now: [^\n]*/), te = t.match(/This user follows (US|UK) terms/);
         if (pe) log("project", pe[0], "|", (ne ? ne[0] : "").slice(0, 80), "|", te ? te[1] : "?"); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));

@@ -145,7 +145,7 @@ export function paylasimMetni(p: Proje, bitti: boolean): string {
 }
 
 export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
-  const sonuc = await gorselPaylas(gorsel, `${INGILIZCE ? "willow" : "atolyem"}-${p.id}.jpg`, paylasimMetni(p, bitti));
+  const sonuc = await gorselPaylas(gorsel, `${INGILIZCE ? "my-workshop" : "atolyem"}-${p.id}.jpg`, paylasimMetni(p, bitti));
   if (sonuc === "paylasildi") {
     titres("basari");
     ui.panel = null;

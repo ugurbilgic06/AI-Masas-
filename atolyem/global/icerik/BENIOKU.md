@@ -1,4 +1,4 @@
-# Willow Workshop içerik paketi (İngilizce, 1.2)
+# My Workshop içerik paketi (İngilizce, 1.2)
 
 Atölyem'in İngilizce sürümü için içerik. Uygulama ve sunucu kodu geliştirme dalında (claude/project-thread-bl9i9y);
 bu klasör yalnız metin ve veri verir, bağlama işi o dalda yapılır.

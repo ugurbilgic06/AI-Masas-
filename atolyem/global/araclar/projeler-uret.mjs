@@ -1,4 +1,4 @@
-// Willow Workshop proje kataloğunu üretir: icerik/projeler.en.kaynak.json içindeki {jeton}ları
+// My Workshop proje kataloğunu üretir: icerik/projeler.en.kaynak.json içindeki {jeton}ları
 // icerik/terimler.json'a göre açar, ABD ve İngiltere terimleriyle iki dosya yazar.
 // Kimlik, sıra, adım sayısı, seviye, süre, renk ve fotoğraf bilgisi Türkçe katalogla (web/projeler.json) aynı kalır.
 // Kullanım (depo kökünden): node atolyem/global/araclar/projeler-uret.mjs [--denetle]

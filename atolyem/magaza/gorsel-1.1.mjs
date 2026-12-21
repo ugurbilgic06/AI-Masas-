@@ -1,6 +1,6 @@
 // Atölyem 1.1 mağaza görselleri (Desen defteri): App Store 6,9" (1290×2796) ve 6,3" (1206×2622),
 // Google Play telefon (1080×2160) ve öne çıkan görsel (1024×500). Ekran görüntüleri deneme düzeninden gelir:
-// Türkçe atolyem/deneme/ekran.mjs, İngilizce (Willow Workshop) atolyem/deneme/ingilizce.mjs.
+// Türkçe atolyem/deneme/ekran.mjs, İngilizce (My Workshop) atolyem/deneme/ingilizce.mjs.
 // Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/magaza/gorsel-1.1.mjs [ekran klasörü] [--dil=en]
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -27,7 +27,7 @@ const KARELER_TR = [
   { ekran: "04-masa-devam", etiket: "7 proje", baslik: "Kaldığın yerden<br>devam et", alt: "Zincirden amigurumiye, adım adım projeler." },
   { ekran: "01-giris", etiket: "İlk ders", baslik: "Hesap yok,<br>hemen başla", alt: "İlk 10 dakika canlı ders ücretsiz." },
 ];
-// İngilizce (Willow Workshop): hocanın yapay zekâ olduğu ilk karede açıkça yazar. Yakın çekim ekranı yerine proje sayfası.
+// İngilizce (My Workshop): hocanın yapay zekâ olduğu ilk karede açıkça yazar. Yakın çekim ekranı yerine proje sayfası.
 const KARELER_EN = [
   { ekran: "07-canli-altyazi", etiket: "Live lesson", baslik: "Your AI teacher<br>sees your stitches", alt: "Watches through your camera, explains out loud." },
   { ekran: "08-canli-sayac", etiket: "Stitch chart", baslik: "You stitch,<br>it keeps count", alt: "The chart and stitch counter stay in view." },
@@ -101,7 +101,7 @@ function sayfa(k, W, H) {
 function tanitim() {
   const foto = pathToFileURL(join(BURASI, "../tasarim/gorsel/isin-cilek.jpg")).href;
   const m = EN
-    ? { etiket: "Live crochet and knitting lessons", ad: "Willow<br>Workshop", adBoy: 92, alt: "Your AI teacher sees your work.<br>Step by step, out loud.", adim: "STEP", not: "Image is illustrative and AI-generated." }
+    ? { etiket: "Live crochet and knitting lessons", ad: "My<br>Workshop", adBoy: 92, alt: "Your AI teacher sees your work.<br>Step by step, out loud.", adim: "STEP", not: "Image is illustrative and AI-generated." }
     : { etiket: "Canlı örgü ve tığ dersi", ad: "Atölyem", adBoy: 112, alt: "Kameranı aç, usta yanında.<br>Türkçe, sesli, adım adım.", adim: "ADIM", not: "Görüntü temsilîdir, yapay zekâyla üretildi." };
   return `<!doctype html><html lang="${DIL}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${pathToFileURL(join(YAZI, "archivo/wdth.css")).href}">

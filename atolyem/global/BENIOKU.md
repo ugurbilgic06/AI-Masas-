@@ -1,7 +1,7 @@
-# Willow Workshop (Atölyem'in İngilizce yüzü)
+# My Workshop (Atölyem'in global yüzü)
 
-Karar 20 Ara 2026 (19.02 UTC): Atölyem'in global adı Willow Workshop (eski adı Wool Workshop), kapsam el işi ve sanat. Alan adı alınmadı (Mirac 20 Ara 19.11 UTC: önce uygulamalar çıksın); sayfalar Vardan'ın alt alan adında: https://willow.vardan.systems. Destek adresi info@vardan.systems (konu: Willow Workshop).
-Plan belgesi: https://claude.ai/artifact/LMCLKoBTFSfkHQQ5Vwc42V
+Karar 21 Ara 2026 (Mirac, 01.17 UTC): Atölyem'in global adı My Workshop; her dilde ad Atölyem'in çevirisi, kapsam el becerisi isteyen bütün işler. Önceki adlar Willow Workshop (20 Ara) ve Wool Workshop, ikisi de geçersiz. Alan adı myworkshop.si (GoDaddy); bağlanana kadar sayfalar https://willow.vardan.systems adresinde, bağlanınca eski adres yeni alana yönlenir, kapatılmaz. Destek adresi info@vardan.systems (konu: My Workshop).
+Plan belgesi: https://claude.ai/artifact/NE9sMrK27hYBte51smTGUi (eski Willow planı: https://claude.ai/artifact/LMCLKoBTFSfkHQQ5Vwc42V)
 
 - `site/`: willow.vardan.systems sayfaları (tanıtım, gizlilik, koşullar, destek, 404) ve görselleri. Metinler Atölyem'in Türkçe yasal metinlerinin İngilizce karşılığıdır; Türkçe metin değişince bunlar da güncellenir.
 - `sunucu/worker.js`: Cloudflare Worker `willow` (özel alan adı willow.vardan.systems). Sayfaları `claude/project-thread-bl9i9y` dalından (raw.githubusercontent) okur; içerik değişikliği push ile yayına girer. Eski `woolworkshop` Worker'ı woolworkshop.com'da olduğu gibi kaldı.

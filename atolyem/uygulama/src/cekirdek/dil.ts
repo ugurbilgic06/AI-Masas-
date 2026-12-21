@@ -1,4 +1,4 @@
-// Arayüz dili. Cihaz dili Türkçeyse Türkçe (Atölyem), değilse İngilizce (Willow Workshop).
+// Arayüz dili. Cihaz dili Türkçeyse Türkçe (Atölyem), değilse İngilizce (My Workshop).
 // Türkçe metin anahtardır: t("Kapat") Türkçede olduğu gibi döner, İngilizcede en.ts'teki karşılığı.
 // Dil ve örgü terim sistemi (ABD/İngiltere) Hesap'tan değişir; seçim cihazda saklanır, uygulama yeniden yüklenir.
 import { EN, EN_UK } from "./en";
@@ -52,7 +52,7 @@ export const INGILIZCE = DIL === "en";
 export const YEREL = DIL === "tr" ? "tr-TR" : SISTEM === "uk" ? "en-GB" : "en-US";
 /** Sunucuya giden katalog ve hoca dili: tr, en-US ya da en-GB. */
 export const ICERIK_DILI = DIL === "tr" ? "tr" : SISTEM === "uk" ? "en-GB" : "en-US";
-export const MARKA = DIL === "tr" ? "Atölyem" : "Willow Workshop";
+export const MARKA = DIL === "tr" ? "Atölyem" : "My Workshop";
 
 export function dilSec(d: Dil) {
   if (d === DIL) return;

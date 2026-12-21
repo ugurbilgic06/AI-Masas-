@@ -1,4 +1,4 @@
-// Willow Workshop (İngilizce arayüz) denemesi: yerel düzen (vite 5173 → wrangler 8787 → sahte model 8790).
+// My Workshop (İngilizce arayüz) denemesi: yerel düzen (vite 5173 → wrangler 8787 → sahte model 8790).
 // Cihaz dili İngilizce olunca arayüz, katalog, hoca ve durma metinleri İngilizce; Türkçe harf görünmez (dil seçimi hariç).
 // ABD ve İngiltere terimleri, Hesap'tan dil ve terim değişimi, derste sunucuya giden dil de denenir. Ekranlar 3x çekilir.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/ingilizce.mjs [çıktı klasörü]
@@ -61,7 +61,7 @@ async function modelGunlugu() {
   const { ctx, page, ws } = await yeniSayfa("en-US", "America/New_York");
   await page.goto(ADRES);
   await page.getByRole("button", { name: "Let's begin" }).waitFor();
-  sonuc("başlık İngilizce", (await page.title()).includes("Willow"), await page.title());
+  sonuc("başlık İngilizce", (await page.title()).includes("My Workshop"), await page.title());
   await turkceYok(page, "giriş");
   await cek(page, "giris");
   await page.getByRole("button", { name: "Let's begin" }).click();

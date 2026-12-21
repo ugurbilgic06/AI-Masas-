@@ -1,16 +1,16 @@
-# Willow Workshop: mağaza metinleri (İngilizce)
+# My Workshop: mağaza metinleri (İngilizce)
 
 Aynı uygulamanın (com.vardan.atolyem) İngilizce mağaza sayfası. 1.2 ile eklenecek yerelleştirmeler:
 App Store'da English (U.S.), English (U.K.), English (Australia), English (Canada);
 Google Play'de en-US, en-GB, en-AU, en-CA. Türkçe sayfa olduğu gibi kalır.
 Uzunluklar `node atolyem/global/araclar/magaza-denetle.mjs` ile denetlenir.
 Abonelik bloğu satış açılmadan eklenmez (MK-012). Fiyat yazılmaz; mağaza fiyatı kendisi gösterir.
-Ad sınırı 30 karakter: "Willow Workshop: Crochet & Knit" 31 karakter olduğu için ad "Willow Workshop: Crochet, Knit" (30). Kapsam genişleyince (dikiş, nakış) ad bir sonraki sürümde güncellenebilir.
+Ad sınırı 30 karakter: "My Workshop: Crochet & Knit" (27). Ad ve metin uygulamada olan işi anlatır (Apple 2.3); boncuk, kil gibi yeni atölyeler açılmadan mağaza metnine girmez, açıldıkları sürümde ad ve alt başlık güncellenir.
 
 ## App Store
 
 ### Name
-Willow Workshop: Crochet, Knit
+My Workshop: Crochet & Knit
 
 ### Subtitle
 Live AI teacher sees your work
@@ -25,7 +25,7 @@ knitting,amigurumi,yarn,pattern,stitch,hook,beginner,lesson,tutor,granny square,
 knitting,amigurumi,yarn,pattern,stitch,hook,beginner,lesson,tutor,granny square,learn,UK terms
 
 ### Description
-Willow Workshop is a live crochet and knitting teacher that sees your work.
+My Workshop is a live crochet and knitting teacher that sees your work.
 
 Prop up your phone, pick a project and start. Your AI teacher watches your hands through the camera, explains each step out loud, counts stitches with you and spots mistakes while they're still easy to fix. Ask anything at any time, just by talking.
 
@@ -55,14 +55,14 @@ Private by design
 
 Your first 10 minutes of live lessons are free.
 
-Willow Workshop's teacher is an AI. It can make mistakes, so check anything important against your pattern.
+My Workshop's teacher is an AI. It can make mistakes, so check anything important against your pattern.
 
 Privacy: https://willow.vardan.systems/privacy
 Terms: https://willow.vardan.systems/terms
 Support: https://willow.vardan.systems/support
 
 ### What's New (1.2)
-Willow Workshop is here in English: nine projects, US or UK crochet terms, and a live teacher that sees your work.
+My Workshop is here in English: nine projects, US or UK crochet terms, and a live teacher that sees your work.
 
 ### Support URL
 https://willow.vardan.systems/support
@@ -76,7 +76,7 @@ https://willow.vardan.systems/privacy
 ## Google Play
 
 ### App name
-Willow Workshop: Crochet, Knit
+My Workshop: Crochet & Knit
 
 ### Short description
 A live AI teacher that sees your stitches and guides you round by round
@@ -97,5 +97,5 @@ https://willow.vardan.systems/delete-data
 
 ## Satış açılınca açıklamanın sonuna eklenecek blok (şimdi EKLENMEZ)
 Subscriptions
-Willow Workshop offers monthly and yearly subscriptions for more live lesson time each month. Payment is charged to your Apple ID when you confirm the purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and your account is charged for renewal within 24 hours before the period ends. You can manage or cancel your subscription in your App Store account settings.
+My Workshop offers monthly and yearly subscriptions for more live lesson time each month. Payment is charged to your Apple ID when you confirm the purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and your account is charged for renewal within 24 hours before the period ends. You can manage or cancel your subscription in your App Store account settings.
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

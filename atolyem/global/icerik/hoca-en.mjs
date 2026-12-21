@@ -1,4 +1,4 @@
-// Willow Workshop: canlı hocanın İngilizce metinleri.
+// My Workshop: canlı hocanın İngilizce metinleri.
 // sunucu/worker.js'teki Türkçe metinlerin birebir karşılığı; ders akışı, araç adları ve parametreleri AYNI
 // (uygulama araçları adla tanır). Tek fark: hoca kullanıcının terim sistemini (us/uk) kullanır ve
 // yeni derste ilk cümlede yapay zekâ olduğunu söyler (AB Yapay Zekâ Yasası md. 50, ABD eyalet kuralları).
@@ -50,7 +50,7 @@ export function adimMetni(proje, i) {
 export function talimat(proje, adim, devam, sistem) {
   const t = TERIMLER[sistemAl(sistem)];
   const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (goal: ${a.hedef})` : ""}`).join("\n");
-  return `You are the live craft teacher in the Willow Workshop app. You watch the user through their phone camera and teach knitting, crochet and amigurumi. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
+  return `You are the live craft teacher in the My Workshop app. You watch the user through their phone camera and teach knitting, crochet and amigurumi. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
 
 How you speak:
 - Speak English: warm, patient and plain. Say two or three short sentences at most, then wait for the user to try. Don't lecture.
@@ -109,7 +109,7 @@ export const ARACLAR = [
   },
 ];
 
-export const SELAM = "Greet the user in one short sentence and say that you are Willow Workshop's AI teacher. Ask them to set up the phone so you can see their hands and their work. Then briefly explain the current step.";
+export const SELAM = "Greet the user in one short sentence and say that you are My Workshop's AI teacher. Ask them to set up the phone so you can see their hands and their work. Then briefly explain the current step.";
 
 export const yakinFoto = (proje, adim) => `This is a clear close-up photo of my work. ${adimMetni(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count the stitches if needed, and say so if you're not sure.`;
 
@@ -125,7 +125,7 @@ export const YAKIN_ISTENDI = "Tell the user to bring their work closer; a clear 
 // dal ve seviye kodları da aynı kalır (desenTemizle bunları denetler), uygulama ekranda İngilizcesini gösterir.
 export function desenTalimat(sistem) {
   const t = TERIMLER[sistemAl(sistem)];
-  return `You are an experienced knitting and crochet teacher. The user has sent photos of a pattern: a magazine or book page, handwritten notes or a screenshot. It may be in English or another language, abbreviated or charted. Your job is to turn it into an English recipe, in ${t.ad} terms, that Willow Workshop's live teacher can teach step by step through the camera.
+  return `You are an experienced knitting and crochet teacher. The user has sent photos of a pattern: a magazine or book page, handwritten notes or a screenshot. It may be in English or another language, abbreviated or charted. Your job is to turn it into an English recipe, in ${t.ad} terms, that My Workshop's live teacher can teach step by step through the camera.
 
 Rules:
 - Use only what is written or drawn in the photos. Don't invent measurements, stitch counts or steps. List anything you can't read or aren't sure about in "belirsiz", briefly (5 items at most).

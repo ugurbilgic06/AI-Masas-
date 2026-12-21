@@ -1,10 +1,10 @@
-// İngilizce karşılıklar (Willow Workshop). Anahtar arayüzdeki Türkçe metindir, {ad} yer tutucuları aynen kalır.
+// İngilizce karşılıklar (My Workshop). Anahtar arayüzdeki Türkçe metindir, {ad} yer tutucuları aynen kalır.
 // Sayıya bağlı metinlerde { one, other } verilir (tn ile). Denetim: test/dil.test.ts (npm run kontrol): eksik karşılık ve yer tutucu uyumu.
 export type Karsilik = string | { one: string; other: string };
 
 export const EN: Record<string, Karsilik> = {
   // ortak
-  "Atölyem": "Willow Workshop",
+  "Atölyem": "My Workshop",
   "{n} dk": "{n} min",
   "bugün {saat}": "today {saat}",
   "dün {saat}": "yesterday {saat}",
@@ -32,13 +32,13 @@ export const EN: Record<string, Karsilik> = {
   "Paylaş": "Share",
   // uygulama durumu
   "Ücretsiz": "Free",
-  "Bitirdim: {proje}. Canlı örgü ve tığ hocam Atölyem ile: {adres}": "I finished my {proje} with my live AI crochet and knitting teacher, Willow Workshop: {adres}",
-  "{proje} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: {adres}": "I'm working on my {proje} with my live AI crochet and knitting teacher, Willow Workshop: {adres}",
+  "Bitirdim: {proje}. Canlı örgü ve tığ hocam Atölyem ile: {adres}": "I finished my {proje} with my live AI crochet and knitting teacher, My Workshop: {adres}",
+  "{proje} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: {adres}": "I'm working on my {proje} with my live AI crochet and knitting teacher, My Workshop: {adres}",
   "Kart indirildi.": "Card downloaded.",
   "Paylaşılamadı. Bir daha dener misin?": "Couldn't share. Could you try again?",
   "Davet ödülün geldi: +{n} dk canlı ders.": "Your invite reward is here: +{n} min of live lessons.",
   "Atölyem'de canlı örgü ve tığ hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}":
-    "Willow Workshop has a live AI crochet and knitting teacher: you turn on your camera, it watches your work and talks you through it step by step. In the app, enter {kod} under Account > I have an invite code; after your first {esik} minutes, we both get {dk} extra minutes. {adres}",
+    "My Workshop has a live AI crochet and knitting teacher: you turn on your camera, it watches your work and talks you through it step by step. In the app, enter {kod} under Account > I have an invite code; after your first {esik} minutes, we both get {dk} extra minutes. {adres}",
   "Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.": "Invite text copied. You can paste it anywhere.",
   "Paylaşılamadı. Kodunu elle yazabilirsin: {kod}": "Couldn't share. You can type your code instead: {kod}",
   "Kod kullanılamadı.": "This code can't be used.",
@@ -55,7 +55,7 @@ export const EN: Record<string, Karsilik> = {
   "Ders geçmişin, ilerlemen ve fotoğrafların silindi.": "Your lesson history, progress and photos have been deleted.",
   // canlı ders motoru
   "Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene.":
-    "A live lesson can't start without camera and microphone access. Allow Willow Workshop to use the camera and microphone in your phone's Settings, then try again.",
+    "A live lesson can't start without camera and microphone access. Allow My Workshop to use the camera and microphone in your phone's Settings, then try again.",
   "Canlı ders sürenin son 30 saniyesi.": "Last 30 seconds of your live lesson time.",
   "Bağlantı birazdan tazelenecek, ders sürüyor.": "The connection will refresh in a moment; your lesson continues.",
   "Proje tamamlandı!": "Project complete!",
@@ -180,7 +180,7 @@ export const EN: Record<string, Karsilik> = {
   "Ödemen alındı, aboneliğin açılıyor…": "Payment received, activating your subscription…",
   "Satın alma tamamlanamadı. Biraz sonra tekrar dene.": "The purchase couldn't be completed. Try again a little later.",
   "Aboneliğin bulundu, açılıyor…": "Subscription found, activating…",
-  "Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.": "No active Willow Workshop subscription was found on this store account.",
+  "Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.": "No active My Workshop subscription was found on this store account.",
   "Geri yükleme yapılamadı. Biraz sonra tekrar dene.": "Couldn't restore purchases. Try again a little later.",
   "Paketler yükleniyor…": "Loading packs…",
   "Planlar yükleniyor…": "Loading plans…",
@@ -257,7 +257,7 @@ export const EN: Record<string, Karsilik> = {
   "Tekrar bağlan": "Reconnect",
   "Derse dön": "Back to lesson",
   "{gun} {saat} civarında": "{gun} around {saat}",
-  "Bildirim izni kapalı. İstersen telefonun ayarlarından Atölyem'in bildirimlerini açabilirsin.": "Notifications are off. You can turn on Willow Workshop notifications in your phone's Settings if you like.",
+  "Bildirim izni kapalı. İstersen telefonun ayarlarından Atölyem'in bildirimlerini açabilirsin.": "Notifications are off. You can turn on My Workshop notifications in your phone's Settings if you like.",
   "Tamam. {zaman} hatırlatacağım.": "Okay. Reminder set: {zaman}.",
   "Tamam, hatırlatma açık.": "Okay, reminder on.",
   "Masaya dön": "Back to my table",

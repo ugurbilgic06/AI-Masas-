@@ -16,9 +16,9 @@ Türkçe (446 karakter):
 > - Bitirdiğin işi paylaş; arkadaşını davet et, ikinize de 10'ar dakika.
 > - Hoca ve Usta abonelikleri, süresi dolmayan ek dakika paketleri.
 
-English (U.S.), Willow Workshop (393 karakter):
+English (U.S.), My Workshop (393 karakter):
 
-> Willow Workshop now speaks English.
+> My Workshop now speaks English.
 > - A live AI teacher for crochet and knitting: it watches through your camera and talks you through each step.
 > - US or UK crochet terms, your choice.
 > - New design with captions, a stitch chart and a stitch counter.
@@ -48,11 +48,11 @@ Kamera ve proje fotoğrafları yapay zekâyla üretildiği için her görselde "
 
 ## İnceleme notu (App Store, sürüm)
 
-> Atölyem (named Willow Workshop on devices set to English) is a live AI craft teacher: it sees the user's crochet or knitting through the camera and talks them through it by voice. No account is needed; each device gets 10 free minutes of live lessons once. To start a lesson: on the main screen tap "Start" (Başla) > "Start lesson" (Derse başla) > "Call the teacher" (Hocayı çağır). Subscriptions: tap the minutes chip at the top right, or the settings button (Account and settings) > "Subscription options" (Abonelik seçenekleri). One-time extra minute packs (consumable, never expire) are on the same screen. "Your pattern" (Kendi desenin) reads a photo of a written pattern and turns it into a lesson; it is part of the Master plan, with one free try. In the US the app asks for the user's age range with the Declared Age Range API before the first live lesson; users under 13 cannot join live lessons. Purchases can be tested with a sandbox account; purchases use StoreKit through RevenueCat.
+> Atölyem (named My Workshop on devices set to English) is a live AI craft teacher: it sees the user's crochet or knitting through the camera and talks them through it by voice. No account is needed; each device gets 10 free minutes of live lessons once. To start a lesson: on the main screen tap "Start" (Başla) > "Start lesson" (Derse başla) > "Call the teacher" (Hocayı çağır). Subscriptions: tap the minutes chip at the top right, or the settings button (Account and settings) > "Subscription options" (Abonelik seçenekleri). One-time extra minute packs (consumable, never expire) are on the same screen. "Your pattern" (Kendi desenin) reads a photo of a written pattern and turns it into a lesson; it is part of the Master plan, with one free try. In the US the app asks for the user's age range with the Declared Age Range API before the first live lesson; users under 13 cannot join live lessons. Purchases can be tested with a sandbox account; purchases use StoreKit through RevenueCat.
 
 ## Gönderim sırası (1.0.0 sonuçlanınca)
 
-1. App Store Connect: uygulama bilgisine English (U.S.) ekle (ad "Willow Workshop: Crochet, Knit", alt başlık "Live AI teacher sees your work", gizlilik bağlantısı). 1.1.0 sürümünü aç; Türkçe ve İngilizce görselleri, yenilikler metnini, İngilizce açıklama ve anahtar sözcükleri gir; açıklamanın sonuna Kullanım koşulları bağlantısı (`abonelik-1.1-taslak.md` §3).
+1. App Store Connect: uygulama bilgisine English (U.S.) ekle (ad "My Workshop: Crochet & Knit", alt başlık "Live AI teacher sees your work", gizlilik bağlantısı). 1.1.0 sürümünü aç; Türkçe ve İngilizce görselleri, yenilikler metnini, İngilizce açıklama ve anahtar sözcükleri gir; açıklamanın sonuna Kullanım koşulları bağlantısı (`abonelik-1.1-taslak.md` §3).
 2. Ülkeler: Çin anakarası hariç hepsi (Çin yapay zekâ uygulamaları için lisans ister). AB için DSA tacir durumu, yaş derecelendirme anketi ve gizlilik etiketine "diğer kullanıcı içeriği" (Kendi desenin) bakılır.
 3. iOS yapısı Mac 2'de (MARKETING_VERSION 1.1.0, otomatik imza declared-age-range yeteneğini içermeli, `-allowProvisioningUpdates`), Mirac'ın yazılı mesajıyla yüklenir, sürüme bağlanır; beş uygulama içi ürün sürüme eklenir.
 4. Google Play: imzalı 1.1 AAB üretim kanalına; İngilizce (en-US) mağaza sayfası, aynı fiyatlar; abonelik ve ek dakika ürünleri; veri güvenliği formu güncellemesi.
