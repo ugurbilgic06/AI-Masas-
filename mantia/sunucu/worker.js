@@ -2509,6 +2509,10 @@ async function ceviriBaslat(env, istek) {
       sonuc.push({ ok: false, durum: r.status, govde: JSON.stringify(j).slice(0, 600) });
     } else {
       const d = [...new Set(grup.map((x) => x.custom_id.split("|")[1]))];
+      // Bu dillerin önceki işlerden kalan parçaları silinir. ceviriKur saklanan bütün parçaları dalın sözlüğünün üstüne
+      // yazdığı için eski bir parça sözlükte elle düzeltilmiş çeviriyi geri alıyordu (21 Ara: Türkçe "Gün Efendisi"
+      // yeniden "Day Master", "İyi günler" yeniden "Tünaydın" olmuştu). Dalın sözlüğü bu çevirileri zaten taşır.
+      await env.DB.batch(d.map((dil) => env.DB.prepare("DELETE FROM ceviri_parca WHERE anahtar LIKE ?").bind(`arayuz|${dil}|%`)));
       await env.DB.prepare("INSERT OR REPLACE INTO ceviri_is (id, tur, diller, durum, zaman, istek) VALUES (?, 'arayuz', ?, ?, ?, ?)")
         .bind(j.id, d.join(","), j.status || "validating", Date.now(), grup.length).run();
       sonuc.push({ ok: true, id: j.id, istek: grup.length, diller: d.length });
