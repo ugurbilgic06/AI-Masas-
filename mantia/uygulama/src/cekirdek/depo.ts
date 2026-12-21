@@ -11,7 +11,7 @@ export type Dogum = { tarih: string; saat: string | null; yer: Yer };
 /** Uyum için eklenen kişi. */
 export type Kisi = { id: string; ad: string; dogum: Dogum; iliski?: "partner" | "crush" | "friend" | "family" | "other" };
 
-export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "harita" | "sayi";
+export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "el" | "harita" | "sayi";
 
 /** Defterdeki bir okuma ya da not. Fotoğraf (okumanın son karesi) ayrı durur (kareAl). */
 export type DefterKaydi = {
@@ -101,6 +101,8 @@ export type Kayit = {
   devam?: DevamKaydi;
   /** Ana sayfadaki "son okumana devam et" kartı kapatıldıysa o defter kaydının kimliği. */
   sonGizli?: string;
+  /** El falı için ayrı onayın verildiği an (ms); yoksa el falı başlamaz. */
+  elOnay?: number;
 };
 
 const ANAHTAR = "mantia";

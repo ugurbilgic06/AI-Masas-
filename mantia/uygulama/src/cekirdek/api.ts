@@ -21,7 +21,7 @@ export type Durum = {
   donem?: string;
   /** Bulunulan yer: kapali ise uygulama bu ülkede kullanılamaz; ucretli_kapali ise canlı okuma ve satış kapalı
    *  (ör. Pennsylvania), ücretsiz bölümler açık. */
-  bolge?: { ulke?: string; eyalet?: string; kapali?: boolean; ucretli_kapali?: boolean };
+  bolge?: { ulke?: string; eyalet?: string; kapali?: boolean; ucretli_kapali?: boolean; el_kapali?: boolean };
 };
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 180, servis: true });

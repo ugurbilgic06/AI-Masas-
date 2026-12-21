@@ -19,14 +19,14 @@
   const rehber = rehberBul(okuma.rehberId ?? kayit.ayar.rehber);
   const saatYazi = saatDakika(new Date());
   const kota = s.kod === "kota";
-  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "bolge", "yas"];
+  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "bolge", "bolge_el", "el_onay", "yas"];
   const engel = ENGEL.includes(s.kod);
   const teklif = $derived(kota && !aboneMi() && satisMumkun());
   const ek = $derived(kota && aboneMi() && satisMumkun());
   const ag = s.cizgiler.length === 6 ? altigram(s.cizgiler) : null;
   const kayitVar = !!okuma.defterId && defter().some((k) => k.id === okuma.defterId);
   // Kaldığın yerden devam: bu okumanın kaydı 30 dk içindeyse (izin, bölge ya da günlük sınır engeli yoksa, dakika varsa).
-  const DEVAMSIZ = ["izin", "yas", "bolge", "anahtar_yok", "gunluk_tavan", "ip_tavan"];
+  const DEVAMSIZ = ["izin", "yas", "bolge", "bolge_el", "el_onay", "anahtar_yok", "gunluk_tavan", "ip_tavan"];
   const devam = $derived.by(() => {
     const d = devamKaydi();
     if (!d || d.kimlik !== okuma.kimlik || DEVAMSIZ.includes(s.kod) || ucretliKapali()) return false;

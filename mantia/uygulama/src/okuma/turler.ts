@@ -1,4 +1,4 @@
-// Okuma türleri: kamerayla bakılanlar (kahve, çay yaprağı, kendi tarot destesi, I Ching paraları), sesli
+// Okuma türleri: kamerayla bakılanlar (kahve, çay yaprağı, kendi tarot destesi, I Ching paraları, el falı), sesli
 // harita sohbeti ve sesli numeroloji. Her tür sunucudaki aynı kimlikli talimatla eşleşir (?tur=). Metinler İngilizce kaynak, t().
 
 import { t } from "../dil/dil";
@@ -21,6 +21,8 @@ export type TurBilgisi = {
   /** Vurgu rengi. */
   renk: string;
   simge: SimgeAdi;
+  /** Okumanın son karesi alınmaz (deftere, okuma sonuna ve paylaşım kartına fotoğraf girmez): el falı. */
+  kareSaklanmaz?: boolean;
 };
 
 export const TURLER: readonly TurBilgisi[] = [
@@ -87,6 +89,23 @@ export const TURLER: readonly TurBilgisi[] = [
     ],
     renk: "#D1AC70",
     simge: "para",
+  },
+  {
+    id: "el",
+    ad: () => t("Palm reading"),
+    kisa: () => t("Show your open hand; your guide reads your lines and mounts with you."),
+    gelenek: () => t("Palmistry from India, China and Europe"),
+    kamera: true,
+    dk: 8,
+    hazirlik: () => [
+      t("Find good, even light. Daylight from a window is best."),
+      t("Hold your open hand flat towards the camera, about a forearm's length away."),
+      t("Start with your non-dominant hand: in palmistry it shows what you were born with. Your guide may ask for the other one too."),
+      t("Only your hand is needed. Keep your face and other people out of view."),
+    ],
+    renk: "#D59A86",
+    simge: "el",
+    kareSaklanmaz: true,
   },
   {
     id: "harita",

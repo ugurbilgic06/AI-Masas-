@@ -974,6 +974,10 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "During the reading, live video of your hand goes to our AI service, like the other camera readings. Mantia doesn't save these images, doesn't measure your hand and doesn't make a hand print or any other biometric template. No photo of your hand is kept in your journal or on a share card.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "E",
    "n": "ekran: ekranlar/Gokyuzu.svelte"
   },
@@ -1095,6 +1099,10 @@
   },
   {
    "k": "Find good light. You'll show the inside of the cup from a few angles, then the saucer.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Find good, even light. Daylight from a window is best.",
    "n": "ekran: okuma/turler.ts"
   },
   {
@@ -1378,6 +1386,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Hold your open hand flat towards the camera, about a forearm's length away.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "Hold your question, then throw all three coins on a flat surface six times.",
    "n": "ekran: okuma/turler.ts"
   },
@@ -1424,6 +1436,10 @@
   {
    "k": "I Ching coins",
    "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "I agree to show my palm to the camera for palm readings.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "I can hear you",
@@ -2206,6 +2222,10 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "Only your hand is needed. Keep your face and other people out of view.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "Open journal",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -2252,6 +2272,22 @@
   {
    "k": "Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Palm reading",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Palm reading consent withdrawn.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Palm reading isn't available in your state. Your other readings work as usual.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Palmistry from India, China and Europe",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Partial",
@@ -2806,15 +2842,19 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
-   "k": "Show the cup, cards or coins, not your face. Mantia never reads palms or faces.",
+   "k": "Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "Show your coffee cup, tea leaves, tarot cards or coins.",
+   "k": "Show your coffee cup, tea leaves, tarot cards, coins or palm.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Show your cup and saucer; your guide reads the shapes with you.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Show your open hand; your guide reads your lines and mounts with you.",
    "n": "ekran: okuma/turler.ts"
   },
   {
@@ -2920,6 +2960,10 @@
   {
    "k": "Start with the inside of the cup, then the saucer.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Start with your non-dominant hand: in palmistry it shows what you were born with. Your guide may ask for the other one too.",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Start with your own chart",
@@ -3858,6 +3902,10 @@
    "n": "ekran: ekranlar/Oku.svelte"
   },
   {
+   "k": "Withdraw",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "Without a birth time there's no rising sign. You can add it later under You.",
    "n": "ekran: ekranlar/Kurulum.svelte"
   },
@@ -3920,6 +3968,10 @@
   {
    "k": "You",
    "n": "ekran: ekranlar/Sen.svelte, ekranlar/Uyum.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "You agreed on {0}.",
+   "n": "{0} = tarihYaz(kayit.elOnay) · ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "You asked",
@@ -4084,6 +4136,10 @@
   {
    "k": "Your guide, every month",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Your hand, your choice",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Your journal is empty",

@@ -32,7 +32,7 @@
           <li>
             <span class="simge" aria-hidden="true"><Simge ad="fincan" boyut={20} /></span>
             <span>
-              <b>{t("Show your coffee cup, tea leaves, tarot cards or coins.")}</b>
+              <b>{t("Show your coffee cup, tea leaves, tarot cards, coins or palm.")}</b>
               <small>{t("Your guide looks through the camera and talks it through with you, out loud.")}</small>
             </span>
           </li>
@@ -87,7 +87,7 @@
           </li>
           <li>
             <span class="simge" aria-hidden="true"><Simge ad="bilgi" boyut={19} /></span>
-            <span>{t("Show the cup, cards or coins, not your face. Mantia never reads palms or faces.")}</span>
+            <span>{t("Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.")}</span>
           </li>
         </ul>
 

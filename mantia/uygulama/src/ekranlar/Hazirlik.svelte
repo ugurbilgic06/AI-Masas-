@@ -2,7 +2,8 @@
   // Okuma öncesi hazırlık: adımlar, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim için at",
   // rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
   import { t } from "../dil/dil";
-  import { durum, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { durum, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { tarihYaz } from "../cekirdek/yardimci";
   import { geceMi } from "../cekirdek/uygulama.svelte";
   import { vurguRenkleri } from "../cekirdek/yardimci";
   import { rehberBul } from "../okuma/rehberler";
@@ -11,6 +12,7 @@
   import type { TurBilgisi } from "../okuma/turler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
+  import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
 
   const tur = $derived(ui.tur as TurBilgisi);
   const rehber = $derived(rehberBul(kayit.ayar.rehber));
@@ -19,6 +21,11 @@
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
   // Numeroloji doğum tarihinden hesaplanır: profil yoksa önce doğum bilgisi istenir.
   const profilGerek = $derived(tur.id === "sayi" && !profilVar());
+
+  // El falı: ayrı onay (bir kez; geri alınabilir) ve bölge kapısı.
+  const elMi = $derived(tur.id === "el");
+  let elKabul = $state(false);
+  const elHazir = $derived(!elMi || (!elKapali() && (!!kayit.elOnay || elKabul)));
 
   let niyet = $state("");
   let acilim = $state<"tek" | "uclu">("uclu");
@@ -33,6 +40,8 @@
   ];
 
   function basla() {
+    if (!elHazir) return;
+    if (elMi && !kayit.elOnay) elOnayVer();
     const secenek: Parameters<typeof okumaBaslat>[1] = { niyet: niyet.trim().slice(0, 300) };
     if (tur.id === "tarot") {
       secenek.acilim = acilim;
@@ -84,6 +93,23 @@
             <button role="radio" aria-checked={benimIcin} class={{ sec: benimIcin }} onclick={() => (benimIcin = true)}>{t("Throw for me")}</button>
           </div>
         </section>
+      {:else if elMi}
+        <section class="bolum el-onay yuzey" aria-labelledby="hz-el">
+          <h2 id="hz-el" class="h3"><Simge ad="kilit" boyut={19} />{t("Your hand, your choice")}</h2>
+          {#if elKapali()}
+            <p>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</p>
+          {:else}
+            <p>{t("During the reading, live video of your hand goes to our AI service, like the other camera readings. Mantia doesn't save these images, doesn't measure your hand and doesn't make a hand print or any other biometric template. No photo of your hand is kept in your journal or on a share card.")}</p>
+            {#if kayit.elOnay}
+              <p class="el-verildi">
+                <Simge ad="tamam" boyut={17} kalinlik={2.2} />{t("You agreed on {0}.", tarihYaz(kayit.elOnay))}
+                <button class="bag" onclick={elOnayGeriAl}>{t("Withdraw")}</button>
+              </p>
+            {:else}
+              <OnayKutusu bind:checked={elKabul}>{t("I agree to show my palm to the camera for palm readings.")}</OnayKutusu>
+            {/if}
+          {/if}
+        </section>
       {/if}
 
       <section class="bolum">
@@ -124,7 +150,7 @@
       </button>
       <small>{t("Your numbers come from your birth date and full birth name.")}</small>
     {:else}
-    <button class="dugme" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={basla}>
+    <button class="dugme" disabled={(!!mesaj && (ucretliKapali() || !durum.servis)) || !elHazir} onclick={basla}>
       <Simge ad={tur.kamera ? "kamera" : "mik"} boyut={22} />
       {tur.kamera ? t("Start live reading") : t("Start conversation")}
     </button>
@@ -264,6 +290,34 @@
 .niyet-baslik {
   display: block;
   margin-bottom: 0.75rem;
+}
+
+.el-onay {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1.125rem 1.125rem 0.375rem;
+}
+
+.el-onay h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.el-onay p {
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.el-onay .el-verildi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  padding-bottom: 0.75rem;
+  color: var(--murekkep);
+  font-weight: 560;
 }
 
 .oneriler {

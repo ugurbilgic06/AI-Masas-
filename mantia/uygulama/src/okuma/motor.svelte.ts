@@ -79,6 +79,8 @@ export type OkumaBaglami = {
   atilan?: Cizgi[];
   /** Okumanın rehberi (devamda öncekiyle aynı kalır); yoksa ayardaki rehber. */
   rehber?: string;
+  /** El falı onayı verildi mi (sunucu el falını onaysız açmaz). */
+  elOnay?: boolean;
   /** Kaldığın yerden devam ediliyorsa önceki okumadan gelenler. */
   devam?: DevamTohumu;
   /** Devam kaydını telefona yazar: rehber katılınca, okuma sürerken ara ara, arka plana geçince ve bitince. */
@@ -349,6 +351,7 @@ export class Okuma {
     if (this.b.niyet.trim()) q.set("niyet", this.b.niyet.trim().slice(0, 240));
     if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, 2400));
     if (this.b.hafiza) q.set("hafiza", this.b.hafiza);
+    if (this.tur.id === "el" && this.b.elOnay) q.set("el_onay", "1");
     if (this.tur.id === "tarot") q.set("acilim", this.b.acilim ?? "uclu");
     // Uygulamanın çektiği kartlar ve attığı paralar: rehber bunları okur (kendisi uydurmaz).
     if (this.b.cekilen?.length) q.set("cekilen", this.kartlar.map((k) => `${k.kart}:${k.ters ? 1 : 0}:${k.pozisyon ?? ""}`).join(","));
@@ -833,7 +836,7 @@ export class Okuma {
   bitir(neden: string | null, kod: string) {
     if (this.bitirildi) return;
     this.bitirildi = true;
-    const kare = this.baslaT && this.kamera.videoVar ? this.kamera.kare(720, 0.72) : null;
+    const kare = this.baslaT && this.kamera.videoVar && !this.tur.kareSaklanmaz ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
     [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
     // Konuşurken bitirildiyse yarım yanıt da ize girer.

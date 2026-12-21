@@ -1,7 +1,7 @@
 <script lang="ts">
   // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
   import { t } from "../dil/dil";
-  import { aboneMi, defterdenDevam, devamiBirak, devamKaydi, durum, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, defterdenDevam, devamiBirak, devamKaydi, durum, elKapali, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { sonZaman, tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
   import { TURLER, turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
@@ -35,7 +35,8 @@
   });
   // Harita sohbeti ve numeroloji profil varsa en üstte, yoksa en altta.
   const sesli = TURLER.filter((x) => !x.kamera);
-  const kamerali = TURLER.filter((x) => x.kamera);
+  // El falı kapalı bölgede (Illinois, Texas, Washington) listede görünmez.
+  const kamerali = $derived(TURLER.filter((x) => x.kamera && !(x.id === "el" && elKapali())));
   const sirali = $derived(profilVar() ? [...sesli, ...kamerali] : [...kamerali, ...sesli]);
 </script>
 

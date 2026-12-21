@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.0";
+const SURUM = "0.4.0";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -49,6 +49,8 @@ const VARSAYILAN = {
   kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,IR,KP,SY,CU",
   // Ücretli bölümün kapalı olduğu yerler (ülke-eyalet[:şehir]): Pennsylvania 18 Pa.C.S. 7104 astrolojiyi de kapsar; Baltimore yasağı.
   ucretli_kapali: "US-PA,US-MD:Baltimore",
+  // El falı: elin görüntüsü biyometrik sayılabilecek eyaletlerde (Illinois BIPA, Texas CUBI, Washington) kapalı.
+  el_kapali: "US-IL,US-TX,US-WA",
   // Google Play incelemesi: Play'in giriş bilgileri beyanı, incelemecinin ücretli bölümlere ücretsiz girebilmesini ister. Android'de
   // Sen > Review access ekranına girilen kodun SHA-256 özeti (kod büyük harfe çevrilir, yalnız harf ve rakam kalır). Kodun kendisi
   // saklanmaz; 64 haneli özet değilse ("-" gibi) kapalı. iPhone'da yok (Apple 3.1.1: Apple incelemesi sandbox satın almayla dener).
@@ -163,15 +165,14 @@ function bolgeBul(req, ayar, url = null) {
   const sehir = String((taklit ? url.searchParams.get("_sehir") : cf.city) || "").slice(0, 60);
   const liste = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
   const kapali = !!ulke && liste(ayar.kapali_ulke).some((x) => x.toUpperCase() === ulke);
-  const ucretliKapali =
-    !kapali &&
-    liste(ayar.ucretli_kapali).some((k) => {
+  const eslesir = (s) =>
+    liste(s).some((k) => {
       const [yer, sehirAd] = k.split(":");
       const [u, e] = yer.toUpperCase().split("-");
       if (u !== ulke || (e && e !== eyalet)) return false;
       return !sehirAd || sehirAd.trim().toLowerCase() === sehir.toLowerCase();
     });
-  return { ulke, eyalet, kapali, ucretli_kapali: ucretliKapali };
+  return { ulke, eyalet, kapali, ucretli_kapali: !kapali && eslesir(ayar.ucretli_kapali), el_kapali: kapali || eslesir(ayar.el_kapali) };
 }
 
 // ---------- rehber talimatı ----------
@@ -289,6 +290,18 @@ OKUMALAR.sayi = {
 - If the name numbers are missing, the full birth name isn't saved; mention once that they can add it in the app (You > Edit birth details) for Expression, Soul Urge and Personality.
 - When it enriches the answer, you may connect a number to their chart or Chinese year in one sentence and say which tradition it comes from.`,
 };
+OKUMALAR.el = {
+  giris: "The person is doing a palm reading (palmistry, in the Western, Indian and Chinese traditions) and shows you their open hand through the phone camera.",
+  ilk: "Then ask which hand they're showing and whether they're right- or left-handed.",
+  yakin: "This is a sharp close-up photo of the person's palm. Look carefully at the lines and mounts and continue the reading: describe only what you can really see. Save clear features with save_symbol.",
+  yontem: (o) => `Palm reading:
+- Ask them to hold their open hand flat towards the camera in good light, about a forearm's length away, first with the fingers together, then spread. If a line is hard to see, ask them to tilt the hand towards the light or call ask_for_closeup.
+- Tradition: the non-dominant hand shows what they were born with, the dominant hand what they are making of it. Offer to compare both hands.
+- Start with the hand's shape as a temperament (earth: square palm, short fingers; air: square palm, long fingers; fire: long palm, short fingers; water: long palm, long fingers). Then read the major lines one at a time: the heart line (emotional style and relationships), the head line (how they think and decide), the life line (energy, resilience and big changes in direction) and the fate line if there is one (sense of purpose and work). Then one or two mounts (Venus at the base of the thumb: warmth and affection; Jupiter under the index finger: ambition; Moon at the outer base: imagination) or the thumb (willpower).
+- For each feature: say where you see it and what it looks like (long, curved, straight, deep, faint, forked, chained), what the tradition says, and ask how it lands. Call save_symbol for the clearest features (a short name like "Curved heart line" or "Forked head line" and a few-word meaning). Save at most 8.
+- The life line never shows how long someone will live. Never read lifespan, health, illness, pregnancy, or the number of children or marriages from a hand. Breaks, islands and crosses are changes of direction or seasons to be mindful of, never danger.
+- Don't comment on skin, nails, scars, jewellery, rings or tattoos, and never use the hand to guess identity, age, gender, ethnicity or occupation. Don't ask them to show anything other than their hands.${o.semboller ? `\n- Features already saved in this reading: ${o.semboller}.` : ""}`,
+};
 const okumaKodu = (x) => (Object.prototype.hasOwnProperty.call(OKUMALAR, String(x || "")) ? String(x) : "harita");
 
 // Ara süre yazısı (dk): kaldığı yerden devam eden okumada rehber ne kadar önce kaldıklarını bilsin.
@@ -333,7 +346,7 @@ What a reading is here:
 - Never predict death, illness, accidents, pregnancy, infidelity or disasters for anyone. If asked, say gently that a reading can't see that and offer a reflective angle instead.
 - Give no medical, mental health, legal or financial advice, and never suggest stopping treatment, quitting a job, investing or ending a relationship because of a reading. Suggest a qualified professional for those questions and keep the reading about feelings and reflection.
 - Never claim supernatural powers or contact with the dead, and never talk about curses, the evil eye, spells or rituals that change fate. Never ask for money, gifts or personal details (address, ID, passwords), and never pressure anyone to buy minutes or come back.
-- Don't read palms, faces or bodies, and don't comment on the person's appearance, home or belongings; only on the cup, leaves, cards or coins they show.
+- ${o.okuma === "el" ? "Look only at the open hand they show for the palm reading. Don't read faces or bodies, and don't comment on the person's appearance, skin, home or belongings." : "Don't read palms, faces or bodies, and don't comment on the person's appearance, home or belongings; only on the cup, leaves, cards or coins they show."}
 - Don't state things about real third parties (an ex, a boss) as fact; talk about the person's own feelings and options.
 - If the person seems to be in crisis or mentions self-harm, suicide, abuse or danger, stop the reading. Respond with care and encourage them to get help now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, elsewhere local emergency services. Don't go back to the reading in that moment.
 - If the person seems to be under 18, kindly say Mantia is for adults and end the reading.
@@ -385,7 +398,7 @@ const ARACLAR = [
   {
     type: "function",
     name: ARAC.sembol,
-    description: "Save a symbol you clearly see in the cup or leaves to the person's reading journal.",
+    description: "Save a symbol you clearly see in the cup or leaves, or a palm feature you clearly see, to the person's reading journal.",
     parameters: {
       type: "object",
       properties: { name: { type: "string", description: "One to three words, e.g. Bird near the rim" }, meaning: { type: "string", description: "A few words, e.g. News is on its way" } },
@@ -1246,6 +1259,11 @@ async function canliBaglan(req, env, url) {
   const ayar = await merkez(env).ayarlar();
   const bolge = await incelemeBolgesi(env, ayar, url.searchParams.get("cihaz") || "", bolgeBul(req, ayar, url));
   if (bolge.kapali || bolge.ucretli_kapali) return canliReddet("bolge", "Live readings aren't available where you are.");
+  // El falı: ayrı onay (uygulamadaki el falı onay ekranı) ve bölge kapısı; inceleme cihazında da kapalı yerde açılmaz.
+  if (url.searchParams.get("tur") === "el") {
+    if (bolge.el_kapali) return canliReddet("bolge_el", "Palm reading isn't available where you are.");
+    if (url.searchParams.get("el_onay") !== "1") return canliReddet("el_onay", "Palm reading needs your consent in the app first.");
+  }
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
   u.searchParams.set("_ip", await ipKimligi(req, env));
@@ -2726,7 +2744,7 @@ ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max"
 <h3>Yazılı yorumlar</h3>
 ${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
 <h3>Bölgeler ve anahtar</h3>
-${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}
+${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Okuma</th><th>Rehberin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Okuma</th><th>Rehber</th><th>Süre</th><th>Kare/yakın</th><th>Yanıt</th><th>Kapanış</th><th>Platform</th><th>Ülke</th></tr>${satirlar}</table>`

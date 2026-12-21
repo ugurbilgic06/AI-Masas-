@@ -292,6 +292,33 @@ try {
   kontrol("talimat: numeroloji yöntemi ve sayılar", /yasam=true/.test(syNot) && /yontem=true/.test(syNot), syNot);
   await sy.kapat();
 
+  console.log("El falı (Mirac 21 Ara): ayrı onay, IL/TX/WA'da kapalı");
+  const elC = `deneme-el-${kok}`;
+  // Yerel wrangler'ın varsayılan konumu Austin, Texas (el falı kapalı); açık yer olarak California taklit edilir.
+  const CA = { _ulke: "US", _eyalet: "CA", _sehir: "Los Angeles" };
+  const elOnaysiz = await canli({ cihaz: elC, tur: "el", rehber: "selene", ...CA });
+  await elOnaysiz.bekleHazir(4000);
+  kontrol("el falı onaysız açılmaz", elOnaysiz.durdu?.kod === "el_onay" && !elOnaysiz.hazir, JSON.stringify(elOnaysiz.durdu));
+  await elOnaysiz.kapat();
+  const elIl = await canli({ cihaz: elC, tur: "el", el_onay: "1", _ulke: "US", _eyalet: "IL", _sehir: "Chicago" });
+  await elIl.bekleHazir(4000);
+  kontrol("el falı Illinois'te kapalı", elIl.durdu?.kod === "bolge_el" && !elIl.hazir, JSON.stringify(elIl.durdu));
+  await elIl.kapat();
+  const kahveIl = await canli({ cihaz: elC, tur: "kahve", _ulke: "US", _eyalet: "IL", _sehir: "Chicago" });
+  kontrol("Illinois'te kahve falı açık", !!(await kahveIl.bekleHazir()), JSON.stringify(kahveIl.durdu));
+  await kahveIl.kapat();
+  const elTx = await al(`/api/durum?cihaz=${elC}&_ulke=US&_eyalet=TX&_sehir=Austin`);
+  const elCa = await al(`/api/durum?cihaz=${elC}&_ulke=US&_eyalet=CA&_sehir=Los%20Angeles`);
+  kontrol("durum: Texas'ta el falı kapalı, California'da açık", elTx.j?.bolge?.el_kapali === true && elTx.j.bolge.ucretli_kapali === false && elCa.j?.bolge?.el_kapali === false, JSON.stringify([elTx.j?.bolge, elCa.j?.bolge]));
+  const el = await canli({ cihaz: elC, tur: "el", el_onay: "1", rehber: "selene", niyet: "What does my heart line say?", ...CA });
+  kontrol("el falı onayla açıldı", !!(await el.bekleHazir()));
+  kontrol("el falında rehber selamladı", await el.bekleYanit(1));
+  const elNot = (await modelGunlugu()).filter((x) => x.includes("el-notu")).at(-1) || "";
+  kontrol("talimat: el falı yöntemi, yalnız el, ömür okunmaz, genel avuç yasağı yok", /yontem=true/.test(elNot) && /el=true/.test(elNot) && /yasak=false/.test(elNot) && /omur=true/.test(elNot), elNot);
+  await el.kapat();
+  const kahveNot = (await modelGunlugu()).filter((x) => /\bokuma kahve\b/.test(x)).at(-1) || "";
+  kontrol("kahve falında avuç ve yüz yasağı sürüyor (talimat)", /avuc=true/.test(kahveNot), kahveNot);
+
   console.log("Bölge kapısı ve oturum kuralları");
   const bk = await canli({ cihaz: `deneme-bolge-${kok}`, tur: "kahve", _ulke: "TR" });
   await bk.bekleHazir(4000);

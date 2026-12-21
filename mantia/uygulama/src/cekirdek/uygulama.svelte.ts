@@ -74,6 +74,19 @@ export const planAdi = (p?: string) => (p === "pro" ? "Mantia Pro" : p === "plus
 export const bolgeKapali = () => !!durum.bolge?.kapali;
 /** Canlı okuma ve satın alma kapalı mı (ör. Pennsylvania); ücretsiz bölümler açık. */
 export const ucretliKapali = () => !!durum.bolge?.ucretli_kapali;
+/** El falı bu bölgede kapalı (Illinois, Texas, Washington: elin görüntüsü biyometrik sayılabilir). */
+export const elKapali = () => !!durum.bolge?.el_kapali;
+
+/** El falının ayrı onayı: verilince telefonda saklanır, geri alınabilir ("Verilerimi sil" de siler). */
+export function elOnayVer() {
+  kayit.elOnay = Date.now();
+  kaydet();
+}
+export function elOnayGeriAl() {
+  delete kayit.elOnay;
+  kaydet();
+  bildir(t("Palm reading consent withdrawn."));
+}
 
 /** Canlı okuma kapalıysa kullanıcıya gösterilecek cümle; açıksa null. */
 export function servisMesaji(): string | null {
@@ -282,6 +295,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     cekilen: s.cekilen,
     atilan: s.atilan,
     rehber: d?.rehber,
+    elOnay: !!kayit.elOnay,
     devam: d
       ? {
           iz: d.iz,
@@ -387,6 +401,7 @@ const TUR_ADI_EN: Record<OkumaTuru, string> = {
   cay: "Tea leaf reading",
   tarot: "Tarot reading",
   iching: "I Ching reading",
+  el: "Palm reading",
   harita: "Birth chart conversation",
   sayi: "Numerology reading",
 };
