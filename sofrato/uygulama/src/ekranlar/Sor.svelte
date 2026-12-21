@@ -128,6 +128,9 @@
             <h2 id="sor-oneriler">{t("Şefin önerileri")}</h2>
             <span class="baslik-cizgisi" aria-hidden="true"></span>
           </div>
+          {#if s}
+            <p class="oneri-notu">{t("Birine dokununca tarif açılır, sohbet biter.")}</p>
+          {/if}
 
           <div class="tarifler">
             {#each oneriler as tarif (tarif.id)}
@@ -421,6 +424,14 @@
     align-items: center;
     gap: 14px;
     margin-block-end: 12px;
+  }
+
+  .oneri-notu {
+    margin-block: -4px 12px;
+    margin-inline: 0;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   .bolum-basligi h2 {

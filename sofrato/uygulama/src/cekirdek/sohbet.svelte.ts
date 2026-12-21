@@ -59,7 +59,10 @@ async function sohbetBitti(s: Sohbet, sonu: SohbetSonu, sureSn: number) {
   if (sonu.tur === "yeni") {
     sohbet.yaziyor = sonu.baslik;
     const r = await sohbetTarifi(sonu.baslik, sonu.alt);
+    // Yazarken ekrandan çıkıldıysa (kapat, geri) tarif açılmaz; Dolap'taki şef tarifleri arasında kalır.
+    const vazgecildi = sohbet.yaziyor !== sonu.baslik;
     sohbet.yaziyor = null;
+    if (vazgecildi) return;
     if (r.ok && r.tarif) {
       titres("basari");
       return git("tarif", r.tarif);
@@ -77,9 +80,10 @@ export function oneriyiAc(id: string) {
   if (p) git("tarif", p);
 }
 
-/** Sor ekranından çıkılırken (geri, mutfağa dön) sohbet sürüyorsa biter. */
+/** Sor ekranından çıkılırken (geri, mutfağa dön) sohbet sürüyorsa biter; şef tarif yazıyorsa açılmaz. */
 export function sohbetiKapat() {
   sohbet.etkin?.bitir({ tur: "kapat", kod: "kullanici", neden: null });
+  sohbet.yaziyor = null;
 }
 
 // Uygulama arka plana geçerse sohbet biter (şef kamera görmüyor; dönüşte yeniden sorulur).

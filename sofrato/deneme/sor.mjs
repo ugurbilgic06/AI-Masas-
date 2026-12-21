@@ -146,6 +146,23 @@ kontrol("yazılan tarif açıldı", d.ekran === "tarif" && !!yeni?.dolap && /^de
 g = (await yeniGunluk()).join("\n");
 kontrol("tarif şefe sor kaynağıyla istendi", /dolap-istek[^\n]*"kaynak":"sohbet"/.test(g) && /dolap-istek[^\n]*Fırında somon/.test(g), (g.match(/dolap-istek[^\n]*/) || [""])[0].slice(0, 200));
 await cek("sor-yeni-tarif");
+
+console.log("Yazarken kapat");
+// Tarif isteği 3 sn gecikir; kullanıcı bu arada kapatırsa tarif açılmaz, Dolap'taki şef tarifleri arasında kalır.
+const sayDolap = () => page.evaluate(() => window.__sofrato.kayit.desenler?.filter((p) => p.dolap).length ?? 0);
+const dolapOnce = await sayDolap();
+await page.route("**/api/dolap/tarif", async (r) => { await bekle(3000); await r.continue(); });
+await page.evaluate(() => window.__sofrato.git("mutfak", null));
+await bekle(500);
+await sefeSor.click();
+d = await bekleDurum((x) => x.yaziyor !== null, 45000, "yaziyor-2");
+kontrol("ikinci yazma başladı", d.yaziyor === "Fırında somon", JSON.stringify(d));
+await page.getByRole("button", { name: "Kapat" }).click();
+await bekle(4500);
+d = await durum();
+kontrol("yazarken kapatınca mutfakta kalır, tarif açılmaz", d.ekran === "mutfak" && d.yaziyor === null, JSON.stringify(d));
+kontrol("yazılan tarif yine de Dolap'ta saklandı", (await sayDolap()) === dolapOnce + 1, `${dolapOnce} -> ${await sayDolap()}`);
+await page.unroute("**/api/dolap/tarif");
 await ayarla("sor=ac");
 
 console.log("Bitir");
