@@ -11,6 +11,10 @@
   let onayId = $state<number | null>(null);
   let onaySaati: ReturnType<typeof setTimeout> | undefined;
   let gecis = $derived(prefersReducedMotion.current ? 0 : 120);
+  // Rehber bir zamanlayıcıyı beklerken o zamanlayıcı alttaki sayfada büyük gösterilir; kameranın üstünde yinelenmez.
+  const gorunen = $derived(
+    d.hal === "bekliyor" && d.bekleme ? d.zamanlayicilar.filter((z) => z.etiket !== d.bekleme!.etiket) : d.zamanlayicilar,
+  );
 
   function sure(sn: number) {
     const dk = Math.floor(sn / 60);
@@ -50,14 +54,14 @@
   });
 </script>
 
-{#if d.zamanlayicilar.length}
+{#if gorunen.length}
   <div
     class="zamanlayicilar"
     role="group"
     aria-label={t("Running timers")}
     transition:fade={{ duration: gecis }}
   >
-    {#each d.zamanlayicilar as z (z.id)}
+    {#each gorunen as z (z.id)}
       {const sn = $derived(Math.max(0, Math.ceil((z.bitis - d.simdi) / 1000)))}
       {const onay = $derived(onayId === z.id)}
       <button

@@ -51,13 +51,24 @@
       </section>
     {:else}
       <ul class="faydalar">
-        <li><span class="glif" aria-hidden="true"><Simge ad="kamera" boyut={18} /></span><span class="dolgu"><b>{t("Live readings by camera and voice")}</b><small>{t("Show your coffee cup, tea leaves, tarot cards or I Ching coins. Your guide reads them with you, knowing your chart.")}</small></span></li>
+        <li><span class="glif" aria-hidden="true"><Simge ad="kamera" boyut={18} /></span><span class="dolgu"><b>{t("Live readings by camera and voice")}</b><small>{t("Your guide reads your cup, cards or coins with you, knowing your chart.")}</small></span></li>
         <li><span class="glif" aria-hidden="true"><Simge ad="bugun" boyut={18} /></span><span class="dolgu"><b>{t("A daily reading written for you")}</b><small>{t("From your own chart and today's transits, not just your Sun sign.")}</small></span></li>
         <li><span class="glif" aria-hidden="true"><Simge ad="uyum" boyut={18} /></span><span class="dolgu"><b>{t("Full compatibility readings")}</b><small>{t("For your partner, a crush, friends and family.")}</small></span></li>
       </ul>
     {/if}
 
-    <section class="bolum">
+    {#if !aboneMi()}
+      {#if ucretliKapali()}
+        <p class="bilgi yuzey" role="status"><Simge ad="bilgi" boyut={20} />{t("Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.")}</p>
+      {:else if satisMumkun()}
+        <div class="teklif-yer"><Teklif baslik={t("Choose your plan")} /></div>
+      {:else}
+        <p class="bilgi yuzey" role="status"><Simge ad="uyari" boyut={20} />{t("Plans can't be opened on this device right now. Please try again later.")}</p>
+      {/if}
+    {/if}
+
+    <section class="bolum" aria-labelledby="karsilastir-baslik">
+      <h2 class="ust-yazi karsilastir-baslik" id="karsilastir-baslik">{t("What each plan includes")}</h2>
       <table class="karsilastir">
         <thead>
           <tr><th scope="col"><span class="gizli">{t("Feature")}</span></th><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
@@ -70,16 +81,6 @@
       </table>
     </section>
 
-    {#if !aboneMi()}
-      {#if ucretliKapali()}
-        <p class="bilgi yuzey" role="status"><Simge ad="bilgi" boyut={20} />{t("Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.")}</p>
-      {:else if satisMumkun()}
-        <div class="teklif-yer"><Teklif baslik={t("Choose your plan")} /></div>
-      {:else}
-        <p class="bilgi yuzey" role="status"><Simge ad="uyari" boyut={20} />{t("Plans can't be opened on this device right now. Please try again later.")}</p>
-      {/if}
-    {/if}
-
     <p class="eglence-notu">{t("Readings are for reflection and entertainment, not advice. Your guide is an AI.")}</p>
   </div>
 </div>
@@ -89,7 +90,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 2.125rem 0 2.25rem;
+  padding: 1.25rem 0 1.375rem;
   background: var(--gok-sahne);
   color: var(--gok-yazi);
 }
@@ -126,8 +127,8 @@
 
 .faydalar {
   display: grid;
-  gap: 1.25rem;
-  margin-top: 1.625rem;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .faydalar li {
@@ -237,9 +238,13 @@
 }
 
 .teklif-yer {
-  margin-top: 2rem;
-  padding-top: 1.625rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--cizgi);
+}
+
+.karsilastir-baslik {
+  margin-bottom: 0.25rem;
 }
 
 .bilgi {

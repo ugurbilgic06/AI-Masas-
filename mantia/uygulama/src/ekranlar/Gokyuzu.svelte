@@ -9,6 +9,7 @@
   import type { Dogum } from "../cekirdek/depo";
   import { gokyuzuHesapla, yildizRengi, yildizYaricapi, type Gokyuzu, type TakimyildizVerisi, type YildizVerisi } from "../gok/gokyuzu";
   import { yereldenUtc } from "../gok/zaman";
+  import { etiketAdaylari, etiketleriYerlestir, type EtiketOlcusu } from "../gok/etiketler";
   import { cisimAdi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
 
@@ -50,7 +51,11 @@
     return `${Math.abs(enlem).toFixed(2)}° ${enlem >= 0 ? "N" : "S"}, ${Math.abs(boylam).toFixed(2)}° ${boylam >= 0 ? "E" : "W"}`;
   });
 
-  const parlakAdlar = $derived(gok ? gok.yildizlar.filter((y) => y.ad && y.kadir < 1.6) : []);
+  // Adlar çakışmadan yerleşir (gezegen > parlak yıldız > takımyıldız); ölçüler aşağıdaki .takim-ad, .yildiz-ad, .gezegen-ad
+  // yazı boylarıyla aynı (birim çemberde), genişlik Figtree'nin harf başına ortalaması (takımyıldızda harf aralığı dahil).
+  const SVG_OLCU: EtiketOlcusu = { gezegen: { boy: 0.042, genislik: 0.6 }, yildiz: { boy: 0.036, genislik: 0.56 }, takim: { boy: 0.034, genislik: 0.74 } };
+  const etiketler = $derived(gok ? etiketleriYerlestir(etiketAdaylari(gok, { cisimAdi, ayR: 0.03, gezegenR: 0.014, yildizlar: true }), SVG_OLCU) : []);
+  const ETIKET_SINIFI = { takim: "takim-ad", yildiz: "yildiz-ad", gezegen: "gezegen-ad" } as const;
   const yol = (n: { x: number; y: number }[]) => n.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("");
 
   // ---------- paylaşım görseli ----------
@@ -116,13 +121,15 @@
       x.fill();
     }
     if (adlar) {
-      x.font = `500 17px ${govdeFont}`;
-      x.fillStyle = saydamlik(ikincil, 0.62);
-      x.textAlign = "center";
-      for (const tk of g.takimyildizlar) if (tk.etiket) x.fillText(tk.ad.toUpperCase(), ...p(tk.etiket));
-      x.fillStyle = altin;
-      x.font = `600 19px ${govdeFont}`;
-      for (const cs of g.cisimler) if (cs.cisim !== "sun") x.fillText(cisimAdi(cs.cisim), p(cs)[0], p(cs)[1] - 18);
+      // Paylaşım görselinde yıldız adları yok; gezegen ve takımyıldız adları ekrandaki gibi çakışmadan yerleşir.
+      const olcu: EtiketOlcusu = { gezegen: { boy: 19 / R, genislik: 0.62 }, takim: { boy: 17 / R, genislik: 0.7 } };
+      const adaylar = etiketAdaylari(g, { cisimAdi, ayR: 13 / R, gezegenR: 6 / R, yildizlar: false });
+      for (const e of etiketleriYerlestir(adaylar, olcu)) {
+        x.font = e.tur === "takim" ? `500 17px ${govdeFont}` : `600 19px ${govdeFont}`;
+        x.fillStyle = e.tur === "takim" ? saydamlik(ikincil, 0.62) : altin;
+        x.textAlign = e.hiza === "middle" ? "center" : e.hiza === "start" ? "left" : "right";
+        x.fillText(e.metin, ...p({ x: e.tx, y: e.ty }));
+      }
     }
     x.restore();
 
@@ -215,14 +222,8 @@
                 {/if}
               {/each}
               {#if adlar}
-                {#each gok.takimyildizlar as tk (tk.id)}
-                  {#if tk.etiket}<text x={tk.etiket.x.toFixed(4)} y={tk.etiket.y.toFixed(4)} class="takim-ad" text-anchor="middle">{tk.ad.toUpperCase()}</text>{/if}
-                {/each}
-                {#each parlakAdlar as s (s.ad)}
-                  <text x={(s.x + 0.022).toFixed(4)} y={(s.y + 0.012).toFixed(4)} class="yildiz-ad">{s.ad}</text>
-                {/each}
-                {#each gok.cisimler as c (c.cisim)}
-                  {#if c.cisim !== "sun"}<text x={c.x.toFixed(4)} y={(c.y - 0.045).toFixed(4)} class="gezegen-ad" text-anchor="middle">{cisimAdi(c.cisim)}</text>{/if}
+                {#each etiketler as e (e.tur + ":" + e.metin)}
+                  <text x={e.tx.toFixed(4)} y={e.ty.toFixed(4)} class={ETIKET_SINIFI[e.tur]} text-anchor={e.hiza}>{e.metin}</text>
                 {/each}
               {/if}
             </g>

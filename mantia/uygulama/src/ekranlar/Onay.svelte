@@ -152,9 +152,9 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(14.5rem, 34dvh, 25rem);
+  min-height: clamp(12.5rem, 27dvh, 22rem);
   overflow: hidden;
-  padding: calc(var(--ust) + 2.5rem) var(--kenar) 3rem;
+  padding: calc(var(--ust) + 2rem) var(--kenar) 2.25rem;
   border-radius: 0 0 2.25rem 2.25rem;
   background: var(--gok-sahne);
   color: var(--gok-yazi);
@@ -204,7 +204,7 @@
   width: 100%;
   max-width: var(--okuma-genislik);
   margin-inline: auto;
-  padding: 1.75rem var(--kenar) 2rem;
+  padding: 1.5rem var(--kenar) 2rem;
 }
 
 .h1 {

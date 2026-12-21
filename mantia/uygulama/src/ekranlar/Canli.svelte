@@ -278,25 +278,25 @@
           disabled={d.hal === "bitti"}
           onclick={mikrofon}
         >
-          <Simge ad={konusuyor ? "dur" : d.mikrofonAcik ? "mik" : "mik-kapali"} boyut={28} kalinlik={1.9} />
+          <Simge ad={konusuyor ? "dur" : d.mikrofonAcik ? "mik" : "mik-kapali"} boyut={24} kalinlik={1.9} />
           <span>{konusuyor ? t("Interrupt") : d.mikrofonAcik ? t("Listening") : t("Mic off")}</span>
         </button>
 
         {#if d.kameraAcik}
           <button class="kumanda-dugme" disabled={d.hal !== "canli" || d.yakinSayim > 0} onclick={() => d.yakindanBak()}>
-            <Simge ad="yakin" boyut={28} kalinlik={1.9} />
+            <Simge ad="yakin" boyut={24} kalinlik={1.9} />
             <span>{t("Closer look")}</span>
           </button>
         {:else}
           <button class="kumanda-dugme" disabled={d.hal === "bitti"} onclick={() => d.kameraAc()}>
-            <Simge ad="kamera" boyut={28} kalinlik={1.9} />
+            <Simge ad="kamera" boyut={24} kalinlik={1.9} />
             <span>{t("Show something")}</span>
           </button>
         {/if}
 
         {#if tur.id === "iching" && d.cizgiler.length && !d.altigram}
           <button class="kumanda-dugme" onclick={() => d.cizgiGeriAl()}>
-            <Simge ad="geri" boyut={28} kalinlik={1.9} />
+            <Simge ad="geri" boyut={24} kalinlik={1.9} />
             <span>{t("Undo line")}</span>
           </button>
         {/if}
@@ -635,19 +635,19 @@ video.gizli {
   flex: 0 1 auto;
   width: fit-content;
   max-width: min(100%, 40rem);
-  min-height: 3.25rem;
-  max-height: 55%;
+  min-height: 3rem;
+  max-height: 42%;
   margin-top: auto;
   overflow-y: auto;
-  padding: 0.8125rem 1rem 0.875rem;
+  padding: 0.625rem 0.875rem 0.6875rem;
   border: 1px solid var(--kamera-cizgi);
   border-radius: 1rem;
   background: var(--altyazi);
   box-shadow: var(--altyazi-golge);
   color: var(--kamera-yazi);
-  font-size: clamp(1.1875rem, 5.05vw, 1.5rem);
+  font-size: clamp(1.0625rem, 4.6vw, 1.375rem);
   font-weight: 550;
-  line-height: 1.42;
+  line-height: 1.4;
   letter-spacing: -0.008em;
   text-wrap: pretty;
   overflow-wrap: anywhere;
@@ -696,7 +696,7 @@ video.gizli {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 1.25rem var(--canli-kenar) 0.25rem;
+  padding: 1rem var(--canli-kenar) 0.25rem;
   overscroll-behavior-y: contain;
   scroll-padding-block: 0.5rem;
   scrollbar-width: thin;
@@ -905,7 +905,7 @@ video.gizli {
 
 .anlatim,
 .rehber-notu p {
-  font-size: clamp(1.125rem, 4.85vw, 1.375rem);
+  font-size: clamp(1.0625rem, 4.4vw, 1.25rem);
   font-weight: 480;
   line-height: 1.45;
   letter-spacing: -0.008em;
@@ -914,7 +914,7 @@ video.gizli {
 }
 
 .anlatim {
-  margin-top: 0.625rem;
+  margin-top: 0.5rem;
 }
 
 .rehber-notu {
@@ -947,7 +947,7 @@ video.gizli {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
-  margin-top: 0.9375rem;
+  margin-top: 0.75rem;
 }
 
 .oneri button {
@@ -955,13 +955,13 @@ video.gizli {
   align-items: center;
   justify-content: center;
   gap: 0.4375rem;
-  min-height: 3.625rem;
-  padding: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
   border: 1px solid var(--sinir);
   border-radius: 1rem;
   background: var(--beyaz);
   color: var(--murekkep);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 640;
   line-height: 1.3;
   text-align: center;
@@ -978,7 +978,7 @@ video.gizli {
   display: flex;
   flex: 0 0 auto;
   gap: 0.625rem;
-  padding: 0.875rem var(--canli-kenar) 0;
+  padding: 0.75rem var(--canli-kenar) 0;
 }
 
 .kumanda-dugme {
@@ -987,10 +987,10 @@ video.gizli {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.4375rem;
+  gap: 0.25rem;
   min-width: 44px;
-  min-height: 5.125rem;
-  padding: 0.75rem 0.375rem;
+  min-height: 4rem;
+  padding: 0.5rem 0.375rem;
   border: 1px solid var(--sinir);
   border-radius: 1.25rem;
   background: var(--beyaz);
@@ -1017,9 +1017,11 @@ video.gizli {
 
 .kumanda-dugme.konusuyor {
   border-color: var(--vurgu-sinir);
-  background: var(--eylem-isik);
-  box-shadow: var(--dugme-golge);
-  color: var(--ters);
+  color: var(--vurgu-yazi);
+}
+
+.kumanda-dugme.konusuyor span {
+  color: var(--murekkep);
 }
 
 .oneri button:disabled,
@@ -1093,8 +1095,8 @@ video.gizli {
   }
 
   .kumanda-dugme {
-    min-height: 4.5rem;
-    padding-block: 0.5625rem;
+    min-height: 3.75rem;
+    padding-block: 0.4375rem;
   }
 
   .sure-notu {
@@ -1175,8 +1177,8 @@ video.gizli {
   }
 
   .kumanda-dugme {
-    min-height: 4.25rem;
-    padding-block: 0.5rem;
+    min-height: 3.5rem;
+    padding-block: 0.375rem;
   }
 
   .ana-dugme {
@@ -1189,14 +1191,14 @@ video.gizli {
   }
 
   .altyazi {
-    max-height: 65%;
-    font-size: 1.125rem;
+    max-height: 50%;
+    font-size: 1.0625rem;
   }
 }
 
 @media (min-width: 700px) and (min-height: 700px) {
   .kumanda-dugme {
-    min-height: 5.75rem;
+    min-height: 4.75rem;
   }
 
   .kamera-ust {

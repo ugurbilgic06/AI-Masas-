@@ -1,6 +1,6 @@
 // Mantia ekranları (Playwright, vite dev'deki window.__mantia kancasıyla), iPhone 13 boyutunda (390×844, 2x).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı klasörü]
-// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, sen, ilk, canli. EKRAN_ADRES başka sürümü,
+// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, teklif, sen, ilk, canli. EKRAN_ADRES başka sürümü,
 // EKRAN_GORUNUM=acik gündüz görünümünü çeker (varsayılan koyu).
 import { createRequire } from "node:module";
 const require = createRequire("/opt/");
@@ -46,6 +46,50 @@ if (listede("gokyuzu")) { await git("gokyuzu"); await s.waitForTimeout(1500); aw
 if (listede("defter")) { await git("defter"); await cek("defter"); await git("kayit", "m.ui.kayitId='d1'"); await cek("kayit"); }
 if (listede("uyum")) { await git("uyum", "m.ui.kisiId=null"); await cek("uyum-liste"); await git("uyum", "m.ui.kisiId='k1'"); await cek("uyum-detay"); await git("kisi", "m.ui.kisiId='k1'"); await cek("kisi"); }
 if (listede("abonelik")) { await git("abonelik"); await cek("abonelik"); }
+// Satış açıkken ödeme ekranı: yerel sunucuda satış geçici olarak açılır, mağaza (RevenueCat) sahte fiyatlarla taklit edilir.
+// İlk görünüm ve plan seçimi kaydırılmış hâliyle iki kare; satın alma düğmesinin ilk görünümdeki yeri yazılır.
+if (listede("teklif")) {
+  const SUNUCU = process.env.EKRAN_SUNUCU || "http://127.0.0.1:8787";
+  const ayarla = (a) => fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(process.env.EKRAN_KOD || "yerel-test-kodu-1234")}`, { method: "POST", body: new URLSearchParams(a), redirect: "manual" });
+  await ayarla({ satis_acik: "1", rc_ios: "appl_yerel_sahte" });
+  try {
+    const s4 = await ctx.newPage();
+    s4.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
+    await s4.addInitScript(() => {
+      const paket = (id, tur, fiyat, ay) => ({ identifier: id, packageType: tur, product: { identifier: id, priceString: fiyat, pricePerMonthString: ay, subscriptionPeriod: tur === "ANNUAL" ? "P1Y" : "P1M" } });
+      const liste = [paket("mantia_plus_aylik", "MONTHLY", "$9.99"), paket("mantia_plus_yillik", "ANNUAL", "$59.99", "$5.00"), paket("mantia_pro_aylik", "MONTHLY", "$19.99"), paket("mantia_pro_yillik", "ANNUAL", "$119.99", "$10.00")];
+      const Purchases = {
+        configure: async () => {},
+        getOfferings: async () => ({ current: { availablePackages: liste }, all: {} }),
+        purchasePackage: async () => { throw { userCancelled: true }; },
+        restorePurchases: async () => ({}),
+        getCustomerInfo: async () => ({}),
+      };
+      window.Capacitor = { getPlatform: () => "ios", Plugins: { Purchases } };
+    });
+    await s4.goto(ADRES);
+    await s4.waitForTimeout(1500);
+    await s4.evaluate(() => window.__mantia.git("abonelik"));
+    await s4.waitForTimeout(1500);
+    const yer = await s4.evaluate(() => {
+      const d = document.querySelector(".satin-al"), f = document.querySelector(".planlar");
+      return { dugme: d ? Math.round(d.getBoundingClientRect().top) : null, planlar: f ? Math.round(f.getBoundingClientRect().top) : null, yukseklik: innerHeight };
+    });
+    console.log("teklif yeri", JSON.stringify(yer));
+    await s4.screenshot({ path: `${CIKTI}/teklif-1.png` });
+    // 2: yıllık dönem seçili (aynı kademe seçili kalır), 3: alttaki yenileme ve iptal yazısına kadar kaydırılmış.
+    await s4.locator(".donem label", { hasText: "Yearly" }).click();
+    await s4.waitForTimeout(300);
+    await s4.screenshot({ path: `${CIKTI}/teklif-2.png` });
+    await s4.evaluate(() => document.querySelector(".satin-al")?.parentElement?.lastElementChild?.scrollIntoView({ block: "end" }));
+    await s4.waitForTimeout(400);
+    await s4.screenshot({ path: `${CIKTI}/teklif-3.png` });
+    console.log("ok teklif-1, teklif-2, teklif-3");
+    await s4.close();
+  } finally {
+    await ayarla({ satis_acik: "0" });
+  }
+}
 if (listede("sen")) { await git("sen"); await cek("sen"); }
 
 // İlk açılış: onay ve profil kurulumu (boş kayıt).

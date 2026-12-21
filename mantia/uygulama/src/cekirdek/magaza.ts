@@ -49,7 +49,8 @@ export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const pro = id.includes("pro");
   const dkAy = (pro ? planlar?.pro_dk : planlar?.plus_dk) || (pro ? 90 : 30);
-  return { ad: pro ? "Mantia Pro" : yillik ? t("Mantia Plus, yearly") : "Mantia Plus", tur: pro ? "pro" : "plus", dkAy, dk: 0, yillik, sira: pro ? 2 : yillik ? 3 : 1 };
+  const ad = pro ? (yillik ? t("Mantia Pro, yearly") : "Mantia Pro") : yillik ? t("Mantia Plus, yearly") : "Mantia Plus";
+  return { ad, tur: pro ? "pro" : "plus", dkAy, dk: 0, yillik, sira: (pro ? 3 : 1) + (yillik ? 1 : 0) };
 }
 
 /** Abonelik paketleri (geçerli teklif) ya da dakika paketleri ("dakika" teklifi). */

@@ -471,6 +471,11 @@
   letter-spacing: 0.075em;
 }
 
+/* Vedik kutular: etiket bir ya da iki satır olsa da işaret ve burç adı üç kutuda aynı hizada (altta). */
+.kutu {
+  align-content: space-between;
+}
+
 .uclu-kart b,
 .kutu b {
   font-family: var(--baslik);
@@ -691,7 +696,7 @@
 .sutunlar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.4375rem;
+  gap: 0.375rem;
 }
 
 .sutun {
@@ -699,7 +704,7 @@
   align-content: start;
   justify-items: center;
   gap: 0.375rem;
-  padding: 0.875rem 0.25rem;
+  padding: 0.875rem 0.125rem;
   border-radius: 1rem;
   text-align: center;
   overflow-wrap: anywhere;
@@ -721,8 +726,9 @@
 
 .sutun small {
   color: var(--ikincil);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .ilk {

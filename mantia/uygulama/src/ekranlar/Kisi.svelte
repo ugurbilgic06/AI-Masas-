@@ -68,7 +68,7 @@
     <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
-  <div class="icerik">
+  <div class="akis icerik">
     <label class="alan-etiket" for="ks-ad">{t("Name")}</label>
     <input id="ks-ad" class="alan" maxlength="40" autocomplete="off" bind:value={ad} placeholder={t("Their name or a nickname")} />
 
@@ -84,29 +84,52 @@
 
     <p class="alan-notu gizlilik"><Simge ad="kilit" boyut={15} />{t("Only stored on this phone. Ask before adding someone's details.")}</p>
 
-    <div class="eylemler">
-      <button class="dugme" disabled={!hazir} onclick={kaydet}>{eski ? t("Save") : t("Compare our charts")}</button>
-      {#if !hazir && eksik}<p class="alan-notu orta">{eksik}</p>{/if}
-      {#if eski}
+    {#if eski}
+      <div class="eylemler">
         <button class={["bag", "sil", { onay: silOnay }]} onclick={sil}><Simge ad="sil" boyut={17} />{silOnay ? t("Tap again to delete") : t("Delete {0}", eski.ad)}</button>
-      {/if}
-    </div>
+      </div>
+    {/if}
+  </div>
+
+  <div class="alt-alan">
+    <button class="dugme" disabled={!hazir} onclick={kaydet}>{eski ? t("Save") : t("Compare our charts")}</button>
+    {#if !hazir && eksik}<small>{eksik}</small>{/if}
   </div>
 </div>
 
 <style>
-.icerik {
-  padding-bottom: calc(2.25rem + var(--alt));
+/* Kayıt düğmesi kurulumdaki gibi altta sabit; form üstünde kayar. */
+.ekran {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.akis {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 2rem;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+}
+
+.alt-alan {
+  display: grid;
+  gap: 0.625rem;
+  text-align: center;
 }
 
 .iliskiler {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
   gap: 0.5rem;
 }
 
 .cip {
-  padding-inline: 0.9375rem;
+  justify-content: center;
+  padding-inline: 0.75rem;
 }
 
 .cip.sec {
@@ -139,11 +162,6 @@
   justify-items: center;
   gap: 0.75rem;
   margin-top: 1.5rem;
-}
-
-.orta {
-  margin-top: 0;
-  text-align: center;
 }
 
 .sil {

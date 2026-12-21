@@ -118,7 +118,8 @@
     {#if secili}
       <button class="ikon-dugme" aria-label={t("Edit")} onclick={() => git("kisi")}><Simge ad="kalem" /></button>
     {:else}
-      <button class="ikon-dugme" aria-label={t("Add someone")} onclick={yeniKisi}><Simge ad="arti" /></button>
+      <!-- Listenin altındaki "Add someone" düğmesi tek ekleme yolu; üstte ikinci bir artı yok. -->
+      <span class="ikon-dugme" aria-hidden="true"></span>
     {/if}
   </header>
 
