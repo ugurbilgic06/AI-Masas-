@@ -18,6 +18,36 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  // Çeviri hattı denemesi: istemin boyunu günlüğe yazar, girdideki kimliklerle sahte bir çeviri döner.
+  if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") {
+    let govde = "";
+    req.on("data", (p) => (govde += p));
+    req.on("end", () => {
+      let j = {};
+      try { j = JSON.parse(govde); } catch {}
+      const kullanici = (j.messages || []).find((m) => m.role === "user")?.content || "";
+      const sistem = (j.messages || []).find((m) => m.role === "system")?.content || "";
+      log("ceviri", j.model, "sistem=" + sistem.length, "istem=" + kullanici.length, "bicim=" + (j.response_format?.type || "-"));
+      const isaret = ["Items:\n", "Input:\n", "Source:\n"].map((m) => [m, kullanici.lastIndexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1])[0];
+      const girdi = isaret ? kullanici.slice(isaret[1] + isaret[0].length) : "";
+      let cikti = { _sahte: true };
+      try {
+        const v = JSON.parse(girdi);
+        if (Array.isArray(v)) cikti = Object.fromEntries(v.map((x) => [x.k, typeof x.en === "object" && x.en ? { one: "[s] " + x.en.one, other: "[s] " + x.en.other } : "[s] " + (x.en || x.k)]));
+        else if (v.enstrumanlar) cikti = { secenek: {}, enstruman: Object.fromEntries(v.enstrumanlar.map((e) => [e.id, { ad: "[s] " + e.en, alt: "[s] " + e.alt_en, tanit: "[s] " + e.tanit }])), akort: {} };
+        else if (v.appstore) cikti = v;
+      } catch (e) { cikti = { _sahte: true, hata: String(e).slice(0, 100) }; }
+      if (kullanici.includes("beginner lessons")) {
+        try {
+          const v = JSON.parse(girdi);
+          cikti = Object.fromEntries(v.map((d) => [d.id, { baslik: "[s] " + d.en, alt: "[s] " + (d.alt_en || ""), adimlar: d.adimlar.map((a) => ({ baslik: "[s] " + (a.en?.baslik || a.baslik) })) }]));
+        } catch {}
+      }
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ id: "sahte", choices: [{ finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(cikti) } }], usage: { prompt_tokens: Math.round((sistem.length + kullanici.length) / 4), completion_tokens: 100, cost: 0.001 } }));
+    });
+    return;
+  }
   res.writeHead(404); res.end();
 });
 const wss = new WebSocketServer({ noServer: true });

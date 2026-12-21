@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.2";
+const SURUM = "0.2.3";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -149,6 +149,211 @@ async function icerik() {
     if (icerikOnbellek) return icerikOnbellek.v;
     throw err;
   }
+}
+
+// ---------- çeviri hattı (yönetim işi) ----------
+// Arayüz, katalog, dersler ve mağaza metinleri yeni dillere sunucunun OpenRouter anahtarıyla çevrilir (Mirac 21 Ara
+// 17.07 UTC kararı: 8 dil, en çok 15 USD). Kaynaklar daldan okunur (sözlük: araclar/ceviri-sozluk.json), sonuç D1
+// 'ceviri' tablosunda durur. /api/ceviri/<dil> herkese açık verir (açık içeriğin çevirisi, gizli değil); GitHub iş akışı
+// enstruman-ceviri.yml bunu denetleyip depoya yazar. İş: kayit'a {is:"ceviri", dil, parca[, model, caba]}.
+const CEVIRI_TAVAN_USD = 15;
+const CEVIRI_PARCALAR = ["arayuz", "katalog", "ders-1", "ders-2", "ders-3", "magaza"];
+const DERS_GRUPLARI = { "ders-1": ["gitar", "bas-gitar"], "ders-2": ["piyano", "keman"], "ders-3": ["ukulele", "baglama"] };
+const TERIM_ACIKLAMA = {
+  brand: "the app name", home_screen_name: "short app name under the icon", plan_teacher: 'subscription plan "Teacher" (Turkish "Hoca")',
+  plan_master: 'subscription plan "Master" (Turkish "Usta")', plan_teacher_yearly: 'plan "Teacher, yearly" (Turkish "Hoca, yıllık")',
+  live_teacher: 'the live AI teacher (Turkish "canlı hoca")', play_with_teacher: 'button "Play with the live teacher" (Turkish "Canlı hocayla çal")',
+  lesson: 'lesson (Turkish "ders")', exercise: 'one step of a lesson (Turkish "alıştırma")', level_apprentice: 'course level "Apprentice" (Turkish "Çırak")',
+  level_journeyman: 'course level "Journeyman" (Turkish "Kalfa")', tier_full: 'catalog tier "Full course" (Turkish "Tam kurs")',
+  tier_starter: 'catalog tier "Starter course" (Turkish "Başlangıç kursu")', tier_meet: 'catalog tier "Meet it with the teacher" (Turkish "Hocayla tanış")',
+  tab_practice: 'tab "Practice" (Turkish "Çalış")', tab_explore: 'tab "Explore" (Turkish "Keşfet")', tab_tools: 'tab "Tools" (Turkish "Araçlar")',
+  tab_settings: 'tab "Settings" (Turkish "Ayarlar")', tuner: 'the tuner tool (Turkish "akort aracı")', tuning: 'tuning (Turkish "akort")',
+  metronome: "metronome", find_the_note: 'exercise type "Find the note" (Turkish "Notayı bul")', phone_listens: 'your phone listens (Turkish "telefon dinlesin")',
+  phone_report: 'the measurement summary the phone sends to the teacher (Turkish "telefon raporu")', extra_minutes: 'one-time extra minute packs (Turkish "ek dakika")',
+  report_teacher: 'button "Report the teacher" (Turkish "Hocayı bildir")', fret: 'fret (Turkish "perde")', string: 'string (Turkish "tel")',
+  chord: 'chord (Turkish "akor")', strum: "strum", pick: 'pick (Turkish "pena", "tezene")', bow: 'violin bow (Turkish "yay")', minutes_short: 'abbreviation for minutes (Turkish "dk")',
+};
+
+async function ceviriKaynak(yol) {
+  const r = await fetch(`${KAYNAK}/${yol}`, { cf: { cacheTtl: 30, cacheEverything: true } });
+  if (!r.ok) throw new Error(`${yol} alınamadı ${r.status}`);
+  return r.json();
+}
+
+function ceviriSistemi(dil, sozluk) {
+  const d = sozluk.diller[dil];
+  const terimler = Object.entries(d.terimler || {}).map(([k, v]) => `- ${TERIM_ACIKLAMA[k] || k}: ${v}`).join("\n");
+  return [
+    `You are a professional localizer for a mobile app that teaches adults to play instruments. Translate into ${d.ad}.`,
+    `The app is called "${d.terimler.brand}" in this language (English "My Music Teacher", Turkish original "Müzik Hocam"). The phone's microphone measures notes, chords and rhythm on the device; a live AI teacher talks with the student by voice, looks through the front camera and uses the phone's measurements.`,
+    `Glossary, use exactly these terms:\n${terimler}`,
+    `Note names: ${d.notas}.`,
+    sozluk.ortak,
+    "Style: natural and warm, the way a native app in this language speaks; concise; no word-for-word calques; never add or drop facts. Reply with one JSON object only.",
+  ].join("\n\n");
+}
+
+async function ceviriIstemi(parca, dil, sozluk) {
+  const d = sozluk.diller[dil];
+  if (parca === "arayuz") {
+    const [kaynak, en] = await Promise.all([ceviriKaynak("uygulama/src/diller/kaynak.json"), ceviriKaynak("uygulama/src/diller/en.json")]);
+    const ogeler = (kaynak.metinler || []).map((x) => ({ k: x.k, en: en[x.k] ?? null, n: x.n || "" }));
+    let kategoriler = ["other"];
+    try {
+      kategoriler = new Intl.PluralRules(dil).resolvedOptions().pluralCategories.filter((c) => c === "one" || c === "other");
+    } catch {}
+    return {
+      sayi: ogeler.length,
+      metin: `Translate the user-interface strings below. Input: a JSON array; each item has "k" (the Turkish source string, which is also the key), "en" (the English translation, a reliable reference for meaning) and "n" (notes: what each placeholder holds and which screen uses it).
+Return a JSON object whose keys are exactly the "k" values (copy every key character for character; never translate or change a key) and whose values are the translations.
+Rules:
+- Keep every placeholder ({0}, {1}...) as in the source; you may move it to fit the grammar.
+- Keep <b> and </b> around the matching words.
+- When "en" is an object with plural forms, return an object with exactly these keys: ${JSON.stringify(kategoriler)}, each containing {0}.
+- Short labels (buttons, tabs, chips) stay short. Keep Hz, BPM, ms. "dk" means minutes: write ${d.terimler.minutes_short || "min"}.
+- "Hoca" and "Usta" alone are subscription plan names; "Çırak" is the course level: use the glossary.
+- Keep the punctuation style; do not add exclamation marks.
+Items:
+${JSON.stringify(ogeler)}`,
+    };
+  }
+  const ic = await icerik();
+  if (parca === "katalog") {
+    const e = ic.enstrumanlar;
+    if (dil === "en") {
+      const ogeler = (e.enstrumanlar || []).map((x) => ({ id: x.id, ad: x.ad, en: x.en, tanit: x.tanit }));
+      return {
+        sayi: ogeler.length,
+        metin: `Translate the Turkish "tanit" (a 1-3 sentence introduction of each instrument) into natural English. Return {"enstruman": {"<id>": {"tanit": "..."}}} with exactly the same ids. Use the English instrument name given in "en".
+Input:
+${JSON.stringify(ogeler)}`,
+      };
+    }
+    const secenekler = {};
+    for (const [tur, alan] of [["aile", "aileler"], ["bolge", "bolgeler"], ["sistem", "sistemler"], ["hedef", "hedefler"], ["katman", "katmanlar"]])
+      secenekler[tur] = (e[alan] || []).map((x) => ({ id: x.id, ad: x.ad, en: x.en, kisa: x.kisa, kisa_en: x.kisa_en, acik: x.acik, acik_en: x.acik_en }));
+    const enstrumanlar = (e.enstrumanlar || []).map((x) => ({ id: x.id, ad: x.ad, en: x.en, alt: x.alt, alt_en: x.alt_en, tanit: x.tanit }));
+    const akortlar = [];
+    for (const x of e.enstrumanlar || []) for (const a of x.akortlar || []) akortlar.push({ yol: `${x.id}/${a.id}`, ad: a.ad, en: a.en, not: a.not, adlar: a.adlar });
+    return {
+      sayi: enstrumanlar.length,
+      metin: `Translate the instrument catalog below. Input JSON:
+- "secenekler": filter options: families ("aile"), regions ("bolge"), tuning systems ("sistem"), goals ("hedef"), catalog tiers ("katman"). Turkish fields: ad (name), kisa (short card label), acik (one-line description); English references: en, kisa_en, acik_en.
+- "enstrumanlar": instruments with Turkish ad (name), alt (one-line summary), tanit (1-3 sentence introduction, Turkish only), English references en (name) and alt_en.
+- "akortlar": named tunings ("yol" = instrument/tuning id) with ad/en (name), not (a note) and adlar (string names).
+Return {"secenek": {"<type>:<id>": {"ad": "...", "kisa": "...", "acik": "..."}}, "enstruman": {"<id>": {"ad": "...", "alt": "...", "tanit": "..."}}, "akort": {"<yol>": {"ad": "...", "not": "...", "adlar": ["..."]}}} with exactly the same ids; include only the fields present in the input (skip empty ones).
+Instrument names: the established name in this language (for example the usual word for violin or oud); if there is none, keep the original name (in Japanese or Korean write it in katakana or hangul).
+Input:
+${JSON.stringify({ secenekler, enstrumanlar, akortlar })}`,
+    };
+  }
+  if (DERS_GRUPLARI[parca]) {
+    const grup = DERS_GRUPLARI[parca];
+    const alanlar = ["baslik", "anlatim", "bak", "kurtarma", "ipucu"];
+    const dersler = (ic.dersler.dersler || [])
+      .filter((x) => grup.includes(x.enstruman))
+      .map((x) => ({
+        id: x.id, baslik: x.baslik, en: x.en, alt: x.alt, alt_en: x.alt_en,
+        adimlar: (x.adimlar || []).map((a) => {
+          const o = {};
+          for (const k of alanlar) if (a[k]) o[k] = a[k];
+          if (a.hedef && a.hedef.yer) o.yer = a.hedef.yer;
+          if (a.en) o.en = a.en;
+          return o;
+        }),
+      }));
+    return {
+      sayi: dersler.length,
+      metin: `Translate these beginner lessons. Each lesson has Turkish baslik (title) and alt (subtitle) with English references en and alt_en. Each step in "adimlar" has Turkish baslik (step title), anlatim (what the student should do and why), bak (what to watch for), kurtarma (how to fix it when it goes wrong), ipucu (a short tip on screen), yer (where to play: string, fret, keys) and "en" with the English translation of the same fields.
+Translate from the Turkish, using the English as a reference for meaning. Return {"<lesson id>": {"baslik": "...", "alt": "...", "adimlar": [{"baslik": "...", "anlatim": "...", "bak": "...", "kurtarma": "...", "ipucu": "...", "yer": "..."}]}} with the same lesson ids, the same number and order of steps, and only the fields present in each step.
+The student reads these on screen: address them directly, clear and practical. Note names follow the note-name rule; keep chord symbols, string and fret numbers unchanged.
+Input:
+${JSON.stringify(dersler)}`,
+    };
+  }
+  if (parca === "magaza") {
+    const kaynak = await ceviriKaynak("magaza/metinler-en.json");
+    const t = d.terimler;
+    return {
+      sayi: 1,
+      metin: `Translate this app store listing for the App Store and Google Play in this language. Return the same JSON shape: {"appstore": {"name", "subtitle", "promo", "keywords", "description"}, "play": {"title", "short", "full"}, "urunler": {"grup": "...", "<product id>": {"ad", "aciklama"}}, "izinler": {"kamera", "mikrofon"}}. "izinler" are the iPhone permission prompts for the camera and microphone: keep their meaning exactly.
+Hard limits, counting every character including spaces (never exceed): appstore.name 30, appstore.subtitle 30, appstore.promo 170, appstore.keywords 100, appstore.description 4000, play.title 30, play.short 80, play.full 4000, urunler.grup 30, each product "ad" 30 and "aciklama" 45.
+- appstore.name and play.title: the brand "${t.brand}", then ": " and a short hook if it fits in 30 characters; otherwise the brand alone.
+- appstore.keywords: comma-separated, no space after commas, no brand words, no repeats; the words a learner in this language types into store search (instruments, lessons, tuner, chords...).
+- Product names use the glossary plan names (Teacher = ${t.plan_teacher}, Master = ${t.plan_master}, Teacher yearly = ${t.plan_teacher_yearly}).
+- Keep every fact as in the source: 60 and 150 minutes a month (45, 65 and 45 in Turkey), 10 free minutes once, 130 instruments, 11 regions, 9 families, a 6-question quiz, 18 and up, the renewal terms. Do not add prices or links.
+Source:
+${JSON.stringify({ appstore: kaynak.appstore, play: kaynak.play, urunler: kaynak.urunler, izinler: kaynak.izinler })}`,
+    };
+  }
+  throw new Error("parça bilinmiyor");
+}
+
+function jsonAyikla(metin) {
+  const s = String(metin || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  return JSON.parse(s);
+}
+
+async function ceviriYap(env, istek) {
+  const dil = String(istek.dil || "");
+  const parca = String(istek.parca || "");
+  const sozluk = await ceviriKaynak("araclar/ceviri-sozluk.json");
+  if (!sozluk.diller || !sozluk.diller[dil]) return { ok: false, dil, parca, hata: "dil" };
+  if (!CEVIRI_PARCALAR.includes(parca) || (dil === "en" && parca !== "katalog")) return { ok: false, dil, parca, hata: "parça" };
+  const harcanan = (await env.DB.prepare("SELECT COALESCE(SUM(maliyet), 0) AS usd FROM ceviri").first()).usd || 0;
+  if (harcanan >= CEVIRI_TAVAN_USD) return { ok: false, dil, parca, hata: "bütçe", harcanan };
+  const anahtar = await merkez(env).anahtar();
+  if (!anahtar) return { ok: false, dil, parca, hata: "anahtar yok" };
+  const model = String(istek.model || "google/gemini-4-neon");
+  const ist = await ceviriIstemi(parca, dil, sozluk);
+  const t0 = Date.now();
+  const r = await fetch(`${OR}/v1/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Muzik Hocam ceviri" },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: ceviriSistemi(dil, sozluk) }, { role: "user", content: ist.metin }],
+      response_format: { type: "json_object" },
+      reasoning: { effort: ["low", "medium", "high"].includes(istek.caba) ? istek.caba : "low" },
+      max_tokens: 64000,
+      usage: { include: true },
+    }),
+  });
+  const j = await r.json().catch(() => null);
+  const kullanim = (j && j.usage) || null;
+  const maliyet = kullanim && typeof kullanim.cost === "number" ? kullanim.cost : null;
+  let sonuc = null, hata = null;
+  if (!r.ok || !j || !j.choices || !j.choices[0]) hata = `http ${r.status}: ${JSON.stringify(j && j.error ? j.error : j).slice(0, 300)}`;
+  else {
+    try {
+      sonuc = jsonAyikla(j.choices[0].message && j.choices[0].message.content);
+    } catch (e) {
+      hata = "json: " + String(e).slice(0, 200) + " · bitiş " + (j.choices[0].finish_reason || "?");
+    }
+  }
+  await env.DB.prepare("INSERT OR REPLACE INTO ceviri (dil, parca, zaman, model, sonuc, maliyet, kullanim, hata) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(dil, parca, Date.now(), model, sonuc ? JSON.stringify(sonuc) : null, maliyet, kullanim ? JSON.stringify(kullanim) : null, hata)
+    .run();
+  const anahtarSayisi = sonuc ? Object.keys(parca === "katalog" ? sonuc.enstruman || {} : sonuc).length : 0;
+  return { ok: !hata, dil, parca, model, kaynak_sayi: ist.sayi, anahtar_sayi: anahtarSayisi, maliyet, sure_sn: Math.round((Date.now() - t0) / 1000), hata };
+}
+
+async function ceviriVer(env, dil) {
+  if (!dil) {
+    const r = await env.DB.prepare("SELECT dil, parca, zaman, model, maliyet, hata, length(sonuc) AS boy FROM ceviri ORDER BY dil, parca").all();
+    const toplam = (r.results || []).reduce((t, x) => t + (x.maliyet || 0), 0);
+    return json({ ok: true, toplam_usd: Math.round(toplam * 1000) / 1000, tavan_usd: CEVIRI_TAVAN_USD, parcalar: r.results || [] });
+  }
+  if (!/^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(dil)) return json({ ok: false }, 400);
+  const r = await env.DB.prepare("SELECT parca, zaman, model, sonuc FROM ceviri WHERE dil = ? AND sonuc IS NOT NULL").bind(dil).all();
+  const parcalar = {}, zaman = {};
+  for (const x of r.results || []) {
+    try {
+      parcalar[x.parca] = JSON.parse(x.sonuc);
+      zaman[x.parca] = x.zaman;
+    } catch {}
+  }
+  return json({ ok: true, dil, parcalar, zaman });
 }
 
 // ---------- nota adları ----------
@@ -389,6 +594,7 @@ const ana = {
         return json({ enstrumanlar: ic.enstrumanlar, dersler: ic.dersler });
       }
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol === "/api/ceviri" || yol.startsWith("/api/ceviri/")) return await ceviriVer(env, yol.slice("/api/ceviri/".length));
       if (yol === "/" || yol === "/index.html") return tanitimSayfasi(!!(await merkez(env).ayarlar()).yasal_acik);
       if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support", !!(await merkez(env).ayarlar()).yasal_acik);
       if (YASAL[yol]) return await yasalSayfa(env, yol);
@@ -426,6 +632,7 @@ const ana = {
       const hata = (e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) });
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).catch(hata).then((s) => kaydet(env, "oz_test", { ...s, etiket: istek.etiket || null })));
       if (istek.is === "uzun_test") ctx.waitUntil(uzunTest(env, istek).catch(hata).then((s) => kaydet(env, "uzun_test", { ...s, etiket: istek.etiket || null })));
+      if (istek.is === "ceviri") ctx.waitUntil(ceviriYap(env, istek).catch(hata).then((s) => kaydet(env, "ceviri", { ...s, dil: istek.dil, parca: istek.parca })));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));

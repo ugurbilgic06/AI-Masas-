@@ -14,3 +14,5 @@ CREATE INDEX IF NOT EXISTS odeme_cihaz ON odeme (cihaz, zaman);
 -- Ek dakika paketleri (süresiz: bitis NULL).
 CREATE TABLE IF NOT EXISTS paket (id TEXT PRIMARY KEY, cihaz TEXT NOT NULL, urun TEXT, sn INTEGER NOT NULL, harcanan INTEGER NOT NULL DEFAULT 0, zaman INTEGER NOT NULL, bitis INTEGER, ortam TEXT);
 CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);
+-- Çeviri hattı: dil × parça başına son çeviri (açık içerik; /api/ceviri/<dil>).
+CREATE TABLE IF NOT EXISTS ceviri (dil TEXT NOT NULL, parca TEXT NOT NULL, zaman INTEGER, model TEXT, sonuc TEXT, maliyet REAL, kullanim TEXT, hata TEXT, PRIMARY KEY (dil, parca));
