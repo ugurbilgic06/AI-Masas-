@@ -5,6 +5,7 @@
     aboneMi,
     davet,
     dersBaslat,
+    desenAcik,
     durum,
     favorilereGit,
     favoriTarifler,
@@ -293,6 +294,31 @@
             <path d="M60 43L59 38C59 34 78 34 78 38L77 43M39 53C44 49 51 47 58 47" />
           </g>
           <path class="taban" d="M24 132C48 137 92 137 114 130" />
+        </svg>
+      </button>
+    {/if}
+
+    {#if desenAcik()}
+      <!-- Gördüğünü pişir: bağlantıdan, yemek ya da tarif fotoğrafından şefle pişirme -->
+      <button class="gor-kart" onclick={() => git("desen", null)}>
+        <span class="gor-metin">
+          <span class="gor-baslik">{t("Gördüğünü pişir")}</span>
+          <span class="gor-alt">{t("TikTok, YouTube ya da Instagram'daki tarifi getir, şefle pişir.")}</span>
+          <span class="gor-kaynaklar" aria-hidden="true">
+            <span>TikTok</span><span>YouTube</span><span>Instagram</span>
+          </span>
+        </span>
+        <svg class="gor-cizim" viewBox="0 0 96 112" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-8 48 58)">
+            <rect x="24" y="14" width="48" height="86" rx="9" />
+            <path d="M42 22h12" />
+            <path class="oynat" d="M42 48v20l17-10z" />
+          </g>
+          <g class="kivilcim">
+            <path d="M80 22c-5-5 3-9-2-15" />
+            <path d="M88 34c-4-4 3-7-1-12" />
+            <path d="M12 72c4 3 0 8 5 11" />
+          </g>
         </svg>
       </button>
     {/if}
@@ -633,6 +659,79 @@
   .taban {
     stroke: var(--sofra-cizgi);
     stroke-width: 2;
+  }
+
+  .gor-kart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 132px;
+    padding: 18px 16px 18px 18px;
+    border: 1px solid var(--cizgi);
+    border-radius: 16px;
+    background: var(--porselen);
+    color: var(--murekkep);
+    text-align: start;
+  }
+
+  .gor-metin {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gor-baslik {
+    font-family: var(--baslik);
+    font-size: clamp(21px, 5.6vw, 27px);
+    font-weight: 560;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .gor-alt {
+    margin-top: 6px;
+    color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .gor-kaynaklar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .gor-kaynaklar span {
+    padding: 3px 8px;
+    border: 1px solid var(--cizgi);
+    border-radius: 99px;
+    background: var(--beyaz);
+    color: var(--vurgu-yazi);
+    font-size: 11.5px;
+    font-weight: 680;
+  }
+
+  .gor-cizim {
+    flex: none;
+    width: 64px;
+    height: 80px;
+    stroke: var(--murekkep);
+    stroke-width: 2;
+  }
+
+  .gor-cizim .oynat {
+    fill: var(--vurgu);
+    stroke: var(--vurgu);
+  }
+
+  .gor-cizim .kivilcim {
+    stroke: var(--vurgu);
   }
 
   .davet {

@@ -1,12 +1,18 @@
 <script lang="ts">
-  import { t } from "../dil/dil";
+  import { t, tb } from "../dil/dil";
   import {
+    desenOnayli,
+    desenOnayVer,
     git,
     kaydirmaYeri
   } from "../cekirdek/uygulama.svelte";
+  import { yasalAdres } from "../cekirdek/ortam";
+  import { disAc } from "../cekirdek/platform";
   import {
     dolap,
     dolapBosalt,
+    dolapFotoOku,
+    oneriEkle,
     dolapTarifleri,
     dolapTarifiSil,
     EN_COK_MALZEME,
@@ -31,9 +37,39 @@
     malzemeGoster
   } from "../icerik/malzemeler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
 
   type Tarif = ReturnType<typeof dolapTarifleri>[number];
+
+  // Dolabı fotoğrafla: ilk kullanımda açık rıza (tarif okumayla ortak), sonra doğrudan kamera.
+  let fotoGirdi = $state<HTMLInputElement>();
+  let fotoRiza = $state(false);
+  let rizaSor = $state(false);
+  const fotoOkunuyor = $derived(dolap.bekliyor === "foto");
+
+  function fotografla() {
+    if (dolap.bekliyor !== null) return;
+    if (!desenOnayli()) {
+      rizaSor = true;
+      return;
+    }
+    fotoGirdi?.click();
+  }
+
+  function rizaylaFotografla() {
+    if (!fotoRiza) return;
+    desenOnayVer();
+    rizaSor = false;
+    fotoGirdi?.click();
+  }
+
+  function fotoSecildi(e: Event) {
+    const g = e.currentTarget as HTMLInputElement;
+    const dosyalar = Array.from(g.files ?? []);
+    g.value = "";
+    if (dosyalar.length) void dolapFotoOku(dosyalar);
+  }
 
   let yazi = $state("");
   let giris = $state<HTMLInputElement>();
@@ -271,6 +307,41 @@
             <Simge ad="arti" boyut={24} kalinlik={2.2} />
           </button>
         </div>
+
+        {#if sefAcik}
+          <div class="foto-satiri">
+            <button type="button" class="foto-dugme" disabled={mesgul} aria-busy={fotoOkunuyor} onclick={fotografla}>
+              <Simge ad="foto" boyut={20} kalinlik={1.9} />
+              {fotoOkunuyor ? t("Şef fotoğrafa bakıyor…") : t("Dolabı fotoğrafla")}
+            </button>
+            {#if !fotoOkunuyor && !rizaSor}
+              <span class="foto-alt">{t("Buzdolabını ya da kileri çek, şef malzemeleri yazsın.")}</span>
+            {/if}
+          </div>
+          {#if rizaSor}
+            <div class="foto-riza">
+              <OnayKutusu bind:checked={fotoRiza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")} <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+              </OnayKutusu>
+              <button type="button" class="dugme orta" disabled={!fotoRiza} onclick={rizaylaFotografla}><Simge ad="foto" boyut={20} />{t("Fotoğraf çek")}</button>
+            </div>
+          {/if}
+          {#if dolap.fotoNot}
+            <p class="ipucu foto-not" aria-live="polite">{dolap.fotoNot}</p>
+          {/if}
+          {#if dolap.oneriler.length}
+            <div class="cipler tamamlama" role="group" aria-label={t("Şefin emin olamadığı malzemeler")}>
+              {#each dolap.oneriler as ad (ad)}
+                <button type="button" class="cip tamamlama-cip" aria-label={t("{0} ekle", malzemeGoster(ad))} onclick={() => oneriEkle(ad)}>
+                  <span class="cip-ic">
+                    <Simge ad="arti" boyut={15} kalinlik={2} />
+                    <span>{malzemeGoster(ad)}?</span>
+                  </span>
+                </button>
+              {/each}
+            </div>
+          {/if}
+          <input bind:this={fotoGirdi} type="file" accept="image/*" capture="environment" hidden onchange={fotoSecildi} />
+        {/if}
 
         <div id="malzeme-ipucu" aria-live="polite" aria-atomic="true">
           {#if ipucu}
@@ -758,6 +829,59 @@
     border-radius: 50%;
     background: var(--vurgu);
     color: var(--ters);
+  }
+
+  .foto-satiri {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+
+  .foto-dugme {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--cizgi);
+    border-radius: 99px;
+    background: var(--beyaz);
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 680;
+  }
+
+  .foto-dugme:disabled {
+    opacity: 0.7;
+  }
+
+  .foto-alt {
+    flex: 1 1 180px;
+    color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+
+  .foto-riza {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--cizgi);
+    border-radius: 14px;
+    background: var(--beyaz);
+  }
+
+  .foto-riza :global(.kutu) {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .foto-not {
+    margin-top: 10px;
   }
 
   .ipucu {

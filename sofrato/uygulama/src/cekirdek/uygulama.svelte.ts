@@ -3,7 +3,7 @@
 
 import { MediaQuery } from "svelte/reactivity";
 import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type HafizaNotu, type Ilerleme, type Kayit } from "./depo";
-import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, katalogGetir, sunucudaSil, type Davet, type Durum } from "./api";
+import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, gorOkut, ilkDurum, katalogGetir, sunucudaSil, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
@@ -402,9 +402,9 @@ export function tarifBul(id?: string | null) {
 // ---------- kendi desenin ----------
 /** Desen okuma sunucuda açık mı (hak bitmiş olsa da giriş görünür; ekran planı anlatır). */
 export const desenAcik = () => !!durum.desen?.acik;
-export const desenOnayli = () => !!kayit.desen_onay;
+export const desenOnayli = () => !!kayit.gor_onay;
 export function desenOnayVer() {
-  kayit.desen_onay = Date.now();
+  kayit.gor_onay = Date.now();
   kaydet();
 }
 /** Kendi desenlerin, en yenisi başta. */
@@ -422,16 +422,42 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   } catch {
     return { ok: false, kod: "gorsel", neden: t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?") };
   }
-  const r = await desenOkut(kayit.cihaz, gorseller);
+  // Listede tarifi tanıtan kapak: ilk pişirmeden sonra yerini yemeğin son karesi alır.
+  return okunanKaydet(await desenOkut(kayit.cihaz, gorseller), kapak);
+}
+
+/** Okunan tarifi "Tariflerim"e kaydeder; kapak varsa listede onunla görünür. */
+function okunanKaydet(r: DesenSonucu, kapak: string | null): DesenOkuma {
   if (r.hak) durum.desen = r.hak;
   if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ? t(r.neden) : t("Tarif okunamadı. Bir daha dener misin?") };
   const p: Tarif = { ...r.tarif, desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();
-  // Listede deseni tanıtan kapak: ilk dersten sonra yerini işinin son karesi alır.
   if (kapak) kareYaz(p.id, kapak);
   titres("basari");
   return { ok: true, tarif: p, belirsiz: r.belirsiz ?? [] };
+}
+
+/**
+ * Gördüğünü pişir: TikTok, YouTube, Instagram ya da tarif sitesi bağlantısından, yapıştırılan yazıdan
+ * ya da yemeğin fotoğrafından tarif. Fotoğraflar telefonda küçültülür ve saklanmaz.
+ */
+export async function gorOku(g: { tur: "baglanti"; baglanti: string; metin: string } | { tur: "yemek"; dosyalar: Blob[]; metin?: string }): Promise<DesenOkuma> {
+  if (g.tur === "baglanti") {
+    const r = await gorOkut({ cihaz: kayit.cihaz, tur: "baglanti", baglanti: g.baglanti.trim(), metin: g.metin.trim() });
+    // Kaynağın kapak karesi (TikTok, Instagram, YouTube) telefonda küçültülüp listede tarifin kapağı olur.
+    const kapak = r.ok && r.kapak ? await fetch(r.kapak).then((x) => x.blob()).then((b) => jpegHazirla(b, 480, 0.8)).catch(() => null) : null;
+    return okunanKaydet(r, kapak);
+  }
+  let gorseller: string[];
+  let kapak: string | null = null;
+  try {
+    gorseller = await Promise.all(g.dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
+    kapak = await jpegHazirla(g.dosyalar[0], 480, 0.8).catch(() => null);
+  } catch {
+    return { ok: false, kod: "gorsel", neden: t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?") };
+  }
+  return okunanKaydet(await gorOkut({ cihaz: kayit.cihaz, tur: "yemek", gorseller, metin: g.metin?.trim() || undefined }), kapak);
 }
 
 /** Deseni telefondan ve sunucudan siler; ilerlemesi de gider. */

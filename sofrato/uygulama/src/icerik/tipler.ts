@@ -64,7 +64,13 @@ export type Tarif = {
   desen?: boolean;
   /** Şefin dolaptaki malzemelere göre hazırladığı tarif (desen gibi saklanır, desen: true ile birlikte gelir). */
   dolap?: boolean;
+  /** Gördüğünü pişir: tarifin okunduğu kaynak türü (tiktok, youtube, instagram, web, metin, yemek). */
+  gor?: string;
+  /** Kaynağın adresi, başlığı ve hesabı (tarif sayfasında "Kaynak" olarak gösterilir). */
+  kaynak?: TarifKaynagi;
 };
+
+export type TarifKaynagi = { tur: string; url?: string; ad?: string; yazar?: string };
 
 export type Katalog = { surum?: number; raflar: Raf[]; tarifler: Tarif[] };
 

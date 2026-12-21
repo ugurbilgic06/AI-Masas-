@@ -163,7 +163,7 @@
   },
   {
    "k": "Aydınlatma metni",
-   "n": "ekran: ekranlar/Desen.svelte"
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Dolap.svelte"
   },
   {
    "k": "Aydınlatma metnini",
@@ -182,8 +182,20 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Açıklamayı da yapıştır",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Açıklamayı ya da tarifi buraya yapıştır",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Bardak (cup), ons ve °F",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Bağlantı",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Bağlantı koptu.",
@@ -196,6 +208,10 @@
   {
    "k": "Bağlantı tazeleniyor",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Bağlantıyı sil",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?",
@@ -268,6 +284,14 @@
   {
    "k": "Bildirim nedeni",
    "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Bir bağlantı ya da tarif yazısı yapıştır.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bir dakika kadar sürebilir. Uygulamayı açık tut.",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Bir fine dining tarifi pişir.",
@@ -350,6 +374,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -414,6 +442,10 @@
    "n": "{0} = listeYaz(u.kacin.map((a) => t(a))) · ekran: icerik/profil.ts"
   },
   {
+   "k": "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Bugün",
    "n": "ekran: cekirdek/yardimci.ts, ekranlar/Plan.svelte, paneller/GunSecPaneli.svelte"
   },
@@ -454,12 +486,24 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.",
+   "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
    "k": "Bölüm",
@@ -594,10 +638,6 @@
    "n": "{0} = String(i + 1).padStart(2, \"0\") · ekran: ekranlar/Mutfak.svelte"
   },
   {
-   "k": "Desenimi oku",
-   "n": "ekran: ekranlar/Desen.svelte"
-  },
-  {
    "k": "Destek ve iletişim",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -628,6 +668,18 @@
   {
    "k": "Diğer",
    "n": "ekran: icerik/alisveris.ts, paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Dolabı fotoğrafla",
+   "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Dolabın boş.",
@@ -746,6 +798,10 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "n": "ekran: cekirdek/dolap.svelte.ts"
+  },
+  {
    "k": "Emin olmadığım yerler",
    "n": "ekran: ekranlar/Desen.svelte"
   },
@@ -794,8 +850,16 @@
    "n": "ekran: cekirdek/defter.svelte.ts"
   },
   {
+   "k": "Fotoğraf ekle",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Fotoğraf kaydedilemedi. Telefonunda yer kalmamış olabilir.",
    "n": "ekran: cekirdek/defter.svelte.ts"
+  },
+  {
+   "k": "Fotoğraf okunamadı. Başka bir fotoğraf seçer misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
@@ -803,7 +867,7 @@
   },
   {
    "k": "Fotoğraf çek",
-   "n": "ekran: ekranlar/Desen.svelte, paneller/PaylasPaneli.svelte"
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Dolap.svelte, paneller/PaylasPaneli.svelte"
   },
   {
    "k": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
@@ -811,15 +875,35 @@
   },
   {
    "k": "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
+   "n": "ekran: cekirdek/dolap.svelte.ts, cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Fotoğrafları temizle",
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Fotoğrafta yeni bir malzeme bulamadım.",
+   "n": "ekran: cekirdek/dolap.svelte.ts"
+  },
+  {
+   "k": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Fotoğraftan tahmin edilen tarif",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Fotoğraftan {0} malzeme eklendi.",
+   "n": "{0} = eklenen.length · ekran: cekirdek/dolap.svelte.ts"
   },
   {
    "k": "Fotoğrafı değiştir",
@@ -880,6 +964,22 @@
   {
    "k": "Gönderiliyor…",
    "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Gönderinin açıklaması ya da tarif yazısı",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Gönderinin ya da tarifin bağlantısı",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Gönderiyi aç",
+   "n": "ekran: tasarim/bilesenler/KaynakKarti.svelte"
+  },
+  {
+   "k": "Gördüğünü pişir",
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "Görüntün ve sesin <b>kaydedilmez</b>. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
@@ -1102,6 +1202,10 @@
    "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Mutfak.svelte"
   },
   {
+   "k": "Kaynak",
+   "n": "ekran: ekranlar/Desen.svelte, tasarim/bilesenler/KaynakKarti.svelte"
+  },
+  {
    "k": "Kaçındığım malzemeler",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1111,7 +1215,7 @@
   },
   {
    "k": "Kendi tarifin",
-   "n": "ekran: ekranlar/Desen.svelte, icerik/defter.ts"
+   "n": "ekran: icerik/defter.ts"
   },
   {
    "k": "Kendi tarifini şefle pişir.",
@@ -1188,6 +1292,10 @@
   {
    "k": "Kur ve şefi beklet",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Kutuya uzun basıp Yapıştır'a dokun.",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Kıvamı yakından kontrol eder",
@@ -1366,6 +1474,10 @@
    "n": "ekran: cekirdek/platform.ts, paneller/PaylasPaneli.svelte"
   },
   {
+   "k": "Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.",
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Dolap.svelte"
+  },
+  {
    "k": "Paylaşılamadı. Bir daha dener misin?",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
@@ -1498,6 +1610,10 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Restoranda yediğin ya da bir yerde gördüğün yemeğin fotoğrafını çek. Şef tarifini tahmin eder, seninle pişirir.",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Rozetler",
    "n": "ekran: ekranlar/Defter.svelte"
   },
@@ -1520,6 +1636,10 @@
   {
    "k": "Sayfanın tamamı görünsün",
    "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Sayfayı aç",
+   "n": "ekran: tasarim/bilesenler/KaynakKarti.svelte"
   },
   {
    "k": "Sebze",
@@ -1674,16 +1794,16 @@
    "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
+   "k": "Tarif açıklamada yazıyorsa daha doğru okunur",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Tarif bilgisi alınamadı. Biraz sonra tekrar dene.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Tarif birkaç sayfaysa hepsini ekle (en çok {0})",
    "n": "{0} = EN_COK · ekran: ekranlar/Desen.svelte"
-  },
-  {
-   "k": "Tarif fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.",
-   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Tarif hazırlanıyor…",
@@ -1710,12 +1830,20 @@
    "n": "ekran: cekirdek/api.ts, cekirdek/uygulama.svelte.ts"
   },
   {
+   "k": "Tarif sayfası",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Tarif seç",
    "n": "ekran: ekranlar/Defter.svelte"
   },
   {
    "k": "Tarif silindi.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Tarif sitesi",
+   "n": "ekran: tasarim/bilesenler/KaynakKarti.svelte"
   },
   {
    "k": "Tarif süzgeçleri",
@@ -1738,12 +1866,20 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Tarif şu an çıkarılamadı. Biraz sonra tekrar dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Tarife bak",
    "n": "ekran: ekranlar/Desen.svelte, ekranlar/Mutfak.svelte"
   },
   {
    "k": "Tarifi aç",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Tarifi oku",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Tarifin \"Tariflerim\" bölümüne kaydedildi.",
@@ -1754,12 +1890,20 @@
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
-   "k": "Tarifini getir",
+   "k": "Tarifini çıkar",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Tarifini çıkarıyor. Yarım dakika kadar sürebilir.",
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Tarifler aynı, anlatış farklı. Her şefin kendi sesi ve tarzı var.",
    "n": "ekran: paneller/SefSecPaneli.svelte"
+  },
+  {
+   "k": "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
@@ -1838,6 +1982,18 @@
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
+   "k": "TikTok'ta, YouTube'da ya da Instagram'da gördüğün tarifi getir. Şef adımlara ayırır, sonra seninle pişirir.",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "TikTok, YouTube ya da Instagram'daki tarifi getir, şefle pişir.",
+   "n": "ekran: ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "TikTok, YouTube, Instagram ya da tarif sitesi",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Toplam süre",
    "n": "ekran: ekranlar/Tarif.svelte"
   },
@@ -1882,6 +2038,10 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.",
    "n": "ekran: ders/motor.svelte.ts"
   },
@@ -1902,6 +2062,10 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Videoyu aç",
+   "n": "ekran: tasarim/bilesenler/KaynakKarti.svelte"
+  },
+  {
    "k": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
    "n": "{0} = davetDk() · ekran: ekranlar/DersSonu.svelte"
   },
@@ -1920,6 +2084,14 @@
   {
    "k": "Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Yapıştır",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Yapıştırdığın yazı",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Yardım ve yasal",
@@ -1950,11 +2122,15 @@
    "n": "ekran: icerik/malzemeler.ts"
   },
   {
+   "k": "Yemek",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Yemek ekle",
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
-   "k": "Yemek kitabındaki, defterindeki ya da internetteki tarifin fotoğrafını çek. Şef tarifi adımlara ayırır, sonra o tarifi seninle pişirir.",
+   "k": "Yemek kitabındaki, defterindeki ya da ekran görüntüsündeki tarifin fotoğrafını çek.",
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
@@ -1962,8 +2138,16 @@
    "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
+   "k": "Yemek tabağın ortasında ve net olsun",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Yemek tercihin",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Yemeğin adı ya da notun (isteğe bağlı)",
+   "n": "ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "Yeni",
@@ -2144,6 +2328,10 @@
   {
    "k": "{0} bardak (ABD ölçüsü, 240 ml)",
    "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} bağlantısı",
+   "n": "{0} = platformAdi(bulunan.platform) · ekran: ekranlar/Desen.svelte"
   },
   {
    "k": "{0} dal",
@@ -2374,11 +2562,11 @@
    "n": "{0} = sira + 1 · ekran: ekranlar/Tarif.svelte"
   },
   {
-   "k": "{0}. fotoğrafı çıkar",
+   "k": "{0}. fotoğraf",
    "n": "{0} = i + 1 · ekran: ekranlar/Desen.svelte"
   },
   {
-   "k": "{0}. sayfa",
+   "k": "{0}. fotoğrafı çıkar",
    "n": "{0} = i + 1 · ekran: ekranlar/Desen.svelte"
   },
   {
@@ -2458,6 +2646,10 @@
    "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
+   "k": "Örneğin: Antakya'da yediğim künefe",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Ücretsiz",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
@@ -2534,6 +2726,10 @@
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
+   "k": "İçini gösteren ikinci bir fotoğraf daha iyi tahmin ettirir",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "İşaretlemek zorunlu değil; istediğin an başlayabilirsin.",
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
@@ -2586,6 +2782,14 @@
    "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
+   "k": "Şef fotoğrafa bakıyor…",
+   "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Şef gönderiyi okuyor",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Şef henüz not almadı. Pişirirken sevdiğin ya da sevmediğin şeyleri söyle; şef aklında tutar.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -2606,11 +2810,27 @@
    "n": "{0} = d.hatirlandi · ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Şef tarifi okuyor",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Şef tarifi yemeğin görünüşünden çıkardı. Pişirirken tadına bakıp birlikte ayarlarsınız.",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
    "k": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Şef ve Baş Şef planlarında",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Şef videoyu izliyor",
+   "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Şef yemeğe bakıyor",
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
@@ -2620,6 +2840,10 @@
   {
    "k": "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?",
    "n": "sunucu iletisi · ekran: cekirdek/api.ts, cekirdek/dolap.svelte.ts, sunucu/worker.js"
+  },
+  {
+   "k": "Şef şu an fotoğrafa bakamadı. Biraz sonra tekrar dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Şef, yıllık",
@@ -2656,6 +2880,10 @@
   {
    "k": "Şefin dolabına göre önerdiği bir yemeği pişir.",
    "n": "ekran: icerik/defter.ts"
+  },
+  {
+   "k": "Şefin emin olamadığı malzemeler",
+   "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
    "k": "Şefin hafızası",

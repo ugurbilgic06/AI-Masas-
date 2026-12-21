@@ -21,7 +21,20 @@ type Bildirimler = {
   addListener?(olay: "localNotificationActionPerformed", f: (e: { notification?: { extra?: Record<string, string> } }) => void): Promise<unknown>;
 };
 
+type Pano = { read(): Promise<{ type?: string; value?: string }> };
+
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
+
+/** Panodaki yazı (kopyalanan bağlantıyı yapıştırmak için). Okunamazsa boş; iOS bir kez "Yapıştır" sorabilir. */
+export async function panoOku(): Promise<string> {
+  try {
+    const p = eklenti<Pano>("Clipboard");
+    if (p) return String((await p.read()).value ?? "");
+    return (await navigator.clipboard?.readText?.()) ?? "";
+  } catch {
+    return "";
+  }
+}
 
 let sonCubuk = "";
 /** Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */

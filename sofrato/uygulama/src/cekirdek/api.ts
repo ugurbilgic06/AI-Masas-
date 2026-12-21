@@ -27,7 +27,8 @@ export type Durum = {
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
  *  (sinirsiz planda bugün için, diğerlerinde deneme hakkı). plan: günlük tavanla okuyabilen planlar. */
 export type DesenHakki = { acik: boolean; kalan?: number; sinirsiz?: boolean; plan?: "bassef" | "abone" | "hepsi" };
-export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; tarif?: Tarif; belirsiz?: string[]; hak?: DesenHakki };
+/** kapak: kaynağın kapak karesi (veri adresi; yalnız Gördüğünü pişir). */
+export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; tarif?: Tarif; belirsiz?: string[]; hak?: DesenHakki; kapak?: string };
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
@@ -125,6 +126,48 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
     });
     const j = (await r.json()) as DesenSonucu;
     return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Tarif okunamadı. Bir daha dener misin?") };
+  } catch {
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+/** Gördüğünü pişir: bağlantı ya da yazı (baglanti) veya yemek fotoğrafı (yemek). Model video izlerse 1-2 dk sürebilir. */
+export type GorGovde = { cihaz: string; tur: "baglanti" | "yemek"; baglanti?: string; metin?: string; gorseller?: string[] };
+export async function gorOkut(govde: GorGovde): Promise<DesenSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 180_000);
+  try {
+    const r = await fetch(`${API}/api/gor`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...govde, dil: dil() }),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Tarif okunamadı. Bir daha dener misin?") };
+  } catch {
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+/** Dolabı fotoğrafla: fotoğrafta görünen malzemeler (emin: false olanlar öneri olarak gösterilir). */
+export type DolapFotoSonucu = { ok: boolean; kod?: string; neden?: string; malzemeler?: { ad: string; emin: boolean }[] };
+export async function dolapFotoOkut(cihaz: string, gorseller: string[]): Promise<DolapFotoSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 90_000);
+  try {
+    const r = await fetch(`${API}/api/dolap/foto`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, gorseller, dil: dil() }),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DolapFotoSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?") };
   } catch {
     return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {

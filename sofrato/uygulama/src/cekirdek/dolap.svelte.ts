@@ -1,7 +1,8 @@
 // Dolap: elindeki malzemeler, onlarla yapılabilecek katalog tarifleri ve şefin önerileri.
 // Malzeme listesi telefonda durur; şefin önerisi istenince sunucu üzerinden modele gider, saklanmaz.
 
-import { dolapIste, type DolapOneri } from "./api";
+import { dolapFotoOkut, dolapIste, type DolapOneri } from "./api";
+import { jpegHazirla } from "./gorsel";
 import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit, profil, profileUyar } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { sadelestir } from "../icerik/kesfet";
@@ -17,8 +18,8 @@ export const TERCIHLER = [m("Hızlı"), m("Hafif"), m("Doyurucu"), m("Tatlı"), 
 export const EN_COK_MALZEME = 40;
 const EN_COK_TARIF = 20;
 
-/** İstek sürerken ("oneri" ya da tarife çevrilen önerinin sırası) ve son hata. */
-export const dolap = $state({ bekliyor: null as null | "oneri" | number, hata: "" });
+/** İstek sürerken ("oneri", "foto" ya da tarife çevrilen önerinin sırası) ve son hata. */
+export const dolap = $state({ bekliyor: null as null | "oneri" | "foto" | number, hata: "", fotoNot: "", oneriler: [] as string[] });
 
 const veri = () => (kayit.dolap ??= { malzemeler: [], temel: true });
 const imza = () => JSON.stringify([malzemeler().map(sadelestir).sort(), temelVar(), tercih(), profilGonder(profil())]);
@@ -41,6 +42,55 @@ export function malzemeEkle(yazi: string): boolean {
   dolap.hata = "";
   kaydet();
   return true;
+}
+
+/**
+ * Dolabı fotoğrafla: buzdolabı, kiler ya da tezgâh fotoğrafındaki malzemeler. Şefin emin olduğu malzemeler
+ * Dolap'a eklenir, emin olmadıkları dokununca eklenecek öneri olarak kalır. Fotoğraf saklanmaz.
+ */
+export async function dolapFotoOku(dosyalar: Blob[]): Promise<void> {
+  if (dolap.bekliyor !== null) return;
+  dolap.bekliyor = "foto";
+  dolap.hata = "";
+  dolap.fotoNot = "";
+  try {
+    let gorseller: string[];
+    try {
+      gorseller = await Promise.all(dosyalar.slice(0, 3).map((f) => jpegHazirla(f, 1600, 0.85)));
+    } catch {
+      dolap.hata = t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?");
+      return;
+    }
+    const r = await dolapFotoOkut(kayit.cihaz, gorseller);
+    if (!r.ok || !r.malzemeler) {
+      dolap.hata = r.neden ? t(r.neden) : t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?");
+      return;
+    }
+    const eklenen: string[] = [];
+    const oneri: string[] = [];
+    for (const x of r.malzemeler) {
+      if (x.emin) {
+        if (malzemeEkle(x.ad)) eklenen.push(malzemeAdi(x.ad));
+      } else {
+        const ad = malzemeAdi(x.ad);
+        if (ad && !malzemeler().some((m) => sadelestir(m) === sadelestir(ad)) && !oneri.some((m) => sadelestir(m) === sadelestir(ad))) oneri.push(ad);
+      }
+    }
+    dolap.oneriler = oneri.slice(0, 12);
+    dolap.fotoNot = eklenen.length ? t("Fotoğraftan {0} malzeme eklendi.", eklenen.length) : oneri.length ? t("Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.") : t("Fotoğrafta yeni bir malzeme bulamadım.");
+    if (eklenen.length) titres("basari");
+  } finally {
+    dolap.bekliyor = null;
+  }
+}
+
+/** Şefin emin olamadığı bir malzemeyi ekler ya da öneriyi kaldırır. */
+export function oneriEkle(ad: string) {
+  malzemeEkle(ad);
+  dolap.oneriler = dolap.oneriler.filter((x) => x !== ad);
+}
+export function oneriKaldir(ad: string) {
+  dolap.oneriler = dolap.oneriler.filter((x) => x !== ad);
 }
 
 export function malzemeCikar(ad: string) {

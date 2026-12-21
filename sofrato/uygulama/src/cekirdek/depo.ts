@@ -45,6 +45,8 @@ export type Kayit = {
   onay?: { t: number; surum: number };
   /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
   desen_onay?: number;
+  /** Gördüğünü pişir açık rızası (bağlantı, yazı ve fotoğraflar; tarif fotoğrafını da kapsar). */
+  gor_onay?: number;
   son_tarif?: string;
   /** Tarif başına seçilen porsiyon (kişi). */
   kisi?: Record<string, number>;

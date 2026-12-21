@@ -33,6 +33,7 @@
     oran
   } from "../icerik/olcu";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
+  import KaynakKarti from "../tasarim/bilesenler/KaynakKarti.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
 
@@ -146,6 +147,11 @@
           <p>{p.alt}</p>
         {/if}
       </header>
+
+      {#if p.kaynak?.url}
+        <!-- Gördüğünü pişir: tarifin geldiği gönderi ve hesabı -->
+        <div class="kaynak-alani"><KaynakKarti kaynak={p.kaynak} /></div>
+      {/if}
 
       {#if profilUyarisi}
         <p class="profil-uyari" role="note">
@@ -1180,5 +1186,8 @@
     .adim-baslik-satiri .adim-dugme:active .sira {
       transform: none;
     }
+  }
+  .kaynak-alani {
+    margin-top: 18px;
   }
 </style>
