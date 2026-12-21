@@ -115,9 +115,9 @@ Your first 10 minutes of live lessons are free. After that, choose the Teacher o
 
 My Workshop's teacher is an AI. It can make mistakes, so take care with sharp tools, irons and hot surfaces.
 
-Privacy: https://willow.vardan.systems/privacy
-Terms: https://willow.vardan.systems/terms
-Support: https://willow.vardan.systems/support
+Privacy: https://myworkshop.si/privacy
+Terms: https://myworkshop.si/terms
+Support: https://myworkshop.si/support
 
 ### What's New
 My Workshop 2.0: every craft in one workshop.
@@ -129,9 +129,9 @@ My Workshop 2.0: every craft in one workshop.
 - Live lessons and photo features are now for ages 18 and up.
 
 ### URLs
-Support: https://willow.vardan.systems/support
-Marketing: https://willow.vardan.systems
-Privacy Policy: https://willow.vardan.systems/privacy
+Support: https://myworkshop.si/support
+Marketing: https://myworkshop.si
+Privacy Policy: https://myworkshop.si/privacy
 
 ## Görseller
 

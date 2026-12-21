@@ -29,6 +29,6 @@ export function eklenti<T>(ad: string): T | undefined {
 }
 
 export type YasalSayfa = "gizlilik" | "kosullar" | "destek";
-// İngilizce arayüzde My Workshop sayfaları (willow.vardan.systems).
+// İngilizce arayüzde My Workshop sayfaları (myworkshop.si; eski willow.vardan.systems oraya yönlenir).
 const WILLOW: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support" };
-export const yasalAdres = (s: YasalSayfa) => (INGILIZCE ? `https://willow.vardan.systems/${WILLOW[s]}` : `https://${SUNUCU}/${s}`);
+export const yasalAdres = (s: YasalSayfa) => (INGILIZCE ? `https://myworkshop.si/${WILLOW[s]}` : `https://${SUNUCU}/${s}`);

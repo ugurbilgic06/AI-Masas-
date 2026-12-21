@@ -1,10 +1,12 @@
-// My Workshop sitesi (willow.vardan.systems): Atölyem'in İngilizce yüzünün tanıtım ve yasal sayfaları.
-// Alan adı yok (Mirac 20 Ara 2026: önce uygulamalar çıksın); sayfalar Vardan alt alan adında durur.
+// My Workshop sitesi (myworkshop.si): Atölyem'in İngilizce yüzünün tanıtım ve yasal sayfaları.
+// Alan adı myworkshop.si (Mirac 21 Ara 2026). Eski adres willow.vardan.systems ve www.myworkshop.si, yol ve sorgu
+// korunarak köke kalıcı (301) yönlenir: uygulamadaki ve mağazadaki eski bağlantılar kırılmaz.
 // Dosyalar Atölyem sitesindeki gibi depodaki daldan (raw.githubusercontent) okunur: içerik değişikliği push ile yayına girer,
 // bu dosya yalnız yönlendirme ve başlıklar değişince yeniden yüklenir. Uygulamanın API'si atolyem.vardan.systems'ta kalır.
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem/global/site";
-const ALAN = "https://willow.vardan.systems";
-const SURUM = "0.2.0";
+const ALAN = "https://myworkshop.si";
+const SURUM = "0.3.0";
+const YONLEN = new Set(["willow.vardan.systems", "www.myworkshop.si"]);
 
 const SAYFA = { "/": "/index.html", "/privacy": "/privacy.html", "/terms": "/terms.html", "/support": "/support.html" };
 const TUR = {
@@ -34,9 +36,8 @@ const CSP = "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'sel
 export default {
   async fetch(istek) {
     const url = new URL(istek.url);
+    if (YONLEN.has(url.hostname)) return Response.redirect(ALAN + url.pathname + url.search, 301);
     if (istek.method !== "GET" && istek.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
-
-    // İleride alınacak alan adı (ör. willowworkshop.com) bu Worker'a eklenirse ALAN değişir, eski adres oraya yönlenir.
 
     const yol = url.pathname;
     if (yol === "/surum") return new Response(SURUM, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });

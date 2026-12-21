@@ -57,21 +57,21 @@ Your first 10 minutes of live lessons are free.
 
 My Workshop's teacher is an AI. It can make mistakes, so check anything important against your pattern.
 
-Privacy: https://willow.vardan.systems/privacy
-Terms: https://willow.vardan.systems/terms
-Support: https://willow.vardan.systems/support
+Privacy: https://myworkshop.si/privacy
+Terms: https://myworkshop.si/terms
+Support: https://myworkshop.si/support
 
 ### What's New (1.2)
 My Workshop is here in English: nine projects, US or UK crochet terms, and a live teacher that sees your work.
 
 ### Support URL
-https://willow.vardan.systems/support
+https://myworkshop.si/support
 
 ### Marketing URL
-https://willow.vardan.systems
+https://myworkshop.si
 
 ### Privacy Policy URL
-https://willow.vardan.systems/privacy
+https://myworkshop.si/privacy
 
 ## Google Play
 
@@ -85,7 +85,7 @@ A live AI teacher that sees your stitches and guides you round by round
 Aynı açıklama (yukarıdaki App Store açıklaması) kullanılır; Play'de madde işaretleri ve başlıklar aynen geçerli.
 
 ### Veri silme bağlantısı (Data safety)
-https://willow.vardan.systems/delete-data
+https://myworkshop.si/delete-data
 
 ## Ekran görüntüsü yazıları
 1. A live teacher that sees your stitches

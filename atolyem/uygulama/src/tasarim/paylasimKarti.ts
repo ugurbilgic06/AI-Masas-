@@ -254,7 +254,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.textAlign = "right";
   yazi(g, `600 25px ${MONO}`, false, "0px");
   g.fillStyle = murekkep;
-  g.fillText(INGILIZCE ? "willow.vardan.systems" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
+  g.fillText(INGILIZCE ? "myworkshop.si" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
   yazi(g, `500 22px ${MONO}`, false, "1px");
   g.fillStyle = ikincil;
   g.fillText("APP STORE · GOOGLE PLAY", KART.g - KENAR, ust + 68);
