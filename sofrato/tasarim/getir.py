@@ -2,6 +2,7 @@
 # GitHub Actions'ta çalışır (bulut konteyneri openrouter.ai'ye erişemiyor). Liste: getir.txt.
 # Satır: "ad adres" → tasarim/gorsel/<ad>.jpg (en çok 1400 px).
 #        "ad adres hedef GxY" → sofrato/<hedef> (G×Y'ye ortadan kırpılır, uygulamada kullanılacak boyut).
+#        "ad adres hedef.pcm" → ham ses örneği olduğu gibi yazılır.
 import io
 import pathlib
 import urllib.request
@@ -27,8 +28,12 @@ for satir in (kok / "getir.txt").read_text().splitlines():
         istek = urllib.request.Request(url, headers={"User-Agent": "sofrato-tasarim"})
         with urllib.request.urlopen(istek, timeout=60) as r:
             veri = r.read()
-        im = Image.open(io.BytesIO(veri)).convert("RGB")
         hedef.parent.mkdir(parents=True, exist_ok=True)
+        if hedef.suffix == ".pcm":  # ses örneği (ham PCM): olduğu gibi yazılır, konteynerde dönüştürülür
+            hedef.write_bytes(veri)
+            print(ad, len(veri), hedef.relative_to(sofrato))
+            continue
+        im = Image.open(io.BytesIO(veri)).convert("RGB")
         if boyut:
             im = ImageOps.fit(im, boyut, Image.LANCZOS)
             im.save(hedef, quality=78, optimize=True, progressive=True)
