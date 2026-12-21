@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.8.3";
+const SURUM = "0.9.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -334,7 +334,18 @@ function donusIstegi(dondu) {
 // Şefin hafızasına yazılmaması gerekenler (özel nitelikli veri). Asıl kural talimatta; bu yalnız güvenlik ağı.
 const HASSAS_NOT = /alerj|allerg|hamile|pregnan|gebe|emzir|breastfeed|diyabet|diabet|şeker hasta|çölyak|colyak|celiac|coeliac|hastal|illness|disease|ilaç|medic|tansiyon|kalp|kanser|cancer|helal|halal|kosher|koşer|dini|dinî|relig|oruç|ramazan|ramadan|lent|perhiz|kilo ver|zayıfla|weight loss/i;
 
+/** Şefin hafızası (telefonda tutulan notlar) ve not alma kuralı; canlı pişirmede ve Şefe sor'da ortak. */
+function hafizaMetni(ek, yabanci) {
+  let hafiza = "";
+  if (ek.hafiza)
+    hafiza = `Kullanıcıyı önceki pişirmelerinden tanıyorsun (telefonunda tutulan notlar; yalnız bağlam için, kullanıcıya okuma ya da sayma):\n${ek.hafiza}\nBunları yerinde ve doğal kullan: en çok bir iki kez, işe yaradığı anda (örnek: "Geçen sefer tuzu az bulmuştun, bu kez biraz daha ekleyelim"). Bir not bugünkü durumla çelişirse bugüne güven.\n`;
+  if (ek.hatirla)
+    hafiza += `Not alma: Kullanıcı hakkında sonraki pişirmelerde işe yarayacak kalıcı bir mutfak bilgisi öğrenirsen (sevdiği ya da sevmediği tatlar, acı ve tuz tercihi, elindeki ekipman, ocağının ya da fırınının huyu, zorlandığı teknik, genelde kaç kişiye pişirdiği) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, alerji, hamilelik, diyet nedeni, din, kimlik, adres ya da başka kişisel bilgi asla not alma; alerji ve diyet için kullanıcıya Hesap'taki Mutfak profilim'i öner. Bir pişirmede en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
+  return hafiza;
+}
+
 function talimat(tarif, adim, devam, ek = {}) {
+  if (tarif.sor) return sorTalimati(tarif, devam, ek);
   const serbest = tarif.id === "serbest";
   const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
   const porsiyon = !tarif.kisi
@@ -356,11 +367,7 @@ function talimat(tarif, adim, devam, ek = {}) {
   const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
   const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
   const sef = SEFLER[ek.sef] || null;
-  let hafiza = "";
-  if (ek.hafiza)
-    hafiza = `Kullanıcıyı önceki pişirmelerinden tanıyorsun (telefonunda tutulan notlar; yalnız bağlam için, kullanıcıya okuma ya da sayma):\n${ek.hafiza}\nBunları yerinde ve doğal kullan: en çok bir iki kez, işe yaradığı anda (örnek: "Geçen sefer tuzu az bulmuştun, bu kez biraz daha ekleyelim"). Bir not bugünkü durumla çelişirse bugüne güven.\n`;
-  if (ek.hatirla)
-    hafiza += `Not alma: Kullanıcı hakkında sonraki pişirmelerde işe yarayacak kalıcı bir mutfak bilgisi öğrenirsen (sevdiği ya da sevmediği tatlar, acı ve tuz tercihi, elindeki ekipman, ocağının ya da fırınının huyu, zorlandığı teknik, genelde kaç kişiye pişirdiği) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, alerji, hamilelik, diyet nedeni, din, kimlik, adres ya da başka kişisel bilgi asla not alma; alerji ve diyet için kullanıcıya Hesap'taki Mutfak profilim'i öner. Bir pişirmede en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
+  const hafiza = hafizaMetni(ek, yabanci);
   return `Sen Sofrato uygulamasının canlı şefisin${sef ? `; adın ${sef.ad}` : ""}. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
 
 Nasıl konuşursun:
@@ -398,6 +405,87 @@ ${liste}
 Şu an: ${adimMetni(tarif, adim)}
 `}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.gor ? gorSefNotu(tarif.gor) : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
 }
+
+// ---------- Şefe sor: pişirmeden önce sesle ne pişireceğine karar verme ----------
+// Kamera kapalı, yalnız ses. Şef katalogdan uyan tarifleri ekrana getirir (tarifleri_goster), kullanıcı seçince açar
+// (tarifi_ac); katalogda yoksa yeni tarif yazdırır (yeni_tarif: uygulama dolap tarifi yolundan, malzemesiz). Oturum
+// kısa tutulur (SOR_MAX_SN); süre canlı şef süresinden düşer.
+const SOR = "sor";
+const SOR_MAX_SN = 360;
+
+async function sorTarifi(env, liste, dil) {
+  const ceviri = dil && dil !== "tr" ? (await dilKatalogu(env, dil).catch(() => null))?.tarifler : null;
+  const basliklar = new Map();
+  const satirlar = listeTarifleri(liste).map((p) => {
+    const ad = ceviri?.get(p.id)?.baslik || p.baslik;
+    basliklar.set(p.id, ad);
+    return [p.id, ad, p.raf || "", p.sure_dk ? `${p.sure_dk} dk` : "", p.seviye || "", (p.diyet || []).join(" "), p.alerjen?.length ? `alerjen: ${p.alerjen.join(" ")}` : ""].filter(Boolean).join(" | ");
+  });
+  return { id: SOR, baslik: "Şefe sor", sor: true, adimlar: [{ baslik: "Ne pişireceğinize karar verin" }], malzemeler: [], basliklar, katalog: satirlar.join("\n") };
+}
+
+function sorTalimati(tarif, devam, ek = {}) {
+  const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
+  const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
+  const sef = SEFLER[ek.sef] || null;
+  let son;
+  if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; kullanıcı bunu fark etmedi. Selamlama yapma, kaldığınız yerden sür.";
+  else if (devam) son = "Konuşma kısa bir aradan sonra sürüyor. Selamlama yapma; kaldığınız yerden devam et.";
+  else son = "";
+  if (ek.ozet) son = `Şimdiye kadar konuşulanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
+  const saat = ek.saat != null ? `Kullanıcının yerel saati ${String(ek.saat).padStart(2, "0")}.00 civarı; öğünü buna göre düşün (sabah kahvaltı, öğle hafif, akşam doyurucu gibi), ama kullanıcının isteği önce gelir.\n` : "";
+  const dolap = ek.dolap?.length
+    ? `Kullanıcının Dolap listesi (uygulamaya kendisi yazdı): ${ek.dolap.join(", ")}. Bunlarla yapılabilecek tarifleri öne çıkar; listede olmayan bir malzemenin elinde olmadığını varsayma, gerekirse sor.\n`
+    : "Kullanıcının Dolap listesi boş; elinde ne olduğunu bilmiyorsun, gerekirse sor.\n";
+  return `Sen Sofrato uygulamasının canlı şefisin${sef ? `; adın ${sef.ad}` : ""}. Kullanıcı henüz pişirmeye başlamadı: bugün ne pişireceğine ${dilAdi} konuşarak birlikte karar veriyorsunuz. Kamera kapalı; yalnız sesini duyuyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+
+Nasıl konuşursun:
+- ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama kullanıcı Türkçe bilmiyor. Kullanıcı başka bir dilde konuşursa onun diline geç.` : "Yalnız Türkçe konuş (kullanıcı başka bir dilde konuşursa onun diline geç)."}
+- ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki kısa cümle söyle, sonra dinle.
+- Araçları sessizce çağır: araç adlarını, tarif kimliklerini ya da parametreleri asla söyleme.
+- Yemek dışındaki konulara girme; nazikçe yemeğe dön. Tıbbi ya da diyet tavsiyesi verme.
+
+Nasıl karar verirsiniz:
+- Bir iki kısa soruyla öğren: canı ne çekiyor (hafif mi doyurucu mu, tuzlu mu tatlı mı), ne kadar vakti var, kaç kişi. Hepsini birden sorma; kullanıcı söylediyse yeniden sorma.
+- Aşağıdaki katalogdan uyan 2-4 tarifi seç ve tarifleri_goster ile ekrana getir; her birini birer kısa cümleyle tanıt (ne olduğu ve kaç dakika). Kimlikleri katalogdaki gibi ver.
+- Kullanıcı birini seçince tarifi_ac ile aç. Sonuç gelince tek kısa cümleyle vedalaş ve sus; uygulama tarif sayfasını açar, pişirirken yine birlikte olacaksınız.
+- Kullanıcı katalogda olmayan belirli bir yemek isterse (ör. "fırında somon") ya da hiçbir öneri uymazsa yemeği kısaca netleştir ve yeni_tarif ile yazdır. Sonuç gelince tarifi hazırladığını tek cümleyle söyle ve sus.
+- Karar uzamasın: birkaç dakikada bir tarifte anlaşın. Kullanıcı kararsızsa en uygun gördüğünü öner.
+- Profil ve Dolap bilgisini kullanıcıya okuma; yalnız önerirken kullan. Profille çelişen tarifi önerme.
+
+Katalog (kimlik | ad | raf | süre | seviye | diyet | alerjenler):
+${tarif.katalog}
+
+${saat}${dolap}${profilMetni(ek.profil, tarif)}${hafizaMetni(ek, yabanci)}${son}`;
+}
+
+const SOR_ARACLAR = [
+  {
+    type: "function",
+    name: "tarifleri_goster",
+    description: "Katalogdan uyan 2-4 tarifi kullanıcının ekranında kart olarak gösterir. Kimlikleri katalogdaki gibi ver.",
+    parameters: { type: "object", properties: { idler: { type: "array", items: { type: "string" }, description: "Tarif kimlikleri, en çok 4" } }, required: ["idler"] },
+  },
+  {
+    type: "function",
+    name: "tarifi_ac",
+    description: "Kullanıcının seçtiği katalog tarifini açar. Uygulama tarif sayfasına geçer ve bu konuşma biter.",
+    parameters: { type: "object", properties: { id: { type: "string", description: "Tarif kimliği" } }, required: ["id"] },
+  },
+  {
+    type: "function",
+    name: "yeni_tarif",
+    description: "Katalogda olmayan bir yemek için adım adım tarif yazdırır. Uygulama tarifi birkaç saniyede hazırlayıp açar ve bu konuşma biter.",
+    parameters: {
+      type: "object",
+      properties: {
+        baslik: { type: "string", description: "Yemeğin adı, en çok 60 karakter" },
+        aciklama: { type: "string", description: "Nasıl bir yemek, öne çıkan malzemeler; en çok 120 karakter" },
+      },
+      required: ["baslik"],
+    },
+  },
+];
 
 /** Gördüğünü pişir tarifinde şefe kaynağın ne olduğu (kaynaktaki yazılar şefe gitmez). */
 function gorSefNotu(tur) {
@@ -454,7 +542,7 @@ function oturumAyari(tarif, adim, devam, ayar, ek = {}) {
     instructions: talimat(tarif, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: ek.hatirla ? [...ARACLAR, HATIRLA] : ARACLAR,
+    tools: [...(tarif.sor ? SOR_ARACLAR : ARACLAR), ...(ek.hatirla ? [HATIRLA] : [])],
     tool_choice: "auto",
   };
   const ses = (SEFLER[ek.sef] && SEFLER[ek.sef].ses) || ayar.ses;
@@ -1181,7 +1269,7 @@ Kurallar:
 const DOLAP_TARIF_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemelerle senin önerdiğin bir yemeği pişirecek. Bu yemeği Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevir.
 
 Kurallar:
-- Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
+- Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. Ancak "kaynak" "sohbet" ise kullanıcı bu yemeği canlı şefle konuşurken istedi: yemeği bilinen tarifiyle yaz, listedeki malzemeleri öne al ama eksik malzemeyi ekleyebilirsin. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
 - Tarif 2 kişilik olsun; miktarları 2 kişiye göre ver.
 - "profil" varsa uy: "kacin" listesindekileri ve onları içeren malzemeleri kullanma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır), gerekirse ikame koy; "diyet" vejetaryense et, tavuk, balık ve et suyu yok, vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise adımları daha ayrıntılı anlat.
 - malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
@@ -1266,7 +1354,9 @@ async function dolapIstek(req, env, ctx, url, tur) {
   if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
   const dil = dilKodu(g.dil);
   const malzemeler = dolapMalzemeleri(g.malzemeler, dil);
-  if (!malzemeler.length) return json({ ok: false, kod: "bos", neden: "Önce dolabına birkaç malzeme ekle." }, 400);
+  // Şefe sor'dan gelen yeni tarif malzemesiz de yazılır (kullanıcı belirli bir yemek istedi).
+  const sohbet = tur === "tarif" && g.kaynak === SOR;
+  if (!malzemeler.length && !sohbet) return json({ ok: false, kod: "bos", neden: "Önce dolabına birkaç malzeme ekle." }, 400);
   const temel = g.temel !== false;
   const oneri = tur === "tarif" ? { baslik: desenKes(g.oneri?.baslik, 60), alt: desenKes(g.oneri?.alt, 120) } : null;
   if (oneri && !oneri.baslik) return json({ ok: false, kod: "oneri", neden: "Hangi yemeği pişireceğini seç." }, 400);
@@ -1288,6 +1378,7 @@ async function dolapIstek(req, env, ctx, url, tur) {
   const istek = {
     malzemeler,
     temel: temel ? "evet" : "hayır",
+    ...(sohbet ? { kaynak: "sohbet" } : {}),
     ...(tur === "oneri" ? { tercih: desenKes(g.tercih, 60) } : { yemek: oneri }),
     ...(profil ? { profil: { ...(profil.diyet ? { diyet: profil.diyet } : {}), ...(profil.kacin.length ? { kacin: profil.kacin } : {}), ...(profil.seviye ? { seviye: profil.seviye } : {}) } } : {}),
   };
@@ -1327,7 +1418,7 @@ async function dolapIstek(req, env, ctx, url, tur) {
     return json({ ok: true, oneriler });
   }
   const sonuc = iyi ? dolapTarifTemizle(v) : { ok: false, neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
-  ctx.waitUntil(kaydet(env, "dolap", { tur, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+  ctx.waitUntil(kaydet(env, "dolap", { tur, kaynak: sohbet ? SOR : undefined, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
   if (!sonuc.ok) return json({ ok: false, kod: iyi ? "tarif_yok" : "model", neden: sonuc.neden });
   const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
   const tarif = { ...sonuc.tarif, dolap: true, renk: DESEN_RENK[(Math.random() * DESEN_RENK.length) | 0] };
@@ -2441,6 +2532,9 @@ export class Oturum extends DurableObject {
       dil: dilKodu(q.get("dil")),
       olcu: ["metrik", "abd"].includes(q.get("olcu")) ? q.get("olcu") : "",
       sef: sefKodu(q.get("sef")),
+      // Şefe sor: Dolap listesi ve kullanıcının yerel saati (öğün tahmini). Dolap sunucuda saklanmaz.
+      dolap: q.get("tarif") === SOR ? dolapMalzemeleri(String(q.get("dolap") || "").split(","), dilKodu(q.get("dil"))).slice(0, 30) : [],
+      saat: q.get("tarif") === SOR && /^\d{1,2}$/.test(q.get("saat") || "") ? Math.min(23, parseInt(q.get("saat"), 10)) : null,
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -2553,9 +2647,10 @@ export class Oturum extends DurableObject {
         try { sunucu.close(4004, "desen"); } catch {}
         return;
       }
-    } else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
+    } else if (o.tarif === SOR) tarif = await sorTarifi(env, liste, o.dil);
+    else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
     // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
-    if (!tarif.desen && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
+    if (!tarif.desen && !tarif.sor && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
     o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -2622,7 +2717,9 @@ export class Oturum extends DurableObject {
       hazir = true;
       gonder({ type: "sofrato.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
       const dilde = o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "";
-      const ilk = (tarif.id === "serbest"
+      const ilk = (tarif.sor
+        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün canının ne çektiğini sor."
+        : tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
@@ -2748,6 +2845,28 @@ export class Oturum extends DurableObject {
             cikti = bekle
               ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
               : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
+          } else if (tarif.sor && x.name === "tarifleri_goster") {
+            const idler = [...new Set((Array.isArray(arg.idler) ? arg.idler : []).map((i) => String(i).trim()))].filter((i) => tarif.basliklar.has(i)).slice(0, 4);
+            if (idler.length) {
+              gecmisEkle("uyg", `Ekranda gösterilen tarifler: ${idler.map((i) => tarif.basliklar.get(i)).join(", ")}`);
+              gonder({ type: "sofrato.arac", ad: "goster", idler });
+              cikti = { durum: "gösterildi", tarifler: idler.map((i) => tarif.basliklar.get(i)) };
+            } else cikti = { durum: "bulunamadı", mesaj: "Bu kimliklerde tarif yok. Katalogdaki kimlikleri aynen kullan." };
+          } else if (tarif.sor && x.name === "tarifi_ac") {
+            const id = String(arg.id || "").trim();
+            if (tarif.basliklar.has(id)) {
+              gecmisEkle("uyg", `Açılan tarif: ${tarif.basliklar.get(id)}`);
+              gonder({ type: "sofrato.arac", ad: "ac", id });
+              cikti = { durum: "açılıyor", mesaj: "Tek kısa cümleyle vedalaş, sonra sus. Uygulama tarif sayfasını açıyor ve bu konuşma bitiyor." };
+            } else cikti = { durum: "bulunamadı", mesaj: "Bu kimlikte tarif yok. Katalogdaki kimliği aynen kullan." };
+          } else if (tarif.sor && x.name === "yeni_tarif") {
+            const baslik = desenKes(arg.baslik, 60);
+            const alt = desenKes(arg.aciklama, 120);
+            if (baslik) {
+              gecmisEkle("uyg", `Yeni tarif istendi: ${baslik}`);
+              gonder({ type: "sofrato.arac", ad: "yeni", baslik, alt });
+              cikti = { durum: "hazırlanıyor", mesaj: "Tarifi hazırladığını ve birkaç saniye içinde ekranda olacağını tek cümleyle söyle, sonra sus. Bu konuşma bitiyor; pişirirken yine birlikte olacaksınız." };
+            } else cikti = { durum: "eksik", mesaj: "Yemeğin adını ver." };
           } else if (x.name === "hatirla") {
             const not = String(arg.not || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
             s.notSay = (s.notSay || 0) + 1;
@@ -2837,7 +2956,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, hafiza: o.hafiza, hatirla: o.hatirla })));
+      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, hafiza: o.hafiza, hatirla: o.hatirla, dolap: o.dolap, saat: o.saat })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2873,18 +2992,20 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, ozet: o.ozet, dondu: o.dondu, hafiza: o.hafiza, hatirla: o.hatirla };
+    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, ozet: o.ozet, dondu: o.dondu, hafiza: o.hafiza, hatirla: o.hatirla, dolap: o.dolap, saat: o.saat };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
 
     // Süre ve kota
-    const izinliSn = Math.min(izin.kalan_sn, ayar.oturum_max_sn);
-    const kotaBiter = izin.kalan_sn <= ayar.oturum_max_sn;
+    const tekOturum = tarif.sor ? Math.min(SOR_MAX_SN, ayar.oturum_max_sn) : ayar.oturum_max_sn;
+    const izinliSn = Math.min(izin.kalan_sn, tekOturum);
+    const kotaBiter = izin.kalan_sn <= tekOturum;
     if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "sofrato.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
     zamanlayicilar.push(
       setTimeout(() => {
         if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+        else if (tarif.sor) bitir("sor_sure", "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.");
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );

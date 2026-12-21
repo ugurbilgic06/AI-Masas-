@@ -22,7 +22,7 @@ import { hafizaMetni, notuEkle } from "../icerik/hafiza";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
-export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter";
+export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;

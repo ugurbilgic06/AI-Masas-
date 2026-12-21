@@ -204,6 +204,8 @@ type DolapGovde = {
   oneri?: { baslik: string; alt: string };
   /** Mutfak profili (diyet, kaçınılanlar virgülle, seviye); sunucuda saklanmaz. */
   profil?: { diyet?: string; kacin?: string; seviye?: string };
+  /** "sor": tarifi Şefe sor'da şef istedi (dolap boş olabilir). */
+  kaynak?: "sor";
 };
 
 /** Dolap: "oneri" 4 yemek önerisi, "tarif" seçilen öneriden adım adım tarif. Model 5-20 sn sürebilir. */

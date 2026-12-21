@@ -9,6 +9,7 @@ const CUMLELER = [
 ];
 const gunluk = [];
 let beklemeAcik = true;
+let sorSonu = "ac";
 let hatirlaNotu = null;
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
@@ -29,9 +30,11 @@ const srv = http.createServer((req, res) => {
     if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
     // /ayar?hatirla=metin: sıradaki konuşma yanıtında şef bu notu hatirla aracıyla alır (bir kez).
     if (q.has("hatirla")) hatirlaNotu = q.get("hatirla") || null;
-    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu));
+    // /ayar?sor=yeni: Şefe sor'da ikinci konuşmada şef katalogdaki tarifi açmak yerine yeni tarif yazdırır (ac: geri).
+    if (q.has("sor")) sorSonu = q.get("sor") === "yeni" ? "yeni" : "ac";
+    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu);
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu }));
+    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu }));
   }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
   res.writeHead(404); res.end();
@@ -143,6 +146,7 @@ srv.on("upgrade", (req, sock, head) => {
 });
 let baglantiNo = 0;
 function baglanti(ws) {
+  let sor = false, sorSay = 0;
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0;
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
@@ -178,6 +182,7 @@ function baglanti(ws) {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
       { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); if (/Kullanıcının mutfak profili/.test(t)) log("profil-notu", JSON.stringify((t.match(/Kullanıcının mutfak profili:\n((?:- [^\n]*\n?)+)/) || [])[1] || "")); if (/Kullanıcıyı önceki pişirmelerinden tanıyorsun/.test(t)) log("hafiza-notu", JSON.stringify(((t.match(/tanıyorsun[^\n]*\n([\s\S]*?)\nBunları yerinde/) || [])[1] || "").replace(/\n/g, " | ").slice(0, 220))); if (/hatirla aracıyla/.test(t)) log("hatirla-kurali"); if (/pişirmeye ara verdi ve şimdi geri döndü/.test(t)) log("donus-notu", JSON.stringify((t.match(/Kullanıcı ([^\n]*?) pişirmeye ara verdi/) || [])[1] || "")); if (/Şimdiye kadar olanlar/.test(t) && !/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\n(?:Kullanıcı|Bu oturum)/) || [])[1] || ""; log("ozet-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } if (/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\nBağlantı arka planda/) || [])[1] || ""; log("yenileme-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir/" + oz.length + "kr", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } }
+      { const t = x.session.instructions || ""; if (/birlikte karar veriyorsunuz/.test(t)) { sor = true; log("sor-notu", "katalog=" + ((t.match(/Katalog \(kimlik[^\n]*\n([\s\S]*?)\n\n/) || [])[1] || "").split("\n").filter(Boolean).length, "dolap=" + JSON.stringify((t.match(/Dolap listesi \(uygulamaya kendisi yazdı\): ([^\n]*?)\. Bunlarla/) || [])[1] || ""), "saat=" + ((t.match(/yerel saati (\d+)\.00/) || [])[1] || "-"), "profil=" + /Kullanıcının mutfak profili/.test(t)); } }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
@@ -206,7 +211,8 @@ function baglanti(ws) {
           konusma = false;
           gonder({ type: "input_audio_buffer.speech_stopped" });
           const sira = konusmaSay++ % 3;
-          if (hatirlaNotu) { const n = hatirlaNotu; hatirlaNotu = null; yanit("konusma", [{ ad: "hatirla", arg: { not: n } }]); }
+          if (sor) { const n = sorSay++; yanit("konusma", n === 0 ? [{ ad: "tarifleri_goster", arg: { idler: ["menemen", "mercimek-corbasi", "olmayan-tarif", "sutlac"] } }] : sorSonu === "yeni" ? [{ ad: "yeni_tarif", arg: { baslik: "Fırında somon", aciklama: "Limonlu, fırın sebzeli somon" } }] : [{ ad: "tarifi_ac", arg: { id: "menemen" } }]); }
+          else if (hatirlaNotu) { const n = hatirlaNotu; hatirlaNotu = null; yanit("konusma", [{ ad: "hatirla", arg: { not: n } }]); }
           else yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: beklemeAcik } }]);
           }, 1200);
         }

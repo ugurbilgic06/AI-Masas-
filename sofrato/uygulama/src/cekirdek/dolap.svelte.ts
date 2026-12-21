@@ -169,14 +169,28 @@ export async function oneriyiPisir(i: number): Promise<void> {
     return;
   }
   const p: Tarif = { ...r.tarif, desen: true, dolap: true };
-  // En çok EN_COK_TARIF dolap tarifi saklanır; okutulan kendi tarifler sayılmaz, silinmez.
-  const eskiDolap = desenler().filter((x) => x.dolap);
-  const atilacak = new Set(eskiDolap.slice(EN_COK_TARIF - 1).map((x) => x.id));
-  kayit.desenler = [p, ...desenler().filter((x) => !atilacak.has(x.id))];
+  tarifiSakla(p);
   o.tarif_id = p.id;
   kaydet();
   titres("basari");
   git("tarif", p);
+}
+
+/** Şefin yazdığı tarifi telefona ekler. En çok EN_COK_TARIF şef tarifi saklanır; okutulan kendi tarifler sayılmaz. */
+function tarifiSakla(p: Tarif) {
+  const eskiDolap = desenler().filter((x) => x.dolap);
+  const atilacak = new Set(eskiDolap.slice(EN_COK_TARIF - 1).map((x) => x.id));
+  kayit.desenler = [p, ...desenler().filter((x) => !atilacak.has(x.id))];
+}
+
+/** Şefe sor'da şefin istediği yeni tarif: dolap tarifi yolundan (dolap boş olsa da) yazdırılır ve saklanır. */
+export async function sohbetTarifi(baslik: string, alt: string): Promise<{ ok: boolean; neden?: string; tarif?: Tarif }> {
+  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik, alt }, profil: profilGonder(profil()) ?? undefined, kaynak: "sor" });
+  if (!r.ok || !r.tarif) return { ok: false, neden: r.neden ? t(r.neden) : t("Tarif şu an hazırlanamadı. Bir daha dener misin?") };
+  const p: Tarif = { ...r.tarif, desen: true, dolap: true };
+  tarifiSakla(p);
+  kaydet();
+  return { ok: true, tarif: p };
 }
 
 /** Şefin dolaptan hazırladığı tarifler, en yenisi başta. */

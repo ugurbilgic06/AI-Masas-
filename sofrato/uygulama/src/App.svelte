@@ -16,6 +16,7 @@
   import Dolap from "./ekranlar/Dolap.svelte";
   import Plan from "./ekranlar/Plan.svelte";
   import Defter from "./ekranlar/Defter.svelte";
+  import Sor from "./ekranlar/Sor.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
@@ -74,6 +75,8 @@
     <Dolap />
   {:else if ekran === "plan"}
     <Plan />
+  {:else if ekran === "sor"}
+    <Sor />
   {:else if ekran === "defter"}
     <Defter />
   {/if}

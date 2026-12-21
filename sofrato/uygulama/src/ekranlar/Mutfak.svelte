@@ -1,4 +1,7 @@
 <script lang="ts">
+  import SefSahnesi from "../tasarim/bilesenler/SefSahnesi.svelte";
+  import { sorBaslat } from "../cekirdek/sohbet.svelte";
+  import { sefBul } from "../icerik/sefler";
   import { t } from "../dil/dil";
   import { onMount } from "svelte";
   import {
@@ -259,46 +262,13 @@
       </section>
     {/if}
 
-    {#if serbest}
-      {const p = $derived(serbest)}
-      <button class="serbest" onclick={() => dersBaslat(p)}>
-        <span class="serbest-metin">
-          <span class="serbest-baslik">{t("Kendi yemeğin")}</span>
-          <span class="serbest-alt">{t("Ne pişirdiğini söyle, şef yanında olsun.")}</span>
-          <span class="serbest-eylem"> {t("Başla")} <Simge ad="ileri" boyut={19} kalinlik={2} />
-          </span>
-        </span>
-
-        <svg
-          class="tencere"
-          viewBox="0 0 137 144"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <g class="buhar">
-            <path d="M48 42C35 32 57 23 45 10" />
-            <path d="M68 36C54 25 78 17 67 3" />
-            <path d="M86 43C76 34 93 27 88 17" />
-          </g>
-          <g transform="rotate(-9 68 81)">
-            <path d="M13 72C19 68 41 66 67 66C93 66 115 68 121 72C116 77 94 79 67 79C40 79 18 77 13 72Z" />
-            <path d="M17 74C20 94 21 109 28 117C35 126 99 126 107 117C114 108 115 91 117 74" />
-            <path d="M19 84C5 79 1 82 3 88C5 95 13 98 21 98M115 84C129 79 135 82 133 88C131 95 123 98 114 98" />
-            <path d="M29 83C31 99 32 110 37 114M35 84C37 99 38 106 41 110" />
-            <path d="M40 119C53 121 81 121 95 118" />
-            <path d="M26 70C37 68 51 68 66 68C83 68 96 69 108 71" />
-          </g>
-          <g transform="rotate(12 70 54)">
-            <path d="M24 59C32 47 48 43 69 43C90 43 106 48 114 59" />
-            <path d="M22 59C42 56 95 56 116 59L118 63C93 66 43 66 20 63Z" />
-            <path d="M60 43L59 38C59 34 78 34 78 38L77 43M39 53C44 49 51 47 58 47" />
-          </g>
-          <path class="taban" d="M24 132C48 137 92 137 114 130" />
-        </svg>
-      </button>
-    {/if}
+    <!-- Şef ön planda: Şefe sor (sesle ne pişireceğini seçme) ve kendi yemeğini şefle pişirme -->
+    <SefSahnesi
+      sef={sefBul(kayit.ayar.sef)}
+      dolapSayisi={malzemeler().length}
+      {sorBaslat}
+      serbestBaslat={() => serbest && dersBaslat(serbest)}
+    />
 
     {#if desenAcik()}
       <!-- Gördüğünü pişir: bağlantıdan, yemek ya da tarif fotoğrafından şefle pişirme -->
@@ -595,72 +565,6 @@
   .devam-eylemleri .ince {
     padding: 8px;
     white-space: nowrap;
-  }
-
-  .serbest {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 160px;
-    overflow: hidden;
-    padding: 20px;
-    border-radius: 16px;
-    background: var(--sofra);
-    color: var(--ters);
-  }
-
-  .serbest-metin {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 67%;
-  }
-
-  .serbest-baslik {
-    font-family: var(--baslik);
-    font-size: clamp(23px, 6.4vw, 32px);
-    font-weight: 540;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-
-  .serbest-alt {
-    max-width: 220px;
-    margin-top: 7px;
-    font-size: 15px;
-    font-weight: 470;
-    line-height: 1.35;
-    text-wrap: pretty;
-  }
-
-  .serbest-eylem {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    font-size: 16px;
-    font-weight: 730;
-  }
-
-  .tencere {
-    position: absolute;
-    right: 3%;
-    bottom: 8%;
-    width: 34%;
-    max-width: 150px;
-    height: 84%;
-    stroke: var(--porselen);
-    stroke-width: 1.8;
-  }
-
-  .buhar,
-  .taban {
-    stroke: var(--sofra-cizgi);
-    stroke-width: 2;
   }
 
   .gor-kart {
@@ -1080,26 +984,10 @@
       font-size: 12px;
     }
 
-    .serbest {
-      padding: 17px;
-    }
 
-    .serbest-metin {
-      width: 70%;
-    }
 
-    .serbest-baslik {
-      font-size: 22px;
-    }
 
-    .serbest-alt {
-      font-size: 14px;
-    }
 
-    .tencere {
-      right: 2%;
-      width: 32%;
-    }
 
     .devam-eylemleri {
       flex-direction: column;
@@ -1126,10 +1014,6 @@
       justify-self: center;
     }
 
-    .serbest {
-      min-height: 185px;
-      padding: 26px;
-    }
 
     .raf {
       margin-top: 38px;
