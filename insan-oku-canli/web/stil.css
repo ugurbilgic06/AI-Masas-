@@ -5350,6 +5350,7 @@ main.ekran .izin-liste li::before {
   font-weight: 600;
   line-height: 1.4;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* 24.3 · Gelişimin ekranı */
@@ -5957,9 +5958,11 @@ main.ekran .izin-liste li::before {
   font-weight: 750;
   line-height: 1.3;
   letter-spacing: -.02em;
+  text-wrap: balance;
 }
 
 .hafiza-soru p {
+  text-wrap: pretty;
   margin: 8px 0 0;
   color: #C5CBDA;
   font-size: 15px;
