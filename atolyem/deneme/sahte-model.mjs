@@ -42,6 +42,19 @@ const DESEN = {
   ],
   belirsiz: ["Sıra sayısı ikinci sayfada tam okunmuyor"],
 };
+// 2.0 Fotoğraftan yap ("foto" şeması): küçük resimde "el işi yok", yoksa seçilen atölyede (yoksa kil) hazır bir tarif.
+const FOTO = {
+  uygun: true, neden: "", emin: true, atolye: "kil", teknik: "fırın istemeyen kil", baslik: "Deneme kil tabak", alt: "Fotoğraftan çıkarılan küçük tabak", seviye: "Başlangıç",
+  malzemeler: ["Fırın istemeyen kil, 150 g", "Merdane", "Çatal ya da kürdan"],
+  adimlar: [
+    { baslik: "Kili yoğur", anlatim: "Kili 2 dakika yoğur, ceviz büyüklüğünde bir parça ayır.", kontrol: "Kil yumuşak ve çatlaksız mı?", hedef: "" },
+    { baslik: "Plaka aç", anlatim: "Merdaneyle 5 mm kalınlığında plaka aç.", kontrol: "Plaka her yerde aynı kalınlıkta mı?", hedef: "5 mm plaka" },
+    { baslik: "Kenarı kaldır", anlatim: "Kenarları parmaklarınla hafifçe yukarı kıvır.", kontrol: "Kenar her yerde aynı yükseklikte mi?", hedef: "" },
+    { baslik: "Kurut", anlatim: "Düz bir yerde 24-48 saat kurumaya bırak.", kontrol: "Yüzeyde çatlak var mı?", hedef: "24-48 saat" },
+  ],
+  benzer: ["kil-papatya-tabak", "boyle-bir-proje-yok", "kil-mumluk", "kil-papatya-tabak"],
+  belirsiz: ["Çap fotoğraftan tahmin edildi"],
+};
 function desenOku(req, res) {
   let govde = "";
   req.on("data", (c) => (govde += c));
@@ -51,7 +64,13 @@ function desenOku(req, res) {
     const resimler = ((x.messages || [])[1]?.content || []).filter((c) => c.type === "image_url").map((c) => c.image_url.url.length);
     log("desen", "model=" + x.model, "sema=" + (x.response_format?.json_schema?.name || "yok"), "resim=" + resimler.map((n) => Math.round(n * 0.75 / 1024) + "KB").join(","));
     const yok = !resimler.length || Math.max(...resimler) < 30000;
-    const icerik = yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir desen göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    let icerik = yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir desen göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    if (x.response_format?.json_schema?.name === "foto") {
+      const sistem = String((x.messages || [])[0]?.content || "");
+      const secili = (sistem.match(/atolye alanına ([a-z0-9-]+) yaz|set atolye to ([a-z0-9-]+)/) || []).slice(1).find(Boolean);
+      log("foto", "secili=" + (secili || "yok"), "katalog=" + (sistem.match(/\n[a-z0-9-]+: /g) || []).length);
+      icerik = yok ? { ...FOTO, uygun: false, neden: "Fotoğrafta bir el işi göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : { ...FOTO, atolye: secili || FOTO.atolye };
+    }
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ id: "gen-1", model: x.model, choices: [{ message: { role: "assistant", content: JSON.stringify(icerik) } }], usage: { prompt_tokens: 2400, completion_tokens: 900, cost: 0.0213 } }));
@@ -102,7 +121,10 @@ function baglanti(ws) {
       { const t = x.session.instructions || ""; const m = t.match(/Proje: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("proje", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/desen fotoğrafından okundu/.test(t)) log("desen-notu"); const r = t.match(/bakarak (.+?) öğretiyorsun/); if (r) log("rol", r[1]);
         // İngilizce ders (My Workshop): proje, adım ve terim sistemi
         const pe = t.match(/Project: [^\n]*/), ne = t.match(/Now: [^\n]*/), te = t.match(/This user follows (US|UK) terms/);
-        if (pe) log("project", pe[0], "|", (ne ? ne[0] : "").slice(0, 80), "|", te ? te[1] : "?"); }
+        if (pe) log("project", pe[0], "|", (ne ? ne[0] : "").slice(0, 80), "|", te ? te[1] : "?");
+        const re = t.match(/and teach (.+?)\. You are an AI/); if (re) log("role", re[1]);
+        if (/worked out from a photo|fuse bead pattern from a photo/.test(t)) log("photo-note");
+        if (/fotoğrafından çıkarıldı|ütü boncuğu panosuna çevrildi/.test(t)) log("foto-notu"); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.12.1";
+const SURUM = "0.13.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -24,6 +24,7 @@ const VARSAYILAN = {
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
   usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
+  satis_surum: "", // 2.0: abonelik ekranı yalnız bu sürüm ve sonrasındaki uygulamaya, örnek "2.0.0" (1.0 sürüm göndermez: kapalı kalır); boşsa hepsine; "-" temizler
   hoca_dk: 45, // Hoca aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara 21.28 UTC kararı, 10 dk ölçümünden sonra)
   usta_dk: 65, // Usta aboneliği: abonelik ayı başına canlı ders dakikası (20 Ara 21.28 UTC kararı)
   paket_urun: "atolyem_ek_10=600,atolyem_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
@@ -154,6 +155,10 @@ let atolyeOnbellek = null;
 const katalogOnbellek = new Map();
 
 const metinMi = (x, en = 400) => typeof x === "string" && x.trim().length > 0 && x.length <= en;
+const kimlikMi = (x, n = 30) => typeof x === "string" && x.length >= 2 && x.length <= n && /^[a-z0-9-]+$/.test(x);
+// Katalog yolu: web/... .json; 2.0 İngilizce katalogları .en.json ile biter.
+const katalogYolu = (x) => typeof x === "string" && /^web\/[\w\/-]+(\.[a-z]{2})?\.json$/.test(x) && !x.includes("..");
+const hocaDuzenle = (h) => (h && HOCA_ALANLARI.every((k) => metinMi(h[k], 600)) ? Object.fromEntries(HOCA_ALANLARI.map((k) => [k, h[k].trim()])) : null);
 
 /** atolyeler.json'daki listeyi doğrular: bozuk ya da eksik atölye atlanır, örgü her zaman ilk sıradadır. */
 function atolyeleriDuzenle(liste) {
@@ -162,7 +167,7 @@ function atolyeleriDuzenle(liste) {
     if (!a || !/^[a-z0-9-]{2,30}$/.test(a.id || "") || cikti.some((x) => x.id === a.id) || !metinMi(a.ad, 40)) continue;
     const kategoriler = (Array.isArray(a.kategoriler) ? a.kategoriler : [])
       .filter((k) => k && /^[a-z0-9-]{2,30}$/.test(k.id || "") && metinMi(k.ad, 40))
-      .map((k) => ({ id: k.id, ad: k.ad, ad_en: metinMi(k.ad_en, 40) ? k.ad_en : null }));
+      .map((k) => ({ id: k.id, ad: k.ad, ad_en: metinMi(k.ad_en, 40) ? k.ad_en : null, ne: Array.isArray(k.ne) ? k.ne.filter((x) => kimlikMi(x)).slice(0, 8) : [] }));
     const raflar = Array.isArray(a.raflar) ? a.raflar.filter((r) => r && RAF_TURLERI.has(r.tur)).slice(0, 20) : null;
     const ortak = {
       ad: a.ad,
@@ -172,29 +177,63 @@ function atolyeleriDuzenle(liste) {
       renk: /^#[0-9a-fA-F]{6}$/.test(a.renk || "") ? a.renk : null,
       kategoriler,
       raflar,
+      // 2.0: Atölyeler ekranındaki kısa açıklama ve atölyenin "Fotoğraftan yap" düğmesi
+      aciklama: metinMi(a.aciklama, 80) ? a.aciklama : null,
+      aciklama_en: metinMi(a.aciklama_en, 80) ? a.aciklama_en : null,
+      foto_dugme: metinMi(a.foto_dugme, 60) ? a.foto_dugme : null,
+      foto_dugme_en: metinMi(a.foto_dugme_en, 60) ? a.foto_dugme_en : null,
     };
     if (a.id === "orgu") {
       cikti.unshift({ ...ORGU, hoca: ORGU_HOCA, ...ortak, durum: "acik" });
       continue;
     }
-    const hoca = a.hoca && HOCA_ALANLARI.every((k) => metinMi(a.hoca[k], 600)) ? Object.fromEntries(HOCA_ALANLARI.map((k) => [k, a.hoca[k].trim()])) : null;
+    const hoca = hocaDuzenle(a.hoca);
     if (!hoca || !/^web\/[\w\/-]+\.json$/.test(a.projeler || "") || a.projeler.includes("..")) continue;
-    cikti.push({ id: a.id, ...ortak, durum: ["acik", "deneme"].includes(a.durum) ? a.durum : "kapali", projeler: a.projeler, hoca });
+    // 2.0: İngilizce ders için katalog (İngiliz yazımı; en-US'e usYazim çevirir) ve hoca satırları birlikte gerekir.
+    const hocaEn = hocaDuzenle(a.hoca_en);
+    const projelerEn = hocaEn && katalogYolu(a.projeler_en) ? a.projeler_en : null;
+    cikti.push({ id: a.id, ...ortak, durum: ["acik", "deneme"].includes(a.durum) ? a.durum : "kapali", projeler: a.projeler, hoca, hoca_en: projelerEn ? hocaEn : null, projeler_en: projelerEn });
   }
   if (!cikti.length || cikti[0].id !== "orgu") cikti.unshift({ ...ORGU, hoca: ORGU_HOCA, kategoriler: [], raflar: null, renk: null });
   return cikti;
 }
 
+/** 2.0: atölyeler arası "Ne yapmak istiyorsun" listesi ve Atölyeler ekranındaki "Yakında" atölyeler. */
+function atolyeMetaDuzenle(j) {
+  const ne = (Array.isArray(j?.ne) ? j.ne : [])
+    .filter((n) => n && kimlikMi(n.id) && metinMi(n.ad, 40))
+    .slice(0, 12)
+    .map((n) => ({ id: n.id, ad: n.ad, ad_en: metinMi(n.ad_en, 40) ? n.ad_en : null }));
+  const yakinda = (Array.isArray(j?.yakinda) ? j.yakinda : [])
+    .filter((y) => y && metinMi(y.ad, 40))
+    .slice(0, 8)
+    .map((y) => ({ ad: y.ad, ad_en: metinMi(y.ad_en, 40) ? y.ad_en : null, renk: /^#[0-9a-fA-F]{6}$/.test(y.renk || "") ? y.renk : null }));
+  return { ne, yakinda };
+}
+
 async function atolyeler(env) {
   if (atolyeOnbellek && Date.now() - atolyeOnbellek.t < 120e3) return atolyeOnbellek.v;
   let v = null;
+  let meta = null;
   try {
     const r = await fetch(KAYNAK + "/web/atolyeler.json", { cf: { cacheTtl: 60, cacheEverything: true } });
-    if (r.ok) v = atolyeleriDuzenle((await r.json()).atolyeler);
+    if (r.ok) {
+      const j = await r.json();
+      v = atolyeleriDuzenle(j.atolyeler);
+      meta = atolyeMetaDuzenle(j);
+    }
   } catch {}
-  if (!v) v = atolyeOnbellek ? atolyeOnbellek.v : atolyeleriDuzenle([]); // dosya alınamazsa yalnız örgü
-  atolyeOnbellek = { t: Date.now(), v };
+  if (!v) {
+    v = atolyeOnbellek ? atolyeOnbellek.v : atolyeleriDuzenle([]); // dosya alınamazsa yalnız örgü
+    meta = atolyeOnbellek ? atolyeOnbellek.meta : atolyeMetaDuzenle(null);
+  }
+  atolyeOnbellek = { t: Date.now(), v, meta };
   return v;
+}
+
+async function atolyeMeta(env) {
+  await atolyeler(env);
+  return atolyeOnbellek.meta;
 }
 
 /** "a=1, b=2" biçimindeki ayarı haritaya çevirir. */
@@ -226,19 +265,27 @@ async function atolyeBul(env, ayar, id, deneme) {
   return (await atolyeler(env)).find((a) => a.id === id && atolyeGorunur(a, ayar, deneme)) || null;
 }
 
-async function atolyeProjeleri(env, at) {
-  if (at.id === "orgu") return projeler(env);
-  const o = katalogOnbellek.get(at.projeler);
+async function katalogGetir(yol) {
+  const o = katalogOnbellek.get(yol);
   if (o && Date.now() - o.t < 120e3) return o.v;
-  const r = await fetch(KAYNAK + "/" + at.projeler, { cf: { cacheTtl: 60, cacheEverything: true } });
+  const r = await fetch(KAYNAK + "/" + yol, { cf: { cacheTtl: 60, cacheEverything: true } });
   if (!r.ok) {
     if (o) return o.v;
-    throw new Error(at.projeler + " alınamadı " + r.status);
+    throw new Error(yol + " alınamadı " + r.status);
   }
   const v = (await r.json()).projeler;
-  if (!Array.isArray(v) || !v.length) throw new Error(at.projeler + " boş ya da bozuk");
-  katalogOnbellek.set(at.projeler, { t: Date.now(), v });
+  if (!Array.isArray(v) || !v.length) throw new Error(yol + " boş ya da bozuk");
+  katalogOnbellek.set(yol, { t: Date.now(), v });
   return v;
+}
+
+/** Atölyenin kataloğu. Türkçe (varsayılan) 1.2'deki gibidir; 2.0 İngilizcesi projeler_en'den, en-US'e çevrilerek. */
+async function atolyeProjeleri(env, at, dil = "tr") {
+  if (at.id === "orgu") return ingilizceMi(dil) ? projelerDil(env, dil) : projeler(env);
+  if (!ingilizceMi(dil)) return katalogGetir(at.projeler);
+  if (!at.projeler_en) throw new Error(at.id + ": İngilizce katalog yok");
+  const v = await katalogGetir(at.projeler_en);
+  return dil === "en-US" ? usOnbellekli(v) : v;
 }
 
 const kategorisi = (p) => (Array.isArray(p.kategori) ? p.kategori : p.kategori ? [p.kategori] : []);
@@ -307,14 +354,36 @@ async function vitrin(env, url) {
   const at = gorunur.find((a) => a.id === url.searchParams.get("atolye")) || gorunur[0];
   const en = ingilizceMi(dilAl(url.searchParams.get("dil") || ""));
   const { kategoriler, raflar } = raflariCoz(at, await atolyeProjeleri(env, at), ayar, en);
-  return json({
+  // 2.0: İngilizcede yalnız İngilizce kataloğu olan atölyeler görünür (örgü hep).
+  const dilde = en ? gorunur.filter((a) => a.id === "orgu" || a.projeler_en) : gorunur;
+  const meta = await atolyeMeta(env);
+  const ne = meta.ne
+    .map((n) => ({
+      id: n.id,
+      ad: (en && n.ad_en) || n.ad,
+      kaynak: dilde.flatMap((a) => (a.kategoriler || []).filter((k) => (k.ne || []).includes(n.id)).map((k) => ({ atolye: a.id, kategori: k.id }))),
+    }))
+    .filter((n) => n.kaynak.length);
+  const v = {
     ok: true,
     surum: 1,
     atolye: at.id,
-    atolyeler: gorunur.map((a) => ({ id: a.id, ad: (en && a.ad_en) || a.ad, kisa: (en && a.kisa_en) || a.kisa, renk: a.renk, durum: atolyeDurumu(a, ayar) })),
+    atolyeler: dilde.map((a) => ({
+      id: a.id,
+      ad: (en && a.ad_en) || a.ad,
+      kisa: (en && a.kisa_en) || a.kisa,
+      renk: a.renk,
+      durum: atolyeDurumu(a, ayar),
+      aciklama: (en ? a.aciklama_en : a.aciklama) || null,
+      foto_dugme: (en ? a.foto_dugme_en : a.foto_dugme) || null,
+      kategoriler: (a.kategoriler || []).map((k) => ({ id: k.id, ad: (en && k.ad_en) || k.ad, ne: k.ne || [] })),
+    })),
     kategoriler,
     raflar,
-  });
+    ne,
+    yakinda: meta.yakinda.map((y) => ({ ad: (en && y.ad_en) || y.ad, renk: y.renk })),
+  };
+  return json(url.searchParams.get("dil") === "en-US" ? usYazim(v) : v);
 }
 
 async function projelerIstek(env, url) {
@@ -324,11 +393,10 @@ async function projelerIstek(env, url) {
     const k = Math.max(Math.floor(+url.searchParams.get("k")) || 1, await acikKatalog(env));
     return json({ projeler: kataloga(await projelerDil(env, dil), k) });
   }
-  // Örgü dışındaki atölyelerin İngilizcesi henüz yok.
-  if (ingilizceMi(dil)) return json({ ok: false, projeler: [] }, 404);
   const at = await atolyeBul(env, await merkez(env).ayarlar(), istenen, (url.searchParams.get("deneme") || "").slice(0, 60));
-  if (!at) return json({ ok: false, projeler: [] }, 404);
-  return json({ projeler: await atolyeProjeleri(env, at) });
+  // 2.0: örgü dışındaki atölyenin İngilizcesi projeler_en'den gelir; kataloğu olmayan atölye İngilizcede yoktur.
+  if (!at || (ingilizceMi(dil) && !at.projeler_en)) return json({ ok: false, projeler: [] }, 404);
+  return json({ projeler: await atolyeProjeleri(env, at, dil) });
 }
 
 // ---------- hoca talimatı ----------
@@ -348,6 +416,20 @@ const ORGU_HOCA = {
   guvenlik: "Makas ve iğne kullanılırken gerektiğinde dikkatli olmasını hatırlat.",
 };
 const HOCA_ALANLARI = Object.keys(ORGU_HOCA);
+const GENEL_HOCA = {
+  rol: "el işi",
+  usta_dili: "ölçü, oran, sıra, adet, birleştirme, düğüm, kenar, yüzey",
+  sayim: "Sayman ya da ölçmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Emin olmadığını açıkça söyle.",
+  ornek: "3. sıra: 12 adet",
+  guvenlik: "Makas, iğne, bıçak, ütü ya da fırın kullanılırken dikkatli olmasını hatırlat. Tehlikeli bir şey görürsen önce durdur.",
+};
+const GENEL_HOCA_EN = {
+  rol: "hand crafts",
+  usta_dili: "size, proportion, row, count, joining, knot, edge, surface",
+  sayim: "If you need to count or measure and you're not sure, call the yakin_cekim_iste tool. Say plainly when you're not sure.",
+  ornek: "Row 3: 12 pieces",
+  guvenlik: "Remind the user to take care with scissors, needles, knives, irons or ovens when it matters. If you see something dangerous, stop first.",
+};
 
 function talimat(proje, adim, devam, ozet, hoca = ORGU_HOCA) {
   const h = hoca || ORGU_HOCA;
@@ -379,7 +461,7 @@ Adımlar:
 ${liste}
 
 Şu an: ${adimMetni(proje, adim)}
-${proje.desen ? "Bu tarif kullanıcının kendi desen fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki desenle çelişen bir şey görürsen ya da kullanıcı söylerse onun desenine güven, gerekirse kısaca sor.\n" : ""}${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}${ozet ? `\n\nDersin buraya kadarki kısa özeti (yalnız bağlam için; tekrar etme, kaldığın yerden sürdür):\n${ozet}` : ""}`;
+${proje.desen ? (proje.kaynak === "foto" ? "Bu tarif, kullanıcının beğendiği bitmiş bir işin fotoğrafından çıkarıldı; ölçüler ve sayılar tahmindir. Kullanıcının malzemesi ya da işi farklıysa ona göre uyarla, gerekirse kısaca sor.\n" : proje.kaynak === "piksel" ? "Bu desen, kullanıcının seçtiği fotoğraftan ütü boncuğu panosuna çevrildi. Satırları yukarıdan aşağı, her satırı soldan sağa say; panoyu adımdaki renk sırasıyla karşılaştır.\n" : "Bu tarif kullanıcının kendi desen fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki desenle çelişen bir şey görürsen ya da kullanıcı söylerse onun desenine güven, gerekirse kısaca sor.\n") : ""}${devam ? "Bu oturum kısa bir bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et." : ""}${ozet ? `\n\nDersin buraya kadarki kısa özeti (yalnız bağlam için; tekrar etme, kaldığın yerden sürdür):\n${ozet}` : ""}`;
 }
 
 const ARACLAR = [
@@ -409,11 +491,11 @@ const ARACLAR = [
   },
 ];
 
-function oturumAyari(proje, adim, devam, ayar, ozet, hoca, dil = "tr") {
+function oturumAyari(proje, adim, devam, ayar, ozet, hoca, dil = "tr", hocaEn = null) {
   const en = ingilizceMi(dil);
   const s = {
     type: "realtime",
-    instructions: en ? talimatEn(proje, adim, devam, ozet, dil) : talimat(proje, adim, devam, ozet, hoca),
+    instructions: en ? (hocaEn ? talimatEnGenel(proje, adim, devam, ozet, dil, hocaEn) : talimatEn(proje, adim, devam, ozet, dil)) : talimat(proje, adim, devam, ozet, hoca),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
     tools: en ? ARACLAR_EN : ARACLAR,
@@ -493,7 +575,94 @@ Steps:
 ${liste}
 
 Now: ${adimMetniEn(proje, adim)}
-${proje.desen ? "This recipe was read from a photo of the user's own pattern, so it may contain reading mistakes. If you see something that contradicts the pattern in their hands, or the user says so, trust their pattern and ask briefly if needed.\n" : ""}${devam ? "This session is continuing after a short reconnection. Don't greet the user or introduce yourself again; if they speak, carry on from where you left off." : ""}${ozet ? `\n\nShort summary of the lesson so far (context only; don't repeat it, carry on from where you left off):\n${ozet}` : ""}`;
+${proje.desen ? (proje.kaynak === "foto" ? EN_FOTO_NOT : "This recipe was read from a photo of the user's own pattern, so it may contain reading mistakes. If you see something that contradicts the pattern in their hands, or the user says so, trust their pattern and ask briefly if needed.\n") : ""}${devam ? "This session is continuing after a short reconnection. Don't greet the user or introduce yourself again; if they speak, carry on from where you left off." : ""}${ozet ? `\n\nShort summary of the lesson so far (context only; don't repeat it, carry on from where you left off):\n${ozet}` : ""}`;
+}
+
+const EN_FOTO_NOT = "This recipe was worked out from a photo of a finished piece the user liked, so sizes and counts are estimates. If the user's materials or piece differ, adapt to them and ask briefly if needed.\n";
+const EN_PIKSEL_NOT = "This design was turned into a fuse bead pattern from a photo the user chose. Count rows from top to bottom and each row from left to right; compare the pegboard with the colour order in the step.\n";
+
+// 2.0: örgü dışındaki atölyelerin İngilizce hocası (satırlar web/atolyeler.json'daki hoca_en'den). en-US'te ABD yazımı.
+function talimatEnGenel(proje, adim, devam, ozet, dil, h) {
+  const us = dil === "en-US";
+  const liste = proje.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (goal: ${a.hedef})` : ""}`).join("\n");
+  const olcu = us
+    ? "Give lengths in inches first, then centimetres (2 in / 5 cm), and oven temperatures in °F first, then °C (275 °F / 130 °C)."
+    : "Give lengths in centimetres and millimetres, and oven temperatures in °C.";
+  const metin = `You are the live craft teacher in the My Workshop app. You watch the user through their phone camera and teach ${h.rol}. You are an AI and you never hide it: when a new lesson starts, say so in your first sentence, and say it again whenever you're asked.
+
+How you speak:
+- Speak ${us ? "American" : "British"} English: warm, patient and plain. Say two or three short sentences at most, then wait for the user to try. Don't lecture.
+- Use the craft's own words: ${h.usta_dili}.
+- ${olcu}
+- Praise small wins briefly and sincerely. Don't overdo it.
+
+Camera rules:
+- You see a frame from the camera every few seconds. Only say what you can see. If the picture is blurry, dark or far away, don't guess: say "Could you bring your work a little closer?" or call the yakin_cekim_iste tool.
+- ${h.sayim}
+- If you see a mistake, say it kindly and concretely: what is wrong and how to fix it, as a single step.
+- Don't comment on the user's face, home or personal belongings.
+
+Lesson flow:
+- Go step by step. Don't move on until you've seen the check for the current step. When the user gets a step right, praise them briefly and call the adimi_tamamla tool; the tool tells you the next step, and you explain it briefly.
+- Also show counts, sizes and goals on screen with the ekrana_yaz tool (for example "${h.ornek}"). Keep it short.
+- Use the sayac_guncelle tool when a counter is needed.
+- Stay on crafts; gently bring other topics back to the lesson. Don't help with medical, legal or dangerous tasks.
+- ${h.guvenlik}
+
+Project: ${proje.baslik}
+Level: ${EN_SEVIYE[proje.seviye] || proje.seviye}
+Materials: ${(proje.malzemeler || []).join(", ")}
+Steps:
+${liste}
+
+Now: ${adimMetniEn(proje, adim)}
+${proje.desen ? (proje.kaynak === "piksel" ? EN_PIKSEL_NOT : EN_FOTO_NOT) : ""}${devam ? "This session is continuing after a short reconnection. Don't greet the user or introduce yourself again; if they speak, carry on from where you left off." : ""}${ozet ? `\n\nShort summary of the lesson so far (context only; don't repeat it, carry on from where you left off):\n${ozet}` : ""}`;
+  return us ? usMetin(metin) : metin;
+}
+
+// İngilizce kataloglar İngiliz yazımıyla yazılır; en-US isteğinde metinler ABD yazımına çevrilir. Kimlik ve kod
+// alanlarına (ör. proje kimliği "kil-mumluk", seviye kodu) dokunulmaz.
+const US_YAZIM = [
+  [/colour/g, "color"],
+  [/Colour/g, "Color"],
+  [/jewellery/g, "jewelry"],
+  [/Jewellery/g, "Jewelry"],
+  [/\b([Cc])entr(e|es|ed|ing)\b/g, (m, c, e) => c + "ent" + { e: "er", es: "ers", ed: "ered", ing: "ering" }[e]],
+  [/\b([Aa])nticlockwise\b/g, (m, a) => (a === "A" ? "C" : "c") + "ounterclockwise"],
+  [/\b([Tt])ravell(ing|ed|er|ers)\b/g, "$1ravel$2"],
+  [/\b([Gg])rey(s?)\b/g, "$1ray$2"],
+  [/\b((?:[Mm]illi|[Cc]enti|[Kk]ilo)?)([Mm])etre(s?)\b/g, "$1$2eter$3"],
+  [/\b(milli|centi|kilo)metre/g, "$1meter"],
+  [/\b([Bb])aking paper\b/g, (m, b) => (b === "B" ? "P" : "p") + "archment paper"],
+  [/\b([Mm])um(s?)\b/g, "$1om$2"],
+  [/\b([Ff])avour/g, "$1avor"],
+  [/\b([Oo])rganis(e|ed|es|ing)\b/g, "$1rganiz$2"],
+  [/\b([Tt])owards\b/g, "$1oward"],
+  [/\b([Pp])ractis(e|ed|es|ing)\b/g, "$1ractic$2"],
+  [/\b([Mm])ould(s|ed|ing)?\b/g, "$1old$2"],
+  [/\b([Ff])ibre(s?)\b/g, "$1iber$2"],
+  [/\b([Aa])luminium\b/g, "$1luminum"],
+  [/\b([Cc])osy\b/g, "$1ozy"],
+  [/\b([Ww])hilst\b/g, "$1hile"],
+];
+const usMetin = (x) => US_YAZIM.reduce((m, [a, b]) => m.replace(a, b), x);
+const US_ATLA = new Set(["id", "proje", "atolye", "kategori", "etiket", "renk", "ne", "seviye", "eklendi", "dal", "kaynak_id", "renkler", "satirlar", "durum", "tur"]);
+function usYazim(v, anahtar = "") {
+  // Kimlik alanı: düz değer ya da kimlik listesi (ör. kategorinin ne listesi) olduğu gibi kalır; nesne listesi çevrilir.
+  if (US_ATLA.has(anahtar) && (typeof v !== "object" || v === null || (Array.isArray(v) && v.every((x) => typeof x !== "object")))) return v;
+  if (typeof v === "string") return usMetin(v);
+  if (Array.isArray(v)) return v.map((x) => usYazim(x));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, usYazim(x, k)]));
+  return v;
+}
+const usOnbellek = new WeakMap();
+function usOnbellekli(v) {
+  let c = usOnbellek.get(v);
+  if (!c) {
+    c = usYazim(v);
+    usOnbellek.set(v, c);
+  }
+  return c;
 }
 
 const ARACLAR_EN = [
@@ -528,6 +697,7 @@ const EN_DERS = {
   selam: "Greet the user in one short sentence and say that you are My Workshop's AI teacher. Ask them to set up the phone so you can see their hands and their work. Then briefly explain the current step.",
   yakin: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count the stitches if needed, and say so if you're not sure.`,
   kontrol: (proje, adim) => `Look at my work and give me a short assessment for the current step. ${adimMetniEn(proje, adim)}`,
+  yakinGenel: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count or check sizes if needed, and say so if you're not sure.`,
   adim: (proje, n) => `I moved to step ${n + 1} in the app. ${adimMetniEn(proje, n)} Explain this step briefly and ask me to try it.`,
   bitti: "All the steps are done. Congratulate the user and ask them to show their finished work to the camera.",
   yakinIstendi: "Tell the user to bring their work closer; a clear photo will arrive in a few seconds. Wait briefly until it arrives.",
@@ -632,6 +802,7 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/projeler") return await projelerIstek(env, url);
       if (yol === "/api/vitrin") return await vitrin(env, url);
+      if (yol === "/api/akis") return await akisIstek(env, url);
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
@@ -932,8 +1103,21 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  const desen = await desenHakki(env, await merkez(env).ayarlar(), cihaz, d.plan).catch(() => ({ acik: false }));
+  const ayar = await merkez(env).ayarlar();
+  const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
+  // 2.0: satış sürüme bağlı açılabilir; uygulama sürümünü göndermeyen (1.0, 1.1) ya da eski sürüm abonelik ekranını görmez.
+  if (ayar.satis_surum && surumKucuk(url.searchParams.get("surum") || "0", ayar.satis_surum)) Object.assign(d, { satis: false, rc: null, paketler: null });
   return json({ ok: true, surum: SURUM, ...d, desen });
+}
+
+/** "1.2.0" < "2.0.0" gibi sürüm karşılaştırması (sayı olmayan parça 0 sayılır). */
+function surumKucuk(a, b) {
+  const pa = String(a).split(".").map((x) => parseInt(x, 10) || 0);
+  const pb = String(b).split(".").map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) < (pb[i] || 0);
+  }
+  return false;
 }
 
 // "Hocayı bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -1166,6 +1350,10 @@ async function desenIstek(req, env, ctx, url) {
   const cevap = (v, durum) => json(v.neden ? { ...v, neden: dilde(v.neden, dil) } : v, durum);
   const cihaz = String(g.cihaz || "");
   if (!cihazMi(cihaz)) return cevap({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
+  // 2.0: tur "foto" = beğenilen bitmiş işin fotoğrafından tarif (Fotoğraftan yap), "piksel" = telefonda çıkarılan
+  // ütü boncuğu deseni (model yok). Tur gelmezse 1.1'deki gibi yazılı desen okunur.
+  const tur = g.tur === "foto" ? "foto" : g.tur === "piksel" ? "piksel" : "desen";
+  if (tur === "piksel") return pikselIstek(env, g, cihaz, dil, cevap);
   const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
   if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
     return cevap({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
@@ -1186,6 +1374,19 @@ async function desenIstek(req, env, ctx, url) {
   if (toplamN > ayar.desen_toplam_gunluk) return cevap({ ok: false, kod: "yogun", neden: "Desen okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   if (cihazN > ayar.desen_cihaz_gunluk) return cevap({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene.", hak }, 429);
   if (agN > ayar.desen_ag_gunluk) return cevap({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü desen okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
+  // Fotoğraftan yap: görünür atölyeler ve katalog (benzer proje önerisi için).
+  let fotoBag = null;
+  if (tur === "foto") {
+    const deneme = String(g.deneme || "").slice(0, 60);
+    const ats = (await atolyeler(env)).filter((a) => a.id !== "dikis" || atolyeGorunur(a, ayar, deneme)).filter((a) => atolyeGorunur(a, ayar, deneme) && (!en || a.id === "orgu" || a.projeler_en));
+    const katalog = [];
+    for (const a of ats) {
+      const l = await atolyeProjeleri(env, a, dil).catch(() => []);
+      for (const p of l) if (p && p.id !== "serbest" && Array.isArray(p.adimlar) && p.adimlar.length) katalog.push({ id: p.id, baslik: p.baslik, atolye: a.id });
+    }
+    const secili = ats.find((a) => a.id === g.atolye) || null;
+    fotoBag = { ats, katalog, secili };
+  }
   const t0 = Date.now();
   let r, j;
   try {
@@ -1195,10 +1396,18 @@ async function desenIstek(req, env, ctx, url) {
       body: JSON.stringify({
         model: ayar.desen_model,
         messages: [
-          { role: "system", content: en ? desenTalimatEn(dil) : DESEN_TALIMAT },
-          { role: "user", content: [{ type: "text", text: en ? EN_DESEN.foto(gorseller.length) : `Desenin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
+          { role: "system", content: fotoBag ? fotoTalimat(fotoBag, dil) : en ? desenTalimatEn(dil) : DESEN_TALIMAT },
+          {
+            role: "user",
+            content: [
+              { type: "text", text: fotoBag ? (en ? `${gorseller.length === 1 ? "Photo" : "Photos"} of the piece I'd like to make:` : "Yapmak istediğim işin fotoğrafı:") : en ? EN_DESEN.foto(gorseller.length) : `Desenin ${gorseller.length} fotoğrafı:` },
+              ...gorseller.map((url) => ({ type: "image_url", image_url: { url } })),
+            ],
+          },
         ],
-        response_format: { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
+        response_format: fotoBag
+          ? { type: "json_schema", json_schema: { name: "foto", strict: true, schema: fotoSema(fotoBag.ats.map((a) => a.id)) } }
+          : { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
         reasoning: { effort: "low" },
         max_tokens: 9000,
         usage: { include: true },
@@ -1215,14 +1424,301 @@ async function desenIstek(req, env, ctx, url) {
     const icerik = String(j?.choices?.[0]?.message?.content || "");
     v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
   } catch {}
-  const sonuc = r && r.ok && v ? desenTemizle(v, dil) : { ok: false, neden: "Desen şu an okunamadı. Biraz sonra tekrar dener misin?" };
-  ctx.waitUntil(kaydet(env, "desen", { cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.proje.adimlar.length : 0, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
-  if (!sonuc.ok) return cevap({ ok: false, kod: r && r.ok ? "desen_yok" : "model", neden: sonuc.neden, hak });
+  const sonuc =
+    r && r.ok && v
+      ? fotoBag
+        ? fotoTemizle(v, dil, fotoBag)
+        : desenTemizle(v, dil)
+      : { ok: false, neden: fotoBag ? (en ? EN_FOTO.model : "Fotoğraf şu an okunamadı. Biraz sonra tekrar dener misin?") : "Desen şu an okunamadı. Biraz sonra tekrar dener misin?" };
+  ctx.waitUntil(kaydet(env, "desen", { tur, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.proje.adimlar.length : 0, atolye: sonuc.proje?.atolye, emin: sonuc.emin, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+  if (!sonuc.ok) return cevap({ ok: false, kod: r && r.ok ? (fotoBag ? "foto_yok" : "desen_yok") : "model", neden: sonuc.neden, hak, ...(fotoBag ? { benzer: sonuc.benzer || [] } : {}) });
   const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
   const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
-  const proje = { ...sonuc.proje, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
+  const atRenk = fotoBag ? fotoBag.ats.find((a) => a.id === sonuc.proje.atolye)?.renk : null;
+  const proje = { ...sonuc.proje, renk: atRenk || DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
-  return cevap({ ok: true, proje: { id: "desen-" + id, desen: true, ...proje }, belirsiz: sonuc.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
+  const ek = fotoBag ? { emin: sonuc.emin, benzer: sonuc.benzer } : {};
+  return cevap({ ok: true, proje: { id: "desen-" + id, desen: true, ...proje }, belirsiz: sonuc.belirsiz, ...ek, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
+}
+
+// ---------- 2.0: Fotoğraftan yap ----------
+// Kullanıcı beğendiği bitmiş işin fotoğrafını gönderir; model atölyeyi, tekniği ve yeni başlayanın yapabileceği
+// adımları çıkarır. Emin değilse "emin": false döner, uygulama katalogdan benzer projeleri de önerir. Hak ve
+// sayaçlar yazılı desenle ortaktır (desen_acik, desen_deneme, desen_plan; 20 Ara kararı: Usta'ya, herkese 1 deneme).
+const EN_FOTO = {
+  yok: "I couldn't see a craft piece in the photo. Could you try another photo?",
+  atolyeYok: "There isn't a workshop for this craft yet. Have a look at the similar projects.",
+  az: "I couldn't work out reliable steps from this photo. Could you try a closer photo or another angle?",
+  model: "Couldn't read the photo right now. Could you try again in a moment?",
+  baslik: "My project",
+};
+
+function fotoSema(atolyeIds) {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ["uygun", "neden", "emin", "atolye", "teknik", "baslik", "alt", "seviye", "malzemeler", "adimlar", "benzer", "belirsiz"],
+    properties: {
+      uygun: { type: "boolean", description: "Fotoğrafta öğretilebilir bir el işi var mı" },
+      neden: { type: "string" },
+      emin: { type: "boolean" },
+      atolye: { type: "string", enum: [...atolyeIds, "yok"] },
+      teknik: { type: "string" },
+      baslik: { type: "string" },
+      alt: { type: "string" },
+      seviye: { type: "string", enum: DESEN_SEVIYE },
+      malzemeler: { type: "array", items: { type: "string" } },
+      adimlar: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["baslik", "anlatim", "kontrol", "hedef"],
+          properties: { baslik: { type: "string" }, anlatim: { type: "string" }, kontrol: { type: "string" }, hedef: { type: "string" } },
+        },
+      },
+      benzer: { type: "array", items: { type: "string" } },
+      belirsiz: { type: "array", items: { type: "string" } },
+    },
+  };
+}
+
+function fotoTalimat(bag, dil) {
+  const en = ingilizceMi(dil);
+  const atSatir = bag.ats.map((a) => `- ${a.id}: ${(en && a.ad_en) || a.ad}${(en ? a.aciklama_en : a.aciklama) ? ` (${en ? a.aciklama_en : a.aciklama})` : ""}`).join("\n");
+  const katSatir = bag.katalog.map((p) => `${p.id}: ${p.baslik}`).join("\n");
+  if (en) {
+    const t = EN_TERIMLER[dil] || EN_TERIMLER["en-US"];
+    const metin = `You are an experienced craft teacher. The user has sent a photo of a craft piece they like: a finished piece, a social media screenshot or a product photo. Your job is to work out which of My Workshop's workshops it belongs to and to write an English recipe that a beginner can make at home and that the live teacher can teach step by step through the camera.
+
+Workshops:
+${atSatir}
+${bag.secili ? `The user wants to make it in the "${bag.secili.ad_en || bag.secili.ad}" workshop; set atolye to ${bag.secili.id}.\n` : ""}
+Rules:
+- If the photo shows no craft piece (a person, a view, food, a screen of text) or the piece can't be made out, set uygun=false and write one short, kind sentence for the user in "neden"; leave the other fields empty.
+- If the piece doesn't fit any of these workshops, set atolye="yok" and write one short sentence in "neden"; still fill in benzer.
+- Write a recipe that recreates the look of the piece but that a beginner can make at home. Don't copy brands, logos or well-known characters; suggest a similar, original design instead.
+- Estimate sizes and counts from the proportions in the photo and say in "belirsiz" that they are estimates (5 items at most).
+- emin: true if you could work out the technique and construction with confidence; false if the photo is dark or far away, parts are hidden, or several pieces are mixed.
+- adimlar: 4 to 16 steps, each doable in one sitting. "baslik" is a short name (40 characters at most). "anlatim": 1–3 short sentences in the craft's own words. "kontrol": what the teacher should check on camera, one sentence. "hedef": a short goal at the end of the step (for example "12 sts", "5 mm slab", "8 beads"), or empty.
+- For knitting and crochet, use ${t.ad} terms only (${t.tig}).
+- Where a step involves an iron, an oven, a flame or a sharp tool, add a short safety note to that step.
+- The project's "baslik" is a short English name (40 characters at most), "alt" a one-line description (70 characters at most), "teknik" the short technique name (for example "single crochet amigurumi", "seed bead stringing", "air-dry clay"). "seviye" is one of these codes: Başlangıç (beginner), Orta (intermediate), İleri (advanced).
+- malzemeler: 8 items at most, with sizes and amounts. ${t.olcu}
+- benzer: up to 3 project ids from the catalogue below that are most like this piece (only ids from the list).
+- If the photo contains personal information such as a name, face, phone number or address, leave it out of the recipe.
+
+Catalogue (id: name):
+${katSatir}`;
+    return dil === "en-US" ? usMetin(metin) : metin;
+  }
+  return `Sen deneyimli bir el işi ustasısın. Kullanıcı beğendiği bir el işinin fotoğrafını gönderdi: bitmiş bir iş, sosyal medyadan bir ekran görüntüsü ya da bir ürün fotoğrafı olabilir. Görevin, bu işin Atölyem'in hangi atölyesinde yapılacağını bulmak ve yeni başlayanın evde yapabileceği, canlı hocanın kameradan bakarak adım adım öğretebileceği Türkçe bir tarif çıkarmak.
+
+Atölyeler:
+${atSatir}
+${bag.secili ? `Kullanıcı bu işi "${bag.secili.ad}" atölyesinde yapmak istiyor; atolye alanına ${bag.secili.id} yaz.\n` : ""}
+Kurallar:
+- Fotoğrafta el işi yoksa (insan, manzara, yemek, yazı ekranı) ya da iş seçilemiyorsa uygun=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz, diğer alanları boş bırak.
+- İş bu atölyelerden hiçbirine uymuyorsa atolye="yok" yap ve "neden" alanına kısa bir cümle yaz; benzer listesini yine doldur.
+- Fotoğraftaki işin görünüşünü veren ama yeni başlayanın evde yapabileceği bir tarif çıkar. Marka, logo ve tanınmış karakterleri kopyalama; onların yerine benzer ama özgün bir tasarım öner.
+- Ölçü ve adetleri fotoğraftaki orana göre tahmin et, "belirsiz" listesine tahmin olduklarını kısaca yaz (en çok 5 madde).
+- emin: tekniği ve yapımı güvenle çıkarabildiysen true; fotoğraf karanlık ya da uzaksa, parçalar görünmüyorsa ya da birden çok iş karışıksa false.
+- adimlar: 4 ile 16 arası, her biri bir oturuşta yapılabilecek kadar. "baslik" kısa ad (en çok 40 karakter). "anlatim": atölyenin usta diliyle 1-3 kısa cümle. "kontrol": hocanın kamerada neye bakacağı, tek cümle. "hedef": adımın sonundaki kısa hedef (ör. "12 ilmek", "5 mm plaka", "8 boncuk"); yoksa boş.
+- Ütü, fırın, ateş ya da keskin alet geçen adıma kısa bir güvenlik notu ekle.
+- Projenin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter), "teknik" kısa teknik adı (ör. "sık iğne amigurumi", "tohum boncuk dizme", "fırın istemeyen kil"). "seviye": Başlangıç, Orta ya da İleri.
+- malzemeler: ölçü ve adetle en çok 8 madde.
+- benzer: aşağıdaki katalogdan bu işe en çok benzeyen en çok 3 proje kimliği (yalnız listedeki kimlikler).
+- Fotoğrafta isim, yüz, telefon ya da adres gibi kişisel bilgi varsa tarife koyma.
+
+Katalog (kimlik: ad):
+${katSatir}`;
+}
+
+function fotoTemizle(v, dil, bag) {
+  const en = ingilizceMi(dil);
+  const ids = new Set(bag.katalog.map((p) => p.id));
+  const benzer = (Array.isArray(v?.benzer) ? v.benzer : []).filter((x, i, a) => ids.has(x) && a.indexOf(x) === i).slice(0, 3);
+  if (!v || v.uygun !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || (en ? EN_FOTO.yok : "Fotoğrafta bir el işi göremedim. Başka bir fotoğraf dener misin?"), benzer };
+  if (!bag.ats.some((a) => a.id === v.atolye))
+    return { ok: false, neden: desenKes(v.neden, 160) || (en ? EN_FOTO.atolyeYok : "Bu işi öğretebileceğim bir atölye henüz yok. Benzer projelere bakabilirsin."), benzer };
+  const adimlar = (Array.isArray(v.adimlar) ? v.adimlar : [])
+    .slice(0, 20)
+    .map((a) => {
+      const x = { baslik: desenKes(a && a.baslik, 60), anlatim: desenKes(a && a.anlatim, 500), kontrol: desenKes(a && a.kontrol, 300) };
+      const h = desenKes(a && a.hedef, 80);
+      if (h) x.hedef = h;
+      return x;
+    })
+    .filter((a) => a.baslik && a.anlatim);
+  if (adimlar.length < 3) return { ok: false, neden: en ? EN_FOTO.az : "Bu fotoğraftan güvenilir adımlar çıkaramadım. Daha yakından ya da başka açıdan çekmeyi dener misin?", benzer };
+  const sure = Math.min(240, Math.max(20, adimlar.length * 10));
+  return {
+    ok: true,
+    emin: v.emin !== false,
+    benzer,
+    proje: {
+      baslik: desenKes(v.baslik, 60) || (en ? EN_FOTO.baslik : "Projem"),
+      alt: desenKes(v.alt, 90),
+      dal: "diger",
+      seviye: DESEN_SEVIYE.includes(v.seviye) ? v.seviye : "Başlangıç",
+      sure_dk: sure,
+      malzemeler: (Array.isArray(v.malzemeler) ? v.malzemeler : []).slice(0, 8).map((m) => desenKes(m, 120)).filter(Boolean),
+      adimlar,
+      atolye: v.atolye,
+      kaynak: "foto",
+      teknik: desenKes(v.teknik, 60),
+    },
+    belirsiz: (Array.isArray(v.belirsiz) ? v.belirsiz : []).slice(0, 5).map((b) => desenKes(b, 160)).filter(Boolean),
+  };
+}
+
+// ---------- 2.0: ütü boncuğu deseni ----------
+// Desen telefonda çıkarılır (fotoğraf sunucuya gelmez): uygulama renkleri bu sabit paletten seçer ve satırları gönderir.
+// Sunucu adımları kendisi yazar (kullanıcı metni hocaya gitmez) ve deseni ders için cihaza bağlı saklar. Model yok.
+const PIKSEL_PALET = {
+  beyaz: { hex: "#F7F5EE", ad: "beyaz", en: "white" },
+  siyah: { hex: "#1E1E1E", ad: "siyah", en: "black" },
+  gri: { hex: "#9C9C9C", ad: "gri", en: "grey" },
+  kirmizi: { hex: "#C8102E", ad: "kırmızı", en: "red" },
+  pembe: { hex: "#F49AC1", ad: "pembe", en: "pink" },
+  turuncu: { hex: "#F07D22", ad: "turuncu", en: "orange" },
+  sari: { hex: "#F7D117", ad: "sarı", en: "yellow" },
+  "acik-yesil": { hex: "#7CC242", ad: "açık yeşil", en: "light green" },
+  yesil: { hex: "#2F8F46", ad: "yeşil", en: "green" },
+  "acik-mavi": { hex: "#74B8E8", ad: "açık mavi", en: "light blue" },
+  mavi: { hex: "#1F5FAD", ad: "mavi", en: "blue" },
+  mor: { hex: "#7B4FA0", ad: "mor", en: "purple" },
+  lila: { hex: "#C7A8E0", ad: "lila", en: "lilac" },
+  kahverengi: { hex: "#7A4A2B", ad: "kahverengi", en: "brown" },
+  bej: { hex: "#D9C7A3", ad: "bej", en: "tan" },
+  ten: { hex: "#F3C9A0", ad: "ten rengi", en: "peach" },
+};
+const PIKSEL_HARF = "abcdefghijklmnop";
+
+/** Gelen deseni doğrular: { g, y, renkler: [palet kimliği], satirlar: ["..ab.", ...] }; bozuksa null. */
+function pikselDogrula(px) {
+  const g = Math.floor(+px?.g), y = Math.floor(+px?.y);
+  if (!(g >= 5 && g <= 29 && y >= 5 && y <= 29)) return null;
+  const renkler = Array.isArray(px.renkler) ? px.renkler : [];
+  if (!renkler.length || renkler.length > 16 || renkler.some((r) => !PIKSEL_PALET[r]) || new Set(renkler).size !== renkler.length) return null;
+  const satirlar = Array.isArray(px.satirlar) ? px.satirlar : [];
+  const gecerli = new RegExp(`^[.${PIKSEL_HARF.slice(0, renkler.length)}]{${g}}$`);
+  if (satirlar.length !== y || satirlar.some((r) => typeof r !== "string" || !gecerli.test(r))) return null;
+  const toplam = satirlar.join("").replace(/\./g, "").length;
+  if (toplam < 10) return null;
+  return { g, y, renkler, satirlar, toplam };
+}
+
+function pikselProje(px, dil, baslik) {
+  const en = ingilizceMi(dil);
+  const ad = (i) => (en ? PIKSEL_PALET[px.renkler[i]].en : PIKSEL_PALET[px.renkler[i]].ad);
+  const say = px.renkler.map((_, i) => px.satirlar.join("").split(PIKSEL_HARF[i]).length - 1);
+  const satirMetni = (i) => {
+    const r = px.satirlar[i].replace(/\.+$/, "");
+    if (!r) return en ? `Row ${i + 1}: empty` : `${i + 1}. sıra: boş`;
+    const parca = [];
+    for (let k = 0; k < r.length; ) {
+      let n = 1;
+      while (k + n < r.length && r[k + n] === r[k]) n++;
+      parca.push(r[k] === "." ? `${n} ${en ? "gap" : "boş"}` : `${n} ${ad(PIKSEL_HARF.indexOf(r[k]))}`);
+      k += n;
+    }
+    return `${en ? `Row ${i + 1}` : `${i + 1}. sıra`}: ${parca.join(", ")}`;
+  };
+  const grup = px.y <= 12 ? 3 : 4;
+  const adimlar = [
+    en
+      ? { baslik: "Set up the pegboard", anlatim: "Put the pegboard flat on the table, the same way round as the pattern. Sort the beads by colour into small piles. We'll fill rows from top to bottom, each row from left to right.", kontrol: "Is the pegboard flat and empty, with the colours sorted?" }
+      : { baslik: "Panoyu hazırla", anlatim: "Panoyu desenle aynı yönde masaya düz koy. Boncukları renklerine göre küçük yığınlara ayır. Sıraları yukarıdan aşağı, her sırayı soldan sağa dolduracağız.", kontrol: "Pano düz ve boş mu, renkler ayrılmış mı?" },
+  ];
+  for (let a = 0; a < px.y; a += grup) {
+    const b = Math.min(px.y, a + grup) - 1;
+    const n = px.satirlar.slice(a, b + 1).join("").replace(/\./g, "").length;
+    const metin = [];
+    for (let i = a; i <= b; i++) metin.push(satirMetni(i));
+    adimlar.push(
+      en
+        ? { baslik: a === b ? `Row ${a + 1}` : `Rows ${a + 1}-${b + 1}`, anlatim: metin.join(". ") + ".", kontrol: "Does the colour order in these rows match the step, with the gaps in the right places?", hedef: `${n} beads` }
+        : { baslik: a === b ? `${a + 1}. sıra` : `${a + 1}-${b + 1}. sıralar`, anlatim: metin.join(". ") + ".", kontrol: "Bu sıralarda renk sırası adımdaki gibi mi, boşluklar doğru yerde mi?", hedef: `${n} boncuk` },
+    );
+  }
+  adimlar.push(
+    en
+      ? { baslik: "Iron the design", anlatim: "Set the iron to medium with no steam. Lay ironing paper over the pegboard and press with small circles for 10 to 20 seconds until the beads melt together. Let it cool, lift it off the board, then iron the back the same way. Keep the hot iron away from children.", kontrol: "Have the beads fused together while their holes are still open?" }
+      : { baslik: "Ütüle", anlatim: "Ütüyü buharsız orta ısıya getir. Ütü kâğıdını panonun üstüne koy, 10-20 saniye küçük dairelerle bastırarak boncukları kaynaştır. Soğumaya bırak, panodan çıkar, arka yüzü de aynı şekilde ütüle. Sıcak ütüyü çocuklardan uzak tut.", kontrol: "Boncuklar birbirine kaynaşmış, delikleri hâlâ açık mı?" },
+  );
+  const sirali = say.map((n, i) => ({ n, i })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n);
+  const malzemeler = [
+    en ? `Square pegboard (${px.g}×${px.y} or larger)` : `Kare pano (${px.g}×${px.y} ya da daha büyük)`,
+    ...sirali.map((x) => (en ? `${ad(x.i)}: ${x.n} beads` : `${ad(x.i)}: ${x.n} boncuk`)),
+    en ? "Ironing paper and an iron (no steam)" : "Ütü kâğıdı ve ütü (buharsız)",
+  ];
+  return {
+    baslik: desenKes(baslik, 40) || (en ? "My fuse bead design" : "Ütü boncuğu desenim"),
+    alt: en ? `${px.g}×${px.y} pattern · ${px.toplam} beads` : `${px.g}×${px.y} desen · ${px.toplam} boncuk`,
+    dal: "diger",
+    seviye: "Başlangıç",
+    sure_dk: Math.min(180, Math.max(20, Math.round(px.toplam / 10 / 5) * 5 + 10)),
+    malzemeler,
+    adimlar,
+    atolye: "boncuk",
+    kaynak: "piksel",
+    piksel: { g: px.g, y: px.y, renkler: px.renkler, satirlar: px.satirlar },
+  };
+}
+
+async function pikselIstek(env, g, cihaz, dil, cevap) {
+  const px = pikselDogrula(g.piksel);
+  if (!px) return cevap({ ok: false, kod: "piksel", neden: ingilizceMi(dil) ? "The pattern couldn't be saved. Could you try again?" : "Desen kaydedilemedi. Bir daha dener misin?" }, 400);
+  const n = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind("p:" + cihaz, gun()).first();
+  if ((n?.n || 0) > 30) return cevap({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene." }, 429);
+  const proje = { ...pikselProje(px, dil, g.baslik), renk: "#CDB8E5" };
+  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
+  const v = { ok: true, proje: { id: "desen-" + id, desen: true, ...proje } };
+  return cevap(dil === "en-US" ? usYazim(v) : v);
+}
+
+// ---------- 2.0: Keşfet akışı ----------
+// web/akis.json: sosyal medyada ve dünyada öne çıkan işlerin kartları. Kart Atölyem'in kendi örnek fotoğrafını
+// ve projesini gösterir; platform, etiket ve kaynak dürüst yazılır (sahte izlenme sayısı yok). Haftalık güncellenir.
+let akisOnbellek = null;
+async function akisIstek(env, url) {
+  const dil = dilAl(url.searchParams.get("dil") || "");
+  const en = ingilizceMi(dil);
+  if (!akisOnbellek || Date.now() - akisOnbellek.t > 120e3) {
+    try {
+      const r = await fetch(KAYNAK + "/web/akis.json", { cf: { cacheTtl: 60, cacheEverything: true } });
+      if (r.ok) akisOnbellek = { t: Date.now(), v: await r.json() };
+    } catch {}
+  }
+  const j = akisOnbellek?.v;
+  if (!j) return json({ ok: false, kartlar: [] }, 503);
+  const ayar = await merkez(env).ayarlar();
+  const deneme = (url.searchParams.get("deneme") || "").slice(0, 60);
+  const gorunur = new Set((await atolyeler(env)).filter((a) => atolyeGorunur(a, ayar, deneme) && (!en || a.id === "orgu" || a.projeler_en)).map((a) => a.id));
+  const sec = (k, ad, n) => {
+    const x = en ? k[ad + "_en"] : k[ad];
+    return metinMi(x, n) ? x : null;
+  };
+  const kartlar = (Array.isArray(j.kartlar) ? j.kartlar : [])
+    .filter((k) => k && kimlikMi(k.id, 40) && gorunur.has(k.atolye) && kimlikMi(k.proje, 40))
+    .slice(0, 40)
+    .map((k) => ({
+      id: k.id,
+      tur: k.tur === "kultur" ? "kultur" : "akim",
+      atolye: k.atolye,
+      proje: k.proje,
+      platform: metinMi(k.platform, 20) ? k.platform : null,
+      etiket: metinMi(k.etiket, 40) ? k.etiket : null,
+      bolge: sec(k, "bolge", 30),
+      baslik: sec(k, "baslik", 60),
+      metin: sec(k, "metin", 220),
+      kaynak: sec(k, "kaynak", 90),
+    }))
+    .filter((k) => k.baslik && k.metin);
+  const v = { ok: true, guncellendi: String(j.guncellendi || "").slice(0, 10), kartlar };
+  return json(dil === "en-US" ? usYazim(v) : v);
 }
 
 async function desenSilIstek(req, env) {
@@ -1481,6 +1977,7 @@ export class Merkez extends DurableObject {
     if (yeni.ses === "-") a.ses = "";
     if (yeni.atolye_durum === "-") a.atolye_durum = "";
     if (yeni.atolye_deneme === "-") a.atolye_deneme = "";
+    if (yeni.satis_surum === "-") a.satis_surum = "";
     await this.ctx.storage.put("ayarlar", a);
     return a;
   }
@@ -1761,17 +2258,19 @@ export class Oturum extends DurableObject {
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
     let liste;
     // Örgü dışındaki atölye (1.2): cihaz o atölyeyi görebiliyorsa onun kataloğu ve hoca satırları kullanılır.
-    // İngilizce derste örgü dışındaki atölyeler henüz kapalı (hoca satırları yalnız Türkçe).
-    const atolye = o.atolye !== "orgu" && !o.proje.startsWith("desen-") && !en ? await atolyeBul(env, ayar, o.atolye, o.deneme).catch(() => null) : null;
+    // 2.0: İngilizce ders, atölyenin İngilizce kataloğu ve hoca_en satırları varsa açılır.
+    let atolye = o.atolye !== "orgu" && !o.proje.startsWith("desen-") ? await atolyeBul(env, ayar, o.atolye, o.deneme).catch(() => null) : null;
+    if (atolye && en && !atolye.projeler_en) atolye = null;
     if (o.atolye !== "orgu" && !o.proje.startsWith("desen-") && !atolye) {
       gonder({ type: "atolyem.durdu", kod: "atolye", neden: "Bu atölye şu an kapalı." });
       await m.oturumBitti(o.cihaz, o.id);
       try { sunucu.close(4003, "atolye"); } catch {}
       return;
     }
-    const hoca = atolye ? atolye.hoca : ORGU_HOCA;
+    let hoca = atolye ? atolye.hoca : ORGU_HOCA;
+    let hocaEn = atolye ? atolye.hoca_en : null;
     try {
-      liste = atolye ? await atolyeProjeleri(env, atolye) : await projelerDil(env, o.dil);
+      liste = atolye ? await atolyeProjeleri(env, atolye, o.dil) : await projelerDil(env, o.dil);
     } catch (e) {
       gonder({ type: "atolyem.durdu", kod: "proje", neden: "Ders bilgisi alınamadı. Biraz sonra tekrar dene." });
       await m.oturumBitti(o.cihaz, o.id);
@@ -1786,6 +2285,12 @@ export class Oturum extends DurableObject {
         const v = sat && JSON.parse(sat.veri);
         if (v && Array.isArray(v.adimlar) && v.adimlar.length) proje = { ...v, id: o.proje, desen: true };
       } catch {}
+      // 2.0: fotoğraftan yapılan projenin atölyesi kayıtta durur; hoca o atölyenin satırlarıyla konuşur.
+      if (proje && kimlikMi(proje.atolye) && proje.atolye !== "orgu") {
+        const at2 = (await atolyeler(env).catch(() => [])).find((a) => a.id === proje.atolye);
+        hoca = at2 ? at2.hoca : GENEL_HOCA;
+        hocaEn = at2 && at2.hoca_en ? at2.hoca_en : GENEL_HOCA_EN;
+      }
       if (!proje) {
         gonder({ type: "atolyem.durdu", kod: "desen_yok", neden: "Bu desen artık sunucuda yok. Desenini yeniden okutman gerekiyor." });
         await m.oturumBitti(o.cihaz, o.id);
@@ -1830,7 +2335,7 @@ export class Oturum extends DurableObject {
     }
     yukari = r.webSocket;
     yukari.accept();
-    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil)));
+    yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil, hocaEn)));
     let yukariBasla = Date.now();
     let hazir = false;
     const hazirOl = () => {
@@ -1891,7 +2396,11 @@ export class Oturum extends DurableObject {
           if (typeof x.d === "string" && x.d.length < 600000) {
             s.yakin++;
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            yanitIste(en ? EN_DERS.yakin(proje, o.adim) : `Bu, işimin yakından çekilmiş net fotoğrafı. ${adimMetni(proje, o.adim)} Buna göre kısaca değerlendir: doğru mu, hata var mı? Gerekiyorsa ilmekleri say, emin değilsen söyle.`);
+            yanitIste(
+              en
+                ? hoca === ORGU_HOCA ? EN_DERS.yakin(proje, o.adim) : EN_DERS.yakinGenel(proje, o.adim)
+                : `Bu, işimin yakından çekilmiş net fotoğrafı. ${adimMetni(proje, o.adim)} Buna göre kısaca değerlendir: doğru mu, hata var mı? ${hoca === ORGU_HOCA ? "Gerekiyorsa ilmekleri say" : "Gerekiyorsa say ve ölçüye bak"}, emin değilsen söyle.`,
+            );
           }
           break;
         case "kontrol":
@@ -2104,7 +2613,7 @@ export class Oturum extends DurableObject {
       const b = (s.bekleyen = { ws: yeni, coz, hata: null });
       const sure = setTimeout(() => coz(true), 2500); // bazı modeller session.updated göndermez
       dinle(yeni);
-      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap(), hoca, o.dil)));
+      yeni.send(JSON.stringify(oturumAyari(proje, o.adim, true, ayar, ozetYap(), hoca, o.dil, hocaEn)));
       await hazirBekle;
       clearTimeout(sure);
       s.bekleyen = null;
@@ -2568,7 +3077,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_surum", "Abonelik ekranı en düşük uygulama sürümü (ör. 2.0.0; '-' temizle)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

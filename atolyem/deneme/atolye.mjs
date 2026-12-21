@@ -45,10 +45,13 @@ function ders(sorgu, sureMs = 2500) {
   });
 }
 
+// 2.0 atölyeleri (nakış, boncuk, kil) web/atolyeler.json'da açık; bu deneme 1.2 davranışını ölçer, onları kapalı tutar
+// (2.0 denemesi: atolye2.mjs).
+const KAPALI_20 = "nakis=kapali,boncuk=kapali,kil=kapali";
 const raflar = (v) => v.raflar.map((r) => (r.tur === "liste" || r.tur === "tek" ? `${r.tur}:${r.id}` : r.tur)).join(",");
 
 try {
-  await ayar({ atolye_durum: "-", atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
+  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-", ucretsiz_sn: "600", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });
 
   // 1) Varsayılan: yalnız örgü; boş raf düşer (viral ve yeni, projesi yoksa), kategoriler projesi olanlardır
   await ayar({ katalog_acik: "1" });
@@ -118,7 +121,7 @@ try {
   not("kapalı atölyenin dersi açılmaz", d0.durdu === "atolye" && !d0.hazir, JSON.stringify(d0));
 
   // 4) İç deneme: yalnız doğru kodu giren görür
-  await ayar({ atolye_durum: "dikis=deneme", atolye_deneme: `dikis=${DENEME}` });
+  await ayar({ atolye_durum: "dikis=deneme," + KAPALI_20, atolye_deneme: `dikis=${DENEME}` });
   v = (await al("/api/vitrin")).j;
   not("kodsuz cihaz dikişi görmez", v && v.atolyeler.length === 1);
   v = (await al("/api/vitrin?deneme=yanlis-kod-123")).j;
@@ -145,10 +148,10 @@ try {
   not("örgü dersi bugünkü hocayla", !!d3.hazir && yeni.some((s) => s.includes("rol örgü, tığ işi ve amigurumi")) && yeni.some((s) => s.includes("Proje: Tığ işine ilk adım")), yeni.filter((s) => s.includes(" rol ")).join(" | "));
 
   // 6) Durum ayarı açık yapınca kodsuz da görünür; temizleyince yine kapalı
-  await ayar({ atolye_durum: "dikis=acik" });
+  await ayar({ atolye_durum: "dikis=acik," + KAPALI_20 });
   v = (await al("/api/vitrin")).j;
   not("açık atölye herkese görünür", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:acik");
-  await ayar({ atolye_durum: "-", atolye_deneme: "-" });
+  await ayar({ atolye_durum: KAPALI_20, atolye_deneme: "-" });
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("ayar temizlenince dikiş kapalı", v && v.atolyeler.length === 1);
 } catch (e) {
