@@ -136,7 +136,7 @@ function baglanti(ws) {
       const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
-      if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));
+      if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 900)));
       // Nota adları ve marka (0.3.2): hoca ekrandakiyle aynı adları söylesin.
       const hedef = (t.match(/Hedef notalar: [^.]*/) || [""])[0];
       const adlandirma = (t.match(/Nota adlarını öğrencinin ekranındaki gibi söyle: [^.]*/) || [""])[0];

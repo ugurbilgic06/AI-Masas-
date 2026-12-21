@@ -1243,7 +1243,7 @@
     {
      "baslik": "Trois Do",
      "anlatim": "Trouve aussi le Do une octave en dessous du Do central et celui une octave au-dessus ; joue-les tour à tour.",
-     "kurtarma": "Il y a sept touches blanches entre deux Do ; compte-les pour te repérer."
+     "kurtarma": "Pars d'un Do et compte les touches blanches : la huitième est de nouveau un Do."
     },
     {
      "baslik": "Cinq doigts de Do à Sol",
@@ -1457,7 +1457,7 @@
     },
     {
      "baslik": "Ré : troisième doigt",
-     "anlatim": "Le troisième doigt est collé au deuxième, un demi-ton plus haut. Ce Ré est la même note que la corde de Ré à vide juste en dessous : en les jouant ensemble, le battement s'efface.",
+     "anlatim": "Le troisième doigt est collé au deuxième, un demi-ton plus haut. Ce Ré sonne une octave au-dessus de la corde de Ré à vide voisine : au bon endroit, les deux résonnent ensemble sans battement.",
      "kurtarma": "Au bon endroit, la corde de Ré voisine vibre aussi légèrement ; écoute-la.",
      "yer": "Corde de La, 3e doigt (annulaire)"
     },
@@ -1733,9 +1733,9 @@
     },
     {
      "baslik": "Accordage : bozuk (La Ré Sol)",
-     "anlatim": "Dans ces leçons, nous utilisons l'accordage bozuk (l'accordage standard du bağlama, aussi appelé kara düzen) : cordes du bas La, cordes du milieu Ré, cordes du haut Sol. Les cordes d'un même groupe jouent la même note (la corde grave « bam » une octave plus bas). Le téléphone écoute la note ; l'octave peut varier selon la taille de ton instrument, l'important est le nom de la note.",
+     "anlatim": "Dans ces leçons, nous utilisons l'accordage bozuk (l'accordage standard du bağlama, aussi appelé kara düzen) : cordes du bas La, cordes du milieu Ré, cordes du haut Sol. Les cordes du milieu sont les plus graves : leur Ré est celui qu'on trouve en descendant depuis La (La, Sol, Fa, Mi, Ré). Les cordes d'un même groupe jouent la même note (la corde grave « bam » une octave plus bas).",
      "bak": "Quelle cheville est tournée, et la corde continue-t-elle d'être jouée pendant qu'on la tourne ?",
-     "kurtarma": "Si une cheville glisse, enfonce-la en la tournant. Si une corde semble très tendue, arrête-toi : tu es peut-être monté trop haut."
+     "kurtarma": "Si une cheville glisse, enfonce-la en la tournant. Si une corde semble très tendue, arrête-toi. Si les cordes du milieu sonnent plus aigu que celles du bas, elles sont une octave trop haut : détends-les."
     },
     {
      "baslik": "Les trois groupes de cordes",
@@ -1789,7 +1789,7 @@
     {
      "baslik": "Trouve le Do et le Ré",
      "anlatim": "De la même manière, trouve le Do après le Si, puis le Ré. Retiens bien les cases que tu trouves.",
-     "kurtarma": "Pour vérifier le Ré, joue les cordes du milieu à vide : elles donnent aussi un Ré.",
+     "kurtarma": "Pour vérifier le Ré, joue les cordes du milieu à vide : elles donnent aussi un Ré, une octave plus bas.",
      "yer": "Cordes du bas"
     },
     {
@@ -1821,8 +1821,8 @@
     },
     {
      "baslik": "Une gamme sur deux cordes",
-     "anlatim": "De La à Do sur les cordes du bas, puis passe sur les cordes du milieu de Ré à Sol ; et retour.",
-     "kurtarma": "S'il y a un vide au changement de cordes, joue le Ré sur les cordes du milieu à vide ; cela laisse le temps à ton doigt de se préparer."
+     "anlatim": "Monte de Ré à Sol sur les cordes du milieu, puis passe sur les cordes du bas : La à vide, ensuite Si et Do ; et retour.",
+     "kurtarma": "S'il y a un vide au changement de cordes, ne te presse pas : pendant que le La à vide résonne, ton doigt va vers la case du Si."
     }
    ],
    "baslik": "Les cordes du milieu et une gamme sur deux cordes",
@@ -1852,9 +1852,15 @@
   "baglama-6": {
    "adimlar": [
     {
+     "baslik": "Mi sur les cordes du bas",
+     "anlatim": "La mélodie contient une nouvelle note : Mi. Sur les cordes du bas, avance depuis le Ré vers la caisse, case par case ; arrête-toi quand Mi s'affiche à l'écran.",
+     "kurtarma": "Si Mi bémol (Mi♭) s'affiche, avance encore un peu ; il y a une case microtonale entre les deux.",
+     "yer": "Cordes du bas"
+    },
+    {
      "baslik": "Première moitié de la mélodie",
      "anlatim": "Les quatre premières mesures d'une mélodie de huit mesures écrite pour cette application.",
-     "kurtarma": "Le Mi est sur les cordes du milieu ; passe dessus en allant de Ré à Mi."
+     "kurtarma": "N'étire pas le doigt de Ré à Mi : fais glisser ta main le long du manche, puis ramène-la en redescendant."
     },
     {
      "baslik": "Deuxième moitié de la mélodie",

@@ -385,7 +385,7 @@
     {
      "tur": "akor",
      "baslik": "Sol majör (G)",
-     "anlatim": "Sol majörde altı telin hepsi çalınır. Parmaklar sapın iki ucuna yayılır; önce kalın teldeki orta parmağı yerleştir.",
+     "anlatim": "Sol majörde altı telin hepsi çalınır. Parmaklar sapın iki kenarına yayılır; önce kalın teldeki orta parmağı yerleştir.",
      "kontrol": "Raporda G tanındı; altı tel de net.",
      "kurtarma": "5. tel boğuksa orta parmak ona değiyordur; orta parmağın ucunu dikleştir. 1. teldeki yüzük parmağı kayıyorsa bileği biraz öne al.",
      "hedef": {
@@ -563,7 +563,7 @@
      "anlatim": "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.",
      "kontrol": "Öğrenci desenle birlikte akor değiştirebiliyor.",
      "hedef": {
-      "sure_sn": 60,
+      "sure_sn": 120,
       "resim": {
        "akorlar": "G D Em C"
       }
@@ -1231,7 +1231,7 @@
      "baslik": "Üç Do",
      "anlatim": "Orta Do'nun bir aşağısındaki ve bir yukarısındaki Do'ları da bul; sırayla çal.",
      "kontrol": "Raporda üç Do da doğru oktavda.",
-     "kurtarma": "Do'lar arasında yedi beyaz tuş vardır; sayarak git.",
+     "kurtarma": "Bir Do'dan başlayıp beyaz tuşları say: sekizinci tuş yine Do'dur.",
      "hedef": {
       "notalar": "C3 C4 C5",
       "tempo": 60
@@ -1239,7 +1239,7 @@
      "en": {
       "baslik": "Three Cs",
       "anlatim": "Also find the C one octave below middle C and the one an octave above; play them in turn.",
-      "kurtarma": "There are seven white keys between the Cs; count your way."
+      "kurtarma": "Start on any C and count the white keys: the eighth key is C again."
      }
     },
     {
@@ -1709,7 +1709,7 @@
      "anlatim": "Önce La teliyle başla. Küçük ayarları kuyruktaki ince akort vidalarıyla yap; burguları yalnız çok bozuksa, içeri bastırarak ve yavaşça çevir.",
      "bak": "Burgu mu ince akort vidası mı çeviriyor; teli fazla germe riski.",
      "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
-     "kurtarma": "Teli fazla germe, kopabilir: ince sesten yukarı yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
+     "kurtarma": "Teli fazla germe, kopabilir: notaya hep pesten yukarı doğru yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
      "hedef": {},
      "en": {
       "baslik": "Tuning: G D A E",
@@ -1872,7 +1872,7 @@
     {
      "tur": "bul",
      "baslik": "Re: üçüncü parmak",
-     "anlatim": "Üçüncü parmak ikinciye yapışık, yarım ses yukarıda. Re, bir alttaki Re teliyle aynı nota: ikisini birlikte çalınca titreşim azalır.",
+     "anlatim": "Üçüncü parmak ikinciye yapışık, yarım ses yukarıda. Bu Re, yandaki boş Re telinin bir oktav tizidir: yerini bulunca ikisi dalgalanmadan birlikte çınlar.",
      "kontrol": "Raporda Re5 ±15 sent içinde.",
      "kurtarma": "Doğru yerde komşu Re teli de hafifçe titreşir; bunu dinle.",
      "hedef": {
@@ -1881,7 +1881,7 @@
      },
      "en": {
       "baslik": "D: third finger",
-      "anlatim": "The third finger touches the second, a half step higher. This D is the same note as the open D string below: when you play them together, the beating fades.",
+      "anlatim": "The third finger touches the second, a half step higher. This D is one octave above the open D string next to it: in the right spot the two ring together without wavering.",
       "kurtarma": "In the right spot the neighbouring D string vibrates gently too; listen for it.",
       "yer": "A string, finger 3 (ring)"
      }
@@ -2727,16 +2727,16 @@
     {
      "tur": "akort",
      "baslik": "Akort: bozuk düzen (La Re Sol)",
-     "anlatim": "Bu derslerde bozuk düzen (kara düzen) kullanıyoruz: alt teller La, orta teller Re, üst teller Sol. Bir gruptaki teller aynı nota olur (bam teli bir oktav pes). Telefon notayı dinler; sazının boyuna göre oktav değişebilir, önemli olan nota adı.",
+     "anlatim": "Bu derslerde bozuk düzen (kara düzen) kullanıyoruz: alt teller La, orta teller Re, üst teller Sol. En pes grup orta tellerdir: La'dan aşağı inince gelen Re (La, Sol, Fa, Mi, Re). Bir gruptaki teller aynı nota olur (bam teli bir oktav pes).",
      "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
      "kontrol": "Telefon raporunda üç tel grubu da doğru notada (±10 sent).",
-     "kurtarma": "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur: bir üst sese çıkmış olabilirsin.",
+     "kurtarma": "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur. Orta teller alt tellerden daha tiz çıkıyorsa bir oktav fazla gerilmiş demektir: gevşet.",
      "hedef": {},
      "en": {
       "baslik": "Tuning: bozuk düzen (A D G)",
-      "anlatim": "These lessons use bozuk düzen tuning (also called kara düzen): bottom strings A, middle strings D, top strings G. The strings in a group play the same note (the bam string an octave lower). The phone listens for the note; the octave can differ with the size of your saz, what matters is the note name.",
+      "anlatim": "These lessons use bozuk düzen tuning (also called kara düzen): bottom strings A, middle strings D, top strings G. The middle strings are the lowest group: their D is the one you reach by going down from A (A, G, F, E, D). The strings in a group play the same note (the bam string an octave lower).",
       "bak": "Which peg they turn, and whether they keep playing the string while turning.",
-      "kurtarma": "If a tuning peg slips, push it in as you turn it. If a string feels very tight, stop: you may have tuned it too high."
+      "kurtarma": "If a tuning peg slips, push it in as you turn it. If a string feels very tight, stop. If the middle strings sound higher than the bottom strings, they are an octave too tight: loosen them."
      }
     },
     {
@@ -2746,7 +2746,7 @@
      "kontrol": "Raporda üç nota doğru sırada.",
      "kurtarma": "Yanlış grup çalıyorsa tezeneyle önce teli bul, sonra çal.",
      "hedef": {
-      "notalar": "A3 D4 G3",
+      "notalar": "A3 D3 G3",
       "tempo": 60,
       "yer": "Alt teller La, orta teller Re, üst teller Sol"
      },
@@ -2845,7 +2845,7 @@
       "olcu": 4,
       "tel": "Bütün teller boş",
       "resim": {
-       "notalar": "A3 D4 G3",
+       "notalar": "G3 D3 A3",
        "birlikte": true
       }
      },
@@ -2884,7 +2884,7 @@
    "seviye": "Çırak",
    "sira": 3,
    "baslik": "Alt telde ilk notalar: La Si Do Re",
-   "en": "First notes on the lower strings",
+   "en": "First notes on the bottom strings",
    "alt": "Telefonla nota bulma ve ilk ezgi",
    "alt_en": "Finding notes with the phone and a first melody",
    "dk": 12,
@@ -2911,16 +2911,15 @@
      "baslik": "Do ve Re'yi bul",
      "anlatim": "Aynı yolla Si'den sonra Do'yu, sonra Re'yi bul. Bulduğun perdeleri akılda tut.",
      "kontrol": "Raporda Do ve Re ±20 sent içinde.",
-     "kurtarma": "Re'yi doğrulamak için orta teli boş çal: o da Re.",
+     "kurtarma": "Re'yi doğrulamak için orta teli boş çal: o da Re, bir oktav pes.",
      "hedef": {
       "notalar": "C4 D4",
-      "konum": "- 0:5",
       "yer": "Alt teller"
      },
      "en": {
       "baslik": "Find C and D",
       "anlatim": "The same way, find C after B, then D. Remember the frets you find.",
-      "kurtarma": "To check D, play the open middle strings: they're D too.",
+      "kurtarma": "To check D, play the open middle strings: they're D too, an octave lower.",
       "yer": "Bottom strings"
      }
     },
@@ -2932,8 +2931,7 @@
      "kurtarma": "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.",
      "hedef": {
       "notalar": "A3 B3 C4 D4 C4 B3 A3",
-      "tempo": 60,
-      "konum": "- - - 0:5 - - -"
+      "tempo": 60
      },
      "en": {
       "baslik": "A B C D and back",
@@ -2950,8 +2948,7 @@
      "hedef": {
       "notalar": "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2",
-      "konum": "- - - - 0:5 - - - - - 0:5 - - -"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2"
      },
      "en": {
       "baslik": "Warm-up melody",
@@ -2979,7 +2976,7 @@
      "kontrol": "Raporda Mi ve Fa ±20 sent içinde.",
      "kurtarma": "Fa ile Fa diyez arasında kaldıysan ibrenin ortasını bekle.",
      "hedef": {
-      "notalar": "E4 F4",
+      "notalar": "E3 F3",
       "yer": "Orta teller"
      },
      "en": {
@@ -2996,8 +2993,9 @@
      "kontrol": "Raporda yedi notanın en az altısı doğru.",
      "kurtarma": "Sol'ü doğrulamak için üst telleri boş çal: o da Sol (oktav farklı olabilir).",
      "hedef": {
-      "notalar": "D4 E4 F4 G4 F4 E4 D4",
-      "tempo": 60
+      "notalar": "D3 E3 F3 G3 F3 E3 D3",
+      "tempo": 60,
+      "konum": "- - - 1:5 - - -"
      },
      "en": {
       "baslik": "D E F G",
@@ -3008,17 +3006,18 @@
     {
      "tur": "nota",
      "baslik": "İki telde dizi",
-     "anlatim": "Alt telde La'dan Do'ya, sonra orta tele geçip Re'den Sol'e; ve geri.",
+     "anlatim": "Orta telde Re'den Sol'e çık, sonra alt tele geç: La boş tel, ardından Si ve Do; ve geri.",
      "kontrol": "Raporda 13 notanın en az 11'i doğru.",
-     "kurtarma": "Tel geçişinde boşluk oluyorsa Re'yi boş orta telden çal; parmak hazırlanmak için zaman kazanır.",
+     "kurtarma": "Tel geçişinde boşluk oluyorsa acele etme: boş La çınlarken parmağın Si'nin perdesine gitsin.",
      "hedef": {
-      "notalar": "A3 B3 C4 D4 E4 F4 G4 F4 E4 D4 C4 B3 A3",
-      "tempo": 60
+      "notalar": "D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3",
+      "tempo": 60,
+      "konum": "- - - 1:5 - - - - - 1:5 - - -"
      },
      "en": {
       "baslik": "A scale across two strings",
-      "anlatim": "From A to C on the bottom strings, then over to the middle strings from D to G; and back.",
-      "kurtarma": "If there's a gap at the string change, play D on the open middle strings; that gives your finger time to get ready."
+      "anlatim": "Go up from D to G on the middle strings, then cross to the bottom strings: open A, then B and C; and back.",
+      "kurtarma": "If there's a gap at the string change, don't rush: while the open A rings, move your finger to the fret for B."
      }
     }
    ]
@@ -3043,8 +3042,7 @@
      "hedef": {
       "notalar": "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
-      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
-      "konum": "- - - - - - 0:5 0:5 - - - - - -"
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
      },
      "en": {
       "baslik": "Two strokes per note",
@@ -3061,8 +3059,7 @@
      "hedef": {
       "notalar": "A3 A3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
-      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
-      "konum": "- - - - - - - - 0:5 0:5 - - - - - - - - - - 0:5 0:5 - - - - - -"
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
      },
      "en": {
       "baslik": "Warm-up melody with double strokes",
@@ -3082,7 +3079,7 @@
       "olcu": 4,
       "tel": "Alt teller La, sonra orta teller Re",
       "resim": {
-       "notalar": "A3 D4"
+       "notalar": "A3 D3"
       }
      },
      "en": {
@@ -3105,21 +3102,37 @@
    "dk": 12,
    "adimlar": [
     {
+     "tur": "bul",
+     "baslik": "Alt telde Mi",
+     "anlatim": "Ezgide yeni bir nota var: Mi. Alt telde Re'den gövdeye doğru perde perde ilerle; ekranda Mi görününce dur.",
+     "kontrol": "Raporda Mi ±20 sent içinde.",
+     "kurtarma": "Mi bemol (Mi♭) görünüyorsa biraz daha ilerle; arada bir koma perdesi vardır.",
+     "hedef": {
+      "notalar": "E4",
+      "yer": "Alt teller"
+     },
+     "en": {
+      "baslik": "E on the bottom strings",
+      "anlatim": "The melody has a new note: E. On the bottom strings, move from D toward the body fret by fret; stop when E appears on the screen.",
+      "kurtarma": "If E flat (E♭) shows, go a little further; there is a microtonal fret in between.",
+      "yer": "Bottom strings"
+     }
+    },
+    {
      "tur": "nota",
      "baslik": "Ezginin ilk yarısı",
      "anlatim": "Bu uygulama için yazılmış sekiz ölçülük bir ezginin ilk dört ölçüsü.",
      "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
-     "kurtarma": "Mi orta telde; Re'den Mi'ye geçerken orta tele geç.",
+     "kurtarma": "Re'den Mi'ye parmağını germe: elini sap boyunca kaydır, dönüşte geri getir.",
      "hedef": {
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2",
-      "konum": "- - - 0:5 - 0:5 - - - 0:5 - 0:5 - - -"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"
      },
      "en": {
       "baslik": "First half of the melody",
       "anlatim": "The first four bars of an eight-bar melody written for this app.",
-      "kurtarma": "E is on the middle strings; cross over to them when going from D to E."
+      "kurtarma": "Don't stretch from D to E: slide your hand along the neck, then bring it back on the way down."
      }
     },
     {
@@ -3131,8 +3144,7 @@
      "hedef": {
       "notalar": "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 60,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4",
-      "konum": "0:5 - - - 0:5 - 0:5 - - - - - -"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4"
      },
      "en": {
       "baslik": "Second half of the melody",
@@ -3149,8 +3161,7 @@
      "hedef": {
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 70,
-      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4",
-      "konum": "- - - 0:5 - 0:5 - - - 0:5 - 0:5 - - - 0:5 - - - 0:5 - 0:5 - - - - - -"
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"
      },
      "en": {
       "baslik": "All of it",
@@ -3166,8 +3177,7 @@
      "hedef": {
       "sure_sn": 90,
       "resim": {
-       "notalar": "A3 B3 C4 D4 E4",
-       "konum": "- - - 0:5 -"
+       "notalar": "A3 B3 C4 D4 E4"
       }
      },
      "en": {

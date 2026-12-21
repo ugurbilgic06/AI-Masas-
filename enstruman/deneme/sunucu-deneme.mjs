@@ -144,7 +144,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   await bekle(1000);
   const g = await fetch(MODEL + "/gunluk").then((r) => r.text());
   const satir = g.split("\n").filter((s) => s.includes(" alistirma ")).pop() || "";
-  not("bağlama akort metni", /Alt tel La3/.test(satir) && /Orta tel Re4/.test(satir) && /oktav/.test(satir), satir.slice(satir.indexOf("alistirma"), satir.indexOf("alistirma") + 260));
+  not("bağlama akort metni", /Alt tel La3/.test(satir) && /Orta tel Re3/.test(satir) && /oktav/.test(satir), satir.slice(satir.indexOf("alistirma"), satir.indexOf("alistirma") + 260));
   d.ws.close();
 }
 

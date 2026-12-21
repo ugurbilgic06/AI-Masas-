@@ -53,7 +53,9 @@ export const dersleri = (k: Katalog, enstId: string): Ders[] => k.dersler.filter
 export function sesAraligi(e: Enstruman | undefined): [number, number] {
   if (!e) return [40, 88];
   if (e.aile === "klavyeli") return [36, 96];
-  const teller = (e.akortlar?.[0]?.teller ?? []).map((x) => notaMidi(x)).filter((x): x is number => x != null);
+  const akort = e.akortlar?.[0];
+  // Bam teli aralığın dışında kalırsa perde bulunamaz: grubun periyodu bam telinin periyodudur (bağlama).
+  const teller = [...(akort?.teller ?? []), akort?.bam ?? ""].map((x) => notaMidi(x)).filter((x): x is number => x != null);
   if (!teller.length) return [40, 88];
   return [Math.min(...teller), Math.max(...teller) + 20];
 }

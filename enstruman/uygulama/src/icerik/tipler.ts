@@ -12,6 +12,8 @@ export type Akort = {
   adlar_en?: string[];
   /** Oktavı yok say (bağlamada alt tellerin oktav teli). */
   oktavsiz?: boolean;
+  /** Bam (bir oktav pes) tellerin en kalını: sazda tel grubu bamla birlikte çınlar, dinleme aralığı buradan başlar. */
+  bam?: string;
   not?: string;
 };
 

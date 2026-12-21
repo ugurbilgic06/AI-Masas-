@@ -79,6 +79,10 @@ describe("sapta yerler", () => {
     const yerler = konumlar(notalar(h.notalar), b, h.konum);
     expect(yerler.every((y) => y!.tel === 0 && y!.parmak === null)).toBe(true);
     expect(yerler.slice(0, 4).map((y) => y!.perde)).toEqual([0, 2, 3, 5]);
+    // Yazılı yer olmadan da: Mi alt telde Re'nin ilerisinde, La'nın altındaki notalar orta telde.
+    const yer = (n: string) => konumlar(notalar(n), b).map((y) => `${y!.tel}:${y!.perde}`);
+    expect(yer("A3 D4 E4")).toEqual(["0:0", "0:5", "0:7"]);
+    expect(yer("D3 E3 F3 A3")).toEqual(["1:0", "1:2", "1:3", "0:0"]);
     // Bir oktavda 12 ses + 5 ara (koma) perde.
     expect(perdeler("baglama", 12)).toHaveLength(17);
     expect(perdeler("yayli", 12)).toEqual([]);

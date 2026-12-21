@@ -50,7 +50,8 @@ AKORT = {
     "kontrbas": [{"id": "standart", "ad": "Standart", "en": "Standard", "teller": ["E1", "A1", "D2", "G2"]}],
     "mandolin": [{"id": "standart", "ad": "Standart", "en": "Standard", "teller": ["G3", "D4", "A4", "E5"]}],
     "banjo": [{"id": "acik-sol", "ad": "Açık Sol (5 tel)", "en": "Open G (5-string)", "teller": ["G4", "D3", "G3", "B3", "D4"]}],
-    "baglama": [{"id": "bozuk", "ad": "Bozuk düzen (kara düzen)", "en": "Bozuk tuning", "teller": ["A3", "D4", "G3"],
+    # Orta teller en pes gruptur (alt tellerin beşli altı); alt ve üst grupta bir oktav pes bam teli var (La2, Sol2).
+    "baglama": [{"id": "bozuk", "ad": "Bozuk düzen (kara düzen)", "en": "Bozuk tuning", "teller": ["A3", "D3", "G3"], "bam": "G2",
                  "adlar": ["Alt tel", "Orta tel", "Üst tel"], "oktavsiz": True,
                  "not": "Sazın boyuna göre gerçek ses değişebilir; akort aracı oktavı değil notayı denetler."}],
 }

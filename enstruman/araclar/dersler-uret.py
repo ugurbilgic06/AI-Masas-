@@ -323,7 +323,7 @@ ders("gitar", 4, "Do (C) ve Sol (G) majör", "C and G major", "İki majör akor 
          "3. tel susuyorsa orta parmak ona yaslanıyordur, orta parmağı dikleştir.",
          olcu=4, vurus="A A A A", tempo=60, tekrar=4, yer=sekilYaz("gitar", "C")),
     akor("Sol majör (G)", "G",
-         "Sol majörde altı telin hepsi çalınır. Parmaklar sapın iki ucuna yayılır; önce kalın teldeki orta parmağı yerleştir.",
+         "Sol majörde altı telin hepsi çalınır. Parmaklar sapın iki kenarına yayılır; önce kalın teldeki orta parmağı yerleştir.",
          "Raporda G tanındı; altı tel de net.",
          "5. tel boğuksa orta parmak ona değiyordur; orta parmağın ucunu dikleştir. 1. teldeki yüzük parmağı kayıyorsa bileği biraz öne al.",
          olcu=4, vurus="A A A A", tempo=60, tekrar=4, yer=sekilYaz("gitar", "G")),
@@ -365,7 +365,7 @@ ders("gitar", 5, "Re majör (D) ve vuruş deseni", "D major and a strumming patt
          "Raporda dört akor doğru; desen çoğunlukla korunuyor.",
          "Geçişte desen bozuluyorsa her ölçünün son yukarı vuruşunu boş tel olarak bırak ve o anda akoru değiştir.",
          olcu=4, vurus=DESEN, tempo=70, tekrar=2),
-    serbest("Dizi senin", "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.", "Öğrenci desenle birlikte akor değiştirebiliyor.", resim=resim(akorlar="G D Em C")),
+    serbest("Dizi senin", "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.", "Öğrenci desenle birlikte akor değiştirebiliyor.", sure_sn=120, resim=resim(akorlar="G D Em C")),
 ])
 
 ders("gitar", 6, "İlk ezgi: Neşeye Övgü", "First melody: Ode to Joy", "Tek notayla ezgi çalmak", 12, [
@@ -516,7 +516,7 @@ ders("piyano", 1, "Klavyeyle tanış: Do'yu bul", "Meet the keyboard: find C", "
         "Raporda orta Do (Do4) duyuldu.", "Telefon başka bir Do duyuyorsa bir oktav sağa ya da sola kay: klavyenin ortasına en yakın olanı seç.",
         yer="İki siyah tuşun hemen solundaki beyaz tuş, klavyenin ortasında"),
     nota("Üç Do", "C3 C4 C5", "Orta Do'nun bir aşağısındaki ve bir yukarısındaki Do'ları da bul; sırayla çal.",
-         "Raporda üç Do da doğru oktavda.", "Do'lar arasında yedi beyaz tuş vardır; sayarak git.", tempo=60),
+         "Raporda üç Do da doğru oktavda.", "Bir Do'dan başlayıp beyaz tuşları say: sekizinci tuş yine Do'dur.", tempo=60),
     nota("Do'dan Sol'e beş parmak", "C4 D4 E4 F4 G4 F4 E4 D4 C4",
          "Sağ el: başparmak Do, işaret Re, orta Mi, yüzük Fa, serçe Sol. Her parmak kendi tuşunda; çık ve in.",
          "Raporda dokuz notanın en az sekizi doğru ve eşit aralıklı.", "Yüzük parmağı zayıf kalıyorsa o notayı birkaç kez tek başına bas.",
@@ -604,7 +604,7 @@ ders("keman", 1, "Kemanla tanış: tutuş ve yay", "Meet the violin: hold and bo
     akort("Akort: Sol Re La Mi",
           "Önce La teliyle başla. Küçük ayarları kuyruktaki ince akort vidalarıyla yap; burguları yalnız çok bozuksa, içeri bastırarak ve yavaşça çevir.",
           "Telefon raporunda dört tel de ±10 sent içinde.",
-          "Teli fazla germe, kopabilir: ince sesten yukarı yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
+          "Teli fazla germe, kopabilir: notaya hep pesten yukarı doğru yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
           bak="Burgu mu ince akort vidası mı çeviriyor; teli fazla germe riski."),
     nota("La telinde uzun yay", "A4 A4 A4 A4",
          "Yayı köprü ile klavyenin arasında, köprüye paralel çek. Dört vuruş aşağı yay, dört vuruş yukarı yay; ses baştan sona eşit kalsın.",
@@ -634,7 +634,7 @@ ders("keman", 3, "İlk parmaklar: La telinde 1-2-3", "First fingers on the A str
     bul("Do diyez: ikinci parmak", "C#5",
         "İkinci parmağı birinciden bir parmak arası ileri koy. Bu dizide ikinci ve üçüncü parmak birbirine yapışık durur.",
         "Raporda Do#5 ±15 sent içinde.", "Do natürel çıkıyorsa (pes) ikinci parmağı köprüye doğru it.", yer="La teli, 2. parmak (orta)"),
-    bul("Re: üçüncü parmak", "D5", "Üçüncü parmak ikinciye yapışık, yarım ses yukarıda. Re, bir alttaki Re teliyle aynı nota: ikisini birlikte çalınca titreşim azalır.",
+    bul("Re: üçüncü parmak", "D5", "Üçüncü parmak ikinciye yapışık, yarım ses yukarıda. Bu Re, yandaki boş Re telinin bir oktav tizidir: yerini bulunca ikisi dalgalanmadan birlikte çınlar.",
         "Raporda Re5 ±15 sent içinde.", "Doğru yerde komşu Re teli de hafifçe titreşir; bunu dinle.", yer="La teli, 3. parmak (yüzük)"),
     nota("La Si Do# Re ve geri", "A4 B4 C#5 D5 C#5 B4 A4", "Dört notayı çıkıp in; her notada parmak yerini korusun.",
          "Raporda notaların en az %80'i ±20 sent içinde.", "Bir nota sürekli pes ya da tizse yalnız o notayı telefonla yeniden bul.", tempo=60, sureler="1 1 1 1 1 1 2"),
@@ -749,10 +749,13 @@ ders("ukulele", 6, "İlk ezgi: Parla Parla Küçük Yıldız", "First melody: Tw
 # =====================================================================
 # BAĞLAMA (bozuk düzen; oktavsız değerlendirme; perde numarası yerine telefonla notayı bulma)
 # =====================================================================
-# 3, 5 ve 6. derslerde ezgi alt telde kalır: Re, orta telin boşu değil alt telde basılır.
-RE_ALTTA = {"D4": "alt:5"}
+# Ezgi alt telde çalınır; orta teller alt tellerin beşli altıdır (Re3): oradaki Re Mi Fa Sol, boş alt telin La'sına çıkar.
+# Orta teldeki Sol, üst telin boşuyla aynı ses olduğundan yeri ayrıca yazılır.
+SOL_ORTADA = {"G3": "orta:5"}
 BG_EZGI = "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3"
 BG_EZGI_CIFT = " ".join(f"{n} {n}" for n in BG_EZGI.split())
+BG_ORTA = "D3 E3 F3 G3 F3 E3 D3"
+BG_DIZI = "D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3"
 BG_HAVA_1 = "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3"
 BG_HAVA_2 = "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3"
 BG_NOT = "Bağlamada perdeler sık ve koma sesleri vardır; bu derslerde perde numarası yerine telefonun gösterdiği nota adıyla ilerliyoruz."
@@ -768,10 +771,10 @@ ders("baglama", 1, "Bağlamayla tanış: tutuş ve tezene", "Meet the bağlama: 
           "Kamerada tezene ucu kısa, hareket bilekten.",
           "Tezene elden kaçıyorsa biraz daha sıkı tut; tellere takılıyorsa ucu kısalt."),
     akort("Akort: bozuk düzen (La Re Sol)",
-          "Bu derslerde bozuk düzen (kara düzen) kullanıyoruz: alt teller La, orta teller Re, üst teller Sol. Bir gruptaki teller aynı nota olur (bam teli bir oktav pes). Telefon notayı dinler; sazının boyuna göre oktav değişebilir, önemli olan nota adı.",
+          "Bu derslerde bozuk düzen (kara düzen) kullanıyoruz: alt teller La, orta teller Re, üst teller Sol. En pes grup orta tellerdir: La'dan aşağı inince gelen Re (La, Sol, Fa, Mi, Re). Bir gruptaki teller aynı nota olur (bam teli bir oktav pes).",
           "Telefon raporunda üç tel grubu da doğru notada (±10 sent).",
-          "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur: bir üst sese çıkmış olabilirsin."),
-    nota("Üç tel grubu", "A3 D4 G3", "Alt teller, orta teller ve üst teller: La, Re, Sol. Her grubu tezeneyle bir kez aşağı çal.",
+          "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur. Orta teller alt tellerden daha tiz çıkıyorsa bir oktav fazla gerilmiş demektir: gevşet."),
+    nota("Üç tel grubu", "A3 D3 G3", "Alt teller, orta teller ve üst teller: La, Re, Sol. Her grubu tezeneyle bir kez aşağı çal.",
          "Raporda üç nota doğru sırada.", "Yanlış grup çalıyorsa tezeneyle önce teli bul, sonra çal.", tempo=60, yer="Alt teller La, orta teller Re, üst teller Sol"),
     ritim("Alt tellerde düz tezene", "A A A A", "Alt telleri metronomla her vuruşta bir kez aşağı tezeneyle çal; dört ölçü boyunca tempo sabit.",
           "Raporda 16 vuruşun en az 14'ü zamanında.", "Hızlanıyorsan ayağınla tempo tut.", tempo=60, olcu=4, tel="Alt teller (La) boş", resim=resim(notalar="A3")),
@@ -783,55 +786,54 @@ ders("baglama", 2, "Aşağı-yukarı tezene", "Down-up plectrum strokes", "Tezen
     ritim("Sekizlik tezene", "A Y A Y A Y A Y", "Her vuruşta iki tezene: aşağı, yukarı. El hiç durmasın.", "Raporda vuruşların en az %80'i zamanında.",
           "Kasılıyorsan tempoyu 60'a indir.", tempo=70, olcu=4, tel="Alt teller boş", resim=resim(notalar="A3")),
     ritim("Bütün teller birlikte", "A Y A Y", "Şimdi tezene üç tel grubunu birlikte geçsin. Sesin dolgunlaştığını duy.", "Raporda vuruşların en az %85'i zamanında.",
-          "Teller dengesiz çınlıyorsa tezeneyi tellere daha paralel tut.", tempo=60, olcu=4, tel="Bütün teller boş", resim=resim(notalar="A3 D4 G3", birlikte=True)),
+          "Teller dengesiz çınlıyorsa tezeneyi tellere daha paralel tut.", tempo=60, olcu=4, tel="Bütün teller boş", resim=resim(notalar="G3 D3 A3", birlikte=True)),
     ritim("İlk tezene deseni", "A - A Y A - A Y", "Aşağı, (bekle), aşağı-yukarı. Halk müziğinde sık duyulan bir hareket.", "Raporda desenin en az %80'i zamanında.",
           "Bekleme yerinde el durmasın, tezene teli geçmeden havada insin.", tempo=70, olcu=4, tel="Alt teller boş", resim=resim(notalar="A3")),
 ])
 
-ders("baglama", 3, "Alt telde ilk notalar: La Si Do Re", "First notes on the lower strings", "Telefonla nota bulma ve ilk ezgi", 12, [
+ders("baglama", 3, "Alt telde ilk notalar: La Si Do Re", "First notes on the bottom strings", "Telefonla nota bulma ve ilk ezgi", 12, [
     bul("Si'yi bul", "B3", f"{BG_NOT} Alt teli bas ve tezeneyle çal; parmağını perde perde ilerlet. Ekranda Si görününce dur: Si'nin perdesi orası.",
         "Raporda Si ±20 sent içinde.", "Si bemol (Si♭) görünüyorsa bir perde daha ilerle. Aradaki koma perdesinde ibre Si'nin biraz altında kalır; bir sonraki perdeyi dene.",
         yer="Alt teller; sapın başından gövdeye doğru"),
     bul("Do ve Re'yi bul", "C4 D4", "Aynı yolla Si'den sonra Do'yu, sonra Re'yi bul. Bulduğun perdeleri akılda tut.",
-        "Raporda Do ve Re ±20 sent içinde.", "Re'yi doğrulamak için orta teli boş çal: o da Re.", yer="Alt teller", konum=sap("baglama", "C4 D4", RE_ALTTA)),
+        "Raporda Do ve Re ±20 sent içinde.", "Re'yi doğrulamak için orta teli boş çal: o da Re, bir oktav pes.", yer="Alt teller"),
     nota("La Si Do Re ve geri", "A3 B3 C4 D4 C4 B3 A3", "Bulduğun notaları sırayla çal; her notada bir aşağı tezene.",
-         "Raporda yedi notanın en az altısı doğru.", "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.", tempo=60,
-         konum=sap("baglama", "A3 B3 C4 D4 C4 B3 A3", RE_ALTTA)),
+         "Raporda yedi notanın en az altısı doğru.", "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.", tempo=60),
     nota("Isınma ezgisi", BG_EZGI, "Bu uygulama için yazılmış kısa bir ezgi; dört notanın içinde gezinir.",
-         "Raporda 14 notanın en az 12'si doğru.", "Önce tempo 50'de çal.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 2 2",
-         konum=sap("baglama", BG_EZGI, RE_ALTTA)),
+         "Raporda 14 notanın en az 12'si doğru.", "Önce tempo 50'de çal.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 2 2"),
 ])
 
 ders("baglama", 4, "Orta tel ve iki telde dizi", "The middle strings and a scale on two strings", "Re telinde notalar ve teller arası geçiş", 12, [
-    bul("Orta telde Mi ve Fa", "E4 F4", "Orta teller boşken Re'dir. Aynı yolla Mi'yi, sonra Fa'yı bul.", "Raporda Mi ve Fa ±20 sent içinde.",
+    bul("Orta telde Mi ve Fa", "E3 F3", "Orta teller boşken Re'dir. Aynı yolla Mi'yi, sonra Fa'yı bul.", "Raporda Mi ve Fa ±20 sent içinde.",
         "Fa ile Fa diyez arasında kaldıysan ibrenin ortasını bekle.", yer="Orta teller"),
-    nota("Re Mi Fa Sol", "D4 E4 F4 G4 F4 E4 D4", "Orta telde dört nota çık ve in. Sol'ü de aynı telde bul.", "Raporda yedi notanın en az altısı doğru.",
-         "Sol'ü doğrulamak için üst telleri boş çal: o da Sol (oktav farklı olabilir).", tempo=60),
-    nota("İki telde dizi", "A3 B3 C4 D4 E4 F4 G4 F4 E4 D4 C4 B3 A3", "Alt telde La'dan Do'ya, sonra orta tele geçip Re'den Sol'e; ve geri.",
-         "Raporda 13 notanın en az 11'i doğru.", "Tel geçişinde boşluk oluyorsa Re'yi boş orta telden çal; parmak hazırlanmak için zaman kazanır.", tempo=60),
+    nota("Re Mi Fa Sol", BG_ORTA, "Orta telde dört nota çık ve in. Sol'ü de aynı telde bul.", "Raporda yedi notanın en az altısı doğru.",
+         "Sol'ü doğrulamak için üst telleri boş çal: o da Sol (oktav farklı olabilir).", tempo=60,
+         konum=sap("baglama", BG_ORTA, SOL_ORTADA)),
+    nota("İki telde dizi", BG_DIZI, "Orta telde Re'den Sol'e çık, sonra alt tele geç: La boş tel, ardından Si ve Do; ve geri.",
+         "Raporda 13 notanın en az 11'i doğru.", "Tel geçişinde boşluk oluyorsa acele etme: boş La çınlarken parmağın Si'nin perdesine gitsin.", tempo=60,
+         konum=sap("baglama", BG_DIZI, SOL_ORTADA)),
 ])
 
 ders("baglama", 5, "Notalarda tezene", "Plectrum patterns on melody notes", "Her notaya aşağı-yukarı tezene", 12, [
     nota("Her notada iki tezene", "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3", "Her notayı aşağı-yukarı iki tezeneyle çal; parmak iki tezene boyunca yerinde.",
-         "Raporda notaların en az %85'i doğru ve sekizlikler eşit.", "Yukarı tezenede nota kayboluyorsa parmağın basıncını koru.", tempo=70, sureler=" ".join(["0.5"] * 14),
-         konum=sap("baglama", "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3", RE_ALTTA)),
+         "Raporda notaların en az %85'i doğru ve sekizlikler eşit.", "Yukarı tezenede nota kayboluyorsa parmağın basıncını koru.", tempo=70, sureler=" ".join(["0.5"] * 14)),
     nota("Isınma ezgisi, çift tezene", BG_EZGI_CIFT,
-         "Geçen dersin ezgisi, her notada aşağı-yukarı.", "Raporda notaların en az %85'i doğru.", "Önce tempo 60.", tempo=70, sureler=" ".join(["0.5"] * 28),
-         konum=sap("baglama", BG_EZGI_CIFT, RE_ALTTA)),
+         "Geçen dersin ezgisi, her notada aşağı-yukarı.", "Raporda notaların en az %85'i doğru.", "Önce tempo 60.", tempo=70, sureler=" ".join(["0.5"] * 28)),
     ritim("Desenli tezene", "A - A Y A - A Y", "Alt tellerde öğrendiğin deseni bu kez La ve Re notalarında dene: bir ölçü La, bir ölçü Re.",
-          "Raporda desenin en az %80'i zamanında.", "Nota değişince desen bozuluyorsa değişikliği ölçü başına sakla.", tempo=70, olcu=4, tel="Alt teller La, sonra orta teller Re", resim=resim(notalar="A3 D4")),
+          "Raporda desenin en az %80'i zamanında.", "Nota değişince desen bozuluyorsa değişikliği ölçü başına sakla.", tempo=70, olcu=4, tel="Alt teller La, sonra orta teller Re", resim=resim(notalar="A3 D3")),
 ])
 
 ders("baglama", 6, "Çırak ezgisi: tezene ve notalar birlikte", "Apprentice tune: notes and strokes together", "Sekiz ölçülük ezgi", 12, [
+    bul("Alt telde Mi", "E4", "Ezgide yeni bir nota var: Mi. Alt telde Re'den gövdeye doğru perde perde ilerle; ekranda Mi görününce dur.",
+        "Raporda Mi ±20 sent içinde.", "Mi bemol (Mi♭) görünüyorsa biraz daha ilerle; arada bir koma perdesi vardır.", yer="Alt teller"),
     nota("Ezginin ilk yarısı", BG_HAVA_1, "Bu uygulama için yazılmış sekiz ölçülük bir ezginin ilk dört ölçüsü.",
-         "Raporda 15 notanın en az 13'ü doğru.", "Mi orta telde; Re'den Mi'ye geçerken orta tele geç.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2",
-         konum=sap("baglama", BG_HAVA_1, RE_ALTTA)),
+         "Raporda 15 notanın en az 13'ü doğru.", "Re'den Mi'ye parmağını germe: elini sap boyunca kaydır, dönüşte geri getir.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"),
     nota("Ezginin ikinci yarısı", BG_HAVA_2, "Son dört ölçü La'ya iner.", "Raporda 13 notanın en az 11'i doğru.",
-         "Son La'yı uzun çınlat.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 4", konum=sap("baglama", BG_HAVA_2, RE_ALTTA)),
+         "Son La'yı uzun çınlat.", tempo=60, sureler="1 1 1 1 1 1 1 1 1 1 1 1 4"),
     nota("Tamamı", f"{BG_HAVA_1} {BG_HAVA_2}", "Sekiz ölçü arka arkaya, tempo 70.",
          "Raporda notaların en az %85'i doğru, tempo sabit.", "Ortada takılıyorsan iki yarıyı ayrı ayrı bir kez daha çal.", tempo=70,
-         sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4", konum=sap("baglama", f"{BG_HAVA_1} {BG_HAVA_2}", RE_ALTTA)),
-    serbest("Kendi havan", "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.", "Öğrenci kendi havasını çaldı.", sure_sn=90, resim=resim(notalar="A3 B3 C4 D4 E4", konum=sap("baglama", "A3 B3 C4 D4 E4", RE_ALTTA))),
+         sureler="1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"),
+    serbest("Kendi havan", "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.", "Öğrenci kendi havasını çaldı.", sure_sn=90, resim=resim(notalar="A3 B3 C4 D4 E4")),
 ])
 
 # ---------- denetim ve yazım ----------

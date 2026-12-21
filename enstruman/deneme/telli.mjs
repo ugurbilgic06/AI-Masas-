@@ -57,7 +57,7 @@ const HZ = (n) => { const m = /^([A-G])(#?)(\d)$/.exec(n); return 440 * 2 ** ((1
 const { ctx, s, hatalar, ac, ton, yazi } = await sayfaAc("tr");
 
 // 1) Akort
-for (const [ders, teller] of [["baglama-1", ["A3", "D4", "G3"]], ["gitar-1", ["E2", "A2", "D3", "G3", "B3", "E4"]], ["keman-1", ["G3", "D4", "A4", "E5"]]]) {
+for (const [ders, teller] of [["baglama-1", ["A3", "D3", "G3"]], ["gitar-1", ["E2", "A2", "D3", "G3", "B3", "E4"]], ["keman-1", ["G3", "D4", "A4", "E5"]]]) {
   await ac(ders, 2);
   await ton(HZ(teller[0]) * 2 ** (-30 / 1200));
   const pes = `${await yazi(".gosterge .olcum")} · ${await yazi(".gosterge .alt")}`;
