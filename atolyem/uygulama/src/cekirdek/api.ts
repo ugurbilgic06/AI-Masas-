@@ -47,10 +47,14 @@ export type AkisKarti = {
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
-export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
+/** Durum isteğinin adresi. surum: sunucu 0.13.0 satışı sürüme göre açar (satis_surum); eski sürümler göndermez.
+ *  ilk: kurulumun ilk açılışı henüz bildirilmediyse 1, değilse 0 (sunucu 0.13.5 yalnız günlük toplamı tutar). */
+export const durumAdresi = (cihaz: string, yokla: boolean, ilk: boolean) =>
+  `${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}&surum=${encodeURIComponent(SURUM)}&ilk=${ilk ? 1 : 0}${yokla ? "&yokla=1" : ""}`;
+
+export async function durumGetir(cihaz: string, yokla = false, ilk = false): Promise<Durum | null> {
   try {
-    // surum: sunucu 0.13.0 satışı sürüme göre açar (satis_surum); eski sürümler göndermez.
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}&surum=${encodeURIComponent(SURUM)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+    const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store" });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {

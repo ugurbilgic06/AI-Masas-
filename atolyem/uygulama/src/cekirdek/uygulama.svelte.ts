@@ -413,8 +413,14 @@ async function atolyeYukle(id: string) {
 }
 
 export async function durumYenile(yokla = false) {
-  const d = await durumGetir(kayit.cihaz, yokla);
-  if (d) Object.assign(durum, d);
+  const d = await durumGetir(kayit.cihaz, yokla, kayit.ilk_acilis === true);
+  if (!d) return;
+  Object.assign(durum, d);
+  // İlk açılış sunucuya ulaştı: sonraki isteklerde ilk=0.
+  if (kayit.ilk_acilis) {
+    delete kayit.ilk_acilis;
+    kaydet();
+  }
 }
 
 /** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */

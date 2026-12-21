@@ -28,6 +28,9 @@ export type Kayit = {
   desenler?: Proje[];
   /** 2.0: Keşfet'te ya da projede "Kaydet"e basılan projeler (en yenisi başta). */
   kaydedilen?: string[];
+  /** 2.0.2: bu kurulumun ilk açılışı sunucuya henüz bildirilmedi. Vardan panelindeki yeni kullanıcı sayısı için
+   *  /api/durum'a ilk=1 gider (kimlik değil, yalnız evet/hayır); ilk başarılı yanıttan sonra silinir. */
+  ilk_acilis?: boolean;
 };
 
 const ANAHTAR = "atolyem";
@@ -51,6 +54,8 @@ export function kayitYukle(): Kayit {
     ilerleme: d.ilerleme || {},
     ayar: { ...ilkAyar(), ...(d.ayar || {}) },
   };
+  // Cihaz kimliği şimdi üretildiyse bu, kurulumun ilk açılışıdır (güncelleyenlerde kimlik zaten var).
+  if (!d.cihaz) k.ilk_acilis = true;
   kayitYaz(k);
   return k;
 }

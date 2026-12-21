@@ -953,9 +953,12 @@ const WILLOW_SITE = "https://willow.vardan.systems/";
 // ---------- Vardan paneli kullanım özeti ----------
 // Vardan paneli (Hetzner, 178.105.28.169) 15 dakikada bir okur; başka adrese 404, anahtar yok. Yalnız sayı döner:
 // cihaz kimliği, IP, proje adı ya da metin yok. Sayılar ders kayıtlarından (oturum) ve desen kayıtlarından türetilir;
-// gizlilik metnindeki "Ders kayıtları" ve "maliyetin ve gelirin izlenmesi" kapsamındadır, yeni bir kayıt tutulmaz.
+// gizlilik metnindeki "Ders kayıtları" ve "maliyetin ve gelirin izlenmesi" kapsamındadır. Açılış sayısı gizlilik metnindeki
+// "Günlük kullanıcı sayısı" maddesidir (21 Ara 2026).
 // aktif: /api/durum'u uygulamadan çağıran tekil cihaz (Merkez.acilisSay; günlük tuzlu özet, gün bitince silinir), ölçüm
-// başlamadan önceki günler null. yeni null: cihaz günler arasında hatırlanmaz. Ölçüm cihazları (olcum-) sayılmaz;
+// başlamadan önceki günler null. yeni: o gün ilk=1 gönderen tekil cihaz (uygulama, cihaz kimliğini ürettiği kurulumda ilk
+// başarılı /api/durum yanıtına dek ilk=1, sonra ilk=0 gönderir; 2.0.2+). Sunucu cihazları günler arasında hatırlamaz; o gün
+// o platformdan ilk bilgisi (0 ya da 1) gönderen cihaz yoksa (eski sürümler) o platformun yenisi null. Ölçüm cihazları (olcum-) sayılmaz;
 // ekibin kendi telefonları ayrılamaz (ekip_dahil). "Verilerimi sil" diyenlerin dersleri cihaz = 'silindi' ile
 // sayılmaya devam eder (o gün tek kişi sayılır, proje bilinmez).
 const PANEL_IP = "178.105.28.169";
@@ -981,7 +984,7 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
     q(`SELECT ${TRG("zaman")} AS g, CASE WHEN length(id) = 18 AND substr(id, 1, 2) = 'px' THEN 'boncuk_deseni'
         WHEN length(id) = 18 AND substr(id, 1, 2) = 'kp' THEN 'kalip' ELSE 'foto_okuma' END AS b, cihaz, COUNT(*) AS adet
       FROM desen WHERE zaman >= ? AND cihaz NOT LIKE 'olcum-%' GROUP BY g, b, cihaz`, basMs),
-    q(`SELECT gun, platform, aktif FROM panel_gun WHERE gun >= ?`, gunler[0]).catch(() => []),
+    q(`SELECT gun, platform, aktif, ilk_bilinen, yeni FROM panel_gun WHERE gun >= ?`, gunler[0]).catch(() => []),
     q(`SELECT MIN(gun) AS g FROM panel_gun`).catch(() => []),
   ]);
   // Proje → atölye: kimlikler atölyeler arasında tektir; "serbest" (serbest ders) ilk sahibine, örgüye yazılır.
@@ -1019,7 +1022,9 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
 
   const aktifBas = acilisBas[0]?.g || null; // açılış sayımı bu günden beri (ilk günü yarımdır)
   const olcumBas = [ilkKayit[0]?.t ? gun(ilkKayit[0].t) : null, aktifBas].filter(Boolean).sort()[0] || gun(simdi);
-  const aktifSay = (g, pf) => acilis.find((r) => r.gun === g && r.platform === pf)?.aktif || 0;
+  const satir = (g, pf) => acilis.find((r) => r.gun === g && r.platform === pf);
+  const aktifSay = (g, pf) => satir(g, pf)?.aktif || 0;
+  const yeniSay = (g, pf) => (satir(g, pf)?.ilk_bilinen > 0 ? satir(g, pf).yeni || 0 : null);
   return {
     v: 2,
     olcum_ts: Math.floor(simdi / 1000),
@@ -1033,7 +1038,9 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
         kullanim[b] = g < olcumBas ? null : { kisi: t ? t.kisi.size : 0, adet: t ? t.adet : 0, dakika: dakikali(b) ? Math.round((t ? t.sn : 0) / 6) / 10 : null };
       }
       const aktif = aktifBas && g >= aktifBas ? { ios: aktifSay(g, "ios"), android: aktifSay(g, "android") } : null;
-      return { gun: g, aktif, yeni: null, kullanim };
+      const yy = aktif ? { ios: yeniSay(g, "ios"), android: yeniSay(g, "android") } : null;
+      const yeni = yy && (yy.ios !== null || yy.android !== null) ? yy : null;
+      return { gun: g, aktif, yeni, kullanim };
     }),
     adlar: Object.fromEntries(bolumler.map((b) => [b, adlar[b]])),
   };
@@ -1354,8 +1361,11 @@ async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   // Vardan paneli: uygulamanın açılışı o gün için tekil sayılır (yalnız sayı kalır, bkz. Merkez.acilisSay).
+  // ilk=1: bu kurulumun ilk açılışı (2.0.2+); ilk=0: değil; yoksa bilinmiyor (eski sürüm).
   const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
-  if (pf) ctx.waitUntil(merkez(env).acilisSay(cihaz, pf).catch((e) => console.log("acilis", String(e))));
+  const ilkP = url.searchParams.get("ilk");
+  const ilk = ilkP === "1" ? 1 : ilkP === "0" ? 0 : null;
+  if (pf) ctx.waitUntil(merkez(env).acilisSay(cihaz, pf, ilk).catch((e) => console.log("acilis", String(e))));
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
@@ -2228,17 +2238,31 @@ export class Merkez extends DurableObject {
   }
   // Vardan paneli: o gün uygulamayı açan tekil cihaz, platform başına. Cihaz kimliği o güne özel rastgele bir tuzla
   // geri çevrilemez biçimde özetlenir; gün değişince o günün özetleri ve tuzu silinir. D1 panel_gun yalnız sayıyı tutar.
-  async acilisSay(cihaz, platform) {
+  // Özetin değeri bit bayrağıdır: 1 açtı (aktif), 2 ilk bilgisini gönderdi (ilk_bilinen), 4 ilk açılışı (yeni). Her bayrak
+  // o gün cihaz başına bir kez sayılır.
+  async acilisSay(cihaz, platform, ilk = null) {
     const a = await this.acilisGunu();
     if (!a.anahtar) a.anahtar = await crypto.subtle.importKey("raw", new TextEncoder().encode(a.tuz), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const imza = new Uint8Array(await crypto.subtle.sign("HMAC", a.anahtar, new TextEncoder().encode(cihaz)));
     const ozet = [...imza.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    if (a.gun !== gun() || a.gorulen.has(ozet)) return;
-    a.gorulen.add(ozet);
+    if (a.gun !== gun()) return;
     const k = `acilis:${a.gun}:${ozet}`;
-    if (await this.ctx.storage.get(k)) return;
-    await this.ctx.storage.put(k, 1);
-    await this.env.DB.prepare("INSERT INTO panel_gun (gun, platform, aktif) VALUES (?, ?, 1) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1").bind(a.gun, platform).run();
+    if (!a.gorulen.has(ozet)) {
+      const kayitli = (await this.ctx.storage.get(k)) || 0;
+      if (!a.gorulen.has(ozet)) a.gorulen.set(ozet, kayitli);
+    }
+    const eski = a.gorulen.get(ozet);
+    const yeni = eski | 1 | (ilk === null ? 0 : 2) | (ilk === 1 ? 4 : 0);
+    if (yeni === eski) return;
+    a.gorulen.set(ozet, yeni);
+    await this.ctx.storage.put(k, yeni);
+    const art = (b) => (yeni & b && !(eski & b) ? 1 : 0);
+    await this.env.DB.prepare(
+      `INSERT INTO panel_gun (gun, platform, aktif, ilk_bilinen, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform) DO UPDATE SET
+        aktif = aktif + excluded.aktif, ilk_bilinen = ilk_bilinen + excluded.ilk_bilinen, yeni = yeni + excluded.yeni`
+    )
+      .bind(a.gun, platform, art(1), art(2), art(4))
+      .run();
   }
   async acilisGunu() {
     const g = gun();
@@ -2250,7 +2274,7 @@ export class Merkez extends DurableObject {
       t = { gun: g, tuz: rastgele(32) };
       await this.ctx.storage.put("acilis_tuz", t);
     }
-    this.acilis = { gun: g, tuz: t.tuz, anahtar: null, gorulen: new Set() };
+    this.acilis = { gun: g, tuz: t.tuz, anahtar: null, gorulen: new Map() };
     return this.acilis;
   }
   /** Panel okurken çağrılır: gün değiştiyse eski özetler ve tuz, açılış olmasa da silinir. */
