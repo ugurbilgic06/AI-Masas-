@@ -139,7 +139,8 @@
      "baslik": "Hiris cili dan potong tomato",
      "anlatim": "Hiris cili nipis-nipis membentuk bulat. Potong dadu kecil tomato atau parut, buang kulitnya.",
      "kontrol": "Adakah hirisan cili nipis dan potongan tomato cukup kecil?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis cili",
@@ -175,7 +176,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Angkat dari api, taburkan kepingan cili dan hidangkan panas-panas.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ]
   },
@@ -292,7 +294,8 @@
      "bak": true,
      "kurtarma": [
       "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tumis tepung dan pes",
@@ -451,7 +454,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Perahkan jus lemon di atasnya, hidangkan bersama daun roka dan hirisan bawang merah.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -573,7 +577,8 @@
      "kurtarma": [
       "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
       "Çevirirken dağılıyorsa biraz daha bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak bahagian sebelah lagi",
@@ -584,7 +589,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Hidangkan bersama madu atau buah-buahan.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ]
   },
@@ -952,7 +958,8 @@
     {
      "baslik": "Hidangkan",
      "anlatim": "Taburkan baki keju dan lada hitam, hidangkan segera.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1234,7 +1241,8 @@
      "baslik": "Genggaman cakar",
      "anlatim": "Bengkokkan hujung jari sebelah tangan lagi ke dalam; biar buku jari menjadi panduan pada bilah pisau. Kekalkan ibu jari di belakang jari-jemari.",
      "kontrol": "Hujung jari dibengkokkan ke dalam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keratan menegak",
@@ -1465,7 +1473,8 @@
      "anlatim": "Tuangkan ganache ke atas lapisan kastard, goyangkan loyang perlahan-lahan untuk meratakannya. Setelah mencapai suhu bilik, masukkan ke dalam peti sejuk. Sejukkan sekurang-kurangnya 3 jam sebelum disajikan dengan sudu.",
      "kontrol": "Ganache meliputi seluruh permukaan? Tunjukkan loyang ke kamera.",
      "hedef": "sekurang-kurangnya 3 jam dalam peti sejuk",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1621,7 +1630,8 @@
     {
      "baslik": "Hidang bersama bijan",
      "anlatim": "Taburkan bijan dan masukkan daun bawang yang dihiris halus. Hidangkan segera bersama nasi atau mi.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2064,7 +2074,8 @@
      "anlatim": "Angkat dari api dan biarkan selama 10 minit agar rasa lebih mesra. Hidangkan bersama nasi pilaf dan jeruk.",
      "kontrol": "Tunjukkan pinggan hidangan pada kamera.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2614,7 +2625,8 @@
      "baslik": "Toskan dan hidang",
      "anlatim": "Angkat pişi ke atas tisu dapur, hidangkan panas-panas.",
      "kontrol": "Belah satu pişi kepada dua, tunjukkan bahagian dalamnya ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2876,8 +2888,8 @@
   },
   {
    "id": "magnolia",
-   "baslik": "Muzlu magnolia",
-   "alt": "Bisküvili, muzlu, hafif kremalı",
+   "baslik": "Puding magnolia pisang",
+   "alt": "Biskut, pisang, krim yang ringan",
    "raf": "tatli",
    "raflar": [
     "hizli"
@@ -2890,10 +2902,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Orta boy tencere",
-    "Çırpma teli ya da mikser",
-    "Geniş kase",
-    "Servis bardakları"
+    "Periuk sederhana",
+    "Pengocok telur atau pengadun (mixer)",
+    "Mangkuk besar",
+    "Gelas hidangan"
    ],
    "alerjen": [
     "gluten",
@@ -2905,103 +2917,112 @@
    ],
    "malzemeler": [
     {
-     "ad": "süt",
+     "ad": "susu",
      "miktar": 3,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "süt"
     },
     {
-     "ad": "toz şeker",
+     "ad": "gula pasir",
      "miktar": 0.75,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "un",
+     "ad": "tepung gandum",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
     },
     {
-     "ad": "mısır nişastası",
+     "ad": "tepung jagung",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
     },
     {
-     "ad": "yumurta sarısı",
+     "ad": "kuning telur",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
     },
     {
      "ad": "vanilin",
      "miktar": 1,
-     "birim": "paket"
+     "birim": "paket",
+     "ad_tr": "vanilin"
     },
     {
-     "ad": "sıvı krema",
+     "ad": "krim putar cair (whipping cream)",
      "miktar": 200,
      "birim": "ml",
-     "not": "buz gibi soğuk"
+     "not": "sejuk beku",
+     "ad_tr": "sıvı krema"
     },
     {
-     "ad": "muz",
+     "ad": "pisang",
      "miktar": 3,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "muz"
     },
     {
-     "ad": "petibör bisküvi",
+     "ad": "biskut petit beurre",
      "miktar": 150,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "petibör bisküvi"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Muhallebiyi pişir",
-     "anlatim": "Süt, şeker, un, nişasta ve yumurta sarısını soğukken tencerede çırp. Orta ateşte sürekli karıştırarak koyulaşana kadar 8-10 dakika pişir. Vanilini ekle.",
-     "kontrol": "Muhallebi kaşığın arkasını kaplıyor mu, pütür var mı?",
-     "hedef": "kaşığı kaplasın",
+     "baslik": "Masak puding kastard",
+     "anlatim": "Kacau susu, gula, tepung gandum, tepung jagung dan kuning telur di dalam periuk semasa masih sejuk. Masak di atas api sederhana sambil sentiasa dikacau selama 8-10 minit sehingga memekat. Masukkan vanilin.",
+     "kontrol": "Adakah kastard menyaluti belakang sudu, adakah ia berketul?",
+     "hedef": "saluti sudu",
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
      ]
     },
     {
-     "baslik": "Muhallebiyi soğut",
-     "anlatim": "Muhallebiyi kaseye al, kaseyi buzlu suya oturt. Ara ara karıştırarak 15-20 dakikada tamamen soğut; sıcak muhallebi kremayı eritir.",
-     "kontrol": "Muhallebi tamamen soğudu mu?",
-     "hedef": "15-20 dk",
+     "baslik": "Sejukkan kastard",
+     "anlatim": "Pindahkan kastard ke dalam mangkuk, letakkan mangkuk di atas air berais. Sejukkan sepenuhnya selama 15-20 minit sambil dikacau sesekali; kastard yang panas akan mencairkan krim.",
+     "kontrol": "Adakah kastard sudah sejuk sepenuhnya?",
+     "hedef": "15-20 min",
      "bekle_dk": 15
     },
     {
-     "baslik": "Kremayı çırp",
-     "anlatim": "Soğuk kremayı yumuşak tepe yapana kadar 2-3 dakika çırp. Fazla çırpma, tereyağına döner.",
-     "kontrol": "Krema yumuşak tepe yapıyor mu, tanelenmedi mi?",
+     "baslik": "Pukul krim",
+     "anlatim": "Pukul krim sejuk selama 2-3 minit sehingga membentuk puncak lembut (soft peak). Jangan terlebih pukul, nanti bertukar menjadi mentega.",
+     "kontrol": "Adakah krim membentuk puncak lembut, tidak berbutir?",
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
      ]
     },
     {
-     "baslik": "Birleştir",
-     "anlatim": "Soğuk muhallebiyi çırparak pürüzsüzleştir. Çırpılmış kremayı spatulayla 2-3 seferde, söndürmeden kat.",
-     "kontrol": "Krema hafif ve pürüzsüz mü?",
+     "baslik": "Satukan",
+     "anlatim": "Pukul kastard yang telah sejuk sehingga licin. Masukkan krim putar dengan spatula secara 2-3 kali kaup balik perlahan-lahan agar tidak kempis.",
+     "kontrol": "Adakah krim ringan dan licin berkrim?",
      "bak": true
     },
     {
-     "baslik": "Bardaklara katla",
-     "anlatim": "Bisküviyi poşette ufala. Bardaklara sırayla bisküvi, krema, muz dilimleri ve yine krema koy. En üste bisküvi kırıntısı ve muz yerleştir.",
-     "kontrol": "Katlar düzgün mü? Bir bardağı kameraya göster.",
+     "baslik": "Susun di dalam gelas",
+     "anlatim": "Hancurkan biskut di dalam beg plastik. Susun biskut, krim, hirisan pisang dan krim lagi berselang-seli di dalam gelas. Letakkan serbuk biskut dan pisang di bahagian paling atas.",
+     "kontrol": "Adakah lapan lapisannya kemas? Tunjukkan satu gelas ke kamera.",
      "bak": true
     },
     {
-     "baslik": "Dinlendir",
-     "anlatim": "Bardakları en az 2 saat buzdolabında dinlendir, soğuk servis et.",
-     "kontrol": "Bardakları dolaba koydun mu?",
-     "hedef": "en az 2 saat dolapta"
+     "baslik": "Rehatkan",
+     "anlatim": "Rehatkan gelas di dalam peti sejuk sekurang-kurangnya selama 2 jam, hidangkan sejuk.",
+     "kontrol": "Sudahkah kamu masukkan gelas ke dalam peti sejuk?",
+     "hedef": "sekurang-kurangnya 2 jam di dalam peti sejuk"
     }
    ]
   },
   {
    "id": "karniyarik",
    "baslik": "Karnıyarık",
-   "alt": "Kızarmış patlıcan, kıymalı iç, fırında",
+   "alt": "Terung goreng berinti daging cincang, dibakar",
    "raf": "turk",
    "raflar": [
     "ev"
@@ -3014,132 +3035,143 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Derin tava",
-    "İkinci tava",
-    "Fırın tepsisi",
-    "Kâğıt havlu"
+    "Kuali dalam",
+    "Kuali kedua",
+    "Dulang pembakar",
+    "Tisu dapur"
    ],
    "alerjen": [],
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "kemer patlıcan",
+     "ad": "terung panjang",
      "miktar": 6,
      "birim": "adet",
-     "not": "orta boy"
+     "not": "saiz sederhana",
+     "ad_tr": "kemer patlıcan"
     },
     {
-     "ad": "dana kıyma",
+     "ad": "daging lembu cincang",
      "miktar": 250,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "dana kıyma"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "bawang besar",
      "miktar": 1,
      "birim": "adet",
-     "not": "büyük boy"
+     "not": "saiz besar",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "sivri biber",
+     "ad": "cili hijau panjang",
      "miktar": 4,
      "birim": "adet",
-     "not": "2'si harca, 2'si üstüne"
+     "not": "2 untuk inti, 2 untuk hiasan atas",
+     "ad_tr": "sivri biber"
     },
     {
-     "ad": "olgun domates",
+     "ad": "tomato ransek",
      "miktar": 2,
      "birim": "adet",
-     "not": "biri harca, biri üstüne"
+     "not": "sebiji untuk inti, sebiji untuk hiasan atas",
+     "ad_tr": "olgun domates"
     },
     {
-     "ad": "sarımsak",
+     "ad": "bawang putih",
      "miktar": 2,
-     "birim": "diş"
+     "birim": "diş",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "domates salçası",
+     "ad": "pes tomato",
      "miktar": 1.5,
      "birim": "yemek kaşığı",
-     "not": "1'i harca, yarımı sosa"
+     "not": "1 sudu untuk inti, setengah sudu untuk kuah",
+     "ad_tr": "domates salçası"
     },
     {
-     "ad": "maydanoz",
+     "ad": "daun pasli",
      "miktar": 0.5,
-     "birim": "demet"
+     "birim": "demet",
+     "ad_tr": "maydanoz"
     },
     {
-     "ad": "sıcak su",
+     "ad": "air panas",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
     },
     {
-     "ad": "kızartmalık sıvı yağ",
-     "not": "patlıcanlar için",
-     "olcekleme": false
+     "ad": "minyak masak untuk menggoreng",
+     "not": "untuk terung",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
     },
     {
-     "ad": "tuz, karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "garam, lada hitam",
+     "not": "secukup rasa",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Patlıcanları hazırla",
-     "anlatim": "Patlıcanları alacalı soy. Tuzlu suda 20 dakika beklet, sonra kâğıt havluyla iyice kurula.",
-     "kontrol": "Patlıcanlar alacalı soyuldu mu, iyice kurulandı mı?",
-     "hedef": "20 dk tuzlu su",
+     "baslik": "Sediakan terung",
+     "anlatim": "Kupas kulit terung secara berselang-seli (berjalur). Rendam dalam air garam selama 20 minit, kemudian keringkan sepenuhnya dengan tisu dapur.",
+     "kontrol": "Adakah terung dikupas berjalur dan dikeringkan dengan baik?",
+     "hedef": "20 min air garam",
      "bekle_dk": 20,
      "bak": true
     },
     {
-     "baslik": "Patlıcanları kızart",
-     "anlatim": "Yağı orta-yüksek ateşte ısıt. Patlıcanları çevirerek, her yanı kızarıp yumuşayana kadar 6-8 dakika kızart, kâğıt havluya al. Daha az yağ istersen yağla fırçalayıp 220 °C fırında 25 dakika pişir.",
-     "kontrol": "Patlıcanlar her yandan kızardı, yumuşadı mı?",
+     "baslik": "Goreng terung",
+     "anlatim": "Panaskan minyak dengan api sederhana tinggi. Goreng terung sambil dibalik-balikkan selama 6-8 minit sehingga semua bahagian perang dan lembut, kemudian toskan di atas tisu dapur. Jika mahu kurang minyak, sapukan minyak dan bakar dalam ketuhar pada suhu 220 °C selama 25 minit.",
+     "kontrol": "Adakah terung perang di semua bahagian dan menjadi lembut?",
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
      ]
     },
     {
-     "baslik": "İç harcı pişir",
-     "anlatim": "Diğer tavada doğranmış soğanı 3-4 dakika kavur. Kıymayı ekle, suyunu çekene kadar 5-6 dakika pişir. Sarımsak, 2 biber, 1 kaşık salça, küp domates, tuz ve karabiberi ekle, 3-4 dakika pişir. Maydanozu kat.",
-     "kontrol": "Kıyma suyunu çekti mi, harç sulu değil mi?",
+     "baslik": "Masak inti daging",
+     "anlatim": "Dalam kuali lain, tumis bawang yang telah dicincang selama 3-4 minit. Masukkan daging cincang, masak selama 5-6 minit sehingga airnya kering. Masukkan bawang putih, 2 biji cili, 1 sudu pes tomato, tomato yang didadu, garam dan lada hitam, masak selama 3-4 minit. Masukkan daun pasli.",
+     "kontrol": "Adakah air daging sudah kering dan intinya tidak terlalu berair?",
      "bak": true
     },
     {
-     "baslik": "Patlıcanları doldur",
-     "anlatim": "Fırını 190 °C'ye ısıt. Patlıcanları tepsiye diz, ortalarını boyuna yar ve kaşıkla açıp kayık yap. Harcı doldur, üstlerine domates dilimi ve biber koy.",
-     "kontrol": "Patlıcanlar kayık gibi açıldı mı, harç eşit dağıldı mı?",
+     "baslik": "Isi terung",
+     "anlatim": "Panaskan ketuhar pada suhu 190 °C. Susun terung di atas dulang pembakar, belah bahagian tengahnya memanjang dan buka perlahan-lahan dengan sudu membentuk seperti sampan. Isikan inti, letakkan hirisan tomato dan cili di atasnya.",
+     "kontrol": "Adakah terung dibuka kemas seperti sampan dan inti diagih sama rata?",
      "bak": true
     },
     {
-     "baslik": "Sosu ekle ve fırınla",
-     "anlatim": "Kalan salçayı sıcak suda tuzla erit, tepsiye dök. 190 °C'de 25-30 dakika pişir.",
-     "kontrol": "Tepsideki su azaldı mı, domatesler pişti mi?",
-     "hedef": "25-30 dk",
+     "baslik": "Masukkan kuah dan bakar",
+     "anlatim": "Larutkan baki pes tomato bersama sedikit garam dalam air panas, kemudian tuangkan ke dalam dulang. Bakar pada suhu 190 °C selama 25-30 minit.",
+     "kontrol": "Adakah kuah di dulang telah surut dan tomato sudah masak?",
+     "hedef": "25-30 min",
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
      ]
     },
     {
-     "baslik": "Dinlendir",
-     "anlatim": "Fırından alıp 10 dakika dinlendir. Pilav ve cacıkla servis et.",
-     "kontrol": "Tepsiyi kameraya göster.",
-     "hedef": "10 dk",
+     "baslik": "Rehatkan",
+     "anlatim": "Keluarkan dari ketuhar dan biarkan rehat selama 10 minit. Hidangkan bersama nasi pilaf dan cacık.",
+     "kontrol": "Tunjukkan dulang kepada kamera.",
+     "hedef": "10 min",
      "bekle_dk": 10
     }
    ],
    "guvenlik": [
-    "Islak patlıcanı kızgın yağa atma; iyice kurula, yağ sıçrar.",
-    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+    "Jangan masukkan terung yang basah ke dalam minyak panas; keringkan betul-betul, minyak boleh terpercik.",
+    "Jika minyak panas terbakar, jangan sesekali tuang air: tutup dengan penutup kuali dan padamkan api."
    ]
   },
   {
    "id": "hunkar-begendi",
    "baslik": "Hünkâr beğendi",
-   "alt": "Közlenmiş patlıcanlı beğendi, lokum gibi et",
+   "alt": "Daging lembut empuk di atas puri terung bakar berkrim",
    "raf": "turk",
    "raflar": [
     "fine",
@@ -3153,10 +3185,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Kalın tabanlı tencere",
-    "Sos tenceresi",
-    "Maşa",
-    "Çırpma teli"
+    "Periuk dasar tebal",
+    "Periuk sos",
+    "Penyepit",
+    "Pemukul wayar"
    ],
    "alerjen": [
     "gluten",
@@ -3165,127 +3197,141 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "dana kuşbaşı",
+     "ad": "daging lembu potong dadu",
      "miktar": 600,
      "birim": "g",
-     "not": "kuzu da olur"
+     "not": "daging kambing pun boleh",
+     "ad_tr": "dana kuşbaşı"
     },
     {
-     "ad": "kuru soğan",
-     "miktar": 2,
-     "birim": "adet"
-    },
-    {
-     "ad": "sivri biber",
-     "miktar": 2,
-     "birim": "adet"
-    },
-    {
-     "ad": "olgun domates",
+     "ad": "bawang besar",
      "miktar": 2,
      "birim": "adet",
-     "not": "rendelenmiş"
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "domates salçası",
+     "ad": "cili hijau tirus",
+     "miktar": 2,
+     "birim": "adet",
+     "ad_tr": "sivri biber"
+    },
+    {
+     "ad": "tomato masak",
+     "miktar": 2,
+     "birim": "adet",
+     "not": "diparut",
+     "ad_tr": "olgun domates"
+    },
+    {
+     "ad": "pes tomato",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "minyak masak",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "sıcak su",
+     "ad": "air panas",
      "miktar": 2,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
     },
     {
-     "ad": "kemer patlıcan",
+     "ad": "terung panjang",
      "miktar": 4,
      "birim": "adet",
-     "not": "közlenecek"
+     "not": "untuk dibakar",
+     "ad_tr": "kemer patlıcan"
     },
     {
-     "ad": "tereyağı",
+     "ad": "mentega",
      "miktar": 3,
      "birim": "yemek kaşığı",
-     "not": "1'i ete, 2'si beğendiye"
+     "not": "1 sudu untuk daging, 2 sudu untuk beğendi",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "un",
+     "ad": "tepung gandum",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
     },
     {
-     "ad": "ılık süt",
+     "ad": "susu suam",
      "miktar": 1.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
     },
     {
-     "ad": "rendelenmiş kaşar",
+     "ad": "keju cair sederhana (kaşar) parut",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "rendelenmiş kaşar"
     },
     {
-     "ad": "limon",
+     "ad": "lemon",
      "miktar": 0.5,
      "birim": "adet",
-     "not": "patlıcan suyu için"
+     "not": "untuk air rendaman terung",
+     "ad_tr": "limon"
     },
     {
-     "ad": "tuz, karabiber, muskat",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "garam, lada hitam, buah pala",
+     "not": "secukup rasa",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Eti mühürle",
-     "anlatim": "Tencereyi yüksek ateşte ısıt, sıvı yağ ve 1 kaşık tereyağını ekle. Eti iki seferde, her yüzü kızarana kadar 4-5 dakika mühürle.",
-     "kontrol": "Et kızarıyor mu, su salıp haşlanmıyor mu?",
+     "baslik": "Perang daging",
+     "anlatim": "Panaskan periuk dengan api besar, masukkan minyak masak dan 1 sudu mentega. Perang daging secara dua bahagian, 4-5 minit sehingga setiap bahagian garing keemasan.",
+     "kontrol": "Daging sedang garing elok dan tidak berair atau merebus?",
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
      ]
     },
     {
-     "baslik": "Soğan, salça, domates",
-     "anlatim": "Doğranmış soğan ve biberi ekle, 4-5 dakika kavur. Salçayı 1 dakika kavur, rendelenmiş domatesi ekle.",
-     "kontrol": "Soğan yumuşadı mı, salçanın kokusu çıktı mı?",
+     "baslik": "Bawang, pes tomato, tomato",
+     "anlatim": "Masukkan bawang dan cili yang dipotong, tumis selama 4-5 minit. Masukkan pes tomato dan tumis selama 1 minit, kemudian masukkan tomato parut.",
+     "kontrol": "Bawang sudah lembut dan bau pes tomato sudah naik?",
      "bak": true
     },
     {
-     "baslik": "Eti pişir",
-     "anlatim": "Sıcak suyu ekle. Kaynayınca ateşi kıs, kapağı kapalı et lokum gibi olana kadar 75-90 dakika pişir. Tuzu son yarım saatte ekle.",
-     "kontrol": "Ateş kısık mı, su azaldı mı?",
-     "hedef": "75-90 dk",
+     "baslik": "Masak daging",
+     "anlatim": "Masukkan air panas. Apabila mendidih, kecilkan api, tutup periuk dan reneh selama 75-90 minit sehingga daging sangat empuk. Masukkan garam dalam setengah jam terakhir.",
+     "kontrol": "Api sudah kecil dan air mencukupi tanpa kering?",
+     "hedef": "75-90 min",
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
      ]
     },
     {
-     "baslik": "Patlıcanları közle",
-     "anlatim": "Et pişerken patlıcanları çatalla birkaç yerinden del. Ocak alevinde 10-15 ya da 250 °C fırında 35-40 dakika, maşayla çevirerek, kabukları kömürleşip içleri tamamen yumuşayana kadar közle.",
-     "kontrol": "Kabuk her yerden kömürleşti mi, patlıcan söndü mü?",
+     "baslik": "Bakar terung",
+     "anlatim": "Semasa daging dimasak, cucuk terung di beberapa bahagian dengan garpu. Bakar di atas api dapur selama 10-15 minit atau di dalam ketuhar bersuhu 250 °C selama 35-40 minit sambil dibalikkan dengan penyepit, sehingga kulitnya hangus dan isinya lembut sepenuhnya.",
+     "kontrol": "Kulitnya sudah hangus rata dan terung menjadi kecut?",
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
      ]
     },
     {
-     "baslik": "Patlıcanı ayıkla",
-     "anlatim": "Patlıcanları kapaklı kapta 5 dakika terlet, kabuklarını soy. İçini limonlu suya al ki kararmasın. Sonra suyunu iyice sık ve bıçakla ince kıy.",
-     "kontrol": "Kabuk parçası kaldı mı, suyu sıkıldı mı?",
+     "baslik": "Kupas terung",
+     "anlatim": "Perap terung dalam bekas bertutup selama 5 minit supaya berwap, kemudian kupas kulitnya. Masukkan isinya ke dalam air berlemon supaya tidak lebam. Kemudian perah airnya betul-betul dan cincang halus dengan pisau.",
+     "kontrol": "Tiada sisa kulit tertinggal dan airnya sudah diperah kering?",
      "bak": true
     },
     {
-     "baslik": "Beğendiyi bağla",
-     "anlatim": "2 kaşık tereyağını erit, unu renk vermeden 1-2 dakika kavur. Patlıcanı ekle, 2 dakika çevir. Ilık sütü azar azar eklerken çırp. Koyulaşınca kaşarı, tuzu ve muskatı ekle.",
-     "kontrol": "Beğendi koyu ve pürüzsüz mü, kaşar eridi mi?",
-     "hedef": "koyu, pürüzsüz",
+     "baslik": "Sediakan beğendi",
+     "anlatim": "Cairkan 2 sudu mentega, tumis tepung gandum selama 1-2 minit tanpa menjadikannya perang. Masukkan terung, kacau selama 2 minit. Masukkan susu suam sedikit demi sedikit sambil dikacau dengan pemukul wayar. Apabila pekat, masukkan keju, garam, dan buah pala.",
+     "kontrol": "Puri beğendi pekat dan licin, dan keju sudah cair sepenuhnya?",
+     "hedef": "pekat, licin",
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
@@ -3293,14 +3339,15 @@
      ]
     },
     {
-     "baslik": "Tabakla",
-     "anlatim": "Beğendiyi tabağa ortası çukur olacak şekilde yay. Eti sosuyla ortasına koy, maydanozla süsle.",
-     "kontrol": "Tabağı kameraya göster.",
-     "bak": true
+     "baslik": "Hidang",
+     "anlatim": "Ratakan beğendi di atas pinggan dengan membuat sedikit lekukan di tengahnya. Letakkan daging bersama kuahnya di bahagian tengah, hiaskan dengan pasli.",
+     "kontrol": "Tunjukkan pinggan hidangan ke kamera.",
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Ocak alevinde közlerken patlıcanı maşayla çevir; elini aleve uzatma."
+    "Semasa membakar di atas api dapur, balikkan terung menggunakan penyepit; jangan dekatkan tangan ke api."
    ]
   },
   {
@@ -3465,7 +3512,8 @@
      "baslik": "Hidang dengan sos",
      "anlatim": "Pukul yogurt bersama bawang putih yang dihancurkan. Cairkan mentega, masukkan pes tomato dan kepingan cili pul biber, lalu tumis selama 30 saat. Angkat dan toskan mantı ke dalam pinggan, tuangkan yogurt dan sos mentega, kemudian taburkan pudina kering dan sumac.",
      "kontrol": "Tunjukkan pinggan ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3618,7 +3666,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Susun köfte di atas daun salad dan hidangkan bersama hirisan lemon.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ]
   },
@@ -3767,7 +3816,8 @@
      "baslik": "Sebatikan dengan mentega dan parmesan",
      "anlatim": "Tutup api. Masukkan mentega sejuk dan parmesan, lalu kacau dengan pantas dan kuat. Masukkan semula cendawan, tutup kuali dan rehatkan selama 1 minit. Sesuaikan garam dan lada hitam, hidangkan segera.",
      "kontrol": "Adakah risotto kelihatan berkilat dan berkrim? Tunjukkan pinggan ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -3923,7 +3973,8 @@
     {
      "baslik": "Hidang bersama taugeh dan kacang",
      "anlatim": "Masukkan taugeh dan hirisan daun bawang, gaul selama 30 saat. Alihkan ke pinggan, hidangkan bersama kacang tanah tumbuk dan hirisan limau.",
-     "kontrol": "Tunjukkan pinggan pada kamera."
+     "kontrol": "Tunjukkan pinggan pada kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4106,7 +4157,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Taburkan daun ketumbar dan hidang bersama nasi.",
-     "kontrol": "Tunjukkan pinggan pada kamera."
+     "kontrol": "Tunjukkan pinggan pada kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4256,7 +4308,8 @@
      "baslik": "Sedia menghidang",
      "anlatim": "Ratakan sos di atas pinggan. Letakkan ikan dengan bahagian kulit di atas supaya kekal rangup. Taburkan kucai.",
      "kontrol": "Kulit kelihatan rangup? Tunjukkan pinggan pada kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4391,7 +4444,8 @@
      "baslik": "Hiris dan hidang",
      "anlatim": "Hiris itik secara menyerong setebal 1 cm. Ratakan sos di atas pinggan, susun hirisan daging seperti kipas.",
      "kontrol": "Adakah bahagian dalamnya merah jambu sekata? Tunjukkan pinggan ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5153,7 +5207,8 @@
     {
      "baslik": "Hidang",
      "anlatim": "Masukkan pasli cincang, renjiskan sedikit minyak zaitun mentah dan hidangkan segera.",
-     "kontrol": "Tunjukkan pinggan ke kamera."
+     "kontrol": "Tunjukkan pinggan ke kamera.",
+     "foto": true
     }
    ]
   },
@@ -5279,7 +5334,8 @@
     {
      "baslik": "Hidangkan",
      "anlatim": "Hidangkan bersama nasi biasa atau nasi bulgur.",
-     "kontrol": "Tunjukkan pinggan pada kamera."
+     "kontrol": "Tunjukkan pinggan pada kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5401,7 +5457,8 @@
     {
      "baslik": "Gaul dan hidangkan",
      "anlatim": "Gaulkan timun bersama sos. Taburkan bijan dan hirisan daun bawang. Hidangkan serta-merta atau sejukkan di dalam peti sejuk selama 10 minit sebelum dihidang.",
-     "kontrol": "Tunjukkan salad pada kamera."
+     "kontrol": "Tunjukkan salad pada kamera.",
+     "foto": true
     }
    ]
   },
@@ -5551,7 +5608,8 @@
     {
      "baslik": "Hidangkan",
      "anlatim": "Hidangkan bersama daun selada. Jika diperap di dalam peti sejuk selama 15 minit, rasanya akan lebih sebati.",
-     "kontrol": "Tunjukkan pinggan pada kamera."
+     "kontrol": "Tunjukkan pinggan pada kamera.",
+     "foto": true
     }
    ]
   },
@@ -5710,7 +5768,8 @@
     {
      "baslik": "Hidangkan",
      "anlatim": "Pindahkan sayuran ke pinggan, renjiskan sos tahini dan taburkan pasli cincang.",
-     "kontrol": "Tunjukkan pinggan pada kamera."
+     "kontrol": "Tunjukkan pinggan pada kamera.",
+     "foto": true
     }
    ]
   },
@@ -6004,7 +6063,7 @@
   {
    "id": "ic-pilav",
    "baslik": "İç pilav",
-   "alt": "Kuş üzümlü, dolmalık fıstıklı, bayram sofrası pilavı",
+   "alt": "Nasi perayaan dengan kismis hitam dan kacang pain",
    "raf": "ozel",
    "raflar": [
     "turk"
@@ -6017,9 +6076,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Kalın tabanlı tencere",
-    "Süzgeç",
-    "Kâğıt havlu"
+    "Periuk bertapak tebal",
+    "Penapis",
+    "Tuala kertas"
    ],
    "alerjen": [
     "kuruyemiş",
@@ -6030,103 +6089,114 @@
    ],
    "malzemeler": [
     {
-     "ad": "baldo pirinç",
+     "ad": "beras baldo",
      "miktar": 2,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
     },
     {
-     "ad": "dolmalık fıstık",
+     "ad": "kacang pain",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
     },
     {
-     "ad": "kuş üzümü",
+     "ad": "kismis hitam",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "bawang besar",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "tereyağı",
+     "ad": "mentega",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "minyak masak",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "toz şeker",
+     "ad": "gula pasir",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "tarçın, yenibahar, karabiber",
-     "not": "yarımşar tatlı kaşığı",
-     "olcekleme": false
+     "ad": "kulit kayu manis, allspice, lada hitam",
+     "not": "setengah sudu teh setiap satu",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber"
     },
     {
-     "ad": "tuz",
+     "ad": "garam",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sıcak su ya da tavuk suyu",
+     "ad": "air panas atau sup ayam",
      "miktar": 3,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su ya da tavuk suyu"
     },
     {
-     "ad": "dereotu",
+     "ad": "daun dil",
      "miktar": 0.5,
-     "birim": "demet"
+     "birim": "demet",
+     "ad_tr": "dereotu"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Pirinci ıslat",
-     "anlatim": "Pirinci ılık tuzlu suda 20 dakika beklet, sonra suyu berraklaşana kadar yıka ve süz. Bu arada kuş üzümünü ılık suya koy.",
-     "kontrol": "Yıkama suyu berraklaştı mı?",
-     "hedef": "20 dk",
+     "baslik": "Rendam beras",
+     "anlatim": "Rendam beras dalam air suam bergaram selama 20 minit, kemudian basuh sehingga airnya jernih dan toskan. Pada masa yang sama, rendam kismis hitam dalam air suam.",
+     "kontrol": "Adakah air basuhan sudah jernih?",
+     "hedef": "20 min",
      "bekle_dk": 20,
      "bak": true
     },
     {
-     "baslik": "Fıstığı kavur",
-     "anlatim": "Tencerede yağları ısıt, fıstığı 1-2 dakika pembeleşene kadar kavur.",
-     "kontrol": "Fıstık pembeleşti mi, kararmadı mı?",
+     "baslik": "Goreng kacang pain",
+     "anlatim": "Panaskan minyak dan mentega dalam periuk, goreng kacang pain selama 1-2 minit sehingga keperangan.",
+     "kontrol": "Adakah kacang pain sudah keperangan dan tidak hangus?",
      "bak": true
     },
     {
-     "baslik": "Soğanı kavur",
-     "anlatim": "İnce doğranmış soğanı ekle, 5 dakika yumuşayıp pembeleşene kadar kavur.",
-     "kontrol": "Soğan pembeleşti mi?",
+     "baslik": "Tumis bawang",
+     "anlatim": "Masukkan bawang yang dicincang halus, tumis selama 5 minit sehingga lembut dan keperangan.",
+     "kontrol": "Adakah bawang sudah keperangan?",
      "bak": true
     },
     {
-     "baslik": "Pirinci kavur",
-     "anlatim": "Süzülmüş pirinci ekle. 3-4 dakika, taneler şeffaflaşıp birbirinden ayrılana kadar kavur.",
-     "kontrol": "Taneler şeffaflaştı mı, birbirine yapışmıyor mu?",
+     "baslik": "Goreng beras",
+     "anlatim": "Masukkan beras yang telah ditoskan. Goreng selama 3-4 minit sehingga butiran beras menjadi lut sinar dan berderai antara satu sama lain.",
+     "kontrol": "Adakah butiran beras menjadi lut sinar dan tidak melekat?",
      "bak": true
     },
     {
-     "baslik": "Baharat ve suyu ekle",
-     "anlatim": "Süzülmüş üzümü, baharatları, şekeri ve tuzu ekle, sıcak suyu dök. Kaynayınca ateşi en kısığa al, kapağı kapat. Suyunu çekene kadar 15 dakika pişir, karıştırma.",
-     "kontrol": "Ateş en kısıkta mı, kapak kapalı mı?",
-     "hedef": "15 dk",
+     "baslik": "Masukkan rempah dan air",
+     "anlatim": "Masukkan kismis yang telah ditoskan, rempah-ratus, gula dan garam, kemudian tuangkan air panas. Apabila mendidih, kecilkan api ke tahap paling rendah dan tutup periuk. Masak selama 15 minit tanpa dikacau sehingga air kering.",
+     "kontrol": "Adakah api paling kecil dan periuk bertutup rapat?",
+     "hedef": "15 min",
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
      ]
     },
     {
-     "baslik": "Demlendir",
-     "anlatim": "Ocağı kapat, kapağın altına kâğıt havlu koy, 15 dakika demlendir. Kıyılmış dereotunu ekleyip alttan üste karıştır.",
-     "kontrol": "Pilav tane tane mi? Kameraya göster.",
-     "hedef": "15 dk",
+     "baslik": "Keringkan dan rehatkan",
+     "anlatim": "Matikan api, letakkan tuala kertas di bawah penutup periuk, dan biarkan selama 15 minit. Masukkan daun dil yang dicincang lalu gaul perlahan-lahan dari bawah ke atas.",
+     "kontrol": "Adakah nasi berderai elok sebutir-sebutir? Tunjukkan pada kamera.",
+     "hedef": "15 min",
      "bekle_dk": 15,
      "bak": true
     }
@@ -6135,7 +6205,7 @@
   {
    "id": "zeytinyagli-yaprak-sarma",
    "baslik": "Zeytinyağlı yaprak sarma",
-   "alt": "İnce sarılmış, kuş üzümlü, limonlu",
+   "alt": "Digulung kemas dan nipis, bersama kismis hitam dan lemon",
    "raf": "ozel",
    "raflar": [
     "turk",
@@ -6149,10 +6219,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tencere",
-    "Tava",
-    "Tencereye sığan ters tabak",
-    "Süzgeç"
+    "Periuk lebar",
+    "Kuali leper",
+    "Pinggan terbalik yang muat di dalam periuk",
+    "Penapis"
    ],
    "alerjen": [
     "kuruyemiş"
@@ -6162,93 +6232,105 @@
    ],
    "malzemeler": [
     {
-     "ad": "salamura asma yaprağı",
+     "ad": "daun anggur jeruk",
      "miktar": 250,
      "birim": "g",
-     "not": "yaklaşık 60 yaprak"
+     "not": "kira-kira 60 helai daun",
+     "ad_tr": "salamura asma yaprağı"
     },
     {
-     "ad": "baldo pirinç",
+     "ad": "beras baldo",
      "miktar": 1.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "baldo pirinç"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "bawang besar",
      "miktar": 3,
      "birim": "adet",
-     "not": "orta boy"
+     "not": "saiz sederhana",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "minyak zaitun",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "yarısı iç için"
+     "not": "separuh untuk inti",
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "dolmalık fıstık",
+     "ad": "kacang pain",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "dolmalık fıstık"
     },
     {
-     "ad": "kuş üzümü",
+     "ad": "kismis hitam",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "kuş üzümü"
     },
     {
-     "ad": "toz şeker",
+     "ad": "gula pasir",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "tuz",
+     "ad": "garam",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "tarçın, yenibahar, karabiber, kuru nane",
-     "not": "yarımşar tatlı kaşığı",
-     "olcekleme": false
+     "ad": "kulit kayu manis, allspice, lada hitam, pudina kering",
+     "not": "setengah sudu teh setiap satu",
+     "olcekleme": false,
+     "ad_tr": "tarçın, yenibahar, karabiber, kuru nane"
     },
     {
-     "ad": "dereotu ve maydanoz",
+     "ad": "daun dil dan pasli",
      "miktar": 0.5,
      "birim": "demet",
-     "not": "her birinden"
+     "not": "secukupnya setiap satu",
+     "ad_tr": "dereotu ve maydanoz"
     },
     {
-     "ad": "limon",
+     "ad": "lemon",
      "miktar": 2,
      "birim": "adet",
-     "not": "biri suyu, biri dilim"
+     "not": "sebiji untuk jus, sebiji dihiris",
+     "ad_tr": "limon"
     },
     {
-     "ad": "sıcak su",
+     "ad": "air panas",
      "miktar": 3,
      "birim": "su bardağı",
-     "not": "1'i iç için"
+     "not": "1 cawan untuk inti",
+     "ad_tr": "sıcak su"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Yaprakları haşla",
-     "anlatim": "Salamura yaprakları bol suda yıka. Kaynar suda 2-3 dakika haşla, süzüp soğuk sudan geçir, saplarını kes.",
-     "kontrol": "Yapraklar yumuşadı mı, tuzu gitti mi?",
+     "baslik": "Celur daun anggur",
+     "anlatim": "Basuh daun anggur jeruk dengan air yang banyak. Celur dalam air mendidih selama 2-3 minit, toskan dan bilas dengan air sejuk, kemudian buang tangkainya.",
+     "kontrol": "Adakah daun sudah lembut dan rasa masinnya berkurangan?",
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
      ]
     },
     {
-     "baslik": "İç harcı pişir",
-     "anlatim": "Zeytinyağının yarısında fıstığı 1 dakika, ince doğranmış soğanı 8-10 dakika yumuşayana kadar kavur. Yıkanmış pirinci ekleyip 3 dakika çevir. Üzüm, baharatlar, şeker, tuz ve 1 su bardağı sıcak suyu ekle; kısık ateşte suyunu çekene kadar 8-10 dakika pişir. Ocaktan al, yeşillikleri ekle, ılıt.",
-     "kontrol": "Pirinç suyu çekti mi, hâlâ yarı diri mi?",
-     "hedef": "yarı pişmiş",
+     "baslik": "Masak inti",
+     "anlatim": "Gunakan separuh daripada minyak zaitun untuk menggoreng kacang pain selama 1 minit, kemudian tumis bawang yang dicincang halus selama 8-10 minit sehingga lembut. Masukkan beras yang telah dibasuh dan kacau selama 3 minit. Masukkan kismis, rempah-ratus, gula, garam, dan 1 cawan air panas; masak atas api perlahan selama 8-10 minit sehingga air kering. Angkat dari api, masukkan herba segar, dan biarkan suam.",
+     "kontrol": "Adakah beras telah menyerap air dan masih separuh masak?",
+     "hedef": "separuh masak",
      "bak": true
     },
     {
-     "baslik": "Sar",
-     "anlatim": "Yaprağı damarlı yüzü yukarıda, sapı sana bakacak şekilde koy. Sap tarafına 1 tatlı kaşığı iç koy. Alttan bir kez kapat, yanları içe katla ve parmak kalınlığında sar. Çok sıkma; pirinç şişecek.",
-     "kontrol": "Sarma parmak kalınlığında mı, yanlar kapalı mı?",
+     "baslik": "Gulung",
+     "anlatim": "Bentangkan daun dengan bahagian berurat menghadap ke atas dan tangkainya menghala ke arah anda. Letakkan 1 sudu teh inti di bahagian tangkai. Lipat bahagian bawah sekali, lipat kedua-dua sisi ke dalam, dan gulung sekemas tebal jari. Jangan gulung terlalu ketat; beras akan mengembang.",
+     "kontrol": "Adakah gulungan sebesar tebal jari dan bahagian tepinya kemas tertutup?",
      "bak": true,
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
@@ -6256,16 +6338,16 @@
      ]
     },
     {
-     "baslik": "Tencereye diz",
-     "anlatim": "Tencerenin dibine yırtık yaprakları ser. Sarmaları ek yeri altta, sıkı sıkı daire şeklinde diz. Kalan zeytinyağını ve limon suyunu gezdir, üstüne limon dilimlerini koy.",
-     "kontrol": "Sarmalar sıkı mı, ek yerleri altta mı?",
+     "baslik": "Susun dalam periuk",
+     "anlatim": "Alas dasar periuk dengan daun yang koyak. Susun gulungan sarma secara rapat dalam bentuk bulatan dengan sambungan lipatan di bahagian bawah. Renjiskan baki minyak zaitun dan jus lemon, kemudian letakkan hirisan lemon di atasnya.",
+     "kontrol": "Adakah sarma disusun rapat dan bahagian sambungan lipatan menghadap ke bawah?",
      "bak": true
     },
     {
-     "baslik": "Pişir",
-     "anlatim": "Sarmaların üstüne ters bir tabak kapat. Sıcak suyu tabağın hizasına kadar ekle. Kaynayınca ateşi kıs, kapağı kapalı suyunu çekene kadar 40-50 dakika pişir.",
-     "kontrol": "Su azaldı mı? Bir sarmayı tat: pirinç pişti mi?",
-     "hedef": "40-50 dk",
+     "baslik": "Masak",
+     "anlatim": "Tutup bahagian atas sarma dengan pinggan secara terbalik. Masukkan air panas sehingga paras pinggan. Apabila mendidih, kecilkan api dan masak dalam periuk bertutup selama 40-50 minit sehingga air kering.",
+     "kontrol": "Adakah air sudah kering? Rasa satu sarma: adakah berasnya sudah masak empuk?",
+     "hedef": "40-50 min",
      "bekle_dk": 40,
      "bak": true,
      "kurtarma": [
@@ -6273,17 +6355,17 @@
      ]
     },
     {
-     "baslik": "Soğut",
-     "anlatim": "Ocaktan al, tabağıyla birlikte tencerede soğumaya bırak. Soğuk servis et.",
-     "kontrol": "Sarmaları tabağa dizip kameraya göster.",
+     "baslik": "Sejukkan",
+     "anlatim": "Angkat dari api dan biarkan sejuk di dalam periuk bersama pinggan penindihnya. Hidangkan dalam keadaan sejuk.",
+     "kontrol": "Susun sarma di atas pinggan dan tunjukkan pada kamera.",
      "bak": true
     }
    ]
   },
   {
    "id": "ayva-receli",
-   "baslik": "Ayva reçeli",
-   "alt": "Pembe renkli, tane tane, kış kavanozu",
+   "baslik": "Jem kuins",
+   "alt": "Berwarna merah jambu, berbutir cantik, manisan balang musim sejuk",
    "raf": "kislik",
    "raflar": [],
    "seviye": "Kalfa",
@@ -6293,11 +6375,11 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş çelik tencere",
-    "Rende ya da keskin bıçak",
-    "Tülbent",
-    "Cam kavanozlar",
-    "Soğuk tabak"
+    "Periuk keluli tahan karat yang lebar",
+    "Penebuk/pemarut atau pisau tajam",
+    "Kain maslin",
+    "Balang kaca",
+    "Pinggan sejuk"
    ],
    "alerjen": [],
    "diyet": [
@@ -6305,53 +6387,58 @@
    ],
    "malzemeler": [
     {
-     "ad": "ayva",
+     "ad": "buah kuins",
      "miktar": 1,
      "birim": "kg",
-     "not": "2 büyük boy"
+     "not": "2 biji saiz besar",
+     "ad_tr": "ayva"
     },
     {
-     "ad": "toz şeker",
+     "ad": "gula pasir",
      "miktar": 4,
      "birim": "su bardağı",
-     "not": "yaklaşık 800 g"
+     "not": "kira-kira 800 g",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "su",
+     "ad": "air",
      "miktar": 2,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "su"
     },
     {
-     "ad": "limon",
+     "ad": "lemon",
      "miktar": 1,
      "birim": "adet",
-     "not": "suyu"
+     "not": "jus",
+     "ad_tr": "limon"
     },
     {
-     "ad": "karanfil",
+     "ad": "bunga cengkih",
      "miktar": 3,
      "birim": "tane",
-     "not": "isteğe bağlı"
+     "not": "pilihan",
+     "ad_tr": "karanfil"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Ayvayı doğra",
-     "anlatim": "Ayvaların tüyünü silip yıka. Kabuklarını soy, çekirdek yatağını çıkar; çekirdekleri tülbende bağla. Ayvayı kibrit çöpü inceliğinde doğra ya da iri rendele. Kararmasın diye limonlu suya al.",
-     "kontrol": "Ayva parçaları ince ve eşit mi?",
+     "baslik": "Potong buah kuins",
+     "anlatim": "Sapu bulu halus pada buah kuins dan basuh bersih. Kupas kulitnya, buang bahagian tengah bijinya; ikat biji-biji tersebut dalam kain maslin. Potong kuins nipis-nipis seperti batang mancis atau parut kasar. Masukkan ke dalam air lemon supaya tidak lebam.",
+     "kontrol": "Adakah potongan kuins nipis dan sekata?",
      "bak": true
     },
     {
-     "baslik": "Şekerle kaynat",
-     "anlatim": "Süzülmüş ayvayı, suyu, şekeri ve çekirdek tülbendini geniş tencereye al. Orta ateşte şeker eriyene kadar karıştır. Kaynayınca köpüğünü al.",
-     "kontrol": "Şeker eridi mi, köpüğü aldın mı?",
+     "baslik": "Didihkan bersama gula",
+     "anlatim": "Masukkan kuins yang telah ditoskan, air, gula, dan uncang kain maslin berisi biji ke dalam periuk lebar. Kacau di atas api sederhana sehingga gula larut. Apabila mendidih, buang buih di permukaannya.",
+     "kontrol": "Adakah gula telah larut dan buih telah dibuang?",
      "bak": true
     },
     {
-     "baslik": "Kısık ateşte pişir",
-     "anlatim": "Ateşi kıs, kapağı aralık bırak. Ara ara karıştırarak ayva pembeleşip şerbet koyulaşana kadar 60-75 dakika pişir.",
-     "kontrol": "Ayva pembeleşti mi, şerbet koyulaşıyor mu?",
-     "hedef": "60-75 dk, pembe renk",
+     "baslik": "Masak dengan api perlahan",
+     "anlatim": "Kecilkan api, biarkan penutup periuk renggang sedikit. Masak selama 60-75 minit sambil dikacau sesekali sehingga kuins bertukar merah jambu dan sirap memekat.",
+     "kontrol": "Adakah buah kuins bertukar merah jambu dan sirapnya makin pekat?",
+     "hedef": "60-75 min, warna merah jambu",
      "bekle_dk": 30,
      "bak": true,
      "kurtarma": [
@@ -6360,32 +6447,32 @@
      ]
     },
     {
-     "baslik": "Kavanozları hazırla",
-     "anlatim": "Reçel pişerken kavanozları sıcak sabunlu suyla yıka. Islakken 120 °C fırında 15 dakika beklet; kapakları 5 dakika kaynat.",
-     "kontrol": "Kavanozlar sterilize edildi mi?",
-     "hedef": "15 dk",
+     "baslik": "Sediakan balang",
+     "anlatim": "Semasa jem dimasak, basuh balang dengan air sabun panas. Semasa masih basah, masukkan ke dalam ketuhar pada suhu 120 °C selama 15 minit; rebus penutupnya selama 5 minit.",
+     "kontrol": "Adakah balang telah disterilkan?",
+     "hedef": "15 min",
      "bekle_dk": 15
     },
     {
-     "baslik": "Kıvamı kontrol et",
-     "anlatim": "Soğuk bir tabağa bir damla şerbet koy, 30 saniye bekle, parmağınla it: yüzeyi kırışıyorsa kıvam tamam. Limon suyunu ekle, 2 dakika daha kaynat, tülbendi çıkar.",
-     "kontrol": "Tabaktaki damla kırışıyor mu?",
-     "hedef": "tabakta kırışsın",
+     "baslik": "Periksa kepekatan",
+     "anlatim": "Titiskan setitis sirap ke atas pinggan sejuk, tunggu 30 saat, kemudian tolak dengan jari: jika permukaannya berkedut, kepekatannya sudah sempurna. Masukkan jus lemon, reneh selama 2 minit lagi, dan keluarkan uncang biji.",
+     "kontrol": "Adakah titisan di atas pinggan berkedut?",
+     "hedef": "berkedut di atas pinggan",
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
      ]
     },
     {
-     "baslik": "Kavanozla",
-     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
-     "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
+     "baslik": "Isi ke dalam balang",
+     "anlatim": "Tuangkan jem panas ke dalam balang panas sehingga meninggalkan ruang 1 cm di bahagian atas. Lap bibir balang dengan kain bersih, ketatkan penutup, terbalikkan balang dan biarkan sejuk.",
+     "kontrol": "Adakah bibir balang bersih dan penutupnya ketat?",
      "bak": true
     }
    ],
    "guvenlik": [
-    "Kaynayan şeker şerbeti çok yakar; tencerenin başında dikkatli ol, çocukları uzak tut.",
-    "Kapağı şişmiş, köpüren ya da küflenmiş kavanozu tüketme."
+    "Sirap gula yang mendidih sangat panas; berhati-hati di depan periuk dan jauhkan daripada kanak-kanak.",
+    "Jangan makan jika penutup balang kembung, berbuih atau berkulat."
    ]
   },
   {
@@ -6825,7 +6912,8 @@
      "baslik": "Hidangkan",
      "anlatim": "Sapukan sedikit mentega di atasnya, taburkan daun kucai. Apabila dipotong, bahagian dalamnya mestilah berkrim.",
      "kontrol": "Potong omlet, tunjukkan bahagian dalamnya pada kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [

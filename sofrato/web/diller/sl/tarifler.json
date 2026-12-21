@@ -139,7 +139,8 @@
      "baslik": "Nareži papriko in paradižnik",
      "anlatim": "Papriko nareži na tanke obročke. Paradižnik nareži na drobne kocke ali naribaj ter odstrani lupino.",
      "kontrol": "So obročki paprike tanki in koščki paradižnika drobni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži papriko",
@@ -175,7 +176,8 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Odstavi z ognja, potresi s čili kosmiči in postrezi toplo.",
-     "kontrol": "Pokaži krožnik v kamero."
+     "kontrol": "Pokaži krožnik v kamero.",
+     "foto": true
     }
    ]
   },
@@ -292,7 +294,8 @@
      "bak": true,
      "kurtarma": [
       "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepraži moko in mezgo",
@@ -451,7 +454,8 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Pokapaj z limoninim sokom ter postrezi z rukolo in rdečo čebulo.",
-     "kontrol": "Pokaži krožnik v kamero."
+     "kontrol": "Pokaži krožnik v kamero.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -573,7 +577,8 @@
      "kurtarma": [
       "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
       "Çevirirken dağılıyorsa biraz daha bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Opeci še drugo stran",
@@ -584,7 +589,8 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Postrezi z medom ali sadjem.",
-     "kontrol": "Pokaži krožnik kameri."
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ]
   },
@@ -842,8 +848,8 @@
   },
   {
    "id": "carbonara",
-   "baslik": "Spagetti carbonara",
-   "alt": "Kremasız, yumurtalı, ipeksi sos",
+   "baslik": "Špageti carbonara",
+   "alt": "Svilnata omaka brez smetane, z jajci",
    "raf": "dunya",
    "raflar": [
     "hizli"
@@ -855,10 +861,10 @@
    "renk": "#B07A2E",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Büyük tencere",
-    "Geniş tava",
-    "Kase",
-    "Maşa"
+    "Velik lonec",
+    "Velika ponev",
+    "Skleda",
+    "Kuhinjske klešče"
    ],
    "alerjen": [
     "gluten",
@@ -868,74 +874,81 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "spagetti",
+     "ad": "špageti",
      "miktar": 200,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "spagetti"
     },
     {
-     "ad": "dana füme ya da pastırma",
+     "ad": "prekajena govedina ali panceta",
      "miktar": 100,
      "birim": "g",
-     "not": "orijinali guanciale"
+     "not": "v izvirniku guanciale",
+     "ad_tr": "dana füme ya da pastırma"
     },
     {
-     "ad": "yumurta sarısı",
+     "ad": "jajčni rumenjak",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
     },
     {
-     "ad": "bütün yumurta",
+     "ad": "celo jajce",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "bütün yumurta"
     },
     {
-     "ad": "rendelenmiş pecorino ya da parmesan",
+     "ad": "nariban pekorino ali parmezan",
      "miktar": 50,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "rendelenmiş pecorino ya da parmesan"
     },
     {
-     "ad": "taze çekilmiş karabiber",
-     "not": "bol",
-     "olcekleme": false
+     "ad": "sveže mlet črni poper",
+     "not": "veliko",
+     "olcekleme": false,
+     "ad_tr": "taze çekilmiş karabiber"
     },
     {
-     "ad": "tuz",
-     "not": "makarna suyu için",
-     "olcekleme": false
+     "ad": "sol",
+     "not": "za vodo za testenine",
+     "olcekleme": false,
+     "ad_tr": "tuz"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Suyu kaynat",
-     "anlatim": "Büyük tencerede suyu kaynat ve tuzla.",
-     "kontrol": "Su fokur fokur kaynıyor mu?",
+     "baslik": "Zavri vodo",
+     "anlatim": "V velikem loncu zavri vodo in jo posoli.",
+     "kontrol": "Ali voda močno vre?",
      "bak": true
     },
     {
-     "baslik": "Sosu çırp",
-     "anlatim": "Kasede yumurta sarılarını, bütün yumurtayı ve peynirin çoğunu çırp. Bol karabiber ekle.",
-     "kontrol": "Koyu ve pürüzsüz bir krema gibi mi?",
+     "baslik": "Stepi omako",
+     "anlatim": "V skledi stepi rumenjake, celo jajce in večino sira. Dodaj veliko črnega popra.",
+     "kontrol": "Je zmes gosta in gladka kot krema?",
      "bak": true
     },
     {
-     "baslik": "Fümeyi kızart",
-     "anlatim": "Fümeyi şerit doğra. Soğuk tavaya koy, orta ateşte yağı çıkıp kenarları kıtırlaşana kadar 4-5 dakika pişir. Ocağı kapat.",
-     "kontrol": "Kenarlar kıtır mı, yanmıyor mu?",
-     "hedef": "4-5 dk",
+     "baslik": "Hrustljavo popeci meso",
+     "anlatim": "Meso nareži na trakove. Položi ga v hladno ponev in peci na srednjem ognju 4–5 minut, da spusti maščobo in se robovi hrustljavo zapečejo. Ugasni ogenj.",
+     "kontrol": "So robovi hrustljavi in niso zažgani?",
+     "hedef": "4–5 min",
      "bak": true
     },
     {
-     "baslik": "Makarnayı haşla",
-     "anlatim": "Spagettiyi paketteki süreden 1 dakika eksik haşla. Süzmeden önce 1 su bardağı makarna suyu ayır.",
-     "kontrol": "Makarna suyunu ayırdın mı?",
-     "hedef": "paket süresi - 1 dk",
+     "baslik": "Skuhaj testenine",
+     "anlatim": "Špagete kuhaj 1 minuto manj, kot piše na embalaži. Preden jih odcediš, prihrani 1 skodelico vode od testenin.",
+     "kontrol": "Si prihranil/-a vodo od testenin?",
+     "hedef": "čas z embalaže - 1 min",
      "bekle_dk": 8
     },
     {
-     "baslik": "Sosu bağla",
-     "anlatim": "Makarnayı tavaya al, ocak kapalı. 2-3 kaşık makarna suyu ekleyip karıştır. 30 saniye bekle, yumurtalı karışımı dök ve hızla karıştır. Gerekirse makarna suyuyla kremamsı kıvama getir.",
-     "kontrol": "Sos kremamsı mı? Yumurta pıhtılaşmadı mı?",
-     "hedef": "kremamsı, pütürsüz",
+     "baslik": "Poveži omako",
+     "anlatim": "Testenine prestavi v ponev z ugasnjenim ognjem. Dodaj 2–3 žlice vode od testenin in premešaj. Počakaj 30 sekund, nato vlij jajčno zmes in hitro mešaj. Po potrebi dodaj še malo vode od testenin, da dobiš kremasto teksturo.",
+     "kontrol": "Je omaka kremasta? So jajca ostala gladka in niso zakrknila?",
+     "hedef": "kremasto, gladko",
      "bak": true,
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
@@ -943,19 +956,20 @@
      ]
     },
     {
-     "baslik": "Servis et",
-     "anlatim": "Kalan peyniri ve karabiberi serp, hemen servis et.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Postrezi",
+     "anlatim": "Potresi s preostalim sirom in poprom ter takoj postrezi.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir."
+    "Jajca v omaki niso popolnoma toplotno obdelana. Za nosečnice in osebe z oslabljenim imunskim sistemom je priporočljivo, da so jajca povsem kuhana."
    ]
   },
   {
    "id": "tereyagli-antrikot",
-   "baslik": "Tereyağlı antrikot",
-   "alt": "Mühürlenmiş kabuk, istediğin pişme derecesi",
+   "baslik": "Govēji bržolni zrezek na maslu",
+   "alt": "Zapečena skorjica, stopnja zapečenosti po tvojem okusu",
    "raf": "fine",
    "raflar": [],
    "seviye": "Usta",
@@ -965,10 +979,10 @@
    "renk": "#7A2E2A",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Döküm ya da kalın tabanlı tava",
-    "Maşa",
-    "Et termometresi",
-    "Kaşık"
+    "Litoželezna ponev ali ponev z debelim dnom",
+    "Kuhinjske klešče",
+    "Kuhinjski termometer za meso",
+    "Žlica"
    ],
    "alerjen": [
     "süt"
@@ -976,58 +990,64 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "antrikot",
+     "ad": "bržolni zrezek (antrekot)",
      "miktar": 2,
      "birim": "adet",
-     "not": "2,5-3 cm kalınlıkta"
+     "not": "debeline 2,5–3 cm",
+     "ad_tr": "antrikot"
     },
     {
-     "ad": "ayçiçek ya da kanola yağı",
+     "ad": "sončnično ali repično olje",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "ayçiçek ya da kanola yağı"
     },
     {
-     "ad": "tereyağı",
+     "ad": "maslo",
      "miktar": 30,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "sarımsak",
+     "ad": "česen",
      "miktar": 2,
      "birim": "diş",
-     "not": "ezilmiş"
+     "not": "strt",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "biberiye ya da kekik",
+     "ad": "rožmarin ali timijan",
      "miktar": 2,
-     "birim": "dal"
+     "birim": "dal",
+     "ad_tr": "biberiye ya da kekik"
     },
     {
-     "ad": "iri tuz ve karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "groba sol in črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Eti hazırla",
-     "anlatim": "Etleri pişirmeden en az 20 dakika önce dolaptan çıkar. Kâğıt havluyla iyice kurula, iki yüzünü bol tuzla.",
-     "kontrol": "Etlerin yüzeyi kuru mu?",
-     "hedef": "en az 20 dk",
+     "baslik": "Pripravi meso",
+     "anlatim": "Meso vzemi iz hladilnika vsaj 20 minut pred peko. Dobro ga osuši s papirnato brisačo in obe strani radodarno posoli.",
+     "kontrol": "Je površina mesa suha?",
+     "hedef": "vsaj 20 min",
      "bekle_dk": 20,
      "bak": true
     },
     {
-     "baslik": "Tavayı kızdır",
-     "anlatim": "Tavayı yüksek ateşte iyice ısıt, yağı ekle. Yağ dalgalanıp ince duman çıkınca hazır.",
-     "kontrol": "Yağ dalgalanıyor mu, ince duman var mı?",
+     "baslik": "Močno segrej ponev",
+     "anlatim": "Ponev močno segrej na močnem ognju, nato dodaj olje. Ko se olje naguba in začne rahlo kaditi, je pripravljeno.",
+     "kontrol": "Se olje guba in rahlo kadi?",
      "bak": true
     },
     {
-     "baslik": "Eti mühürle",
-     "anlatim": "Etleri tavaya koy ve 2-3 dakika hiç oynatma. Altı koyu kahverengi kabuk bağlayınca çevir, diğer yüzünü 2 dakika pişir.",
-     "kontrol": "Kabuk koyu ve eşit mi?",
-     "hedef": "koyu kabuk",
+     "baslik": "Popeci meso",
+     "anlatim": "Meso položi v ponev in ga 2–3 minute ne premikaj. Ko se na spodnji strani naredi temno rjava skorjica, ga obrni in peci še 2 minuti.",
+     "kontrol": "Je skorjica enakomerna in temno rjava?",
+     "hedef": "temno rjava skorjica",
      "bak": true,
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
@@ -1035,36 +1055,36 @@
      ]
     },
     {
-     "baslik": "Tereyağıyla ıslat",
-     "anlatim": "Ateşi orta seviyeye al. Tereyağı, sarımsak ve biberiyeyi ekle. Tavayı hafif eğ, köpüren tereyağını kaşıkla 1-2 dakika etin üstüne dök.",
-     "kontrol": "Tereyağı köpürüyor ama yanmıyor mu?",
+     "baslik": "Prelivaj z maslom",
+     "anlatim": "Ogenj zmanjšaj na srednjo moč. Dodaj maslo, česen in rožmarin. Ponev rahlo nagni ter peneče maslo z žlico 1–2 minuti polivaj čez meso.",
+     "kontrol": "Se maslo peni, vendar se ne žge?",
      "bak": true
     },
     {
-     "baslik": "Derecesini ölç",
-     "anlatim": "Termometreyi etin en kalın yerine yandan sok. Orta az pişmiş 52-55 °C, orta pişmiş 57-60 °C, tam pişmiş 63 °C ve üstü. İstediğin dereceye gelince tavadan al.",
-     "kontrol": "Termometre kaç gösteriyor?",
-     "hedef": "istenen °C",
+     "baslik": "Izmeri temperaturo",
+     "anlatim": "Termometer od strani vstavi v najdebelejši del mesa. Srednje surovo (medium rare) 52–55 °C, srednje pečeno (medium) 57–60 °C, dobro pečeno (well done) 63 °C in več. Ko doseže želeno temperaturo, ga vzemi iz ponve.",
+     "kontrol": "Koliko kaže termometer?",
+     "hedef": "želena °C",
      "bak": true
     },
     {
-     "baslik": "Dinlendir ve dilimle",
-     "anlatim": "Etleri tabağa al, 5 dakika dinlendir. Sonra liflerine dik dilimle.",
-     "kontrol": "Kesiti kameraya göster.",
-     "hedef": "5 dk",
+     "baslik": "Pusti počivati in nareži",
+     "anlatim": "Meso prestavi na krožnik in pusti počivati 5 minut. Nato ga nareži prečno na vlakna.",
+     "kontrol": "Pokaži prerez kameri.",
+     "hedef": "5 min",
      "bekle_dk": 5,
      "bak": true
     }
    ],
    "guvenlik": [
-    "Pişme derecesi görüntüden tahmin edilmez; termometre kullanılır. Güvenli öneri en az 63 °C'dir.",
-    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+    "Stopnje zapečenosti ne ocenjujemo na oko; uporabi termometer. Varno priporočilo je vsaj 63 °C.",
+    "Če se vroče olje vname, ga ne gasi z vodo: pokrij s pokrovko in ugasni štedilnik."
    ]
   },
   {
    "id": "tiramisu-bardak",
-   "baslik": "Bardakta tiramisu",
-   "alt": "Yumurtasız, mascarponeli, 4 bardak",
+   "baslik": "Tiramisu v kozarcu",
+   "alt": "Brez jajc, z maskarponejem, za 4 kozarce",
    "raf": "tatli",
    "raflar": [
     "viral",
@@ -1077,11 +1097,11 @@
    "renk": "#6B4A35",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Mikser",
-    "İki kase",
-    "Spatula",
-    "4 bardak ya da kâse",
-    "İnce elek"
+    "Ročni mešalnik",
+    "Dve skledi",
+    "Lopatka",
+    "4 kozarci ali skodelice",
+    "Drobno cedilo"
    ],
    "alerjen": [
     "süt",
@@ -1093,85 +1113,91 @@
    ],
    "malzemeler": [
     {
-     "ad": "mascarpone",
+     "ad": "maskarpone",
      "miktar": 250,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "mascarpone"
     },
     {
-     "ad": "soğuk sıvı krema",
+     "ad": "hladna sladka smetana",
      "miktar": 200,
-     "birim": "ml"
+     "birim": "ml",
+     "ad_tr": "soğuk sıvı krema"
     },
     {
-     "ad": "pudra şekeri",
+     "ad": "sladkor v prahu",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "pudra şekeri"
     },
     {
-     "ad": "demli espresso ya da sert kahve",
+     "ad": "močan espresso ali močna kava",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "soğumuş"
+     "not": "ohlajena",
+     "ad_tr": "demli espresso ya da sert kahve"
     },
     {
-     "ad": "kedi dili bisküvi",
+     "ad": "otroški piškoti (savoiardi)",
      "miktar": 12,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kedi dili bisküvi"
     },
     {
-     "ad": "kakao",
-     "not": "servis için",
-     "olcekleme": false
+     "ad": "kakav",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "kakao"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Kahveyi soğut",
-     "anlatim": "Kahveyi hazırla ve tamamen soğut. Sıcak kahve bisküviyi dağıtır.",
-     "kontrol": "Kahve soğudu mu?"
+     "baslik": "Ohladi kavo",
+     "anlatim": "Pripravi kavo in jo popolnoma ohladi. Vroča kava bi razmočila piškote.",
+     "kontrol": "Se je kava ohladila?"
     },
     {
-     "baslik": "Kremayı çırp",
-     "anlatim": "Soğuk kremayı mikserle yumuşak tepe oluşana kadar çırp.",
-     "kontrol": "Teli kaldırınca tepenin ucu hafif eğiliyor mu?",
-     "hedef": "yumuşak tepe",
+     "baslik": "Stepi smetano",
+     "anlatim": "Hladno sladko smetano stepi z mešalnikom do mehkih vrhov.",
+     "kontrol": "Ko dvigneš metlico, se vrh rahlo upogne?",
+     "hedef": "mehki vrhovi",
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
      ]
     },
     {
-     "baslik": "Mascarponeyi kat",
-     "anlatim": "Başka bir kasede mascarpone ve pudra şekerini spatulayla pürüzsüz olana kadar karıştır. Çırpılmış kremayı iki seferde, söndürmeden kat.",
-     "kontrol": "Karışım pürüzsüz ve hafif mi?",
+     "baslik": "Vmešaj maskarpone",
+     "anlatim": "V drugi skledi z lopatko gladko zmešaj maskarpone in sladkor v prahu. V dveh delih nežno vmešaj stepeno smetano, da ostane zračna.",
+     "kontrol": "Je zmes gladka in rahla?",
      "bak": true
     },
     {
-     "baslik": "Bisküvileri ıslat",
-     "anlatim": "Bisküvileri kahveye 1-2 saniye batır, hemen çıkar. Bardakların dibine diz.",
-     "kontrol": "Bisküviler sırılsıklam olmadı mı?",
+     "baslik": "Pomoči piškote",
+     "anlatim": "Piškote za 1–2 sekundi pomoči v kavo in jih takoj vzemi ven. Položi jih na dno kozarcev.",
+     "kontrol": "Pazi, da piškoti niso preveč premočeni.",
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
      ]
     },
     {
-     "baslik": "Katları kur",
-     "anlatim": "Üstüne krema koy, bir kat daha bisküvi ve krema ile bitir.",
-     "kontrol": "Katlar düzgün mü?",
+     "baslik": "Sestavi plasti",
+     "anlatim": "Čez dodaj kremo, nato še eno plast piškotov in zaključi s kremo.",
+     "kontrol": "So plasti lepo razporejene?",
      "bak": true
     },
     {
-     "baslik": "Dinlendir",
-     "anlatim": "Buzdolabında en az 4 saat dinlendir. Servisten önce kakaoyu elekten serp.",
-     "kontrol": "Bardakları kameraya göster."
+     "baslik": "Ohladi",
+     "anlatim": "Pusti v hladilniku vsaj 4 ure. Pred postrežbo skozi cedilo potresi s kakavom.",
+     "kontrol": "Pokaži kozarce kameri."
     }
    ]
   },
   {
    "id": "sogan-dograma",
-   "baslik": "Soğan doğrama",
-   "alt": "Şef gibi küp küp, parmakları koruyarak",
+   "baslik": "Rezanje čebule",
+   "alt": "Na kocke kot pravi chef in varno za prste",
    "raf": "okul",
    "raflar": [],
    "seviye": "Çırak",
@@ -1181,9 +1207,9 @@
    "renk": "#5E7A3A",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Keskin şef bıçağı",
-    "Kesme tahtası",
-    "Nemli bez"
+    "Oster kuharski nož",
+    "Kuhinjska deska",
+    "Vlažna krpa"
    ],
    "alerjen": [],
    "diyet": [
@@ -1191,60 +1217,62 @@
    ],
    "malzemeler": [
     {
-     "ad": "kuru soğan",
+     "ad": "čebula",
      "miktar": 1,
      "birim": "adet",
-     "olcekleme": false
+     "olcekleme": false,
+     "ad_tr": "kuru soğan"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Tahtayı sabitle",
-     "anlatim": "Tahtanın altına nemli bir bez koy ki kaymasın. Bıçağın keskin olsun; kör bıçak kayar ve keser.",
-     "kontrol": "Tahta sabit mi, kaymıyor mu?",
+     "baslik": "Stabiliziraj desko",
+     "anlatim": "Pod desko položi vlažno krpo, da ne bo drsela. Poskrbi, da je nož oster; top nož hitro zdrsne in te lahko poreže.",
+     "kontrol": "Je deska stabilna in ne drsi?",
      "bak": true
     },
     {
-     "baslik": "İkiye böl ve soy",
-     "anlatim": "Soğanın sap ucunu kes, kök ucunu bırak. Kökten uca ikiye böl, kabuğunu soy.",
-     "kontrol": "Kök ucu duruyor mu?",
+     "baslik": "Prepolovi in olupi",
+     "anlatim": "Odreži vrh čebule, koreninski del pa pusti cel. Čebulo prereži na pol od korenine do vrha in jo olupi.",
+     "kontrol": "Je koreninski del še vedno cel?",
      "bak": true
     },
     {
-     "baslik": "Pençe tutuşu",
-     "anlatim": "Diğer elinin parmak uçlarını içe kıvır; boğumların bıçağa yol göstersin. Başparmağını parmakların arkasında tut.",
-     "kontrol": "Parmak uçları içe kıvrık mı?",
+     "baslik": "Prijem s »krempljem«",
+     "anlatim": "Konice prstov druge roke spodvij navznoter, tako da členki vodijo rezilo noža. Palec imej vedno skrit za ostalimi prsti.",
+     "kontrol": "So konice prstov spodvite navznoter?",
+     "bak": true,
+     "foto": true
+    },
+    {
+     "baslik": "Navpični rezi",
+     "anlatim": "Polovico čebule položi s plosko stranjo navzdol. Naredi tanke navpične reze vse do korenine, vendar pazi, da je ne prerežeš.",
+     "kontrol": "So rezi enakomerni in je korenina ostala cela?",
      "bak": true
     },
     {
-     "baslik": "Dikey kesikler",
-     "anlatim": "Yarım soğanı düz yüzü altta olacak şekilde koy. Köke kadar ama kökü kesmeden ince dikey kesikler at.",
-     "kontrol": "Kesikler eşit aralıklı mı, kök bütün mü?",
+     "baslik": "Nareži na kocke",
+     "anlatim": "Sedaj reži pravokotno na prejšnje zareze, od vrha proti korenini, da nastanejo drobne kocke. Ko prideš do korenine, se ustavi.",
+     "kontrol": "So kocke približno enake velikosti?",
+     "hedef": "enakomerne kocke",
      "bak": true
     },
     {
-     "baslik": "Küp küp doğra",
-     "anlatim": "Şimdi kesiklere dik olarak, uçtan köke doğru ince dilimle; küçük küpler düşecek. Köke gelince dur.",
-     "kontrol": "Küpler aşağı yukarı aynı boyda mı?",
-     "hedef": "eşit küpler",
-     "bak": true
-    },
-    {
-     "baslik": "Sonucu göster",
-     "anlatim": "Doğradığın soğanı kameraya yakın göster; şef boyutlarına baksın.",
-     "kontrol": "Parçaların boyu eşit mi?",
+     "baslik": "Pokaži rezultat",
+     "anlatim": "Sesekljano čebulo približaj kameri, da chef preveri velikost koščkov.",
+     "kontrol": "So koščki enakomerne velikosti?",
      "bak": true
     }
    ],
    "guvenlik": [
-    "Parmak uçlarını hiçbir zaman bıçağın önüne uzatma.",
-    "Düşen bıçağı tutmaya çalışma; geri çekil."
+    "Konic prstov nikoli ne steguj pred rezilo noža.",
+    "Padajočega noža nikoli ne poskušaj ujeti; stopi korak nazaj."
    ]
   },
   {
    "id": "spoonful",
    "baslik": "Spoonful",
-   "alt": "Kakaolu kek, muhallebi ve ganaj: kaşık kaşık katmanlı tatlı",
+   "alt": "Kakavov biskvit, krema in ganaš: večplastna sladica na žlico",
    "raf": "viral",
    "raflar": [
     "tatli"
@@ -1257,11 +1285,11 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "20x30 cm borcam",
-    "Mikser ya da çırpma teli",
-    "Orta boy tencere",
-    "Isıya dayanıklı kase"
+    "Pečica",
+    "Pekač iz jenskem stekla (20x30 cm)",
+    "Mešalnik ali ročna metlica",
+    "Srednje velika kozica",
+    "Toplotno odporna skleda"
    ],
    "alerjen": [
     "gluten",
@@ -1273,122 +1301,139 @@
    ],
    "malzemeler": [
     {
-     "ad": "yumurta",
+     "ad": "jajce",
      "miktar": 3,
      "birim": "adet",
-     "not": "kek için"
+     "not": "za biskvit",
+     "ad_tr": "yumurta"
     },
     {
-     "ad": "toz şeker",
+     "ad": "sladkor",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "kek için"
+     "not": "za biskvit",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "süt",
+     "ad": "mleko",
      "miktar": 0.5,
      "birim": "su bardağı",
-     "not": "kek için"
+     "not": "za biskvit",
+     "ad_tr": "süt"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "rastlinsko olje",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "un",
+     "ad": "moka",
      "miktar": 1.5,
      "birim": "su bardağı",
-     "not": "kek için"
+     "not": "za biskvit",
+     "ad_tr": "un"
     },
     {
-     "ad": "kakao",
-     "miktar": 3,
-     "birim": "yemek kaşığı"
-    },
-    {
-     "ad": "kabartma tozu",
-     "miktar": 1,
-     "birim": "paket"
-    },
-    {
-     "ad": "süt",
-     "miktar": 4,
-     "birim": "su bardağı",
-     "not": "muhallebi için"
-    },
-    {
-     "ad": "toz şeker",
-     "miktar": 0.75,
-     "birim": "su bardağı",
-     "not": "muhallebi için"
-    },
-    {
-     "ad": "un",
+     "ad": "kakav v prahu",
      "miktar": 3,
      "birim": "yemek kaşığı",
-     "not": "muhallebi için"
+     "ad_tr": "kakao"
     },
     {
-     "ad": "mısır nişastası",
+     "ad": "pecilni prašek",
+     "miktar": 1,
+     "birim": "paket",
+     "ad_tr": "kabartma tozu"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 4,
+     "birim": "su bardağı",
+     "not": "za kremo",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sladkor",
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "not": "za kremo",
+     "ad_tr": "toz şeker"
+    },
+    {
+     "ad": "moka",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "not": "za kremo",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "koruzni škrob",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
     },
     {
-     "ad": "yumurta sarısı",
+     "ad": "jajčni rumenjak",
      "miktar": 1,
      "birim": "adet",
-     "not": "muhallebi için"
+     "not": "za kremo",
+     "ad_tr": "yumurta sarısı"
     },
     {
-     "ad": "tereyağı",
+     "ad": "maslo",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "vanilin",
+     "ad": "vanilin sladkor",
      "miktar": 1,
-     "birim": "paket"
+     "birim": "paket",
+     "ad_tr": "vanilin"
     },
     {
-     "ad": "soğuk süt",
+     "ad": "hladno mleko",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "keki ıslatmak için"
+     "not": "za navlažitev biskvita",
+     "ad_tr": "soğuk süt"
     },
     {
-     "ad": "bitter çikolata",
+     "ad": "temna čokolada",
      "miktar": 200,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "bitter çikolata"
     },
     {
-     "ad": "sıvı krema",
+     "ad": "sladka smetana",
      "miktar": 200,
-     "birim": "ml"
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Yumurta ve şekeri çırp",
-     "anlatim": "Fırını 170 °C'ye ısıt. Yumurtaları ve şekeri açık renk alıp köpük köpük olana kadar 4-5 dakika çırp.",
-     "kontrol": "Karışım açık renkli ve köpüklü mü?",
-     "hedef": "4-5 dk, açık renk",
+     "baslik": "Stepi jajca in sladkor",
+     "anlatim": "Pečico segrej na 170 °C. Jajca in sladkor stepaj 4–5 minut, da zmes postane svetla in penasta.",
+     "kontrol": "Je zmes svetle barve in penasta?",
+     "hedef": "4–5 min, svetla barva",
      "bak": true
     },
     {
-     "baslik": "Kek harcını tamamla",
-     "anlatim": "Sütü ve yağı ekleyip karıştır. Un, kakao ve kabartma tozunu eleyerek ekle, kaşıkla topak kalmayana kadar karıştır. Yağlanmış borcama dök.",
-     "kontrol": "Harç topaksız ve akışkan mı?",
+     "baslik": "Dokončaj maso za biskvit",
+     "anlatim": "Dodaj mleko in olje ter premešaj. Presej moko, kakav in pecilni prašek ter z žlico mešaj, da ni več grudic. Prelij v namaščen pekač.",
+     "kontrol": "Je masa gladka in tekoča?",
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
      ]
     },
     {
-     "baslik": "Keki pişir",
-     "anlatim": "170 °C'de 25-30 dakika pişir. Ortasına batırdığın kürdan kuru çıkınca hazır. Fırından alıp ılımaya bırak.",
-     "kontrol": "Kürdan kuru çıkıyor mu?",
-     "hedef": "25-30 dk",
+     "baslik": "Speci biskvit",
+     "anlatim": "Peci pri 170 °C 25–30 minut. Ko zobotrebec, ki ga zapičiš v sredino, ostane suh, je pečen. Vzemi iz pečice in pusti, da se nekoliko ohladi.",
+     "kontrol": "Pride zobotrebec čist iz biskvita?",
+     "hedef": "25–30 min",
      "bekle_dk": 25,
      "bak": true,
      "kurtarma": [
@@ -1396,10 +1441,10 @@
      ]
     },
     {
-     "baslik": "Muhallebiyi pişir",
-     "anlatim": "Tencerede süt, şeker, un, nişasta ve yumurta sarısını soğukken çırp. Orta ateşte sürekli karıştırarak, koyulaşıp kabarcık atana kadar 8-10 dakika pişir. Ocaktan alıp tereyağı ve vanilini ekle.",
-     "kontrol": "Muhallebi kaşığın arkasını kaplıyor mu, pütür var mı?",
-     "hedef": "kaşığı kaplasın",
+     "baslik": "Skuhaj kremo",
+     "anlatim": "V kozici z metlico zmešaj hladno mleko, sladkor, moko, škrob in rumenjak. Kuhaj na srednjem ognju ob nenehnem mešanju 8–10 minut, da se zgosti in začne brbotati. Odstavi z ognja ter vmešaj maslo in vanilin sladkor.",
+     "kontrol": "Ali krema lepo prekrije hrbtno stran žlice in je brez grudic?",
+     "hedef": "da prekrije žlico",
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
@@ -1407,16 +1452,16 @@
      ]
     },
     {
-     "baslik": "Keki ıslat ve muhallebiyi dök",
-     "anlatim": "Ilık keki borcamda bırak, üstüne soğuk sütü kaşıkla eşit gezdir. Sıcak muhallebiyi hemen üstüne döküp spatulayla düzelt.",
-     "kontrol": "Kek her yerden ıslandı mı, muhallebi düz mü?",
+     "baslik": "Navlaži biskvit in prelij s kremo",
+     "anlatim": "Mlačen biskvit pusti v pekaču in ga z žlico enakomerno prelij s hladnim mlekom. Takoj čez prelij vročo kremo in jo poravnaj z lopatko.",
+     "kontrol": "Je biskvit povsod navlažen in krema lepo poravnana?",
      "bak": true
     },
     {
-     "baslik": "Ganajı hazırla",
-     "anlatim": "Çikolatayı doğrayıp kaseye al. Kremayı kenarları fokurdayana kadar ısıt, kaynatma. Çikolatanın üstüne dök, 2 dakika dokunmadan beklet, sonra ortadan dışa doğru yavaşça karıştır.",
-     "kontrol": "Ganaj parlak ve pürüzsüz mü?",
-     "hedef": "parlak, pürüzsüz",
+     "baslik": "Pripravi ganaš",
+     "anlatim": "Čokolado nasekljaj in stresi v skledo. Smetano segrevaj le toliko, da ob robovih rahlo zabr bota, vendar ne sme zavreti. Prelij jo čez čokolado, pusti pri miru 2 minuti, nato pa počasi mešaj od sredine navzven.",
+     "kontrol": "Je ganaš svetleč in povsem gladek?",
+     "hedef": "svetleč, gladek",
      "bak": true,
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
@@ -1424,21 +1469,22 @@
      ]
     },
     {
-     "baslik": "Ganajı dök ve dinlendir",
-     "anlatim": "Ganajı muhallebinin üstüne dök, borcamı sallayarak yay. Oda sıcaklığına gelince buzdolabına koy. En az 3 saat dinlenince kaşıkla servis et.",
-     "kontrol": "Ganaj tüm yüzeyi kapladı mı? Borcamı kameraya göster.",
-     "hedef": "en az 3 saat dolapta",
-     "bak": true
+     "baslik": "Prelij z ganašem in ohladi",
+     "anlatim": "Ganaš prelij čez kremo in pekač narahlo potresi, da se enakomerno razporedi. Ko se ohladi na sobno temperaturo, postavi v hladilnik. Po vsaj 3 urah hlajenja postrezi z žlico.",
+     "kontrol": "Ali ganaš prekriva celotno površino? Pokaži pekač kameri.",
+     "hedef": "vsaj 3 ure v hladilniku",
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar."
+    "Ko vlivaš vročo smetano in kremo, ju vlivaj stran od sebe; brizgi lahko povzročijo opekline."
    ]
   },
   {
    "id": "balli-susamli-tavuk",
-   "baslik": "Ballı susamlı tavuk",
-   "alt": "Çıtır kaplamalı, parlak soslu, 25 dakikada",
+   "baslik": "Piščanec z medom in sezamom",
+   "alt": "Hrustljava skorjica, svetleča omaka, v 25 minutah",
    "raf": "viral",
    "raflar": [
     "hizli",
@@ -1452,9 +1498,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tava",
-    "Kase",
-    "Kâğıt havlu"
+    "Velika ponev",
+    "Skleda",
+    "Papirnate brisače"
    ],
    "alerjen": [
     "susam",
@@ -1464,84 +1510,96 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "tavuk göğsü",
+     "ad": "piščančje prsi",
      "miktar": 400,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
     },
     {
-     "ad": "mısır nişastası",
+     "ad": "koruzni škrob",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "mısır nişastası"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "rastlinsko olje",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "sarımsak",
+     "ad": "česen",
      "miktar": 2,
      "birim": "diş",
-     "not": "rendelenmiş"
+     "not": "nariban",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "bal",
+     "ad": "med",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "bal"
     },
     {
-     "ad": "soya sosu",
+     "ad": "sojina omaka",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
     },
     {
-     "ad": "elma sirkesi",
+     "ad": "jabolčni kis",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma sirkesi"
     },
     {
-     "ad": "su",
+     "ad": "voda",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "su"
     },
     {
-     "ad": "susam",
+     "ad": "sezam",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "susam"
     },
     {
-     "ad": "taze soğan",
+     "ad": "mlada čebula",
      "miktar": 2,
-     "birim": "dal"
+     "birim": "dal",
+     "ad_tr": "taze soğan"
     },
     {
-     "ad": "tuz, karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "sol, črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber"
     },
     {
-     "ad": "pilav ya da erişte",
-     "not": "servis için, isteğe bağlı",
-     "olcekleme": false
+     "ad": "riž ali rezanci",
+     "not": "za postrežbo, po želji",
+     "olcekleme": false,
+     "ad_tr": "pilav ya da erişte"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Tavuğu doğra ve kapla",
-     "anlatim": "Tavuğu 2-3 cm küp doğra, kâğıt havluyla kurula. Tuz, karabiber ve nişastayla her parça ince kaplanana kadar karıştır.",
-     "kontrol": "Her parça ince ve eşit kaplandı mı, kuru nişasta topağı kaldı mı?",
+     "baslik": "Nareži in obloži piščanca",
+     "anlatim": "Piščanca nareži na 2–3 cm velike kocke in popivnaj s papirnato brisačo. Zmešaj s soljo, poprom in škrobom, da je vsak kos enakomerno in na tanko obložen.",
+     "kontrol": "Je vsak kos tanko in enakomerno obložen, so kje ostale suhe grudice škroba?",
      "bak": true
     },
     {
-     "baslik": "Sosu hazırla",
-     "anlatim": "Kasede bal, soya sosu, sirke, sarımsak ve suyu karıştır.",
-     "kontrol": "Bal eridi mi, sos akışkan mı?"
+     "baslik": "Pripravi omako",
+     "anlatim": "V skledi zmešaj med, sojino omako, kis, česen in vodo.",
+     "kontrol": "Se je med raztopil, je omaka tekoča?"
     },
     {
-     "baslik": "Tavuğu kızart",
-     "anlatim": "Tavayı orta-yüksek ateşte ısıt, yağı ekle. Tavuğu tek kat diz, 3 dakika oynatmadan pişir. Çevir, 2-3 dakika daha pişir. Tava kalabalıksa iki seferde pişir.",
-     "kontrol": "Parçalar altın rengi mi, tava kalabalık değil mi?",
-     "hedef": "altın rengi, 5-6 dk",
+     "baslik": "Opeci piščanca",
+     "anlatim": "Ponev segrej na srednje močnem do močnem ognju in dodaj olje. Piščanca razporedi v eni plasti in ga peci 3 minute, ne da bi ga premikal. Obrni in peci še 2–3 minute. Če je v ponvi gneča, peci v dveh rundah.",
+     "kontrol": "So kosi zlato rjavi, ponev ni preveč napolnjena?",
+     "hedef": "zlato rjavo, 5–6 min",
      "bak": true,
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
@@ -1549,9 +1607,9 @@
      ]
     },
     {
-     "baslik": "Pişmeyi kontrol et",
-     "anlatim": "En kalın parçayı ikiye kes: içi bembeyaz, suyu berrak olmalı. Termometre varsa 74 °C.",
-     "kontrol": "Kesitte pembe yer var mı?",
+     "baslik": "Preveri, ali je pečeno",
+     "anlatim": "Najdebelejši kos prereži na pol: notranjost mora biti popolnoma bela, mesni sok pa bister. Če imaš termometer, mora kazati 74 °C.",
+     "kontrol": "Je prerez kje še rožnat?",
      "hedef": "74 °C",
      "bak": true,
      "kurtarma": [
@@ -1559,10 +1617,10 @@
      ]
     },
     {
-     "baslik": "Sosla parlat",
-     "anlatim": "Ateşi orta seviyeye al. Sosu tavaya dök, 1-2 dakika karıştırarak sos koyulaşıp tavuğu parlak bir kat gibi sarana kadar pişir.",
-     "kontrol": "Sos koyulaşıp tavuğa yapıştı mı?",
-     "hedef": "parlak, koyu sos",
+     "baslik": "Glazura z omako",
+     "anlatim": "Zmanjšaj ogenj na srednjo moč. V ponev vlij omako in med mešanjem kuhaj 1–2 minuti, da se zgosti in se kot svetleč plašč oprime piščanca.",
+     "kontrol": "Se je omaka zgostila in lepo oprime piščanca?",
+     "hedef": "svetleča, gosta omaka",
      "bak": true,
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
@@ -1570,14 +1628,15 @@
      ]
     },
     {
-     "baslik": "Susamla servis et",
-     "anlatim": "Susamı serp, taze soğanı ince doğrayıp üstüne ekle. Pilav ya da erişteyle hemen servis et.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Potresi s sezamom in postrezi",
+     "anlatim": "Potresi s sezamom, na drobno nareži mlado čebulo in jo dodaj na vrh. Takoj postrezi z rižem ali rezanci.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Tavuk tam pişmeli: en kalın yerinde 74 °C, kesitte pembe kalmamalı.",
-    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+    "Piščanec mora biti popolnoma pečen: v najdebelejšem delu 74 °C, prerez ne sme biti rožnat.",
+    "Deske in noža, ki sta se dotaknila surovega piščanca, ne uporabljaj za rezanje zelenjave brez predhodnega pranja."
    ]
   },
   {
@@ -2015,7 +2074,8 @@
      "anlatim": "Odstavi z ognja in pusti počivati 10 minut. Postrezi s turškim rižem in kislo zelenjavo (turşu).",
      "kontrol": "Pokaži krožnik kameri.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2565,7 +2625,8 @@
      "baslik": "Odcedi in postrezi",
      "anlatim": "Ocvrte pišije položi na papirnate brisače in postrezi tople.",
      "kontrol": "Enega prelomi na pol in pokaži notranjost kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3281,7 +3342,8 @@
      "baslik": "Postrezi",
      "anlatim": "Na krožnik razporedi pire iz jajčevcev in v sredini naredi vdolbino. Na sredino položi meso z omako ter okrasi s peteršiljem.",
      "kontrol": "Pokaži krožnik kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3450,7 +3512,8 @@
      "baslik": "Postrezi z omako",
      "anlatim": "Jogurt zmešaj s strtim česnom. Stopi maslo, dodaj paradižnikov koncentrat ter kosmiče čilija in praži 30 sekund. Odcejene mantıje naloži na krožnike, prelij z jogurtom in masleno omako ter posuj z neto in sumakom.",
      "kontrol": "Pokaži krožnik kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3603,7 +3666,8 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Polpete položi na liste solate in postrezi z rezino limone.",
-     "kontrol": "Pokaži krožnik kameri."
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ]
   },
@@ -3752,7 +3816,8 @@
      "baslik": "Poveži z maslom in parmezanom",
      "anlatim": "Odstavi z ognja. Dodaj hladno maslo in parmezan ter močno premešaj. Vmešaj gobe, pokrij s pokrovko in pusti počivati 1 minuto. Po okusu dodaj sol in poper ter takoj postrezi.",
      "kontrol": "Je rižota sijoča in kremasta? Pokaži krožnik kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -3908,7 +3973,8 @@
     {
      "baslik": "Postrezi s kalčki in arašidi",
      "anlatim": "Dodaj fižolove kalčke in narezano mlado čebulo ter praži z mešanjem še 30 sekund. Preloži na krožnik ter postrezi z zdrobljenimi arašidi in krhljem limone.",
-     "kontrol": "Pokaži krožnik kameri."
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4091,7 +4157,8 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Potresi s koriandrom in postrezi z rižem.",
-     "kontrol": "Pokaži krožnik kameri."
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4241,7 +4308,8 @@
      "baslik": "Postrezi",
      "anlatim": "Omako razporedi po krožniku. Ribo položi s kožo navzgor, da se koža ne razmoči. Potresi z drobnjakom.",
      "kontrol": "Je koža videti hrustljava? Pokaži krožnik kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4376,7 +4444,8 @@
      "baslik": "Nareži in postrezi",
      "anlatim": "Račje prsi poševno nareži na 1 cm debele rezine. Omako razlij po krožniku in rezine razporedi v pahljačo.",
      "kontrol": "Je prerez enakomerno rožnat? Pokaži krožnik kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5138,14 +5207,15 @@
     {
      "baslik": "Postrezi",
      "anlatim": "Vmešaj sesekljan peteršilj, pokapaj s kančkom surovega oljčnega olja in takoj postrezi.",
-     "kontrol": "Pokaži krožnik kameri."
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ]
   },
   {
    "id": "tavuk-sote",
-   "baslik": "Tavuk sote",
-   "alt": "Biberli, domatesli, 25 dakikada",
+   "baslik": "Piščančji sote",
+   "alt": "S papriko in paradižnikom, v 25 minutah",
    "raf": "hizli",
    "raflar": [
     "ev"
@@ -5158,9 +5228,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tava",
-    "Kesme tahtası",
-    "Kâğıt havlu"
+    "Velika ponev",
+    "Deska za rezanje",
+    "Papirnate brisače"
    ],
    "alerjen": [
     "süt"
@@ -5168,84 +5238,93 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "tavuk göğsü",
+     "ad": "piščančje prsi",
      "miktar": 500,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tavuk göğsü"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "čebula",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "kapya biber",
+     "ad": "rdeča paprika (kapija)",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kapya biber"
     },
     {
-     "ad": "sivri biber",
+     "ad": "podolgovata zelena paprika",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "sivri biber"
     },
     {
-     "ad": "olgun domates",
+     "ad": "zrel paradižnik",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "olgun domates"
     },
     {
-     "ad": "sarımsak",
+     "ad": "česen",
      "miktar": 2,
-     "birim": "diş"
+     "birim": "diş",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "rastlinsko olje",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "tereyağı",
+     "ad": "maslo",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "tuz, karabiber, kekik, pul biber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "sol, črni poper, timijan, čili kosmiči",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, kekik, pul biber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Tavuğu doğra",
-     "anlatim": "Tavuğu kuşbaşı doğra, kâğıt havluyla kurula.",
-     "kontrol": "Parçalar aynı boyda mı?",
+     "baslik": "Nareži piščanca",
+     "anlatim": "Piščanca nareži na kocke in ga popivnaj s papirnato brisačo.",
+     "kontrol": "So kosi enake velikosti?",
      "bak": true
     },
     {
-     "baslik": "Tavuğu mühürle",
-     "anlatim": "Tavayı yüksek ateşte ısıt, yağı ekle. Tavuğu tek kat koy, 3 dakika oynatma; çevirip 2 dakika daha pişir. Kalabalıksa iki seferde pişir.",
-     "kontrol": "Tavuk kızarıyor mu, su salmıyor mu?",
+     "baslik": "Popeci piščanca",
+     "anlatim": "Ponev močno segrej in dodaj olje. Piščanca položi v enem sloju in ga pusti pri miru 3 minute; nato ga obrni in peci še 2 minuti. Če je ponva prepolna, ga popeci v dveh delih.",
+     "kontrol": "Se piščanec lepo zapeka in ne spušča vode?",
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
      ]
     },
     {
-     "baslik": "Sebzeleri ekle",
-     "anlatim": "Ateşi orta seviyeye al. Yarım ay doğranmış soğanı ve biberleri ekle, 4-5 dakika yumuşayana kadar çevir. Sarımsağı ekle.",
-     "kontrol": "Soğan ve biberler yumuşadı mı?",
+     "baslik": "Dodaj zelenjavo",
+     "anlatim": "Zmanjšaj ogenj na srednjo moč. Dodaj na polmesece narezano čebulo in papriko ter praži 4–5 minut, da se zmehčata. Dodaj česen.",
+     "kontrol": "Sta se čebula in paprika zmehčali?",
      "bak": true
     },
     {
-     "baslik": "Domatesi ekle",
-     "anlatim": "Küp doğranmış domatesi, tereyağını ve baharatları ekle. 5-6 dakika, domates dağılıp sos koyulaşana kadar pişir.",
-     "kontrol": "Sos koyulaştı mı?",
-     "hedef": "5-6 dk",
+     "baslik": "Dodaj paradižnik",
+     "anlatim": "Dodaj na kocke narezan paradižnik, maslo in začimbe. Kuhaj 5–6 minut, da se paradižnik razpusti in se omaka zgosti.",
+     "kontrol": "Se je omaka zgostila?",
+     "hedef": "5–6 min",
      "bak": true
     },
     {
-     "baslik": "Pişmeyi kontrol et",
-     "anlatim": "En büyük parçayı ikiye kes: içi bembeyaz olmalı. Termometre varsa 74 °C.",
-     "kontrol": "Kesitte pembe yer var mı?",
+     "baslik": "Preveri, ali je pečeno",
+     "anlatim": "Največji kos prereži na pol: v notranjosti mora biti povsem bel. Če imaš termometer: 74 °C.",
+     "kontrol": "Je na prerezu še kaj rožnate barve?",
      "hedef": "74 °C",
      "bak": true,
      "kurtarma": [
@@ -5253,20 +5332,21 @@
      ]
     },
     {
-     "baslik": "Servis et",
-     "anlatim": "Pilav ya da bulgur pilavıyla servis et.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Postrezi",
+     "anlatim": "Postrezi z rižem ali bulgurjem.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Tavuk tam pişmeli: en kalın parçada 74 °C, pembe yer kalmamalı.",
-    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+    "Piščanec mora biti popolnoma kuhan: v najdebelejšem delu 74 °C, brez rožnate barve.",
+    "Deske in noža, ki sta se dotaknila surovega piščanca, ne uporabljaj za zelenjavo, preden ju ne opereš."
    ]
   },
   {
    "id": "salatalik-salatasi",
-   "baslik": "Susamlı salatalık salatası",
-   "alt": "Ezilmiş salatalık, soya ve susam, 10 dakikada",
+   "baslik": "Kumarjična solata s sezamom",
+   "alt": "Stolčene kumarice, soja in sezam v 10 minutah",
    "raf": "hizli",
    "raflar": [
     "saglikli"
@@ -5279,10 +5359,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Kesme tahtası",
-    "Bıçak ya da oklava",
-    "Süzgeç",
-    "Kase"
+    "Deska za rezanje",
+    "Nož ali valjar",
+    "Cojalo",
+    "Skleda"
    ],
    "alerjen": [
     "soya",
@@ -5294,87 +5374,98 @@
    ],
    "malzemeler": [
     {
-     "ad": "salatalık",
+     "ad": "kumarica",
      "miktar": 3,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "salatalık"
     },
     {
-     "ad": "tuz",
+     "ad": "sol",
      "miktar": 0.5,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sarımsak",
+     "ad": "česen",
      "miktar": 1,
-     "birim": "diş"
+     "birim": "diş",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "soya sosu",
+     "ad": "sojina omaka",
      "miktar": 1.5,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "soya sosu"
     },
     {
-     "ad": "elma ya da pirinç sirkesi",
+     "ad": "jabolčni ali rižev kis",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "elma ya da pirinç sirkesi"
     },
     {
-     "ad": "susam yağı",
+     "ad": "sezamovo olje",
      "miktar": 1,
      "birim": "tatlı kaşığı",
-     "not": "yoksa zeytinyağı"
+     "not": "če nimaš, oljčno olje",
+     "ad_tr": "susam yağı"
     },
     {
-     "ad": "şeker ya da agave şurubu",
+     "ad": "sladkor ali agavin sirup",
      "miktar": 1,
-     "birim": "çay kaşığı"
+     "birim": "çay kaşığı",
+     "ad_tr": "şeker ya da agave şurubu"
     },
     {
-     "ad": "pul biber",
+     "ad": "čili kosmiči",
      "miktar": 0.5,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
     },
     {
-     "ad": "kavrulmuş susam",
+     "ad": "pražen sezam",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "kavrulmuş susam"
     },
     {
-     "ad": "taze soğan",
+     "ad": "mlada čebula",
      "miktar": 1,
-     "birim": "dal"
+     "birim": "dal",
+     "ad_tr": "taze soğan"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Salatalığı ez",
-     "anlatim": "Salatalıkları bıçağın düz yüzüyle ya da oklavayla hafifçe vurarak çatlat, sonra lokma lokma kes. Ezik yüzeyler sosu daha iyi tutar.",
-     "kontrol": "Salatalıklar çatladı mı, lokmalar eşit mi?",
+     "baslik": "Stolci kumarice",
+     "anlatim": "Kumarice rahlo potolci s plosko stranjo noža ali z valjarjem, da popokajo, nato pa jih nareži na grižljaj velike kose. Stolčena površina bo bolje vpila preliv.",
+     "kontrol": "So kumarice počile, so kosi enakomerni?",
      "bak": true
     },
     {
-     "baslik": "Suyunu al",
-     "anlatim": "Tuzla karıştır, süzgeçte 5 dakika beklet ve çıkan suyu dök.",
-     "kontrol": "Salatalık su saldı mı?",
-     "hedef": "5 dk",
+     "baslik": "Odcedi vodo",
+     "anlatim": "Zmešaj s soljo, pusti 5 minut v cedilu in odlij izločeno tekočino.",
+     "kontrol": "So kumarice spustile vodo?",
+     "hedef": "5 min",
      "bekle_dk": 5
     },
     {
-     "baslik": "Sosu karıştır",
-     "anlatim": "Kasede ezilmiş sarımsak, soya sosu, sirke, susam yağı, şeker ve pul biberi karıştır.",
-     "kontrol": "Şeker eridi mi?"
+     "baslik": "Pripravi preliv",
+     "anlatim": "V skledi zmešaj strrt česen, sojino omako, kis, sezamovo olje, sladkor in čili kosmiče.",
+     "kontrol": "Se je sladkor stopil?"
     },
     {
-     "baslik": "Karıştır ve servis et",
-     "anlatim": "Salatalıkları sosla karıştır. Susam ve doğranmış taze soğan serp. Hemen ya da 10 dakika dolapta bekletip servis et.",
-     "kontrol": "Salatayı kameraya göster."
+     "baslik": "Premešaj in postrezi",
+     "anlatim": "Kumarice premešaj s prelivom. Posuj s sezamom in sesekljano mlado čebulo. Postrezi takoj ali po 10 minutah hlajenja v hladilniku.",
+     "kontrol": "Pokaži solato kameri.",
+     "foto": true
     }
    ]
   },
   {
    "id": "kisir",
    "baslik": "Kısır",
-   "alt": "İnce bulgurlu, nar ekşili, bol yeşillikli",
+   "alt": "S finim bulgurjem, granatnim jabolkom in veliko svežih zelišč",
    "raf": "saglikli",
    "raflar": [
     "turk",
@@ -5388,9 +5479,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş kase",
-    "Kesme tahtası",
-    "Mutfak eldiveni (isteğe bağlı)"
+    "Velika skleda",
+    "Rezalna deska",
+    "Kuhinjske rokavice (po želji)"
    ],
    "alerjen": [
     "gluten"
@@ -5400,117 +5491,132 @@
    ],
    "malzemeler": [
     {
-     "ad": "ince köftelik bulgur",
+     "ad": "fini bulgur (za čufte)",
      "miktar": 2,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ince köftelik bulgur"
     },
     {
-     "ad": "kaynar su",
+     "ad": "vrela voda",
      "miktar": 1.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "kaynar su"
     },
     {
-     "ad": "domates salçası",
+     "ad": "paradižnikova mezga",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
     },
     {
-     "ad": "biber salçası",
+     "ad": "paprikina pasta",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "biber salçası"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "oljčno olje",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "nar ekşisi",
+     "ad": "sirup iz granatnega jabolka (nar ekşisi)",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "nar ekşisi"
     },
     {
-     "ad": "limon",
+     "ad": "limona",
      "miktar": 1,
      "birim": "adet",
-     "not": "suyu"
+     "not": "sok",
+     "ad_tr": "limon"
     },
     {
-     "ad": "taze soğan",
+     "ad": "mlada čebula",
      "miktar": 5,
-     "birim": "dal"
+     "birim": "dal",
+     "ad_tr": "taze soğan"
     },
     {
-     "ad": "maydanoz",
+     "ad": "peteršilj",
      "miktar": 1,
-     "birim": "demet"
+     "birim": "demet",
+     "ad_tr": "maydanoz"
     },
     {
-     "ad": "taze nane",
+     "ad": "sveža meta",
      "miktar": 0.5,
      "birim": "demet",
-     "not": "yoksa 1 yemek kaşığı kuru nane"
+     "not": "ali 1 žlica suhe mete",
+     "ad_tr": "taze nane"
     },
     {
-     "ad": "domates",
+     "ad": "paradižnik",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "domates"
     },
     {
-     "ad": "salatalık",
+     "ad": "kumara",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "salatalık"
     },
     {
-     "ad": "tuz, pul biber, kimyon",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "sol, kosmiči čilija (pul biber), kumin",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, pul biber, kimyon"
     },
     {
-     "ad": "marul",
-     "not": "servis için",
-     "olcekleme": false
+     "ad": "zelena solata",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "marul"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Bulguru şişir",
-     "anlatim": "Bulguru geniş kaseye al, salçaları ve kaynar suyu ekleyip karıştır. Üstünü kapat, 15-20 dakika şişmeye bırak.",
-     "kontrol": "Bulgur suyu çekti mi, yumuşadı mı?",
-     "hedef": "15-20 dk",
+     "baslik": "Namoči bulgur",
+     "anlatim": "V veliko skledo stresi bulgur, dodaj obe pasti in vrelo vodo ter premešaj. Pokrij in pusti 15–20 minut, da nabrekne.",
+     "kontrol": "Je bulgur vpil vso vodo in se zmehčal?",
+     "hedef": "15–20 min",
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
      ]
     },
     {
-     "baslik": "Yoğur",
-     "anlatim": "Zeytinyağı, nar ekşisi, limon suyu, tuz ve baharatları ekle. 3-4 dakika yoğur ki salça her taneye geçsin.",
-     "kontrol": "Bulgurun rengi her yerde aynı mı?",
+     "baslik": "Pregneti",
+     "anlatim": "Dodaj oljčno olje, sirup iz granatnega jabolka, limonin sok, sol in začimbe. Gneti 3–4 minute, da se pasta enakomerno oprime vsakega zrna.",
+     "kontrol": "Je barva bulgurja povsod enakomerna?",
      "bak": true
     },
     {
-     "baslik": "Yeşillikleri doğra",
-     "anlatim": "Taze soğanı, maydanozu ve naneyi ince kıy. Domates ve salatalığı küçük küp doğra.",
-     "kontrol": "Yeşillikler ince kıyıldı mı?",
+     "baslik": "Sesekljaj zelišča",
+     "anlatim": "Na drobno sesekljaj mlado čebulo, peteršilj in meto. Paradižnik in kumaro nareži na majhne kocke.",
+     "kontrol": "So zelišča drobno sesekljana?",
      "bak": true
     },
     {
-     "baslik": "Karıştır ve tadına bak",
-     "anlatim": "Hepsini bulgura ekleyip nazikçe karıştır. Tadına bak, ekşi ve tuzu ayarla.",
-     "kontrol": "Tadına baktın mı, ekşi ve tuz yeterli mi?"
+     "baslik": "Zmešaj in poskusi",
+     "anlatim": "Vse dodaj k bulgurju in nežno premešaj. Poskusi ter po potrebi prilagodi kislost in sol.",
+     "kontrol": "Si poskusil/-a, je dovolj kislo in slano?"
     },
     {
-     "baslik": "Servis et",
-     "anlatim": "Marul yapraklarıyla servis et. 15 dakika dolapta dinlenirse tadı oturur.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Postrezi",
+     "anlatim": "Postrezi z listi zelene solate. Če kısır počiva v hladilniku 15 minut, se bodo okusi še lepše povezali.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ]
   },
   {
    "id": "firinda-nohut-sebze",
-   "baslik": "Fırında nohut ve kök sebze",
-   "alt": "Tek tepside, baharatlı, tahin soslu",
+   "baslik": "Pečena čičerika in korenovke",
+   "alt": "Iz enega pekača, začinjeno, s tahinijevo omako",
    "raf": "saglikli",
    "raflar": [],
    "seviye": "Çırak",
@@ -5521,10 +5627,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "Büyük fırın tepsisi",
-    "Geniş kase",
-    "Küçük kase"
+    "Pečica",
+    "Velik pekač",
+    "Velika skleda",
+    "Mala skleda"
    ],
    "alerjen": [
     "susam"
@@ -5534,128 +5640,143 @@
    ],
    "malzemeler": [
     {
-     "ad": "haşlanmış nohut",
+     "ad": "kuhana čičerika",
      "miktar": 2,
      "birim": "su bardağı",
-     "not": "konserve de olur, süzülmüş"
+     "not": "lahko iz pločevinke, odcejena",
+     "ad_tr": "haşlanmış nohut"
     },
     {
-     "ad": "tatlı patates ya da patates",
+     "ad": "sladki krompir ali navaden krompir",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "tatlı patates ya da patates"
     },
     {
-     "ad": "havuç",
+     "ad": "korenje",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "havuç"
     },
     {
-     "ad": "kırmızı soğan",
+     "ad": "rdeča čebula",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kırmızı soğan"
     },
     {
-     "ad": "kabak",
+     "ad": "bučka",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kabak"
     },
     {
-     "ad": "zeytinyağı",
-     "miktar": 4,
-     "birim": "yemek kaşığı"
-    },
-    {
-     "ad": "kimyon",
-     "miktar": 1,
-     "birim": "tatlı kaşığı"
-    },
-    {
-     "ad": "tatlı toz biber",
-     "miktar": 1,
-     "birim": "tatlı kaşığı"
-    },
-    {
-     "ad": "tuz",
-     "miktar": 1,
-     "birim": "tatlı kaşığı"
-    },
-    {
-     "ad": "tahin",
-     "miktar": 3,
-     "birim": "yemek kaşığı"
-    },
-    {
-     "ad": "limon suyu",
-     "miktar": 1.5,
-     "birim": "yemek kaşığı"
-    },
-    {
-     "ad": "sarımsak",
-     "miktar": 1,
-     "birim": "diş"
-    },
-    {
-     "ad": "su",
+     "ad": "oljčno olje",
      "miktar": 4,
      "birim": "yemek kaşığı",
-     "not": "sos için"
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "karabiber, maydanoz",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "kumin",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kimyon"
+    },
+    {
+     "ad": "sladka mleta paprika",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tatlı toz biber"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "tahini",
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad_tr": "tahin"
+    },
+    {
+     "ad": "limonin sok",
+     "miktar": 1.5,
+     "birim": "yemek kaşığı",
+     "ad_tr": "limon suyu"
+    },
+    {
+     "ad": "česen",
+     "miktar": 1,
+     "birim": "diş",
+     "ad_tr": "sarımsak"
+    },
+    {
+     "ad": "voda",
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "not": "za omako",
+     "ad_tr": "su"
+    },
+    {
+     "ad": "črni poper, peteršilj",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "karabiber, maydanoz"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Nohudu kurula",
-     "anlatim": "Fırını 210 °C'ye ısıt. Nohudu süz, kâğıt havluyla iyice kurula; çıtır olması buna bağlı. Ayrılan kabukları at.",
-     "kontrol": "Nohutlar kupkuru mu?",
+     "baslik": "Osuši čičeriko",
+     "anlatim": "Pečico segrej na 210 °C. Čičeriko odcedi in s papirnato brisačo temeljito osuši; od tega je odvisno, kako hrustljava bo. Odstopljene lupinice zavrzi.",
+     "kontrol": "Je čičerika popolnoma suha?",
      "bak": true
     },
     {
-     "baslik": "Sebzeleri doğra",
-     "anlatim": "Patates ve havucu 2 cm küp, soğanı iri dilim, kabağı yarım ay doğra. Sert sebzeler biraz daha küçük olsun.",
-     "kontrol": "Parçalar aşağı yukarı aynı boyda mı?",
+     "baslik": "Nareži zelenjavo",
+     "anlatim": "Krompir in korenje nareži na 2 cm velike kocke, čebulo na večje rezine, bučko pa na polmesece. Trša zelenjava naj bo malo manjša.",
+     "kontrol": "So koščki približno enake velikosti?",
      "bak": true
     },
     {
-     "baslik": "Baharatla ve yay",
-     "anlatim": "Geniş kasede nohut ve sebzeleri zeytinyağı, kimyon, toz biber, tuz ve karabiberle karıştır. Tepsiye tek kat yay.",
-     "kontrol": "Tek kat mı, parçalar üst üste binmiyor mu?",
+     "baslik": "Začini in razporedi",
+     "anlatim": "V veliki skledi zmešaj čičeriko in zelenjavo z oljčnim oljem, kuminom, mleto papriko, soljo in poprom. V eni plasti razporedi po pekaču.",
+     "kontrol": "Je vse v eni plasti in se kosi ne prekrivajo?",
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
      ]
     },
     {
-     "baslik": "Fırınla",
-     "anlatim": "210 °C'de 30-35 dakika pişir, 15. dakikada karıştır.",
-     "kontrol": "Kenarlar kızardı mı, patates yumuşadı mı?",
-     "hedef": "30-35 dk, yarıda karıştır",
+     "baslik": "Peci",
+     "anlatim": "Peci pri 210 °C 30–35 minut, po 15 minutah pa premešaj.",
+     "kontrol": "So robovi zapečeni in je krompir zmehčan?",
+     "hedef": "30–35 min, na polovici premešaj",
      "bekle_dk": 15,
      "bak": true
     },
     {
-     "baslik": "Tahin sosunu yap",
-     "anlatim": "Tahin, limon suyu, ezilmiş sarımsak ve tuzu karıştır; önce koyulaşır, bu normal. Su ekleyerek akışkan krema kıvamına getir.",
-     "kontrol": "Sos akışkan ve pürüzsüz mü?",
+     "baslik": "Pripravi tahinijevo omako",
+     "anlatim": "Zmešaj tahini, limonin sok, strrt česen in sol; zmes se bo sprva zgostila, kar je povsem normalno. Postopoma dodajaj vodo, da dobiš tekočo, kremasto teksturo.",
+     "kontrol": "Je omaka tekoča in gladka?",
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
      ]
     },
     {
-     "baslik": "Servis et",
-     "anlatim": "Sebzeleri tabağa al, sosu gezdir, kıyılmış maydanoz serp.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Postrezi",
+     "anlatim": "Zelenjavo naloži na krožnik, prelij z omako in potresi s sesekljanim peteršiljem.",
+     "kontrol": "Pokaži krožnik kameri.",
+     "foto": true
     }
    ]
   },
   {
    "id": "brokoli-corbasi",
-   "baslik": "Brokoli çorbası",
-   "alt": "Kremamsı, hafif, yemyeşil",
+   "baslik": "Brokolijeva juha",
+   "alt": "Kremasta, lahkotna in živahno zelena",
    "raf": "saglikli",
    "raflar": [
     "ev"
@@ -5668,9 +5789,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Orta boy tencere",
-    "El blenderi",
-    "Bıçak"
+    "Srednje velik lonec",
+    "Palični mešalnik",
+    "Nož"
    ],
    "alerjen": [
     "süt"
@@ -5683,75 +5804,84 @@
      "ad": "brokoli",
      "miktar": 1,
      "birim": "adet",
-     "not": "yaklaşık 500 g"
+     "not": "približno 500 g",
+     "ad_tr": "brokoli"
     },
     {
-     "ad": "kuru soğan",
-     "miktar": 1,
-     "birim": "adet"
-    },
-    {
-     "ad": "patates",
+     "ad": "čebula",
      "miktar": 1,
      "birim": "adet",
-     "not": "küçük boy"
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "tereyağı",
+     "ad": "krompir",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "adet",
+     "not": "majhen",
+     "ad_tr": "patates"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "maslo",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "sıcak sebze suyu ya da su",
+     "ad": "oljčno olje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    },
+    {
+     "ad": "vroča zelenjavna osnova ali voda",
      "miktar": 4,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak sebze suyu ya da su"
     },
     {
-     "ad": "süt",
+     "ad": "mleko",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "süt"
     },
     {
-     "ad": "tuz, karabiber, muskat",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "sol, črni poper, muškatni orešček",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
     },
     {
-     "ad": "limon",
-     "not": "servis için",
-     "olcekleme": false
+     "ad": "limona",
+     "not": "za postrežbo",
+     "olcekleme": false,
+     "ad_tr": "limon"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Brokoliyi ayıkla",
-     "anlatim": "Brokoliyi çiçeklerine ayır. Sapın sert kabuğunu soy, sapı da doğra; o da çorbaya girer.",
-     "kontrol": "Sap soyuldu mu, parçalar aynı boyda mı?",
+     "baslik": "Pripravi brokoli",
+     "anlatim": "Brokoli razdeli na cvetke. Trd zunanji del stebla olupi, steblo pa nareži; tudi to gre v juho.",
+     "kontrol": "Je steblo olupljeno in so kosi podobne velikosti?",
      "bak": true
     },
     {
-     "baslik": "Soğanı yumuşat",
-     "anlatim": "Tencerede yağları ısıt, doğranmış soğanı renk almadan 4 dakika yumuşat. Küp patatesi ekleyip 1 dakika çevir.",
-     "kontrol": "Soğan şeffaflaştı mı?",
+     "baslik": "Zmehčaj čebulo",
+     "anlatim": "V loncu segrej maslo in olje ter na drobno narezano čebulo praži 4 minute, da se zmehča, vendar ne porjavi. Dodaj na kocke narezan krompir in praži še 1 minuto.",
+     "kontrol": "Je čebula postala prosojna?",
      "bak": true
     },
     {
-     "baslik": "Pişir",
-     "anlatim": "Brokoliyi ve sıcak suyu ekle. Kaynayınca ateşi kıs, kapağı aralık 12-15 dakika pişir. Fazla pişirme, rengi solar.",
-     "kontrol": "Brokoli sapı bıçakla kolay deliniyor mu, rengi hâlâ yeşil mi?",
-     "hedef": "12-15 dk",
+     "baslik": "Kuhaj",
+     "anlatim": "Dodaj brokoli in vročo vodo. Ko zavre, zmanjšaj ogenj in napol pokrito kuhaj 12–15 minut. Ne kuhaj predolgo, da ne izgubi lepe zelene barve.",
+     "kontrol": "Se da steblo brokolija zlahka prebosti z nožem in je barva še vedno sveže zelena?",
+     "hedef": "12–15 min",
      "bekle_dk": 12,
      "bak": true
     },
     {
-     "baslik": "Blenderdan geçir",
-     "anlatim": "Ocağı kapat, sütü ekle. Blenderi tencerenin dibine kadar daldırıp pürüzsüz olana kadar çek.",
-     "kontrol": "Çorba pürüzsüz mü?",
+     "baslik": "Zmešaj s paličnim mešalnikom",
+     "anlatim": "Odstavi z ognja in prilij mleko. Palični mešalnik potopi do dna lonca in zmiksaj do povsem gladkega.",
+     "kontrol": "Je juha povsem kremasta in brez grudic?",
      "bak": true,
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
@@ -5759,19 +5889,19 @@
      ]
     },
     {
-     "baslik": "Tadını ayarla",
-     "anlatim": "Tuz, karabiber ve muskatla tatlandır. 2 dakika ısıt ama kaynatma; süt kesilebilir. Limonla servis et.",
-     "kontrol": "Tadına baktın mı, tuzu yeterli mi?"
+     "baslik": "Začini",
+     "anlatim": "Začini s soljo, poprom in muškatnim oreščkom. Segrevaj 2 minuti, vendar pazi, da ne zavre, sicer se mleko lahko sesiri. Postrezi z limono.",
+     "kontrol": "Si poskusil/-a, je dovolj slano?"
     }
    ],
    "guvenlik": [
-    "Sıcak çorbayı blenderdan geçirirken blenderin ucunu sıvının içinde tut; dışarı çıkarsa sıçratır ve yakar."
+    "Pri pasiranju vroče juhe imej palični mešalnik ves čas potopljen v tekočini; če ga dvigneš, bo vroča juha brizgnila in te opekla."
    ]
   },
   {
    "id": "firinda-butun-tavuk",
-   "baslik": "Fırında bütün tavuk",
-   "alt": "Yılbaşı sofrası: otlu tereyağı, çıtır deri, altında patates",
+   "baslik": "Pečen cel piščanec v pečici",
+   "alt": "Praznična miza: zeliščno maslo, hrustljava kožica in pečen krompir spodaj",
    "raf": "ozel",
    "raflar": [],
    "seviye": "Kalfa",
@@ -5782,11 +5912,11 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "Derin fırın tepsisi",
-    "Et termometresi",
-    "Mutfak ipi",
-    "Kesme tahtası"
+    "Pečica",
+    "Globok pekač",
+    "Termometer za meso",
+    "Kuhinjska vrvica",
+    "Rezalna deska"
    ],
    "alerjen": [
     "süt"
@@ -5794,99 +5924,111 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "bütün piliç",
+     "ad": "cel piščanec",
      "miktar": 1,
      "birim": "adet",
-     "not": "1,6-1,8 kg"
+     "not": "1,6–1,8 kg",
+     "ad_tr": "bütün piliç"
     },
     {
-     "ad": "tereyağı",
+     "ad": "maslo",
      "miktar": 50,
      "birim": "g",
-     "not": "oda sıcaklığında"
+     "not": "sobne temperature",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "sarımsak",
+     "ad": "česen",
      "miktar": 4,
-     "birim": "diş"
+     "birim": "diş",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "biberiye ve kekik",
-     "not": "birkaç dal",
-     "olcekleme": false
+     "ad": "rožmarin in timijan",
+     "not": "nekaj vejic",
+     "olcekleme": false,
+     "ad_tr": "biberiye ve kekik"
     },
     {
-     "ad": "limon",
+     "ad": "limona",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "limon"
     },
     {
-     "ad": "iri tuz",
+     "ad": "groba sol",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "iri tuz"
     },
     {
-     "ad": "toz kırmızı biber",
+     "ad": "mleta rdeča paprika",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
     },
     {
-     "ad": "küçük patates",
+     "ad": "majhen krompir",
      "miktar": 750,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "küçük patates"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "čebula",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "oljčno olje",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "sıcak su",
+     "ad": "vroča voda",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
     },
     {
-     "ad": "karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "črni poper",
+     "not": "po občutku",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Tavuğu hazırla",
-     "anlatim": "Tavuğu 30 dakika önce dolaptan çıkar. Yıkamadan, içini ve dışını kâğıt havluyla iyice kurula.",
-     "kontrol": "Deri kupkuru mu?",
-     "hedef": "30 dk",
+     "baslik": "Pripravi piščanca",
+     "anlatim": "Piščanca vzemi iz hladilnika 30 minut prej. Ne da bi ga pral, ga zunaj in znotraj temeljito osuši s papirnato brisačo.",
+     "kontrol": "Je koža povsem suha?",
+     "hedef": "30 min",
      "bekle_dk": 30,
      "bak": true
     },
     {
-     "baslik": "Otlu tereyağını karıştır",
-     "anlatim": "Tereyağını ezilmiş sarımsak, kıyılmış otlar, limon kabuğu rendesi, toz biber ve biraz tuzla karıştır.",
-     "kontrol": "Tereyağı yumuşak ve iyice karışmış mı?"
+     "baslik": "Zmešaj zeliščno maslo",
+     "anlatim": "Maslo zmešaj s strtim česnom, sesekljanimi zelišči, naribano limonino lupinico, mleto papriko in malo soli.",
+     "kontrol": "Je maslo mehko in lepo povezano?"
     },
     {
-     "baslik": "Deri altına sür",
-     "anlatim": "Parmaklarınla göğüs derisini etten yırtmadan ayır. Tereyağının yarısını deri altına, kalanını dışına sür. Her yerini tuz ve karabiberle. Limonu ikiye kesip içine koy, bacakları iple bağla.",
-     "kontrol": "Deri yırtılmadı mı, tereyağı eşit dağıldı mı?",
+     "baslik": "Namaži pod kožo",
+     "anlatim": "S prsti previdno loči kožo od mesa na prsih, pri tem pazi, da je ne strgaš. Polovico masla potisni pod kožo, s preostankom pa premaži piščanca od zunaj. Vse dobro posoli in popraj. Limono prereži na pol in jo položi v votlino, nato pa krače poveži z vrvico.",
+     "kontrol": "Je koža ostala cela in je maslo enakomerno razporejeno?",
      "bak": true
     },
     {
-     "baslik": "Tepsiyi kur",
-     "anlatim": "Fırını 200 °C'ye ısıt. Patates ve soğanı zeytinyağı ve tuzla tepsiye yay. Tavuğu göğsü yukarıda, ortaya koy. Suyu tepsiye dök.",
-     "kontrol": "Tavuk sebzelerin üstünde, ortada mı?",
+     "baslik": "Pripravi pekač",
+     "anlatim": "Pečico ogrej na 200 °C. Krompir in čebulo zmešaj z oljčnim oljem in soljo ter razporedi po pekaču. Piščanca postavi na sredino, s prsmi navzgor. V pekač prilij vodo.",
+     "kontrol": "Je piščanec na sredini, položen na zelenjavo?",
      "bak": true
     },
     {
-     "baslik": "Fırınla",
-     "anlatim": "200 °C'de 70-80 dakika pişir; kabaca kilo başına 45 dakika. Yarı yolda tepsideki suyu deriye gezdir.",
-     "kontrol": "Deri altın rengi oluyor mu?",
-     "hedef": "70-80 dk",
+     "baslik": "Speci",
+     "anlatim": "Peci na 200 °C približno 70–80 minut; okvirno 45 minut na kilogram. Na polovici peke kožo prelij s sokom iz pekača.",
+     "kontrol": "Ali kožica dobiva zlatorjavo barvo?",
+     "hedef": "70–80 min",
      "bekle_dk": 40,
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
@@ -5894,28 +6036,28 @@
      ]
     },
     {
-     "baslik": "Pişmeyi ölç",
-     "anlatim": "Termometreyi butun en kalın yerine kemiğe değmeden sok: en az 74 °C olmalı. But ile gövde arasını kes: suyu berrak akmalı.",
-     "kontrol": "Termometre kaç gösteriyor? Suyu berrak mı?",
-     "hedef": "en az 74 °C",
+     "baslik": "Izmeri pečenost",
+     "anlatim": "Termometer zabodi v najdebelejši del bedra, pri tem pazi, da se ne dotakne kosti: temperatura mora biti vsaj 74 °C. Zareži med bedrom in trupom: sok, ki izteče, mora biti bister.",
+     "kontrol": "Kaj kaže termometer? Je sok bister?",
+     "hedef": "vsaj 74 °C",
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
      ]
     },
     {
-     "baslik": "Dinlendir ve parçala",
-     "anlatim": "Tavuğu tahtaya al, üstünü folyoyla gevşekçe örtüp 15 dakika dinlendir. Patatesler fırında beklesin. Sonra but, kanat ve göğüs olarak parçala.",
-     "kontrol": "Göğüs kesitini kameraya göster: sulu mu?",
-     "hedef": "15 dk",
+     "baslik": "Pusti počivati in razreži",
+     "anlatim": "Piščanca prestavi na desko, ga ohlapno pokrij s folijo in pusti počivati 15 minut. Krompir naj medtem ostane v ugasnjeni pečici. Nato piščanca razreži na bedra, peruti in prsa.",
+     "kontrol": "Pokaži prerez prsi v kamero: so lepo sočne?",
+     "hedef": "15 min",
      "bekle_dk": 15,
      "bak": true
     }
    ],
    "guvenlik": [
-    "Çiğ tavuğu yıkama; su mikropları mutfağa sıçratır. Kâğıt havluyla kurula.",
-    "Tavuk en kalın yerinde 74 °C olmalı.",
-    "Çiğ tavuğa değen ellerini, tahtayı ve bıçağı sabunla yıka."
+    "Surovega piščanca ne peri; voda razprši bakterije po kuhinji. Osuši ga s papirnatimi brisačami.",
+    "V najdebelejšem delu mora piščanec doseči 74 °C.",
+    "Roke, desko in nož, ki so se dotikali surovega piščanca, umij z milom."
    ]
   },
   {
@@ -6770,7 +6912,8 @@
      "baslik": "Postrezi",
      "anlatim": "Po vrhu namaži malo masla in potresi z drobnjakom. Ko jo prerežeš, mora biti sredica kremasta.",
      "kontrol": "Prereži omleto in pokaži sredico kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
