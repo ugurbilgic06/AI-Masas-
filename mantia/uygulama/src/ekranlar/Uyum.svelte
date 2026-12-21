@@ -235,7 +235,7 @@
         </ul>
       {/if}
       <button class="dugme genis ekle" onclick={yeniKisi}><Simge ad="arti" boyut={18} />{t("Add someone")}</button>
-      <p class="kucuk-not orta">{t("Their birth details stay on this phone.")}</p>
+      <p class="kucuk-not orta">{t("Their birth details stay on this phone. A compatibility reading sends only a summary of both charts.")}</p>
     {/if}
   </div>
 </div>
