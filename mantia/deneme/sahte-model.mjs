@@ -1,0 +1,176 @@
+// Gemini Live benzeri sahte model: Sofrato aktarıcısını ve istemciyi ağsız denemek için.
+import http from "node:http";
+import { WebSocketServer } from "ws";
+const PORT = 8790;
+const CUMLELER = [
+  "Güzel, biberler yumuşamış. Şimdi domatesleri ekle ve bir tutam tuz at.",
+  "Sos koyulaşıyor ama dibi tutmasın; ateşi biraz kıs ve tahta kaşıkla dibini sıyır.",
+  "Çorba kısık ateşte yirmi dakika pişsin. Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.",
+];
+const gunluk = [];
+let beklemeAcik = true;
+const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
+
+function tonPcm(ms, hz = 220) {
+  const n = Math.round(24000 * ms / 1000), b = Buffer.alloc(n * 2);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(6000 * Math.sin(2 * Math.PI * hz * i / 24000) * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
+  return b;
+}
+const srv = http.createServer((req, res) => {
+  if (req.url.startsWith("/api/v1/key")) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
+  }
+  if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar (bekleme modu açılmaz), /ayar?bekle=1 geri alır.
+  if (req.url.startsWith("/ayar")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
+    log("ayar", "bekle=" + beklemeAcik);
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ bekle: beklemeAcik }));
+  }
+  if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
+  res.writeHead(404); res.end();
+});
+// Sohbet tamamlama: kendi tarifin (fotoğraftan tarif; küçük resimde "tarif yok") ve dolap (öneri, öneriden tarif).
+const DESEN = {
+  desen: true, neden: "", baslik: "Annemin mercimek köftesi", alt: "Defterden okunan pratik tarif", dal: "ev", seviye: "Çırak",
+  malzemeler: ["1 su bardağı kırmızı mercimek", "1 su bardağı ince bulgur", "1 kuru soğan"],
+  adimlar: [
+    { baslik: "Mercimeği haşla", anlatim: "Mercimeği 2,5 su bardağı suyla yumuşayana dek pişir.", kontrol: "Mercimek dağıldı mı?", hedef: "dağılmış", bekle_dk: 15 },
+    { baslik: "Bulguru ekle", anlatim: "Ocağı kapat, bulguru ekle, kapağı kapatıp demlendir.", kontrol: "Bulgur suyu çekti mi?", hedef: "", bekle_dk: 20 },
+    { baslik: "Soğanı kavur", anlatim: "Soğanı zeytinyağında pembeleşene dek kavur, karışıma ekle.", kontrol: "Soğanlar pembeleşti mi?", hedef: "pembe", bekle_dk: 0 },
+    { baslik: "Şekil ver", anlatim: "Ilık karışımı yoğur, avucunda sıkarak şekil ver.", kontrol: "Köfteler dağılmıyor mu?", hedef: "", bekle_dk: 0 },
+  ],
+  belirsiz: ["Salça miktarı defterde okunmuyor"],
+};
+const DOLAP_ONERI = {
+  oneriler: [
+    { baslik: "Menemen", alt: "Domates ve biberle 15 dakikada sıcak kahvaltı", sure_dk: 15, seviye: "Çırak", kullanilan: ["yumurta", "domates", "biber"], eksik: [] },
+    { baslik: "Domatesli bulgur pilavı", alt: "Tencerede tek başına doyurucu bir yan yemek", sure_dk: 30, seviye: "Çırak", kullanilan: ["domates", "biber"], eksik: ["bulgur"] },
+    { baslik: "Biber dolması (zeytinyağlı)", alt: "Misafire de olur, soğuk da yenir", sure_dk: 70, seviye: "Kalfa", kullanilan: ["biber", "domates"], eksik: ["pirinç", "taze nane"] },
+    { baslik: "Shakshuka", alt: "Menemenin baharatlı Kuzey Afrika kuzeni", sure_dk: 25, seviye: "Çırak", kullanilan: ["yumurta", "domates", "biber"], eksik: [] },
+  ],
+};
+const DOLAP_TARIF = {
+  baslik: "Domatesli bulgur pilavı", alt: "Tencerede tek başına doyurucu bir yan yemek", raf: "ev", seviye: "Çırak", sure_dk: 30, aktif_dk: 12,
+  malzemeler: [
+    { ad: "pilavlık bulgur", miktar: 1, birim: "su bardağı", not: "", yan: false },
+    { ad: "domates", miktar: 2, birim: "adet", not: "rendelenmiş", yan: false },
+    { ad: "sivri biber", miktar: 2, birim: "adet", not: "ince doğranmış", yan: false },
+    { ad: "tereyağı", miktar: 1, birim: "yemek kaşığı", not: "", yan: false },
+    { ad: "sıcak su", miktar: 1.5, birim: "su bardağı", not: "", yan: false },
+    { ad: "tuz", miktar: 0, birim: "", not: "", yan: true },
+  ],
+  adimlar: [
+    { baslik: "Biberleri sotele", anlatim: "Tereyağını orta ateşte erit, biberleri 2 dakika sotele.", kontrol: "Biberler yumuşadı mı?", hedef: "parlak yeşil", bekle_dk: 0 },
+    { baslik: "Domatesi ekle", anlatim: "Rendelenmiş domatesi ekle, suyunu çekene dek pişir.", kontrol: "Sos koyulaştı mı?", hedef: "koyu sos", bekle_dk: 0 },
+    { baslik: "Bulguru kavur", anlatim: "Bulguru ekle, 1 dakika karıştırarak kavur.", kontrol: "Bulgur sosla kaplandı mı?", hedef: "", bekle_dk: 0 },
+    { baslik: "Pişir ve demlendir", anlatim: "Sıcak suyu ve tuzu ekle, kısık ateşte suyunu çekene dek pişir, sonra 10 dakika demlendir.", kontrol: "Su tamamen çekildi mi?", hedef: "taneli", bekle_dk: 15 },
+  ],
+  guvenlik: [],
+};
+function desenOku(req, res) {
+  let govde = "";
+  req.on("data", (c) => (govde += c));
+  req.on("end", () => {
+    let x = {};
+    try { x = JSON.parse(govde); } catch {}
+    const parcalar = (x.messages || [])[1]?.content;
+    const resimler = (Array.isArray(parcalar) ? parcalar : []).filter((c) => c.type === "image_url").map((c) => c.image_url.url.length);
+    log("desen", "model=" + x.model, "sema=" + (x.response_format?.json_schema?.name || "yok"), "resim=" + resimler.map((n) => Math.round(n * 0.75 / 1024) + "KB").join(","));
+    const sema = x.response_format?.json_schema?.name;
+    const yok = !resimler.length || Math.max(...resimler) < 30000;
+    const icerik = sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    if (sema?.startsWith("dolap")) log("dolap-istek", (x.messages || [])[1]?.content || "");
+    setTimeout(() => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ id: "gen-1", model: x.model, choices: [{ message: { role: "assistant", content: JSON.stringify(icerik) } }], usage: { prompt_tokens: 2400, completion_tokens: 900, cost: 0.0213 } }));
+    }, 1200);
+  });
+}
+
+const wss = new WebSocketServer({ noServer: true });
+srv.on("upgrade", (req, sock, head) => {
+  log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
+  if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
+  wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
+});
+let baglantiNo = 0;
+function baglanti(ws) {
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0;
+  const no = ++baglantiNo;
+  const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
+  async function yanit(neden, araclar = []) {
+    if (yanitta) return;
+    yanitta = true; tur++;
+    const rid = "resp_" + tur;
+    log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
+    gonder({ type: "response.created", response: { id: rid } });
+    const ses = tonPcm(1600, 200 + 40 * (tur % 5));
+    const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
+    const parca = Math.ceil(ses.length / 4800);
+    for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
+      gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
+      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
+      if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
+      await new Promise((c) => setTimeout(c, 60));
+    }
+    for (const a of araclar) {
+      const cid = "call_" + (++aracSira);
+      gonder({ type: "response.output_item.added", item: { type: "function_call", name: a.ad, call_id: cid } });
+      gonder({ type: "response.function_call_arguments.done", name: a.ad, call_id: cid, arguments: JSON.stringify(a.arg) });
+    }
+    gonder({ type: "response.done", response: { id: rid, status: "completed", usage: { total_tokens: 900, input_tokens: 800, output_tokens: 100, input_token_details: { audio_tokens: 300, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
+    // OpenRouter gibi: bağlantı başına birikimli maliyet (her yanıt 0,003 $).
+    maliyet = +(maliyet + 0.003).toFixed(4);
+    gonder({ type: "openrouter.session.cost", cost: maliyet });
+    yanitta = false; sonCevap = Date.now();
+  }
+  ws.on("message", (veri) => {
+    let x; try { x = JSON.parse(veri.toString()); } catch { return; }
+    if (x.type === "session.update") {
+      if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
+      ayarli = true;
+      { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); if (/Kullanıcının mutfak profili/.test(t)) log("profil-notu", JSON.stringify((t.match(/Kullanıcının mutfak profili:\n((?:- [^\n]*\n?)+)/) || [])[1] || "")); if (/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\nBağlantı arka planda/) || [])[1] || ""; log("yenileme-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir/" + oz.length + "kr", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } }
+      log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
+      return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
+    }
+    if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
+    switch (x.type) {
+      case "response.create":
+        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 90));
+        yanit("istek");
+        break;
+      case "input_video_buffer.append":
+        kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
+        break;
+      case "conversation.item.create":
+        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
+        else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","));
+        break;
+      case "input_audio_buffer.append": {
+        sesParca++;
+        const b = Buffer.from(x.audio, "base64");
+        let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
+        const rms = Math.sqrt(t / (b.length / 2));
+        if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
+        if (rms > 250 && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
+          konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
+          setTimeout(() => {
+          konusma = false;
+          gonder({ type: "input_audio_buffer.speech_stopped" });
+          const sira = konusmaSay++ % 3;
+          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: beklemeAcik } }]);
+          }, 1200);
+        }
+        break;
+      }
+      default:
+        log("diger", x.type);
+    }
+  });
+  ws.on("close", (k, n) => log("kapandi", "baglanti=" + no, k, String(n)));
+}
+srv.listen(PORT, "127.0.0.1", () => log("sahte model hazır", PORT));

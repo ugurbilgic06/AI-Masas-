@@ -1,0 +1,30 @@
+{
+  "name": "mantia-uygulama",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mantia mağaza uygulamasının arayüzü (Svelte 5 + TypeScript + Vite). Çıktı store-kit/www'ye girer.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "denetle": "node araclar/denetle.mjs",
+    "kontrol": "svelte-check --threshold warning && node araclar/denetle.mjs && vitest run",
+    "metinler": "node araclar/metinler.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "lunar-javascript": "^1.7.9",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "astronomy-engine": "^2.1.19"
+  }
+}
