@@ -36,3 +36,5 @@ CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman 
 CREATE TABLE IF NOT EXISTS inceleme (cihaz TEXT PRIMARY KEY, zaman INTEGER NOT NULL, platform TEXT);
 -- Vardan paneli: biten Türkiye günlerinin kullanım toplamları (JSON: bölüm başına kisi, adet, dakika; cihaz kimliği yok), 400 gün.
 CREATE TABLE IF NOT EXISTS panel_gun (gun TEXT PRIMARY KEY, veri TEXT NOT NULL, zaman INTEGER);
+-- Günlük açılış sayacı: Türkiye günü ve platform başına açan cihaz (aktif) ve ilk açılış (yeni) sayısı; kimlik yok, 400 gün.
+CREATE TABLE IF NOT EXISTS acilis_sayac (gun TEXT NOT NULL, platform TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform));

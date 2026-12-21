@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.2";
+const SURUM = "0.4.3";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -62,6 +62,8 @@ const VARSAYILAN = {
   inceleme_bolge: "ucretli",
   // Vardan paneli: /api/panel-ozet'i yalnız bu IPv4 adres(ler)i okur (virgülle; "-" kapalı). Başka her yere 404.
   panel_ip: "178.105.28.169",
+  // Günlük açılış sayacı (kimliksiz): aynı ağdan günde en çok bu kadar açılış sayılır (şişirmeye karşı); 0 sayacı kapatır.
+  acilis_ag: 100,
 };
 
 const TURLER = {
@@ -469,6 +471,7 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env, url);
+      if (yol === "/api/acilis" && req.method === "POST") return await acilisAl(req, env, url);
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if (TANITIM_YOLU(yol) && bolgeBul(req, await merkez(env).ayarlar(), url).kapali) return bolgeKapaliSayfa();
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
@@ -503,6 +506,7 @@ const ana = {
           env.DB.prepare("DELETE FROM metin_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM inceleme WHERE zaman < ?").bind(simdi - 400 * 86400e3),
           env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(trGun(simdi - 400 * 86400e3)),
+          env.DB.prepare("DELETE FROM acilis_sayac WHERE gun < ?").bind(trGun(simdi - 400 * 86400e3)),
         ])
       );
       // Vardan paneli: biten günlerin kullanım sayıları (yalnız toplamlar) saklanır.
@@ -659,12 +663,14 @@ async function durum(req, env, url, ctx) {
 
 // ---------- Vardan paneli: günlük kullanım özeti ----------
 // Yalnız toplu sayılar (cihaz kimliği, IP, ad ya da metin yok); yalnız panel_ip okur, başkasına 404. Kaynaklar: okuma kayıtları
-// (oturum, 180 gün) ve kişisel yorum günlüğü (kayit 'yorum', 30 gün). Biten günler panel_gun'a sayı olarak yazılır. Uygulamanın
-// açılması sunucuda kaydedilmez (gizlilik metni), bu yüzden aktif ve yeni ölçülmez (null); hesap yok, kayit alanı yok.
-// Ekip denemeleri ayrılamıyor: ekip_dahil true.
+// (oturum, 180 gün), kişisel yorum günlüğü (kayit 'yorum', 30 gün) ve günlük açılış sayacı (acilis_sayac, 400 gün). Biten günlerin
+// kullanımı panel_gun'a sayı olarak yazılır. aktif/yeni: uygulama günde bir kez kimliksiz "açıldı" (ilk açılışsa "yeni") der; bir
+// platform ilk bildirdiği günden önce yoktur, hiçbiri bildirmemişse null. Hesap yok, kayit alanı yok. Ekip denemeleri ayrılamıyor:
+// ekip_dahil true.
 const PANEL_BAS = "2026-12-21"; // sunucunun ilk günü (Türkiye günü)
 const PANEL_CANLI = [["kahve", "kahve", "Kahve falı"], ["cay", "cay", "Çay yaprağı falı"], ["tarot", "tarot", "Tarot"], ["iching", "iching", "I Ching"], ["el", "el_fali", "El falı"], ["harita", "dogum_haritasi", "Doğum haritası"], ["sayi", "numeroloji", "Numeroloji"]];
 const PANEL_YAZILI = [["gun", "kisisel_gunluk", "Kişisel günlük yorum"], ["uyum", "uyum", "Uyum yorumu"]];
+const ACILIS_PLATFORM = ["ios", "android", "web"];
 const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü (UTC+3, yaz saati yok)
 const trGunBasi = (g) => Date.parse(`${g}T00:00:00+03:00`);
 
@@ -728,14 +734,47 @@ async function panelOzet(req, env, url) {
   for (let t = trGunBasi(ilk); trGun(t) <= bugun; t += 86400e3) gunler.push(trGun(t));
   const eksik = gunler.filter((g) => !sakli.has(g));
   const canli = eksik.length ? await panelHesapla(env, eksik[0], eksik[eksik.length - 1], simdi) : new Map();
+  const [acilis, acilisIlk] = await env.DB.batch([
+    env.DB.prepare("SELECT gun, platform, aktif, yeni FROM acilis_sayac WHERE gun >= ?").bind(ilk),
+    env.DB.prepare("SELECT platform, MIN(gun) AS ilk FROM acilis_sayac GROUP BY platform"),
+  ]);
+  const platformIlk = new Map((acilisIlk.results || []).map((r) => [r.platform, r.ilk]));
+  // Açılış sayısı: platform o gün bildirmeye başlamışsa sayı (0 ölçülmüş sıfır), başlamamışsa platform yok; hiçbiri yoksa null.
+  const acilisGunu = (g, alan) => {
+    const o = {};
+    for (const p of ACILIS_PLATFORM) {
+      if (!platformIlk.has(p) || g < platformIlk.get(p)) continue;
+      const r = (acilis.results || []).find((x) => x.gun === g && x.platform === p);
+      o[p] = r ? r[alan] : 0;
+    }
+    return Object.keys(o).length ? o : null;
+  };
   return json({
     v: 2,
     olcum_ts: simdi,
     olcum_bas: PANEL_BAS,
     ekip_dahil: true,
-    gunler: gunler.map((g) => ({ gun: g, aktif: null, yeni: null, kullanim: sakli.get(g) || canli.get(g) })),
+    gunler: gunler.map((g) => ({ gun: g, aktif: acilisGunu(g, "aktif"), yeni: acilisGunu(g, "yeni"), kullanim: sakli.get(g) || canli.get(g) })),
     adlar: Object.fromEntries([...PANEL_CANLI, ...PANEL_YAZILI].map(([, anahtar, ad]) => [anahtar, ad])),
   });
+}
+
+// Günlük açılış sayacı: uygulama günde bir kez (Türkiye günü) "açıldı" der; ilk açılışında "yeni". Cihaz kimliği gelmez, saklanan
+// tek şey gün ve platform başına iki sayıdır. Şişirmeye karşı aynı ağdan günde en çok acilis_ag açılış sayılır (IP'nin günlük tuzlu
+// özetiyle, 2 gün); fazlası ve kapalı sayaç sessizce yok sayılır (uygulama tekrar denemesin).
+async function acilisAl(req, env, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false }, 403);
+  const g = await req.json().catch(() => ({}));
+  const platform = String(g.platform || "");
+  if (!(platform === "ios" || platform === "android" || (platform === "web" && yerelMi(url)))) return json({ ok: false }, 400);
+  const sinir = +(await merkez(env).ayarlar()).acilis_ag || 0;
+  if (sinir > 0 && (await sayacArtir(env, "acilis:" + (await ipKimligi(req, env)))) <= sinir) {
+    const yeni = g.yeni === true ? 1 : 0;
+    await env.DB.prepare(
+      "INSERT INTO acilis_sayac (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni"
+    ).bind(trGun(), platform, yeni).run();
+  }
+  return json({ ok: true });
 }
 
 // "Rehberi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -2836,7 +2875,7 @@ ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max"
 <h3>Yazılı yorumlar</h3>
 ${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
 <h3>Bölgeler ve anahtar</h3>
-${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}
+${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}${alan("acilis_ag", "Günlük açılış sayacı: ağ başına günde en çok (0 kapalı)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Okuma</th><th>Rehberin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Okuma</th><th>Rehber</th><th>Süre</th><th>Kare/yakın</th><th>Yanıt</th><th>Kapanış</th><th>Platform</th><th>Ülke</th></tr>${satirlar}</table>`

@@ -10,7 +10,7 @@
     { "apple": "Coarse Location", "anahtar": "CoarseLocation", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "IP'den çıkan ülke, okuma kaydında durur (eyalet ve şehir yalnız bölge kapısında anlık kullanılır, saklanmaz)" },
     { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Abonelik ve dakika paketi olayları" },
     { "apple": "Device ID", "anahtar": "DeviceID", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Uygulamanın ürettiği rastgele cihaz kimliği" },
-    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Okuma kayıtları: süre, tür, kare sayısı, kapanış" },
+    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Okuma kayıtları: süre, tür, kare sayısı, kapanış; günlük açılış sayacı (kimliksiz: platform ve ilk açılış, gün başına toplam)" },
     { "apple": "Customer Support", "anahtar": "CustomerSupport", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "'Report a problem' notu (en çok 500 karakter), cihaz kimliğiyle 30 gün, isteğe bağlı" }
   ]
 }

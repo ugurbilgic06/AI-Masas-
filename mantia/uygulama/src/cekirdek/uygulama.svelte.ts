@@ -3,11 +3,11 @@
 
 import { MediaQuery } from "svelte/reactivity";
 import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
-import { durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
+import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
-import { bekle, rastgeleId } from "./yardimci";
+import { bekle, rastgeleId, trGunu } from "./yardimci";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
 import { rehberBul } from "../okuma/rehberler";
@@ -660,7 +660,11 @@ export async function baslat() {
   bildirimDokunusu((ek) => {
     if (ek.ekran === "bugun") git("bugun");
   });
-  document.addEventListener("visibilitychange", () => okuma.etkin?.gorunurluk(document.hidden));
+  document.addEventListener("visibilitychange", () => {
+    okuma.etkin?.gorunurluk(document.hidden);
+    if (!document.hidden) void acilisSay();
+  });
+  void acilisSay();
   // Süresi geçen yarım okuma kaydı silinir.
   if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
   if (kayit.onay && !profilVar()) ui.ekran = "kurulum";
@@ -668,6 +672,25 @@ export async function baslat() {
   ui.yuklendi = true;
   if (kayit.bildirim?.acik) void gunlukBildirimKur();
   void abonelikTazele();
+}
+
+// ---------- günlük açılış sayacı ----------
+let acilisGidiyor = false;
+
+/** Açılışta ve uygulama öne gelince: bugün bildirilmediyse bir kez kimliksiz "açıldı" der. Gönderilemezse sonraki açılışta
+ *  yeniden dener. "Yeni": bu kurulum hiç bildirmemiş ve karşılamayı onaylamamış (önceki sürümden güncelleyen yeni sayılmaz). */
+export async function acilisSay() {
+  const g = trGunu();
+  if (acilisGidiyor || kayit.acilisGun === g) return;
+  acilisGidiyor = true;
+  try {
+    if (await acilisBildir(!kayit.acilisGun && !kayit.onay)) {
+      kayit.acilisGun = g;
+      kaydet();
+    }
+  } finally {
+    acilisGidiyor = false;
+  }
 }
 
 export async function durumYenile(yokla = false) {
@@ -728,7 +751,7 @@ export async function incelemeKoduGir(kod: string): Promise<{ ok: boolean; neden
 // ---------- veriler ----------
 export async function verileriSil() {
   await sunucudaSil(kayit.cihaz);
-  const yeni = yereliSil(kayit.cihaz);
+  const yeni = yereliSil(kayit.cihaz, kayit.acilisGun);
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void planBildirimleriIptal();
   Object.assign(kayit, yeni);

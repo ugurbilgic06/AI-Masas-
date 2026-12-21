@@ -4,6 +4,9 @@ import { t, yerel } from "../dil/dil";
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
+/** Türkiye günü (UTC+3, yaz saati yok): sunucunun günlük sayaçlarının ve Vardan panelinin günü. */
+export const trGunu = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+
 export function rastgeleId(): string {
   if (typeof globalThis.crypto?.randomUUID === "function") return crypto.randomUUID();
   const b = crypto.getRandomValues(new Uint8Array(16));

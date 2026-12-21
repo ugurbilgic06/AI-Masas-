@@ -420,6 +420,8 @@ try {
 
   // Vardan paneli: günlük kullanım özeti (yalnız izinli IPv4; yalnız toplu sayılar, Türkiye günü).
   const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+  d1("DELETE FROM acilis_sayac");
+  d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'acilis:%'");
   const panelYok = await fetch(`${SUNUCU}/api/panel-ozet`);
   kontrol("panel özeti: izinsiz adrese 404", panelYok.status === 404, String(panelYok.status));
   const panelBaska = await fetch(`${SUNUCU}/api/panel-ozet?_ip=1.2.3.4`);
@@ -431,7 +433,7 @@ try {
   const pb = pg.find((g) => g.gun === bugunTr);
   const bolumler = Object.keys(pj.adlar || {});
   kontrol(
-    "panel özeti: biçim (v2, ölçüm başı, günler eskiden yeniye ve bugün sonda, aktif/yeni ölçülmüyor, hesap alanı yok, ekip dahil)",
+    "panel özeti: biçim (v2, ölçüm başı, günler eskiden yeniye ve bugün sonda, açılış bildirilmeden aktif/yeni null, hesap alanı yok, ekip dahil)",
     panel.http === 200 && pj.v === 2 && pj.olcum_bas === "2026-12-21" && pj.ekip_dahil === true && Number.isFinite(pj.olcum_ts) && pg.length >= 1 && pg.length <= 35 &&
       pg.at(-1).gun === bugunTr && pg.every((g, i) => i === 0 || pg[i - 1].gun < g.gun) && pg.every((g) => g.aktif === null && g.yeni === null && !("kayit" in g)),
     JSON.stringify(pj).slice(0, 240)
@@ -461,9 +463,52 @@ try {
     saklanan.length === 3 && saklanan[0].gun === bugunTr && saklanan[0].veri === JSON.stringify(pk),
     JSON.stringify(saklanan.map((r) => r.gun))
   );
+
+  // Günlük açılış sayacı: kimliksiz POST /api/acilis; panelde platform başına aktif ve yeni (Türkiye günü).
+  const acilis = (govde) => gonder("/api/acilis", govde);
+  const kotu = await acilis({ yeni: true, platform: "windows" });
+  const bos = await acilis({});
+  kontrol("açılış: bilinmeyen platform reddedilir", kotu.http === 400 && bos.http === 400, `${kotu.http} ${bos.http}`);
+  const ilkler = [
+    await acilis({ yeni: true, platform: "ios" }),
+    await acilis({ yeni: false, platform: "ios" }),
+    await acilis({ yeni: false, platform: "android" }),
+    await acilis({ yeni: "evet", platform: "android" }),
+    await acilis({ yeni: true, platform: "web" }),
+  ];
+  kontrol("açılış: uygulamadan gelen bildirim kabul edilir", ilkler.every((r) => r.http === 200 && r.j?.ok === true), JSON.stringify(ilkler.map((r) => r.http)));
+  const panelAc = async () => ((await al("/api/panel-ozet?_ip=178.105.28.169")).j?.gunler || []).find((g) => g.gun === bugunTr) || {};
+  const a1 = await panelAc();
+  kontrol(
+    "açılış: panelde bugünün aktif ve yeni sayıları (platform başına; yalnız true yeni sayılır)",
+    JSON.stringify(a1.aktif) === JSON.stringify({ ios: 2, android: 2, web: 1 }) && JSON.stringify(a1.yeni) === JSON.stringify({ ios: 1, android: 0, web: 1 }),
+    JSON.stringify([a1.aktif, a1.yeni])
+  );
+  // Ağ başına günlük sınır (5 bildirim sayıldı): sınır 6 iken bir tane daha sayılır, sonrakiler sessizce sayılmaz; 0 sayacı kapatır.
+  await ayarla({ acilis_ag: "6" });
+  const sinirda = [await acilis({ yeni: false, platform: "ios" }), await acilis({ yeni: true, platform: "ios" })];
+  await ayarla({ acilis_ag: "0" });
+  const kapali = await acilis({ yeni: true, platform: "android" });
+  await ayarla({ acilis_ag: "100" });
+  const a2 = await panelAc();
+  kontrol(
+    "açılış: aynı ağdan günlük sınırın üstü ve kapalı sayaç sayılmaz (uygulamaya yine ok döner)",
+    sinirda.every((r) => r.j?.ok === true) && kapali.j?.ok === true && JSON.stringify(a2.aktif) === JSON.stringify({ ios: 3, android: 2, web: 1 }) &&
+      JSON.stringify(a2.yeni) === JSON.stringify({ ios: 1, android: 0, web: 1 }),
+    JSON.stringify([a2.aktif, a2.yeni])
+  );
+  const sutunlar = d1("PRAGMA table_info(acilis_sayac)").map((r) => r.name);
+  const satirlar = d1("SELECT * FROM acilis_sayac");
+  kontrol(
+    "açılış: tabloda yalnız gün, platform ve iki sayı var (cihaz kimliği, IP yok)",
+    JSON.stringify(sutunlar) === JSON.stringify(["gun", "platform", "aktif", "yeni"]) && satirlar.every((r) => r.gun === bugunTr),
+    JSON.stringify(sutunlar)
+  );
+  d1("DELETE FROM acilis_sayac");
+  d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'acilis:%'");
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
-  await ayarla({ satis_acik: "0", inceleme_kod: "-" }).catch(() => {});
+  await ayarla({ satis_acik: "0", inceleme_kod: "-", acilis_ag: "100" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
 }
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);

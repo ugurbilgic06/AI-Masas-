@@ -36,8 +36,9 @@
 <li><b>Random device ID</b> and the <b>live reading minutes</b> used with it (per reading, per day and per subscription period): to calculate your free minutes, subscription minutes and minute packs.</li>
 <li><b>Subscription status</b>: when you buy a subscription or minute pack, the app store (Apple or Google) processes the payment and our subscription provider <b>RevenueCat, Inc.</b> (USA) tells us which plan or pack is active for your device ID. We record purchase events (product, price, currency, store, country, transaction IDs) for accounting. Your card details never reach us.</li>
 <li><b>Reading records</b>: start time and duration, the kind of reading and guide, your app language and platform, the number of frames and close-ups sent, how many symbols, cards or lines were saved, the AI model and its usage and cost, how the reading ended, and the country your connection came from. Video, audio, your question and your chart summary are not part of these records. From these records and from the log of written personal readings we also make daily totals for our own dashboard: how many readings of each kind, on how many devices and for how many minutes. The totals contain no device ID or other identifier.</li>
+<li><b>App opens</b>: once a day the app tells our server that it was opened, on which platform (iPhone or Android) and whether this is its first launch. The message carries no device ID: the server only adds one to that day's totals. The app remembers only the date of its last message, so each day is counted once.</li>
 <li><b>Where you connect from</b>: Mantia and its paid features are not available in some countries and places. Our hosting provider tells our server the country, region and city of each connection from its IP address; we use this only to decide availability at that moment. Only the country is kept, in reading records.</li>
-<li><b>Abuse prevention</b>: so that unlimited free time can't be taken from the same network, an irreversible daily digest of your IP address is made with a secret key and used in a daily counter. The IP address itself is not stored. Daily counters of personal readings per device protect against misuse.</li>
+<li><b>Abuse prevention</b>: so that unlimited free time can't be taken from the same network and daily totals can't be inflated, an irreversible daily digest of your IP address is made with a secret key and used in daily counters. The IP address itself is not stored. Daily counters of personal readings per device protect against misuse.</li>
 <li><b>Store review access</b>: if an app store reviewer unlocks Mantia with a review code, we keep that device ID, the time and the platform so the reviewer's daily minutes can be counted.</li>
 <li><b>Reports</b>: if you use "Report a problem", we receive the reason you chose, your note, the guide's last on-screen notes, the kind of reading and your device ID.</li>
 <li><b>Server logs</b>: requests pass through Cloudflare's infrastructure; technical logs are kept for up to 30 days.</li>
@@ -59,6 +60,7 @@
 <li>Personal daily reading: 2 days. Compatibility reading: 30 days. "Delete my data" removes them immediately.</li>
 <li>Reports: 30 days.</li>
 <li>Reading records: 180 days.</li>
+<li>Daily totals without any identifier (readings, app opens, opens of shared links): 400 days.</li>
 <li>Device ID and total minutes used: 365 days after last use (for subscribers, while the subscription lasts).</li>
 <li>Daily network and personal reading counters: at most 2 days.</li>
 <li>Store review access: 400 days after the code was entered. "Delete my data" removes it immediately.</li>

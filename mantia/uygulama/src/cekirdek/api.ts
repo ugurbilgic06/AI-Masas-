@@ -49,6 +49,12 @@ async function gonder<T>(yol: string, govde: unknown, ms = 30_000): Promise<(T &
   }
 }
 
+/** Günlük açılış sayacı: günde bir kez "açıldı", ilk açılışta "yeni". Cihaz kimliği gönderilmez. */
+export async function acilisBildir(yeni: boolean): Promise<boolean> {
+  const r = await gonder<{ ok: boolean }>("/api/acilis", { yeni, platform: PLATFORM }, 15_000);
+  return !!r?.ok;
+}
+
 export const durumGetir = (cihaz: string, yokla = false) =>
   al<Durum>(`/api/durum?cihaz=${encodeURIComponent(cihaz)}&platform=${PLATFORM}&surum=${SURUM}${yokla ? "&yokla=1" : ""}`);
 

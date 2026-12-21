@@ -103,6 +103,8 @@ export type Kayit = {
   sonGizli?: string;
   /** El falı için ayrı onayın verildiği an (ms); yoksa el falı başlamaz. */
   elOnay?: number;
+  /** Günlük açılış sayacının son bildirildiği Türkiye günü (YYYY-AA-GG). Kimlik değil; günde bir kez saymak için. */
+  acilisGun?: string;
 };
 
 const ANAHTAR = "mantia";
@@ -158,12 +160,12 @@ export function kareSil(id: string) {
 }
 
 /** "Verilerimi sil": doğum bilgisi, kişiler, defter, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki
- *  silme bu kimlikle yapılır). */
-export function yereliSil(cihaz: string): Kayit {
+ *  silme bu kimlikle yapılır). Açılış sayacının günü de kalır: silen kişi ertesi gün "yeni" sayılmaz. */
+export function yereliSil(cihaz: string, acilisGun?: string): Kayit {
   try {
     for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
   } catch {}
-  const k: Kayit = { cihaz, ayar: ilkAyar() };
+  const k: Kayit = { cihaz, ayar: ilkAyar(), ...(acilisGun ? { acilisGun } : {}) };
   kayitYaz(k);
   return k;
 }
