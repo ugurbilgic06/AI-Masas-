@@ -3,7 +3,7 @@
 
 import { MediaQuery } from "svelte/reactivity";
 import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
-import { durumGetir, gunlukGetir, ilkDurum, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
+import { durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
@@ -20,7 +20,7 @@ import { dil, t } from "../dil/dil";
 export type Ekran =
   | "oku" | "bugun" | "harita" | "defter" | "sen"
   | "kurulum" | "hazirlik" | "okuma" | "son" | "abonelik" | "gokyuzu" | "uyum" | "kisi" | "kayit";
-export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | null;
+export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | "inceleme" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["oku", "bugun", "harita", "defter", "sen"] as const;
 export type Sekme = (typeof SEKMELER)[number];
@@ -520,6 +520,26 @@ export async function planBekle(durumYaz: (m: string) => void, dakikaMi = false)
 
 export async function abonelikYonet() {
   disAc(await magaza.yonetimAdresi());
+}
+
+// ---------- mağaza incelemesi ----------
+/** Google Play incelemecisinin kod girişi: Android'de (ve yerel denemede); iPhone'da yok (Apple 3.1.1). */
+export const incelemeGirisi = () => PLATFORM !== "ios" && !bolgeKapali();
+
+export async function incelemeKoduGir(kod: string): Promise<{ ok: boolean; neden?: string }> {
+  const r = await incelemeKoduGonder(kayit.cihaz, kod);
+  if (!r.ok) {
+    const neden =
+      r.kod === "yanlis" ? t("That code didn't work. Check it and try again.")
+      : r.kod === "cok" ? t("Too many tries. Please try again tomorrow.")
+      : r.kod === "ag" ? r.neden
+      : t("Review access isn't available right now.");
+    return { ok: false, neden };
+  }
+  const { ok: _ok, kod: _kod, neden: _neden, ...d } = r;
+  Object.assign(durum, d);
+  bildir(t("Review access is on. Mantia Pro is unlocked on this phone."), 5000);
+  return { ok: true };
 }
 
 // ---------- veriler ----------

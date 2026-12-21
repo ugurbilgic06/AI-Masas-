@@ -16,6 +16,9 @@ export type Durum = {
   rc?: Partial<Record<"ios" | "android", string>>;
   planlar?: { plus_dk?: number; pro_dk?: number };
   yenilenme?: number;
+  /** Mağaza incelemesi: inceleme kodu girilmiş cihaz (Pro gibi açık, dakikalar her gün yenilenir). */
+  inceleme?: boolean;
+  donem?: string;
   /** Bulunulan yer: kapali ise uygulama bu ülkede kullanılamaz; ucretli_kapali ise canlı okuma ve satış kapalı
    *  (ör. Pennsylvania), ücretsiz bölümler açık. */
   bolge?: { ulke?: string; eyalet?: string; kapali?: boolean; ucretli_kapali?: boolean };
@@ -79,6 +82,14 @@ export type Bildirim = {
 export async function bildirGonder(b: Bildirim): Promise<boolean> {
   const r = await gonder<object>("/api/bildir", { ...b, platform: PLATFORM, surum: SURUM });
   return !!r?.ok;
+}
+
+export type IncelemeSonucu = Partial<Durum> & { ok: boolean; kod?: string; neden?: string };
+
+/** Google Play incelemesi: incelemecinin kodu bu telefonda Mantia Pro'yu açar (yalnız Android; Apple 3.1.1 yüzünden iPhone'da yok). */
+export async function incelemeKoduGonder(cihaz: string, kod: string): Promise<IncelemeSonucu> {
+  const r = await gonder<Partial<Durum>>("/api/inceleme", { cihaz, kod, platform: PLATFORM, surum: SURUM });
+  return r ?? { ok: false, kod: "ag", neden: t("Couldn't connect. Check your internet and try again.") };
 }
 
 export async function sunucudaSil(cihaz: string): Promise<boolean> {

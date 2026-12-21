@@ -4,6 +4,7 @@
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/sunucu.mjs   (yaklaşık 1,5 dakika)
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
 const SUNUCU = "http://127.0.0.1:8787";
@@ -93,7 +94,8 @@ try {
 
   console.log("Sağlık ve durum");
   const s = await al("/api/saglik");
-  kontrol("sağlık 0.1.0", s.j?.ok && s.j.surum === "0.1.0", JSON.stringify(s.j));
+  const surum = readFileSync(new URL("../sunucu/worker.js", import.meta.url), "utf8").match(/const SURUM = "([^"]+)"/)[1];
+  kontrol(`sağlık ${surum}`, s.j?.ok && s.j.surum === surum, JSON.stringify(s.j));
   const ucretsiz = `deneme-ucretsiz-${kok}`;
   const d = await al(`/api/durum?cihaz=${ucretsiz}&platform=android&surum=1.0.0`);
   kontrol("ücretsiz plan, 3 dk", d.j?.plan === "ucretsiz" && d.j.kalan_sn === 180 && d.j.hak_sn === 180, JSON.stringify(d.j).slice(0, 200));
@@ -264,6 +266,44 @@ try {
   kontrol("ücretsiz süre bitince kota", kt.durdu?.kod === "kota" && /free live minutes/.test(kt.durdu.neden || ""), JSON.stringify(kt.durdu));
   await kt.kapat();
 
+  console.log("Mağaza incelemesi (Google Play inceleme kodu)");
+  d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'inceleme:%'");
+  const incC = `deneme-inceleme-${kok}`;
+  const incKod = "MNTA-TEST-7Q2K-9XWD";
+  await ayarla({ inceleme_kod: "-" });
+  const incKapali = await gonder("/api/inceleme", { cihaz: incC, kod: incKod, platform: "android" });
+  kontrol("inceleme kodu ayarsızken kapalı", incKapali.http === 403 && incKapali.j?.kod === "kapali", JSON.stringify(incKapali.j));
+  await ayarla({ inceleme_kod: createHash("sha256").update(incKod.replace(/[^A-Z0-9]/g, "")).digest("hex"), inceleme_dk: "60", inceleme_toplam_dk: "120" });
+  const incYanlis = await gonder("/api/inceleme", { cihaz: incC, kod: "MNTA-TEST-0000-0000", platform: "android" });
+  kontrol("yanlış inceleme kodu", incYanlis.http === 403 && incYanlis.j?.kod === "yanlis", JSON.stringify(incYanlis.j));
+  const incIos = await gonder("/api/inceleme", { cihaz: incC, kod: incKod, platform: "ios" });
+  kontrol("iPhone'da inceleme kodu yok (Apple 3.1.1)", incIos.http === 403 && incIos.j?.kod === "kapali", JSON.stringify(incIos.j));
+  const incDogru = await gonder("/api/inceleme", { cihaz: incC, kod: " mnta test 7q2k 9xwd ", platform: "android" });
+  kontrol("doğru kod (küçük harf, boşluklu) Pro'yu açar", incDogru.j?.ok && incDogru.j.plan === "pro" && incDogru.j.inceleme === true && incDogru.j.kalan_sn === 3600, JSON.stringify(incDogru.j).slice(0, 200));
+  const incDurum = await al(`/api/durum?cihaz=${incC}&platform=android`);
+  kontrol("durum: inceleme cihazı Pro, dakikalar yarın yenilenir", incDurum.j?.plan === "pro" && incDurum.j.donem === "inceleme" && incDurum.j.yenilenme > Date.now(), JSON.stringify(incDurum.j).slice(0, 200));
+  const incYorum = await gonder("/api/yorum", yorumGovde(incC));
+  kontrol("inceleme cihazı kişisel yorumu açar", incYorum.j?.ok === true, JSON.stringify(incYorum.j).slice(0, 160));
+  d1(`INSERT INTO oturum (id, cihaz, okuma, basla, bitis, sure_sn) VALUES ('inc-${kok}', '${incC}', 'kahve', ${Date.now() - 60000}, ${Date.now()}, 3590)`);
+  const incKota = await canli({ cihaz: incC, tur: "kahve" });
+  await incKota.bekleHazir(4000);
+  kontrol("günlük inceleme dakikası bitince kota", incKota.durdu?.kod === "kota" && /review minutes/.test(incKota.durdu.neden || ""), JSON.stringify(incKota.durdu));
+  await incKota.kapat();
+  await ayarla({ inceleme_toplam_dk: "61" });
+  const incC2 = `deneme-inceleme2-${kok}`;
+  const incIkinci = await gonder("/api/inceleme", { cihaz: incC2, kod: incKod, platform: "android" });
+  kontrol("bütün inceleme cihazlarının günlük toplam tavanı", incIkinci.j?.ok && incIkinci.j.kalan_sn === 70, JSON.stringify(incIkinci.j).slice(0, 160));
+  await gonder("/api/sil", { cihaz: incC2 });
+  const incSilindi = await al(`/api/durum?cihaz=${incC2}`);
+  kontrol("veri silme inceleme erişimini kaldırır", incSilindi.j?.plan === "ucretsiz" && !incSilindi.j.inceleme, JSON.stringify(incSilindi.j).slice(0, 160));
+  const incC3 = `deneme-inceleme3-${kok}`;
+  let incSon = null;
+  for (let i = 0; i < 11; i++) incSon = await gonder("/api/inceleme", { cihaz: incC3, kod: `MNTA-YANLIS-${i}0000`, platform: "android" });
+  kontrol("cihaz başına deneme sınırı", incSon.http === 429 && incSon.j?.kod === "cok", JSON.stringify(incSon.j));
+  await ayarla({ inceleme_kod: "-", inceleme_toplam_dk: "120" });
+  const incKapandi = await al(`/api/durum?cihaz=${incC}`);
+  kontrol("kod kapatılınca inceleme cihazı ücretsize döner", incKapandi.j?.plan === "ucretsiz" && !incKapandi.j.inceleme, JSON.stringify(incKapandi.j).slice(0, 160));
+
   console.log("Bildirim, silme, yönetim");
   const b = await gonder("/api/bildir", { cihaz: kc, neden: "korkutucu", not: "The guide sounded too certain.", tur: "kahve", okuma_suruyor: false, notlar: [{ t: 12, metin: "Bird near the rim" }], platform: "android", surum: "1.0.0" });
   kontrol("bildirim alındı", b.j?.ok === true);
@@ -292,7 +332,7 @@ try {
   kontrol("gizlilik sayfası kapalı ülkeden de okunur", gizlilikTr.status === 200, String(gizlilikTr.status));
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
-  await ayarla({ satis_acik: "0" }).catch(() => {});
+  await ayarla({ satis_acik: "0", inceleme_kod: "-" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
 }
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);

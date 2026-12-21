@@ -4,7 +4,7 @@
   import { t, dil, DILLER, dilSecenekleri } from "../dil/dil";
   import {
     aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimMumkun, durum, git, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
-    gunlukBildirimKur, isaretAdi, kaydet, kaydirmaYeri, kayit, kisiler, panelAc, planAdi, satisMumkun, ucretliKapali, verileriSil,
+    gunlukBildirimKur, incelemeGirisi, isaretAdi, kaydet, kaydirmaYeri, kayit, kisiler, panelAc, planAdi, satisMumkun, ucretliKapali, verileriSil,
   } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
@@ -83,9 +83,11 @@
       <div class="grup">
         <div class="satir ic">
           <span class="glif" aria-hidden="true"><Simge ad="yildiz" boyut={16} /></span>
-          <span class="dolgu">{planAdi(durum.plan)}<small>{aboneMi() ? t("{0} min of live readings left", kalanDk) + (durum.yenilenme ? ` · ${t("renews {0}", tarihYaz(durum.yenilenme))}` : "") : t("{0} min of live reading to try", Math.max(0, kalanDk))}</small></span>
+          <span class="dolgu">{planAdi(durum.plan)}<small>{durum.inceleme ? t("Review access · {0} min left today", kalanDk) : aboneMi() ? t("{0} min of live readings left", kalanDk) + (durum.yenilenme ? ` · ${t("renews {0}", tarihYaz(durum.yenilenme))}` : "") : t("{0} min of live reading to try", Math.max(0, kalanDk))}</small></span>
         </div>
-        {#if aboneMi()}
+        {#if durum.inceleme}
+          <!-- İnceleme erişiminde mağaza aboneliği yok: yönetim ve satın alma satırları gösterilmez. -->
+        {:else if aboneMi()}
           {#if satisMumkun()}<button class="satir ic" onclick={() => panelAc("dakika")}><span class="glif" aria-hidden="true"><Simge ad="arti" boyut={16} /></span><span class="dolgu">{t("Add minutes")}</span><Simge ad="sag" boyut={18} /></button>{/if}
           <button class="satir ic" onclick={abonelikYonet}><span class="glif" aria-hidden="true"><Simge ad="ayar" boyut={16} /></span><span class="dolgu">{t("Manage or cancel subscription")}</span><Simge ad="disari" boyut={17} /></button>
         {:else if !ucretliKapali()}
@@ -181,6 +183,9 @@
         <button class="satir ic" onclick={() => disAc(yasalAdres("kosullar", dil()))}><span class="glif" aria-hidden="true"><Simge ad="defter" boyut={16} /></span><span class="dolgu">{t("Terms of use")}</span><Simge ad="disari" boyut={17} /></button>
         <button class="satir ic" onclick={() => disAc(yasalAdres("gizlilik", dil()))}><span class="glif" aria-hidden="true"><Simge ad="kilit" boyut={16} /></span><span class="dolgu">{t("Privacy")}</span><Simge ad="disari" boyut={17} /></button>
         <button class="satir ic" onclick={() => disAc(yasalAdres("kaynaklar", dil()))}><span class="glif" aria-hidden="true"><Simge ad="bilgi" boyut={16} /></span><span class="dolgu">{t("Sources and credits")}<small>{t("Astronomy Engine, GeoNames, Hipparcos star data")}</small></span><Simge ad="disari" boyut={17} /></button>
+        {#if incelemeGirisi() && !durum.inceleme}
+          <button class="satir ic" onclick={() => panelAc("inceleme")}><span class="glif" aria-hidden="true"><Simge ad="tamam" boyut={16} /></span><span class="dolgu">{t("Review access")}<small>{t("For app store reviewers")}</small></span><Simge ad="sag" boyut={18} /></button>
+        {/if}
       </div>
     </section>
 

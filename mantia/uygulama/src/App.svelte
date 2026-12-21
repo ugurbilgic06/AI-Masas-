@@ -24,6 +24,7 @@
   import RehberSecPaneli from "./paneller/RehberSecPaneli.svelte";
   import DakikaPaneli from "./paneller/DakikaPaneli.svelte";
   import DilPaneli from "./paneller/DilPaneli.svelte";
+  import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
   import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kayit, okuma, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
@@ -102,6 +103,8 @@
     <DakikaPaneli />
   {:else if ui.panel === "dil"}
     <DilPaneli />
+  {:else if ui.panel === "inceleme"}
+    <IncelemePaneli />
   {/if}
 
   {#if ui.bildirim}

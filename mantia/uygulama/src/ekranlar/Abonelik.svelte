@@ -43,11 +43,15 @@
       <section class="plan yuzey">
         <span class="ust-yazi">{planAdi(durum.plan)}</span>
         <b class="kalan">{kalanDk} <span>{t("min")}</span></b>
-        <small>{t("Live reading time left.")}{durum.yenilenme ? " " + t("Renews on {0}.", tarihYaz(durum.yenilenme)) : ""}</small>
-        <div class="plan-eylem">
-          {#if satisMumkun()}<button class="dugme" onclick={() => panelAc("dakika")}><Simge ad="arti" boyut={18} />{t("Add minutes")}</button>{/if}
-          <button class="dugme ikincil" onclick={abonelikYonet}>{t("Manage or cancel")}<Simge ad="disari" boyut={17} /></button>
-        </div>
+        {#if durum.inceleme}
+          <small>{t("Review access · {0} min left today", kalanDk)}</small>
+        {:else}
+          <small>{t("Live reading time left.")}{durum.yenilenme ? " " + t("Renews on {0}.", tarihYaz(durum.yenilenme)) : ""}</small>
+          <div class="plan-eylem">
+            {#if satisMumkun()}<button class="dugme" onclick={() => panelAc("dakika")}><Simge ad="arti" boyut={18} />{t("Add minutes")}</button>{/if}
+            <button class="dugme ikincil" onclick={abonelikYonet}>{t("Manage or cancel")}<Simge ad="disari" boyut={17} /></button>
+          </div>
+        {/if}
       </section>
     {:else}
       <ul class="faydalar">

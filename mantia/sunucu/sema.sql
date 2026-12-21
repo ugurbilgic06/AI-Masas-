@@ -32,3 +32,5 @@ CREATE TABLE IF NOT EXISTS metin_sayac (anahtar TEXT NOT NULL, gun TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS ceviri_is (id TEXT PRIMARY KEY, tur TEXT, diller TEXT, durum TEXT, zaman INTEGER, bitis INTEGER, maliyet REAL, istek INTEGER, sayac TEXT);
 CREATE TABLE IF NOT EXISTS ceviri_parca (anahtar TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
 CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
+-- Mağaza incelemesi: Google Play incelemecisinin kodu girdiği cihazlar (Pro gibi açık, dakikalar her gün yenilenir).
+CREATE TABLE IF NOT EXISTS inceleme (cihaz TEXT PRIMARY KEY, zaman INTEGER NOT NULL, platform TEXT);

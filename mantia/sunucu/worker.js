@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.1";
+const SURUM = "0.2.2";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -49,6 +49,12 @@ const VARSAYILAN = {
   kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,IR,KP,SY,CU",
   // Ücretli bölümün kapalı olduğu yerler (ülke-eyalet[:şehir]): Pennsylvania 18 Pa.C.S. 7104 astrolojiyi de kapsar; Baltimore yasağı.
   ucretli_kapali: "US-PA,US-MD:Baltimore",
+  // Google Play incelemesi: Play'in giriş bilgileri beyanı, incelemecinin ücretli bölümlere ücretsiz girebilmesini ister. Android'de
+  // Sen > Review access ekranına girilen kodun SHA-256 özeti (kod büyük harfe çevrilir, yalnız harf ve rakam kalır). Kodun kendisi
+  // saklanmaz; 64 haneli özet değilse ("-" gibi) kapalı. iPhone'da yok (Apple 3.1.1: Apple incelemesi sandbox satın almayla dener).
+  inceleme_kod: "",
+  inceleme_dk: 60, // inceleme erişimli cihaz başına günlük canlı okuma dakikası (her UTC günü yenilenir)
+  inceleme_toplam_dk: 120, // bütün inceleme cihazlarının günlük toplamı (kod sızarsa maliyet sigortası)
 };
 
 const TURLER = {
@@ -419,6 +425,7 @@ const ana = {
       if (yol === "/api/yorum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "gun");
       if (yol === "/api/uyum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "uyum");
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
+      if (yol === "/api/inceleme" && req.method === "POST") return await incelemeIstek(req, env, url);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
@@ -455,6 +462,7 @@ const ana = {
           env.DB.prepare("DELETE FROM burc WHERE zaman < ?").bind(simdi - 40 * 86400e3),
           env.DB.prepare("DELETE FROM yorum WHERE (tur = 'gun' AND zaman < ?) OR zaman < ?").bind(simdi - 2 * 86400e3, simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM metin_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
+          env.DB.prepare("DELETE FROM inceleme WHERE zaman < ?").bind(simdi - 400 * 86400e3),
         ])
       );
     }
@@ -633,8 +641,41 @@ async function verileriSil(req, env) {
     env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
     env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
     env.DB.prepare("DELETE FROM yorum WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("DELETE FROM inceleme WHERE cihaz = ?").bind(cihaz),
   ]);
   return json({ ok: true });
+}
+
+// ---------- mağaza incelemesi ----------
+// Google Play incelemecisi Play Console'daki inceleme notundaki kodu girer; o cihaz abonelik olmadan Pro gibi açılır
+// (günde inceleme_dk, bütün inceleme cihazlarına birden inceleme_toplam_dk). Bölge kapıları aynen geçerlidir. Deneme sayısı
+// ağ ve cihaz başına günlük sınırlıdır; kod en az 8 harf ya da rakamdır (Mantia'nınki 20).
+const incelemeAcik = (a) => /^[0-9a-f]{64}$/.test(String(a.inceleme_kod || "").toLowerCase());
+const incelemeKodu = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 64);
+async function incelemeIstek(req, env, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Mantia works in the phone app." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Invalid device." }, 400);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  if (!incelemeAcik(ayar) || g.platform === "ios") return json({ ok: false, kod: "kapali", neden: "Review access isn't available." }, 403);
+  const [agda, cihazda] = await Promise.all([sayacArtir(env, "inceleme:" + (await ipKimligi(req, env))), sayacArtir(env, "inceleme:" + cihaz)]);
+  if (agda > 20 || cihazda > 10) return json({ ok: false, kod: "cok", neden: "Too many tries. Please try again tomorrow." }, 429);
+  const kod = incelemeKodu(g.kod);
+  const ozet = [...(await sha256(kod))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  if (kod.length < 8 || ozet !== String(ayar.inceleme_kod).toLowerCase()) return json({ ok: false, kod: "yanlis", neden: "That code didn't work." }, 403);
+  const simdi = Date.now();
+  const platform = tekSatir(g.platform, 12) || null;
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO inceleme (cihaz, zaman, platform) VALUES (?, ?, ?) ON CONFLICT(cihaz) DO UPDATE SET zaman = excluded.zaman, platform = excluded.platform").bind(cihaz, simdi, platform),
+    env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son").bind(cihaz, simdi, simdi),
+  ]);
+  await kaydet(env, "inceleme", { cihaz: cihaz.slice(0, 6), platform, ulke: req.headers.get("CF-IPCountry") || null });
+  const d = await m.cihazDurumu(cihaz);
+  const bolge = bolgeBul(req, ayar, url);
+  if (bolge.kapali || bolge.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
+  return json({ ok: true, ...d, bolge });
 }
 
 // ---------- günlük burç, kişisel günlük yorum ve uyum yorumu ----------
@@ -1293,6 +1334,30 @@ export class Merkez extends DurableObject {
         ...ortak,
       };
     }
+    // Mağaza incelemesi: inceleme kodu girilmiş cihaz Pro gibi açılır; dakikalar her UTC günü yenilenir (incelemeIstek).
+    if (incelemeAcik(a) && (await this.env.DB.prepare("SELECT 1 AS v FROM inceleme WHERE cihaz = ?").bind(cihaz).first())) {
+      const t0 = new Date(simdi);
+      const bas = Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate());
+      const [ben, hepsi, g] = await Promise.all([
+        this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas).first(),
+        this.env.DB.prepare("SELECT COALESCE(SUM(o.sure_sn), 0) AS sn FROM oturum o JOIN inceleme i ON i.cihaz = o.cihaz WHERE o.basla >= ?").bind(bas).first(),
+        this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first(),
+      ]);
+      const hak = Math.max(0, Math.round(+a.inceleme_dk || 0)) * 60;
+      const toplam = Math.max(0, Math.round(+a.inceleme_toplam_dk || 0)) * 60;
+      const taban = Math.max(0, Math.min(hak - (ben?.sn || 0), toplam - (hepsi?.sn || 0)));
+      return {
+        kalan_sn: taban + pk.sn,
+        taban_kalan_sn: taban,
+        hak_sn: hak,
+        donem: "inceleme",
+        plan: "pro",
+        inceleme: true,
+        yenilenme: bas + 86400e3,
+        ...(await this.servisDurumu(a, g)),
+        ...ortak,
+      };
+    }
     let kullanilan = c?.kullanilan_sn || 0;
     if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
       // Dönem başı UTC: ayın 1'i ya da bugün 00.00.
@@ -1331,7 +1396,12 @@ export class Merkez extends DurableObject {
       if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "A live reading is already open on this device." };
     }
     const d = await this.cihazDurumu(cihaz);
-    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Your free live minutes are used up." : "Your live minutes for this month are used up." };
+    if (d.kalan_sn < 15)
+      return {
+        ok: false,
+        kod: "kota",
+        neden: d.inceleme ? "Today's review minutes are used up. They renew tomorrow." : d.plan === "ucretsiz" ? "Your free live minutes are used up." : "Your live minutes for this month are used up.",
+      };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Live readings are very busy today. Please try again tomorrow." };
     if (d.plan === "ucretsiz") {
@@ -2610,7 +2680,7 @@ ${monitorHtml(mon, kod)}
 <h3>Canlı okuma</h3>
 ${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan, herkes (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
 <h3>Abonelik ve mağaza</h3>
-${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}
+${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}${alan("inceleme_kod", "Play inceleme kodunun SHA-256 özeti ('-' kapalı)")}${alan("inceleme_dk", "İnceleme: cihaz başına günlük dakika")}${alan("inceleme_toplam_dk", "İnceleme: bütün cihazlara günlük toplam dakika")}
 <h3>Davet</h3>
 ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce okuyacağı süre (sn)")}${alan("davet_gun", "Davet kodu ilk okumadan sonra kaç gün girilebilir")}
 <h3>Yazılı yorumlar</h3>
