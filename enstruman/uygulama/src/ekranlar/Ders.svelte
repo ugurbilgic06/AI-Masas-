@@ -5,6 +5,7 @@
   import { onMount } from "svelte";
   import { dil, t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
+  import { yasDenetle } from "../cekirdek/yas";
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
@@ -90,7 +91,7 @@
     document.addEventListener("visibilitychange", gorunurluk);
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
-    if (canliIste || tanis) hocaHazirla();
+    if (canliIste || tanis) void hocaHazirla();
     return () => {
       document.removeEventListener("visibilitychange", gorunurluk);
       hoca?.bitir(null, "istemci_kapatti");
@@ -174,13 +175,27 @@
 
   // ---------- canlı hoca ----------
 
-  function hocaHazirla() {
-    if (!e || hoca) return;
-    if (!ui.kayit.yas) {
+  let yasBekliyor = false;
+
+  async function hocaHazirla() {
+    if (!e || hoca || yasBekliyor) return;
+    if (!ui.onayli) {
       onayPaneli = true;
       return;
     }
     hocaNeden = null;
+    // ABD gibi mağazanın yaş güvencesi istediği yerlerde: 18 yaş altına canlı hoca kapalı (Google Gemini şartı).
+    yasBekliyor = true;
+    const yasK = await yasDenetle().finally(() => (yasBekliyor = false));
+    if (yasK === "kucuk") {
+      hocaNeden = t("Canlı hoca 18 yaş ve üstü içindir. Telefonun dinlediği alıştırmalar, akort ve metronom açık.");
+      return;
+    }
+    if (yasK === "dogrulama") {
+      hocaNeden = t("Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını App Store ya da Google Play'de paylaşınca yeniden dene.");
+      return;
+    }
+    if (!e || hoca) return;
     hoca = new CanliHoca(
       {
         cihaz: ui.kayit.cihaz,
@@ -259,10 +274,9 @@
   }
 
   function yasOnayla() {
-    ui.kayit.yas = Date.now();
-    ui.kaydet();
+    ui.onayVer();
     onayPaneli = false;
-    hocaHazirla();
+    void hocaHazirla();
   }
 </script>
 
@@ -454,9 +468,9 @@
 {#if onayPaneli}
   <Panel baslik={t("Canlı hoca")} kapat={() => (onayPaneli = false)}>
     <div class="onay">
-      <p>{t("Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera görüntün hocaya gider; sunucumuzda saklanmaz. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
-      <p>{t("Canlı hocayı kullanmak için 13 yaşından büyük olmalısın.")}</p>
-      <button type="button" class="dugme" onclick={yasOnayla}>{t("13 yaşından büyüğüm, devam et")}</button>
+      <p>{t("Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera karelerin hocaya gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
+      <p>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</p>
+      <button type="button" class="dugme" onclick={yasOnayla}>{t("18 yaşından büyüğüm, kabul ediyorum")}</button>
       <button type="button" class="dugme ince" onclick={() => (onayPaneli = false)}>{t("Vazgeç")}</button>
     </div>
   </Panel>

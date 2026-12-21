@@ -15,6 +15,9 @@ import { disAc } from "./platform";
 import yedekEnstruman from "../../../web/enstrumanlar.json";
 import yedekDers from "../../../web/dersler.json";
 
+/** Canlı hoca onay metninin sürümü. 2: 18 yaş sınırı ve Google'ın 55 günlük saklaması (21 Ara 2026). */
+export const ONAY_SURUMU = 2;
+
 export type Ekran =
   | { ad: "karsilama" }
   | { ad: "calis" }
@@ -238,6 +241,17 @@ class Uygulama {
 
   // ---------- görünüm ----------
   /** Açık tema varsayılan; koyu yalnız Hesap > Görünüm'den seçilir (cihazın gece modunu izlemez). */
+  /** Canlı hoca onayı güncel mi (18 yaş ve gizlilik; metin değişince sürüm artar, yeniden sorulur). */
+  get onayli(): boolean {
+    return !!this.kayit.yas && (this.kayit.onay_surum ?? 0) >= ONAY_SURUMU;
+  }
+
+  onayVer() {
+    this.kayit.yas = Date.now();
+    this.kayit.onay_surum = ONAY_SURUMU;
+    this.kaydet();
+  }
+
   get koyu(): boolean {
     return this.kayit.ayar.gorunum === "koyu";
   }

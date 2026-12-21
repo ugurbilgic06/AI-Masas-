@@ -55,8 +55,9 @@ export type Kayit = {
   hafiza?: HafizaNotu[];
   /** İlk açılış tamamlandı mı. */
   karsilandi?: boolean;
-  /** Canlı hoca ve kamera için 13 yaş onayı (zaman). */
+  /** Canlı hoca ve kamera için 18 yaş ve gizlilik onayı (zaman) ve onay metninin sürümü. */
   yas?: number;
+  onay_surum?: number;
   son_ders?: string;
 };
 
@@ -113,5 +114,8 @@ export function katalogOnbellekYaz(k: Katalog) {
 export function yereliSil(cihaz: string): Kayit {
   const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {} };
   kayitYaz(k);
+  try {
+    localStorage.removeItem("enstruman.yas");
+  } catch {}
   return k;
 }
