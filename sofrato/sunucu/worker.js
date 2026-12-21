@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.8.0";
+const SURUM = "0.8.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -56,7 +56,9 @@ const VARSAYILAN = {
   // Gördüğünü pişir (21 Ara kararı): bağlantıdan, yapıştırılan yazıdan ve yemek fotoğrafından tarif. Açma ve hak desen_* ile ortak.
   gor_model: "google/gemini-3.8-flash", // gönderi açıklaması, tarif sitesi ve yemek fotoğrafından tarif yazan model
   gor_video_model: "google/gemini-3.8-flash", // YouTube videosunu izleyip tarif çıkaran model (video girdisi; yalnız Google AI Studio)
-  gor_video_max_sn: 1800, // bundan uzun YouTube videosu okunmaz (süre izleme sayfasından okunabildiğinde)
+  gor_video_max_sn: 1800,
+  // Süresi okunamayan (Shorts olmayan) YouTube videosu modele gönderilsin mi: 0 = yalnız başlık ve açıklama.
+  gor_video_bilinmeyen: 1, // bundan uzun YouTube videosu okunmaz (süre izleme sayfasından okunabildiğinde)
 };
 
 const TURLER = {
@@ -1399,11 +1401,13 @@ function metaOku(html, ad) {
 }
 
 /** Adresi zaman ve boyut sınırıyla getirir. Gövde enCok baytı geçerse okuma kesilir (yönlenilen son adres yine döner). */
-async function gorGetir(adres, { kabul = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", enCok = 2_000_000, sure = 12000, yonlen = "follow" } = {}) {
+async function gorGetir(adres, { kabul = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", enCok = 2_000_000, sure = 12000, yonlen = "follow", cerez = "" } = {}) {
   const iptal = new AbortController();
   const z = setTimeout(() => iptal.abort(), sure);
   try {
-    const r = await fetch(adres, { headers: { "User-Agent": GOR_UA, Accept: kabul, "Accept-Language": "tr,en;q=0.8" }, redirect: yonlen, signal: iptal.signal });
+    const baslik = { "User-Agent": GOR_UA, Accept: kabul, "Accept-Language": "tr,en;q=0.8" };
+    if (cerez) baslik.Cookie = cerez;
+    const r = await fetch(adres, { headers: baslik, redirect: yonlen, signal: iptal.signal });
     const sonuc = { durum: r.status, url: r.url || adres, tip: r.headers.get("content-type") || "", konum: r.headers.get("location") };
     if (!r.ok || !r.body) {
       r.body?.cancel().catch(() => {});
@@ -1468,7 +1472,8 @@ function gorBaglantiCoz(ham) {
   if (kok === "youtu.be" || kok === "youtube.com" || kok === "youtube-nocookie.com") {
     const id = kok === "youtu.be" ? u.pathname.slice(1).split("/")[0] : u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|live|embed|v)\/([\w-]{11})/) || [])[1];
     if (!/^[\w-]{11}$/.test(id || "")) return { platform: "youtube", hata: true };
-    return { platform: "youtube", id, url: "https://www.youtube.com/watch?v=" + id };
+    // Shorts en çok 3 dakikadır: süresi okunamasa da kısa sayılır.
+    return { platform: "youtube", id, url: "https://www.youtube.com/watch?v=" + id, kisa: /^\/shorts\//.test(u.pathname) };
   }
   if (kok === "tiktok.com" || kok.endsWith(".tiktok.com")) return { platform: "tiktok", url: "https://" + host + u.pathname };
   if (kok === "instagram.com" || kok === "instagr.am") {
@@ -1482,9 +1487,10 @@ function gorBaglantiCoz(ham) {
 
 /** YouTube: başlık ve kanal oEmbed'den; açıklama ve süre izleme sayfasından (okunamazsa bilinmiyor sayılır). Video modele adresiyle gider. */
 async function gorYoutube(c) {
+  // SOCS=CAI: Avrupa'daki sunucularda izleme sayfası yerine çerez onay sayfası gelmesin (yalnız onay tercihi, kimlik değil).
   const [o, s] = await Promise.all([
     gorGetir("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(c.url), { kabul: "application/json", enCok: 100_000 }),
-    gorGetir(c.url, { enCok: 3_000_000, sure: 9000 }),
+    gorGetir(c.url + "&hl=en", { enCok: 4_000_000, sure: 14000, cerez: "SOCS=CAI" }),
   ]);
   if (!o.ok) return { ok: false, kod: [401, 403, 404].includes(o.durum) ? "gizli" : "okunamadi", durum: o.durum };
   let j = {};
@@ -1493,21 +1499,41 @@ async function gorYoutube(c) {
   } catch {}
   let sure_sn = null;
   let aciklama = "";
+  const veri = { izle: s.durum, izle_kb: s.bayt ? Math.round(s.bayt.length / 1024) : 0, izle_alan: (() => { try { return new URL(s.url).hostname; } catch { return ""; } })(), izle_hata: s.hata };
   if (s.ok) {
     const h = s.yazi();
-    const sn = h.match(/"lengthSeconds":"(\d+)"/);
-    if (sn) sure_sn = Number(sn[1]);
+    const sn = h.match(/"lengthSeconds":"(\d+)"/) || h.match(/"approxDurationMs":"(\d+)"/);
+    if (sn) sure_sn = /approx/.test(sn[0]) ? Math.round(Number(sn[1]) / 1000) : Number(sn[1]);
+    if (!sure_sn) {
+      // itemprop="duration" content="PT12M5S"
+      const iso = h.match(/itemprop="duration" content="PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"/);
+      if (iso) sure_sn = (Number(iso[1] || 0) * 3600 + Number(iso[2] || 0) * 60 + Number(iso[3] || 0)) || null;
+    }
     const ac = h.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
     if (ac) {
       try {
         aciklama = JSON.parse('"' + ac[1] + '"');
       } catch {}
     }
+    veri.oynatma = (h.match(/"playabilityStatus":\{"status":"([A-Z_]+)"/) || [])[1];
   }
-  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url };
+  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url, kisa: !!c.kisa, tani: veri };
 }
 
-/** TikTok: kısa bağlantı asıl adrese çözülür; açıklama, hesap ve kapak karesi oEmbed'den. */
+/** TikTok gönderi sayfasındaki veri (giriş istemeyen herkese açık sayfa): __UNIVERSAL_DATA_FOR_REHYDRATION__ içindeki gönderi. */
+function tiktokVeri(h) {
+  const m = h.match(/<script[^>]*id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) return null;
+  try {
+    const d = JSON.parse(m[1])?.__DEFAULT_SCOPE__?.["webapp.video-detail"];
+    if (!d) return null;
+    return { durum: Number(d.statusCode || 0), oge: d.itemInfo?.itemStruct || null };
+  } catch {
+    return null;
+  }
+}
+
+/** TikTok: kısa bağlantı asıl adrese çözülür; açıklama, hesap ve kapak karesi gönderi sayfasından (yedek: oEmbed). */
 async function gorTiktok(c) {
   let asil = c.url;
   if (!/\/video\/\d+|\/photo\/\d+/.test(asil)) {
@@ -1520,22 +1546,44 @@ async function gorTiktok(c) {
     }
   }
   const temiz = asil.split("?")[0];
+  const tani = {};
+  const r = await gorGetir(temiz, { enCok: 4_000_000, sure: 12000 });
+  tani.sayfa = r.durum;
+  tani.sayfa_kb = r.bayt ? Math.round(r.bayt.length / 1024) : 0;
+  if (r.ok) {
+    const v = tiktokVeri(r.yazi());
+    tani.veri = v ? v.durum : "yok";
+    const oge = v?.oge;
+    // statusCode 10204 ve benzerleri (kaldırılmış ya da gizli gönderi): oEmbed'in 400/404'ü ayırt eder.
+    if (oge) {
+      const metin = String(oge.desc || (oge.contents || []).map((x) => x?.desc || "").join("\n") || "").trim().slice(0, 4000);
+      const kapak = oge.video?.originCover || oge.video?.cover || oge.imagePost?.cover?.imageURL?.urlList?.[0] || "";
+      const yazar = oge.author?.uniqueId ? "@" + desenKes(oge.author.uniqueId, 40) : desenKes(oge.author?.nickname, 60);
+      const gorsel = await gorselVeri(kapak);
+      if (metin || gorsel) return { ok: true, url: temiz, ad: metin.slice(0, 120), yazar, aciklama: metin, gorsel, sure_sn: Number(oge.video?.duration) || undefined, tani };
+    }
+  }
+  // Yedek: oEmbed (bazı dönemlerde başlık ve kapak da verir).
   const o = await gorGetir("https://www.tiktok.com/oembed?url=" + encodeURIComponent(temiz), { kabul: "application/json", enCok: 200_000 });
-  if (!o.ok) return { ok: false, kod: o.durum === 404 || o.durum === 400 ? "gizli" : "okunamadi", durum: o.durum, url: temiz };
+  tani.oembed = o.durum;
+  if (!o.ok) return { ok: false, kod: o.durum === 404 || o.durum === 400 ? "gizli" : "okunamadi", durum: o.durum, url: temiz, tani };
   let j = {};
   try {
     j = JSON.parse(o.yazi());
   } catch {
-    return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz };
+    return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz, tani };
   }
   const metin = htmlCoz(String(j.title || "")).trim().slice(0, 4000);
+  const gorsel = await gorselVeri(j.thumbnail_url);
+  if (!metin && !gorsel) return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz, tani };
   return {
     ok: true,
     url: temiz,
     ad: metin.slice(0, 120),
     yazar: j.author_unique_id ? "@" + desenKes(j.author_unique_id, 40) : desenKes(j.author_name, 60),
     aciklama: metin,
-    gorsel: await gorselVeri(j.thumbnail_url),
+    gorsel,
+    tani,
   };
 }
 
@@ -1729,13 +1777,21 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
       kayit.platform = c.platform;
       const o = c.platform === "youtube" ? await gorYoutube(c) : c.platform === "tiktok" ? await gorTiktok(c) : c.platform === "instagram" ? await gorInstagram(c) : await gorWeb(c);
       kayit.kaynak_durum = o.durum ?? 200;
+      if (o.tani) kayit.tani = o.tani;
       if (!o.ok && !ekMetin) return { ok: false, kod: o.kod, neden: GOR_HATA[o.kod] || GOR_HATA.okunamadi, kayit };
       if (o.ok && c.platform === "youtube" && o.sure_sn && o.sure_sn > ayar.gor_video_max_sn) return { ok: false, kod: "uzun", neden: "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?", kayit: { ...kayit, sure_sn: o.sure_sn } };
+      if (o.ok && c.platform === "youtube" && !o.sure_sn && !o.kisa) {
+        // Süresi okunamayan uzun video modele gitmez (maliyeti bilinmez): başlık ve açıklamayla okunur.
+        kayit.sure_bilinmiyor = true;
+        if (!ayar.gor_video_bilinmeyen) o.video = null;
+        if (!o.video && !o.aciklama && !ekMetin) return { ok: false, kod: "okunamadi", neden: GOR_HATA.okunamadi, kayit };
+      }
       kaynak = { tur: c.platform, url: (o.ok && o.url) || c.url, ...(o.ok && o.ad ? { ad: o.ad } : {}), ...(o.ok && o.yazar ? { yazar: o.yazar } : {}) };
       kayit.sure_sn = o.sure_sn;
       kayit.aciklama_n = o.ok ? (o.aciklama || "").length : 0;
       kayit.gorsel = !!(o.ok && o.gorsel);
       kayit.veri = o.veri || undefined;
+      kayit.video = !!(o.ok && o.video);
       const satirlar = [
         `${GOR_PLATFORM[c.platform]} kaynağı.`,
         o.ok && o.ad && c.platform !== "tiktok" && c.platform !== "instagram" ? "Başlık: " + o.ad : "",
@@ -3722,7 +3778,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("gor_video_bilinmeyen", "Süresi okunamayan YouTube videosu modele gitsin (0/1)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
