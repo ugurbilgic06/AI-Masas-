@@ -34,5 +34,5 @@ Yayını ayrı kartla (App Privacy). Hepsi "uygulama işlevi" amaçlı, cihaz ki
 - Coarse Location: ağ adresinden ülke (bölgeye göre dakika ve kötüye kullanım sınırı için); kesin konum yok.
 - Purchase History: RevenueCat üzerinden abonelik ve ek dakika (hak kontrolü).
 - Device ID: rastgele kurulum kimliği (dakika hakkı); reklam kimliği yok.
-- Product Interaction: kullanılan canlı ders dakikası (hak ve günlük sınır).
+- Product Interaction: kullanılan canlı ders dakikası (hak ve günlük sınır) ve 0.3.4'ten beri kimliksiz günlük açılış sayacı (yalnız platform ve "ilk açılış mı"; sunucuda gün × platform toplamı). Amaçlar: App Functionality + Analytics; dakika yüzünden "kimliğe bağlı" kalır, izleme yok. Play: Uygulama etkinliği > Uygulama etkileşimleri, amaç Uygulama işlevi + Analitik, paylaşılmaz.
 - Alıştırma kayıtları, ilerleme ve hocanın hafıza notları yalnız telefonda; veri silme Ayarlar'da.

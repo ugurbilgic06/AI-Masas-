@@ -57,6 +57,24 @@ export async function katalogGetir(): Promise<Katalog | null> {
   }
 }
 
+/**
+ * Kimliksiz günlük açılış sayacı (Vardan paneli; gizlilik metninde "Günlük açılış sayısı"): yalnız platform ve bu kurulumun
+ * ilk açılışı mı. Cihaz kimliği gitmez. Yalnız mağaza uygulamasında (web ve yerel deneme saymaz).
+ */
+export async function acilisSay(yeni: boolean): Promise<boolean> {
+  if (PLATFORM !== "ios" && PLATFORM !== "android") return false;
+  try {
+    const r = await fetch(`${API}/api/sayac`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ p: PLATFORM, y: yeni ? 1 : 0 }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 export type BildirimNedeni = "uygunsuz" | "yanlis" | "teknik" | "diger";
 
 /** "Hocayı bildir": yapay zekâ içerik bildirimi (Google Play kuralı). Son hoca sözleri de gider. */

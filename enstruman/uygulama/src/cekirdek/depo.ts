@@ -61,6 +61,9 @@ export type Kayit = {
   yas?: number;
   onay_surum?: number;
   son_ders?: string;
+  /** Kimliksiz günlük açılış sayacının en son gittiği Türkiye günü ve bu kurulumun ilk açılışı henüz sayılmadı mı. */
+  sayac_gun?: string;
+  sayac_yeni?: boolean;
 };
 
 const ANAHTAR = "enstruman";
@@ -84,6 +87,8 @@ export function kayitYukle(): Kayit {
     gunler: Array.isArray(d.gunler) ? d.gunler : [],
     sure: d.sure || {},
   };
+  // Kayıt hiç yoksa bu, uygulamanın bu cihazdaki ilk açılışıdır (sayaç bir kez "yeni" der).
+  if (!d.cihaz) k.sayac_yeni = true;
   kayitYaz(k);
   return k;
 }
@@ -113,8 +118,9 @@ export function katalogOnbellekYaz(k: Katalog) {
 }
 
 /** "Verilerimi sil": ilerleme, hafıza ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle). */
-export function yereliSil(cihaz: string): Kayit {
-  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {} };
+export function yereliSil(cihaz: string, sayac_gun?: string): Kayit {
+  // Sayacın günü kalır: aynı gün yeniden sayılmasın (kimliksiz bir tarih, kişisel veri değil).
+  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {}, ...(sayac_gun ? { sayac_gun } : {}) };
   kayitYaz(k);
   try {
     localStorage.removeItem("enstruman.yas");

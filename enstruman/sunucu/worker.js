@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.3";
+const SURUM = "0.3.4";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -781,6 +781,7 @@ const ana = {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
       if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env, url);
+      if (yol === "/api/sayac" && req.method === "POST") return await acilisSay(req, env, url);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
@@ -809,6 +810,7 @@ const ana = {
         env.DB.batch([
           env.DB.prepare("DELETE FROM oturum WHERE basla < ?").bind(simdi - 180 * 86400e3),
           env.DB.prepare("DELETE FROM ip_gun WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
+          env.DB.prepare("DELETE FROM panel_sayac WHERE gun < ?").bind(gun(simdi - 730 * 86400e3)),
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ? AND tur NOT IN ('uzun_test', 'oz_test')").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
@@ -908,10 +910,27 @@ async function durum(req, env, url, ctx) {
 }
 
 // ---------- Vardan paneli: günlük kullanım özeti ----------
-// Yalnız toplu sayılar (cihaz kimliği, IP, ad ya da metin yok); yalnız panel_ip okur, başkasına 404. Sayılar gizlilik metnindeki
-// ders kayıtlarından (180 gün, amaç: maliyetin izlenmesi) hesaplanır. Uygulama açılışı ve kurulum sayılmıyor (gizlilik metninde
-// yok): aktif ve yeni null. Hesap yok, kayit alanı yok. Ekip denemeleri ayrılamıyor: ekip_dahil true. Sunucu içi öz testler sayılmaz.
+// Yalnız toplu sayılar (cihaz kimliği, IP, ad ya da metin yok); yalnız panel_ip okur, başkasına 404. Ders sayıları gizlilik
+// metnindeki ders kayıtlarından (180 gün, amaç: maliyetin izlenmesi); aktif ve yeni kimliksiz açılış sayacından (panel_sayac,
+// Mirac 21 Ara 20.13 UTC kararı, gizlilik metninde "Günlük açılış sayısı"). Sayaçtan önceki günlerde aktif/yeni null.
+// Hesap yok, kayit alanı yok. Ekip denemeleri ayrılamıyor: ekip_dahil true. Sunucu içi öz testler sayılmaz.
 const PANEL_BAS = "2026-12-21"; // ölçümün ilk günü (Türkiye günü)
+const SAYAC_BAS = "2026-12-22"; // açılış sayacının ilk tam günü (Türkiye günü); sayacı gönderen uygulama sürümü bundan sonra çıkar
+const SAYAC_PLATFORM = ["ios", "android"];
+
+// Kimliksiz günlük açılış sayacı: uygulama Türkiye gününde bir kez {p: platform, y: bu cihazda ilk açılış mı} gönderir.
+// İstekte cihaz kimliği yoktur; yalnız gün × platform toplamı artar, IP ya da başka bir şey saklanmaz.
+async function acilisSay(req, env, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false }, 403);
+  const g = await req.json().catch(() => null);
+  const p = g && SAYAC_PLATFORM.includes(g.p) ? g.p : null;
+  if (!p) return json({ ok: false }, 400);
+  const yeni = g.y === 1 || g.y === true ? 1 : 0;
+  await env.DB.prepare("INSERT INTO panel_sayac (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT (gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
+    .bind(gun(), p, yeni)
+    .run();
+  return json({ ok: true });
+}
 const PANEL_ENST = [["gitar", "Gitar"], ["bas-gitar", "Bas gitar"], ["piyano", "Piyano"], ["keman", "Keman"], ["ukulele", "Ukulele"], ["baglama", "Bağlama"], ["darbuka", "Darbuka"]];
 const panelAnahtar = (id) => `canli_${id.replace(/-/g, "_")}`;
 
@@ -929,11 +948,12 @@ async function panelOzet(req, env, url) {
   const gunSec = "date(basla / 1000 + 10800, 'unixepoch') AS gun";
   const say = "COUNT(*) AS adet, COUNT(DISTINCT cihaz) AS kisi, SUM(sure_sn) AS sn";
   const bilinen = PANEL_ENST.map(([id]) => `'${id}'`).join(",");
-  const [toplam, enst, diger] = (
+  const [toplam, enst, diger, sayac] = (
     await env.DB.batch([
       env.DB.prepare(`SELECT ${gunSec}, ${say} FROM oturum WHERE ${kosul} GROUP BY 1`).bind(bas),
       env.DB.prepare(`SELECT ${gunSec}, enstruman, ${say} FROM oturum WHERE ${kosul} AND enstruman IN (${bilinen}) GROUP BY 1, 2`).bind(bas),
       env.DB.prepare(`SELECT ${gunSec}, ${say} FROM oturum WHERE ${kosul} AND (enstruman IS NULL OR enstruman NOT IN (${bilinen})) GROUP BY 1`).bind(bas),
+      env.DB.prepare("SELECT gun, platform, aktif, yeni FROM panel_sayac WHERE gun >= ?").bind(ilk),
     ])
   ).map((r) => r.results || []);
   const satir = (r) => ({ kisi: r ? r.kisi : 0, adet: r ? r.adet : 0, dakika: r ? Math.round((r.sn || 0) / 6) / 10 : 0 });
@@ -943,7 +963,11 @@ async function panelOzet(req, env, url) {
     const kullanim = { canli_ders: satir(toplam.find((r) => r.gun === g)) };
     for (const [id] of PANEL_ENST) kullanim[panelAnahtar(id)] = satir(enst.find((r) => r.gun === g && r.enstruman === id));
     kullanim.canli_diger = satir(diger.find((r) => r.gun === g));
-    gunler.push({ gun: g, aktif: null, yeni: null, kullanim });
+    // Sayaçtan önceki gün ölçülmedi (null); sayaçla birlikte 0 ölçülmüş sıfırdır.
+    const gs = sayac.filter((r) => r.gun === g);
+    const olculdu = g >= SAYAC_BAS || gs.length > 0;
+    const sayi = (alan) => (olculdu ? Object.fromEntries(SAYAC_PLATFORM.map((p) => [p, (gs.find((r) => r.platform === p) || {})[alan] || 0])) : null);
+    gunler.push({ gun: g, aktif: sayi("aktif"), yeni: sayi("yeni"), kullanim });
   }
   return json({
     v: 2,

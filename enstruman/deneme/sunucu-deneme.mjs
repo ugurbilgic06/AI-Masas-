@@ -292,6 +292,39 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("Türkçe: solfej, kural cümlesi yok", /Mi2 La2 Re3 Sol3 Si3 Mi4/.test(tr.hedef || "") && !tr.adlandirma && tr.marka === "Müzik Hocam", JSON.stringify(tr));
 }
 
+// 10) Vardan paneli ve kimliksiz günlük açılış sayacı (0.3.4): panel yalnız panel_ip'ye açık; sayaç yalnız platform ve
+//     "ilk açılış mı" alır, gün × platform toplamını artırır; panelde aktif/yeni olarak görünür.
+{
+  const PANEL = "/api/panel-ozet?_ip=178.105.28.169";
+  const trGun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+  const oku = async () => {
+    const r = await al(PANEL);
+    const j = r.durum === 200 ? JSON.parse(r.metin) : null;
+    return { r, j, bugun: j && j.gunler.find((g) => g.gun === trGun) };
+  };
+  const yabanci = await al("/api/panel-ozet");
+  not("Panel özeti başka adrese kapalı (404)", yabanci.durum === 404, String(yabanci.durum));
+  const once = await oku();
+  not("Panel özeti biçimi (v2, bugün var, canlı ders sayıları)", once.j && once.j.v === 2 && once.bugun && typeof once.bugun.kullanim.canli_ders.adet === "number", once.r.metin.slice(0, 160));
+  const say = (govde) =>
+    fetch(YEREL + "/api/sayac", { method: "POST", headers: { "Content-Type": "application/json", Origin: "capacitor://localhost" }, body: JSON.stringify(govde) }).then(async (r) => ({ durum: r.status, metin: await r.text() }));
+  const a1 = await say({ p: "android", y: 1 });
+  const a2 = await say({ p: "android", y: 0, cihaz: "gonderilse-de-saklanmaz" });
+  const i1 = await say({ p: "ios" });
+  const w = await say({ p: "web", y: 1 });
+  const bos = await fetch(YEREL + "/api/sayac", { method: "POST", body: "bozuk" }).then((r) => r.status);
+  not("Sayaç: iOS ve Android kabul, web ve bozuk istek red", a1.durum === 200 && a2.durum === 200 && i1.durum === 200 && w.durum === 400 && bos === 400, [a1.durum, a2.durum, i1.durum, w.durum, bos].join(","));
+  const sonra = await oku();
+  const s0 = (alan, p) => (once.bugun && once.bugun[alan] ? once.bugun[alan][p] || 0 : 0);
+  const b = sonra.bugun || {};
+  not(
+    "Panelde bugün aktif ve yeni dolu (Android +2/+1, iOS +1/+0)",
+    b.aktif && b.yeni && b.aktif.android === s0("aktif", "android") + 2 && b.yeni.android === s0("yeni", "android") + 1 && b.aktif.ios === s0("aktif", "ios") + 1 && b.yeni.ios === s0("yeni", "ios"),
+    JSON.stringify({ once: once.bugun && { aktif: once.bugun.aktif, yeni: once.bugun.yeni }, sonra: { aktif: b.aktif, yeni: b.yeni } }),
+  );
+  not("Panelde kişisel bilgi yok (cihaz kimliği, IP)", !/gonderilse-de-saklanmaz|deneme-|178\.105/.test(sonra.r.metin));
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);

@@ -1,7 +1,7 @@
 // Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
 
-import { katalogGetir, durumGetir, ilkDurum, type Durum } from "./api";
+import { katalogGetir, durumGetir, ilkDurum, acilisSay, type Durum } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
 import { dil } from "../dil/dil";
@@ -42,6 +42,7 @@ class Uygulama {
   bildirim = $state<string | null>(null);
   private gecmis: Ekran[] = [];
   private bildirimZ = 0;
+  private sayiliyor = false;
 
   constructor() {
     if (!this.kayit.karsilandi) this.ekran = { ad: "karsilama" };
@@ -49,12 +50,31 @@ class Uygulama {
 
   /** Açılışta: katalog ve sunucu durumu (bağlantı yoksa paketteki katalog kalır). */
   async yukle() {
+    void this.gunlukSay();
     const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
     if (k) {
       this.katalog = yerellestir(k);
       katalogOnbellekYaz(k);
     }
     if (d) this.durum = d;
+  }
+
+  /**
+   * Kimliksiz günlük açılış sayacı (Vardan paneli): Türkiye gününde bir kez, açılışta ve uygulama öne gelince.
+   * Gitmezse (bağlantı yok) bir sonraki açılışta yeniden denenir; "yeni" yalnız bu kurulumun ilk sayımında.
+   */
+  async gunlukSay() {
+    const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+    if (this.sayiliyor || this.kayit.sayac_gun === bugun) return;
+    this.sayiliyor = true;
+    try {
+      if (!(await acilisSay(!!this.kayit.sayac_yeni))) return;
+      this.kayit.sayac_gun = bugun;
+      delete this.kayit.sayac_yeni;
+      this.kaydet();
+    } finally {
+      this.sayiliyor = false;
+    }
   }
 
   async durumYenile() {

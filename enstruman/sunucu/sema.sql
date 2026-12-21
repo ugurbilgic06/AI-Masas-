@@ -16,3 +16,5 @@ CREATE TABLE IF NOT EXISTS paket (id TEXT PRIMARY KEY, cihaz TEXT NOT NULL, urun
 CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);
 -- Çeviri hattı: dil × parça başına son çeviri (açık içerik; /api/ceviri/<dil>).
 CREATE TABLE IF NOT EXISTS ceviri (dil TEXT NOT NULL, parca TEXT NOT NULL, zaman INTEGER, model TEXT, sonuc TEXT, maliyet REAL, kullanim TEXT, hata TEXT, PRIMARY KEY (dil, parca));
+-- Vardan paneli: kimliksiz günlük açılış sayacı (gün ve platform başına toplam; cihaz kimliği, IP ya da başka bilgi yok).
+CREATE TABLE IF NOT EXISTS panel_sayac (gun TEXT NOT NULL, platform TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform));

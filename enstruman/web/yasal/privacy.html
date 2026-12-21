@@ -37,6 +37,7 @@
 <li>A random device ID, the total live-teacher time you used and your subscription status (plan, product, start and end).</li>
 <li>Lesson records: instrument, lesson and step, start and end time, duration, number of frames and reports sent, model usage and cost, platform. No audio or video.</li>
 <li>A daily salted hash of your IP address to prevent abuse (the IP address itself is not stored).</li>
+<li>Daily open count: once a day (Turkey time) the app sends a signal that carries no identifier. It contains only the platform (iOS or Android) and whether this is the app's first launch on the device. The server keeps only totals per day and platform; no device ID or IP address is stored with these counts, and no one can be identified from them.</li>
 <li>Reports you send with "Report the teacher": the reason you choose, your note, the teacher's last on-screen notes and your device ID.</li>
 <li>Purchase records: product, store, price and date (to verify your subscription and minutes).</li>
 </ul>
@@ -48,7 +49,7 @@
 <ul>
 <li>Providing lessons, the live teacher, the free minutes and the minutes you buy: performance of a contract (KVKK art. 5/2-c; GDPR art. 6(1)(b)).</li>
 <li>Keeping purchase records: legal obligation (KVKK art. 5/2-ç; GDPR art. 6(1)(c)) and performance of a contract.</li>
-<li>Preventing abuse, keeping the service secure and monitoring cost: legitimate interests (KVKK art. 5/2-f; GDPR art. 6(1)(f)).</li>
+<li>Preventing abuse, keeping the service secure, and monitoring cost and usage (anonymous daily open counts): legitimate interests (KVKK art. 5/2-f; GDPR art. 6(1)(f)).</li>
 <li>Transferring camera frames, voice and the listening report to the AI service abroad: your explicit consent, given before you first open the live teacher (KVKK art. 9; GDPR art. 49(1)(a) where applicable). Without consent the live teacher does not start; exercises and tools still work. You can withdraw consent at any time with "Delete my data" in the app.</li>
 </ul>
 <p>Your data is not used for advertising or marketing and is never sold. The app contains no ad network and no advertising ID.</p>
@@ -61,6 +62,7 @@
 <li>Lesson records: 180 days.</li>
 <li>Teacher reports: 30 days.</li>
 <li>IP hash: up to 2 days.</li>
+<li>Daily open counts: anonymous daily totals only, 2 years.</li>
 <li>Device ID and time used: 365 days after last use (longer while a subscription or extra minutes are active).</li>
 <li>Purchase records: while the subscription and minutes last, then as long as the law requires, at most 10 years.</li>
 </ul>
