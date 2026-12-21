@@ -325,6 +325,10 @@ body.chatmode #jump{bottom:calc(92px + env(safe-area-inset-bottom))}
 .fsbar .fit{font-size:11.5px;color:var(--brand)}
 #newPick,#movePick,#ctxPick{position:fixed;inset:0;z-index:47;display:none;background:rgba(10,16,14,.45);align-items:flex-end;justify-content:center}
 #newPick.show,#movePick.show,#ctxPick.show{display:flex}
+#kind .chip{white-space:nowrap}
+.kdesc{margin:8px 2px 2px;font-size:13px;color:var(--mute);line-height:1.4}
+.controw .docb{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px}
+.controw .docb small{width:100%;color:var(--mute);font-size:12.5px}
 .fastsw{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
 .fastsw input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
 .fastsw .fsl{display:flex;flex-direction:column;gap:2px}.fastsw small{color:var(--mute);font-size:12.5px;line-height:1.35}
@@ -391,7 +395,7 @@ details.codehide>summary{cursor:pointer;color:var(--mute);font-size:13px}
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#124a3e"/><stop offset="1" stop-color="#268c70"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g stroke="#cdece0" stroke-width="1.6"><path d="M32 17 19 39.5h26z" fill="none"/></g><g stroke="#fff" stroke-width="1.1"><path d="M32 17v15M19 39.5 32 32M45 39.5 32 32"/></g><circle cx="32" cy="32" r="6" fill="#124a3e"/><path d="M32 26.6 33.3 30.7 37.4 32 33.3 33.3 32 37.4 30.7 33.3 26.6 32 30.7 30.7z" fill="#fff"/><circle cx="32" cy="17" r="6.4" fill="#124a3e"/><circle cx="32" cy="17" r="5.4" fill="#fff"/><circle cx="19" cy="39.5" r="6.4" fill="#124a3e"/><circle cx="19" cy="39.5" r="5.4" fill="#96e0c8"/><circle cx="45" cy="39.5" r="6.4" fill="#124a3e"/><circle cx="45" cy="39.5" r="5.4" fill="#f4c44e"/></svg>
     <div>
       <h1>AI Masası</h1>
-      <p>Yapay zekalar tek ekip olarak çalışır · <span id="ver">v3.2</span></p>
+      <p>Yapay zekalar tek ekip olarak çalışır · <span id="ver">v3.3</span></p>
     </div>
     <button class="icon-btn" id="gear" aria-label="Ayarlar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
@@ -399,10 +403,11 @@ details.codehide>summary{cursor:pointer;color:var(--mute);font-size:13px}
   <div id="mUpd"></div>
   <section class="card">
     <div class="chips" id="kind">
-      <span class="chip" data-k="chat">Sohbet</span>
-      <span class="chip on" data-k="research">Araştır</span>
-      <span class="chip" data-k="work">İş yap</span>
+      <span class="chip" data-k="chat">💬 Görüşler</span>
+      <span class="chip on" data-k="research">🤝 Ortak Karar</span>
+      <span class="chip" data-k="work" style="display:none">İş</span>
     </div>
+    <div class="kdesc" id="kdesc"></div>
     <div id="chatView">
       <div class="chathead"><select id="who" aria-label="Kim cevaplasın"></select><span class="fsbar"><button data-fs="-" aria-label="Yazıyı küçült">A−</button><button data-fs="+" aria-label="Yazıyı büyüt">A+</button><button data-fs="0" class="fit" aria-label="Ekrana sığdır">Sığdır</button></span><button class="link" id="moveChat">↪ Aktar</button><button class="link" id="newChat">Yeni</button></div>
       <div id="chatTeam"></div>
@@ -511,19 +516,17 @@ details.codehide>summary{cursor:pointer;color:var(--mute);font-size:13px}
 <div id="newPick" role="dialog" aria-modal="true" aria-label="Yeni başlat"><div class="sheet-in">
   <div class="sheet-h"><b>Yeni başlat</b><button class="btn" id="npX">Vazgeç</button></div>
   <p class="note" style="margin:2px 0 12px">Ekran temizlenir; önceki çalışmalar ☰ menüde başlıkları altında saklı kalır. Ne yapmak istiyorsunuz?</p>
-  <button class="pk" data-k="chat"><span class="pi">💬</span><span><b>Sohbet</b><small>Ekiple yazışın ya da canlı sesli konuşun</small></span></button>
-  <button class="pk" data-k="research"><span class="pi">🔎</span><span><b>Araştır</b><small>Ekip araştırır, birbirini denetler, kısa özet rapor yazar</small></span></button>
-  <button class="pk" data-k="work"><span class="pi">🛠️</span><span><b>İş yap</b><small>Ekip işi bölüşüp üretir, dosyaları teslim eder</small></span></button>
+  <button class="pk" data-k="chat"><span class="pi">💬</span><span><b>Görüşler</b><small>Her model kendi görüşünü ayrı ayrı söyler; yazışın ya da sesli konuşun</small></span></button>
+  <button class="pk" data-k="research"><span class="pi">🤝</span><span><b>Ortak Karar</b><small>Modeller birlikte çalışır, tek sonuçta birleşir; istersen rapora, metne, tabloya ya da sunuma dönüştürür</small></span></button>
 </div></div>
 <div id="movePick" class="pickov" role="dialog" aria-modal="true"><div class="sheet-in">
-  <div class="sheet-h"><b>Bu sohbeti aktar</b><button class="btn" id="mpX">Vazgeç</button></div>
+  <div class="sheet-h"><b>Bu konuşmayı taşı</b><button class="btn" id="mpX">Vazgeç</button></div>
   <p class="note" style="margin:2px 0 12px">Sohbet bağlam olarak taşınır; ekip konuşulanları bilerek başlar.</p>
-  <button class="pk" data-k="research"><span class="pi">🔎</span><span><b>Araştırmaya aktar</b><small>Konuştuklarınızı ekip araştırsın, kısa özet rapor yazsın</small></span></button>
-  <button class="pk" data-k="work"><span class="pi">🛠️</span><span><b>İşe çevir</b><small>Konuşulanlara göre ekip işi üretsin, dosyaları teslim etsin</small></span></button>
+  <button class="pk" data-k="research"><span class="pi">🤝</span><span><b>Ortak Karar'a taşı</b><small>Konuşulanları ekip birlikte değerlendirsin, tek sonuç çıkarsın</small></span></button>
 </div></div>
 <div id="ctxPick" class="pickov" role="dialog" aria-modal="true"><div class="sheet-in">
   <div class="sheet-h"><b>Bu konunun bağlamı</b><button class="btn" id="cpX">Kapat</button></div>
-  <p class="note" style="margin:2px 0 12px">Sohbet, Araştır ve İş yap aynı konuda birbirinin sonucunu görür. Ne kadarının gönderileceğini seçin.</p>
+  <p class="note" style="margin:2px 0 12px">Görüşler ve Ortak Karar aynı konuda birbirinin sonucunu görür. Ne kadarının gönderileceğini seçin.</p>
   <div class="ctxl"></div>
 </div></div>
 <datalist id="orlist"></datalist>
@@ -783,7 +786,8 @@ function setKind(k){if(running&&k!==kind){toast('Çalışma bitene kadar bekleyi
   const changed=k!==kind;
   kind=k;store.set('kind',k);
   if(changed)loadTopicKind(k);
-  document.querySelectorAll('#kind .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+  document.querySelectorAll('#kind .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===(k==='work'?'research':k)));
+  $('#kdesc').textContent=k==='chat'?'Her model kendi görüşünü ayrı ayrı söyler. Hızlı soru, fikir alma ve karşılaştırma için.':'Modeller birlikte çalışır, tek bir sonuçta birleşir; istersen sonucu rapora, metne, tabloya ya da sunuma dönüştürür.';
   document.body.classList.toggle('chatmode',k==='chat');
   if(k==='chat'){renderChips();renderThread();updChatCtx();setTimeout(()=>scrollBottom(true),30);return}
   $('#otype').innerHTML=OT[k].map(o=>`<option>${o}</option>`).join('');
@@ -1096,15 +1100,15 @@ function saveRun(){if(!session||!session.id)return;let t=threads.find(x=>x.id===
   if(!t){t={id:session.thr||('t'+session.id),kind:session.kind,tp:session.tp||session.thr||('t'+session.id),title:session.task.replace(/\s+/g,' ').trim().slice(0,80),t:Date.now(),runs:[]};threads.unshift(t)}
   const r=slimRun(session);const i=t.runs.findIndex(x=>x.id===r.id);if(i>=0)t.runs[i]=r;else t.runs.push(r);t.runs=t.runs.slice(-30);t.t=Date.now();
   threads=[t,...threads.filter(x=>x!==t)];persistThr();if(curThread&&curThread.id===t.id){curThread=t;renderThr()}}
-function attachRun(cfg){session.id=cfg.id;const tp=cfg.tp||curTopic||('t'+cfg.id);let t=cfg.thread?threads.find(x=>x.id===cfg.thread&&x.kind===session.kind):null;
-  if(!t)t=threads.find(x=>x.tp===tp&&x.kind===session.kind);
+function attachRun(cfg){session.id=cfg.id;const tp=cfg.tp||curTopic||('t'+cfg.id);let t=cfg.thread?threads.find(x=>x.id===cfg.thread&&(x.kind===session.kind||TEAMK(x.kind)&&TEAMK(session.kind))):null;
+  if(!t)t=threads.find(x=>x.tp===tp&&(x.kind===session.kind||TEAMK(x.kind)&&TEAMK(session.kind)));
   if(!t){t={id:'t'+cfg.id,kind:session.kind,tp,title:cfg.task.replace(/\s+/g,' ').trim().slice(0,80),t:Date.now(),runs:[]};threads.unshift(t)}
   if(!t.tp)t.tp=tp;session.tp=t.tp;curTopic=t.tp;session.thr=t.id;curThread=t;resRunId=session.id;ctxOff=false;store.set('thrCur',t.id);$('#resQ').textContent=cfg.task;renderThr()}
 function lastRun(){return curThread&&curThread.kind===kind&&curThread.runs.length?curThread.runs[curThread.runs.length-1]:null}
 function renderThr(){const v=$('#thrView');if(!v)return;
-  if(!curThread||curThread.kind!==kind){v.innerHTML='';updContChip();return}
+  if(!curThread||!(curThread.kind===kind||TEAMK(kind)&&TEAMK(curThread.kind))){v.innerHTML='';updContChip();return}
   const runs=curThread.runs.filter(r=>r.id!==resRunId);const n=curThread.runs.length+(curThread.runs.some(r=>r.id===resRunId)||!resRunId?0:1);
-  v.innerHTML=`<div class="thr-h"><b>${esc(curThread.title)}</b><small>${n} adım</small></div>`+runs.map((r,i)=>`<div class="trun"><div class="tq">${esc(r.task)}</div><details class="tans"${i===runs.length-1&&!resRunId?' open':''}><summary>${r.kind==='work'?'Teslim':'Özet rapor'} · ${esc(when(Date.parse(r.date)||Date.now()))}${r.stats?' · '+usd(r.stats.maliyet):''} ▾</summary><div class="md">${r.final?md(claimsSplit(r.final)[0]):'<p class="note">Bu adımda ortak rapor yok.</p>'}</div>${r.final?`<div class="bar"><button class="sm" data-cp="${i}">Kopyala</button></div>`:''}</details></div>`).join('');
+  v.innerHTML=`<div class="thr-h"><b>${esc(curThread.title)}</b><small>${n} adım</small></div>`+runs.map((r,i)=>`<div class="trun"><div class="tq">${esc(r.task)}</div><details class="tans"${i===runs.length-1&&!resRunId?' open':''}><summary>${r.kind==='work'?'📄 Belge':'🤝 Ortak karar'} · ${esc(when(Date.parse(r.date)||Date.now()))}${r.stats?' · '+usd(r.stats.maliyet):''} ▾</summary><div class="md">${r.final?md(claimsSplit(r.final)[0]):'<p class="note">Bu adımda ortak rapor yok.</p>'}</div>${r.final?`<div class="bar"><button class="sm" data-cp="${i}">Kopyala</button></div>`:''}</details></div>`).join('');
   v.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>exportFinal('copy',runs[+b.dataset.cp].final));
   v.querySelectorAll('.tans').forEach((d,i)=>{const r=runs[i];if(r&&r.final){const fb=filesBox(r.final);if(fb)d.insertBefore(fb,d.querySelector('.md'))}});
   $('#task').placeholder=curThread.runs.length?'Bu konuya devam edin: yeni soru, düzeltme ya da ek istek yazın…':$('#task').dataset.ph||$('#task').placeholder;
@@ -1226,15 +1230,17 @@ function filesBox(text){const fs=filesOf(text);if(!fs.length)return null;
 
 // ----- Modlar arası bağlam: araştırma → sohbet / iş, sohbet → araştırma / iş -----
 let contFrom=null,curFinal=null;
-const SRCNAME={research:'Araştırma',work:'İş',chat:'Sohbet',doc:'Belge',topic:'Konu'};
+const SRCNAME={research:'Ortak karar',work:'Belge',chat:'Görüşler',doc:'Belge',topic:'Konu'};
 function ctxFromFinal(f){const [body]=claimsSplit(f.final||'');const t=('Görev: '+f.task+'\n\n'+body).trim();return {src:f.kind,title:f.task.replace(/\s+/g,' ').slice(0,70),text:t.length>7000?t.slice(0,7000)+' …(kısaltıldı)':t}}
 function setCont(c){contFrom=c;updContChip()}
 const CTXM={sum:'Yalnız özet raporlar',full:'Özet + tüm model raporları',off:'Bağlam yok'},CTXS={sum:'Özetler',full:'Özet + model raporları',off:'Kapalı'};
 function tpCtxMode(){return (curTopic&&store.get('tpCtx',{})[curTopic])||'sum'}
 function setTpCtxMode(m){if(curTopic){const o=store.get('tpCtx',{});o[curTopic]=m;store.set('tpCtx',o)}ctxOff=m==='off';updContChip();updChatCtx();toast('Bağlam: '+CTXM[m])}
 function tpConv(tp){return tp?convs.find(c=>c.tp===tp&&c.msgs&&c.msgs.length)||null:null}
-function tpThr(tp,k){return tp?threads.find(t=>t.tp===tp&&t.kind===k&&t.runs.length)||null:null}
-function hasTopicCtx(forKind){if(!curTopic)return false;if(['research','work'].some(k=>{const t=tpThr(curTopic,k);return t&&t.runs.some(r=>r.final)}))return true;return forKind!=='chat'&&!!tpConv(curTopic)}
+const TEAMK=k=>k==='research'||k==='work';
+function tpThr(tp,k){if(!tp)return null;const L=threads.filter(t=>t.tp===tp&&(t.kind===k||TEAMK(k)&&TEAMK(t.kind))&&t.runs.length);return L.sort((a,b)=>(b.t||0)-(a.t||0))[0]||null}
+function tpTeamRuns(tp){return tp?threads.filter(t=>t.tp===tp&&TEAMK(t.kind)).flatMap(t=>t.runs).filter(r=>r.final).sort((a,b)=>(Date.parse(a.date)||0)-(Date.parse(b.date)||0)):[]}
+function hasTopicCtx(forKind){if(!curTopic)return false;if(tpTeamRuns(curTopic).length)return true;return forKind!=='chat'&&!!tpConv(curTopic)}
 function runReports(r){const a=r.answers||{},lab=runLabels(r),out=[];
   const add=(n,o)=>{if(!o)return;if(typeof o==='string'){out.push('#### '+n+'\n'+o);return}Object.keys(o).forEach(i=>{if(o[i])out.push('#### '+n+' — '+(lab[i]||'Model '+i)+'\n'+o[i])})};
   if(r.kind==='work'){add('İş planı',a.plan);add('Üretim',a.ex);add('Kalite kontrol',a.qc)}else{add('Bağımsız cevap',a.r1);add('Çapraz inceleme',a.r2);add('İkinci tur',a.r3)}
@@ -1245,9 +1251,10 @@ function chatTextOf(msgs){const h=(msgs||[]).filter(m=>!m.err&&m.t&&m.r!=='s');c
   return [...ctx,...rest].join('\n\n').slice(0,8000)}
 // Konudaki diğer adımların bağlamı: araştırma ve iş sonuçları (+istenirse model raporları) ve sohbet
 function topicCtx(forKind){const mode=tpCtxMode();if(!curTopic||mode==='off')return '';const cut=(t,n)=>t&&t.length>n?t.slice(0,n)+' …(kısaltıldı)':(t||'');const B=[];
-  ['research','work'].forEach(k=>{const t=tpThr(curTopic,k);if(!t)return;const rs=t.runs.filter(r=>r.final).slice(-3);
-    rs.forEach((r,j)=>{const last=j===rs.length-1;let x='### '+SRCNAME[k]+(last?' (son adım)':'')+' — '+cut(r.task,240)+'\n'+cut(claimsSplit(r.final)[0],last?7000:2000);
-      if(mode==='full'&&last){const rep=runReports(r);if(rep)x+='\n\n### Bu adımda modellerin ayrı raporları\n'+cut(rep,18000)}B.push(x)})});
+  {const rs=tpTeamRuns(curTopic).slice(-3);
+    const lastOf=k=>{for(let i=rs.length-1;i>=0;i--)if((rs[i].kind||'research')===k)return rs[i];return null};const full=new Set([lastOf('research'),lastOf('work')].filter(Boolean));
+    rs.forEach((r,j)=>{const last=j===rs.length-1;let x='### Ortak karar'+(r.kind==='work'?' (belge)':'')+(last?' (son adım)':'')+' — '+cut(r.task,240)+'\n'+cut(claimsSplit(r.final)[0],last?7000:2000);
+      if(mode==='full'&&full.has(r)){const rep=runReports(r);if(rep)x+='\n\n### Bu adımda modellerin ayrı raporları\n'+cut(rep,18000)}B.push(x)})}
   if(forKind!=='chat'){const c=tpConv(curTopic);if(c){const tx=chatTextOf(c.msgs);if(tx)B.push('### Sohbet (konudaki son mesajlar)\n'+tx)}}
   return B.join('\n\n---\n\n').slice(0,mode==='full'?45000:16000)}
 function updContChip(){const chip=$('#contChip');if(!chip)return;
@@ -1263,20 +1270,27 @@ $('#chatCtx').onclick=ctxPick;
 setFast(fastMode);$('#fastT').onchange=e=>{setFast(e.target.checked);toast(fastMode?'⚡ Hızlı mod açık: yalnızca sonuç gösterilir':'Ayrıntılı mod: tüm turlar ve inceleme görünür')};
 $('#showDet').onclick=()=>{detOpen=true;$('#resCard').classList.remove('fast')};$('#cpX').onclick=()=>$('#ctxPick').classList.remove('show');$('#ctxPick').addEventListener('click',e=>{if(e.target.id==='ctxPick')$('#ctxPick').classList.remove('show')});
 $('#contX').onclick=()=>{if(contFrom){setCont(null);toast('Bağlam kaldırıldı')}else setTpCtxMode('off')};
-function contRow(){if(!curFinal)return '';const k=curFinal.kind;
-  const b=[];b.push(`<button class="pri" data-go="${k}">↪ ${k==='work'?'İşe devam et':'Araştırmaya devam et'}</button>`);
-  b.push(`<button data-go="chat">💬 Sohbette konuş</button>`);
-  b.push(k==='work'?`<button data-go="research">🔎 Araştırmaya çevir</button>`:`<button data-go="work">🛠️ İşe çevir</button>`);
-  return '<div class="controw">'+b.join('')+'</div>'}
-function bindContRow(root){root.querySelectorAll('.controw [data-go]').forEach(x=>x.onclick=()=>goWithCtx(x.dataset.go))}
+const DOCS={rapor:['📄 Rapor','Kapsamlı araştırma raporu','Bu konudaki ortak kararı düzenli, paylaşılabilir bir rapora dönüştür.'],
+  metin:['✉️ Metin','Metin içerik (yazı, e-posta, ilan, senaryo)','Bu konudaki ortak karara dayanarak kullanıma hazır metin hazırla (e-posta / yazı / ilan; en uygun olanı seç).'],
+  tablo:['📊 Tablo','Tablo / veri (CSV)','Bu konudaki ortak kararı tabloya dönüştür; CSV dosyası olarak ver.'],
+  sunum:['🖼️ Sunum','Sunum metni / konuşma','Bu konudaki ortak karara dayanarak slayt slayt sunum metni hazırla (başlık + 3-5 madde + konuşmacı notu).']};
+function contRow(){if(!curFinal)return '';
+  const b=[`<button class="pri" data-go="research">↪ Ortak kararla devam et</button>`,`<button data-go="chat">💬 Görüşlerde konuş</button>`];
+  const d=Object.keys(DOCS).map(k=>`<button data-doc="${k}">${DOCS[k][0]}</button>`).join('');
+  return '<div class="controw">'+b.join('')+'<div class="docb"><small>Bu sonucu işe dönüştür:</small>'+d+'</div></div>'}
+function bindContRow(root){root.querySelectorAll('.controw [data-go]').forEach(x=>x.onclick=()=>goWithCtx(x.dataset.go));
+  root.querySelectorAll('.controw [data-doc]').forEach(x=>x.onclick=()=>runDoc(x.dataset.doc))}
+function runDoc(k){if(running){toast('Önce çalışmanın bitmesini bekleyin');return}const D=DOCS[k];if(!D)return;
+  if(kind==='chat')setKind('research');if(tpCtxMode()==='off')setTpCtxMode('sum');setCont(null);
+  $('#task').value=D[2];forceDoc={ot:D[1]};try{$('#run').click()}finally{forceDoc=null}}
 function goWithCtx(target){if(running){toast('Önce çalışmanın bitmesini bekleyin');return}
   if(!curTopic){const x=conv||curThread;if(x)curTopic=x.tp||x.id}
   if(target===kind&&target!=='chat'){if(tpCtxMode()==='off')setTpCtxMode('sum');updContChip();$('#task').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#task').focus(),250);toast('Aynı konuda devam — yeni isteğinizi yazın');return}
   if(tpCtxMode()==='off')setTpCtxMode('sum');setCont(null);
   setKind(target);
-  if(target==='chat'){setTimeout(()=>{scrollBottom(true);chatIn.focus()},120);toast('Aynı konu — raporlar sohbete bağlam olarak eklenir');return}
+  if(target==='chat'){setTimeout(()=>{scrollBottom(true);chatIn.focus()},120);toast('Aynı konu — Görüşler: ortak karar bağlam olarak eklenir');return}
   $('#task').value='';syncClear();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#task').focus(),200);
-  toast(target==='work'?'Aynı konu — İş yap: ne üretileceğini yazın':'Aynı konu — Araştır: yeni sorunuzu yazın')}
+  toast('Aynı konu — Ortak Karar: yeni isteğinizi yazın')}
 function chatCtxText(){return chatTextOf(chat)}
 $('#moveChat').onclick=()=>{if(!chat.some(m=>m.r==='u'||m.r==='c')){toast('Aktarılacak bir sohbet yok');return}$('#movePick').classList.add('show')};
 $('#mpX').onclick=()=>$('#movePick').classList.remove('show');
@@ -1288,13 +1302,20 @@ document.querySelectorAll('#movePick .pk').forEach(b=>b.onclick=()=>{$('#movePic
 let jobQ=store.get('queue',[]);
 const DUR={kuyrukta:'Sırada',calisiyor:'Çalışıyor',bitti:'Bitti',butce_asildi:'Bütçe tavanı aşıldı',durduruldu:'Durduruldu',hata:'Hata'};
 function updRunLbl(){const l=$('#runLbl');if(!l)return;l.textContent=running?'Sıraya ekle':(kind==='work'?'Ekibi işe başlat':'Ekibi çalıştır')}
+let forceDoc=null;
+const WE='(?=$|[\\s.,!?;:])';
+const DOCRX=new RegExp('(hazırla|oluştur|taslağ|taslak|teklif|sözleşme|e-?posta|mail'+WE+'|ilan|metni|tablo|csv|sunum|slayt|takvim|senaryo|dilekçe|şablon|broşür|katalog|(^|\\s)yaz(ın|ar mısın|)'+WE+')','i');
+const STRONG=new RegExp('(hazırla|oluştur|(^|\\s)yaz(ın|ar mısın|)'+WE+')','i');
+const ASKRX=/(araştır|analiz|incele|karşılaştır|nedir|neden|nasıl|ne kadar|hangi|var mı|olur mu|değerlendir)/i;
+function teamKind(task){if(forceDoc)return 'work';const d=DOCRX.test(task),a=ASKRX.test(task);return d&&(!a||STRONG.test(task))?'work':'research'}
 function readCfg(){const task=$('#task').value.trim();if(!task){toast(contFrom?'Bu bağlamla ne yapılacağını yazın':'Önce görevi yazın');return null}
   const team=parts.map((p,i)=>({...p,i})).filter(p=>p.on);if(!team.length){toast('En az bir model seçin');return null}
   const li=+$('#lead').value;const lead=parts[li]&&parts[li].on?{...parts[li],i:li}:team[0];
-  return {id:'j'+Date.now().toString(36),kind,task,team:JSON.parse(JSON.stringify(team)),lead:JSON.parse(JSON.stringify(lead)),lang:$('#lang').value,len:$('#len').value,otype:$('#otype').value,
+  const jk=kind==='chat'?kind:teamKind(task);const ot=forceDoc?forceDoc.ot:jk===kind?$('#otype').value:(jk==='work'?OT.work[0]:OT.research[0]);
+  return {id:'j'+Date.now().toString(36),kind:jk,task,team:JSON.parse(JSON.stringify(team)),lead:JSON.parse(JSON.stringify(lead)),lang:$('#lang').value,len:$('#len').value,otype:ot,
     rev:team.length>1&&!fastMode?Math.min(2,+$('#rounds').value||0):0,fast:fastMode,cap:Math.min(5,+$('#cap').value||1),ctx:ctxText,t:Date.now(),
-    thread:curThread&&curThread.kind===kind?curThread.id:null,tp:curTopic||(curTopic='p'+Date.now().toString(36)),
-    prev:contFrom?{...contFrom}:(()=>{const x=topicCtx(kind);return x?{src:'topic',title:'Konu bağlamı ('+CTXM[tpCtxMode()]+')',text:x}:null})()}}
+    thread:curThread&&TEAMK(curThread.kind)?curThread.id:null,tp:curTopic||(curTopic='p'+Date.now().toString(36)),
+    prev:contFrom?{...contFrom}:(()=>{const x=topicCtx(jk);return x?{src:'topic',title:'Konu bağlamı ('+CTXM[tpCtxMode()]+')',text:x}:null})()}}
 function renderQueue(){const q=$('#queue');if(!q)return;
   q.innerHTML=jobQ.map((j,i)=>`<div class="qrow"><span>⏳ Sırada ${i+1}: ${esc(j.task.slice(0,60))}</span><button class="sm" data-q="${j.id}">İptal</button></div>`).join('')+(jobQ.length&&!running?'<div class="btnrow"><button class="btn pri" id="qgo">Sıradakileri başlat</button></div>':'');
   q.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{jobQ=jobQ.filter(j=>j.id!==b.dataset.q);store.set('queue',jobQ);renderQueue();toast('Sıradan çıkarıldı')});
@@ -1730,7 +1751,7 @@ function topicList(){const m=new Map();const add=(x,typ)=>{const tp=x.tp||x.id;l
   convs.forEach(c=>{if(c.msgs&&c.msgs.length)add(c,'conv')});threads.forEach(t=>{if(t.runs.length)add(t,t.kind==='work'?'work':'research')});
   return [...m.values()].map(o=>{const all=[...o.conv,...o.research,...o.work].sort((a,b)=>born(a)-born(b));const f=all[0];o.title=String(f.title||'Yeni konu').replace(/^📎\s*/,'');return o}).sort((a,b)=>b.t-a.t)}
 function openTopic(tp){if(running){toast('Önce durdurun');return}const o=topicList().find(x=>x.tp===tp);if(!o)return;closeDrawer();
-  const c=o.conv[0],r=o.research[0],w=o.work[0];const last=[c&&{k:'chat',t:c.t},r&&{k:'research',t:r.t},w&&{k:'work',t:w.t}].filter(Boolean).sort((a,b)=>b.t-a.t)[0];
+  const c=o.conv[0],r=o.research[0],w=o.work[0];const last=[c&&{k:'chat',t:c.t},r&&{k:'research',t:r.t},w&&{k:'research',t:w.t}].filter(Boolean).sort((a,b)=>b.t-a.t)[0];
   curTopic=tp;setCont(null);
   if(last.k===kind)loadTopicKind(kind);setKind(last.k);if(kind==='chat'){renderThread();updChatCtx();setTimeout(()=>scrollBottom(true),30)}else renderThr();window.scrollTo({top:0})}
 function loadTopicKind(k){if(k==='chat'){const c=tpConv(curTopic);conv=c;chat=c?c.msgs:[];store.set('convCur',c?c.id:null);return}
@@ -1744,14 +1765,19 @@ function migrateTopics(merge){let ch=false;const norm=x=>String(x||'').replace(/
     threads.slice().reverse().forEach(t=>{const r=t.runs.find(x=>x.prev&&x.prev.src&&x.prev.src!==t.kind&&x.prev.src!=='topic');if(!r)return;const k=norm(r.prev.title);if(k.length<6)return;
       const src=r.prev.src==='chat'?convs.find(c=>norm(c.title).startsWith(k)):threads.find(x=>x!==t&&x.kind===r.prev.src&&(norm(x.title).startsWith(k)||x.runs.some(y=>norm(y.task).startsWith(k))));
       if(src)join(t,src)})}
-  if(ch){store.set('convs',convs);persistThr()}}
+  // Ortak Karar: aynı konudaki araştırma ve belge kayıtları tek akışta
+  const byTp={};threads.forEach(t=>{if(TEAMK(t.kind)&&t.runs.length)(byTp[t.tp]=byTp[t.tp]||[]).push(t)});
+  Object.values(byTp).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>(b.t||0)-(a.t||0));const keep=L[0];
+    L.slice(1).forEach(t=>{keep.runs.push(...t.runs);t.runs=[]});keep.runs.sort((a,b)=>(Date.parse(a.date)||0)-(Date.parse(b.date)||0));
+    const first=keep.runs[0];if(first)keep.title=first.task.replace(/\s+/g,' ').trim().slice(0,80);ch=true});
+  if(ch){threads=threads.filter(t=>t.runs.length||!TEAMK(t.kind));store.set('convs',convs);persistThr()}}
 migrateTopics(!store.get('tpMig',false));store.set('tpMig',true);
 function renderDrawer(){const q=($('#drQ').value||'').toLocaleLowerCase('tr').trim();const hit=t=>String(t||'').toLocaleLowerCase('tr').includes(q);
   const L=topicList().filter(o=>!q||hit(o.title)||o.conv.some(c=>hit(c.title)||c.msgs.some(m=>hit(m.t)))||[...o.research,...o.work].some(t=>hit(t.title)||t.runs.some(r=>hit(r.task)||hit(r.final))));
   let g='',h='';L.forEach(o=>{const gg=grp(o.t);if(gg!==g){g=gg;h+=`<div class="drsec">${gg}</div>`}
     const nm=o.conv.reduce((a,c)=>a+c.msgs.filter(m=>m.r==='u').length,0),nr=o.research.reduce((a,t)=>a+t.runs.length,0),nw=o.work.reduce((a,t)=>a+t.runs.length,0);
     const cost=[...o.research,...o.work].reduce((a,t)=>a+t.runs.reduce((b,r)=>b+(r.stats&&r.stats.maliyet||r.cost||0),0),0);
-    const bd=[nm?`<span class="bdg">💬 ${nm}</span>`:'',nr?`<span class="bdg">🔎 ${nr}</span>`:'',nw?`<span class="bdg">🛠️ ${nw}</span>`:''].join('');
+    const bd=[nm?`<span class="bdg">💬 ${nm}</span>`:'',nr+nw?`<span class="bdg">🤝 ${nr+nw}</span>`:''].join('');
     h+=`<div class="dri${o.tp===curTopic?' on':''}" data-tp="${esc(o.tp)}"><div class="drt"><b>${esc(o.title)}</b><small>${esc(when(o.t))}${cost?' · '+usd(cost):''}</small><span class="bdgs">${bd}</span></div><button class="drdel" data-tp="${esc(o.tp)}">Sil</button></div>`});
   $('#drList').innerHTML=h||`<div class="note drempty">${q?'Eşleşen konu yok.':'Henüz konu yok. “Yeni” ile başlayın.'}</div>`;
   document.querySelectorAll('#drList .dri').forEach(r=>r.onclick=e=>{if(e.target.closest('.drdel'))return;openTopic(r.dataset.tp)});
