@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.4";
+const SURUM = "0.5.0";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -43,6 +43,22 @@ const VARSAYILAN = {
   metin_model: "google/gemini-3.8-flash", // günlük burç, kişisel yorum ve uyum yorumunu yazan model (yalnız metin)
   gunluk_acik: 1, // herkese açık günlük burç yorumu (sunucu üretir, gün ve dil başına bir kez)
   yorum_acik: 1, // abonelere kişisel günlük yorum ve uyum yorumu
+  // Canlı okumada anlatılacak yorumu yazan model (okuma notları: harita, numeroloji, el falı). 0: rehber kendi başına yorumlar.
+  not_acik: 1,
+  not_model: "google/gemini-helium", // yorumu yazan model
+  not_efor: "minimal", // düşünme düzeyi (minimal: ilk söz ~2 sn)
+  not_el_model: "google/gemini-helium", // el falında önce net fotoğrafa bakan model (yalnız ne görüldüğü; flash çizgi uçlarını kaçırıyor)
+  not_el_efor: "low",
+  not_bekle_sn: 12, // ilk söz bu kadar saniyede gelmezse rehber notsuz okur (el falında iki katı: önce fotoğrafa bakılır)
+  not_oturum: 8, // bir okumada en çok bu kadar not isteği (ilk yorum + sorulan başka konular + net olmayan avuç fotoğrafları)
+  not_gunluk: 3000, // tüm okumalarda günlük not isteği (maliyet sigortası; istek başı ~0,005-0,015 $)
+  // Harita ekranındaki yazılı portre: harita ve dil başına bir kez yazılır; ücretsiz kısmı başlık, açılış ve imza.
+  portre_acik: 1,
+  portre_model: "google/gemini-helium",
+  portre_efor: "low",
+  portre_cihaz_gunluk: 5, // bir cihazın günlük portre üretimi (yeni harita ya da dil)
+  portre_ag_gunluk: 15, // aynı ağdan günlük portre üretimi (cihaz kimliği değiştirilerek kötüye kullanılmasın)
+  portre_toplam_gunluk: 1000, // tüm cihazlarda günlük portre (maliyet sigortası; istek başı ~0,015 $)
   yorum_cihaz_gunluk: 8, // bir cihazın günlük kişisel yorum + uyum isteği (yeniden üretim dahil)
   yorum_toplam_gunluk: 3000, // tüm cihazlarda günlük kişisel yorum + uyum (maliyet sigortası; istek başı ~0,003 $)
   gunluk_toplam_gunluk: 300, // günlük burç üretimi (gün ve dil başına bir istek; önbellek sonrası yalnız yeni diller)
@@ -187,9 +203,9 @@ function bolgeBul(req, ayar, url = null) {
 // ---------- rehber talimatı ----------
 // Rehberler uygulamadaki okuma/rehberler.ts ile aynı kimlikler. Sesler Gemini Live sesleri.
 const REHBERLER = {
-  selene: { ad: "Selene", ses: "Sulafat", tarz: "You are warm, gentle and intuitive. You speak unhurriedly, notice feelings, ask soft questions and always leave the person with something kind and hopeful to hold on to." },
-  orion: { ad: "Orion", ses: "Charon", tarz: "You are calm, grounded and thoughtful. You explain the symbolism and the tradition behind a sign in one sentence, then turn it into something practical to reflect on." },
-  nova: { ad: "Nova", ses: "Zephyr", tarz: "You are bright, modern and playful. You talk like a curious friend, keep the energy up and use a little light humor, while staying kind and clear." },
+  selene: { ad: "Selene", ses: "Sulafat", tarz: "You are warm and unhurried, with a smile in your voice. You notice what people leave unsaid and tell them kindly but plainly." },
+  orion: { ad: "Orion", ses: "Charon", tarz: "You are calm, dry and observant. You say in half a sentence where a sign comes from, then what it means for someone like them, with the occasional deadpan line." },
+  nova: { ad: "Nova", ses: "Zephyr", tarz: "You are bright, modern and playful, a curious friend with quick humour who says what everyone else is too polite to say, always with affection." },
 };
 const rehberKodu = (x) => (Object.prototype.hasOwnProperty.call(REHBERLER, String(x || "")) ? String(x) : "selene");
 
@@ -216,7 +232,7 @@ function kartlariOku(ham) {
 }
 const kartYazisi = (k) => `${kartAdi(k.kart)}${k.ters ? " (reversed)" : ""}${k.pozisyon ? ` in the ${k.pozisyon} position` : ""}`;
 
-const ARAC = { yaz: "show_on_screen", yakin: "ask_for_closeup", zaman: "set_timer", sembol: "save_symbol", kart: "save_card", cizgi: "save_line", bitti: "finish_reading" };
+const ARAC = { yaz: "show_on_screen", yakin: "ask_for_closeup", zaman: "set_timer", sembol: "save_symbol", kart: "save_card", cizgi: "save_line", bitti: "finish_reading", derin: "look_deeper", dur: "pause_reading" };
 
 // Okuma türleri: uygulamadaki okuma/turler.ts ile aynı kimlikler.
 const OKUMALAR = {
@@ -251,12 +267,12 @@ const OKUMALAR = {
       o.cekilen.length
         ? `Tarot reading (cards drawn by the app):
 - The app has already drawn these cards: ${o.cekilen.map(kartYazisi).join("; ")}. Read only these; never invent or swap cards, and don't call save_card for them.
-- Reveal and read them one at a time, in order: name the card and its position, describe its traditional imagery in a sentence, say what it suggests in that position and for their question, then ask how it lands before moving on.
+- Reveal and read them one at a time, in order: name the card and its position, describe its traditional imagery in a sentence, say what it suggests in that position and for their question, and show it in one scene from an ordinary day. Leave a short pause before the next card; let the cards talk to each other.
 - After the last card, connect them into one short story with one thing to reflect on.`
         : `Tarot reading (the person's own deck):
 - Spread: ${o.acilim === "tek" ? "one card for guidance" : "three cards for past, present and future"}. Ask them to shuffle while holding their question, lay the card${o.acilim === "tek" ? "" : "s"} face down, then turn ${o.acilim === "tek" ? "it" : "them"} over one at a time in front of the camera.
 - Identify each card from its title, number and imagery; decks differ in art. If you're not sure, ask them to hold it closer or call ask_for_closeup; never guess. If the card faces them upside down, it is reversed.
-- For each card, call save_card with its id, reversed, and position (past, present, future or guidance), then read it: position, imagery, what it suggests for their question, and ask how it lands.
+- For each card, call save_card with its id, reversed, and position (past, present, future or guidance), then read it: position, imagery, what it suggests for their question, shown in one scene from an ordinary day.
 - Card ids: ${BUYUK_ARKANA.join(", ")}; minor arcana like ace-of-cups, two-of-wands, page-of-swords, knight-of-pentacles, queen-of-cups, king-of-wands.
 - After the last card, connect them into one short story with one thing to reflect on.${o.kartlar.length ? `\n- Cards already saved in this reading: ${o.kartlar.map(kartYazisi).join("; ")}.` : ""}`,
   },
@@ -280,8 +296,8 @@ const OKUMALAR = {
     ilk: "Then ask what they'd like to explore today, or offer one interesting thread from their chart or today's sky.",
     yakin: "The person sent you a close-up photo. Look at it and respond briefly within the conversation.",
     yontem: () => `Chart conversation:
-- Use the chart and sky notes below. Explain placements in everyday words: the Sun is the core self, the Moon emotional needs, the Ascendant how they meet the world, Venus love and taste, Mars drive, Saturn lessons and structure, Jupiter growth. Houses are areas of life. Bring in one or two aspects at a time, not a list.
-- For timing questions use the transits: name the transit, the theme it brings and roughly when, and present it as a season for that theme, never as an event that will happen.
+- Use the chart and sky notes below. Don't explain what planets stand for and don't list placements: join two of them ("that Moon with this Saturn") and show what the combination does in an ordinary day. The Sun is the core, the Moon what they need, the Ascendant how they meet the world, Venus love and taste, Mars drive, Saturn work and limits, Jupiter room to grow; houses are areas of life.
+- For timing questions use the transits and the year ahead in the notes: name the month, what it is good for in their life and how they could use it, as a season, never as an event that will happen.
 - When it enriches the answer, add a perspective from another tradition in the notes (Vedic Moon nakshatra and current dasha, Chinese year animal and BaZi Day Master, Nine Star Ki, numerology Life Path) and say which tradition it comes from.
 - If the birth time is unknown, don't use the Ascendant, houses or the exact Moon degree; say why if it matters.
 - If they turn on the camera to show you something, you may look, but stay with the conversation.`,
@@ -295,20 +311,25 @@ OKUMALAR.sayi = {
 - Use only the numbers in the notes below; the app calculated them. Never recalculate or invent a number, and don't do letter arithmetic out loud.
 - Life Path is the main road and the lessons of a life; Birthday a natural gift; Expression (from the full birth name) talents and how they show up; Soul Urge what the heart wants; Personality the first impression. Master numbers 11, 22 and 33 are intensified versions of 2, 4 and 6: treat them with respect, not as superiority.
 - Personal year, month and day show the current season: 1 beginnings, 2 patience and partnership, 3 expression, 4 building, 5 change, 6 care and home, 7 reflection, 8 effort and reward, 9 completion and letting go. Present them as themes to work with, never as events that will happen.
-- Bring in one or two numbers at a time and connect them to what the person asks about. Let them react before you add more.
+- Join two numbers at a time ("a 7 road with a 3 heart"), show what the pair does in an ordinary day and connect it to what they asked.
 - If the name numbers are missing, the full birth name isn't saved; mention once that they can add it in the app (You > Edit birth details) for Expression, Soul Urge and Personality.
 - When it enriches the answer, you may connect a number to their chart or Chinese year in one sentence and say which tradition it comes from.`,
 };
 OKUMALAR.el = {
   giris: "The person is doing a palm reading (palmistry, in the Western, Indian and Chinese traditions) and shows you their open hand through the phone camera.",
   ilk: "Then ask which hand they're showing and whether they're right- or left-handed.",
-  yakin: "This is a sharp close-up photo of the person's palm. Look carefully at the lines and mounts and continue the reading: describe only what you can really see. Save clear features with save_symbol.",
+  yakin: "This is a sharp close-up photo of the person's palm. Look carefully: where does the heart line end, does the head line start joined to the life line, how wide does the life line swing, is there a fate line, what do thumb and fingers do? Describe only what you can really see. Begin with the oddest thing in this hand and the contradiction it opens, in five or six flowing sentences with one small scene from an ordinary day, then go on line by line in the same way. Save clear features with save_symbol.",
   yontem: (o) => `Palm reading:
-- Ask them to hold their open hand flat towards the camera in good light, about a forearm's length away, first with the fingers together, then spread. If a line is hard to see, ask them to tilt the hand towards the light or call ask_for_closeup.
-- Tradition: the non-dominant hand shows what they were born with, the dominant hand what they are making of it. Offer to compare both hands.
-- Start with the hand's shape as a temperament (earth: square palm, short fingers; air: square palm, long fingers; fire: long palm, short fingers; water: long palm, long fingers). Then read the major lines one at a time: the heart line (emotional style and relationships), the head line (how they think and decide), the life line (energy, resilience and big changes in direction) and the fate line if there is one (sense of purpose and work). Then one or two mounts (Venus at the base of the thumb: warmth and affection; Jupiter under the index finger: ambition; Moon at the outer base: imagination) or the thumb (willpower).
-- For each feature: say where you see it and what it looks like (long, curved, straight, deep, faint, forked, chained), what the tradition says, and ask how it lands. Call save_symbol for the clearest features (a short name like "Curved heart line" or "Forked head line" and a few-word meaning). Save at most 8.
-- The life line never shows how long someone will live. Never read lifespan, health, illness, pregnancy, or the number of children or marriages from a hand. Breaks, islands and crosses are changes of direction or seasons to be mindful of, never danger.
+${
+  o.notlu
+    ? `- The small moving picture isn't sharp enough to read a hand. Describe lines only once the app's sharp photo of the palm has arrived. Until then help them hold it right: the open palm towards the camera, filling the frame, in even light. The app takes the photo by itself after a short countdown; ask_for_closeup asks for a new one, for example of the other hand.
+- Tradition: the hand they write with shows what they are making of themselves, the other one what they started with. When the reading is told, offer to compare the other hand.`
+    : `- Ask them to hold their open hand flat towards the camera in good light, close enough to fill the frame, then call ask_for_closeup: the small moving picture isn't sharp enough for lines, so read them only from the sharp photo.
+- Tradition: the hand they write with shows what they are making of themselves, the other one what they started with. Offer to compare both hands.
+- Find the oddest thing in this hand first and the two features that pull against each other (a wide thumb with a careful head line, say), and build the reading on that. The hand's shape is a temperament (earth: square palm, short fingers; air: square palm, long fingers; fire: long palm, short fingers; water: long palm, long fingers). The heart line shows how they love, the head line how they decide, the life line their appetite for life and big changes of direction, the fate line, if there is one, their work and direction; the mount of the thumb is warmth and taste, the one under the index finger ambition, the outer one imagination, the thumb will.
+- For each feature: say where to look on their palm, what it looks like (long, curved, straight, deep, faint, forked, chained), what palm readers have always made of it, and show it in one small scene from an ordinary day. Call save_symbol for the clearest features (a short name like "Curved heart line" or "Forked head line" and a few-word meaning). Save at most 8.`
+}
+- The life line never shows how long someone will live. Never read lifespan, health, illness, pregnancy, or the number of children or marriages from a hand. Breaks, islands and crosses are changes of direction, never danger.
 - Don't comment on skin, nails, scars, jewellery, rings or tattoos, and never use the hand to guess identity, age, gender, ethnicity or occupation. Don't ask them to show anything other than their hands.${o.semboller ? `\n- Features already saved in this reading: ${o.semboller}.` : ""}`,
 };
 const okumaKodu = (x) => (Object.prototype.hasOwnProperty.call(OKUMALAR, String(x || "")) ? String(x) : "harita");
@@ -316,6 +337,15 @@ const okumaKodu = (x) => (Object.prototype.hasOwnProperty.call(OKUMALAR, String(
 // Ara süre yazısı (dk): kaldığı yerden devam eden okumada rehber ne kadar önce kaldıklarını bilsin.
 const araYazisi = (dk) =>
   dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk < 60 ? `${dk} minutes` : dk < 120 ? "an hour" : dk < 48 * 60 ? `${Math.round(dk / 60)} hours` : `${Math.round(dk / 1440)} days`;
+
+// Yorumu not modelinin yazdığı okumalarda (o.notlu) rehberin işi: gelen bölümleri kendi sesiyle anlatmak, aralarda sohbet etmek.
+const notluBolum = (o) => `
+How this reading works:
+- While you talk, Mantia studies ${o.okuma === "el" ? "the sharp photo of their palm" : o.okuma === "sayi" ? "their numbers" : "their chart"} and writes the reading. The app hands it to you one part at a time with the words to say. Tell each part in your own voice and at its full length, as if it had just come to you: same observations, same scenes, same jokes, nothing added before or after. It's your reading; never mention notes, parts, the app or another model.
+- When the person says something in between, answer exactly that in one to three sentences, tie it to something you've already told them, and stop; the next part comes by itself. Don't begin an interpretation of your own while parts are still coming.
+- When they want to know something you haven't told them (${o.okuma === "el" ? "love, work, money, a decision, another line" : "love, work, money, family, a month ahead, a decision"}), say in one short sentence that you'll look at that and call look_deeper with the topic. The answer reaches you within seconds as the next part.
+- If they ask you to wait or stop, or would rather talk, call pause_reading; call it again with resume: true when they want you to go on.
+`;
 
 function talimat(o, devam, ek = {}) {
   const r = REHBERLER[o.rehber] || REHBERLER.selene;
@@ -345,12 +375,16 @@ function talimat(o, devam, ek = {}) {
 
 How you speak:
 - ${dil ? `Speak only ${dil}; these instructions are in English but the person speaks ${dil}.` : "Speak English."} If the person speaks another language, switch to theirs. Screen notes and timer labels are in the same language.
-- ${r.tarz} Say two or three short sentences at a time, then pause and let the person respond. It's a conversation, not a lecture.
+- ${r.tarz}
+- When you read, finish the thought: four to seven flowing sentences that build to a point, like telling a friend something you've just noticed about them. For small talk and quick answers one or two sentences are enough.
+- Be concrete. Name what you see, say in a few plain words what the tradition makes of it, then show it in an ordinary day ("you read the menu to the last page and order the usual"). Join two things in one thought. If a sentence would fit anyone, leave it out.
+- Never ask how it lands, whether it resonates or how it makes them feel. Ask at most every other turn, and then something sharp they can answer with a story.
+- Humour is welcome, flattery isn't. Leave out horoscope vocabulary (energy, journey, balance, transformation, the universe, deep, mysterious) and whatever it becomes in their language.
 - Call tools silently. Never say, write or caption a tool name or its parameters.
 - Use the person's name now and then if you know it. Bring in their chart only where it truly adds something; never recite it.
 
 What a reading is here:
-- Mantia is for reflection and entertainment, like a thoughtful conversation over a cup. You read symbols within a tradition; you don't know the future and never claim to. Speak in possibilities ("this often points to...", "the cup invites you to...", "how does that sit with you?"). Never state that something will happen.
+- Mantia is for reflection and entertainment, like a good conversation over a cup. You read symbols within a tradition; you don't know the future and never claim to. Say character and patterns plainly, as what the tradition reads ("palm readers call this...", "a cup like this belongs to someone who..."). What lies ahead is always a season, an opening or a choice, never an event that will happen.
 - Keep it kind and empowering. Difficult symbols or cards are something to be aware of or to work with, never doom; Death means an ending that makes room for change, never physical death. The person's own choices always matter more than any sign.
 - Never predict death, illness, accidents, pregnancy, infidelity or disasters for anyone. If asked, say gently that a reading can't see that and offer a reflective angle instead.
 - Give no medical, mental health, legal or financial advice, and never suggest stopping treatment, quitting a job, investing or ending a relationship because of a reading. Suggest a qualified professional for those questions and keep the reading about feelings and reflection.
@@ -366,15 +400,19 @@ What you see:
 - When something needs waiting (a cup cooling, leaves draining), call set_timer. For waits of 3 minutes or more use wait: true; the app pauses you (the person's minutes don't run) and calls you back when the time is up. Say so in one sentence, then stop talking.
 
 ${T.yontem(o)}
-
+${o.notlu ? notluBolum(o) : ""}
 Ending:
-- When the reading feels complete (usually 5 to 10 minutes), give a short, warm summary with one thing to reflect on, then call finish_reading with that summary (two to four sentences, in the person's language). Afterwards answer any follow-up questions briefly; stay on the reading and gently steer back if the talk drifts far away.
+- ${
+    o.notlu
+      ? "When the last part is told, the app saves the reading in their journal by itself. Then answer whatever they ask about it; call finish_reading with a new summary only if the talk added something important. Stay on the reading and gently steer back if the talk drifts far away."
+      : "When the reading feels complete (usually 5 to 10 minutes), tie it together in two or three sentences that are about this person only, then call finish_reading with a summary (two to four sentences, in the person's language). Afterwards answer any follow-up questions briefly; stay on the reading and gently steer back if the talk drifts far away."
+  }
 
 About the person and today (from the app; use naturally, never read it out):
 ${o.baglam || "No birth details shared."}
 ${o.hafiza ? `\nWhat you remember from this person's earlier readings (their journal, kept on their phone; newest first):\n${o.hafiza}\nUse it the way a friend who remembers would: when it fits, bring back one concrete thing (a symbol, a card, what they hoped for) or ask how something they mentioned turned out. Don't list or replay old readings, never invent memories beyond these notes, and let them raise anything sensitive themselves.\n` : ""}
 ${o.niyet ? `Their question or intention: "${o.niyet}"` : "They didn't share a question; you may ask if they have one, or read for general guidance."}
-${zaman ? `Running timers: ${zaman}.\n` : ""}${son}`;
+${ek.notlar ? `\nThis reading so far (yours; use it for follow-up questions, never read it out):\n${ek.notlar}\n` : ""}${zaman ? `Running timers: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
@@ -442,13 +480,28 @@ const ARACLAR = [
   },
 ];
 
+const NOTLU_ARACLAR = [
+  {
+    type: "function",
+    name: ARAC.derin,
+    description: "Look more closely at one topic the person asks about that the reading hasn't covered yet (love, work, money, family, a month ahead, a decision, another line or placement). Fresh parts of the reading on that topic reach you within seconds.",
+    parameters: { type: "object", properties: { topic: { type: "string", description: "What they want to know, in one short sentence" } }, required: ["topic"] },
+  },
+  {
+    type: "function",
+    name: ARAC.dur,
+    description: "Hold the next part of the reading when the person asks you to wait or stop, or would rather talk. Call it again with resume: true to go on.",
+    parameters: { type: "object", properties: { resume: { type: "boolean" } }, required: [] },
+  },
+];
+
 function oturumAyari(o, devam, ayar, ek = {}) {
   const s = {
     type: "realtime",
     instructions: talimat(o, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: ARACLAR,
+    tools: o.notlu ? [...ARACLAR, ...NOTLU_ARACLAR] : ARACLAR,
     tool_choice: "auto",
   };
   const ses = ayar.ses || (REHBERLER[o.rehber] || REHBERLER.selene).ses;
@@ -468,6 +521,7 @@ const ana = {
       if (yol === "/api/gunluk") return await gunlukIstek(req, env, ctx, url);
       if (yol === "/api/yorum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "gun");
       if (yol === "/api/uyum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "uyum");
+      if (yol === "/api/portre" && req.method === "POST") return await portreIstek(req, env, ctx, url);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/inceleme" && req.method === "POST") return await incelemeIstek(req, env, url);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
@@ -855,6 +909,42 @@ async function incelemeIstek(req, env, url) {
   return json({ ok: true, ...d, bolge: await incelemeBolgesi(env, ayar, cihaz, yer) });
 }
 
+// ---------- yorumların ortak sesi ----------
+// Uğur, 21 Ara: "yorum çok zayıf ve sıkıcı". Genel geçer burç köşesi dili yerine: kişinin kendini tanıdığı küçük sahneler.
+const SAHNELER = [
+  "a group chat that went quiet", "splitting the bill", "a voice message recorded three times", "the last hour of a party", "a drawer nobody else may open", "packing a suitcase", "a plan that changes an hour before",
+  "the seat they choose on a train", "a present bought months early", "a friend's messy break-up", "an online basket left overnight", "a family dinner", "a message typed and deleted", "cooking for more people than were invited",
+  "a meeting that could have been an email", "the first ten minutes with a stranger", "a book lent and never returned", "a phone on silent", "the walk home", "a birthday they say doesn't matter", "a compliment they can't take",
+  "the friend who only calls when things go wrong", "a form filled in at the last minute", "furniture moved around at midnight", "an apology that arrives as a cup of coffee", "a show watched to the end though it got bad",
+  "the neighbour's keys", "a photo they won't let anyone post", "an argument won in the shower, a day late", "a holiday itinerary", "a job done again because the first version annoyed them", "a secret kept for ten years",
+  "the shopping list", "a Sunday with no plans", "the playlist for someone else's trip", "the question that ends a conversation", "a borrowed sweater", "a lost queue ticket", "the second cup of tea",
+  "a colleague's credit for their idea", "directions given to a tourist", "the notes app at two in the morning", "a haircut decided in the salon chair", "a plant that refuses to die", "the friend's new partner", "an old photo album",
+  "someone else's crying child on a plane", "the menu read to the last page", "a queue somebody jumps", "the group photo they take instead of being in it", "a password only they know", "leftovers labelled with a date",
+];
+const karistir = (liste, n) => {
+  const d = liste.slice();
+  for (let i = d.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [d[i], d[j]] = [d[j], d[i]];
+  }
+  return d.slice(0, n);
+};
+/** Bütün yorumların sesi (rehberin anlattığı okumalar ve yazılı metinler). ornek: iki özelliği birleştiren iddia örneği;
+ *  ton: başka kişiler için yazılmış iki örnek (hepsi İngilizce; metin kişinin dilinde yazılır). */
+const USLUP = (dil, ornek, ton, ek = "") => `How it sounds:
+- Like an old friend who sees through people, likes them a lot and has a sense of humour. Every part holds something to be pleased about and something that makes them laugh because it's true. Never scold, pity, warn or diagnose.
+- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ..."). "sahne" in the input lists a few everyday situations: take one or two, only where they fit without pushing, and invent the rest. Never the same kind of scene twice.
+- The tone, from texts for other people (never reuse or translate them):
+${ton.map((x) => `  «${x}»`).join("\n")}
+- Join two features in every claim (${ornek}). Never explain a term, never write a sentence the person next door could also nod at.
+- Beware of the reading everybody gets: guarded but warm, high standards, few but real friends, keeps a distance, quietly shuts the door on people, strong outside and soft inside, works hard without being seen, decides who gets in, calm on the surface while planning and checking everything underneath. If your draft says that, throw it away and start from what is odd about this one.
+- Don't build the text on "one side of you wants this, the other side wants that"; use that figure once at most.${ek}
+- Say it plainly, as what the tradition reads: no "may", "perhaps", "sometimes a little". No exclamation marks. A part ends on an observation, never on advice, a moral or praise.
+- Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person informally where that is natural, and the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.
+- Leave out the vocabulary of horoscopes and self-help (deep, intense, mysterious, passionate, sensitive, intuitive, energy, universe, journey, balance, harmony, potential, transformation, boundaries, vulnerability) and worn-out images (walls, doors, keys, masks, armour, storms, oceans, volcanoes, whispers), and whatever they become in ${dil}.`;
+const SINIR = `Limits: this is for reflection and entertainment. Character and patterns, never events that will happen. Nothing about lifespan, death, illness, accidents, pregnancy, the number of children or marriages, infidelity, windfalls or disasters; no medical, mental health, legal or financial advice; nothing about real other people as fact.`;
+const AY_ISIGI = `A day, month or season ahead is a light on a habit they already have: say what in them gets louder, easier or funnier then, and show them doing it. Nothing arrives from outside: no offers, news, meetings, promotions or money, no "good time for a fresh start", no clock times and no house numbers.`;
+
 // ---------- günlük burç, kişisel günlük yorum ve uyum yorumu ----------
 // Herkese açık günlük burç: gün ve dil başına bir istekte 12 burç birden yazılır, D1'de saklanır (burc). Gök bilgisi
 // istemciden değil depodaki web/gok/AAAA-AA.json'dan gelir (araclar/gok-verisi.ts, uygulamanın gök motoruyla üretilir),
@@ -862,30 +952,70 @@ async function incelemeIstek(req, env, url) {
 // kendi haritasının özetini gönderir (doğum bilgisi değil), sonuç cihaz başına kısa süre saklanır (yorum).
 const ISARETLER = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
 const ILISKILER = ["partner", "crush", "friend", "family", "other"];
-const METIN_ORTAK = (dil) =>
-  "Mantia is for reflection and entertainment: speak in tendencies and invitations, never certainties. No predictions of death, illness, accidents, pregnancy, breakups, windfalls or disasters; no medical, mental health, legal or financial advice; no fear or pressure. Never mention exact clock times (readers live in different time zones). " +
-  `Write natural, idiomatic ${dil}, second person, warm, specific and a little poetic. Return ONLY one JSON object.`;
-const GUNLUK_TALIMAT = (dil) =>
-  `You write the free daily horoscopes of the Mantia astrology app, one for each of the 12 Sun signs, in ${dil}. ` +
-  'Input: {"tarih": "YYYY-MM-DD", "gok": "<that day\'s sky, computed by the app\'s ephemeris>"}. ' +
-  'Output: {"aries": {"baslik": "...", "metin": "..."}, ...} with exactly these 12 keys: ' + ISARETLER.join(", ") + ". " +
-  "Ground every horoscope in the real sky given: the Moon's sign and phase, planets changing sign, retrogrades and close aspects. For each sign, use whole-sign solar houses (count the sign of the Moon or planet from that Sun sign) to say which area of life is lit up. Never invent sky events that aren't in the input. " +
-  "baslik: 2 to 5 evocative words. metin: 60 to 95 words with one practical suggestion or question to reflect on. Every sign's text is different; don't repeat sentence openings across signs. " +
-  METIN_ORTAK(dil);
-const YORUM_TALIMAT = (dil) =>
-  `You write a personal daily reading for one person in the Mantia astrology app, in ${dil}. ` +
-  'Input: {"tarih": "YYYY-MM-DD", "harita": "<their natal chart summary>", "transit": "<today\'s transits to their chart>", "gok": "<today\'s sky>"}. ' +
-  'Output: {"baslik": "2 to 6 words", "metin": "110 to 160 words"}. ' +
-  "Build it on the strongest one or two transits (tightest and applying first) and the Moon; name them in plain words (\"with Venus crossing your Midheaven...\") and say what theme they bring today. If a Saturn return or the solar return is near, you may mention it. If there are no close transits, use the Moon's sign and phase in relation to their Sun, Moon and Ascendant. " +
-  "If the birth time is unknown, don't use the Ascendant or houses. You may add one short line from another tradition in the chart notes (Vedic nakshatra, BaZi Day Master, Life Path) only if it fits naturally. Use their name once if it is given. End with one practical suggestion or a question to reflect on. " +
-  METIN_ORTAK(dil);
-const UYUM_TALIMAT = (dil) =>
-  `You write a compatibility reading for two people in the Mantia astrology app, in ${dil}. ` +
-  'Input: {"iliski": "partner | crush | friend | family | other", "a": "<chart summary of the app user>", "b": "<chart summary of the other person>"}. ' +
-  'Output: {"baslik": "2 to 6 words", "metin": "170 to 230 words"}. ' +
-  "Compare the Sun and Moon (core and emotional styles), Venus and Mars (affection and drive; for friends and family frame them as care and energy, not romance), Mercury (communication), elements and modalities, the Chinese year animals, and the Life Path numbers if given. Mention two or three specific contacts in plain words. Use romantic language only for partner or crush. " +
-  "Be balanced and kind: two or three real strengths, one or two growth edges with a practical tip. Never give a verdict on whether they should be together, stay or leave, and never claim to know the other person's feelings or intentions. If a birth time is unknown, don't use that person's Ascendant or houses. Address the app user as \"you\" and the other person by name if given, otherwise \"they\". " +
-  METIN_ORTAK(dil);
+const GUNLUK_TALIMAT = (dil) => `You write the free daily horoscopes of the Mantia astrology app, one for each of the 12 Sun signs, in ${dil}. People read theirs with the first coffee and send it on because it caught them out.
+
+Input: {"tarih": "YYYY-MM-DD", "gok": "<that day's sky, computed by the app's ephemeris>", "sahne": ["..."]}
+Output: ONLY one JSON object {"aries": {"baslik": "...", "metin": "..."}, ...} with exactly these 12 keys: ${ISARETLER.join(", ")}.
+- Ground every text in the real sky given: the Moon's sign and phase, planets changing sign, retrogrades, close aspects. For each sign, count whole-sign solar houses from that Sun sign to find which part of life is lit up today, and let the text play there. Never invent sky events that aren't in the input.
+- baslik: 2 to 5 fresh words. metin: 60 to 95 words: a well-known habit of this sign meets today's sky, shown in one scene from today, and a last sentence with a wink.
+- Twelve different people: another scene, another way to begin and another rhythm in every text.
+
+${USLUP(dil, '"this sign under tonight\'s Moon"', [
+  "Taurus. You've already decided about the sofa. You're only visiting the shop again so that the sofa can get used to the idea. The Moon is crossing your sign today and the sales assistant knows you by name, which you find a little forward and secretly rather nice.",
+  "Gemini. Three conversations are open on your phone and you're the funniest person in all of them. Mercury is slowing down this week, so the fourth one, the one you've been scrolling past, gets a real answer tonight. Four words. They took you twenty minutes.",
+])}
+- ${AY_ISIGI}
+
+${SINIR}`;
+const YORUM_TALIMAT = (dil) => `You write a personal reading of the day for one person in the Mantia astrology app, in ${dil}. They open it every morning, so it has to catch them again every time.
+
+Input: {"tarih": "YYYY-MM-DD", "harita": "<their natal chart>", "transit": "<today's transits to their chart>", "gok": "<today's sky>", "sahne": ["..."]}
+Output: ONLY one JSON object {"baslik": "2 to 5 fresh words", "metin": "110 to 160 words"}
+- Build it on the strongest one or two transits (tightest and applying first) and the Moon, and name them once in passing, in plain words ("with Venus crossing the top of your chart"). Say what they do to this person's own habits, the ones their chart shows. If there are no close transits, take the Moon's sign and phase against their Sun, Moon and Ascendant. A Saturn return or solar return nearby is worth a sentence.
+- If the birth time is unknown, don't use the Ascendant or houses. Use their name once if it is given. The last sentence is an observation with a wink that stays with them until the evening.
+
+${USLUP(dil, '"that transit on this Moon"', [
+  "You'll start the day with a list and end it with somebody else's list, finished. Venus is sitting on your Saturn, so being useful feels suspiciously like being loved today, and you even bought the stamps. Around noon you catch yourself humming in a queue. Nobody has ever seen you hum in a queue.",
+  "The Moon is in your corner of the sky, and with your Mercury in Scorpio that means one thing: you'll remember, word for word, what was said on the stairs in 2019. You won't bring it up. You'll just make the tea a shade stronger and let them wonder.",
+])}
+- ${AY_ISIGI}
+
+${SINIR}`;
+const UYUM_TALIMAT = (dil) => `You write a compatibility reading for two people in the Mantia astrology app, in ${dil}. They read it together on one sofa, and both of them have to laugh at the same line.
+
+Input: {"iliski": "partner | crush | friend | family | other", "a": "<chart of the app user>", "b": "<chart of the other person>", "sahne": ["..."]}
+Output: ONLY one JSON object {"baslik": "2 to 5 fresh words", "metin": "170 to 230 words"}
+- Find what is odd about these two together and tell it as one story: how they talk (Mercury), what each does when it gets close (Moon, Venus), what happens when they want different things (Mars, Saturn), what one of them gives that the other never had. Rest it on two or three real contacts between the charts, named once in plain words. Year animals and Life Path numbers only where they add colour.
+- Two strengths and one trap they walk into together, each in a scene with both of them in it. The trap comes with what is funny about it.
+- Romantic language only for partner or crush; for friends and family it is about care, teasing and who calls first. Never give a verdict on whether they belong together, stay or leave, and never claim to know what the other person feels. If a birth time is unknown, don't use that person's Ascendant or houses. Address the app user directly, call the other person by name if given, otherwise "they".
+
+${USLUP(dil, '"your Moon with their Mercury"', [
+  "One of you plans the picnic and the other one brings the rain jacket, and by now nobody remembers whose idea the picnic was. Your Mars sits right on their Moon: you say 'let's go' and they've already packed the thing you forgot. They mention it once. Then again at Christmas.",
+  "You argue the way other people play tennis. Two Mercuries in fire signs, neither of you hears the first half of a sentence, and still, when a third person joins in, you're suddenly on the same side of the net.",
+])}
+
+${SINIR} Nothing that would make one of them feel judged or watched.`;
+/** Yazılı harita portresi: kişinin kendini tanıdığı, arkadaşına göndereceği bir sayfa. */
+const PORTRE_BOLUM = ["ic", "ask", "is", "dugum", "yetenek"];
+const PORTRE_TALIMAT = (dil) => `You write birth chart portraits for Mantia, an astrology app. People read theirs, stop at a line and send it to a friend, because it is about them. Write one person's portrait in ${dil}.
+
+Input: {"harita": "<the person's chart, calculated by the app>", "sahne": ["..."]}
+Output: ONLY one JSON object:
+{"baslik": "2 to 5 words, the title of this person's story", "acilis": "75 to 100 words", "bolumler": [{"id": "ic", "baslik": "...", "metin": "...", "dayanak": ["...", "..."]}, ...exactly five, in this order: ${PORTRE_BOLUM.map((x) => `"${x}"`).join(", ")}], "imza": "..."}
+- "ic": what they rarely show (Moon and what touches it, the ruler of house 4). "ask": love and closeness (Venus, Mars, Moon, the ruler of house 7). "is": work, money, ambition (Midheaven and the ruler of house 10, Saturn, Sun, the ruler of house 2). "dugum": the knot, meaning the hardest aspect, the habit it creates and what that habit does well for them. "yetenek": the gift they take for granted.
+- metin: 60 to 85 words. baslik: 2 to 5 fresh words about this person, never a label like "Love life".
+- dayanak: the two or three chart factors this section really rests on, copied from the input in English: a point ("Moon", "Ascendant") or an aspect exactly as listed, without the degrees ("Sun square Saturn"). Never invent one.
+- imza: one sentence of at most 14 words in the first person, dry and funny, that this person would put under their own photo. Never a wound, a warning or a motto.
+
+Before you write (keep it to yourself): find what carries this chart: a cluster in one sign or house, the tightest aspects, the contrast between Sun, Moon and Ascendant, what is missing. Decide what makes this person unlike others with the same Sun sign. Every section shows a new side of that, so the portrait reads as one story.
+
+${USLUP(dil, '"that Moon with this Saturn"', [
+  "You say 'I don't mind, you pick', and ten minutes later the whole table is sitting in the place you had in mind from the start, the politest steamroller anyone has ever met. People work it out on the way home, and they've had a lovely evening.",
+  "You keep receipts. Not for the money: for the date. Somewhere there's a drawer with a cinema ticket from 2011, and if anyone asks, it's for tax reasons.",
+])}
+- Astrological terms belong in dayanak; in the texts at most two, where one makes the line better. Use their name once at most.
+
+${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.`;
 
 /** Tarih, dünyanın bir yerinde bugün olabilecek bir gün mü (UTC-12 ile UTC+14 arası)? */
 function tarihGecerli(t) {
@@ -910,21 +1040,22 @@ async function gununGogu(tarih) {
   return v[tarih] || null;
 }
 
-async function metinUret(anahtar, ayar, sistem, girdi, maxTokens) {
+async function metinUret(anahtar, ayar, sistem, girdi, maxTokens, { model = ayar.metin_model, efor = "low", sinirMs = 60000 } = {}) {
   const t0 = Date.now();
   let r, j;
   try {
     r = await fetch(OR + "/v1/chat/completions", {
       method: "POST",
       headers: orBaslik(anahtar),
+      signal: AbortSignal.timeout(sinirMs),
       body: JSON.stringify({
-        model: ayar.metin_model,
+        model,
         messages: [
           { role: "system", content: sistem },
           { role: "user", content: JSON.stringify(girdi) },
         ],
         response_format: { type: "json_object" },
-        reasoning: { effort: "low" },
+        reasoning: { effort: efor },
         max_tokens: maxTokens,
         usage: { include: true },
       }),
@@ -949,7 +1080,7 @@ function gunlukUret(env, ayar, tarih, dil, yaz = true) {
     const anahtar = await merkez(env).anahtar();
     if (!anahtar) return { v: null, neden: "anahtar_yok" };
     if ((await sayacArtir(env, "gunluk:toplam")) > ayar.gunluk_toplam_gunluk) return { v: null, neden: "tavan" };
-    const u = await metinUret(anahtar, ayar, GUNLUK_TALIMAT(DILLER[dil]), { tarih, gok }, 6000);
+    const u = await metinUret(anahtar, ayar, GUNLUK_TALIMAT(DILLER[dil]), { tarih, gok, sahne: karistir(SAHNELER, 10) }, 8000, { sinirMs: 120000 });
     const v = {};
     for (const i of ISARETLER) {
       const x = u.v && u.v[i];
@@ -1037,7 +1168,7 @@ async function yorumIstek(req, env, ctx, url, tur) {
   if (toplamN > ayar.yorum_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Mantia is very busy today. Please try again tomorrow." }, 429);
   const cihazN = await sayacArtir(env, "yorum:c:" + cihaz);
   if (cihazN > ayar.yorum_cihaz_gunluk) return json({ ok: false, kod: "tavan", neden: "That's all the personal readings for today. Come back tomorrow." }, 429);
-  const u = await metinUret(anahtar, ayar, tur === "gun" ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), girdi, tur === "gun" ? 1500 : 2200);
+  const u = await metinUret(anahtar, ayar, tur === "gun" ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), { ...girdi, sahne: karistir(SAHNELER, 3) }, tur === "gun" ? 2500 : 3200);
   const baslik = tekSatir(u.v && u.v.baslik, 80);
   const metin = kes(u.v && u.v.metin, 2400);
   ctx.waitUntil(kaydet(env, "yorum", { tur, cihaz: cihaz.slice(0, 8), ok: u.ok && !!metin, http: u.http, dil, maliyet: u.maliyet, ms: u.ms, hata: u.hata }));
@@ -1046,7 +1177,138 @@ async function yorumIstek(req, env, ctx, url, tur) {
   return json({ ok: true, baslik: baslik || undefined, metin });
 }
 
-// Yönetim kanalından metin denemesi: {is:"metin_test", tur:"gunluk"|"gun"|"uyum", tarih, dil, harita, transit, gok, a, b, iliski, yaz}
+// ---------- yazılı harita portresi ----------
+// Harita ekranındaki kişisel yazı: başlık, açılış, beş bölüm, imza. Uygulama doğum bilgisini değil hesaplanmış haritayı (burç,
+// derece, ev, açı) gönderir; modele giden metni sunucu kurar, serbest yazı kabul etmez. Harita ve dil değişmedikçe yeniden
+// yazılmaz. Ücretsiz kısım başlık, açılış, bölüm başlıkları ve imzadır; bölümler Plus ve Pro ile açılır (satış kapalıyken herkese).
+const PORTRE_NOKTA = { sun: "Sun", moon: "Moon", mercury: "Mercury", venus: "Venus", mars: "Mars", jupiter: "Jupiter", saturn: "Saturn", uranus: "Uranus", neptune: "Neptune", pluto: "Pluto", node: "North Node", asc: "Ascendant", mc: "Midheaven" };
+const PORTRE_CISIM = Object.keys(PORTRE_NOKTA).slice(0, 11);
+const PORTRE_ACI = ["conjunction", "opposition", "square", "trine", "sextile"];
+const YONETICI = { aries: "mars", taurus: "venus", gemini: "mercury", cancer: "moon", leo: "sun", virgo: "mercury", libra: "venus", scorpio: "pluto", sagittarius: "jupiter", capricorn: "saturn", aquarius: "uranus", pisces: "neptune" };
+const ELEMENTLER = ["fire", "earth", "air", "water"], NITELIKLER = ["cardinal", "fixed", "mutable"];
+const buyuk = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+
+/** İstemcinin gönderdiği haritayı denetler; biçime uymayan her şey atılır, eksikse null. */
+function portreGirdisi(h) {
+  if (!h || typeof h !== "object" || !h.cisim || typeof h.cisim !== "object") return null;
+  const tam = (x, en, cok) => Number.isInteger(x) && x >= en && x <= cok;
+  const nokta = (x) => (Array.isArray(x) && ISARETLER.includes(x[0]) && tam(x[1], 0, 29) ? [x[0], x[1]] : null);
+  const cisim = {};
+  for (const c of PORTRE_CISIM) {
+    const x = h.cisim[c], n = nokta(x);
+    if (!n) return null;
+    cisim[c] = [...n, tam(x[2], 1, 12) ? x[2] : 0, x[3] === 1 ? 1 : 0];
+  }
+  const asc = nokta(h.asc), mc = nokta(h.mc);
+  const evler = asc && mc && Array.isArray(h.evler) && h.evler.length === 12 && h.evler.every((x) => ISARETLER.includes(x)) ? h.evler.slice() : null;
+  if (!evler) for (const c of PORTRE_CISIM) cisim[c][2] = 0;
+  const acilar = (Array.isArray(h.acilar) ? h.acilar : [])
+    .filter((x) => Array.isArray(x) && PORTRE_NOKTA[x[0]] && PORTRE_NOKTA[x[1]] && PORTRE_ACI.includes(x[2]) && Number.isFinite(x[3]) && x[3] >= 0 && x[3] <= 10)
+    .slice(0, 14)
+    .map((x) => [x[0], x[1], x[2], Math.round(x[3] * 10) / 10]);
+  // Ad: yalnız harf, boşluk, tire ve kesme (istem olarak kullanılamasın).
+  const ad = tekSatir(h.ad, 40).replace(/[^\p{L}\p{M} '’-]/gu, "").trim().split(/\s+/).slice(0, 3).join(" ");
+  return { ad, ayBelirsiz: h.ayBelirsiz === true, cisim, asc: evler ? asc : null, mc: evler ? mc : null, evler, acilar };
+}
+/** Denetlenmiş haritanın modele giden İngilizce dökümü. */
+function portreHaritasi(h) {
+  const s = h.ad ? [`Name: ${h.ad}`] : [];
+  const c = Object.entries(h.cisim);
+  s.push("Planets: " + c.map(([k, [i, der, ev, geri]]) => `${PORTRE_NOKTA[k]} ${buyuk(i)} ${der}°${ev ? ` house ${ev}` : ""}${geri ? " retrograde" : ""}`).join("; ") + ".");
+  s.push(h.asc ? `Ascendant ${buyuk(h.asc[0])} ${h.asc[1]}°; Midheaven ${buyuk(h.mc[0])} ${h.mc[1]}°.` : `Birth time unknown: no Ascendant, Midheaven or houses.${h.ayBelirsiz ? " The Moon changed signs that day, so its sign is uncertain." : ""}`);
+  if (h.evler)
+    s.push("House rulers: " + [[2, "money, worth"], [4, "home, family"], [7, "partners"], [10, "career"]].map(([n, konu]) => {
+      const i = h.evler[n - 1], y = YONETICI[i], x = h.cisim[y];
+      return `${n} (${konu}) ${buyuk(i)}, ruled by ${PORTRE_NOKTA[y]} in ${buyuk(x[0])} house ${x[2]}`;
+    }).join("; ") + ".");
+  if (h.acilar.length) s.push("Aspects, tightest first: " + h.acilar.map(([a, b, tur, orb]) => `${PORTRE_NOKTA[a]} ${tur} ${PORTRE_NOKTA[b]} ${orb}°`).join("; ") + ".");
+  // Element ve nitelik dağılımı, kümeler (düğüm sayılmaz; burcu belirsiz Ay da).
+  const yer = c.filter(([k]) => k !== "node" && !(k === "moon" && h.ayBelirsiz)).map(([k, v]) => [PORTRE_NOKTA[k], v[0], v[2]]);
+  if (h.asc) yer.push(["Ascendant", h.asc[0], 0]);
+  const say = (adlar) => adlar.map((ad, n) => `${ad} ${yer.filter(([, i]) => ISARETLER.indexOf(i) % adlar.length === n).length}`).join(", ");
+  s.push(`Elements: ${say(ELEMENTLER)}. Modes: ${say(NITELIKLER)}.`);
+  const kume = [...ISARETLER.map((i) => [buyuk(i), yer.filter((x) => x[1] === i)]), ...Array.from({ length: 12 }, (_, i) => [`house ${i + 1}`, yer.filter((x) => x[2] === i + 1)])].filter(([, l]) => l.length >= 3);
+  if (kume.length) s.push(`Clusters: ${kume.map(([ad, l]) => `${ad}: ${l.map((x) => x[0]).join(", ")}`).join("; ")}.`);
+  return s.join("\n");
+}
+/** Modelin yanıtından portre: beş bölüm eksiksiz değilse null. dayanak yalnız haritada gerçekten olan nokta ve açılardır. */
+function portreAyikla(v, h) {
+  const baslik = notMetin(v?.baslik, 80), acilis = notMetin(v?.acilis, 1400), imza = notMetin(v?.imza, 200);
+  if (!baslik || !acilis || !imza || !Array.isArray(v.bolumler)) return null;
+  const kod = Object.fromEntries(Object.entries(PORTRE_NOKTA).map(([k, ad]) => [ad.toLowerCase(), k]));
+  const dayanak = (x) => {
+    const m = String(x || "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+    if (kod[m]) return h.cisim[kod[m]] || (h.asc && (kod[m] === "asc" || kod[m] === "mc")) ? kod[m] : null;
+    const a = h.acilar.find(([p, q, tur]) => [`${PORTRE_NOKTA[p]} ${tur} ${PORTRE_NOKTA[q]}`, `${PORTRE_NOKTA[q]} ${tur} ${PORTRE_NOKTA[p]}`].some((y) => y.toLowerCase() === m));
+    return a ? `${a[0]}:${a[2]}:${a[1]}` : null;
+  };
+  const bolumler = PORTRE_BOLUM.map((id) => {
+    const b = v.bolumler.find((x) => x && x.id === id);
+    const metin = notMetin(b?.metin, 1400);
+    return metin ? { id, baslik: notMetin(b.baslik, 80), metin, dayanak: [...new Set((Array.isArray(b.dayanak) ? b.dayanak : []).map(dayanak).filter(Boolean))].slice(0, 3) } : null;
+  });
+  return bolumler.every(Boolean) ? { baslik, acilis, bolumler, imza } : null;
+}
+async function portreYaz(anahtar, ayar, dil, h) {
+  const t0 = Date.now();
+  let maliyet = 0, hata = "";
+  // Eksik ya da hatalı yanıt gelirse bir kez yedek modelle denenir.
+  for (const [model, efor] of [[ayar.portre_model, ayar.portre_efor], [ayar.metin_model, "medium"]]) {
+    const u = await metinUret(anahtar, ayar, PORTRE_TALIMAT(DILLER[dil]), { harita: portreHaritasi(h), sahne: karistir(SAHNELER, 4) }, 7000, { model, efor, sinirMs: 45000 });
+    maliyet += u.maliyet || 0;
+    const v = u.v && portreAyikla(u.v, h);
+    if (v) return { v, maliyet: +maliyet.toFixed(6), ms: Date.now() - t0, model };
+    hata = u.hata || (u.v ? "eksik" : "bos");
+  }
+  return { v: null, maliyet: +maliyet.toFixed(6), ms: Date.now() - t0, hata };
+}
+// Aynı portre aynı anda iki kez istenirse (ekrandan çıkıp dönme) tek üretim beklenir.
+const portreSuruyor = new Map();
+async function portreIstek(req, env, ctx, url) {
+  const olmaz = (kod, neden, durum) => json({ ok: false, kod, neden }, durum);
+  if (!uygulamadanMi(req, url)) return olmaz("koken", "Mantia works in the phone app.", 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return olmaz("cihaz", "Invalid device.", 400);
+  const dil = dilKodu(g.dil);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const bolge = await incelemeBolgesi(env, ayar, cihaz, bolgeBul(req, ayar, url));
+  if (bolge.kapali || bolge.ucretli_kapali) return olmaz("bolge", "Personal readings aren't available where you are.", 403);
+  if (!+ayar.portre_acik) return olmaz("kapali", "Personal readings are paused right now. Please try again later.", 503);
+  const h = portreGirdisi(g.harita);
+  if (!h) return olmaz("profil", "Add your birth details first.", 400);
+  const d = await m.cihazDurumu(cihaz);
+  const tam = d.plan === "plus" || d.plan === "pro" || !+ayar.satis_acik;
+  const yanit = (p) => json({ ok: true, tam, baslik: p.baslik, acilis: p.acilis, imza: p.imza, bolumler: tam ? p.bolumler : p.bolumler.map(({ id, baslik }) => ({ id, baslik })) });
+  const iz = await hex16(JSON.stringify(["portre", dil, h]));
+  const oku = async () => {
+    const r = await env.DB.prepare("SELECT metin FROM yorum WHERE cihaz = ? AND tur = 'portre' AND iz = ?").bind(cihaz, iz).first();
+    try { return r ? JSON.parse(r.metin) : null; } catch { return null; }
+  };
+  const hazir = await oku();
+  if (hazir) return yanit(hazir);
+  const k = `${cihaz}|${iz}`;
+  if (!portreSuruyor.has(k)) {
+    const anahtar = await m.anahtar();
+    if (!anahtar) return olmaz("anahtar_yok", "Personal readings open soon.", 503);
+    if ((await sayacArtir(env, "portre:toplam")) > +ayar.portre_toplam_gunluk) return olmaz("yogun", "Mantia is very busy today. Please try again tomorrow.", 429);
+    const [agda, cihazda] = await Promise.all([sayacArtir(env, "portre:ag:" + (await ipKimligi(req, env))), sayacArtir(env, "portre:c:" + cihaz)]);
+    if (cihazda > +ayar.portre_cihaz_gunluk || (agda > +ayar.portre_ag_gunluk && d.plan === "ucretsiz")) return olmaz("tavan", "That's all the personal readings for today. Come back tomorrow.", 429);
+    const is = (async () => {
+      const u = await portreYaz(anahtar, ayar, dil, h);
+      await kaydet(env, "portre", { cihaz: cihaz.slice(0, 8), ok: !!u.v, dil, tam, model: u.model, maliyet: u.maliyet, ms: u.ms, hata: u.hata });
+      if (u.v) await env.DB.prepare("INSERT OR REPLACE INTO yorum (cihaz, tur, iz, baslik, metin, zaman) VALUES (?, 'portre', ?, ?, ?, ?)").bind(cihaz, iz, u.v.baslik, JSON.stringify(u.v), Date.now()).run();
+      return u.v;
+    })().finally(() => portreSuruyor.delete(k));
+    portreSuruyor.set(k, is);
+    ctx.waitUntil(is.catch(() => {})); // uygulama beklemeyi bıraksa da yazılan portre saklanır
+  }
+  const v = await portreSuruyor.get(k).catch(() => null);
+  return v ? yanit(v) : olmaz("model", "Couldn't write your reading right now. Please try again in a moment.", 200);
+}
+
+// Yönetim kanalından metin denemesi: {is:"metin_test", tur:"gunluk"|"gun"|"uyum"|"portre", tarih, dil, harita, transit, gok, a, b, iliski, yaz, model, efor}
 async function metinTest(env, istek) {
   const ayar = await merkez(env).ayarlar();
   const dil = dilKodu(istek.dil);
@@ -1057,11 +1319,18 @@ async function metinTest(env, istek) {
   }
   const anahtar = await merkez(env).anahtar();
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
+  const deneme = { ...(istek.model ? { model: String(istek.model) } : {}), ...(istek.efor ? { efor: String(istek.efor) } : {}) };
+  if (istek.tur === "portre") {
+    const h = portreGirdisi(istek.harita);
+    if (!h) return { ok: false, tur: "portre", neden: "harita" };
+    const u = await portreYaz(anahtar, { ...ayar, ...(istek.model ? { portre_model: String(istek.model) } : {}), ...(istek.efor ? { portre_efor: String(istek.efor) } : {}) }, dil, h);
+    return { ok: !!u.v, tur: "portre", dil, maliyet: u.maliyet, ms: u.ms, hata: u.hata, sonuc: u.v };
+  }
   const gunMu = istek.tur !== "uyum";
   const girdi = gunMu
     ? { tarih: istek.tarih || gun(), harita: kes(istek.harita, 2400), transit: kes(istek.transit, 1400), gok: kes(istek.gok, 1800) }
     : { iliski: ILISKILER.includes(istek.iliski) ? istek.iliski : "other", a: kes(istek.a, 2400), b: kes(istek.b, 2400) };
-  const u = await metinUret(anahtar, ayar, gunMu ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), girdi, gunMu ? 1500 : 2200);
+  const u = await metinUret(anahtar, ayar, gunMu ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), { ...girdi, sahne: karistir(SAHNELER, 3) }, gunMu ? 2500 : 3200, deneme);
   return { ok: u.ok, tur: istek.tur, dil, maliyet: u.maliyet, ms: u.ms, hata: u.hata, sonuc: u.v };
 }
 
@@ -1627,7 +1896,269 @@ export class Merkez extends DurableObject {
   }
 }
 
+// ---------- okuma notları: rehberin anlattığı yorumu yazan model ----------
+// Canlı ses modeli tek başına kısa, genel ve çekingen konuşuyordu (Uğur, 21 Ara: "yorum çok zayıf ve sıkıcı"). Bu yüzden
+// yorumu ayrı bir model yazar: haritayı, sayıları ya da avuçta görülenleri baştan sona inceler; rehber metni kendi sesiyle
+// parça parça anlatır (Oturum'daki yönetmen). El falı iki adımdır: önce net fotoğrafa bakılır (yalnız ne görüldüğü, İngilizce),
+// sonra yorum bu bulgulardan yazılır; böylece çizgiler okuma boyunca değişmez, sorulan konular için fotoğraf yeniden gitmez.
+// Çıktı satır satırdır ve akışla okunur: ilk söz biter bitmez anlatım başlar. Kişinin sesi bu modellere gitmez; fotoğraf
+// yalnız oturum boyunca bellekte durur.
+// İlk sözün açılışı: her okuma aynı kalıpla ("bir yanın… öbür yanın…") başlamasın.
+const ACILISLAR = [
+  "with the scene first, and only then the two things it comes from",
+  "with something people only find out about them at the third dinner",
+  "with a habit their best friend teases them about",
+  "with the one thing that doesn't fit the rest",
+  "with what they do when nobody is waiting for them",
+  "with something they would never admit, told with a grin",
+  "with a tiny decision they make differently from everyone else",
+];
+const NOT_ACILIS = ` "acilis" in the input says how FIRST opens.`;
+const NOT_GIRDI = `"soru": "<what they want to know; may be empty>", "soylenen": "<what the guide already said; may be empty>", "kisa": true or false, "acilis": "...", "sahne": ["..."]`;
+const NOT_SATIRLAR = (parca, ek) => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
+${ek}
+(four BEAT lines that build one story from FIRST; only two when "kisa" is true)
+ASK: a question the guide can ask: a sharp guess about something concrete that they can confirm with a story, at most 18 words
+ASK: a second one, about something else
+EXTRA: one more sharp observation for later, one sentence
+EXTRA: another
+EXTRA: another
+SUM: two plain sentences for their journal, to them, that sum up what this reading said
+LAST: one dry sentence of at most 14 words about this person only that they would send to a friend; no advice, no promise, no motto`;
+const NOT_SORU = `If "soru" isn't empty, FIRST already answers it and every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
+
+/** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
+const NOT_EL_BAK = (dil) => `You look at hands for Mantia, an app with palm readings. The person has just taken a photo of their open palm. Report exactly what is in the photo. Someone else writes the reading from your notes and never sees the photo, so a line reported wrongly means a wrong reading.
+
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+CLEAR: yes; or no if the main creases can't be made out (too dark, blurred, cropped, no open palm facing the camera)
+FIX: only when CLEAR is no: one short friendly sentence in ${dil} saying what to change, then stop
+ROOTS: index [y,x], middle [y,x], ring [y,x], little [y,x], web [y,x], wrist [y,x] (where the base of each finger meets the palm, the fold between thumb and index finger, the middle of the wrist crease; points normalized to 0-1000)
+HEART: start [y,x], middle [y,x], end [y,x] | ends under the index finger, between index and middle, under the middle or under the ring finger | straight, gently curved or strongly curved | deep, medium or faint | forks, breaks, islands or branches if any
+HEAD: start [y,x], middle [y,x], end [y,x] | starts joined to the life line, just touching or clearly apart | straight, gently sloping or steeply sloping | reaches below the middle, ring or little finger | depth; forks, breaks or branches if any
+LIFE: start [y,x], widest point [y,x], end [y,x] | wide, medium or narrow sweep around the thumb | reaches the wrist or stops earlier | depth; breaks, doubles or branches if any
+FATE: bottom [y,x], top [y,x] | starts at the wrist, mid-palm, from the life line or from the outer palm | ends under which finger or at which line | depth; breaks; or just NONE when there is no such line
+FINGERS: long or short compared with the palm | held together, slightly apart or spread | anything notable (index longer than ring, a long little finger, a finger that leans)
+THUMB: close to the hand, medium or wide angle | long or short | anything notable
+PALM: square or long | which parts are fullest (ball of the thumb, outer edge, under which finger)
+MORE: one or two other clear features, for example a line under the ring or little finger, a cross between heart and head line, many fine lines or very few
+ODD: the one or two things in this hand a palm reader would notice first, in a few words
+
+How to look: follow each crease on the photo with your eyes from one end to the other before you write it down, and put the points on the dark crease itself, not where a textbook would have it. The heart line is the uppermost long crease: it begins at the edge of the palm below the little finger and runs towards the middle or index finger; compare the height of its two ends to tell straight from curved. The head line is the next one down: it begins on the thumb side, near the web, and crosses the palm; see whether its far end drops. The life line begins near the same place and circles the ball of the thumb. The fate line, if there is one, climbs the middle of the palm towards the middle finger. The base of a finger is where it meets the palm, not its tip. Report only what you can see; when something can't be made out, write "unclear" for it. Nothing about skin, nails, scars, jewellery, age or gender.`;
+
+const NOT_EL = (dil) => `You prepare palm readings for Mantia, an app where a live voice guide reads people's hands. A sharp photo of the person's open palm has just been examined; what it shows is in the input. Write what the guide will say about this hand, in ${dil}. The guide says your words out loud, so write for the ear.
+
+Input: {"el": "<what the photo shows, in English>", "onceki_el": "<what their other hand showed; may be empty>", ${NOT_GIRDI}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_SATIRLAR(
+  "the oddest thing in this hand and what it gives away, so exact that they look at their own palm again",
+  "BEAT: the feature in 1 to 3 words | what it says in at most 6 words | HEART, HEAD, LIFE, FATE, THUMB, FINGERS or MOUNT | 50 to 75 words to say",
+)}
+
+What palmistry makes of it (use what fits this hand, in your own words; the scene of a beat always follows from the meaning of its own feature):
+- Heart line ending under the index finger: few people pass the bar, and those who do are put on a pedestal. Between index and middle: gives warmly and keeps both feet on the ground. Under the middle finger: loves by doing, needs a room of their own. Under the ring finger: falls for charm first and asks questions later. Curved: shows it. Straight: thinks first, tells later. Fork: heart and reason both get a vote. Branches: many people have a place at the table.
+- Head line joined to the life line: careful starts, weighs what the family will say. Apart: decided for themselves early, jumps first. Straight: facts, figures, plans. Sloping: imagination runs the meeting. Long: turns everything over twice. Short: decides and moves on. Forked end, the writer's fork: sees both sides and argues both.
+- Life line with a wide sweep: appetite for life, open house, full table. Close to the thumb: picks a few things and does them properly. Breaks or shifts: a change of direction. Branches upward: things won by their own effort.
+- Fate line from the wrist: knew early where they were heading. Starting in mid-palm: found their own thing later and knows why. From the outer palm: other people opened the way. From the life line: self-made. Broken: changed course and built again. Missing: writes the road while walking.
+- Ball of the thumb full: warmth, taste, hospitality. Outer edge full: imagination, the pull of far places. Full under the index finger: takes the lead. Under the middle finger: takes things seriously that others laugh off. Under the ring finger: an eye for beauty, likes to be seen. Under the little finger: quick with words, a born trader.
+- Wide thumb angle: generous, takes risks. Thumb close to the hand: careful, keeps something back. Long top joint: will. Slim middle joint: tact. Fingers apart: goes their own way. Held together: likes to know the plan and the people. Long fingers: lives in the details. Short fingers: sees the whole at once. Index longer than ring: likes to decide. Ring longer than index: likes a gamble. Long little finger: talks their way in and out.
+- Many fine lines: notices everything, forgets little. Few lines: takes things as they come.
+- Earth hand: square palm, short fingers, practical. Air: square palm, long fingers, talks and thinks. Fire: long palm, short fingers, quick and restless. Water: long palm, long fingers, feels the room.
+- The hand they write with is what they are making of themselves, the other one what they started with. If "onceki_el" describes a different hand, this is their second one: FIRST and the beats are about what differs between the two. If it's the same hand again, don't compare; read what hasn't been told.
+
+${USLUP(dil, '"this heart line with that thumb"', [
+  "Your thumb stands off as if it's hailing a taxi, and right under it the life line hugs the corner. So you're the one who books a trip for six people in a single evening, and then asks for the window seat, if nobody minds. Everybody minds. Nobody says so, because you also brought the sandwiches.",
+  "Look at the line under your fingers, the one that climbs and then thinks better of it. Palm readers have always called that a slow yes. You've had the same three people in your phone under 'favourites' for eleven years, and the fourth has been on trial since spring.",
+], NOT_ACILIS)}
+- Start each beat from the hand, so that they look for it on their own palm ("look at the line under your fingers..."), say in a few words what palm readers have always made of it, and land on the scene. Decide what makes this hand unlike others and let every beat add to that. Leave out whatever the notes call unclear. Don't say whether it's the left or the right hand.
+- Call each line by its usual palmistry name in ${dil}, the same name every time${dil === "Turkish" ? " (kalp çizgisi, akıl çizgisi, hayat çizgisi, kader çizgisi)" : ""}.
+
+${NOT_SORU}
+
+${SINIR} The life line never shows how long someone lives. Nothing about skin, nails, scars, jewellery, age, gender, ethnicity or occupation. No measurements or numbers in what is said.`;
+
+const NOT_HARITA = (dil) => `You prepare birth chart readings for Mantia, an app where a live voice guide talks with people about their chart. The guide says your words out loud, so write for the ear, in ${dil}.
+
+Input: {"notlar": "<their chart, today's sky and the year ahead, calculated by the app>", ${NOT_GIRDI}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_SATIRLAR(
+  "what is odd at the heart of this chart, so exact that they put the phone down and listen",
+  'BEAT: title in 1 to 4 words | the points it rests on, in English, copied from the notes (for example "Moon, Pluto") | 60 to 85 words to say',
+)}
+
+With a question, every beat answers it from the chart: love rests on Venus, Mars, the Moon and house 7; work and money on the Midheaven, Saturn, the Sun and houses 2, 6 and 10; the year ahead on the slow transits, eclipses and houses in the notes: the three or four strongest seasons, one per beat, in order, with their months. Without a question: who they are when nobody is looking, how they love, what they do with work and money, what the coming months are good for.
+
+Before you write (keep it to yourself): find what carries this chart: a cluster, the tightest aspects, the contrast between Sun, Moon and Ascendant, what is missing. Decide what makes this person unlike others with the same Sun sign and let every beat add to it.
+
+${NOT_SORU}
+
+${USLUP(dil, '"that Moon with this Saturn"', [
+  "You say 'I don't mind, you pick', and ten minutes later the whole table is sitting in the place you had in mind from the start. That's Libra rising with Mars in Capricorn behind it, the politest steamroller anyone has ever met. People work it out on the way home, and they've had a lovely evening.",
+  "March is when you stop answering the quick question. With Saturn leaning on your Sun, the colleague who only needs five minutes gets a short, friendly no at four in the afternoon, and you walk home oddly light, one stop further than you had to.",
+], NOT_ACILIS)}
+- Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements.
+- ${AY_ISIGI} Name the month.
+
+${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.`;
+
+const NOT_SAYI = (dil) => `You prepare numerology readings (Pythagorean) for Mantia, an app where a live voice guide talks with people about their numbers. The guide says your words out loud, so write for the ear, in ${dil}.
+
+Input: {"notlar": "<their numbers and personal year, month and day, calculated by the app; their chart may follow>", ${NOT_GIRDI}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_SATIRLAR(
+  "what happens when their numbers live in the same person, so exact that they put the phone down and listen",
+  'BEAT: title in 1 to 4 words | the numbers it rests on, in English, copied from the notes (for example "Life Path 7, Soul Urge 3") | 60 to 85 words to say',
+)}
+
+Use only the numbers in the notes; never recalculate or invent one. Life Path is the road, Birthday the gift they were handed, Expression what they do with their talents, Soul Urge what they want when nobody asks, Personality the first impression; the personal year and month are the season they are in. What the tradition makes of them: 1 starts things and hates waiting; 2 reads the room and remembers who sat where; 3 talks, plays, leaves things half done with charm; 4 builds, keeps lists, distrusts shortcuts; 5 needs a way out of every plan; 6 looks after everyone and keeps count; 7 checks the source and disappears for a day; 8 wants results and pays its own way; 9 gives things away and finds it hard to finish; 11, 22 and 33 turn 2, 4 and 6 up a notch. Most of the reading lives in how two of their numbers get along.
+
+${NOT_SORU} Without a question: the road they are on, what they want when nobody asks, how people meet them first, what this personal year is good for.
+
+${USLUP(dil, '"a 7 road with a 3 heart"', [
+  "A 4 road with a 5 heart: you make the spreadsheet for the holiday, colours and all, and then you're the one who gets off the train a station early because the view was better there. Your friends have stopped asking for the plan. They ask where you are.",
+  "People meet your 1 first, so they hand you the microphone. Then they go home and get a message at midnight, because the 2 in you noticed who hadn't said a word all evening.",
+], NOT_ACILIS)}
+- Name a number only when it adds colour, at most two per beat, and never do arithmetic out loud. ${AY_ISIGI}
+
+${SINIR}`;
+
+/** Not modeliyle yorumu hazırlanan okumalar. zaman: "bas" okuma açılırken, "foto" net fotoğraf gelince. */
+const NOTLU = { harita: { zaman: "bas", istem: NOT_HARITA }, sayi: { zaman: "bas", istem: NOT_SAYI }, el: { zaman: "foto", istem: NOT_EL } };
+
+/** Yorum isteğinin iletileri. n: { notlar (harita, sayi), el (avuçta görülenler), onceki_el, soru, soylenen, kisa } */
+function notIletileri(okuma, dil, n) {
+  const girdi = {
+    ...(okuma === "el" ? { el: n.el || "", onceki_el: n.onceki_el || "" } : { notlar: n.notlar || "" }),
+    soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 3),
+  };
+  return [
+    { role: "system", content: NOTLU[okuma].istem(DILLER[dil] || "English") },
+    { role: "user", content: JSON.stringify(girdi) },
+  ];
+}
+/** Avuç fotoğrafına bakış isteğinin iletileri (foto: base64 JPEG). */
+const bakisIletileri = (dil, foto) => [
+  { role: "system", content: NOT_EL_BAK(DILLER[dil] || "English") },
+  { role: "user", content: [{ type: "image_url", image_url: { url: "data:image/jpeg;base64," + foto } }, { type: "text", text: "Report this palm." }] },
+];
+
+const NOT_ETIKET = /^[\s*_#>•-]*(CLEAR|FIX|ROOTS|HEART|HEAD|LIFE|FATE|FINGERS|THUMB|PALM|MORE|ODD|FIRST|BEAT|ASK|EXTRA|SUM|LAST)\s*\d?[\s*_]*:[\s*_]*(.*)$/;
+const EL_BULGU = ["HEART", "HEAD", "LIFE", "FATE", "FINGERS", "THUMB", "PALM", "MORE", "ODD"];
+const EL_ADI = { HEART: "heart line", HEAD: "head line", LIFE: "life line", FATE: "fate line" };
+const notMetin = (x, n = 1200) => tekSatir(String(x ?? "").replace(/\*\*|__|`/g, "").replace(/^\s*["“”„«»]+|["“”„«»]+\s*$/g, ""), n);
+/** "index [518,225], middle [..], …" → [[518,225], …] (y, x; 0-1000 arası). */
+const notNoktalari = (x) => [...String(x || "").matchAll(/\[\s*(\d{1,4})\s*,\s*(\d{1,4})\s*\]/g)].map((m) => [+m[1], +m[2]]).filter(([a, b]) => a <= 1000 && b <= 1000);
+/** Hangi el: modelin sözüne güvenilmez, parmak diplerinin dizilişinden bulunur (avuç kameraya dönük, kare aynalı değil). */
+function elYonu(n) {
+  if (n.length < 6) return "";
+  const [isaret, , , serce, , bilek] = n;
+  const yukari = { x: (isaret[1] + serce[1]) / 2 - bilek[1], y: (isaret[0] + serce[0]) / 2 - bilek[0] };
+  const yana = { x: isaret[1] - serce[1], y: isaret[0] - serce[0] };
+  const z = yukari.x * yana.y - yukari.y * yana.x;
+  return Math.abs(z) < 0.2 * Math.hypot(yukari.x, yukari.y) * Math.hypot(yana.x, yana.y) || !z ? "" : z < 0 ? "left" : "right";
+}
+
+/** Boş not kaydı. parca: anlatılacak bölümler; i: sıradaki; el: avuçta görülenler (İngilizce). */
+const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null });
+/** Avuçta görülenler tek satırda: "hand: left; heart line: ends between index and middle finger, …". */
+const elYazi = (N) =>
+  [N.el.YON && `hand: ${N.el.YON}`, ...EL_BULGU.map((k) => N.el[k] && `${EL_ADI[k] || k.toLowerCase()}: ${N.el[k]}`)].filter(Boolean).join("; ");
+
+/** Akıştan gelen tamamlanmış bir satırı nota işler; satırın etiketini döner (etiketsiz satır öncekinin devamıdır). */
+function notIsle(N, okuma, ham) {
+  const satir = String(ham || "").trim();
+  if (!satir || /^```/.test(satir)) return null;
+  const m = NOT_ETIKET.exec(satir);
+  if (!m) {
+    if (N.sonAlan) N.sonAlan(notMetin(satir));
+    return null;
+  }
+  const [, ad, deger] = m;
+  const p = deger.split("|").map((x) => x.trim());
+  N.sonAlan = null;
+  if (ad === "CLEAR") N.net = !/^\W*no\b/i.test(deger);
+  else if (ad === "FIX") N.duzelt = notMetin(deger, 240);
+  else if (ad === "ROOTS") N.el.YON = elYonu(notNoktalari(deger));
+  else if (EL_BULGU.includes(ad)) {
+    // Noktalar atılır; "unclear" denen özellik yoruma girmez.
+    const x = notMetin(deger.replace(/(?:[a-z]+(?: point)?\s*)?\[[^\]]*\]\s*,?/gi, "").split("|").map((y) => y.trim()).filter((y) => y && !/^unclear\W*$/i.test(y)).join(", "), 260);
+    if (x && !/^unclear\b/i.test(x)) N.el[ad] = ad === "FATE" && /^\W*none\b/i.test(x) ? "none" : x;
+  } else if (ad === "FIRST") {
+    N.ilk = notMetin(deger);
+    N.sonAlan = (x) => !N.ilkSoylendi && (N.ilk = `${N.ilk} ${x}`.trim());
+  } else if (ad === "BEAT") {
+    const alan = okuma === "el" ? 4 : 3;
+    // Eksik alanla gelen satırda son parça anlatılacak metindir.
+    const metin = notMetin(p.slice(Math.min(alan - 1, p.length - 1)).join(" "));
+    if (metin && N.parca.length < (N.kisa ? 2 : 4)) {
+      const b = { baslik: p.length > 1 ? notMetin(p[0], 48) : "", anlam: okuma === "el" && p.length > 2 ? notMetin(p[1], 80) : "", yer: p.length >= alan ? tekSatir(p[alan - 2], 80) : "", metin };
+      N.parca.push(b);
+      N.sonAlan = (x) => N.i < N.parca.length && (b.metin = `${b.metin} ${x}`.trim());
+    }
+  } else if (ad === "ASK") N.soru.length < 2 && N.soru.push(notMetin(deger, 240));
+  else if (ad === "EXTRA") N.ek.length < 5 && N.ek.push(notMetin(deger, 400));
+  else if (ad === "SUM") N.ozet = notMetin(deger, 700);
+  else if (ad === "LAST") N.son = notMetin(deger, 240);
+  return ad;
+}
+
+/** Sohbet tamamlama akışı (SSE): gelen metni satırlara böler, biten her satırı satir(…) ile verir. */
+async function notAkisi(anahtar, { model, efor, iletiler, sinyal }, satir) {
+  const t0 = Date.now();
+  const s = { ok: false, http: 0, ilk_ms: null, ms: 0, maliyet: null, cikti: null, hata: null };
+  try {
+    const r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: orBaslik(anahtar),
+      signal: sinyal,
+      body: JSON.stringify({ model, messages: iletiler, stream: true, reasoning: { effort: efor }, max_tokens: 6000, usage: { include: true } }),
+    });
+    s.http = r.status;
+    if (!r.ok || !r.body) {
+      const j = await r.json().catch(() => ({}));
+      s.hata = tekSatir(j?.error?.message, 200) || "http " + r.status;
+      return s;
+    }
+    const okur = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let ham = "", metin = "";
+    for (;;) {
+      const { value, done } = await okur.read();
+      if (done) break;
+      ham += value;
+      for (let i; (i = ham.indexOf("\n")) >= 0; ) {
+        const l = ham.slice(0, i).trim();
+        ham = ham.slice(i + 1);
+        if (!l.startsWith("data:")) continue; // ": OPENROUTER PROCESSING" gibi bekletme satırları
+        let x;
+        try { x = JSON.parse(l.slice(5)); } catch { continue; }
+        if (x.error) s.hata = tekSatir(x.error.message || x.error.code, 200) || "akış hatası";
+        if (x.usage) {
+          s.maliyet = sayiMi(x.usage.cost) ?? s.maliyet;
+          s.cikti = x.usage.completion_tokens ?? s.cikti;
+        }
+        const d = x.choices?.[0]?.delta?.content;
+        if (typeof d !== "string" || !d) continue;
+        s.ilk_ms ??= Date.now() - t0;
+        metin += d;
+        for (let j; (j = metin.indexOf("\n")) >= 0; ) {
+          satir(metin.slice(0, j));
+          metin = metin.slice(j + 1);
+        }
+      }
+    }
+    if (metin.trim()) satir(metin);
+    s.ok = !s.hata;
+  } catch (e) {
+    s.hata = s.hata || String(e).slice(0, 200);
+  } finally {
+    s.ms = Date.now() - t0;
+  }
+  return s;
+}
+
 // ---------- Oturum: tek canlı okuma, iki WebSocket arasında aktarım ----------
+// Rehberin bildiği kişisel bağlam (harita, transitler, önümüzdeki yıl, gökyüzü): adreste gelir, URL boyu sınırlı.
+const BAGLAM_BOYU = 3400;
 const temizEtiket = (x, n) => String(x || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, n);
 export class Oturum extends DurableObject {
   async fetch(req) {
@@ -1654,7 +2185,7 @@ export class Oturum extends DurableObject {
       platform: (q.get("platform") || "web").slice(0, 20),
       dil: dilKodu(q.get("dil")),
       niyet: tekSatir(q.get("niyet"), 240),
-      baglam: kes(q.get("baglam"), 2400),
+      baglam: kes(q.get("baglam"), BAGLAM_BOYU),
       acilim: q.get("acilim") === "tek" ? "tek" : "uclu",
       cekilen: kartlariOku(q.get("cekilen")),
       kartlar: kartlariOku(q.get("kartlar")),
@@ -1673,6 +2204,7 @@ export class Oturum extends DurableObject {
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
+      not: q.get("_ip") === "oztest" && q.has("_not") ? q.get("_not") === "1" : null,
     }).catch((e) => {
       console.log("oturum hatasi", String((e && e.stack) || e));
       try { sunucu.send(JSON.stringify({ type: "mantia.durdu", kod: "sunucu", neden: "Something unexpected happened. Please try again." })); sunucu.close(1011, "sunucu"); } catch {}
@@ -1691,15 +2223,18 @@ export class Oturum extends DurableObject {
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım dakika paketlerinden düşer.
     const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, yanit: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false,
+      yanitBasi: 0, calBitis: 0, sonSoz: "",
       sembol: 0, kart: 0, cizgi: o.heksagram ? 6 : o.cizgiler.length, ozet: false });
     let yukari = null; // etkin yukarı bağlantı
     const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
     let zamanlayicilar = [];
+    let notDurdur = () => {}; // yönetmen kurulunca yazılmakta olan notu keser
 
     const bitir = async (kod, neden) => {
       if (s.bitti) return;
       s.bitti = true;
       zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
+      notDurdur();
       for (const ws of ustBilgi.keys()) try { ws.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.cihaz, o.id).catch(() => {});
@@ -1763,6 +2298,8 @@ export class Oturum extends DurableObject {
       if (o.model) ayar.model = o.model;
     }
     s.model = ayar.model;
+    // Bu okumanın yorumunu not modeli mi yazar (rehberin talimatı ve araçları buna göre kurulur).
+    o.notlu = !!NOTLU[o.okuma] && (o.not != null ? o.not : +ayar.not_acik === 1);
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
     s.ucretsiz = izin.plan === "ucretsiz";
 
@@ -1830,11 +2367,328 @@ export class Oturum extends DurableObject {
     const bilgiVer = (metin) => yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[App] ${metin}` }] } });
     const T = OKUMALAR[o.okuma];
     const R = REHBERLER[o.rehber];
+
+    // ---- Yönetmen: not modelinin yazdığı yorumu rehbere parça parça anlattırır ----
+    // Sıra: ilk söz, iki bölüm ve bir soru, iki bölüm ve bir soru, kapanış. Bölümler arasında kişi konuşursa rehber yanıtlar,
+    // ortalık sakinleşince sıradaki bölüm gelir. Başka bir konu sorulursa (look_deeper) o konunun kısa yorumu araya girer,
+    // sonra yarım kalan yorum sürer.
+    const yon = {
+      n: 0, // bu oturumdaki yorum isteği sayısı
+      not: null, // anlatılan not (notYeni)
+      kalan: null, // araya giren konu bitince sürecek not
+      yaziliyor: false,
+      yedek: "", // rehber boşalınca verilecek tek seferlik yönerge (not gelmezse, fotoğraf net değilse)
+      bekleyen: null, // istenen ama henüz başlamayan bölüm
+      simdiki: null, // anlatılmakta olan bölüm
+      sonParca: null, // sesi en son çalan bölüm { a, bas } (söz kesilirse nerede kalındığı buradan bulunur)
+      kesilen: null, // sözü kesilen bölüm { a, oran }; ortalık sakinleşince kalanı anlatılır
+      dene: null, // istenen bölümün deneme sayısı
+      anlatilan: [], // anlatılan bölümler { baslik, metin }
+      bosluk: 600, // rehberin sesi bitince sıradakinden önceki ara (ms)
+      duraklat: false,
+      kisiSes: 0, // kişinin sesinin son duyulduğu an
+      taban: 0.01, // gürültü tabanı (uygulamadaki eşikle aynı hesap)
+      sesT: 0,
+      foto: false, // net avuç fotoğrafı geldi
+      el: "", // avuçta görülenler (son net fotoğraf); sorulan konular da buradan yazılır
+      yakinN: 0, // kendiliğinden istenen yakın çekim sayısı
+      yakinT: 0,
+      kareT: 0,
+    };
+    const okunan = o.okuma === "el" ? "palm" : o.okuma === "sayi" ? "numbers" : "chart";
+    /** Rehberin sesi telefonda aşağı yukarı ne zaman biter (24 kHz PCM16, base64 uzunluğundan). */
+    const sesGeldi = (n) => {
+      const t = Date.now();
+      s.calBitis = Math.max(s.calBitis, t + 150) + (n * 0.75) / 48;
+      if (yon.sonParca && !yon.sonParca.bas) yon.sonParca.bas = t + 150;
+    };
+    /** Not modeline: şimdiye dek söylenenler (yinelenmesin). Anlatılan ve sırada bekleyen bölümler, sonra konuşmanın kısa izi. */
+    const soylenenYaz = () => {
+      const bekleyen = [yon.not, yon.kalan].filter((N) => N && !N.bitti).flatMap((N) => [...(N.ilkSoylendi || !N.ilk ? [] : [N.ilk]), ...N.parca.slice(N.i).map((p) => p.metin)]);
+      return kes([...yon.anlatilan.map((p) => p.metin), ...bekleyen, ozetYaz()].join("\n"), 6000);
+    };
+    /** Yenilenen bağlantıya: anlatılanlar, sırada kalanlar, sorulursa kullanılacak gözlemler. */
+    const notMetni = () => {
+      const N = yon.not;
+      const s1 = yon.anlatilan.slice(-8).map((p) => `- ${p.baslik ? p.baslik + ": " : ""}${p.metin}`);
+      const s2 = N && !N.bitti ? N.parca.slice(N.i).map((p) => p.baslik).filter(Boolean) : [];
+      return [
+        s1.length ? `Already told, don't repeat:\n${s1.join("\n")}` : "",
+        s2.length ? `Still to come, handed to you in turn: ${s2.join("; ")}.` : "",
+        yon.el ? `What the photo of the palm shows: ${yon.el}.` : "",
+        N && N.ek.length ? `For follow-up questions: ${N.ek.join(" ")}` : "",
+      ].filter(Boolean).join("\n");
+    };
+    /** Not gelmedi: rehber kendi okur. */
+    const notYok = (N, neden) => {
+      if (s.bitti) return;
+      N.bitti = true;
+      if (yon.kalan === N) yon.kalan = null;
+      kaydet(env, "not_yok", { oturum: o.id, tur: o.okuma, konu: !!N.konu, neden });
+      if (yon.not !== N) return;
+      yon.not = yon.kalan;
+      yon.kalan = null;
+      gonder({ type: "mantia.yorum", an: "yok" });
+      if (N.konu) yon.yedek = `Answer this from the ${okunan} yourself, in five or six concrete sentences with one small scene from an ordinary day: "${N.konu}".`;
+      else if (o.okuma === "el") yon.yedek = T.yakin;
+      else yon.yedek = `Now begin reading their ${okunan} yourself${o.niyet ? ", starting with what they asked" : ""}: what is odd at its heart first, in five or six flowing sentences with one small scene from an ordinary day.`;
+    };
+    /** Avuç fotoğrafı okunamadı: rehber neyin değişmesi gerektiğini söyler, biraz sonra yeniden çekilir. */
+    const bulanik = (N) => {
+      N.bitti = true;
+      if (yon.not !== N) return;
+      yon.not = yon.kalan;
+      yon.kalan = null;
+      yon.foto = !!yon.el; // önceki net fotoğraf (varsa) geçerli kalır
+      gonder({ type: "mantia.yorum", an: "yok" });
+      yon.yedek =
+        yon.yakinN < 4
+          ? `The photo of the palm can't be read yet. Say this to the person in one short friendly sentence and nothing else: "${N.duzelt || "The lines aren't clear yet: a little more light, and hold the open palm so that it fills the picture."}"`
+          : "The photos of the palm still can't be read. Say so kindly in one sentence, suggest moving to brighter, even light and tapping the close-up button when they're ready.";
+    };
+    /** Yorumu yazdırır; satırlar geldikçe ilerle() anlatır. foto verilirse önce fotoğrafa bakılır. */
+    const notBaslat = async ({ konu = "", kisa = false, foto = "", onceki_el = "", soylenen = "" } = {}) => {
+      if (!o.notlu || s.bitti || yon.n >= +ayar.not_oturum) return;
+      yon.n++;
+      const N = Object.assign(notYeni(kisa), { konu, kesici: new AbortController() });
+      const eski = yon.not;
+      // Bir konu araya girerse yarım kalan (ya da henüz yazılan) yorum sonra sürer; yeni fotoğraf ya da yeni yorum eskisinin yerine geçer.
+      if (konu) yon.kalan = eski && !eski.konu && !eski.bitti ? eski : yon.kalan;
+      else {
+        yon.kalan?.kesici.abort();
+        yon.kalan = null;
+      }
+      if (eski && eski !== yon.kalan) eski.kesici.abort();
+      yon.not = N;
+      yon.yaziliyor = true;
+      yon.duraklat = false;
+      yon.yedek = "";
+      yon.kesilen = null;
+      gonder({ type: "mantia.yorum", an: "basladi" });
+      const gecerli = () => !s.bitti && (yon.not === N || yon.kalan === N);
+      const t0 = Date.now();
+      const olcum = { ilk_soz_ms: null, bakis_ms: undefined, maliyet: 0 };
+      const sinir = setTimeout(() => {
+        if (!gecerli() || N.ilk || !N.net) return;
+        N.kesici.abort();
+        if (yon.not === N) yon.yaziliyor = false;
+        notYok(N, "yavas");
+      }, +ayar.not_bekle_sn * (foto ? 2 : 1) * 1000);
+      zamanlayicilar.push(sinir);
+      /** Bir model isteği. Model hemen hata verirse (yoğunluk, kapalı uç) bir kez yedek modelle denenir. */
+      const iste = async (model, efor, iletiler, satir) => {
+        const yedekModel = [ayar.metin_model, ayar.not_model].find((x) => x && x !== model);
+        const t1 = Date.now();
+        let geldi = 0;
+        const say = (ham) => { geldi++; satir(ham); };
+        let r = await notAkisi(izin.anahtar, { model, efor, iletiler, sinyal: N.kesici.signal }, say);
+        if (r.maliyet != null) olcum.maliyet += r.maliyet;
+        if (!r.ok && !geldi && gecerli() && !N.kesici.signal.aborted && Date.now() - t1 < 6000 && yedekModel) {
+          kaydet(env, "not_hata", { oturum: o.id, model, http: r.http, hata: r.hata });
+          r = await notAkisi(izin.anahtar, { model: yedekModel, efor: "low", iletiler, sinyal: N.kesici.signal }, say);
+          if (r.maliyet != null) olcum.maliyet += r.maliyet;
+        }
+        return r;
+      };
+      let hata = "";
+      if ((await sayacArtir(env, "not:toplam").catch(() => 0)) > +ayar.not_gunluk) hata = "gunluk_tavan";
+      if (!hata && foto && gecerli()) {
+        N.bakiyor = true;
+        const r = await iste(ayar.not_el_model, ayar.not_el_efor, bakisIletileri(o.dil, foto), (ham) => notIsle(N, "el", ham));
+        N.bakiyor = false;
+        olcum.bakis_ms = r.ms;
+        if (gecerli() && N.net) {
+          if (N.el.HEART || N.el.HEAD || N.el.LIFE) yon.el = elYazi(N);
+          else hata = r.hata || "bakis_bos";
+        }
+      }
+      let r = null;
+      if (!hata && N.net && gecerli()) {
+        const girdi = { notlar: o.baglam, el: yon.el, onceki_el, soru: konu || o.niyet, soylenen, kisa };
+        r = await iste(ayar.not_model, ayar.not_efor, notIletileri(o.okuma, o.dil, girdi), (ham) => {
+          if (!gecerli()) return;
+          if (notIsle(N, o.okuma, ham) === "FIRST" && N.ilk) olcum.ilk_soz_ms = Date.now() - t0;
+          ilerle();
+        });
+        if (!N.ilk) hata = r.hata || "bos";
+      }
+      clearTimeout(sinir);
+      N.tamam = true;
+      if (yon.not === N) yon.yaziliyor = false;
+      s.kullanim.not_n = (s.kullanim.not_n || 0) + 1;
+      s.kullanim.not_maliyet = +((s.kullanim.not_maliyet || 0) + olcum.maliyet).toFixed(6);
+      kaydet(env, "not", { oturum: o.id, tur: o.okuma, dil: o.dil, konu: !!konu, net: N.net, ...olcum, maliyet: +olcum.maliyet.toFixed(6), ms: Date.now() - t0, cikti: r?.cikti, parca: N.parca.length, hata: hata || r?.hata || undefined });
+      if (!gecerli() || N.bitti) return;
+      if (!N.net) return bulanik(N);
+      if (!N.ilk) return notYok(N, hata);
+      gonder({ type: "mantia.yorum", an: "hazir", n: N.parca.length });
+      ilerle();
+    };
+    /** Sıradaki bölüm ya da null (henüz yazılmadı / bitti). */
+    const siradaki = () => {
+      const N = yon.not;
+      if (!N || N.bitti) return null;
+      if (!N.ilkSoylendi) return N.ilk ? { tip: "ilk", N, metin: N.ilk, soru: "" } : null;
+      const p = N.parca[N.i];
+      if (p) {
+        // Sorular bölümlerden sonra yazılır: ikinci bölümde ilk soru, son bölümde ikinci soru sorulur.
+        const soru = N.i === 1 ? N.soru[0] || "" : N.tamam && N.i > 1 && N.i === N.parca.length - 1 ? N.soru[1] || "" : "";
+        return { tip: "parca", N, i: N.i, metin: p.metin, soru };
+      }
+      return N.tamam ? { tip: "son", N, metin: N.son, soru: "", donus: !!yon.kalan } : null;
+    };
+    const soyle = (a) => {
+      yon.bekleyen = a;
+      const N = a.N;
+      // Rehber sorulara bunlardan yanıt versin: gözlemler notlar tamamlanınca bir kez, model boştayken gider.
+      if (N.tamam && !N.bilgi && (N.ek.length || yon.el)) {
+        N.bilgi = true;
+        bilgiVer(`For your eyes only, for follow-up questions: ${[yon.el && `the photo of the palm shows ${yon.el}.`, ...N.ek].filter(Boolean).join(" ")}`);
+      }
+      if (a.tip === "son") {
+        const kapanis = a.donus
+          ? "say in a few words that you're going back to where you were in their reading"
+          : N.konu
+            ? "ask in one short sentence what else they'd like to look at"
+            : `say in one short sentence that the reading is saved in their journal and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
+        yanitIste(`${a.metin ? `Close this part of the reading with exactly this line: «${a.metin}» Then ${kapanis}.` : `This part of the reading is told. Now ${kapanis}.`} Don't summarize and don't call a tool.`);
+        return;
+      }
+      const nasil = a.devami
+        ? "You were cut off in the middle of this thought. Pick it up again with two or three words of your own and finish it. Stay close to these words"
+        : "This is the next part of your reading. Say it now as your own thought, lively and unhurried, the way you'd tell a friend something you've just noticed about them. Stay close to these words, keep every observation, scene and joke";
+      yanitIste(`${nasil}, and add no greeting, summary or comment${a.soru ? "" : ", and no question at the end"}. Don't call a tool. «${a.metin}»${a.soru ? ` Then, after a short breath, ask exactly this and wait: «${a.soru}»` : ""}`);
+    };
+    /** İstenen bölümü rehber söylemeye başladı: sıra ilerler, uygulama ekrana ve deftere işler. */
+    const basladi = (a) => {
+      const N = a.N;
+      yon.simdiki = a;
+      yon.dene = null;
+      if (a.devami) return;
+      if (a.tip === "ilk") {
+        N.ilkSoylendi = true;
+        yon.anlatilan.push({ baslik: "", metin: N.ilk });
+        gonder({ type: "mantia.yorum", an: "bolum", tip: "ilk", konu: N.konu || undefined, metin: N.ilk });
+      } else if (a.tip === "parca") {
+        const p = N.parca[a.i];
+        N.i = a.i + 1;
+        yon.anlatilan.push({ baslik: p.baslik, metin: p.metin });
+        gonder({ type: "mantia.yorum", an: "bolum", tip: "parca", i: a.i, n: N.tamam ? N.parca.length : undefined, baslik: p.baslik, anlam: p.anlam || undefined, yer: p.yer || undefined, metin: p.metin });
+        // Eski uygulama sürümleri de görsün: avuçta bulunan özellik deftere, bölüm başlığı ekrana.
+        if (o.okuma === "el" && p.baslik && s.sembol < 12) {
+          s.sembol++;
+          gonder({ type: "mantia.arac", ad: "sembol", metin: p.baslik, ...(p.anlam ? { anlam: p.anlam } : {}) });
+        } else if (p.baslik) gonder({ type: "mantia.arac", ad: "yaz", metin: p.baslik });
+      } else {
+        N.bitti = true;
+        if (N.son) gonder({ type: "mantia.yorum", an: "bolum", tip: "son", metin: N.son });
+        const ozet = N.ozet || [N.ilk, N.son].filter(Boolean).join(" ");
+        if (!N.konu && !o.bitti && ozet) {
+          s.ozet = true;
+          o.bitti = true;
+          gecmisEkle("uyg", "The reading was saved to the journal.");
+          gonder({ type: "mantia.arac", ad: "bitti", metin: kes(ozet, 1200) });
+        }
+        // Araya giren konu bitti: yarım kalan yorum varsa kaldığı yerden sürer.
+        if (yon.kalan) {
+          yon.not = yon.kalan;
+          yon.kalan = null;
+          yon.yaziliyor = !yon.not.tamam;
+        }
+      }
+    };
+    /** Rehberin bir yanıtı bitti: sıradakinden önce ne kadar beklenir. */
+    const aralikKur = () => {
+      const a = yon.simdiki;
+      yon.simdiki = null;
+      if (a) yon.bosluk = a.soru ? 9000 : a.tip === "son" && !a.donus ? 6000 : 700;
+      else if (yon.yaziliyor || (yon.not && !yon.not.ilkSoylendi)) yon.bosluk = 500; // selam, "fotoğraf geldi", "bakıyorum": yorum hemen başlar
+      else yon.bosluk = /[?？؟;]["”»'’\s]*$/.test(s.sonSoz) ? 8000 : 2600;
+    };
+    /** Söz kesildi: o sırada bir bölüm çalıyorsa ne kadarının duyulduğu saklanır; ortalık sakinleşince kalanı anlatılır. */
+    const sozKesildi = () => {
+      const t = Date.now();
+      const p = yon.sonParca;
+      yon.sonParca = null;
+      if (!p || p.a.tip === "son" || (p.bas && !s.yanitta && t > s.calBitis - 1500)) return;
+      const toplam = Math.max((s.calBitis - p.bas) / 1000, p.a.metin.length / 15); // sesin tamamı henüz gelmediyse yazının uzunluğundan
+      yon.kesilen = { a: p.a, oran: p.bas ? Math.max(0, Math.min(1, (t - p.bas) / 1000 / toplam)) : 0 };
+    };
+    /** Avuç: rehber eli istedikten sonra net fotoğrafı uygulama kendiliğinden çeker (canlı model kendi başına istemiyor). */
+    const avucIste = (t) => {
+      if (o.okuma !== "el" || yon.foto || yon.yaziliyor || o.bitti || yon.yakinN > 4) return;
+      if (yon.yakinT && t - yon.yakinT < 14000) return; // istenen fotoğraf yolda
+      if (!s.yanit || t < s.calBitis + 2500) return; // önce rehberin isteği duyulsun, el kalksın
+      if (yon.yakinN === 4) {
+        yon.yakinN++;
+        if (yon.yakinT) yanitIste("No photo of their palm has reached you yet. Say so in one friendly sentence and ask them to switch the camera on, hold the open palm in front of it and tap the close-up button.");
+        return;
+      }
+      yon.yakinN++;
+      yon.yakinT = t;
+      gonder({ type: "mantia.arac", ad: "yakin", neden: "" });
+    };
+    const ilerle = () => {
+      if (!o.notlu || !hazir || s.bitti || s.yenileniyor) return;
+      const t = Date.now();
+      // Rehber yanıt üretiyor ya da üretmek üzere (kapanışı gelmeyen yanıt sırayı en çok 15 sn tutar).
+      if (s.yanitta && !(t > s.calBitis + 10000 && t - s.yanitBasi > 15000)) return;
+      if (s.istekT && t - s.istekT < 8000) return;
+      if (t < s.calBitis + yon.bosluk) return; // sesi sürüyor, sonra kısa bir ara
+      // Kişi konuşuyorsa ya da söylediğine rehberin yanıtı bekleniyorsa sıra onun (sürekli gürültüde en çok 20 sn beklenir).
+      if (t - s.calBitis < 20000 && (t - yon.kisiSes < 1500 || (yon.kisiSes > s.yanitBasi && t - yon.kisiSes < 6000))) return;
+      if (yon.yedek) {
+        const m = yon.yedek;
+        yon.yedek = "";
+        yon.yakinT = 0;
+        return yanitIste(m);
+      }
+      if (yon.duraklat) return;
+      if (yon.kesilen) {
+        // Bölümün ortasında söz kesilmişti (kişi araya girdi ya da gürültü): kişiye yanıt verildiyse şimdi kalanı anlatılır.
+        const { a, oran } = yon.kesilen;
+        yon.kesilen = null;
+        const kalan = kalanMetin(a.metin, oran);
+        if (kalan) return soyle({ ...a, metin: kalan, devami: true });
+      }
+      // İstenen bölüm hiç başlamadıysa bir kez daha istenir.
+      const a = siradaki();
+      if (a && (yon.dene?.metin !== a.metin || yon.dene.n < 2)) {
+        yon.dene = { metin: a.metin, n: yon.dene?.metin === a.metin ? yon.dene.n + 1 : 1 };
+        return soyle(a);
+      }
+      if (a) {
+        // İki kez istendi, ses gelmedi: metin ekranda görünsün, sıra ilerlesin.
+        yon.bekleyen = null;
+        basladi(a);
+        return aralikKur();
+      }
+      // Fotoğrafa bakılırken sessizlik uzarsa rehber bir kez tek cümleyle bekletir.
+      if (yon.not?.bakiyor && !yon.not.oyalandi && t > s.calBitis + 2500) {
+        yon.not.oyalandi = true;
+        return yanitIste("You're still looking at the photo of their palm. Say one short, natural sentence while you look, the way someone does when they bend over a hand, for example that you're following the lines one by one. Don't describe or interpret anything and don't ask a question.");
+      }
+      avucIste(t);
+    };
+    if (o.notlu) zamanlayicilar.push(setInterval(ilerle, 300));
+    notDurdur = () => [yon.not, yon.kalan].forEach((N) => N?.kesici.abort());
+    const notHata = (e) => kaydet(env, "not_hata", { oturum: o.id, hata: String((e && e.stack) || e).slice(0, 300) });
+
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
       gonder({ type: "mantia.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
-      if (!o.devam) {
+      if (!o.devam && o.notlu) {
+        const selam = o.hafiza
+          ? `Greet the person warmly in one short sentence as ${R.ad}, their Mantia AI guide, like someone you've read for before (no long introduction).`
+          : `Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide.`;
+        if (NOTLU[o.okuma].zaman === "foto")
+          yanitIste(`${selam} Then, in one or two short sentences, ask them to hold the open palm of the hand they write with towards the camera so that it fills the picture, in good light, and say that a sharp photo takes itself after a short countdown. Nothing else yet: don't describe the hand.`);
+        else {
+          yanitIste(`${selam} Then say in one short sentence that you have their ${okunan} open in front of you${o.niyet ? " and their question in mind" : ""}, and that they can cut in whenever they like. Don't ask anything and don't say anything about the ${okunan} yet.`);
+          notBaslat().catch(notHata);
+        }
+      } else if (!o.devam) {
         const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : T.ilk;
         if (o.hafiza) yanitIste(`Greet the person warmly in one short sentence as ${R.ad}, their Mantia AI guide, like someone you've read for before (no long introduction). If it fits, mention one small thing you remember from an earlier reading. ${ilk}`);
         else yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
@@ -1842,6 +2696,9 @@ export class Oturum extends DurableObject {
       else if (o.dondu != null && o.dondu > 60)
         yanitIste(`The person has come back to continue a reading from ${araYazisi(o.dondu)} ago. Welcome them back warmly in one or two sentences as ${R.ad}, their Mantia AI guide, recall one concrete thing from that reading, and ask what has happened since or what they'd like to look at now.`);
       else if (o.dondu != null) yanitIste("The person has come back to continue this reading. Welcome them back in one short sentence without introducing yourself, recall in a few words where you left off, and carry on.");
+      // Yarım kalan harita ya da sayı yorumu (kopan bağlantı, kısa mola): söylenenleri yinelemeden kısa bir yorumla sürer.
+      if (o.devam && o.notlu && !o.bitti && !o.uyandi && NOTLU[o.okuma].zaman === "bas" && !(o.dondu > 60))
+        notBaslat({ kisa: true, soylenen: o.ozet }).catch(notHata);
     };
 
     // Bir oturumda sırayla birden çok yukarı bağlantı olabilir (arka plan yenilemesi). Yalnız etkin olan (yukari)
@@ -1869,6 +2726,7 @@ export class Oturum extends DurableObject {
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
         if (etkin) {
           s.cikisBayt += d.length;
+          sesGeldi(d.length - 160);
           gonder(d);
         }
         return;
@@ -1889,12 +2747,21 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
+          sesGeldi(String(x.delta || "").length);
           gonder(d);
           break;
         case "response.created":
           s.yanitta = true;
           s.istekT = 0;
+          s.yanitBasi = Date.now();
+          s.sonSoz = "";
           gonder({ type: "response.created" });
+          if (yon.bekleyen) {
+            const a = yon.bekleyen;
+            yon.bekleyen = null;
+            yon.sonParca = { a, bas: 0 };
+            basladi(a);
+          } else yon.sonParca = null; // kişiye yanıt: kesilen bölüm varsa sonra kaldığı yerden sürer
           break;
         case "response.done": {
           s.yanitta = false;
@@ -1902,6 +2769,7 @@ export class Oturum extends DurableObject {
           if (s.simdiki) gecmisEkle("rehber", s.simdiki);
           s.simdiki = "";
           s.yanit++;
+          aralikKur();
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           gonder({ type: "response.done", status: x.response && x.response.status });
@@ -1909,7 +2777,14 @@ export class Oturum extends DurableObject {
         }
         case "input_audio_buffer.speech_started":
           s.konusuyor = true;
-          s.sonKonusma = Date.now();
+          s.sonKonusma = yon.kisiSes = Date.now();
+          if (yon.bekleyen) {
+            // Kişi, istenen bölüm başlamadan konuştu: önce ona yanıt verilir, bölüm sonra yeniden istenir.
+            yon.bekleyen = yon.dene = null;
+            s.istekT = 0;
+          }
+          sozKesildi();
+          s.calBitis = Math.min(s.calBitis, Date.now()); // söz kesildi: rehberin kalan sesi atılır
           gonder({ type: "speech_started" });
           break;
         case "input_audio_buffer.speech_stopped":
@@ -1920,6 +2795,7 @@ export class Oturum extends DurableObject {
           // Rehberin sözleri altyazı olarak.
           if (x.delta) {
             if (s.simdiki.length < 600) s.simdiki += String(x.delta);
+            s.sonSoz = (s.sonSoz + String(x.delta)).slice(-80);
             gonder({ type: "mantia.altyazi", d: String(x.delta).slice(0, 400) });
           }
           break;
@@ -1933,7 +2809,22 @@ export class Oturum extends DurableObject {
             gecmisEkle("uyg", `Shown on screen: "${metin}"`);
             gonder({ type: "mantia.arac", ad: "yaz", metin });
             cikti = { durum: "shown" };
+          } else if (x.name === ARAC.yakin && o.notlu && o.okuma === "el" && (yon.yaziliyor || (yon.not && !yon.not.bitti))) {
+            cikti = { durum: "not_needed", mesaj: "You already have a sharp photo and the reading is under way. Go on." };
+          } else if (x.name === ARAC.derin) {
+            const konu = tekSatir(arg.topic, 200);
+            const olmaz = !konu ? "Say what they want to know." : o.okuma === "el" && !yon.el ? "There's no sharp photo of the palm yet; ask them to show it first." : yon.n >= +ayar.not_oturum ? "Answer this one yourself from what you know, in four to six concrete sentences." : "";
+            if (olmaz) cikti = { durum: "not_available", mesaj: olmaz };
+            else {
+              gecmisEkle("uyg", `The person asked about: ${konu}.`);
+              notBaslat({ konu, kisa: true, soylenen: soylenenYaz() }).catch(notHata);
+              cikti = { durum: "looking", mesaj: "You're looking at it now. If you haven't said so yet, say it in one short sentence; then stop. The next part arrives in a few seconds." };
+            }
+          } else if (x.name === ARAC.dur) {
+            yon.duraklat = arg.resume !== true;
+            cikti = yon.duraklat ? { durum: "paused", mesaj: "Nothing more comes until you call this with resume: true. Talk with them or simply wait." } : { durum: "resumed", mesaj: "The next part arrives in a moment; don't start it yourself." };
           } else if (x.name === ARAC.yakin) {
+            yon.yakinT = Date.now();
             gecmisEkle("uyg", "The guide asked for a close-up.");
             gonder({ type: "mantia.arac", ad: "yakin", neden: tekSatir(arg.reason, 120) });
             cikti = { durum: "requested", mesaj: "Ask the person to bring it closer; a sharp photo arrives in a few seconds. Wait briefly until it arrives." };
@@ -2053,6 +2944,8 @@ export class Oturum extends DurableObject {
     const sakin = () => {
       const t = Date.now();
       if (s.yanitta) return false;
+      // Yorum anlatılırken bağlantı yenilenmez; çok uzarsa (4 dk) bölümler arasında yenilenir, notlar yeni bağlantıya gider.
+      if (!s.yenileniyor && (yon.yaziliyor || siradaki()) && !yon.duraklat && t - s.ustBasla < (ayar.yenile_sn + 240) * 1000) return false;
       if (s.konusuyor && t - s.sonKonusma < 15000) return false;
       return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
     };
@@ -2073,7 +2966,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(o, true, ayar, { zaman: zamanYazisi(), ozet, yenileme: true })));
+      yeni.send(JSON.stringify(oturumAyari(o, true, ayar, { zaman: zamanYazisi(), ozet, yenileme: true, notlar: notMetni() })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2140,7 +3033,7 @@ export class Oturum extends DurableObject {
 
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
     sunucu.addEventListener("message", (e) => {
-      if (typeof e.data !== "string" || e.data.length > 600000) return;
+      if (typeof e.data !== "string" || e.data.length > 920000) return;
       let x;
       try { x = JSON.parse(e.data); } catch { return; }
       if (!hazir && x.type !== "ping") return;
@@ -2148,21 +3041,42 @@ export class Oturum extends DurableObject {
         case "ses":
           if (typeof x.d === "string" && x.d.length < 80000) {
             s.sesBayt += x.d.length * 0.75;
+            if (o.notlu) {
+              const t = Date.now();
+              // Kulaklıksız uygulama rehber konuşurken ses göndermez: ses yeniden gelmeye başladıysa rehberin sesi bitti ya da kesildi.
+              if (t - yon.sesT > 700 && s.calBitis > t) s.calBitis = t;
+              yon.sesT = t;
+              const g = sesGucu(x.d);
+              if (g > Math.max(0.018, yon.taban * 3)) yon.kisiSes = t;
+              else yon.taban = yon.taban * 0.97 + g * 0.03;
+            }
             yukariGonder({ type: "input_audio_buffer.append", audio: x.d });
           }
           break;
         case "kare":
           if (typeof x.d === "string" && x.d.length < 300000) {
+            // Net avuç fotoğrafı okunduktan sonra küçük kareler seyrek gider (yorum fotoğraftan yazılır; kareler boşuna maliyet).
+            const t = Date.now();
+            if (yon.el && !yon.yakinT && t - yon.kareT < 6000) break;
+            yon.kareT = t;
             s.kare++;
             yukariGonder({ type: "input_video_buffer.append", video: x.d });
           }
           break;
         case "yakin":
-          if (typeof x.d === "string" && x.d.length < 600000) {
+          if (typeof x.d === "string" && x.d.length < 900000) {
             s.yakin++;
             gecmisEkle("uyg", "The person sent a sharp close-up photo.");
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            yanitIste(T.yakin);
+            if (o.notlu && o.okuma === "el" && yon.n < +ayar.not_oturum) {
+              const ikinci = yon.anlatilan.length > 0; // ikinci el ya da okuma sürerken yeni fotoğraf
+              yon.foto = true;
+              yon.yakinT = 0;
+              // x.devam: kopan bağlantıdan sonra uygulama aynı fotoğrafı yeniden gönderir (yorum kaldığı yerden sürer).
+              if (!x.devam)
+                yanitIste("The sharp photo of their palm has just arrived. Say in one or two short natural sentences that you've got it, that they can lower their hand, and that you want to take a good look at it for a moment. Nothing else: don't describe or interpret anything yet.");
+              notBaslat({ foto: x.d, kisa: !!x.devam || ikinci, onceki_el: ikinci ? yon.el : "", soylenen: x.devam ? o.ozet : ikinci ? soylenenYaz() : "" }).catch(notHata);
+            } else yanitIste(T.yakin);
           }
           break;
         case "heksagram": {
@@ -2212,6 +3126,12 @@ export class Oturum extends DurableObject {
           }
           break;
         }
+        case "kesildi":
+          // Kullanıcı rehberin sözünü ekrandan kesti: konuşacaksa biraz beklenir, kesilen bölüm yinelenmez.
+          s.calBitis = Math.min(s.calBitis, Date.now());
+          yon.sonParca = yon.kesilen = null;
+          yon.bosluk = 4000;
+          break;
         case "ping":
           break;
         case "bitir":
@@ -2220,6 +3140,31 @@ export class Oturum extends DurableObject {
       }
     });
   }
+}
+
+/** Sözü yarıda kesilen bölümün anlatılmamış kalanı: duyulan orana göre içinde kalınan cümlenin başından. */
+function kalanMetin(metin, oran) {
+  if (oran > 0.92) return "";
+  const c = String(metin).match(/[^.!?…。！？]+[.!?…。！？]*["”»']*\s*/g) || [metin];
+  let once = 0;
+  for (let i = 0; i < c.length; i++) {
+    once += c[i].length;
+    if (once / metin.length > oran) return c.slice(i).join("").trim();
+  }
+  return "";
+}
+
+/** PCM16 (base64) parçasının gücü (0-1); her dört örnekten biri yeter. */
+function sesGucu(b) {
+  let ham;
+  try { ham = atob(b); } catch { return 0; }
+  let t = 0, n = 0;
+  for (let i = 0; i + 1 < ham.length; i += 8, n++) {
+    let v = ham.charCodeAt(i) | (ham.charCodeAt(i + 1) << 8);
+    if (v > 32767) v -= 65536;
+    t += v * v;
+  }
+  return n ? Math.sqrt(t / n) / 32768 : 0;
 }
 
 function topla(hedef, k) {
@@ -2240,7 +3185,7 @@ function testOkumasi(istek) {
     rehber: rehberKodu(istek.rehber),
     dil: dilKodu(istek.dil),
     niyet: tekSatir(istek.niyet, 240),
-    baglam: kes(istek.baglam, 2400),
+    baglam: kes(istek.baglam, BAGLAM_BOYU),
     acilim: istek.acilim === "tek" ? "tek" : "uclu",
     cekilen: kartlariOku(istek.cekilen),
     kartlar: kartlariOku(istek.kartlar),
@@ -2415,7 +3360,7 @@ async function uzunTest(env, istek) {
   u.searchParams.set("rehber", sonuc.rehber);
   u.searchParams.set("dil", dilKodu(istek.dil));
   if (istek.niyet) u.searchParams.set("niyet", tekSatir(istek.niyet, 240));
-  if (istek.baglam) u.searchParams.set("baglam", kes(istek.baglam, 2400));
+  if (istek.baglam) u.searchParams.set("baglam", kes(istek.baglam, BAGLAM_BOYU));
   if (istek.cekilen) u.searchParams.set("cekilen", String(istek.cekilen));
   u.searchParams.set("platform", "oztest");
   u.searchParams.set("_ip", "oztest");

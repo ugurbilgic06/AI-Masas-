@@ -1,5 +1,8 @@
 // Gemini Live benzeri sahte model: Mantia aktarıcısını ve uygulamayı ağsız denemek için. Ayrıca yazılı yorumlar
-// (günlük burç, kişisel yorum, uyum) için sohbet tamamlama ve OpenRouter anahtar bilgisi.
+// (günlük burç, kişisel yorum, uyum), okuma notları (akışla: avuç fotoğrafına bakış, el, harita ve sayı yorumu) ve
+// OpenRouter anahtar bilgisi. Okuma notlarında davranış, kişinin sorusundaki işaretle seçilir (aynı anda birden çok
+// okuma denenebilsin): [hata] ilk istek 500, [hep-hata] hepsi 500, [yavas] 6 sn sonra başlar; canlı modelde
+// [derin] ilk konuşmada look_deeper, [dur] ilk konuşmada pause_reading, sonrakinde devam, [uzun] sesler 6 sn.
 import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
@@ -31,7 +34,8 @@ const srv = http.createServer((req, res) => {
     const q = new URL(req.url, "http://x").searchParams;
     if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
     if (q.has("metin_hata")) metinHata = q.get("metin_hata") === "1";
-    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata);
+    if (q.has("bulanik")) bulanik = Number(q.get("bulanik")) || 0;
+    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
   }
@@ -47,6 +51,7 @@ function metinYaz(req, res) {
     let x = {};
     try { x = JSON.parse(govde); } catch {}
     const sistem = String((x.messages || [])[0]?.content || "");
+    if (x.stream) return notYaz(x, sistem, res);
     let girdi = {};
     try { girdi = JSON.parse((x.messages || [])[1]?.content || "{}"); } catch {}
     const tur = /free daily horoscopes/.test(sistem) ? "gunluk" : /compatibility reading/.test(sistem) ? "uyum" : /personal daily reading/.test(sistem) ? "yorum" : "bilinmiyor";
@@ -71,6 +76,63 @@ function metinYaz(req, res) {
   });
 }
 
+// Okuma notları: satır satır akış (SSE). Avuç fotoğrafına bakışta /ayar?bulanik=N sıradaki N fotoğrafı "net değil" yapar.
+let bulanik = 0;
+const denenen = new Set();
+const NOTLAR = (ad, soru, kisa) => {
+  const konu = soru ? ` about ${soru.replace(/\[[^\]]*\]/g, "").trim() || "their question"}` : "";
+  const alan = { el: ["Heart line | Shows it first | HEART | ", "Head line | Dreams in detail | HEAD | ", "Thumb | Keeps the change | THUMB | ", "Fate line | Found it later | FATE | "], harita: ["Midnight drafts | Moon, Saturn | ", "The polite exit | Venus, Uranus | ", "Two desks | Sun, Midheaven | ", "March | Jupiter, Moon | "], sayi: ["The quiet road | Life Path 7 | ", "The loud heart | Soul Urge 3 | ", "First glance | Personality 5 | ", "This year | Personal Year 4 | "] }[ad];
+  return [
+    `FIRST: First words of the ${ad} reading${konu}. You read the menu to the last page and order the usual.`,
+    ...alan.slice(0, kisa ? 2 : 4).map((x, i) => `BEAT: ${x}Part ${i + 1} of the ${ad} reading${konu}. You type the message, you read it twice. Then you delete it and put the kettle on.`),
+    "ASK: Which drawer in your kitchen may nobody else open?",
+    "ASK: Who still has the book you lent in spring?",
+    "EXTRA: You label leftovers with a date.",
+    "EXTRA: You know the bus driver's name.",
+    "EXTRA: You keep the good pen in your own pocket.",
+    `SUM: This ${ad} reading${konu} is about drafts nobody sees. The kettle knows more than your friends do.`,
+    "LAST: Writes the message, deletes it, makes tea.",
+  ];
+};
+const BAKIS = ["CLEAR: yes", "ROOTS: index [410, 400], middle [395, 495], ring [410, 595], little [445, 690], web [540, 315], wrist [835, 470]", "HEART: start [575, 735], middle [550, 630], end [520, 530] | ends between index and middle | gently curved | medium | no forks", "HEAD: start [495, 360], middle [540, 480], end [565, 530] | starts joined to the life line | gently sloping | reaches below the ring finger | deep", "LIFE: start [510, 345], widest point [620, 480], end [780, 510] | narrow sweep around the thumb | stops earlier | unclear", "FATE: NONE", "FINGERS: long | held together | unclear", "THUMB: close to the hand | short", "PALM: long | ball of the thumb", "MORE: unclear", "ODD: the thumb is tucked in"];
+function notYaz(x, sistem, res) {
+  const icerik = (x.messages || [])[1]?.content;
+  const ad = /You look at hands/.test(sistem) ? "bakis" : /prepare palm readings/.test(sistem) ? "el" : /prepare birth chart readings/.test(sistem) ? "harita" : /prepare numerology readings/.test(sistem) ? "sayi" : "bilinmiyor";
+  const gorsel = Array.isArray(icerik) ? icerik.find((c) => c.type === "image_url")?.image_url?.url || "" : "";
+  let g = {};
+  if (typeof icerik === "string") try { g = JSON.parse(icerik); } catch {}
+  const soru = String(g.soru || "");
+  const dil = (sistem.match(/ in ([A-Z][^.,(]*?)(?: \(|\.| saying)/) || [])[1] || "?";
+  log("not", ad, "model=" + x.model, "efor=" + x.reasoning?.effort, "dil=" + dil, "gorsel=" + (gorsel ? Math.round(gorsel.length * 0.75 / 1024) + "KB" : "yok"), "soru=" + JSON.stringify(soru), "kisa=" + !!g.kisa, "soylenen=" + String(g.soylenen || "").length + "kr", "onceki_el=" + !!g.onceki_el, "sahne=" + (g.sahne || []).length, "acilis=" + !!g.acilis, "el=" + JSON.stringify(g.el || ""), "notlar=" + String(g.notlar || "").length + "kr");
+  if (/\[hep-hata\]/.test(soru) || (/\[hata\]/.test(soru) && !denenen.has(soru))) {
+    denenen.add(soru);
+    res.writeHead(503, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ error: { message: "sahte yoğunluk" } }));
+  }
+  let satirlar;
+  if (ad === "bakis") {
+    if (bulanik > 0) {
+      bulanik--;
+      satirlar = ["CLEAR: no", "FIX: A little more light, please, and closer."];
+    } else satirlar = BAKIS;
+  } else satirlar = NOTLAR(ad, soru, g.kisa);
+  res.writeHead(200, { "Content-Type": "text/event-stream" });
+  const yaz = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
+  // Satırlar parçalara bölünür (satır sonu parçanın ortasına da düşer); arada bekletme yorumu gelir.
+  const parcalar = (satirlar.join("\n") + (ad === "bakis" ? "" : "\n")).match(/[\s\S]{1,37}/g);
+  let i = 0;
+  setTimeout(function tur() {
+    if (res.destroyed) return log("not kesildi", ad, JSON.stringify(soru));
+    if (i === 0) res.write(": OPENROUTER PROCESSING\n\n");
+    if (i < parcalar.length) {
+      yaz({ id: "gen-n", choices: [{ delta: { role: "assistant", content: parcalar[i++] } }] });
+      return setTimeout(tur, 12);
+    }
+    yaz({ id: "gen-n", choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 2300, completion_tokens: 850, cost: ad === "bakis" ? 0.003 : 0.01 } });
+    res.end("data: [DONE]\n\n");
+  }, /\[yavas\]/.test(soru) ? 6000 : 250);
+}
+
 const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
@@ -79,30 +141,31 @@ srv.on("upgrade", (req, sock, head) => {
 });
 let baglantiNo = 0;
 function baglanti(ws) {
-  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?";
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, kesildi = false;
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
-  async function yanit(neden, araclar = []) {
+  async function yanit(neden, araclar = [], soz = "") {
     if (yanitta) return;
-    yanitta = true; tur++;
+    yanitta = true; tur++; kesildi = false;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
     gonder({ type: "response.created", response: { id: rid } });
-    const ses = tonPcm(1600, 200 + 40 * (tur % 5));
-    const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
+    const uzun = /\[uzun\]/.test(niyet);
+    const ses = tonPcm(uzun ? 6000 : 1600, 200 + 40 * (tur % 5));
+    const kelimeler = (soz || (notlu ? "Good point, and I like how you said it." : CUMLELER[tur % CUMLELER.length])).match(/\S+\s*/g);
     const parca = Math.ceil(ses.length / 4800);
-    for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
+    for (let i = 0, j = 0; i < ses.length && !kesildi; i += 4800, j++) {
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
       const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
       if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
-      await new Promise((c) => setTimeout(c, 60));
+      await new Promise((c) => setTimeout(c, uzun ? 20 : 60));
     }
     for (const a of araclar) {
       const cid = "call_" + (++aracSira);
       gonder({ type: "response.output_item.added", item: { type: "function_call", name: a.ad, call_id: cid } });
       gonder({ type: "response.function_call_arguments.done", name: a.ad, call_id: cid, arguments: JSON.stringify(a.arg) });
     }
-    gonder({ type: "response.done", response: { id: rid, status: "completed", usage: { total_tokens: 900, input_tokens: 800, output_tokens: 100, input_token_details: { audio_tokens: 300, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
+    gonder({ type: "response.done", response: { id: rid, status: kesildi ? "cancelled" : "completed", usage: { total_tokens: 900, input_tokens: 800, output_tokens: 100, input_token_details: { audio_tokens: 300, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
     // OpenRouter gibi: bağlantı başına birikimli maliyet (her yanıt 0,003 $).
     maliyet = +(maliyet + 0.003).toFixed(4);
     gonder({ type: "openrouter.session.cost", cost: maliyet });
@@ -112,7 +175,9 @@ function baglanti(ws) {
   const sira = () => {
     const n = konusmaSay++ - 1; // ilk konuşma sıranın başı
     if (okuma === "tarot") return [[{ ad: "save_card", arg: { card: "star", reversed: false, position: "present" } }, { ad: "show_on_screen", arg: { text: "The Star · present" } }], [{ ad: "ask_for_closeup", arg: { reason: "I'd like to read the card's title" } }], [{ ad: "finish_reading", arg: { summary: "The Star sits at the heart of your spread: hope returning after a hard stretch. Notice what feels ready to begin again." } }]][n % 3];
-    if (okuma === "harita" || okuma === "sayi") return []; // harita sohbeti ve numeroloji: araçsız konuşma
+    if (/\[derin\]/.test(niyet) && n === 0) return [{ ad: "look_deeper", arg: { topic: "money this spring" } }];
+    if (/\[dur\]/.test(niyet)) return n === 0 ? [{ ad: "pause_reading", arg: {} }] : n === 1 ? [{ ad: "pause_reading", arg: { resume: true } }] : [];
+    if (okuma === "harita" || okuma === "sayi" || notlu) return []; // harita sohbeti, numeroloji ve yorumu yazılmış okumalar: araçsız konuşma
     if (okuma === "iching") return [[{ ad: "save_line", arg: { value: 7 } }], [{ ad: "save_line", arg: { value: 8 } }], [{ ad: "save_line", arg: { value: 9 } }]][n % 3];
     return [
       [{ ad: "show_on_screen", arg: { text: "Bird near the rim" } }, { ad: "save_symbol", arg: { name: "Bird near the rim", meaning: "News is on its way" } }],
@@ -130,6 +195,9 @@ function baglanti(ws) {
       const ilk = t.split("\n")[0];
       okuma = /numerology/i.test(ilk) ? "sayi" : /palm reading/i.test(ilk) ? "el" : /tarot/i.test(ilk) ? "tarot" : /I Ching/i.test(ilk) ? "iching" : /tea leaf/i.test(ilk) ? "cay" : /coffee/i.test(ilk) ? "kahve" : "harita";
       const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
+      niyet = (t.match(/Their question or intention: "([^"]*)"/) || [])[1] || "";
+      notlu = /How this reading works:/.test(t);
+      if (notlu) log("notlu", "baglanti=" + no, "okuma=" + okuma, "arac=" + (x.session.tools || []).some((a) => a.name === "look_deeper"), "anlatilan=" + /Already told, don't repeat:/.test(t), "sirada=" + /Still to come, handed to you in turn/.test(t));
       log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t), "avuc=" + /Don't read palms/.test(t));
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
       if (/What you remember from this person's earlier readings/.test(t)) log("hafiza-notu", "baglanti=" + no, "satir=" + ((t.split("What you remember from this person's earlier readings")[1] || "").split("\nUse it the way")[0].match(/\n- /g) || []).length, "tarot=" + /Tarot reading/.test(t));
@@ -142,10 +210,14 @@ function baglanti(ws) {
     }
     if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
     switch (x.type) {
-      case "response.create":
-        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 120));
-        yanit("istek");
+      case "response.create": {
+        const y = (x.response && x.response.instructions) || "";
+        log("response.create", JSON.stringify(y).slice(0, 120));
+        const sozler = [...y.matchAll(/«([^»]*)»/g)].map((m) => m[1]);
+        if (sozler.length) log("anlat", "baglanti=" + no, /cut off in the middle/.test(y) ? "kalan" : /Close this part/.test(y) ? "kapanis" : "bolum", JSON.stringify(sozler.join(" / ")), /going back to where you were/.test(y) ? "donus" : "");
+        yanit("istek", [], sozler.join(" "));
         break;
+      }
       case "input_video_buffer.append":
         kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
         break;
@@ -159,7 +231,8 @@ function baglanti(ws) {
         let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
         const rms = Math.sqrt(t / (b.length / 2));
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
-        if (rms > 250 && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
+        if (rms > 250 && !konusma && (notlu || (Date.now() - sonCevap > 5000 && !yanitta))) {
+          kesildi = true; // söz kesilirse süren yanıt iptal olur
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {
             konusma = false;

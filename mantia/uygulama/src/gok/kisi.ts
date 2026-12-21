@@ -6,7 +6,7 @@ import type { Dogum } from "../cekirdek/depo";
 import { bazi, cinBurcu, dokuzYildiz, gunesBoylami, type Bazi, type Sutun } from "./cin";
 import { ayBurcuBelirsiz, haritaHesapla, type EvSistemi, type Harita } from "./harita";
 import { adSayilari, dogumGunuSayisi, keltAgaci, tayGunu, tzolkin, yasamYolu, type KeltAgaci, type MayaGunu, type TayGunu } from "./sayi";
-import { dereceDakika, ISARETLER, type Isaret } from "./temel";
+import { dereceDakika, GEZEGENLER, isaretBul, ISARETLER, type Isaret } from "./temel";
 import { vedikOzet, type VedikOzet } from "./vedik";
 import { tarihCoz, tzFarkiMs, utcdenYerel, yereldenUtc } from "./zaman";
 
@@ -89,4 +89,35 @@ export function yerelDogum(d: Dogum): { an: Date; ofsetDk: number } | null {
   if (!tarihCoz(d.tarih)) return null;
   const an = yereldenUtc(d.tarih, d.saat ?? "12:00", d.yer.tz);
   return { an, ofsetDk: Math.round(tzFarkiMs(d.yer.tz, an.getTime()) / 60000) };
+}
+
+/** Yazılı harita portresi için sunucuya giden yapı: burçlar, dereceler, evler ve açılar (doğum tarihi, saati ve yeri yok).
+ *  Sunucu yalnız bu biçimi kabul eder ve modele giden metni kendisi kurar. */
+export type PortreGirdisi = {
+  ad?: string;
+  /** Ay o gün burç değiştiriyor ve saat bilinmiyor: Ay burcu kesin değil. */
+  ayBelirsiz: boolean;
+  /** Cisim → [burç, derece, ev (saat bilinmiyorsa 0), geri gidiyor (0/1)]. */
+  cisim: Record<string, [Isaret, number, number, 0 | 1]>;
+  asc: [Isaret, number] | null;
+  mc: [Isaret, number] | null;
+  /** 1. evden 12. eve ev başlangıçlarının burçları; saat bilinmiyorsa null. */
+  evler: Isaret[] | null;
+  /** [a, b, açı, orb]: en dar 14 açı. */
+  acilar: [string, string, string, number][];
+};
+
+export function portreGirdisi(k: KisiHaritasi, ad?: string): PortreGirdisi {
+  const h = k.harita;
+  const nokta = (lon: number): [Isaret, number] => [isaretBul(lon), dereceDakika(lon).derece];
+  const cisimler = [...GEZEGENLER, "node"] as const;
+  return {
+    ...(ad ? { ad: ad.slice(0, 40) } : {}),
+    ayBelirsiz: k.ayBelirsiz,
+    cisim: Object.fromEntries(cisimler.map((c) => [c, [...nokta(h.cisimler[c].boylam), h.cisimler[c].ev ?? 0, h.cisimler[c].geri ? 1 : 0]])) as PortreGirdisi["cisim"],
+    asc: h.asc == null ? null : nokta(h.asc),
+    mc: h.mc == null ? null : nokta(h.mc),
+    evler: h.evler ? h.evler.map(isaretBul) : null,
+    acilar: h.acilar.slice(0, 14).map((a) => [a.a, a.b, a.tur, Math.round(a.orb * 10) / 10]),
+  };
 }

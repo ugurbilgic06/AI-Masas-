@@ -3,7 +3,7 @@
 // özet buradan çıkar (İngilizce, kısa). Hesaplar telefonda yapılır; sunucu günlük burç için aylık gök dosyalarını (web/gok, araclar/gok-verisi.ts) okur.
 
 import * as A from "astronomy-engine";
-import { ACILAR, cisimBoylami, type AciTuru, type Harita } from "./harita";
+import { ACILAR, cisimBoylami, evBul, type AciTuru, type Harita } from "./harita";
 import { aciFarki, dereceDakika, isaretBul, isaretNo, ISARETLER, norm180, norm360, type Cisim, type Isaret } from "./temel";
 
 const GUN = 864e5;
@@ -267,6 +267,57 @@ export function saturnDonusu(natal: Harita, an: Date): SaturnDonusu | null {
   return null;
 }
 
+// --- Önümüzdeki yıl: "bu yıl beni ne bekliyor" sorusunun gerçek takvimi ---
+
+export type YilTransiti = { transit: Cisim; natal: Cisim | "asc" | "mc"; tur: AciTuru; anlar: Date[]; agirlik: number };
+
+const YIL_CISIMLERI: Cisim[] = ["jupiter", "saturn", "uranus", "neptune", "pluto"];
+const YIL_AGIRLIK: Partial<Record<Cisim, number>> = { jupiter: 2.4, saturn: 4, uranus: 4, neptune: 3.4, pluto: 4 };
+const NATAL_AGIRLIK: Partial<Record<Cisim | "asc" | "mc", number>> = { sun: 5, moon: 5, asc: 4.5, mc: 4, venus: 3.4, mars: 3, mercury: 2.6, saturn: 1.6, jupiter: 1.4 };
+const ACI_AGIRLIK: Record<AciTuru, number> = { conjunction: 1.35, opposition: 1.1, square: 1.1, trine: 0.8, sextile: 0.5 };
+
+/** Yavaş gezegenlerin kişinin noktalarına önümüzdeki bir yılda yaptığı tam açılar (geri gitmeyle 1-3 geçiş), en ağırdan
+ *  hafife. Konumlar üç günde bir örneklenir, kesin gün kök aramayla bulunur. */
+export function yilTransitleri(natal: Harita, bas: Date, gun = 365): YilTransiti[] {
+  const adim = 3;
+  const anlar = Array.from({ length: Math.ceil(gun / adim) + 1 }, (_, i) => new Date(bas.getTime() + Math.min(i * adim, gun) * GUN));
+  const sonuc: YilTransiti[] = [];
+  for (const c of YIL_CISIMLERI) {
+    const yol = anlar.map((d) => boylam(c, d));
+    for (const n of Object.keys(NATAL_AGIRLIK) as (Cisim | "asc" | "mc")[]) {
+      const nl = n === "asc" ? natal.asc : n === "mc" ? natal.mc : natal.cisimler[n].boylam;
+      // Saat bilinmiyorsa Ay gün içinde ~13° yol alır: ona kesin gün verilemez.
+      if (nl == null || (n === "moon" && natal.saatBilinmiyor)) continue;
+      for (const a of ACILAR) {
+        const gecisler: Date[] = [];
+        for (const yon of a.derece === 0 || a.derece === 180 ? [1] : [1, -1]) {
+          const hedef = nl + yon * a.derece;
+          const f = (l: number) => norm180(l - hedef);
+          for (let i = 1; i < yol.length; i++) {
+            const x = f(yol[i - 1]), y = f(yol[i]);
+            if (x !== 0 && Math.sign(x) !== Math.sign(y) && Math.abs(x - y) < 90) gecisler.push(kokBul((d) => f(boylam(c, d)), anlar[i - 1], anlar[i]));
+          }
+        }
+        if (gecisler.length)
+          sonuc.push({ transit: c, natal: n, tur: a.tur, anlar: gecisler.sort((p, q) => p.getTime() - q.getTime()), agirlik: YIL_AGIRLIK[c]! * NATAL_AGIRLIK[n]! * ACI_AGIRLIK[a.tur] });
+      }
+    }
+  }
+  return sonuc.sort((x, y) => y.agirlik - x.agirlik);
+}
+
+/** Yavaş gezegenlerin (Jüpiter, Satürn) yıl içinde kişinin evlerinde gezdiği yer: şimdiki ev ve girişler. */
+export function yilEvleri(natal: Harita, c: Cisim, bas: Date, gun = 365): { ev: number; bas: Date | null }[] {
+  if (!natal.evler) return [];
+  const sonuc: { ev: number; bas: Date | null }[] = [{ ev: evBul(norm360(boylam(c, bas)), natal.evler), bas: null }];
+  for (let i = 5; i <= gun; i += 5) {
+    const d = new Date(bas.getTime() + i * GUN);
+    const ev = evBul(norm360(boylam(c, d)), natal.evler);
+    if (ev !== sonuc[sonuc.length - 1].ev) sonuc.push({ ev, bas: d });
+  }
+  return sonuc;
+}
+
 // --- Özetler (canlı danışman ve günlük yorum için; İngilizce, kısa) ---
 
 const ad = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
@@ -313,3 +364,28 @@ export function transitOzeti(natal: Harita, an: Date): string {
   return satirlar.length ? satirlar.join("\n") : "No close transits today.";
 }
 
+const noktaAdi = (n: Cisim | "asc" | "mc") => (n === "asc" ? "Ascendant" : n === "mc" ? "Midheaven" : ad(n));
+const ayYil = (d: Date) => d.toISOString().slice(0, 7);
+
+/** Kişinin önümüzdeki on iki ayı (İngilizce, ~900 karakter): en ağır yavaş transitler ay ay, Jüpiter ve Satürn'ün evleri,
+ *  haritaya değen tutulmalar, Güneş ve Satürn dönüşü. Rehber "bu yıl" sorusunu buradan yanıtlar. */
+export function yilOzeti(natal: Harita, an: Date): string {
+  const satirlar: string[] = [];
+  const t = yilTransitleri(natal, an).slice(0, 8).sort((a, b) => a.anlar[0].getTime() - b.anlar[0].getTime());
+  if (t.length) satirlar.push(`Slow transits, exact months: ${t.map((x) => `${ad(x.transit)} ${x.tur} natal ${noktaAdi(x.natal)} ${[...new Set(x.anlar.map(ayYil))].join(", ")}`).join("; ")}.`);
+  for (const c of ["jupiter", "saturn"] as const) {
+    const e = yilEvleri(natal, c, an);
+    if (e.length) satirlar.push(`${ad(c)} by house: ${e.slice(0, 4).map((x) => `H${x.ev}${x.bas ? ` from ${ayYil(x.bas)}` : " now"}`).join(", ")}.`);
+  }
+  const tut = tutulmalar(an, 365).map((x) => {
+    const lon = boylam(x.tur === "solar" ? "sun" : "moon", x.an);
+    const yakin = (["sun", "moon", "mercury", "venus", "mars", "asc", "mc"] as const).filter((n) => {
+      const nl = n === "asc" ? natal.asc : n === "mc" ? natal.mc : natal.cisimler[n].boylam;
+      return nl != null && !(n === "moon" && natal.saatBilinmiyor) && [0, 180].some((h) => Math.abs(aciFarki(lon, nl) - h) <= 4);
+    });
+    const ev = natal.evler ? ` H${evBul(norm360(lon), natal.evler)}` : "";
+    return `${x.tur} ${ayYil(x.an)} in ${ad(x.isaret)}${ev}${yakin.length ? ` touching natal ${yakin.map(noktaAdi).join(" and ")}` : ""}`;
+  });
+  if (tut.length) satirlar.push(`Eclipses: ${tut.slice(0, 5).join("; ")}.`);
+  return satirlar.join("\n");
+}
