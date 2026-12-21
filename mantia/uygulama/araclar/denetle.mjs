@@ -1,8 +1,9 @@
-// Tasarım denetimi: yeni ekran eklendikçe arayüz dağılmasın diye birkaç kesin kural.
-//   · Renk yalnız src/tasarim/temel.css'te tanımlanır; bileşenler var(--...) kullanır.
-//   · Emoji yok (simgeler src/tasarim/simgeler.ts'te, tek çizgi).
-//   · Gradyan ve bulanık gölge yok; ayrım çizgiyle yapılır.
-//   · Yazı ailesi yalnız --baslik, --govde ve --mono.
+// Tasarım denetimi: yeni ekran eklendikçe arayüz dağılmasın diye birkaç kural.
+//   · Hata (derlemeyi durdurur): emoji yok (simgeler src/tasarim/simgeler.ts'te, tek çizgi; burç ve gezegen
+//     işaretleri metin biçiminde, U+FE0E ile); yazı ailesi yalnız --baslik, --govde ve --mono.
+//   · Uyarı: renk, gradyan ve bulanık gölge bileşende tanımlanmış. Mantia'nın gece göğü kimliği gradyan ve
+//     ışıma kullanır (Sofrato'nun düz tasarımından farklı); tasarım turunda bunlar temel.css değişkenlerine
+//     toplanacak, o zaman bu kurallar yeniden hataya çevrilir.
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -18,28 +19,33 @@ const dosyalar = [];
 })(kok);
 
 const kurallar = [
-  { ad: "renk yalnız temel.css'te tanımlanır", re: /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g },
+  { ad: "renk temel.css'te tanımlanmalı", re: /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g, uyari: true },
   { ad: "emoji kullanılmaz", re: /\p{Extended_Pictographic}/gu },
-  { ad: "gradyan kullanılmaz", re: /(linear|radial|conic)-gradient\(/g },
-  { ad: "bulanık gölge kullanılmaz (yalnız inset çizgi)", re: /box-shadow:(?!\s*(inset|none)\b)/g },
+  { ad: "gradyan temel.css değişkeni olmalı", re: /(linear|radial|conic)-gradient\(/g, uyari: true },
+  { ad: "bulanık gölge temel.css değişkeni olmalı", re: /box-shadow:(?!\s*(inset|none)\b)/g, uyari: true },
   { ad: "yazı ailesi yalnız var(--baslik), var(--govde) ya da var(--mono)", re: /font-family:(?!\s*var\(--(baslik|govde|mono)\))/g },
 ];
 
 let hata = 0;
+const uyarilar = new Map();
 for (const f of dosyalar) {
   const satirlar = readFileSync(f, "utf8").split("\n");
   satirlar.forEach((s, i) => {
     for (const k of kurallar) {
       k.re.lastIndex = 0;
-      if (k.re.test(s)) {
-        hata++;
-        console.log(`${relative(kok, f)}:${i + 1}  ${k.ad}\n    ${s.trim()}`);
+      if (!k.re.test(s)) continue;
+      if (k.uyari) {
+        uyarilar.set(k.ad, (uyarilar.get(k.ad) ?? 0) + 1);
+        continue;
       }
+      hata++;
+      console.log(`${relative(kok, f)}:${i + 1}  ${k.ad}\n    ${s.trim()}`);
     }
   });
 }
+for (const [ad, n] of uyarilar) console.log(`uyarı: ${n} satır, ${ad}`);
 if (hata) {
   console.log(`\n${hata} kural ihlali.`);
   process.exit(1);
 }
-console.log(`Tasarım denetimi temiz (${dosyalar.length} dosya).`);
+console.log(`Tasarım denetimi geçti (${dosyalar.length} dosya).`);

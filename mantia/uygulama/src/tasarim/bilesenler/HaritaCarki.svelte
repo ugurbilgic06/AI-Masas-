@@ -1,0 +1,202 @@
+<script lang="ts">
+  // Doğum haritası çarkı: dışta burç halkası, içte evler (saat biliniyorsa), gezegen işaretleri ve ortada açı
+  // çizgileri. Yükselen solda, burçlar saat yönünün tersine ilerler (geleneksel çizim). Saat bilinmiyorsa
+  // Güneş burcunun başı solda durur ve ev çizilmez.
+  import { t } from "../../dil/dil";
+  import type { Harita } from "../../gok/harita";
+  import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretNo, norm360, RAD, type Cisim } from "../../gok/temel";
+
+  let { harita, boyut = 340 }: { harita: Harita; boyut?: number } = $props();
+
+  const R_DIS = 98;
+  const R_BURC = 80;
+  const R_GEZEGEN = 66;
+  const R_ACI = 44;
+  const EN_AZ_ARALIK = 9;
+
+  const ref = $derived(harita.asc ?? isaretNo(harita.cisimler.sun.boylam) * 30);
+  const nokta = (boylam: number, r: number) => {
+    const a = (boylam - ref) * RAD;
+    return { x: -r * Math.cos(a), y: r * Math.sin(a) };
+  };
+  const f = (n: number) => n.toFixed(2);
+
+  /** Halka diliminin yolu (iki çember arası, boylam a'dan b'ye). */
+  function dilim(a: number, b: number, r1: number, r2: number) {
+    const p1 = nokta(a, r1);
+    const p2 = nokta(b, r1);
+    const p3 = nokta(b, r2);
+    const p4 = nokta(a, r2);
+    return `M${f(p1.x)} ${f(p1.y)} A${r1} ${r1} 0 0 0 ${f(p2.x)} ${f(p2.y)} L${f(p3.x)} ${f(p3.y)} A${r2} ${r2} 0 0 1 ${f(p4.x)} ${f(p4.y)}Z`;
+  }
+
+  const GOSTER: Cisim[] = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "node"];
+
+  // Yakın gezegenler üst üste binmesin: çizim açıları en az EN_AZ_ARALIK derece aralıkla yayılır.
+  const gezegenler = $derived.by(() => {
+    const l = GOSTER.map((c) => ({ c, gercek: harita.cisimler[c].boylam, ciz: norm360(harita.cisimler[c].boylam - ref) })).sort((a, b) => a.ciz - b.ciz);
+    for (let tur = 0; tur < 40; tur++) {
+      let degisti = false;
+      for (let i = 0; i < l.length; i++) {
+        const a = l[i];
+        const b = l[(i + 1) % l.length];
+        let fark = b.ciz - a.ciz;
+        if (i === l.length - 1) fark += 360;
+        if (fark < EN_AZ_ARALIK) {
+          const it = (EN_AZ_ARALIK - fark) / 2 + 0.01;
+          a.ciz -= it;
+          b.ciz += it;
+          degisti = true;
+        }
+      }
+      if (!degisti) break;
+    }
+    return l.map((x) => ({ ...x, ciz: x.ciz + ref }));
+  });
+
+  const acilar = $derived(
+    harita.acilar
+      .filter((a) => a.tur !== "conjunction")
+      .map((a) => {
+        const boy = (x: Cisim | "asc" | "mc") => (x === "asc" ? harita.asc! : x === "mc" ? harita.mc! : harita.cisimler[x].boylam);
+        const uyumlu = a.tur === "trine" || a.tur === "sextile";
+        return { p1: nokta(boy(a.a), R_ACI), p2: nokta(boy(a.b), R_ACI), uyumlu, opak: Math.max(0.25, 1 - a.orb / 8) };
+      }),
+  );
+
+  const evOrtasi = (i: number) => {
+    const e = harita.evler!;
+    const a = e[i];
+    const b = e[(i + 1) % 12];
+    return a + norm360(b - a) / 2;
+  };
+</script>
+
+<svg viewBox="-108 -108 216 216" width={boyut} height={boyut} role="img" aria-label={t("Birth chart wheel")} class="cark">
+  <circle r={R_DIS} class="zemin" />
+  {#each ISARETLER as isaret, i (isaret)}
+    <path d={dilim(i * 30, i * 30 + 30, R_DIS, R_BURC)} class={["burc", i % 2 ? "tek" : "cift"]} />
+    {const orta = $derived(nokta(i * 30 + 15, (R_DIS + R_BURC) / 2))}
+    <text x={f(orta.x)} y={f(orta.y)} class="isaret burc-isaret" text-anchor="middle" dominant-baseline="central">{ISARET_SEMBOL[isaret]}</text>
+  {/each}
+  {#each { length: 36 } as _, i (i)}
+    {const a = $derived(nokta(i * 10, R_BURC))}
+    {const b = $derived(nokta(i * 10, R_BURC - (i % 3 === 0 ? 4 : 2)))}
+    <line x1={f(a.x)} y1={f(a.y)} x2={f(b.x)} y2={f(b.y)} class="cizgi" />
+  {/each}
+  <circle r={R_BURC} class="halka" />
+  <circle r={R_ACI} class="halka ic" />
+
+  {#if harita.evler}
+    {#each harita.evler as cusp, i (i)}
+      {const a = $derived(nokta(cusp, R_BURC))}
+      {const b = $derived(nokta(cusp, R_ACI))}
+      <line x1={f(a.x)} y1={f(a.y)} x2={f(b.x)} y2={f(b.y)} class={["ev", { eksen: i % 3 === 0 }]} />
+      {const n = $derived(nokta(evOrtasi(i), R_ACI + 5))}
+      <text x={f(n.x)} y={f(n.y)} class="ev-no" text-anchor="middle" dominant-baseline="central">{i + 1}</text>
+    {/each}
+  {/if}
+  {#if harita.asc != null && harita.mc != null}
+    {const ac = $derived(nokta(harita.asc, R_DIS + 6))}
+    {const mc = $derived(nokta(harita.mc, R_DIS + 6))}
+    <text x={f(ac.x)} y={f(ac.y)} class="eksen-yazi" text-anchor="middle" dominant-baseline="central">AC</text>
+    <text x={f(mc.x)} y={f(mc.y)} class="eksen-yazi" text-anchor="middle" dominant-baseline="central">MC</text>
+  {/if}
+
+  {#each acilar as a, i (i)}
+    <line x1={f(a.p1.x)} y1={f(a.p1.y)} x2={f(a.p2.x)} y2={f(a.p2.y)} class={a.uyumlu ? "uyumlu" : "gergin"} opacity={a.opak.toFixed(2)} />
+  {/each}
+
+  {#each gezegenler as g (g.c)}
+    {const isaretUcu = $derived(nokta(g.gercek, R_BURC))}
+    {const ic = $derived(nokta(g.gercek, R_BURC - 5))}
+    {const yer = $derived(nokta(g.ciz, R_GEZEGEN))}
+    {const bag = $derived(nokta(g.ciz, R_GEZEGEN + 7))}
+    <line x1={f(isaretUcu.x)} y1={f(isaretUcu.y)} x2={f(ic.x)} y2={f(ic.y)} class="gezegen-cizgi" />
+    <line x1={f(ic.x)} y1={f(ic.y)} x2={f(bag.x)} y2={f(bag.y)} class="bag-cizgi" />
+    <text x={f(yer.x)} y={f(yer.y)} class={["isaret", "gezegen", { isik: g.c === "sun" || g.c === "moon" }]} text-anchor="middle" dominant-baseline="central">{CISIM_SEMBOL[g.c]}</text>
+  {/each}
+</svg>
+
+<style>
+  .cark {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .zemin {
+    fill: var(--beyaz);
+  }
+  .burc.cift {
+    fill: var(--keten);
+  }
+  .burc.tek {
+    fill: var(--beyaz);
+  }
+  .burc {
+    stroke: var(--cizgi);
+    stroke-width: 0.5;
+  }
+  .burc-isaret {
+    fill: var(--vurgu-yazi);
+    font-size: 9.5px;
+  }
+  .halka {
+    fill: none;
+    stroke: var(--cizgi);
+    stroke-width: 0.7;
+  }
+  .halka.ic {
+    fill: var(--kagit);
+  }
+  .cizgi {
+    stroke: var(--soluk);
+    stroke-width: 0.4;
+  }
+  .ev {
+    stroke: var(--cizgi);
+    stroke-width: 0.6;
+  }
+  .ev.eksen {
+    stroke: var(--ikincil);
+    stroke-width: 1;
+  }
+  .ev-no {
+    fill: var(--soluk);
+    font-family: var(--govde);
+    font-size: 4.6px;
+    font-weight: 700;
+  }
+  .eksen-yazi {
+    fill: var(--ikincil);
+    font-family: var(--govde);
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .uyumlu {
+    stroke: #6f9be0;
+    stroke-width: 0.75;
+  }
+  .gergin {
+    stroke: #d9695a;
+    stroke-width: 0.75;
+  }
+  .gezegen-cizgi {
+    stroke: var(--murekkep);
+    stroke-width: 0.9;
+  }
+  .bag-cizgi {
+    stroke: var(--soluk);
+    stroke-width: 0.35;
+  }
+  .gezegen {
+    fill: var(--murekkep);
+    font-size: 10px;
+  }
+  .gezegen.isik {
+    fill: var(--vurgu-yazi);
+  }
+</style>

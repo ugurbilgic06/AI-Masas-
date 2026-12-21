@@ -628,6 +628,92 @@ textarea.alan::placeholder {
   line-height: 1.45;
 }
 
+/* Satır listesi, işaret yuvarlağı, çağrı kartı, küçük not, yükleniyor iskeleti (sekme ekranları). */
+.kucuk-not {
+  margin-top: 10px;
+  color: var(--ikincil);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cagri {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 15px;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.cagri > svg:first-child {
+  color: var(--vurgu-yazi);
+}
+
+.cagri b {
+  font-size: 15.5px;
+}
+
+.satirlar {
+  overflow: hidden;
+}
+
+.satirlar li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 15px;
+}
+
+.satirlar li + li {
+  border-top: 1px solid var(--cizgi);
+}
+
+.satirlar b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.glif {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+  font-size: 17px;
+}
+
+.iskelet {
+  display: grid;
+  gap: 9px;
+}
+
+.iskelet i {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--keten);
+  animation: nabiz 1.3s ease-in-out infinite;
+}
+
+.iskelet i:nth-child(2) {
+  width: 86%;
+}
+
+.iskelet i:nth-child(3) {
+  width: 64%;
+}
+
+@keyframes nabiz {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

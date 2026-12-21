@@ -1,5 +1,688 @@
 <script lang="ts">
-  import { t } from "../dil/dil";
+  // Harita: kişinin doğum haritası dört bölümde. Batı (çark, büyük üçlü, gezegenler, açılar, element dengesi),
+  // Vedik (Ay burcu, nakşatra, lagna, daşalar), Çin (yıl burcu, BaZi dört sütun, gün ustası, element dengesi,
+  // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
+  // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
+  import { t, yerel } from "../dil/dil";
+  import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit } from "../cekirdek/uygulama.svelte";
+  import { saatDakika } from "../cekirdek/yardimci";
+  import { buyukUclu, yerelDogum } from "../gok/kisi";
+  import { CISIM_SEMBOL, CISIMLER, ELEMENT, GEZEGENLER, ISARET_SEMBOL, NITELIK, dereceDakika, isaretBul, type Cisim, type Element, type Isaret, type Nitelik } from "../gok/temel";
+  import { dasalar, yildizsal } from "../gok/vedik";
+  import { CIN_ELEMENTLERI, DALLAR, DOKUZ_YILDIZ_KANJI, dalElementi, type CinElement, type Sutun } from "../gok/cin";
+  import { TAY_RENK } from "../gok/sayi";
+  import { aciAdi, cisimAdi } from "../icerik/anlamlar";
+  import {
+    UCLU_ROL, cinElementAnlami, dasaAdi, dasaAnlami, dokuzYildizAnlami, elementAnlami, evAlani, gezegenAlani, gunUstasiAnlami,
+    hayvanAnlami, isaretAnahtari, keltAnlami, mayaAnlami, naksatraAnlami, nitelikAnlami, sayiAnlami, tayAnlami,
+  } from "../icerik/harita-anlamlari";
+  import { rehberBul } from "../okuma/rehberler";
+  import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import HaritaCarki from "../tasarim/bilesenler/HaritaCarki.svelte";
+
+  type Bolum = "bati" | "vedik" | "cin" | "diger";
+  const BOLUMLER: { id: Bolum; ad: string }[] = [
+    { id: "bati", ad: t("Western") },
+    { id: "vedik", ad: t("Vedic") },
+    { id: "cin", ad: t("Chinese") },
+    { id: "diger", ad: t("More") },
+  ];
+  let bolum = $state<Bolum>("bati");
+
+  const k = $derived(benimHaritam());
+  const dogum = $derived(kayit.profil?.dogum);
+  const rehber = $derived(rehberBul(kayit.ayar.rehber));
+  const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  const dogumYazisi = $derived.by(() => {
+    if (!dogum) return "";
+    const y = yerelDogum(dogum);
+    if (!y) return "";
+    const [yil, ay, gun] = dogum.tarih.split("-").map(Number);
+    const tarih = new Date(yil, ay - 1, gun).toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" });
+    const saat = dogum.saat ? saatDakika(new Date(2000, 0, 1, +dogum.saat.slice(0, 2), +dogum.saat.slice(3, 5))) : t("time unknown");
+    return [tarih, saat, dogum.yer.ad].join(" · ");
+  });
+
+  const derece = (boylam: number) => {
+    const d = dereceDakika(boylam);
+    return `${d.derece}°${String(d.dakika).padStart(2, "0")}′`;
+  };
+
+  const ACI_SEMBOL = { conjunction: "☌", sextile: "⚹", square: "□", trine: "△", opposition: "☍" } as const;
+
+  // Batı: element ve nitelik dengesi (on gezegen; yükselen biliniyorsa o da sayılır).
+  const denge = $derived.by(() => {
+    if (!k) return null;
+    const isaretler: Isaret[] = GEZEGENLER.map((c) => k.harita.cisimler[c].isaret);
+    if (k.harita.asc != null) isaretler.push(isaretBul(k.harita.asc));
+    const el: Record<Element, number> = { fire: 0, earth: 0, air: 0, water: 0 };
+    const ni: Record<Nitelik, number> = { cardinal: 0, fixed: 0, mutable: 0 };
+    for (const i of isaretler) {
+      el[ELEMENT[i]]++;
+      ni[NITELIK[i]]++;
+    }
+    const enCokEl = (Object.keys(el) as Element[]).sort((a, b) => el[b] - el[a])[0];
+    const enCokNi = (Object.keys(ni) as Nitelik[]).sort((a, b) => ni[b] - ni[a])[0];
+    return { el, ni, toplam: isaretler.length, enCokEl, enCokNi };
+  });
+
+  const acilar = $derived(k ? k.harita.acilar.slice(0, 12) : []);
+
+  // Vedik: daşa zaman çizelgesi (doğumdan sonraki dokuz büyük dönem).
+  const dasaListesi = $derived(k ? dasalar(k.an, yildizsal(k.harita.cisimler.moon.boylam, k.an), 9) : []);
+  const simdi = Date.now();
+
+  // Çin: dört sütun, saat → yıl (geleneksel okuma sırası sağdan sola: yıl en sağda).
+  const sutunlar = $derived.by(() => {
+    if (!k) return [];
+    const b = k.bazi;
+    return [
+      { ad: t("Hour"), s: b.saat },
+      { ad: t("Day"), s: b.gun, usta: true },
+      { ad: t("Month"), s: b.ay },
+      { ad: t("Year"), s: b.yil },
+    ] as { ad: string; s: Sutun | null; usta?: boolean }[];
+  });
+  const dalEl = (s: Sutun): CinElement => dalElementi(DALLAR.indexOf(s.dal));
+  const EL_RENK: Record<CinElement, string> = { wood: "#5fa36a", fire: "#d9604c", earth: "#c99a4b", metal: "#a9a3b8", water: "#4f7fc4" };
+  const elementToplam = $derived(k ? Object.values(k.bazi.elementler).reduce((a, b) => a + b, 0) : 1);
+
+  const LISTE: Cisim[] = [...CISIMLER];
 </script>
 
-<div class="ekran sekmeli"><div class="icerik"><h1 class="h1">Harita</h1></div></div>
+<div class="ekran sekmeli" {@attach kaydirmaYeri("harita")}>
+  <div class="icerik">
+    <header class="bas">
+      <p class="ust-yazi">{kayit.profil?.ad ? t("{0}'s chart", kayit.profil.ad) : t("Your chart")}</p>
+      <h1 class="h1">{t("Birth chart")}</h1>
+      {#if dogumYazisi}
+        <button class="dogum" onclick={() => git("kurulum")}>
+          <span>{dogumYazisi}</span>
+          <Simge ad="kalem" boyut={16} />
+        </button>
+      {/if}
+    </header>
+
+    {#if !k}
+      <section class="bos yuzey">
+        <Simge ad="harita" boyut={34} kalinlik={1.5} />
+        <h2 class="h3">{t("Your chart starts with your birthday")}</h2>
+        <p>{t("Add your birth date, time and place to see your Western, Vedic and Chinese charts, your numbers and more.")}</p>
+        <button class="dugme" onclick={() => git("kurulum")}>{t("Add birth details")}</button>
+      </section>
+    {:else}
+      <div class="segment bolumler" role="tablist" aria-label={t("Chart systems")}>
+        {#each BOLUMLER as b (b.id)}
+          <button role="tab" aria-selected={bolum === b.id} class={{ sec: bolum === b.id }} onclick={() => (bolum = b.id)}>{b.ad}</button>
+        {/each}
+      </div>
+
+      {#if bolum === "bati"}
+        {const uclu = $derived(buyukUclu(k))}
+        <section class="cark-alani">
+          <HaritaCarki harita={k.harita} />
+          {#if k.saatBilinmiyor}
+            <p class="kucuk-not orta">{t("Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.")}</p>
+          {/if}
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Your Big Three")}</h2></div>
+          <div class="uclu">
+            {#each [{ ad: t("Sun"), i: uclu.gunes, rol: UCLU_ROL.gunes() }, { ad: t("Moon"), i: uclu.ay, rol: UCLU_ROL.ay() }, { ad: t("Rising"), i: uclu.yukselen, rol: UCLU_ROL.yukselen() }] as u (u.ad)}
+              <div class="yuzey uclu-kart">
+                <span class="ust-yazi">{u.ad}</span>
+                {#if u.i}
+                  <b><span class="isaret">{ISARET_SEMBOL[u.i]}</span> {isaretAdi(u.i)}</b>
+                  <small>{u.rol}</small>
+                  <small class="anahtar-sozler">{isaretAnahtari(u.i)}</small>
+                {:else}
+                  <b class="soluk-yazi">?</b>
+                  <small>{t("Needs your birth time.")}</small>
+                {/if}
+              </div>
+            {/each}
+          </div>
+          {#if k.ayBelirsiz}
+            <p class="kucuk-not">{t("The Moon changed signs on your birthday, so your Moon sign depends on your birth time.")}</p>
+          {/if}
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Planets")}</h2>{#if k.harita.evSistemi}<span class="cip">{k.harita.evSistemi === "placidus" ? "Placidus" : t("Whole sign")}</span>{/if}</div>
+          <ul class="satirlar yuzey">
+            {#each LISTE as c (c)}
+              {const x = $derived(k.harita.cisimler[c])}
+              <li>
+                <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[c]}</span>
+                <span class="dolgu">
+                  <b>{cisimAdi(c)} <span class="yer">{t("in {0}", isaretAdi(x.isaret))} <span class="isaret">{ISARET_SEMBOL[x.isaret]}</span> {derece(x.boylam)}</span></b>
+                  <small>{gezegenAlani(c)}{#if x.ev}{" · "}{t("House {0}: {1}", x.ev, evAlani(x.ev))}{/if}</small>
+                </span>
+                {#if x.geri}<span class="cip geri" title={t("Retrograde")}>{t("R")}</span>{/if}
+              </li>
+            {/each}
+            {#if k.harita.asc != null && k.harita.mc != null}
+              {#each [{ id: "asc" as const, b: k.harita.asc }, { id: "mc" as const, b: k.harita.mc }] as e (e.id)}
+                {const i = $derived(isaretBul(e.b))}
+                <li>
+                  <span class="glif eksen" aria-hidden="true">{e.id === "asc" ? "AC" : "MC"}</span>
+                  <span class="dolgu">
+                    <b>{cisimAdi(e.id)} <span class="yer">{t("in {0}", isaretAdi(i))} <span class="isaret">{ISARET_SEMBOL[i]}</span> {derece(e.b)}</span></b>
+                    <small>{e.id === "asc" ? UCLU_ROL.yukselen() : t("Your public image and direction in life.")}</small>
+                  </span>
+                </li>
+              {/each}
+            {/if}
+          </ul>
+        </section>
+
+        {#if acilar.length}
+          <section class="bolum">
+            <div class="bolum-baslik"><h2>{t("Key aspects")}</h2></div>
+            <ul class="satirlar yuzey">
+              {#each acilar as a, i (i)}
+                {const uyumlu = $derived(a.tur === "trine" || a.tur === "sextile")}
+                <li class="aci-satir">
+                  <span class={["glif", "isaret", "aci", { uyumlu, gergin: a.tur === "square" || a.tur === "opposition" }]} aria-hidden="true">{ACI_SEMBOL[a.tur]}</span>
+                  <span class="dolgu">
+                    <b>{t("{0} {1} {2}", cisimAdi(a.a), aciAdi(a.tur).toLowerCase(), cisimAdi(a.b))}</b>
+                    <small>{a.tur === "conjunction" ? t("Blended energies") : uyumlu ? t("Flowing, supportive") : t("Tension that drives growth")} · {t("orb {0}°", a.orb.toFixed(1))}</small>
+                  </span>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+
+        {#if denge}
+          <section class="bolum">
+            <div class="bolum-baslik"><h2>{t("Your balance")}</h2></div>
+            <div class="yuzey denge">
+              {#each Object.entries(denge.el) as [e, n] (e)}
+                <div class="cubuk-satir">
+                  <span>{t(bas(e))}</span>
+                  <span class="cubuk"><i style:width="{(n / denge.toplam) * 100}%" class={["el-" + e]}></i></span>
+                  <b>{n}</b>
+                </div>
+              {/each}
+              <p class="denge-not">{t("Mostly {0}: {1}.", t(bas(denge.enCokEl)).toLowerCase(), elementAnlami(denge.enCokEl))} {t("Your strongest mode is {0}, {1}.", t(bas(denge.enCokNi)).toLowerCase(), nitelikAnlami(denge.enCokNi))}</p>
+            </div>
+          </section>
+        {/if}
+      {:else if bolum === "vedik"}
+        {const v = $derived(k.vedik)}
+        <p class="tanitim">{t("Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.", Math.round(v.ayanamsa))}</p>
+        <div class="kutular">
+          <div class="yuzey kutu vurgulu">
+            <span class="ust-yazi">{t("Moon sign (Rashi)")}</span>
+            <b><span class="isaret">{ISARET_SEMBOL[v.ay.isaret]}</span> {isaretAdi(v.ay.isaret)}</b>
+          </div>
+          <div class="yuzey kutu">
+            <span class="ust-yazi">{t("Ascendant (Lagna)")}</span>
+            {#if v.lagna}<b><span class="isaret">{ISARET_SEMBOL[v.lagna.isaret]}</span> {isaretAdi(v.lagna.isaret)}</b>{:else}<b class="soluk-yazi">?</b>{/if}
+          </div>
+          <div class="yuzey kutu">
+            <span class="ust-yazi">{t("Sun")}</span>
+            <b><span class="isaret">{ISARET_SEMBOL[v.gunes.isaret]}</span> {isaretAdi(v.gunes.isaret)}</b>
+          </div>
+        </div>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Your nakshatra")}</h2></div>
+          <div class="yuzey ozel-kart">
+            <span class="ust-yazi">{t("Moon in pada {0}", v.ay.naksatra.pada)}</span>
+            <h3 class="h3">{v.ay.naksatra.ad}</h3>
+            <p>{naksatraAnlami(v.ay.naksatra.no)}</p>
+            <small>{t("Ruled by {0}. The 27 lunar mansions describe the Moon's mood and your instincts.", dasaAdi(v.ay.naksatra.efendi))}</small>
+          </div>
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Your life periods (dashas)")}</h2></div>
+          {#if v.dasa}
+            <div class="yuzey ozel-kart vurgulu">
+              <span class="ust-yazi">{t("Now")}</span>
+              <h3 class="h3">{t("{0} period", dasaAdi(v.dasa.efendi))}</h3>
+              <p>{t("A chapter of {0}.", dasaAnlami(v.dasa.efendi))}</p>
+              <small>{t("{0} to {1}", v.dasa.bas.getFullYear(), v.dasa.son.getFullYear())}{#if v.sonrakiDasa}{" · "}{t("Next: {0}", dasaAdi(v.sonrakiDasa.efendi))}{/if}</small>
+            </div>
+          {/if}
+          <ol class="satirlar yuzey dasalar">
+            {#each dasaListesi as d (d.bas.getTime())}
+              {const su = $derived(d.bas.getTime() <= simdi && simdi < d.son.getTime())}
+              <li class={{ su, gecti: d.son.getTime() <= simdi }}>
+                <span class="yillar">{d.bas.getFullYear()}–{d.son.getFullYear()}</span>
+                <span class="dolgu"><b>{dasaAdi(d.efendi)}</b><small>{dasaAnlami(d.efendi)}</small></span>
+              </li>
+            {/each}
+          </ol>
+        </section>
+      {:else if bolum === "cin"}
+        {const yilSutunu = $derived(k.cin.sutun)}
+        {const usta = $derived(gunUstasiAnlami(k.bazi.gunUstasi.gok))}
+        <section class="cin-kahraman yuzey">
+          <span class="hanzi-buyuk" aria-hidden="true">{yilSutunu.hanzi}</span>
+          <span class="ust-yazi">{t("Chinese zodiac · {0}", k.cin.yil)}</span>
+          <h2 class="h2">{t("{0} {1}", t(bas(yilSutunu.element)), t(bas(yilSutunu.hayvan)))}</h2>
+          <p>{hayvanAnlami(yilSutunu.hayvan)} {t("{0} adds {1}.", t(bas(yilSutunu.element)), cinElementAnlami(yilSutunu.element))}</p>
+          <small>{t("Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.")}</small>
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Four Pillars (BaZi)")}</h2></div>
+          <div class="sutunlar">
+            {#each sutunlar as s (s.ad)}
+              <div class={["yuzey", "sutun", { usta: s.usta }]}>
+                <span class="sutun-ad">{s.ad}</span>
+                {#if s.s}
+                  <span class="hanzi" style:color={EL_RENK[s.s.element]}>{s.s.hanzi[0]}</span>
+                  <small>{s.s.yang ? t("Yang") : t("Yin")} {t(bas(s.s.element))}</small>
+                  <span class="hanzi" style:color={EL_RENK[dalEl(s.s)]}>{s.s.hanzi[1]}</span>
+                  <small>{t(bas(s.s.hayvan))}</small>
+                {:else}
+                  <span class="hanzi soluk-yazi">?</span>
+                  <small>{t("Needs time")}</small>
+                {/if}
+              </div>
+            {/each}
+          </div>
+          <div class="yuzey ozel-kart vurgulu">
+            <span class="ust-yazi">{t("Your Day Master")}</span>
+            <h3 class="h3">{t("{0} {1}", k.bazi.gunUstasi.yang ? t("Yang") : t("Yin"), t(bas(k.bazi.gunUstasi.element)))} · {usta.imge}</h3>
+            <p>{usta.anlam}</p>
+            <small>{t("In BaZi, the Day Master is you. Korean Saju (사주) reads the same four pillars.")}</small>
+          </div>
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Five elements")}</h2></div>
+          <div class="yuzey denge">
+            {#each CIN_ELEMENTLERI as e (e)}
+              <div class="cubuk-satir">
+                <span>{t(bas(e))}</span>
+                <span class="cubuk"><i style:width="{(k.bazi.elementler[e] / elementToplam) * 100}%" style:background={EL_RENK[e]}></i></span>
+                <b>{k.bazi.elementler[e]}</b>
+              </div>
+            {/each}
+            <p class="denge-not">{t("Counted from the stems and branches of your pillars. Elements you have little of are often the ones you seek out.")}</p>
+          </div>
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Nine Star Ki")}</h2></div>
+          <div class="yuzey ozel-kart">
+            <span class="ust-yazi">{DOKUZ_YILDIZ_KANJI[k.dokuzYildiz.yil]} · {t("Month star {0}", k.dokuzYildiz.ay)}</span>
+            <h3 class="h3">{dokuzYildizAnlami(k.dokuzYildiz.yil).split(":")[0]}</h3>
+            <p>{dokuzYildizAnlami(k.dokuzYildiz.yil).split(":").slice(1).join(":").trim()}</p>
+            <small>{t("A Japanese system built on the magic square of the I Ching. Your year star is your core nature.")}</small>
+          </div>
+        </section>
+      {:else}
+        {const s = $derived(k.sayilar)}
+        {const maya = $derived(mayaAnlami(k.maya.isaret))}
+        {const tay = $derived(tayAnlami(k.tay))}
+        {const kelt = $derived(keltAnlami(k.kelt))}
+        <section class="bolum ilk">
+          <div class="bolum-baslik"><h2>{t("Numerology")}</h2></div>
+          <div class="yuzey ozel-kart vurgulu">
+            <span class="ust-yazi">{t("Life Path")}</span>
+            <span class="buyuk-sayi">{s.yasamYolu}</span>
+            <p>{sayiAnlami(s.yasamYolu)}</p>
+          </div>
+          <ul class="satirlar yuzey">
+            <li>
+              <span class="glif">{s.dogumGunu}</span>
+              <span class="dolgu"><b>{t("Birthday number")}</b><small>{sayiAnlami(s.dogumGunu)}</small></span>
+            </li>
+            {#if s.ad}
+              <li><span class="glif">{s.ad.ifade}</span><span class="dolgu"><b>{t("Expression")}</b><small>{sayiAnlami(s.ad.ifade)}</small></span></li>
+              <li><span class="glif">{s.ad.ruh}</span><span class="dolgu"><b>{t("Soul Urge")}</b><small>{sayiAnlami(s.ad.ruh)}</small></span></li>
+              <li><span class="glif">{s.ad.kisilik}</span><span class="dolgu"><b>{t("Personality")}</b><small>{sayiAnlami(s.ad.kisilik)}</small></span></li>
+            {:else}
+              <li>
+                <span class="glif"><Simge ad="kalem" boyut={16} /></span>
+                <button class="dolgu metin" onclick={() => git("kurulum")}><b>{t("Add your birth name")}</b><small>{t("Your full name at birth unlocks your Expression, Soul Urge and Personality numbers.")}</small></button>
+              </li>
+            {/if}
+          </ul>
+        </section>
+
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Around the world")}</h2></div>
+          <ul class="satirlar yuzey">
+            <li>
+              <span class="glif kucuk-yazi">{k.maya.ton}</span>
+              <span class="dolgu"><b>{t("Maya day sign: {0} {1}", k.maya.ton, maya.ad)}</b><small>{maya.anlam} {t("From the 260-day Tzolk'in calendar.")}</small></span>
+            </li>
+            <li>
+              <span class="glif renk" style:background={TAY_RENK[k.tay]} aria-hidden="true"></span>
+              <span class="dolgu"><b>{t("Thai birthday color: {0}", tay.renk)}</b><small>{t("Born on a {0}. In Thailand, people wear their birthday color for luck.", tay.gun)}</small></span>
+            </li>
+            <li>
+              <span class="glif"><Simge ad="yaprak" boyut={17} /></span>
+              <span class="dolgu"><b>{t("Celtic tree: {0}", kelt.ad)}</b><small>{kelt.anlam} {t("A modern tree calendar (Robert Graves, 1948).")}</small></span>
+            </li>
+          </ul>
+        </section>
+      {/if}
+
+      <section class="bolum">
+        <button class="cagri yuzey vurgu-cagri" onclick={() => hazirlikAc("harita")}>
+          <Simge ad="sohbet" boyut={24} />
+          <span class="dolgu"><b>{t("Talk it through with {0}", rehber.ad)}</b><small>{t("A live voice reading of your chart. Ask about love, work or what's ahead this year.")}</small></span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+        <button class="cagri yuzey" onclick={() => git("gokyuzu")}>
+          <Simge ad="gokyuzu" boyut={24} />
+          <span class="dolgu"><b>{t("The sky the night you were born")}</b><small>{t("Your personal star map, ready to share.")}</small></span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      </section>
+      <p class="eglence-notu">{t("Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.")}</p>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .bas {
+    padding-top: 22px;
+  }
+  .bas .h1 {
+    margin-top: 6px;
+  }
+  .dogum {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 6px;
+    color: var(--ikincil);
+    font-size: 14.5px;
+    text-align: start;
+  }
+  .bos {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .bos :global(svg) {
+    color: var(--vurgu-yazi);
+  }
+  .bos p {
+    color: var(--ikincil);
+    line-height: 1.55;
+  }
+  .bos .dugme {
+    margin-top: 6px;
+  }
+  .bolumler {
+    display: grid;
+    width: 100%;
+    margin-top: 18px;
+  }
+  .bolumler button {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+  .cark-alani {
+    margin-top: 20px;
+  }
+  .orta {
+    text-align: center;
+  }
+  .uclu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .uclu-kart {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    padding: 13px 12px;
+  }
+  .uclu-kart b {
+    font-family: var(--baslik);
+    font-size: 19px;
+    font-weight: 540;
+    line-height: 1.2;
+  }
+  .uclu-kart b .isaret {
+    color: var(--vurgu-yazi);
+  }
+  .uclu-kart small {
+    color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .uclu-kart .anahtar-sozler {
+    color: var(--murekkep);
+  }
+  .yer {
+    color: var(--ikincil);
+    font-weight: 560;
+  }
+  .cip.geri {
+    min-height: 26px;
+    padding: 3px 9px;
+    background: var(--uyari-zemin);
+    color: var(--uyari);
+    font-size: 12.5px;
+  }
+  .glif.eksen {
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .glif.aci.uyumlu {
+    background: color-mix(in srgb, #6f9be0 22%, transparent);
+    color: #8fb2ea;
+  }
+  .glif.aci.gergin {
+    background: color-mix(in srgb, #d9695a 22%, transparent);
+    color: #e8897c;
+  }
+  .denge {
+    display: grid;
+    gap: 10px;
+    padding: 15px;
+  }
+  .cubuk-satir {
+    display: grid;
+    grid-template-columns: 64px 1fr 22px;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 640;
+  }
+  .cubuk-satir b {
+    text-align: end;
+  }
+  .cubuk {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--keten);
+  }
+  .cubuk i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--vurgu);
+  }
+  .cubuk i.el-fire {
+    background: #d9604c;
+  }
+  .cubuk i.el-earth {
+    background: #b99257;
+  }
+  .cubuk i.el-air {
+    background: #8fb2ea;
+  }
+  .cubuk i.el-water {
+    background: #4f7fc4;
+  }
+  .denge-not {
+    margin-top: 4px;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tanitim {
+    margin-top: 20px;
+    color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .kutular {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .kutu {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 13px 12px;
+  }
+  .kutu .ust-yazi {
+    font-size: 11px;
+  }
+  .kutu b {
+    font-family: var(--baslik);
+    font-size: 18px;
+    font-weight: 540;
+    line-height: 1.2;
+  }
+  .vurgulu {
+    border-color: var(--vurgu);
+    background: var(--vurgu-zemin);
+  }
+  .ozel-kart {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 16px;
+  }
+  .bolum-baslik + .ozel-kart {
+    margin-top: 0;
+  }
+  .ozel-kart p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .ozel-kart small {
+    color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .dasalar {
+    margin-top: 10px;
+  }
+  .dasalar li.gecti {
+    opacity: 0.55;
+  }
+  .dasalar li.su {
+    background: var(--vurgu-zemin);
+  }
+  .yillar {
+    flex: 0 0 86px;
+    padding-top: 2px;
+    color: var(--ikincil);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+  .cin-kahraman {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 20px 18px;
+    overflow: hidden;
+  }
+  .cin-kahraman p {
+    max-width: 30ch;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .cin-kahraman small {
+    color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .hanzi-buyuk {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 14px;
+    color: var(--vurgu-yazi);
+    font-size: 54px;
+    line-height: 1;
+    opacity: 0.35;
+  }
+  .sutunlar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sutun {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 11px 4px 12px;
+    text-align: center;
+  }
+  .sutun.usta {
+    border-color: var(--vurgu);
+    background: var(--vurgu-zemin);
+  }
+  .sutun-ad {
+    margin-bottom: 4px;
+    color: var(--ikincil);
+    font-size: 12px;
+    font-weight: 720;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hanzi {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .sutun small {
+    color: var(--ikincil);
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  .ilk {
+    margin-top: 22px;
+  }
+  .buyuk-sayi {
+    color: var(--vurgu-yazi);
+    font-family: var(--baslik);
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .ozel-kart + .satirlar {
+    margin-top: 10px;
+  }
+  .glif.renk {
+    border: 1px solid var(--cizgi);
+  }
+  .glif.kucuk-yazi {
+    font-size: 14px;
+    font-weight: 750;
+  }
+  .metin {
+    text-align: start;
+    color: var(--murekkep);
+  }
+  .vurgu-cagri {
+    border-color: var(--vurgu);
+  }
+</style>

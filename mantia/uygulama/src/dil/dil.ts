@@ -108,7 +108,7 @@ export function tb(kaynak: string, ...args: (string | number | null | undefined)
   return s.replace(/&lt;(\/?)b&gt;/g, "<$1b>");
 }
 
-const SOZLUKLER = import.meta.glob<{ default: Record<string, string | Record<string, string>> }>("../diller/*.json");
+const SOZLUKLER = import.meta.glob<{ default: Record<string, string | Record<string, string>> }>(["../diller/*.json", "!../diller/kaynak.json"]);
 
 /** Sözlüğü uygulamayla gelen diller (seçim listesi): İngilizce hep var. */
 export const dilSecenekleri = () => DILLER.filter((d) => d.kod === "en" || `../diller/${d.kod}.json` in SOZLUKLER);

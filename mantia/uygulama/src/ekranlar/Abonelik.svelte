@@ -1,5 +1,216 @@
 <script lang="ts">
+  // Abonelik: ücretsiz ile Plus ve Pro'nun karşılaştırması, mağazadaki planlar (Teklif) ya da mevcut planın
+  // yönetimi. FTC dersleri Teklif'te: fiyat ve yenilenme düğmenin yanında, iptal tek dokunuşla mağazada.
+  // Pennsylvania ve Baltimore'da ücretli bölüm kapalıdır; orada yalnız açıklama gösterilir.
   import { t } from "../dil/dil";
+  import { abonelikYonet, aboneMi, durum, geri, panelAc, planAdi, satisMumkun, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { tarihYaz } from "../cekirdek/yardimci";
+  import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Teklif from "../tasarim/bilesenler/Teklif.svelte";
+  import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+
+  const plusDk = $derived(durum.planlar?.plus_dk ?? 30);
+  const proDk = $derived(durum.planlar?.pro_dk ?? 90);
+  const kalanDk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? 0) / 60)));
+  const denemeDk = $derived(Math.max(1, Math.round((durum.hak_sn ?? 180) / 60)));
+
+  const satirlar = $derived([
+    { ad: t("Live readings with your guide"), ucretsiz: t("{0} min to try", denemeDk), plus: t("{0} min a month", plusDk), pro: t("{0} min a month", proDk) },
+    { ad: t("Daily reading"), ucretsiz: t("By sign"), plus: t("Personal"), pro: t("Personal") },
+    { ad: t("Compatibility"), ucretsiz: t("Basics"), plus: t("Full readings"), pro: t("Full readings") },
+    { ad: t("Western, Vedic and Chinese charts"), ucretsiz: "✓", plus: "✓", pro: "✓" },
+    { ad: t("Star map and journal"), ucretsiz: "✓", plus: "✓", pro: "✓" },
+  ]);
 </script>
 
-<div class="ekran sekmeli"><div class="icerik"><h1 class="h1">Abonelik</h1></div></div>
+<div class="ekran abonelik">
+  <header class="ust-cubuk">
+    <button class="ikon-dugme" aria-label={t("Close")} onclick={geri}><Simge ad="kapat" /></button>
+    <span class="ust-baslik">{aboneMi() ? planAdi(durum.plan) : t("Mantia Plus")}</span>
+    <span class="ikon-dugme" aria-hidden="true"></span>
+  </header>
+
+  <div class="sahne">
+    <Yildizlar adet={70} tohum={7} />
+    <div class="sahne-icerik icerik">
+      <p class="ust-yazi">{t("Your guide, every month")}</p>
+      <h1 class="h1">{aboneMi() ? t("Thanks for being here.") : t("See more of your sky.")}</h1>
+    </div>
+  </div>
+
+  <div class="icerik govde">
+    {#if aboneMi()}
+      <section class="plan yuzey">
+        <span class="ust-yazi">{planAdi(durum.plan)}</span>
+        <b class="kalan">{kalanDk} <span>{t("min")}</span></b>
+        <small>{t("Live reading time left.")}{durum.yenilenme ? " " + t("Renews on {0}.", tarihYaz(durum.yenilenme)) : ""}</small>
+        <div class="plan-eylem">
+          {#if satisMumkun()}<button class="dugme" onclick={() => panelAc("dakika")}><Simge ad="arti" boyut={18} />{t("Add minutes")}</button>{/if}
+          <button class="dugme ikincil" onclick={abonelikYonet}>{t("Manage or cancel")}<Simge ad="disari" boyut={17} /></button>
+        </div>
+      </section>
+    {:else}
+      <ul class="faydalar">
+        <li><span class="glif" aria-hidden="true"><Simge ad="kamera" boyut={18} /></span><span class="dolgu"><b>{t("Live readings by camera and voice")}</b><small>{t("Show your coffee cup, tea leaves, tarot cards or I Ching coins. Your guide reads them with you, knowing your chart.")}</small></span></li>
+        <li><span class="glif" aria-hidden="true"><Simge ad="bugun" boyut={18} /></span><span class="dolgu"><b>{t("A daily reading written for you")}</b><small>{t("From your own chart and today's transits, not just your Sun sign.")}</small></span></li>
+        <li><span class="glif" aria-hidden="true"><Simge ad="uyum" boyut={18} /></span><span class="dolgu"><b>{t("Full compatibility readings")}</b><small>{t("For your partner, a crush, friends and family.")}</small></span></li>
+      </ul>
+    {/if}
+
+    <section class="bolum">
+      <table class="karsilastir">
+        <thead>
+          <tr><th scope="col"><span class="gizli">{t("Feature")}</span></th><th scope="col">{t("Free")}</th><th scope="col">Plus</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          {#each satirlar as s (s.ad)}
+            <tr><th scope="row">{s.ad}</th><td>{s.ucretsiz}</td><td>{s.plus}</td><td>{s.pro}</td></tr>
+          {/each}
+        </tbody>
+      </table>
+    </section>
+
+    {#if !aboneMi()}
+      {#if ucretliKapali()}
+        <p class="bilgi yuzey" role="status"><Simge ad="bilgi" boyut={20} />{t("Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.")}</p>
+      {:else if satisMumkun()}
+        <div class="teklif-yer"><Teklif baslik={t("Choose your plan")} /></div>
+      {:else}
+        <p class="bilgi yuzey" role="status"><Simge ad="uyari" boyut={20} />{t("Plans can't be opened on this device right now. Please try again later.")}</p>
+      {/if}
+    {/if}
+
+    <p class="eglence-notu">{t("Readings are for reflection and entertainment, not advice. Your guide is an AI.")}</p>
+  </div>
+</div>
+
+<style>
+  .abonelik {
+    background: var(--kagit);
+  }
+  .ust-baslik {
+    flex: 1;
+    font-weight: 700;
+    text-align: center;
+  }
+  .sahne {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 0 30px;
+    background: var(--gok);
+    color: var(--gok-yazi);
+  }
+  .sahne-icerik {
+    position: relative;
+  }
+  .sahne .h1 {
+    max-width: 14ch;
+    margin-top: 8px;
+    color: var(--gok-yazi);
+  }
+  .govde {
+    padding-bottom: calc(36px + var(--alt));
+  }
+  .faydalar {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .faydalar li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+  .faydalar b {
+    font-size: 16px;
+  }
+  .plan {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 18px;
+  }
+  .kalan {
+    font-family: var(--baslik);
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+  .kalan span {
+    color: var(--ikincil);
+    font-family: var(--govde);
+    font-size: 17px;
+    font-weight: 650;
+  }
+  .plan small {
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .plan-eylem {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .plan-eylem .dugme {
+    display: flex;
+    gap: 8px;
+  }
+  .karsilastir {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .karsilastir th,
+  .karsilastir td {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--cizgi);
+    line-height: 1.35;
+    text-align: center;
+    vertical-align: top;
+  }
+  .karsilastir thead th {
+    color: var(--ikincil);
+    font-size: 12.5px;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .karsilastir tbody th {
+    padding-inline-start: 0;
+    font-weight: 640;
+    text-align: start;
+  }
+  .karsilastir td:nth-child(3),
+  .karsilastir thead th:nth-child(3) {
+    color: var(--vurgu-yazi);
+    font-weight: 700;
+  }
+  .gizli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .teklif-yer {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cizgi);
+  }
+  .bilgi {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 14px 15px;
+    color: var(--ikincil);
+    line-height: 1.5;
+  }
+  .bilgi :global(svg) {
+    flex: none;
+    color: var(--vurgu-yazi);
+  }
+</style>

@@ -1,3 +1,4 @@
+// metinler: değerler
 // I Ching (Yijing, Değişimler Kitabı): üç madeni parayla altı atış. Her atış bir çizgi: 6 değişen yin,
 // 7 yang, 8 yin, 9 değişen yang (yazı 3, tura 2 sayılır). Çizgiler alttan üste. Altıgram numarası King Wen
 // sırasıyla; değişen çizgiler varsa ikinci (dönüşen) altıgram da çıkar.

@@ -1,3 +1,4 @@
+// metinler: değerler
 // Tarot destesi: 22 büyük ve 56 küçük arkana. Kimlikler İngilizce (sunucudaki kart_kaydet aracıyla aynı);
 // ekranda görünen adlar t() ile çevrilir. Kart resmi gösterilmez: kullanıcı kendi destesini kameraya gösterir
 // ya da uygulama kart çeker (yalnız ad ve konum).
@@ -19,15 +20,19 @@ const BUYUK_AD: Record<string, string> = {
 const DERECE_AD: Record<string, string> = { ace: "Ace", two: "Two", three: "Three", four: "Four", five: "Five", six: "Six", seven: "Seven", eight: "Eight", nine: "Nine", ten: "Ten", page: "Page", knight: "Knight", queen: "Queen", king: "King" };
 const TAKIM_AD: Record<string, string> = { wands: "Wands", cups: "Cups", swords: "Swords", pentacles: "Pentacles" };
 
-/** Kartın İngilizce adı ("The Star", "Three of Cups"). */
+/** Kartın İngilizce adı ("The Star", "Three of Cups"); rehbere giden adlar bunlardır. */
 export function kartAdiEn(id: string): string {
   if (BUYUK_AD[id]) return BUYUK_AD[id];
   const m = /^([a-z]+)-of-([a-z]+)$/.exec(id);
   return m ? `${DERECE_AD[m[1]] ?? m[1]} of ${TAKIM_AD[m[2]] ?? m[2]}` : id;
 }
 
-/** Ekranda kart adı (çevrilir). */
-export const kartAdi = (id: string) => t(kartAdiEn(id));
+/** Ekranda kart adı (çevrilir). Küçük arkana parçalardan kurulur: çevirmen sırayı "{1} {0}" diye değiştirebilir. */
+export function kartAdi(id: string): string {
+  if (BUYUK_AD[id]) return t(BUYUK_AD[id]);
+  const m = /^([a-z]+)-of-([a-z]+)$/.exec(id);
+  return m ? t("{0} of {1}", t(DERECE_AD[m[1]] ?? m[1]), t(TAKIM_AD[m[2]] ?? m[2])) : id;
+}
 
 export type Acilim = "tek" | "uclu";
 export const ACILIM_KONUMLARI: Record<Acilim, string[]> = {

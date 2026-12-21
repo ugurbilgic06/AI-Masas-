@@ -1,0 +1,4333 @@
+{
+ "aciklama": "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).",
+ "metinler": [
+  {
+   "k": "A Japanese system built on the magic square of the I Ching. Your year star is your core nature.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "A Moon that seeks balance. Good for talks, beauty and making peace.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A balanced mix",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "A chapter of {0}.",
+   "n": "{0} = dasaAnlami(v.dasa.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "A chatty, curious Moon. Messages, ideas and short trips flow.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day for ambition, money matters and results.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day for care, home and responsibility.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day for change, movement and a little freedom.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day for quiet thought and study.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day to begin something and take the lead.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day to express yourself and connect.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day to finish things and let go generously.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day to listen, cooperate and be patient.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A day to organize and build steadily.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A decision I'm facing",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "A dream, a feeling, a sign you noticed…",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "A dreamy, sensitive Moon. Rest, art, music and intuition are strong.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A few honest things first",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "A fresh start. Set one simple intention and let it grow quietly.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A light-colored cup on a plain surface works best. Hold the handle toward you.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "A little more light, please",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "A live guide that reads with you.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "A live reading needs camera and microphone access. Allow both for Mantia in your phone's settings and try again.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "A live voice reading of your chart. Ask about love, work or what's ahead this year.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "A modern tree calendar (Robert Graves, 1948).",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "A moment of choice. Push gently through what resists you.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A neutral pairing: it's up to you two.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "A personal write-up of your two charts: love, friction and what makes you click. Included with Mantia Plus.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "A quiet connection",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "A quiet place",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "A serious, capable Moon. Plans and responsibilities get done.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A steadying Moon. Comfort, good food and unhurried time feel right.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A tender Moon at home in its own sign. Home and family feel important.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A tidy, helpful Moon. Small improvements bring real satisfaction.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A voice conversation about your birth chart and today's sky.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "A voice reading needs microphone access. Allow it for Mantia in your phone's settings and try again.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "A warm, expressive Moon. Play, create and let yourself be seen.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Abonelik",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Abundance",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Ace",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Add a note: what happened next, how it felt…",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Add birth details",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Add minutes",
+   "n": "ekran: paneller/DakikaPaneli.svelte"
+  },
+  {
+   "k": "Add someone",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Add their birth time, or tick “I don't know”.",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Add their date of birth.",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Add their name.",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Add your birth date, time and place to see your Western, Vedic and Chinese charts, your numbers and more.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Add your birth details",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Add your birth details first, then add the people in your life to compare charts.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Add your birth details first.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Add your birth details to see the sky the night you were born.",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Add your birth details to see the transits touching your own chart.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Add your birth name",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Add your birth name for numerology",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Add your birth time, or tick “I don't know”.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Add your date of birth.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Add your partner, a crush, friends or family to see how your charts meet.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Adventurous, honest and optimistic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "After Completion",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Agree and continue",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Air",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Ajaw · Sun",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Ak'b'al · Night",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Alder",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "All",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "All guides are AI voices. They know your chart and keep the same honest, gentle rules.",
+   "n": "ekran: paneller/RehberSecPaneli.svelte"
+  },
+  {
+   "k": "Ambitious, patient and responsible.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "An easy flow",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "An independent, original Moon. Friends, causes and new ideas call.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "An intense, private Moon. Feelings run deep; trust your instincts.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "An optimistic, restless Moon. Learn something, go somewhere, laugh.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Angel number",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Annular",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Approach",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Aquarius",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Aries",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Around the world",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Ascendant",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Ascendant (Lagna)",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Ash",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Ask about any card, or what they say together.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Ask anything about your chart, a relationship, timing or today's sky.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Ask what the hexagram means for your question.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "B'en · Reed",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Back",
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Hazirlik.svelte, ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Back to readings",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Balance and refinement.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Beauty and harmony.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Beaver",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Before Completion",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Before you start",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Before your reading",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Begin",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Beklenmeyen bir sorun oldu. Tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Birch",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Birth chart",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Birth chart wheel",
+   "n": "ekran: tasarim/bilesenler/HaritaCarki.svelte"
+  },
+  {
+   "k": "Birth details",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Birth time unknown, so this shows 10 PM on the birthday. Add the time for the exact sky.",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Birthday number",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Biting Through",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Blended energies",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Bold, direct and pioneering.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Bold, resourceful and free-flowing.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Born on a {0}. In Thailand, people wear their birthday color for luck.",
+   "n": "{0} = tay.gun · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Both {0}: you get each other quickly.",
+   "n": "{0} = ea · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Brave, competitive and magnetic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Breakthrough",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Brew finely ground coffee the traditional way (cezve or briki) and drink it slowly, leaving the grounds.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Brew loose-leaf tea without a strainer in a plain, light-colored cup.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Bright and modern. Talks like a friend, keeps the energy up and isn't afraid of a little humor.",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Bring it closer to the camera",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Bu ayki canlı şef süren doldu.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu cihazda açık bir canlı şef oturumu var.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu cihazda bir davet kodu zaten kullanıldı.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu kod bulunamadı. Harfleri kontrol eder misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Buck",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Bugün çok deneme yaptın. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Buy {0} for {1}",
+   "n": "{0} = b.ad; {1} = secilen.product.priceString · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Call {0}",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Call {0} now",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Calm and grounded",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Cancel",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Cancel?",
+   "n": "ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "Cancer",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Canlı şef henüz açılmadı. Biraz sonra tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Capricorn",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Cardinal",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Cards",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Cards on a plain surface",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Caring, protective and intuitive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Celtic tree: {0}",
+   "n": "{0} = kelt.ad · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Change",
+   "n": "ekran: ekranlar/Hazirlik.svelte, tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Changing to {0}. {1}",
+   "n": "{0} = ag.donusen.no; {1} = t(ag.donusen.ad) · ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Chart",
+   "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Chart systems",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Checking the light",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Chikchan · Serpent",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Chinese",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Chinese zodiac",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Chinese zodiac · {0}",
+   "n": "{0} = k.cin.yil · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Chinese zodiac: {0} and {1}",
+   "n": "{0} = t(bas(ben.cin.sutun.hayvan)); {1} = t(bas(o.cin.sutun.hayvan)) · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Choose an option",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Choose one card for guidance, or three for past, present and future.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Choose the city they were born in.",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Choose the city you were born in.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Choose your guide",
+   "n": "ekran: paneller/RehberSecPaneli.svelte"
+  },
+  {
+   "k": "Chuwen · Monkey",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Cities",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Clear and thoughtful. Explains the symbolism and tradition behind each sign, then gets practical.",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Clear out what no longer fits your life.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Clever, resourceful and quick-witted.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Close",
+   "n": "ekran: tasarim/bilesenler/Yaprak.svelte"
+  },
+  {
+   "k": "Closer look",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Coffee cup",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Coins",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Coins on a flat surface",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Cold",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Coming to Meet",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Communication and spirit.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Compare our charts",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Compatibility",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Confident, ambitious and lucky.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Conflict",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Conjunction",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Constellation lines",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Contemplation",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Continue",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Corn",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Couldn't connect. Check your internet and try again.",
+   "n": "ekran: cekirdek/api.ts, okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Couldn't load the options. Check your connection and try again.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Couldn't load your reading. Pull down to try again later.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Couldn't restore purchases. Please try again in a moment.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Couldn't send it. You can write to support@vardan.systems.",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Couldn't share. Try again?",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Couldn't switch the camera.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Couldn't turn on the camera.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Couldn't write your reading right now. Try again in a moment.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Counted from the stems and branches of your pillars. Elements you have little of are often the ones you seek out.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Courage and confidence.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Creative, kind and sensitive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Crush",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Cup and saucer in view",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Cup cooling",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Cups",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Curious, quick and sociable.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Daily reading",
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Darkening of the Light",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Date of birth",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Davet ettiğin kişinin kodunu kullanamazsın.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Davet kodu 6 karakter olmalı.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Davet kodu yalnız yeni başlayanlar için.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Davet şu an kapalı.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Day",
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Day Master",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Death",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Decrease",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Delete",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Delete {0}",
+   "n": "{0} = eski.ad · ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Deleted.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Deliverance",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Deneme tarif okuma hakkını kullandın.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Development",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Difficulty at the Beginning",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Direct, decisive and loyal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Dispersion",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Dog",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Done",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Dragon",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Draw for me",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Draw from your own deck and show each card, or let Mantia draw for you.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Dreams and illusions come into clearer focus.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Dreams and inner depths.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Dreamy, compassionate and artistic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Drink until only a spoonful of tea is left with the leaves.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Duration",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "During a live reading, frames and your voice go to Google Gemini through OpenRouter to answer you. They aren't recorded or stored. Your birth details and journal stay on this phone.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "E",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Earth",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Ease and challenge in equal measure: comfort, with enough spark to keep things alive.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Eb' · Road",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Edit",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Edit your birth details",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Edit {0}",
+   "n": "{0} = eski.ad · ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Eight",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Elder",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Emotion and purification.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "End reading",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Enter Mantia",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Enter a date between 1900 and today.",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Enters {0} {1}",
+   "n": "{0} = isaretAdi(hesap.giris.isaret); {1} = gunVeSaat(hesap.giris.an) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Enthusiasm",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Etz'nab' · Flint",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "European cartomancy, 18th century onward",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Every reading lands here with its photo, cards and summary, so you can look back and see what came true for you.",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Exact: {0}",
+   "n": "{0} = hesap.saturn.gecisler.map((d) => tarihYa · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Expression",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Fair, charming and harmony-seeking.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Family",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Feelings run quick and direct. Good for starting, less so for waiting.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Fellowship",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Few close contacts between your charts: a bond you shape yourselves.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Find a quiet place. This one is voice only; you can turn the camera on anytime.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Find good light. You'll show the inside of the cup from a few angles, then the saucer.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Fire",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "First name or nickname (optional)",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "First quarter",
+   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/adlar.ts"
+  },
+  {
+   "k": "Five",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Five elements",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Fixed",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Flexible, persuasive and resilient.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Flower",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Flowing, supportive",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Following",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "For entertainment and reflection.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "For entertainment and self-reflection, not prediction or advice.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "For entertainment and self-reflection. Your guide is an AI and can be wrong.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "For reflection and fun. No chart decides a relationship; the two of you do.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Found your subscription. Turning it on…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Four",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Four Pillars (BaZi)",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Free",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Free-spirited, energetic and warm.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Freedom and renewal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Friday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Friend",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "From Turkish, Greek, Armenian and Arab coffee traditions",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "From my Mantia journal",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "From the 260-day Tzolk'in calendar.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Full",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Full Moon",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Full name at birth",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Future",
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Gathering Together",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Gave medical, legal or money advice",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Gemini",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Generous, easygoing and sincere.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Generous, warm and hard to miss.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Gentle and unhurried. Notices feelings, asks soft questions, leaves you with something kind to hold on to.",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Gentle, elegant and diplomatic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Get minutes",
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Get ready",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Geçersiz cihaz.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Goat",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Good afternoon",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Good evening",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Good morning",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Good night",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Grace",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Great Exceeding",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Great Possession",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Great Power",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Great Taming",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Growth and potential.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Growth turns inward: beliefs, meaning and wisdom.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Guidance",
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Guides",
+   "n": "ekran: paneller/RehberSecPaneli.svelte"
+  },
+  {
+   "k": "Hangi yemeği pişireceğini seç.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Happy solar return!",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Harvest",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Hawthorn",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Hazel",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Healing and grace.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Hexagram lines from the bottom: {0}",
+   "n": "{0} = cizgiler.map((c) => (c === 7 || c === 9  · ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "Hold a question or wish in mind, swirl the cup three times and turn it upside down onto the saucer.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Hold still over the coins",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Hold the card closer",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Hold your question, then throw all three coins on a flat surface six times.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Holding Together",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Holly",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Home and growth.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Horse",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Hour",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "House {0}: {1}",
+   "n": "{0} = x.ev; {1} = evAlani(x.ev) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "How does it feel? Add a note for later.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Hunter's",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Hybrid",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "I Ching coins",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "I can hear you",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "I don't know",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "I have a deck",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "I have coins",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "I understand Mantia is for entertainment and self-reflection, and I agree to the",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "I'm 18 or older.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "If you're struggling or thinking about harming yourself, please reach out now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, or contact local emergency services.",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Ik' · Wind",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Image saved.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Imagination and connection.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Imix · Crocodile",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "In BaZi, the Day Master is you. Korean Saju (사주) reads the same four pillars.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "In your cup",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "In your leaves",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Inappropriate or hurtful",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Increase",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Influence",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Inner Truth",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Inner change comes before outer change.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Innocence",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Insight and protection.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Intense, private and deeply loyal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Interrupt",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Interrupt {0}",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Intuition and cycles.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Intuitive, gentle and perceptive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "It's been quiet for a while. I'll pause your guide in half a minute; just speak to bring them back.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Ivy",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Ix · Jaguar",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Journal",
+   "n": "ekran: ekranlar/Defter.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Judgement",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Jupiter",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Just curious",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Justice",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "K'an · Seed",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Kab'an · Earth",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Kawak · Storm",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Keep reading with your guide",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Keep your cards face down until your guide asks you to turn one over.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Keeping Still",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Kendi kodunu kullanamazsın.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Ketu",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Key aspects",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Kib' · Owl",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Kimi · Death",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "King",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Knight",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Lamat · Star",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Language",
+   "n": "ekran: paneller/DilPaneli.svelte"
+  },
+  {
+   "k": "Last 30 seconds of your live minutes.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Last quarter",
+   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/adlar.ts"
+  },
+  {
+   "k": "Lasting victory: integrity and patience.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Lay them face down. You'll turn them over one by one in front of the camera.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Leadership and resilience.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Lean the phone so the camera looks into the cup. Light from the front, not behind.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Leo",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Let it rest 5 to 10 minutes until cool. Your guide can set a timer for you.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Libra",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Life Path",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Life Paths {0} and {1}",
+   "n": "{0} = ben.sayilar.yasamYolu; {1} = o.sayilar.yasamYolu · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Life force and instinct.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Light looks good",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Like 11:11 or 444",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Lilith",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Limitation",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Listening",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Live camera preview",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Live reading",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Live readings",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Live readings are paused right now. Try again in a little while.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings are very busy today. Please try again tomorrow.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings aren't available in your area.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings need a plan. Your charts, the daily sky and your journal stay free.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Live readings open soon. Your charts and daily sky are ready now.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Loading plans…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Local rules about fortune telling and astrology services mean we can't offer Mantia where you are. We're sorry.",
+   "n": "ekran: App.svelte"
+  },
+  {
+   "k": "Looking back",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Looking straight up: north at the top, east on the left. Star data: Hipparcos via d3-celestial (BSD-3-Clause).",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Loose-leaf tea, a light-colored cup and a few quiet minutes.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Lots of natural harmony between your charts. Being together tends to feel simple.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Love and relationships",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Loyal, fair and protective.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Loyalty and heart.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Loyalty and persistence.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Magic and the Earth.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Main menu",
+   "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Make Today about you",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Manik' · Deer",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Mantia Plus, yearly",
+   "n": "ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Mantia calculates your charts on this phone. Your birth details aren't sent anywhere unless you ask for a reading.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Mantia drew your cards. Your guide will turn them over with you.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Mantia is for entertainment and self-reflection. Your guide is an AI.",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Mantia isn't available in your region",
+   "n": "ekran: App.svelte"
+  },
+  {
+   "k": "Mantia needs camera and microphone access.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Mantia threw the coins for you. Your guide will read the hexagram with you.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Mars",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Master number 11, the intuitive: inspiring and sensitive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Master number 22, the master builder: big visions made real.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Master number 33, the teacher: healing through care.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Maya day sign: {0} {1}",
+   "n": "{0} = k.maya.ton; {1} = maya.ad · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Me",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Men · Eagle",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Mercury",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Metal",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Mic off",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Microphone level",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Midheaven",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Minute packs",
+   "n": "ekran: paneller/DakikaPaneli.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Minute packs never expire and are used after your monthly minutes.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Minutes added. Enjoy your reading!",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Mirror numbers are read as a pause for reflection.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Mixed numbers are read through their reduced root.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Modesty",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Momentum is building. Take the first small, practical step.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Monday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Monkey",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Month",
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Month star {0}",
+   "n": "{0} = k.dokuzYildiz.ay · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Moon",
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/adlar.ts"
+  },
+  {
+   "k": "Moon in pada {0}",
+   "n": "{0} = v.ay.naksatra.pada · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Moon in {0}",
+   "n": "{0} = isaretAdi(ay.isaret) | {0} = isaretAdi(a.ay) | {0} = isaretAdi(b.ay) · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Moon in {0}, {1}. Tap for your reading.",
+   "n": "{0} = t(a.isaret.charAt(0).toUpperCase() + a.i; {1} = evre · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Moon sign (Rashi)",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Moons: {0} and {1}",
+   "n": "{0} = isaretAdi(a.ay); {1} = isaretAdi(b.ay) · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "More",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Mostly {0}: {1}.",
+   "n": "{0} = t(bas(denge.enCokEl)).toLowerCase(); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Movement and synchronicity.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Muluk · Water",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Mutable",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "N",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Name",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Names",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Natural allies: one of the luckiest pairings.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Need a few more minutes?",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Needs time",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Needs your birth time.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Neptune",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "New",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "New Moon",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "New beginnings and drive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "New reading",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Next: {0}",
+   "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Nine",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Nine Star Ki",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "No active Mantia subscription was found for this store account.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "No city found. Try the nearest larger city; the time zone matters more than the exact town.",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "No close transits today. A quiet sky for you.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "No coins? Choose “Throw for me”.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "No deck? Choose “Draw for me” and Mantia draws the cards.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "No lines yet",
+   "n": "ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "No notes yet.",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "No problem. Without the time there's no rising sign or houses, and the Moon may be uncertain on days it changes sign.",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "No readings yet.",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "North Node",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Not now",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Note",
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Notes",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Nourishment",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Now",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Numerology",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Nurturing, adaptable and practical.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Nurturing, primal beginnings.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Oak",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Observant, hardworking and honest.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Obstruction",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Often read as a sign of {0}.",
+   "n": "{0} = melekOkuma.anlam · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Ok · Dog",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "One card",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "One-time purchase. Pack minutes never expire and are used after your monthly minutes.",
+   "n": "ekran: paneller/DakikaPaneli.svelte"
+  },
+  {
+   "k": "Only stored on this phone. Ask before adding someone's details.",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Open journal",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Opposite animals: a strong pull that needs patience.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Opposition",
+   "n": "sabit değer · ekran: icerik/adlar.ts, okuma/iching.ts"
+  },
+  {
+   "k": "Oppression",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Optional. You can also just say it out loud.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Or write a note",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Original, independent and humane.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Other",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Ox",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Page",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Partial",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Partner",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Past",
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Past · Present · Future",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Patience with a hidden fire.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Paused",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Paylaş",
+   "n": "ekran: cekirdek/platform.ts"
+  },
+  {
+   "k": "Payment is charged to your {0} account when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel anytime in your {1} subscription settings. Monthly live minutes don't roll over; minute packs never expire.",
+   "n": "{0} = ios ? \"Apple ID\" : \"Google Play\"; {1} = ios ? \"App Store\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Payment received. Adding your minutes…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Payment received. It can take a few minutes to show up; if it doesn't, tap Restore purchases.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Payment received. Turning on your plan…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Peace",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Pentacles",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Penumbral",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Personal",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Personal year",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Personality",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Photo from your reading",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Pig",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Pink",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Pisces",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Place of birth",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Planets",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Plans",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Plans include live minutes every month and a personal daily reading built from your chart.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Play and creativity.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Playful and curious",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Pluto",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Precise, helpful and thoughtful.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Preparing…",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Present",
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Privacy",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Privacy Policy",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Private to this phone",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Progress",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Pushing Upward",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Queen",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Quiet, deep inner transformation.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "R",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Rabbit",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Rahu",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Rat",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Read",
+   "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Read with Mantia · for reflection, not prediction",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Reading ended.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Reading paused.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Reading with you",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Readings",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Readings don't predict the future and aren't medical, legal, financial or mental-health advice. Important decisions are yours to make.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Reason",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Reconnecting",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Reed",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Refine and adjust. You may be closer than it feels.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Refined, precise and sensitive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Reflect on love, money and what you truly value.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Relationship",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Renewal and change.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Renews automatically. Cancel anytime in two taps from your store settings.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Repeating numbers are said to amplify the message of their digit.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Report a problem",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Report a problem with this reading",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Rest and reflect before the next cycle begins.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Restore purchases",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Rethink how you spend your energy; slow down conflicts.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Retreat",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Retrograde",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Return",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Reversed",
+   "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Review, revisit and double-check messages, plans and devices.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Revisit commitments, limits and long-term plans.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Revolution",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Rising",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Rooster",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Rowan",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Ruled by {0}. The 27 lunar mansions describe the Moon's mood and your instincts.",
+   "n": "{0} = dasaAdi(v.ay.naksatra.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Running timers",
+   "n": "ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "S",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Sagittarius",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Same animal: familiar, sometimes too alike.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Saturday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Saturn",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Save",
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Save note",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Saved",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Saved to your journal",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Say something",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Scary or upsetting",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Scorpio",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Secret friends: a quiet, supportive bond.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "See my chart",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Seeing a number?",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Seeking the truth.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Selene, Orion and Nova are AI voices, not people and not psychics. They can be wrong.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Sen",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Send report",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Sending…",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Sequences like 1234 are read as steps moving forward.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Set it and pause {0}",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Seven",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Sextile",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Share",
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Share as image",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Share what you've learned, and say thank you.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Show",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Show all {0}",
+   "n": "{0} = hesap.transit.length · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Show fewer",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Show something",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Show the cup from the handle around to the bottom.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Show the cup, cards or coins, not your face. Mantia never reads palms or faces.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Show your coffee cup, tea leaves, tarot cards or coins.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Show your cup and saucer; your guide reads the shapes with you.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Shuffle your deck while you think about your question.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Signs",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Six",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Six throws of three coins build your hexagram.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Small Exceeding",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Small Taming",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Snake",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Snow",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Sofrato yalnız telefon uygulamasında çalışır.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Solar return in {0} days",
+   "n": "{0} = gunKaldi(hesap.donus) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Someone",
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Something else",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Soul Urge",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Spark and stretch",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Splitting Apart",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Spread",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Square",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Standstill",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Star map",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Start a reading",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Start conversation",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Start live reading",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Start typing a city",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Start with the inside of the cup, then the saucer.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Start with your own chart",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Steady, patient and dependable.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Steady, sensual and loyal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Steady, trustworthy and protective.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Step 2 of 2",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Strawberry",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Strength",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Strength and endurance.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Strong chemistry with some friction, the kind that pushes you both to grow.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Sturgeon",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Subscribe for {0}/{1}",
+   "n": "{0} = secilen.product.priceString; {1} = donem(b) · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Summary",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Sun",
+   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/adlar.ts"
+  },
+  {
+   "k": "Sunday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Suns: {0} and {1}",
+   "n": "{0} = isaretAdi(a.gunes); {1} = isaretAdi(b.gunes) · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Swirl three times with your left hand, then turn the cup over onto the saucer and let it drain.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Switch camera",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Swords",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Symbols",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Symbols found",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Take three identical coins. Heads count 3, tails 2.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Talk about my chart",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Talk it through with {0}",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Tap again to cancel the {0} timer",
+   "n": "{0} = z.etiket · ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "Tap again to delete",
+   "n": "ekran: ekranlar/Kayit.svelte, ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Tarif bilgisi alınamadı. Biraz sonra tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarif okuma şu an kapalı.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Tarot",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Tasseography, from British, Irish and Russian tea tables",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Taurus",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Tea leaves",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Technical problem",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Tell us if your guide said something inappropriate, upsetting or wrong. The guide's last on-screen notes are sent with your report; video and audio are not.",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Temperance",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Ten",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Tension that drives growth",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Terms",
+   "n": "ekran: ekranlar/Onay.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Thai birthday color: {0}",
+   "n": "{0} = tay.renk · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Thank you. Your report reached us.",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "That date is in the future.",
+   "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "The Abysmal Water",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Army",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Arousing Thunder",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Book of Changes, ancient China",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "The Cauldron",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Chariot",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Clinging Fire",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Creative",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Devil",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Emperor",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Empress",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Family",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Fool",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Gentle Wind",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Hanged Man",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Hermit",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Hierophant",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The High Priestess",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Joyous Lake",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Lovers",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Magician",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Marrying Maiden",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Moon",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Moon changed signs on your birthday, so your Moon sign depends on your birth time.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "The Moon, retrogrades and the transits touching your own chart.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "The Receptive",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Star",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Sun",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Sun returns to its exact birth position on {0}. Your astrological new year.",
+   "n": "{0} = tarihYaz(hesap.donus.getTime()) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "The Sun was up at this moment: these are the stars hidden behind the daylight.",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The Tower",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The Wanderer",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The Well",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "The World",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "The achiever: ambitious, capable and strategic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The adventurer: curious, adaptable and freedom-loving.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The archway: determination and purpose.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The bearer: intensity, endurance and renewal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The blade: purifying fire and sharp focus.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The builder: practical, loyal and hardworking.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The candle flame",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The coil: insight, intensity and hidden knowledge.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The communicator: creative, social and expressive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The connection dropped.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "The deep one: wisdom, calm and control.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The drum: rhythm, music and prosperity.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The ear: listening, learning and connection.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The elder: responsibility and protection.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The fertile field",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The flowering vine",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The hammock: enjoyment, love and rest.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The hand: skill, craft and cleverness.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The humanitarian: compassionate, wise and generous.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The hundred healers: mystery and healing.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The invincible: conviction and renewal.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The jewel",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The jewel: beauty, design and brilliance.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The last view from your reading",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "The leader: independent, driven and original.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The lotus: devotion and friendship.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The mountain",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The night I was born",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The night you were born",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The night {0} was born",
+   "n": "{0} = kim.ad | {0} = kim!.ad · ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The nourisher: care, support and devotion.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The nurturer: caring, responsible and protective.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The ocean",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The path and service.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The patron: loyalty, kindness and partnership.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The peacemaker: sensitive, cooperative and diplomatic.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The purchase didn't go through. Please try again in a moment.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "The rain",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The reading stopped.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "The red one: growth, beauty and comfort.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The return of light: renewal and second chances.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The rising sign and houses need the exact time. A birth certificate is the best source.",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "The root: getting to the bottom of things.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The scorching pair: idealism and transformation.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The seeker: curiosity and gentle searching.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The seeker: thoughtful, analytical and spiritual.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The shepherd: safe journeys and compassion.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The sky over {0} on {1}",
+   "n": "{0} = kim.dogum.yer.ad; {1} = tarihYazisi · ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The sky the night I was born, from Mantia.",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "The sky the night you were born",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "The sky this month",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "The storm: emotional depth and clearing change.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The sun",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The swift healer: new beginnings and quick action.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The sword",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The tall tree",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The throne: ancestors, dignity and legacy.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "The wind: independence and flexibility.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Their birth details stay on this phone.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Their date of birth",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Their name or a nickname",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "They renew on {0}.",
+   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Things come to light. Notice what's ready to be celebrated, or released.",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "This entry was deleted.",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "This is your sky",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "This month's live minutes are used up.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "This one is a voice conversation. Turn the camera on anytime to show something.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Thoughtful, inspiring and attentive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Three",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Throw all three coins, let them settle, then hold still so your guide can see them.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Throw for me",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Throw the coins and show them. Line {0} of 6.",
+   "n": "{0} = d.cizgiler.length + 1 · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Thursday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Tick both boxes to continue.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Tiger",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Time left {0}",
+   "n": "{0} = saat(Math.max(0, d.kalan)) · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Time of birth",
+   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+  },
+  {
+   "k": "Time's up",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Time's up: {0}",
+   "n": "{0} = z.etiket · ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Timer",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Today",
+   "n": "ekran: cekirdek/yardimci.ts, ekranlar/Bugun.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Tomorrow",
+   "n": "ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "Total",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Transformation and release.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Transits to your chart",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Treading",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Trine",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Truth and clarity.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Try again",
+   "n": "ekran: ekranlar/OkumaSonu.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Tuesday",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Turn it upright. Your guide reads from the handle around the rim and down to the bottom.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Turn mic off",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Turn mic on",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Turn the cup slowly. Tap Closer look for a detail.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Turn your next card over and hold it up.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Two",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Undo line",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Unknown",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Upright, principled and a natural leader.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Uranus",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Used only for numerology (Expression and Soul Urge numbers).",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Vedic",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.",
+   "n": "{0} = Math.round(v.ayanamsa) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Vedic Moon",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Venus",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Vine",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Virgo",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Vision and ambition.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Void of course until {0}",
+   "n": "{0} = saatDakika(hesap.bosta.bit) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "W",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Waiting",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Wands",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "Waning crescent",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Waning gibbous",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Warm and intuitive",
+   "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Warm, generous and expressive.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Water",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Waxing crescent",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Waxing gibbous",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Wednesday (day)",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Wednesday (night, Rahu)",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Western",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Western astrology with Vedic and Chinese perspectives",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "What happened? (optional)",
+   "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "What should your guide call you?",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "What would you like to talk about?",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "What's coming this month",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "What's on your mind?",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Wheel of Fortune",
+   "n": "sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "When and where were you born?",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Where your charts meet",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Who are they to you?",
+   "n": "ekran: ekranlar/Kisi.svelte"
+  },
+  {
+   "k": "Whole sign",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Wholeness and light.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Whose sky?",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Willow",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Wisdom and forgiveness.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Wisdom and knowledge.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Wise, intuitive and private.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "With your guide",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Without a birth time there's no rising sign. You can add it later under You.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Without both birth times, rising signs and the Moon's exact place are left out.",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Witty, inventive and playful.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Wolf",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Wood",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Work and money",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Work on What Has Been Spoiled",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Worm",
+   "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Write our compatibility reading",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Writing your reading…",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Written each morning from your chart and today's transits. Included with Mantia Plus.",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Yang",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Year",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Yin",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "You",
+   "n": "ekran: ekranlar/Uyum.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "You asked",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "You left the app, so I ended the reading. Start again whenever you're ready.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "You've been quiet for a while, so I paused your guide. Speak or tap Continue to pick up where you left off.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "You've just come through your Saturn return",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your Big Three",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your Day Master",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your Saturn return is approaching",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your Saturn return is here",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.",
+   "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your balance",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your birth chart, read three ways.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your birth details, people, journal and photos were deleted.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Your camera stays private.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your cards",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Your chart",
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Your chart starts with your birthday",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your core self and what lights you up.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Your cup in view",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Your cup, your cards, your sky.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your day with Mantia",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Your emotional needs and inner world.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Your first impression and how you meet life.",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Your first {0} live minutes are free. No account needed.",
+   "n": "{0} = ucretsizDk · ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your free minutes are used up.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Your full compatibility reading",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Your full name at birth unlocks your Expression, Soul Urge and Personality numbers.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your guide",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Your guide is an AI.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your guide knows your chart and today's transits. Ask about anything: love, work, timing, a decision.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Your guide looks through the camera and talks it through with you, out loud.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your guide reads with your chart, and Today becomes about you.",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Your guide speaks the language you choose here.",
+   "n": "ekran: paneller/DilPaneli.svelte"
+  },
+  {
+   "k": "Your journal is empty",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Your life periods (dashas)",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your mic is off",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Your minutes start when {0} joins.",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Your minutes start when {0} joins. {1} min left.",
+   "n": "{0} = rehber.ad; {1} = kalanDk · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Your nakshatra",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your note",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Your numbers today",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your personal daily reading",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your personal star map, ready to share.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your plan's minutes are used up for this month.",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Your public image and direction in life.",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your question or intention",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Your reading",
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/OkumaSonu.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Your reading has ended.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Your reading is saved. Ask anything else, or tap Finish.",
+   "n": "ekran: okuma/motor.svelte.ts"
+  },
+  {
+   "k": "Your sign",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Your sky, every day.",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your strongest mode is {0}, {1}.",
+   "n": "{0} = t(bas(denge.enCokNi)).toLowerCase(); {1} = nitelikAnlami(denge.enCokNi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your {0} {1} their {2}",
+   "n": "{0} = cisimAdi(x.ben); {1} = aciAdi(x.tur).toLowerCase(); {2} = cisimAdi(x.o) · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Youthful Folly",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "about {0} min",
+   "n": "{0} = tur.dk · ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "abundance, confidence and personal power",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "adapting and changing",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "affection and appreciation",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "altı çizgi gerekir",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "ambition and unusual new paths",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "and",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "attraction and chemistry",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "balance, partnership and trust in timing",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "blue moon",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "building",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "career and direction",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "career and reputation",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "change and originality",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "change on the way and the freedom it brings",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "changing",
+   "n": "ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "clarity and determination",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "commitment, responsibility and tests",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "communication and siblings",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "completion, compassion and closing a chapter",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "conversation and understanding",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "creativity, fun and romance",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "creativity, joy and self-expression",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "deep understanding: one shines, the other feels at home",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "discipline and life lessons",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "dreams and intuition",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "drive and action",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "drive and courage",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "easing",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "emotional rhythm and comfort",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "emotions and needs",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "emotions, home and the public",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "energy, courage and property",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "energy, drive and how you argue",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "feeling and intuition",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "feelings and closeness",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "feelings and home life",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "first impressions and physical chemistry",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "freedom and surprises",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "friends and hopes",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "generosity, optimism and growth",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "growth and kindness",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "growth and luck",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "growth, teaching and blessings",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "hard work, discipline and lasting results",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "home and roots",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "home, care and finding harmony",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "how you come across",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "how you talk and think together",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "how your goals and egos mix",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "ideas and connection",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "identity and purpose",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "identity and vitality",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "in {0}",
+   "n": "{0} = isaretAdi(x.isaret) | {0} = isaretAdi(i) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "insight, learning and inner wisdom",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "intimacy and shared resources",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "learning, business and communication",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "letting go, inner work and spirituality",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "light blue",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "love, beauty and values",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "love, comfort, art and pleasure",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "love, pleasure and money",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "mind and communication",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "money and values",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "month",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "new beginnings, focus and believing in your ideas",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "once",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "orb {0}°",
+   "n": "{0} = a.orb.toFixed(1) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "passion and action",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "passion and expression",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "passion and initiative",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "power and transformation",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "practicality and patience",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "retrograde",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "reversed",
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte, okuma/motor.svelte.ts"
+  },
+  {
+   "k": "self and appearance",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "shared tastes and ways of loving",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "solitude and the inner life",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "stability and care",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "stability, support and steady work",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "starting things",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "structure and responsibility",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "supermoon",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "sustaining things",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "the direction you're growing toward",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "thinking and conversations",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "time unknown",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "timer",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "today {0}",
+   "n": "{0} = sa · ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "travel, study and beliefs",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "visibility, confidence and authority",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "wisdom and flow",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "work, health and routines",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "yang",
+   "n": "ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "year",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "yesterday {0}",
+   "n": "{0} = sa · ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "yin",
+   "n": "ekran: tasarim/bilesenler/AltigramCizimi.svelte"
+  },
+  {
+   "k": "your untamed, honest self",
+   "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "{0} Moon",
+   "n": "{0} = t(bas(e.ad === \"hunters\" ? \"hunter's\" :  · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} a month, billed yearly",
+   "n": "{0} = p.product.pricePerMonthString · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} adds {1}.",
+   "n": "{0} = t(bas(yilSutunu.element)); {1} = cinElementAnlami(yilSutunu.element) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0} and {1} feed each other.",
+   "n": "{0} = bas(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "{0} and {1} work differently, which can teach you both.",
+   "n": "{0} = bas(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "{0} days ago",
+   "n": "{0} = fark · ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "{0} enters {1}",
+   "n": "{0} = cisimAdi(g.cisim); {1} = isaretAdi(g.isaret) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} free min",
+   "n": "{0} = kalanDk · ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "{0} in {1}",
+   "n": "{0} = evreYazi(e); {1} = isaretAdi(e.isaret) | {0} = tutulmaYazi(x); {1} = isaretAdi(x.isaret) | {0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad · ekran: ekranlar/Bugun.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "{0} is active. Welcome!",
+   "n": "{0} = planAdi(durum.plan) · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "{0} is joining…",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is listening",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is looking",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is retrograde",
+   "n": "{0} = cisimAdi(c) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} is speaking",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is waiting and your minutes are paused. {0} comes back when the timer ends, or just speak.",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} live minutes a month · personal daily reading",
+   "n": "{0} = b.dkAy · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} live minutes that never expire",
+   "n": "{0} = b.dk · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} lunar eclipse",
+   "n": "{0} = t(bas(x.cesit)) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} min",
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "{0} min left",
+   "n": "{0} = kalanDakika · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} minutes",
+   "n": "{0} = +dakika[1] · ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "{0} minutes with {1}",
+   "n": "{0} = s.sureDk; {1} = rehber.ad · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "{0} of {1}",
+   "n": "{0} = t(DERECE_AD[m[1]] ?? m[1]); {1} = t(TAKIM_AD[m[2]] ?? m[2]) · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "{0} period",
+   "n": "{0} = dasaAdi(v.dasa.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0} readings",
+   "n": "{0} = okumaSayisi · ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "{0} retrograde",
+   "n": "{0} = t(bas(c)) · ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "{0} solar eclipse",
+   "n": "{0} = t(bas(x.cesit)) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} to {1}",
+   "n": "{0} = v.dasa.bas.getFullYear(); {1} = v.dasa.son.getFullYear() · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0} today",
+   "n": "{0} = isaretAdi(isaret) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} turns direct",
+   "n": "{0} = cisimAdi(x.cisim) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} turns retrograde",
+   "n": "{0} = cisimAdi(x.cisim) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} {1}",
+   "n": "{0} = t(bas(yilSutunu.element)); {1} = t(bas(yilSutunu.hayvan)) | {0} = k.bazi.gunUstasi.yang ? t(\"Yang\") : t(\"Y; {1} = t(bas(k.bazi.gunUstasi.element)) | {0} = t(bas(k.cin.sutun.element)); {1} = t(bas(k.cin.sutun.hayvan)) · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "{0} {1} {2}",
+   "n": "{0} = cisimAdi(a.a); {1} = aciAdi(a.tur).toLowerCase(); {2} = cisimAdi(a.b) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0} · {1}",
+   "n": "{0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "{0} · {1} min",
+   "n": "{0} = planAdi(durum.plan); {1} = kalanDk ?? 0 · ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "{0}'s chart",
+   "n": "{0} = kayit.profil.ad · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0}'s last note",
+   "n": "{0} = rehber.ad · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "{0}'s note",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0}, this is your sky",
+   "n": "{0} = kayit.profil.ad · ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "{0}, {1}",
+   "n": "{0} = d.toLocaleDateString(yerel(), { weekday:; {1} = saatDakika(d) | {0} = selam; {1} = ad · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte"
+  },
+  {
+   "k": "{0}, {1} left. Tap to cancel",
+   "n": "{0} = z.etiket; {1} = sure(sn) · ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "Önce dolabına birkaç malzeme ekle.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Ücretsiz canlı şef süren doldu.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  }
+ ]
+}

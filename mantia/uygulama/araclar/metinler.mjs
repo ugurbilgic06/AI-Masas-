@@ -149,6 +149,28 @@ function anahtarlar() {
       gez(parse(kod, { modern: true }));
     }
   }
+  // Sabit değer listeleri: src/icerik altındaki .ts dosyaları ve ilk satırında "// metinler: değerler" yazan
+  // dosyalar (tarot ve I Ching adları). Ekran bunları t(DEGER[x]) diye çevirir; anahtar ya da içe aktarma
+  // yolu olmayan, harfle başlayan ve boşluk ya da büyük harf içeren her düz yazı alınır.
+  for (const f of dosyalar(SRC, [".ts"])) {
+    const kod = readFileSync(f, "utf8");
+    if (!f.includes(`${"/"}icerik${"/"}`) && !kod.startsWith("// metinler: değerler")) continue;
+    const kaynak = ts.createSourceFile("x.ts", kod, ts.ScriptTarget.ES2022, true);
+    const yer = relative(SRC, f);
+    const gez = (n) => {
+      if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) return;
+      if (ts.isStringLiteralLike(n)) {
+        const p = n.parent;
+        const anahtarMi = p && (ts.isPropertyAssignment(p) || ts.isPropertySignature(p)) && p.name === n;
+        const tipMi = p && ts.isLiteralTypeNode(p);
+        const elemanMi = p && ts.isElementAccessExpression(p) && p.argumentExpression === n;
+        const s = n.text;
+        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}]/u.test(s) && /[ A-Z']/.test(s) && !/^[a-z-]+$/.test(s)) ekle(s, "sabit değer", yer);
+      }
+      ts.forEachChild(n, gez);
+    };
+    gez(kaynak);
+  }
   // Sunucunun kullanıcıya gönderdiği iletiler (neden: "..."): uygulama ekranda t(neden) ile çevirir.
   const sunucu = ts.createSourceFile("worker.js", readFileSync(join(KOK, "..", "sunucu", "worker.js"), "utf8"), ts.ScriptTarget.ES2022, true);
   const sGez = (n) => {
