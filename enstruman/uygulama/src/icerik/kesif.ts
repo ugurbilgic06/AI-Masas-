@@ -114,7 +114,14 @@ export function suz(k: Katalog, s: Suzgec, sira: Siralama = "onerilen"): Enstrum
 }
 
 // ---------- raflar ----------
-export const tamOkul = (k: Katalog) => sirala(k.enstrumanlar.filter((e) => e.katman === "tam"));
+/** Dersli enstrümanlar talep sırasıyla (Google Trends): gitar her yerde ilk; Türkçede bağlama ikinci. */
+const TAM_SIRA = ["gitar", "piyano", "keman", "ukulele", "bas-gitar", "baglama"];
+const TAM_SIRA_TR = ["gitar", "baglama", "piyano", "keman", "ukulele", "bas-gitar"];
+export const tamOkul = (k: Katalog) => {
+  const sira = tr() ? TAM_SIRA_TR : TAM_SIRA;
+  const yer = (id: string) => (sira.indexOf(id) + 1 || 99);
+  return k.enstrumanlar.filter((e) => e.katman === "tam").sort((a, b) => yer(a.id) - yer(b.id));
+};
 export const yukselenler = (k: Katalog) => sirala(k.enstrumanlar.filter((e) => e.etiket.includes("yukselen")));
 export const bolgeSayisi = (k: Katalog, id: string) => k.enstrumanlar.filter((e) => e.bolge === id).length;
 export const aileSayisi = (k: Katalog, id: string) => k.enstrumanlar.filter((e) => e.aile === id).length;

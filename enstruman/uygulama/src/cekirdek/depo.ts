@@ -38,6 +38,8 @@ export type Ayar = {
   metronom?: number;
   /** Görünüm: açık (varsayılan) ya da koyu. Cihazın gece modu izlenmez. */
   gorunum?: "acik" | "koyu";
+  /** Günlük çalışma hedefi (dk, varsayılan 10). */
+  gunluk?: number;
 };
 
 export type Kayit = {

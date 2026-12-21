@@ -1,8 +1,10 @@
 <script lang="ts">
-  // Hesap: dil, nota adları, el, kulaklık, metronom sesi, gecikme, hocanın hafızası, canlı hoca hakkı, verileri silme.
+  // Hesap: plan ve dakikalar, ek dakika, geri yükleme, hocanın hafızası, dil, görünüm (açık/koyu), nota adları, el,
+  // kulaklık, metronom sesi, gecikme, gizlilik, koşullar, destek, verileri silme, sürüm.
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
-  import { SURUM, destekAdresi } from "../cekirdek/ortam";
+  import { SURUM, destekAdresi, yasalAdres } from "../cekirdek/ortam";
+  import * as magaza from "../cekirdek/magaza";
   import { sunucudaSil } from "../cekirdek/api";
   import { yereliSil } from "../cekirdek/depo";
   import { dk, tarihYaz } from "../cekirdek/yardimci";
@@ -15,6 +17,21 @@
   const ayar = $derived(ui.kayit.ayar);
   let silPaneli = $state(false);
   let siliniyor = $state(false);
+  let geriYukleniyor = $state(false);
+  const ekDk = $derived(Math.max(0, Math.floor((ui.durum.paket_sn ?? 0) / 60)));
+
+  async function geriYukle() {
+    if (geriYukleniyor) return;
+    geriYukleniyor = true;
+    if (!(await magaza.hazirla(ui.rcAnahtari, ui.kayit.cihaz))) {
+      ui.bildir(t("Mağazaya ulaşılamadı. Biraz sonra tekrar dene."));
+    } else {
+      const s = await magaza.geriYukle();
+      if (s === "bulundu") ui.bildir((await ui.planBekle()) ? t("Aboneliğin geri yüklendi.") : t("Aboneliğin bulundu, birkaç dakika içinde açılacak."));
+      else ui.bildir(s === "yok" ? t("Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene."));
+    }
+    geriYukleniyor = false;
+  }
 
   function degistir<K extends keyof typeof ui.kayit.ayar>(k: K, v: (typeof ui.kayit.ayar)[K]) {
     ui.kayit.ayar[k] = v;
@@ -50,10 +67,27 @@
     <section class="bolum">
       <h2 class="etiket bas">{t("Canlı hoca")}</h2>
       <div class="grup">
-        <div class="satir">
+        <button type="button" class="satir" onclick={() => ui.git({ ad: "abonelik" })}>
           <Simge ad="hoca" />
-          <span class="dolgu">{ui.durum.kalan_sn != null ? t("{0} hakkın var", dk(ui.durum.kalan_sn)) : t("Hak bilgisi alınamadı")}<small>{t("Ücretsiz deneme süresi. Abonelik yakında.")}</small></span>
-        </div>
+          <span class="dolgu"
+            >{ui.durum.kalan_sn != null ? t("{0} kaldı", dk(ui.durum.kalan_sn)) : t("Dakika bilgisi alınamadı")}<small
+              >{ui.aboneMi ? t("{0} aboneliği", magaza.planAdi(ui.durum.plan)) : t("Ücretsiz plan")}{#if ekDk > 0}{" · "}{t("{0} dk ek dakika", ekDk)}{/if}</small
+            ></span
+          >
+          <span class="ileri-yazi">{ui.aboneMi ? t("Yönet") : t("Planlar")}</span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+        {#if ui.satisMumkun}
+          <button type="button" class="satir" onclick={() => ui.git({ ad: "abonelik", ek: true })}>
+            <Simge ad="arti" />
+            <span class="dolgu">{t("Ek dakika al")}<small>{t("Tek seferlik, süresi dolmaz.")}</small></span>
+            <Simge ad="sag" boyut={18} />
+          </button>
+          <button type="button" class="satir" disabled={geriYukleniyor} onclick={geriYukle}>
+            <Simge ad="tekrar" />
+            <span class="dolgu">{geriYukleniyor ? t("Geri yükleniyor…") : t("Satın alımları geri yükle")}</span>
+          </button>
+        {/if}
         <button type="button" class="satir" role="switch" aria-checked={ayar.hafiza !== false} onclick={() => degistir("hafiza", ayar.hafiza === false)}>
           <span class="dolgu">{t("Hocanın hafızası")}<small>{t("Hoca seni hatırlasın diye kısa notlar alır. Notlar yalnız bu telefonda durur.")}</small></span>
           <span class={["anahtar", { acik: ayar.hafiza !== false }]}><i></i></span>
@@ -70,9 +104,22 @@
     </section>
 
     <section class="bolum">
-      <h2 class="etiket bas">{t("Çalış")}</h2>
+      <h2 class="etiket bas">{t("Görünüm ve dil")}</h2>
       <div class="grup">
         <DilDugmesi genis />
+        <div class="satir">
+          <span class="dolgu">{t("Görünüm")}</span>
+          <div class="segment" role="radiogroup" aria-label={t("Görünüm")}>
+            <button type="button" role="radio" class={{ sec: !ui.koyu }} aria-checked={!ui.koyu} onclick={() => ui.gorunumSec("acik")}>{t("Açık")}</button>
+            <button type="button" role="radio" class={{ sec: ui.koyu }} aria-checked={ui.koyu} onclick={() => ui.gorunumSec("koyu")}>{t("Koyu")}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h2 class="etiket bas">{t("Çalış")}</h2>
+      <div class="grup">
         <div class="satir">
           <span class="dolgu">{t("Nota adları")}</span>
           <div class="segment">
@@ -107,7 +154,15 @@
     <section class="bolum">
       <h2 class="etiket bas">{t("Gizlilik ve destek")}</h2>
       <div class="grup">
-        <p class="satir bilgi">{t("Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; sunucumuzda saklanmaz.")}</p>
+        <p class="satir bilgi">{t("Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.")}</p>
+        <button type="button" class="satir" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>
+          <span class="dolgu">{t("Gizlilik politikası")}</span>
+          <Simge ad="disari" boyut={18} />
+        </button>
+        <button type="button" class="satir" onclick={() => disAc(yasalAdres("kosullar", turkceMi()))}>
+          <span class="dolgu">{t("Kullanım koşulları")}</span>
+          <Simge ad="disari" boyut={18} />
+        </button>
         <button type="button" class="satir" onclick={() => disAc(destekAdresi(turkceMi()))}>
           <span class="dolgu">{t("Destek")}</span>
           <Simge ad="disari" boyut={18} />
@@ -133,6 +188,12 @@
 {/if}
 
 <style>
+  .ileri-yazi {
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
   .baslik {
     padding: 22px 0 4px;
   }

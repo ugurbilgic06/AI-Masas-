@@ -11,6 +11,9 @@
   import Ders from "./ekranlar/Ders.svelte";
   import Araclar from "./ekranlar/Araclar.svelte";
   import Hesap from "./ekranlar/Hesap.svelte";
+  import Koleksiyon from "./ekranlar/Koleksiyon.svelte";
+  import Test from "./ekranlar/Test.svelte";
+  import Abonelik from "./ekranlar/Abonelik.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
 
   onMount(() => {
@@ -44,6 +47,12 @@
   {#key `${ui.ekran.sekme}-${ui.ekran.enst}`}<Araclar sekme={ui.ekran.sekme} enst={ui.ekran.enst} />{/key}
 {:else if ui.ekran.ad === "hesap"}
   <Hesap />
+{:else if ui.ekran.ad === "koleksiyon"}
+  {#key JSON.stringify(ui.ekran.k)}<Koleksiyon k={ui.ekran.k} />{/key}
+{:else if ui.ekran.ad === "test"}
+  <Test ilk={ui.ekran.ilk} />
+{:else if ui.ekran.ad === "abonelik"}
+  <Abonelik ek={ui.ekran.ek} />
 {/if}
 
 {#if sekmeli}

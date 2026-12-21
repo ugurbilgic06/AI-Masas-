@@ -239,8 +239,7 @@ class Uygulama {
     disAc(await magaza.yonetimAdresi());
   }
 
-  // ---------- görünüm ----------
-  /** Açık tema varsayılan; koyu yalnız Hesap > Görünüm'den seçilir (cihazın gece modunu izlemez). */
+  // ---------- onay ----------
   /** Canlı hoca onayı güncel mi (18 yaş ve gizlilik; metin değişince sürüm artar, yeniden sorulur). */
   get onayli(): boolean {
     return !!this.kayit.yas && (this.kayit.onay_surum ?? 0) >= ONAY_SURUMU;
@@ -252,6 +251,8 @@ class Uygulama {
     this.kaydet();
   }
 
+  // ---------- görünüm ----------
+  /** Açık tema varsayılan; koyu yalnız Hesap > Görünüm'den seçilir (cihazın gece modunu izlemez). */
   get koyu(): boolean {
     return this.kayit.ayar.gorunum === "koyu";
   }
