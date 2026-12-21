@@ -1,59 +1,48 @@
 <script lang="ts">
-  // Enstrüman kartı. "buyuk": Keşfet rafları (görsel alanı, ad, köken, katman, zorluk); "satir": koleksiyon listesi.
-  // Görsel yokken ailenin renk alanı ve rozeti kullanılır; Tam okul kartları dolu renkle daha canlı durur.
+  // Enstrüman kartı. "buyuk": Keşfet rafları (ailenin renk alanında çizim, ad, köken, katman, zorluk);
+  // "satir": koleksiyon ve arama listesi (solda renk alanlı küçük resim). Telefonun iyi duyduğu enstrümanlarda ses dalgası.
   import { t } from "../../dil/dil";
   import { ui } from "../../cekirdek/uygulama.svelte";
   import { enstrumanAdi } from "../../icerik/katalog";
   import { koken, katmanRozeti, telefonDuyar, zorlukAdi } from "../../icerik/kesif";
   import type { Enstruman } from "../../icerik/tipler";
-  import EnstrumanRozeti from "./EnstrumanRozeti.svelte";
+  import EnstrumanResmi from "./EnstrumanResmi.svelte";
   import Simge from "./Simge.svelte";
 
   let { e, tur = "satir" }: { e: Enstruman; tur?: "buyuk" | "satir" } = $props();
   const tam = $derived(e.katman === "tam");
+  const rozet = $derived(tam ? "tam" : e.katman === "baslangic" ? "yakinda" : "");
   const ac = () => ui.git({ ad: "enstruman", id: e.id });
 </script>
 
 {#if tur === "buyuk"}
-  <button type="button" class={["kart-buyuk", { tam }]} style:--renk={`var(--aile-${e.aile}, var(--vurgu))`} onclick={ac}>
-    <span class="gorsel" aria-hidden="true">
-      <EnstrumanRozeti {e} boyut={68} />
-      {#if telefonDuyar(e)}<span class="duyar" title={t("Telefon dinler")}><Simge ad="mik" boyut={14} kalinlik={2.2} /></span>{/if}
-    </span>
+  <button type="button" class="kart kart-buyuk" onclick={ac}>
+    <span class="gorsel"><EnstrumanResmi {e} kivilcim={tam} olcek={0.8} /></span>
     <span class="bilgi">
-      <b class="ad">{enstrumanAdi(e)}</b>
+      <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{/if}</span>
       <small class="koken">{koken(ui.katalog, e)}</small>
-      <span class="rozet-satir">
-        <span class={["katman", e.katman]}>{katmanRozeti(ui.katalog, e)}</span>
-      </span>
+      <span class={["rozet", rozet]}>{katmanRozeti(ui.katalog, e)}</span>
+      <small class="zorluk">{t("Başlangıç: {0}", zorlukAdi(e.zorluk))}</small>
     </span>
   </button>
 {:else}
-  <button type="button" class={["kart-satir", { tam }]} style:--renk={`var(--aile-${e.aile}, var(--vurgu))`} onclick={ac}>
-    <EnstrumanRozeti {e} boyut={56} />
+  <button type="button" class="kart kart-satir" onclick={ac}>
+    <span class="kucuk-resim"><EnstrumanResmi {e} olcek={0.9} /></span>
     <span class="bilgi">
-      <b class="ad">{enstrumanAdi(e)}</b>
+      <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{/if}</span>
       <small class="koken">{koken(ui.katalog, e)}</small>
-      <span class="rozet-satir">
-        <span class={["katman", e.katman]}>{katmanRozeti(ui.katalog, e)}</span>
-        <span class="zorluk">{zorlukAdi(e.zorluk)}</span>
-        {#if telefonDuyar(e)}<span class="duyar-yazi" aria-label={t("Telefon dinler")}><Simge ad="mik" boyut={13} kalinlik={2.2} /></span>{/if}
+      <span class="alt-satir">
+        <span class={["rozet", rozet]}>{katmanRozeti(ui.katalog, e)}</span>
+        <small class="zorluk">{zorlukAdi(e.zorluk)}</small>
       </span>
     </span>
-    <Simge ad="sag" boyut={18} />
   </button>
 {/if}
 
 <style>
-  .kart-buyuk {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
+  .kart-buyuk,
+  .kart-satir {
     overflow: hidden;
-    border: 1px solid var(--cizgi);
-    border-radius: 22px;
-    background: var(--beyaz);
     color: var(--murekkep);
     text-align: start;
     transition: transform var(--hizli) var(--egri);
@@ -64,120 +53,110 @@
     transform: scale(0.985);
   }
 
+  .kart-buyuk {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
   .gorsel {
     position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    background: color-mix(in srgb, var(--renk) 16%, var(--beyaz));
-  }
-
-  .tam .gorsel {
-    background:
-      radial-gradient(circle at 70% 25%, color-mix(in srgb, var(--renk) 40%, transparent), transparent 60%),
-      color-mix(in srgb, var(--renk) 26%, var(--beyaz));
-  }
-
-  .duyar {
-    position: absolute;
-    inset-block-start: 10px;
-    inset-inline-end: 10px;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--beyaz);
-    color: var(--murekkep);
+    display: block;
+    flex: none;
+    height: 126px;
   }
 
   .bilgi {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    align-items: flex-start;
     min-width: 0;
   }
 
   .kart-buyuk .bilgi {
-    padding: 12px 14px 14px;
+    flex: 1;
+    padding: 11px 13px 13px;
+  }
+
+  .ad-satir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
   }
 
   .ad {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.25;
+    min-width: 0;
+    font-family: var(--baslik);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
 
+  .duyar {
+    display: inline-grid;
+    flex: none;
+    color: var(--vurgu-yazi);
+  }
+
   .koken {
-    color: var(--ikincil);
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
-
-  .rozet-satir {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
     margin-top: 4px;
-  }
-
-  .katman {
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--keten);
     color: var(--ikincil);
     font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.4;
   }
 
-  .katman.tam {
-    background: var(--vurgu);
-    color: var(--ters);
-  }
-
-  .katman.baslangic {
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
+  .kart-buyuk .rozet {
+    margin-top: 8px;
   }
 
   .zorluk {
     color: var(--ikincil);
-    font-size: 12.5px;
+    font-size: 12px;
+    line-height: 1.35;
   }
 
-  .duyar-yazi {
-    display: inline-grid;
-    color: var(--ikincil);
+  .kart-buyuk .zorluk {
+    margin-top: 8px;
   }
 
   .kart-satir {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-    min-height: 76px;
-    padding: 10px 12px 10px 10px;
-    border: 1px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    text-align: start;
-    transition: transform var(--hizli) var(--egri);
+    padding: 10px;
+  }
+
+  .kucuk-resim {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 95px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 16px;
   }
 
   .kart-satir .bilgi {
     flex: 1;
   }
 
-  .kart-satir > :global(svg:last-child) {
-    flex: none;
-    color: var(--ikincil);
+  .alt-satir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
   }
 
-  .kart-satir.tam {
-    border-color: color-mix(in srgb, var(--renk) 45%, var(--cizgi));
+  .kart-satir .rozet {
+    padding: 4px 7px;
+    font-size: 11.5px;
   }
 </style>

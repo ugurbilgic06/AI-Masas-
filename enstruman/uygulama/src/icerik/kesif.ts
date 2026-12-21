@@ -17,7 +17,7 @@ export const HIZLI: Hizli[] = ["tam", "kolay", "uygun", "sessiz", "yukselen"];
 export function hizliAdi(h: Hizli): string {
   switch (h) {
     case "tam":
-      return t("Tam okul");
+      return t("Tam kurs");
     case "kolay":
       return t("Kolay başlangıç");
     case "uygun":
@@ -222,13 +222,13 @@ export function butceAdi(b: number): string {
   return b === 1 ? t("Uygun bütçe") : b === 2 ? t("Orta bütçe") : t("Yüksek bütçe");
 }
 
-/** Katman rozeti: "Tam okul · 6 ders", "Başlangıç · yakında", "Tanış". */
+/** Katman rozeti: "Tam kurs · 6 ders", "Başlangıç · yakında", "Hocayla tanış". */
 export function katmanRozeti(k: Katalog, e: Enstruman): string {
   if (e.katman === "tam") {
     const n = k.dersler.filter((d) => d.enstruman === e.id).length;
-    return n ? t("Tam okul · {0} ders", n) : t("Tam okul");
+    return n ? t("Tam kurs · {0} ders", n) : t("Tam kurs");
   }
-  return e.katman === "baslangic" ? t("Başlangıç · yakında") : t("Tanış");
+  return e.katman === "baslangic" ? t("Başlangıç · yakında") : t("Hocayla tanış");
 }
 
 /** Telefon bu enstrümanı iyi duyar mı (akor, tek ses ya da vuruş ölçümü). */

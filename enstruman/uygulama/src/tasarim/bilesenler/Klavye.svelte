@@ -69,7 +69,7 @@
 
   .beyaz.sec {
     fill: var(--vurgu-zemin);
-    stroke: var(--vurgu);
+    stroke: var(--vurgu-yazi);
     stroke-width: 6;
   }
 
@@ -93,7 +93,7 @@
   }
 
   .ad.ters {
-    fill: var(--ters);
+    fill: var(--vurgu-ustu);
     font-size: 36px;
   }
 </style>

@@ -1,6 +1,5 @@
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-ext-400.css";
-import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/inter/wght.css";
 import "./tasarim/temel.css";
 import { mount } from "svelte";
 import { dilHazirla } from "./dil/dil";

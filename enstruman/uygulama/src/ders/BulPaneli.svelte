@@ -80,12 +80,16 @@
 
 <div class="bul">
   {#if !tamam}
-    <p class="etiket">{hedefler.length > 1 ? t("Bul: {0}/{1}", i + 1, hedefler.length) : t("Bul")}</p>
-    <p class="hedef">{adCevir(hedefler[i], ui.adlandirma, !oktavsiz)}</p>
+    <div class="hedef-satir">
+      <span class="rozet tam">{hedefler.length > 1 ? t("Bul: {0}/{1}", i + 1, hedefler.length) : t("Bul")}</span>
+      <p class="hedef sayi" dir="ltr">{adCevir(hedefler[i], ui.adlandirma, !oktavsiz)}</p>
+    </div>
     {#if piyano}
       <Klavye notalar={[hedefMidi]} etkin={dinleme.midi != null ? Math.round(dinleme.midi) : null} ad={ui.adlandirma} />
     {/if}
-    <Gosterge {sent} tamam={yakin} ad={dinleme.midi != null ? notaAdi(Math.round(dinleme.midi), ui.adlandirma) : ""} alt={dinleme.izinYok ? t("Mikrofon izni gerekiyor") : dinleme.midi == null ? t("Notayı çal ve tut") : yakin ? t("Buldun, biraz tut") : t("Duyulan: {0}", notaAdi(Math.round(dinleme.midi), ui.adlandirma))} />
+    <section class="kart kutu" aria-live="polite">
+    <Gosterge {sent} tamam={yakin} dinliyor={!dinleme.izinYok} hz={dinleme.midi != null ? 440 * Math.pow(2, (dinleme.midi - 69) / 12) : null} ad={dinleme.midi != null ? notaAdi(Math.round(dinleme.midi), ui.adlandirma) : ""} alt={dinleme.izinYok ? t("Mikrofon izni gerekiyor") : dinleme.midi == null ? t("Notayı çal ve tut") : yakin ? t("Buldun, biraz tut") : t("Duyulan: {0}", notaAdi(Math.round(dinleme.midi), ui.adlandirma))} />
+    </section>
     <div class="dugmeler">
       <button type="button" class="dugme ikincil" onclick={dinlet}><Simge ad="hoparlor" /> {t("Nasıl duyulmalı?")}</button>
       <button type="button" class="dugme ince" onclick={() => ilerle(false)}>{t("Bu notayı geç")}</button>
@@ -99,10 +103,24 @@
     gap: 12px;
   }
 
+  .hedef-satir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
   .hedef {
     font-family: var(--baslik);
-    font-size: 54px;
+    font-size: 44px;
+    font-weight: 800;
     line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .kutu {
+    padding: 18px 15px;
+    border-radius: 27px;
   }
 
   .dugmeler {

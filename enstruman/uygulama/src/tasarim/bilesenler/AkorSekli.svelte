@@ -105,10 +105,12 @@
 
   .nokta {
     fill: var(--vurgu);
+    stroke: var(--vurgu-ustu);
+    stroke-width: 2;
   }
 
   .parmak {
-    fill: var(--ters);
+    fill: var(--vurgu-ustu);
     font-family: var(--govde);
     font-size: 10.5px;
     font-weight: 700;

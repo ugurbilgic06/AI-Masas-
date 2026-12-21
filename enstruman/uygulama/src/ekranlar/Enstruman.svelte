@@ -1,10 +1,13 @@
 <script lang="ts">
-  // Enstrüman sayfası: tanıtım, akortlar, nerede çalındığı; Tam okulda dersler, diğerlerinde canlı hocayla tanışma.
+  // Enstrüman sayfası: renk alanında çizim, ad ve katman, tanıtım, akort düzenleri, dersler (Tam kurs) ve çalındığı yerler.
+  // Alttaki ana düğme ücretsiz derstir (Tam kurs); canlı hoca ikincil ve kalan dakikayı gösterir. Diğer enstrümanlarda
+  // ana iş canlı hocayla tanışmaktır.
   import { t, yerel } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
-  import { altMetin, dersBasligi, enstrumanAdi, secenekAdi, tanitMetin } from "../icerik/katalog";
+  import { dersBasligi, enstrumanAdi, secenekAdi, tanitMetin } from "../icerik/katalog";
+  import { katmanRozeti, koken, telefonDuyar } from "../icerik/kesif";
   import { adCevir } from "../muzik/nota";
-  import EnstrumanRozeti from "../tasarim/bilesenler/EnstrumanRozeti.svelte";
+  import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
 
   let { id }: { id: string } = $props();
@@ -12,7 +15,13 @@
   const e = $derived(ui.enstruman(id));
   const k = $derived(ui.katalog);
   const dersler = $derived(e ? ui.dersleri(e.id) : []);
-  const benim = $derived(!!e && ui.kayit.enstrumanlar.includes(e.id));
+  const siradaki = $derived(e && dersler.length ? ui.siradakiDers(e.id) : undefined);
+  const bitenDers = $derived(dersler.filter((d) => ui.dersTamamMi(d)).length);
+  const basladi = $derived(dersler.some((d) => (ui.kayit.ilerleme[d.id]?.tamam.length ?? 0) > 0));
+  const kalanSn = $derived(ui.durum.kalan_sn);
+  const kalanDk = $derived(kalanSn != null ? Math.max(0, Math.floor(kalanSn / 60)) : null);
+  const bolge = $derived(e ? secenekAdi(k.bolgeler.find((b) => b.id === e.bolge)) : "");
+  const sistem = $derived(e?.sistem ? secenekAdi(k.sistemler.find((s) => s.id === e.sistem)) : "");
   const ETIKET: Record<string, string> = { dunya: t("Dünyada yaygın"), yukselen: t("İlgisi artıyor"), ucuz: t("Uygun fiyatlı") };
 
   function ulkeler(kodlar: string[]): string {
@@ -24,49 +33,59 @@
     }
   }
 
-  function calis() {
+  function derseGir(dersId: string, canli = false) {
     if (!e) return;
     ui.enstrumanSec(e.id);
-    ui.sekme("calis");
+    ui.git({ ad: "ders", id: dersId, canli });
+  }
+
+  function hoca() {
+    if (!e) return;
+    if (kalanDk === 0) ui.git({ ad: "abonelik", ek: ui.aboneMi });
+    else if (siradaki) derseGir(siradaki.id, true);
+    else ui.git({ ad: "ders", id: `tanis-${e.id}`, canli: true });
   }
 </script>
 
-<main class="ekran">
-  <div class="ust-cubuk">
-    <button type="button" class="ikon-dugme" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
-  </div>
+<main class="ekran enstruman">
+  <header class="ust-cubuk">
+    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
+    <span class="orta-baslik">{bolge}</span>
+    <span class="bosluk-44" aria-hidden="true"></span>
+  </header>
+
   {#if e}
     <div class="sayfa">
-      <EnstrumanRozeti {e} boyut={84} />
-      <h1 class="h1 ad">{enstrumanAdi(e)}</h1>
-      <p class="alt">{altMetin(e)}</p>
-
-      <div class="cipler bilgi">
-        <span class="cip">{secenekAdi(k.aileler.find((a) => a.id === e.aile))}</span>
-        <span class="cip">{secenekAdi(k.bolgeler.find((b) => b.id === e.bolge))}</span>
-        {#if e.sistem}<span class="cip">{secenekAdi(k.sistemler.find((s) => s.id === e.sistem))}</span>{/if}
-        {#each e.etiket as et (et)}{#if ETIKET[et]}<span class="cip">{ETIKET[et]}</span>{/if}{/each}
+      <div class="kahraman alan aile-{e.aile}">
+        <EnstrumanResmi {e} kivilcim={e.katman === "tam"} olcek={0.7} />
       </div>
 
+      <div class="ad-satir">
+        <h1 class="h1">{enstrumanAdi(e)}</h1>
+        <span class={["rozet", { tam: e.katman === "tam", yakinda: e.katman === "baslangic" }]}>{katmanRozeti(k, e)}</span>
+      </div>
+      <p class="koken">{koken(k, e)}{#if sistem} · {sistem}{/if}</p>
       <p class="tanit">{tanitMetin(e)}</p>
-      {#if e.ulke.length}<p class="kucuk soluk-yazi ulke">{t("Çalındığı yerler: {0}", ulkeler(e.ulke))}</p>{/if}
 
-      <div class="eylem">
-        {#if e.katman === "tam"}
-          <button type="button" class="dugme" onclick={calis}>{benim ? t("Bu enstrümanla çalış") : t("Öğrenmeye başla")}</button>
-        {/if}
-        <button type="button" class={["dugme", { ikincil: e.katman === "tam" }]} onclick={() => ui.git({ ad: "ders", id: `tanis-${e.id}`, canli: true })}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>
-        {#if e.akortlar?.length}
-          <button type="button" class="dugme ikincil" onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e.id })}><Simge ad="akort" boyut={20} /> {t("Akort et")}</button>
-        {/if}
+      <div class="etiketler">
+        {#if telefonDuyar(e)}<span class="rozet iyi"><Simge ad="dalga" boyut={14} kalinlik={2} /> {t("Telefon dinler")}</span>{/if}
+        {#each e.etiket as et (et)}{#if ETIKET[et]}<span class="rozet">{ETIKET[et]}</span>{/if}{/each}
       </div>
 
       {#if e.akortlar?.length}
         <section class="bolum">
-          <h2 class="h3">{t("Akort")}</h2>
-          <ul class="grup akortlar">
+          <div class="bolum-baslik">
+            <h2 class="h2">{t("Akort düzenleri")}</h2>
+            <button type="button" class="ikon-dugme" aria-label={t("Akort et")} onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e.id })}><Simge ad="akort" /></button>
+          </div>
+          <ul class="akortlar">
             {#each e.akortlar as a (a.id)}
-              <li class="satir"><span class="dolgu">{secenekAdi(a)}<small>{a.teller.map((n, i) => (a.adlar?.[i] ? `${t(a.adlar[i])}: ` : "") + adCevir(n, ui.adlandirma, !a.oktavsiz)).join(" · ")}</small></span></li>
+              <li>
+                <button type="button" class="akort" onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e.id })}>
+                  <b>{secenekAdi(a)}</b>
+                  <small class="notalar">{a.teller.map((n, i) => (a.adlar?.[i] ? `${t(a.adlar[i])}: ` : "") + adCevir(n, ui.adlandirma, !a.oktavsiz)).join(" · ")}</small>
+                </button>
+              </li>
             {/each}
           </ul>
         </section>
@@ -74,12 +93,21 @@
 
       {#if dersler.length}
         <section class="bolum">
-          <div class="bolum-baslik"><h2 class="h3">{t("Dersler")}</h2><span class="kucuk soluk-yazi">{t("{0} ders", dersler.length)}</span></div>
-          <ol class="grup">
+          <div class="bolum-baslik">
+            <h2 class="h2">{t("Dersler")}</h2>
+            <span class="hap sayi">{t("Çırak")} · {bitenDers}/{dersler.length}</span>
+          </div>
+          <span class="iz" role="progressbar" aria-valuemin={0} aria-valuemax={dersler.length} aria-valuenow={bitenDers} aria-label={t("{0}/{1} ders bitti", bitenDers, dersler.length)}>
+            <i style:width="{(100 * bitenDers) / dersler.length}%"></i>
+          </span>
+          <ol class="yol">
             {#each dersler as d (d.id)}
+              {const bitti = $derived(ui.dersTamamMi(d))}
               <li>
-                <button type="button" class="satir" onclick={() => { ui.enstrumanSec(e.id); ui.git({ ad: "ders", id: d.id }); }}>
-                  <span class="dolgu">{d.sira}. {dersBasligi(d)}<small>{t("{0} dk · {1} alıştırma", d.dk, d.adimlar.length)}</small></span>
+                <button type="button" class={["yol-satir", { bitti, siradaki: d.id === siradaki?.id }]} onclick={() => derseGir(d.id)}>
+                  <span class="numara sayi" aria-hidden="true">{#if bitti}<Simge ad="tamam" boyut={16} kalinlik={2.4} />{:else}{d.sira}{/if}</span>
+                  <span class="dolgu">{dersBasligi(d)}</span>
+                  <span class="sure sayi">{t("{0} dk", d.dk)}</span>
                   <Simge ad="sag" boyut={18} />
                 </button>
               </li>
@@ -89,58 +117,237 @@
       {:else if e.katman === "baslangic"}
         <p class="kart yakinda">{t("Bu enstrümanın başlangıç dersleri hazırlanıyor. Şimdilik canlı hocayla tanışabilir, sorularını sorabilirsin.")}</p>
       {/if}
+
+      {#if e.ulke.length}<p class="kucuk soluk-yazi ulke">{t("Çalındığı yerler: {0}", ulkeler(e.ulke))}</p>{/if}
+    </div>
+
+    <div class="alt-alan">
+      <div class="sayfa ic">
+        {#if siradaki}
+          <button type="button" class="dugme" onclick={() => derseGir(siradaki.id)}>{basladi ? t("Derse devam et") : t("1. derse başla")}<Simge ad="ileri" boyut={20} /></button>
+          <button type="button" class="dugme hoca-dugme ikinci-hoca" onclick={hoca}>
+            <Simge ad="hoca" boyut={20} />
+            {kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<span class="sayi"> · {t("{0} dk kaldı", kalanDk)}</span>{/if}
+          </button>
+        {:else}
+          <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
+          <p class="kucuk soluk-yazi hoca-not">
+            {#if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}
+          </p>
+        {/if}
+      </div>
     </div>
   {/if}
 </main>
 
 <style>
-  .sayfa {
-    padding-bottom: calc(32px + var(--alt));
+  .enstruman {
+    display: flex;
+    flex-direction: column;
   }
 
-  .ad {
+  .enstruman > .sayfa {
+    flex: 1 0 auto;
+    padding-bottom: 24px;
+  }
+
+  .bosluk-44 {
+    flex: 0 0 44px;
+  }
+
+  .kahraman {
+    height: 150px;
+    margin-top: 4px;
+    border-radius: 26px;
+  }
+
+  .ad-satir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
     margin-top: 16px;
   }
 
-  .alt {
-    margin-top: 8px;
+  .koken {
+    margin-top: 4px;
     color: var(--ikincil);
-    font-size: 17px;
-  }
-
-  .bilgi {
-    margin-top: 16px;
-  }
-
-  .bilgi .cip {
-    min-height: 34px;
-    padding: 5px 12px;
     font-size: 13.5px;
   }
 
   .tanit {
-    margin-top: 16px;
-    font-size: 16.5px;
+    margin-top: 12px;
+    font-size: 16px;
     line-height: 1.55;
   }
 
-  .ulke {
-    margin-top: 10px;
+  .etiketler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
   }
 
-  .eylem {
-    display: grid;
-    gap: 8px;
-    margin-top: 22px;
+  .etiketler:empty {
+    display: none;
+  }
+
+  .bolum {
+    margin-top: 24px;
+  }
+
+  .bolum-baslik {
+    align-items: center;
   }
 
   .akortlar {
-    margin-top: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .akort {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    min-height: 65px;
+    padding: 10px 12px;
+    border: 1px solid var(--kontrol-cizgi);
+    border-radius: 15px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    text-align: start;
+  }
+
+  .akort b {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .notalar {
+    color: var(--ikincil);
+    font-size: 13px;
+    line-height: 1.4;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .hap {
+    flex: none;
+    padding: 6px 10px;
+    border-radius: 99px;
+    background: var(--keten);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .iz {
+    display: block;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--keten);
+  }
+
+  .iz i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--vurgu-yazi);
+  }
+
+  .yol {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .yol-satir {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 0;
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  li + li .yol-satir {
+    border-top: 1px solid var(--cizgi);
+  }
+
+  .numara {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 10px;
+    background: var(--keten);
+    color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .siradaki .numara {
+    background: var(--vurgu);
+    color: #102e28;
+  }
+
+  .bitti .numara {
+    background: var(--basari-zemin);
+    color: var(--basari);
+  }
+
+  .sure {
+    flex: none;
+    color: var(--ikincil);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .yol-satir > :global(svg:last-child) {
+    flex: none;
+    color: var(--ikincil);
   }
 
   .yakinda {
     margin-top: 24px;
     padding: 16px;
     color: var(--ikincil);
+  }
+
+  .ulke {
+    margin-top: 20px;
+  }
+
+  .ic {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .ic .dugme {
+    width: 100%;
+  }
+
+  .ikinci-hoca {
+    min-height: 50px;
+    box-shadow: none;
+    font-size: 15px;
+  }
+
+  .hoca-not {
+    text-align: center;
   }
 </style>

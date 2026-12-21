@@ -1,7 +1,7 @@
 # Enstrüman kataloğunu (web/enstrumanlar.json) bu kısa tablodan üretir. Değiştirince yeniden çalıştır:
 #   python3 enstruman/araclar/katalog-uret.py
 # Satır: id | ad | İngilizce ad | aile | bölge | sistem | katman | dinleme | etiketler | ülkeler | alt (tr) | alt (en) | tanıt (hocaya not, tr)
-# katman: tam (Tam okul), baslangic (Başlangıç okulu, ikinci dalga), tanis (tanışma kartı + hocayla sohbet)
+# katman: tam (Tam kurs), baslangic (Başlangıç kursu, ikinci dalga), tanis (tanışma kartı + hocayla sohbet)
 # dinleme: cok (akor ve çok ses), tek (tek ses), vurmali (vuruş zamanı), ses (insan sesi)
 # etiketler: ucuz (ucuza başla), yukselen (şu an yükselen), dunya (dünyada yaygın)
 import json, pathlib
@@ -411,7 +411,7 @@ cikti = {
     "bolgeler": [{"id": a, "ad": b, "en": c, **dict(zip(("kisa", "kisa_en", "acik", "acik_en"), BOLGE_EK[a]))} for a, b, c in BOLGELER],
     "sistemler": [{"id": a, "ad": b, "en": c} for a, b, c in SISTEMLER],
     "hedefler": [{"id": a, "ad": b, "en": c, **dict(zip(("acik", "acik_en"), HEDEF_EK[a]))} for a, b, c in HEDEFLER],
-    "katmanlar": [{"id": "tam", "ad": "Tam okul", "en": "Full school"}, {"id": "baslangic", "ad": "Başlangıç okulu (yakında)", "en": "Starter school (soon)"}, {"id": "tanis", "ad": "Tanış", "en": "Meet"}],
+    "katmanlar": [{"id": "tam", "ad": "Tam kurs", "en": "Full course"}, {"id": "baslangic", "ad": "Başlangıç kursu (yakında)", "en": "Starter course (soon)"}, {"id": "tanis", "ad": "Hocayla tanış", "en": "Meet it with the teacher"}],
     "enstrumanlar": enst,
 }
 yol = pathlib.Path(__file__).resolve().parent.parent / "web" / "enstrumanlar.json"

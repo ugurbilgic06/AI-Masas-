@@ -61,18 +61,18 @@ const modelGunluk = async () => (await (await fetch(`${MODEL}/gunluk`)).text()).
 const ilkGunluk = (await modelGunluk()).length;
 
 await s.goto(ADRES);
-await s.waitForSelector("text=Hangi enstrümanı");
-await s.getByRole("radio", { name: /^Gitar/ }).click();
-await s.getByRole("button", { name: "Başla", exact: true }).click();
-await s.waitForSelector("text=Derse başla");
+// Karşılama (iki adım): "Başla", sonra altı enstrümandan Gitar; Çalış ekranı açılır.
+await s.getByRole("button", { name: "Başla" }).click();
+await s.getByRole("button", { name: /^Gitar/ }).click();
+await s.waitForFunction(() => window.__enstruman?.ui.ekran.ad === "calis", null, { timeout: 15000 });
 const cihaz = await s.evaluate(() => window.__enstruman.ui.kayit.cihaz);
 const durum = async () => (await (await fetch(`${ADRES}api/durum?cihaz=${cihaz}`)).json());
 const once = await durum();
 
 // gitar-1, 4. alıştırma: altı boş tel (nota)
 await s.evaluate(() => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim: 3 }));
-await s.getByRole("button", { name: "Canlı hocayla çal" }).click();
-await s.getByRole("button", { name: "13 yaşından büyüğüm, devam et" }).click();
+await s.getByRole("button", { name: "Canlı hocaya sor" }).click();
+await s.getByRole("button", { name: "18 yaşından büyüğüm, kabul ediyorum" }).click();
 await s.getByRole("button", { name: "Hocayı çağır" }).click();
 
 sonuc("bağlantı açıldı ve hoca hazır", !!(await bekle("hoca.hazir", (k) => k.y === "al" && k.tip === "hoca.hazir")));
@@ -102,6 +102,18 @@ const altyazi = await s.evaluate(() => document.querySelector(".sahne")?.innerTe
 sonuc("altyazı ekranda", /Telefonun ölçümüne göre|seni dinliyorum/.test(altyazi), JSON.stringify(altyazi.slice(0, 120)));
 await s.waitForTimeout(800);
 await s.screenshot({ path: `${CIKTI}/3-yanit.png` });
+
+// Duraklat: bağlantı kapanır, süre işlemez; konuşma sesiyle dönmez, "Devam"la hoca yeniden bağlanır.
+const tDur = await s.evaluate(() => performance.now());
+await s.getByRole("button", { name: "Duraklat" }).click();
+sonuc("duraklat: bağlantı kapandı", !!(await bekle("duraklat: bağlantı kapandı", (k) => k.y === "kapandi" && k.t > tDur, 8)));
+await s.waitForTimeout(1500);
+const durakYazi = await s.evaluate(() => document.querySelector(".sahne")?.innerText || "");
+sonuc("duraklatıldı ve beklemede kaldı", /Duraklatıldı/.test(durakYazi) && !(await ws()).some((k) => k.y === "ac" && k.t > tDur), JSON.stringify(durakYazi.slice(0, 80)));
+await s.screenshot({ path: `${CIKTI}/4-duraklat.png` });
+const tDevam = await s.evaluate(() => performance.now());
+await s.locator(".sahne").getByRole("button", { name: "Devam" }).click();
+sonuc("devam: hoca yeniden hazır", !!(await bekle("devam: hoca yeniden hazır", (k) => k.y === "al" && k.tip === "hoca.hazir" && k.t > tDevam, 20)));
 
 // Dersi bitir: bağlantı kapanır, süre düşer.
 await s.getByRole("button", { name: "Canlı hocayı bitir" }).click();

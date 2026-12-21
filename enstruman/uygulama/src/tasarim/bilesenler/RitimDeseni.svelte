@@ -77,12 +77,12 @@
   }
 
   .kutu.etkin {
-    border-color: var(--vurgu);
+    border-color: var(--vurgu-ustu);
     background: var(--vurgu);
-    color: var(--ters);
+    color: var(--vurgu-ustu);
   }
 
   .kutu.etkin span {
-    color: var(--ters);
+    color: var(--vurgu-ustu);
   }
 </style>

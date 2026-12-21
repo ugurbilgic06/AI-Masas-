@@ -5,6 +5,7 @@
   import { ui } from "../cekirdek/uygulama.svelte";
   import { planAdi } from "../cekirdek/magaza";
   import { tarihYaz } from "../cekirdek/yardimci";
+  import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import type { SimgeAdi } from "../tasarim/simgeler";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
@@ -16,7 +17,7 @@
   const ekDk = $derived(Math.max(0, Math.floor((d.paket_sn ?? 0) / 60)));
   const dahil = $derived<{ simge: SimgeAdi; baslik: string; yazi: string }[]>([
     { simge: "hoca", baslik: t("Canlı hoca"), yazi: t("Sesle anlatır, duruşuna ve ellerine bakar, nerede takıldığını söyler.") },
-    { simge: "mik", baslik: t("Telefon dinler"), yazi: t("Her notanı, akorunu ve ritmini ölçer; hoca bu ölçümle düzeltir.") },
+    { simge: "dalga", baslik: t("Telefon dinler"), yazi: t("Her notanı, akorunu ve ritmini ölçer; hoca bu ölçümle düzeltir.") },
     { simge: "tekrar", baslik: t("Kaldığın yerden"), yazi: t("Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.") },
   ]);
   const geriDon = () => ui.geri();
@@ -24,26 +25,28 @@
 
 <main class="ekran abonelik">
   <header class="ust-cubuk">
-    <button type="button" class="ikon-dugme" aria-label={t("Geri")} onclick={geriDon}><Simge ad="geri" /></button>
-    <span class="etiket">{t("Abonelik")}</span>
+    <span class="hoca-logo" aria-hidden="true"><Isaret boyut={30} /></span>
+    <span class="orta-baslik">{ui.aboneMi ? t("Aboneliğin") : ""}</span>
+    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Kapat")} onclick={geriDon}><Simge ad="kapat" /></button>
   </header>
 
   <div class="sayfa">
     {#if ui.aboneMi}
-      <section class="kart plan-kart">
-        <p class="etiket">{t("{0} aboneliği", planAdi(d.plan))}</p>
-        <b class="buyuk-sayi sayi">{t("{0} dk", planDk)}</b>
+      <section class="bakiye">
+        <p class="bakiye-etiket">{t("{0} aboneliği", planAdi(d.plan))}</p>
+        <b class="bakiye-sayi sayi">{t("{0} dk", planDk)}</b>
         <p class="kucuk">{t("Bu ay kalan canlı ders süren.")}{#if d.yenilenme} {t("{0} günü yenilenir.", tarihYaz(d.yenilenme))}{/if}</p>
         {#if ekDk > 0}<p class="kucuk"><b class="sayi">+{ekDk} {t("dk")}</b> {t("ek dakika, süresi dolmaz.")}</p>{/if}
-        <button type="button" class="dugme ikincil" onclick={() => ui.abonelikYonet()}>{t("Aboneliği yönet ya da iptal et")}</button>
       </section>
+      <button type="button" class="dugme ikincil yonet" onclick={() => ui.abonelikYonet()}>{t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} /></button>
       {#if ui.satisMumkun}
         <div class="teklif-yer">
-          <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin.")} />
+          <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin. Ek dakikaların süresi dolmaz.")} />
         </div>
       {/if}
     {:else}
-      <h1 class="h1">{t("Hocanla her ay çal.")}</h1>
+      <h1 class="h1 baslik">{t("Canlı hocanla daha çok çal")}</h1>
+      <p class="alt-yazi">{t("Kendi dilinde konuş, anında geri bildirim al. Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.")}</p>
       <ul class="dahil">
         {#each dahil as x (x.baslik)}
           <li>
@@ -52,23 +55,22 @@
           </li>
         {/each}
       </ul>
-      <p class="ucretsiz kucuk">{t("Ücretsiz kalanlar: akort, metronom, telefonun dinlediği dersler ve bir kez 10 dakika canlı hoca.")}</p>
 
       {#if ui.satisMumkun}
         {#if ek}
-          <div class="teklif-yer">
+          <div class="teklif-yer ilk">
             <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Abonelik istemiyorsan tek seferlik dakika al; süresi dolmaz.")} tamam={geriDon} />
           </div>
           <div class="teklif-yer">
             <Teklif baslik={t("Ya da plan seç")} tamam={geriDon} />
           </div>
         {:else}
-          <div class="teklif-yer">
+          <div class="teklif-yer ilk">
             <Teklif baslik={t("Plan seç")} tamam={geriDon} />
           </div>
           <div class="teklif-yer">
-            {#if ekDk > 0}<p class="kucuk"><b class="sayi">{ekDk} {t("dk")}</b> {t("ek dakikan var, süresi dolmaz.")}</p>{/if}
-            <Teklif tur="ek" baslik={t("Ya da tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al; süresi dolmaz.")} tamam={geriDon} />
+            {#if ekDk > 0}<p class="kucuk ek-var"><b class="sayi">{ekDk} {t("dk")}</b> {t("ek dakikan var, süresi dolmaz.")}</p>{/if}
+            <Teklif tur="ek" baslik={t("Ek dakika al")} aciklama={t("Abonelik istemiyorsan dakika al; süresi dolmaz.")} tamam={geriDon} />
           </div>
         {/if}
       {:else}
@@ -83,11 +85,32 @@
     padding-bottom: calc(28px + var(--alt));
   }
 
+  .hoca-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    background: var(--hoca);
+  }
+
+  .baslik {
+    margin-top: 6px;
+  }
+
+  .alt-yazi {
+    margin-top: 8px;
+    color: var(--ikincil);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
   .dahil {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin: 20px 0 0;
+    gap: 12px;
+    margin: 18px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -95,12 +118,12 @@
   .dahil li {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
   }
 
   .dahil b {
     display: block;
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 700;
   }
 
@@ -108,47 +131,64 @@
     display: block;
     margin-top: 2px;
     color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.45;
+    font-size: 13.5px;
+    line-height: 1.4;
   }
 
   .dahil-simge {
     display: grid;
     flex: none;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-  }
-
-  .ucretsiz {
-    margin-top: 16px;
-    color: var(--ikincil);
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--hoca-zemin);
+    color: var(--murekkep);
   }
 
   .teklif-yer {
-    margin-top: 24px;
-    padding-top: 20px;
+    margin-top: 22px;
+    padding-top: 18px;
     border-top: 1px solid var(--cizgi);
   }
 
-  .plan-kart {
+  .teklif-yer.ilk {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .ek-var {
+    margin-bottom: 8px;
+  }
+
+  /* Abonenin bakiyesi: pembe hoca kartı. */
+  .bakiye {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    margin-top: 6px;
     padding: 18px;
+    border-radius: 25px;
+    background: var(--hoca);
+    color: #102e28;
   }
 
-  .buyuk-sayi {
-    font-size: 44px;
-    font-weight: 750;
+  .bakiye-etiket {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .bakiye-sayi {
+    font-family: var(--baslik);
+    font-size: 40px;
+    font-weight: 800;
     line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
-  .plan-kart .dugme {
-    margin-top: 10px;
+  .yonet {
+    width: 100%;
+    margin-top: 12px;
   }
 
   .bilgi {

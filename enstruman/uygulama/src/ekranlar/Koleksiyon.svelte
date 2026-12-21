@@ -7,6 +7,9 @@
   import { secenekAdi } from "../icerik/katalog";
   import { HIZLI, butceAdi, hizliAdi, koleksiyonBasligi, koleksiyonSuzgeci, suz, suzgecSayisi, zorlukAdi, type Hizli, type Koleksiyon, type Siralama, type Suzgec } from "../icerik/kesif";
   import type { Katman, Secenek } from "../icerik/tipler";
+  import { BOLGE_ALAN, HEDEF_ALAN, HIZLI_ALAN } from "../tasarim/alanlar";
+  import { ENSTRUMAN_CIZIM } from "../tasarim/resimler";
+  import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
   import EnstrumanKarti from "../tasarim/bilesenler/EnstrumanKarti.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -20,7 +23,25 @@
   let ek = $state<Suzgec>({});
   let sira = $state<Siralama>("onerilen");
   let panel = $state(false);
+  let siraPanel = $state(false);
   let arama = $state("");
+  let aramaAcik = $state(false);
+
+  // Başlık kartının renk alanı ve resmi: koleksiyondaki ilk çizimli enstrüman, yoksa ailenin resmi.
+  const alan = $derived(
+    k.tur === "bolge" ? (BOLGE_ALAN[k.id]?.alan ?? "telli") : k.tur === "aile" ? k.id : k.tur === "hedef" ? (HEDEF_ALAN[k.id]?.alan ?? "telli") : k.tur === "hizli" ? (HIZLI_ALAN[k.id] ?? "telli") : "tahta",
+  );
+  const temel = $derived(suz(kat, sabit));
+  const cizimli = $derived(temel.find((e) => ENSTRUMAN_CIZIM[e.id]));
+  const resimAile = $derived(k.tur === "aile" ? k.id : (temel[0]?.aile ?? "telli"));
+  const ustBaslik = $derived(
+    k.tur === "bolge" ? t("Dünyayı dolaş") : k.tur === "aile" ? t("Ailelerine göre") : k.tur === "hedef" ? t("Hedefine göre") : t("Keşfet"),
+  );
+  const SIRALAR = $derived<[Siralama, string][]>([
+    ["onerilen", t("Önerilen")],
+    ["kolay", t("Kolaydan zora")],
+    ["ad", t("A–Z")],
+  ]);
 
   const birlesik = $derived<Suzgec>({
     ...ek,
@@ -80,43 +101,50 @@
 
 <main class="ekran koleksiyon">
   <header class="ust-cubuk">
-    <button type="button" class="ikon-dugme" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
-    <span class="etiket">{t("Keşfet")}</span>
+    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
+    <span class="orta-baslik">{ustBaslik}</span>
+    {#if k.tur === "tumu"}
+      <span class="bosluk-44" aria-hidden="true"></span>
+    {:else}
+      <button type="button" class="ikon-dugme cerceveli" aria-label={t("Enstrüman ara")} aria-expanded={aramaAcik} onclick={() => { aramaAcik = !aramaAcik; if (!aramaAcik) arama = ""; }}><Simge ad={aramaAcik ? "kapat" : "ara"} /></button>
+    {/if}
   </header>
 
   <div class="sayfa">
-    <h1 class="h1">{bas.baslik}</h1>
-    {#if bas.alt}<p class="aciklama">{bas.alt}</p>{/if}
+    <section class="kahraman alan aile-{alan}">
+      {#if cizimli}
+        <svg class="kahraman-resim" viewBox="0 0 120 120" aria-hidden="true">{@html ENSTRUMAN_CIZIM[cizimli.id]}</svg>
+      {:else}
+        <span class="kahraman-resim aile-resmi" aria-hidden="true"><AileSimgesi aile={resimAile} boyut={104} kalinlik={1.3} /></span>
+      {/if}
+      <h1 class="kahraman-baslik">{bas.baslik}</h1>
+      {#if bas.alt}<p class="kahraman-alt">{bas.alt}</p>{/if}
+    </section>
 
-    {#if k.tur === "tumu"}
+    {#if k.tur === "tumu" || aramaAcik}
       <label class="arama">
         <Simge ad="ara" boyut={20} />
         <span class="gorunmez">{t("Enstrüman ara")}</span>
-        <input type="search" bind:value={arama} placeholder={t("{0} enstrüman içinde ara", kat.enstrumanlar.length)} autocomplete="off" />
+        <!-- svelte-ignore a11y_autofocus -->
+        <input type="search" bind:value={arama} placeholder={k.tur === "tumu" ? t("{0} enstrüman içinde ara", kat.enstrumanlar.length) : t("Bu listede ara")} autocomplete="off" enterkeyhint="search" autofocus={aramaAcik} />
       </label>
     {/if}
 
-    <div class="arac-satiri">
+    <div class="cipler etkin" role="group" aria-label={t("Süzgeçler")}>
       <button type="button" class={["cip", { sec: ekSayi > 0 }]} onclick={() => (panel = true)}>
-        <Simge ad="ayar" boyut={16} /> {t("Süz")}{#if ekSayi}<b class="sayi"> · {ekSayi}</b>{/if}
+        <Simge ad="suz" boyut={16} /> {t("Süz")}{#if ekSayi}<b class="sayi"> · {ekSayi}</b>{/if}
       </button>
-      <div class="segment kucuk-segment" role="radiogroup" aria-label={t("Sırala")}>
-        {#each [["onerilen", t("Önerilen")], ["kolay", t("Kolaydan")], ["ad", t("A–Z")]] as [id, ad] (id)}
-          <button type="button" role="radio" aria-checked={sira === id} class={{ sec: sira === id }} onclick={() => (sira = id as Siralama)}>{ad}</button>
-        {/each}
-      </div>
+      {#each cipler as c (c.etiket)}
+        <button type="button" class="cip sec" onclick={c.kaldir} aria-label={t("{0} süzgecini kaldır", c.etiket)}>{c.etiket} <Simge ad="kapat" boyut={14} /></button>
+      {/each}
+      {#if cipler.length}<button type="button" class="cip" onclick={() => (ek = {})}>{t("Temizle")}</button>{/if}
     </div>
 
-    {#if cipler.length}
-      <div class="cipler etkin" aria-label={t("Etkin süzgeçler")}>
-        {#each cipler as c (c.etiket)}
-          <button type="button" class="cip sec" onclick={c.kaldir} aria-label={t("{0} süzgecini kaldır", c.etiket)}>{c.etiket} <Simge ad="kapat" boyut={14} /></button>
-        {/each}
-        <button type="button" class="bag" onclick={() => (ek = {})}>{t("Temizle")}</button>
-      </div>
-    {/if}
+    <div class="liste-baslik">
+      <h2 class="h2 sayi" aria-live="polite">{t("{0} enstrüman", liste.length)}</h2>
+      <button type="button" class="sirala" onclick={() => (siraPanel = true)}><Simge ad="sirala" boyut={16} />{SIRALAR.find(([id]) => id === sira)?.[1]}</button>
+    </div>
 
-    <p class="sayac" aria-live="polite">{t("{0} enstrüman", liste.length)}</p>
 
     {#if liste.length}
       <ul class="liste">
@@ -130,6 +158,21 @@
     {/if}
   </div>
 </main>
+
+{#if siraPanel}
+  <Panel baslik={t("Sırala")} kapat={() => (siraPanel = false)}>
+    <ul class="sira-listesi" role="radiogroup" aria-label={t("Sırala")}>
+      {#each SIRALAR as [id, ad] (id)}
+        <li>
+          <button type="button" class={["sira-satir", { sec: sira === id }]} role="radio" aria-checked={sira === id} onclick={() => { sira = id; siraPanel = false; }}>
+            <span class="dolgu">{ad}</span>
+            <span class="radyo" aria-hidden="true">{#if sira === id}<Simge ad="tamam" boyut={14} kalinlik={2.8} />{/if}</span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  </Panel>
+{/if}
 
 {#if panel}
   <Panel baslik={t("Süz")} kapat={() => (panel = false)}>
@@ -170,43 +213,83 @@
 {/if}
 
 <style>
-  .aciklama {
-    margin-top: 8px;
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.45;
+  .bosluk-44 {
+    flex: 0 0 44px;
+  }
+
+  /* Başlık kartı: koleksiyonun renk alanı, sağ üstte eğik çizim. */
+  .kahraman {
+    min-height: 151px;
+    margin-top: 4px;
+    padding: 20px;
+    border-radius: 25px;
+  }
+
+  .kahraman-resim {
+    position: absolute;
+    z-index: -1;
+    width: 133px;
+    height: 133px;
+    inset-block-start: -4px;
+    inset-inline-end: -14px;
+    transform: rotate(-6deg);
+  }
+
+  .aile-resmi {
+    display: grid;
+    place-items: center;
+    opacity: 0.9;
+  }
+
+  .kahraman-baslik {
+    max-width: calc(100% - 118px);
+    font-family: var(--baslik);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .kahraman-alt {
+    max-width: min(262px, calc(100% - 112px));
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   .arama {
-    margin-top: 16px;
-  }
-
-  .arac-satiri {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .kucuk-segment {
-    flex: 0 1 auto;
+    margin-top: 12px;
   }
 
   .etkin {
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
-  .sayac {
-    margin: 14px 0 8px;
-    color: var(--ikincil);
+  .liste-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 8px;
+  }
+
+  .sirala {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--vurgu-yazi);
     font-size: 14px;
+    font-weight: 700;
   }
 
   .liste {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     margin: 0 0 calc(28px + var(--alt));
     padding: 0;
     list-style: none;
@@ -218,6 +301,53 @@
     align-items: flex-start;
     gap: 12px;
     padding: 18px;
+  }
+
+  .sira-listesi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sira-satir {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 14px;
+    border: 1px solid var(--kontrol-cizgi);
+    border-radius: 18px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-size: 16px;
+    font-weight: 650;
+    text-align: start;
+  }
+
+  .sira-satir.sec {
+    padding: 9px 13px;
+    border: 2px solid var(--vurgu-yazi);
+    background: var(--vurgu-zemin);
+  }
+
+  .radyo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--kontrol-cizgi);
+    border-radius: 50%;
+  }
+
+  .sec .radyo {
+    border-color: var(--vurgu-ustu);
+    background: var(--vurgu-ustu);
+    color: var(--vurgu);
   }
 
   .suzgec {

@@ -9,7 +9,8 @@
 </script>
 
 <div class="perde" role="presentation" onclick={kapat} transition:fade={{ duration: 140 }}></div>
-<div class="panel" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 40, duration: 200 }}>
+<div class="panel" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 40, duration: 260 }}>
+  <span class="tutamak" aria-hidden="true"></span>
   <div class="ust">
     <h2 class="h3">{baslik}</h2>
     <button type="button" class="ikon-dugme" aria-label={t("Kapat")} onclick={kapat}><Simge ad="kapat" /></button>
@@ -35,8 +36,18 @@
     max-height: 86%;
     margin-inline: auto;
     padding-bottom: calc(16px + var(--alt));
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--r-sayfa) var(--r-sayfa) 0 0;
     background: var(--kagit);
+    box-shadow: var(--golge-sayfa);
+  }
+
+  .tutamak {
+    display: block;
+    width: 40px;
+    height: 6px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background: var(--cizgi);
   }
 
   .ust {
@@ -44,7 +55,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px calc(var(--kenar) - 8px) 6px var(--kenar);
+    padding: 6px calc(var(--kenar) - 8px) 6px var(--kenar);
   }
 
   .govde {

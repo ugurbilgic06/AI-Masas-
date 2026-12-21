@@ -1,12 +1,13 @@
 <script lang="ts">
   // Keşfet: tek kaydırılan sayfada arama, "Sana uygun enstrümanı bul" testi, hızlı seçimler, "Hocayla baştan sona"
-  // rafı, bölgeler, aileler, yükselenler, hedefler ve A'dan Z'ye hepsi. Bölge, aile, hedef ve hızlı seçim bir
-  // koleksiyon ekranı açar (başlık, açıklama, süzgeç, sıralama).
+  // rafı, bölgeler (renk alanlı kutular), aileler, yükselenler, hedefler ve A'dan Z'ye hepsi. Bölge, aile, hedef ve
+  // hızlı seçim bir koleksiyon ekranı açar (başlık, açıklama, süzgeç, sıralama).
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { secenekAdi } from "../icerik/katalog";
-  import { HIZLI, aileSayisi, bolgeOrnekleri, bolgeSayisi, hedefSayisi, hizliAdi, secenekAcik, secenekKisa, suz, tamOkul, yukselenler } from "../icerik/kesif";
-  import { enstrumanAdi } from "../icerik/katalog";
+  import { HIZLI, aileSayisi, bolgeSayisi, hizliAdi, secenekKisa, suz, tamOkul, yukselenler } from "../icerik/kesif";
+  import { TEST_ROZETI } from "../tasarim/resimler";
+  import { BOLGE_ALAN, HEDEF_ALAN } from "../tasarim/alanlar";
   import EnstrumanKarti from "../tasarim/bilesenler/EnstrumanKarti.svelte";
   import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -22,7 +23,7 @@
   <div class="sayfa">
     <header class="baslik">
       <h1 class="h1">{t("Keşfet")}</h1>
-      <p class="alt-yazi">{t("{0} enstrüman · {1} bölge · {2} aile", k.enstrumanlar.length, k.bolgeler.length, k.aileler.length)}</p>
+      <span class="hap sayi">{t("{0} enstrüman", k.enstrumanlar.length)}</span>
     </header>
 
     <label class="arama">
@@ -43,11 +44,12 @@
       {/if}
     {:else}
       <button type="button" class="test-karti" onclick={() => ui.git({ ad: "test" })}>
+        <svg class="test-rozet" viewBox="0 0 64 64" aria-hidden="true">{@html TEST_ROZETI}</svg>
         <span class="test-yazi">
           <b>{t("Sana uygun enstrümanı bul")}</b>
-          <small>{t("6 soru, 1 dakika. Hedefine, bütçene ve evine göre öneri.")}</small>
+          <small>{t("6 soru · 1 dakika")}</small>
         </span>
-        <span class="test-ok" aria-hidden="true"><Simge ad="ileri" boyut={22} /></span>
+        <span class="test-ok" aria-hidden="true"><Simge ad="ileri" boyut={20} /></span>
       </button>
 
       <div class="cipler hizli" role="group" aria-label={t("Hızlı seçim")}>
@@ -58,10 +60,8 @@
 
       <section class="bolum">
         <div class="bolum-baslik">
-          <div>
-            <h2 class="h2">{t("Hocayla baştan sona")}</h2>
-            <p class="alt-yazi">{t("Dersleri hazır: telefon dinler, canlı hoca düzeltir.")}</p>
-          </div>
+          <h2 class="h2">{t("Hocayla baştan sona")}</h2>
+          <button type="button" class="tumu" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "hizli", id: "tam" } })}>{t("Tümü")}<Simge ad="sag" boyut={16} /></button>
         </div>
         <ul class="raf">
           {#each tam as e (e.id)}<li><EnstrumanKarti {e} tur="buyuk" /></li>{/each}
@@ -69,19 +69,15 @@
       </section>
 
       <section class="bolum">
-        <div class="bolum-baslik">
-          <div>
-            <h2 class="h2">{t("Dünyayı dolaş")}</h2>
-            <p class="alt-yazi">{t("{0} bölgenin çalgıları", k.bolgeler.length)}</p>
-          </div>
-        </div>
+        <h2 class="h2 bolum-baslik">{t("Dünyayı dolaş")}</h2>
         <ul class="bolgeler">
-          {#each k.bolgeler as b, i (b.id)}
+          {#each k.bolgeler as b (b.id)}
+            {const { alan, resim } = $derived(BOLGE_ALAN[b.id] ?? { alan: "telli", resim: "telli" })}
             <li>
-              <button type="button" class="bolge" style:--ton={`${(i * 33) % 360}`} onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "bolge", id: b.id } })}>
-                <b>{secenekAdi(b)}</b>
-                <small>{bolgeOrnekleri(k, b.id).map(enstrumanAdi).join(", ")}</small>
-                <span class="sayi bolge-sayi">{t("{0} enstrüman", bolgeSayisi(k, b.id))}</span>
+              <button type="button" class="bolge alan aile-{alan}" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "bolge", id: b.id } })}>
+                <span class="bolge-resim"><AileSimgesi aile={resim} boyut={42} kalinlik={1.4} /></span>
+                <b>{secenekKisa(b)}</b>
+                <small class="sayi">{t("{0} enstrüman", bolgeSayisi(k, b.id))}</small>
               </button>
             </li>
           {/each}
@@ -89,19 +85,14 @@
       </section>
 
       <section class="bolum">
-        <div class="bolum-baslik">
-          <div>
-            <h2 class="h2">{t("Ailelerine göre")}</h2>
-            <p class="alt-yazi">{t("Telli, yaylı, nefesli, vurmalı...")}</p>
-          </div>
-        </div>
+        <h2 class="h2 bolum-baslik">{t("Ailelerine göre")}</h2>
         <ul class="aileler">
           {#each k.aileler as a (a.id)}
             <li>
-              <button type="button" class="aile" style:--renk={`var(--aile-${a.id}, var(--vurgu))`} onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "aile", id: a.id } })}>
-                <span class="aile-simge"><AileSimgesi aile={a.id} boyut={26} /></span>
+              <button type="button" class="aile alan aile-{a.id}" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "aile", id: a.id } })}>
+                <AileSimgesi aile={a.id} boyut={34} kalinlik={1.6} />
                 <b>{secenekKisa(a)}</b>
-                <small class="sayi">{aileSayisi(k, a.id)}</small>
+                <small class="sayi">{t("{0} enstrüman", aileSayisi(k, a.id))}</small>
               </button>
             </li>
           {/each}
@@ -111,11 +102,8 @@
       {#if yukselen.length}
         <section class="bolum">
           <div class="bolum-baslik">
-            <div>
-              <h2 class="h2">{t("Yükselenler")}</h2>
-              <p class="alt-yazi">{t("Dünyada şu sıralar en çok merak edilenler")}</p>
-            </div>
-            <button type="button" class="bag" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "hizli", id: "yukselen" } })}>{t("Tümü")}</button>
+            <h2 class="h2">{t("Yükselenler")}</h2>
+            <button type="button" class="tumu" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "hizli", id: "yukselen" } })}>{t("Tümü")}<Simge ad="sag" boyut={16} /></button>
           </div>
           <ul class="raf">
             {#each yukselen as e (e.id)}<li><EnstrumanKarti {e} tur="buyuk" /></li>{/each}
@@ -124,28 +112,22 @@
       {/if}
 
       <section class="bolum">
-        <div class="bolum-baslik">
-          <div>
-            <h2 class="h2">{t("Hedefine göre")}</h2>
-            <p class="alt-yazi">{t("Ne çalmak istediğinden başla")}</p>
-          </div>
-        </div>
+        <h2 class="h2 bolum-baslik">{t("Hedefine göre")}</h2>
         <ul class="hedefler">
           {#each k.hedefler as h (h.id)}
+            {const s = $derived(HEDEF_ALAN[h.id] ?? { alan: "telli", simge: "nota" })}
             <li>
               <button type="button" class="hedef" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "hedef", id: h.id } })}>
+                {#if s.aile}<AileSimgesi aile={s.aile} boyut={24} />{:else}<Simge ad={s.simge ?? "nota"} boyut={24} />{/if}
                 <b>{secenekAdi(h)}</b>
-                <small>{secenekAcik(h)}</small>
-                <span class="sayi hedef-sayi">{t("{0} enstrüman", hedefSayisi(k, h.id))}</span>
               </button>
             </li>
           {/each}
         </ul>
       </section>
 
-      <button type="button" class="hepsi" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "tumu" } })}>
-        <span><b>{t("A'dan Z'ye tüm enstrümanlar")}</b><small>{t("Aile, bölge, bütçe ve zorluğa göre süz")}</small></span>
-        <Simge ad="sag" boyut={20} />
+      <button type="button" class="dugme ikincil hepsi" onclick={() => ui.git({ ad: "koleksiyon", k: { tur: "tumu" } })}>
+        {t("{0} enstrümanın tümünü gör", k.enstrumanlar.length)}<Simge ad="ileri" boyut={18} />
       </button>
     {/if}
   </div>
@@ -153,18 +135,25 @@
 
 <style>
   .baslik {
-    padding: 22px 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0 0;
   }
 
-  .alt-yazi {
-    margin-top: 4px;
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.4;
+  .hap {
+    flex: none;
+    padding: 6px 10px;
+    border-radius: 99px;
+    background: var(--keten);
+    color: var(--murekkep);
+    font-size: 13px;
+    font-weight: 650;
   }
 
   .arama {
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .sayac {
@@ -176,7 +165,7 @@
   .liste {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     margin: 0 0 28px;
     padding: 0;
     list-style: none;
@@ -191,19 +180,26 @@
   .test-karti {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
+    min-height: 91px;
     margin-top: 16px;
-    padding: 18px 18px 18px 20px;
-    border-radius: 22px;
+    padding: 16px;
+    border-radius: 23px;
     background: var(--vurgu);
-    color: var(--ters);
+    color: #102e28;
     text-align: start;
     transition: transform var(--hizli) var(--egri);
   }
 
   .test-karti:active {
     transform: scale(0.985);
+  }
+
+  .test-rozet {
+    flex: none;
+    width: 54px;
+    height: 54px;
   }
 
   .test-yazi {
@@ -213,60 +209,69 @@
 
   .test-yazi b {
     display: block;
-    font-size: 19px;
-    font-weight: 750;
-    line-height: 1.25;
+    font-family: var(--baslik);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .test-yazi small {
     display: block;
     margin-top: 4px;
-    font-size: 14.5px;
-    line-height: 1.4;
-    opacity: 0.88;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .test-ok {
     display: grid;
     flex: none;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #102e28;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--ters) 18%, transparent);
+    background: var(--kagit-sabit);
   }
 
   .hizli {
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
   .bolum {
-    margin-top: 30px;
+    margin-top: 26px;
   }
 
   .bolum-baslik {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .tumu {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    color: var(--vurgu-yazi);
+    font-size: 14px;
+    font-weight: 700;
   }
 
   .raf {
     display: grid;
-    grid-auto-columns: minmax(158px, 46%);
+    grid-auto-columns: 209px;
     grid-auto-flow: column;
     gap: 12px;
     margin: 0 calc(-1 * var(--kenar));
-    padding: 2px var(--kenar) 6px;
+    padding: 2px var(--kenar) 8px;
     overflow-x: auto;
     list-style: none;
     scroll-padding-inline: var(--kenar);
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
 
-  .raf::-webkit-scrollbar {
+  .raf::-webkit-scrollbar,
+  .bolgeler::-webkit-scrollbar {
     display: none;
   }
 
@@ -275,76 +280,78 @@
     scroll-snap-align: start;
   }
 
-  .bolgeler,
-  .hedefler {
+  /* Bölgeler: iki satır, yana kayan renk alanlı kutular. */
+  .bolgeler {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-auto-columns: 158px;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, 108px);
     gap: 10px;
-    margin: 0;
-    padding: 0;
+    margin: 0 calc(-1 * var(--kenar));
+    padding: 3px var(--kenar) 6px;
+    overflow-x: auto;
     list-style: none;
+    scroll-padding-inline: var(--kenar);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
   }
 
-  .bolge,
-  .hedef {
+  .bolgeler li {
+    display: flex;
+    scroll-snap-align: start;
+  }
+
+  .bolge {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    justify-content: flex-end;
     width: 100%;
-    height: 100%;
-    min-height: 112px;
-    padding: 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--beyaz);
-    color: var(--murekkep);
+    padding: 12px;
+    border-radius: 19px;
     text-align: start;
     transition: transform var(--hizli) var(--egri);
   }
 
-  .bolge {
-    border: 0;
-    background: hsl(var(--ton) 60% 94%);
+  /* İç içe beyaz halkalar (sol üst). */
+  .bolge::before {
+    position: absolute;
+    z-index: -1;
+    width: 120px;
+    height: 120px;
+    border: 12px solid rgb(255 255 255 / 35%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 12px rgb(255 255 255 / 20%),
+      0 0 0 24px rgb(255 255 255 / 15%);
+    content: "";
+    inset-block-start: -41px;
+    inset-inline-start: -24px;
   }
 
-  :global(:root[data-gorunum="koyu"]) .bolge {
-    background: hsl(var(--ton) 25% 18%);
+  .bolge-resim {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 10px;
   }
 
-  .bolge:active,
-  .hedef:active,
-  .aile:active,
-  .hepsi:active {
-    transform: scale(0.985);
+  .bolge b {
+    font-family: var(--baslik);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
-  .bolge b,
-  .hedef b {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .bolge small,
-  .hedef small {
-    color: var(--ikincil);
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
-
-  .bolge-sayi,
-  .hedef-sayi {
-    margin-top: auto;
-    padding-top: 6px;
-    color: var(--ikincil);
-    font-size: 13px;
+  .bolge small {
+    margin-top: 3px;
+    font-size: 12px;
     font-weight: 600;
   }
 
   .aileler {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -354,74 +361,80 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
     width: 100%;
     height: 100%;
-    min-height: 104px;
+    min-height: 118px;
+    padding: 11px;
+    border-radius: 17px;
+    text-align: start;
+    transition: transform var(--hizli) var(--egri);
+  }
+
+  .aile :global(svg) {
+    margin-bottom: 8px;
+  }
+
+  .aile b {
+    font-size: 13.5px;
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .aile small {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 12px;
+  }
+
+  .hedefler {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hedef {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    height: 100%;
+    min-height: 64px;
     padding: 12px;
-    border: 1px solid var(--cizgi);
-    border-radius: 18px;
-    background: var(--beyaz);
+    border-radius: 15px;
+    background: var(--keten);
     color: var(--murekkep);
     text-align: start;
     transition: transform var(--hizli) var(--egri);
   }
 
-  .aile-simge {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
-    background: color-mix(in srgb, var(--renk) 14%, var(--beyaz));
-    color: var(--renk);
+  .hedef :global(svg) {
+    flex: none;
   }
 
-  .aile b {
-    font-size: 14.5px;
-    font-weight: 700;
+  .hedef b {
+    font-size: 14px;
+    font-weight: 650;
     line-height: 1.25;
   }
 
-  .aile small {
-    color: var(--ikincil);
-    font-size: 13px;
+  .bolge:active,
+  .hedef:active,
+  .aile:active {
+    transform: scale(0.97);
   }
 
   .hepsi {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     width: 100%;
-    margin: 30px 0 calc(28px + var(--alt));
-    padding: 16px 18px;
-    border: 1.5px solid var(--murekkep);
-    border-radius: 18px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    text-align: start;
+    margin: 26px 0 calc(28px + var(--alt));
   }
 
-  .hepsi span {
-    flex: 1;
-  }
-
-  .hepsi b {
-    display: block;
-    font-size: 16.5px;
-    font-weight: 700;
-  }
-
-  .hepsi small {
-    display: block;
-    margin-top: 2px;
-    color: var(--ikincil);
-    font-size: 14px;
-  }
-
-  @media (max-width: 370px) {
+  @media (max-width: 350px) {
     .aileler {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 </style>

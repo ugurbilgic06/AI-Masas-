@@ -27,7 +27,7 @@
     const koyu = ui.koyu;
     document.documentElement.dataset.gorunum = koyu ? "koyu" : "acik";
     const kagit = getComputedStyle(document.documentElement).getPropertyValue("--kagit").trim();
-    durumCubugu(koyu, kagit || (koyu ? "#121216" : "#F6F4EF"));
+    durumCubugu(koyu, kagit || (koyu ? "#10211e" : "#fffef9"));
   });
 
   const sekmeli = $derived(["calis", "kesfet", "araclar", "hesap"].includes(ui.ekran.ad));

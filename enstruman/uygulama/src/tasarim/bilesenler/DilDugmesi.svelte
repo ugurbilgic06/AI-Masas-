@@ -5,18 +5,19 @@
   import Panel from "./Panel.svelte";
   import Simge from "./Simge.svelte";
 
-  let { genis = false }: { genis?: boolean } = $props();
+  let { genis = false, afis = false }: { genis?: boolean; afis?: boolean } = $props();
   let acik = $state(false);
   const ad = DILLER.find((d) => d.kod === dil())?.ad ?? "";
 </script>
 
-<button type="button" class={genis ? "satir" : "dil-dugme"} aria-label={t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
-  <Simge ad="dunya" boyut={genis ? 22 : 19} />
+<button type="button" class={genis ? "satir" : ["dil-dugme", { afis }]} aria-label={t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
+  <Simge ad="dunya" boyut={genis ? 22 : 18} />
   {#if genis}
     <span class="dolgu">{t("Dil")}<small>{ad}</small></span>
     <Simge ad="sag" boyut={18} />
   {:else}
     <span>{ad}</span>
+    <Simge ad="asagi" boyut={14} kalinlik={2.2} />
   {/if}
 </button>
 
@@ -39,15 +40,25 @@
 <style>
   .dil-dugme {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: 7px;
-    min-height: 40px;
-    padding: 6px 13px 6px 10px;
-    border: 1px solid var(--cizgi);
+    min-height: 44px;
+    padding: 8px 13px 8px 12px;
+    border: 1.5px solid var(--kontrol-cizgi);
     border-radius: 99px;
     background: var(--beyaz);
-    font-size: 14.5px;
-    font-weight: 600;
+    color: var(--murekkep);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Karşılama afişinin limon zemininde: kâğıt zemin, çam çerçeve (her iki görünümde aynı). */
+  .dil-dugme.afis {
+    border-color: #102e28;
+    background: var(--kagit-sabit);
+    color: #102e28;
   }
 
   .not {

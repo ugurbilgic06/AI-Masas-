@@ -45,6 +45,8 @@ export type CanliBaglam = {
   metronom(acik: boolean, tempo: number | null): void;
   /** Öğrenci çalıyor mu (sayım dahil): mikrofon hocaya gitmez. */
   caliyorMu(): boolean;
+  /** Öğrenci duraklattı: süren çalış ve metronom durur, bekleyen ölçüm iptal olur. */
+  durakla?(): void;
   hafizaAcik(): boolean;
   hafiza(): string;
   hatirla(not: string): boolean;
@@ -107,7 +109,8 @@ export class CanliHoca {
   hatirlandi = $state<string | null>(null);
   /** Bu derste yakın zamanda konuşuldu: hoca kaldığı yerden sürdürür. */
   kaldigiYer = $state(false);
-  mola = $state<"sessiz" | "arka_plan" | null>(null);
+  /** Bekleme nedeni: sessizlik, uygulama arka planda ya da öğrenci "Duraklat"a bastı (konuşunca kendiliğinden dönmez). */
+  mola = $state<"sessiz" | "arka_plan" | "elle" | null>(null);
   /** Hoca "dinle" dedi, sayım hocanın susmasını bekliyor: bu arada mikrofon sesi gitmez. */
   private dinlemeBekliyor = false;
 
@@ -359,7 +362,7 @@ export class CanliHoca {
       return;
     }
     if (this.hal === "bekliyor") {
-      if (document.hidden || this.mola === "arka_plan") return;
+      if (document.hidden || this.mola === "arka_plan" || this.mola === "elle") return;
       const net = rms > Math.max(0.03, this.taban * 4);
       this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
       if (this.devamSes >= 400) this.devamEt();
@@ -455,7 +458,8 @@ export class CanliHoca {
         // Sayım hoca susunca başlar: tıklar hocanın sesine karışmasın, hoparlörden gelen ses ölçüme girmesin.
         void this.hocaSussun()
           .then(() => {
-            if (this.hal === "bitti") return null;
+            // Bu arada ders bittiyse ya da öğrenci duraklattıysa çalış başlamaz.
+            if (this.hal === "bitti" || this.hal === "bekliyor") return null;
             const p = this.b.dinle(x.tempo ?? null, x.tekrar ?? 1);
             // Sayım başladı (ya da alıştırma ölçmüyor): bundan sonrasını caliyorMu korur.
             this.dinlemeBekliyor = false;
@@ -542,7 +546,7 @@ export class CanliHoca {
   }
 
   /** Hoca bekler: bağlantı kapanır (süre ve maliyet işlemez), mikrofon açık kalır; konuşunca ya da Devam'la döner. */
-  beklemeyeAl(mola: "sessiz" | "arka_plan") {
+  beklemeyeAl(mola: "sessiz" | "arka_plan" | "elle") {
     if (this.hal !== "canli") return;
     this.mola = mola;
     clearTimeout(this.kareZ);
@@ -594,6 +598,14 @@ export class CanliHoca {
     this.deneme++;
     this.hal = "baglaniyor";
     window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+  }
+
+  /** Öğrenci dersi duraklatır: bağlantı kapanır, süre işlemez; "Devam"la hoca kaldığı yerden sürer. */
+  duraklat() {
+    if (this.hal !== "canli") return;
+    this.b.durakla?.();
+    this.beklemeyeAl("elle");
+    titres("hafif");
   }
 
   mikrofonDegistir() {

@@ -7,8 +7,8 @@
   const SEKMELER: { s: Sekme; ad: string; simge: SimgeAdi }[] = [
     { s: "calis", ad: t("Çalış"), simge: "calis" },
     { s: "kesfet", ad: t("Keşfet"), simge: "kesfet" },
-    { s: "araclar", ad: t("Araçlar"), simge: "akort" },
-    { s: "hesap", ad: t("Hesap"), simge: "hesap" },
+    { s: "araclar", ad: t("Araçlar"), simge: "araclar" },
+    { s: "hesap", ad: t("Ayarlar"), simge: "ayar" },
   ];
 </script>
 
@@ -17,8 +17,8 @@
     {#each SEKMELER as k (k.s)}
       {const etkin = $derived(ui.aktifSekme === k.s)}
       <button type="button" class={["sekme", { etkin }]} aria-current={etkin ? "page" : undefined} onclick={() => ui.sekme(k.s)}>
-        <Simge ad={k.simge} boyut={24} kalinlik={etkin ? 2.1 : 1.7} />
-        <span>{k.ad}</span>
+        <span class="kap"><Simge ad={k.simge} boyut={24} kalinlik={1.85} /></span>
+        <span class="ad">{k.ad}</span>
       </button>
     {/each}
   </div>
@@ -41,10 +41,10 @@
     max-width: 560px;
     height: 100%;
     margin-inline: auto;
+    padding-inline: 8px;
   }
 
   .sekme {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -54,26 +54,32 @@
     color: var(--ikincil);
     font-size: 12px;
     font-weight: 600;
+    line-height: 1.2;
   }
 
-  .sekme::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 26px;
-    height: 3px;
-    border-radius: 0 0 4px 4px;
-    background: var(--vurgu);
-    content: "";
-    opacity: 0;
-    transform: translateX(-50%);
+  .kap {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 31px;
+    border-radius: 15px;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .ad {
+    max-width: 100%;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
   }
 
   .sekme.etkin {
-    color: var(--vurgu-yazi);
+    color: var(--murekkep);
+    font-weight: 750;
   }
 
-  .sekme.etkin::before {
-    opacity: 1;
+  .sekme.etkin .kap {
+    background: var(--vurgu);
+    color: var(--vurgu-ustu);
   }
 </style>

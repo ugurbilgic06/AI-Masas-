@@ -1,6 +1,7 @@
 <script lang="ts">
-  // Canlı hoca şeridi: dersin üstünde koyu "sahne" bandı. Hocanın durumu ve altyazısı, kamera önizlemesi,
-  // mikrofon ve bitir düğmeleri. Hazırlıkta "Hocayı çağır" (iOS'ta ses ve kamera bir dokunuşla açılır).
+  // Canlı hoca şeridi (yön A): dersin üstünde pembe hoca kartı, yazı her görünümde çam yeşili. Durum hapı, kalan
+  // dakika, mikrofonu kapat, duraklat (süre işlemez), bitir; altyazı ve kamera önizlemesi (çerçeve köşeleriyle);
+  // duruş, yakın çekim, kamera çevirme. Hazırlıkta "Hocayı çağır" (iOS'ta ses ve kamera bir dokunuşla açılır).
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -15,13 +16,15 @@
         : hoca.hal === "bekliyor"
           ? hoca.mola === "arka_plan"
             ? t("Ara verildi")
-            : t("Hoca beklemede")
+            : hoca.mola === "elle"
+              ? t("Duraklatıldı")
+              : t("Hoca beklemede")
           : hoca.alt === "konusuyor"
             ? t("Hoca konuşuyor")
             : hoca.alt === "dusunuyor"
               ? t("Hoca düşünüyor")
               : hoca.alt === "caliyor"
-                ? t("Sen çal, telefon dinliyor")
+                ? t("Telefon dinliyor")
                 : t("Hoca dinliyor"),
   );
   const dakika = $derived(Math.max(0, Math.ceil(hoca.kalan / 60)));
@@ -29,36 +32,40 @@
 
 <section class="sahne" aria-label={t("Canlı hoca")}>
   <div class="ust">
-    <span class={["nokta", hoca.hal, hoca.alt]} aria-hidden="true"></span>
-    <span class="durum" aria-live="polite">{durum}</span>
-    {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<span class="kalan">{t("{0} dk", dakika)}</span>{/if}
-    {#if hoca.hal !== "hazirlik"}
-      <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
-    {/if}
-    <button type="button" class="ikon" aria-label={t("Canlı hocayı bitir")} onclick={kapat}><Simge ad="kapat" boyut={20} /></button>
+    <span class={["durum-hap", hoca.hal, hoca.alt]}>
+      <span class="nokta" aria-hidden="true"></span>
+      <span class="durum" aria-live="polite">{durum}</span>
+    </span>
+    {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<span class="kalan sayi"><Simge ad="saat" boyut={16} />{t("{0} dk", dakika)}</span>{/if}
+    <span class="bosluk"></span>
+    <button type="button" class="ikon bitir" aria-label={t("Canlı hocayı bitir")} onclick={kapat}><Simge ad="kapat" boyut={20} /></button>
   </div>
 
   <div class="govde">
     <div class="soz">
       {#if hoca.hal === "hazirlik"}
         <p>{t("Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.")}</p>
-        <button type="button" class="cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
+        <button type="button" class="dugme koyu orta cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
       {:else if hoca.hal === "bekliyor"}
-        <p>{hoca.mola === "arka_plan" ? t("Uygulamaya döndüğünde hoca kaldığınız yerden sürer.") : t("Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.")}</p>
-        <button type="button" class="cagir" onclick={() => hoca.devamEt()}>{t("Devam")}</button>
-      {:else if hoca.not}
-        <p class="not">{hoca.not}</p>
-      {:else if hoca.altyazi}
-        <p class="altyazi">{hoca.altyazi}</p>
-      {:else if hoca.hal === "canli"}
-        <p class="soluk">{hoca.alt === "caliyor" ? t("Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.") : t("Konuş, sor ya da çal. Hoca seni dinliyor.")}</p>
+        <p>{hoca.mola === "arka_plan" ? t("Uygulamaya döndüğünde hoca kaldığınız yerden sürer.") : hoca.mola === "elle" ? t("Süren işlemiyor. Hazır olunca Devam'a bas.") : t("Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.")}</p>
+        <button type="button" class="dugme koyu orta cagir" onclick={() => hoca.devamEt()}><Simge ad="cal" boyut={18} /> {t("Devam")}</button>
+      {:else}
+        <span class="kim"><Simge ad="dalga" boyut={16} />{t("Yapay zekâ hocan")}</span>
+        {#if hoca.not}
+          <p class="not">{hoca.not}</p>
+        {:else if hoca.altyazi}
+          <p class="altyazi">{hoca.altyazi}</p>
+        {:else if hoca.hal === "canli"}
+          <p class="soluk">{hoca.alt === "caliyor" ? t("Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.") : t("Konuş, sor ya da çal. Hoca seni dinliyor.")}</p>
+        {/if}
       {/if}
       {#if hoca.uyari}<p class="uyari">{hoca.uyari}</p>{/if}
-      {#if hoca.hatirlandi}<p class="hatir">{t("Hoca not aldı: {0}", hoca.hatirlandi)}</p>{/if}
+      {#if hoca.hatirlandi}<p class="hatir"><Simge ad="yildiz" boyut={15} />{t("Hoca not aldı: {0}", hoca.hatirlandi)}</p>{/if}
     </div>
     <div class={["kamera", { gizli: !hoca.kameraAcik }]}>
       <!-- svelte-ignore a11y_media_has_caption -->
       <video bind:this={video} class={{ ayna: hoca.ayna }} muted playsinline></video>
+      <svg class="cerceve" viewBox="0 0 84 112" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22V12q0-4 4-4h10M62 8h10q4 0 4 4v10M76 90v10q0 4-4 4H62M22 104H12q-4 0-4-4V90" /></svg>
       {#if hoca.yakinSayim}<span class="sayim">{hoca.yakinSayim}</span>{/if}
       {#if hoca.flas}<span class="flas"></span>{/if}
     </div>
@@ -66,9 +73,11 @@
 
   {#if hoca.hal === "canli"}
     <div class="eylemler">
-      <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}>{t("Duruşuma bak")}</button>
+      <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
+      <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="dur" boyut={20} /></button>
+      <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}><Simge ad="el" boyut={17} />{t("Duruşuma bak")}</button>
       {#if hoca.kameraAcik}
-        <button type="button" class="kucuk-dugme" onclick={() => hoca.yakindanBak()}>{t("Yakından göster")}</button>
+        <button type="button" class="kucuk-dugme" onclick={() => hoca.yakindanBak()}><Simge ad="ara" boyut={17} />{t("Yakından göster")}</button>
         <button type="button" class="kucuk-dugme" aria-label={t("Kamerayı çevir")} onclick={() => hoca.kameraCevir()}><Simge ad="kamera" boyut={18} /></button>
       {/if}
       {#if hoca.alt === "konusuyor"}<button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>{/if}
@@ -82,40 +91,54 @@
     z-index: 20;
     top: 0;
     margin: 0 calc(-1 * var(--kenar));
-    padding: 10px var(--kenar) 12px;
-    background: var(--sahne);
-    color: var(--sahne-yazi);
-    box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+    padding: 10px var(--kenar) 14px;
+    border-radius: 0 0 26px 26px;
+    background: var(--hoca);
+    color: #102e28;
+    box-shadow: 0 10px 24px rgb(16 46 40 / 16%);
   }
 
   .ust {
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
+    min-height: 44px;
+  }
+
+  .durum-hap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 99px;
+    background: rgb(16 46 40 / 96%);
+    color: #fff;
   }
 
   .nokta {
-    width: 10px;
-    height: 10px;
+    flex: none;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: var(--sahne-ikincil);
+    background: #a9b7b1;
   }
 
-  .nokta.canli {
-    background: #5fd28a;
+  .canli .nokta {
+    background: #bef544;
   }
 
-  .nokta.canli.konusuyor {
-    background: var(--sahne-vurgu);
+  .canli.konusuyor .nokta {
+    background: #ffafd4;
     animation: nabiz 1s ease-in-out infinite;
   }
 
-  .nokta.canli.caliyor {
-    background: #ffcf6b;
+  .canli.caliyor .nokta {
+    background: #ffda57;
   }
 
-  .nokta.baglaniyor {
+  .baglaniyor .nokta {
     animation: nabiz 0.8s ease-in-out infinite;
   }
 
@@ -126,35 +149,61 @@
   }
 
   .durum {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-size: 15px;
-    font-weight: 640;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .kalan {
-    color: var(--sahne-ikincil);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 99px;
+    background: #fffef9;
     font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  .bosluk {
+    flex: 1 1 auto;
   }
 
   .ikon {
     display: grid;
+    flex: none;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid #102e28;
     border-radius: 50%;
-    color: var(--sahne-yazi);
+    background: #fffef9;
+    color: #102e28;
+  }
+
+  .ikon[aria-pressed="true"] {
+    background: #102e28;
+    color: #fff;
+  }
+
+  .ikon.bitir {
+    border-color: #ac2048;
+    background: #ac2048;
+    color: #fff;
   }
 
   .ikon:active {
-    background: var(--sahne-plaka);
+    transform: scale(0.96);
   }
 
   .govde {
     display: flex;
     gap: 12px;
-    margin-top: 6px;
+    margin-top: 10px;
   }
 
   .soz {
@@ -164,60 +213,71 @@
     gap: 8px;
     min-width: 0;
     font-size: 16px;
+    font-weight: 560;
     line-height: 1.4;
+  }
+
+  .kim {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
   }
 
   .altyazi {
     font-family: var(--baslik);
-    font-size: 21px;
-    line-height: 1.25;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
   }
 
   .not {
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: var(--sahne-plaka);
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fffef9;
+    font-family: var(--baslik);
     font-size: 18px;
-    font-weight: 620;
+    font-weight: 700;
   }
 
   .soluk {
-    color: var(--sahne-ikincil);
-    font-size: 14.5px;
+    color: rgb(16 46 40 / 78%);
+    font-size: 15px;
   }
 
   .uyari {
-    color: #ffcf6b;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #ffe9bd;
+    color: #773c00;
     font-size: 14px;
+    font-weight: 600;
   }
 
   .hatir {
-    color: var(--sahne-vurgu);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 13.5px;
+    font-weight: 600;
   }
 
   .cagir {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 18px;
-    border-radius: 14px;
-    background: var(--sahne-yazi);
-    color: var(--sahne);
-    font-size: 16px;
-    font-weight: 680;
+    justify-self: start;
+    background: #102e28;
+    color: #fff;
   }
 
   .kamera {
     position: relative;
     flex: none;
-    width: 78px;
-    height: 104px;
+    width: 84px;
+    height: 112px;
     overflow: hidden;
-    border-radius: 12px;
-    background: var(--sahne-plaka);
+    border-radius: 16px;
+    background: rgb(16 46 40 / 96%);
   }
 
   .kamera.gizli {
@@ -234,14 +294,28 @@
     transform: scaleX(-1);
   }
 
+  .cerceve {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
   .sayim {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
-    background: rgb(0 0 0 / 40%);
+    background: rgb(16 46 40 / 55%);
+    color: #fff;
     font-family: var(--baslik);
     font-size: 44px;
+    font-weight: 800;
   }
 
   .flas {
@@ -255,19 +329,30 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
   .kucuk-dugme {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 38px;
-    padding: 6px 12px;
-    border: 1px solid var(--sahne-cizgi);
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1.5px solid #102e28;
     border-radius: 99px;
-    color: var(--sahne-yazi);
+    background: #fffef9;
+    color: #102e28;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+  }
+
+  .kucuk-dugme:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nokta {
+      animation: none !important;
+    }
   }
 </style>
