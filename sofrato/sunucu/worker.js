@@ -2648,10 +2648,10 @@ async function ceviriBaslat(env, istek) {
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
   const tur = istek.tur;
   const tumu = (Array.isArray(istek.diller) && istek.diller.length ? istek.diller : Object.keys(DILLER)).filter((d) => DILLER[d]);
-  const grup = Math.max(1, Number(istek.grup) || CEVIRI_GRUP[tur] || 40);
-  const diller = tumu.slice(0, grup);
-  if (tumu.length > grup)
-    await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, 'ceviri_sira', ?)").bind(Date.now(), JSON.stringify({ ...istek, diller: tumu.slice(grup) })).run();
+  const grupBoyu = Math.max(1, Number(istek.grup) || CEVIRI_GRUP[tur] || 40);
+  const diller = tumu.slice(0, grupBoyu);
+  if (tumu.length > grupBoyu)
+    await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, 'ceviri_sira', ?)").bind(Date.now(), JSON.stringify({ ...istek, diller: tumu.slice(grupBoyu) })).run();
   const kaynak = await ceviriKaynak(tur);
   const parcalar = ceviriParcalari(tur, kaynak);
   // Arayüzde yalnız hedef sözlükte eksik olanlar gider (artımlı).
