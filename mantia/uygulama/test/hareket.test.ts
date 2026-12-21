@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hareketVar } from "../src/ders/hareket";
+import { hareketVar } from "../src/okuma/hareket";
 
 const N = 32 * 18;
 const duz = (deger: number) => new Uint8Array(N).fill(deger);

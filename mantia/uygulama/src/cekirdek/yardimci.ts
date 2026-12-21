@@ -1,6 +1,6 @@
 // Küçük, saf yardımcılar (testlerde de kullanılır).
 
-import { t, turkceMi, yerel } from "../dil/dil";
+import { t, yerel } from "../dil/dil";
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
@@ -33,23 +33,23 @@ export function saat(sn: number): string {
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
 
-/** 125 sn → "2 dk" (aşağı yuvarlar, en az 0) */
-export const dk = (sn: number) => t("{0} dk", Math.max(0, Math.floor(sn / 60)));
+/** 125 sn → "2 min" (aşağı yuvarlar, en az 0) */
+export const dk = (sn: number) => t("{0} min", Math.max(0, Math.floor(sn / 60)));
 
-/** "21 Aralık", "December 21", "21 декабря": seçili dilin gün ve ay adı. */
+/** "December 21", "21. Dezember": seçili dilin gün ve ay adı. */
 export function tarihYaz(ms: number): string {
   return new Date(ms).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
 }
 
-/** Son derse göre kısa zaman etiketi: "bugün 18.40", "dün 18.40", "3 gün önce", "12 Aralık". */
-export function sonDers(ms: number, simdi = Date.now()): string {
+/** Kısa zaman etiketi: "today 6:40 PM", "yesterday 6:40 PM", "3 days ago", "December 12". */
+export function sonZaman(ms: number, simdi = Date.now()): string {
   const d = new Date(ms);
   const sa = saatDakika(d);
   const gun = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const fark = Math.round((gun(new Date(simdi)) - gun(d)) / 86400000);
-  if (fark <= 0) return t("bugün {0}", sa);
-  if (fark === 1) return t("dün {0}", sa);
-  if (fark < 7) return t("{0} gün önce", fark);
+  if (fark <= 0) return t("today {0}", sa);
+  if (fark === 1) return t("yesterday {0}", sa);
+  if (fark < 7) return t("{0} days ago", fark);
   return tarihYaz(ms);
 }
 
@@ -76,18 +76,19 @@ export function karsitlik(a: string, b: string): number {
   return (x + 0.05) / (y + 0.05);
 }
 
-/**
- * Tarifin ip rengini arayüze uygun hâle getirir: yazı için beyaz zeminde en az 4,6:1 karşıtlık
- * sağlayana dek koyulaştırılmış hâli ve çok açık bir zemin tonu.
- */
-export const VARSAYILAN_VURGU = "#B93E29";
+/** Mantia'nın altın vurgusu. Okuma türünün rengi de bu işlevden geçer. */
+export const VARSAYILAN_VURGU = "#C9A45C";
 
-/** Gece modunda sayfa zemini (temel.css --kagit ile aynı). */
-export const GECE_ZEMIN = "#16120E";
-/** Gündüz sayfa zemini ve canlı derste üst çubuk (kamera) rengi. */
-export const GUNDUZ_ZEMIN = "#FBF7F0";
+/** Gece (varsayılan) sayfa zemini: temel.css --kagit ile aynı. */
+export const GECE_ZEMIN = "#14111C";
+/** Gündüz (parşömen) sayfa zemini. */
+export const GUNDUZ_ZEMIN = "#F6F1E7";
 export const KAMERA_CUBUK = "#000000";
 
+/**
+ * Vurgu rengini arayüze uygun hâle getirir: yazı için zeminde en az 4,6:1 karşıtlık sağlayan tonu ve çok
+ * hafif bir zemin tonu.
+ */
 export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi: string; zemin: string } {
   const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
   const [r, g, b] = rgb(temel);
@@ -105,10 +106,10 @@ export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi:
   return { vurgu: hexle(r, g, b), yazi, zemin };
 }
 
-/** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). Türkçe klavyedeki i/ı da I olur. */
+/** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). */
 export function davetKoduTemizle(ham: string): string {
   return String(ham || "")
-    .toLocaleUpperCase("tr")
+    .toUpperCase()
     .replace(/İ/g, "I")
     .replace(/[^A-Z0-9]/g, "")
     .slice(0, 6);
@@ -133,15 +134,14 @@ export function hatirlatmaZamani(simdi: Date): Date {
 export function gunAdi(z: Date, simdi: Date): string {
   const gun = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
-  if (fark === 0) return t("Bugün");
-  if (fark === 1) return t("Yarın");
+  if (fark === 0) return t("Today");
+  if (fark === 1) return t("Tomorrow");
   return z.toLocaleDateString(yerel(), { weekday: "long" });
 }
 
-/** Saat ve dakika: Türkçede "18.30", diğer dillerde yerel biçim ("6:30 PM", "18:30"). */
+/** Saat ve dakika, yerel biçimde ("6:30 PM", "18:30"). */
 export function saatDakika(d: Date): string {
-  const s = d.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" });
-  return turkceMi() ? s.replace(":", ".") : s;
+  return d.toLocaleTimeString(yerel(), { hour: "numeric", minute: "2-digit" });
 }
 
 /** Resmi en uzun kenarı `enUzun` olacak şekilde küçültür (büyütmez). [genişlik, yükseklik] döner. */

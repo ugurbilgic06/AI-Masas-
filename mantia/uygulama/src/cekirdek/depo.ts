@@ -1,65 +1,68 @@
-// Telefonda saklanan her şey. Anahtar ve biçim 1.0 ile aynıdır: güncelleyen kullanıcının
-// ilerlemesi, onayı ve cihaz kimliği korunur. Yeni alanlar isteğe bağlıdır.
+// Telefonda saklanan her şey (localStorage "mantia"). Doğum bilgisi, kişiler ve okuma defteri yalnız bu
+// telefonda durur; sunucuya yalnız o anki okuma ya da yorum için kısa bir özet gider, saklanmaz.
 
 import { rastgeleId } from "./yardimci";
-import type { Katalog, Tarif } from "../icerik/tipler";
-import type { DolapOneri } from "./api";
-import type { Profil } from "../icerik/profil";
-import type { DefterKaydi } from "../icerik/defter";
-import type { PlanGunleri } from "../icerik/plan";
-import type { ElleKalem } from "../icerik/alisveris";
 
-export type Ilerleme = { adim: number; tamam: number[]; son?: number };
+export type Yer = { ad: string; ulke: string; eyalet?: string; enlem: number; boylam: number; tz: string };
+
+/** Doğum bilgisi. saat null: bilinmiyor (yükselen ve evler hesaplanmaz, Ay burcu belirsiz olabilir). */
+export type Dogum = { tarih: string; saat: string | null; yer: Yer };
+
+/** Uyum için eklenen kişi. */
+export type Kisi = { id: string; ad: string; dogum: Dogum; iliski?: "partner" | "crush" | "friend" | "family" | "other" };
+
+export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "harita";
+
+/** Defterdeki bir okuma ya da not. Fotoğraf (okumanın son karesi) ayrı durur (kareAl). */
+export type DefterKaydi = {
+  id: string;
+  tur: OkumaTuru | "not" | "gunluk";
+  zaman: number;
+  dk?: number;
+  /** Okumanın özeti (rehberin okuma_bitti'de yazdığı) ya da kullanıcının notu. */
+  ozet?: string;
+  niyet?: string;
+  semboller?: { ad: string; anlam?: string }[];
+  kartlar?: { kart: string; ters: boolean; pozisyon?: string }[];
+  /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste. */
+  cizgiler?: number[];
+  foto?: boolean;
+  /** Kullanıcının sonradan eklediği not. */
+  not?: string;
+};
+
 export type Ayar = {
   kamera: "user" | "environment";
   kulaklik: boolean;
-  /** Arayüz dili (yoksa cihazın dili). */
   dil?: string;
-  /** Türkçe dışında ölçü sistemi (yoksa cihaz bölgesine göre). */
-  olcu?: "metrik" | "abd";
-  /** Görünüm: sistem (varsayılan), açık ya da koyu. */
+  /** Görünüm: sistem, açık (parşömen) ya da koyu (gece; varsayılan). */
   gorunum?: "sistem" | "acik" | "koyu";
-  /** Şef karakteri (ses ve yüz). */
-  sef?: string;
+  rehber?: string;
+  evSistemi?: "placidus" | "whole";
+  /** BaZi'de yerel gerçek güneş saati (geleneksel). Varsayılan açık. */
+  gunesSaati?: boolean;
 };
+
 export type Kayit = {
   cihaz: string;
-  ilerleme: Record<string, Ilerleme>;
   ayar: Ayar;
   onay?: { t: number; surum: number };
-  /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
-  desen_onay?: number;
-  son_tarif?: string;
-  /** Tarif başına seçilen porsiyon (kişi). */
-  kisi?: Record<string, number>;
-  /** Görülen davet ödülü sayısı (davet edilen + kendi kodu): her ödül bir kez duyurulur. */
-  davet_odul?: number;
-  /** Yarım kalan tarif hatırlatması: true açık, false istemedi, yoksa henüz sorulmadı. */
-  hatirlatma?: boolean;
-  /** Kendi desenlerin (en yenisi başta). Tarifin bir kopyası da sunucuda bu cihaza bağlı durur. */
-  desenler?: Tarif[];
-  /** Dolap: elindeki malzemeler, "temel malzemeler var" anahtarı, tercih ve şefin son önerileri. imza: önerilerin
-   *  hangi malzemelerle istendiği (malzemeler değişince öneriler "eski" görünür). */
-  dolap?: { malzemeler: string[]; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
-  /** Mutfak profili: diyet, kaçınılan malzemeler, seviye. Yalnız bu telefonda durur; şefe istekle birlikte gider. */
-  profil?: Profil;
-  /** Pişirme defteri (en yenisi başta). Fotoğraflar ayrı durur (fotolar.ts). */
+  profil?: { ad?: string; dogumAdi?: string; dogum?: Dogum };
+  kisiler?: Kisi[];
   defter?: DefterKaydi[];
-  /** Duyurulmuş rozetler (her rozet bir kez kutlanır). */
-  rozet_gorulen?: string[];
-  /** Haftalık menü: gün → tarif kimlikleri. */
-  plan?: PlanGunleri;
-  /** Alışveriş listesi: alındı işaretleri (kalem anahtarı) ve elle eklenenler. */
-  alisveris?: { alinan: string[]; elle: ElleKalem[] };
-  /** "Bugün ne pişirsem?" bildirimi: açık mı, saat (gece yarısından dakika). */
-  plan_bildirim?: { acik: boolean; dk: number };
+  /** Günlük kişisel yorumun önbelleği: tarih (yerel YYYY-AA-GG) ve dil değişince yenilenir. */
+  yorum?: { tarih: string; dil: string; metin: string; baslik?: string };
+  /** Sabah yorumu bildirimi: açık mı, saat (gece yarısından dakika). */
+  bildirim?: { acik: boolean; dk: number };
+  davet_odul?: number;
+  /** Son yapılan okuma türü (Oku ekranında öne çıkar). */
+  son_tur?: OkumaTuru;
 };
 
-const ANAHTAR = "sofrato";
-const TARIF_ONBELLEK = "sofrato-tarifler";
-const KARE = "sofrato-kare:";
+const ANAHTAR = "mantia";
+const KARE = "mantia-kare:";
 
-const ilkAyar = (): Ayar => ({ kamera: "user", kulaklik: false });
+const ilkAyar = (): Ayar => ({ kamera: "environment", kulaklik: false });
 
 export function kayitYukle(): Kayit {
   let d: Partial<Kayit> = {};
@@ -68,12 +71,7 @@ export function kayitYukle(): Kayit {
   } catch {
     d = {};
   }
-  const k: Kayit = {
-    ...d,
-    cihaz: d.cihaz || rastgeleId(),
-    ilerleme: d.ilerleme || {},
-    ayar: { ...ilkAyar(), ...(d.ayar || {}) },
-  };
+  const k: Kayit = { ...d, cihaz: d.cihaz || rastgeleId(), ayar: { ...ilkAyar(), ...(d.ayar || {}) } };
   kayitYaz(k);
   return k;
 }
@@ -82,62 +80,44 @@ export function kayitYaz(k: Kayit) {
   try {
     localStorage.setItem(ANAHTAR, JSON.stringify(k));
   } catch {
-    // Depo doluysa ilerleme bu oturumda bellekte kalır.
+    // Depo doluysa değişiklik bu oturumda bellekte kalır.
   }
 }
 
-const onbellekAnahtari = (dil: string) => (dil === "tr" ? TARIF_ONBELLEK : `${TARIF_ONBELLEK}:${dil}`);
-
-/** Son alınan katalog (dil başına ayrı: dil değişince eski dilin tarifleri görünmez). */
-export function katalogOnbellek(dil = "tr"): Katalog | null {
+/** Okumanın son karesi (fincan, kartlar...). Yalnız bu telefonda durur, sunucuya gitmez. */
+export function kareAl(id: string): string | null {
   try {
-    const k = JSON.parse(localStorage.getItem(onbellekAnahtari(dil)) || "null");
-    if (!k || !Array.isArray(k.tarifler) || !k.tarifler.length) return null;
-    return { raflar: Array.isArray(k.raflar) ? k.raflar : [], tarifler: k.tarifler };
+    return localStorage.getItem(KARE + id);
   } catch {
     return null;
   }
 }
 
-export function katalogOnbellekYaz(k: Katalog, dil = "tr") {
+export function kareYaz(id: string, dataUrl: string) {
   try {
-    localStorage.setItem(onbellekAnahtari(dil), JSON.stringify(k));
-  } catch {}
-}
-
-/** Dersin son karesi (işinin fotoğrafı). Yalnız bu telefonda durur, sunucuya gitmez. */
-export function kareAl(tarifId: string): string | null {
-  try {
-    return localStorage.getItem(KARE + tarifId);
-  } catch {
-    return null;
-  }
-}
-
-export function kareYaz(tarifId: string, dataUrl: string) {
-  try {
-    localStorage.setItem(KARE + tarifId, dataUrl);
+    localStorage.setItem(KARE + id, dataUrl);
   } catch {
     // Yer yoksa en eski kareleri silip bir kez daha dene.
     try {
-      for (const a of Object.keys(localStorage).filter((x) => x.startsWith(KARE)).slice(0, 3)) localStorage.removeItem(a);
-      localStorage.setItem(KARE + tarifId, dataUrl);
+      for (const a of Object.keys(localStorage).filter((x) => x.startsWith(KARE)).slice(0, 5)) localStorage.removeItem(a);
+      localStorage.setItem(KARE + id, dataUrl);
     } catch {}
   }
 }
 
-export function kareSil(tarifId: string) {
+export function kareSil(id: string) {
   try {
-    localStorage.removeItem(KARE + tarifId);
+    localStorage.removeItem(KARE + id);
   } catch {}
 }
 
-/** "Verilerimi sil": ilerleme, onay, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */
+/** "Verilerimi sil": doğum bilgisi, kişiler, defter, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki
+ *  silme bu kimlikle yapılır). */
 export function yereliSil(cihaz: string): Kayit {
   try {
     for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
   } catch {}
-  const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
+  const k: Kayit = { cihaz, ayar: ilkAyar() };
   kayitYaz(k);
   return k;
 }

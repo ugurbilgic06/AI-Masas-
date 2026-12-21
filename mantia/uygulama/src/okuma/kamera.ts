@@ -1,4 +1,4 @@
-// Kamera ve mikrofon akışı, şefe gidecek kareler ve masa kontrolü için ışık ölçümü.
+// Kamera ve mikrofon akışı, rehbere gidecek kareler ve masa kontrolü için ışık ölçümü.
 
 export type Yon = "user" | "environment";
 
@@ -14,13 +14,33 @@ export class Kamera {
   private tuval = document.createElement("canvas");
   private kucuk = document.createElement("canvas");
 
-  async ac(yon: Yon) {
+  /** Mikrofon ve (video ise) kamera açılır. Harita sohbetinde yalnız mikrofon açılır. */
+  async ac(yon: Yon, video = true) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("medya yok");
     this.akis = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
-      video: goruntu(yon),
+      video: video ? goruntu(yon) : false,
     });
     this.yon = yon;
+  }
+
+  /** Görüntü var mı (yalnız sesli okumada yok). */
+  get videoVar() {
+    return !!this.akis?.getVideoTracks().length;
+  }
+
+  /** Sesli okumada kamerayı sonradan açar (bir şey göstermek için). */
+  async videoAc(yon: Yon): Promise<boolean> {
+    if (!this.akis || this.videoVar) return this.videoVar;
+    try {
+      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yon) });
+      this.akis = new MediaStream([...vid.getVideoTracks(), ...this.akis.getAudioTracks()]);
+      this.yon = yon;
+      if (this.video) await this.bagla(this.video);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async bagla(v: HTMLVideoElement) {
@@ -57,7 +77,7 @@ export class Kamera {
     c.height = Math.round(v.videoHeight * o);
     const g = c.getContext("2d");
     if (!g) return null;
-    // Şefe kamera görüntüsü olduğu gibi gider (1.0 ile aynı); ön kameradaki ayna yalnız ekrandadır.
+    // Rehbere kamera görüntüsü olduğu gibi gider; ön kameradaki ayna yalnız ekrandadır.
     g.drawImage(v, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", kalite).split(",")[1] ?? null;
   }

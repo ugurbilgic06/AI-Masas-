@@ -1,0 +1,107 @@
+// Okuma türleri: kamerayla bakılanlar (kahve, çay yaprağı, kendi tarot destesi, I Ching paraları) ve sesli
+// harita sohbeti. Her tür sunucudaki aynı kimlikli talimatla eşleşir (?tur=). Metinler İngilizce kaynak, t().
+
+import { t } from "../dil/dil";
+import type { OkumaTuru } from "../cekirdek/depo";
+import type { SimgeAdi } from "../tasarim/simgeler";
+
+export type TurBilgisi = {
+  id: OkumaTuru;
+  ad: () => string;
+  /** Kartın altındaki tek satır. */
+  kisa: () => string;
+  /** Hangi gelenekten (saygıyla anılır). */
+  gelenek: () => string;
+  /** Kamera gerekir mi (harita sohbetinde isteğe bağlı). */
+  kamera: boolean;
+  /** Ortalama süre (dakika), kartta. */
+  dk: number;
+  /** Hazırlık adımları. */
+  hazirlik: () => string[];
+  /** Vurgu rengi. */
+  renk: string;
+  simge: SimgeAdi;
+};
+
+export const TURLER: readonly TurBilgisi[] = [
+  {
+    id: "kahve",
+    ad: () => t("Coffee cup"),
+    kisa: () => t("Show your cup and saucer; your guide reads the shapes with you."),
+    gelenek: () => t("From Turkish, Greek, Armenian and Arab coffee traditions"),
+    kamera: true,
+    dk: 8,
+    hazirlik: () => [
+      t("Brew finely ground coffee the traditional way (cezve or briki) and drink it slowly, leaving the grounds."),
+      t("Hold a question or wish in mind, swirl the cup three times and turn it upside down onto the saucer."),
+      t("Let it rest 5 to 10 minutes until cool. Your guide can set a timer for you."),
+      t("Find good light. You'll show the inside of the cup from a few angles, then the saucer."),
+    ],
+    renk: "#B9824A",
+    simge: "fincan",
+  },
+  {
+    id: "cay",
+    ad: () => t("Tea leaves"),
+    kisa: () => t("Loose-leaf tea, a light-colored cup and a few quiet minutes."),
+    gelenek: () => t("Tasseography, from British, Irish and Russian tea tables"),
+    kamera: true,
+    dk: 7,
+    hazirlik: () => [
+      t("Brew loose-leaf tea without a strainer in a plain, light-colored cup."),
+      t("Drink until only a spoonful of tea is left with the leaves."),
+      t("Swirl three times with your left hand, then turn the cup over onto the saucer and let it drain."),
+      t("Turn it upright. Your guide reads from the handle around the rim and down to the bottom."),
+    ],
+    renk: "#7E9A5B",
+    simge: "yaprak",
+  },
+  {
+    id: "tarot",
+    ad: () => t("Tarot"),
+    kisa: () => t("Draw from your own deck and show each card, or let Mantia draw for you."),
+    gelenek: () => t("European cartomancy, 18th century onward"),
+    kamera: true,
+    dk: 8,
+    hazirlik: () => [
+      t("Shuffle your deck while you think about your question."),
+      t("Choose one card for guidance, or three for past, present and future."),
+      t("Lay them face down. You'll turn them over one by one in front of the camera."),
+      t("No deck? Choose “Draw for me” and Mantia draws the cards."),
+    ],
+    renk: "#8C6BC2",
+    simge: "kart",
+  },
+  {
+    id: "iching",
+    ad: () => t("I Ching coins"),
+    kisa: () => t("Six throws of three coins build your hexagram."),
+    gelenek: () => t("The Book of Changes, ancient China"),
+    kamera: true,
+    dk: 9,
+    hazirlik: () => [
+      t("Take three identical coins. Heads count 3, tails 2."),
+      t("Hold your question, then throw all three coins on a flat surface six times."),
+      t("Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up."),
+      t("No coins? Choose “Throw for me”."),
+    ],
+    renk: "#C9A45C",
+    simge: "para",
+  },
+  {
+    id: "harita",
+    ad: () => t("Talk about my chart"),
+    kisa: () => t("A voice conversation about your birth chart and today's sky."),
+    gelenek: () => t("Western astrology with Vedic and Chinese perspectives"),
+    kamera: false,
+    dk: 10,
+    hazirlik: () => [
+      t("Find a quiet place. This one is voice only; you can turn the camera on anytime."),
+      t("Your guide knows your chart and today's transits. Ask about anything: love, work, timing, a decision."),
+    ],
+    renk: "#5B7FC9",
+    simge: "sohbet",
+  },
+];
+
+export const turBul = (id?: string | null): TurBilgisi => TURLER.find((x) => x.id === id) ?? TURLER[0];

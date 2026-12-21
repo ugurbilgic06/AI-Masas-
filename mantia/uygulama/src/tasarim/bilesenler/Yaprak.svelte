@@ -39,7 +39,7 @@
     <header>
       <span class="tutacak" aria-hidden="true"></span>
       <h2 class="h2">{baslik}</h2>
-      <button class="ikon-dugme" onclick={kapat} aria-label={t("Kapat")}>
+      <button class="ikon-dugme" onclick={kapat} aria-label={t("Close")}>
         <Simge ad="kapat" boyut={22} />
       </button>
     </header>

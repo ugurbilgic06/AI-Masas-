@@ -1,82 +1,89 @@
-// Sunucuyla konuşan tek yer (canlı ders kanalı hariç: o ders/kanal.ts'de).
-// Biçim 1.0 ile aynıdır; sunucu iki sürümü birlikte karşılar.
-
+// Sunucuyla konuşan tek yer (canlı okuma kanalı hariç: o okuma/motor.svelte.ts'de).
 import { API, PLATFORM, SURUM } from "./ortam";
-import type { Katalog, Tarif } from "../icerik/tipler";
-
 import { dil, t } from "../dil/dil";
-import { olcuSistemi } from "../icerik/olcu";
+
+export type Plan = "ucretsiz" | "plus" | "pro";
+
 export type Durum = {
   ok?: boolean;
+  plan?: Plan;
+  /** Canlı okuma için kalan saniye (plan dakikaları + paketler; ücretsizde tanışma süresi). */
   kalan_sn: number | null;
   hak_sn: number;
   servis: boolean;
-  /** Canlı şef kapalıysa nedeni: "kurulum" (sunucu henüz bağlanmadı) ya da "yogun" (günlük tavan doldu). */
   servis_neden?: "kurulum" | "yogun" | null;
-  plan?: string;
-  donem?: string;
   satis?: boolean;
   rc?: Partial<Record<"ios" | "android", string>>;
-  planlar?: { sef_dk?: number; bassef_dk?: number };
+  planlar?: { plus_dk?: number; pro_dk?: number };
   yenilenme?: number;
-  desen?: DesenHakki;
-  /** Dolap: şefin önerileri açık mı (kapalıyken katalog eşleştirmesi yine çalışır). */
-  dolap?: { acik: boolean };
+  /** Bulunulan yer: kapali ise uygulama bu ülkede kullanılamaz; ucretli_kapali ise canlı okuma ve satış kapalı
+   *  (ör. Pennsylvania), ücretsiz bölümler açık. */
+  bolge?: { ulke?: string; eyalet?: string; kapali?: boolean; ucretli_kapali?: boolean };
 };
 
-/** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
- *  (sinirsiz planda bugün için, diğerlerinde deneme hakkı). plan: günlük tavanla okuyabilen planlar. */
-export type DesenHakki = { acik: boolean; kalan?: number; sinirsiz?: boolean; plan?: "bassef" | "abone" | "hepsi" };
-export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; tarif?: Tarif; belirsiz?: string[]; hak?: DesenHakki };
+export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 180, servis: true });
 
-export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
-
-export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
+async function al<T>(yol: string): Promise<T | null> {
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
-    const j = (await r.json()) as Durum;
-    return j.ok ? j : null;
+    const r = await fetch(`${API}${yol}`, { cache: "no-store" });
+    const j = (await r.json()) as T & { ok?: boolean };
+    return j && j.ok ? j : null;
   } catch {
     return null;
   }
 }
 
-/** Raflar ve tarifler (sunucu web/tarifler.json'u, Türkçe dışında web/diller/<dil>/tarifler.json'u daldan okur).
- *  Çevirisi henüz olmayan dilde sunucu Türkçeyi döndürür; o zaman null (uygulamadaki yerel katalog kalır). */
-export async function katalogGetir(dil = "tr"): Promise<Katalog | null> {
+async function gonder<T>(yol: string, govde: unknown, ms = 30_000): Promise<(T & { ok: boolean; kod?: string; neden?: string }) | null> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), ms);
   try {
-    const r = await fetch(`${API}/api/tarifler${dil === "tr" ? "" : `?dil=${encodeURIComponent(dil)}`}`, { cache: "no-store" });
-    if (!r.ok) return null;
-    const j = (await r.json()) as Partial<Katalog> & { dil?: string };
-    if (!Array.isArray(j.tarifler) || !j.tarifler.length) return null;
-    if ((j.dil ?? "tr") !== dil) return null;
-    return { raflar: Array.isArray(j.raflar) ? j.raflar : [], tarifler: j.tarifler as Tarif[] };
+    const r = await fetch(`${API}${yol}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde), signal: iptal.signal });
+    return (await r.json()) as T & { ok: boolean; kod?: string; neden?: string };
   } catch {
     return null;
+  } finally {
+    clearTimeout(z);
   }
+}
+
+export const durumGetir = (cihaz: string, yokla = false) =>
+  al<Durum>(`/api/durum?cihaz=${encodeURIComponent(cihaz)}&platform=${PLATFORM}&surum=${SURUM}${yokla ? "&yokla=1" : ""}`);
+
+/** Herkese açık günlük burç yorumu (Güneş burcuna göre). */
+export const gunlukGetir = (isaret: string, tarih: string) =>
+  al<{ baslik?: string; metin: string; tarih: string }>(`/api/gunluk?isaret=${isaret}&tarih=${tarih}&dil=${dil()}`);
+
+export type YorumSonucu = { ok: boolean; kod?: string; neden?: string; baslik?: string; metin?: string };
+
+/** Kişiye özel günlük yorum (abonelik): haritanın ve günün transitlerinin özeti gider, saklanmaz. */
+export async function yorumGetir(cihaz: string, tarih: string, harita: string, transit: string, gok: string): Promise<YorumSonucu> {
+  const r = await gonder<YorumSonucu>("/api/yorum", { cihaz, tarih, harita, transit, gok, dil: dil(), platform: PLATFORM, surum: SURUM }, 60_000);
+  return r ?? { ok: false, kod: "ag", neden: t("Couldn't connect. Check your internet and try again.") };
+}
+
+/** İki kişinin uyum yorumu (abonelik). */
+export async function uyumGetir(cihaz: string, a: string, b: string, iliski: string): Promise<YorumSonucu> {
+  const r = await gonder<YorumSonucu>("/api/uyum", { cihaz, a, b, iliski, dil: dil(), platform: PLATFORM, surum: SURUM }, 60_000);
+  return r ?? { ok: false, kod: "ag", neden: t("Couldn't connect. Check your internet and try again.") };
 }
 
 export type Bildirim = {
   cihaz: string;
   neden: string;
   not: string;
-  tarif: string | null;
-  adim: number | null;
-  ders_suruyor: boolean;
-  notlar: { t: number; adim: number | null; metin: string }[];
+  tur: string | null;
+  okuma_suruyor: boolean;
+  notlar: { t: number; metin: string }[];
 };
 
 export async function bildirGonder(b: Bildirim): Promise<boolean> {
-  try {
-    const r = await fetch(`${API}/api/bildir`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...b, platform: PLATFORM, surum: SURUM }),
-    });
-    return r.ok;
-  } catch {
-    return false;
-  }
+  const r = await gonder<object>("/api/bildir", { ...b, platform: PLATFORM, surum: SURUM });
+  return !!r?.ok;
+}
+
+export async function sunucudaSil(cihaz: string): Promise<boolean> {
+  const r = await gonder<object>("/api/sil", { cihaz });
+  return !!r?.ok;
 }
 
 /** Arkadaş daveti: sunucu kapalıysa yalnız { acik: false } döner. */
@@ -93,93 +100,5 @@ export type Davet = {
 };
 export type DavetSonucu = Davet & { ok: boolean; neden?: string; verildi?: boolean };
 
-export async function davetGetir(cihaz: string): Promise<Davet | null> {
-  try {
-    const r = await fetch(`${API}/api/davet?cihaz=${encodeURIComponent(cihaz)}`, { cache: "no-store" });
-    const j = (await r.json()) as Davet & { ok?: boolean };
-    return j.ok ? j : null;
-  } catch {
-    return null;
-  }
-}
-
-export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonucu | null> {
-  try {
-    const r = await fetch(`${API}/api/davet`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, kod }) });
-    return (await r.json()) as DavetSonucu;
-  } catch {
-    return null;
-  }
-}
-
-/** Desen fotoğraflarını (JPEG veri adresleri) okutur. Model yarım dakika kadar sürebilir. */
-export async function desenOkut(cihaz: string, gorseller: string[]): Promise<DesenSonucu> {
-  const iptal = new AbortController();
-  const z = setTimeout(() => iptal.abort(), 150_000);
-  try {
-    const r = await fetch(`${API}/api/desen`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cihaz, gorseller, dil: dil() }),
-      signal: iptal.signal,
-    });
-    const j = (await r.json()) as DesenSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Tarif okunamadı. Bir daha dener misin?") };
-  } catch {
-    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
-  } finally {
-    clearTimeout(z);
-  }
-}
-
-export async function desenSunucudaSil(cihaz: string, id: string): Promise<boolean> {
-  try {
-    const r = await fetch(`${API}/api/desen/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, id }) });
-    return r.ok;
-  } catch {
-    return false;
-  }
-}
-
-export async function sunucudaSil(cihaz: string): Promise<boolean> {
-  try {
-    const r = await fetch(`${API}/api/sil`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz }) });
-    return r.ok;
-  } catch {
-    return false;
-  }
-}
-
-/** Şefin dolaba göre önerisi. tarif_id: öneri tarife çevrildiyse telefondaki tarifin kimliği (yalnız uygulamada). */
-export type DolapOneri = { baslik: string; alt: string; sure_dk: number; seviye: string; kullanilan: string[]; eksik: string[]; tarif_id?: string };
-export type DolapSonucu = { ok: boolean; kod?: string; neden?: string; oneriler?: DolapOneri[]; tarif?: Tarif };
-type DolapGovde = {
-  cihaz: string;
-  malzemeler: string[];
-  temel: boolean;
-  tercih?: string;
-  oneri?: { baslik: string; alt: string };
-  /** Mutfak profili (diyet, kaçınılanlar virgülle, seviye); sunucuda saklanmaz. */
-  profil?: { diyet?: string; kacin?: string; seviye?: string };
-};
-
-/** Dolap: "oneri" 4 yemek önerisi, "tarif" seçilen öneriden adım adım tarif. Model 5-20 sn sürebilir. */
-export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Promise<DolapSonucu> {
-  const iptal = new AbortController();
-  const z = setTimeout(() => iptal.abort(), 90_000);
-  try {
-    const r = await fetch(`${API}/api/dolap/${tur}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      // Şefin önerisi ve tarifi kullanıcının dilinde ve ölçü sisteminde gelir.
-      body: JSON.stringify({ ...govde, dil: dil(), olcu: olcuSistemi() }),
-      signal: iptal.signal,
-    });
-    const j = (await r.json()) as DolapSonucu;
-    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?") };
-  } catch {
-    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
-  } finally {
-    clearTimeout(z);
-  }
-}
+export const davetGetir = (cihaz: string) => al<Davet>(`/api/davet?cihaz=${encodeURIComponent(cihaz)}`);
+export const davetGonder = (cihaz: string, kod: string) => gonder<DavetSonucu>("/api/davet", { cihaz, kod });

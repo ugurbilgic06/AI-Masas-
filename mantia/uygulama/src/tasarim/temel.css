@@ -1,45 +1,49 @@
 :root {
   color-scheme: light;
 
-  --kagit: #fbf7f0;
-  --beyaz: #fffdf9;
-  --murekkep: #241c17;
-  --ikincil: #706458;
-  --cizgi: #e5dcd0;
-  --soluk: #b9aa99;
-  --keten: #f2ebe0;
-  --porselen: #fff5df;
+  /* Gündüz: parşömen. Gece (varsayılan) aşağıda. */
+  --kagit: #f6f1e7;
+  --beyaz: #fffcf6;
+  --murekkep: #201a2b;
+  --ikincil: #675e72;
+  --cizgi: #e2d8c7;
+  --soluk: #ada28f;
+  --keten: #eee6d6;
+  --porselen: #faf3e3;
 
-  --vurgu: #b93e29;
-  --vurgu-yazi: #a33321;
-  --vurgu-zemin: #fae9e1;
-  --marka: #b93e29;
-  --sofra: #963721;
-  --sofra-cizgi: #edb49a;
-  --tarif: var(--vurgu);
+  /* Altın vurgu: dolgu altın, üstündeki yazı koyu mürekkep (--ters). */
+  --vurgu: #c9a45c;
+  --vurgu-yazi: #7a5a1c;
+  --vurgu-zemin: #f3e8cf;
+  --marka: #b68f43;
 
-  --basari: #356344;
-  --basari-zemin: #e6efe3;
-  --uyari: #80520e;
+  --basari: #2f6b45;
+  --basari-zemin: #e3efe5;
+  --uyari: #85570f;
   --uyari-zemin: #fbefd6;
-  --tehlike: #ab3027;
+  --tehlike: #af3127;
 
-  --kamera: #17130f;
-  --kamera-plaka: #211b16;
-  --kamera-yazi: #fffaf2;
-  --kamera-ikincil: #ded2c3;
-  --kamera-cizgi: #62564a;
-  --kamera-vurgu: #ffb19a;
+  /* Gece gökyüzü (yıldız haritası, harita çarkı zemini): iki görünümde de koyu. */
+  --gok: #0f0c17;
+  --gok-cizgi: #3a3350;
+  --gok-yazi: #e9e2f2;
+
+  --kamera: #0c0a11;
+  --kamera-plaka: #1b1724;
+  --kamera-yazi: #fbf7ef;
+  --kamera-ikincil: #d7cfe0;
+  --kamera-cizgi: #4d4560;
+  --kamera-vurgu: #e3c27f;
   --kamera-tehlike: #9c2e20;
   --kamera-zaman: #ffd38b;
   --flas: #ffffff;
-  --perde: rgb(26 19 13 / 52%);
-  --altyazi: rgb(23 18 14 / 94%);
-  --altyazi-etiket: #ffba9e;
+  --perde: rgb(18 13 26 / 52%);
+  --altyazi: rgb(14 11 20 / 92%);
+  --altyazi-etiket: #e3c27f;
   --saydam: transparent;
-  --odak: #9b3523;
-  /* Renkli ya da koyu dolgunun üstündeki yazı ve simge: iki görünümde de açık kalır. */
-  --ters: #fffdf9;
+  --odak: #7a5a1c;
+  /* Altın dolgunun üstündeki yazı ve simge: iki görünümde de koyu. */
+  --ters: #1a1524;
 
   --baslik: 'Fraunces Variable', Georgia, serif;
   --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -54,35 +58,32 @@
   --hizli: 120ms;
 }
 
-/* Gece modu: sıcak, kömür tonlu koyu palet. Kamera ekranı zaten koyu; diğer yüzeyler ona uyar.
-   Tarifin vurgu rengi App.svelte'te bu zemine göre yeniden hesaplanır (vurguRenkleri, koyu). */
+/* Gece (varsayılan): mürekkep moru gökyüzü, altın vurgu. */
 :root[data-gorunum="koyu"] {
   color-scheme: dark;
 
-  --kagit: #16120e;
-  --beyaz: #211b16;
-  --murekkep: #f4ece2;
-  --ikincil: #b9ab9b;
-  --cizgi: #3a3029;
-  --soluk: #7a6c5f;
-  --keten: #2a231d;
-  --porselen: #2e251e;
+  --kagit: #14111c;
+  --beyaz: #1d1928;
+  --murekkep: #f2ece0;
+  --ikincil: #aaa1b4;
+  --cizgi: #2f2a3b;
+  --soluk: #6f6781;
+  --keten: #252033;
+  --porselen: #2a2439;
 
-  --vurgu: #c8452d;
-  --vurgu-yazi: #f2937a;
-  --vurgu-zemin: #3b221a;
-  --marka: #d9573d;
-  --sofra: #7e2f1d;
-  --sofra-cizgi: #6a3726;
+  --vurgu: #c9a45c;
+  --vurgu-yazi: #dfbe7b;
+  --vurgu-zemin: #2b2419;
+  --marka: #d4b26a;
 
-  --basari: #4f9a64;
-  --basari-zemin: #1c2b20;
-  --uyari: #d9a24a;
-  --uyari-zemin: #33280f;
-  --tehlike: #e5675a;
+  --basari: #7dc08f;
+  --basari-zemin: #1a2a21;
+  --uyari: #e3b35c;
+  --uyari-zemin: #33290f;
+  --tehlike: #f07f72;
 
   --perde: rgb(0 0 0 / 62%);
-  --odak: #ffb19a;
+  --odak: #e3c27f;
 }
 
 *,
@@ -501,6 +502,130 @@ hr {
 
 .anahtar.acik i {
   transform: translateX(20px);
+}
+
+/* ---------- Mantia ortak parçaları ---------- */
+
+/* Sekme ekranları: içerik alt menünün altında kalmasın. */
+.ekran.sekmeli {
+  padding-bottom: calc(var(--menu) + 28px);
+}
+
+.icerik {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: var(--kenar);
+}
+
+.yuzey {
+  border: 1px solid var(--cizgi);
+  border-radius: 18px;
+  background: var(--beyaz);
+}
+
+.bolum {
+  margin-top: 32px;
+}
+
+.bolum-baslik {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bolum-baslik h2 {
+  font-family: var(--baslik);
+  font-size: 22px;
+  font-weight: 560;
+  font-optical-sizing: auto;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ust-yazi {
+  color: var(--vurgu-yazi);
+  font-size: 12.5px;
+  font-weight: 720;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--keten);
+  color: var(--murekkep);
+  font-size: 14px;
+  font-weight: 640;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cip.altin {
+  background: var(--vurgu-zemin);
+  color: var(--vurgu-yazi);
+}
+
+/* Burç ve gezegen işaretleri (metin biçiminde). */
+.isaret {
+  font-family: "Noto Sans Symbols", "Noto Sans Symbols 2", "Apple Symbols", "Segoe UI Symbol", var(--govde);
+  font-variant-emoji: text;
+  font-weight: 400;
+}
+
+.eglence-notu {
+  margin-top: 28px;
+  color: var(--ikincil);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+input.alan,
+textarea.alan,
+select.alan {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1px solid var(--cizgi);
+  border-radius: 13px;
+  background: var(--beyaz);
+  color: var(--murekkep);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+textarea.alan {
+  resize: none;
+}
+
+input.alan::placeholder,
+textarea.alan::placeholder {
+  color: var(--soluk);
+}
+
+.alan-etiket {
+  display: block;
+  margin: 18px 0 7px;
+  color: var(--murekkep);
+  font-size: 15px;
+  font-weight: 680;
+}
+
+.alan-notu {
+  margin-top: 7px;
+  color: var(--ikincil);
+  font-size: 13.5px;
+  line-height: 1.45;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Şefin durumu: konuşurken dalga akar, bakarken noktalar, dinlerken düz çizgi.
-  import type { Alt } from "../../ders/motor.svelte";
+  // Rehberin durumu: konuşurken dalga akar, bakarken noktalar, dinlerken düz çizgi.
+  import type { Alt } from "../../okuma/motor.svelte";
   let { hal }: { hal: Alt | "bekliyor" | "baglaniyor" } = $props();
 
   const dalga = (() => {

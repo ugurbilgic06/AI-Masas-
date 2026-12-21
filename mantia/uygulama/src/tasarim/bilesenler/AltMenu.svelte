@@ -1,60 +1,37 @@
 <script lang="ts">
+  // Alt menü: beş sekme. Etkin sekmeye yeniden dokununca sayfa başa kayar.
   import { t } from "../../dil/dil";
-  import {
-    SEKMELER,
-    basaKaydir,
-    git,
-    type Sekme
-  } from "../../cekirdek/uygulama.svelte";
-  import { malzemeler } from "../../cekirdek/dolap.svelte";
+  import { SEKMELER, basaKaydir, git, type Sekme } from "../../cekirdek/uygulama.svelte";
   import Simge from "./Simge.svelte";
 
   let { aktif }: { aktif: Sekme } = $props();
 
   const adlar: Record<Sekme, string> = {
-    mutfak: t("Mutfak"),
-    kesfet: t("Keşfet"),
-    plan: t("Plan"),
-    dolap: t("Dolap"),
-    hesap: t("Hesap")
+    oku: t("Read"),
+    bugun: t("Today"),
+    harita: t("Chart"),
+    defter: t("Journal"),
+    sen: t("You"),
   };
 
-  const malzemeSayisi = $derived(malzemeler().length);
-
   function sekmeAc(sekme: Sekme) {
-    if (sekme === aktif) {
-      basaKaydir(sekme);
-      return;
-    }
-
-    git(sekme, null);
+    if (sekme === aktif) return basaKaydir(sekme);
+    git(sekme);
   }
 </script>
 
-<nav class="alt-menu" aria-label={t("Ana menü")}>
+<nav class="alt-menu" aria-label={t("Main menu")}>
   <div class="menu-icerik">
     {#each SEKMELER as sekme (sekme)}
       <button
         type="button"
         class={["sekme", { etkin: sekme === aktif }]}
         aria-current={sekme === aktif ? "page" : undefined}
-        aria-label={sekme === "dolap" && malzemeSayisi > 0
-          ? t("Dolap, {0} malzeme", malzemeSayisi)
-          : adlar[sekme]}
         onclick={() => sekmeAc(sekme)}
       >
         <span class="simge-yeri" aria-hidden="true">
-          <Simge
-            ad={sekme}
-            boyut={25}
-            kalinlik={sekme === aktif ? 2.1 : 1.7}
-          />
-
-          {#if sekme === "dolap" && malzemeSayisi > 0}
-            <span class="sayac mono">{malzemeSayisi}</span>
-          {/if}
+          <Simge ad={sekme} boyut={25} kalinlik={sekme === aktif ? 2.1 : 1.7} />
         </span>
-
         <span class="sekme-adi">{adlar[sekme]}</span>
       </button>
     {/each}
@@ -69,8 +46,10 @@
     box-sizing: border-box;
     height: var(--menu);
     padding: 0 0 var(--alt);
-    background: var(--beyaz);
     border-top: 1px solid var(--cizgi);
+    background: color-mix(in srgb, var(--kagit) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .menu-icerik {
@@ -122,7 +101,6 @@
   }
 
   .simge-yeri {
-    position: relative;
     display: grid;
     width: 29px;
     height: 27px;
@@ -134,28 +112,9 @@
     overflow: hidden;
     padding-inline: 2px;
     font-size: 12px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     font-weight: 650;
     line-height: 16px;
-  }
-
-  .sayac {
-    position: absolute;
-    top: -3px;
-    inset-inline-start: 19px;
-    display: grid;
-    box-sizing: border-box;
-    min-width: 18px;
-    height: 18px;
-    padding-inline: 3px;
-    place-items: center;
-    border: 1.5px solid var(--beyaz);
-    border-radius: 10px;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-    font-size: 10px;
-    font-weight: 780;
-    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>

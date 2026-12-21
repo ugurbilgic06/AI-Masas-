@@ -1,6 +1,7 @@
 <script lang="ts">
+  // Planlar (abonelik ya da dakika paketleri), satın alma, geri yükleme ve mağazanın istediği yasal bilgiler.
+  // FTC dersleri: fiyat ve yenilenme düğmenin hemen yanında, iptal tek dokunuşla mağaza ayarlarında.
   import { t } from "../../dil/dil";
-  // Planlar, satın alma, geri yükleme ve mağazanın istediği yasal bilgiler.
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
@@ -8,7 +9,12 @@
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
 
-  let { baslik, aciklama = "", vazgec }: { baslik: string; aciklama?: string; vazgec?: () => void } = $props();
+  let {
+    baslik,
+    aciklama = "",
+    teklif = "abonelik",
+    vazgec,
+  }: { baslik: string; aciklama?: string; teklif?: "abonelik" | "dakika"; vazgec?: () => void } = $props();
 
   let paketler = $state<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
@@ -16,6 +22,7 @@
   let mesgul = $state(false);
   let mesaj = $state("");
 
+  const dakikaMi = $derived(teklif === "dakika");
   const bilgi = (p: magaza.Paket) => magaza.paketBilgi(p, durum.planlar);
   const secilen = $derived(paketler.find((p) => p.identifier === secili) ?? null);
   const grup = $props.id();
@@ -24,7 +31,7 @@
     yukleniyor = true;
     mesaj = "";
     const hazir = await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz);
-    paketler = hazir ? await magaza.paketler(durum.planlar) : [];
+    paketler = hazir ? await magaza.paketler(durum.planlar, teklif) : [];
     secili = paketler[0]?.identifier ?? null;
     yukleniyor = false;
   }
@@ -36,9 +43,9 @@
     mesaj = "";
     const s = await magaza.satinAl(secilen);
     if (s === "tamam") {
-      mesaj = t("Ödemen alındı, aboneliğin açılıyor…");
-      await planBekle((m) => (mesaj = m));
-    } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
+      mesaj = dakikaMi ? t("Payment received. Adding your minutes…") : t("Payment received. Turning on your plan…");
+      await planBekle((m) => (mesaj = m), dakikaMi);
+    } else if (s === "hata") mesaj = t("The purchase didn't go through. Please try again in a moment.");
     mesgul = false;
   }
 
@@ -48,11 +55,13 @@
     mesaj = "";
     const s = await magaza.geriYukle();
     if (s === "bulundu") {
-      mesaj = t("Aboneliğin bulundu, açılıyor…");
+      mesaj = t("Found your subscription. Turning it on…");
       await planBekle((m) => (mesaj = m));
-    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
+    } else mesaj = s === "yok" ? t("No active Mantia subscription was found for this store account.") : t("Couldn't restore purchases. Please try again in a moment.");
     mesgul = false;
   }
+
+  const donem = (b: magaza.PlanBilgi) => (b.tur === "dakika" ? t("once") : b.yillik ? t("year") : t("month"));
 </script>
 
 <section class="teklif" aria-labelledby={`${grup}-baslik`}>
@@ -62,40 +71,44 @@
   {/if}
 
   {#if yukleniyor}
-    <p class="durum" role="status">{t("Planlar yükleniyor…")}</p>
+    <p class="durum" role="status">{t("Loading plans…")}</p>
   {:else if !paketler.length}
-    <p class="durum" role="status">{t("Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.")}</p>
-    <button class="dugme ikincil tekrar" onclick={yukle}>{t("Tekrar dene")}</button>
+    <p class="durum" role="status">{t("Couldn't load the options. Check your connection and try again.")}</p>
+    <button class="dugme ikincil tekrar" onclick={yukle}>{t("Try again")}</button>
   {:else}
-    <div class="planlar" role="radiogroup" aria-label={t("Abonelik planları")}>
+    <div class="planlar" role="radiogroup" aria-label={dakikaMi ? t("Minute packs") : t("Plans")}>
       {#each paketler as p (p.identifier)}
         {const b = $derived(bilgi(p))}
         <label class={["plan", { sec: secili === p.identifier }]}>
-          <input
-            type="radio"
-            name={`${grup}-plan`}
-            value={p.identifier}
-            checked={secili === p.identifier}
-            onchange={() => (secili = p.identifier)}
-          />
+          <input type="radio" name={`${grup}-plan`} value={p.identifier} checked={secili === p.identifier} onchange={() => (secili = p.identifier)} />
           <span class="yuv" aria-hidden="true"></span>
           <span class="ad">
-            <b>{b.yillik ? t("Şef, yıllık") : b.ad}</b>
-            <small>{t("Ayda {0} dk canlı şef", b.dkAy)}</small>
+            <b>{b.ad}</b>
+            {#if b.tur === "dakika"}
+              <small>{t("{0} live minutes that never expire", b.dk)}</small>
+            {:else}
+              <small>{t("{0} live minutes a month · personal daily reading", b.dkAy)}</small>
+            {/if}
             {#if b.yillik && p.product.pricePerMonthString}
-              <small class="aylik">{t("Aylık {0}", p.product.pricePerMonthString)}</small>
+              <small class="aylik">{t("{0} a month, billed yearly", p.product.pricePerMonthString)}</small>
             {/if}
           </span>
-          <span class="fiyat">
-            <span>{p.product.priceString}</span><small>/{b.yillik ? t("yıl") : "ay"}</small>
-          </span>
+          <span class="fiyat"><span>{p.product.priceString}</span><small>/{donem(b)}</small></span>
         </label>
       {/each}
     </div>
 
     <button class="dugme satin-al" disabled={!secilen || mesgul} onclick={al} aria-busy={mesgul}>
-      {secilen ? t("{0} ile devam et", bilgi(secilen).ad) : t("Plan seç")}
+      {#if secilen}
+        {const b = $derived(bilgi(secilen))}
+        {b.tur === "dakika" ? t("Buy {0} for {1}", b.ad, secilen.product.priceString) : t("Subscribe for {0}/{1}", secilen.product.priceString, donem(b))}
+      {:else}
+        {t("Choose an option")}
+      {/if}
     </button>
+    {#if !dakikaMi}
+      <p class="iptal">{t("Renews automatically. Cancel anytime in two taps from your store settings.")}</p>
+    {/if}
   {/if}
 
   {#if mesaj}
@@ -104,18 +117,17 @@
 
   <div class="ince-satir">
     {#if vazgec}
-      <button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>
+      <button class="bag" onclick={vazgec}>{t("Not now")}</button>
       <span aria-hidden="true">·</span>
     {/if}
-    <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>
+    <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Restore purchases")}</button>
   </div>
 
   <p class="yasal">{magaza.yasalMetin()}</p>
   <div class="yasal baglar">
-    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}> {t("Kullanım koşulları")} </button>
+    <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Terms")}</button>
     <span aria-hidden="true">·</span>
-    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}> {t("Gizlilik")}<Simge ad="disari" boyut={12} />
-    </button>
+    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>{t("Privacy")}<Simge ad="disari" boyut={12} /></button>
   </div>
 </section>
 
@@ -290,6 +302,14 @@
     background: var(--keten);
     color: var(--ikincil);
     opacity: 1;
+  }
+
+  .iptal {
+    margin-top: 9px;
+    color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: center;
   }
 
   .durum {

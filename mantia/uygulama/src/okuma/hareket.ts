@@ -1,4 +1,4 @@
-// Kamera görüntüsü değişti mi? Şefe kare yalnız iş ya da eller kıpırdayınca gider; görüntü
+// Kamera görüntüsü değişti mi? Rehbere kare yalnız fincan, kart ya da eller kıpırdayınca gider; görüntü
 // durgunken arada bir (sunucunun kare_max_ms ayarı) gider. Kare, dersin en büyük maliyet kalemlerinden biri.
 
 /**

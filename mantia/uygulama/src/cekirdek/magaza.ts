@@ -12,7 +12,7 @@ export type Paket = {
 type MusteriBilgisi = { entitlements?: { active?: Record<string, unknown> }; managementURL?: string | null };
 type Purchases = {
   configure(o: { apiKey: string; appUserID: string }): Promise<void>;
-  getOfferings(): Promise<{ current?: { availablePackages?: Paket[] } | null }>;
+  getOfferings(): Promise<{ current?: { availablePackages?: Paket[] } | null; all?: Record<string, { availablePackages?: Paket[] }> }>;
   purchasePackage(o: { aPackage: Paket }): Promise<unknown>;
   restorePurchases(): Promise<{ customerInfo?: MusteriBilgisi }>;
   getCustomerInfo(): Promise<{ customerInfo?: MusteriBilgisi }>;
@@ -38,22 +38,30 @@ export function hazirla(anahtar: string | undefined, cihaz: string): Promise<boo
   return hazir;
 }
 
-export type PlanBilgi = { ad: string; dkAy: number; yillik: boolean; sira: number };
+export type PlanBilgi = { ad: string; tur: "plus" | "pro" | "dakika"; dkAy: number; dk: number; yillik: boolean; sira: number };
+type Planlar = { plus_dk?: number; pro_dk?: number };
 
-export function paketBilgi(p: Paket, planlar?: { sef_dk?: number; bassef_dk?: number }): PlanBilgi {
+/** Paketin planı: mantia_plus_aylik, mantia_plus_yillik, mantia_pro_aylik, mantia_dk_15, mantia_dk_45. */
+export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
+  const dakika = /mantia_dk_(\d+)/.exec(id);
+  if (dakika) return { ad: t("{0} minutes", +dakika[1]), tur: "dakika", dkAy: 0, dk: +dakika[1], yillik: false, sira: 10 + +dakika[1] };
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
-  const usta = id.includes("bassef");
-  const dkAy = (usta ? planlar?.bassef_dk : planlar?.sef_dk) || (usta ? 65 : 45);
-  return { ad: usta ? t("Baş Şef") : yillik ? t("Şef, yıllık") : t("Şef"), dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
+  const pro = id.includes("pro");
+  const dkAy = (pro ? planlar?.pro_dk : planlar?.plus_dk) || (pro ? 90 : 30);
+  return { ad: pro ? "Mantia Pro" : yillik ? t("Mantia Plus, yearly") : "Mantia Plus", tur: pro ? "pro" : "plus", dkAy, dk: 0, yillik, sira: pro ? 2 : yillik ? 3 : 1 };
 }
 
-export async function paketler(planlar?: { sef_dk?: number; bassef_dk?: number }): Promise<Paket[]> {
+/** Abonelik paketleri (geçerli teklif) ya da dakika paketleri ("dakika" teklifi). */
+export async function paketler(planlar?: Planlar, teklif: "abonelik" | "dakika" = "abonelik"): Promise<Paket[]> {
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
     const o = await r.getOfferings();
-    return (o.current?.availablePackages || []).slice().sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
+    const liste = teklif === "dakika" ? (o.all?.dakika?.availablePackages ?? []) : (o.current?.availablePackages ?? []);
+    return liste
+      .filter((p) => (paketBilgi(p, planlar).tur === "dakika") === (teklif === "dakika"))
+      .sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
   } catch {
     return [];
   }
@@ -103,5 +111,5 @@ export async function yonetimAdresi(): Promise<string> {
 
 export function yasalMetin(): string {
   const ios = PLATFORM === "ios";
-  return t("Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.", ios ? "Apple Kimliği" : "Google Play", ios ? "App Store" : "Google Play");
+  return t("Payment is charged to your {0} account when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel anytime in your {1} subscription settings. Monthly live minutes don't roll over; minute packs never expire.", ios ? "Apple ID" : "Google Play", ios ? "App Store" : "Google Play");
 }

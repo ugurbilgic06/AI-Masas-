@@ -1,0 +1,310 @@
+<script lang="ts">
+  // Doğum bilgileri (ilk açılışta ve "Sen" sekmesinden düzenlerken). Kaydedince büyük üçlü ve birkaç işaret gösterilir.
+  import { t } from "../dil/dil";
+  import type { Yer } from "../cekirdek/depo";
+  import { benimHaritam, geri, git, isaretAdi, kayit, profilKaydet, profilVar } from "../cekirdek/uygulama.svelte";
+  import { buyukUclu } from "../gok/kisi";
+  import { ISARET_SEMBOL } from "../gok/temel";
+  import { tarihCoz } from "../gok/zaman";
+  import { tzGecerli } from "../gok/zaman";
+  import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
+  import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+
+  const duzenleme = profilVar();
+  const eski = kayit.profil?.dogum;
+
+  let ad = $state(kayit.profil?.ad ?? "");
+  let dogumAdi = $state(kayit.profil?.dogumAdi ?? "");
+  let tarih = $state(eski?.tarih ?? "");
+  let saat = $state(eski?.saat ?? "");
+  let saatYok = $state(!!eski && !eski.saat);
+  let yer = $state<Yer | null>(eski?.yer ?? null);
+  let goster = $state(false);
+  let ayrinti = $state(!!kayit.profil?.dogumAdi);
+
+  const bugun = new Date();
+  const tarihHatasi = $derived.by(() => {
+    if (!tarih) return null;
+    const d = tarihCoz(tarih);
+    if (!d || d.yil < 1900 || d.yil > bugun.getFullYear()) return t("Enter a date between 1900 and today.");
+    if (new Date(d.yil, d.ay - 1, d.gun) > bugun) return t("That date is in the future.");
+    return null;
+  });
+  const hazir = $derived(!!tarih && !tarihHatasi && (saatYok || /^\d{2}:\d{2}$/.test(saat)) && !!yer && tzGecerli(yer.tz));
+  const eksik = $derived(!tarih ? t("Add your date of birth.") : !(saatYok || saat) ? t("Add your birth time, or tick “I don't know”.") : !yer ? t("Choose the city you were born in.") : null);
+
+  function kaydetVeGoster() {
+    if (!hazir || !yer) return;
+    profilKaydet({ tarih, saat: saatYok ? null : saat, yer: $state.snapshot(yer) as Yer }, ad, dogumAdi);
+    goster = true;
+    document.querySelector<HTMLElement>(".ekran")?.scrollTo({ top: 0 });
+  }
+
+  const k = $derived(goster ? benimHaritam() : null);
+  const uclu = $derived(k ? buyukUclu(k) : null);
+  const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+</script>
+
+{#if goster && k && uclu}
+  <div class="ekran acilis">
+    <div class="sahne">
+      <Yildizlar adet={120} tohum={k.an.getUTCDate() * 31 + k.an.getUTCMonth()} />
+      <div class="sahne-icerik">
+        <p class="ust-yazi">{kayit.profil?.ad ? t("{0}, this is your sky", kayit.profil.ad) : t("This is your sky")}</p>
+        <ul class="uclu">
+          <li>
+            <span class="isaret buyuk">{ISARET_SEMBOL[uclu.gunes]}</span>
+            <b>{isaretAdi(uclu.gunes)}</b>
+            <small>{t("Sun")}</small>
+          </li>
+          <li>
+            <span class="isaret buyuk">{ISARET_SEMBOL[uclu.ay]}</span>
+            <b>{isaretAdi(uclu.ay)}{k.ayBelirsiz ? "?" : ""}</b>
+            <small>{t("Moon")}</small>
+          </li>
+          <li>
+            {#if uclu.yukselen}
+              <span class="isaret buyuk">{ISARET_SEMBOL[uclu.yukselen]}</span>
+              <b>{isaretAdi(uclu.yukselen)}</b>
+            {:else}
+              <span class="isaret buyuk soluk">?</span>
+              <b>{t("Unknown")}</b>
+            {/if}
+            <small>{t("Rising")}</small>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="icerik ozet">
+      <p class="cumle">
+        {t("Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.")}
+      </p>
+      <dl class="diger">
+        <div>
+          <dt>{t("Chinese zodiac")}</dt>
+          <dd>{t("{0} {1}", t(bas(k.cin.sutun.element)), t(bas(k.cin.sutun.hayvan)))}</dd>
+        </div>
+        <div>
+          <dt>{t("Vedic Moon")}</dt>
+          <dd>{t("{0} in {1}", isaretAdi(k.vedik.ay.isaret), k.vedik.ay.naksatra.ad)}</dd>
+        </div>
+        <div>
+          <dt>{t("Life Path")}</dt>
+          <dd>{k.sayilar.yasamYolu}</dd>
+        </div>
+        <div>
+          <dt>{t("Day Master")}</dt>
+          <dd>{t("{0} {1}", k.bazi.gunUstasi.yang ? t("Yang") : t("Yin"), t(bas(k.bazi.gunUstasi.element)))}</dd>
+        </div>
+      </dl>
+      {#if k.saatBilinmiyor}
+        <p class="alan-notu">{t("Without a birth time there's no rising sign. You can add it later under You.")}</p>
+      {/if}
+    </div>
+
+    <div class="alt-alan">
+      <button class="dugme" onclick={() => git(duzenleme ? "sen" : "oku")}>{duzenleme ? t("Done") : t("Enter Mantia")}<Simge ad="ileri" boyut={22} /></button>
+    </div>
+  </div>
+{:else}
+  <div class="ekran form-ekrani">
+    <header class="ust-cubuk">
+      {#if duzenleme}
+        <button class="ikon-dugme geri" onclick={geri} aria-label={t("Back")}><Simge ad="geri" /></button>
+      {:else}
+        <span></span>
+      {/if}
+      <span class="etiket">{duzenleme ? t("Birth details") : t("Your chart")}</span>
+      <span class="bos"></span>
+    </header>
+
+    <div class="akis icerik">
+      <h1 class="h1">{duzenleme ? t("Edit your birth details") : t("When and where were you born?")}</h1>
+      <p class="giris-notu">{t("Mantia calculates your charts on this phone. Your birth details aren't sent anywhere unless you ask for a reading.")}</p>
+
+      <label class="alan-etiket" for="kurulum-ad">{t("What should your guide call you?")}</label>
+      <input id="kurulum-ad" class="alan" type="text" maxlength="40" autocomplete="given-name" placeholder={t("First name or nickname (optional)")} bind:value={ad} />
+
+      <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer />
+      {#if tarihHatasi}
+        <p class="hata" role="alert">{tarihHatasi}</p>
+      {/if}
+
+      {#if ayrinti}
+        <label class="alan-etiket" for="kurulum-dogum-adi">{t("Full name at birth")}</label>
+        <input id="kurulum-dogum-adi" class="alan" type="text" maxlength="80" autocomplete="name" bind:value={dogumAdi} />
+        <p class="alan-notu">{t("Used only for numerology (Expression and Soul Urge numbers).")}</p>
+      {:else}
+        <button type="button" class="bag numeroloji" onclick={() => (ayrinti = true)}>
+          <Simge ad="arti" boyut={18} />{t("Add your birth name for numerology")}
+        </button>
+      {/if}
+    </div>
+
+    <div class="alt-alan">
+      <button class="dugme" disabled={!hazir} onclick={kaydetVeGoster}>{duzenleme ? t("Save") : t("See my chart")}</button>
+      {#if eksik}<small>{eksik}</small>{/if}
+    </div>
+  </div>
+{/if}
+
+<style>
+  .ekran {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .akis {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 28px;
+    overscroll-behavior: contain;
+  }
+  .ust-cubuk .bos,
+  .ust-cubuk > span:first-child {
+    width: 44px;
+  }
+  .geri {
+    margin-inline-start: -8px;
+  }
+  .h1 {
+    max-width: 16ch;
+    margin-top: 4px;
+  }
+  .giris-notu {
+    margin-top: 10px;
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .hata {
+    margin-top: 8px;
+    color: var(--tehlike);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .numeroloji {
+    margin-top: 16px;
+    text-decoration: none;
+  }
+  .alt-alan {
+    display: grid;
+    gap: 8px;
+    text-align: center;
+  }
+  .alt-alan small {
+    color: var(--ikincil);
+    font-size: 13px;
+  }
+  .acilis {
+    padding-top: 0;
+  }
+  .sahne {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-height: clamp(280px, 46dvh, 460px);
+    overflow: hidden;
+    padding: calc(var(--ust) + 28px) 12px 30px;
+    border-radius: 0 0 32px 32px;
+    background:
+      radial-gradient(120% 70% at 50% 115%, #3a2c55 0%, transparent 62%),
+      linear-gradient(180deg, #0b0911 0%, #1a1527 100%);
+    color: var(--gok-yazi);
+  }
+  .sahne-icerik {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    width: 100%;
+    --vurgu-yazi: #e3c27f;
+  }
+  .uclu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+  .uclu li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    animation: belir 700ms var(--egri) both;
+  }
+  .uclu li:nth-child(2) {
+    animation-delay: 180ms;
+  }
+  .uclu li:nth-child(3) {
+    animation-delay: 360ms;
+  }
+  .buyuk {
+    color: #e9cc8e;
+    font-size: 46px;
+    line-height: 1.1;
+  }
+  .soluk {
+    opacity: 0.5;
+  }
+  .uclu b {
+    font-family: var(--baslik);
+    font-size: 21px;
+    font-weight: 520;
+  }
+  .uclu small {
+    color: #b9afc8;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @keyframes belir {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  .ozet {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+  .cumle {
+    font-family: var(--baslik);
+    font-size: 20px;
+    font-weight: 420;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .diger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 22px 0 0;
+  }
+  .diger div {
+    padding: 13px 14px;
+    border: 1px solid var(--cizgi);
+    border-radius: 14px;
+    background: var(--beyaz);
+  }
+  .diger dt {
+    color: var(--ikincil);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .diger dd {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 680;
+  }
+</style>

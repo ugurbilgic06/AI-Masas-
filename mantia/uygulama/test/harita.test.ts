@@ -11,7 +11,7 @@ type Satir = { an: string; enlem: number; boylam: number; cisim: Record<string, 
 const SINIR: Record<string, number> = { moon: 0.05, node: 0.05, pluto: 0.02 };
 
 describe("doğum haritası", () => {
-  for (const s of veri as Satir[]) {
+  for (const s of veri as unknown as Satir[]) {
     it(`${s.an} (${s.enlem}, ${s.boylam})`, () => {
       const h = haritaHesapla({ an: new Date(s.an), enlem: s.enlem, boylam: s.boylam, saatBilinmiyor: false });
       for (const c of CISIMLER) {

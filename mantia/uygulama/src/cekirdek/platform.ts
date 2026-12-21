@@ -24,8 +24,8 @@ type Bildirimler = {
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
 let sonCubuk = "";
-/** Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */
-export function durumCubugu(koyu: boolean, zemin = "#FBF7F0") {
+/** Üst çubuk: canlı okumada kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */
+export function durumCubugu(koyu: boolean, zemin = "#14111C") {
   const renk = zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");
@@ -36,7 +36,7 @@ export function durumCubugu(koyu: boolean, zemin = "#FBF7F0") {
   sessiz(sb.setBackgroundColor({ color: renk }));
 }
 
-/** Kısa dokunsal geri bildirim: adım tamamlanınca, fotoğraf çekilince. */
+/** Kısa dokunsal geri bildirim: kart ya da sembol kaydedilince, fotoğraf çekilince. */
 export function titres(tur: "hafif" | "orta" | "basari" = "hafif") {
   const h = eklenti<Dokunsal>("Haptics");
   if (h) {
@@ -49,7 +49,7 @@ export function titres(tur: "hafif" | "orta" | "basari" = "hafif") {
   } catch {}
 }
 
-/** Android geri tuşu. Dinleyici yoksa tuş uygulamayı kapatıp dersi keser. */
+/** Android geri tuşu. Dinleyici yoksa tuş uygulamayı kapatıp okumayı keser. */
 export function geriTusu(f: () => void) {
   const a = eklenti<Uygulama>("App");
   if (a?.addListener) sessiz(a.addListener("backButton", f));
@@ -157,7 +157,7 @@ export async function panoyaKopyala(metin: string): Promise<boolean> {
   }
 }
 
-// ---------- yerel bildirim (yarım kalan tarif hatırlatması) ----------
+// ---------- yerel bildirim (tek hatırlatma) ----------
 // Bildirim telefonda kurulur, sunucuya bir şey gitmez. Tek bekleyen hatırlatma olur; yenisi eskisinin yerine geçer.
 const HATIRLATMA = 4101;
 
@@ -195,7 +195,7 @@ export async function hatirlatmaIptal() {
 }
 
 // ---------- zamanlayıcı bildirimi ----------
-// Süre dolunca telefon haber verir (uygulama arka plandaysa ya da ders bittiyse de). İzin derste sorulmaz:
+// Süre dolunca telefon haber verir (uygulama arka plandaysa ya da okuma bittiyse de). İzin okumada sorulmaz:
 // hatırlatma için izin verildiyse kullanılır, yoksa sessizce atlanır. Kesin saat izni istenmez.
 const ZAMAN_ID = 5200;
 
@@ -212,8 +212,8 @@ export async function zamanBildirimiIptal(no: number) {
   await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: [{ id: ZAMAN_ID + (no % 100) }] }));
 }
 
-// ---------- haftalık menü bildirimi ("bugün ne pişirsem?") ----------
-// Önümüzdeki günler için ayrı ayrı kurulur (bildirim telefonda hesaplanamaz): planlı günde yemeğin adı yazar.
+// ---------- günlük bildirim ("günün göğü") ----------
+// Önümüzdeki günler için ayrı ayrı kurulur (bildirim telefonda hesaplanamaz): her günün Ay burcu ve evresi yazar.
 const PLAN_ID = 6100;
 const PLAN_GUN = 7;
 
@@ -241,7 +241,7 @@ export async function planBildirimleriIptal() {
   await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }));
 }
 
-/** Bildirime dokununca ne açılacağı (ek bilgiyle: tarif ya da ekran). */
+/** Bildirime dokununca ne açılacağı (ek bilgiyle: ekran). */
 export function bildirimDokunusu(f: (ek: Record<string, string>) => void) {
   void sessiz(eklenti<Bildirimler>("LocalNotifications")?.addListener?.("localNotificationActionPerformed", (e) => f(e.notification?.extra ?? {})));
 }

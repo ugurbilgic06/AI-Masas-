@@ -1,13 +1,13 @@
-// Arayüz dili. Türkçe kaynak metin anahtardır (gettext düzeni): t("Şefle pişir") seçili dilin sözlüğünden gelir,
-// sözlükte yoksa Türkçe kalır. Sözlükler src/diller/<kod>.json (sunucudaki toplu çeviri işi üretir; kaynak listesi
-// src/diller/kaynak.json, `npm run metinler` çıkarır). Yalnız seçili dil yüklenir; dil değişince uygulama yeniden açılır,
-// bu yüzden t() modül düzeyinde de güvenle çağrılır (main.ts sözlüğü uygulamadan önce yükler).
+// Arayüz dili. İngilizce kaynak metin anahtardır (gettext düzeni): t("Start a reading") seçili dilin sözlüğünden
+// gelir, sözlükte yoksa İngilizce kalır. Sözlükler src/diller/<kod>.json (sunucudaki toplu çeviri işi üretir;
+// kaynak listesi src/diller/kaynak.json, `npm run metinler` çıkarır). Yalnız seçili dil yüklenir; dil değişince
+// uygulama yeniden açılır, bu yüzden t() modül düzeyinde de güvenle çağrılır (main.ts sözlüğü önce yükler).
+// Türkçe sürüm yok: Türkiye'de falcılık suç (677 sayılı kanun), uygulama orada yayınlanmaz.
 
 export type DilKodu = (typeof DILLER)[number]["kod"];
 
-/** Desteklenen diller, kendi adlarıyla (Hesap'taki seçim listesi). */
+/** Desteklenebilecek diller, kendi adlarıyla. Seçim listesinde yalnız sözlüğü olanlar görünür (dilSecenekleri). */
 export const DILLER = [
-  { kod: "tr", ad: "Türkçe" },
   { kod: "en", ad: "English" },
   { kod: "de", ad: "Deutsch" },
   { kod: "fr", ad: "Français" },
@@ -19,7 +19,6 @@ export const DILLER = [
   { kod: "ro", ad: "Română" },
   { kod: "ru", ad: "Русский" },
   { kod: "uk", ad: "Українська" },
-  { kod: "ar", ad: "العربية" },
   { kod: "he", ad: "עברית" },
   { kod: "hi", ad: "हिन्दी" },
   { kod: "bn", ad: "বাংলা" },
@@ -27,18 +26,19 @@ export const DILLER = [
   { kod: "te", ad: "తెలుగు" },
   { kod: "mr", ad: "मराठी" },
   { kod: "id", ad: "Bahasa Indonesia" },
-  { kod: "ms", ad: "Bahasa Melayu" },
   { kod: "th", ad: "ไทย" },
-  { kod: "vi", ad: "Tiếng Việt" },
   { kod: "ja", ad: "日本語" },
   { kod: "ko", ad: "한국어" },
-  { kod: "zh", ad: "简体中文" },
   { kod: "zh-Hant", ad: "繁體中文" },
   { kod: "sv", ad: "Svenska" },
   { kod: "da", ad: "Dansk" },
   { kod: "nb", ad: "Norsk bokmål" },
   { kod: "fi", ad: "Suomi" },
   { kod: "el", ad: "Ελληνικά" },
+  { kod: "hy", ad: "Հայերեն" },
+  { kod: "sr", ad: "Srpski" },
+  { kod: "mk", ad: "Македонски" },
+  { kod: "sq", ad: "Shqip" },
   { kod: "cs", ad: "Čeština" },
   { kod: "sk", ad: "Slovenčina" },
   { kod: "hu", ad: "Magyar" },
@@ -46,12 +46,11 @@ export const DILLER = [
   { kod: "bg", ad: "Български" },
   { kod: "sl", ad: "Slovenščina" },
   { kod: "ca", ad: "Català" },
-  { kod: "az", ad: "Azərbaycan" },
   { kod: "fil", ad: "Filipino" },
 ] as const;
 
 const KODLAR = new Set<string>(DILLER.map((d) => d.kod));
-const SAGDAN = new Set(["ar", "he"]);
+const SAGDAN = new Set(["he"]);
 
 /** Cihaz dil etiketini (en-US, zh-TW, pt-PT, iw, no...) desteklenen koda çevirir; yoksa null. */
 export function dilEslestir(etiket: string | null | undefined): DilKodu | null {
@@ -60,23 +59,21 @@ export function dilEslestir(etiket: string | null | undefined): DilKodu | null {
   const [ana, ...gerisi] = e.split("-");
   const a = ana.toLowerCase();
   const b = gerisi.map((x) => x.toLowerCase());
-  if (a === "zh") return b.some((x) => x === "hant" || x === "tw" || x === "hk" || x === "mo") ? "zh-Hant" : "zh";
+  if (a === "zh") return b.some((x) => x === "hant" || x === "tw") ? "zh-Hant" : null;
   const takma: Record<string, string> = { iw: "he", in: "id", no: "nb", nn: "nb", tl: "fil" };
   const k = takma[a] ?? a;
   return KODLAR.has(k) ? (k as DilKodu) : null;
 }
 
-let kod: DilKodu = "tr";
+let kod: DilKodu = "en";
 let sozluk: Record<string, string | Record<string, string>> = {};
-let cogul = new Intl.PluralRules("tr");
+let cogul = new Intl.PluralRules("en");
 
-/** Seçili dilin kodu (tr, en, zh-Hant...). */
+/** Seçili dilin kodu (en, de, zh-Hant...). */
 export const dil = (): DilKodu => kod;
 /** Intl ve toLocale... işlevleri için yerel etiketi. */
-export const yerel = (): string => (kod === "zh" ? "zh-Hans" : kod);
+export const yerel = (): string => kod;
 export const sagdanMi = (): boolean => SAGDAN.has(kod);
-/** Türkçe mi (Türkçeye özgü kurallar: Dolap ekleri, ölçüler). */
-export const turkceMi = (): boolean => kod === "tr";
 
 /** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
 export function t(kaynak: string, ...args: (string | number | null | undefined)[]): string {
@@ -88,13 +85,10 @@ export function t(kaynak: string, ...args: (string | number | null | undefined)[
   return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m)) : s;
 }
 
-/**
- * Çeviri listesine girer ama burada çevrilmez: veri değeri (seviye, alerjen, tercih) Türkçe kalır, sunucuya ve
- * kayda Türkçe gider; ekranda t(deger) ile yazılır.
- */
+/** Çeviri listesine girer ama burada çevrilmez: veri değeri İngilizce kalır, ekranda t(deger) ile yazılır. */
 export const m = <T extends string>(s: T): T => s;
 
-/** Sayılı metin: çoğul biçimi `sayi`ya göre seçilir, {0} yerine `gorunen` yazılır ("1½ cups", "½ cup"). */
+/** Sayılı metin: çoğul biçimi `sayi`ya göre seçilir, {0} yerine `gorunen` yazılır ("1 minute", "5 minutes"). */
 export function tn(kaynak: string, sayi: number, gorunen: string): string {
   const v = sozluk[kaynak];
   let s: string;
@@ -116,10 +110,13 @@ export function tb(kaynak: string, ...args: (string | number | null | undefined)
 
 const SOZLUKLER = import.meta.glob<{ default: Record<string, string | Record<string, string>> }>("../diller/*.json");
 
-/** Kayıtlı seçim, yoksa cihazın dili, yoksa İngilizce (Türkçe cihazda Türkçe). */
+/** Sözlüğü uygulamayla gelen diller (seçim listesi): İngilizce hep var. */
+export const dilSecenekleri = () => DILLER.filter((d) => d.kod === "en" || `../diller/${d.kod}.json` in SOZLUKLER);
+
+/** Kayıtlı seçim, yoksa sözlüğü olan cihaz dili, yoksa İngilizce. */
 export function dilSecimi(): DilKodu {
   try {
-    const k = JSON.parse(localStorage.getItem("sofrato") ?? "{}")?.ayar?.dil;
+    const k = JSON.parse(localStorage.getItem("mantia") ?? "{}")?.ayar?.dil;
     if (typeof k === "string" && KODLAR.has(k)) return k as DilKodu;
   } catch {
     /* bozuk kayıt: cihaz dili */
@@ -127,7 +124,7 @@ export function dilSecimi(): DilKodu {
   const cihaz = typeof navigator !== "undefined" ? [...(navigator.languages ?? []), navigator.language] : [];
   for (const e of cihaz) {
     const k = dilEslestir(e);
-    if (k) return k;
+    if (k && (k === "en" || `../diller/${k}.json` in SOZLUKLER)) return k;
   }
   return "en";
 }
@@ -136,7 +133,7 @@ export function dilSecimi(): DilKodu {
 export async function dilHazirla(secim: DilKodu = dilSecimi()): Promise<void> {
   kod = secim;
   sozluk = {};
-  if (kod !== "tr") {
+  if (kod !== "en") {
     const yukle = SOZLUKLER[`../diller/${kod}.json`];
     if (yukle) sozluk = (await yukle()).default ?? {};
   }
@@ -155,5 +152,5 @@ export async function dilHazirla(secim: DilKodu = dilSecimi()): Promise<void> {
 export function dilKur(k: DilKodu, s: Record<string, string | Record<string, string>>): void {
   kod = k;
   sozluk = s;
-  cogul = new Intl.PluralRules(k === "zh" ? "zh-Hans" : k);
+  cogul = new Intl.PluralRules(k);
 }

@@ -1,70 +1,79 @@
-// Ders motoru: canlı dersin bütün hâlleri tek yerde.
+// Okuma motoru: canlı okumanın bütün hâlleri tek yerde.
 //
-//   hazırlık ──Şefi çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik / bekleyen zamanlayıcı──▶ bekliyor
-//                                  ▲  │kopukluk (3 deneme)        │  konuşunca / Şefi çağır / süre dolunca
-//                                  └──┴─────────────────────────────┘
+//   hazırlık ──Rehberi çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik / bekleyen zamanlayıcı──▶ bekliyor
+//                                   ▲  │kopukluk (3 deneme)        │  konuşunca / Devam / süre dolunca
+//                                   └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
 // Bekliyor hâlinde bağlantı kapalıdır: süre ve model maliyeti işlemez, kamera ve mikrofon açık kalır.
-// Zamanlayıcılar telefonda çalışır; şef kurar (sofrato.arac zamanlayici) ya da kullanıcı kurar
-// (sunucuya zaman_kur gider). Süre dolunca canlıysa sunucuya zaman gider, şef bekliyorsa uyandi ile
-// yeniden bağlanılır. Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
+// Rehber araçlarla ekrana yazar, yakından bakmak ister, zamanlayıcı kurar (kahvenin soğuması), bulduğu
+// sembolleri, kartları ve I Ching çizgilerini kaydeder, okuma bitince özet yazar. Ekranlar yalnız buradaki
+// durumu okur ve yöntemleri çağırır.
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
-import type { Ayar, Ilerleme } from "../cekirdek/depo";
+import type { Ayar } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
-import { SERBEST, type Tarif } from "../icerik/tipler";
-import { profilGonder, type Profil } from "../icerik/profil";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
-
+import { altigram, altigramOzeti, type Altigram, type Cizgi } from "./iching";
+import { DESTE, kartAdi } from "./tarot";
+import type { TurBilgisi } from "./turler";
+import { rehberBul } from "./rehberler";
 import { dil, t } from "../dil/dil";
-import { olcuSistemi } from "../icerik/olcu";
-import { sefBul } from "../icerik/sefler";
+
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
+
+export type Sembol = { ad: string; anlam?: string };
+export type Kart = { kart: string; ters: boolean; pozisyon?: string };
 
 export type Sonuc = {
   kod: string;
   neden: string | null;
   sureDk: number;
-  ilerlenen: number;
-  tarifBitti: boolean;
   /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
   kare: string | null;
   sonNot: string | null;
+  /** Rehberin okuma sonunda yazdığı özet. */
+  ozet: string | null;
+  semboller: Sembol[];
+  kartlar: Kart[];
+  cizgiler: Cizgi[];
 };
 
-export type DersBaglami = {
+export type OkumaBaglami = {
   cihaz: string;
   ayar: Ayar;
-  /** Tarifin kayıttaki (reaktif) ilerlemesi */
-  ilerleme: Ilerleme;
   kalanSn: number;
-  /** Kaç kişilik pişiriliyor (tarifte kişi yoksa 0). */
-  kisi: number;
-  /** Mutfak profili: şef diyete, kaçınılan malzemelere ve seviyeye göre konuşur. */
-  profil?: Profil;
+  /** Kullanıcının sorusu ya da niyeti (isteğe bağlı). */
+  niyet: string;
+  /** Doğum haritası ve günün göğü özeti (rehberin bildiği kişisel bağlam). */
+  baglam: string;
+  /** Tarot: tek kart ya da üçlü açılım. */
+  acilim?: "tek" | "uclu";
+  /** Uygulamanın çektiği kartlar ya da attığı paralar (kullanıcının destesi/parası yoksa). */
+  cekilen?: Kart[];
+  atilan?: Cizgi[];
   kaydet(): void;
   bitti(s: Sonuc): void;
-  notEkle(metin: string, adim: number | null): void;
+  notEkle(metin: string): void;
 };
 
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
-/** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
+/** Rehber zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
 const BEKLET_EN_GEC_MS = 15_000;
-/** Zamanlayıcı beklemesinde sesle uyandırmak için gereken net konuşma (mutfak gürültüsü yüzünden uzun). */
+/** Zamanlayıcı beklemesinde sesle uyandırmak için gereken net konuşma. */
 const ZAMAN_UYANDIR_MS = 600;
 
 /** Telefonda çalışan zamanlayıcı. bitis: bitiş anı (ms), sn: toplam süre. */
 export type Zamanlayici = { id: number; etiket: string; bitis: number; sn: number; bekle: boolean };
 const ALTYAZI_UZUNLUK = 170;
 
-/** Uzun metnin sonunu cümle ya da kelime başından keser: "…soğanı pembeleşene kadar kavur." */
+/** Uzun metnin sonunu cümle ya da kelime başından keser: "…the bird near the rim means news." */
 export function altyaziKirp(metin: string, n = ALTYAZI_UZUNLUK): string {
   const t = metin.replace(/\s+/g, " ").trim();
   if (t.length <= n) return t;
@@ -92,12 +101,17 @@ type Olay = {
   sn?: number;
   etiket?: string;
   bekle?: boolean;
+  anlam?: string;
+  kart?: string;
+  ters?: boolean;
+  pozisyon?: string;
+  deger?: number;
 };
 
-export class Ders {
-  readonly tarif: Tarif;
+export class Okuma {
+  readonly tur: TurBilgisi;
   readonly kamera = new Kamera();
-  private readonly b: DersBaglami;
+  private readonly b: OkumaBaglami;
 
   hal = $state<Hal>("hazirlik");
   alt = $state<Alt>("dinliyor");
@@ -112,16 +126,22 @@ export class Ders {
   isik = $state<number | null>(null);
   sesDuzeyi = $state(0);
   sesDuyuldu = $state(false);
-  /** Şef ilk kez bağlandı mı (hazırlık bitti mi) */
+  /** Rehber ilk kez bağlandı mı (hazırlık bitti mi) */
   basladi = $state(false);
-  /** Ön kamerada önizleme aynalı gösterilir (şefe giden kare aynalı değildir) */
+  /** Ön kamerada önizleme aynalı gösterilir (rehbere giden kare aynalı değildir) */
   ayna = $state(true);
-  /** Çalışan zamanlayıcılar, en yakın biten önce. Biten listeden çıkar. */
+  /** Görüntü açık mı (harita sohbeti yalnız sesle başlar). */
+  kameraAcik = $state(true);
   zamanlayicilar = $state<Zamanlayici[]>([]);
-  /** Şef bir zamanlayıcı bitene dek bekliyor (hal "bekliyor"). null ise sessizlik molası. */
+  /** Rehber bir zamanlayıcı bitene dek bekliyor (hal "bekliyor"). null ise sessizlik molası. */
   bekleme = $state<{ etiket: string; bitis: number } | null>(null);
-  /** Geri sayımlar için saniyede bir güncellenen zaman. */
   simdi = $state(Date.now());
+  /** Okumada bulunanlar: semboller (fincan, yaprak), kartlar, I Ching çizgileri. */
+  semboller = $state<Sembol[]>([]);
+  kartlar = $state<Kart[]>([]);
+  cizgiler = $state<Cizgi[]>([]);
+  altigram = $state<Altigram | null>(null);
+  ozet = $state<string | null>(null);
 
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
@@ -145,7 +165,6 @@ export class Ders {
   private bekleyenNot: string | null = null;
   private sonNot: string | null = null;
   private baslaT = 0;
-  private readonly baslangicTamam: number;
   private araliklar: number[] = [];
   private kareZ = 0;
   private notZ = 0;
@@ -157,30 +176,26 @@ export class Ders {
   private devamSes = 0;
   private bitirildi = false;
   private zamanNo = 0;
-  /** Şefin kurduğu bekleyen zamanlayıcı: şef sözünü bitirince beklemeye geçilir. */
+  /** Rehberin kurduğu bekleyen zamanlayıcı: rehber sözünü bitirince beklemeye geçilir. */
   private bekletilecek: { z: Zamanlayici; t: number } | null = null;
   /** Yeniden bağlanırken sunucuya söylenecek, süresi dolan zamanlayıcı. */
   private uyandiran: string | null = null;
   private readonly uyanik = new Uyanik();
 
-  constructor(tarif: Tarif, b: DersBaglami) {
-    this.tarif = tarif;
+  constructor(tur: TurBilgisi, b: OkumaBaglami) {
+    this.tur = tur;
     this.b = b;
     this.kalan = this.kalanBaz = b.kalanSn;
-    this.baslangicTamam = b.ilerleme.tamam.length;
+    this.kameraAcik = tur.kamera;
+    if (b.cekilen?.length) this.kartlar = b.cekilen.map((k, i) => ({ ...k, pozisyon: k.pozisyon ?? (b.acilim === "uclu" ? ["past", "present", "future"][i] : "guidance") }));
+    if (b.atilan?.length === 6) {
+      this.cizgiler = b.atilan.slice();
+      this.altigram = altigram(this.cizgiler);
+    }
   }
 
-  get ilerleme() {
-    return this.b.ilerleme;
-  }
-  get serbest() {
-    return this.tarif.id === SERBEST;
-  }
   get kulaklik() {
     return this.b.ayar.kulaklik;
-  }
-  get kisi() {
-    return this.b.kisi;
   }
 
   /** Bir dokunuşun içinde çağrılmalı: iOS sesi ancak böyle açar. */
@@ -188,10 +203,10 @@ export class Ders {
     this.ses ??= new Ses();
   }
 
-  /** Kamera ve mikrofon açılır, masa kontrolü başlar. Şef henüz bağlı değildir. */
+  /** Kamera ve mikrofon açılır, masa kontrolü başlar. Rehber henüz bağlı değildir. */
   async hazirla(video: HTMLVideoElement) {
     try {
-      await this.kamera.ac(this.b.ayar.kamera);
+      await this.kamera.ac(this.b.ayar.kamera, this.tur.kamera);
       if (this.bitirildi) return this.kamera.kapat();
       await this.kamera.bagla(video);
       this.ayna = this.kamera.yon === "user";
@@ -200,7 +215,12 @@ export class Ders {
       this.ses!.onCalma = (c) => this.calma(c);
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
-      this.bitir(t("Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene."), "izin");
+      this.bitir(
+        this.tur.kamera
+          ? t("A live reading needs camera and microphone access. Allow both for Mantia in your phone's settings and try again.")
+          : t("A voice reading needs microphone access. Allow it for Mantia in your phone's settings and try again."),
+        "izin",
+      );
       return;
     }
     void this.uyanik.iste();
@@ -212,7 +232,17 @@ export class Ders {
     );
   }
 
-  sefiCagir() {
+  /** Sesli okumada kamerayı açar (bir şey göstermek için). */
+  async kameraAc() {
+    if (this.kamera.videoVar) return;
+    if (await this.kamera.videoAc(this.b.ayar.kamera)) {
+      this.kameraAcik = true;
+      this.ayna = this.kamera.yon === "user";
+      this.sonIz = null;
+    } else this.uyar(t("Couldn't turn on the camera."));
+  }
+
+  rehberiCagir() {
     if (this.hal !== "hazirlik") return;
     this.ses?.uyandir();
     titres("hafif");
@@ -236,20 +266,27 @@ export class Ders {
     this.kapatKanal(false);
     const q = new URLSearchParams({
       cihaz: this.b.cihaz,
-      tarif: this.tarif.id,
-      adim: String(this.ilerleme.adim),
+      tur: this.tur.id,
       devam: devam ? "1" : "0",
       platform: PLATFORM,
       surum: SURUM,
       dil: dil(),
-      olcu: olcuSistemi(),
-      sef: sefBul(this.b.ayar.sef).id,
+      rehber: rehberBul(this.b.ayar.rehber).id,
     });
-    if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
-    for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
+    if (this.b.niyet.trim()) q.set("niyet", this.b.niyet.trim().slice(0, 240));
+    if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, 2400));
+    if (this.tur.id === "tarot") q.set("acilim", this.b.acilim ?? "uclu");
+    // Uygulamanın çektiği kartlar ve attığı paralar: rehber bunları okur (kendisi uydurmaz).
+    if (this.b.cekilen?.length) q.set("cekilen", this.kartlar.map((k) => `${k.kart}:${k.ters ? 1 : 0}:${k.pozisyon ?? ""}`).join(","));
+    if (this.altigram) q.set("heksagram", altigramOzeti(this.altigram));
+    else if (this.cizgiler.length) q.set("cizgiler", this.cizgiler.join(""));
+    // Yeniden bağlanan rehber bulunanları bilsin.
+    if (devam && this.semboller.length) q.set("semboller", this.semboller.map((x) => x.ad).join(", ").slice(0, 400));
+    if (devam && !this.b.cekilen?.length && this.kartlar.length) q.set("kartlar", this.kartlar.map((k) => `${k.kart}:${k.ters ? 1 : 0}:${k.pozisyon ?? ""}`).join(","));
+    if (this.ozet) q.set("bitti", "1");
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;
-    // Yeniden bağlanan şef çalışan zamanlayıcıları bilsin: "etiket|kalan_sn;…" (en çok 3).
+    // Yeniden bağlanan rehber çalışan zamanlayıcıları bilsin: "etiket|kalan_sn;…" (en çok 3).
     const zaman = this.zamanlayicilar
       .slice(0, 3)
       .map((z) => `${z.etiket.replace(/[|;]/g, " ")}|${Math.max(0, Math.round((z.bitis - Date.now()) / 1000))}`)
@@ -294,7 +331,7 @@ export class Ders {
       case "response.output_audio.delta":
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
         break;
-      case "sofrato.hazir":
+      case "mantia.hazir":
         this.hazir = true;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
@@ -325,17 +362,17 @@ export class Ders {
       case "speech_started":
         if (this.ses?.caliyor && this.kulaklik) this.sesiKes();
         break;
-      case "sofrato.altyazi":
+      case "mantia.altyazi":
         this.altyaziEkle(x.d || "");
         break;
-      case "sofrato.arac":
+      case "mantia.arac":
         this.arac(x);
         break;
-      case "sofrato.uyari":
+      case "mantia.uyari":
         // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
-        if (x.kota) this.uyar(t("Canlı şef sürenin son 30 saniyesi."));
+        if (x.kota) this.uyar(t("Last 30 seconds of your live minutes."));
         break;
-      case "sofrato.durdu":
+      case "mantia.durdu":
         this.durdu(x);
         break;
     }
@@ -360,7 +397,7 @@ export class Ders {
     }, ms);
   }
 
-  /** Şefin sözünü keser. */
+  /** Rehberin sözünü keser. */
   sesiKes() {
     this.ses?.kes();
     this.susturuldu = this.yanitVar;
@@ -385,7 +422,7 @@ export class Ders {
       return;
     }
     if (!this.hazir || !this.mikrofonAcik || document.hidden) return;
-    if (this.alt === "konusuyor" && !this.kulaklik) return; // yankı olmasın diye şef konuşurken dinlemeyiz
+    if (this.alt === "konusuyor" && !this.kulaklik) return; // yankı olmasın diye rehber konuşurken dinlemeyiz
     this.gonder({ type: "ses", d: b64(pcm) });
   }
 
@@ -394,7 +431,7 @@ export class Ders {
     const tur = () => {
       if (this.bitirildi || this.hal !== "canli") return;
       const konusuyor = Date.now() - this.sonKonusma < 2500;
-      if (this.hazir && !document.hidden && !this.yakinSayim) {
+      if (this.hazir && !document.hidden && !this.yakinSayim && this.kamera.videoVar) {
         // Görüntü durgunsa kare atlanır; konuşurken en geç 3 sn, değilse kare_max_ms'de bir yine gider.
         const simdi = Date.now();
         const iz = this.kareEsik > 0 ? this.kamera.iz() : null;
@@ -413,9 +450,9 @@ export class Ders {
     tur();
   }
 
-  /** Şefe işin net bir fotoğrafı: 3 sn geri sayım, çekim, flaş. */
+  /** Rehbere net bir fotoğraf: 3 sn geri sayım, çekim, flaş. */
   async yakindanBak() {
-    if (this.yakinSayim || !this.hazir || this.hal !== "canli") return;
+    if (this.yakinSayim || !this.hazir || this.hal !== "canli" || !this.kamera.videoVar) return;
     const not = this.not;
     this.bekleyenNot = null;
     clearTimeout(this.notZ);
@@ -435,52 +472,66 @@ export class Ders {
     if (goster) this.notCiz(goster);
     if (foto) {
       this.gonder({ type: "yakin", d: foto });
-      // Şef net fotoğrafı az önce gördü: sıradaki olağan kare yeniden hareket ya da süre bekler.
+      // Rehber net fotoğrafı az önce gördü: sıradaki olağan kare yeniden hareket ya da süre bekler.
       this.sonIz = this.kareEsik > 0 ? this.kamera.iz() : null;
       this.sonKareT = Date.now();
     }
   }
 
   private arac(x: Olay) {
-    if (x.ad === "adim" && typeof x.n === "number") this.adimaGec(x.n, true);
-    else if (x.ad === "yaz") this.notGoster(x.metin || "");
+    if (x.ad === "yaz") this.notGoster(x.metin || "");
     else if (x.ad === "yakin") void this.yakindanBak();
     else if (x.ad === "zamanlayici" && typeof x.sn === "number" && x.sn > 0) this.zamanlayiciKur(x.sn / 60, x.etiket || "", !!x.bekle, true);
-    else if (x.ad === "tarif_bitti") {
-      const il = this.ilerleme;
-      this.tarif.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
-      this.b.kaydet();
+    else if (x.ad === "sembol" && x.metin) this.sembolEkle(x.metin, x.anlam);
+    else if (x.ad === "kart" && x.kart) this.kartEkle(x.kart, !!x.ters, x.pozisyon);
+    else if (x.ad === "cizgi" && typeof x.deger === "number") this.cizgiEkle(x.deger);
+    else if (x.ad === "bitti") {
+      this.ozet = (x.metin || "").slice(0, 1200) || this.ozet;
       titres("basari");
-      this.notGoster(t("Tarif tamamlandı!"));
+      this.notGoster(t("Your reading is saved. Ask anything else, or tap Finish."));
     }
   }
 
-  /** Adım değişir. Şef onaylayınca ya da kullanıcı ileri geçince eski adım tamam sayılır. */
-  adimaGec(n: number, şeften: boolean) {
-    const il = this.ilerleme;
-    const eski = il.adim;
-    const son = this.tarif.adimlar.length - 1;
-    const istenen = n;
-    const yeni = Math.max(0, Math.min(son, n));
-    if ((şeften || istenen > eski) && !il.tamam.includes(eski)) il.tamam.push(eski);
-    il.adim = yeni;
-    this.b.kaydet();
-    if (!şeften && istenen > son) {
-      this.notGoster(t("Son adım tamam."));
-      return;
+  private sembolEkle(ad: string, anlam?: string) {
+    const a = ad.trim().slice(0, 40);
+    if (!a || this.semboller.some((s) => s.ad.toLowerCase() === a.toLowerCase())) return;
+    this.semboller = [...this.semboller, { ad: a, ...(anlam ? { anlam: anlam.slice(0, 160) } : {}) }].slice(-12);
+    titres("hafif");
+  }
+
+  private kartEkle(kart: string, ters: boolean, pozisyon?: string) {
+    if (!DESTE.includes(kart)) return;
+    const diger = this.kartlar.filter((k) => k.kart !== kart);
+    this.kartlar = [...diger, { kart, ters, ...(pozisyon ? { pozisyon: pozisyon.slice(0, 30) } : {}) }].slice(-10);
+    titres("hafif");
+    this.notGoster(`${kartAdi(kart)}${ters ? ` (${t("reversed")})` : ""}`);
+  }
+
+  private cizgiEkle(deger: number) {
+    if (![6, 7, 8, 9].includes(deger) || this.cizgiler.length >= 6) return;
+    this.cizgiler = [...this.cizgiler, deger as Cizgi];
+    titres("hafif");
+    if (this.cizgiler.length === 6) {
+      this.altigram = altigram(this.cizgiler);
+      // Rehber altıgramı uydurmasın: numarası ve değişen çizgiler buradan gider.
+      this.gonder({ type: "heksagram", metin: altigramOzeti(this.altigram) });
+      titres("basari");
     }
-    if (şeften) {
-      const ek = t("{0}. adım tamam.", eski + 1);
-      this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
-      titres("orta");
-    } else this.gonder({ type: "adim", n: yeni });
+  }
+
+  /** Kullanıcı yanlış kaydedilen son çizgiyi siler. */
+  cizgiGeriAl() {
+    if (!this.cizgiler.length || this.b.atilan?.length) return;
+    this.cizgiler = this.cizgiler.slice(0, -1);
+    this.altigram = null;
+    this.gonder({ type: "cizgi_sil", n: this.cizgiler.length });
   }
 
   private notGoster(metin: string) {
     const m = String(metin).slice(0, 300);
     if (!m) return;
     this.sonNot = m;
-    this.b.notEkle(m, this.serbest ? null : this.ilerleme.adim);
+    this.b.notEkle(m);
     this.notCiz(m);
   }
 
@@ -521,23 +572,23 @@ export class Ders {
 
   /**
    * Zamanlayıcı kurar. Aynı adlı zamanlayıcı varsa yenisi onun yerine geçer.
-   * bekle: şef süre dolana dek beklesin (bağlantı kapanır, süre işlemez). Kullanıcı kurduysa hemen,
-   * şef kurduysa şef sözünü bitirince beklemeye geçilir.
+   * bekle: rehber süre dolana dek beklesin (bağlantı kapanır, süre işlemez). Kullanıcı kurduysa hemen,
+   * rehber kurduysa sözünü bitirince beklemeye geçilir.
    */
-  zamanlayiciKur(dk: number, etiket: string, bekle: boolean, şeften = false) {
+  zamanlayiciKur(dk: number, etiket: string, bekle: boolean, rehberden = false) {
     if (this.bitirildi || !(dk > 0)) return;
     const sn = Math.round(Math.min(dk, 24 * 60) * 60);
-    const e = (etiket.trim() || t("Zamanlayıcı")).slice(0, 40);
+    const e = (etiket.trim() || t("Timer")).slice(0, 40);
     const eski = this.zamanlayicilar.find((x) => x.etiket === e);
     if (eski) void zamanBildirimiIptal(eski.id);
     const z: Zamanlayici = { id: ++this.zamanNo, etiket: e, bitis: Date.now() + sn * 1000, sn, bekle };
     this.zamanlayicilar = [...this.zamanlayicilar.filter((x) => x !== eski), z].sort((a, b) => a.bitis - b.bitis);
     this.simdi = Date.now();
     titres("hafif");
-    void zamanBildirimiKur(z.id, new Date(z.bitis), t("Süre doldu"), `${e} · ${this.tarif.baslik}`);
-    if (!şeften) this.gonder({ type: "zaman_kur", sn, etiket: e, bekle });
+    void zamanBildirimiKur(z.id, new Date(z.bitis), t("Time's up"), `${e} · ${this.tur.ad()}`);
+    if (!rehberden) this.gonder({ type: "zaman_kur", sn, etiket: e, bekle });
     if (!bekle) return;
-    if (şeften) this.bekletilecek = { z, t: Date.now() };
+    if (rehberden) this.bekletilecek = { z, t: Date.now() };
     else this.zamanlaBekle(z);
   }
 
@@ -548,7 +599,7 @@ export class Ders {
     if (this.bekletilecek?.z.id === id) this.bekletilecek = null;
     void zamanBildirimiIptal(id);
     if (this.hal === "canli") this.gonder({ type: "zaman_sil", etiket: z.etiket });
-    // Beklenen zamanlayıcı silindiyse beklemenin anlamı kalmadı: şef geri gelir.
+    // Beklenen zamanlayıcı silindiyse beklemenin anlamı kalmadı: rehber geri gelir.
     if (this.hal === "bekliyor" && this.bekleme?.etiket === z.etiket) this.devamEt();
   }
 
@@ -573,7 +624,7 @@ export class Ders {
     titres("basari");
     for (const z of biten) {
       if (this.bekletilecek?.z.id === z.id) this.bekletilecek = null;
-      this.notGoster(t("Süre doldu: {0}", z.etiket));
+      this.notGoster(t("Time's up: {0}", z.etiket));
       if (this.hal === "canli") this.gonder({ type: "zaman", etiket: z.etiket });
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);
@@ -588,17 +639,17 @@ export class Ders {
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
-    const sefSusuyor = this.alt !== "konusuyor";
-    if (sefSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
+    const rehberSusuyor = this.alt !== "konusuyor";
+    if (rehberSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
       this.sessizUyarildi = true;
-      this.uyar(t("Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir."));
+      this.uyar(t("It's been quiet for a while. I'll pause your guide in half a minute; just speak to bring them back."));
     }
     if (this.sessizUyarildi && sessiz < 5000) this.sessizUyarildi = false;
-    if (sefSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
+    if (rehberSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
   }
 
   /**
-   * Şef bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
+   * Rehber bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
    * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik molasıdır.
    */
   beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null) {
@@ -627,7 +678,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod);
+    this.bitir(x.neden ? t(x.neden) : t("Your reading has ended."), kod);
   }
 
   private kopukluk() {
@@ -635,7 +686,7 @@ export class Ders {
     this.hazir = false;
     clearTimeout(this.kareZ);
     if (this.deneme >= 3) {
-      this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
+      this.bitir(t("Couldn't connect. Check your internet and try again."), "baglanti");
       return;
     }
     this.deneme++;
@@ -649,7 +700,7 @@ export class Ders {
   }
 
   async kameraCevir() {
-    if (!(await this.kamera.cevir())) this.uyar(t("Kamera değiştirilemedi."));
+    if (!(await this.kamera.cevir())) this.uyar(t("Couldn't switch the camera."));
     this.sonIz = null; // yeni kameranın ilk karesi hemen gitsin
     this.ayna = this.kamera.yon === "user";
   }
@@ -658,35 +709,34 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("You left the app, so I ended the reading. Start again whenever you're ready."), "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
   }
 
   bitir(neden: string | null, kod: string) {
     if (this.bitirildi) return;
     this.bitirildi = true;
-    const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
+    const kare = this.baslaT && this.kamera.videoVar ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
     [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
-    // Zamanlayıcı bildirimleri silinmez: ders bitse de tencere ocakta, süre dolunca telefon haber verir.
+    // Zamanlayıcı bildirimleri silinmez: okuma bitse de süre dolunca telefon haber verir.
     this.bekleme = null;
     this.kapatKanal(true);
     this.ses?.kapat();
     this.kamera.kapat();
     this.uyanik.birak();
-    const il = this.ilerleme;
-    if (this.baslaT) il.son = Date.now();
     this.b.kaydet();
-    const tamam = il.tamam.length;
     this.hal = "bitti";
     this.b.bitti({
       kod,
       neden,
       sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
-      ilerlenen: Math.max(0, tamam - this.baslangicTamam),
-      tarifBitti: !this.serbest && tamam >= this.tarif.adimlar.length,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
+      ozet: this.ozet,
+      semboller: $state.snapshot(this.semboller) as Sembol[],
+      kartlar: $state.snapshot(this.kartlar) as Kart[],
+      cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
     });
   }
 }

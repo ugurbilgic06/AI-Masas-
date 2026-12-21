@@ -1,4 +1,4 @@
-// Ses hattı: mikrofonu 16 kHz PCM parçalarına çevirir (public/mikrofon.js), şefin 24 kHz sesini çalar.
+// Ses hattı: mikrofonu 16 kHz PCM parçalarına çevirir (public/mikrofon.js), rehberin 24 kHz sesini çalar.
 // AudioContext iOS'ta yalnız bir dokunuşun içinde açılabildiği için ders başlatılırken kurulur.
 
 import { b64Bayt } from "../cekirdek/yardimci";
@@ -13,7 +13,7 @@ export class Ses {
   private calan = new Set<AudioBufferSourceNode>();
   /** Her 100 ms'lik mikrofon parçası: PCM ve ses düzeyi (rms). */
   onParca: (pcm: ArrayBuffer, rms: number) => void = () => {};
-  /** Şefin sesi çalmaya başladı / kuyruk boşaldı. */
+  /** Rehberin sesi çalmaya başladı / kuyruk boşaldı. */
   onCalma: (caliyor: boolean) => void = () => {};
 
   constructor() {
@@ -46,7 +46,7 @@ export class Ses {
     return this.calan.size > 0;
   }
 
-  /** Şefin sesinden bir parça (base64, 24 kHz 16 bit mono) kuyruğa eklenir. */
+  /** Rehberin sesinden bir parça (base64, 24 kHz 16 bit mono) kuyruğa eklenir. */
   cal(veri: string) {
     const bayt = b64Bayt(veri);
     const n = bayt.length >> 1;
@@ -70,7 +70,7 @@ export class Ses {
     };
   }
 
-  /** Şefin sözünü keser (kulaklıkla konuşunca ya da "sustur"). */
+  /** Rehberin sözünü keser (kulaklıkla konuşunca ya da "sustur"). */
   kes() {
     for (const k of this.calan) {
       try {

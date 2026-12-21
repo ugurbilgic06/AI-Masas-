@@ -1,9 +1,7 @@
 // Uygulamanın nerede çalıştığı ve sunucunun adresi. Ekranlar bu dosyayı doğrudan kullanmaz.
 
-import { turkceMi } from "../dil/dil";
-
 export const SURUM = "1.0.0";
-export const SUNUCU = "sofrato.vardan.systems";
+export const SUNUCU = "mantia.vardan.systems";
 
 type Capacitor = {
   getPlatform?: () => string;
@@ -29,7 +27,7 @@ export function eklenti<T>(ad: string): T | undefined {
   return cap()?.Plugins?.[ad] as T | undefined;
 }
 
-export type YasalSayfa = "gizlilik" | "kosullar" | "destek";
-const INGILIZCE: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support" };
-/** Türkçe dışındaki dillerde İngilizce yasal sayfalar açılır. */
-export const yasalAdres = (s: YasalSayfa) => `https://${SUNUCU}/${turkceMi() ? s : INGILIZCE[s]}`;
+export type YasalSayfa = "gizlilik" | "kosullar" | "destek" | "kaynaklar";
+const SAYFA: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support", kaynaklar: "sources" };
+/** Yasal sayfalar İngilizce (çevirileri sunucu üretir; sayfa ?dil= ile seçili dili gösterir). */
+export const yasalAdres = (s: YasalSayfa, dil = "en") => `https://${SUNUCU}/${SAYFA[s]}${dil !== "en" ? `?dil=${dil}` : ""}`;

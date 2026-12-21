@@ -1,81 +1,93 @@
 <script lang="ts">
-  // Kök: hangi ekranın açık olduğuna göre tek ekran ve üstündeki paneli çizer.
-  // Tarifin ip rengi bütün arayüzün tek vurgusu olur.
+  // Kök: açık ekranı, alt menüyü, paneli ve kısa bildirimi çizer. Gece (koyu) görünüm varsayılandır.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
+  import { t } from "./dil/dil";
   import Onay from "./ekranlar/Onay.svelte";
-  import Mutfak from "./ekranlar/Mutfak.svelte";
-  import Tarif from "./ekranlar/Tarif.svelte";
+  import Kurulum from "./ekranlar/Kurulum.svelte";
+  import Oku from "./ekranlar/Oku.svelte";
   import Hazirlik from "./ekranlar/Hazirlik.svelte";
   import Canli from "./ekranlar/Canli.svelte";
-  import DersSonu from "./ekranlar/DersSonu.svelte";
-  import Abonelik from "./ekranlar/Abonelik.svelte";
-  import Desen from "./ekranlar/Desen.svelte";
-  import Hesap from "./ekranlar/Hesap.svelte";
-  import Kesfet from "./ekranlar/Kesfet.svelte";
-  import Dolap from "./ekranlar/Dolap.svelte";
-  import Plan from "./ekranlar/Plan.svelte";
+  import OkumaSonu from "./ekranlar/OkumaSonu.svelte";
+  import Bugun from "./ekranlar/Bugun.svelte";
+  import Harita from "./ekranlar/Harita.svelte";
+  import Gokyuzu from "./ekranlar/Gokyuzu.svelte";
   import Defter from "./ekranlar/Defter.svelte";
+  import Kayit from "./ekranlar/Kayit.svelte";
+  import Uyum from "./ekranlar/Uyum.svelte";
+  import Kisi from "./ekranlar/Kisi.svelte";
+  import Abonelik from "./ekranlar/Abonelik.svelte";
+  import Sen from "./ekranlar/Sen.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
+  import Marka from "./tasarim/bilesenler/Marka.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
-  import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
-  import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
-  import DavetPaneli from "./paneller/DavetPaneli.svelte";
-  import TarifSecPaneli from "./paneller/TarifSecPaneli.svelte";
-  import DefterKaydiPaneli from "./paneller/DefterKaydiPaneli.svelte";
-  import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
-  import SefSecPaneli from "./paneller/SefSecPaneli.svelte";
-  import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
-  import { defterUi } from "./cekirdek/defter.svelte";
-  import { ONAY_SURUM, baslat, davet, ders, geceMi, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
-  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
+  import RehberSecPaneli from "./paneller/RehberSecPaneli.svelte";
+  import DakikaPaneli from "./paneller/DakikaPaneli.svelte";
+  import DilPaneli from "./paneller/DilPaneli.svelte";
+  import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kayit, okuma, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
+  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
-  onMount(() => void baslat().then(() => bildirimleriKur()));
+  onMount(() => void baslat());
 
-  const vurguTarif = $derived(ui.tarif ?? ders.tarif ?? tarifBul(kayit.son_tarif));
   const gece = $derived(geceMi());
-  const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU, gece));
-  const ekran = $derived(
-    !kayit.onay || kayit.onay.surum < ONAY_SURUM ? "onay" : ui.ekran === "ders" && !ders.etkin ? "mutfak" : ((ui.ekran === "tarif" || ui.ekran === "hazirlik") && !ui.tarif) || (ui.ekran === "son" && !ders.sonuc) ? "mutfak" : ui.ekran,
-  );
-  // Alt menü yalnız dört sekme ekranında görünür; tarif, canlı şef ve diğer ekranlar tam sayfadır.
-  const sekme = $derived(ekran !== "onay" && sekmeMi(ekran) ? ekran : null);
+  const ekran = $derived.by(() => {
+    if (!kayit.onay || kayit.onay.surum < ONAY_SURUM) return "onay";
+    if (bolgeKapali()) return "kapali";
+    if (ui.ekran === "okuma" && !okuma.etkin) return "oku";
+    if (ui.ekran === "hazirlik" && !ui.tur) return "oku";
+    if (ui.ekran === "son" && !okuma.sonuc) return "oku";
+    return ui.ekran;
+  });
+  // Alt menü yalnız beş sekme ekranında görünür.
+  const sekme = $derived(ekran !== "onay" && ekran !== "kapali" && sekmeMi(ekran as never) ? (ekran as typeof ui.sekme) : null);
 
-  // Gece modu: temel.css koyu paleti açar; üst çubuk canlı derste siyah, gece modunda koyu zemin.
   $effect(() => {
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
-    durumCubugu(ekran === "ders" || gece, ekran === "ders" ? KAMERA_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
+    const canli = ekran === "okuma";
+    durumCubugu(canli || gece, canli ? KAMERA_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
   });
 </script>
 
-<div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+<div class="kok">
   {#if ekran === "onay"}
     <Onay />
-  {:else if ekran === "mutfak"}
-    <Mutfak />
-  {:else if ekran === "tarif"}
-    {#key ui.tarif?.id}<Tarif />{/key}
+  {:else if ekran === "kapali"}
+    <div class="ekran kapali">
+      <div class="icerik">
+        <Marka boyut={38} />
+        <h1 class="h2">{t("Mantia isn't available in your region")}</h1>
+        <p>{t("Local rules about fortune telling and astrology services mean we can't offer Mantia where you are. We're sorry.")}</p>
+      </div>
+    </div>
+  {:else if ekran === "kurulum"}
+    <Kurulum />
+  {:else if ekran === "oku"}
+    <Oku />
   {:else if ekran === "hazirlik"}
-    <Hazirlik />
-  {:else if ekran === "ders" && ders.etkin}
-    {#key ders.etkin}<Canli d={ders.etkin} />{/key}
+    {#key ui.tur?.id}<Hazirlik />{/key}
+  {:else if ekran === "okuma" && okuma.etkin}
+    {#key okuma.etkin}<Canli d={okuma.etkin} />{/key}
   {:else if ekran === "son"}
-    {#key ders.sonuc}<DersSonu />{/key}
-  {:else if ekran === "abonelik"}
-    <Abonelik />
-  {:else if ekran === "desen"}
-    <Desen />
-  {:else if ekran === "hesap"}
-    <Hesap />
-  {:else if ekran === "kesfet"}
-    <Kesfet />
-  {:else if ekran === "dolap"}
-    <Dolap />
-  {:else if ekran === "plan"}
-    <Plan />
+    {#key okuma.sonuc}<OkumaSonu />{/key}
+  {:else if ekran === "bugun"}
+    <Bugun />
+  {:else if ekran === "harita"}
+    <Harita />
+  {:else if ekran === "gokyuzu"}
+    <Gokyuzu />
   {:else if ekran === "defter"}
     <Defter />
+  {:else if ekran === "kayit"}
+    {#key ui.kayitId}<Kayit />{/key}
+  {:else if ekran === "uyum"}
+    <Uyum />
+  {:else if ekran === "kisi"}
+    {#key ui.kisiId}<Kisi />{/key}
+  {:else if ekran === "abonelik"}
+    <Abonelik />
+  {:else if ekran === "sen"}
+    <Sen />
   {/if}
 
   {#if sekme}
@@ -84,20 +96,12 @@
 
   {#if ui.panel === "bildir"}
     <BildirPaneli />
-  {:else if ui.panel === "adimlar" && ders.etkin}
-    <AdimlarPaneli d={ders.etkin} />
-  {:else if ui.panel === "paylas" && paylasim.tarif}
-    {#key paylasim.tarif}<PaylasPaneli />{/key}
-  {:else if ui.panel === "davet" && davet.acik}
-    <DavetPaneli />
-  {:else if ui.panel === "tarifSec" && planUi.secilenGun}
-    {#key planUi.secilenGun}<TarifSecPaneli />{/key}
-  {:else if ui.panel === "defterKaydi" && defterUi.acik}
-    {#key defterUi.acik}<DefterKaydiPaneli />{/key}
-  {:else if ui.panel === "gunSec" && ui.tarif}
-    <GunSecPaneli />
-  {:else if ui.panel === "sefSec"}
-    <SefSecPaneli />
+  {:else if ui.panel === "rehberSec"}
+    <RehberSecPaneli />
+  {:else if ui.panel === "dakika"}
+    <DakikaPaneli />
+  {:else if ui.panel === "dil"}
+    <DilPaneli />
   {/if}
 
   {#if ui.bildirim}
@@ -106,10 +110,25 @@
 </div>
 
 <style>
-  /* Kaydırma .ekran'ın içinde olur: kökün yüksekliği belirli olmalı, yoksa .ekran içeriği kadar uzar ve
-     gövde (overflow: hidden) hiçbir şeyi kaydırmaz. */
+  /* Kaydırma .ekran'ın içinde olur: kökün yüksekliği belirli olmalı. */
   .kok {
     height: 100%;
+  }
+  .kapali {
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .kapali .icerik {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    max-width: 440px;
+  }
+  .kapali p {
+    color: var(--ikincil);
+    font-size: 16px;
+    line-height: 1.5;
   }
   .bildirim {
     position: fixed;
@@ -120,7 +139,7 @@
     padding: 13px 16px;
     border-radius: 12px;
     background: var(--murekkep);
-    color: var(--beyaz);
+    color: var(--kagit);
     font-size: 15px;
     line-height: 1.35;
     text-align: center;
