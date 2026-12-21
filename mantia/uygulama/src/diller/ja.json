@@ -181,6 +181,9 @@
  "Constellation lines": "星座線",
  "Contemplation": "観（かん）",
  "Continue": "続ける",
+ "Continue where you left off": "前回の続きから再開する",
+ "Continue with {0}": "{0}と続ける",
+ "Continue your reading": "リーディングを続ける",
  "Corn": "トウモロコシの月",
  "Couldn't connect. Check your internet and try again.": "接続できませんでした。インターネット接続を確認して、もう一度お試しください。",
  "Couldn't load the options. Check your connection and try again.": "オプションを読み込めませんでした。通信環境を確認して、もう一度お試しください。",
@@ -215,6 +218,7 @@
  "Development": "漸（ぜん）",
  "Difficulty at the Beginning": "屯（ちゅん）",
  "Direct, decisive and loyal.": "率直で決断力があり、誠実です。",
+ "Dismiss": "閉じる",
  "Dispersion": "渙（かん）",
  "Dog": "戌",
  "Done": "完了",
@@ -716,6 +720,7 @@
  "Symbols found": "見つかったシンボル",
  "Take three identical coins. Heads count 3, tails 2.": "同じコインを3枚用意してください。表は3、裏は2と数えます。",
  "Talk about my chart": "チャートについて話す",
+ "Talk in any language you like. {0} answers in yours.": "お好きな言語でお話しください。{0}があなたの言語でお返事します。",
  "Talk it through with {0}": "{0}とじっくり話す",
  "Tap again to cancel the {0} timer": "もう一度タップして{0}のタイマーをキャンセル",
  "Tap again to delete": "もう一度タップして削除",
@@ -735,6 +740,7 @@
  "Thank you. Your report reached us.": "ありがとうございます。報告を受け付けました。",
  "Thanks for being here.": "ご利用ありがとうございます。",
  "That date is in the future.": "その日付は未来のものです。",
+ "That reading can't be continued anymore. Start a new one anytime.": "このリーディングはこれ以上再開できません。いつでも新しいリーディングを始められます。",
  "That's all the personal readings for today. Come back tomorrow.": "今日の個人リーディングは以上です。また明日お越しください。",
  "The Abysmal Water": "坎為水",
  "The Army": "地水師",
@@ -896,6 +902,7 @@
  "We couldn't find that code. Can you check the letters?": "そのコードが見つかりませんでした。文字を確認していただけますか？",
  "Wednesday (day)": "水曜日（昼）",
  "Wednesday (night, Rahu)": "水曜日（夜・ラーフ）",
+ "Welcome back": "おかえりなさい",
  "Western": "西洋",
  "Western astrology with Vedic and Chinese perspectives": "ヴェーダと中国占術の視点を交えた西洋占星術",
  "Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.": "西洋、ヴェーダ、中国の占星術に加え、数秘術やあなたが生まれた夜空を読み解きます。",
@@ -937,7 +944,8 @@
  "You asked": "質問内容",
  "You can't use the code of someone you invited.": "招待した相手のコードは使用できません。",
  "You can't use your own code.": "ご自身のコードは使用できません。",
- "You left the app, so I ended the reading. Start again whenever you're ready.": "アプリを離れられたため、リーディングを終了しました。準備ができたらまたいつでも始めてくださいね。",
+ "You left the app, so I paused your guide and your minutes. Tap Continue to pick up where you left off.": "アプリを離れられたため、ガイドと消費時間を一時停止しました。「続ける」をタップすると続きから再開できます。",
+ "You were away, so I saved your reading and stopped your minutes. You can pick up where you left off for the next 30 minutes.": "ご不在だったため、リーディングを保存し消費時間を停止しました。あと30分以内であれば続きから再開できます。",
  "You've been quiet for a while, so I paused your guide. Speak or tap Continue to pick up where you left off.": "しばらくお返事がなかったため、ガイドを一時停止しました。話しかけるか「続ける」をタップして再開してください。",
  "You've just come through your Saturn return": "サターンリターンを乗り越えたところです",
  "Your Big Three": "あなたのビッグスリー",
@@ -1053,6 +1061,7 @@
  "in {0}": "{0}",
  "insight, learning and inner wisdom": "洞察、探求、そして内なる知恵",
  "intimacy and shared resources": "親密さと共有するもの",
+ "just now": "たった今",
  "learning, business and communication": "学び、ビジネス、対話",
  "letting go, inner work and spirituality": "手放すこと、内省、精神性",
  "light blue": "ライトブルー",
@@ -1130,6 +1139,9 @@
  "{0} min a month": {
   "other": "毎月 {0}分"
  },
+ "{0} min ago": {
+  "other": "{0}分前"
+ },
  "{0} min left": {
   "other": "残り {0}分"
  },
@@ -1156,6 +1168,7 @@
  "{0} readings": {
   "other": "{0}件のリーディング"
  },
+ "{0} remembers where you were. Your minutes only run while {0} is with you.": "{0}は前回の内容を覚えています。時間が消費されるのは、{0}があなたとご一緒している間だけです。",
  "{0} retrograde": "{0}逆行",
  "{0} solar eclipse": "{0}日食",
  "{0} to {1}": "{0}年〜{1}年",
