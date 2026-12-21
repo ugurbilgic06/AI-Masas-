@@ -50,6 +50,9 @@ export type Hedef = {
 
 export type AdimTuru = "durus" | "akort" | "nota" | "bul" | "akor" | "ritim" | "serbest";
 
+/** Ekranda görünen adım metinlerinin İngilizcesi (araclar/dersler-uret.py ekler; hocanın ölçütü çevrilmez). */
+export type AdimEn = Partial<Record<"baslik" | "anlatim" | "bak" | "kurtarma" | "ipucu" | "yer", string>>;
+
 export type Adim = {
   tur: AdimTuru;
   baslik: string;
@@ -59,6 +62,7 @@ export type Adim = {
   kurtarma?: string;
   ipucu?: string;
   hedef?: Hedef;
+  en?: AdimEn;
 };
 
 export type Ders = {
@@ -69,6 +73,7 @@ export type Ders = {
   baslik: string;
   en: string;
   alt: string;
+  alt_en?: string;
   dk: number;
   adimlar: Adim[];
 };

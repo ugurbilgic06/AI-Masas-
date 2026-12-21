@@ -2,7 +2,7 @@
 
 import { dil } from "../dil/dil";
 import { notaMidi } from "../muzik/nota";
-import type { Ders, Enstruman, Katalog, Secenek } from "./tipler";
+import type { Adim, AdimEn, Ders, Enstruman, Katalog, Secenek } from "./tipler";
 
 const tr = () => dil() === "tr";
 
@@ -11,6 +11,9 @@ export const altMetin = (e: Enstruman) => (tr() ? e.alt : e.alt_en);
 export const tanitMetin = (e: Enstruman) => (tr() ? e.tanit : e.tanit_en || e.alt_en);
 export const secenekAdi = (s: Secenek | undefined) => (s ? (tr() ? s.ad : s.en) : "");
 export const dersBasligi = (d: Ders) => (tr() ? d.baslik : d.en || d.baslik);
+/** Adımın ekranda görünen metni: Türkçe dışında İngilizcesi (eksikse Türkçesi). Hocaya giden metinler Türkçe kalır. */
+export const adimMetni = (a: Adim, alan: Exclude<keyof AdimEn, "yer">): string => (tr() ? a[alan] : a.en?.[alan] || a[alan]) ?? "";
+export const adimYeri = (a: Adim): string => (tr() ? a.hedef?.yer : a.en?.yer || a.hedef?.yer) ?? "";
 
 /** Arama için sadeleştirme: küçük harf, Türkçe harfler ve aksanlar düz. */
 export function sade(s: string): string {

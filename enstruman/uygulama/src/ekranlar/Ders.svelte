@@ -5,7 +5,7 @@
   import { onMount } from "svelte";
   import { dil, t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
-  import { dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
+  import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
   import { akorOkunusu, notaAdi, notalar as notaListesi } from "../muzik/nota";
@@ -310,7 +310,7 @@
     {:else if adim && e}
       <nav class="adimlar" aria-label={t("Alıştırmalar")}>
         {#each adimlar as a, i (i)}
-          <button type="button" class={["adim-nokta", { simdiki: i === no, tamam: il.tamam.includes(i) }]} aria-label={t("{0}. alıştırma: {1}", i + 1, a.baslik)} aria-current={i === no ? "step" : undefined} disabled={calisiyor} onclick={() => adimaGit(i)}>
+          <button type="button" class={["adim-nokta", { simdiki: i === no, tamam: il.tamam.includes(i) }]} aria-label={t("{0}. alıştırma: {1}", i + 1, adimMetni(a, "baslik"))} aria-current={i === no ? "step" : undefined} disabled={calisiyor} onclick={() => adimaGit(i)}>
             {#if il.tamam.includes(i)}<Simge ad="tamam" boyut={14} kalinlik={2.6} />{:else}{i + 1}{/if}
           </button>
         {/each}
@@ -318,9 +318,9 @@
 
       <section class="adim">
         <p class="etiket">{t("Alıştırma {0}/{1} · {2}", no + 1, adimlar.length, TUR_ADI[adim.tur] ?? "")}</p>
-        <h1 class="h2">{adim.baslik}</h1>
-        <p class="anlatim">{adim.anlatim}</p>
-        {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adim.ipucu}</span></p>{/if}
+        <h1 class="h2">{adimMetni(adim, "baslik")}</h1>
+        <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
+        {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
       </section>
 
       <section class="gorsel">
@@ -375,7 +375,7 @@
         {/if}
 
         {#if h.yer && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "bul")}
-          <p class="yer"><b>{t("Nerede:")}</b> {h.yer}</p>
+          <p class="yer"><b>{t("Nerede:")}</b> {adimYeri(adim)}</p>
         {/if}
 
         {#if alistirma.hal === "caliyor"}
@@ -406,10 +406,10 @@
 
       {#if adim.bak || adim.kurtarma}
         <section class="kendine">
-          {#if adim.bak}<p><b>{t("Kendine bak:")}</b> {adim.bak}</p>{/if}
+          {#if adim.bak}<p><b>{t("Kendine bak:")}</b> {adimMetni(adim, "bak")}</p>{/if}
           {#if adim.kurtarma}
             <button type="button" class="bag" aria-expanded={takilirsan} onclick={() => (takilirsan = !takilirsan)}>{t("Takılırsan")} <Simge ad="asagi" boyut={16} /></button>
-            {#if takilirsan}<p>{adim.kurtarma}</p>{/if}
+            {#if takilirsan}<p>{adimMetni(adim, "kurtarma")}</p>{/if}
           {/if}
         </section>
       {/if}

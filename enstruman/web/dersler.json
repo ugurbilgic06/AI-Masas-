@@ -57,6 +57,7 @@
    "baslik": "Gitarla tanış: tutuş ve boş teller",
    "en": "Meet the guitar: posture and open strings",
    "alt": "Doğru oturuş, akort ve altı boş tel",
+   "alt_en": "Good posture, tuning and the six open strings",
    "dk": 10,
    "adimlar": [
     {
@@ -66,7 +67,14 @@
      "bak": "Sırt dik mi; gitar gövdeye yaslı mı; sap yere paralel ya da hafif yukarıda mı; omuzlar kalkık mı.",
      "kontrol": "Kamerada sırt dik, gitar sabit, sap hafif yukarı; öğrenci elini çekince gitar kaymıyor.",
      "kurtarma": "Gitar kayıyorsa sandalyeyi değiştir ya da ayağının altına bir kitap koy. Sap aşağı düşüyorsa gövdeyi biraz daha çapraz tut.",
-     "ipucu": "Sırt dik, gitar göğsüne yaslı, sap hafif yukarı."
+     "ipucu": "Sırt dik, gitar göğsüne yaslı, sap hafif yukarı.",
+     "en": {
+      "baslik": "Sitting and holding",
+      "anlatim": "Sit at the front of the chair with a straight back. Rest the guitar's waist on your right leg (on a classical guitar the left leg works too); the body leans on your chest and the neck points slightly up. Let your right arm hang relaxed over the body.",
+      "ipucu": "Back straight, guitar against your chest, neck slightly up.",
+      "bak": "Is the back straight; is the guitar against the body; is the neck level or slightly raised; are the shoulders raised?",
+      "kurtarma": "If the guitar slips, change chairs or put a book under your foot. If the neck drops, hold the body a little more diagonally."
+     }
     },
     {
      "tur": "durus",
@@ -74,7 +82,13 @@
      "anlatim": "Penayı başparmakla işaret parmağının yan tarafı arasında tut; ucu yalnız 2-3 milimetre dışarıda kalsın. Pena yoksa başparmağınla çal. Hareket bilekten gelsin, bütün kol sallanmasın.",
      "bak": "Penanın ucu kısa mı; bilek gevşek mi; hareket dirsekten değil bilekten mi geliyor.",
      "kontrol": "Pena ucu kısa, bilek gevşek; pena telleri takılmadan geçiyor.",
-     "kurtarma": "Pena elden kayıyorsa biraz daha sıkı tut ama parmak uçların beyazlamasın. Tele takılıyorsa ucu daha az çıkar."
+     "kurtarma": "Pena elden kayıyorsa biraz daha sıkı tut ama parmak uçların beyazlamasın. Tele takılıyorsa ucu daha az çıkar.",
+     "en": {
+      "baslik": "Right hand: pick or thumb",
+      "anlatim": "Hold the pick between your thumb and the side of your index finger, with only 2-3 millimetres of the tip showing. No pick? Play with your thumb. The motion comes from the wrist, not the whole arm.",
+      "bak": "Is the pick tip short; is the wrist loose; does the motion come from the wrist rather than the elbow?",
+      "kurtarma": "If the pick slips, hold it a bit firmer, but not so hard your fingertips turn white. If it catches on the string, show less of the tip."
+     }
     },
     {
      "tur": "akort",
@@ -83,7 +97,13 @@
      "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
      "kontrol": "Telefon raporunda altı telin hepsi ±10 sent içinde.",
      "kurtarma": "İbre ters yöne gidiyorsa burguyu öbür yöne çevir. Tel çok gergin geliyorsa dur: büyük olasılıkla bir üst sese çıkmışsın, teli gevşetip yeniden yaklaş.",
-     "hedef": {}
+     "hedef": {},
+     "en": {
+      "baslik": "Tuning: standard tuning",
+      "anlatim": "The phone listens to each string. Start with the thickest string: play it and slowly turn the tuning peg until the needle reaches the middle. Keep playing the string while you turn.",
+      "bak": "Which peg they turn, and whether they keep playing the string while turning.",
+      "kurtarma": "If the needle moves the wrong way, turn the peg the other way. If the string feels very tight, stop: you have probably gone up to the next note; loosen the string and approach again."
+     }
     },
     {
      "tur": "nota",
@@ -97,6 +117,14 @@
       "notalar": "E2 A2 D3 G3 B3 E4",
       "tempo": 60,
       "yer": "Mi: 6. tel boş; La: 5. tel boş; Re: 4. tel boş; Sol: 3. tel boş; Si: 2. tel boş; Mi: 1. tel boş"
+     },
+     "en": {
+      "baslik": "The six open strings",
+      "anlatim": "From the thickest string (string 6) to the thinnest, play each string once with the metronome: E, A, D, G, B, E. Saying each string's name in your head helps you remember.",
+      "ipucu": "E A D G B E",
+      "bak": "Does the pick hit only one string or also the next one; is the left hand off the strings?",
+      "kurtarma": "If the next string rings too, make the stroke smaller: the pick passes the string and stops on the next one.",
+      "yer": "E: string 6 open; A: string 5 open; D: string 4 open; G: string 3 open; B: string 2 open; E: string 1 open"
      }
     },
     {
@@ -111,6 +139,12 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "6. tel (Mi) boş"
+     },
+     "en": {
+      "baslik": "Steady strokes with the metronome",
+      "anlatim": "Play string 6 (low E) once downward on every click. Don't speed up or slow down over four bars; tapping your foot helps you keep time.",
+      "bak": "Are they keeping time with the foot or head; does the stroke come from the wrist?",
+      "kurtarma": "If you speed up, turn the metronome up and count 'one, two, three, four' in your head."
      }
     }
    ]
@@ -123,6 +157,7 @@
    "baslik": "İlk akor: Mi minör (Em)",
    "en": "First chord: E minor (Em)",
    "alt": "Sol el parmak uçları ve ilk akor",
+   "alt_en": "Left-hand fingertips and your first chord",
    "dk": 12,
    "adimlar": [
     {
@@ -131,7 +166,13 @@
      "anlatim": "Sol el başparmağın sapın arkasında, aşağı yukarı orta parmağının hizasında dursun. Teli parmak ucuyla, perde telinin hemen gerisinden bas; tırnakların kısa olsun. Avucun sapa yapışmasın.",
      "bak": "Parmak uçları dik mi; avuç sapa yapışık mı; başparmak sapın üstünden taşıyor mu; bilek aşırı bükük mü.",
      "kontrol": "Kamerada parmak uçları dik, başparmak sapın arkasında, bilek rahat.",
-     "kurtarma": "Parmak yatıyorsa bileği biraz öne it. Tel boğuk çıkıyorsa parmağı perde teline yaklaştır."
+     "kurtarma": "Parmak yatıyorsa bileği biraz öne it. Tel boğuk çıkıyorsa parmağı perde teline yaklaştır.",
+     "en": {
+      "baslik": "Left hand: fingertips and thumb",
+      "anlatim": "Keep your left thumb behind the neck, roughly behind your middle finger. Press the string with your fingertip just behind the fret wire; keep your nails short. Don't let your palm stick to the neck.",
+      "bak": "Are the fingertips upright; is the palm stuck to the neck; does the thumb poke over the top of the neck; is the wrist bent too much?",
+      "kurtarma": "If your fingers lie flat, push your wrist slightly forward. If a string sounds muted, move the finger closer to the fret wire."
+     }
     },
     {
      "tur": "nota",
@@ -144,6 +185,13 @@
       "notalar": "B2 E3",
       "tempo": 60,
       "yer": "Si: 5. tel 2. perde; Mi: 4. tel 2. perde"
+     },
+     "en": {
+      "baslik": "The chord's two notes one by one",
+      "anlatim": "Put your middle finger on string 5, fret 2, and your ring finger on string 4, fret 2. Play string 5, then string 4, separately; both should ring clearly.",
+      "bak": "Is the middle finger on string 5 and the ring finger on string 4; are the fingers just behind the frets?",
+      "kurtarma": "If it buzzes, move the finger closer to the fret wire and press a little harder. If it's muted, a finger is touching the next string; make it more upright.",
+      "yer": "B: string 5, fret 2; E: string 4, fret 2"
      }
     },
     {
@@ -160,6 +208,13 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 5. tel 2. perde, yüzük parmak 4. tel 2. perde"
+     },
+     "en": {
+      "baslik": "Em: four downstrokes",
+      "anlatim": "With your fingers in place, strum all six strings from top to bottom in one motion. One downstroke per click; let the chord keep ringing.",
+      "bak": "Does the stroke cross all six strings; do the fingers stay in place through the chord?",
+      "kurtarma": "If a string is muted, play the chord string by string to find it, then make the finger that touches it more upright.",
+      "yer": "middle finger string 5 fret 2, ring finger string 4 fret 2"
      }
     },
     {
@@ -175,6 +230,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 5. tel 2. perde, yüzük parmak 4. tel 2. perde"
+     },
+     "en": {
+      "baslik": "Em: lift and place again",
+      "anlatim": "Play the chord for one bar, lift your fingers, then put both fingers back at the same time and play again. Goal: the chord is ready at the start of every bar.",
+      "kurtarma": "If your fingers land one by one, form the chord shape in the air first, then put both down together.",
+      "yer": "middle finger string 5 fret 2, ring finger string 4 fret 2"
      }
     },
     {
@@ -184,6 +245,10 @@
      "kontrol": "Öğrenci bir dakika durmadan çaldı; akor net.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Your own rhythm with Em",
+      "anlatim": "Play the Em chord any way you like for one minute: slow, fast, soft, strong. Hear how even a single chord makes music."
      }
     }
    ]
@@ -196,6 +261,7 @@
    "baslik": "La minör (Am) ve ilk geçiş",
    "en": "A minor (Am) and your first chord change",
    "alt": "Üç parmaklı akor ve Em'den Am'ye geçiş",
+   "alt_en": "A three-finger chord and the change from Em to Am",
    "dk": 12,
    "adimlar": [
     {
@@ -212,6 +278,13 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 4. tel 2. perde, yüzük parmak 3. tel 2. perde, işaret parmak 2. tel 1. perde; 6. tel çalınmaz"
+     },
+     "en": {
+      "baslik": "A minor (Am)",
+      "anlatim": "A minor uses three fingers. Strum from string 5 down; don't play the thick string 6.",
+      "bak": "Do they play string 6; does the index finger touch string 1 and mute it?",
+      "kurtarma": "If string 1 is muted, arch your index finger more. If string 6 sounds, start the strum on string 5.",
+      "yer": "middle finger string 4 fret 2, ring finger string 3 fret 2, index finger string 2 fret 1; string 6 not played"
      }
     },
     {
@@ -227,6 +300,12 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "Em → Am: every four beats",
+      "anlatim": "Going from Em to Am, the middle and ring fingers keep their shape and slide one string down, and the index finger is added. Start getting ready for the new chord on beat four.",
+      "bak": "Do the fingers arrive one by one or as a shape; is there a pause at the change?",
+      "kurtarma": "If the change is late, leave the last beat of each bar empty and use that moment to change; or lower the tempo to 50."
      }
     },
     {
@@ -241,6 +320,11 @@
       "vurus": "A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "Em → Am: every two beats",
+      "anlatim": "Now make the same change every two beats. Don't lift your fingers far from the strings; less motion means a faster change.",
+      "kurtarma": "If you get stuck, go back to four beats and try again after two clean rounds."
      }
     },
     {
@@ -250,6 +334,10 @@
      "kontrol": "Öğrenci iki akor arasında durmadan geçebildi.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Play with Em and Am",
+      "anlatim": "Play the two chords in any order and rhythm you like; stay with the metronome. Notice the sad mood: both chords are minor."
      }
     }
    ]
@@ -262,6 +350,7 @@
    "baslik": "Do (C) ve Sol (G) majör",
    "en": "C and G major",
    "alt": "İki majör akor ve ortak parmakla geçiş",
+   "alt_en": "Two major chords and changing with a shared finger",
    "dk": 14,
    "adimlar": [
     {
@@ -277,6 +366,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "yüzük parmak 5. tel 3. perde, orta parmak 4. tel 2. perde, işaret parmak 2. tel 1. perde; 6. tel çalınmaz"
+     },
+     "en": {
+      "baslik": "C major (C)",
+      "anlatim": "C major is a relative of A minor: the index and middle fingers stay where they are, and the ring finger goes to string 5, fret 3. Strum from string 5.",
+      "kurtarma": "If string 3 is muted, the middle finger is leaning on it; make the middle finger more upright.",
+      "yer": "ring finger string 5 fret 3, middle finger string 4 fret 2, index finger string 2 fret 1; string 6 not played"
      }
     },
     {
@@ -292,6 +387,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 6. tel 3. perde, işaret parmak 5. tel 2. perde, yüzük parmak 1. tel 3. perde"
+     },
+     "en": {
+      "baslik": "G major (G)",
+      "anlatim": "In G major all six strings are played. The fingers spread to both edges of the neck; place the middle finger on the thick string first.",
+      "kurtarma": "If string 5 is muted, the middle finger is touching it; make its tip more upright. If the ring finger on string 1 slips, bring your wrist slightly forward.",
+      "yer": "middle finger string 6 fret 3, index finger string 5 fret 2, ring finger string 1 fret 3"
      }
     },
     {
@@ -306,6 +407,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "Am → C change",
+      "anlatim": "In this change only the ring finger moves: from string 3 to string 5, fret 3. The other two fingers stay down.",
+      "kurtarma": "If the index and middle fingers lift, consciously leave them pressed and move only the ring finger."
      }
     },
     {
@@ -320,6 +426,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "C → G change",
+      "anlatim": "From C to G all three fingers change places at once. Form the G shape in the air first, then put all fingers down together.",
+      "kurtarma": "If the change is slow, practise only the change: C, lift, G; ten times, without tempo."
      }
     },
     {
@@ -334,6 +445,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "Four chords: C G Am Em",
+      "anlatim": "Now play the four chords you know in order; one bar per chord.",
+      "kurtarma": "If one change always gets stuck, practise those two chords on their own, then return to the sequence."
      }
     }
    ]
@@ -346,6 +462,7 @@
    "baslik": "Re majör (D) ve vuruş deseni",
    "en": "D major and a strumming pattern",
    "alt": "Dördüncü akor ve aşağı-yukarı vuruş",
+   "alt_en": "A fourth chord and down-up strumming",
    "dk": 14,
    "adimlar": [
     {
@@ -361,6 +478,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "işaret parmak 3. tel 2. perde, yüzük parmak 2. tel 3. perde, orta parmak 1. tel 2. perde; 5, 6. tel çalınmaz"
+     },
+     "en": {
+      "baslik": "D major (D)",
+      "anlatim": "In D major only the four thin strings are played. The three fingers form a small triangle.",
+      "kurtarma": "If string 1 is muted, the ring finger is touching it; make the ring finger more upright. If the thick strings sound, start the strum on string 4.",
+      "yer": "index finger string 3 fret 2, ring finger string 2 fret 3, middle finger string 1 fret 2; strings 5 and 6 not played"
      }
     },
     {
@@ -375,6 +498,12 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "Em akoru"
+     },
+     "en": {
+      "baslik": "Down and up",
+      "anlatim": "Keep the arm moving like a pendulum: down on the beat, up on the 'and' in between. On the upstroke it's enough to cross the three or four thin strings.",
+      "bak": "Does the arm keep moving; is the wrist doing the upstroke?",
+      "kurtarma": "If the upstrokes come early, count 'one and two and' in your head; never let the arm stop."
      }
     },
     {
@@ -388,6 +517,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "Em akoru"
+     },
+     "en": {
+      "baslik": "The most common pattern",
+      "anlatim": "Pattern: down, (miss), down up, (miss) up, down up. On a miss the arm still moves but doesn't touch the strings.",
+      "kurtarma": "If the pattern gets mixed up, play only the downstrokes first, then add the upstrokes."
      }
     },
     {
@@ -402,6 +536,11 @@
       "vurus": "A - A Y - Y A Y",
       "tempo": 70,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "G D Em C with the pattern",
+      "anlatim": "This four-chord progression is the backbone of countless pop songs. Play the pattern for one bar on each chord.",
+      "kurtarma": "If the pattern breaks at the change, play the last upstroke of each bar on open strings and change the chord at that moment."
      }
     },
     {
@@ -411,6 +550,10 @@
      "kontrol": "Öğrenci desenle birlikte akor değiştirebiliyor.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Your progression",
+      "anlatim": "Play G, D, Em and C in any order and pattern you like; pick one order and keep it going for two minutes."
      }
     }
    ]
@@ -423,6 +566,7 @@
    "baslik": "İlk ezgi: Neşeye Övgü",
    "en": "First melody: Ode to Joy",
    "alt": "Tek notayla ezgi çalmak",
+   "alt_en": "Playing a melody one note at a time",
    "dk": 12,
    "adimlar": [
     {
@@ -435,6 +579,12 @@
       "notalar": "C4 D4 E4 F4 G4",
       "tempo": 60,
       "yer": "Do: 2. tel 1. perde; Re: 2. tel 3. perde; Mi: 1. tel boş; Fa: 1. tel 1. perde; Sol: 1. tel 3. perde"
+     },
+     "en": {
+      "baslik": "The melody's five notes",
+      "anlatim": "Get to know the melody's five notes: C and D on string 2; E, F and G on string 1. Play each note slowly and listen to it.",
+      "kurtarma": "If a note is a half step off, count the frets: fret 1 is the one furthest from the body (closest to the tuning pegs).",
+      "yer": "C: string 2, fret 1; D: string 2, fret 3; E: string 1 open; F: string 1, fret 1; G: string 1, fret 3"
      }
     },
     {
@@ -447,6 +597,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "The melody is from Beethoven's Ninth Symphony (public domain). Play slowly with the metronome; the right note matters more than speed.",
+      "kurtarma": "If you get stuck somewhere, repeat those two notes five times, then go back to the phrase."
      }
     },
     {
@@ -459,6 +614,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "The second phrase is very like the first; only its ending lands on C.",
+      "kurtarma": "If the ending gets mixed up, practise the last four notes on their own: E D C C."
      }
     },
     {
@@ -471,6 +631,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
       "tempo": 80,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "All of it, a little faster",
+      "anlatim": "Play the two phrases back to back at tempo 80.",
+      "kurtarma": "If mistakes increase with speed, go down to 70; after two clean rounds go back up to 80."
      }
     },
     {
@@ -480,6 +645,10 @@
      "kontrol": "Öğrenci kendi ezgisini çaldı.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Your own melody",
+      "anlatim": "Make up your own short melody with these five notes and play it. Ending on C gives a feeling of 'done'."
      }
     }
    ]
@@ -492,6 +661,7 @@
    "baslik": "Bas gitarla tanış: tutuş ve boş teller",
    "en": "Meet the bass: posture and open strings",
    "alt": "Tutuş, iki parmakla çalma ve akort",
+   "alt_en": "Holding, two-finger playing and tuning",
    "dk": 10,
    "adimlar": [
     {
@@ -500,7 +670,13 @@
      "anlatim": "Oturuyorsan basın belini sağ bacağına koy, sap hafif yukarı baksın. Ayaktaysan askıyı gövde belinin hizasında kalacak gibi ayarla. Sağ el başparmağın manyetiğin ya da en kalın telin üstünde dinlensin.",
      "bak": "Sap yukarı mı; bas kayıyor mu; sağ başparmak bir yere dayalı mı.",
      "kontrol": "Bas sabit, sap hafif yukarı, sağ başparmak dayalı.",
-     "kurtarma": "Bas öne düşüyorsa askıyı kısalt ya da oturarak çalış."
+     "kurtarma": "Bas öne düşüyorsa askıyı kısalt ya da oturarak çalış.",
+     "en": {
+      "baslik": "Holding the bass and the strap",
+      "anlatim": "If you sit, rest the bass's waist on your right leg with the neck pointing slightly up. If you stand, adjust the strap so the body stays at the height of your waist. Rest your right thumb on the pickup or on the thickest string.",
+      "bak": "Is the neck up; is the bass slipping; is the right thumb resting on something?",
+      "kurtarma": "If the bass tips forward, shorten the strap or practise sitting down."
+     }
     },
     {
      "tur": "durus",
@@ -508,7 +684,13 @@
      "anlatim": "İşaret ve orta parmaklarını sırayla kullan: işaret, orta, işaret, orta. Teli yukarı çekme; parmak teli geçip bir üstteki telin üstünde dursun.",
      "bak": "Parmaklar sırayla mı çalışıyor; hep aynı parmakla mı çalıyor; teli yukarı mı çekiyor.",
      "kontrol": "Kamerada işaret ve orta parmak sırayla çalışıyor, parmak bir sonraki tele dayanıyor.",
-     "kurtarma": "Hep aynı parmak çalıyorsa çok yavaş başla ve sesli say: 'bir' işaret, 'iki' orta."
+     "kurtarma": "Hep aynı parmak çalıyorsa çok yavaş başla ve sesli say: 'bir' işaret, 'iki' orta.",
+     "en": {
+      "baslik": "Right hand: two-finger playing",
+      "anlatim": "Alternate your index and middle fingers: index, middle, index, middle. Don't pull the string upward; the finger crosses the string and comes to rest on the next string up.",
+      "bak": "Are the fingers alternating; are they always using the same finger; are they pulling the string up?",
+      "kurtarma": "If you keep using the same finger, start very slowly and count out loud: 'one' index, 'two' middle."
+     }
     },
     {
      "tur": "akort",
@@ -517,7 +699,13 @@
      "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
      "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
      "kurtarma": "İbre kararsızsa teli daha yumuşak çal ve sapın ortasına yakın bir yerden çek.",
-     "hedef": {}
+     "hedef": {},
+     "en": {
+      "baslik": "Tuning: E A D G",
+      "anlatim": "The phone listens to each string. Start with the thickest string: play it and slowly turn the peg until the needle reaches the middle. Bass strings are thick, so the pitch settles a little late; wait a second after you play the string.",
+      "bak": "Which peg they turn, and whether they keep playing the string while turning.",
+      "kurtarma": "If the needle is unsteady, play the string more softly and pluck it near the middle of the neck."
+     }
     },
     {
      "tur": "nota",
@@ -529,6 +717,12 @@
       "notalar": "E1 A1 D2 G2",
       "tempo": 60,
       "yer": "Mi: 4. tel boş; La: 3. tel boş; Re: 2. tel boş; Sol: 1. tel boş"
+     },
+     "en": {
+      "baslik": "The four open strings",
+      "anlatim": "From the thickest string to the thinnest, play each string once with the metronome: E, A, D, G. Same names as the guitar's four thick strings, one octave lower.",
+      "kurtarma": "If strings you aren't playing hum too, mute them by resting your left-hand fingers lightly on them.",
+      "yer": "E: string 4 open; A: string 3 open; D: string 2 open; G: string 1 open"
      }
     },
     {
@@ -542,6 +736,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "4. tel (Mi) boş, işaret ve orta parmak sırayla"
+     },
+     "en": {
+      "baslik": "Steady quarter notes on the E string",
+      "anlatim": "Play the thick E string once on every click, alternating index and middle fingers. Make all notes the same length.",
+      "kurtarma": "If you speed up, turn the metronome up and try to hear each note exactly with its click."
      }
     }
    ]
@@ -554,6 +753,7 @@
    "baslik": "Sol el: parmak başına bir perde",
    "en": "Fretting hand: one finger per fret",
    "alt": "Kromatik alıştırma ve sol el düzeni",
+   "alt_en": "A chromatic exercise and left-hand layout",
    "dk": 12,
    "adimlar": [
     {
@@ -562,7 +762,13 @@
      "anlatim": "Sol elin dört parmağı yan yana dört perdeyi tutar: işaret 1., orta 2., yüzük 3., serçe 4. perde. Başparmak sapın arkasında, orta parmağın hizasında; parmak uçları perde telinin hemen gerisinde.",
      "bak": "Dört parmak dört perdeye yayılabiliyor mu; başparmak sapın üstünden taşıyor mu; parmaklar dik mi.",
      "kontrol": "Kamerada dört parmak dört ayrı perdenin üstünde, başparmak arkada.",
-     "kurtarma": "Serçe parmak uzanmıyorsa ilk haftalarda 5-8. perdeler arasında çalış: orada perdeler daha dar."
+     "kurtarma": "Serçe parmak uzanmıyorsa ilk haftalarda 5-8. perdeler arasında çalış: orada perdeler daha dar.",
+     "en": {
+      "baslik": "One finger per fret",
+      "anlatim": "The four left-hand fingers cover four neighbouring frets: index fret 1, middle fret 2, ring fret 3, pinky fret 4. Thumb behind the neck, behind the middle finger; fingertips just behind the fret wire.",
+      "bak": "Can the four fingers spread over four frets; does the thumb poke over the neck; are the fingers upright?",
+      "kurtarma": "If your pinky can't reach, practise between frets 5 and 8 for the first weeks: the frets are narrower there."
+     }
     },
     {
      "tur": "nota",
@@ -574,6 +780,12 @@
       "notalar": "E1 F1 F#1 G1 G#1",
       "tempo": 60,
       "yer": "Mi: 4. tel boş; Fa: 4. tel 1. perde; Fa#: 4. tel 2. perde; Sol: 4. tel 3. perde; Sol#: 4. tel 4. perde"
+     },
+     "en": {
+      "baslik": "Chromatic on the E string",
+      "anlatim": "On the E string play open, then frets 1-2-3-4: each fret with its own finger. Don't lift the previous finger when you put down the next one.",
+      "kurtarma": "If it buzzes, the finger is too far from the fret wire; move it forward a little.",
+      "yer": "E: string 4 open; F: string 4, fret 1; F#: string 4, fret 2; G: string 4, fret 3; G#: string 4, fret 4"
      }
     },
     {
@@ -586,6 +798,12 @@
       "notalar": "A1 A#1 B1 C2 C#2",
       "tempo": 60,
       "yer": "La: 3. tel boş; La#: 3. tel 1. perde; Si: 3. tel 2. perde; Do: 3. tel 3. perde; Do#: 3. tel 4. perde"
+     },
+     "en": {
+      "baslik": "Chromatic on the A string",
+      "anlatim": "The same pattern on the A string.",
+      "kurtarma": "If the neighbouring E string hums too, rest your right thumb on the E string.",
+      "yer": "A: string 3 open; A#: string 3, fret 1; B: string 3, fret 2; C: string 3, fret 3; C#: string 3, fret 4"
      }
     },
     {
@@ -597,6 +815,11 @@
      "hedef": {
       "notalar": "E1 F1 F#1 G1 G#1 A1 A#1 B1 C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2",
       "tempo": 70
+     },
+     "en": {
+      "baslik": "Chromatic on all four strings",
+      "anlatim": "On all four strings: open, 1, 2, 3, 4; twenty notes. Keep the index-middle alternation in your right hand.",
+      "kurtarma": "If you're late when changing strings, practise just the change: fret 4, then the next string open."
      }
     }
    ]
@@ -609,6 +832,7 @@
    "baslik": "Kök notalarla şarkı iskeleti",
    "en": "Root notes: the skeleton of a song",
    "alt": "Dört akor dizisinin bas notaları",
+   "alt_en": "Bass notes of the four-chord progression",
    "dk": 12,
    "adimlar": [
     {
@@ -621,6 +845,12 @@
       "notalar": "G1 D2 E1 C2",
       "tempo": 60,
       "yer": "Sol: 4. tel 3. perde; Re: 2. tel boş; Mi: 4. tel boş; Do: 3. tel 3. perde"
+     },
+     "en": {
+      "baslik": "Four root notes",
+      "anlatim": "The bass notes of the guitar's G, D, Em and C chords: G, D, E, C. First find each one and play it.",
+      "kurtarma": "Can't find C? A string, fret 3, ring finger.",
+      "yer": "G: string 4, fret 3; D: string 2 open; E: string 4 open; C: string 3, fret 3"
      }
     },
     {
@@ -633,6 +863,11 @@
       "notalar": "G1 D2 E1 C2",
       "tempo": 70,
       "sureler": "4 4 4 4"
+     },
+     "en": {
+      "baslik": "One note per bar",
+      "anlatim": "Let each note ring for a whole bar (four beats); move to the next one at the start of the next bar.",
+      "kurtarma": "If a note stops early, keep your left-hand finger down until the bar ends."
      }
     },
     {
@@ -644,6 +879,11 @@
      "hedef": {
       "notalar": "G1 G1 G1 G1 D2 D2 D2 D2 E1 E1 E1 E1 C2 C2 C2 C2",
       "tempo": 70
+     },
+     "en": {
+      "baslik": "Root notes in quarter notes",
+      "anlatim": "Now play the same note four times in each bar. This is the walking bass that locks in with the band's drummer.",
+      "kurtarma": "If you're late at the change, get your left hand ready for the next note on beat four."
      }
     },
     {
@@ -656,6 +896,11 @@
       "notalar": "G1 G1 G1 G1 G1 G1 G1 G1 D2 D2 D2 D2 D2 D2 D2 D2 E1 E1 E1 E1 E1 E1 E1 E1 C2 C2 C2 C2 C2 C2 C2 C2",
       "tempo": 70,
       "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     },
+     "en": {
+      "baslik": "Root notes in eighth notes",
+      "anlatim": "Two notes per beat: 'one and two and'. The basic pattern of rock bass.",
+      "kurtarma": "If the eighth notes are uneven, lower the tempo to 60."
      }
     }
    ]
@@ -668,6 +913,7 @@
    "baslik": "Kök ve beşli",
    "en": "Root and fifth",
    "alt": "En çok kullanılan bas kalıbı",
+   "alt_en": "The most common bass pattern",
    "dk": 12,
    "adimlar": [
     {
@@ -680,6 +926,12 @@
       "notalar": "A1 E2",
       "tempo": 60,
       "yer": "La: 3. tel boş; Mi: 2. tel 2. perde"
+     },
+     "en": {
+      "baslik": "The fifth",
+      "anlatim": "The fifth is one string thinner and two frets up from the root. Play the open A string and fret 2 on the D string.",
+      "kurtarma": "If the fifth sounds wrong, you may have skipped a string; it's the string right next to the root.",
+      "yer": "A: string 3 open; E: string 2, fret 2"
      }
     },
     {
@@ -692,6 +944,12 @@
       "notalar": "A1 E2 A1 E2 D2 A2 D2 A2",
       "tempo": 70,
       "yer": "Re: 2. tel boş; La: 1. tel 2. perde"
+     },
+     "en": {
+      "baslik": "Root-fifth on A and D",
+      "anlatim": "Root, fifth, root, fifth; then the same pattern on D.",
+      "kurtarma": "The fifth of D: G string, fret 2.",
+      "yer": "D: string 2 open; A: string 1, fret 2"
      }
     },
     {
@@ -704,6 +962,12 @@
       "notalar": "G1 D2 G1 D2 C2 G2 C2 G2",
       "tempo": 70,
       "yer": "Sol: 4. tel 3. perde; Re: 3. tel 5. perde; Do: 3. tel 3. perde; Sol: 2. tel 5. perde"
+     },
+     "en": {
+      "baslik": "Root-fifth on G and C",
+      "anlatim": "The same pattern with fretted roots: the hand shape stays the same, only the position moves.",
+      "kurtarma": "Keep the root-fifth hand shape: one string thinner, two frets up.",
+      "yer": "G: string 4, fret 3; D: string 3, fret 5; C: string 3, fret 3; G: string 2, fret 5"
      }
     },
     {
@@ -716,6 +980,12 @@
       "notalar": "G1 D2 G1 D2 D2 A2 D2 A2 E1 B1 E1 B1 C2 G2 C2 G2",
       "tempo": 70,
       "yer": "Mi: 4. tel boş; Si: 3. tel 2. perde"
+     },
+     "en": {
+      "baslik": "Root-fifth under four chords",
+      "anlatim": "Root-fifth under the G, D, Em and C chords. This is what you play while the guitarist plays that progression.",
+      "kurtarma": "Practise the change that gets stuck on its own, then go back to the progression.",
+      "yer": "E: string 4 open; B: string 3, fret 2"
      }
     }
    ]
@@ -728,6 +998,7 @@
    "baslik": "Sekizlikler ve sabit tempo",
    "en": "Eighth notes and steady time",
    "alt": "Metronomla güçlü bir ritim duygusu",
+   "alt_en": "A strong sense of rhythm with the metronome",
    "dk": 10,
    "adimlar": [
     {
@@ -741,6 +1012,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "4. tel (Mi) boş"
+     },
+     "en": {
+      "baslik": "Eighth notes on the E string",
+      "anlatim": "Two notes per beat, alternating index and middle. Make the notes equal in length and in strength.",
+      "kurtarma": "If one finger plays louder, slow down and even out the two fingers."
      }
     },
     {
@@ -754,6 +1030,11 @@
       "tempo": 90,
       "olcu": 4,
       "tel": "4. tel (Mi) boş"
+     },
+     "en": {
+      "baslik": "Tempo 90",
+      "anlatim": "The same exercise at tempo 90. Keep your shoulder and wrist loose.",
+      "kurtarma": "If you tense up, drop to 80."
      }
     },
     {
@@ -767,6 +1048,12 @@
       "tempo": 80,
       "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
       "yer": "La: 3. tel boş; Fa: 4. tel 1. perde; Do: 3. tel 3. perde; Sol: 4. tel 3. perde"
+     },
+     "en": {
+      "baslik": "Four chords in eighth notes",
+      "anlatim": "A, F, C, G: one bar of eighth notes on each. Get your left hand ready for the next note on the last eighth.",
+      "kurtarma": "F: E string, fret 1, index finger.",
+      "yer": "A: string 3 open; F: string 4, fret 1; C: string 3, fret 3; G: string 4, fret 3"
      }
     },
     {
@@ -776,6 +1063,10 @@
      "kontrol": "Öğrenci tempoyu koruyarak kendi çizgisini çaldı.",
      "hedef": {
       "sure_sn": 90
+     },
+     "en": {
+      "baslik": "Your own bass line",
+      "anlatim": "Play your own bass line with the metronome using the root notes you know; mix root-fifth and eighth notes."
      }
     }
    ]
@@ -788,6 +1079,7 @@
    "baslik": "Do majör dizisi ve ilk yürüyüş",
    "en": "C major scale and a first walking line",
    "alt": "Dizi ve basit bas yürüyüşü",
+   "alt_en": "A scale and a simple walking bass",
    "dk": 12,
    "adimlar": [
     {
@@ -800,6 +1092,12 @@
       "notalar": "C2 D2 E2 F2 G2 A2 B2 C3",
       "tempo": 60,
       "yer": "Do: 3. tel 3. perde; Re: 2. tel boş; Mi: 2. tel 2. perde; Fa: 2. tel 3. perde; Sol: 1. tel boş; La: 1. tel 2. perde; Si: 1. tel 4. perde; Do: 1. tel 5. perde"
+     },
+     "en": {
+      "baslik": "C major scale: going up",
+      "anlatim": "Eight notes from C to C. Use the open strings and keep your hand near the top of the neck.",
+      "kurtarma": "If your pinky struggles on B, press with the ring and pinky fingers together.",
+      "yer": "C: string 3, fret 3; D: string 2 open; E: string 2, fret 2; F: string 2, fret 3; G: string 1 open; A: string 1, fret 2; B: string 1, fret 4; C: string 1, fret 5"
      }
     },
     {
@@ -811,6 +1109,11 @@
      "hedef": {
       "notalar": "C3 B2 A2 G2 F2 E2 D2 C2",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Going down",
+      "anlatim": "The same scale from top to bottom.",
+      "kurtarma": "If notes get shorter on the way down, hold each note until the next one is played."
      }
     },
     {
@@ -823,6 +1126,12 @@
       "notalar": "C2 E2 G2 E2 F2 A2 C3 A2 G1 B1 D2 B1 C2 C2 C2 C2",
       "tempo": 70,
       "yer": "Sol: 4. tel 3. perde; Si: 3. tel 2. perde"
+     },
+     "en": {
+      "baslik": "First walking line",
+      "anlatim": "A line that walks over the notes of the C, F, G and C chords again: in each bar, the notes of the chord.",
+      "kurtarma": "In the third bar, G is on the E string (fret 3) and B is on the A string (fret 2).",
+      "yer": "G: string 4, fret 3; B: string 3, fret 2"
      }
     }
    ]
@@ -835,6 +1144,7 @@
    "baslik": "Klavyeyle tanış: Do'yu bul",
    "en": "Meet the keyboard: find C",
    "alt": "Oturuş, el şekli, parmak numaraları ve beş nota",
+   "alt_en": "Sitting, hand shape, finger numbers and five notes",
    "dk": 10,
    "adimlar": [
     {
@@ -843,7 +1153,13 @@
      "anlatim": "Tabureyi dirseklerin tuşlarla aynı yükseklikte olacak gibi ayarla ve klavyenin ortasına otur. Elini dizinin üstüne koyup gevşet, sonra o yuvarlak şekille tuşlara taşı: parmaklar kavisli, bilek düz.",
      "bak": "Omuzlar gevşek mi; bilek çok düşük ya da yüksek mi; parmaklar düz mü yatıyor.",
      "kontrol": "Kamerada bilek tuşlarla aynı hizada, parmaklar kavisli.",
-     "kurtarma": "Bilek düşüyorsa tabureyi yükselt; parmaklar düzse eline küçük bir top tutar gibi şekil ver."
+     "kurtarma": "Bilek düşüyorsa tabureyi yükselt; parmaklar düzse eline küçük bir top tutar gibi şekil ver.",
+     "en": {
+      "baslik": "Sitting and hand shape",
+      "anlatim": "Adjust the stool so your elbows are level with the keys, and sit at the middle of the keyboard. Rest your hand on your knee and relax it, then carry that rounded shape to the keys: fingers curved, wrist level.",
+      "bak": "Are the shoulders relaxed; is the wrist too low or too high; are the fingers lying flat?",
+      "kurtarma": "If your wrist drops, raise the stool; if your fingers are flat, shape your hand as if holding a small ball."
+     }
     },
     {
      "tur": "durus",
@@ -851,7 +1167,13 @@
      "anlatim": "Başparmak 1, işaret 2, orta 3, yüzük 4, serçe 5; iki elde de aynı. Hocan bir numara söyleyince o parmakla bir tuşa bas.",
      "bak": "Söylenen parmağı doğru oynatıyor mu.",
      "kontrol": "Öğrenci üç numarayı doğru parmakla bastı.",
-     "kurtarma": "Karışıyorsa parmak numaralarını elinin üstüne kalemle küçükçe yazabilirsin."
+     "kurtarma": "Karışıyorsa parmak numaralarını elinin üstüne kalemle küçükçe yazabilirsin.",
+     "en": {
+      "baslik": "Finger numbers",
+      "anlatim": "Thumb 1, index 2, middle 3, ring 4, pinky 5; the same on both hands. When your teacher says a number, press a key with that finger.",
+      "bak": "Do they move the finger that was named?",
+      "kurtarma": "If you mix them up, you can write the finger numbers small on the back of your hand."
+     }
     },
     {
      "tur": "bul",
@@ -862,6 +1184,12 @@
      "hedef": {
       "notalar": "C4",
       "yer": "İki siyah tuşun hemen solundaki beyaz tuş, klavyenin ortasında"
+     },
+     "en": {
+      "baslik": "Find middle C",
+      "anlatim": "The black keys come in groups of two and three. The white key just left of a group of two is C. Find the C in the middle of the keyboard and play it with your right thumb.",
+      "kurtarma": "If the phone hears a different C, move one octave right or left: pick the one closest to the middle of the keyboard.",
+      "yer": "The white key just left of the two black keys, in the middle of the keyboard"
      }
     },
     {
@@ -873,6 +1201,11 @@
      "hedef": {
       "notalar": "C3 C4 C5",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Three Cs",
+      "anlatim": "Also find the C one octave below middle C and the one an octave above; play them in turn.",
+      "kurtarma": "There are seven white keys between the Cs; count your way."
      }
     },
     {
@@ -885,6 +1218,12 @@
       "notalar": "C4 D4 E4 F4 G4 F4 E4 D4 C4",
       "tempo": 60,
       "yer": "Sağ el: 1 Do, 2 Re, 3 Mi, 4 Fa, 5 Sol"
+     },
+     "en": {
+      "baslik": "Five fingers from C to G",
+      "anlatim": "Right hand: thumb C, index D, middle E, ring F, pinky G. Each finger on its own key; go up and down.",
+      "kurtarma": "If your ring finger stays weak, press that note on its own a few times.",
+      "yer": "Right hand: 1 C, 2 D, 3 E, 4 F, 5 G"
      }
     }
    ]
@@ -897,6 +1236,7 @@
    "baslik": "İlk ezgi: Neşeye Övgü",
    "en": "First melody: Ode to Joy",
    "alt": "Sağ elle beş parmak pozisyonunda ezgi",
+   "alt_en": "A right-hand melody in five-finger position",
    "dk": 12,
    "adimlar": [
     {
@@ -908,6 +1248,11 @@
      "hedef": {
       "notalar": "E4 F4 G4 G4 F4 E4",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Warm-up: E F G",
+      "anlatim": "Middle, ring and pinky fingers: E F G, G F E.",
+      "kurtarma": "Don't let your pinky collapse; stay on its tip."
      }
     },
     {
@@ -920,6 +1265,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "The melody is from Beethoven's Ninth Symphony (public domain). Hands in C position: thumb on C.",
+      "kurtarma": "Repeat the two notes where you got stuck five times, then go back to the phrase."
      }
     },
     {
@@ -932,6 +1282,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "The second phrase ends on C.",
+      "kurtarma": "If the ending gets mixed up, practise the last four notes on their own."
      }
     },
     {
@@ -944,6 +1299,11 @@
       "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
       "tempo": 80,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "All of it",
+      "anlatim": "The two phrases back to back, tempo 80.",
+      "kurtarma": "If mistakes increase, go down to 70."
      }
     }
    ]
@@ -956,6 +1316,7 @@
    "baslik": "Sol el: beş parmak",
    "en": "Left hand: five-finger position",
    "alt": "Sol el Do pozisyonu ve iki elin sırayla çalması",
+   "alt_en": "Left-hand C position and taking turns between hands",
    "dk": 10,
    "adimlar": [
     {
@@ -968,6 +1329,12 @@
       "notalar": "C3 D3 E3 F3 G3",
       "tempo": 60,
       "yer": "Sol el: 5 Do, 4 Re, 3 Mi, 2 Fa, 1 Sol"
+     },
+     "en": {
+      "baslik": "Left-hand C position",
+      "anlatim": "Put your left pinky on the C an octave below middle C: pinky C, ring D, middle E, index F, thumb G.",
+      "kurtarma": "On the left hand the numbers run the other way: finger 5 plays C.",
+      "yer": "Left hand: 5 C, 4 D, 3 E, 2 F, 1 G"
      }
     },
     {
@@ -979,6 +1346,11 @@
      "hedef": {
       "notalar": "G3 F3 E3 D3 C3",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Coming back",
+      "anlatim": "Go down from thumb to pinky.",
+      "kurtarma": "If your pinky is weak, press the last note a little harder on purpose."
      }
     },
     {
@@ -991,6 +1363,11 @@
       "notalar": "E3 E3 F3 G3 G3 F3 E3 D3 C3 C3 D3 E3 E3 D3 D3",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "A left-hand melody",
+      "anlatim": "The first phrase of Ode to Joy, this time with the left hand and an octave lower.",
+      "kurtarma": "Slowly first, tempo 50."
      }
     },
     {
@@ -1002,6 +1379,11 @@
      "hedef": {
       "notalar": "C3 E3 G3 C4 E4 G4 E4 C4 G3 E3 C3",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Hands taking turns",
+      "anlatim": "Left hand C, E, G (5-3-1), right hand C, E, G (1-3-5) and back. The sound passes from one hand to the other without a gap.",
+      "kurtarma": "If there's a gap between the hands, have your right hand waiting over C in advance."
      }
     }
    ]
@@ -1014,6 +1396,7 @@
    "baslik": "İlk akorlar: Do, Sol7, Fa",
    "en": "First chords: C, G7 and F",
    "alt": "Sol elde üç temel akor",
+   "alt_en": "Three basic chords in the left hand",
    "dk": 12,
    "adimlar": [
     {
@@ -1029,6 +1412,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "Sol el: 5 Do, 3 Mi, 1 Sol (Do3 Mi3 Sol3)"
+     },
+     "en": {
+      "baslik": "C chord (left hand)",
+      "anlatim": "Press three fingers at once: pinky C, middle E, thumb G. The three notes sound together and equally strong.",
+      "kurtarma": "If one note comes late, place the fingers on the keys beforehand and press them together.",
+      "yer": "Left hand: 5 C, 3 E, 1 G (C3 E3 G3)"
      }
     },
     {
@@ -1044,6 +1433,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "Sol el: 5 Si, 2 Fa, 1 Sol"
+     },
+     "en": {
+      "baslik": "G7 chord (left hand)",
+      "anlatim": "From the C chord to G7: the pinky moves one key down to B, the index finger goes down to F, the thumb stays on G.",
+      "kurtarma": "Can't find B? It's the white key just left of C.",
+      "yer": "Left hand: 5 B, 2 F, 1 G"
      }
     },
     {
@@ -1059,6 +1454,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "Sol el: 5 Do, 2 Fa, 1 La"
+     },
+     "en": {
+      "baslik": "F chord (left hand)",
+      "anlatim": "From the C chord to F: the pinky stays on C, the index finger moves to F and the thumb to A.",
+      "kurtarma": "If your thumb struggles to reach A, shift your hand slightly right; keep the pinky on C.",
+      "yer": "Left hand: 5 C, 2 F, 1 A"
      }
     },
     {
@@ -1073,6 +1474,11 @@
       "vurus": "V",
       "tempo": 60,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "C → G7 → C → F → C",
+      "anlatim": "Five chords, one bar each. This progression accompanies thousands of songs.",
+      "kurtarma": "If your hand lifts at the change, move only the fingers that change."
      }
     }
    ]
@@ -1085,6 +1491,7 @@
    "baslik": "İki el: Parla Parla Küçük Yıldız",
    "en": "Hands together: Twinkle, Twinkle",
    "alt": "Sağ elde ezgi, sol elde bas notaları",
+   "alt_en": "Melody in the right hand, bass notes in the left",
    "dk": 12,
    "adimlar": [
     {
@@ -1097,6 +1504,11 @@
       "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "The melody's first section (right hand)",
+      "anlatim": "The melody is an 18th-century French folk song (public domain). For A, open your pinky one key to the right.",
+      "kurtarma": "Don't let your hand drift after A: the pinky comes back to G."
      }
     },
     {
@@ -1109,6 +1521,11 @@
       "notalar": "G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "Middle section (right hand)",
+      "anlatim": "The middle section is the same phrase twice: G G F F E E D.",
+      "kurtarma": "Ending on D is right; the melody takes a breath there."
      }
     },
     {
@@ -1121,6 +1538,11 @@
       "notalar": "C3 C3 F3 C3 F3 C3 G3 C3",
       "tempo": 70,
       "sureler": "2 2 2 2 2 2 2 2"
+     },
+     "en": {
+      "baslik": "Left-hand bass notes",
+      "anlatim": "The bass under the first section: one note every two beats. The left hand walks at the melody's tempo, but in slow steps.",
+      "kurtarma": "For F and G the hand stays in C position: index F, thumb G."
      }
     },
     {
@@ -1134,6 +1556,11 @@
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
       "eslik": "C3 C3 F3 C3 F3 C3 G3 C3"
+     },
+     "en": {
+      "baslik": "Both hands together",
+      "anlatim": "Melody in the right hand and bass notes in the left at the same time. Start very slowly: what matters is that both hands press together.",
+      "kurtarma": "If your hands get mixed up, practise just two beats first: the melody's first two notes plus the bass C."
      }
     }
    ]
@@ -1146,6 +1573,7 @@
    "baslik": "Ezginin tamamı ve ses gücü",
    "en": "The whole melody and dynamics",
    "alt": "Yumuşak ve güçlü çalmak",
+   "alt_en": "Playing soft and strong",
    "dk": 12,
    "adimlar": [
     {
@@ -1158,6 +1586,11 @@
       "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "The whole melody (right hand)",
+      "anlatim": "Three sections back to back: the opening section comes back at the end.",
+      "kurtarma": "Don't stop between sections; keep going even if you make a mistake."
      }
     },
     {
@@ -1170,6 +1603,11 @@
       "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "Soft, then strong",
+      "anlatim": "First round soft (piano), second round strong (forte). The power comes from the weight of your arm, not your fingers; don't hit the key, let your weight drop.",
+      "kurtarma": "If you stiffen up when playing strongly, relax your shoulder; the sound should come from the weight of your arm."
      }
     },
     {
@@ -1183,6 +1621,11 @@
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2",
       "eslik": "C3 C3 F3 C3 F3 C3 G3 C3 C3 G3 C3 G3 C3 G3 C3 G3 C3 C3 F3 C3 F3 C3 G3 C3"
+     },
+     "en": {
+      "baslik": "All of it with both hands",
+      "anlatim": "Let the left hand accompany each section with bass notes.",
+      "kurtarma": "The middle section's bass: C G C G / C G C G (one every two beats)."
      }
     }
    ]
@@ -1195,6 +1638,7 @@
    "baslik": "Kemanla tanış: tutuş ve yay",
    "en": "Meet the violin: hold and bow",
    "alt": "Kemanın ve yayın tutuşu, akort, ilk uzun ses",
+   "alt_en": "Holding the violin and bow, tuning, your first long note",
    "dk": 12,
    "adimlar": [
     {
@@ -1203,7 +1647,13 @@
      "anlatim": "Kemanı sol omzuna koy; çenen çenelikte, sol tarafta dursun. Kafanı fazla eğmeden kemanı çenenle hafifçe tutabilmelisin. Sol el bileği düz kalsın, sap avucunun içine yapışmasın.",
      "bak": "Keman yere paralele yakın mı; omuz kalkık mı; kafa çok eğik mi; sol bilek bükülüp sapın altına yapışıyor mu.",
      "kontrol": "Öğrenci kemanı birkaç saniye eli olmadan çeneyle tutabiliyor; sol bilek düz.",
-     "kurtarma": "Keman kayıyorsa omuzluk kullan ya da omuzluğun yüksekliğini ayarla; omzu kaldırarak tutma."
+     "kurtarma": "Keman kayıyorsa omuzluk kullan ya da omuzluğun yüksekliğini ayarla; omzu kaldırarak tutma.",
+     "en": {
+      "baslik": "Holding the violin",
+      "anlatim": "Put the violin on your left shoulder with your jaw on the chin rest, on the left side. You should be able to hold the violin lightly with your jaw without tilting your head much. Keep your left wrist straight and don't let the neck stick into your palm.",
+      "bak": "Is the violin close to level; is the shoulder raised; is the head tilted a lot; does the left wrist bend and stick under the neck?",
+      "kurtarma": "If the violin slips, use a shoulder rest or adjust its height; don't hold it by raising your shoulder."
+     }
     },
     {
      "tur": "durus",
@@ -1211,7 +1661,13 @@
      "anlatim": "Başparmak bükülü, kurbağanın (yayın tutma yeri) yanında; serçe parmak yuvarlak, sopanın üstünde. Diğer parmaklar sopanın üstüne gevşekçe kıvrılır. Yayı sıkma.",
      "bak": "Başparmak bükük mü düz mü; serçe parmak sopanın üstünde dik mi; avuç sıkık mı.",
      "kontrol": "Kamerada başparmak bükük, serçe parmak yuvarlak, el gevşek.",
-     "kurtarma": "Başparmak düzleşiyorsa ucunu kurbağanın köşesine yerleştir ve hafifçe bük."
+     "kurtarma": "Başparmak düzleşiyorsa ucunu kurbağanın köşesine yerleştir ve hafifçe bük.",
+     "en": {
+      "baslik": "Holding the bow",
+      "anlatim": "Thumb bent, next to the frog (where you hold the bow); pinky rounded, on top of the stick. The other fingers curve loosely over the stick. Don't squeeze the bow.",
+      "bak": "Is the thumb bent or straight; is the pinky upright on the stick; is the hand squeezing?",
+      "kurtarma": "If your thumb straightens, set its tip in the corner of the frog and bend it slightly."
+     }
     },
     {
      "tur": "akort",
@@ -1220,7 +1676,13 @@
      "bak": "Burgu mu ince akort vidası mı çeviriyor; teli fazla germe riski.",
      "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
      "kurtarma": "Teli fazla germe, kopabilir: ince sesten yukarı yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
-     "hedef": {}
+     "hedef": {},
+     "en": {
+      "baslik": "Tuning: G D A E",
+      "anlatim": "Start with the A string. Make small adjustments with the fine tuners on the tailpiece; use the pegs only if a string is far off, pushing them in and turning slowly.",
+      "bak": "Is it the peg or a fine tuner being turned; risk of overtightening the string.",
+      "kurtarma": "Don't overtighten the string, it may break: approach the note from below. If a fine tuner has run out, turn it back halfway and adjust with the peg."
+     }
     },
     {
      "tur": "nota",
@@ -1233,6 +1695,12 @@
       "notalar": "A4 A4 A4 A4",
       "tempo": 60,
       "sureler": "4 4 4 4"
+     },
+     "en": {
+      "baslik": "Long bows on the A string",
+      "anlatim": "Draw the bow between the bridge and the fingerboard, parallel to the bridge. Four beats down-bow, four beats up-bow; keep the sound even from start to finish.",
+      "bak": "Is the bow parallel to the bridge; is it between the bridge and the fingerboard; does the elbow open along the bow?",
+      "kurtarma": "If it squeaks, the bow is too close to the bridge or you're pressing too hard; if it sounds airy, there's too little pressure. If the bow goes crooked, practise in front of a mirror."
      }
     }
    ]
@@ -1245,6 +1713,7 @@
    "baslik": "Dört boş tel ve tel geçişi",
    "en": "Four open strings and string crossing",
    "alt": "Kol yükseklikleri ve yay yönü",
+   "alt_en": "Arm heights and bow direction",
    "dk": 10,
    "adimlar": [
     {
@@ -1258,6 +1727,12 @@
       "notalar": "G3 D4 A4 E5",
       "tempo": 60,
       "sureler": "4 4 4 4"
+     },
+     "en": {
+      "baslik": "The four open strings",
+      "anlatim": "Each string needs a different arm height: elbow high on the G string, low on the E string. Play each string for four beats.",
+      "bak": "Does the elbow height change when changing strings?",
+      "kurtarma": "If two strings sound at once, change your arm height slightly."
      }
     },
     {
@@ -1271,6 +1746,11 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "La teli boş"
+     },
+     "en": {
+      "baslik": "Down-up bows",
+      "anlatim": "The bow changes direction on every beat: down, up. Use the middle of the bow, with equal lengths.",
+      "kurtarma": "If the up-bow comes out short, start from the middle of the bow and use the same length in both directions."
      }
     },
     {
@@ -1282,6 +1762,11 @@
      "hedef": {
       "notalar": "D4 D4 A4 A4 D4 D4 A4 A4",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "Crossing between D and A",
+      "anlatim": "Between the two strings only the elbow height changes; keep the bow direction steady.",
+      "kurtarma": "If two strings sound at the crossing, time the crossing with the bow's change of direction."
      }
     },
     {
@@ -1293,6 +1778,11 @@
      "hedef": {
       "notalar": "A4 A4 E5 E5 A4 A4 D4 D4 G3 G3 D4 D4 A4 A4",
       "tempo": 70
+     },
+     "en": {
+      "baslik": "Travelling across four strings",
+      "anlatim": "A, E, A, D, G, D, A: two bows on each string.",
+      "kurtarma": "Raise your elbow ahead of time when going down to the G string."
      }
     }
    ]
@@ -1305,6 +1795,7 @@
    "baslik": "İlk parmaklar: La telinde 1-2-3",
    "en": "First fingers on the A string",
    "alt": "Perdesiz klavyede notayı kulakla bulmak",
+   "alt_en": "Finding notes by ear on a fretless fingerboard",
    "dk": 12,
    "adimlar": [
     {
@@ -1316,6 +1807,12 @@
      "hedef": {
       "notalar": "B4",
       "yer": "La teli, 1. parmak (işaret)"
+     },
+     "en": {
+      "baslik": "B: first finger",
+      "anlatim": "The violin has no frets; your ear and the phone's needle find where the finger goes. Put your index finger on the A string near the nut, play with the bow and slide your finger until the needle reaches the middle of B.",
+      "kurtarma": "If it's very flat, slide your finger toward the bridge; if very sharp, toward the nut. At first it helps to stick a small piece of tape where you found it.",
+      "yer": "A string, finger 1 (index)"
      }
     },
     {
@@ -1327,6 +1824,12 @@
      "hedef": {
       "notalar": "C#5",
       "yer": "La teli, 2. parmak (orta)"
+     },
+     "en": {
+      "baslik": "C sharp: second finger",
+      "anlatim": "Put the second finger one finger's width ahead of the first. In this scale the second and third fingers stay touching.",
+      "kurtarma": "If it comes out C natural (flat), push the second finger toward the bridge.",
+      "yer": "A string, finger 2 (middle)"
      }
     },
     {
@@ -1338,6 +1841,12 @@
      "hedef": {
       "notalar": "D5",
       "yer": "La teli, 3. parmak (yüzük)"
+     },
+     "en": {
+      "baslik": "D: third finger",
+      "anlatim": "The third finger touches the second, a half step higher. This D is the same note as the open D string below: when you play them together, the beating fades.",
+      "kurtarma": "In the right spot the neighbouring D string vibrates gently too; listen for it.",
+      "yer": "A string, finger 3 (ring)"
      }
     },
     {
@@ -1350,6 +1859,11 @@
       "notalar": "A4 B4 C#5 D5 C#5 B4 A4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "A B C# D and back",
+      "anlatim": "Go up and down the four notes; keep each finger in its place.",
+      "kurtarma": "If one note is always flat or sharp, find just that note again with the phone."
      }
     }
    ]
@@ -1362,6 +1876,7 @@
    "baslik": "Re majör dizisi",
    "en": "D major scale",
    "alt": "İki telde aynı parmak düzeni",
+   "alt_en": "The same finger pattern on two strings",
    "dk": 12,
    "adimlar": [
     {
@@ -1374,6 +1889,12 @@
       "notalar": "D4 E4 F#4 G4",
       "tempo": 60,
       "yer": "Re teli: boş, 1, 2, 3 (2 ve 3 yapışık)"
+     },
+     "en": {
+      "baslik": "D E F# G on the D string",
+      "anlatim": "The same finger pattern as on the A string, now on the D string: 2 and 3 touching.",
+      "kurtarma": "If F# stays flat, push the second finger against the third.",
+      "yer": "D string: open, 1, 2, 3 (2 and 3 touching)"
      }
     },
     {
@@ -1385,6 +1906,11 @@
      "hedef": {
       "notalar": "A4 B4 C#5 D5",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "A B C# D on the A string",
+      "anlatim": "Now the same pattern on the A string.",
+      "kurtarma": "Use the tape from the last lesson."
      }
     },
     {
@@ -1396,6 +1922,11 @@
      "hedef": {
       "notalar": "D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "D major scale",
+      "anlatim": "Eight notes up, seven down. The string changes between G and A.",
+      "kurtarma": "If your finger slips at the string crossing, practise the crossing on its own: G, A, G, A."
      }
     },
     {
@@ -1407,6 +1938,11 @@
      "hedef": {
       "notalar": "D4 D4 E4 E4 F#4 F#4 G4 G4 A4 A4 B4 B4 C#5 C#5 D5 D5",
       "tempo": 70
+     },
+     "en": {
+      "baslik": "Two bows per note",
+      "anlatim": "Play each note twice, with a down-bow and an up-bow.",
+      "kurtarma": "If the note drifts on the second bow, keep the finger pressure steady."
      }
     }
    ]
@@ -1419,6 +1955,7 @@
    "baslik": "İlk ezgi: Parla Parla Küçük Yıldız",
    "en": "First melody: Twinkle, Twinkle",
    "alt": "La majörde ezgi",
+   "alt_en": "A melody in A major",
    "dk": 12,
    "adimlar": [
     {
@@ -1430,6 +1967,12 @@
      "hedef": {
       "notalar": "F#5",
       "yer": "Mi teli, 1. parmak"
+     },
+     "en": {
+      "baslik": "F sharp on the E string",
+      "anlatim": "First finger on the E string: the counterpart of B on the A string, one string over.",
+      "kurtarma": "If it comes out F natural, slide your finger toward the bridge.",
+      "yer": "E string, finger 1"
      }
     },
     {
@@ -1442,6 +1985,11 @@
       "notalar": "A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "First section",
+      "anlatim": "The melody is an 18th-century French folk song (public domain). Start on the A string, move to the E string, then come back to the A string.",
+      "kurtarma": "If the bow plays two strings at once when you move to the E string, lower your elbow in advance."
      }
     },
     {
@@ -1454,6 +2002,11 @@
       "notalar": "E5 E5 D5 D5 C#5 C#5 B4 E5 E5 D5 D5 C#5 C#5 B4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "Middle section",
+      "anlatim": "The same phrase twice; go back and forth between the open E string and the three fingers on the A string.",
+      "kurtarma": "Every move from D to E changes strings; don't let the bow linger between them."
      }
     },
     {
@@ -1466,6 +2019,11 @@
       "notalar": "A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4 E5 E5 D5 D5 C#5 C#5 B4 E5 E5 D5 D5 C#5 C#5 B4 A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4",
       "tempo": 66,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "All of it",
+      "anlatim": "The three sections back to back.",
+      "kurtarma": "If you get tired, relax your shoulder and jaw for a moment, then carry on."
      }
     }
    ]
@@ -1478,6 +2036,7 @@
    "baslik": "Neşeye Övgü (Re majör)",
    "en": "Ode to Joy in D major",
    "alt": "İki telde ezgi ve temiz ses",
+   "alt_en": "A melody on two strings and a clean sound",
    "dk": 12,
    "adimlar": [
     {
@@ -1490,6 +2049,11 @@
       "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4 E4 E4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "The melody is from Beethoven's Ninth Symphony (public domain). It starts on the D string and visits the A string.",
+      "kurtarma": "When going from G to A, let the bow cross to the A string before the third finger lifts."
      }
     },
     {
@@ -1502,6 +2066,11 @@
       "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4 D4 D4",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "The ending comes down to the open D string.",
+      "kurtarma": "Let the last D ring with the full length of the bow."
      }
     },
     {
@@ -1514,6 +2083,11 @@
       "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4 E4 E4 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4 D4 D4",
       "tempo": 72,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     },
+     "en": {
+      "baslik": "All of it",
+      "anlatim": "The two phrases back to back, tempo 72.",
+      "kurtarma": "If the notes drift out of tune, lower the tempo to 60."
      }
     },
     {
@@ -1523,6 +2097,10 @@
      "kontrol": "Öğrenci ezgiyi temiz ve dengeli sesle çaldı.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Clean sound",
+      "anlatim": "Pick a melody you know and play it focusing only on a beautiful sound: bow parallel to the bridge, even tone."
      }
     }
    ]
@@ -1535,6 +2113,7 @@
    "baslik": "Ukuleleyle tanış: tutuş ve akort",
    "en": "Meet the ukulele: hold and tuning",
    "alt": "Tutuş, parmakla vuruş ve akort",
+   "alt_en": "Holding, strumming with a finger and tuning",
    "dk": 10,
    "adimlar": [
     {
@@ -1543,7 +2122,13 @@
      "anlatim": "Ukuleleyi göğsünün önünde, sağ ön kolunla gövdeye hafifçe bastırarak tut; sap hafif yukarı baksın. Sol el başparmağı sapın arkasında. Oturarak da ayakta da çalınır.",
      "bak": "Ukulele sabit mi; sap hafif yukarı mı; sol el sapı sıkıyor mu.",
      "kontrol": "Ukulele sağ kolla sabit, sol el serbestçe sapı tutuyor.",
-     "kurtarma": "Ukulele kayıyorsa sağ ön kolunla biraz daha bastır ya da askı kullan."
+     "kurtarma": "Ukulele kayıyorsa sağ ön kolunla biraz daha bastır ya da askı kullan.",
+     "en": {
+      "baslik": "Holding",
+      "anlatim": "Hold the ukulele in front of your chest, pressing it lightly against your body with your right forearm; the neck points slightly up. Left thumb behind the neck. You can play sitting or standing.",
+      "bak": "Is the ukulele steady; is the neck pointing slightly up; is the left hand squeezing the neck?",
+      "kurtarma": "If the ukulele slips, press a little more with your right forearm or use a strap."
+     }
     },
     {
      "tur": "durus",
@@ -1551,7 +2136,13 @@
      "anlatim": "Aşağı vuruşu işaret parmağının tırnak tarafıyla, yukarı vuruşu parmak ucunun etli kısmıyla yap. Teller, sapın gövdeyle birleştiği yerin üstünde çalınır.",
      "bak": "Vuruş bilekten mi; parmak tellere takılıyor mu; nerede çalıyor.",
      "kontrol": "Kamerada vuruş bilekten ve sap-gövde birleşiminin üstünde.",
-     "kurtarma": "Ses sertse tırnağı daha az, parmağın etli kısmını daha çok kullan."
+     "kurtarma": "Ses sertse tırnağı daha az, parmağın etli kısmını daha çok kullan.",
+     "en": {
+      "baslik": "Right hand: strumming with the index finger",
+      "anlatim": "Strum down with the nail side of your index finger and up with the fleshy pad of the fingertip. Strum over the spot where the neck meets the body.",
+      "bak": "Does the strum come from the wrist; does the finger catch on the strings; where is it strumming?",
+      "kurtarma": "If the sound is harsh, use less nail and more of the fleshy part of the finger."
+     }
     },
     {
      "tur": "akort",
@@ -1560,7 +2151,13 @@
      "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
      "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
      "kurtarma": "Naylon teller yeni takıldıysa akort çabuk kaçar; birkaç gün her çalışmada yeniden akort et.",
-     "hedef": {}
+     "hedef": {},
+     "en": {
+      "baslik": "Tuning: G C E A",
+      "anlatim": "The ukulele's top string (G) isn't the thickest: it is tuned high, which is called re-entrant tuning. The phone listens to each string; start from the top: G, C, E, A.",
+      "bak": "Which peg they turn, and whether they keep playing the string while turning.",
+      "kurtarma": "New nylon strings go out of tune quickly; retune at every practice for a few days."
+     }
     },
     {
      "tur": "nota",
@@ -1572,6 +2169,12 @@
       "notalar": "G4 C4 E4 A4",
       "tempo": 60,
       "yer": "Sol: 4. tel boş; Do: 3. tel boş; Mi: 2. tel boş; La: 1. tel boş"
+     },
+     "en": {
+      "baslik": "The four open strings",
+      "anlatim": "Play each string once from top to bottom with the metronome: G, C, E, A.",
+      "kurtarma": "The G string sounds higher than C; that's correct.",
+      "yer": "G: string 4 open; C: string 3 open; E: string 2 open; A: string 1 open"
      }
     },
     {
@@ -1585,6 +2188,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "Dört boş tel birlikte"
+     },
+     "en": {
+      "baslik": "Steady strumming on open strings",
+      "anlatim": "Strum all four strings down once on every beat. Keep the tempo steady for four bars.",
+      "kurtarma": "If you're speeding up, turn on the metronome and count in your head."
      }
     }
    ]
@@ -1597,6 +2205,7 @@
    "baslik": "İlk akor: Do (C)",
    "en": "First chord: C",
    "alt": "Tek parmakla ilk akor",
+   "alt_en": "Your first chord with one finger",
    "dk": 10,
    "adimlar": [
     {
@@ -1612,6 +2221,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "yüzük parmak 1. tel 3. perde"
+     },
+     "en": {
+      "baslik": "C major (C)",
+      "anlatim": "One finger is enough: put your ring finger on string 1, fret 3, and strum all four strings.",
+      "kurtarma": "If string 1 sounds muffled, stand your fingertip up more; if string 2 goes silent, your ring finger is touching it.",
+      "yer": "ring finger string 1 fret 3"
      }
     },
     {
@@ -1626,6 +2241,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "C: lift and place again",
+      "anlatim": "Play one bar, lift the finger, place it again and play. The finger should land in the same spot every time.",
+      "kurtarma": "If your finger can't find its place, look at the fret while placing it first, then try without looking."
      }
     },
     {
@@ -1635,6 +2255,10 @@
      "kontrol": "Öğrenci bir dakika durmadan çaldı.",
      "hedef": {
       "sure_sn": 60
+     },
+     "en": {
+      "baslik": "Rhythm game with C",
+      "anlatim": "Play the C chord with different rhythms: slow, fast, sometimes adding an up-strum."
      }
     }
    ]
@@ -1647,6 +2271,7 @@
    "baslik": "La minör (Am) ve Fa (F)",
    "en": "A minor and F",
    "alt": "İki yeni akor ve ortak parmak",
+   "alt_en": "Two new chords and a shared finger",
    "dk": 12,
    "adimlar": [
     {
@@ -1662,6 +2287,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 4. tel 2. perde"
+     },
+     "en": {
+      "baslik": "A minor (Am)",
+      "anlatim": "Put your middle finger on string 4 (G), fret 2.",
+      "kurtarma": "If your middle finger mutes string 3, stand the finger up more.",
+      "yer": "middle finger string 4 fret 2"
      }
     },
     {
@@ -1676,6 +2307,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "C → Am",
+      "anlatim": "From C to A minor: lift the ring finger, place the middle finger.",
+      "kurtarma": "If you're late at the change, start lifting the finger on the fourth beat."
      }
     },
     {
@@ -1691,6 +2327,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "orta parmak 4. tel 2. perde, işaret parmak 2. tel 1. perde"
+     },
+     "en": {
+      "baslik": "F major (F)",
+      "anlatim": "Going from A minor to F, the middle finger stays put and the index finger is added on string 2, fret 1.",
+      "kurtarma": "If string 2 sounds muffled, move your index finger closer to the fret wire.",
+      "yer": "middle finger string 4 fret 2, index finger string 2 fret 1"
      }
     },
     {
@@ -1705,6 +2347,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "Am → F",
+      "anlatim": "The middle finger never lifts; only the index finger goes down and up.",
+      "kurtarma": "Keep the middle finger pressed down on purpose."
      }
     },
     {
@@ -1719,6 +2366,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "C Am F",
+      "anlatim": "Three chords, one bar each.",
+      "kurtarma": "Practise the change that trips you up on its own."
      }
     }
    ]
@@ -1731,6 +2383,7 @@
    "baslik": "Sol (G) ve dört akor dizisi",
    "en": "G and a four-chord progression",
    "alt": "Dördüncü akor ve sayısız şarkının dizisi",
+   "alt_en": "A fourth chord and the progression behind countless songs",
    "dk": 14,
    "adimlar": [
     {
@@ -1746,6 +2399,12 @@
       "tempo": 60,
       "tekrar": 4,
       "yer": "işaret parmak 3. tel 2. perde, yüzük parmak 2. tel 3. perde, orta parmak 1. tel 2. perde"
+     },
+     "en": {
+      "baslik": "G major (G)",
+      "anlatim": "Three fingers make a small triangle. Place the index first, then the middle, then the ring finger.",
+      "kurtarma": "If string 1 goes silent, your ring finger is touching it.",
+      "yer": "index finger string 3 fret 2, ring finger string 2 fret 3, middle finger string 1 fret 2"
      }
     },
     {
@@ -1760,6 +2419,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "F → G",
+      "anlatim": "F to G is the hardest change: three fingers move at once. Form the shape in the air and put the fingers down together.",
+      "kurtarma": "Practise just the change ten times, without tempo."
      }
     },
     {
@@ -1774,6 +2438,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 4
+     },
+     "en": {
+      "baslik": "C → G",
+      "anlatim": "From C to G: the ring finger slides from string 1 to string 2 and two fingers are added.",
+      "kurtarma": "Place the ring finger first, then the others."
      }
     },
     {
@@ -1788,6 +2457,11 @@
       "vurus": "A A A A",
       "tempo": 60,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "C Am F G",
+      "anlatim": "This four-chord progression accompanies countless songs. One bar per chord.",
+      "kurtarma": "If a change trips you up, leave the last beat of that bar empty."
      }
     }
    ]
@@ -1800,6 +2474,7 @@
    "baslik": "Vuruş deseni",
    "en": "Strumming pattern",
    "alt": "Aşağı-yukarı ve en çok kullanılan desen",
+   "alt_en": "Down-up and the most used pattern",
    "dk": 12,
    "adimlar": [
     {
@@ -1813,6 +2488,11 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "C akoru"
+     },
+     "en": {
+      "baslik": "Down and up",
+      "anlatim": "Keep your hand moving like a pendulum: down on the beat, up on the 'and' in between.",
+      "kurtarma": "If the up-strums are weak, press a little more with the fleshy part of your finger."
      }
     },
     {
@@ -1826,6 +2506,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "C akoru"
+     },
+     "en": {
+      "baslik": "The most common pattern",
+      "anlatim": "Pattern: down, (miss), down up, (miss) up, down up. On a miss the hand keeps moving but doesn't touch the strings.",
+      "kurtarma": "Say it out loud first: 'down, down-up, up-down-up'."
      }
     },
     {
@@ -1840,6 +2525,11 @@
       "vurus": "A - A Y - Y A Y",
       "tempo": 70,
       "tekrar": 2
+     },
+     "en": {
+      "baslik": "C G Am F with the pattern",
+      "anlatim": "Four chords, one bar of the pattern on each.",
+      "kurtarma": "If the pattern breaks at the change, play the last up-strum on open strings and change the chord at that moment."
      }
     },
     {
@@ -1849,6 +2539,10 @@
      "kontrol": "Öğrenci desenle akor değiştirebiliyor.",
      "hedef": {
       "sure_sn": 120
+     },
+     "en": {
+      "baslik": "Your own progression and pattern",
+      "anlatim": "Put the chords you know in your own order and play them with the pattern for two minutes."
      }
     }
    ]
@@ -1861,6 +2555,7 @@
    "baslik": "İlk ezgi: Parla Parla Küçük Yıldız",
    "en": "First melody: Twinkle, Twinkle",
    "alt": "Tek notayla ezgi",
+   "alt_en": "A melody, one note at a time",
    "dk": 12,
    "adimlar": [
     {
@@ -1873,6 +2568,12 @@
       "notalar": "C4 D4 E4 F4 G4 A4",
       "tempo": 60,
       "yer": "Do: 3. tel boş; Re: 3. tel 2. perde; Mi: 2. tel boş; Fa: 2. tel 1. perde; Sol: 2. tel 3. perde; La: 1. tel boş"
+     },
+     "en": {
+      "baslik": "Six notes",
+      "anlatim": "Get to know the melody's notes: C and D on string 3; E, F and G on string 2; A on string 1.",
+      "kurtarma": "You can also play G on open string 4; it's the same note.",
+      "yer": "C: string 3 open; D: string 3 fret 2; E: string 2 open; F: string 2 fret 1; G: string 2 fret 3; A: string 1 open"
      }
     },
     {
@@ -1885,6 +2586,11 @@
       "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "First section",
+      "anlatim": "The melody is an 18th-century French folk song (public domain).",
+      "kurtarma": "Coming back from A to G, remember string 2, fret 3."
      }
     },
     {
@@ -1897,6 +2603,11 @@
       "notalar": "G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "Middle section",
+      "anlatim": "The same phrase twice; it ends on D.",
+      "kurtarma": "G G F F: the finger moves down from fret 3 to fret 1."
      }
     },
     {
@@ -1909,6 +2620,11 @@
       "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
       "tempo": 80,
       "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "All of it",
+      "anlatim": "The three sections back to back, tempo 80.",
+      "kurtarma": "If mistakes increase, go down to 70."
      }
     }
    ]
@@ -1921,6 +2637,7 @@
    "baslik": "Bağlamayla tanış: tutuş ve tezene",
    "en": "Meet the bağlama: hold and plectrum",
    "alt": "Oturuş, tezene, bozuk düzen akordu",
+   "alt_en": "Posture, the plectrum and bozuk düzen tuning",
    "dk": 10,
    "adimlar": [
     {
@@ -1929,7 +2646,13 @@
      "anlatim": "Sandalyede dik otur. Sazın gövdesini sağ bacağının üstüne koy, sağ ön kolunla gövdenin üstünden hafifçe tut. Sap yukarı doğru açılı dursun; sol el sapı sıkmadan tutsun, parmaklar perdelere rahat uzanabilsin.",
      "bak": "Sırt dik mi; saz kayıyor mu; sap yukarı açılı mı; sol el sapı sıkıyor mu.",
      "kontrol": "Saz sağ kolla sabit, sap açılı, sol el serbest.",
-     "kurtarma": "Saz kayıyorsa bacak bacak üstüne atabilir ya da dizine kaymaz bir bez koyabilirsin."
+     "kurtarma": "Saz kayıyorsa bacak bacak üstüne atabilir ya da dizine kaymaz bir bez koyabilirsin.",
+     "en": {
+      "baslik": "Sitting and holding",
+      "anlatim": "Sit up straight on a chair. Rest the body of the saz on your right leg and hold it lightly from above with your right forearm. Keep the neck angled upward; the left hand holds the neck without squeezing so the fingers can reach the frets easily.",
+      "bak": "Is the back straight; is the saz slipping; is the neck angled upward; is the left hand squeezing the neck?",
+      "kurtarma": "If the saz slips, you can cross your legs or put a non-slip cloth on your knee."
+     }
     },
     {
      "tur": "durus",
@@ -1937,7 +2660,13 @@
      "anlatim": "Tezeneyi başparmak ile işaret parmağının arasında tut; ucu kısa kalsın. Tezene hareketi bilekten gelsin, kol gevşek kalsın.",
      "bak": "Tezene ucu kısa mı; bilek gevşek mi; hareket kolun tamamından mı geliyor.",
      "kontrol": "Kamerada tezene ucu kısa, hareket bilekten.",
-     "kurtarma": "Tezene elden kaçıyorsa biraz daha sıkı tut; tellere takılıyorsa ucu kısalt."
+     "kurtarma": "Tezene elden kaçıyorsa biraz daha sıkı tut; tellere takılıyorsa ucu kısalt.",
+     "en": {
+      "baslik": "Holding the plectrum (tezene)",
+      "anlatim": "Hold the plectrum between your thumb and index finger with only a short tip showing. The motion comes from the wrist; keep the arm loose.",
+      "bak": "Is the plectrum tip short; is the wrist loose; is the motion coming from the whole arm?",
+      "kurtarma": "If the plectrum slips out of your hand, hold it a little tighter; if it catches on the strings, shorten the tip."
+     }
     },
     {
      "tur": "akort",
@@ -1946,7 +2675,13 @@
      "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
      "kontrol": "Telefon raporunda üç tel grubu da doğru notada (±10 sent).",
      "kurtarma": "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur: bir üst sese çıkmış olabilirsin.",
-     "hedef": {}
+     "hedef": {},
+     "en": {
+      "baslik": "Tuning: bozuk düzen (A D G)",
+      "anlatim": "These lessons use bozuk düzen tuning (also called kara düzen): bottom strings A, middle strings D, top strings G. The strings in a group play the same note (the bam string an octave lower). The phone listens for the note; the octave can differ with the size of your saz, what matters is the note name.",
+      "bak": "Which peg they turn, and whether they keep playing the string while turning.",
+      "kurtarma": "If a tuning peg slips, push it in as you turn it. If a string feels very tight, stop: you may have tuned it too high."
+     }
     },
     {
      "tur": "nota",
@@ -1958,6 +2693,12 @@
       "notalar": "A3 D4 G3",
       "tempo": 60,
       "yer": "Alt teller La, orta teller Re, üst teller Sol"
+     },
+     "en": {
+      "baslik": "Three string groups",
+      "anlatim": "Bottom, middle and top strings: A, D, G. Play each group once with a down-stroke of the plectrum.",
+      "kurtarma": "If the wrong group sounds, find the string with the plectrum first, then play.",
+      "yer": "Bottom strings A, middle strings D, top strings G"
      }
     },
     {
@@ -1971,6 +2712,11 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "Alt teller (La) boş"
+     },
+     "en": {
+      "baslik": "Steady strokes on the bottom strings",
+      "anlatim": "Play the bottom strings with one down-stroke on every beat with the metronome; keep the tempo steady for four bars.",
+      "kurtarma": "If you're speeding up, tap the beat with your foot."
      }
     }
    ]
@@ -1983,6 +2729,7 @@
    "baslik": "Aşağı-yukarı tezene",
    "en": "Down-up plectrum strokes",
    "alt": "Tezenenin iki yönü ve ilk desen",
+   "alt_en": "Both directions of the plectrum and a first pattern",
    "dk": 10,
    "adimlar": [
     {
@@ -1996,6 +2743,11 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "Alt teller boş"
+     },
+     "en": {
+      "baslik": "Down-up",
+      "anlatim": "The plectrum plays the string both going down and coming up; both strokes should be equally strong.",
+      "kurtarma": "If the up-stroke is weak, move your wrist up just as far as you move it down."
      }
     },
     {
@@ -2009,6 +2761,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "Alt teller boş"
+     },
+     "en": {
+      "baslik": "Eighth-note strokes",
+      "anlatim": "Two strokes per beat: down, up. Don't let the hand stop.",
+      "kurtarma": "If you tense up, lower the tempo to 60."
      }
     },
     {
@@ -2022,6 +2779,11 @@
       "tempo": 60,
       "olcu": 4,
       "tel": "Bütün teller boş"
+     },
+     "en": {
+      "baslik": "All strings together",
+      "anlatim": "Now let the plectrum sweep all three string groups together. Hear the sound grow fuller.",
+      "kurtarma": "If the strings ring unevenly, hold the plectrum more parallel to the strings."
      }
     },
     {
@@ -2035,6 +2797,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "Alt teller boş"
+     },
+     "en": {
+      "baslik": "Your first plectrum pattern",
+      "anlatim": "Down, (wait), down-up. A movement you hear often in folk music.",
+      "kurtarma": "Don't stop your hand on the wait; let the plectrum come down in the air without touching the strings."
      }
     }
    ]
@@ -2047,6 +2814,7 @@
    "baslik": "Alt telde ilk notalar: La Si Do Re",
    "en": "First notes on the lower strings",
    "alt": "Telefonla nota bulma ve ilk ezgi",
+   "alt_en": "Finding notes with the phone and a first melody",
    "dk": 12,
    "adimlar": [
     {
@@ -2058,6 +2826,12 @@
      "hedef": {
       "notalar": "B3",
       "yer": "Alt teller; sapın başından gövdeye doğru"
+     },
+     "en": {
+      "baslik": "Find B",
+      "anlatim": "The bağlama has closely spaced frets, including microtonal (koma) ones, so in these lessons we go by the note name the phone shows instead of fret numbers. Press the bottom string and play it with the plectrum, moving your finger up fret by fret. Stop when B appears on the screen: that's the fret for B.",
+      "kurtarma": "If B flat (B♭) shows, move up one more fret. On the microtonal fret in between, the needle stays slightly below B; try the next fret.",
+      "yer": "Bottom strings; from the head of the neck toward the body"
      }
     },
     {
@@ -2069,6 +2843,12 @@
      "hedef": {
       "notalar": "C4 D4",
       "yer": "Alt teller"
+     },
+     "en": {
+      "baslik": "Find C and D",
+      "anlatim": "The same way, find C after B, then D. Remember the frets you find.",
+      "kurtarma": "To check D, play the open middle strings: they're D too.",
+      "yer": "Bottom strings"
      }
     },
     {
@@ -2080,6 +2860,11 @@
      "hedef": {
       "notalar": "A3 B3 C4 D4 C4 B3 A3",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "A B C D and back",
+      "anlatim": "Play the notes you found in order; one down-stroke per note.",
+      "kurtarma": "If one note keeps drifting, find just that note again."
      }
     },
     {
@@ -2092,6 +2877,11 @@
       "notalar": "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2"
+     },
+     "en": {
+      "baslik": "Warm-up melody",
+      "anlatim": "A short melody written for this app; it moves around within four notes.",
+      "kurtarma": "Play it at tempo 50 first."
      }
     }
    ]
@@ -2104,6 +2894,7 @@
    "baslik": "Orta tel ve iki telde dizi",
    "en": "The middle strings and a scale on two strings",
    "alt": "Re telinde notalar ve teller arası geçiş",
+   "alt_en": "Notes on the D strings and moving between strings",
    "dk": 12,
    "adimlar": [
     {
@@ -2115,6 +2906,12 @@
      "hedef": {
       "notalar": "E4 F4",
       "yer": "Orta teller"
+     },
+     "en": {
+      "baslik": "E and F on the middle strings",
+      "anlatim": "The open middle strings are D. Find E, then F, the same way.",
+      "kurtarma": "If you're caught between F and F sharp, wait for the needle to settle in the middle.",
+      "yer": "Middle strings"
      }
     },
     {
@@ -2126,6 +2923,11 @@
      "hedef": {
       "notalar": "D4 E4 F4 G4 F4 E4 D4",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "D E F G",
+      "anlatim": "Go up and down four notes on the middle strings. Find G on the same strings too.",
+      "kurtarma": "To check G, play the open top strings: they're G too (the octave may differ)."
      }
     },
     {
@@ -2137,6 +2939,11 @@
      "hedef": {
       "notalar": "A3 B3 C4 D4 E4 F4 G4 F4 E4 D4 C4 B3 A3",
       "tempo": 60
+     },
+     "en": {
+      "baslik": "A scale across two strings",
+      "anlatim": "From A to C on the bottom strings, then over to the middle strings from D to G; and back.",
+      "kurtarma": "If there's a gap at the string change, play D on the open middle strings; that gives your finger time to get ready."
      }
     }
    ]
@@ -2149,6 +2956,7 @@
    "baslik": "Notalarda tezene",
    "en": "Plectrum patterns on melody notes",
    "alt": "Her notaya aşağı-yukarı tezene",
+   "alt_en": "Down-up strokes on every note",
    "dk": 12,
    "adimlar": [
     {
@@ -2161,6 +2969,11 @@
       "notalar": "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
       "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     },
+     "en": {
+      "baslik": "Two strokes per note",
+      "anlatim": "Play each note with two strokes, down and up; the finger stays in place for both.",
+      "kurtarma": "If the note fades on the up-stroke, keep the finger pressure steady."
      }
     },
     {
@@ -2173,6 +2986,11 @@
       "notalar": "A3 A3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
       "tempo": 70,
       "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     },
+     "en": {
+      "baslik": "Warm-up melody with double strokes",
+      "anlatim": "The melody from the last lesson, down-up on every note.",
+      "kurtarma": "Tempo 60 first."
      }
     },
     {
@@ -2186,6 +3004,11 @@
       "tempo": 70,
       "olcu": 4,
       "tel": "Alt teller La, sonra orta teller Re"
+     },
+     "en": {
+      "baslik": "Patterned strokes",
+      "anlatim": "Try the pattern you learned on the bottom strings, this time on the notes A and D: one bar of A, one bar of D.",
+      "kurtarma": "If the pattern breaks when the note changes, save the change for the start of the bar."
      }
     }
    ]
@@ -2198,6 +3021,7 @@
    "baslik": "Çırak ezgisi: tezene ve notalar birlikte",
    "en": "Apprentice tune: notes and strokes together",
    "alt": "Sekiz ölçülük ezgi",
+   "alt_en": "An eight-bar melody",
    "dk": 12,
    "adimlar": [
     {
@@ -2210,6 +3034,11 @@
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"
+     },
+     "en": {
+      "baslik": "First half of the melody",
+      "anlatim": "The first four bars of an eight-bar melody written for this app.",
+      "kurtarma": "E is on the middle strings; cross over to them when going from D to E."
      }
     },
     {
@@ -2222,6 +3051,11 @@
       "notalar": "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 60,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4"
+     },
+     "en": {
+      "baslik": "Second half of the melody",
+      "anlatim": "The last four bars come down to A.",
+      "kurtarma": "Let the last A ring long."
      }
     },
     {
@@ -2234,6 +3068,11 @@
       "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
       "tempo": 70,
       "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"
+     },
+     "en": {
+      "baslik": "All of it",
+      "anlatim": "All eight bars back to back, tempo 70.",
+      "kurtarma": "If you get stuck in the middle, play each half separately once more."
      }
     },
     {
@@ -2243,6 +3082,10 @@
      "kontrol": "Öğrenci kendi havasını çaldı.",
      "hedef": {
       "sure_sn": 90
+     },
+     "en": {
+      "baslik": "Your own tune",
+      "anlatim": "Play your own short tune with the notes you know and the plectrum pattern."
      }
     }
    ]

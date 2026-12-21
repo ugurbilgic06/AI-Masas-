@@ -152,12 +152,35 @@ def tekrarla(s, n):
 
 
 DERSLER = []
+# Ekranda görünen ders metinlerinin İngilizcesi: araclar/dersler-en.json (Türkçe metin → İngilizce).
+# Türkçe bir metni değiştirince ya da eklerken buraya da yaz; eksik kalan metin uygulamada Türkçe görünür ve betik sonunda listelenir.
+# Hocanın ölçütü (kontrol) çevrilmez: hoca dersi Türkçe okur, öğrencinin dilinde konuşur.
+EN = json.loads((KOK / "araclar" / "dersler-en.json").read_text(encoding="utf-8"))
+EN_ALANLAR = ("baslik", "anlatim", "ipucu", "bak", "kurtarma")
+EN_EKSIK, EN_KULLANILAN = [], set()
+
+
+def ingilizce(metin):
+    if not metin:
+        return None
+    if metin not in EN:
+        EN_EKSIK.append(metin)
+        return None
+    EN_KULLANILAN.add(metin)
+    return EN[metin]
+
+
+def adim_en(a):
+    c = {k: ingilizce(a.get(k)) for k in EN_ALANLAR}
+    c["yer"] = ingilizce((a.get("hedef") or {}).get("yer"))
+    return {k: v for k, v in c.items() if v} or None
 
 
 def ders(enst, sira, baslik, en, alt, dk, adimlar):
     assert enst in ENST and ENST[enst]["katman"] == "tam", enst
-    DERSLER.append({"id": f"{enst}-{sira}", "enstruman": enst, "seviye": "Çırak", "sira": sira, "baslik": baslik, "en": en, "alt": alt, "dk": dk,
-                    "adimlar": [{k: v for k, v in a.items() if v is not None} for a in adimlar]})
+    DERSLER.append({"id": f"{enst}-{sira}", "enstruman": enst, "seviye": "Çırak", "sira": sira, "baslik": baslik, "en": en, "alt": alt,
+                    "alt_en": ingilizce(alt), "dk": dk,
+                    "adimlar": [{k: v for k, v in {**a, "en": adim_en(a)}.items() if v is not None} for a in adimlar]})
 
 
 ODE_1 = "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"
@@ -771,3 +794,10 @@ cikti = {
 from collections import Counter
 print(len(DERSLER), "ders,", sum(len(d["adimlar"]) for d in DERSLER), "adım;", dict(Counter(d["enstruman"] for d in DERSLER)))
 print(dict(Counter(a["tur"] for d in DERSLER for a in d["adimlar"])))
+if EN_EKSIK:
+    print(f"İngilizcesi eksik {len(set(EN_EKSIK))} metin (araclar/dersler-en.json'a ekle):")
+    for m in dict.fromkeys(EN_EKSIK):
+        print("  -", m)
+artan = [m for m in EN if m not in EN_KULLANILAN]
+if artan:
+    print(f"dersler-en.json'da artık kullanılmayan {len(artan)} metin var.")

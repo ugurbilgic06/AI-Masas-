@@ -234,6 +234,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.",
+   "n": "ekran: tasarim/bilesenler/DilDugmesi.svelte"
+  },
+  {
    "k": "Canlı hoca sürenin son 30 saniyesi.",
    "n": "ekran: ders/canli.svelte.ts"
   },
@@ -264,10 +268,6 @@
   {
    "k": "Ders bitti.",
    "n": "ekran: ders/canli.svelte.ts"
-  },
-  {
-   "k": "Ders metinlerinin İngilizcesi hazırlanıyor; canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.",
-   "n": "ekran: tasarim/bilesenler/DilDugmesi.svelte"
   },
   {
    "k": "Ders {0} · {1} · {2} dk",
@@ -935,7 +935,7 @@
   },
   {
    "k": "{0}. alıştırma: {1}",
-   "n": "{0} = i + 1; {1} = a.baslik · ekran: ekranlar/Ders.svelte"
+   "n": "{0} = i + 1; {1} = adimMetni(a, \"baslik\") · ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "{0}. tel",
