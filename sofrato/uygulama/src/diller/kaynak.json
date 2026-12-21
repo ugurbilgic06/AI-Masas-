@@ -10,10 +10,6 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "2. adım, toplam 2 adım",
-   "n": "ekran: ekranlar/Onay.svelte"
-  },
-  {
    "k": "20 dk ve altı",
    "n": "ekran: icerik/kesfet.ts"
   },
@@ -56,10 +52,6 @@
   {
    "k": "Aboneliğin bulundu, açılıyor…",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
-  },
-  {
-   "k": "Adım",
-   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Adım fotoğrafını büyüt",
@@ -515,7 +507,7 @@
   },
   {
    "k": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?",
@@ -675,7 +667,7 @@
   },
   {
    "k": "Devam et",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Devam etmek için iki kutuyu da işaretle.",
@@ -779,7 +771,7 @@
   },
   {
    "k": "Durdur",
-   "n": "ekran: paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
    "k": "Dünya mutfaklarından üç tarif pişir.",
@@ -1078,6 +1070,10 @@
    "n": "ekran: icerik/defter.ts"
   },
   {
+   "k": "Hangi malzemeler olmasın?",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
    "k": "Hangi yemeği pişireceğini seç.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -1107,7 +1103,7 @@
   },
   {
    "k": "Hepsi",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Hepsi hazır",
@@ -1163,7 +1159,7 @@
   },
   {
    "k": "Kalan süre {0}",
-   "n": "{0} = saat(Math.max(0, d.kalan)) · ekran: ekranlar/Canli.svelte"
+   "n": "{0} = kalanSure · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Kalan: {0} dk",
@@ -1442,6 +1438,10 @@
    "n": "ekran: ekranlar/Tarif.svelte, paneller/GunSecPaneli.svelte"
   },
   {
+   "k": "Merhaba, ben {0}. Birlikte pişirelim.",
+   "n": "{0} = sef.ad · ekran: ekranlar/Onay.svelte"
+  },
+  {
    "k": "Metrik",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1486,12 +1486,24 @@
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Mutfak profili",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
    "k": "Mutfak profilim",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Mutfakta ne kadar deneyimlisin?",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
    "k": "Mutfağa dön",
    "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Desen.svelte, ekranlar/Sor.svelte"
+  },
+  {
+   "k": "Mutfağa geç",
+   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Mutfağın ustası oldun. Afiyet olsun!",
@@ -1500,6 +1512,10 @@
   {
    "k": "Nasıl anlarsın?",
    "n": "ekran: paneller/AdimlarPaneli.svelte"
+  },
+  {
+   "k": "Nasıl besleniyorsun?",
+   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Nasıl oldu?",
@@ -1671,7 +1687,7 @@
   },
   {
    "k": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Restoranda yediğin ya da bir yerde gördüğün yemeğin fotoğrafını çek. Şef tarifini tahmin eder, seninle pişirir.",
@@ -1731,7 +1747,7 @@
   },
   {
    "k": "Sesini dinle",
-   "n": "ekran: paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
    "k": "Seviye",
@@ -1788,6 +1804,10 @@
   {
    "k": "Sohbet bitti. İstediğinde yeniden sorabilirsin.",
    "n": "ekran: ekranlar/Sor.svelte"
+  },
+  {
+   "k": "Son adım",
+   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Son adım tamam.",
@@ -1991,7 +2011,7 @@
   },
   {
    "k": "Tarifler aynı, anlatış farklı. Her şefin kendi sesi ve tarzı var.",
-   "n": "ekran: paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
    "k": "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?",
@@ -2674,6 +2694,10 @@
    "n": "{0} = i + 1 · ekran: ekranlar/Tarif.svelte"
   },
   {
+   "k": "{0}. adım, toplam {1} adım",
+   "n": "{0} = sira; {1} = toplam | {0} = adim - 1; {1} = 3 · ekran: ekranlar/Canli.svelte, ekranlar/Onay.svelte"
+  },
+  {
    "k": "{0}. adımdan devam et",
    "n": "{0} = sira + 1 · ekran: ekranlar/Tarif.svelte"
   },
@@ -2867,7 +2891,7 @@
   },
   {
    "k": "Şef anlatımını buna göre ayarlar.",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Onay.svelte"
   },
   {
    "k": "Şef bakar, uyarır, zamanı tutar.",
@@ -3071,7 +3095,7 @@
   },
   {
    "k": "Şefini seç",
-   "n": "ekran: paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
    "k": "Şefinle pişirmeye devam et.",
@@ -3106,12 +3130,20 @@
    "n": "ekran: ekranlar/Sor.svelte"
   },
   {
+   "k": "Şefle tanış",
+   "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
    "k": "Şefle toplam 60 dakika pişir.",
    "n": "ekran: icerik/defter.ts"
   },
   {
    "k": "Şefle {0} dakika pişirdin.",
    "n": "{0} = s.sureDk · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Şimdilik atla",
+   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Şimdilik değil",

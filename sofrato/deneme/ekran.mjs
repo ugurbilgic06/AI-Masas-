@@ -55,6 +55,9 @@ async function cek(page, ad) {
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await cek(page, "izin");
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  // İlk açılışın 3. ve 4. adımı: şef seçimi ve mutfak profili (rıza en sonda kaydedilir).
+  await page.getByRole("button", { name: /^Devam et$/ }).click();
+  await page.getByRole("button", { name: /^Mutfağa geç$/ }).click();
   await page.getByText("İLK DERS İÇİN").waitFor();
   await cek(page, "masa-ilk");
 

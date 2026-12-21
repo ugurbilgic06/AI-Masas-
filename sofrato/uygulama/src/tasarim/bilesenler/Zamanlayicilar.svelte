@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from "../../dil/dil";
   import { onDestroy } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
+  import { t } from "../../dil/dil";
   import type { Ders } from "../../ders/motor.svelte";
   import Simge from "./Simge.svelte";
 
@@ -10,16 +10,20 @@
 
   let onayId = $state<number | null>(null);
   let onaySaati: ReturnType<typeof setTimeout> | undefined;
-  let gecis = $derived(prefersReducedMotion.current ? 0 : 120);
+  let gecis = $derived(prefersReducedMotion.current ? 0 : 140);
 
   function sure(sn: number) {
     const dk = Math.floor(sn / 60);
     const ss = sn % 60;
+
     return `${String(dk).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
   }
 
   function onayiKapat() {
-    if (onaySaati !== undefined) clearTimeout(onaySaati);
+    if (onaySaati !== undefined) {
+      clearTimeout(onaySaati);
+    }
+
     onaySaati = undefined;
     onayId = null;
   }
@@ -46,13 +50,18 @@
   });
 
   onDestroy(() => {
-    if (onaySaati !== undefined) clearTimeout(onaySaati);
+    if (onaySaati !== undefined) {
+      clearTimeout(onaySaati);
+    }
   });
 </script>
 
 {#if d.zamanlayicilar.length}
   <div
-    class="zamanlayicilar"
+    class={[
+      "zamanlayicilar",
+      { kalabalik: d.zamanlayicilar.length > 2 }
+    ]}
     role="group"
     aria-label={t("Çalışan zamanlayıcılar")}
     transition:fade={{ duration: gecis }}
@@ -60,21 +69,37 @@
     {#each d.zamanlayicilar as z (z.id)}
       {const sn = $derived(Math.max(0, Math.ceil((z.bitis - d.simdi) / 1000)))}
       {const onay = $derived(onayId === z.id)}
+
       <button
         class={["zaman", { son: sn <= 60, onay }]}
         aria-label={onay
-          ? t("{0} zamanlayıcısını iptal etmek için tekrar dokun", z.etiket)
-          : t("{0}, {1} kaldı. İptal etmek için dokun", z.etiket, sure(sn))}
+          ? t(
+              "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+              z.etiket
+            )
+          : t(
+              "{0}, {1} kaldı. İptal etmek için dokun",
+              z.etiket,
+              sure(sn)
+            )}
         aria-pressed={onay}
         onclick={() => dokun(z.id)}
       >
-        <Simge
-          ad={onay ? "kapat" : "saat"}
-          boyut={22}
-          kalinlik={2}
-        />
-        <span class="zaman-etiket">{onay ? t("İptal?") : z.etiket}</span>
-        <span class="zaman-sure mono">{sure(sn)}</span>
+        <span class="zaman-simge" aria-hidden="true">
+          <Simge
+            ad={onay ? "kapat" : "saat"}
+            boyut={23}
+            kalinlik={2}
+          />
+        </span>
+
+        <span class="zaman-etiket">
+          {onay ? t("İptal?") : z.etiket}
+        </span>
+
+        <span class="zaman-sure mono" dir="ltr">
+          {sure(sn)}
+        </span>
       </button>
     {/each}
   </div>
@@ -82,99 +107,145 @@
 
 <style>
   .zamanlayicilar {
-    position: relative;
     display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    overflow-x: auto;
-    padding: 5px 12px 7px;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 12px;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
+    flex: none;
+    align-items: stretch;
+    gap: 8px;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block-start: 9px;
+    padding-block: 2px;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline proximity;
     scrollbar-width: none;
-    --odak: var(--kamera-vurgu);
-  }
-
-  .zamanlayicilar::-webkit-scrollbar {
-    display: none;
   }
 
   .zaman {
-    display: inline-flex;
-    flex: 0 0 auto;
+    display: grid;
+    flex: 0 0 clamp(146px, calc(50% - 4px), 210px);
+    grid-template-columns: 23px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 56px;
-    max-width: min(100%, 330px);
-    padding: 12px 16px;
+    column-gap: 10px;
+    row-gap: 2px;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 68px;
+    padding-block: 8px;
+    padding-inline: 12px;
     border: 1px solid var(--kamera-cizgi);
-    border-radius: 16px;
+    border-radius: 19px;
     background: var(--kamera-plaka);
     color: var(--kamera-yazi);
-    line-height: 1.2;
+    font-family: var(--govde);
+    text-align: start;
     scroll-snap-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: var(--saydam);
+  }
+
+  .zaman:only-child {
+    flex-basis: clamp(180px, 65%, 248px);
+  }
+
+  .kalabalik .zaman {
+    flex-basis: clamp(146px, 44%, 196px);
+  }
+
+  .zaman:focus-visible {
+    outline: 3px solid var(--odak);
+    outline-offset: -4px;
+  }
+
+  .zaman:active {
+    opacity: 0.84;
+  }
+
+  .zaman-simge {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    place-items: center;
+    color: var(--kamera-zaman);
   }
 
   .zaman-etiket {
-    min-width: 0;
-    max-width: 158px;
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
     overflow: hidden;
-    font-size: 16px;
-    font-weight: 610;
+    color: var(--kamera-yazi);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .zaman-sure {
-    flex-shrink: 0;
-    padding-inline-start: 10px;
-    border-inline-start: 1px solid var(--kamera-cizgi);
-    font-size: 22px;
-    font-weight: 730;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    color: var(--kamera-zaman);
+    font-family: var(--mono);
+    font-size: clamp(27px, 7.3vi, 32px);
+    font-weight: 800;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .zaman.son {
-    border-color: var(--kamera-zaman);
+    border-color: var(--kamera-tehlike);
   }
 
-  .son .zaman-sure {
-    color: var(--kamera-zaman);
+  .zaman.son .zaman-sure,
+  .zaman.son .zaman-simge {
+    color: var(--kamera-tehlike);
   }
 
   .zaman.onay {
-    border-color: var(--kamera-vurgu);
-    background: var(--kamera-tehlike);
-    color: var(--kamera-yazi);
+    border-color: var(--kamera-tehlike);
+    box-shadow: inset 0 0 0 1px var(--kamera-tehlike);
   }
 
-  .onay .zaman-etiket {
-    font-size: 18px;
-    font-weight: 730;
+  .zaman.onay .zaman-simge,
+  .zaman.onay .zaman-etiket {
+    color: var(--kamera-tehlike);
   }
 
-  .onay .zaman-sure {
-    border-color: var(--kamera-vurgu);
-    color: var(--kamera-yazi);
+  .zaman.onay .zaman-etiket {
+    font-weight: 800;
   }
 
-  @media (max-width: 355px) {
+  @media (height <= 760px) {
+    .zamanlayicilar {
+      margin-block-start: 6px;
+    }
+
     .zaman {
-      gap: 7px;
-      padding-inline: 12px;
+      min-block-size: 64px;
+      padding-block: 7px;
+    }
+  }
+
+  @media (width <= 365px) {
+    .zaman {
+      column-gap: 8px;
+      padding-inline: 10px;
     }
 
     .zaman-etiket {
-      max-width: 125px;
+      font-size: 14px;
     }
 
     .zaman-sure {
-      font-size: 20px;
+      font-size: 26px;
     }
   }
 </style>

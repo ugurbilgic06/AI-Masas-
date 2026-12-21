@@ -50,6 +50,9 @@ async function gir(page) {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  // İlk açılışın 3. ve 4. adımı: şef seçimi ve mutfak profili (rıza en sonda kaydedilir).
+  await page.getByRole("button", { name: /^Devam et$/ }).click();
+  await page.getByRole("button", { name: /^Mutfağa geç$/ }).click();
   await page.getByText("İLK DERS İÇİN").waitFor();
 }
 const cihazi = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("sofrato") || "{}").cihaz);
