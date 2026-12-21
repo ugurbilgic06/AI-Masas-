@@ -55,7 +55,7 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
 
-## Koçun hafızası ve kaldığı yerden devam (sunucu 0.3.0)
+## Koçun hafızası ve kaldığı yerden devam (sunucu 0.3.0, kabul 0.3.1)
 
 Mirac 21 Ara 2026 11.49 Amsterdam kartta "Evet, sunucuda kur" seçti (Gemini Live kullanan her uygulamada
 kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: hepsi sunucuda.
@@ -76,8 +76,17 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
   "Gelişimin" ekranı ve "Hafızamı sil" düğmesi için.
 - Temizlik: her dakika süresi geçen iz silinir; saatte bir (dakika 11) 180 günü geçen karne, izi bitmiş karnesiz
   kayıt ve 400 günü geçen "beni unut" işareti.
-- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (38 kontrol).
-- Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi; insanoku.com gizlilik sayfasına kısa cümle.
+- Kabul (0.3.1): 1.2.0'ın izin ekranı "yalnız prova süresi gibi kullanım bilgisi tutulur" diyor. Bu yüzden karne ve
+  hedef yalnız kullanıcı kabul edince yazılır. `hafiza_izin` (kim, zaman, kaynak: ses / uygulama) kaydı olmayan
+  telefonda koç ilk provanın başında bir kez sorar (`KOMUT.ilkIzin`): evet `hafiza(hatirla=true)` kabul kaydı yazar
+  ve o provanın karnesi saklanır; hayır `hatirla=false` ile "beni unut" gibi kapatır (iz de tutulmaz); yanıtsızsa
+  karne saklanmaz, yalnız yarım provanın 30 dk izi tutulur ve sonraki provada yine sorulur. Kabulsüz telefonda eski
+  karneler okunmaz. İzin ekranı hafızayı anlatan sayfa `izin=3` (`HAFIZA_IZIN_SURUM`) gönderirse sorulmaz; 1.2.0
+  (sayfa 0.3.2) göndermez. Canlıya `sunucu/goc-hafiza-izin.sql` bir kez uygulanır. Kabul kaydı, hafızası kalmayan
+  telefonda 180 gün sonra silinir.
+- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (59 kontrol).
+- Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi (koç sorar, evet dersen saklanır); insanoku.com gizlilik
+  sayfasına kısa cümleler.
 
 ## Uygulama sayfası ve köprü (web 0.2.1, 0.2.2 eklemeleri)
 

@@ -65,6 +65,7 @@ function oturum(ws) {
   let yanitta = false;
   let n = 0;
   let sonArac = false; // son öğe araç çıktısıysa (ör. "beni unut"), sıradaki yanıt araçsız bir onay olur
+  let sonHatirla = null; // son hafiza aracının hatirla değeri (onay cümlesi için)
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   gonder({ type: "session.created", session: { id: "sahte" } });
   gonder({ type: "openrouter.session.started" });
@@ -85,6 +86,7 @@ function oturum(ws) {
       gonder({ type: "response.output_audio.delta", delta: ses.subarray(i * adim, (i + 1) * adim).toString("base64") });
       await new Promise((c) => setTimeout(c, 120));
     }
+    if (arac && arac.ad === "hafiza") sonHatirla = !!arac.arg.hatirla;
     if (arac) gonder({ type: "response.function_call_arguments.done", name: arac.ad, call_id: "call_" + n, arguments: JSON.stringify(arac.arg) });
     gonder({ type: "response.output_audio.done" });
     gonder({ type: "response.done", response: { id, status: "completed", usage: { input_tokens: 1200, output_tokens: 300, input_token_details: { image_tokens: 258 * (say["input_video_buffer.append"] || 0) } } } });
@@ -116,7 +118,7 @@ function oturum(ws) {
       if (c && c.type === "input_text") {
         sonMetin = c.text;
         sonArac = false;
-        log("metin", c.text.slice(0, 200));
+        log("metin", c.text.slice(0, 400));
       } else if (x.item && x.item.type === "function_call_output") {
         sonArac = true;
         log("arac_cikti", x.item.output);
@@ -125,9 +127,14 @@ function oturum(ws) {
       const m = sonMetin;
       if (sonArac) {
         sonArac = false;
-        yanit("Tamam, bu telefondaki hafızamı sildim.");
-      } else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
+        yanit(sonHatirla ? "Tamam, seni hatırlayacağım. Telefonu göz hizasına koy, başlayalım." : "Tamam, bu telefondaki hafızamı sildim.");
+      }
+      // Koçun izin sorusu (ilk provada; komut "beni unut" sözünü de anar, o yüzden önce bakılır) ve kullanıcının yanıtı
+      else if (/prova notlarını|keep their practice notes/i.test(m)) yanit("Merhaba! Başlamadan sorayım: bir dahaki sefere seni hatırlamam için prova notlarını saklayayım mı?");
+      else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/beni yine hatırla|remember me again/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: true } });
+      else if (/^(evet|yes)\b/i.test(m.trim())) yanit("Harika.", { ad: "hafiza", arg: { hatirla: true } });
+      else if (/^(hayır|no)\b/i.test(m.trim())) yanit("Anladım.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt.", hedef: "Ocak başında iş görüşmesi" } });
       else if (/Nasıl görünüyorum|How do I look/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
       else if (/sessiz|quiet/i.test(m)) yanit("Hazır olduğunda devam edebilirsin.");

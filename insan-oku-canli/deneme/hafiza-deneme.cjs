@@ -1,8 +1,9 @@
-// Koçun hafızası uçtan uca deneme (0.3.0): yerel wrangler dev + sahte model + sahte RevenueCat.
+// Koçun hafızası uçtan uca deneme (0.3.1): yerel wrangler dev + sahte model + sahte RevenueCat.
 // NODE_PATH=<ws paketinin node_modules'u> node hafiza-deneme.cjs
 // Kod yolu (TEST01) ve uygulama yolu (Pro üye) ile: ilk prova, karne ve hedefin saklanması, ikinci provada hafıza,
 // kopan bağlantıda iz, 30 dk içinde dönüş, aynı provanın tek kayıt kalması, "beni unut", yeniden hatırla, API, iz temizliği,
-// en çok 10 prova, dakika düşümünün sürmesi.
+// en çok 10 prova, dakika düşümünün sürmesi. 0.3.1: karne yalnız kullanıcı kabul edince saklanır (koç ilk provada sorar;
+// "hayır" kapatır, yanıtsızsa karne saklanmaz ama yarım provanın izi tutulur; izin=3 gönderen sayfada sorulmaz).
 const WebSocket = require("ws");
 const { execFileSync } = require("child_process");
 const crypto = require("crypto");
@@ -41,9 +42,9 @@ const ayarSatiri = (satirlar) => {
 };
 const ilkMetin = (satirlar) => (satirlar.find((x) => x.startsWith("metin ")) || "").slice(6);
 
-function baglan({ cihaz, senaryo = "gorusme", devam = 0, uye = "", dil = "tr" }) {
+function baglan({ cihaz, senaryo = "gorusme", devam = 0, uye = "", dil = "tr", izin = null }) {
   const giris = uye ? `uye=${uye}` : "k=TEST01";
-  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${giris}&dil=${dil}&senaryo=${senaryo}&cihaz=${cihaz}&platform=web&surum=hafiza-deneme&devam=${devam}`);
+  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${giris}&dil=${dil}&senaryo=${senaryo}&cihaz=${cihaz}&platform=web&surum=hafiza-deneme&devam=${devam}${izin != null ? "&izin=" + izin : ""}`);
   const b = { ws, olaylar: [], kapandi: false };
   ws.on("message", (d) => {
     try { b.olaylar.push(JSON.parse(d.toString())); } catch {}
@@ -100,17 +101,31 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   console.log(await ayar({ uygulama_acik: "1", satis_acik: "1", kodlar: "TEST01:120:Yerel", rc_ios: "appl_yerel", ucretsiz_sn: "300" }));
   const A = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
 
-  // A) ilk prova: hafıza yok, K.ilk; karne ve hedef saklanır
+  // A0) ilk prova, kullanıcı izin sorusuna yanıt vermiyor: karne ekranda, hafızaya girmez
   let p = await prova({ cihaz: A }, { karne: true });
   let au = ayarSatiri(p.satirlar);
   yaz("ilk provada talimatta hafıza yok", au && !au.hafiza, au ? `talimat ${au.talimat_uzunluk} kr, araçlar ${au.araclar.join(",")}` : "session.update yok");
   yaz("hafiza aracı modele tanıtılıyor", au && au.araclar.includes("hafiza"));
-  yaz("ilk komut olağan selamlama", /Prova başladı\. Kullanıcıyı tek kısa/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 60));
+  yaz("ilk provada koç not tutmak için izin soruyor", /prova notlarını \(karne ve alıştırma; görüntü ve ses değil\) saklamanı ister mi/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 90));
   yaz("karne geldi", !!(p.karne && p.karne.karne && p.karne.karne.ozet));
   let g = await hafizaGet(A);
+  let satir = d1(`SELECT karne, hedef, iz FROM hafiza WHERE kim = '${kim(A)}'`);
+  yaz("yanıtsız provada karne ve hedef saklanmadı", g.ok && g.provalar.length === 0 && g.izin === null && satir.every((x) => x.karne === null && x.hedef === null && x.iz === null), JSON.stringify(satir));
+  yaz("yanıtsız provada kabul kaydı yok", d1(`SELECT COUNT(*) AS n FROM hafiza_izin WHERE kim = '${kim(A)}'`)[0].n === 0);
+
+  // A) ikinci prova: yine sorar, kullanıcı "evet" der; kabul kaydı, karne ve hedef saklanır
+  p = await prova({ cihaz: A }, { metin: "Evet, sakla.", karne: true });
+  yaz("yanıtsız kalan telefonda koç yine soruyor", /saklamanı ister mi/.test(ilkMetin(p.satirlar)));
+  const evetCikti = p.satirlar.find((x) => x.startsWith("arac_cikti ")) || "";
+  yaz("evet: hafiza aracı hatırlamayı açtı", /hatirlama_acik/.test(evetCikti), evetCikti.slice(0, 80));
+  yaz("evet: koç hatırlayacağını söyledi", /seni hatırlayacağım/.test(altyazi(p.b)), altyazi(p.b).slice(0, 80));
+  const izinSatiri = d1(`SELECT kaynak, zaman FROM hafiza_izin WHERE kim = '${kim(A)}'`);
+  yaz("kabul kaydı (ses) yazıldı", izinSatiri.length === 1 && izinSatiri[0].kaynak === "ses", JSON.stringify(izinSatiri));
+  g = await hafizaGet(A);
   yaz("karne ve hedef hafızada", g.ok && g.provalar.length === 1 && g.provalar[0].karne.ozet && g.provalar[0].hedef === "Ocak başında iş görüşmesi" && !g.kapali, JSON.stringify(g).slice(0, 160));
-  let satir = d1(`SELECT iz, iz_bitis, sure_sn, senaryo FROM hafiza WHERE kim = '${kim(A)}'`);
+  satir = d1(`SELECT iz, iz_bitis, sure_sn, senaryo FROM hafiza WHERE kim = '${kim(A)}' AND karne IS NOT NULL`);
   yaz("karnesi çıkan provanın izi yok", satir.length === 1 && satir[0].iz === null && satir[0].iz_bitis === null, JSON.stringify(satir));
+  yaz("API kabul tarihini veriyor", g.izin === izinSatiri[0].zaman);
 
   // B) ikinci prova: hafıza talimatta, açılış hafızalı
   p = await prova({ cihaz: A }, { karne: false });
@@ -159,12 +174,14 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   yaz("koç silindiğini söyledi", /hafızamı sildim/.test(altyazi(p.b)), altyazi(p.b).slice(-60));
   g = await hafizaGet(A);
   yaz("hafıza boş ve kapalı", g.ok && g.kapali && g.provalar.length === 0 && d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(A)}'`)[0].n === 0, JSON.stringify(g));
+  yaz("beni unut kabul kaydını da sildi", d1(`SELECT COUNT(*) AS n FROM hafiza_izin WHERE kim = '${kim(A)}'`)[0].n === 0);
   p = await prova({ cihaz: A }, { karne: true });
   au = ayarSatiri(p.satirlar);
   yaz("kapalıyken talimatta hafıza yok, olağan açılış", au && !au.hafiza && /Prova başladı\. Kullanıcıyı tek kısa/.test(ilkMetin(p.satirlar)));
   yaz("kapalıyken karne saklanmadı", d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(A)}'`)[0].n === 0);
   p = await prova({ cihaz: A }, { metin: "Kullanıcı diyor ki: beni yine hatırla", karne: true });
   yaz("yeniden hatırla aracı açtı, karne saklandı", /hatirlama_acik/.test(p.satirlar.join("\n")) && (await hafizaGet(A)).provalar.length === 1);
+  yaz("yeniden hatırla kabul kaydı yazdı", d1(`SELECT kaynak FROM hafiza_izin WHERE kim = '${kim(A)}'`).map((x) => x.kaynak).join() === "ses");
 
   // H) API: sil, kapat, aç, hatalı istekler
   let r = await hafizaPost({ cihaz: A, islem: "sil" });
@@ -173,7 +190,8 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   r = await hafizaPost({ cihaz: A, islem: "kapat" });
   yaz("API kapat", r.durum === 200 && (await hafizaGet(A)).kapali);
   r = await hafizaPost({ cihaz: A, islem: "ac" });
-  yaz("API aç", r.durum === 200 && !(await hafizaGet(A)).kapali);
+  g = await hafizaGet(A);
+  yaz("API aç (kabul kaydı: uygulama)", r.durum === 200 && !g.kapali && g.izin > 0 && d1(`SELECT kaynak FROM hafiza_izin WHERE kim = '${kim(A)}'`)[0].kaynak === "uygulama");
   yaz("API hatalı cihaz 400", (await fetch(`${TABAN}/api/hafiza?cihaz=x`)).status === 400);
   yaz("API hatalı işlem 400", (await hafizaPost({ cihaz: A, islem: "uc" })).durum === 400);
   const capr = await fetch(`${TABAN}/api/hafiza?cihaz=${A}`, { headers: { Origin: "capacitor://localhost" } });
@@ -185,6 +203,8 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   const B = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
   const eskiKarne = JSON.stringify({ ozet: "Eski prova.", iyi: ["a"], gelistir: ["b"], alistirma: "c" }).replace(/'/g, "''");
   const t = Date.now() - 20 * 86400e3;
+  const t0B = t;
+  d1(`INSERT INTO hafiza_izin (kim, zaman, kaynak) VALUES ('${kim(B)}', ${t0B}, 'ses')`);
   d1(`INSERT INTO hafiza (kim, zaman, son, parca, dil, senaryo, sure_sn, karne) VALUES ${Array.from({ length: 11 }, (_, i) => `('${kim(B)}', ${t + i * 3600e3}, ${t + i * 3600e3}, ${t + i * 3600e3}, 'tr', 'gorusme', 60, '${eskiKarne}')`).join(",")}`);
   p = await prova({ cihaz: B }, { karne: true });
   const n = d1(`SELECT COUNT(*) AS n, MIN(zaman) AS en_eski FROM hafiza WHERE kim = '${kim(B)}'`)[0];
@@ -196,7 +216,7 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   const C = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
   const hak = async () => (await fetch(`${TABAN}/api/hak?cihaz=${C}&uye=test-pro-aylik-0001&platform=ios&dil=tr`)).json();
   const once = await hak();
-  p = await prova({ cihaz: C, uye: "test-pro-aylik-0001" }, { karne: true, beklemeMs: 4000 });
+  p = await prova({ cihaz: C, uye: "test-pro-aylik-0001" }, { metin: "Evet", karne: true, beklemeMs: 4000 });
   const sonra = await hak();
   yaz("uygulama yolunda prova açıldı", !!p.hazir, p.durdu ? JSON.stringify(p.durdu) : "");
   yaz("dakika düşümü sürüyor", once.toplam_kalan_sn - sonra.toplam_kalan_sn >= 4, `${once.toplam_kalan_sn}→${sonra.toplam_kalan_sn}`);
@@ -208,9 +228,46 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   yaz("İngilizce hafıza metni", au && /^Memory \(from earlier practice/.test(au.hafiza_metin) && /Last report card:/.test(au.hafiza_metin), au ? au.hafiza_metin.slice(0, 90) : "");
   yaz("İngilizce açılış hafızalı", /has practiced on this phone before/.test(ilkMetin(p.satirlar)));
 
+  // M) "hayır": kapanır, karne saklanmaz, bir daha sorulmaz
+  const D = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  p = await prova({ cihaz: D }, { metin: "Hayır, saklama.", karne: true });
+  const hayirCikti = p.satirlar.find((x) => x.startsWith("arac_cikti ")) || "";
+  yaz("hayır: araç kapattı", /silindi_ve_kapandi/.test(hayirCikti), hayirCikti.slice(0, 60));
+  g = await hafizaGet(D);
+  yaz("hayır: karne saklanmadı, hafıza kapalı", g.kapali && g.provalar.length === 0 && d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(D)}'`)[0].n === 0);
+  p = await prova({ cihaz: D }, { kopar: true });
+  yaz("hayır diyene bir daha sorulmuyor", /Prova başladı\. Kullanıcıyı tek kısa cümleyle selamla\. Telefonu/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 70));
+  yaz("hayır diyenin kopan provası iz bırakmıyor", d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(D)}'`)[0].n === 0);
+
+  // N) izin ekranı hafızayı anlatan sayfa (izin=3): sorulmaz, karne saklanır
+  const E = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  p = await prova({ cihaz: E, izin: 3 }, { karne: true });
+  yaz("izin=3: koç sormuyor, olağan açılış", /Prova başladı\. Kullanıcıyı tek kısa cümleyle selamla\. Telefonu/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 70));
+  yaz("izin=3: karne saklandı", (await hafizaGet(E)).provalar.length === 1);
+  p = await prova({ cihaz: E, izin: 2 }, { kopar: true });
+  yaz("izin=2 sayfası, önceden kabulsüz: hafıza okunmuyor ve soruluyor", /saklamanı ister mi/.test(ilkMetin(p.satirlar)) && !(ayarSatiri(p.satirlar) || {}).son_karne);
+
+  // O) kabulsüz telefonda kopan prova: iz tutulur, yeniden bağlanmada ve dönüşte kullanılır, soru tekrarlanmaz
+  const F = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  p = await prova({ cihaz: F, senaryo: "satis" }, { kopar: true });
+  satir = d1(`SELECT iz, karne FROM hafiza WHERE kim = '${kim(F)}'`);
+  yaz("kabulsüz telefonda kopan provanın izi tutuldu", satir.length === 1 && satir[0].iz && !satir[0].karne, JSON.stringify(satir).slice(0, 100));
+  p = await prova({ cihaz: F, senaryo: "satis", devam: 1 }, { kopar: true });
+  au = ayarSatiri(p.satirlar);
+  yaz("kabulsüz telefonda yeniden bağlanma izi alıyor, sormuyor", au && au.yarim && /Bağlantı yenilendi/.test(ilkMetin(p.satirlar)));
+  p = await prova({ cihaz: F, senaryo: "satis" }, { karne: true });
+  yaz("kabulsüz telefonda 30 dk içinde dönüş kaldığı yerden, soru yok", /geri döndü/.test(ilkMetin(p.satirlar)) && !/saklamanı ister mi/.test(ilkMetin(p.satirlar)));
+  satir = d1(`SELECT iz, karne FROM hafiza WHERE kim = '${kim(F)}'`);
+  yaz("kabulsüz telefonda karneyle iz silindi, karne saklanmadı", satir.length === 1 && satir[0].iz === null && satir[0].karne === null, JSON.stringify(satir));
+  await bekle(500);
+  d1(`UPDATE hafiza SET son = ${Date.now() - 10 * 60e3} WHERE kim = '${kim(F)}'`);
+  // dakika 11 temizliği yerelde zamanla tetiklenmez; aynı sorguyu çalıştırıp sonucunu doğrula
+  d1(`DELETE FROM hafiza WHERE karne IS NULL AND iz IS NULL AND son < ${Date.now() - 5 * 60e3}`);
+  yaz("izsiz ve karnesiz kayıt temizlikte gidiyor", d1(`SELECT COUNT(*) AS n FROM hafiza WHERE kim = '${kim(F)}'`)[0].n === 0);
+
   // L) yönetim sayfası
   const yon = await (await fetch(`${TABAN}/yonetim?kod=yerel`)).text();
-  yaz("yönetim sayfasında hafıza satırı", /Koçun hafızası<\/h2><p>\d+ telefon/.test(yon), (yon.match(/Koçun hafızası<\/h2><p>[^<]*/) || [""])[0]);
+  yaz("yönetim sayfasında hafıza satırı", /Koçun hafızası<\/h2><p>\d+ telefon, \d+ kabul/.test(yon), (yon.match(/Koçun hafızası<\/h2><p>[^<]*/) || [""])[0]);
 
   const kalan = sonuc.filter((x) => x.startsWith("KALDI")).length;
   console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);

@@ -47,3 +47,5 @@ CREATE INDEX IF NOT EXISTS hafiza_zaman ON hafiza (zaman);
 CREATE INDEX IF NOT EXISTS hafiza_iz_bitis ON hafiza (iz_bitis);
 -- "Beni unut" diyen telefonlar: hafıza tutulmaz (400 gün).
 CREATE TABLE IF NOT EXISTS hafiza_kapali (kim TEXT PRIMARY KEY, zaman INTEGER);
+-- Hafızaya kabul (0.3.1): koçun sorusuna "evet" (ses), "beni yine hatırla" ya da uygulamadaki düğme (uygulama).
+CREATE TABLE IF NOT EXISTS hafiza_izin (kim TEXT PRIMARY KEY, zaman INTEGER NOT NULL, kaynak TEXT);

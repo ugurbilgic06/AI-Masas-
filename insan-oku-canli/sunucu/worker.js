@@ -2,9 +2,11 @@
 // Telefon (deneme sayfası ya da İnsan Oku uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live 1).
 // OpenRouter anahtarı yalnız burada durur, telefona gitmez. Kamera kareleri ve ses yalnız aktarılır, saklanmaz.
 // 0.3.0: koçun hafızası (Mirac 21 Ara 2026 kartı): karneler 180 gün, yarım kalan provanın izi 30 dk; "beni unut" siler.
+// 0.3.1: karneler yalnız kullanıcı kabul edince saklanır. 1.2.0 izin ekranı "yalnız kullanım bilgisi tutulur" dediği için
+//        koç ilk provada sesli sorar (evet: hafiza aracı hatirla=true). İzin ekranı hafızayı anlatan sayfa izin=3 gönderir.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.0";
+const SURUM = "0.3.1";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -108,7 +110,7 @@ Nasıl çalışırsın:
 - Görüntü net değilse, kullanıcı kadrajda değilse ya da ışık azsa bunu söyle ve düzeltmesini iste. Göremediğin bir şeyi uydurma; emin değilsen "buradan net göremiyorum" de.
 - "(Uygulama: ...)" ile başlayan mesajlar uygulamanın düğmelerinden gelir; kullanıcının sözü değildir, içindeki isteği yerine getir.
 - Bu telefondaki önceki provalardan bir hafızan olabilir (talimatın sonundaki "Hafıza" bölümü). Kullanıcı önceki provaları sorarsa oradan kısaca anlat. Hafızan yalnız karne notlarından ve kendi sözlerinden oluşur; kullanıcının yüzünü ya da sesini tanımazsın, sorulursa bunu söyle.
-- Kullanıcı seni hatırlamamanı ya da hafızanı silmeni isterse veya "beni unut" derse hafiza aracını hatirla=false ile çağır ve tek cümleyle silindiğini söyle. Yeniden hatırlamanı isterse hatirla=true ile çağır.
+- Kullanıcı seni hatırlamamanı ya da hafızanı silmeni isterse veya "beni unut" derse hafiza aracını hatirla=false ile çağır ve tek cümleyle silindiğini söyle. Yeniden hatırlamanı isterse hatirla=true ile çağır. Uygulama not tutmak için izin istemeni söylerse yalnız bir kez sor, ısrar etme; kullanıcı açıkça kabul etmeden hatirla=true ile çağırma.
 - Kullanıcıya "sen" diye hitap et, sıcak ve cesaretlendirici ol. Her zaman Türkçe konuş.
 
 Kesin kurallar:
@@ -129,7 +131,7 @@ How you work:
 - If the image is unclear, the user is out of frame or the light is low, say so and ask them to fix it. Never make up what you cannot see; if unsure, say "I can't see that clearly from here."
 - Messages that start with "(App: ...)" come from the app's buttons, not from the user's own words; do what they ask.
 - You may have a memory of earlier practices on this phone (the "Memory" section at the end of these instructions). If the user asks about earlier practices, summarize briefly from it. Your memory holds only report card notes and your own words; you do not recognize the user's face or voice, and say so if asked.
-- If the user asks you not to remember them or to delete your memory, or says "forget me", call the hafiza tool with hatirla=false and confirm in one sentence that it is deleted. If they ask you to remember again, call it with hatirla=true.
+- If the user asks you not to remember them or to delete your memory, or says "forget me", call the hafiza tool with hatirla=false and confirm in one sentence that it is deleted. If they ask you to remember again, call it with hatirla=true. If the app tells you to ask for permission to keep notes, ask only once and do not insist; never call it with hatirla=true unless the user clearly agrees.
 - Be warm and encouraging. Always speak English.
 
 Strict rules:
@@ -171,6 +173,7 @@ const KOMUT = {
   tr: {
     ilk: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     devam: "(Uygulama: Bağlantı yenilendi. Selamlama yapma; kaldığın yerden tek kısa cümleyle provaya devam et.)",
+    ilkIzin: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla ve başlamadan önce tek soru sor: bir dahaki provalarda onu hatırlayıp kaldığınız yerden sürebilmen için prova notlarını (karne ve alıştırma; görüntü ve ses değil) saklamanı ister mi? Notlar 180 gün durur, istediği an \"beni unut\" diyebilir. Yanıtını bekle. Açıkça evet derse hafiza aracını hatirla=true ile, hayır derse hatirla=false ile çağır; yanıtı net değilse aracı çağırma ve ısrar etme. Sonra telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste, bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     ilkHafiza: "(Uygulama: Prova başladı. Kullanıcı bu telefonda daha önce prova yaptı. Tek kısa cümleyle selamla ve hafızadan tek cümleyle geçen seferi hatırlat: üzerinde çalıştığınız davranış ya da önerdiğin alıştırma. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     donus: (dk) => `(Uygulama: Kullanıcı ${dk < 1 ? "az önce" : dk + " dakika önce"} yarıda kalan bu provaya geri döndü. Kendini yeniden tanıtma ve baştan başlama: tek kısa cümleyle tekrar hoş geldin de, kaldığınız yeri birkaç kelimeyle hatırlat ve oradan sür. Kullanıcı baştan başlamak isterse baştan başla.)`,
     kontrol: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı. Son karelere bak ve şu an gördüğünü kısaca değerlendir: duruş, kameraya bakış, eller ve yüz hareketleri. Bir iyi giden, bir geliştirilecek söyle ve en önemli ipucunu ekrana_yaz ile yaz. Görüntü net değilse söyle.)",
@@ -180,6 +183,7 @@ const KOMUT = {
   en: {
     ilk: "(App: The practice has started. Greet the user in one short sentence. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     devam: "(App: The connection was renewed. Do not greet again; continue the practice from where you left off in one short sentence.)",
+    ilkIzin: "(App: The practice has started. Greet the user in one short sentence and, before starting, ask one question: would they like you to keep their practice notes (report card and exercise, not video or voice) so you can remember them and carry on where you left off next time? The notes are kept for 180 days and they can say \"forget me\" at any time. Wait for the answer. If they clearly say yes, call the hafiza tool with hatirla=true; if they say no, call it with hatirla=false; if the answer is unclear, do not call it and do not insist. Then ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible, explain this practice in one sentence and start the first step.)",
     ilkHafiza: "(App: The practice has started. The user has practiced on this phone before. Greet them in one short sentence and recall last time in one sentence from your memory: the behavior you worked on or the exercise you suggested. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     donus: (dk) => `(App: The user has come back to this practice, which stopped ${dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk + " minutes"} ago. Do not introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you left off, and carry on. If they want to start over, start over.)`,
     kontrol: "(App: The user tapped \"How do I look?\". Look at the latest frames and briefly assess what you see now: posture, eye contact with the camera, hands and facial movements. Say one thing that works and one to improve, and put the most important tip on screen with ekrana_yaz. If the image is unclear, say so.)",
@@ -214,7 +218,7 @@ const ARACLAR = [
   {
     type: "function",
     name: "hafiza",
-    description: "Turns the coach's memory of this phone's practices off or on. Call with hatirla=false only when the user asks you not to remember them, to delete your memory or to forget them: this deletes the saved practice notes now and stops saving new ones. Call with hatirla=true only when they ask you to remember them again.",
+    description: "Turns the coach's memory of this phone's practices on or off. Call with hatirla=true only when the user clearly agrees to be remembered: they say yes when you ask whether to keep their practice notes, or they ask you to remember them again. Call with hatirla=false when they say no to that question, ask you not to remember them, ask you to delete your memory or to forget them: this deletes the saved practice notes now and stops saving new ones.",
     parameters: { type: "object", properties: { hatirla: { type: "boolean", description: "false: delete and stop remembering; true: remember again." } }, required: ["hatirla"] },
   },
 ];
@@ -344,11 +348,15 @@ function karneTemizle(a) {
 // kullanıcı bu sürede aynı provaya dönerse ya da bağlantı yenilenirse koç kaldığı yerden sürer. Görüntü, ses ve
 // kullanıcının sözleri hafızaya girmez. Anahtar, uygulamanın rastgele cihaz kimliğinin geri çevrilemez özetidir.
 // "Beni unut": hafiza aracı (hatirla=false) bu telefonun hafızasını siler ve yeni kaydı kapatır.
+// İzin (0.3.1): karne ve hedef yalnız kullanıcı kabul ettiyse yazılır (hafiza_izin; ya da izin ekranı hafızayı anlatıyorsa).
+// Kabul yoksa yalnız yarım kalan provanın 30 dk'lık izi tutulur; koç ilk provada sorar. "Hayır" "beni unut" gibi işler.
 // Bir prova tek kayıttır (kim, zaman): yeniden bağlanan ya da 30 dk içinde dönülen prova aynı kaydı sürdürür.
 const HAFIZA_GUN = 180;
 const HAFIZA_EN_COK = 10;
 const IZ_MS = 30 * 60e3;
 const IZ_SATIR = 6;
+// İzin ekranı hafızayı anlatan sayfa sürümü (uygulama bağlantıda izin=N gönderir). Daha eskiyse koç ilk provada sesli sorar.
+const HAFIZA_IZIN_SURUM = 3;
 const SENARYO_AD = {
   tr: { gorusme: "iş görüşmesi provası", sunum: "kısa sunum provası", tanisma: "ilk tanışma provası", zor: "zor konuşma provası", satis: "satış provası", serbest: "serbest prova" },
   en: { gorusme: "job interview practice", sunum: "short presentation practice", tanisma: "meeting someone new practice", zor: "difficult conversation practice", satis: "sales practice", serbest: "free practice" },
@@ -429,15 +437,18 @@ function hafizaMetni(dil, senaryo, karneli, hedefSatir, h, simdi) {
 // Prova başında: kapalı mı, yarım kalan prova var mı, önceki karneler. Hata olursa hafızasız sürülür (çağıran yakalar).
 async function hafizaHazirla(env, o, simdi) {
   const kim = await hafizaKimi(o.cihaz);
-  const h = { kim, kapali: false, zaman: simdi, parca: simdi, sureOnce: 0, yarim: false, yarimDk: 0, onceki: 0, iz: [], metin: "" };
-  const [kapali, r] = await env.DB.batch([
+  const h = { kim, kapali: false, izinli: false, sor: false, zaman: simdi, parca: simdi, sureOnce: 0, yarim: false, yarimDk: 0, onceki: 0, iz: [], metin: "" };
+  const [kapali, izin, r] = await env.DB.batch([
     env.DB.prepare("SELECT 1 AS k FROM hafiza_kapali WHERE kim = ?").bind(kim),
+    env.DB.prepare("SELECT 1 AS k FROM hafiza_izin WHERE kim = ?").bind(kim),
     env.DB.prepare("SELECT zaman, son, dil, senaryo, sure_sn, karne, hedef, iz, iz_bitis FROM hafiza WHERE kim = ? AND zaman > ? ORDER BY zaman DESC LIMIT 12").bind(kim, simdi - HAFIZA_GUN * 86400e3),
   ]);
   if ((kapali.results || []).length) {
     h.kapali = true;
     return h;
   }
+  h.izinli = o.izin >= HAFIZA_IZIN_SURUM || (izin.results || []).length > 0;
+  h.sor = !h.izinli;
   const liste = r.results || [];
   const y = liste.find((x) => !x.karne && x.iz && x.iz_bitis > simdi && x.senaryo === o.senaryo);
   if (y) {
@@ -449,12 +460,12 @@ async function hafizaHazirla(env, o, simdi) {
   }
   const karneli = [];
   for (const x of liste) {
-    if (x.zaman === h.zaman || !x.karne) continue;
+    if (!h.izinli || x.zaman === h.zaman || !x.karne) continue;
     const k = jsonAl(x.karne, null);
     if (k && k.ozet) karneli.push({ ...x, k });
   }
   h.onceki = karneli.length;
-  h.metin = hafizaMetni(o.dil, o.senaryo, karneli, liste.find((x) => x.hedef && x.zaman !== h.zaman) || null, h, simdi);
+  h.metin = hafizaMetni(o.dil, o.senaryo, karneli, (h.izinli && liste.find((x) => x.hedef && x.zaman !== h.zaman)) || null, h, simdi);
   return h;
 }
 
@@ -464,33 +475,42 @@ function hafizaIfadeleri(env, s, o, simdi) {
   const h = s.hafiza;
   if (!h || h.kapali || (!s.tur && !s.karneVeri)) return [];
   const sure = h.sureOnce + Math.round((simdi - s.basla) / 1000);
-  const karne = s.karneVeri ? JSON.stringify(s.karneVeri) : null;
-  const iz = !karne && s.iz.length ? JSON.stringify(s.iz.slice(-IZ_SATIR)) : null;
+  // Karnesi çıkan prova tamamdır: izi gerekmez. Karne ve hedef yalnız kullanıcı kabul ettiyse yazılır.
+  const tamam = s.karneVeri ? 1 : 0;
+  const karne = h.izinli && s.karneVeri ? JSON.stringify(s.karneVeri) : null;
+  const hedef = h.izinli ? s.hedef || null : null;
+  const iz = !tamam && s.iz.length ? JSON.stringify(s.iz.slice(-IZ_SATIR)) : null;
   return [
     env.DB.prepare(
-      `INSERT INTO hafiza (kim, zaman, son, parca, dil, senaryo, sure_sn, karne, hedef, iz, iz_bitis) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+      `INSERT INTO hafiza (kim, zaman, son, parca, dil, senaryo, sure_sn, karne, hedef, iz, iz_bitis) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
        ON CONFLICT(kim, zaman) DO UPDATE SET
          son = MAX(hafiza.son, excluded.son),
          sure_sn = MAX(hafiza.sure_sn, excluded.sure_sn),
          karne = COALESCE(excluded.karne, hafiza.karne),
          hedef = COALESCE(excluded.hedef, hafiza.hedef),
-         iz = CASE WHEN COALESCE(excluded.karne, hafiza.karne) IS NOT NULL THEN NULL WHEN excluded.parca >= hafiza.parca THEN excluded.iz ELSE hafiza.iz END,
-         iz_bitis = CASE WHEN COALESCE(excluded.karne, hafiza.karne) IS NOT NULL THEN NULL WHEN excluded.parca >= hafiza.parca THEN excluded.iz_bitis ELSE hafiza.iz_bitis END,
+         iz = CASE WHEN ?12 = 1 OR COALESCE(excluded.karne, hafiza.karne) IS NOT NULL THEN NULL WHEN excluded.parca >= hafiza.parca THEN excluded.iz ELSE hafiza.iz END,
+         iz_bitis = CASE WHEN ?12 = 1 OR COALESCE(excluded.karne, hafiza.karne) IS NOT NULL THEN NULL WHEN excluded.parca >= hafiza.parca THEN excluded.iz_bitis ELSE hafiza.iz_bitis END,
          parca = MAX(hafiza.parca, excluded.parca)`
-    ).bind(h.kim, h.zaman, simdi, h.parca, o.dil, o.senaryo, sure, karne, s.hedef || null, iz, iz ? simdi + IZ_MS : null),
+    ).bind(h.kim, h.zaman, simdi, h.parca, o.dil, o.senaryo, sure, karne, hedef, iz, iz ? simdi + IZ_MS : null, tamam),
     env.DB.prepare("DELETE FROM hafiza WHERE kim = ? AND zaman NOT IN (SELECT zaman FROM hafiza WHERE kim = ? ORDER BY zaman DESC LIMIT ?)").bind(h.kim, h.kim, HAFIZA_EN_COK),
   ];
 }
 
-// "Beni unut": hafıza silinir ve bu telefon için yeni kayıt tutulmaz (yalnız kimliğin özeti ve tarih durur, 400 gün).
+// "Beni unut" (ya da izin sorusuna "hayır"): hafıza silinir ve bu telefon için yeni kayıt tutulmaz (yalnız kimliğin özeti
+// ve tarih durur, 400 gün).
 async function hafizaKapat(env, kim) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM hafiza WHERE kim = ?").bind(kim),
+    env.DB.prepare("DELETE FROM hafiza_izin WHERE kim = ?").bind(kim),
     env.DB.prepare("INSERT INTO hafiza_kapali (kim, zaman) VALUES (?, ?) ON CONFLICT(kim) DO UPDATE SET zaman = excluded.zaman").bind(kim, Date.now()),
   ]);
 }
-async function hafizaAc(env, kim) {
-  await env.DB.prepare("DELETE FROM hafiza_kapali WHERE kim = ?").bind(kim).run();
+// Kullanıcının kabulü (koçun sorusuna "evet", "beni yine hatırla" ya da uygulamadaki düğme): kaynak ve tarih tutulur.
+async function hafizaAc(env, kim, kaynak) {
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM hafiza_kapali WHERE kim = ?").bind(kim),
+    env.DB.prepare("INSERT INTO hafiza_izin (kim, zaman, kaynak) VALUES (?, ?, ?) ON CONFLICT(kim) DO UPDATE SET zaman = excluded.zaman, kaynak = excluded.kaynak").bind(kim, Date.now(), kaynak),
+  ]);
 }
 
 async function ipKimligi(req, env) {
@@ -750,7 +770,8 @@ async function bildirimAl(req, env, url) {
 }
 
 // Koçun hafızası (uygulamanın "Gelişimin" ekranı ve "Hafızamı sil" düğmesi için; 1.2.1). Kimlik: cihaz kimliği.
-// GET: karnesi olan provalar (yeniden eskiye). POST {cihaz, islem}: sil (hafıza açık kalır), kapat (sil ve kaydetme), ac.
+// GET: karnesi olan provalar (yeniden eskiye), izin tarihi. POST {cihaz, islem}: sil (hafıza açık kalır), kapat (sil ve
+// kaydetme), ac (kullanıcının düğmeyle kabulü).
 async function hafizaApi(req, env, url) {
   if (!kokenUygun(req, url)) return json({ ok: false }, 403);
   let cihaz = url.searchParams.get("cihaz") || "";
@@ -766,16 +787,18 @@ async function hafizaApi(req, env, url) {
   if (req.method === "POST") {
     if (islem === "sil") await env.DB.prepare("DELETE FROM hafiza WHERE kim = ?").bind(kim).run();
     else if (islem === "kapat") await hafizaKapat(env, kim);
-    else if (islem === "ac") await hafizaAc(env, kim);
+    else if (islem === "ac") await hafizaAc(env, kim, "uygulama");
     else return json({ ok: false, kod: "islem" }, 400);
     return json({ ok: true, islem });
   }
-  const [kapali, r] = await env.DB.batch([
+  const [kapali, izin, r] = await env.DB.batch([
     env.DB.prepare("SELECT 1 AS k FROM hafiza_kapali WHERE kim = ?").bind(kim),
+    env.DB.prepare("SELECT zaman FROM hafiza_izin WHERE kim = ?").bind(kim),
     env.DB.prepare("SELECT zaman, son, dil, senaryo, sure_sn, karne, hedef FROM hafiza WHERE kim = ? AND karne IS NOT NULL ORDER BY zaman DESC LIMIT ?").bind(kim, HAFIZA_EN_COK),
   ]);
   const provalar = (r.results || []).map((x) => ({ zaman: x.zaman, son: x.son, dil: x.dil, senaryo: x.senaryo, sure_sn: x.sure_sn, karne: jsonAl(x.karne, null), hedef: x.hedef || null }));
-  return json({ ok: true, kapali: !!(kapali.results || []).length, provalar });
+  const iz0 = (izin.results || [])[0];
+  return json({ ok: true, kapali: !!(kapali.results || []).length, izin: iz0 ? iz0.zaman : null, provalar });
 }
 
 // ---------- ana giriş ----------
@@ -820,12 +843,14 @@ const ana = {
           env.DB.prepare("DELETE FROM hesap WHERE son < ? AND COALESCE(plan_bitis, 0) < ?").bind(simdi - 400 * 86400e3, simdi - 60 * 86400e3),
         ])
       );
-      // Hafıza: karne 180 gün; izi bitmiş, karnesiz prova kaydı tutulmaz; "beni unut" işareti 400 gün.
+      // Hafıza: karne 180 gün; izi bitmiş, karnesiz prova kaydı tutulmaz; "beni unut" işareti 400 gün; kabul kaydı,
+      // hafızası kalmayan telefonda 180 gün.
       ctx.waitUntil(
         env.DB.batch([
           env.DB.prepare("DELETE FROM hafiza WHERE zaman < ?").bind(simdi - HAFIZA_GUN * 86400e3),
           env.DB.prepare("DELETE FROM hafiza WHERE karne IS NULL AND iz IS NULL AND son < ?").bind(simdi - 5 * 60e3),
           env.DB.prepare("DELETE FROM hafiza_kapali WHERE zaman < ?").bind(simdi - 400 * 86400e3),
+          env.DB.prepare("DELETE FROM hafiza_izin WHERE zaman < ? AND kim NOT IN (SELECT kim FROM hafiza)").bind(simdi - HAFIZA_GUN * 86400e3),
         ]).catch((e) => console.log("hafiza temizlik", String(e)))
       );
     }
@@ -1166,6 +1191,8 @@ export class Oturum extends DurableObject {
       senaryo: SENARYO[q.get("senaryo")] ? q.get("senaryo") : "serbest",
       devam: q.get("devam") === "1",
       platform: temiz(q.get("platform") || "web", 20),
+      // Kullanıcının kabul ettiği izin ekranı sürümü (3 ve sonrası hafızayı anlatır). Göndermeyen sayfa 0 sayılır.
+      izin: Math.min(99, Math.max(0, parseInt(q.get("izin") || "0", 10) || 0)),
     };
     this.baslat(sunucu, o).catch((e) => {
       console.log("oturum hatasi", String((e && e.stack) || e));
@@ -1261,6 +1288,7 @@ export class Oturum extends DurableObject {
       s.hafiza = await hafizaHazirla(env, o, s.basla);
       s.iz = s.hafiza.iz.slice();
       s.olay.hafiza = s.hafiza.kapali ? "kapali" : s.hafiza.yarim ? "yarim" : s.hafiza.onceki ? "onceki" : "yok";
+      if (!s.hafiza.kapali) s.olay.hafiza_izin = s.hafiza.izinli ? 1 : 0;
     } catch (e) {
       console.log("hafiza oku", String(e));
       s.hafiza = null;
@@ -1320,12 +1348,16 @@ export class Oturum extends DurableObject {
       if (s.hafiza) {
         try {
           if (hatirla) {
-            await hafizaAc(env, s.hafiza.kim);
+            await hafizaAc(env, s.hafiza.kim, "ses");
             s.hafiza.kapali = false;
-            cikti = { durum: "hatirlama_acik" };
+            s.hafiza.izinli = true;
+            s.hafiza.sor = false;
+            cikti = { durum: "hatirlama_acik", aciklama: "Bu provanin karnesi ve sonrakiler saklanacak." };
           } else {
             await hafizaKapat(env, s.hafiza.kim);
             s.hafiza.kapali = true;
+            s.hafiza.izinli = false;
+            s.hafiza.sor = false;
             s.iz = [];
             s.karneVeri = null;
             s.hedef = null;
@@ -1347,7 +1379,8 @@ export class Oturum extends DurableObject {
       hazir = true;
       gonder({ type: "io.hazir", surum: SURUM, kalan_sn: izinliSn, kod_kalan_sn: izin.kalan_sn, etiket: izin.etiket || null, kare_ms: ayar.kare_ms, kare_px: ayar.kare_px, sessiz_durt_sn: ayar.sessiz_durt_sn, senaryo: o.senaryo, model: ayar.model });
       const h = s.hafiza && !s.hafiza.kapali ? s.hafiza : null;
-      istekGonder(o.devam ? K.devam : h && h.yarim ? K.donus(h.yarimDk) : h && h.onceki ? K.ilkHafiza : K.ilk);
+      // Kabul yoksa koç ilk provada not tutmak için sorar (yeniden bağlanmada ve yarım provaya dönüşte sormaz).
+      istekGonder(o.devam ? K.devam : h && h.yarim ? K.donus(h.yarimDk) : h && h.onceki ? K.ilkHafiza : h && h.sor ? K.ilkIzin : K.ilk);
     };
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
@@ -1708,7 +1741,7 @@ async function yonetim(req, env, url, ctx) {
     env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(sn), 0) AS sn, COALESCE(SUM(kalan_sn), 0) AS kalan FROM ek_paket WHERE ortam = 'PRODUCTION'").first(),
   ]);
   const hafizaOzet = await env.DB.prepare(
-    "SELECT (SELECT COUNT(DISTINCT kim) FROM hafiza) AS telefon, (SELECT COUNT(*) FROM hafiza WHERE karne IS NOT NULL) AS karne, (SELECT COUNT(*) FROM hafiza WHERE iz IS NOT NULL) AS yarim, (SELECT COUNT(*) FROM hafiza_kapali) AS kapali"
+    "SELECT (SELECT COUNT(DISTINCT kim) FROM hafiza) AS telefon, (SELECT COUNT(*) FROM hafiza WHERE karne IS NOT NULL) AS karne, (SELECT COUNT(*) FROM hafiza WHERE iz IS NOT NULL) AS yarim, (SELECT COUNT(*) FROM hafiza_kapali) AS kapali, (SELECT COUNT(*) FROM hafiza_izin) AS izin"
   ).first().catch(() => null);
   const zaman = (t) => new Date(t + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ");
   const kodlar = kodlariCoz(ayar.kodlar);
@@ -1743,7 +1776,7 @@ async function yonetim(req, env, url, ctx) {
 <p>${a.bagli ? `Bağlı ✓ (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.usage ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, anahtar sınırı: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}. Deneme tavanı: ${ayar.harcama_tavan_usd} USD.` : "Bağlı değil."}</p>
 <p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a></p>
 <h2>Bugün</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı prova, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk. Şu an açık: ${aktif.length}.</p>
-<h2>Koçun hafızası</h2><p>${hafizaOzet ? `${hafizaOzet.telefon} telefon, ${hafizaOzet.karne} karne, ${hafizaOzet.yarim} yarım prova izi, ${hafizaOzet.kapali} "beni unut".` : "Tablo yok (göç uygulanmadı)."}</p>
+<h2>Koçun hafızası</h2><p>${hafizaOzet ? `${hafizaOzet.telefon} telefon, ${hafizaOzet.izin} kabul, ${hafizaOzet.karne} karne, ${hafizaOzet.yarim} yarım prova izi, ${hafizaOzet.kapali} "beni unut" ya da "hayır".` : "Tablo yok (göç uygulanmadı)."}</p>
 <h2>Uygulama (son 30 gün)</h2>
 <p>Kodsuz giriş ${+ayar.uygulama_acik ? "açık" : "kapalı"}, ek paket satışı ${+ayar.satis_acik ? "açık" : "kapalı"}. Planlar: Pro ${ayar.pro_dk} dk, Ultra ${ayar.ultra_dk} dk, ücretsiz bir kez ${dk(ayar.ucretsiz_sn)} dk. Havuzlardan düşülen: ${havuzYazi || "yok"}. Satılan ek paket (gerçek ortam): ${ekOzet?.n || 0} adet, ${Math.round((ekOzet?.sn || 0) / 60)} dk, kalan ${Math.round((ekOzet?.kalan || 0) / 60)} dk.</p>
 ${uygSatir ? `<table><tr><th>Plan</th><th>Kişi</th><th>Oturum</th><th>Süre</th><th>Kişi başı süre</th><th>Maliyet $</th><th>Kişi başı $</th><th>Dakika başı $</th></tr>${uygSatir}</table>` : ""}
