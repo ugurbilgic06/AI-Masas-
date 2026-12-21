@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Cum se ține cuțitul",
+   "alt": "Prinde corect cuțitul, stabilizează tocătorul, protejează-ți degetele",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Cuțitul bucătarului",
+    "Tocător",
+    "Cârpă umedă"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "morcov",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "pentru exercițiu",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Stabilizează tocătorul",
+     "anlatim": "Pune o cârpă umedă sub tocător și așază tocătorul în fața ta, paralel cu marginea blatului. Nu trebuie să alunece când apeși pe el.",
+     "kontrol": "Tocătorul este stabil sau alunecă la apăsare?",
+     "bak": true
+    },
+    {
+     "baslik": "Prinde mânerul",
+     "anlatim": "Prinde lama chiar în fața mânerului între degetul mare și lateralul degetului arătător; celelalte trei degete strâng mânerul. Nu întinde arătătorul pe spatele lamei.",
+     "kontrol": "Degetul mare și arătătorul prind cele două părți ale lamei, iar restul degetelor țin mânerul?",
+     "hedef": "priza tip clește",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Mâna în formă de gheară",
+     "anlatim": "Îndoaie vârfurile degetelor de la cealaltă mână spre interior, cu unghiile îndreptate în jos. Partea laterală a lamei trebuie să se sprijine pe articulațiile degetelor; degetul mare rămâne în spatele celorlalte degete.",
+     "kontrol": "Vârfurile degetelor sunt îndoite spre interior și degetul mare este retras?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Creează o bază stabilă",
+     "anlatim": "Taie morcovul în două pe lungime și așază partea tăiată direct pe tocător. Leguma rotundă nu trebuie să se rostogolească pe tocător.",
+     "kontrol": "Morcovul stă nemișcat pe partea tăiată?",
+     "bak": true
+    },
+    {
+     "baslik": "Feliază prin legănare",
+     "anlatim": "Păstrează vârful cuțitului pe tocător și coboară mânerul în jos și înainte pentru a felia. Mâna-gheară se retrage puțin după fiecare tăietură. Precizia e pe primul loc, viteza vine mai târziu.",
+     "kontrol": "Vârful cuțitului se ridică de pe tocător sau feliile sunt aproximativ egale?",
+     "hedef": "20 de felii egale",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Arată rezultatul",
+     "anlatim": "Așază feliile una lângă alta pe tocător și arată-le de aproape la cameră.",
+     "kontrol": "Grosimea feliilor este uniformă?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nu încerca să prinzi un cuțit care cade; dă-te un pas înapoi.",
+    "Un cuțit ascuțit este mai sigur decât unul bont; cel bont alunecă.",
+    "Nu lăsa cuțitul în chiuveta cu apă și spumă; spală-l, usucă-l și pune-l la loc."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Tăierea julienne",
+   "alt": "Fâșii egale de legume, subțiri cât un băț de chibrit",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Cuțitul bucătarului",
+    "Tocător",
+    "Cârpă umedă",
+    "Curățător de legume"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "morcov",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "dovlecel",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "opțional",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Porționează",
+     "anlatim": "Curăță morcovul și taie-i ambele capete. Împarte-l în bucăți lungi de 5-6 centimetri.",
+     "kontrol": "Bucățile au aproximativ aceeași lungime?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Creează o suprafață plană",
+     "anlatim": "Taie o felie subțire de pe o parte a bucății pentru a obține o suprafață plană, apoi așaz-o pe acea parte pe tocător. Astfel nu se va mai rostogoli.",
+     "kontrol": "Bucata stă stabilă pe tocător fără să se clatine?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Feliază subțire",
+     "anlatim": "Folosind priza gheară, taie felii uniforme cu o grosime de 2-3 milimetri.",
+     "kontrol": "Feliile au 2-3 mm și sunt tăiate uniform?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Așază-le suprapuse",
+     "anlatim": "Suprapune câte trei-patru felii, aliniindu-le marginile.",
+     "kontrol": "Feliile suprapuse stau drept și stabil?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Taie bastonașe",
+     "anlatim": "Taie teancul pe lungime, tot la intervale de 2-3 milimetri, pentru a obține fâșii subțiri.",
+     "kontrol": "Bastonașele sunt uniforme și subțiri cât un băț de chibrit?",
+     "hedef": "bastonașe de 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Arată rezultatul",
+     "anlatim": "Răsfiră un pumn de bastonașe pe tocător și arată-le de aproape la cameră.",
+     "kontrol": "Grosimea și lungimea sunt uniforme?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nu întinde niciodată vârfurile degetelor în fața lamei.",
+    "Nu te forța să tai ultima bucățică rămasă; păstrează restul pentru o supă."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Sos béchamel",
+   "alt": "Mătăsos și fără cocoloașe: unt, făină și lapte",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Cratiță mică",
+    "Tel",
+    "Lingură de lemn"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "unt",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "făină",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "rasă",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "lapte",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "la temperatura camerei",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sare, piper negru, nucșoară",
+     "not": "după gust",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Topește untul",
+     "anlatim": "Pune cratița la foc mic spre mediu și topește untul. Lasă-l să facă spumă, dar fără să se rumenească.",
+     "kontrol": "Untul s-a topit și are o culoare deschisă?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Călește făina",
+     "anlatim": "Adaugă făina și călește-o timp de 1-2 minute, amestecând continuu cu lingura de lemn. Mirosul de făină crudă trebuie să dispară, iar culoarea să rămână deschisă.",
+     "kontrol": "Făina și untul au format o pastă omogenă, de culoare galben deschis?",
+     "hedef": "1-2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Adaugă laptele treptat",
+     "anlatim": "Toarnă o treime din lapte în timp ce amesteci energic cu telul. Când s-a îngroșat și a devenit neted, adaugă restul în două etape; bate bine cu telul de fiecare dată.",
+     "kontrol": "Sunt cocoloașe? Telul ajunge bine pe fundul și pe marginile cratiței?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Adu la consistența potrivită",
+     "anlatim": "Dă focul la mic și gătește timp de 3-4 minute, amestecând continuu. Sosul trebuie să îmbrace spatele lingurii.",
+     "kontrol": "Dacă tragi o linie cu degetul pe spatele lingurii, linia rămâne curată?",
+     "hedef": "3-4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Condimentează",
+     "anlatim": "Adaugă sare, piper negru și un praf de nucșoară, amestecă și gustă.",
+     "kontrol": "Este suficient de sărat?"
+    },
+    {
+     "baslik": "Arată consistența",
+     "anlatim": "Ia puțin sos cu lingura și lasă-l să curgă încet înapoi; arată consistența la cameră.",
+     "kontrol": "Sosul curge lucios și neted, fără cocoloașe?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Sosul béchamel clocotit stropește; ține fața departe de cratiță și amestecă folosind o lingură cu mâner lung."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Frământarea aluatului",
+   "alt": "Frământă aluatul dospit cu mâna, treci testul ferestrei",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Bol încăpător",
+    "Blat de lucru sau un tocător mare",
+    "Racletă pentru aluat (dacă ai)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "făină",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "apă călduță",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "drojdie uscată",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sare",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "ulei de măsline",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Adună ingredientele",
+     "anlatim": "Amestecă făina, drojdia și sarea în bol. Adaugă apa și uleiul, apoi adună totul cu mâna până când nu mai rămâne făină uscată.",
+     "kontrol": "A mai rămas făină uscată în bol?",
+     "bak": true
+    },
+    {
+     "baslik": "Treci pe blatul de lucru",
+     "anlatim": "Scoate aluatul pe blatul de lucru. Începe fără să presari făină; este normal să fie lipicios în primele minute.",
+     "kontrol": "Este aluatul pe blat, mâinile sunt gata?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Împinge, împăturește, rotește",
+     "anlatim": "Împinge aluatul înainte cu podul palmei, împăturește-l înapoi și rotește-l un sfert de tură. Continuă în acest ritm, folosindu-te de greutatea brațului.",
+     "kontrol": "Împingi cu podul palmei sau cu vârfurile degetelor? Este aluatul împăturit și rotit de fiecare dată?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Testul ferestrei",
+     "anlatim": "Rupe o bucățică de mărimea unei nuci și întinde-o încet cu degetele. Dacă se subțiază atât de mult încât trece lumina prin ea fără să se rupă, aluatul este gata.",
+     "kontrol": "Se transformă bucățica într-o membrană subțire fără să se rupă?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Formează o bilă",
+     "anlatim": "Dă aluatului forma unei bile netede, adunând marginile dedesubt. Pune-o într-un bol uns cu ulei, acoperă și lasă la dospit într-un loc călduț până își dublează volumul.",
+     "kontrol": "Suprafața aluatului este netedă și întinsă?",
+     "hedef": "dublul volumului (aprox. 1 oră)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Aranjarea în farfurie",
+   "alt": "O farfurie elegantă cu volum, culoare și spațiu liber",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "O farfurie întinsă, mare și simplă",
+    "Lingură",
+    "Șervețele de hârtie",
+    "Clește sau furculiță"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "pui sau cartofi",
+     "not": "gătite; e bun orice ai gătit acasă",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "pătrunjel sau mărar",
+     "not": "câteva fire",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "iaurt",
+     "not": "opțional; pentru sos",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Alege farfuria",
+     "anlatim": "Alege o farfurie mare, întinsă și simplă, potrivită preparatului. Aproximativ o treime din farfurie ar trebui să rămână liberă.",
+     "kontrol": "Este farfuria curată și suficient de mare pentru mâncare?",
+     "bak": true
+    },
+    {
+     "baslik": "Așază elementul principal",
+     "anlatim": "Pune elementul principal puțin în fața centrului farfuriei, pe partea orientată spre tine. Nu-l lăsa să se sprijine de marginea farfuriei.",
+     "kontrol": "Este elementul principal în față, fără să atingă marginea?",
+     "bak": true
+    },
+    {
+     "baslik": "Dă volum",
+     "anlatim": "Așază orezul sau piureul cu lingura într-o moviliță compactă și sprijină elementul principal de ea. Înălțimea dă viață farfuriei.",
+     "kontrol": "Există volum în farfurie sau este totul plat?",
+     "bak": true
+    },
+    {
+     "baslik": "Culoare și număr impar",
+     "anlatim": "Așază legumele sau garnitura în număr impar, trei sau cinci bucăți. Pune verdeața chiar la final, în cantitate mică și folosind o plantă aromatică potrivită preparatului.",
+     "kontrol": "Există un echilibru de culori? Garnitura este în număr impar?",
+     "bak": true
+    },
+    {
+     "baslik": "Toarnă sosul cu atenție",
+     "anlatim": "Nu turna sosul direct peste mâncare. Pune o picătură generoasă alături și întinde-o ușor cu dosul lingurii sau creează un strat subțire dedesubt.",
+     "kontrol": "Sosul este împrăștiat sau pus cu grijă?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Curăță marginea și prezintă",
+     "anlatim": "Șterge marginea farfuriei cu un șervețel de hârtie umezit. Arată farfuria camerei, ușor de sus și din față.",
+     "kontrol": "Sunt marginile curate? Are farfuria spațiu liber să respire?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Rețeta ta",
    "alt": "Spune ce gătești, iar chef-ul îți va fi alături",

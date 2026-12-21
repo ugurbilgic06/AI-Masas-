@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Como segurar a faca",
+   "alt": "Segure a faca do jeito certo, firme a tábua e proteja os dedos",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Faca de chef",
+    "Tábua de corte",
+    "Pano úmido"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "cenoura",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "para praticar",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Firme a tábua",
+     "anlatim": "Coloque um pano úmido sob a tábua e posicione-a à sua frente, paralela à borda da bancada. Ela não deve escorregar quando pressionada.",
+     "kontrol": "A tábua está firme ou escorrega quando você pressiona?",
+     "bak": true
+    },
+    {
+     "baslik": "Segure o cabo",
+     "anlatim": "Com a mão que segura a faca, aperte as duas laterais da lâmina logo à frente do cabo com o polegar e a lateral do dedo indicador; envolva o cabo com os outros três dedos. Não estenda o indicador sobre a lombada da faca.",
+     "kontrol": "O polegar e o indicador estão nas duas laterais da lâmina e os outros dedos envolvem o cabo?",
+     "hedef": "empunhadura em pinça",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "A mão em garra",
+     "anlatim": "Curve as pontas dos dedos da outra mão para dentro, com as unhas apontadas para baixo. Apoie a lateral da lâmina nas articulações dos dedos; mantenha o polegar escondido atrás dos outros dedos.",
+     "kontrol": "As pontas dos dedos estão curvadas para dentro e o polegar está protegido atrás?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Crie uma base estável",
+     "anlatim": "Corte a cenoura ao meio no sentido do comprimento e apoie o lado plano na tábua. Legumes arredondados não devem rolar na tábua.",
+     "kontrol": "A cenoura está firme apoiada sobre o lado plano?",
+     "bak": true
+    },
+    {
+     "baslik": "Fatie em movimento de gangorra",
+     "anlatim": "Mantenha a ponta da faca na tábua e fatie descendo o cabo para baixo e para a frente. A mão em garra se afasta um pouco a cada corte. Priorize a uniformidade; a velocidade vem com o tempo.",
+     "kontrol": "A ponta da faca sai da tábua ou as fatias estão mais ou menos iguais?",
+     "hedef": "20 fatias iguais",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Mostre o resultado",
+     "anlatim": "Disponha as fatias lado a lado na tábua e mostre de perto para a câmera.",
+     "kontrol": "A espessura das fatias está uniforme?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Não tente segurar uma faca que estiver caindo; afaste-se.",
+    "Uma faca afiada é mais segura do que uma faca cega; facas cegas escorregam.",
+    "Não deixe a faca dentro da água com sabão; lave, seque e guarde no lugar."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Corte julienne",
+   "alt": "Bastonetes de legumes uniformes, na espessura de fósforos",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Faca de chef",
+    "Tábua de corte",
+    "Pano úmido",
+    "Descascador de legumes"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "cenoura",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "abobrinha",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "opcional",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Corte no comprimento",
+     "anlatim": "Descasque a cenoura e descarte as duas pontas. Corte em pedaços de 5 a 6 cm de comprimento.",
+     "kontrol": "Os pedaços estão mais ou menos do mesmo tamanho?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Crie um lado plano",
+     "anlatim": "Corte uma fatia fina de uma das laterais do pedaço para criar uma superfície reta e apoie essa parte na tábua. Assim, ele não vai mais rolar.",
+     "kontrol": "O pedaço está firme na tábua sem balançar?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Fatie fininho",
+     "anlatim": "Usando a mão em garra, corte fatias uniformes de 2 a 3 milímetros de espessura.",
+     "kontrol": "As fatias têm de 2 a 3 mm e a espessura está uniforme?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Empilhe as fatias",
+     "anlatim": "Empilhe três ou quatro fatias, alinhando bem as bordas.",
+     "kontrol": "A pilha está reta e estável?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Corte em bastonetes",
+     "anlatim": "Corte a pilha no sentido do comprimento com intervalos de 2 a 3 milímetros, formando bastonetes finos.",
+     "kontrol": "Os bastonetes estão uniformes e com a espessura de fósforos?",
+     "hedef": "bastonetes de 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Mostre o resultado",
+     "anlatim": "Espalhe um punhado de bastonetes na tábua e mostre de perto para a câmera.",
+     "kontrol": "A espessura e o comprimento estão uniformes?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nunca deixe as pontas dos dedos à frente da lâmina da faca.",
+    "Não tente forçar o corte do último pedacinho que sobrar; guarde as aparas para uma sopa."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Molho bechamel",
+   "alt": "Sedoso e sem grumos: manteiga, farinha de trigo e leite",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Panela pequena",
+    "Batedor de arame (fouet)",
+    "Colher de pau"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "manteiga",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "farinha de trigo",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "rasa",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "leite",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "em temperatura ambiente",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sal, pimenta-do-reino, noz-moscada",
+     "not": "a gosto",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Derreta a manteiga",
+     "anlatim": "Coloque a panela em fogo baixo a médio e derreta a manteiga. Deixe espumar, mas sem dourar.",
+     "kontrol": "A manteiga derreteu e continua clara?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Doure a farinha",
+     "anlatim": "Adicione a farinha de trigo e cozinhe por 1 a 2 minutos, mexendo sempre com uma colher de pau. O cheiro de farinha crua deve sumir, mantendo uma cor clara.",
+     "kontrol": "A farinha e a manteiga viraram uma pastinha homogênea de cor amarelo-clara?",
+     "hedef": "1-2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Adicione o leite aos poucos",
+     "anlatim": "Adicione um terço do leite enquanto mexe vigorosamente com o batedor de arame. Quando engrossar e ficar liso, adicione o restante em duas etapas, batendo muito bem a cada adição.",
+     "kontrol": "Há algum grumo? O batedor está alcançando o fundo e os cantos da panela?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Chegue ao ponto",
+     "anlatim": "Abaixe o fogo e cozinhe por 3 a 4 minutos, mexendo sempre. O molho deve cobrir as costas da colher.",
+     "kontrol": "Ao passar o dedo nas costas da colher, a linha se mantém sem fechar?",
+     "hedef": "3-4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Tempere",
+     "anlatim": "Adicione sal, pimenta-do-reino e uma pitada de noz-moscada, misture bem e prove.",
+     "kontrol": "O sal está no ponto?"
+    },
+    {
+     "baslik": "Mostre a textura",
+     "anlatim": "Pegue um pouco do molho com a colher e deixe escorrer devagar; mostre o caimento para a câmera.",
+     "kontrol": "O molho escorre brilhante e aveludado, sem nenhum grumo?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "O bechamel fervente espirra; mantenha o rosto longe da panela e use uma colher de cabo longo para mexer."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Sovar a massa",
+   "alt": "Sove a massa de fermento biológico à mão e passe no teste do ponto de véu",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Tigela grande",
+    "Bancada ou tábua grande",
+    "Espátula de padeiro (se tiver)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "farinha de trigo",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "água morna",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "fermento biológico seco",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sal",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "azeite de oliva",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Junte os ingredientes",
+     "anlatim": "Misture a farinha, o fermento e o sal na tigela. Adicione a água e o azeite, juntando tudo com as mãos até não sobrar farinha seca.",
+     "kontrol": "Ainda sobrou farinha seca na tigela?",
+     "bak": true
+    },
+    {
+     "baslik": "Passe para a bancada",
+     "anlatim": "Transfira a massa para a bancada. Comece sem polvilhar farinha; é normal grudar nos primeiros minutos.",
+     "kontrol": "A massa está na bancada e as mãos estão prontas?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Empurre, dobre, gire",
+     "anlatim": "Empurre a massa para a frente com a base da palma da mão, dobre de volta e gire um quarto de volta. Mantenha esse ritmo usando o peso dos braços.",
+     "kontrol": "Você está empurrando com a base da palma ou com a ponta dos dedos? A massa é dobrada e girada a cada movimento?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Teste do ponto de véu",
+     "anlatim": "Tire um pedaço do tamanho de uma noz e estique devagar com os dedos. Se afinar a ponto de deixar a luz passar sem rasgar, a massa está pronta.",
+     "kontrol": "O pedaço forma uma película fina sem rasgar?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Boleie a massa",
+     "anlatim": "Puxe as bordas para baixo, formando uma bola lisa com a massa. Coloque em uma tigela untada, cubra e deixe fermentar em local morno até dobrar de tamanho.",
+     "kontrol": "A superfície da massa está lisa e firme?",
+     "hedef": "dobrar de tamanho (cerca de 1 hora)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Montagem do prato",
+   "alt": "Um prato elegante com altura, cor e espaço negativo",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Prato grande, raso e simples",
+    "Colher",
+    "Papel-toalha",
+    "Pegador ou garfo"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "frango ou batatas",
+     "not": "cozidos; o que você tiver preparado em casa serve",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "salsinha ou endro",
+     "not": "alguns ramos",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "iogurte",
+     "not": "opcional; para o molho",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Escolha o prato",
+     "anlatim": "Escolha um prato grande, raso e liso, proporcional à comida. Cerca de um terço do prato deve ficar livre.",
+     "kontrol": "O prato está limpo e é grande o suficiente para a comida?",
+     "bak": true
+    },
+    {
+     "baslik": "Posicione o elemento principal",
+     "anlatim": "Coloque o elemento principal um pouco à frente do centro do prato, virado para você. Não encoste na borda.",
+     "kontrol": "O elemento principal está à frente e sem encostar na borda?",
+     "bak": true
+    },
+    {
+     "baslik": "Dê altura",
+     "anlatim": "Faça uma base compacta com o arroz ou purê usando a colher e apoie o elemento principal nela. A altura dá vida ao prato.",
+     "kontrol": "O prato tem altura ou está tudo espalhado e plano?",
+     "bak": true
+    },
+    {
+     "baslik": "Cor e números ímpares",
+     "anlatim": "Disponha os legumes ou guarnições em números ímpares, três ou cinco pedaços. Finalize com as ervas frescas por último, em pouca quantidade e que combinem com a receita.",
+     "kontrol": "As cores estão equilibradas e a guarnição está em número ímpar?",
+     "bak": true
+    },
+    {
+     "baslik": "Coloque o molho com precisão",
+     "anlatim": "Não despeje o molho sobre a comida. Com as costas da colher, faça uma gota ao lado e puxe para criar um traço, ou faça uma cama fina por baixo.",
+     "kontrol": "O molho ficou espalhado sem rumo ou aplicado com precisão?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Limpe as bordas e apresente",
+     "anlatim": "Limpe a borda do prato com um papel-toalha úmido. Mostre o prato para a câmera levemente de cima e de frente.",
+     "kontrol": "As bordas estão limpas e o prato tem espaço para respirar?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Cozinhe à vontade",
    "alt": "Conte o que está preparando e tenha o chef ao seu lado",

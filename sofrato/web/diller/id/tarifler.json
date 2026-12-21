@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Cara memegang pisau",
+   "alt": "Genggam pisau dengan benar, stabilkan talenan, lindungi jari-jarimu",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pisau koki (chef's knife)",
+    "Talenan",
+    "Kain lap lembap"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "wortel",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "untuk latihan",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Stabilkan talenan",
+     "anlatim": "Letakkan kain lap lembap di bawah talenan, posisikan talenan sejajar dengan tepi meja dapur di depanmu. Talenan tidak boleh bergeser saat ditekan.",
+     "kontrol": "Apakah talenan sudah stabil dan tidak bergeser saat ditekan?",
+     "bak": true
+    },
+    {
+     "baslik": "Genggam gagang pisau",
+     "anlatim": "Jepit kedua sisi bilah pisau tepat di depan gagang menggunakan ibu jari dan sisi samping jari telunjuk; lingkarkan tiga jari lainnya di sekeliling gagang. Jangan luruskan jari telunjuk di atas punggung pisau.",
+     "kontrol": "Apakah ibu jari dan jari telunjuk berada di kedua sisi bilah, dan jari lainnya menggenggam gagang?",
+     "hedef": "pegangan jepit (pinch grip)",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Tangan cakar",
+     "anlatim": "Tekuk ujung jari-jari tanganmu yang lain ke arah dalam, dengan kuku menghadap ke bawah. Sandarkan sisi bilah pisau pada ruas jari-jarimu; pastikan ibu jari tetap berada di belakang jari-jari lainnya.",
+     "kontrol": "Apakah ujung jari melengkung ke dalam dan ibu jari berada di belakang?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Buat dasar yang stabil",
+     "anlatim": "Belah wortel membujur menjadi dua bagian, letakkan sisi datarnya di atas talenan. Sayuran bundar tidak boleh menggelinding di atas talenan.",
+     "kontrol": "Apakah wortel bertumpu kokoh pada sisi datarnya?",
+     "bak": true
+    },
+    {
+     "baslik": "Iris dengan gerakan mengayun",
+     "anlatim": "Biarkan ujung pisau tetap menyentuh talenan, iris dengan menggerakkan gagang ke bawah dan ke depan. Tarik tangan cakar sedikit ke belakang setiap kali memotong. Utamakan konsistensi, kecepatan akan menyusul.",
+     "kontrol": "Apakah ujung pisau tetap menempel di talenan, dan apakah hasil irisan ukurannya cukup seragam?",
+     "hedef": "20 irisan seragam",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Tunjukkan hasilnya",
+     "anlatim": "Susun irisan wortel berdampingan di atas talenan dan perlihatkan dari dekat ke arah kamera.",
+     "kontrol": "Apakah ketebalan irisannya seragam?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Jangan pernah mencoba menangkap pisau yang jatuh; segera melangkah mundur.",
+    "Pisau tajam jauh lebih aman daripada pisau tumpul; pisau tumpul mudah tergelincir.",
+    "Jangan tinggalkan pisau di dalam air bersabun; langsung cuci, keringkan, dan simpan di tempatnya."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Potongan julienne",
+   "alt": "Potongan stik sayuran tipis dan seragam seukuran korek api",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pisau koki (chef's knife)",
+    "Talenan",
+    "Kain lap lembap",
+    "Pengupas sayur (peeler)"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "wortel",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "zucchini",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "opsional",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ukur panjangnya",
+     "anlatim": "Kupas wortel dan buang kedua ujungnya. Potong menjadi bagian-bagian sepanjang 5-6 cm.",
+     "kontrol": "Apakah potongan-potongannya memiliki panjang yang hampir sama?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Buat sisi datar",
+     "anlatim": "Potong sedikit salah satu sisi wortel untuk membuat permukaan yang rata, lalu letakkan sisi rata tersebut di atas talenan. Sekarang sayuran tidak akan menggelinding.",
+     "kontrol": "Apakah potongan wortel berdiri stabil di atas talenan tanpa goyah?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Iris tipis",
+     "anlatim": "Gunakan teknik tangan cakar untuk memotong lembaran tipis yang seragam dengan ketebalan 2-3 milimeter.",
+     "kontrol": "Apakah ketebalannya 2-3 mm dan seragam?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Tumpuk rapi",
+     "anlatim": "Tumpuk tiga hingga empat lembaran wortel secara rapi dengan tepi yang sejajar.",
+     "kontrol": "Apakah tumpukannya rapi dan stabil?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Potong menjadi stik",
+     "anlatim": "Potong tumpukan tersebut secara memanjang dengan jarak 2-3 milimeter untuk menghasilkan stik tipis.",
+     "kontrol": "Apakah stik wortel berukuran tipis merata seukuran batang korek api?",
+     "hedef": "stik 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Tunjukkan hasilnya",
+     "anlatim": "Sebarkan segenggam stik wortel di atas talenan dan tunjukkan dari dekat ke arah kamera.",
+     "kontrol": "Apakah ketebalan dan panjangnya seragam?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Jangan pernah memposisikan ujung jari di depan jalur bilah pisau.",
+    "Jangan memaksakan memotong potongan kecil yang tersisa; simpan sisanya untuk kaldu atau sup."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Saus béchamel",
+   "alt": "Lembut sehalus sutra tanpa gumpalan: mentega, tepung terigu, dan susu",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Panci kecil (saucepan)",
+    "Kocokan kawat (whisk)",
+    "Sendok kayu"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mentega",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "tepung terigu",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "peres",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "susu",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "suhu ruang",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "garam, lada hitam, pala",
+     "not": "secukupnya",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Lelehkan mentega",
+     "anlatim": "Letakkan panci di atas api kecil-sedang, lalu lelehkan mentega. Biarkan berbusa tetapi jangan sampai warnanya kecokelatan.",
+     "kontrol": "Apakah mentega sudah leleh sempurna dan warnanya tetap terang?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Masak tepung",
+     "anlatim": "Masukkan tepung terigu, masak selama 1-2 menit sambil diaduk terus dengan sendok kayu. Bau langu tepung harus hilang, tetapi warnanya tetap terang.",
+     "kontrol": "Apakah tepung dan mentega menjadi pasta yang lembut dengan warna kuning pucat?",
+     "hedef": "1-2 mnt",
+     "bak": true
+    },
+    {
+     "baslik": "Tuang susu bertahap",
+     "anlatim": "Sambil diaduk cepat dengan whisk, tuang sepertiga bagian susu. Setelah mengental dan licin, tambahkan sisa susu dalam dua tahap; kocok rata setiap kali menuang.",
+     "kontrol": "Apakah ada gumpalan? Apakah whisk menjangkau dasar dan sudut-sudut panci?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Masak hingga mengental",
+     "anlatim": "Kecilkan api, masak selama 3-4 menit sambil terus diaduk. Saus harus cukup kental hingga melapisi bagian belakang sendok.",
+     "kontrol": "Saat kamu menarik garis dengan jari di belakang sendok, apakah jalurnya tetap bersih dan tidak menutup kembali?",
+     "hedef": "3-4 mnt",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Bumbui",
+     "anlatim": "Tambahkan garam, lada hitam, dan sejumput bubuk pala, aduk rata lalu cicipi.",
+     "kontrol": "Apakah rasa asin dan bumbunya sudah pas?"
+    },
+    {
+     "baslik": "Tunjukkan teksturnya",
+     "anlatim": "Ambil sedikit saus dengan sendok lalu tuang kembali perlahan; perlihatkan alirannya ke kamera.",
+     "kontrol": "Apakah saus mengalir halus dan berkilau tanpa ada gumpalan?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Saus béchamel yang mendidih bisa memercik; jauhkan wajah dari panci dan gunakan sendok bergagang panjang saat mengaduk."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Menguleni adonan",
+   "alt": "Uleni adonan beragi dengan tangan, lewati tes windowpane",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Mangkuk besar",
+    "Meja dapur atau talenan besar",
+    "Scraper adonan (jika ada)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "tepung terigu",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "air hangat kuku",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "ragi instan",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "garam",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "minyak zaitun",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Satukan",
+     "anlatim": "Campur tepung, ragi, dan garam di dalam mangkuk. Tambahkan air dan minyak, lalu satukan dengan tangan sampai tidak ada tepung kering yang tersisa.",
+     "kontrol": "Apakah masih ada tepung kering di mangkuk?",
+     "bak": true
+    },
+    {
+     "baslik": "Pindahkan ke meja",
+     "anlatim": "Pindahkan adonan ke atas meja dapur. Mulailah tanpa menaburkan tepung; wajar jika terasa lengket di beberapa menit pertama.",
+     "kontrol": "Apakah adonan sudah di meja dan tangan siap menguleni?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Dorong, lipat, putar",
+     "anlatim": "Dorong adonan ke depan dengan pangkal telapak tangan, lipat kembali ke arahmu, lalu putar seperempat putaran. Pertahankan ritme ini dengan memanfaatkan berat lenganmu.",
+     "kontrol": "Apakah kamu mendorong dengan pangkal telapak tangan atau ujung jari? Apakah adonan dilipat dan diputar setiap kali?",
+     "hedef": "8-10 mnt",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Tes windowpane",
+     "anlatim": "Ambil sejumput adonan seukuran kenari, lalu rentangkan perlahan dengan jari-jarimu. Jika bisa menipis sampai tembus cahaya tanpa robek, adonan sudah siap.",
+     "kontrol": "Apakah adonan bisa meregang menjadi lapisan tipis tanpa robek?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Bulatkan",
+     "anlatim": "Tarik pinggirannya ke bagian bawah hingga membentuk bola adonan yang mulus. Masukkan ke dalam mangkuk yang sudah diolesi minyak, lalu tutup; biarkan mengembang di tempat hangat hingga dua kali lipat.",
+     "kontrol": "Apakah permukaan adonan mulus dan kencang?",
+     "hedef": "dua kali lipat (sekitar 1 jam)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Plating piring",
+   "alt": "Piring elegan dengan ketinggian, warna, dan ruang kosong",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Piring lebar, datar, dan polos",
+    "Sendok",
+    "Tisu dapur",
+    "Penjepit atau garpu"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "ayam atau kentang",
+     "not": "sudah matang; apa pun yang kamu masak di rumah juga boleh",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "peterseli atau adas sowa (dill)",
+     "not": "beberapa tangkai",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "yogurt",
+     "not": "opsional; untuk saus",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pilih piring",
+     "anlatim": "Pilih piring yang cukup besar, datar, dan polos sesuai hidangannya. Biarkan sekitar sepertiga bagian piring tetap kosong.",
+     "kontrol": "Apakah piring bersih dan cukup besar untuk porsi makanannya?",
+     "bak": true
+    },
+    {
+     "baslik": "Tata elemen utama",
+     "anlatim": "Letakkan elemen utama sedikit di depan bagian tengah piring, mengarah kepadamu. Jangan sampai menyentuh tepi piring.",
+     "kontrol": "Apakah elemen utama ada di depan dan tidak menempel ke tepi piring?",
+     "bak": true
+    },
+    {
+     "baslik": "Beri ketinggian",
+     "anlatim": "Bentuk nasi atau kentang tumbuk menjadi gundukan rapi dengan sendok, lalu sandarkan elemen utama padanya. Ketinggian membuat piring terlihat lebih hidup.",
+     "kontrol": "Apakah ada dimensi ketinggian di piring, atau semuanya tampak datar?",
+     "bak": true
+    },
+    {
+     "baslik": "Warna dan angka ganjil",
+     "anlatim": "Tata sayuran atau garnish dalam jumlah ganjil, tiga atau lima potong. Tambahkan herba hijau paling akhir, secukupnya, dan gunakan herba yang memang ada di dalam hidangan.",
+     "kontrol": "Apakah warnanya seimbang dan garnish-nya berjumlah ganjil?",
+     "bak": true
+    },
+    {
+     "baslik": "Beri saus dengan rapi",
+     "anlatim": "Jangan langsung menyiram saus ke atas makanan. Teteskan di samping lalu tarik menggunakan punggung sendok untuk membuat garis, atau buat lapisan tipis sebagai dasar di bawahnya.",
+     "kontrol": "Apakah sausnya berantakan atau tertata rapi?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Bersihkan tepi dan tunjukkan",
+     "anlatim": "Seka tepi piring dengan tisu dapur yang sedikit lembap. Tunjukkan piring ke arah kamera dengan sudut sedikit dari atas dan depan.",
+     "kontrol": "Apakah tepian piring bersih dan masih ada ruang kosong yang pas?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Masakanmu sendiri",
    "alt": "Beri tahu apa yang sedang kamu masak, biarkan chef mendampingimu",

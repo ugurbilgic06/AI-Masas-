@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Cara memegang pisau",
+   "alt": "Pegang pisau dengan betul, stabilkan papan pemotong, lindungi jari anda",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pisau cef",
+    "Papan pemotong",
+    "Kain lembap"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "lobak merah",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "untuk latihan",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Stabilkan papan pemotong",
+     "anlatim": "Bentangkan kain lembap di bawah papan pemotong, letakkan papan secara selari dengan tepi kaunter di hadapan anda. Papan tidak boleh berganjak apabila ditekan.",
+     "kontrol": "Adakah papan pemotong stabil, atau ia berganjak apabila ditekan?",
+     "bak": true
+    },
+    {
+     "baslik": "Pegang hulu pisau",
+     "anlatim": "Cubit kedua-dua belah bilah pisau tepat di hadapan hulu menggunakan ibu jari dan sisi jari telunjuk anda; genggam hulu pisau dengan tiga jari yang lain. Jangan luruskan jari telunjuk di atas tulang pisau.",
+     "kontrol": "Adakah ibu jari dan jari telunjuk berada di kedua-dua belah bilah, dan jari-jari lain menggenggam hulunya?",
+     "hedef": "pegangan mencubit (pinch grip)",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Bentuk cakar tangan",
+     "anlatim": "Bengkokkan hujung jari tangan yang sebelah lagi ke dalam, kuku menghadap ke bawah. Sandarkan sisi bilah pisau pada buku jari anda; pastikan ibu jari tersorok di belakang jari-jari lain.",
+     "kontrol": "Adakah hujung jari dibengkokkan ke dalam dan ibu jari tersorok di belakang?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Buat tapak yang stabil",
+     "anlatim": "Belah lobak merah secara memanjang, letakkan bahagian yang dipotong rata di atas papan pemotong. Sayur yang bulat tidak boleh bergolek di atas papan.",
+     "kontrol": "Adakah lobak merah terletak stabil di atas permukaan yang rata?",
+     "bak": true
+    },
+    {
+     "baslik": "Hiris dengan hayunan",
+     "anlatim": "Kekalkan hujung pisau di atas papan, hiris dengan menolak hulu ke bawah dan ke hadapan secara menghayun. Undurkan tangan berbentuk cakar sedikit demi sedikit setiap kali memotong. Utamakan keseragaman dahulu, kelajuan akan datang kemudian.",
+     "kontrol": "Adakah hujung pisau terangkat dari papan, dan adakah hirisan lebih kurang sama saiz?",
+     "hedef": "20 hirisan yang sama rata",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Tunjukkan hasilnya",
+     "anlatim": "Susun hirisan bersebelahan di atas papan pemotong dan tunjukkan secara dekat ke arah kamera.",
+     "kontrol": "Adakah ketebalan setiap hirisan sama rata?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Jangan cuba menyambut pisau yang terjatuh; undur ke belakang.",
+    "Pisau tajam lebih selamat daripada pisau tumpul; pisau tumpul mudah tergelincir.",
+    "Jangan biarkan pisau terendam dalam air bersabun; basuh, keringkan, dan simpan di tempatnya."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Potongan julienne",
+   "alt": "Batang sayur nipis dan sekata sebesar batang mancis",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pisau cef",
+    "Papan pemotong",
+    "Kain lembap",
+    "Pengupas sayur"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "lobak merah",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "zucchini",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "pilihan",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ukur dan potong",
+     "anlatim": "Kupas lobak merah, potong kedua-dua hujungnya. Bahagikan kepada potongan sepanjang 5-6 sentimeter.",
+     "kontrol": "Adakah potongan lebih kurang sama panjang?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Bina permukaan rata",
+     "anlatim": "Hiris nipis satu sisi potongan untuk membuat permukaan yang rata, kemudian letakkan permukaan rata itu di atas papan pemotong. Ia tidak akan bergolek lagi.",
+     "kontrol": "Adakah potongan terletak elok tanpa bergoyang di atas papan?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Hiris nipis",
+     "anlatim": "Dengan pegangan bentuk cakar, hiris kepingan sekata setebal 2-3 milimeter.",
+     "kontrol": "Adakah kepingan setebal 2-3 mm dan sama rata?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Susun bertindih",
+     "anlatim": "Susun tiga hingga empat kepingan secara bertindih dengan bahagian tepinya sejajar.",
+     "kontrol": "Adakah susunan kemas dan stabil?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Potong memanjang",
+     "anlatim": "Potong susunan tadi secara memanjang dengan jarak 2-3 milimeter untuk menghasilkan batang-batang yang halus.",
+     "kontrol": "Adakah potongan sebesar batang mancis dan sama rata?",
+     "hedef": "batang 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Tunjukkan hasilnya",
+     "anlatim": "Ratakan segenggam potongan di atas papan pemotong dan tunjukkan secara dekat ke arah kamera.",
+     "kontrol": "Adakah ketebalan dan panjangnya sekata?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Jangan sekali-kali menghulurkan hujung jari ke hadapan pisau.",
+    "Jangan paksa memotong sisa bahagian terakhir yang pendek; simpan lebihannya untuk sup."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Sos bechamel",
+   "alt": "Halus tanpa ketulan: mentega, tepung, dan susu",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Periuk kecil",
+    "Pemukul wayar",
+    "Sudu kayu"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mentega",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "tepung gandum",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "rata",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "susu",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "pada suhu bilik",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "garam, lada hitam, buah pala",
+     "not": "secukup rasa",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Cairkan mentega",
+     "anlatim": "Letakkan periuk di atas api kecil sederhana, cairkan mentega. Biarkan ia berbuih tetapi jangan sampai berubah warna.",
+     "kontrol": "Adakah mentega telah cair dan warnanya masih cerah?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Masak tepung",
+     "anlatim": "Masukkan tepung, kacau berterusan dengan sudu kayu dan masak selama 1-2 minit. Bau tepung mentah mesti hilang, warnanya kekal cerah.",
+     "kontrol": "Adakah tepung dan mentega menjadi pes yang licin, dengan warna kuning cerah?",
+     "hedef": "1-2 minit",
+     "bak": true
+    },
+    {
+     "baslik": "Masukkan susu sedikit demi sedikit",
+     "anlatim": "Sambil memukul dengan pemukul wayar, masukkan sepertiga susu. Apabila pekat dan licin, masukkan bakinya dalam dua bahagian; pukul hingga sebati setiap kali menambah susu.",
+     "kontrol": "Adakah terdapat ketulan? Adakah pemukul mencapai dasar dan bahagian tepi periuk?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Pekatkan sos",
+     "anlatim": "Kecilkan api, masak selama 3-4 minit sambil mengacau berterusan. Sos sepatutnya menyaluti bahagian belakang sudu.",
+     "kontrol": "Apabila anda melukis garisan dengan jari di belakang sudu, adakah laluannya kekal jelas?",
+     "hedef": "3-4 minit",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Perasakan",
+     "anlatim": "Masukkan garam, lada hitam, dan secubit parutan buah pala, kacau dan rasa.",
+     "kontrol": "Adakah rasa garamnya cukup?"
+    },
+    {
+     "baslik": "Tunjukkan kelancaran sos",
+     "anlatim": "Cedok sedikit dengan sudu dan tuangkan perlahan-lahan ke dalam periuk semula; tunjukkan alirannya ke arah kamera.",
+     "kontrol": "Adakah sos mengalir licin dan berkilat tanpa sebarang ketulan?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Bechamel yang mendidih boleh memercik; jauhkan muka dari periuk, gunakan sudu bertangkai panjang semasa mengacau."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Menguli doh",
+   "alt": "Uli doh yis dengan tangan, lulus ujian windowpane",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Mangkuk besar",
+    "Meja kerja atau papan pemotong besar",
+    "Pengikis doh (jika ada)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "tepung gandum",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "air suam",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "yis kering",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "garam",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "minyak zaitun",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Satukan bahan",
+     "anlatim": "Campurkan tepung, yis dan garam di dalam mangkuk. Masukkan air dan minyak, satukan dengan tangan sehingga tiada lagi tepung kering yang tinggal.",
+     "kontrol": "Masih ada tepung kering dalam mangkuk?",
+     "bak": true
+    },
+    {
+     "baslik": "Pindahkan ke meja kerja",
+     "anlatim": "Pindahkan doh ke atas meja kerja. Mulakan tanpa menabur tepung; melekit pada minit-minit awal adalah perkara biasa.",
+     "kontrol": "Doh sudah di atas meja kerja, tangan sudah sedia?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Tolak, lipat, pusing",
+     "anlatim": "Tolak doh ke hadapan dengan pangkal tapak tangan, lipat kembali, dan pusingkan suku pusingan. Kekalkan rentak ini dengan menggunakan berat lengan anda.",
+     "kontrol": "Menolak dengan pangkal tapak tangan atau hujung jari? Doh dilipat dan dipusingkan setiap kali?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Ujian windowpane",
+     "anlatim": "Ambil sedikit doh sebesar biji walnut, regangkan perlahan-lahan dengan jari. Jika doh boleh menipis sehingga cahaya menembusinya tanpa terkoyak, doh sudah siap.",
+     "kontrol": "Doh membentuk lapisan nipis seperti membran tanpa terkoyak?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Bulatkan doh",
+     "anlatim": "Tarik bahagian tepi doh ke bawah untuk membentuk bebola yang licin. Letakkan di dalam mangkuk yang telah disapu minyak, tutup; biarkan naik di tempat yang suam sehingga saiznya berganda.",
+     "kontrol": "Permukaan doh licin dan tegang?",
+     "hedef": "dua kali ganda (kira-kira 1 jam)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Penyediaan pinggan hidangan",
+   "alt": "Pinggan yang menawan dengan ketinggian, warna dan ruang kosong",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pinggan yang lebar, rata dan ringkas",
+    "Sudu",
+    "Tisu dapur",
+    "Penyepit atau garpu"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "ayam atau kentang",
+     "not": "dimasak; apa sahaja lauk yang anda masak di rumah pun boleh",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "pasli atau daun dill",
+     "not": "beberapa tangkai",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "yogurt",
+     "not": "pilihan; untuk sos",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pilih pinggan",
+     "anlatim": "Pilih pinggan yang besar, rata dan ringkas bersesuaian dengan hidangan. Biarkan kira-kira satu pertiga bahagian pinggan kosong.",
+     "kontrol": "Pinggan bersih dan cukup besar untuk hidangan?",
+     "bak": true
+    },
+    {
+     "baslik": "Letakkan elemen utama",
+     "anlatim": "Letakkan elemen utama sedikit ke hadapan dari bahagian tengah pinggan, menghadap ke arah anda. Jangan sampai terkena tepi pinggan.",
+     "kontrol": "Elemen utama di bahagian hadapan dan tidak menyentuh tepi pinggan?",
+     "bak": true
+    },
+    {
+     "baslik": "Beri ketinggian",
+     "anlatim": "Kumpulkan nasi atau puri menjadi satu gundukan kemas menggunakan sudu, lalu sandarkan elemen utama padanya. Ketinggian akan menghidupkan hidangan di pinggan.",
+     "kontrol": "Ada ketinggian pada pinggan atau semuanya kelihatan mendatar?",
+     "bak": true
+    },
+    {
+     "baslik": "Warna dan bilangan ganjil",
+     "anlatim": "Susun sayur atau hiasan sampingan dalam bilangan ganjil, sama ada tiga atau lima keping. Letakkan herba segar paling akhir, sedikit sahaja dan gunakan herba yang bersesuaian dengan hidangan.",
+     "kontrol": "Keseimbangan warna terjaga dan hiasan sampingan dalam bilangan ganjil?",
+     "bak": true
+    },
+    {
+     "baslik": "Letakkan sos dengan kemas",
+     "anlatim": "Jangan tuang sos di atas makanan. Titiskan sos di sisinya dan leretkan menggunakan bahagian belakang sudu, atau jadikan lapisan nipis di bawah makanan.",
+     "kontrol": "Sos berselerak atau kemas terkawal?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Bersihkan tepi pinggan dan tunjukkan",
+     "anlatim": "Lap bahagian tepi pinggan dengan tisu dapur yang lembap. Tunjukkan pinggan ke arah kamera dari sudut hadapan yang sedikit tinggi.",
+     "kontrol": "Tepi pinggan bersih dan ada ruang kosong yang memberi ruang bernafas pada hidangan?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Masakan anda sendiri",
    "alt": "Beritahu apa yang anda masak, cef sedia membantu",

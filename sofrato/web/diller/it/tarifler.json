@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Come impugnare il coltello",
+   "alt": "Impugna bene la lama, fissa il tagliere e proteggi le dita",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Coltello da chef",
+    "Tagliere",
+    "Panno umido"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "carota",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "per fare pratica",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Fissa il tagliere",
+     "anlatim": "Stendi un panno umido sotto il tagliere e posizionalo davanti a te, parallelo al bordo del piano di lavoro. Quando premi, non deve scivolare.",
+     "kontrol": "Il tagliere è ben fermo o scivola quando fai pressione?",
+     "bak": true
+    },
+    {
+     "baslik": "Afferra l'impugnatura",
+     "anlatim": "Con la mano dominante, stringi la base della lama appena sopra il manico tra il pollice e il lato dell'indice; avvolgi le altre tre dita attorno al manico. Non allungare l'indice sul dorso della lama.",
+     "kontrol": "Il pollice e l'indice stringono i due lati della lama e le altre dita avvolgono il manico?",
+     "hedef": "presa a pinza",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Mano a presa ad artiglio",
+     "anlatim": "Curva le punte delle dita dell'altra mano verso l'interno, con le unghie rivolte verso il basso. Appoggia il lato piatto della lama contro le nocche; tieni il pollice ben rientrato dietro le altre dita.",
+     "kontrol": "I polpastrelli sono curvati verso l'interno e il pollice è ben arretrato?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Crea una base stabile",
+     "anlatim": "Taglia la carota a metà per il lungo e appoggia il lato piatto sul tagliere. Le verdure tonde non devono rotolare mentre tagli.",
+     "kontrol": "La carota poggia saldamente sul lato piatto senza muoversi?",
+     "bak": true
+    },
+    {
+     "baslik": "Affetta con movimento oscillante",
+     "anlatim": "Tieni la punta del coltello a contatto con il tagliere e affetta spingendo l'impugnatura verso il basso e in avanti. Fai arretrare la mano ad artiglio a ogni taglio. Concentrati prima sulla precisione; la velocità verrà dopo.",
+     "kontrol": "La punta del coltello resta a contatto con il tagliere? Le fette sono abbastanza uniformi?",
+     "hedef": "20 fette uniformi",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Mostra il risultato",
+     "anlatim": "Disponi le fette una accanto all'altra sul tagliere e mostrale da vicino alla telecamera.",
+     "kontrol": "Le fette hanno tutte lo stesso spessore?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Non cercare mai di afferrare un coltello che cade; fai un passo indietro.",
+    "Un coltello affilato è più sicuro di uno non affilato; la lama smussata scivola.",
+    "Non lasciare il coltello nell'acqua saponata; lavalo, asciugalo e riponilo subito."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Taglio a julienne",
+   "alt": "Bastoncini di verdura sottili e uniformi, come fiammiferi",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Coltello da chef",
+    "Tagliere",
+    "Panno umido",
+    "Pelaverdure"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "carota",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "zucchina",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "facoltativa",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Taglia a pezzi",
+     "anlatim": "Pela la carota e rifila le due estremità. Tagliala in tronchetti lunghi circa 5-6 cm.",
+     "kontrol": "I tronchetti hanno più o meno la stessa lunghezza?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Crea una base piana",
+     "anlatim": "Taglia una fetta sottile da un lato del tronchetto per creare una superficie piatta e appoggiala sul tagliere. In questo modo non rotolerà più.",
+     "kontrol": "Il tronchetto resta ben fermo sul tagliere senza traballare?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Taglia a fette sottili",
+     "anlatim": "Con la mano ad artiglio, ricava fette uniformi dello spessore di circa 2-3 mm.",
+     "kontrol": "Le fette sono di 2-3 mm e di spessore uniforme?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Sovrapponi le fette",
+     "anlatim": "Sovrapponi tre o quattro fette allineandone bene i bordi.",
+     "kontrol": "La pila è ben allineata e stabile?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Taglia a bastoncini",
+     "anlatim": "Taglia la pila nel senso della lunghezza a intervalli di 2-3 mm per ricavare dei bastoncini sottili.",
+     "kontrol": "I bastoncini sono uniformi e sottili come fiammiferi?",
+     "hedef": "bastoncini da 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Mostra il risultato",
+     "anlatim": "Allarga una manciata di bastoncini sul tagliere e mostrali da vicino alla telecamera.",
+     "kontrol": "Lo spessore e la lunghezza sono uniformi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Non sporgere mai le punte delle dita davanti alla lama del coltello.",
+    "Non forzare il taglio dell'ultimo pezzetto rimasto; tienilo da parte per fare un brodo."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Besciamella",
+   "alt": "Senza grumi e setosa: burro, farina e latte",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pentolino",
+    "Frusta a mano",
+    "Cucchiaio di legno"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "burro",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "farina",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "rasa",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "latte",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "a temperatura ambiente",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sale, pepe, noce moscata",
+     "not": "q.b.",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Sciogli il burro",
+     "anlatim": "Metti il pentolino su fuoco medio-basso e fai sciogliere il burro. Deve spumeggiare leggermente senza prendere colore.",
+     "kontrol": "Il burro è completamente fuso e di colore chiaro?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Tosta la farina",
+     "anlatim": "Aggiungi la farina e falla tostare per 1-2 minuti mescolando continuamente con un cucchiaio di legno. Il sentore di farina cruda deve svanire, ma il roux deve rimanere chiaro.",
+     "kontrol": "Farina e burro hanno formato una crema liscia dal colore giallo paglierino?",
+     "hedef": "1-2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Aggiungi il latte poco alla volta",
+     "anlatim": "Versa circa un terzo del latte continuando a mescolare energicamente con la frusta. Quando si addensa e diventa liscio, versa il resto del latte in due volte, sbattendo bene ogni volta.",
+     "kontrol": "Ci sono grumi? La frusta raggiunge bene il fondo e gli angoli del pentolino?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Porta a cottura",
+     "anlatim": "Abbassa la fiamma e cuoci per 3-4 minuti continuando a mescolare. La salsa deve velare il dorso del cucchiaio.",
+     "kontrol": "Passando un dito sul dorso del cucchiaio velato, la traccia resta netta e aperta?",
+     "hedef": "3-4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Insaporisci",
+     "anlatim": "Aggiungi sale, pepe e un pizzico di noce moscata, mescola bene e assaggia.",
+     "kontrol": "È giusta di sale?"
+    },
+    {
+     "baslik": "Mostra la consistenza",
+     "anlatim": "Preleva un po' di besciamella con il cucchiaio e falla ricadere lentamente; mostra alla telecamera come scende fluida.",
+     "kontrol": "La salsa scende liscia, lucida e senza grumi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "La besciamella che bolle può schizzare; tieni il viso lontano dal pentolino e mescola con un cucchiaio dal manico lungo."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Impastare a mano",
+   "alt": "Lavora l'impasto lievitato a mano e supera la prova velo",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Ciotola capiente",
+    "Piano di lavoro o tagliere grande",
+    "Tarocco o raschietto per impasto (se disponibile)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "farina",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "acqua tiepida",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "lievito secco",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sale",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olio d'oliva",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Raccogli gli ingredienti",
+     "anlatim": "Mescola la farina, il lievito e il sale nella ciotola. Aggiungi l'acqua e l'olio, quindi compatta con le mani finché non rimangono residui di farina asciutta.",
+     "kontrol": "È rimasta farina asciutta nella ciotola?",
+     "bak": true
+    },
+    {
+     "baslik": "Passa al piano di lavoro",
+     "anlatim": "Trasferisci l'impasto sul piano di lavoro. Inizia senza spolverare di farina: nei primi minuti è del tutto normale che risulti appiccicoso.",
+     "kontrol": "L'impasto è sul piano e le mani sono pronte?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Spingi, piega, gira",
+     "anlatim": "Spingi l'impasto in avanti con la base del palmo, ripiegalo su se stesso e ruotalo di un quarto di giro. Mantieni questo ritmo sfruttando il peso delle braccia.",
+     "kontrol": "Stai spingendo con la base del palmo o con la punta delle dita? L'impasto viene piegato e ruotato a ogni passaggio?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Prova velo",
+     "anlatim": "Stacca un pezzetto di impasto grande come una noce e allargalo delicatamente con le dita. Se si assottiglia fino a far passare la luce senza strapparsi, l'impasto è pronto.",
+     "kontrol": "Il pezzetto forma un velo sottile senza strapparsi?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Forma una pagnotta",
+     "anlatim": "Porta i bordi verso il basso per dare all'impasto la forma di una palla liscia. Mettilo in una ciotola unta d'olio, copri e lascia lievitare in un luogo tiepido fino al raddoppio del volume.",
+     "kontrol": "La superficie dell'impasto è liscia e tesa?",
+     "hedef": "il doppio del volume (circa 1 ora)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Impiattamento",
+   "alt": "Un piatto raffinato giocando su altezza, colori e spazi vuoti",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Piatto piano ampio e lineare",
+    "Cucchiaio",
+    "Carta assorbente",
+    "Pinze o forchetta"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "pollo o patate",
+     "not": "già cotti; va bene qualsiasi cosa tu abbia preparato",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "prezzemolo o aneto",
+     "not": "qualche rametto",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "yogurt",
+     "not": "facoltativo; per la salsa",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Scegli il piatto",
+     "anlatim": "Scegli un piatto ampio, piano e dal design essenziale, proporzionato alla portata. Circa un terzo del piatto dovrà rimanere vuoto.",
+     "kontrol": "Il piatto è pulito e abbastanza grande per la porzione?",
+     "bak": true
+    },
+    {
+     "baslik": "Posiziona l'elemento principale",
+     "anlatim": "Disponi l'ingrediente principale leggermente davanti al centro del piatto, verso di te. Fai attenzione a non toccare il bordo.",
+     "kontrol": "L'elemento principale è in primo piano e non tocca il bordo?",
+     "bak": true
+    },
+    {
+     "baslik": "Dai volume e altezza",
+     "anlatim": "Crea una cupola compatta con il riso o il purè usando un cucchiaio, quindi appoggiavi contro l'ingrediente principale. L'altezza dona tridimensionalità e vita al piatto.",
+     "kontrol": "Il piatto ha volume o è tutto piatto?",
+     "bak": true
+    },
+    {
+     "baslik": "Colore e numeri dispari",
+     "anlatim": "Disponi le verdure o il contorno in numero dispari, a gruppi di tre o cinque pezzi. Aggiungi le erbe aromatiche solo alla fine, con parsimonia e richiamando quelle usate in cottura.",
+     "kontrol": "I colori sono ben bilanciati e il contorno è in numero dispari?",
+     "bak": true
+    },
+    {
+     "baslik": "Dosa la salsa con precisione",
+     "anlatim": "Non versare la salsa sopra il cibo. Metti una goccia a lato e tirala con il dorso del cucchiaio per creare una striscia elegante, oppure stendila a specchio sul fondo prima di impiattare.",
+     "kontrol": "La salsa è dosata con cura o appare disordinata?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Pulisci i bordi e presenta",
+     "anlatim": "Pulisci il bordo del piatto con un foglio di carta assorbente inumidito. Mostra il piatto alla telecamera con un'inquadratura leggermente frontale e dall'alto.",
+     "kontrol": "I bordi sono impeccabili e c'è abbastanza spazio libero nel piatto?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Cucina libera",
    "alt": "Dimmi cosa stai preparando, lo chef è con te",

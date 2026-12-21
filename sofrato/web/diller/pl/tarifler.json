@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Chwyt noża",
+   "alt": "Trzymaj nóż pewnie, ustabilizuj deskę i chroń palce",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Nóż szefa kuchni",
+    "Deska do krojenia",
+    "Wilgotna ściereczka"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "marchewka",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "do ćwiczeń",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ustabilizuj deskę",
+     "anlatim": "Rozłóż pod deską wilgotną ściereczkę i połóż deskę przed sobą równolegle do krawędzi blatu. Nie powinna się przesuwać pod naciskiem.",
+     "kontrol": "Czy deska jest stabilna i nie ślizga się przy dociśnięciu?",
+     "bak": true
+    },
+    {
+     "baslik": "Chwyć rękojeść",
+     "anlatim": "Kciukiem i bokiem palca wskazującego ręki trzymającej nóż ściśnij nasadę ostrza tuż przed rękojeścią; pozostałe trzy palce owiń wokół rękojeści. Nie opieraj palca wskazującego na grzbiecie noża.",
+     "kontrol": "Czy kciuk i palec wskazujący trzymają ostrze po bokach, a reszta palców obejmuje rękojeść?",
+     "hedef": "chwyt szczypcowy",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Dłoń w szpon",
+     "anlatim": "Podwiń opuszki palców drugiej dłoni do środka, tak aby paznokcie były skierowane w dół. Oprzyj płaz noża o kostki zgiętych palców; kciuk schowaj za pozostałymi palcami.",
+     "kontrol": "Czy opuszki palców są schowane do środka, a kciuk znajduje się z tyłu?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Stwórz stabilną podstawę",
+     "anlatim": "Przekrój marchewkę wzdłuż na pół i połóż płaską stroną na desce. Okrągłe warzywo nie powinno się toczyć po desce.",
+     "kontrol": "Czy marchewka leży stabilnie na płaskiej stronie?",
+     "bak": true
+    },
+    {
+     "baslik": "Krój ruchem kołyskowym",
+     "anlatim": "Trzymaj czubek noża oparty na desce i krój, opuszczając rękojeść w dół i do przodu. Przy każdym cięciu dłoń zwinięta w szpon cofa się o kawałek. Najważniejsza jest równość, prędkość przyjdzie z czasem.",
+     "kontrol": "Czy czubek noża nie odrywa się od deski, a plastry są w miarę równe?",
+     "hedef": "20 równych plastrów",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Pokaż efekt",
+     "anlatim": "Ułóż plastry obok siebie na desce i pokaż je z bliska do kamery.",
+     "kontrol": "Czy plastry mają równą grubość?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nigdy nie łap spadającego noża – odsuń się.",
+    "Ostry nóż jest bezpieczniejszy niż tępy; tępy nóż łatwiej się ześlizguje.",
+    "Nie zostawiaj noża w wodzie z płynem; umyj go, wytrzyj do sucha i odłóż na miejsce."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Krojenie w julienne",
+   "alt": "Równe słupki warzywne o grubości zapałki",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Nóż szefa kuchni",
+    "Deska do krojenia",
+    "Wilgotna ściereczka",
+    "Obieraczka do warzyw"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "marchewka",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "cukinia",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "opcjonalnie",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Wyrównaj długość",
+     "anlatim": "Obierz marchewkę i odetnij oba końce. Podziel ją na kawałki o długości 5-6 cm.",
+     "kontrol": "Czy kawałki mają mniej więcej tę samą długość?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Odetnij podstawę",
+     "anlatim": "Odetnij cienki plaster z jednej strony kawałka, aby uzyskać płaską powierzchnię, i połóż go tą stroną na desce. Dzięki temu nie będzie się toczyć.",
+     "kontrol": "Czy kawałek leży stabilnie na desce i się nie chwieje?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Pokrój w cienkie plastry",
+     "anlatim": "Trzymając dłoń w szpon, pokrój warzywo na równe plastry o grubości 2-3 mm.",
+     "kontrol": "Czy plastry mają grubość 2-3 mm i są równe?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Ułóż w stosik",
+     "anlatim": "Ułóż trzy lub cztery plastry jeden na drugim, wyrównując ich brzegi.",
+     "kontrol": "Czy stosik jest równy i stabilny?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Pokrój w słupki",
+     "anlatim": "Pokrój ułożone plastry wzdłuż w odstępach 2-3 mm, uzyskując cienkie słupki.",
+     "kontrol": "Czy słupki mają grubość zapałki i są równej wielkości?",
+     "hedef": "słupki 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Pokaż efekt",
+     "anlatim": "Rozłóż garść słupków na desce i pokaż je z bliska do kamery.",
+     "kontrol": "Czy grubość i długość są jednakowe?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nigdy nie wysuwaj opuszków palców przed ostrze noża.",
+    "Nie krój na siłę zbyt krótkiej końcówki; odłóż ją do zupy."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Sos beszamelowy",
+   "alt": "Aksamitny i bez grudek: masło, mąka i mleko",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Mały garnek",
+    "Rózga kuchenna",
+    "Drewniana łyżka"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "masło",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "mąka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "płaska",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "mleko",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "w temperaturze pokojowej",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sól, pieprz, gałka muszkatołowa",
+     "not": "do smaku",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rozpuść masło",
+     "anlatim": "Postaw garnek na małym lub średnim ogniu i rozpuść masło. Niech lekko się spieni, ale nie przypiecze.",
+     "kontrol": "Czy masło się rozpuściło i ma jasny kolor?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Zasmaż mąkę",
+     "anlatim": "Dodaj mąkę i podsmażaj ją przez 1-2 minuty, cały czas mieszając drewnianą łyżką. Zapach surowej mąki powinien zniknąć, a zasmażka pozostać jasna.",
+     "kontrol": "Czy mąka z tłuszczem połączyła się w gładką pastę i ma jasny, słomkowy kolor?",
+     "hedef": "1-2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Stopniowo dolewaj mleko",
+     "anlatim": "Mieszając energicznie rózgą, wlej jedną trzecią mleka. Gdy sos zgęstnieje i stanie się gładki, dolej resztę w dwóch partiach, za każdym razem dokładnie roztrzepując.",
+     "kontrol": "Czy nie ma grudek? Czy rózga dociera do dna i brzegów garnka?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Doprowadź do właściwej gęstości",
+     "anlatim": "Zmniejsz ogień i gotuj przez 3-4 minuty, stale mieszając. Sos powinien oblepiać grzbiet łyżki.",
+     "kontrol": "Gdy przeciągniesz palcem po grzbiecie łyżki, czy linia pozostaje czysta i się nie zlewa?",
+     "hedef": "3-4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Dopraw do smaku",
+     "anlatim": "Dodaj sól, pieprz i szczyptę świeżo startej gałki muszkatołowej, wymieszaj i spróbuj.",
+     "kontrol": "Czy sos jest odpowiednio słony?"
+    },
+    {
+     "baslik": "Pokaż konsystencję",
+     "anlatim": "Nabierz odrobinę sosu na łyżkę i powoli pozwól mu spływać, pokazując konsystencję do kamery.",
+     "kontrol": "Czy sos jest lśniący, spływa gładko i nie ma grudek?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Gotujący się beszamel pryska; trzymaj twarz z dala od garnka i mieszaj łyżką z długim trzonkiem."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Wyrabianie ciasta",
+   "alt": "Wyrób ciasto drożdżowe ręcznie i zdaj test okienka",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Duża miska",
+    "Blat lub duża stolnica",
+    "Skrobka do ciasta (jeśli masz)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mąka",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "letnia woda",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "drożdże suche",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sól",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "oliwa z oliwek",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Połącz składniki",
+     "anlatim": "Wymieszaj w misce mąkę, drożdże i sól. Dodaj wodę oraz oliwę i zbieraj ciasto dłonią, aż nie będzie widać suchej mąki.",
+     "kontrol": "Czy w misce została sucha mąka?",
+     "bak": true
+    },
+    {
+     "baslik": "Przełóż na blat",
+     "anlatim": "Przełóż ciasto na blat. Zacznij bez podsypywania mąką; to normalne, że przez pierwsze minuty będzie się kleić.",
+     "kontrol": "Czy ciasto jest na blacie, a ręce gotowe?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Pchaj, składaj, obracaj",
+     "anlatim": "Popchnij ciasto nasadą dłoni do przodu, złóż z powrotem i obróć o ćwierć obrotu. Wykorzystując ciężar rąk, powtarzaj ten rytm.",
+     "kontrol": "Pchasz nasadą dłoni czy opuszkami palców? Czy ciasto za każdym razem jest składane i obracane?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Test okienka",
+     "anlatim": "Oderwij kawałek wielkości orzecha włoskiego i delikatnie rozciągaj palcami. Jeśli ciasto staje się cienkie i przepuszcza światło bez rozrywania, jest gotowe.",
+     "kontrol": "Czy kawałek tworzy cienką membranę bez rozrywania?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Uformuj kulę",
+     "anlatim": "Uformuj gładką kulę, podwijając brzegi ciasta pod spód. Przełóż do natłuszczonej miski, przykryj i odstaw w ciepłe miejsce, aż podwoi objętość.",
+     "kontrol": "Czy wierzch ciasta jest gładki i napięty?",
+     "hedef": "podwojenie objętości (ok. 1 godziny)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Serwowanie na talerzu",
+   "alt": "Elegancki talerz dzięki wysokości, kolorom i przestrzeni",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Szeroki, płaski i gładki talerz",
+    "Łyżka",
+    "Ręcznik papierowy",
+    "Szczypce lub widelec"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kurczak lub ziemniaki",
+     "not": "ugotowane; cokolwiek masz przygotowane w domu też się nada",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "pietruszka lub koper",
+     "not": "kilka gałązek",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "jogurt",
+     "not": "opcjonalnie; na sos",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Wybierz talerz",
+     "anlatim": "Wybierz duży, płaski i prosty talerz dopasowany do dania. Około jedna trzecia powierzchni powinna pozostać pusta.",
+     "kontrol": "Czy talerz jest czysty i wystarczająco duży na danie?",
+     "bak": true
+    },
+    {
+     "baslik": "Ułóż główny składnik",
+     "anlatim": "Połóż główny element nieco przed środkiem talerza, od strony skierowanej do ciebie. Nie powinien dotykać rantu.",
+     "kontrol": "Czy główny element jest z przodu i nie dotyka brzegu?",
+     "bak": true
+    },
+    {
+     "baslik": "Zbuduj wysokość",
+     "anlatim": "Uformuj łyżką zgrabną porcję ryżu lub purée i oprzyj o nią główny składnik. Wysokość nadaje talerzowi dynamiki.",
+     "kontrol": "Czy danie na talerzu ma wysokość, czy wszystko leży płasko?",
+     "bak": true
+    },
+    {
+     "baslik": "Kolor i nieparzyste ilości",
+     "anlatim": "Warzywa lub dodatki układaj w nieparzystych ilościach: po trzy lub pięć sztuk. Zieleninę dodaj na samym końcu, z umiarem i używając ziół obecnych w daniu.",
+     "kontrol": "Czy kolory są zbalansowane, a dodatki ułożone w nieparzystej liczbie?",
+     "bak": true
+    },
+    {
+     "baslik": "Nakładaj sos z wyczuciem",
+     "anlatim": "Nie polewaj sosem całego dania. Zrób kleks obok i przeciągnij go grzbietem łyżki albo stwórz pod spodem cienką bazę.",
+     "kontrol": "Czy sos jest rozlany chaotycznie, czy nałożony z kontrolą?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Oczyść rant i zaprezentuj",
+     "anlatim": "Przetrzyj brzeg talerza wilgotnym ręcznikiem papierowym. Pokaż talerz do kamery, trzymając go lekko od góry i z przodu.",
+     "kontrol": "Czy brzegi są czyste i na talerzu widać wolną przestrzeń?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Własne danie",
    "alt": "Powiedz, co gotujesz, a szef kuchni Ci pomoże",

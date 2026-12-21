@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Messerhaltung",
+   "alt": "Messer richtig greifen, Brett sichern, Finger schützen",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kochmesser",
+    "Schneidebrett",
+    "Feuchtes Tuch"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Karotte",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "zum Üben",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Brett sichern",
+     "anlatim": "Lege ein feuchtes Tuch unter das Brett und platziere das Brett parallel zur Arbeitsplattenkante vor dir. Beim Andrücken darf es nicht rutschen.",
+     "kontrol": "Liegt das Brett fest, oder rutscht es beim Andrücken?",
+     "bak": true
+    },
+    {
+     "baslik": "Griff fassen",
+     "anlatim": "Umschließe mit Daumen und der Seite des Zeigefingers der Messerhand die Klinge direkt vor dem Griff; die restlichen drei Finger umschließen den Griff. Lege den Zeigefinger nicht flach auf den Messerrücken.",
+     "kontrol": "Liegen Daumen und Zeigefinger an beiden Seiten der Klinge, während die restlichen Finger den Griff umschließen?",
+     "hedef": "Klingengriff (Pinch Grip)",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Krallengriff",
+     "anlatim": "Krümme die Fingerspitzen der anderen Hand nach innen, sodass die Fingernägel nach unten zeigen. Die Klingenflanke liegt an den Fingerknöcheln an; der Daumen bleibt hinter den Fingern.",
+     "kontrol": "Sind die Fingerspitzen nach innen gekrümmt und ist der Daumen hinten?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Standfläche schaffen",
+     "anlatim": "Halbiere die Karotte der Länge nach und lege die Schnittfläche auf das Brett. Rundes Gemüse darf auf dem Brett nicht wegrollen.",
+     "kontrol": "Liegt die Karotte stabil auf der Schnittfläche?",
+     "bak": true
+    },
+    {
+     "baslik": "Im Wiegeschnitt schneiden",
+     "anlatim": "Lass die Messerspitze auf dem Brett und schneide, indem du den Griff nach unten und vorne führst. Die Krallenhand weicht bei jedem Schnitt ein Stück zurück. Gleichmäßigkeit geht vor Schnelligkeit.",
+     "kontrol": "Bleibt die Messerspitze auf dem Brett und sind die Scheiben ungefähr gleichmäßig?",
+     "hedef": "20 gleichmäßige Scheiben",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Ergebnis zeigen",
+     "anlatim": "Lege die Scheiben nebeneinander auf das Brett und zeige sie nah in die Kamera.",
+     "kontrol": "Sind die Scheiben gleich dick?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Versuche niemals, ein fallendes Messer aufzufangen; tritt zurück.",
+    "Ein scharfes Messer ist sicherer als ein stumpfes; ein stumpfes Messer rutscht ab.",
+    "Lass das Messer nicht im Spülwasser liegen; spüle es ab, trockne es ab und räume es weg."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Julienne-Schnitt",
+   "alt": "Streichholzdünne, gleichmäßige Gemüsestreifen",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kochmesser",
+    "Schneidebrett",
+    "Feuchtes Tuch",
+    "Sparschäler"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Karotte",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "Zucchini",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "optional",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zuschneiden",
+     "anlatim": "Schäle die Karotte und schneide beide Enden ab. Schneide sie in 5–6 cm lange Stücke.",
+     "kontrol": "Sind die Stücke ungefähr gleich lang?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Flache Seite schneiden",
+     "anlatim": "Schneide von einer Seite des Stücks eine dünne Scheibe ab, um eine flache Seite zu schaffen, und lege diese auf das Brett. Jetzt rollt nichts mehr weg.",
+     "kontrol": "Liegt das Stück wackelfrei auf dem Brett?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Dünn schneiden",
+     "anlatim": "Schneide im Krallengriff gleichmäßige, 2–3 mm dünne Scheiben.",
+     "kontrol": "Sind die Scheiben 2–3 mm dünn und gleichmäßig?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Übereinanderlegen",
+     "anlatim": "Lege drei bis vier Scheiben mit bündigen Kanten aufeinander.",
+     "kontrol": "Liegt der Stapel ordentlich und stabil?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Streifen schneiden",
+     "anlatim": "Schneide den Stapel wiederum im Abstand von 2–3 mm der Länge nach in dünne Streifen.",
+     "kontrol": "Sind die Streifen streichholzdünn und gleichmäßig?",
+     "hedef": "2×2 mm Streifen",
+     "bak": true
+    },
+    {
+     "baslik": "Ergebnis zeigen",
+     "anlatim": "Verteile die Streifen als kleine Handvoll auf dem Brett und zeige sie nah in die Kamera.",
+     "kontrol": "Sind Dicke und Länge gleichmäßig?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Halte deine Fingerspitzen niemals vor die Klinge.",
+    "Versuche nicht, das letzte kleine Endstück mit Gewalt zu schneiden; hebe die Reste für eine Suppe auf."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Béchamelsauce",
+   "alt": "Klümpchenfrei und seidig: Butter, Mehl und Milch",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kleiner Topf",
+    "Schneebesen",
+    "Kochlöffel"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Butter",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "Mehl",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "gestrichen",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "Milch",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "zimmerwarm",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "Salz, schwarzer Pfeffer, Muskatnuss",
+     "not": "nach Gefühl",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Butter schmelzen",
+     "anlatim": "Stelle den Topf auf niedrige bis mittlere Hitze und schmilz die Butter. Sie soll schäumen, aber keine Farbe annehmen.",
+     "kontrol": "Ist die Butter geschmolzen und hell geblieben?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Mehl anschwitzen",
+     "anlatim": "Gib das Mehl hinzu und schwitze es unter ständigem Rühren mit dem Kochlöffel 1–2 Minuten an. Der rohe Mehlgeruch muss verfliegen, die Farbe hell bleiben.",
+     "kontrol": "Haben sich Mehl und Butter zu einer glatten Paste verbunden und ist die Farbe hellgelb?",
+     "hedef": "1-2 Min.",
+     "bak": true
+    },
+    {
+     "baslik": "Milch nach und nach zugeben",
+     "anlatim": "Gieße unter ständigem Rühren mit dem Schneebesen ein Drittel der Milch hinein. Sobald die Masse eindickt und glatt ist, die restliche Milch in zwei Portionen dazugeben; jedes Mal gründlich rühren.",
+     "kontrol": "Gibt es Klümpchen? Erreicht der Schneebesen den Boden und die Ränder des Topfes?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Zur gewünschten Konsistenz einkochen",
+     "anlatim": "Reduziere die Hitze und lass die Sauce unter ständigem Rühren 3–4 Minuten köcheln. Die Sauce sollte die Rückseite eines Löffels überziehen.",
+     "kontrol": "Bleibt die Linie sichtbar, wenn du mit dem Finger über den Löffelrücken fährst?",
+     "hedef": "3-4 Min.",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Abschmecken",
+     "anlatim": "Mit Salz, Pfeffer und einer Prise Muskatnuss würzen, umrühren und abschmecken.",
+     "kontrol": "Stimmt der Salzgehalt?"
+    },
+    {
+     "baslik": "Fließfähigkeit zeigen",
+     "anlatim": "Nimm etwas Sauce mit dem Löffel auf und lass sie langsam zurückfließen; zeige das Fließen in die Kamera.",
+     "kontrol": "Fließt die Sauce glänzend und geschmeidig, ohne Klümpchen?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kochende Béchamelsauce spritzt; halte dein Gesicht vom Topf fern und verwende beim Rühren einen langstieligen Löffel."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Teig kneten",
+   "alt": "Hefeteig von Hand kneten und den Fenstertest bestehen",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Große Schüssel",
+    "Arbeitsfläche oder großes Schneidebrett",
+    "Teigschaber (falls vorhanden)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "Mehl",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "lauwarmes Wasser",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "Trockenhefe",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "Salz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "Olivenöl",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Mengen",
+     "anlatim": "Mehl, Hefe und Salz in der Schüssel vermengen. Wasser und Öl dazugeben und mit den Händen zusammenfügen, bis kein trockenes Mehl mehr übrig ist.",
+     "kontrol": "Ist noch trockenes Mehl in der Schüssel?",
+     "bak": true
+    },
+    {
+     "baslik": "Auf die Arbeitsfläche",
+     "anlatim": "Den Teig auf die Arbeitsfläche geben. Zunächst ohne zusätzliches Mehl beginnen; in den ersten Minuten ist es ganz normal, dass er klebt.",
+     "kontrol": "Liegt der Teig auf der Arbeitsfläche und sind die Hände bereit?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Drücken, falten, drehen",
+     "anlatim": "Den Teig mit dem Handballen nach vorne drücken, zurückfalten und um eine Vierteldrehung drehen. Diesen Rhythmus mit dem Gewicht deiner Arme beibehalten.",
+     "kontrol": "Drückst du mit dem Handballen statt mit den Fingerspitzen? Wird der Teig jedes Mal gefaltet und gedreht?",
+     "hedef": "8–10 Min.",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Fenstertest",
+     "anlatim": "Ein walnussgroßes Stück Teig abzupfen und vorsichtig mit den Fingern dehnen. Wenn er so dünn wird, dass Licht durchscheint, ohne zu reißen, ist der Teig bereit.",
+     "kontrol": "Wird das Stück zu einer feinen Membran, ohne einzureißen?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Zur Kugel formen",
+     "anlatim": "Die Ränder nach unten hin einschlagen und den Teig zu einer glatten Kugel formen. In eine geölte Schüssel legen, abdecken und an einem warmen Ort gehen lassen, bis sich das Volumen verdoppelt hat.",
+     "kontrol": "Ist die Oberfläche des Teigs glatt und straff?",
+     "hedef": "doppelte Größe (ca. 1 Std.)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Anrichten auf dem Teller",
+   "alt": "Ein eleganter Teller durch Höhe, Farbe und Freiraum",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Großer, flacher und schlichter Teller",
+    "Löffel",
+    "Küchenpapier",
+    "Zange oder Gabel"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "Hähnchen oder Kartoffeln",
+     "not": "gegart; was immer du gerade gekocht hast, passt auch",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "Petersilie oder Dill",
+     "not": "einige Zweige",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "Joghurt",
+     "not": "optional; für die Sauce",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Teller auswählen",
+     "anlatim": "Wähle passend zum Gericht einen großen, flachen und schlichten Teller. Etwa ein Drittel des Tellers sollte frei bleiben.",
+     "kontrol": "Ist der Teller sauber und groß genug für das Gericht?",
+     "bak": true
+    },
+    {
+     "baslik": "Hauptkomponente platzieren",
+     "anlatim": "Die Hauptzutat etwas vor der Tellermitte platzieren, zu dir hin ausgerichtet. Sie sollte den Tellerrand nicht berühren.",
+     "kontrol": "Liegt die Hauptzutat vorne und berührt nicht den Rand?",
+     "bak": true
+    },
+    {
+     "baslik": "Höhe aufbauen",
+     "anlatim": "Reis oder Püree mit einem Löffel zu einer kompakten Portion formen und die Hauptzutat daran anlehnen. Höhe verleiht dem Teller Dynamik.",
+     "kontrol": "Hat der Teller Höhe oder liegt alles flach da?",
+     "bak": true
+    },
+    {
+     "baslik": "Farbe und ungerade Zahlen",
+     "anlatim": "Gemüse oder Beilagen in ungerader Anzahl anrichten, etwa drei oder fünf Stücke. Die Kräuter ganz zum Schluss sparsam hinzufügen – am besten solche, die auch im Gericht enthalten sind.",
+     "kontrol": "Stimmt die Farbbalance und ist die Garnitur in ungerader Zahl angerichtet?",
+     "bak": true
+    },
+    {
+     "baslik": "Sauce gezielt anrichten",
+     "anlatim": "Die Sauce nicht einfach über das Gericht gießen. Mit dem Löffelrücken einen Klecks danebensetzen und durchziehen oder einen feinen Spiegel darunter anlegen.",
+     "kontrol": "Wirkt die Sauce verstreut oder gezielt platziert?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Rand säubern und präsentieren",
+     "anlatim": "Den Tellerrand mit feuchtem Küchenpapier sauber wischen. Den Teller der Kamera leicht schräg von oben und von vorne präsentieren.",
+     "kontrol": "Sind die Ränder sauber und bleibt auf dem Teller genügend Freiraum?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Dein eigenes Gericht",
    "alt": "Sag, was du kochst – der Chefkoch steht dir zur Seite",
