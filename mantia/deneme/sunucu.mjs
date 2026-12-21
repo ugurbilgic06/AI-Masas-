@@ -261,6 +261,15 @@ try {
   kontrol("gelir monitörü (USD, okuma ve yorum maliyeti)", mon.j?.son7 && mon.j.son7.dk > 0 && mon.j.son7.metin_usd > 0 && "gelir_usd" in mon.j.son7, JSON.stringify(mon.j?.son7 || mon.j).slice(0, 200));
   const site = await fetch(`${SUNUCU}/privacy`);
   kontrol("gizlilik sayfası", site.status === 200 && (await site.text()).includes("Mantia"), String(site.status));
+  const tanitimTr = await fetch(`${SUNUCU}/?_ulke=TR`);
+  const tanitimTrHtml = await tanitimTr.text();
+  kontrol("kapalı ülkeden tanıtım sayfası yerine yalın not", tanitimTr.status === 451 && tanitimTrHtml.includes("isn't available in your country"), String(tanitimTr.status));
+  const baglantiTr = await fetch(`${SUNUCU}/i/deneme?_ulke=TR`, { redirect: "manual" });
+  kontrol("kapalı ülkeden tanıtım bağlantısı mağazaya gitmez", baglantiTr.status === 451, String(baglantiTr.status));
+  const tanitimDe = await fetch(`${SUNUCU}/?_ulke=DE`);
+  kontrol("açık ülkeden tanıtım sayfası", tanitimDe.status === 200 && (await tanitimDe.text()).includes("Mantia"), String(tanitimDe.status));
+  const gizlilikTr = await fetch(`${SUNUCU}/privacy?_ulke=TR`);
+  kontrol("gizlilik sayfası kapalı ülkeden de okunur", gizlilikTr.status === 200, String(gizlilikTr.status));
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
   await ayarla({ satis_acik: "0" }).catch(() => {});

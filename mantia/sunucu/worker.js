@@ -422,6 +422,7 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
+      if (TANITIM_YOLU(yol) && bolgeBul(req, await merkez(env).ayarlar(), url).kapali) return bolgeKapaliSayfa();
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
       if (yol === "/robots.txt") return robots();
@@ -530,6 +531,20 @@ async function baglanti(req, env, ctx, ham, say = true) {
 function robots() {
   return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /yonetim\nDisallow: /i/\nSitemap: ${ALAN}/sitemap.xml\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  });
+}
+
+// Uygulamanın kapalı olduğu ülkelerden (kapali_ulke) gelen ziyaretçi tanıtım sayfası ve mağaza bağlantıları yerine
+// yalın bir not görür. Yasal sayfalar (gizlilik, koşullar, destek, kaynaklar) her yerden okunabilir kalır.
+const TANITIM_YOLU = (yol) => yol === "/" || yol === "/index.html" || yol === "/indir" || yol.startsWith("/i/");
+function bolgeKapaliSayfa() {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mantia</title><style>html{background:#101421;color:#f6f0e5;font:17px/1.5 system-ui,sans-serif}main{max-width:32rem;margin:30vh auto 0;padding:0 1.5rem;text-align:center}h1{font-size:1.6rem;font-weight:600;margin:0 0 .5rem}p{margin:0;color:#c9c2b6}</style></head><body><main><h1>Mantia</h1><p>Mantia isn't available in your country.</p></main></body></html>`;
+  return new Response(html, {
+    status: 451,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    },
   });
 }
 
