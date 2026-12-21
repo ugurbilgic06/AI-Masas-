@@ -6,6 +6,8 @@
   import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
   import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
+  import { hafizaOku, sozAl } from "../cekirdek/hafiza";
+  import { sonDers } from "../cekirdek/yardimci";
   import { hedefSayisi } from "../icerik/sema";
   import { pikselGorunum } from "../icerik/piksel";
   import { turAdi, type Proje } from "../icerik/tipler";
@@ -24,6 +26,20 @@
   const kayitli = $derived(kaydedildiMi(p.id));
   const kapak = $derived(p.desen ? kareAl(p.id) : null);
   const iki = (x: number) => String(x).padStart(2, "0");
+
+  // 2.0: hoca hafızası. Son dersten kalan yer, sayaç (örgüde) ve hocanın son notu ya da sözü.
+  const hafiza = $derived(hafizaOku(p.id));
+  const kaldigin = $derived.by(() => {
+    if (!hafiza || bitti) return null;
+    const yer = [t("{n}. adım", { n: il.adim + 1 })];
+    const sy = hafiza.sayac;
+    if (sy && sy.adim === il.adim && (!p.atolye || p.atolye === "orgu")) {
+      if (typeof sy.sira === "number") yer.push(t("{n}. sıra", { n: sy.sira }));
+      if (typeof sy.ilmek === "number") yer.push(tn(sy.ilmek, "{n} ilmek"));
+    }
+    const son = hafiza.satirlar.at(-1);
+    return { zaman: sonDers(hafiza.t), yer: yer.join(" · "), soz: hafiza.not ?? (son ? sozAl(son) : null) };
+  });
 
   let acik = $state<number | null>(null);
   let sifirOnay = $state(false);
@@ -82,6 +98,15 @@
       {#if p.sure_dk}<div><span class="etiket">{t("Süre")}</span><b>~{t("{n} dk", { n: p.sure_dk })}</b></div>{/if}
     </div>
   </section>
+
+  {#if kaldigin}
+    <section class="bolum kaldigin">
+      <h2 class="h3 bas-satir">{t("Kaldığın yer")} <span>{kaldigin.zaman}</span></h2>
+      <p class="yer">{kaldigin.yer}</p>
+      {#if kaldigin.soz}<p class="soz">“{kaldigin.soz}”</p>{/if}
+      <small>{t("Hoca kaldığın yeri hatırlıyor; derse oradan başlar.")}</small>
+    </section>
+  {/if}
 
   {#if desen}
     <section class="bolum">
@@ -253,6 +278,36 @@
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
+  }
+
+  .kaldigin .yer {
+    margin-top: 11px;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kaldigin .soz {
+    display: -webkit-box;
+    margin-top: 9px;
+    padding-left: 12px;
+    border-left: 2px solid var(--vurgu-yazi);
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .kaldigin small {
+    display: block;
+    margin-top: 10px;
+    color: var(--ikincil);
+    font-size: 13.5px;
+    line-height: 1.4;
   }
 
   .malzeme {

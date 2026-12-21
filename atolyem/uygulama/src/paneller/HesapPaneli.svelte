@@ -3,7 +3,8 @@
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, ekDkKalan, ekSatisMumkun, geri, git, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, ekDkKalan, ekSatisMumkun, geri, git, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { hafizaVarMi } from "../cekirdek/hafiza";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -22,6 +23,23 @@
             ? t("Ücretsiz süren her gün yenilenir.")
             : t("Bu cihaza bir kerelik ücretsiz canlı ders süresi."),
   );
+
+  // Hoca hafızası (2.0): proje notları yalnız bu telefonda; silmek ilerlemeye dokunmaz.
+  let hafizaVar = $state(hafizaVarMi());
+  let hafizaOnay = $state(false);
+  let hafizaZ = 0;
+  function hafizaSilDokun() {
+    if (!hafizaVar) return;
+    if (!hafizaOnay) {
+      hafizaOnay = true;
+      clearTimeout(hafizaZ);
+      hafizaZ = window.setTimeout(() => (hafizaOnay = false), 4000);
+      return;
+    }
+    hafizaOnay = false;
+    hafizayiSil();
+    hafizaVar = false;
+  }
 
   let silOnay = $state(false);
   let silZ = 0;
@@ -117,6 +135,13 @@
       <span class={["anahtar", { acik: !!kayit.hatirlatma }]}><i></i></span>
     </button>
   {/if}
+  <button class={["satir", { tehlike: hafizaOnay }]} onclick={hafizaSilDokun} disabled={!hafizaVar}>
+    <span class="dolgu"
+      >{hafizaOnay ? t("Emin misin? Tekrar dokun, hafıza silinir") : t("Hocanın hafızasını sil")}<small
+        >{hafizaVar ? t("Hoca her projede kaldığın yeri ve son notlarını yalnız bu telefonda tutar.") : t("Hocanın hafızası boş.")}</small
+      ></span
+    >
+  </button>
 
   <h3 class="baslik">{t("Yardım ve yasal")}</h3>
   <button class="satir" onclick={() => disAc(yasalAdres("gizlilik"))}><span class="dolgu">{t("Gizlilik ve KVKK")}</span><Simge ad="disari" boyut={18} /></button>

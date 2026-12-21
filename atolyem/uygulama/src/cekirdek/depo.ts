@@ -2,6 +2,7 @@
 // ilerlemesi, onayı ve cihaz kimliği korunur. Yeni alanlar isteğe bağlıdır.
 
 import { ICERIK_DILI } from "./dil";
+import { hafizaSil } from "./hafiza";
 import { rastgeleId } from "./yardimci";
 import type { Proje } from "../icerik/tipler";
 import { vitrinOku, type Vitrin } from "../icerik/vitrin";
@@ -140,12 +141,13 @@ export function kareSil(projeId: string) {
   } catch {}
 }
 
-/** "Verilerimi sil": ilerleme, onay, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */
+/** "Verilerimi sil": ilerleme, onay, kareler, hoca hafızası ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */
 export function yereliSil(cihaz: string): Kayit {
   try {
     for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
     localStorage.removeItem("atolyem.yas"); // mağazanın yaş kararı (cekirdek/yas.ts)
   } catch {}
+  hafizaSil();
   const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
   kayitYaz(k);
   return k;

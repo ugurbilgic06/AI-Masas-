@@ -137,14 +137,19 @@ function baglanti(ws) {
         if (pe) log("project", pe[0], "|", (ne ? ne[0] : "").slice(0, 80), "|", te ? te[1] : "?");
         const re = t.match(/and teach (.+?)\. You are an AI/); if (re) log("role", re[1]);
         if (/worked out from a photo|fuse bead pattern from a photo/.test(t)) log("photo-note");
-        if (/fotoğrafından çıkarıldı|ütü boncuğu panosuna çevrildi/.test(t)) log("foto-notu"); }
+        if (/fotoğrafından çıkarıldı|ütü boncuğu panosuna çevrildi/.test(t)) log("foto-notu");
+        // 2.0 hoca hafızası: yeni dersin hafıza bölümü ve yeniden bağlanmadaki özet (uzunluk talimatın sonuna kadar)
+        for (const [ad, bas] of [["hafiza", "Önceki derslerden hafıza"], ["memory", "Memory from earlier lessons"], ["ozet", "Dersin buraya kadarki kısa özeti"], ["summary", "Short summary of the lesson so far"]]) {
+          const i = t.indexOf(bas);
+          if (i >= 0) log(ad, (t.length - i) + "kr", JSON.stringify(t.slice(i, i + 700)));
+        } }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
     if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
     switch (x.type) {
       case "response.create":
-        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 90));
+        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 400));
         yanit("istek");
         break;
       case "input_video_buffer.append":

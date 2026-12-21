@@ -136,7 +136,7 @@
         <article class="kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
           <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
             <ProjeGorsel proje={p} />
-            <span class="kaynak-etiket mono">{etiketi(k)}</span>
+            <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
             <span class="ornek mono">{t("Örnek çalışma")}</span>
           </button>
           <h3 class="kart-baslik">{k.baslik}</h3>

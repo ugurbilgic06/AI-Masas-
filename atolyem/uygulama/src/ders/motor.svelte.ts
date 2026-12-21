@@ -9,6 +9,7 @@
 // yalnız motor dokunur. Sunucuyla konuşma biçimi 1.0 ile aynıdır (altyazı olayı eklendi).
 
 import { ICERIK_DILI, INGILIZCE, t } from "../cekirdek/dil";
+import { ETIKET_EN, ETIKET_TR, kisalt, ozetMetni, SATIR_SAYISI, SATIR_UZUNLUK, type Hafiza } from "../cekirdek/hafiza";
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
@@ -42,6 +43,10 @@ export type DersBaglami = {
   kaydet(): void;
   bitti(s: Sonuc): void;
   notEkle(metin: string, adim: number | null): void;
+  /** 2.0: projenin hoca hafızası (önceki derslerden not), yoksa null. */
+  hafiza?: Hafiza | null;
+  /** 2.0: güncel notu telefona yazar. */
+  hafizaKaydet?(h: Hafiza): void;
 };
 
 const SESSIZ_UYARI_MS = 180_000;
@@ -136,12 +141,28 @@ export class Ders {
   private devamSes = 0;
   private bitirildi = false;
   private readonly uyanik = new Uyanik();
+  // Hoca hafızası (2.0): önceki dersin ve bu dersin son sözleri, son not, ders sayısı. Bağlanırken sunucuya gider.
+  private satirlar: string[] = [];
+  private hafizaNot: string | null = null;
+  private hafizaT = 0;
+  private dersNo = 0;
+  private yanitSozu = false;
 
   constructor(proje: Proje, b: DersBaglami) {
     this.proje = proje;
     this.b = b;
     this.kalan = this.kalanBaz = b.kalanSn;
     this.baslangicTamam = b.ilerleme.tamam.length;
+    const h = b.hafiza;
+    if (h) {
+      this.satirlar = h.satirlar.slice(-SATIR_SAYISI);
+      this.hafizaNot = h.not ?? null;
+      this.hafizaT = h.t;
+      this.dersNo = h.ders || 0;
+      // Sayaç yalnız aynı adımda kaldığı yerden sürer.
+      const sy = h.sayac;
+      if (sy && sy.adim === b.ilerleme.adim && (typeof sy.sira === "number" || typeof sy.ilmek === "number")) this.sayac = { sira: sy.sira, ilmek: sy.ilmek };
+    }
   }
 
   get ilerleme() {
@@ -228,6 +249,7 @@ export class Ders {
     if (INGILIZCE) q.set("dil", ICERIK_DILI);
     // 2.0: örgü dışındaki atölyenin katalog projesi o atölyenin hocasıyla açılır (desenlerde sunucu kendisi bilir).
     if (this.proje.atolye && this.proje.atolye !== "orgu" && !this.proje.desen && !this.proje.id.startsWith("desen-")) q.set("atolye", this.proje.atolye);
+    this.hafizaParametreleri(q);
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {
@@ -239,6 +261,44 @@ export class Ders {
       this.hazir = false;
       this.kopukluk();
     };
+  }
+
+  /** 2.0: hoca hafızası bağlanırken gider, sunucu saklamaz: kısa özet, son dersten beri geçen süre, ders sayısı, sayaç. */
+  private hafizaParametreleri(q: URLSearchParams) {
+    const ozet = ozetMetni(this.satirlar, this.sonNot ?? this.hafizaNot, INGILIZCE ? ETIKET_EN : ETIKET_TR);
+    if (ozet) q.set("ozet", ozet);
+    if (this.hafizaT) q.set("dondu", String(Math.max(0, Math.round((Date.now() - this.hafizaT) / 1000))));
+    if (this.dersNo) q.set("ders", String(this.dersNo));
+    if (typeof this.sayac.sira === "number") q.set("sira", String(this.sayac.sira));
+    if (typeof this.sayac.ilmek === "number") q.set("ilmek", String(this.sayac.ilmek));
+  }
+
+  /** Notu telefona yazar (yalnız hoca en az bir kez bağlandıysa). */
+  private hafizaKaydet(kod?: string) {
+    if (!this.basladi || !this.b.hafizaKaydet) return;
+    const h: Hafiza = { t: Date.now(), satirlar: this.satirlar.slice(-SATIR_SAYISI), ders: this.dersNo };
+    const not = this.sonNot ?? this.hafizaNot;
+    if (not) h.not = not;
+    const sira = this.sayac.sira, ilmek = this.sayac.ilmek;
+    if (typeof sira === "number" || typeof ilmek === "number") {
+      h.sayac = { adim: this.ilerleme.adim };
+      if (typeof sira === "number") h.sayac.sira = sira;
+      if (typeof ilmek === "number") h.sayac.ilmek = ilmek;
+    }
+    if (kod) h.kod = kod;
+    this.hafizaT = h.t;
+    this.b.hafizaKaydet(h);
+  }
+
+  /** Hocanın biten yanıtı hafızaya bir satır olarak girer. */
+  private sozEkle() {
+    if (!this.yanitSozu) return;
+    this.yanitSozu = false;
+    const s = kisalt(this.tamAltyazi, SATIR_UZUNLUK);
+    if (!s) return;
+    this.satirlar.push((INGILIZCE ? ETIKET_EN : ETIKET_TR).hoca + s);
+    if (this.satirlar.length > SATIR_SAYISI) this.satirlar.splice(0, this.satirlar.length - SATIR_SAYISI);
+    this.hafizaKaydet();
   }
 
   private kapatKanal(bitir: boolean) {
@@ -277,7 +337,11 @@ export class Ders {
         if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
         this.kalanT = Date.now();
         this.baslaT ||= Date.now();
-        this.basladi = true;
+        if (!this.basladi) {
+          this.basladi = true;
+          this.dersNo++;
+          this.hafizaKaydet();
+        }
         this.sonKonusma = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
@@ -285,6 +349,7 @@ export class Ders {
         break;
       case "response.created":
         this.yanitVar = true;
+        this.yanitSozu = false;
         this.susturuldu = false;
         this.yeniYanit = true;
         if (!this.ses?.caliyor) this.alt = "bakiyor";
@@ -292,6 +357,7 @@ export class Ders {
       case "response.done":
         this.yanitVar = false;
         this.susturuldu = false;
+        this.sozEkle();
         if (!this.ses?.caliyor) this.konusmaBitti(300);
         this.altyaziSil(9000);
         break;
@@ -421,6 +487,7 @@ export class Ders {
         sira: typeof x.sira === "number" ? x.sira : this.sayac.sira,
         ilmek: typeof x.ilmek === "number" ? x.ilmek : this.sayac.ilmek,
       };
+      this.hafizaKaydet();
     } else if (x.ad === "proje_bitti") {
       const il = this.ilerleme;
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
@@ -441,6 +508,7 @@ export class Ders {
     il.adim = yeni;
     if (yeni !== eski) this.sayac = {};
     this.b.kaydet();
+    this.hafizaKaydet();
     if (!hocadan && istenen > son) {
       this.notGoster(t("Son adım tamam."));
       return;
@@ -457,6 +525,7 @@ export class Ders {
     if (!m) return;
     this.sonNot = m;
     this.b.notEkle(m, this.serbest ? null : this.ilerleme.adim);
+    this.hafizaKaydet();
     this.notCiz(m);
   }
 
@@ -485,6 +554,7 @@ export class Ders {
       this.yeniYanit = false;
     }
     this.tamAltyazi += d;
+    this.yanitSozu = true;
     this.altyazi = altyaziKirp(this.tamAltyazi);
   }
 
@@ -563,7 +633,7 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi bitirdim. Hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
+    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
   }
 
@@ -580,6 +650,10 @@ export class Ders {
     const il = this.ilerleme;
     if (this.baslaT) il.son = Date.now();
     this.b.kaydet();
+    if (this.baslaT) {
+      this.sozEkle();
+      this.hafizaKaydet(kod);
+    }
     const tamam = il.tamam.length;
     this.hal = "bitti";
     this.b.bitti({

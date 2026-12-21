@@ -6,6 +6,7 @@ import { ICERIK_DILI, INGILIZCE, MARKA, seviyeAdi, t, tn } from "./dil";
 import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
 import { akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
+import { DONUS_MS, hafizaOku, hafizaSil, hafizaYaz } from "./hafiza";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
@@ -526,6 +527,7 @@ export function desenKaldir(p: Proje) {
   if (kayit.son_proje === p.id) delete kayit.son_proje;
   kaydet();
   kareSil(p.id);
+  hafizaSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);
   if (ui.ekran === "proje") geri();
   bildir(t("Desen silindi."));
@@ -541,6 +543,9 @@ export function dersBaslat(p: Proje) {
   }
   if (p.id === SERBEST) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // her serbest ders baştan
   const il = ilerlemeAl(p.id);
+  // 2.0: hoca hafızası. Serbest derste yalnız yarım saat içindeki dönüşte kullanılır (her serbest ders baştan).
+  const h = hafizaOku(p.id);
+  const hafiza = h && (p.id !== SERBEST || Date.now() - h.t < DONUS_MS) ? h : null;
   kayit.son_proje = p.id;
   kaydet();
   // Ders sürerken hatırlatma gelmesin; ders bitince yenisi kurulur.
@@ -556,6 +561,8 @@ export function dersBaslat(p: Proje) {
       sonNotlar.push({ t: Date.now(), adim, metin });
       if (sonNotlar.length > 10) sonNotlar.shift();
     },
+    hafiza,
+    hafizaKaydet: (x) => hafizaYaz(p.id, x),
   });
   d.sesiAc();
   ders.sonuc = null;
@@ -639,6 +646,13 @@ export function kalanDk(p: Proje): number {
 export function ilerlemeSifirla(p: Proje) {
   kayit.ilerleme[p.id] = { adim: 0, tamam: [] };
   kaydet();
+  hafizaSil(p.id);
+}
+
+/** Hesap > "Hafızayı sil": hocanın bütün proje notları gider, ilerleme kalır. */
+export function hafizayiSil() {
+  hafizaSil();
+  bildir(t("Hocanın hafızası silindi. İlerlemen duruyor."));
 }
 
 // ---------- abonelik ----------
