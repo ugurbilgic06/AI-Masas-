@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.2";
+const SURUM = "0.6.3";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -2792,6 +2792,9 @@ function anahtarKurtar(s, anahtarlar) {
   });
   return Object.keys(cikti).length ? cikti : null;
 }
+// Model bazen girdinin kabuğunu da geri yazar ({"metinler": {...}}); içi açılır.
+const metinlerAc = (x) =>
+  x && typeof x.metinler === "object" && x.metinler && !Array.isArray(x.metinler) && Object.keys(x).length === 1 ? x.metinler : x;
 const yanitMetni = (govde) =>
   govde?.choices?.[0]?.message?.content ??
   govde?.output?.find?.((o) => o.type === "message")?.content?.find?.((p) => p.type === "output_text")?.text ??
@@ -2832,7 +2835,7 @@ async function ceviriTakip(env) {
     const satirlar = sj.data || sj.results || [];
     const yaz = [];
     for (const x of satirlar) {
-      const icerik = jsonAyikla(yanitMetni(x.response?.body));
+      const icerik = metinlerAc(jsonAyikla(yanitMetni(x.response?.body)));
       if (!icerik) {
         hatali++;
         continue;
@@ -2923,7 +2926,7 @@ async function ceviriTekrar(env, istek) {
       const r = await fetch(`${OR}/v1/chat/completions`, { method: "POST", headers: orBaslik(anahtar), body: JSON.stringify(govde) });
       const j = await r.json().catch(() => ({}));
       const metin = yanitMetni(j);
-      const icerik = jsonAyikla(metin, tur === "tarif" ? Object.keys(parca.metinler || {}) : null);
+      const icerik = metinlerAc(jsonAyikla(metin, tur === "tarif" ? Object.keys(parca.metinler || {}) : null));
       if (icerik && typeof icerik === "object") gelen.set(i, Object.assign(gelen.get(i) || {}, icerik));
       const s = { parca: i, ok: !!icerik, bitis: j.choices?.[0]?.finish_reason ?? null, maliyet: j.usage?.cost ?? null };
       if (icerik && tur === "tarif") s.anahtar = `${Object.keys(icerik).length}/${Object.keys(parca.metinler || {}).length}`;
