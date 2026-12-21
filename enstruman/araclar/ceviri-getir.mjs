@@ -144,6 +144,27 @@ function magazaDenetle(dil, m) {
   return { m, sorun };
 }
 
+// Apple, aboneliği olan uygulamanın açıklamasında kullanım koşulları bağlantısı ister. Çeviriye bağlantı girmez (sunucu istemi
+// "Do not add prices or links" der); App Store açıklamasının sonuna her çalışmada burada eklenir.
+const YASAL = "https://enstruman.vardan.systems";
+const YASAL_ETIKET = {
+  en: ["Terms of Use", "Privacy Policy"],
+  de: ["Nutzungsbedingungen", "Datenschutzerklärung"],
+  es: ["Términos de uso", "Política de privacidad"],
+  fr: ["Conditions d'utilisation", "Politique de confidentialité"],
+  id: ["Ketentuan Penggunaan", "Kebijakan Privasi"],
+  it: ["Termini d'uso", "Informativa sulla privacy"],
+  ja: ["利用規約", "プライバシーポリシー"],
+  ko: ["이용약관", "개인정보 처리방침"],
+  pt: ["Termos de Uso", "Política de Privacidade"],
+};
+function yasalEkle(dil, m) {
+  const a = m && m.appstore && m.appstore.description;
+  if (!metinMi(a) || a.includes(`${YASAL}/terms`)) return m;
+  const [kosul, gizlilik] = YASAL_ETIKET[dil] || YASAL_ETIKET.en;
+  return { ...m, appstore: { ...m.appstore, description: `${a.trimEnd()}\n\n${kosul}: ${YASAL}/terms\n${gizlilik}: ${YASAL}/privacy` } };
+}
+
 // Android kaynak klasörü eski ISO kodunu ister: Endonezce values-in (values-id bazı sürümlerde eşleşmez).
 const ANDROID_DIL = { id: "in", he: "iw" };
 const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "\\'").replace(/"/g, '\\"');
@@ -174,7 +195,7 @@ for (const dil of diller) {
     for (const s of sorun) satirlar.push(`  - ${s}`);
   }
   if (dil !== "en" && p.magaza) {
-    const { m, sorun } = magazaDenetle(dil, p.magaza);
+    const { m, sorun } = magazaDenetle(dil, yasalEkle(dil, p.magaza));
     if (m) {
       yaz(`magaza/yerel/${dil}.json`, m);
       if (m.izinler && terim.home_screen_name) {
