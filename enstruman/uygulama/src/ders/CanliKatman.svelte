@@ -427,6 +427,18 @@
     transform: scale(0.97);
   }
 
+  /* Telefonda iki yazılı düğme de (çoğu dilde) kaydırmadan görünsün. */
+  @media (max-width: 460px) {
+    .kucuk-dugme {
+      padding-inline: 11px;
+      font-size: 13.5px;
+    }
+
+    .kucuk-dugme :global(svg) {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .nokta {
       animation: none !important;

@@ -114,8 +114,9 @@ def sekilYaz(enst, ad):
 
 
 # ---------- adım yapıcıları ----------
-def durus(baslik, anlatim, bak, kontrol, kurtarma, ipucu=None):
-    return {"tur": "durus", "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu}
+def durus(cizim, baslik, anlatim, bak, kontrol, kurtarma, ipucu=None):
+    """cizim: uygulamadaki duruş resminin adı (uygulama/src/tasarim/durus.ts)."""
+    return {"tur": "durus", "cizim": cizim, "baslik": baslik, "anlatim": anlatim, "bak": bak, "kontrol": kontrol, "kurtarma": kurtarma, "ipucu": ipucu}
 
 
 def akort(baslik, anlatim, kontrol, kurtarma, bak="Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.", ipucu=None):
@@ -241,13 +242,13 @@ DESEN = "A - A Y - Y A Y"
 # GİTAR
 # =====================================================================
 ders("gitar", 1, "Gitarla tanış: tutuş ve boş teller", "Meet the guitar: posture and open strings", "Doğru oturuş, akort ve altı boş tel", 10, [
-    durus("Oturuş ve tutuş",
+    durus("gitar-tutus", "Oturuş ve tutuş",
           "Sandalyenin önüne, sırtın dik otur. Gitarın belini sağ bacağına koy (klasik gitarda sol bacak da olur); gövde göğsüne yaslansın, sap hafif yukarı baksın. Sağ kolun gövdenin üstünden rahatça sarksın.",
           "Sırt dik mi; gitar gövdeye yaslı mı; sap yere paralel ya da hafif yukarıda mı; omuzlar kalkık mı.",
           "Kamerada sırt dik, gitar sabit, sap hafif yukarı; öğrenci elini çekince gitar kaymıyor.",
           "Gitar kayıyorsa sandalyeyi değiştir ya da ayağının altına bir kitap koy. Sap aşağı düşüyorsa gövdeyi biraz daha çapraz tut.",
           "Sırt dik, gitar göğsüne yaslı, sap hafif yukarı."),
-    durus("Sağ el: pena ya da başparmak",
+    durus("pena", "Sağ el: pena ya da başparmak",
           "Penayı başparmakla işaret parmağının yan tarafı arasında tut; ucu yalnız 2-3 milimetre dışarıda kalsın. Pena yoksa başparmağınla çal. Hareket bilekten gelsin, bütün kol sallanmasın.",
           "Penanın ucu kısa mı; bilek gevşek mi; hareket dirsekten değil bilekten mi geliyor.",
           "Pena ucu kısa, bilek gevşek; pena telleri takılmadan geçiyor.",
@@ -270,7 +271,7 @@ ders("gitar", 1, "Gitarla tanış: tutuş ve boş teller", "Meet the guitar: pos
 ])
 
 ders("gitar", 2, "İlk akor: Mi minör (Em)", "First chord: E minor (Em)", "Sol el parmak uçları ve ilk akor", 12, [
-    durus("Sol el: parmak uçları ve başparmak",
+    durus("sol-el", "Sol el: parmak uçları ve başparmak",
           "Sol el başparmağın sapın arkasında, aşağı yukarı orta parmağının hizasında dursun. Teli parmak ucuyla, perde telinin hemen gerisinden bas; tırnakların kısa olsun. Avucun sapa yapışmasın.",
           "Parmak uçları dik mi; avuç sapa yapışık mı; başparmak sapın üstünden taşıyor mu; bilek aşırı bükük mü.",
           "Kamerada parmak uçları dik, başparmak sapın arkasında, bilek rahat.",
@@ -389,12 +390,12 @@ ders("gitar", 6, "İlk ezgi: Neşeye Övgü", "First melody: Ode to Joy", "Tek n
 # BAS GİTAR
 # =====================================================================
 ders("bas-gitar", 1, "Bas gitarla tanış: tutuş ve boş teller", "Meet the bass: posture and open strings", "Tutuş, iki parmakla çalma ve akort", 10, [
-    durus("Tutuş ve askı",
+    durus("bas-tutus", "Tutuş ve askı",
           "Oturuyorsan basın belini sağ bacağına koy, sap hafif yukarı baksın. Ayaktaysan askıyı gövde belinin hizasında kalacak gibi ayarla. Sağ el başparmağın manyetiğin ya da en kalın telin üstünde dinlensin.",
           "Sap yukarı mı; bas kayıyor mu; sağ başparmak bir yere dayalı mı.",
           "Bas sabit, sap hafif yukarı, sağ başparmak dayalı.",
           "Bas öne düşüyorsa askıyı kısalt ya da oturarak çalış."),
-    durus("Sağ el: iki parmakla çalma",
+    durus("bas-iki-parmak", "Sağ el: iki parmakla çalma",
           "İşaret ve orta parmaklarını sırayla kullan: işaret, orta, işaret, orta. Teli yukarı çekme; parmak teli geçip bir üstteki telin üstünde dursun.",
           "Parmaklar sırayla mı çalışıyor; hep aynı parmakla mı çalıyor; teli yukarı mı çekiyor.",
           "Kamerada işaret ve orta parmak sırayla çalışıyor, parmak bir sonraki tele dayanıyor.",
@@ -416,7 +417,7 @@ ders("bas-gitar", 1, "Bas gitarla tanış: tutuş ve boş teller", "Meet the bas
 ])
 
 ders("bas-gitar", 2, "Sol el: parmak başına bir perde", "Fretting hand: one finger per fret", "Kromatik alıştırma ve sol el düzeni", 12, [
-    durus("Bir parmak, bir perde",
+    durus("bas-dort-perde", "Bir parmak, bir perde",
           "Sol elin dört parmağı yan yana dört perdeyi tutar: işaret 1., orta 2., yüzük 3., serçe 4. perde. Başparmak sapın arkasında, orta parmağın hizasında; parmak uçları perde telinin hemen gerisinde.",
           "Dört parmak dört perdeye yayılabiliyor mu; başparmak sapın üstünden taşıyor mu; parmaklar dik mi.",
           "Kamerada dört parmak dört ayrı perdenin üstünde, başparmak arkada.",
@@ -502,12 +503,12 @@ ders("bas-gitar", 6, "Do majör dizisi ve ilk yürüyüş", "C major scale and a
 # PİYANO / KLAVYE
 # =====================================================================
 ders("piyano", 1, "Klavyeyle tanış: Do'yu bul", "Meet the keyboard: find C", "Oturuş, el şekli, parmak numaraları ve beş nota", 10, [
-    durus("Oturuş ve el şekli",
+    durus("piyano-oturus", "Oturuş ve el şekli",
           "Tabureyi dirseklerin tuşlarla aynı yükseklikte olacak gibi ayarla ve klavyenin ortasına otur. Elini dizinin üstüne koyup gevşet, sonra o yuvarlak şekille tuşlara taşı: parmaklar kavisli, bilek düz.",
           "Omuzlar gevşek mi; bilek çok düşük ya da yüksek mi; parmaklar düz mü yatıyor.",
           "Kamerada bilek tuşlarla aynı hizada, parmaklar kavisli.",
           "Bilek düşüyorsa tabureyi yükselt; parmaklar düzse eline küçük bir top tutar gibi şekil ver."),
-    durus("Parmak numaraları",
+    durus("piyano-parmaklar", "Parmak numaraları",
           "Başparmak 1, işaret 2, orta 3, yüzük 4, serçe 5; iki elde de aynı. Hocan bir numara söyleyince o parmakla bir tuşa bas.",
           "Söylenen parmağı doğru oynatıyor mu.", "Öğrenci üç numarayı doğru parmakla bastı.",
           "Karışıyorsa parmak numaralarını elinin üstüne kalemle küçükçe yazabilirsin."),
@@ -591,12 +592,12 @@ ders("piyano", 6, "Ezginin tamamı ve ses gücü", "The whole melody and dynamic
 # KEMAN
 # =====================================================================
 ders("keman", 1, "Kemanla tanış: tutuş ve yay", "Meet the violin: hold and bow", "Kemanın ve yayın tutuşu, akort, ilk uzun ses", 12, [
-    durus("Kemanın tutuşu",
+    durus("keman-tutus", "Kemanın tutuşu",
           "Kemanı sol omzuna koy; çenen çenelikte, sol tarafta dursun. Kafanı fazla eğmeden kemanı çenenle hafifçe tutabilmelisin. Sol el bileği düz kalsın, sap avucunun içine yapışmasın.",
           "Keman yere paralele yakın mı; omuz kalkık mı; kafa çok eğik mi; sol bilek bükülüp sapın altına yapışıyor mu.",
           "Öğrenci kemanı birkaç saniye eli olmadan çeneyle tutabiliyor; sol bilek düz.",
           "Keman kayıyorsa omuzluk kullan ya da omuzluğun yüksekliğini ayarla; omzu kaldırarak tutma."),
-    durus("Yay tutuşu",
+    durus("yay-tutus", "Yay tutuşu",
           "Başparmak bükülü, kurbağanın (yayın tutma yeri) yanında; serçe parmak yuvarlak, sopanın üstünde. Diğer parmaklar sopanın üstüne gevşekçe kıvrılır. Yayı sıkma.",
           "Başparmak bükük mü düz mü; serçe parmak sopanın üstünde dik mi; avuç sıkık mı.",
           "Kamerada başparmak bükük, serçe parmak yuvarlak, el gevşek.",
@@ -677,11 +678,11 @@ ders("keman", 6, "Neşeye Övgü (Re majör)", "Ode to Joy in D major", "İki te
 # UKULELE
 # =====================================================================
 ders("ukulele", 1, "Ukuleleyle tanış: tutuş ve akort", "Meet the ukulele: hold and tuning", "Tutuş, parmakla vuruş ve akort", 10, [
-    durus("Tutuş",
+    durus("ukulele-tutus", "Tutuş",
           "Ukuleleyi göğsünün önünde, sağ ön kolunla gövdeye hafifçe bastırarak tut; sap hafif yukarı baksın. Sol el başparmağı sapın arkasında. Oturarak da ayakta da çalınır.",
           "Ukulele sabit mi; sap hafif yukarı mı; sol el sapı sıkıyor mu.", "Ukulele sağ kolla sabit, sol el serbestçe sapı tutuyor.",
           "Ukulele kayıyorsa sağ ön kolunla biraz daha bastır ya da askı kullan."),
-    durus("Sağ el: işaret parmağıyla vuruş",
+    durus("ukulele-vurus", "Sağ el: işaret parmağıyla vuruş",
           "Aşağı vuruşu işaret parmağının tırnak tarafıyla, yukarı vuruşu parmak ucunun etli kısmıyla yap. Teller, sapın gövdeyle birleştiği yerin üstünde çalınır.",
           "Vuruş bilekten mi; parmak tellere takılıyor mu; nerede çalıyor.", "Kamerada vuruş bilekten ve sap-gövde birleşiminin üstünde.",
           "Ses sertse tırnağı daha az, parmağın etli kısmını daha çok kullan."),
@@ -760,12 +761,12 @@ BG_HAVA_1 = "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3"
 BG_HAVA_2 = "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3"
 BG_NOT = "Bağlamada perdeler sık ve koma sesleri vardır; bu derslerde perde numarası yerine telefonun gösterdiği nota adıyla ilerliyoruz."
 ders("baglama", 1, "Bağlamayla tanış: tutuş ve tezene", "Meet the bağlama: hold and plectrum", "Oturuş, tezene, bozuk düzen akordu", 10, [
-    durus("Oturuş ve tutuş",
+    durus("baglama-tutus", "Oturuş ve tutuş",
           "Sandalyede dik otur. Sazın gövdesini sağ bacağının üstüne koy, sağ ön kolunla gövdenin üstünden hafifçe tut. Sap yukarı doğru açılı dursun; sol el sapı sıkmadan tutsun, parmaklar perdelere rahat uzanabilsin.",
           "Sırt dik mi; saz kayıyor mu; sap yukarı açılı mı; sol el sapı sıkıyor mu.",
           "Saz sağ kolla sabit, sap açılı, sol el serbest.",
           "Saz kayıyorsa bacak bacak üstüne atabilir ya da dizine kaymaz bir bez koyabilirsin."),
-    durus("Tezene tutuşu",
+    durus("tezene", "Tezene tutuşu",
           "Tezeneyi başparmak ile işaret parmağının arasında tut; ucu kısa kalsın. Tezene hareketi bilekten gelsin, kol gevşek kalsın.",
           "Tezene ucu kısa mı; bilek gevşek mi; hareket kolun tamamından mı geliyor.",
           "Kamerada tezene ucu kısa, hareket bilekten.",

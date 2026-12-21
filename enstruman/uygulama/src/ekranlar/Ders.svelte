@@ -26,8 +26,10 @@
   import BulPaneli from "../ders/BulPaneli.svelte";
   import CanliKatman from "../ders/CanliKatman.svelte";
   import AkorSekli from "../tasarim/bilesenler/AkorSekli.svelte";
+  import DurusResmi from "../tasarim/bilesenler/DurusResmi.svelte";
   import ElResmi from "../tasarim/bilesenler/ElResmi.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
+  import { durusAynali } from "../tasarim/durus";
   import { PATLAMA } from "../tasarim/resimler";
   import Klavye from "../tasarim/bilesenler/Klavye.svelte";
   import NotaDizisi from "../tasarim/bilesenler/NotaDizisi.svelte";
@@ -217,7 +219,7 @@
     bitti = false;
     ui.adimYaz(dersId, no);
     if (!hocadan) hoca?.adimDegisti(no);
-    kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
+    if (hoca?.hal !== "canli" || !adimlar[no]?.cizim) kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // ---------- resimli vuruş rehberi ----------
@@ -245,10 +247,17 @@
     hoca?.yerelSes(1800);
   }
 
-  /** Alıştırmanın resmini (vuruş rehberi, sap, akor şekli, klavye) canlı hocanın yapışkan şeridiyle alttaki düğmelerin
+  // Canlı derste şerit küçük ekranın yarısını kaplar: hoca duruşu anlatırken resmi şeridin altına gelsin.
+  $effect(() => {
+    if (hoca?.hal !== "canli" || gecici || !adimlar[no]?.cizim) return;
+    const z = setTimeout(resimGorunsun, 350);
+    return () => clearTimeout(z);
+  });
+
+  /** Alıştırmanın resmini (duruş, vuruş rehberi, sap, akor şekli, klavye) canlı hocanın yapışkan şeridiyle alttaki düğmelerin
    *  arasına getirir (ikisi de üstünü örtmesin); zaten tam görünüyorsa kaydırmaz. */
   function resimGorunsun() {
-    const el = kaydirici?.querySelector<HTMLElement>(".gorsel :is(.bul, .rehber, .sap, .akorlar, .klavye), .tanis-rehber :is(.rehber, .sap)");
+    const el = kaydirici?.querySelector<HTMLElement | SVGElement>(".durus, .gorsel :is(.bul, .rehber, .sap, .akorlar, .klavye), .tanis-rehber :is(.rehber, .sap)");
     if (!el || !kaydirici) return;
     const kutu = kaydirici.getBoundingClientRect();
     const cubuk = kutu.top + (parseFloat(getComputedStyle(kaydirici).getPropertyValue("--ust")) || 0);
@@ -647,6 +656,10 @@
       <section class="adim">
         <p class="adim-ust"><span class="rozet tam sayi">{t("Adım {0}/{1}", no + 1, adimlar.length)}</span> <span class="kucuk soluk-yazi">{TUR_ADI[adim.tur] ?? ""}</span></p>
         <h1 class="h1 adim-baslik">{adimMetni(adim, "baslik")}</h1>
+        {#if adim.cizim}
+          <DurusResmi ad={adim.cizim} etiket={adimMetni(adim, "baslik")} {solak} />
+          {#if solak && durusAynali(adim.cizim)}<p class="kucuk soluk-yazi solak-notu">{t("Solak düzen açık: resim sana göre çevrildi. Yazıdaki sağ ve solu ters oku.")}</p>{/if}
+        {/if}
         <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
         {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
       </section>
@@ -932,6 +945,10 @@
     color: var(--vurgu-yazi);
     font-size: 14.5px;
     font-weight: 700;
+  }
+
+  .solak-notu {
+    margin-top: 8px;
   }
 
   .anlatim {

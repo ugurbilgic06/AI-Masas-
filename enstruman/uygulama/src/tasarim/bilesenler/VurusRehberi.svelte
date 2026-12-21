@@ -251,8 +251,9 @@
       {/each}
 
       {#if cizim.el}
-        <text class="el-adi sag" x={solak ? 10 : W - 10} y="20" text-anchor={solak ? "start" : "end"}>{t("Sağ el")}</text>
-        <text class="el-adi sol" x={solak ? W - 10 : 10} y="20" text-anchor={solak ? "end" : "start"}>{t("Sol el")}</text>
+        <!-- Solakta resim aynalanır: sağdaki mavi kol sola geçer ve sol el olur (vurusTarifi ile aynı). -->
+        <text class="el-adi sag" x={solak ? 10 : W - 10} y="20" text-anchor={solak ? "start" : "end"}>{solak ? t("Sol el") : t("Sağ el")}</text>
+        <text class="el-adi sol" x={solak ? W - 10 : 10} y="20" text-anchor={solak ? "end" : "start"}>{solak ? t("Sağ el") : t("Sol el")}</text>
       {/if}
 
       {#if cal && !kilitli}

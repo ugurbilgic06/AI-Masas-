@@ -94,6 +94,8 @@ export type Adim = {
   kontrol?: string;
   kurtarma?: string;
   ipucu?: string;
+  /** "durus" adımında gösterilen duruş resminin adı (tasarim/durus.ts). */
+  cizim?: string;
   hedef?: Hedef;
   en?: AdimEn;
   /** Hocanın derste o an verdiği alıştırma (dersin listesinde yok; ilerlemeye yazılmaz). */
