@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "翻炒番茄",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入鸡蛋",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -278,13 +281,15 @@
      "baslik": "清洗红扁豆",
      "anlatim": "把红扁豆放入滤网中冲洗，直到滤出的水变清澈。顺便挑出杂质或小石子。",
      "kontrol": "水变清澈了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切蔬菜",
      "anlatim": "把洋葱、胡萝卜和土豆大致切块。之后会打碎成泥，形状不重要，大小差不多即可。",
      "kontrol": "蔬菜块大小大致均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒洋葱",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "小火慢炖",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "搅打成泥",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "调味",
      "anlatim": "加盐、黑胡椒粉和孜然粉调味。如果喜欢，可在小平底锅里用黄油热香辣椒碎淋在汤面上。搭配柠檬角享用。",
-     "kontrol": "尝过味道了吗，咸淡合适吗？"
+     "kontrol": "尝过味道了吗，咸淡合适吗？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "预热烤箱",
      "anlatim": "烤箱预热至200 °C，若使用热风对流模式则设为190 °C。烤盘上铺好烘焙纸。",
      "kontrol": "烤箱打开了吗？烤盘准备好了吗？",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "处理鱼肉",
      "anlatim": "用冷水冲洗狐鲣，拿厨房纸巾彻底擦干。鱼肉内侧抹上盐，撒上黑胡椒粉和百里香。",
      "kontrol": "鱼肉表面干爽吗？内侧黑膜和血水清理干净了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "铺垫蔬菜",
      "anlatim": "洋葱圈铺在烤盘上，淋上橄榄油。把鱼肉鱼皮朝下摆在洋葱上，在空隙处放上番茄片和青椒。",
      "kontrol": "鱼块没有重叠吧？彼此之间有留出空隙吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "放入烤箱烘烤",
      "anlatim": "将烤盘放入烤箱中层，烘烤20分钟。",
      "kontrol": "烤盘放在中层了吗？",
      "hedef": "20-25分钟",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -548,7 +562,8 @@
     {
      "baslik": "混合干性材料",
      "anlatim": "在大碗中将面粉、白砂糖、泡打粉和盐搅拌均匀。",
-     "kontrol": "没有面粉疙瘩了吗？"
+     "kontrol": "没有面粉疙瘩了吗？",
+     "foto": true
     },
     {
      "baslik": "调制面糊",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "静置面糊",
      "anlatim": "让面糊静置5分钟。趁此时用中小火预热平底锅。",
      "kontrol": "锅已经上灶了吗？火候是中小火吗？",
      "hedef": "5分钟",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "煎第一个松饼",
@@ -584,7 +601,8 @@
      "baslik": "煎另一面",
      "anlatim": "翻面后再煎1分钟，盛入盘中。剩余面糊按同样方法煎完。",
      "kontrol": "两面都呈金黄色了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -669,14 +687,16 @@
      "baslik": "处理菜花",
      "anlatim": "摘去叶子，掰成小朵。较大的花朵切成两半，尽量保持大小均匀。清洗干净并沥干水分。",
      "kontrol": "每块的大小差不多吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒洋葱",
      "anlatim": "洋葱切丁。锅中倒入橄榄油，中火翻炒4-5分钟，直到洋葱变软微透。",
      "kontrol": "洋葱变软微透了吗？没有炒糊吧？",
      "hedef": "4-5分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒香番茄膏",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入蔬菜",
      "anlatim": "加入菜花和切丁的土豆，翻炒2分钟。加入盐、黑胡椒粉和阿勒颇辣椒碎调味。",
      "kontrol": "蔬菜表面都裹上番茄膏了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "慢火慢炖",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "水快煮干了吗？米饭软烂了吗？",
      "hedef": "10分钟",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加牛奶",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "小火慢炖",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加糖调味",
      "anlatim": "加入白砂糖，边搅拌边继续煮5分钟。",
-     "kontrol": "糖完全融化了吗？"
+     "kontrol": "糖完全融化了吗？",
+     "foto": true
     },
     {
      "baslik": "勾芡浓稠",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "分装冷藏",
      "anlatim": "加入香草精后离火。分装入小碗中，室温冷却后再放入冰箱冷藏。撒上肉桂粉即可享用。",
-     "kontrol": "把甜品碗展示给镜头看看。"
+     "kontrol": "把甜品碗展示给镜头看看。",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "烧开水",
      "anlatim": "大锅加水烧开，并加入适量盐。",
      "kontrol": "水是否已经完全沸腾？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "搅拌蛋液酱汁",
      "anlatim": "在碗中加入蛋黄、全蛋和大部分芝士碎，充分搅打均匀。加入大量黑胡椒。",
      "kontrol": "质地是否像浓稠顺滑的奶油一样？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香肉片",
      "anlatim": "将肉切成条状。冷锅下肉，开中火煎4-5分钟，直到油脂析出、边缘微脆。关火。",
      "kontrol": "边缘是否酥脆且没有烧焦？",
      "hedef": "4-5分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮面",
      "anlatim": "煮意大利面，时间比包装说明少1分钟。捞出前舀出1杯煮面水备用。",
      "kontrol": "煮面水留出来了吗？",
      "hedef": "包装时间 - 1分钟",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "乳化酱汁",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘享用",
@@ -1035,13 +1070,15 @@
      "kontrol": "牛肉表面完全干燥了吗？",
      "hedef": "至少20分钟",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "热锅",
      "anlatim": "大火将锅充分烧热，倒入油。当油面泛起波纹并开始微冒轻烟时，即可下锅。",
      "kontrol": "油面起波纹、冒轻烟了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "高温封边煎香",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "淋黄油香料",
      "anlatim": "转中火。加入黄油、大蒜和迷迭香。锅身微微倾斜，用勺子不断把起泡的融化黄油淋在牛排上，持续1-2分钟。",
      "kontrol": "黄油是否保持起泡且没有变黑烧焦？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "测量熟度温度",
      "anlatim": "将肉类温度计从牛排侧面插入最厚的部位。三分熟52-55 °C，五分熟57-60 °C，全熟63 °C以上。达到理想熟度后即可出锅。",
      "kontrol": "温度计显示多少度？",
      "hedef": "达到目标°C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "静置切片",
@@ -1073,7 +1113,8 @@
      "kontrol": "将切面对准镜头展示。",
      "hedef": "5分钟",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "冷却咖啡",
      "anlatim": "冲泡好咖啡并使其完全冷却。热咖啡容易让饼干软烂碎裂。",
-     "kontrol": "咖啡彻底变凉了吗？"
+     "kontrol": "咖啡彻底变凉了吗？",
+     "foto": true
     },
     {
      "baslik": "打发淡奶油",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "拌入马斯卡彭芝士",
      "anlatim": "在另一个碗中，用刮刀将马斯卡彭芝士和糖粉搅拌至顺滑。分两次轻轻切拌加入打发好的淡奶油，注意手法防止消泡。",
      "kontrol": "糊状物是否细腻轻盈？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "浸湿饼干",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "组装分层",
      "anlatim": "在饼干上铺一层芝士糊，再加一层浸泡过咖啡的手指饼干，最后以芝士糊封顶。",
      "kontrol": "分层是否整齐？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷藏定型",
      "anlatim": "放入冰箱冷藏静置至少4小时。上桌前用滤网在表面筛上一层可可粉。",
-     "kontrol": "将成品杯子对准镜头展示。"
+     "kontrol": "将成品杯子对准镜头展示。",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "将烤箱预热至 170 °C。将鸡蛋和白糖搅打 4-5 分钟，直至颜色变浅且充满丰富的泡沫。",
      "kontrol": "混合物颜色变浅且呈起泡状态了吗？",
      "hedef": "4-5 分钟，颜色变浅",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "完成蛋糕糊",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "烘烤蛋糕",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "熬煮布丁糊",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "浸润蛋糕并倒入布丁糊",
      "anlatim": "将温热的蛋糕留在烤盘中，用勺子在表面均匀淋上冷牛奶。趁热立即倒上刚熬好的布丁糊，并用刮刀抹平表面。",
      "kontrol": "蛋糕各处都浸润到了吗，布丁层抹平了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "制作甘纳许",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "淋上甘纳许并冷藏",
@@ -1593,12 +1646,14 @@
      "baslik": "切鸡肉并裹粉",
      "anlatim": "将鸡肉切成 2-3 厘米见方的块，用厨房纸巾吸干水分。加入盐、黑胡椒和淀粉拌匀，直到每块鸡肉表面都均匀裹上一层薄薄的淀粉。",
      "kontrol": "每块鸡肉都均匀薄薄裹上粉了吗，是否有结块的干淀粉？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调制酱汁",
      "anlatim": "在碗中将蜂蜜、生抽、醋、蒜泥和水搅拌均匀。",
-     "kontrol": "蜂蜜化开了吗，酱汁有流动性吗？"
+     "kontrol": "蜂蜜化开了吗，酱汁有流动性吗？",
+     "foto": true
     },
     {
      "baslik": "煎鸡肉",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "裹汁上色",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "撒芝麻装盘",
@@ -1733,7 +1791,8 @@
      "kontrol": "大米变软了吗？有没有煮成糊状？",
      "hedef": "10-12 dk",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒熟半数绞肉",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "揉拌肉馅",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "整形",
      "anlatim": "双手沾湿，取鸡蛋大小的一块肉馅。整理成椭圆形、略微扁平、厚度约2厘米的肉丸饼。",
      "kontrol": "肉丸的大小和厚度是否一致？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "裹面粉与蛋液",
      "anlatim": "将剩下的2个鸡蛋加一小撮盐打散。肉丸先均匀裹上一层薄薄的面粉，再浸入蛋液中，沥去多余蛋液。",
      "kontrol": "外壳裹层是否轻薄且均匀？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎炸",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "检查生熟度",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "混合面团",
      "anlatim": "加入面粉、盐和2勺橄榄油。用勺子翻拌至没有干粉。无需揉面；面团应该粘手且非常柔软。",
      "kontrol": "还有干粉残留吗？面团是否粘手且柔软？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "基础发酵",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "铺入烤盘",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "指尖按压小坑",
      "anlatim": "指尖蘸油，在面团各处用力戳按出直达盘底的小坑。淋上剩余的橄榄油，撒上黑种草籽和芝麻。",
      "kontrol": "小坑是否均匀分布在整个表面？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "晾凉并切块",
@@ -1932,7 +2003,8 @@
      "kontrol": "切面展示给镜头：内部气孔是否均匀丰富？",
      "hedef": "10分钟",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煸炒洋葱与尖椒",
      "anlatim": "在锅中烧热黄油和食用油。下入切丁的洋葱煸炒4-5分钟，倒入切好的尖椒再翻炒2分钟。",
      "kontrol": "洋葱变软微黄了吗？有没有焦？",
      "hedef": "4-5分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煸炒酱膏",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入白芸豆与热水",
      "anlatim": "倒入白芸豆翻拌均匀。加入热水，水量需高出豆子两指节。先不要加盐，否则豆子不易煮软。",
      "kontrol": "水位高出豆子两指左右吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "微火慢炖",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "调味与收汁",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "焖透出锅",
@@ -2163,26 +2241,30 @@
      "baslik": "处理四季豆",
      "anlatim": "掐去两头，撕去老筋。掰成2至3段或顺长对剖，洗净备用。",
      "kontrol": "两端和豆筋都处理干净了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒软洋葱",
      "anlatim": "锅中倒入橄榄油，加入切成半月形的洋葱丝，翻炒3-4分钟使其变软，注意不要炒上色。",
      "kontrol": "洋葱炒软且未变黄焦脆吗？",
      "hedef": "3-4分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "翻炒四季豆",
      "anlatim": "倒入四季豆，翻炒3-4分钟，直至颜色变得鲜绿。",
      "kontrol": "四季豆的颜色是否变得鲜亮诱人？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入番茄",
      "anlatim": "加入擦好的番茄泥、糖、盐和热水。水量漫过四季豆一半即可，无需过多。",
      "kontrol": "水量达到四季豆高度的一半了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "小火慢焖",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "静置冷却",
      "anlatim": "四季豆煮软后关火。盖上锅盖，留在锅中自然冷却至室温。橄榄油冷盘温热或凉透食用风味最佳。",
      "kontrol": "四季豆是否软烂但未碎散？给镜头展示一下。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "调配酱汁",
      "anlatim": "烤箱预热至200°C。在大碗中混合橄榄油、番茄膏、蒜泥、香料和盐，搅拌均匀。",
-     "kontrol": "酱汁是否搅拌至顺滑？"
+     "kontrol": "酱汁是否搅拌至顺滑？",
+     "foto": true
     },
     {
      "baslik": "鸡腿裹酱",
      "anlatim": "用厨房纸巾吸干鸡琵琶腿表面的水分，裹上一半的酱汁。",
      "kontrol": "每只鸡腿都均匀裹上酱汁了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切配蔬菜",
      "anlatim": "土豆切成滚刀角块，洋葱和甜椒切大块。放入盛有剩余酱汁的碗中抓拌均匀。",
      "kontrol": "土豆块的大小是否均匀？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "摆盘入盘",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "调制酸奶",
      "anlatim": "酸奶中加入蒜泥和少许盐搅拌均匀，平铺在两个盘中。酸奶切忌冰凉，需处于室温状态。",
-     "kontrol": "酸奶是否顺滑且均匀铺在盘底？"
+     "kontrol": "酸奶是否顺滑且均匀铺在盘底？",
+     "foto": true
     },
     {
      "baslik": "烧水备用",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "打蛋入碗",
      "anlatim": "将每只鸡蛋分别打入独立的小碗中。如果先用细漏网滤掉稀薄的蛋清，水波蛋造型会更圆整紧实。",
      "kontrol": "蛋黄是否完整无破损？没有蛋壳碎片吧？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮水波蛋",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "沥水装盘",
      "anlatim": "用漏勺捞出水波蛋，在厨房纸巾上轻碰一下吸去多余水分。轻放在酸奶上。",
      "kontrol": "鸡蛋多余的水分没有流到盘子里吧？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "泼热黄油",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "揉面",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "发酵",
@@ -2596,7 +2694,8 @@
      "kontrol": "面团膨胀到两倍大吃了吗？",
      "hedef": "两倍大，45-60分钟",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "分剂子",
@@ -2604,7 +2703,8 @@
      "kontrol": "面剂子大小一致吗？",
      "hedef": "10分钟",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "热油",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "擀薄与炸制",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "沥油装盘",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "加热糖水",
      "anlatim": "在小奶锅中倒入牛奶、水和白糖，加热至白糖完全溶解。煮沸后转至微火保温备用。",
-     "kontrol": "白糖融化了吗，糖水保持温热吗？"
+     "kontrol": "白糖融化了吗，糖水保持温热吗？",
+     "foto": true
     },
     {
      "baslik": "炒松子",
      "anlatim": "在大煮锅中融化黄油，放入松子煸炒1-2分钟直至微微变色上金黄。",
      "kontrol": "松子炒出微金黄色且没有焦糊吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒粗粒小麦粉",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "倒入糖水",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "收汁收干",
      "anlatim": "继续搅拌熬煮2-3分钟，直到麦粉充分吸收糖水并不再粘锅离边。关火。",
      "kontrol": "哈尔瓦甜点能轻松脱离锅壁吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焖制",
@@ -2756,7 +2863,8 @@
      "kontrol": "哈尔瓦质地粒粒分明吗？展示给镜头看。",
      "hedef": "10-15分钟",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "准备烤模",
      "anlatim": "将烤箱预热至 220 °C，上下火模式。把烘焙油纸揉皱后沾水拧干，自然铺入烤模中，边缘高出模具约5厘米。",
      "kontrol": "油纸是否完全贴合模具底部及四周边缘？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "混合芝士与糖",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "逐个加入鸡蛋",
      "anlatim": "逐个加入鸡蛋，每加一个都要搅拌至刚好融合再加下一个。避免打发产生过多气泡。",
      "kontrol": "面糊质地均匀顺滑、没有过多泡沫吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入淡奶油和面粉",
      "anlatim": "倒入淡奶油。筛入面粉和香草精，低速搅拌均匀。面糊质地应呈流动状。",
      "kontrol": "面糊呈顺滑流动的状态吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷却与冷藏",
      "anlatim": "从烤箱取出，留在模具中自然冷却至室温；蛋糕中心略微下陷是正常现象。随后移入冰箱冷藏至少4小时。",
      "kontrol": "蛋糕已经降至室温了吗？向镜头展示一下。",
      "hedef": "室温放凉1-2小时，冷藏4小时",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷却奶酱",
      "anlatim": "把奶酱倒入大碗中，将大碗坐入冰水中。中途不时搅拌，使其在15-20分钟内完全冷却；热奶酱会融化淡奶油。",
      "kontrol": "奶酱完全凉透了吗？",
      "hedef": "15-20分钟",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "打发淡奶油",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "混合",
      "anlatim": "将冷却的奶酱搅打至顺滑。分2-3次加入打发的淡奶油，用刮刀轻柔翻拌，避免消泡。",
      "kontrol": "奶霜质地轻盈且顺滑吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "分层装杯",
      "anlatim": "将饼干装入保鲜袋中压碎。在杯中依次铺上饼干碎、奶霜、香蕉片，再挤上一层奶霜。顶层撒上饼干碎并放上香蕉装饰。",
      "kontrol": "分层清晰整齐吗？举起一个杯子对准镜头看看。",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷藏静置",
      "anlatim": "将甜品杯放入冰箱冷藏至少2小时，冰镇后享用。",
      "kontrol": "杯子放进冰箱了吗？",
-     "hedef": "冷藏至少2小时"
+     "hedef": "冷藏至少2小时",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "茄子削成斑马纹了吗，是否彻底擦干了？",
      "hedef": "盐水浸泡20分钟",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炸茄子",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒制肉馅",
      "anlatim": "在另一口锅中翻炒洋葱碎3-4分钟。加入牛肉馅，炒5-6分钟至水分收干。加入大蒜、2个切碎的尖椒、1勺番茄膏、番茄丁、盐和黑胡椒，继续翻炒3-4分钟。关火拌入欧芹碎。",
      "kontrol": "牛肉馅的水分收干了吗，肉馅是不是没有过多汤汁？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "酿入茄子",
      "anlatim": "烤箱预热至190 °C。将茄子排在烤盘中，中间纵向划一刀，用勺子轻轻向两边拨开呈小船状。填入满满的肉馅，表面各放上一片番茄和一个尖椒。",
      "kontrol": "茄子开成小船状了吗，肉馅分布均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "淋酱入烤箱",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "静置出炉",
      "anlatim": "从烤箱取出后静置10分钟。搭配土耳其米饭和黄瓜酸奶（Cacık）享用。",
      "kontrol": "把烤盘举起对准镜头看看。",
      "hedef": "10分钟",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加洋葱、番茄膏和番茄",
      "anlatim": "加入切碎的洋葱和尖椒，翻炒4-5分钟。加入番茄膏炒香1分钟，再加入擦碎的番茄泥。",
      "kontrol": "洋葱炒软了吗，番茄膏的香气炒出来了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炖煮牛肉",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炙烤茄子",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "剥取茄肉",
      "anlatim": "将烤好的茄子放入带盖容器中焖蒸5分钟，然后撕去焦黑外皮。将茄肉泡入柠檬水中以防变黑。随后彻底挤干水分，用刀剁成细泥。",
      "kontrol": "焦皮清理干净了吗，水分彻底挤干了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "制作茄子奶糊（Beğendi）",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "醒面，准备馅料",
      "anlatim": "面团包上保鲜膜，醒发30分钟。与此同时，将牛绞肉与洋葱、盐和黑胡椒粉一起抓揉均匀。",
      "kontrol": "馅料拌匀起胶了吗？",
      "hedef": "30分钟",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "擀开面皮",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切块并填馅",
      "anlatim": "将面皮切成2x2厘米的小方块。每个方块中心放入比鹰嘴豆还小的一小撮肉馅。",
      "kontrol": "方块大小是否均匀？馅料有没有过多？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "捏成小包裹",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煮制",
@@ -3511,7 +3648,8 @@
      "kontrol": "尝一个看看：面皮软了吗？肉馅熟透了吗？",
      "hedef": "8-10分钟",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "淋酱装盘",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入碎小麦粒",
      "anlatim": "关火。将细碎小麦粒拌入滚烫的扁豆泥中，盖上锅盖焖20分钟。",
      "kontrol": "碎小麦粒与扁豆泥充分混合了吗？",
      "hedef": "20分钟",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "炒洋葱",
      "anlatim": "用橄榄油翻炒洋葱碎5-6分钟至微微变金黄。加入番茄膏和甜椒膏，再翻炒1-2分钟出香气。",
      "kontrol": "洋葱变软上色了吗？酱膏与油脂充分融合了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "揉匀",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "捏制成型",
      "anlatim": "双手蘸湿。取核桃大小的料团，在手心用力一捏，挤出带有指痕的长条形小丸子。",
      "kontrol": "每个小丸子大小是否一致？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "高汤保温",
      "anlatim": "在小锅中将蔬菜高汤煮沸，然后转最小火保持微温待用。",
-     "kontrol": "高汤一直是热的吗？"
+     "kontrol": "高汤一直是热的吗？",
+     "foto": true
     },
     {
      "baslik": "煎炒蘑菇",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒洋葱和米",
      "anlatim": "在同一个锅中放入1汤匙黄油，炒软洋葱碎约3分钟，加入蒜蓉。倒入生米，翻炒1-2分钟，直到米粒表面泛着油光、边缘微呈半透明状。",
      "kontrol": "米粒是否泛光且边缘略带半透明？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烹入白葡萄酒",
      "anlatim": "倒入白葡萄酒，翻炒直至酒精和液体完全蒸发。如果不使用酒，可跳过此步。",
-     "kontrol": "白葡萄酒是否已被完全收干？"
+     "kontrol": "白葡萄酒是否已被完全收干？",
+     "foto": true
     },
     {
      "baslik": "分次加高汤慢煮",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "检查熟度与稠度",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "乳化收尾（Mantecatura）",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "调制酱汁",
      "anlatim": "将酸豆酱、鱼露、红糖、辣椒碎和2汤匙水搅拌均匀，直至红糖完全融化。",
-     "kontrol": "糖融化了吗？味道在酸、甜、咸之间达到平衡了吗？"
+     "kontrol": "糖融化了吗？味道在酸、甜、咸之间达到平衡了吗？",
+     "foto": true
     },
     {
      "baslik": "翻炒鸡肉",
      "anlatim": "大火充分热锅，加入2汤匙油。倒入切细条的鸡肉翻炒4-5分钟。在最后30秒加入蒜末。",
      "kontrol": "鸡肉表面都变白了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒鸡蛋",
      "anlatim": "把鸡肉推到锅边。在空出来的地方加1汤匙油，打入鸡蛋。静置30秒，然后搅炒至凝固。",
      "kontrol": "鸡蛋凝固成块了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "下米粉和酱汁",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加豆芽出锅装盘",
@@ -4119,7 +4273,8 @@
      "kontrol": "鸡块每一面都均匀裹上腌料了吗？",
      "hedef": "至少30分钟",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香鸡块",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒香葱姜蒜",
      "anlatim": "在同一个锅中加入2汤匙油。加入切细丁的洋葱，翻炒6-8分钟直至呈深金黄色。加入蒜末和姜末，翻炒1分钟炒出香味。",
      "kontrol": "洋葱呈深金黄色了吗？大蒜没有糊吧？",
      "hedef": "6-8分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "熬煮酱汁",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入鸡肉焖煮",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -4262,7 +4421,8 @@
      "baslik": "擦干鱼身",
      "anlatim": "用刀背轻轻刮除鱼皮表面多余的水分。用厨房纸巾将鱼柳两面彻底吸干。在鱼皮表面轻划3-4刀浅口，切记不要切到鱼肉。撒盐调味。",
      "kontrol": "鱼皮是否完全干爽？刀口只切破了鱼皮吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "浓缩酱汁基底",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "乳化黄油",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加热平底锅",
      "anlatim": "平底锅用中大火加热，倒入食用油。油面出现波纹时即可下锅。",
      "kontrol": "油面开始泛起波纹了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎鱼皮面",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "翻面出锅",
      "anlatim": "翻面，继续煎鱼肉面30-60秒。最厚处内部温度应达到60-63 °C；鱼肉完全变成不透明状，用叉子可以轻松拨开分层。",
      "kontrol": "鱼肉变成不透明了吗？用叉子容易拨散吗？",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "装盘",
@@ -4406,7 +4571,8 @@
      "kontrol": "划痕是否只在鸭皮上，没有划破肉？",
      "hedef": "20 分钟",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷锅逼出鸭皮油脂",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煎肉那一面",
      "anlatim": "翻面，将鸭肉那一面煎 2-3 分钟。将温度计从侧面插入最厚处：54-57 °C 为粉嫩多汁，65 °C 及以上为全熟。",
      "kontrol": "温度计显示多少度？",
      "hedef": "达到目标温度",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "静置鸭胸",
      "anlatim": "将鸭胸移至盘中，鸭皮朝上静置 8 分钟。",
      "kontrol": "鸭胸正在静置吗？",
      "hedef": "8 分钟",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "制作橙香酱汁",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切片摆盘",
@@ -4552,7 +4722,8 @@
      "baslik": "准备模具",
      "anlatim": "将烤箱预热至 200 °C。在模具内壁均匀刷上黄油，倒入可可粉转动使其挂满内壁，倒出多余的可可粉。",
      "kontrol": "模具内壁每个角落都抹好黄油并均匀裹上可可粉了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "融化巧克力",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "搅打鸡蛋和糖",
      "anlatim": "将全蛋、蛋黄、白糖和盐混合，搅打 3-4 分钟，直至颜色变浅且质地蓬松。",
      "kontrol": "蛋糊颜色变浅、体积膨胀了吗？",
      "hedef": "3-4 分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "混合面糊",
      "anlatim": "将微温的巧克力糊倒入蛋糊中。筛入面粉，轻柔翻拌均匀避免消泡。将面糊倒入模具中至四分之三满。",
      "kontrol": "面糊是否细腻顺滑？每个模具装入的分量是否均匀？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "脱模装盘",
      "anlatim": "出炉后静置 1 分钟。用小刀沿边缘轻轻划一圈，倒扣在盘子上脱模。搭配冰淇淋立即享用。",
      "kontrol": "蛋糕完整脱模了吗？切开中心展示诱人的流心效果吧。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "发酵面团",
      "anlatim": "将面团放入抹了油的碗中，加盖保鲜膜，置于温暖处发酵 60-90 分钟，直至体积膨胀至两倍大。",
      "kontrol": "面团发酵到两倍大了吗？",
      "hedef": "60-90 分钟",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "调制酱汁",
      "anlatim": "将番茄与蒜泥、盐、牛至和 1 勺橄榄油拌匀。无需加热熬煮。",
-     "kontrol": "酱汁水分是否偏多？如果有太多多余汁水请沥干滤除。"
+     "kontrol": "酱汁水分是否偏多？如果有太多多余汁水请沥干滤除。",
+     "foto": true
     },
     {
      "baslik": "预热烤箱与松弛面团",
      "anlatim": "将烤箱调至最高温（250-275 °C），将烤盘放入其中一同预热 20-30 分钟。在此期间将面团分成两等份揉圆，静置松弛 15 分钟。",
      "kontrol": "烤箱和烤盘是否已预热了至少 20 分钟？",
      "hedef": "250-275 °C，20-30 分钟",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "延展面饼",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "铺放配料",
      "anlatim": "将面饼移到撒了薄粉的烘焙油纸上。均匀涂抹薄薄 3-4 勺酱汁，撕碎马苏里拉芝士撒在表面。配料宜少不宜多：料太多会使面饼变得软烂湿黏。",
      "kontrol": "酱汁是否薄薄一层且留出了饼边？配料是否适量没有过多？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "表面起泡沫了吗？",
      "hedef": "5分钟",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "揉面",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "发酵",
      "anlatim": "盖上保鲜膜或湿布，放在温暖处发酵40-50分钟，直到体积膨胀至两倍大。",
      "kontrol": "面团发酵到两倍大了吗？",
      "hedef": "40-50分钟",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "准备馅料",
      "anlatim": "用叉子将奶酪压碎，与切碎的欧芹拌匀。",
-     "kontrol": "馅料准备好了吗？"
+     "kontrol": "馅料准备好了吗？",
+     "foto": true
     },
     {
      "baslik": "包馅塑形",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "醒发与刷面",
@@ -4899,7 +5087,8 @@
      "kontrol": "生胚稍稍膨胀了吗？蛋液刷得均匀吗？",
      "hedef": "15-20分钟",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4907,7 +5096,8 @@
      "kontrol": "表面金黄、底部上色烤熟了吗？",
      "hedef": "20-25分钟",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "揉面",
      "anlatim": "混合所有面团食材，揉面6-8分钟，直到形成柔软光滑的面团。",
      "kontrol": "面团光滑且柔软了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "分剂松弛",
@@ -5061,7 +5252,8 @@
      "kontrol": "剂子大小均匀吗？",
      "hedef": "30分钟",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调制肉馅",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "预热烤箱",
      "anlatim": "将烤箱调至最高温（250-275 °C），并将烤盘留在烤箱内预热20分钟。",
      "kontrol": "烤箱和烤盘充分预热了吗？",
      "hedef": "250-275 °C，20分钟",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "擀面皮",
      "anlatim": "在撒了干面粉的操作台上，用擀面杖将剂子擀成厚约2毫米、长约25厘米的椭圆形薄饼。",
      "kontrol": "面皮是否薄且厚薄均匀？",
      "hedef": "2毫米",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "涂抹肉馅",
      "anlatim": "将面皮移到烘焙纸上。用湿手或勺背取2-3汤匙肉馅，均匀且薄薄地抹满面皮直至边缘。",
      "kontrol": "肉馅是否薄且均匀铺到了边缘？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "烧水",
      "anlatim": "在大锅中倒入足量水烧开，并加入足量盐。",
      "kontrol": "水是否彻底沸腾翻滚？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮面",
      "anlatim": "将意面煮至比包装建议时间少2分钟。捞出沥干前，先留出1碗煮面水。",
      "kontrol": "留好煮面水了吗？",
      "hedef": "包装说明时间 - 2分钟",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "低温煎蒜",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "乳化酱汁",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘出锅",
@@ -5302,7 +5503,8 @@
      "baslik": "切鸡肉",
      "anlatim": "将鸡肉切成小块，用厨房纸巾擦干表面水分。",
      "kontrol": "鸡肉块大小均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎封鸡肉",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入蔬菜",
      "anlatim": "转中火。加入切成半月形的洋葱和辣椒，翻炒4-5分钟至变软。加入蒜末。",
      "kontrol": "洋葱和辣椒变软了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入番茄",
      "anlatim": "加入切块的番茄、黄油和调料。煮5-6分钟，直至番茄软烂出汁、酱汁浓稠。",
      "kontrol": "酱汁变浓稠了吗？",
      "hedef": "5-6分钟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "检查熟度",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上菜",
@@ -5445,19 +5651,22 @@
      "baslik": "拍黄瓜",
      "anlatim": "用刀背或擀面杖轻轻拍裂黄瓜，然后切成一口大小的块。拍碎的断面能更好地吸收酱汁。",
      "kontrol": "黄瓜拍裂了吗，块头大小均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "腌制沥水",
      "anlatim": "加盐拌匀，放在滤网中静置5分钟，倒掉渗出的水分。",
      "kontrol": "黄瓜出水了吗？",
      "hedef": "5分钟",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "调制酱汁",
      "anlatim": "在碗中混匀蒜泥、生抽、醋、芝麻香油、糖和辣椒片。",
-     "kontrol": "糖融化了吗？"
+     "kontrol": "糖融化了吗？",
+     "foto": true
     },
     {
      "baslik": "拌匀装盘",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "揉拌入味",
      "anlatim": "加入橄榄油、红石榴糖浆、柠檬汁、盐和各种香料。揉拌3-4分钟，让酱料均匀裹附在每一粒麦碎上。",
      "kontrol": "布格麦的颜色整体均匀了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切新鲜配料",
      "anlatim": "将小葱、欧芹和薄荷切细碎。番茄和黄瓜切成小丁。",
      "kontrol": "香草碎切得足够细吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌匀调味",
      "anlatim": "将所有蔬菜碎加入布格麦中轻轻拌匀。尝尝味道，根据喜好调整酸度和咸度。",
-     "kontrol": "尝过味道了吗，酸味和咸味够不够？"
+     "kontrol": "尝过味道了吗，酸味和咸味够不够？",
+     "foto": true
     },
     {
      "baslik": "装盘上菜",
@@ -5736,13 +5949,15 @@
      "baslik": "擦干鹰嘴豆",
      "anlatim": "将烤箱预热至 210 °C。将鹰嘴豆沥干，用厨房纸巾彻底擦干水分；这是口感香脆的关键。剥落的豆皮直接扔掉。",
      "kontrol": "鹰嘴豆完全干透了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切蔬菜",
      "anlatim": "将土豆和胡萝卜切成 2 厘米见方的块，洋葱切厚片，西葫芦切半月形片。质地较硬的蔬菜可以切得稍微小一点。",
      "kontrol": "蔬菜块的大小大致均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调味并铺开",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -5759,7 +5975,8 @@
      "kontrol": "边缘是否微焦变脆，土豆是否变软？",
      "hedef": "30-35 分钟，中途翻拌",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调制芝麻酱汁",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装盘上桌",
@@ -5867,13 +6085,15 @@
      "baslik": "处理西兰花",
      "anlatim": "将西兰花切成小朵。削去菜梗坚硬的外皮，将菜梗也切成块；它同样要放进汤里煮。",
      "kontrol": "菜梗去皮了吗，所有块状大小一致吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒软洋葱",
      "anlatim": "在锅中加热黄油和橄榄油，将切碎的洋葱煸炒 4 分钟至变软，注意不要炒上色。加入土豆丁，翻炒 1 分钟。",
      "kontrol": "洋葱炒至半透明了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮汤",
@@ -5881,7 +6101,8 @@
      "kontrol": "西兰花梗能用刀尖轻松扎透吗？颜色是否依然翠绿？",
      "hedef": "12-15 分钟",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "搅打成浓汤",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "调味",
      "anlatim": "加入盐、黑胡椒和肉豆蔻粉调味。加热 2 分钟，但不要煮沸，以免牛奶结块起絮。搭配柠檬角上桌。",
-     "kontrol": "尝过味道了吗，咸淡合适吗？"
+     "kontrol": "尝过味道了吗，咸淡合适吗？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "鸡皮完全干透了吗？",
      "hedef": "30 分钟",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调制香草黄油",
      "anlatim": "将黄油与蒜泥、切碎的新鲜香草、柠檬皮屑、辣椒粉和少许盐搅拌均匀。",
-     "kontrol": "黄油是否柔软且混合均匀？"
+     "kontrol": "黄油是否柔软且混合均匀？",
+     "foto": true
     },
     {
      "baslik": "涂抹皮下",
      "anlatim": "用手指小心地将鸡胸皮与肉分离，注意不要撕破。将一半黄油塞入皮下抹匀，剩余部分涂抹在鸡身表面。在整鸡内外均匀撒上盐和黑胡椒。柠檬对半切开塞入鸡腹中，用棉线将鸡腿绑紧。",
      "kontrol": "鸡皮破了吗？黄油涂抹均匀了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "准备烤盘",
      "anlatim": "将烤箱预热至 200 °C。将土豆和洋葱与橄榄油、盐拌匀后铺在烤盘中。将整鸡胸部朝上放在正中央。将水倒入烤盘底部。",
      "kontrol": "整鸡是否置于蔬菜上方正中？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "测量熟度",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "静置并切件",
@@ -6056,7 +6285,8 @@
      "kontrol": "将鸡胸肉切面展示给镜头：多汁吗？",
      "hedef": "15 分钟",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "淘米水是否已经清亮了？",
      "hedef": "20 分钟",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒松子",
      "anlatim": "在锅中加热黄油和植物油，放入松子翻炒 1-2 分钟，直到表面呈微微的金粉色。",
      "kontrol": "松子变粉金了吗，有没有炒焦？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒洋葱",
      "anlatim": "加入切碎的洋葱，翻炒 5 分钟，直至洋葱变软且微微泛黄。",
      "kontrol": "洋葱炒至微黄了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒米",
      "anlatim": "倒入沥干的大米。翻炒 3-4 分钟，直到米粒微透并粒粒分明。",
      "kontrol": "米粒变通透了吗，是否不再相互粘连？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加香料与水焖煮",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "焖饭出锅",
@@ -6203,7 +6438,8 @@
      "kontrol": "米饭粒粒分明吗？拿给镜头看看。",
      "hedef": "15 分钟",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒制内馅",
      "anlatim": "热锅倒入一半橄榄油，松子翻炒 1 分钟，再加入洋葱碎炒 8-10 分钟至软烂。加入洗净的大米翻炒 3 分钟。放入醋栗干、各种香料、糖、盐和 1 杯热水；转小火焖煮 8-10 分钟直到水分收干。关火，拌入切碎的香草，晾至温凉。",
      "kontrol": "大米收干水分了吗，是不是依然保持半生熟的状态？",
      "hedef": "半熟状态",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "包裹葡萄叶",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "排入锅中",
      "anlatim": "锅底铺上一层破损的葡萄叶防焦。将卷好的叶卷接缝朝下，紧密地顺着锅底码成同心圆圈。淋上剩余的橄榄油和柠檬汁，表面铺上柠檬片。",
      "kontrol": "叶卷摆放得紧密吗，收口处是否都朝下？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焖煮",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷却",
      "anlatim": "关火，不用拿掉盘子，让叶卷直接在锅中自然冷却。冷却后上桌风味最佳。",
      "kontrol": "把叶卷摆好盘，展示给镜头看看。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "切处理榅桲",
      "anlatim": "擦去榅桲表面的绒毛后洗净。削皮并切除果核；将收集的果核包裹进纱布袋中绑紧。将果肉切成火柴棍粗细的细丝或用粗孔擦丝器擦丝。立即泡入柠檬水中以防氧化发黑。",
      "kontrol": "榅桲丝是否细长且均匀？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加糖煮沸",
      "anlatim": "将沥干水分的榅桲丝、水、糖和装有果核的纱布袋一同放入阔口锅中。开中火加热，不断搅拌至白糖完全溶解。煮沸后撇去表面浮沫。",
      "kontrol": "白糖完全融化了吗，表面的浮沫撇净了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "小火慢熬",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "准备果酱瓶",
      "anlatim": "在果酱熬煮期间，用热肥皂水将玻璃瓶彻底洗净。趁湿放进预热至 120 °C 的烤箱中烘烤 15 分钟消毒；瓶盖放入沸水中煮 5 分钟。",
      "kontrol": "果酱罐和瓶盖都彻底杀菌了吗？",
      "hedef": "15 分钟",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "测试浓稠度",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装瓶密封",
      "anlatim": "趁热将果酱灌入温热干燥的玻璃瓶中，留出约 1 厘米的顶隙。用干净棉布擦净瓶口边缘，迅速旋紧瓶盖，倒扣放置直至完全冷却。",
      "kontrol": "瓶口边缘擦干净了吗，瓶盖拧紧了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "橙子切条",
      "anlatim": "用温水和刷子将橙子彻底刷洗干净。不要去皮，切成四瓣，再切成细条。将橙子籽收集起来用纱布包好扎紧。",
      "kontrol": "橙皮切得够细吗？籽都剔出来了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "去苦涩味",
@@ -6545,7 +6794,8 @@
      "kontrol": "一共换水煮了3次吗？橙皮变软了吗？",
      "hedef": "重复3次，每次10分钟",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加糖熬煮",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "准备果酱罐",
      "anlatim": "熬果酱的同时，用温热的肥皂水清洗玻璃罐。洗净后趁湿放入120°C的烤箱烘干消毒15分钟；盖子用沸水煮5分钟。",
      "kontrol": "果酱罐彻底消毒了吗？",
      "hedef": "15分钟",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "检查稠度",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "装罐密封",
      "anlatim": "趁热将果酱装入温热的罐中，瓶口预留1厘米空间。擦净瓶口边缘，拧紧盖子，倒扣放置直至完全冷却。",
      "kontrol": "瓶口边缘擦干净了吗？盖子拧紧了吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "准备泡菜罐",
      "anlatim": "用温热的肥皂水清洗玻璃罐，再用开水烫过杀菌，倒扣晾干备用。",
-     "kontrol": "泡菜罐干净且干燥了吗？"
+     "kontrol": "泡菜罐干净且干燥了吗？",
+     "foto": true
     },
     {
      "baslik": "切卷心菜",
      "anlatim": "剥下两片完整的菜叶留着封顶用。将卷心菜切成四等份，切去坚硬的菜芯，再切成2-3厘米宽的菜条。胡萝卜切圆片，大蒜去皮。",
      "kontrol": "菜芯去掉了吗？菜条切得均匀吗？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "调配盐水",
      "anlatim": "在凉开水中加入无碘粗盐、醋和白糖，充分搅拌直至盐粒完全溶解。切勿使用加碘盐，否则会导致泡菜变软发烂。",
-     "kontrol": "盐完全溶解了吗？"
+     "kontrol": "盐完全溶解了吗？",
+     "foto": true
     },
     {
      "baslik": "装入泡菜罐",
      "anlatim": "将卷心菜、胡萝卜、大蒜和甜菜根一层层交替码入罐中，用力向下压实，确保内部不留空隙。",
      "kontrol": "食材压得足够紧实吗？是否有明显空隙？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "注入盐水",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "静置发酵",
      "anlatim": "轻轻盖上盖子，不要拧死。放置在18-22°C的阴凉避光处发酵10-15天。前几天若产生气体，可短暂开盖排气。酸味适口后即可放入冰箱冷藏保存。",
      "kontrol": "是否将泡菜罐放在了阴凉避光处？",
-     "hedef": "10-15天"
+     "hedef": "10-15天",
+     "foto": true
     }
    ],
    "guvenlik": [

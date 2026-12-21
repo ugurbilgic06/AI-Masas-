@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd meg a paradicsomot",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a tojásokat",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -278,13 +281,15 @@
      "baslik": "Mosd meg a lencsét",
      "anlatim": "Mosd át a lencsét egy szűrőben, amíg a víz tiszta nem lesz. Közben ellenőrizd, nem maradt-e benne apró kő.",
      "kontrol": "Tiszta már a víz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd fel a zöldségeket",
      "anlatim": "Vágd durvára a hagymát, a sárgarépát és a burgonyát. Mivel turmixolva lesz, a forma nem számít, csak legyenek nagyjából egyforma méretűek.",
      "kontrol": "Körülbelül egyforma méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dinszteld meg a hagymát",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pürésítsd a levest",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Állítsd be az ízeket",
      "anlatim": "Ízesítsd sóval, fekete borssal és római köménnyel. Ha szeretnéd, hevíts serpenyőben vajat chilivel, és csorgasd a tetejére. Citrommal tálald.",
-     "kontrol": "Megkóstoltad? Elég sós?"
+     "kontrol": "Megkóstoltad? Elég sós?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Melegítsd elő a sütőt",
      "anlatim": "Állítsd a sütőt 200 °C-ra, légkeverésnél 190 °C-ra. Béleld ki a tepsit sütőpapírral.",
      "kontrol": "Bekapcsoltad a sütőt, készen áll a tepsi?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Készítsd elő a halat",
      "anlatim": "Öblítsd le a halakat hideg vízzel, majd papírtörlővel alaposan szárítsd meg őket. Sózd meg a belső felüket, és szórd meg fekete borssal és kakukkfűvel.",
      "kontrol": "Száraz a hal? Tiszta a belső hártya és a vér maradványai?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Állítsd össze a zöldségágyat",
      "anlatim": "Rendezd el a hagymakarikákat a tepsiben, és locsold meg olívaolajjal. Fektesd rá a halakat a bőrös oldalukkal lefelé, közéjük pedig helyezz paradicsomot és paprikát.",
      "kontrol": "Ugye nem fedik egymást a halak, és van köztük elég hely?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg a sütőben",
      "anlatim": "Tedd a tepsit a sütő középső rácsára, és süsd 20 percig.",
      "kontrol": "A középső rácson van a tepsi?",
      "hedef": "20-25 perc",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az átsültséget",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -548,7 +562,8 @@
     {
      "baslik": "Keverd össze a száraz hozzávalókat",
      "anlatim": "Keverd össze a lisztet, a cukrot, a sütőport és a sót egy tálban.",
-     "kontrol": "Nem maradtak benne csomók?"
+     "kontrol": "Nem maradtak benne csomók?",
+     "foto": true
     },
     {
      "baslik": "Készítsd el a tésztát",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd a tésztát",
      "anlatim": "Pihentesd a tésztát 5 percig. Közben melegítsd fel a serpenyőt közepes-alacsony lángon.",
      "kontrol": "A serpenyő a tűzhelyen van, a láng közepes-alacsony?",
      "hedef": "5 perc",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Süsd meg az első palacsintát",
@@ -584,7 +601,8 @@
      "baslik": "Süsd meg a másik oldalát is",
      "anlatim": "Miután megfordítottad, süsd további 1 percig, majd tedd tányérra. Folytasd ugyanígy a maradék tésztával.",
      "kontrol": "Mindkét oldala aranyszínű lett?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -669,14 +687,16 @@
      "baslik": "Készítsd elő a karfiolt",
      "anlatim": "Szedd le a leveleit, és szedd rózsáira. A nagyobb rózsákat vágd ketté, hogy nagyjából egyforma méretűek legyenek. Mosd meg és csepegtesd le.",
      "kontrol": "Egyforma méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a hagymát",
      "anlatim": "Vágd finom kockákra a hagymát. Pirítsd a lábasban az olívaolajon, közepes lángon 4-5 percig, amíg üvegesre pirul.",
      "kontrol": "Üveges már a hagyma, és nem égett meg?",
      "hedef": "4-5 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd le a paradicsompürét",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a zöldségeket",
      "anlatim": "Tedd bele a karfiolt és a felkockázott burgonyát, majd forgasd át 2 percig. Add hozzá a sót, a borsot és a chilipelyhet.",
      "kontrol": "Beborítja a paradicsomos alap a zöldségeket?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd a puhaságot",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Elfőtt a víz, és megpuhult a rizs?",
      "hedef": "10 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Öntsd hozzá a tejet",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a cukrot",
      "anlatim": "Tedd bele a cukrot, és kevergetve főzd további 5 percig.",
-     "kontrol": "Felolvadt a cukor?"
+     "kontrol": "Felolvadt a cukor?",
+     "foto": true
     },
     {
      "baslik": "Sűrítsd be",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Oszd el a tálkákban",
      "anlatim": "Keverd hozzá a vaníliát, majd vedd le a tűzről. Oszd el tálkákban, hagyd szobahőmérsékletűre hűlni, majd tedd a hűtőbe. Fahéjjal megszórva tálald.",
-     "kontrol": "Mutasd a tálkákat a kamerának."
+     "kontrol": "Mutasd a tálkákat a kamerának.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Forralj vizet",
      "anlatim": "Egy nagy fazékban forralj vizet, és sózd meg.",
      "kontrol": "Gyöngyözve, lobogva forr a víz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keverd ki a szószt",
      "anlatim": "Egy tálban verd fel a tojássárgájákat, az egész tojást és a sajt nagy részét. Adj hozzá bőségesen borsot.",
      "kontrol": "Sűrű és sima, mint egy krém?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a sonkát",
      "anlatim": "Vágd csíkokra a húst. Tedd hideg serpenyőbe, és közepes lángon süsd 4-5 percig, amíg kisül a zsírja és ropogósak lesznek a szélei. Zárd el a gázt.",
      "kontrol": "Ropogósak a szélei, anélkül hogy megégtek volna?",
      "hedef": "4-5 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg a tésztát",
      "anlatim": "Főzd a spagettit a csomagoláson jelzett időnél 1 perccel kevesebb ideig. Leszűrés előtt tegyél félre 1 bögre főzővizet.",
      "kontrol": "Félretetted a tészta főzővizét?",
      "hedef": "csomagolási idő - 1 perc",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Állítsd össze a szószt",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -1035,13 +1070,15 @@
      "kontrol": "Száraz a hús felszíne?",
      "hedef": "legalább 20 perc",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forrósítsd fel a serpenyőt",
      "anlatim": "Hevítsd fel a serpenyőt magas lángon jó alaposan, majd add hozzá az olajat. Akkor kész, amikor az olaj hullámzani kezd és finoman füstölni kezd.",
      "kontrol": "Hullámzik az olaj, és látsz vékony füstöt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kérgezd le a húst",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Locsold meg vajjal",
      "anlatim": "Vedd a lángot közepesre. Add hozzá a vajat, a fokhagymát és a rozmaringot. Döntsd meg kissé a serpenyőt, és a habzó vajjal kanállal folyamatosan locsold a húst 1-2 percig.",
      "kontrol": "Habzik a vaj anélkül, hogy megégne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mérd meg a maghőmérsékletet",
      "anlatim": "Szúrd a maghőmérőt oldalról a hús legvastagabb pontjába. Medium rare: 52-55 °C, medium: 57-60 °C, jól átsült (well done): 63 °C vagy magasabb. Ha elérte a kívánt hőfokot, vedd ki a serpenyőből.",
      "kontrol": "Mit mutat a hőmérő?",
      "hedef": "kívánt °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pihentesd és szeleteld",
@@ -1073,7 +1113,8 @@
      "kontrol": "Mutasd meg a vágási felületet a kamerának.",
      "hedef": "5 perc",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Hűtsd le a kávét",
      "anlatim": "Főzd le a kávét, és hagyd teljesen kihűlni. A forró kávé szétáztatja a piskótát.",
-     "kontrol": "Kihűlt a kávé?"
+     "kontrol": "Kihűlt a kávé?",
+     "foto": true
     },
     {
      "baslik": "Verd fel a tejszínt",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keverd hozzá a mascarponét",
      "anlatim": "Egy másik tálban keverd a mascarponét a porcukorral simára egy spatulával. Két részletben, óvatosan, hogy ne törjön össze, forgasd hozzá a felvert tejszínhabot.",
      "kontrol": "Sima és könnyed a krém?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mártsd be a piskótákat",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rétegezd a desszertet",
      "anlatim": "Kanalazz rá krémet, majd tegyél rá még egy réteg piskótát, és zárd a sort krémmel.",
      "kontrol": "Szépek lettek a rétegek?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
      "anlatim": "Pihentesd a hűtőben legalább 4 órán át. Tálalás előtt szitálj a tetejére kakaóport.",
-     "kontrol": "Mutasd meg a poharakat a kamerának."
+     "kontrol": "Mutasd meg a poharakat a kamerának.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Melegítsd elő a sütőt 170 °C-ra. Verd a tojásokat a cukorral 4-5 percig, amíg világos és habos nem lesz.",
      "kontrol": "Világos és habos az állaga?",
      "hedef": "4-5 perc, világos szín",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Állítsd össze a tésztát",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd meg a piskótát",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd meg a krémet",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Locsold meg a piskótát és öntsd rá a krémet",
      "anlatim": "Hagyd a langyos piskótát a tálban, és egy kanállal egyenletesen locsold meg a hideg tejjel. Azonnal öntsd rá a forró krémet, és spatulával simítsd el.",
      "kontrol": "Átitatódott a piskóta mindenhol, és sima a krém teteje?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a ganache-t",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Öntsd rá a ganache-t és pihentesd",
@@ -1593,12 +1646,14 @@
      "baslik": "Kockázd fel és bundázd be a csirkét",
      "anlatim": "Vágd a csirkét 2-3 cm-es kockákra, majd töröld szárazra papírtörlővel. Forgasd össze a sóval, borssal és a keményítővel úgy, hogy minden darabot egyenletesen és vékonyan bevonjon.",
      "kontrol": "Egyenletes és vékony a réteg minden falaton, nincsenek száraz keményítőcsomók?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a szószt",
      "anlatim": "Keverd össze egy tálban a mézet, a szójaszószt, az ecetet, a reszelt fokhagymát és a vizet.",
-     "kontrol": "Feloldódott a méz, szépen folyós a szósz?"
+     "kontrol": "Feloldódott a méz, szépen folyós a szósz?",
+     "foto": true
     },
     {
      "baslik": "Süsd meg a csirkét",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd, hogy átsült-e",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bevonás a mázzal",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald szezámmaggal",
@@ -1733,7 +1791,8 @@
      "kontrol": "Megpuhult a rizs anélkül, hogy pépesre főtt volna?",
      "hedef": "10-12 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a darált hús felét",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gyúrd össze a masszát",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Formázd meg",
      "anlatim": "Nedvesítsd be a kezed, és vegyél ki tojásnyi adagokat. Formázz belőlük ovális, enyhén lapos, nagyjából 2 cm vastag pogácsákat.",
      "kontrol": "Egyforma méretűek és vastagságúak a köfték?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forgasd lisztbe és tojásba",
      "anlatim": "A maradék 2 tojást verd fel egy csipet sóval. Forgasd a köftéket először lisztbe, majd a felvert tojásba, a felesleget pedig csepegtesd le.",
      "kontrol": "Vékony és egyenletes a bevonat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd ki",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az átsültséget",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keverd össze a tésztát",
      "anlatim": "Add hozzá a lisztet, a sót és 2 evőkanál olívaolajat. Egy fakanállal keverd addig, amíg el nem tűnnek a száraz lisztfoltok. Dagasztani nem kell; a tészta lágy és ragacsos lesz.",
      "kontrol": "Maradt még száraz liszt? Ragacsos és lágy a tészta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keleszd meg",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nyújtsd el a tepsiben",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mélyeszd bele az ujjaidat",
      "anlatim": "Mártsd az ujjbegyeidet olajba, és nyomkodj mélyedéseket a tészta teljes felületén egészen a tepsi aljáig. Locsold meg a maradék olajjal, majd szórd meg feketekoménnyel és szezámmaggal.",
      "kontrol": "Egyenletesen oszlanak el a mélyedések a felületen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hűtsd ki és szeleteld fel",
@@ -1932,7 +2003,8 @@
      "kontrol": "Mutasd a vágási felületet a kamerának: szépen lyukacsos a belseje?",
      "hedef": "10 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a hagymát és a paprikát",
      "anlatim": "Hevítsd fel a vajat és az olajat a fazékban. Pirítsd a finomra vágott hagymát 4-5 percig, add hozzá a felaprított paprikát, és forgasd még 2 percig.",
      "kontrol": "Üvegesre párolódott a hagyma? Nem ég?",
      "hedef": "4-5 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd le a paradicsompürét és paprikakrémet",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a babot és a vizet",
      "anlatim": "Add hozzá a babot, és keverd össze. Öntsd fel forró vízzel; a víz kétujjnyira lepje el a babot. Sót még ne adj hozzá, mert megkeményíti a babot.",
      "kontrol": "Két ujjnyival a bab felett áll a víz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sózd és állítsd be az állagát",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
@@ -2163,26 +2241,30 @@
      "baslik": "Pucold meg a babot",
      "anlatim": "Vágd le a végeit, és ha szálkás, húzd le a szálakat. Vágd 2-3 darabra vagy hosszában ketté, majd mosd meg.",
      "kontrol": "Levágtad a végeit és leszedted a szálkákat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Párold meg a hagymát",
      "anlatim": "A lábasban felhevített olívaolajon párold a félkarikákra vágott hagymát 3-4 percig, amíg megpuhul, anélkül, hogy megbarnulna.",
      "kontrol": "Megpuhult a hagyma anélkül, hogy megpirult volna?",
      "hedef": "3-4 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forgasd át a babot",
      "anlatim": "Add hozzá a zöldbabot, és forgasd át 3-4 percig, amíg élénkzöld színűvé nem válik.",
      "kontrol": "Élénkzöld lett a zöldbab színe?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add hozzá a paradicsomot",
      "anlatim": "Add hozzá a reszelt paradicsomot, a cukrot, a sót és a forró vizet. A víz félig lepje el a babot, nem kell több.",
      "kontrol": "A víz a bab feléig ér?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hagyd kihűlni",
      "anlatim": "Amikor a bab megpuhult, zárd el a tűzhelyet. Fedő alatt hagyd szobahőmérsékletűre hűlni a lábasban. Az olívaolajas ételeket langyosan vagy hidegen szokás fogyasztani.",
      "kontrol": "A bab puha, de nem főtt szét? Mutasd a kamerának.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Készítsd el a pácot",
      "anlatim": "Melegítsd elő a sütőt 200 °C-ra. Egy nagy tálban keverd össze az olívaolajat, a sűrített paradicsomot, a fokhagymát, a fűszereket és a sót.",
-     "kontrol": "Csomómentes a mártás?"
+     "kontrol": "Csomómentes a mártás?",
+     "foto": true
     },
     {
      "baslik": "Pácold be a csirkét",
      "anlatim": "Töröld szárazra a csirkecombokat papírtörlővel, majd forgasd bele a pác felébe.",
      "kontrol": "Minden combot egyenletesen befed a szósz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd fel a zöldségeket",
      "anlatim": "Vágd a burgonyát cikkekre, a hagymát és a paprikát pedig nagyobb darabokra. Forgasd össze a maradék páccal.",
      "kontrol": "Egyforma vastagságúak a burgonyacikkek?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rendezd el a tepsiben",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az átsültséget",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Készítsd el a joghurtot",
      "anlatim": "Keverd simára a joghurtot a zúzott fokhagymával és egy csipet sóval, majd oszd el két tányéron. Ügyelj rá, hogy a joghurt ne legyen jéghideg, hanem szobahőmérsékletű.",
-     "kontrol": "Sima a joghurt, és szépen elterült a tányérokon?"
+     "kontrol": "Sima a joghurt, és szépen elterült a tányérokon?",
+     "foto": true
     },
     {
      "baslik": "Készítsd elő a vizet",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Törd fel a tojásokat egy tálkába",
      "anlatim": "Üsd a tojásokat egyenként külön kis tálkákba. Ha előbb finom szűrőn átengeded őket, a híg fehérjerész lecsöpög, és a tojás szép egyben marad.",
      "kontrol": "A sárgája egészben maradt? Nem került bele tojáshéj?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg a tojásokat",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Csepegtesd le és tálald",
      "anlatim": "Emeld ki a tojást szűrőkanállal, érintsd egy másodpercre papírtörlőhöz, hogy felitassa a vizet, majd helyezd a joghurtra.",
      "kontrol": "Nem folyt felesleges víz a tányérra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Futtasd meg a vajat",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gyúrd össze a tésztát",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keleszd meg",
@@ -2596,7 +2694,8 @@
      "kontrol": "A duplájára kelt a tészta?",
      "hedef": "duplájára kelt, 45-60 perc",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Formázz gombócokat",
@@ -2604,7 +2703,8 @@
      "kontrol": "Egyforma méretűek a gombócok?",
      "hedef": "10 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hevítsd fel az olajat",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lapítsd ki és süsd ki",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Csepegtesd le és tálald",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Melegítsd fel a szirupot",
      "anlatim": "Egy kis lábasban melegítsd össze a tejet, a vizet és a cukrot, amíg a cukor el nem olvad. Amikor felforr, vedd a legkisebb lángra, és tartsd melegen.",
-     "kontrol": "Elolvadt a cukor, és meleg a szirup?"
+     "kontrol": "Elolvadt a cukor, és meleg a szirup?",
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a fenyőmagot",
      "anlatim": "Egy nagy lábasban olvaszd fel a vajat, és pirítsd a fenyőmagot 1-2 percig, amíg világosbarna nem lesz.",
      "kontrol": "Megpirult a fenyőmag anélkül, hogy megégett volna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a búzadarát",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Öntsd hozzá a szirupot",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd sűrűre",
      "anlatim": "Folyamatosan kevergetve főzd 2-3 percig, amíg a halva fel nem szívja a szirupot, és el nem válik az edény falától. Zárd el a tűzhelyet.",
      "kontrol": "Elválik a halva a lábas falától?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hagyd pihenni",
@@ -2756,7 +2863,8 @@
      "kontrol": "Kellemesen pergős a halva állaga? Mutasd meg a kamerának.",
      "hedef": "10-15 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Készítsd elő a formát",
      "anlatim": "Melegítsd elő a sütőt 220 °C-ra, alsó-felső sütési módban. Vizezz be egy sütőpapírt, gyűrd össze, majd simítsd a formába úgy, hogy a pereménél kb. 5 cm-t túllógjon.",
      "kontrol": "A papír teljesen befedi a forma alját és oldalát?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keverd össze a sajtot a cukorral",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Egyesével add hozzá a tojásokat",
      "anlatim": "Egyesével add hozzá a tojásokat; mindegyik után csak addig keverd, amíg éppen elvegyül. Ne habosítsd.",
      "kontrol": "Sima a massza, és nem habos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add hozzá a tejszínt és a lisztet",
      "anlatim": "Öntsd hozzá a tejszínt. Szitáld bele a lisztet és a vaníliás cukrot, majd alacsony fokozaton keverd el. A tészta lágy és folyós lesz.",
      "kontrol": "Folyós és csomómentes a massza?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hűtsd le és pihentesd",
      "anlatim": "Vedd ki a sütőből, és hagyd a formában teljesen szobahőmérsékletűre hűlni; a közepe kissé be fog esni, ez teljesen normális. Ezután tedd a hűtőbe legalább 4 órára.",
      "kontrol": "Kihűlt a torta szobahőmérsékletűre? Mutasd meg a kamerának.",
      "hedef": "1-2 óra szobahőmérsékleten, 4 óra hűtőben",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hűtsd le a pudingot",
      "anlatim": "Tedd a pudingot egy tálba, és állítsd a tálat jeges vízbe. Időnként megkeverve hűtsd le teljesen 15-20 perc alatt; a meleg puding ugyanis megolvasztja a tejszínt.",
      "kontrol": "Teljesen kihűlt a puding?",
      "hedef": "15-20 perc",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Verd fel a tejszínt",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Forgasd össze",
      "anlatim": "Keverd át a hideg pudingot, hogy sima legyen. Egy spatulával 2-3 részletben, óvatos mozdulatokkal forgasd hozzá a tejszínhabot, vigyázva, hogy ne törd össze.",
      "kontrol": "Könnyű és sima a krém?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rétegezd poharakba",
      "anlatim": "Törd össze a kekszet egy zacskóban. Rétegezd a poharakba sorban: keksz, krém, banánkarikák, majd újra krém. A tetejét szórd meg kekszmorzsával és díszítsd banánnal.",
      "kontrol": "Szépek a rétegek? Mutass egy poharat a kamerának!",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
      "anlatim": "Pihentesd a pohárdesszerteket legalább 2 órát a hűtőben, tálald hidegen.",
      "kontrol": "Beraktad a poharakat a hűtőbe?",
-     "hedef": "legalább 2 óra a hűtőben"
+     "hedef": "legalább 2 óra a hűtőben",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Csíkosra hámoztad a padlizsánokat, és alaposan megszáradtak?",
      "hedef": "20 perc sós vízben",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg a padlizsánokat",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Készítsd el a húsos ragut",
      "anlatim": "A másik serpenyőben pirítsd a felaprított hagymát 3-4 percig. Add hozzá a darált húst, és pirítsd 5-6 percig, amíg el nem fövi a levét. Add hozzá a fokhagymát, a 2 felaprított paprikát, 1 evőkanál sűrített paradicsomot, a kockázott paradicsomot, a sót és a borsot, majd főzd 3-4 percig. Keverd bele a petrezselymet.",
      "kontrol": "Elfőtte a hús a levét? Nem túl híg a ragu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Töltsd meg a padlizsánokat",
      "anlatim": "Melegítsd elő a sütőt 190 °C-ra. Rendezd el a padlizsánokat a tepsiben, vágd be őket hosszában a közepüknél, és egy kanállal finoman nyisd szét csónak alakúra. Töltsd meg a raguval, a tetejükre pedig tegyél paradicsomszeleteket és paprikát.",
      "kontrol": "Szép csónak alakúra nyíltak a padlizsánok? Egyenletesen eloszlattad a tölteléket?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Öntsd rá a szószt és süsd meg",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
      "anlatim": "Vedd ki a sütőből, és hagyd állni 10 percig. Tálald rizzsel és cacıkkal.",
      "kontrol": "Mutasd a tepsit a kamerának!",
      "hedef": "10 perc",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hagyma, sűrített paradicsom, paradicsom",
      "anlatim": "Add hozzá a felaprított hagymát és a paprikát, majd pirítsd 4-5 percig. Keverd hozzá a sűrített paradicsomot, pirítsd 1 percig, majd add hozzá a reszelt paradicsomot.",
      "kontrol": "Megpuhult a hagyma? Érzed a sült paradicsompüré illatát?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg a húst",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd meg a padlizsánokat",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pucold meg a padlizsánt",
      "anlatim": "Gőzöld a padlizsánokat fedett edényben 5 percig, majd húzd le a héjukat. A húsukat tedd citromos vízbe, hogy ne barnuljanak meg. Ezután nyomkodd ki belőlük alaposan a vizet, és vágd őket finomra.",
      "kontrol": "Nem maradt rajta égett héj? Jól kinyomkodtad a levét?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a padlizsánkrémet",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd, készítsd el a tölteléket",
      "anlatim": "Csomagold a tésztát frissentartó fóliába, és pihentesd 30 percig. Közben gyúrd össze a darált húst a hagymával, sóval és borssal.",
      "kontrol": "Összegyúrtad a tölteléket?",
      "hedef": "30 perc",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Nyújtsd ki a tésztát",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vágd fel és töltsd meg",
      "anlatim": "Vágd a tésztát 2x2 cm-es négyzetekre. Minden négyzet közepére tegyél egy csicseriborsónál kisebb adag tölteléket.",
      "kontrol": "A négyzetek egyformák, és nem tettél túl sok tölteléket?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zárd le batyuként",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd ki",
@@ -3511,7 +3648,8 @@
      "kontrol": "Kóstolj meg egy mantıt: a tészta megpuhult, a belseje átfőtt?",
      "hedef": "8-10 perc",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tálald az öntettel",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a bulgurt",
      "anlatim": "Zárd el a lángot. Keverd a bulgurt a forró lencséhez, és lefedve hagyd állni 20 percig, hogy megdagadjon.",
      "kontrol": "Elkeveredett a bulgur a lencsével?",
      "hedef": "20 perc",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a hagymát",
      "anlatim": "Párold az apróra vágott hagymát az olívaolajon 5-6 percig, amíg megüvegesedik. Add hozzá a sűrített paradicsomot és a paprikakrémet, majd pirítsd további 1-2 percig.",
      "kontrol": "A hagyma megüvegesedett, és a pürék elkeveredtek az olajjal?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gyúrd össze",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Formázd meg",
      "anlatim": "Nedvesítsd be a kezed. Vegyél diónyi darabokat, és a tenyeredben összenyomva formázz ujjlenyomatos, hosszúkás köftéket.",
      "kontrol": "A köfték egyforma méretűek?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Tartsd forrón az alaplevet",
      "anlatim": "Forrald fel a zöldségalaplevet egy kis lábasban, majd a legkisebb lángon tartsd forrón.",
-     "kontrol": "Forró az alaplé?"
+     "kontrol": "Forró az alaplé?",
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a gombát",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a hagymát és a rizst",
      "anlatim": "Ugyanabban a serpenyőben, 1 evőkanál vajon párold az apróra vágott hagymát 3 percig, amíg megpuhul, majd add hozzá a fokhagymát. Öntsd hozzá a rizst, és pirítsd 1-2 percig, amíg a szemek fényesek és a széleik áttetszők nem lesznek.",
      "kontrol": "A rizsszemek fényesek, a széleik kissé áttetszők?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Párologtasd el a bort",
      "anlatim": "Öntsd hozzá a bort, és kevergesd, amíg teljesen el nem párolog. Ha nem használsz bort, ugord át ezt a lépést.",
-     "kontrol": "A bor teljesen elpárolgott?"
+     "kontrol": "A bor teljesen elpárolgott?",
+     "foto": true
     },
     {
      "baslik": "Főzd merőkanalanként adagolva",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az állagát",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Krémesítsd vajjal és parmezánnal",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keverd össze a szószt",
      "anlatim": "Keverd össze a tamarinduszt, a halszószt, a cukrot, a chilipelyhet és 2 evőkanál vizet, amíg a cukor teljesen fel nem oldódik.",
-     "kontrol": "Feloldódott a cukor? Kiegyensúlyozottan savanykás, édes és sós az íze?"
+     "kontrol": "Feloldódott a cukor? Kiegyensúlyozottan savanykás, édes és sós az íze?",
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a csirkét",
      "anlatim": "Hevítsd fel alaposan a serpenyőt nagy lángon, majd adj hozzá 2 evőkanál olajat. Kevergetve süsd a vékonyra csíkozott csirkét 4-5 percig. A fokhagymát az utolsó 30 másodpercben add hozzá.",
      "kontrol": "Kifehéredett a csirke mindenhol?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg a tojást",
      "anlatim": "Told a csirkét a serpenyő szélére. A szabaddá vált helyre tegyél 1 evőkanál olajat, és üsd rá a tojásokat. Várj 30 másodpercet, majd kevergetve süsd készre.",
      "kontrol": "Megszilárdult a tojás?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add hozzá a tésztát és a szószt",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald csírával és mogyoróval",
@@ -4119,7 +4273,8 @@
      "kontrol": "Bevonta a pác a csirkét mindenhol?",
      "hedef": "legalább 30 perc",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a csirkét",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hagyma, fokhagyma, gyömbér",
      "anlatim": "Adj 2 evőkanál olajat ugyanabba a serpenyőbe. Pirítsd a finomra vágott hagymát 6-8 percig, amíg mély aranybarna nem lesz. Add hozzá a fokhagymát és a gyömbért, majd pirítsd további 1 percig.",
      "kontrol": "Mély aranybarna a hagyma? Ugye nem ég a fokhagyma?",
      "hedef": "6-8 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg a szószt",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd készre a csirkét a szószban",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálalás",
@@ -4262,7 +4421,8 @@
      "baslik": "Szárítsd le a halat",
      "anlatim": "Húzd le a nedvességet a bőrről egy kés hátával. Töröld teljesen szárazra a filé mindkét oldalát papírtörlővel. Vágj 3-4 felületes bemetszést a bőrön, de a húsba ne vágj bele. Sózd meg.",
      "kontrol": "Porszáraz a bőr? A bemetszések tényleg csak a bőrt érték?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forrald be a szósz alapját",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kösd meg a vajjal",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hevítsd fel a serpenyőt",
      "anlatim": "Hevítsd a serpenyőt közepesen magas lángon, majd add hozzá az olajat. Akkor kész, ha az olaj már hullámzik.",
      "kontrol": "Hullámzik már az olaj felszíne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg a bőrös oldalát",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fordítsd meg és fejezd be",
      "anlatim": "Fordítsd meg, és süsd a húsos oldalát 30-60 másodpercig. A legvastagabb ponton 60-63 °C-osnak kell lennie; a hús opálossá válik, és villával könnyen szétválasztható.",
      "kontrol": "Opálos lett a hús? Könnyen szétválik villával?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tálalás",
@@ -4406,7 +4571,8 @@
      "kontrol": "Csak a bőrt vágtad be, a hús ép maradt?",
      "hedef": "20 perc",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd ki a zsírt hideg serpenyőben",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd meg a húsos oldalát",
      "anlatim": "Fordítsd meg, és süsd a húsos oldalát 2-3 percig. Szúrd a maghőmérőt oldalról a legvastagabb részébe: 54-57 °C a rózsaszín (medium), 65 °C felett teljesen átsült.",
      "kontrol": "Mit mutat a maghőmérő?",
      "hedef": "kívánt °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
      "anlatim": "Tedd a kacsamellet egy tányérra, és bőrrel felfelé pihentesd 8 percig.",
      "kontrol": "Pihen a hús?",
      "hedef": "8 perc",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a narancsmártást",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Szeleteld és tálald",
@@ -4552,7 +4722,8 @@
      "baslik": "Készítsd elő a formákat",
      "anlatim": "Melegítsd elő a sütőt 200 °C-ra. Kend ki a formákat vajjal, szórd be kakaóporral, a felesleget pedig rázd ki belőlük.",
      "kontrol": "A formák mindenhol vajasak és kakaósak?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Olvaszd fel a csokoládét",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verd fel a tojást a cukorral",
      "anlatim": "Keverd a tojásokat, a sárgájukat, a cukrot és a sót 3-4 percig, amíg világos és habos állagú nem lesz.",
      "kontrol": "Világos és levegős a massza?",
      "hedef": "3-4 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forgasd össze",
      "anlatim": "Öntsd a langyos csokoládét a tojásos keverékhez. Szitáld bele a lisztet, és óvatosan keverd össze, ügyelve arra, hogy a hab ne törjön össze. Töltsd meg a formákat háromnegyedig.",
      "kontrol": "Sima a tészta, és egyenletesen osztottad el a formákban?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Borítsd ki a formából",
      "anlatim": "Pihentesd 1 percig. Óvatosan lazítsd meg a széleit egy késsel, boríts rá egy tányért, és fordítsd meg. Fagylalttal azonnal tálald.",
      "kontrol": "Egyben jött ki a szuflé? Vágd be a közepét, és mutasd, hogyan folyik!",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keleszd meg",
      "anlatim": "Tedd egy kiolajozott tálba, takard le, és hagyd langyos helyen 60-90 perc alatt a duplájára kelni.",
      "kontrol": "A duplájára nőtt a tészta?",
      "hedef": "60-90 perc",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a szószt",
      "anlatim": "Keverd össze a paradicsomot a reszelt fokhagymával, a sóval, az oregánóval és 1 evőkanál olívaolajjal. Főzni nem szükséges.",
-     "kontrol": "Túl híg a szósz? Ha túl vizes, szűrd le kissé."
+     "kontrol": "Túl híg a szósz? Ha túl vizes, szűrd le kissé.",
+     "foto": true
     },
     {
      "baslik": "Melegítsd elő a sütőt és formázd a tésztát",
      "anlatim": "Kapcsold a sütőt a legmagasabb fokozatra (250-275 °C), és forrósítsd benne a tepsit 20-30 percig. Eközben oszd a tésztát két részre, formázz belőlük gombócokat, és pihentesd 15 percig.",
      "kontrol": "A sütő és a tepsi már legalább 20 perce melegszik?",
      "hedef": "250-275 °C, 20-30 perc",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Nyújtsd ki a tésztát",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tedd rá a feltéteket",
      "anlatim": "Húzd a tésztát egy enyhén lisztezett sütőpapírra. Oszlass el rajta vékonyan 3-4 evőkanál szószt, majd tépkedd rá a mozzarellát. Bánj csínján a feltétekkel: a túl sok feltéttől elázik a pizza.",
      "kontrol": "Vékonyan kented a szószt, és nem ér ki a széléig? Nem került rá túl sok feltét?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Képződött hab a tetején?",
      "hedef": "5 perc",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gyúrd be a tésztát",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keleszd meg",
      "anlatim": "Takarod le, és hagyd meleg helyen 40-50 percig kelni, amíg a duplájára nő.",
      "kontrol": "Megkelt a tészta a duplájára?",
      "hedef": "40-50 perc",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a tölteléket",
      "anlatim": "Törd össze a sajtot villával, majd keverd össze a finomra vágott petrezselyemmel.",
-     "kontrol": "Elkészült a töltelék?"
+     "kontrol": "Elkészült a töltelék?",
+     "foto": true
     },
     {
      "baslik": "Formázd meg",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd és kend le",
@@ -4899,7 +5087,8 @@
      "kontrol": "Kicsit megkeltek a poğaçák, és egyenletesen lekented őket?",
      "hedef": "15-20 perc",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -4907,7 +5096,8 @@
      "kontrol": "Aranybarna lett a tetejük, és megpirult az aljuk?",
      "hedef": "20-25 perc",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Gyúrd be a tésztát",
      "anlatim": "Keverd össze a tészta hozzávalóit, majd gyúrd 6-8 percig, amíg puha és sima tésztát nem kapsz.",
      "kontrol": "Sima és puha tapintású a tészta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gombócozd és pihentesd",
@@ -5061,7 +5252,8 @@
      "kontrol": "Egyforma méretűek a gombócok?",
      "hedef": "30 perc",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a ragut",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Melegítsd elő a sütőt",
      "anlatim": "Kapcsold a sütőt a legmagasabb fokozatra (250-275 °C), és forrósítsd benne a tepsit 20 percig.",
      "kontrol": "Melegszik a sütő és a tepsi?",
      "hedef": "250-275 °C, 20 perc",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Nyújtsd ki a tésztát",
      "anlatim": "Lisztezett felületen nyújtsd a tésztagombócot nyújtófával 2 mm vékony, kb. 25 cm-es ovális alakra.",
      "kontrol": "Vékony és mindenhol egyenletes a tészta?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kend rá a ragut",
      "anlatim": "Tedd a tésztát sütőpapírra. Nedves kézzel vagy egy kanál hátával kenj szét 2-3 evőkanál ragut vékonyan, egészen a szélekig.",
      "kontrol": "A ragu vékony és egyenletesen fedi a tésztát a szélekig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Forralj vizet",
      "anlatim": "Egy nagy fazékban forralj bő vizet, és sózd meg alaposan.",
      "kontrol": "Lobogva forr a víz?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd ki a tésztát",
      "anlatim": "Főzd a spagettit a csomagoláson jelzett időnél 2 perccel rövidebb ideig. Leszűrés előtt tegyél félre 1 vizespohárnyi tésztafőző vizet.",
      "kontrol": "Félretetted a tésztafőző vizet?",
      "hedef": "csomagolási idő - 2 perc",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a fokhagymát az olajban",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulgeáld a mártást",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -5302,7 +5503,8 @@
      "baslik": "Vágd fel a csirkét",
      "anlatim": "Vágd a csirkét kockákra, majd töröld szárazra papírtörlővel.",
      "kontrol": "Egyforma méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd le a csirkét",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add hozzá a zöldségeket",
      "anlatim": "Vedd a lángot közepesre. Add hozzá a félfőre vágott hagymát és a paprikát, majd forgasd 4-5 percig, amíg megpuhulnak. Keverd hozzá a fokhagymát is.",
      "kontrol": "Megpuhult a hagyma és a paprika?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add hozzá a paradicsomot",
      "anlatim": "Tedd bele a felkockázott paradicsomot, a vajat és a fűszereket. Főzd 5-6 percig, amíg a paradicsom szétesik és a szaft besűrűsödik.",
      "kontrol": "Besűrűsödött a szaft?",
      "hedef": "5-6 perc",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd a készültséget",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -5445,19 +5651,22 @@
      "baslik": "Zúzd össze az uborkát",
      "anlatim": "A kés lapos oldalával vagy a sodrófával óvatosan ütögetve repeszd meg az uborkákat, majd vágd falatnyi darabokra. A zúzott felület jobban magába szívja az öntetet.",
      "kontrol": "Megrepedtek az uborkák, és egyenletesek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Csepegtesd le",
      "anlatim": "Keverd össze sóval, hagyd 5 percig a szűrőben állni, majd öntsd le a kifolyt levet.",
      "kontrol": "Engedett levet az uborka?",
      "hedef": "5 perc",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Keverd ki az öntetet",
      "anlatim": "Egy tálban keverd össze a zúzott fokhagymát, a szójaszószt, az ecetet, a szezámolajat, a cukrot és a chilipelyhet.",
-     "kontrol": "Feloldódott a cukor?"
+     "kontrol": "Feloldódott a cukor?",
+     "foto": true
     },
     {
      "baslik": "Forgasd össze és tálald",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gyúrd össze",
      "anlatim": "Add hozzá az olívaolajat, a gránátalmaszirupot, a citromlevet, a sót és a fűszereket. Gyúrd 3-4 percig kézzel, hogy a fűszeres püré minden szemet átjárjon.",
      "kontrol": "Egyenletes színű lett a bulgur mindenhol?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd fel a zöldségeket és a zöldfűszereket",
      "anlatim": "Aprítsd finomra az újhagymát, a petrezselymet és a mentát. A paradicsomot és az uborkát vágd apró kockákra.",
      "kontrol": "Finomra vágtad a zöldfűszereket?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keverd össze és kóstold meg",
      "anlatim": "Tedd az egészet a bulgurhoz, és óvatosan keverd össze. Kóstold meg, és állítsd be a savanyúságát, sósságát.",
-     "kontrol": "Megkóstoltad, elég sós és savanykás?"
+     "kontrol": "Megkóstoltad, elég sós és savanykás?",
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -5736,13 +5949,15 @@
      "baslik": "Szárítsd meg a csicseriborsót",
      "anlatim": "Melegítsd elő a sütőt 210 °C-ra. Csöpögtesd le a csicseriborsót, és papírtörlővel alaposan szárítsd meg; ezen múlik, hogy ropogós lesz-e. A leváló héjakat távolítsd el.",
      "kontrol": "Teljesen száraz a csicseriborsó?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vágd fel a zöldségeket",
      "anlatim": "A burgonyát és a sárgarépát vágd 2 cm-es kockákra, a hagymát vastagabb cikkekre, a cukkinit félholdakra. A keményebb zöldségek legyenek kicsit kisebbek.",
      "kontrol": "Nagyjából egyforma méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fűszerezd és terítsd szét",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -5759,7 +5975,8 @@
      "kontrol": "Megpirultak a szélek, és megpuhult a burgonya?",
      "hedef": "30-35 perc, félidőben átforgatva",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a tahiniszószt",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tálald",
@@ -5867,13 +6085,15 @@
      "baslik": "Készítsd elő a brokkolit",
      "anlatim": "Szedd a brokkolit rózsáira. Hámozd le a szár kemény külső rétegét, és vágd fel a szárat is; ez is belekerül a levesbe.",
      "kontrol": "Megpucoltad a szárat, és egyforma méretűek a darabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dinszteld meg a hagymát",
      "anlatim": "Hevítsd fel a vajat és az olívaolajat a lábasban, majd párold a finomra vágott hagymát 4 percig anélkül, hogy színt kapna. Add hozzá a felkockázott burgonyát, és pirítsd még 1 percig.",
      "kontrol": "Üvegesre párolódott a hagyma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg",
@@ -5881,7 +6101,8 @@
      "kontrol": "A kés könnyen belemegy a brokkoli szárába, és még mindig szép zöld?",
      "hedef": "12-15 perc",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pürésítsd",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ízesítsd",
      "anlatim": "Ízesítsd sóval, borssal és frissen reszelt szerecsendióval. Melegítsd 2 percig, de ne forrald fel, mert a tej kicsapódhat. Citrommal tálald.",
-     "kontrol": "Megkóstoltad, elég sós?"
+     "kontrol": "Megkóstoltad, elég sós?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Porszáraz a bőre?",
      "hedef": "30 perc",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keverd ki a fűszervajat",
      "anlatim": "Keverd össze a vajat a zúzott fokhagymával, az aprított zöldfűszerekkel, a reszelt citromhéjjal, az őrölt paprikával és egy kevés sóval.",
-     "kontrol": "Puha és alaposan kikevert a fűszervaj?"
+     "kontrol": "Puha és alaposan kikevert a fűszervaj?",
+     "foto": true
     },
     {
      "baslik": "Kend a bőr alá",
      "anlatim": "Az ujjaiddal óvatosan lazítsd fel a mell bőrét a hústól anélkül, hogy elszakítanád. A vaj felét kend a bőr alá, a maradékot pedig kívülre. Sózd és borsozd meg mindenhol. Vágd ketté a citromot, tedd a hasüregbe, és kötözd össze a combokat konyhai madzaggal.",
      "kontrol": "Ép maradt a bőr, és egyenletesen eloszlattad a vajat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Állítsd össze a tepsit",
      "anlatim": "Melegítsd elő a sütőt 200 °C-ra. Oszlasd el a burgonyát és a hagymát a tepsiben az olívaolajjal és sóval összeforgatva. Helyezd a csirkét mellel felfelé a zöldségek tetejére, középre. Öntsd a vizet a tepsibe.",
      "kontrol": "A csirke a zöldségek tetején van, középen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süsd meg",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az átsültséget",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd és darabold fel",
@@ -6056,7 +6285,8 @@
      "kontrol": "Mutasd a mell vágási felületét a kamerának: szaftos maradt?",
      "hedef": "15 perc",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Tiszta már az öblítővíz?",
      "hedef": "20 perc",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a fenyőmagot",
      "anlatim": "Hevítsd fel a vajat és az olajat a lábasban, majd pirítsd a fenyőmagot 1-2 percig, amíg világosbarna nem lesz.",
      "kontrol": "Szép aranybarna a fenyőmag, nem égett meg?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd meg a hagymát",
      "anlatim": "Add hozzá a finomra vágott hagymát, és pirítsd 5 percig, amíg megpuhul és üvegesre pirul.",
      "kontrol": "Megpirult a hagyma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirítsd le a rizst",
      "anlatim": "Tedd bele a leszűrt rizst. Pirítsd 3-4 percig, amíg a szemek opálossá válnak és szépen elválnak egymástól.",
      "kontrol": "Opálosak már a szemek, nem ragadnak össze?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add hozzá a fűszereket és a vizet",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pihentesd",
@@ -6203,7 +6438,8 @@
      "kontrol": "Peregnek a szemek? Mutasd a kamerának.",
      "hedef": "15 perc",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Főzd meg a tölteléket",
      "anlatim": "Az olívaolaj felén pirítsd a fenyőmagot 1 percig, majd add hozzá a finomra vágott hagymát, és párold 8-10 percig, amíg megpuhul. Keverd hozzá a megmosott rizst, és pirítsd 3 percig. Add hozzá a mazsolát, a fűszereket, a cukrot, a sót és 1 vizespohár forró vizet; főzd alacsony lángon 8-10 percig, amíg elfövi a vizet. Vedd le a tűzről, forgasd bele a zöldfűszereket, és hagyd langyosra hűlni.",
      "kontrol": "Elitta a rizs a vizet, de még félkemény maradt?",
      "hedef": "félkész",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Töltsd meg és tekerd fel",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rendezd a lábasba",
      "anlatim": "Béleld ki a lábas alját a szakadt levelekkel. Helyezd el a tekercseket szorosan, körkörösen, az illesztéssel lefelé. Locsold meg a maradék olívaolajjal és citromlével, majd fektesd a tetejére a citromkarikákat.",
      "kontrol": "Szorosan vannak a tekercsek, az illesztésük alul van?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd meg",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hűtsd le",
      "anlatim": "Vedd le a tűzről, és hagyd a lábasban kihűlni a nehezékként rátett tányérral együtt. Hidegen tálald.",
      "kontrol": "Rendezd tálra a tekercseket, és mutasd a kamerának.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Vágd fel a birsalmát",
      "anlatim": "Dörzsöld le a birsalmák szőrét, majd mosd meg őket. Hámozd meg, távolítsd el a magházat; a magokat kösd bele egy gézlapba. Vágd a birsalmát gyufaszál vékonyra vagy reszeld le durvára. Tedd citromos vízbe, hogy ne barnuljon meg.",
      "kontrol": "Vékonyak és egyenletesek a birsalmadarabok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forrald fel a cukorral",
      "anlatim": "Tedd a leszűrt birsalmát, a vizet, a cukrot és a magokat tartalmazó gézbatyut egy széles fazékba. Közepes lángon kevergesd, amíg a cukor fel nem oldódik. Amikor felforr, szedd le a habját.",
      "kontrol": "Felolvadt a cukor, leszedted a habot?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd alacsony lángon",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Készítsd elő az üvegeket",
      "anlatim": "Amíg a lekvár fő, mosd el az üvegeket forró, mosogatószeres vízzel. Még nedvesen tedd őket 120 °C-os sütőbe 15 percre; a fedőket forrald vízben 5 percig.",
      "kontrol": "Csírátlanítottad az üvegeket?",
      "hedef": "15 perc",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az állagot",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Töltsd üvegekbe",
      "anlatim": "Töltsd a forró lekvárt a forró üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld le a peremeket egy tiszta kendővel, zárd le szorosan a fedőket, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
      "kontrol": "Tiszta az üvegek pereme, szorosak a fedők?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Szeleteld fel a narancsot",
      "anlatim": "Kefével dörzsöld át a narancsokat langyos vízben. Hámozatlanul vágd négybe, majd szeleteld vékony csíkokra. A magokat kösd bele egy gézlapba.",
      "kontrol": "Vékonyak a szeletek, és félretetted a magokat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd ki a kesernyéjét",
@@ -6545,7 +6794,8 @@
      "kontrol": "Háromszor cseréltél vizet, és megpuhult a héja?",
      "hedef": "3-szor 10 perc",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Főzd össze a cukorral",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Készítsd elő az üvegeket",
      "anlatim": "Miközben a lekvár fő, mosd el az üvegeket forró, mosogatószeres vízzel. Még nedvesen tedd őket 120 °C-os sütőbe 15 percre; a fedőket forrald vízben 5 percig.",
      "kontrol": "Sterilizáltad az üvegeket?",
      "hedef": "15 perc",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Ellenőrizd az állagát",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Töltsd üvegekbe",
      "anlatim": "Töltsd a forró lekvárt a meleg üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld tisztára a peremeket, zárd le szorosan a fedőkkel, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
      "kontrol": "Tiszta az üvegek pereme, és jól zárnak a fedők?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Készítsd elő az üveget",
      "anlatim": "Mosd el az üveget forró, mosogatószeres vízzel, öblítsd át forró vízzel, majd hagyd megszáradni.",
-     "kontrol": "Tiszta és száraz az üveg?"
+     "kontrol": "Tiszta és száraz az üveg?",
+     "foto": true
     },
     {
      "baslik": "Vágd fel a káposztát",
      "anlatim": "Tegyél félre két külső levelet, később ezzel zárod le a tetejét. Vágd a káposztát négybe, távolítsd el a torzsáját, és vágd 2-3 cm széles csíkokra. Karikázd fel a sárgarépát, és pucold meg a fokhagymát.",
      "kontrol": "Kivágtad a torzsát, és egyenletesek a csíkok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Készítsd el a felöntőlevet",
      "anlatim": "Add a forralt és lehűtött vízhez a kősót, az ecetet és a cukrot, majd keverd addig, amíg a só teljesen fel nem oldódik. Ne használj jódozott sót, mert megpuhítja a savanyúságot.",
-     "kontrol": "Teljesen feloldódott a só?"
+     "kontrol": "Teljesen feloldódott a só?",
+     "foto": true
     },
     {
      "baslik": "Töltsd meg az üveget",
      "anlatim": "Rétegezd a káposztát, a sárgarépát, a fokhagymát és a céklát az üvegbe, alaposan lenyomkodva, hogy ne maradjanak köztük légbuborékok.",
      "kontrol": "Szorosan tele van az üveg, és nem maradt benne hézag?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Öntsd rá a felöntőlevet",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Érleld meg",
      "anlatim": "Zárd le a fedelet lazán. Érleld 18-22 °C-os, sötét helyen 10-15 napig. Az első napokban, ha gáz képződik, nyisd ki egy pillanatra a fedelet, majd zárd vissza. Amikor kellően savanykás lett az íze, tedd át a hűtőbe.",
      "kontrol": "Hűvös, sötét helyre tetted az üveget?",
-     "hedef": "10-15 nap"
+     "hedef": "10-15 nap",
+     "foto": true
     }
    ],
    "guvenlik": [

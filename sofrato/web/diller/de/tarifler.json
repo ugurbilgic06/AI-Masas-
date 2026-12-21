@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tomaten einkochen",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Eier hinzufügen",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -278,13 +281,15 @@
      "baslik": "Linsen waschen",
      "anlatim": "Die Linsen in einem Sieb gründlich waschen, bis das ablaufende Wasser klar ist. Dabei kontrollieren, ob sich kleine Steinchen darin befinden.",
      "kontrol": "Läuft das Wasser klar ab?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gemüse schneiden",
      "anlatim": "Zwiebel, Karotte und Kartoffel grob würfeln. Da die Suppe püriert wird, kommt es nicht auf die Form an – die Stücke sollten nur etwa gleich groß sein.",
      "kontrol": "Sind die Gemüsestücke ungefähr gleich groß?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zwiebel anschwitzen",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze köcheln lassen",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fein pürieren",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abschmecken",
      "anlatim": "Mit Salz, Pfeffer und Kreuzkümmel abschmecken. Nach Wunsch in einer kleinen Pfanne Pul Biber kurz in geschmolzener Butter aufschäumen lassen und darüberträufeln. Mit Zitronenspalten servieren.",
-     "kontrol": "Hast du probiert? Passt der Salzgehalt?"
+     "kontrol": "Hast du probiert? Passt der Salzgehalt?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Ofen vorheizen",
      "anlatim": "Den Backofen auf 200 °C Ober-/Unterhitze (oder 190 °C Umluft) vorheizen. Das Backblech mit Backpapier auslegen.",
      "kontrol": "Ist der Ofen eingeschaltet und das Blech vorbereitet?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Fisch vorbereiten",
      "anlatim": "Die Pelamidenfilets unter kaltem Wasser abspülen und mit Küchenpapier gründlich trocken tupfen. Die Fleischseite salzen und mit Pfeffer sowie Thymian würzen.",
      "kontrol": "Ist der Fisch trocken? Sind dunkle Blutspuren und Reste der Innenhaut vollständig entfernt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gemüsebett anrichten",
      "anlatim": "Die Zwiebelringe auf dem Blech verteilen und mit Olivenöl beträufeln. Die Fische mit der Hautseite nach unten darauflegen und Tomaten- sowie Paprikastücke dazwischen verteilen.",
      "kontrol": "Liegen die Fische nebeneinander mit etwas Abstand, ohne sich zu überlappen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Im Ofen backen",
      "anlatim": "Das Blech auf die mittlere Schiene des Ofens schieben und 20 Minuten garen.",
      "kontrol": "Befindet sich das Blech auf mittlerer Schiene?",
      "hedef": "20–25 Min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Garprobe machen",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -548,7 +562,8 @@
     {
      "baslik": "Trockene Zutaten mischen",
      "anlatim": "Mehl, Zucker, Backpulver und Salz in einer Schüssel vermengen.",
-     "kontrol": "Sind keine Klümpchen mehr da?"
+     "kontrol": "Sind keine Klümpchen mehr da?",
+     "foto": true
     },
     {
      "baslik": "Teig zubereiten",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Teig ruhen lassen",
      "anlatim": "Den Teig 5 Minuten ruhen lassen. In der Zwischenzeit die Pfanne bei mittlerer bis niedriger Hitze erwärmen.",
      "kontrol": "Steht die Pfanne auf dem Herd und ist die Hitze mittel bis niedrig eingestellt?",
      "hedef": "5 Min.",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Ersten Pancake ausbacken",
@@ -584,7 +601,8 @@
      "baslik": "Andere Seite backen",
      "anlatim": "Nach dem Wenden noch 1 Minute weiterbacken, dann auf einen Teller heben. Mit dem restlichen Teig genauso verfahren.",
      "kontrol": "Sind beide Seiten goldbraun?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -669,14 +687,16 @@
      "baslik": "Blumenkohl vorbereiten",
      "anlatim": "Die Blätter entfernen und den Blumenkohl in Röschen teilen. Große Röschen halbieren, damit alles etwa gleich groß ist. Waschen und abtropfen lassen.",
      "kontrol": "Sind die Stücke gleich groß?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zwiebel anbraten",
      "anlatim": "Die Zwiebel würfeln. Im Topf mit Olivenöl bei mittlerer Hitze 4–5 Minuten glasig dünsten.",
      "kontrol": "Sind die Zwiebeln glasig und brennen nicht an?",
      "hedef": "4–5 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tomatenmark anrösten",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gemüse dazugeben",
      "anlatim": "Blumenkohl und gewürfelte Kartoffeln hinzufügen und 2 Minuten anschwitzen. Salz, Pfeffer und Pul Biber dazugeben.",
      "kontrol": "Ist das Gemüse rundum mit Tomatenmark überzogen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze garen",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garprobe machen",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Ist das Wasser fast weg und der Reis weich?",
      "hedef": "10 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Milch hinzufügen",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze köcheln",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zucker unterrühren",
      "anlatim": "Den Zucker einrühren und unter Rühren weitere 5 Minuten köcheln lassen.",
-     "kontrol": "Hat sich der Zucker aufgelöst?"
+     "kontrol": "Hat sich der Zucker aufgelöst?",
+     "foto": true
     },
     {
      "baslik": "Andicken",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "In Schalen füllen",
      "anlatim": "Den Vanillezucker unterrühren und den Topf vom Herd nehmen. Auf Schalen verteilen, bei Raumtemperatur abkühlen lassen und danach in den Kühlschrank stellen. Mit Zimt bestreut servieren.",
-     "kontrol": "Zeige die Schalen in die Kamera."
+     "kontrol": "Zeige die Schalen in die Kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Wasser kochen",
      "anlatim": "Wasser in einem großen Topf zum Kochen bringen und salzen.",
      "kontrol": "Kocht das Wasser sprudelnd?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauce anrühren",
      "anlatim": "In einer Schüssel das Eigelb, das ganze Ei und den Großteil des Käses verquirlen. Reichlich schwarzen Pfeffer dazugeben.",
      "kontrol": "Ist die Masse dickflüssig und glatt wie eine Creme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Schinken anbraten",
      "anlatim": "Den Schinken in Streifen schneiden. In die kalte Pfanne geben und bei mittlerer Hitze 4-5 Minuten braten, bis das Fett austritt und die Ränder knusprig werden. Die Herdplatte ausschalten.",
      "kontrol": "Sind die Ränder knusprig, ohne zu verbrennen?",
      "hedef": "4-5 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pasta kochen",
      "anlatim": "Die Spaghetti 1 Minute kürzer als auf der Packung angegeben kochen. Vor dem Abgießen 1 Tasse Nudelwasser abschöpfen.",
      "kontrol": "Hast du das Nudelwasser abgeschöpft?",
      "hedef": "Packungszeit - 1 Min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Sauce binden",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -1035,13 +1070,15 @@
      "kontrol": "Ist die Oberfläche des Fleisches trocken?",
      "hedef": "mind. 20 Min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pfanne erhitzen",
      "anlatim": "Die Pfanne bei starker Hitze sehr heiß werden lassen, dann das Öl hineingeben. Sobald das Öl Schlieren zieht und leicht raucht, ist die Pfanne bereit.",
      "kontrol": "Zieht das Öl Schlieren und raucht es leicht?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fleisch anbraten",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Butter arrosieren",
      "anlatim": "Die Hitze auf mittlere Stufe reduzieren. Butter, Knoblauch und Rosmarin hineingeben. Die Pfanne leicht schräg halten und das Fleisch 1-2 Minuten lang mit der schäumenden Butter übergießen.",
      "kontrol": "Schäumt die Butter, ohne zu verbrennen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kerntemperatur messen",
      "anlatim": "Das Thermometer seitlich an der dicksten Stelle ins Fleisch stecken. Medium Rare: 52-55 °C, Medium: 57-60 °C, Well Done: ab 63 °C. Bei der gewünschten Temperatur sofort aus der Pfanne nehmen.",
      "kontrol": "Was zeigt das Thermometer an?",
      "hedef": "gewünschte °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen und aufschneiden",
@@ -1073,7 +1113,8 @@
      "kontrol": "Zeige die Schnittfläche in die Kamera.",
      "hedef": "5 Min.",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Kaffee abkühlen lassen",
      "anlatim": "Den Kaffee zubereiten und vollständig abkühlen lassen. Heißer Kaffee weicht die Biskuits zu schnell auf.",
-     "kontrol": "Ist der Kaffee abgekühlt?"
+     "kontrol": "Ist der Kaffee abgekühlt?",
+     "foto": true
     },
     {
      "baslik": "Sahne schlagen",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mascarpone unterheben",
      "anlatim": "In einer anderen Schüssel Mascarpone und Puderzucker mit dem Teigschaber glattrühren. Die geschlagene Sahne in zwei Portionen vorsichtig unterheben, damit die Masse luftig bleibt.",
      "kontrol": "Ist die Creme glatt und luftig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Biskuits tränken",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Schichten",
      "anlatim": "Eine Schicht Creme daraufgeben, dann nochmals Biskuits einschichten und mit einer Schicht Creme abschließen.",
      "kontrol": "Sind die Schichten schön gleichmäßig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kalt stellen",
      "anlatim": "Mindestens 4 Stunden im Kühlschrank durchziehen lassen. Vor dem Servieren den Kakao durch ein feines Sieb darüberstäuben.",
-     "kontrol": "Zeige die Gläser in die Kamera."
+     "kontrol": "Zeige die Gläser in die Kamera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Heize den Backofen auf 170 °C vor. Schlage die Eier mit dem Zucker 4–5 Minuten auf, bis eine helle, schaumige Masse entsteht.",
      "kontrol": "Ist die Mischung hellgelb und cremig-schaumig?",
      "hedef": "4–5 Min., hell und cremig",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuchenteig fertigstellen",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuchen backen",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pudding kochen",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuchen tränken und Creme verteilen",
      "anlatim": "Den lauwarmen Kuchen in der Form lassen und die kalte Milch mit einem Löffel gleichmäßig darüberträufeln. Den heißen Pudding sofort darübergeben und mit einem Teigschaber glattstreichen.",
      "kontrol": "Ist der Kuchen überall getränkt und die Puddingoberfläche glatt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ganache zubereiten",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ganache verstreichen und kühlen",
@@ -1593,12 +1646,14 @@
      "baslik": "Hähnchen schneiden und panieren",
      "anlatim": "Schneide das Hähnchenbrustfilet in 2–3 cm große Würfel und tupfe sie mit Küchenpapier trocken. Mit Salz, Pfeffer und Speisestärke vermengen, bis jedes Stück rundherum hauchdünn bedeckt ist.",
      "kontrol": "Sind alle Fleischstücke gleichmäßig umhüllt, ohne dass trockene Stärkeklumpen zurückbleiben?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauce anrühren",
      "anlatim": "Verrühre in einer Schale Honig, Sojasauce, Apfelessig, Knoblauch und Wasser miteinander.",
-     "kontrol": "Hat sich der Honig aufgelöst und ist die Sauce schön flüssig?"
+     "kontrol": "Hat sich der Honig aufgelöst und ist die Sauce schön flüssig?",
+     "foto": true
     },
     {
      "baslik": "Hähnchen anbraten",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garprobe machen",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Sauce glasieren",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Sesam servieren",
@@ -1733,7 +1791,8 @@
      "kontrol": "Ist der Reis weich, aber nicht matschig?",
      "hedef": "10–12 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Die Hälfte des Hacks anbraten",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masse verkneten",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Formen",
      "anlatim": "Feuchte deine Hände an und nimm eiergroße Portionen ab. Forme sie oval und leicht flach, etwa 2 cm dick.",
      "kontrol": "Sind alle Köfte gleich groß und gleich dick?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "In Mehl und Ei wenden",
      "anlatim": "Die restlichen 2 Eier mit einer Prise Salz verquirlen. Die Köfte zuerst im Mehl, dann im verquirlten Ei wenden und überschüssiges Ei kurz abtropfen lassen.",
      "kontrol": "Ist die Panierung dünn und gleichmäßig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ausbacken",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garprobe machen",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Teig verrühren",
      "anlatim": "Mehl, Salz und 2 Esslöffel Olivenöl dazugeben. Mit einem Löffel verrühren, bis kein trockenes Mehl mehr sichtbar ist. Nicht kneten; der Teig bleibt weich und klebrig.",
      "kontrol": "Ist noch trockenes Mehl da? Ist der Teig weich und klebrig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gehen lassen",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Auf dem Blech verteilen",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mulden eindrücken",
      "anlatim": "Die Fingerspitzen in Öl tauchen und überall im Teig Vertiefungen bis zum Boden eindrücken. Das restliche Öl darüberträufeln und mit Schwarzkümmel sowie Sesam bestreuen.",
      "kontrol": "Sind die Mulden gleichmäßig über die Oberfläche verteilt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abkühlen und schneiden",
@@ -1932,7 +2003,8 @@
      "kontrol": "Zeige die Schnittfläche in die Kamera: Ist die Krume schön porig?",
      "hedef": "10 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zwiebel und Paprika anbraten",
      "anlatim": "Butter und Öl im Topf erhitzen. Die fein gewürfelte Zwiebel 4–5 Minuten anschwitzen, dann die klein geschnittene Paprika dazugeben und weitere 2 Minuten mitbraten.",
      "kontrol": "Sind die Zwiebeln glasig und bräunen nicht zu stark?",
      "hedef": "4–5 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Würzmark anrösten",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bohnen und Wasser zugeben",
      "anlatim": "Die Bohnen dazugeben und alles gut vermengen. Heißes Wasser aufgießen; das Wasser sollte etwa zwei Fingerbreit über den Bohnen stehen. Das Salz noch nicht hineingeben, da die Bohnen sonst hart bleiben.",
      "kontrol": "Steht das Wasser zwei Fingerbreit über den Bohnen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze schmoren",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abschmecken und einkochen",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen",
@@ -2163,26 +2241,30 @@
      "baslik": "Bohnen putzen",
      "anlatim": "Enden abschneiden und eventuelle Fäden abziehen. In 2-3 Stücke brechen oder der Länge nach halbieren, dann waschen.",
      "kontrol": "Sind Enden und Fäden entfernt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zwiebeln anschwitzen",
      "anlatim": "Die Zwiebel in halbe Ringe schneiden und im Topf in Olivenöl 3-4 Minuten glasig dünsten, ohne dass sie Farbe annimmt.",
      "kontrol": "Ist die Zwiebel weich und nicht gebräunt?",
      "hedef": "3-4 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bohnen anbraten",
      "anlatim": "Die Bohnen dazugeben und 3-4 Minuten anschwitzen, bis sie eine kräftig grüne Farbe annehmen.",
      "kontrol": "Haben die Bohnen eine frisch-grüne Farbe bekommen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tomaten zugeben",
      "anlatim": "Geriebene Tomaten, Zucker, Salz und heißes Wasser hinzufügen. Das Wasser sollte die Bohnen nur etwa zur Hälfte bedecken, mehr ist nicht nötig.",
      "kontrol": "Reicht das Wasser bis zur Hälfte der Bohnen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze garen",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abkühlen lassen",
      "anlatim": "Sobald die Bohnen weich sind, den Herd ausschalten. Im geschlossenen Topf auf Raumtemperatur abkühlen lassen. Gerichte in Olivenöl schmecken lauwarm oder kalt am besten.",
      "kontrol": "Sind die Bohnen weich, aber nicht zerkocht? Zeige sie in die Kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Sauce vorbereiten",
      "anlatim": "Den Backofen auf 200 °C vorheizen. In einer großen Schüssel Olivenöl, Tomatenmark, Knoblauch, Gewürze und Salz verrühren.",
-     "kontrol": "Ist die Sauce schön gleichmäßig?"
+     "kontrol": "Ist die Sauce schön gleichmäßig?",
+     "foto": true
     },
     {
      "baslik": "Hähnchen marinieren",
      "anlatim": "Die Hähnchenkeulen mit Küchenpapier trocken tupfen und in der Hälfte der Sauce wenden.",
      "kontrol": "Ist jede Keule rundum mit Sauce bedeckt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gemüse schneiden",
      "anlatim": "Die Kartoffeln in Spalten, Zwiebel und Paprika in grobe Stücke schneiden. Mit der restlichen Sauce vermengen.",
      "kontrol": "Sind die Kartoffelspalten gleich dick geschnitten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Auf dem Blech verteilen",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garprobe machen",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Joghurt vorbereiten",
      "anlatim": "Den Joghurt mit zerdrücktem Knoblauch und einer Prise Salz cremig rühren und auf zwei Tellern verstreichen. Der Joghurt sollte nicht eiskalt sein, sondern Zimmertemperatur haben.",
-     "kontrol": "Ist der Joghurt schön cremig und auf den Tellern verteilt?"
+     "kontrol": "Ist der Joghurt schön cremig und auf den Tellern verteilt?",
+     "foto": true
     },
     {
      "baslik": "Wasser aufsetzen",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Eier in Schälchen aufschlagen",
      "anlatim": "Jedes Ei einzeln in ein kleines Schälchen schlagen. Wenn du es vorher durch ein feines Sieb gibst, tropft wässriges Eiweiß ab und das Ei bleibt beim Pochieren schön kompakt.",
      "kontrol": "Ist das Eigelb ganz und frei von Eierschalen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Eier pochieren",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abtropfen und anrichten",
      "anlatim": "Das Ei mit dem Schaumlöffel herausheben, kurz auf Küchenpapier abtropfen lassen und auf das Joghurtbett setzen.",
      "kontrol": "Ist das Ei gut abgetropft, sodass kein Wasser auf den Teller läuft?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Würzbutter aufschäumen",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Teig kneten",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gehen lassen",
@@ -2596,7 +2694,8 @@
      "kontrol": "Hat sich das Teigvolumen verdoppelt?",
      "hedef": "doppeltes Volumen, 45–60 Min.",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Teiglinge formen",
@@ -2604,7 +2703,8 @@
      "kontrol": "Sind die Teiglinge gleich groß?",
      "hedef": "10 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Öl erhitzen",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Flachdrücken und frittieren",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abtropfen lassen und servieren",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Sirup erwärmen",
      "anlatim": "Milch, Wasser und Zucker in einem kleinen Topf erwärmen, bis sich der Zucker aufgelöst hat. Sobald es kocht, auf kleinste Stufe schalten und heiß halten.",
-     "kontrol": "Hat sich der Zucker aufgelöst und ist der Sirup heiß?"
+     "kontrol": "Hat sich der Zucker aufgelöst und ist der Sirup heiß?",
+     "foto": true
     },
     {
      "baslik": "Pinienkerne anrösten",
      "anlatim": "Die Butter in einem großen Topf schmelzen und die Pinienkerne darin 1–2 Minuten anrösten, bis sie leicht Farbe annehmen.",
      "kontrol": "Sind die Pinienkerne zart gebräunt und nicht verbrannt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grieß anrösten",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirup eingießen",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Eindicken lassen",
      "anlatim": "Unter Rühren 2–3 Minuten köcheln lassen, bis die Helva den Sirup aufgenommen hat und sich vom Topfrand löst. Den Herd ausschalten.",
      "kontrol": "Löst sich die Helva vom Topfrand?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ziehen lassen",
@@ -2756,7 +2863,8 @@
      "kontrol": "Ist die Helva schön körnig? Zeige sie in die Kamera.",
      "hedef": "10–15 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Form vorbereiten",
      "anlatim": "Den Ofen auf 220 °C Ober-/Unterhitze vorheizen. Das Backpapier anfeuchten, ausdrücken und zerknüllt in die Form legen; es sollte an den Rändern etwa 5 cm überstehen.",
      "kontrol": "Bedeckt das Papier den Boden und die Ränder der Form vollständig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Frischkäse und Zucker verrühren",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Eier einzeln unterrühren",
      "anlatim": "Die Eier einzeln nacheinander hinzufügen; nach jedem Ei nur so lange rühren, bis es sich gerade verbunden hat. Nicht schaumig schlagen.",
      "kontrol": "Ist die Masse glatt und nicht schaumig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sahne und Mehl zugeben",
      "anlatim": "Die Sahne hineingießen. Mehl und Vanillezucker darübersieben und auf niedriger Stufe unterrühren. Der Teig soll flüssig sein.",
      "kontrol": "Ist der Teig flüssig und schön glatt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abkühlen und ruhen lassen",
      "anlatim": "Aus dem Ofen nehmen und in der Form auf Raumtemperatur abkühlen lassen; die Mitte sinkt dabei etwas ein, das ist ganz normal. Danach mindestens 4 Stunden im Kühlschrank kalt stellen.",
      "kontrol": "Hat der Kuchen Raumtemperatur erreicht? Zeige ihn in die Kamera.",
      "hedef": "1–2 Std. Raumtemperatur, 4 Std. Kühlschrank",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pudding abkühlen lassen",
      "anlatim": "Den Pudding in eine Schüssel füllen und diese in eine Schale mit Eiswasser stellen. Gelegentlich umrühren und in 15-20 Minuten vollständig abkühlen lassen; warmer Pudding bringt die Sahne zum Schmelzen.",
      "kontrol": "Ist der Pudding komplett abgekühlt?",
      "hedef": "15-20 Min.",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Sahne schlagen",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vermengen",
      "anlatim": "Den kalten Pudding kurz aufschlagen, bis er schön glatt ist. Die geschlagene Sahne mit einem Spatel in 2-3 Portionen vorsichtig unterheben, ohne dass die Luft entweicht.",
      "kontrol": "Ist die Creme leicht und geschmeidig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "In Gläser schichten",
      "anlatim": "Die Kekse in einem Beutel zerkrümeln. In die Gläser abwechselnd Keksbrösel, Creme, Bananenscheiben und wieder Creme schichten. Ganz oben mit Keksbröseln und Banane abschließen.",
      "kontrol": "Sind die Schichten gleichmäßig? Zeig ein Glas in die Kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kalt stellen",
      "anlatim": "Die Gläser mindestens 2 Stunden im Kühlschrank ruhen lassen und kalt servieren.",
      "kontrol": "Hast du die Gläser in den Kühlschrank gestellt?",
-     "hedef": "mind. 2 Std. kühlen"
+     "hedef": "mind. 2 Std. kühlen",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Sind die Auberginen gestreift geschält und vollständig trocken?",
      "hedef": "20 Min. in Salzwasser",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Auberginen anbraten",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Füllung zubereiten",
      "anlatim": "In der zweiten Pfanne die gehackte Zwiebel 3-4 Minuten anbraten. Das Hackfleisch dazugeben und 5-6 Minuten anbraten, bis die austretende Flüssigkeit verdampft ist. Knoblauch, 2 gehackte Paprika, 1 EL Tomatenmark, gewürfelte Tomate, Salz und Pfeffer einrühren und 3-4 Minuten mitgaren. Die Petersilie unterrühren.",
      "kontrol": "Ist die Flüssigkeit des Hackfleischs verdampft und die Füllung nicht zu wässrig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Auberginen füllen",
      "anlatim": "Den Ofen auf 190 °C vorheizen. Die Auberginen in die Form legen, der Länge nach einschneiden und mit zwei Löffeln wie ein kleines Schiffchen öffnen. Die Füllung hineingeben und jeweils mit einer Tomatenscheibe und einer Paprika belegen.",
      "kontrol": "Sind die Auberginen schiffchenförmig geöffnet und die Füllung gleichmäßig verteilt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauce angiessen und backen",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen",
      "anlatim": "Aus dem Ofen nehmen und 10 Minuten ruhen lassen. Mit Reis und Cacık servieren.",
      "kontrol": "Zeig die Form in die Kamera.",
      "hedef": "10 Min.",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zwiebel, Mark und Tomate",
      "anlatim": "Die gehackte Zwiebel und Paprika dazugeben und 4-5 Minuten mitbraten. Das Tomatenmark 1 Minute anrösten, dann die geriebene Tomate unterrühren.",
      "kontrol": "Sind die Zwiebeln weich und duftet das Tomatenmark aromatisch?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fleisch schmoren",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Auberginen rösten",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Auberginen schälen",
      "anlatim": "Die Auberginen in einem geschlossenen Gefäß 5 Minuten ausdampfen lassen, dann die Haut abziehen. Das Fruchtfleisch direkt in Zitronenwasser legen, damit es nicht dunkel wird. Danach gründlich ausdrücken und mit dem Messer fein hacken.",
      "kontrol": "Sind alle Schalenreste entfernt und das Wasser gut ausgedrückt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Beğendi zubereiten",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anrichten",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen, Füllung zubereiten",
      "anlatim": "Den Teig in Frischhaltefolie wickeln und 30 Minuten ruhen lassen. In der Zwischenzeit das Hackfleisch mit Zwiebel, Salz und schwarzem Pfeffer verkneten.",
      "kontrol": "Ist die Füllung gut durchgeknetet?",
      "hedef": "30 Min.",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Teig ausrollen",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Schneiden und füllen",
      "anlatim": "Den Teig in 2x2 cm große Quadrate schneiden. In die Mitte jedes Quadrats eine Füllung geben, die kleiner als eine Kichererbse ist.",
      "kontrol": "Sind die Quadrate gleichmäßig und ist nicht zu viel Füllung darauf?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zu Päckchen verschließen",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kochen",
@@ -3511,7 +3648,8 @@
      "kontrol": "Probiere eine Mantı: Ist der Teig weich und die Füllung durchgegart?",
      "hedef": "8–10 Min.",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mit Sauce servieren",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bulgur unterrühren",
      "anlatim": "Den Herd ausschalten. Den Bulgur unter die heißen Linsen rühren und bei geschlossenem Deckel 20 Minuten quellen lassen.",
      "kontrol": "Hat sich der Bulgur gut mit den Linsen verbunden?",
      "hedef": "20 Min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Zwiebeln anbraten",
      "anlatim": "Die fein gehackte Zwiebel im Olivenöl 5–6 Minuten glasig anschwitzen. Tomaten- und Paprikamark hinzufügen und 1–2 Minuten mitrösten.",
      "kontrol": "Sind die Zwiebeln glasig und hat sich das Mark gut mit dem Öl verbunden?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kneten",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Formen",
      "anlatim": "Die Hände befeuchten. Walnussgroße Portionen abnehmen und in der Handfläche zu länglichen Köfte mit sichtbaren Fingerabdrücken zusammendrücken.",
      "kontrol": "Sind alle Köfte gleich groß?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Brühe heiß halten",
      "anlatim": "Die Gemüsebrühe in einem kleinen Topf aufkochen und dann auf kleinster Stufe heiß halten.",
-     "kontrol": "Ist die Brühe heiß?"
+     "kontrol": "Ist die Brühe heiß?",
+     "foto": true
     },
     {
      "baslik": "Pilze anbraten",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zwiebel und Reis dünsten",
      "anlatim": "In derselben Pfanne 1 EL Butter schmelzen, die fein gehackte Zwiebel darin 3 Minuten weich dünsten und den Knoblauch zugeben. Den Reis hinzufügen und 1–2 Minuten mitdünsten, bis die Körner glänzen und an den Rändern leicht glasig werden.",
      "kontrol": "Glänzen die Reiskörner und sind ihre Ränder leicht glasig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Wein einkochen lassen",
      "anlatim": "Den Weißwein angießen und rühren, bis er vollständig verdampft ist. Wenn du keinen Wein verwendest, überspringe diesen Schritt.",
-     "kontrol": "Ist der Wein komplett verkocht?"
+     "kontrol": "Ist der Wein komplett verkocht?",
+     "foto": true
     },
     {
      "baslik": "Kellenweise garen",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Konsistenz prüfen",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Butter und Parmesan binden",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sauce anrühren",
      "anlatim": "Tamarindenpaste, Fischsauce, braunen Zucker, Chiliflocken und 2 EL Wasser verrühren, bis sich der Zucker vollständig aufgelöst hat.",
-     "kontrol": "Hat sich der Zucker aufgelöst? Ist der Geschmack ausgewogen zwischen sauer, süß und salzig?"
+     "kontrol": "Hat sich der Zucker aufgelöst? Ist der Geschmack ausgewogen zwischen sauer, süß und salzig?",
+     "foto": true
     },
     {
      "baslik": "Hähnchen anbraten",
      "anlatim": "Die Pfanne bei hoher Hitze kräftig erhitzen und 2 EL Öl hineingeben. Das in feine Streifen geschnittene Hähnchen 4–5 Minuten unter Rühren anbraten. Den Knoblauch für die letzten 30 Sekunden dazugeben.",
      "kontrol": "Ist das Hähnchen rundherum weiß und angebraten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ei anbraten",
      "anlatim": "Das Hähnchen an den Rand schieben. In die freie Stelle 1 EL Öl geben und die Eier hineinschlagen. 30 Sekunden stocken lassen, dann unter Rühren durchgaren.",
      "kontrol": "Ist das Ei gestockt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nudeln und Sauce zugeben",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Sprossen und Erdnüssen servieren",
@@ -4119,7 +4273,8 @@
      "kontrol": "Ist das Hähnchen rundherum mit Marinade bedeckt?",
      "hedef": "mind. 30 Min.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hähnchen anbraten",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zwiebel, Knoblauch und Ingwer",
      "anlatim": "In dieselbe Pfanne 2 EL Öl geben. Die fein gehackte Zwiebel darin 6–8 Minuten anbraten, bis sie tief goldbraun ist. Knoblauch und Ingwer dazugeben und 1 Minute mitschwitzen.",
      "kontrol": "Ist die Zwiebel tief goldbraun und verbrennt der Knoblauch nicht?",
      "hedef": "6–8 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauce kochen",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hähnchen in der Sauce garen",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -4262,7 +4421,8 @@
      "baslik": "Fisch trocknen",
      "anlatim": "Mit dem Messerrücken vorsichtig über die Haut streichen, um Feuchtigkeit herauszudrücken. Beide Seiten der Filets mit Küchenpapier gründlich trocken tupfen. Die Haut 3–4 Mal ganz flach einritzen, ohne das Fleisch zu verletzen. Salzen.",
      "kontrol": "Ist die Haut vollkommen trocken und sind nur Schnittspuren in der Haut zu sehen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Saucenbasis einkochen",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mit Butter montieren",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pfanne erhitzen",
      "anlatim": "Die Pfanne bei mittlerer bis hoher Hitze vorheizen und das Öl hineingeben. Wenn das Öl feine Schlieren zieht, ist es bereit.",
      "kontrol": "Zieht das Öl feine Schlieren?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hautseite braten",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Wenden und vollenden",
      "anlatim": "Die Filets vorsichtig wenden und auf der Fleischseite nur noch 30–60 Sekunden garziehen lassen. An der dicksten Stelle sollten 60–63 °C erreicht werden; das Fleisch wird undurchsichtig und lässt sich mit der Gabel leicht zerteilen.",
      "kontrol": "Ist das Fleisch undurchsichtig und lässt es sich leicht mit der Gabel zerteilen?",
      "hedef": "60–63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anrichten",
@@ -4406,7 +4571,8 @@
      "kontrol": "Sind die Schnitte nur in der Haut und das Fleisch unverletzt?",
      "hedef": "20 Min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Haut in kalter Pfanne auslassen",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fleischseite anbraten",
      "anlatim": "Wenden und die Fleischseite 2–3 Minuten braten. Führe das Thermometer von der Seite an der dicksten Stelle ein: 54–57 °C für rosa, ab 65 °C für durchgegart.",
      "kontrol": "Welche Temperatur zeigt das Thermometer?",
      "hedef": "Wunschtemperatur",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen",
      "anlatim": "Die Entenbrust auf einen Teller legen und mit der Hautseite nach oben 8 Minuten ruhen lassen.",
      "kontrol": "Ruht das Fleisch entspannt?",
      "hedef": "8 Min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Orangensauce zubereiten",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aufschneiden und anrichten",
@@ -4552,7 +4722,8 @@
      "baslik": "Förmchen vorbereiten",
      "anlatim": "Den Backofen auf 200 °C vorheizen. Die Förmchen gründlich mit Butter einfetten, mit Kakaopulver ausstreuen und das überschüssige Pulver ausklopfen.",
      "kontrol": "Sind die Förmchen lückenlos eingefettet und mit Kakao bedeckt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Schokolade schmelzen",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Eier und Zucker schaumig schlagen",
      "anlatim": "Eier, Eigelbe, Zucker und Salz 3–4 Minuten cremig und luftig aufschlagen, bis die Masse hellgelb wird.",
      "kontrol": "Ist die Masse hell und deutlich an Volumen gewonnen?",
      "hedef": "3–4 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zutaten verbinden",
      "anlatim": "Die handwarme Schokolade vorsichtig unter die Eimasse heben. Das Mehl darübersieben und behutsam unterziehen, ohne die Luft herauszuschlagen. Die Förmchen zu drei Vierteln füllen.",
      "kontrol": "Ist der Teig schön glatt und sind die Förmchen gleichmäßig befüllt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stürzen",
      "anlatim": "1 Minute ruhen lassen. Mit einem Messer vorsichtig am Rand entlangfahren, einen Teller auflegen und umdrehen. Sofort mit Vanilleeis servieren.",
      "kontrol": "Kam das Soufflé unversehrt heraus? Schneide die Mitte an und zeige den flüssigen Kern.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gehen lassen",
      "anlatim": "In einer leicht geölten, abgedeckten Schüssel an einem warmen Ort 60–90 Minuten ruhen lassen, bis sich das Volumen verdoppelt hat.",
      "kontrol": "Hat sich das Volumen des Teigs verdoppelt?",
      "hedef": "60–90 Min.",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Sauce anrühren",
      "anlatim": "Die Tomaten mit fein geriebenem Knoblauch, Salz, Oregano und 1 EL Olivenöl verrühren. Sie muss nicht gekocht werden.",
-     "kontrol": "Ist die Sauce zu wässrig? Falls nötig, überschüssige Flüssigkeit abgießen."
+     "kontrol": "Ist die Sauce zu wässrig? Falls nötig, überschüssige Flüssigkeit abgießen.",
+     "foto": true
     },
     {
      "baslik": "Ofen und Teig vorbereiten",
      "anlatim": "Den Ofen auf Höchststufe (250–275 °C) vorheizen und das Blech darin 20–30 Minuten glühend heiß werden lassen. In der Zwischenzeit den Teig halbieren, zu Kugeln formen und 15 Minuten entspannen lassen.",
      "kontrol": "Heizen Ofen und Blech schon seit mindestens 20 Minuten vor?",
      "hedef": "250–275 °C, 20–30 Min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Teig formen",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Belegen",
      "anlatim": "Den Teigling auf ein leicht bemehltes Backpapier legen. 3–4 Esslöffel Sauce dünn verstreichen und den gezupften Mozzarella darauf verteilen. Sparsam belegen: Zu viel Belag macht den Boden matschig.",
      "kontrol": "Ist die Sauce dünn aufgetragen und der Rand frei? Ist der Belag schön maßvoll?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Hat sich an der Oberfläche Schaum gebildet?",
      "hedef": "5 Min.",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Teig kneten",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gehen lassen",
      "anlatim": "Abdecken und an einem warmen Ort 40-50 Minuten ruhen lassen, bis sich das Volumen verdoppelt hat.",
      "kontrol": "Hat sich das Volumen des Teigs verdoppelt?",
      "hedef": "40-50 Min.",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Füllung zubereiten",
      "anlatim": "Den Käse mit einer Gabel zerdrücken und mit der fein gehackten Petersilie vermengen.",
-     "kontrol": "Ist die Füllung fertig?"
+     "kontrol": "Ist die Füllung fertig?",
+     "foto": true
     },
     {
      "baslik": "Formen",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen und bestreichen",
@@ -4899,7 +5087,8 @@
      "kontrol": "Sind die Poğaça etwas aufgegangen und gleichmäßig bestrichen?",
      "hedef": "15-20 Min.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -4907,7 +5096,8 @@
      "kontrol": "Sind sie oben goldbraun und von unten schön gebacken?",
      "hedef": "20-25 Min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Teig kneten",
      "anlatim": "Die Teigzutaten vermengen und 6-8 Minuten zu einem weichen, geschmeidigen Teig verkneten.",
      "kontrol": "Ist der Teig glatt und weich?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Portionieren und ruhen lassen",
@@ -5061,7 +5252,8 @@
      "kontrol": "Sind die Teiglinge gleich groß?",
      "hedef": "30 Min.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Belag zubereiten",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ofen vorheizen",
      "anlatim": "Den Ofen auf die höchste Stufe (250-275 °C) stellen und das Backblech darin 20 Minuten aufheizen.",
      "kontrol": "Heizen Ofen und Blech auf?",
      "hedef": "250-275 °C, 20 Min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Teig ausrollen",
      "anlatim": "Auf bemehlter Arbeitsfläche jede Teigkugel mit dem Nudelholz etwa 2 mm dünn zu einem 25 cm großen Oval ausrollen.",
      "kontrol": "Ist der Teig dünn und überall gleichmäßig dick?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Belag verstreichen",
      "anlatim": "Den Teigfladen auf Backpapier legen. 2-3 Esslöffel Belag mit nassen Händen oder der Rückseite eines Löffels hauchdünn bis zum Rand verstreichen.",
      "kontrol": "Ist der Belag dünn und gleichmäßig bis an den Rand verteilt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Wasser aufkochen",
      "anlatim": "Reichlich Wasser in einem großen Topf zum Kochen bringen und kräftig salzen.",
      "kontrol": "Kocht das Wasser sprudelnd?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nudeln kochen",
      "anlatim": "Die Spaghetti 2 Minuten kürzer als auf der Packung angegeben kochen. Vor dem Abgießen 1 Tasse Nudelwasser abschöpfen und beiseitestellen.",
      "kontrol": "Hast du das Nudelwasser beiseitegestellt?",
      "hedef": "Packungszeit - 2 Min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Knoblauch anbraten",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sauce binden",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -5302,7 +5503,8 @@
      "baslik": "Hähnchen schneiden",
      "anlatim": "Das Hähnchen in mundgerechte Würfel schneiden und mit Küchenpapier trocken tupfen.",
      "kontrol": "Sind die Stücke gleich groß?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hähnchen anbraten",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gemüse hinzufügen",
      "anlatim": "Die Hitze auf mittlere Stufe reduzieren. In halbe Ringe geschnittene Zwiebel und Paprika dazugeben, 4–5 Minuten anschwitzen, bis sie weich sind. Den Knoblauch hinzufügen.",
      "kontrol": "Sind Zwiebel und Paprika weich geworden?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tomaten hinzufügen",
      "anlatim": "Gewürfelte Tomaten, Butter und Gewürze hineingeben. 5–6 Minuten köcheln lassen, bis die Tomaten zerfallen und die Sauce eindickt.",
      "kontrol": "Ist die Sauce eingedickt?",
      "hedef": "5–6 Min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Garpunkt prüfen",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -5445,19 +5651,22 @@
      "baslik": "Gurke andrücken",
      "anlatim": "Die Gurken mit der flachen Seite des Messers oder mit dem Nudelholz leicht anschlagen, sodass sie aufplatzen, dann in mundgerechte Stücke schneiden. An den gebrochenen Stellen haftet das Dressing besonders gut.",
      "kontrol": "Sind die Gurken aufgeplatzt und die Stücke gleichmäßig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Entwässern",
      "anlatim": "Mit Salz vermengen, 5 Minuten in einem Sieb ziehen lassen und das ausgetretene Wasser abgießen.",
      "kontrol": "Haben die Gurken Wasser gezogen?",
      "hedef": "5 Min.",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Dressing anrühren",
      "anlatim": "In einer Schüssel gepressten Knoblauch, Sojasauce, Essig, Sesamöl, Zucker und Pul Biber verrühren.",
-     "kontrol": "Hat sich der Zucker aufgelöst?"
+     "kontrol": "Hat sich der Zucker aufgelöst?",
+     "foto": true
     },
     {
      "baslik": "Mischen und servieren",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kneten",
      "anlatim": "Olivenöl, Granatapfelsirup, Zitronensaft, Salz und Gewürze hinzufügen. 3–4 Minuten durchkneten, damit das Mark jedes Körnchen gleichmäßig umhüllt.",
      "kontrol": "Hat der Bulgur überall die gleiche Farbe?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kräuter schneiden",
      "anlatim": "Frühlingszwiebeln, Petersilie und Minze fein hacken. Tomaten und Gurke in feine kleine Würfel schneiden.",
      "kontrol": "Sind die Kräuter fein gehackt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mischen und abschmecken",
      "anlatim": "Alles zum Bulgur geben und vorsichtig unterheben. Probieren und bei Bedarf mit Säure und Salz nachjustieren.",
-     "kontrol": "Hast du probiert, stimmen Säure und Salz?"
+     "kontrol": "Hast du probiert, stimmen Säure und Salz?",
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -5736,13 +5949,15 @@
      "baslik": "Kichererbsen abtrocknen",
      "anlatim": "Den Ofen auf 210 °C vorheizen. Die Kichererbsen abgießen und mit Küchenpapier gründlich trocken tupfen; das ist entscheidend für die Knusprigkeit. Gelöste Häutchen entfernen.",
      "kontrol": "Sind die Kichererbsen vollkommen trocken?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gemüse schneiden",
      "anlatim": "Kartoffeln und Karotten in 2 cm große Würfel, die Zwiebel in grobe Spalten und die Zucchini in Halbmonde schneiden. Härteres Gemüse ruhig etwas kleiner schneiden.",
      "kontrol": "Sind die Stücke ungefähr gleich groß?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Würzen und verteilen",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Backen",
@@ -5759,7 +5975,8 @@
      "kontrol": "Sind die Ränder gebräunt und die Kartoffeln weich?",
      "hedef": "30–35 Min., nach der Hälfte wenden",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tahin-Sauce zubereiten",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servieren",
@@ -5867,13 +6085,15 @@
      "baslik": "Brokkoli vorbereiten",
      "anlatim": "Den Brokkoli in Röschen teilen. Die holzige Schale des Strunks schälen und den Strunk ebenfalls klein schneiden; er kommt mit in die Suppe.",
      "kontrol": "Ist der Strunk geschält und alles gleichmäßig groß geschnitten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zwiebel anschwitzen",
      "anlatim": "Butter und Olivenöl im Topf erhitzen, die gehackte Zwiebel darin etwa 4 Minuten dünsten, ohne dass sie Farbe annimmt. Die gewürfelte Kartoffel dazugeben und 1 Minute mit anschwitzen.",
      "kontrol": "Sind die Zwiebeln glasig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kochen",
@@ -5881,7 +6101,8 @@
      "kontrol": "Lässt sich der Brokkolistrunk leicht einstechen und ist die Farbe noch frisch grün?",
      "hedef": "12–15 Min.",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pürieren",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abschmecken",
      "anlatim": "Mit Salz, Pfeffer und frisch geriebener Muskatnuss abschmecken. 2 Minuten sanft erwärmen, aber nicht mehr aufkochen lassen, damit die Milch nicht gerinnt. Mit frischer Zitrone servieren.",
-     "kontrol": "Hast du probiert, stimmt der Salzgehalt?"
+     "kontrol": "Hast du probiert, stimmt der Salzgehalt?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Ist die Haut komplett trocken?",
      "hedef": "30 Min.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kräuterbutter anrühren",
      "anlatim": "Die Butter mit gepresstem Knoblauch, fein gehackten Kräutern, Zitronenabrieb, Paprikapulver und etwas Salz gründlich verrühren.",
-     "kontrol": "Ist die Butter weich und alles gleichmäßig vermengt?"
+     "kontrol": "Ist die Butter weich und alles gleichmäßig vermengt?",
+     "foto": true
     },
     {
      "baslik": "Unter die Haut streichen",
      "anlatim": "Mit den Fingern vorsichtig die Haut über der Brust vom Fleisch lösen, ohne sie einzureißen. Die Hälfte der Kräuterbutter unter die Haut schieben, den Rest außen verstreichen. Rundherum salzen und pfeffern. Die Zitrone halbieren, in die Bauchhöhle stecken und die Keulen mit Küchengarn zusammenbinden.",
      "kontrol": "Ist die Haut heil geblieben und die Butter gleichmäßig verteilt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blech vorbereiten",
      "anlatim": "Den Ofen auf 200 °C vorheizen. Kartoffeln und Zwiebeln mit Olivenöl und Salz vermengen und auf dem Blech verteilen. Das Hähnchen mit der Brust nach oben in die Mitte setzen. Das heiße Wasser auf das Blech gießen.",
      "kontrol": "Liegt das Hähnchen mittig auf dem Gemüsebett?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Braten",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garpunkt prüfen",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ruhen lassen und tranchieren",
@@ -6056,7 +6285,8 @@
      "kontrol": "Zeige die aufgeschnittene Hähnchenbrust in die Kamera: Ist sie schön saftig?",
      "hedef": "15 Min.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Ist das Waschwasser klar?",
      "hedef": "20 Min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pinienkerne anrösten",
      "anlatim": "Die Fette im Topf erhitzen und die Pinienkerne 1–2 Minuten anrösten, bis sie leicht gebräunt sind.",
      "kontrol": "Sind die Pinienkerne zart gebräunt und nicht verbrannt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zwiebeln anschwitzen",
      "anlatim": "Die fein gehackte Zwiebel dazugeben und ca. 5 Minuten anschwitzen, bis sie weich und glasig ist.",
      "kontrol": "Sind die Zwiebeln schön glasig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reis anbraten",
      "anlatim": "Den abgetropften Reis hinzufügen. 3–4 Minuten mit anbraten, bis die Körner glasig werden und sich voneinander trennen.",
      "kontrol": "Sind die Körner glasig und kleben nicht zusammen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gewürze und Wasser zugeben",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dämpfen lassen",
@@ -6203,7 +6438,8 @@
      "kontrol": "Ist der Reis schön locker und körnig? Zeige ihn in die Kamera.",
      "hedef": "15 Min.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Füllung zubereiten",
      "anlatim": "In der Hälfte des Olivenöls die Pinienkerne 1 Minute anrösten, dann die fein gehackten Zwiebeln 8–10 Minuten weich dünsten. Den gewaschenen Reis dazugeben und 3 Minuten mit anbraten. Korinthen, Gewürze, Zucker, Salz und 1 Glas heißes Wasser hinzufügen; bei schwacher Hitze 8–10 Minuten köcheln lassen, bis die Flüssigkeit aufgesaugt ist. Vom Herd nehmen, die Kräuter unterrühren und lauwarm abkühlen lassen.",
      "kontrol": "Hat der Reis das Wasser aufgenommen und ist noch bissfest?",
      "hedef": "halbgar",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rollen",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "In den Topf schichten",
      "anlatim": "Den Topfboden mit zerrissenen Weinblättern auslegen. Die Röllchen mit der Nahtstelle nach unten dicht an dicht kreisförmig hineinschichten. Das restliche Olivenöl und den Zitronensaft darüberträufeln und die Zitronenscheiben darauf verteilen.",
      "kontrol": "Liegen die Röllchen eng beieinander und mit der Naht nach unten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Garen",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abkühlen lassen",
      "anlatim": "Vom Herd nehmen und mitsamt dem Teller im Topf vollständig abkühlen lassen. Kalt servieren.",
      "kontrol": "Richte die Sarma auf einem Teller an und zeige sie in die Kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Quitten schneiden",
      "anlatim": "Den Flaum der Quitten abreiben und die Früchte waschen. Schälen und die Kerngehäuse herausschneiden; die Kerne in ein Passiertuch binden. Die Quitten in streichholzdünne Streifen schneiden oder grob raspeln. Direkt in Zitronenwasser legen, damit sie nicht braun werden.",
      "kontrol": "Sind die Quittenstücke fein und gleichmäßig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mit Zucker aufkochen",
      "anlatim": "Abgetropfte Quitten, Wasser, Zucker und das Tuch mit den Kernen in einen weiten Topf geben. Bei mittlerer Hitze rühren, bis sich der Zucker auflöst. Sobald es kocht, den aufsteigenden Schaum abschöpfen.",
      "kontrol": "Hat sich der Zucker aufgelöst und ist der Schaum abgeschöpft?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bei schwacher Hitze köcheln",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gläser vorbereiten",
      "anlatim": "Während die Konfitüre kocht, die Gläser mit heißem Seifenwasser spülen. Noch feucht bei 120 °C für 15 Minuten in den Backofen stellen; die Deckel 5 Minuten in kochendem Wasser sterilisieren.",
      "kontrol": "Sind die Gläser sterilisiert?",
      "hedef": "15 Min.",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Gelierprobe machen",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "In Gläser füllen",
      "anlatim": "Die heiße Konfitüre bis ca. 1 cm unter den Rand in die heißen Gläser füllen. Den Rand mit einem sauberen Tuch säubern, die Deckel fest verschließen und die Gläser auf den Kopf gestellt abkühlen lassen.",
      "kontrol": "Sind die Glasränder sauber und die Deckel fest verschlossen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Orangen schneiden",
      "anlatim": "Orangen unter warmem Wasser gründlich abbürsten. Ungeschält vierteln und in feine Streifen schneiden. Die Kerne in ein Passiertuch binden.",
      "kontrol": "Sind die Streifen fein und die Kerne aussortiert?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bitterstoffe entziehen",
@@ -6545,7 +6794,8 @@
      "kontrol": "Hast du das Wasser dreimal gewechselt und ist die Schale weicher geworden?",
      "hedef": "3-mal 10 Min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mit Zucker einkochen",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gläser vorbereiten",
      "anlatim": "Während die Marmelade kocht, die Gläser mit heißem Seifenwasser spülen. Noch feucht bei 120 °C 15 Minuten in den Ofen stellen; die Deckel 5 Minuten auskochen.",
      "kontrol": "Sind die Gläser sterilisiert?",
      "hedef": "15 Min.",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Gelierprobe machen",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Einfüllen",
      "anlatim": "Die heiße Marmelade bis 1 cm unter den Rand in die heißen Gläser füllen. Glasränder sauber wischen, Deckel fest verschließen, auf den Kopf stellen und abkühlen lassen.",
      "kontrol": "Sind die Ränder sauber und die Deckel fest verschlossen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Glas vorbereiten",
      "anlatim": "Das Glas mit heißem Seifenwasser spülen, mit kochendem Wasser ausschwenken und trocknen lassen.",
-     "kontrol": "Ist das Glas sauber und trocken?"
+     "kontrol": "Ist das Glas sauber und trocken?",
+     "foto": true
     },
     {
      "baslik": "Kohl schneiden",
      "anlatim": "Zwei der äußeren Blätter beiseitelegen, um das Glas später damit abzudecken. Den Kohl vierteln, den Strunk herausschneiden und in 2–3 cm breite Streifen schneiden. Die Möhre in Scheiben schneiden, den Knoblauch schälen.",
      "kontrol": "Ist der Strunk entfernt und sind die Streifen gleichmäßig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lake zubereiten",
      "anlatim": "Das Steinsalz, den Essig und den Zucker in das abgekochte, abgekühlte Wasser geben und rühren, bis sich das Salz aufgelöst hat. Kein Jodsalz verwenden; es macht das Gemüse weich.",
-     "kontrol": "Hat sich das Salz vollständig aufgelöst?"
+     "kontrol": "Hat sich das Salz vollständig aufgelöst?",
+     "foto": true
     },
     {
      "baslik": "Ins Glas schichten",
      "anlatim": "Kohl, Möhre, Knoblauch und Rote Bete schichtweise ins Glas füllen und dabei kräftig andrücken, damit keine Hohlräume entstehen.",
      "kontrol": "Ist das Glas dicht befüllt, ganz ohne Hohlräume?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lake angießen",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Reifen lassen",
      "anlatim": "Den Deckel nur locker auflegen. An einem dunklen Ort bei 18–22 °C für 10–15 Tage stehen lassen. Falls sich in den ersten Tagen Gase bilden, den Deckel kurz lüften. Sobald er angenehm sauer schmeckt, in den Kühlschrank stellen.",
      "kontrol": "Steht das Glas an einem kühlen, dunklen Ort?",
-     "hedef": "10–15 Tage"
+     "hedef": "10–15 Tage",
+     "foto": true
     }
    ],
    "guvenlik": [

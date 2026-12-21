@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сготви доматите",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави яйцата",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -278,13 +281,15 @@
      "baslik": "Измий лещата",
      "anlatim": "Измий лещата в цедка, докато водата стане бистра. Огледай за малки камъчета.",
      "kontrol": "Стана ли водата бистра?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Нарежи зеленчуците",
      "anlatim": "Нарежи лука, моркова и картофа на едри парчета. Тъй като ще се пасират, формата няма значение, просто нека са с подобен размер.",
      "kontrol": "Приблизително еднакви по размер ли са парчетата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи лука",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Готви на слаб огън",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Пасирай",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Овкуси",
      "anlatim": "Овкуси със сол, черен пипер и кимион. По желание запържи малко лют червен пипер в масло в малък тиган и полей отгоре. Сервирай с лимон.",
-     "kontrol": "Опита ли, достатъчно ли е солено?"
+     "kontrol": "Опита ли, достатъчно ли е солено?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Загрей фурната",
      "anlatim": "Загрей фурната на 200 °C или на 190 °C с вентилатор. Застели тавата с хартия за печене.",
      "kontrol": "Включи ли фурната, тавата готова ли е?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Приготви рибата",
      "anlatim": "Изплакни паламуда със студена вода и го подсуши добре с кухненска хартия. Посоли вътрешната страна и поръси с черен пипер и мащерка.",
      "kontrol": "Суха ли е рибата? Почистени ли са черната ципа и остатъците от кръв?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Подреди зеленчуковото канапе",
      "anlatim": "Подреди лука в тавата и го полей със зехтин. Постави рибата отгоре с кожата надолу, а между парчетата подреди доматите и чушките.",
      "kontrol": "Парчетата риба застъпват ли се, или имат разстояние помежду си?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи във фурната",
      "anlatim": "Сложи тавата на средното ниво на фурната и печи 20 минути.",
      "kontrol": "На средното ниво ли е тавата?",
      "hedef": "20-25 мин",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -548,7 +562,8 @@
     {
      "baslik": "Смеси сухите съставки",
      "anlatim": "Смеси брашното, захарта, бакпулвера и солта в купата.",
-     "kontrol": "Няма ли останали бучки?"
+     "kontrol": "Няма ли останали бучки?",
+     "foto": true
     },
     {
      "baslik": "Приготви тестото",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави тестото да си почине",
      "anlatim": "Остави тестото да си почине за 5 минути. През това време загрей тигана на умерено слаб огън.",
      "kontrol": "Тиганът на котлона ли е, огънят умерено слаб ли е?",
      "hedef": "5 мин",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Сипи първата палачинка",
@@ -584,7 +601,8 @@
      "baslik": "Изпечи от другата страна",
      "anlatim": "След като обърнеш, печи още 1 минута и извади в чиния. Продължи по същия начин с останалото тесто.",
      "kontrol": "И двете страни ли са със златист цвят?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -669,14 +687,16 @@
      "baslik": "Почисти карфиола",
      "anlatim": "Отстрани листата и го раздели на розички. Разрежи по-големите розички на две, така че всички да са приблизително еднакви по размер. Измий и отцеди.",
      "kontrol": "Парчетата с еднакъв размер ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи лука",
      "anlatim": "Нарежи лука на ситни кубчета. Задуши го в тенджерата със зехтина на умерен огън за 4–5 минути, докато омекне и стане прозрачен.",
      "kontrol": "Лукът омекна ли, без да загаря?",
      "hedef": "4–5 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи доматеното пюре",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави зеленчуците",
      "anlatim": "Добави карфиола и нарязания на кубчета картоф, разбъркай за 2 минути. Добави солта, черния пипер и лютия червен пипер на люспи.",
      "kontrol": "Зеленчуците покриха ли се равномерно с доматеното пюре?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Готви на слаб огън",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Водата извря ли, оризът омекна ли?",
      "hedef": "10 мин",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави прясното мляко",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Готви на слаб огън",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави захарта",
      "anlatim": "Добави захарта и готви още 5 минути с разбъркване.",
-     "kontrol": "Захарта разтопи ли се?"
+     "kontrol": "Захарта разтопи ли се?",
+     "foto": true
     },
     {
      "baslik": "Сгъсти десерта",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Разпредели в купички",
      "anlatim": "Добави ванилията и свали от котлона. Разпредели в купички, остави да се охлади на стайна температура и след това прибери в хладилника. Сервирай с канела.",
-     "kontrol": "Покажи купичките на камерата."
+     "kontrol": "Покажи купичките на камерата.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Кипни водата",
      "anlatim": "Кипни вода в голяма тенджера и я посоли.",
      "kontrol": "Ври ли водата на силни балончета?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Разбий соса",
      "anlatim": "В купа разбий жълтъците, цялото яйце и по-голямата част от сиренето. Добави щедро черен пипер.",
      "kontrol": "Прилича ли на гъст и гладък крем?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи месото",
      "anlatim": "Нарежи месото на лентички. Сложи го в студен тиган и готви на среден огън за 4-5 минути, докато пусне мазнина и краищата станат хрупкави. Изключи котлона.",
      "kontrol": "Хрупкави ли са краищата, без да загарят?",
      "hedef": "4-5 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Свари пастата",
      "anlatim": "Свари спагетите с 1 минута по-малко от времето, посочено на опаковката. Преди да ги отцедиш, задели 1 чаена чаша от водата на пастата.",
      "kontrol": "Задели ли от водата на пастата?",
      "hedef": "време на опаковката - 1 мин",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Свържи соса",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -1035,13 +1070,15 @@
      "kontrol": "Суха ли е повърхността на месото?",
      "hedef": "поне 20 мин",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Загрей тигана",
      "anlatim": "Загрей добре тигана на силен огън, добави мазнината. Когато олиото образува вълнички и започне леко да пуши, тиганът е готов.",
      "kontrol": "Олиото на вълнички ли е, има ли лек пушек?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запечатай месото",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Обливай с масло",
      "anlatim": "Намали котлона на средна степен. Добави маслото, чесъна и розмарина. Наклони леко тигана и с лъжица обливай месото с разпененото масло за 1-2 минути.",
      "kontrol": "Маслото пени ли се, без да прегаря?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Измери температурата",
      "anlatim": "Вкарай термометъра странично в най-дебелата част на месото. За средно алангле (medium rare) 52-55 °C, за средно изпечено (medium) 57-60 °C, за добре изпечено (well done) 63 °C и нагоре. Щом достигне желаната степен, извади от тигана.",
      "kontrol": "Колко показва термометърът?",
      "hedef": "желани °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Остави да почине и нарежи",
@@ -1073,7 +1113,8 @@
      "kontrol": "Покажи разряза на камерата.",
      "hedef": "5 мин",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Охлади кафето",
      "anlatim": "Приготви кафето и го охлади напълно. Горещото кафе ще разкашка бишкотите.",
-     "kontrol": "Охлади ли се кафето?"
+     "kontrol": "Охлади ли се кафето?",
+     "foto": true
     },
     {
      "baslik": "Разбий сметаната",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави маскарпонето",
      "anlatim": "В друга купа разбъркай маскарпонето и пудрата захар с шпатула до гладкост. Добави разбитата сметана на два пъти, с плавни движения, за да не спадне обемът.",
      "kontrol": "Гладка и пухкава ли е сместа?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Потопи бишкотите",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Подреди пластовете",
      "anlatim": "Сложи отгоре крем, завърши с още един пласт бишкоти и крем.",
      "kontrol": "Равномерни ли са пластовете?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Остави да стегне",
      "anlatim": "Остави в хладилника за поне 4 часа. Преди сервиране поръси с какао през цедка.",
-     "kontrol": "Покажи чашите на камерата."
+     "kontrol": "Покажи чашите на камерата.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Загрей фурната на 170 °C. Разбий яйцата и захарта за 4-5 минути, докато сместа изсветлее и стане пухкава.",
      "kontrol": "Сместа светла и пухкава ли е?",
      "hedef": "4-5 мин, светъл цвят",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Завърши тестото за блата",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Изпечи блата",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Свари крема",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сиропирай блата и излей крема",
      "anlatim": "Остави топлия блат в тавата и го полей равномерно с лъжица със студеното мляко. Веднага излей топлия крем отгоре и го заравни с шпатула.",
      "kontrol": "Блатът навсякъде ли е напоен, кремът равен ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви ганаша",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Излей ганаша и охлади",
@@ -1593,12 +1646,14 @@
      "baslik": "Нарежи и овъргаляй пилето",
      "anlatim": "Нарежи пилешкото на кубчета от 2-3 см и го подсуши с кухненска хартия. Разбъркай го със солта, черния пипер и нишестето, докато всяко парче се покрие с фин слой.",
      "kontrol": "Всяко парче тънко и равномерно ли е покрито, останаха ли сухи бучки нишесте?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви соса",
      "anlatim": "В купа разбъркай меда, соевия сос, оцета, чесъна и водата.",
-     "kontrol": "Медът разтвори ли се, сосът гладък и течен ли е?"
+     "kontrol": "Медът разтвори ли се, сосът гладък и течен ли е?",
+     "foto": true
     },
     {
      "baslik": "Запържи пилешкото",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Глазирай със соса",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Поръси със сусам и поднеси",
@@ -1733,7 +1791,8 @@
      "kontrol": "Омекна ли оризът, без да става на каша?",
      "hedef": "10-12 мин.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи половината кайма",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Омеси каймата",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Оформи кюфтетата",
      "anlatim": "Навлажни ръцете си и взимай парчета с големината на яйце. Оформи ги в овална и леко сплесната форма с дебелина около 2 см.",
      "kontrol": "Кюфтетата с еднакъв размер и дебелина ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Оваляй в брашно и яйце",
      "anlatim": "Разбий останалите 2 яйца с щипка сол. Оваляй кюфтетата първо в брашно, после в яйце и остави излишното да се отцеди.",
      "kontrol": "Равномерна и тънка ли е панировката?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпържи",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Разбъркай тестото",
      "anlatim": "Добави брашното, солта и 2 лъжици зехтин. Разбъркай с лъжица, докато не остане сухо брашно. Без месене; тестото трябва да бъде лепкаво и меко.",
      "kontrol": "Остана ли сухо брашно? Лепкаво и меко ли е тестото?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Остави да втаса",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Разстели в тавата",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Направи вдлъбнатини с пръсти",
      "anlatim": "Потопи пръсти в мазнина и направи вдлъбнатини по цялото тесто чак до дъното. Полей с останалия зехтин и поръси с челебитка и сусам.",
      "kontrol": "Равномерно ли са разпределени вдлъбнатините по повърхността?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Охлади и нарежи",
@@ -1932,7 +2003,8 @@
      "kontrol": "Покажи разрязаната част към камерата: с хубави шупли ли е отвътре?",
      "hedef": "10 мин.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Задуши лука и чушката",
      "anlatim": "Загрей двата вида мазнина в тенджерата. Задуши нарязания на кубчета лук за 4-5 минути, добави нарязаните чушки и разбърквай още 2 минути.",
      "kontrol": "Омекна ли лукът до прозрачност, без да прегаря?",
      "hedef": "4-5 мин.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи пюретата",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави боба и водата",
      "anlatim": "Добави боба и разбъркай. Налей горещата вода; нивото ѝ трябва да е два пръста над боба. Не слагай сол сега, тя прави боба твърд.",
      "kontrol": "Водата два пръста над боба ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Готви на слаб огън",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Овкуси и регулирай гъстотата",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да се задуши",
@@ -2163,26 +2241,30 @@
      "baslik": "Почисти фасула",
      "anlatim": "Отрежи връхчетата и издърпай конците, ако има такива. Начупи на 2-3 парчета или разрежи надлъжно на две, след което измий.",
      "kontrol": "Почистени ли са връхчетата и конците?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Задуши лука",
      "anlatim": "В тенджера със зехтин задуши нарязания на полумесеци лук за 3-4 минути, без да се зачервява, докато омекне.",
      "kontrol": "Омекна ли лукът, без да се препича?",
      "hedef": "3-4 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи за кратко фасула",
      "anlatim": "Добави зеления фасул и разбърквай 3-4 минути, докато цветът му стане яркозелен.",
      "kontrol": "Стана ли цветът на фасула по-свеж и ярък?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави доматите",
      "anlatim": "Добави настърганите домати, захарта, солта и горещата вода. Водата трябва да покрива фасула до половината, не е нужно повече.",
      "kontrol": "Водата стига ли до средата на фасула?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Готви на слаб огън",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да се охлади",
      "anlatim": "Щом фасулът омекне, изключи котлона. Остави го да се охлади до стайна температура под похлупак. Ястията със зехтин се сервират хладки или студени.",
      "kontrol": "Фасулът омекнал ли е, без да се разкашква? Покажи на камерата.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Приготви соса",
      "anlatim": "Загрей фурната до 200 °C. В голяма купа смеси зехтина, доматеното пюре, чесъна, подправките и солта.",
-     "kontrol": "Гладък ли е сосът?"
+     "kontrol": "Гладък ли е сосът?",
+     "foto": true
     },
     {
      "baslik": "Оваляй пилето в соса",
      "anlatim": "Подсуши бутчетата с домакинска хартия и ги оваляй в половината от соса.",
      "kontrol": "Всяко бутче покрито ли е добре със сос?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Нарежи зеленчуците",
      "anlatim": "Нарежи картофите на полумесеци, а лука и чушката — на едро. Разбъркай ги с останалия сос.",
      "kontrol": "Картофените резени с еднаква дебелина ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Подреди в тавата",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Приготви млякото",
      "anlatim": "Разбий цеденото кисело мляко с пресования чесън и щипка сол, след което го разпредели в две чинии. Млякото не бива да е ледено; нека е на стайна температура.",
-     "kontrol": "Гладко ли е млякото и разпределено ли е в чиниите?"
+     "kontrol": "Гладко ли е млякото и разпределено ли е в чиниите?",
+     "foto": true
     },
     {
      "baslik": "Подготви водата",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Чукни яйцата в купичка",
      "anlatim": "Чукни всяко яйце в отделна малка купичка. Ако го прецедиш през фина цедка, воднистата част на белтъка ще се отдели и яйцето ще остане стегнато.",
      "kontrol": "Цял ли е жълтъкът и има ли парченца черупка?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Поширай яйцата",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Отцеди и подреди",
      "anlatim": "Извади яйцето с решетъчна лъжица, докосни го за секунда до домакинска хартия, за да попиеш излишната вода. Постави го върху киселото мляко.",
      "kontrol": "Водата от яйцето не изтече ли в чинията?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи маслото",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Омеси тестото",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да втаса",
@@ -2596,7 +2694,8 @@
      "kontrol": "Удвои ли обема си тестото?",
      "hedef": "удвоен обем, 45-60 мин",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Оформи топчета",
@@ -2604,7 +2703,8 @@
      "kontrol": "С еднакъв размер ли са топчетата?",
      "hedef": "10 мин",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Загрей олиото",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Разточи и изпържи",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Отцеди и сервирай",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Загрей сиропа",
      "anlatim": "В малка тенджера загрей прясното мляко, водата и захарта, докато захарта се разтвори. Щом заври, намали котлона на минимум, за да остане горещ.",
-     "kontrol": "Разтвори ли се захарта, горещ ли е сиропът?"
+     "kontrol": "Разтвори ли се захарта, горещ ли е сиропът?",
+     "foto": true
     },
     {
      "baslik": "Запържи ядките",
      "anlatim": "В широка тенджера разтопи маслото и запържи ядките за 1-2 минути, докато леко порозовеят.",
      "kontrol": "Порозовяха ли ядките, без да прегарят?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи гриса",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Излей сиропа",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да поеме течността",
      "anlatim": "Готви при непрекъснато бъркане за 2-3 минути, докато халвата поеме сиропа и започне да се отделя от стените на тенджерата. Изключи котлона.",
      "kontrol": "Отделя ли се халвата от стените на тенджерата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Задуши",
@@ -2756,7 +2863,8 @@
      "kontrol": "Рохкава ли е халвата? Покажи към камерата.",
      "hedef": "10-15 мин",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Подготви формата",
      "anlatim": "Загрей фурната на 220 °C с горно и долно нагряване. Намокри и изстискай хартията за печене, постави я намачкана във формата, така че да стърчи около 5 см над ръба.",
      "kontrol": "Хартията покрива ли напълно дъното и стените на формата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Разбий крема сиренето със захарта",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добавяй яйцата едно по едно",
      "anlatim": "Добавяй яйцата едно по едно, като след всяко разбъркваш само докато се усвои. Не пребивай сместа.",
      "kontrol": "Гладка ли е сместа, без излишна пяна?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави сметаната и брашното",
      "anlatim": "Налей сметаната. Пресей брашното и ванилията, разбъркай на ниска скорост. Сместа трябва да остане течна.",
      "kontrol": "Течна и гладка ли е сместа?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Охлади и остави да престои",
      "anlatim": "Извади от фурната и остави да се охлади до стайна температура във формата; средата ще спадне леко, което е нормално. След това прибери в хладилника за поне 4 часа.",
      "kontrol": "Охлади ли се сладкишът до стайна температура? Покажи към камерата.",
      "hedef": "1-2 часа на стайна температура, 4 часа в хладилник",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Охлади крема",
      "anlatim": "Прехвърли крема в купа и я постави в ледена вода. Охлади го напълно за 15-20 минути, като разбъркваш от време на време; топлият крем ще разтопи сметаната.",
      "kontrol": "Кремът напълно ли се охлади?",
      "hedef": "15-20 мин",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Разбий сметаната",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Смеси съставките",
      "anlatim": "Разбий охладения млечен крем, за да стане гладък. С помощта на шпатула добави разбитата сметана на 2-3 пъти с плавни движения, за да не спадне обемът.",
      "kontrol": "Кремът лек и гладък ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Подреди в чаши",
      "anlatim": "Натроши бисквитите в плик. Подреди в чашите последователно бисквити, крем, резени банан и отново крем. Най-отгоре завърши с бисквитени трохи и банан.",
      "kontrol": "Слоевете равни ли са? Покажи чаша към камерата.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Остави да стегне",
      "anlatim": "Прибери чашите в хладилника за поне 2 часа и поднеси десерта студен.",
      "kontrol": "Сложи ли чашите в хладилника?",
-     "hedef": "поне 2 часа в хладилника"
+     "hedef": "поне 2 часа в хладилника",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Обелени ли са патладжаните на ивици и добре ли са подсушени?",
      "hedef": "20 мин в подсолена вода",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпържи патладжаните",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Приготви плънката",
      "anlatim": "В другия тиган задуши нарязания лук за 3-4 минути. Добави каймата и готви 5-6 минути, докато изври водата ѝ. Прибави чесъна, 2 чушки, 1 лъжица доматено пюре, нарязания на кубчета домат, сол и черен пипер и готви още 3-4 минути. Накрая добави магданоза.",
      "kontrol": "Извря ли течността от каймата, плънката суха ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Напълни патладжаните",
      "anlatim": "Загрей фурната до 190 °C. Нареди патладжаните в тавата, цепни ги по дължина по средата и ги разтвори с лъжица като лодки. Напълни ги с плънката и постави отгоре резен домат и чушка.",
      "kontrol": "Отвориха ли се патладжаните като лодки, равномерно ли е разпределена плънката?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави соса и запечи",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да почине",
      "anlatim": "Извади от фурната и остави да се охлади за 10 минути. Сервирай с оризов пилаф и дзадзики.",
      "kontrol": "Покажи тавата към камерата.",
      "hedef": "10 мин",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Лук, доматено пюре, домат",
      "anlatim": "Добави нарязаните лук и чушка и задушавай 4-5 минути. Запържи доматеното пюре за 1 минута, след което прибави настъргания домат.",
      "kontrol": "Омекна ли лукът, усеща ли се ароматът на запърженото пюре?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сготви месото",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Изпечи патладжаните",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Обели патладжаните",
      "anlatim": "Задуши патладжаните за 5 минути в затворен съд и ги обели. Сложи месестата част в подкиселена с лимон вода, за да не потъмнее. След това изстискай добре излишната вода и нарежи патладжана на ситно.",
      "kontrol": "Останаха ли парченца кора, добре ли е изцеден от водата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви патладжанения крем",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да почине, приготви плънката",
      "anlatim": "Завий тестото със свежо фолио и го остави да си почине за 30 минути. През това време омеси каймата с лука, солта и черния пипер.",
      "kontrol": "Плънката омесена ли е добре?",
      "hedef": "30 мин",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Разточи тестото",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Нарежи и напълни",
      "anlatim": "Нарежи тестото на квадратчета 2х2 см. В центъра на всяко квадратче сложи плънка, по-малка от зърно нахут.",
      "kontrol": "Квадратчетата равни ли са и плънката умерено количество ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Завий като бохчичка",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Свари",
@@ -3511,7 +3648,8 @@
      "kontrol": "Опитай едно mantı: тестото омекнало ли е, плънката сготвена ли е?",
      "hedef": "8-10 мин",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сервирай със сос",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави булгура",
      "anlatim": "Изключи котлона. Разбъркай булгура в горещата леща, захлупи с капак и остави да се запари за 20 минути.",
      "kontrol": "Булгурът пое ли добре в лещата?",
      "hedef": "20 мин",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Задуши лука",
      "anlatim": "Задуши ситно нарязания лук в зехтина за 5-6 минути, докато омекне и стане златист. Добави доматеното и чушковото пюре и запържи още 1-2 минути.",
      "kontrol": "Лукът омекна ли, пюретата смесиха ли се добре с мазнината?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Омеси",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Оформи",
      "anlatim": "Навлажни ръцете си. Вземи парчета колкото орех и ги стисни в длан, за да оформиш продълговати кюфтенца с отпечатъци от пръсти.",
      "kontrol": "Кюфтенцата еднакви по размер ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Поддържай бульона горещ",
      "anlatim": "Кипни зеленчуковия бульон в малка тенджера, след което го остави на най-слабия огън, за да остане горещ.",
-     "kontrol": "Бульонът горещ ли е?"
+     "kontrol": "Бульонът горещ ли е?",
+     "foto": true
     },
     {
      "baslik": "Запържи гъбите",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Запържи лука и ориза",
      "anlatim": "В същия тиган задуши ситно нарязания лук в 1 лъжица масло за 3 минути, докато омекне, и добави чесъна. Добави ориза и го запържи за 1-2 минути, докато зрънцата лъснат и краищата им станат полупрозрачни.",
      "kontrol": "Зрънцата ориз блестящи ли са, а краищата им полупрозрачни ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Редуцирай виното",
      "anlatim": "Налей виното и бъркай, докато се изпари напълно. Ако не ползваш вино, пропусни тази стъпка.",
-     "kontrol": "Виното изпари ли се напълно?"
+     "kontrol": "Виното изпари ли се напълно?",
+     "foto": true
     },
     {
      "baslik": "Готви черпак по черпак",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Свържи с масло и пармезан",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Смеси соса",
      "anlatim": "Разбъркай тамаринда, рибния сос, захарта, лютия червен пипер и 2 супени лъжици вода, докато захарта се разтвори напълно.",
-     "kontrol": "Разтвори ли се захарта? Балансиран ли е вкусът между кисело, сладко и солено?"
+     "kontrol": "Разтвори ли се захарта? Балансиран ли е вкусът между кисело, сладко и солено?",
+     "foto": true
     },
     {
      "baslik": "Запържи пилето",
      "anlatim": "Загрей добре тигана на силен огън и добави 2 лъжици олио. Готви нарязаното на тънки лентички пиле за 4-5 минути с бъркане. Добави чесъна за последните 30 секунди.",
      "kontrol": "Побеля ли пилето от всички страни?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сготви яйцата",
      "anlatim": "Избутай пилето в единия край на тигана. В освободеното пространство добави 1 лъжица олио и чукни яйцата. Изчакай 30 секунди, след което разбъркай до готовност.",
      "kontrol": "Стегнаха ли яйцата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави нудлите и соса",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай с кълнове и фъстъци",
@@ -4119,7 +4273,8 @@
      "kontrol": "Покрити ли са всички парчета пиле с марината?",
      "hedef": "поне 30 мин",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържи пилето",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Лук, чесън и джинджифил",
      "anlatim": "В същия тиган добави 2 лъжици мазнина. Запържи ситно нарязания лук за 6-8 минути до наситен златист цвят. Добави чесъна и джинджифила и разбърквай за 1 минута.",
      "kontrol": "Придоби ли лукът тъмнозлатист цвят и внимаваш ли чесънът да не загори?",
      "hedef": "6-8 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сготви соса",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Задуши пилето в соса",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -4262,7 +4421,8 @@
      "baslik": "Подсуши рибата",
      "anlatim": "Обери влагата от кожата с тъпата страна на ножа. Подсуши внимателно двете страни на филето с кухненска хартия. Направи 3-4 плитки разреза по кожата, без да срязваш месото. Посоли.",
      "kontrol": "Напълно суха ли е кожата и разрезите само по нея ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Редуцирай основата за соса",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Емулгирай с маслото",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Загрей тигана",
      "anlatim": "Загрей тигана на средно към силен огън и добави олиото. Когато започне да се вълнува леко, тиганът е готов.",
      "kontrol": "Вълнува ли се повърхността на мазнината?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи откъм кожата",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Обърни и завърши",
      "anlatim": "Обърни и запечи страната с месото за 30-60 секунди. В най-дебелата част трябва да достигне 60-63 °C; месото става непрозрачно и се дели лесно на люспи с вилица.",
      "kontrol": "Непрозрачно ли е месото и отделя ли се лесно с вилица?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Поднеси в чиния",
@@ -4406,7 +4571,8 @@
      "kontrol": "Разрезите само по кожата ли са, месото срязано ли е?",
      "hedef": "20 мин",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Стопи кожата в студен тиган",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Запечи откъм месото",
      "anlatim": "Обърни и готви от страната на месото за 2-3 минути. Забий термометъра странично в най-дебелата част: 54-57 °C за розе, 65 °C и нагоре за напълно изпечено.",
      "kontrol": "Колко показва термометърът?",
      "hedef": "желаната температура в °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Остави да почине",
      "anlatim": "Прехвърли патешкото в чиния и го остави да почине 8 минути с кожата нагоре.",
      "kontrol": "Патешкото почива ли си?",
      "hedef": "8 мин",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Приготви портокаловия сос",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Нарежи и сервирай",
@@ -4552,7 +4722,8 @@
      "baslik": "Подготви формичките",
      "anlatim": "Загрей фурната до 200 °C. Намажи формичките с масло, поръси ги с какао и изтръскай излишното.",
      "kontrol": "Формичките навсякъде ли са намаслени и покрити с какао?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Разтопи шоколада",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Разбий яйцата и захарта",
      "anlatim": "Разбий яйцата, жълтъците, захарта и солта за 3-4 минути, докато сместа изсветлее и стане пухкава.",
      "kontrol": "Сместа светла и обемна ли е?",
      "hedef": "3-4 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Смеси съставките",
      "anlatim": "Добави топлия шоколад към яйчената смес. Пресей брашното вътре и разбъркай внимателно, за да не спадне обемът. Напълни формичките до три четвърти от обема им.",
      "kontrol": "Сместа гладка ли е, формичките равномерно ли са пълни?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Извади от формичките",
      "anlatim": "Изчакай 1 минута. Мини с нож по ръбовете, покрий с чиния и обърни. Сервирай веднага със сладолед.",
      "kontrol": "Суфлето цяло ли излезе? Разрежи средата и покажи течния център.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да втаса",
      "anlatim": "Остави го в намаслена купа, покрито, на топло място за 60-90 минути, докато удвои обема си.",
      "kontrol": "Тестото удвои ли обема си?",
      "hedef": "60-90 мин",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Приготви соса",
      "anlatim": "Смеси доматите с настъргания чесън, солта, ригана и 1 лъжица зехтин. Няма нужда от готвене.",
-     "kontrol": "Сосът твърде воден ли е? Ако има излишна вода, го прецеди."
+     "kontrol": "Сосът твърде воден ли е? Ако има излишна вода, го прецеди.",
+     "foto": true
     },
     {
      "baslik": "Подготви фурната и тестото",
      "anlatim": "Загрей фурната на максимална степен (250-275 °C) и остави тавата вътре да се нагрява 20-30 минути. Междувременно раздели тестото на две, оформи топки и ги остави да почиват 15 минути.",
      "kontrol": "Фурната и тавата загряват ли се поне от 20 минути?",
      "hedef": "250-275 °C, 20-30 мин",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Разточи тестото",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сложи добавките",
      "anlatim": "Прехвърли тестото върху набрашнена хартия за печене. Разстели тънко 3-4 лъжици сос и поръси с накъсана моцарела. Слагай по малко: твърде много плънка ще разкашка пицата.",
      "kontrol": "Сосът на тънък слой ли е, без да стига до ръба? Малко ли са добавките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Образува ли се пяна на повърхността?",
      "hedef": "5 мин",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Омеси тестото",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да втаса",
      "anlatim": "Покрий го и го остави на топло място за 40-50 минути, докато удвои обема си.",
      "kontrol": "Тестото удвои ли обема си?",
      "hedef": "40-50 мин",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Приготви плънката",
      "anlatim": "Намачкай сиренето с вилица и го смеси със ситно нарязания магданоз.",
-     "kontrol": "Плънката готова ли е?"
+     "kontrol": "Плънката готова ли е?",
+     "foto": true
     },
     {
      "baslik": "Оформи",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да починат и намажи",
@@ -4899,7 +5087,8 @@
      "kontrol": "Поачите надуха ли се леко, намазани ли са равномерно?",
      "hedef": "15-20 мин",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -4907,7 +5096,8 @@
      "kontrol": "Отгоре със златист загар ли са, отдолу изпечени ли са добре?",
      "hedef": "20-25 мин",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Омеси тестото",
      "anlatim": "Смеси продуктите за тестото и меси 6-8 минути, докато стане меко и гладко.",
      "kontrol": "Тестото гладко и меко ли е?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Оформи на топчета и остави да почине",
@@ -5061,7 +5252,8 @@
      "kontrol": "Топчетата еднакви ли са?",
      "hedef": "30 мин",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви плънката",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Загрей фурната",
      "anlatim": "Включи фурната на максимална степен (250-275 °C) и загрей тавата вътре за 20 минути.",
      "kontrol": "Фурната и тавата загряват ли се?",
      "hedef": "250-275 °C, 20 мин",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Разточи тестото",
      "anlatim": "Върху набрашнен плот разточи топчето с точилка на овал с дебелина 2 мм и диаметър около 25 см.",
      "kontrol": "Тестото тънко и равномерно ли е навсякъде?",
      "hedef": "2 мм",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Намажи плънката",
      "anlatim": "Прехвърли тестото върху хартия за печене. Разстели 2-3 супени лъжици от плънката на тънък слой чак до краищата с мокри ръце или с гърба на лъжица.",
      "kontrol": "Плънката тънко и равномерно ли е разпределена до самия край?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Кипни водата",
      "anlatim": "Кипни обилно количество вода в голяма тенджера и я посоли добре.",
      "kontrol": "Водата ври ли бурно?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Свари пастата",
      "anlatim": "Вари спагетите 2 минути по-малко от времето, посочено на опаковката. Преди да ги отцедиш, задели 1 чаена чаша от водата на пастата.",
      "kontrol": "Задели ли вода от пастата?",
      "hedef": "времето на пакета - 2 мин",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Запържи чесъна в зехтина",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Емулгирай соса",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -5302,7 +5503,8 @@
      "baslik": "Нарежи пилето",
      "anlatim": "Нарежи пилето на хапки и го подсуши с кухненска хартия.",
      "kontrol": "Парчетата с еднакъв размер ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запечатай пилето",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Добави зеленчуците",
      "anlatim": "Намали котлона на среден огън. Добави нарязания на полумесеци лук и чушките, разбърквай 4-5 минути, докато омекнат. Добави чесъна.",
      "kontrol": "Омекнаха ли лукът и чушките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добави домата",
      "anlatim": "Добави нарязания на кубчета домат, маслото и подправките. Готви 5-6 минути, докато доматът се разпадне и сосът се сгъсти.",
      "kontrol": "Сгъсти ли се сосът?",
      "hedef": "5-6 мин",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -5445,19 +5651,22 @@
      "baslik": "Счукай краставицата",
      "anlatim": "Разчупи краставиците, като ги удариш леко с плоската страна на ножа или с точилка, след което ги нарежи на хапки. Неравните повърхности поемат соса по-добре.",
      "kontrol": "Разпукаха ли се краставиците, равни ли са хапките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Отцеди излишната вода",
      "anlatim": "Разбъркай със сол, остави в гевгир за 5 минути и отцеди отделилата се вода.",
      "kontrol": "Пуснаха ли вода краставиците?",
      "hedef": "5 мин",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Разбъркай дресинга",
      "anlatim": "В купа смеси пресования чесън, соевия сос, оцета, сусамовото олио, захарта и лютия червен пипер.",
-     "kontrol": "Разтвори ли се захарта?"
+     "kontrol": "Разтвори ли се захарта?",
+     "foto": true
     },
     {
      "baslik": "Смеси и сервирай",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Омеси",
      "anlatim": "Добави зехтина, меласата от нар, лимоновия сок, солта и подправките. Меси 3-4 минути, за да се разпредели пюрето равномерно във всяко зрънце.",
      "kontrol": "Еднакъв ли е цветът на булгура навсякъде?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Нарежи пресните билки",
      "anlatim": "Накълцай пресния лук, магданоза и ментата на ситно. Нарежи домата и краставицата на малки кубчета.",
      "kontrol": "На ситно ли са нарязани билките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Разбъркай и опитай на вкус",
      "anlatim": "Добави всичко към булгура и разбъркай внимателно. Опитай и коригирай киселината и солта.",
-     "kontrol": "Опита ли на вкус, достатъчно ли са киселината и солта?"
+     "kontrol": "Опита ли на вкус, достатъчно ли са киселината и солта?",
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -5736,13 +5949,15 @@
      "baslik": "Подсуши нахута",
      "anlatim": "Загрей фурната на 210 °C. Отцеди нахута и го подсуши много добре с кухненска хартия – от това зависи колко хрупкав ще стане. Махни обелените люспи.",
      "kontrol": "Напълно сух ли е нахутът?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Нарежи зеленчуците",
      "anlatim": "Нарежи картофа и моркова на кубчета по 2 см, лука – на едри резени, а тиквичката – на полумесеци. По-твърдите зеленчуци нека са малко по-дребни.",
      "kontrol": "Парчетата приблизително с еднакъв размер ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Овкуси и разпредели",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -5759,7 +5975,8 @@
      "kontrol": "Краищата запекоха ли се, картофите омекнаха ли?",
      "hedef": "30-35 мин, разбъркай по средата",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви тахановия сос",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Сервирай",
@@ -5867,13 +6085,15 @@
      "baslik": "Подготви броколите",
      "anlatim": "Раздели броколите на розички. Обели твърдата кора на стеблото и го нарежи – то също влиза в супата.",
      "kontrol": "Стеблото обелено ли е, парчетата еднакви ли са по размер?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Задуши лука",
      "anlatim": "Загрей мазнините в тенджерата и задуши нарязания лук за 4 минути, без да хваща цвят. Добави нарязания на кубчета картоф и разбъркай за 1 минута.",
      "kontrol": "Лукът стана ли стъклен?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сготви",
@@ -5881,7 +6101,8 @@
      "kontrol": "Стеблото на броколито пробожда ли се лесно с нож, цветът все още зелен ли е?",
      "hedef": "12-15 мин",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Пасирай",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Овкуси",
      "anlatim": "Овкуси със сол, черен пипер и индийско орехче. Загрей за 2 минути, но без да завира – млякото може да се пресече. Сервирай с лимон.",
-     "kontrol": "Опита ли на вкус, солта достатъчна ли е?"
+     "kontrol": "Опита ли на вкус, солта достатъчна ли е?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Кожата напълно суха ли е?",
      "hedef": "30 мин",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви билковото масло",
      "anlatim": "Смеси маслото с пресования чесън, наситнените пресни билки, настърганата лимонова кора, червения пипер и малко сол.",
-     "kontrol": "Маслото меко и добре разбъркано ли е?"
+     "kontrol": "Маслото меко и добре разбъркано ли е?",
+     "foto": true
     },
     {
      "baslik": "Намажи под кожата",
      "anlatim": "С пръсти внимателно отдели кожата на гърдите от месото, без да я разкъсваш. Намажи половината масло под кожата, а останалото – отгоре. Поръси навсякъде със сол и черен пипер. Разрежи лимона на две, постави го вътре и завържи бутчетата с конец.",
      "kontrol": "Кожата цяла ли остана, маслото равномерно ли е разпределено?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Подреди тавата",
      "anlatim": "Загрей фурната на 200 °C. Разпредели картофите и лука в тавата, овкусени със зехтин и сол. Постави пилето по средата с гърдите нагоре. Налей водата в тавата.",
      "kontrol": "Пилето върху зеленчуците ли е, точно в средата?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Изпечи",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Провери готовността",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да почине и порционирай",
@@ -6056,7 +6285,8 @@
      "kontrol": "Покажи разрязаните гърди на камерата: сочни ли са?",
      "hedef": "15 мин",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Бистра ли стана водата от изплакването?",
      "hedef": "20 мин",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържете кедровите ядки",
      "anlatim": "Загрейте маслото и олиото в тенджерата, запържете кедровите ядки за 1-2 минути, докато леко порозовеят.",
      "kontrol": "Порозовяха ли ядките, без да прегарят?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Задушете лука",
      "anlatim": "Добавете ситно нарязания лук и го задушете за 5 минути, докато омекне и придобие златист цвят.",
      "kontrol": "Задуши ли се лукът до златисто?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Запържете ориза",
      "anlatim": "Добавете отцедения ориз. Запържете за 3-4 минути, докато зрънцата станат стъклени и започнат да се отделят едно от друго.",
      "kontrol": "Станаха ли зрънцата стъклени и не се ли слепват?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Добавете подправките и течността",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Задушете на изключен котлон",
@@ -6203,7 +6438,8 @@
      "kontrol": "Зрънцата отделят ли се идеално? Покажете на камерата.",
      "hedef": "15 мин",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Пригответе плънката",
      "anlatim": "В половината зехтин запържете кедровите ядки за 1 минута, след което задушете ситно нарязания лук за 8-10 минути, докато омекне. Добавете измития ориз и разбърквайте 3 минути. Прибавете гроздето, подправките, захарта, солта и 1 чаена чаша гореща вода; гответе на слаб огън 8-10 минути, докато течността се абсорбира. Свалете от огъня, добавете пресните подправки и оставете да се охлади.",
      "kontrol": "Пое ли оризът водата, оставайки полуготов?",
      "hedef": "полусварен",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Навийте сармите",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Подредете в тенджерата",
      "anlatim": "Покрийте дъното на тенджерата със скъсаните листа. Подредете сармите плътно една до друга в кръг, с подгъва надолу. Полейте с останалия зехтин и лимоновия сок, а отгоре подредете резените лимон.",
      "kontrol": "Сармите плътно ли са подредени и с подгъва надолу ли са?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сварете",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Охладете",
      "anlatim": "Свалете от котлона и оставете сармите да изстинат в тенджерата заедно с чинията. Сервирайте студени.",
      "kontrol": "Подредете сармите в чиния и покажете на камерата.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Нарежете дюлите",
      "anlatim": "Избършете мъха на дюлите и ги измийте. Обелете ги и почистете семенниците; завържете семките в парче тензух. Нарежете дюлите на тънки пръчици или ги настържете на едро ренде. Сложете ги във вода с лимонов сок, за да не потъмнеят.",
      "kontrol": "Тънки и еднакви ли са парченцата дюля?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Сварете със захарта",
      "anlatim": "Сложете отцедените дюли, водата, захарта и вързопчето със семките в широка тенджера. Разбърквайте на умерен огън, докато захарта се разтопи. Щом заври, отпенвайте повърхността.",
      "kontrol": "Разтопи ли се захарта и обрахте ли пяната?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Гответе на слаб огън",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Подгответе бурканите",
      "anlatim": "Докато сладкото се вари, измийте бурканите с топла сапунена вода. Поставете ги влажни във фурна на 120 °C за 15 минути; изварете капачките за 5 минути.",
      "kontrol": "Стерилизирани ли са бурканите?",
      "hedef": "15 мин",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Проверете гъстотата",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Насипете в буркани",
      "anlatim": "Насипете горещото сладко в топли буркани, като оставите 1 см до ръба. Забършете гърлата с чиста кърпа, затворете плътно с капачките, обърнете ги с дъното нагоре и оставете да се охладят.",
      "kontrol": "Чисти ли са ръбовете на бурканите и плътно ли са затворени капачките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Нарежи портокалите",
      "anlatim": "Изтъркай портокалите с четка под хладка вода. Без да ги белиш, ги разрежи на четири и ги нарежи на тънки лентички. Завържи семките в тензух.",
      "kontrol": "Тънки ли са резенчетата, отдели ли семките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Премахни горчивината",
@@ -6545,7 +6794,8 @@
      "kontrol": "Смени ли водата три пъти, омекнаха ли корите?",
      "hedef": "3 пъти по 10 мин",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Свари със захарта",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Подготви бурканите",
      "anlatim": "Докато сладкото се вари, измий бурканите с топла сапунена вода. Докато са още влажни, ги постави във фурна на 120 °C за 15 минути; извари капачките за 5 минути.",
      "kontrol": "Стерилизирани ли са бурканите?",
      "hedef": "15 мин",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Провери гъстотата",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Напълни в буркани",
      "anlatim": "Разсипи горещото сладко в топли буркани, като оставиш 1 см до ръба. Избърши гърлата, затвори плътно с капачките, обърни ги с дъното нагоре и ги остави да изстинат.",
      "kontrol": "Чисти ли са ръбовете на бурканите, стегнати ли са капачките?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Подготви буркана",
      "anlatim": "Измий буркана с гореща сапунена вода, попари го с вряла вода и го остави да изсъхне.",
-     "kontrol": "Чист и сух ли е бурканът?"
+     "kontrol": "Чист и сух ли е бурканът?",
+     "foto": true
     },
     {
      "baslik": "Нарежи зелето",
      "anlatim": "Отдели два от външните листа и ги запази за покриване отгоре. Разрежи зелката на четири, отстрани кочана и я нарежи на ленти с ширина 2-3 см. Нарежи морковите на кръгчета, а чесъна обели.",
      "kontrol": "Отстрани ли кочана, равномерни ли са лентите?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Приготви саламурата",
      "anlatim": "Към преварената и охладена вода добави едрата сол, оцета и захарта; разбъркай, докато солта се разтвори. Не използвай йодирана сол – тя омекотява туршията.",
-     "kontrol": "Разтвори ли се напълно солта?"
+     "kontrol": "Разтвори ли се напълно солта?",
+     "foto": true
     },
     {
      "baslik": "Нареди в буркана",
      "anlatim": "Нареди зелето, морковите, чесъна и цвеклото на пластове в буркана, като притискаш плътно, за да не остава въздух.",
      "kontrol": "Плътно ли е напълнен бурканът, останаха ли празнини?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Налей саламурата",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Остави да ферментира",
      "anlatim": "Затвори капака хлабаво. Остави на тъмно място при 18-22 °C за 10-15 дни. През първите дни, ако се образува газ, отваряй за кратко капака и го затваряй пак. Щом придобие кисел вкус, прибери в хладилника.",
      "kontrol": "Сложи ли буркана на хладно и тъмно място?",
-     "hedef": "10-15 дни"
+     "hedef": "10-15 дни",
+     "foto": true
     }
    ],
    "guvenlik": [

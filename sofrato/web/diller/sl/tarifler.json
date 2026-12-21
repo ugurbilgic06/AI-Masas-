@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj paradižnik",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj jajca",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -278,13 +281,15 @@
      "baslik": "Operi lečo",
      "anlatim": "Lečo peri na cedilu, dokler voda ne postane bistra. Preveri, da vmes ni kakšnega kamenčka.",
      "kontrol": "Je voda postala bistra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži zelenjavo",
      "anlatim": "Čebulo, korenček in krompir grobo nareži. Ker boš juho zmiksal, oblika ni pomembna, naj bodo le podobne velikosti.",
      "kontrol": "So koščki približno enako veliki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži čebulo",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuhaj na nizkem ognju",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zmiksaj s paličnim mešalnikom",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini",
      "anlatim": "Okus umeri s soljo, poprom in kuminom. Po želji v ponvici razpusti maslo s čili kosmiči in prelij po vrhu. Postrezi z limono.",
-     "kontrol": "Si poskusil, je dovolj slano?"
+     "kontrol": "Si poskusil, je dovolj slano?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Segrej pečico",
      "anlatim": "Pečico segrej na 200 °C, pri ventilacijski pa na 190 °C. Pekač obloži s peka papirjem.",
      "kontrol": "Je pečica vklopljena in pekač pripravljen?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Pripravi ribo",
      "anlatim": "Palamidi operi pod hladno vodo in ju temeljito osuši s papirnato brisačo. Notranjo stran posoli ter potresi s poprom in origanom.",
      "kontrol": "Je riba suha? So notranja kožica in ostanki krvi očiščeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi zelenjavno posteljico",
      "anlatim": "Čebulo razporedi po pekaču in jo pokapaj z oljčnim oljem. Ribi položi na čebulo s kožo navzdol, mednju pa razporedi paradižnik in papriko.",
      "kontrol": "Se kosa ribe ne prekrivata in je med njima dovolj prostora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci v pečici",
      "anlatim": "Pekač postavi na srednje vodilo pečice in peci 20 minut.",
      "kontrol": "Je pekač na srednjem vodilu?",
      "hedef": "20–25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Preveri pečenost",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -548,7 +562,8 @@
     {
      "baslik": "Zmešaj suhe sestavine",
      "anlatim": "V skledi zmešaj moko, sladkor, pecilni prašek in sol.",
-     "kontrol": "So se vse grudice razbile?"
+     "kontrol": "So se vse grudice razbile?",
+     "foto": true
     },
     {
      "baslik": "Pripravi maso",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti maso počivati",
      "anlatim": "Maso pusti počivati 5 minut. Medtem segrej ponev na srednje nizkem ognju.",
      "kontrol": "Je ponev na štedilniku in ogenj srednje nizek?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Vlij prvo palačinko",
@@ -584,7 +601,8 @@
      "baslik": "Opeci še drugo stran",
      "anlatim": "Po obračanju peci še 1 minuto, nato preloži na krožnik. Enako nadaljuj s preostalo maso.",
      "kontrol": "Sta obe strani lepo zlatorjavi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -669,14 +687,16 @@
      "baslik": "Očisti cvetačo",
      "anlatim": "Odstrani liste in cvetačo razdeli na cvetke. Večje cvetke prereži na pol, da bodo vsi približno enake velikosti. Operi in odcedi.",
      "kontrol": "So kosi približno enake velikosti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži čebulo",
      "anlatim": "Čebulo nareži na kocke. V loncu jo na oljčnem olju praži na srednjem ognju 4–5 minut, da postekleni in se rahlo obarva.",
      "kontrol": "Je čebula posteklenela in se ne žge?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži paradižnikovo mezgo",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj zelenjavo",
      "anlatim": "Dodaj cvetačo in na kocke narezan krompir ter mešaj 2 minuti. Dodaj sol, črni poper in čili v kosmičih.",
      "kontrol": "Je zelenjava lepo prekrita z mezgo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na nizkem ognju",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preveri, ali je kuhano",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Je voda povrela in riž postal mehak?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj mleko",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuhaj na nizkem ognju",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj sladkor",
      "anlatim": "Dodaj sladkor in ob mešanju kuhaj še 5 minut.",
-     "kontrol": "Se je sladkor povsem stopil?"
+     "kontrol": "Se je sladkor povsem stopil?",
+     "foto": true
     },
     {
      "baslik": "Zgosti puding",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Razdeli v skledice",
      "anlatim": "Vmešaj vanilijev sladkor in odstavi z ognja. Razdeli v skledice, ohladi na sobno temperaturo in nato postavi v hladilnik. Postrezi s cimetom.",
-     "kontrol": "Pokaži skledice kameri."
+     "kontrol": "Pokaži skledice kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Zavri vodo",
      "anlatim": "V velikem loncu zavri vodo in jo posoli.",
      "kontrol": "Ali voda močno vre?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stepi omako",
      "anlatim": "V skledi stepi rumenjake, celo jajce in večino sira. Dodaj veliko črnega popra.",
      "kontrol": "Je zmes gosta in gladka kot krema?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hrustljavo popeci meso",
      "anlatim": "Meso nareži na trakove. Položi ga v hladno ponev in peci na srednjem ognju 4–5 minut, da spusti maščobo in se robovi hrustljavo zapečejo. Ugasni ogenj.",
      "kontrol": "So robovi hrustljavi in niso zažgani?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj testenine",
      "anlatim": "Špagete kuhaj 1 minuto manj, kot piše na embalaži. Preden jih odcediš, prihrani 1 skodelico vode od testenin.",
      "kontrol": "Si prihranil/-a vodo od testenin?",
      "hedef": "čas z embalaže - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Poveži omako",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -1035,13 +1070,15 @@
      "kontrol": "Je površina mesa suha?",
      "hedef": "vsaj 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Močno segrej ponev",
      "anlatim": "Ponev močno segrej na močnem ognju, nato dodaj olje. Ko se olje naguba in začne rahlo kaditi, je pripravljeno.",
      "kontrol": "Se olje guba in rahlo kadi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Popeci meso",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prelivaj z maslom",
      "anlatim": "Ogenj zmanjšaj na srednjo moč. Dodaj maslo, česen in rožmarin. Ponev rahlo nagni ter peneče maslo z žlico 1–2 minuti polivaj čez meso.",
      "kontrol": "Se maslo peni, vendar se ne žge?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Izmeri temperaturo",
      "anlatim": "Termometer od strani vstavi v najdebelejši del mesa. Srednje surovo (medium rare) 52–55 °C, srednje pečeno (medium) 57–60 °C, dobro pečeno (well done) 63 °C in več. Ko doseže želeno temperaturo, ga vzemi iz ponve.",
      "kontrol": "Koliko kaže termometer?",
      "hedef": "želena °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pusti počivati in nareži",
@@ -1073,7 +1113,8 @@
      "kontrol": "Pokaži prerez kameri.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Ohladi kavo",
      "anlatim": "Pripravi kavo in jo popolnoma ohladi. Vroča kava bi razmočila piškote.",
-     "kontrol": "Se je kava ohladila?"
+     "kontrol": "Se je kava ohladila?",
+     "foto": true
     },
     {
      "baslik": "Stepi smetano",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vmešaj maskarpone",
      "anlatim": "V drugi skledi z lopatko gladko zmešaj maskarpone in sladkor v prahu. V dveh delih nežno vmešaj stepeno smetano, da ostane zračna.",
      "kontrol": "Je zmes gladka in rahla?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pomoči piškote",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sestavi plasti",
      "anlatim": "Čez dodaj kremo, nato še eno plast piškotov in zaključi s kremo.",
      "kontrol": "So plasti lepo razporejene?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ohladi",
      "anlatim": "Pusti v hladilniku vsaj 4 ure. Pred postrežbo skozi cedilo potresi s kakavom.",
-     "kontrol": "Pokaži kozarce kameri."
+     "kontrol": "Pokaži kozarce kameri.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Pečico segrej na 170 °C. Jajca in sladkor stepaj 4–5 minut, da zmes postane svetla in penasta.",
      "kontrol": "Je zmes svetle barve in penasta?",
      "hedef": "4–5 min, svetla barva",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dokončaj maso za biskvit",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Speci biskvit",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj kremo",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Navlaži biskvit in prelij s kremo",
      "anlatim": "Mlačen biskvit pusti v pekaču in ga z žlico enakomerno prelij s hladnim mlekom. Takoj čez prelij vročo kremo in jo poravnaj z lopatko.",
      "kontrol": "Je biskvit povsod navlažen in krema lepo poravnana?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi ganaš",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prelij z ganašem in ohladi",
@@ -1593,12 +1646,14 @@
      "baslik": "Nareži in obloži piščanca",
      "anlatim": "Piščanca nareži na 2–3 cm velike kocke in popivnaj s papirnato brisačo. Zmešaj s soljo, poprom in škrobom, da je vsak kos enakomerno in na tanko obložen.",
      "kontrol": "Je vsak kos tanko in enakomerno obložen, so kje ostale suhe grudice škroba?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi omako",
      "anlatim": "V skledi zmešaj med, sojino omako, kis, česen in vodo.",
-     "kontrol": "Se je med raztopil, je omaka tekoča?"
+     "kontrol": "Se je med raztopil, je omaka tekoča?",
+     "foto": true
     },
     {
      "baslik": "Opeci piščanca",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preveri, ali je pečeno",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glazura z omako",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Potresi s sezamom in postrezi",
@@ -1733,7 +1791,8 @@
      "kontrol": "Je riž mehek, vendar se ni razkuhal v kašo?",
      "hedef": "10-12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži polovico mletega mesa",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zmesi maso",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Oblikuj polpete",
      "anlatim": "Navlaži si roke in zajemi za jajce veliko količino mase. Oblikuj ovalne, rahlo sploščene polpete debeline približno 2 cm.",
      "kontrol": "So vsi polpeti enake velikosti in debeline?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Povaljaj v moki in jajcih",
      "anlatim": "Preostali 2 jajci razžvrkljaj s ščepcem soli. Polpete najprej povaljaj v moki, nato v jajcih ter pusti, da odvečno jajce odteče.",
      "kontrol": "Je jajčni ovoj tanek in enakomeren?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ocvri",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preveri, ali so pečeni",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zmešaj testo",
      "anlatim": "Dodaj moko, sol in 2 žlici oljčnega olja. S kuhalnico mešaj le toliko časa, da ni več suhe moke. Brez gnetenja; testo bo lepljivo in mehko.",
      "kontrol": "Je kje ostala suha moka? Je testo lepljivo in mehko?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pusti vzhajati",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Razporedi po pekaču",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "S prsti naredi vdolbinice",
      "anlatim": "Konice prstov pomoči v olje in po celotni površini testa pritisni vdolbinice vse do dna pekača. Pokapljaj s preostankom olja ter posuj s črniko in sezamom.",
      "kontrol": "So vdolbinice enakomerno razporejene po površini?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi in nareži",
@@ -1932,7 +2003,8 @@
      "kontrol": "Pokaži prerez kameri: je sredica lepo zračna in porozna?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepraži čebulo in papriko",
      "anlatim": "V loncu segrej maslo in olje. Na kocke narezano čebulo praži 4-5 minut, dodaj narezano papriko in praži še 2 minuti.",
      "kontrol": "Je čebula posteklenela in se ne žge?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži koncentrate",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj fižol in vodo",
      "anlatim": "Dodaj fižol in dobro premešaj. Prilij vročo vodo; gladina vode naj bo za dva prsta nad fižolom. Soli zdaj še ne dodajaj, saj bi fižol zatrdel.",
      "kontrol": "Je voda za dva prsta nad fižolom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na nizkem ognju",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini in preveri gostoto",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti počivati",
@@ -2163,26 +2241,30 @@
      "baslik": "Očisti fižol",
      "anlatim": "Odreži konce in odstrani morebitne nitke. Nareži na 2–3 dele ali razpolovi po dolžini ter operi.",
      "kontrol": "So konci in nitke odstranjeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmehčaj čebulo",
      "anlatim": "V posodi na olivnem olju 3–4 minute praži čebulo, narezano na polmesece, da se zmehča, vendar ne porjavi.",
      "kontrol": "Je čebula mehka in ni zapečena?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Popraži fižol",
      "anlatim": "Dodaj fižol in praži 3–4 minute, da dobi živo zeleno barvo.",
      "kontrol": "Je barva fižola postala živahna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj paradižnik",
      "anlatim": "Dodaj nariban paradižnik, sladkor, sol in vročo vodo. Voda naj sega do polovice fižola, več ni potrebno.",
      "kontrol": "Sega voda do polovice fižola?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na nizkem ognju",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti, da se ohladi",
      "anlatim": "Ko se fižol zmehča, ugasni štedilnik. V pokriti posodi ga ohladi na sobno temperaturo. Jedi na olivnem olju se jedo mlačne ali hladne.",
      "kontrol": "Je fižol mehek, a ne razkuhan? Pokaži kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Pripravi omako",
      "anlatim": "Pečico ogrej na 200 °C. V veliki skledi zmešaj olivno olje, paradižnikov koncentrat, česen, začimbe in sol.",
-     "kontrol": "Je omaka gladka?"
+     "kontrol": "Je omaka gladka?",
+     "foto": true
     },
     {
      "baslik": "Piščanca premaži z omako",
      "anlatim": "Krače osuši s papirnato brisačo in jih premaži s polovico pripravljene omake.",
      "kontrol": "Je vsaka krača prekrita z omako?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži zelenjavo",
      "anlatim": "Krompir nareži na krhlje, čebulo in papriko pa na večje kose. Zmešaj s preostankom omake.",
      "kontrol": "So krhlji krompirja enako debeli?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zloži v pekač",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preveri, ali je pečeno",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Pripravi jogurt",
      "anlatim": "Jogurt zmešaj s strtim česnom in ščepcem soli ter razdeli na dva krožnika. Jogurt ne sme biti mrzel, ampak sobne temperature.",
-     "kontrol": "Je jogurt gladek in lepo razporejen po krožnikih?"
+     "kontrol": "Je jogurt gladek in lepo razporejen po krožnikih?",
+     "foto": true
     },
     {
      "baslik": "Pripravi vodo",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ubodi jajca v skodelico",
      "anlatim": "Vsako jajce posebej ubij v majhno skodelico. Če ga prej spustiš skozi gosto cedilce, odstraniš voden beljak, da jajce ostane kompaktno.",
      "kontrol": "Je rumenjak cel in ni koščkov lupine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poširaj jajca",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odcedi in postrezi",
      "anlatim": "Jajce previdno vzemi s penovko, za trenutek položi na papirnato brisačo, da popije vodo. Nato položi na jogurt.",
      "kontrol": "Se voda z jajca ni razlila po krožniku?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Segrej maslo",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zamesi testo",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti vzhajati",
@@ -2596,7 +2694,8 @@
      "kontrol": "Se je testo podvojilo?",
      "hedef": "dvojna velikost, 45–60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Oblikuj kroglicе",
@@ -2604,7 +2703,8 @@
      "kontrol": "So kroglice enake velikosti?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Segrej olje",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Raztegni in ocvri",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odcedi in postrezi",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Segrej sirup",
      "anlatim": "V mali kozici segrej mleko, vodo in sladkor, da se sladkor raztopi. Ko zavre, zmanjšaj ogenj na minimum, da ostane vroče.",
-     "kontrol": "Se je sladkor stopil, je sirup vroč?"
+     "kontrol": "Se je sladkor stopil, je sirup vroč?",
+     "foto": true
     },
     {
      "baslik": "Prepraži pinjole",
      "anlatim": "V veliki posodi raztopi maslo in praži pinjole 1–2 minuti, da rahlo porjavijo.",
      "kontrol": "So se pinjole rahlo obarvale in se niso zažgale?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepraži zdrob",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prilij sirup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pokuhaj tekočino",
      "anlatim": "Med mešanjem kuhaj 2–3 minute, da halva vsrka sirup in se začne ločevati od sten posode. Ugasni štedilnik.",
      "kontrol": "Se halva ločuje od sten posode?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pusti počivati",
@@ -2756,7 +2863,8 @@
      "kontrol": "Je halva lepo zrnata? Pokaži kameri.",
      "hedef": "10–15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Pripravi pekač",
      "anlatim": "Pečico segrej na 220 °C z zgornjim in spodnjim grelcem. Peka papir zmoči in ožemi ter zmečkanega položi v pekač, tako da čez robove sega približno 5 cm.",
      "kontrol": "Ali papir popolnoma pokriva dno in robove pekača?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmešaj sir in sladkor",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodajaj jajca eno po eno",
      "anlatim": "Jajca dodajaj eno za drugim; po vsakem premešaj le toliko, da se poveže. Ne stepaj preveč.",
      "kontrol": "Je zmes gladka in ni preveč spenjena?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj smetano in moko",
      "anlatim": "Vlij sladko smetano. Presej moko in vanilijev sladkor ter premešaj pri nizki hitrosti. Masa mora biti tekoča.",
      "kontrol": "Je masa tekoča in gladka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi in pusti počivati",
      "anlatim": "Vzemi iz pečice in ohladi v pekaču na sobno temperaturo; sredina se bo malo sesedla, kar je povsem normalno. Nato postavi v hladilnik za vsaj 4 ure.",
      "kontrol": "Se je torta ohladila na sobno temperaturo? Pokaži kameri.",
      "hedef": "1–2 uri na sobni temperaturi, 4 ure v hladilniku",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi kremo",
      "anlatim": "Kremo prestavi v skledo in jo postavi v ledeno kopel. Ob občasnem mešanju jo v 15-20 minutah popolnoma ohladi; topla krema bi namreč stopila smetano.",
      "kontrol": "Je krema popolnoma hladna?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Stepi smetano",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Združi",
      "anlatim": "Ohlajeno kremo z metlico razmešaj do gladkega. Nato s spatulo v 2-3 korakih nežno vmešaj stepeno smetano, da ostane zračna.",
      "kontrol": "Je krema lahka in gladka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zloži v kozarce",
      "anlatim": "Piškote zdrobi v vrečki. V kozarce po plasteh nalagaj piškote, kremo, rezine banane in spet kremo. Na vrh dodaj piškotne drobtine in banano.",
      "kontrol": "So plasti lepo vidne? Pokaži en kozarec kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Počitek",
      "anlatim": "Kozarce postavi v hladilnik za vsaj 2 uri in postrezi hladno.",
      "kontrol": "So kozarci že v hladilniku?",
-     "hedef": "vsaj 2 uri v hladilniku"
+     "hedef": "vsaj 2 uri v hladilniku",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "So jajčevci olupljeni progasto in dobro osušeni?",
      "hedef": "20 min v slani vodi",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ocvri jajčevce",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripravi nadev",
      "anlatim": "V drugi ponvi 3-4 minute praži sesekljano čebulo. Dodaj mleto meso in praži 5-6 minut, da tekočina povre. Dodaj česen, 2 narezani papriki, 1 žlico paradižnikovega koncentrata, na kocke narezan paradižnik, sol in poper ter praži še 3-4 minute. Na koncu vmešaj peteršilj.",
      "kontrol": "Je tekočina iz mesa povrela, nadev ni preveč voden?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Napolni jajčevce",
      "anlatim": "Pečico ogrej na 190 °C. Jajčevce razporedi v pekač, jih po dolgem zareži po sredini in z žlico razpri v obliki čolničkov. Napolni jih z nadevom, na vrh pa položi rezino paradižnika in papriko.",
      "kontrol": "So jajčevci lepo odprti v čolničke, je nadev enakomerno razporejen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj omako in speci",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Počitek",
      "anlatim": "Vzemi iz pečice in pusti počivati 10 minut. Postrezi z rižem in tzatzikijem oz. osvežilno kumarično omako.",
      "kontrol": "Pokaži pekač kameri.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Čebula, mezga, paradižnik",
      "anlatim": "Dodaj sesekljano čebulo in papriko ter praži 4-5 minut. Dodaj paradižnikov koncentrat, praži 1 minuto, nato vmešaj še nariban paradižnik.",
      "kontrol": "Se je čebula zmehčala, je koncentrat lepo zadišal?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj meso",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Opeci jajčevce",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Očisti jajčevce",
      "anlatim": "Jajčevce pusti 5 minut v zaprti posodi, da se sparita, nato ju olupi. Meso položi v vodo z limoninim sokom, da ne potemni. Nato dobro iztisni vodo in meso drobno sesekljaj z nožem.",
      "kontrol": "Si odstranil vso zažgano lupino, je odvečna tekočina iztisnjena?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi jajčevčev pire (beğendi)",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti počivati, pripravi nadev",
      "anlatim": "Testo zavij v prozorno folijo in pusti počivati 30 minut. Medtem zmešaj mleto meso s čebulo, soljo in poprom.",
      "kontrol": "Je mesni nadev dobro pregneten?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Razvaljaj testo",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nareži in napolni",
      "anlatim": "Testo nareži na kvadratke velikosti 2x2 cm. Na sredino vsakega kvadratka položi košček nadeva, manjši od čičerike.",
      "kontrol": "So kvadratki enaki in nadeva ni preveč?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zapri v culice",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj",
@@ -3511,7 +3648,8 @@
      "kontrol": "Poskusi en kos: je testo mehko in nadev kuhan?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Postrezi z omako",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj bulgur",
      "anlatim": "Odstavi z ognja. Bulgur vmešaj v vročo lečo, pokrij s pokrovko in pusti stati 20 minut, da nabrekne.",
      "kontrol": "Se je bulgur lepo premešal z lečo?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Prepraži čebulo",
      "anlatim": "Na oljčnem olju 5–6 minut praži drobno sesekljano čebulo, da postekleni. Dodaj paradižnikov koncentrat in paprikino pasto ter praži še 1–2 minuti.",
      "kontrol": "Je čebula lepo zmehčana in sta se pasti enakomerno povezali z oljem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pregneti",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Oblikuj",
      "anlatim": "Navlaži si roke. Vzemi kos mase v velikosti oreha in ga stisni v dlaneh, da oblikuješ podolgovate polpete z odtisi prstov.",
      "kontrol": "So vsi kosi enake velikosti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Ohranjaj jušno osnovo vročo",
      "anlatim": "Zelenjavno jušno osnovo zavri v majhnem loncu, nato jo na najnižjem ognju ohranjaj vročo.",
-     "kontrol": "Je jušna osnova vroča?"
+     "kontrol": "Je jušna osnova vroča?",
+     "foto": true
     },
     {
      "baslik": "Popeci gobe",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepraži čebulo in riž",
      "anlatim": "V isti ponvi na 1 žlici masla 3 minute praži drobno sesekljano čebulo, da se zmehča, nato dodaj česen. Dodaj riž in ga praži 1–2 minuti, da zrna posteklenijo in postanejo rahlo prosojna ob robovih.",
      "kontrol": "So riževa zrna svetleča in ob robovih rahlo prosojna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odpari vino",
      "anlatim": "Prilij vino in mešaj, dokler popolnoma ne izpari. Če vina ne uporabljaš, ta korak preskoči.",
-     "kontrol": "Je vino povsem povrelo?"
+     "kontrol": "Je vino povsem povrelo?",
+     "foto": true
     },
     {
      "baslik": "Kuhaj z zajemalko po zajemalko",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preveri teksturo",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poveži z maslom in parmezanom",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zmešaj omako",
      "anlatim": "Tamarind, ribjo omako, sladkor, čili kosmiče in 2 žlici vode mešaj, dokler se sladkor ne raztopi.",
-     "kontrol": "Se je sladkor raztopil? Je okus lepo uravnotežen med kislim, sladkim in slanim?"
+     "kontrol": "Se je sladkor raztopil? Je okus lepo uravnotežen med kislim, sladkim in slanim?",
+     "foto": true
     },
     {
      "baslik": "Opreži piščanca",
      "anlatim": "Ponev dobro segrej na močnem ognju in dodaj 2 žlici olja. Piščanca, narezanega na tanke trakove, praži z mešanjem 4–5 minut. Česen dodaj v zadnjih 30 sekundah.",
      "kontrol": "Je piščanec povsod pobelil?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Speci jajca",
      "anlatim": "Piščanca potisni na rob ponve. Na prazen del dodaj 1 žlico olja in ubij jajci. Počakaj 30 sekund, nato zmešaj in speci.",
      "kontrol": "So jajca zakrknila?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj rezance in omako",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi s kalčki in arašidi",
@@ -4119,7 +4273,8 @@
      "kontrol": "Je piščanec povsem prekrit z marinado?",
      "hedef": "vsaj 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Popeci piščanca",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Čebula, česen in ingver",
      "anlatim": "V isto ponev dodaj 2 žlici olja. Drobno sesekljano čebulo praži 6–8 minut, da dobi globoko zlato barvo. Dodaj česen in ingver ter mešaj 1 minuto.",
      "kontrol": "Je čebula temno zlato rjava in česen se ne žge?",
      "hedef": "6–8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj omako",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj piščanca v omaki",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -4262,7 +4421,8 @@
      "baslik": "Osuši ribo",
      "anlatim": "S hrbtno stranjo noža zgladi kožo in odstrani vlago. Obe strani fileja temeljito popivnaj s papirnato brisačo. Kožo plitvo zareži na 3–4 mestih, pri čemer pazi, da ne zarežeš v meso. Posoli.",
      "kontrol": "Je koža povsem suha in so zareze le v koži?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uredukciraj osnovo za omako",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vmešaj maslo",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Segrej ponev",
      "anlatim": "Ponev segrej na srednje močnem ognju in dodaj olje. Ko se olje začne rahlo valoviti, je pripravljeno.",
      "kontrol": "Se olje valovi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeci kožno stran",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Obrni in zaključi",
      "anlatim": "Obrni in peci mesno stran še 30–60 sekund. V najdebelejšem delu mora temperatura doseči 60–63 °C; meso postane neprosojno in se z vilicami zlahka razdeli.",
      "kontrol": "Je meso postalo neprosojno in se z vilicami zlahka razpusti?",
      "hedef": "60–63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -4406,7 +4571,8 @@
      "kontrol": "So zareze le v koži, je meso ostalo nepoškodovano?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Razpusti kožo v hladni ponvi",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Opeci mesno stran",
      "anlatim": "Obrni in peci na mesni strani še 2–3 minute. Termometer vstavi s strani v najdebelejši del: 54–57 °C za rožnato sredico, 65 °C in več za povsem prepečeno.",
      "kontrol": "Koliko kaže termometer?",
      "hedef": "želena °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pusti počivati",
      "anlatim": "Račje prsi prestavi na krožnik in jih s kožo navzgor pusti počivati 8 minut.",
      "kontrol": "Meso počiva?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Pripravi pomarančno omako",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nareži in postrezi",
@@ -4552,7 +4722,8 @@
      "baslik": "Pripravi modelčke",
      "anlatim": "Pečico segrej na 200 °C. Modelčke dobro namasti z maslom, jih posuj s kakavom v prahu in odvečnega otresi.",
      "kontrol": "So modelčki povsod namaščeni in prekriti s kakavom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stopi čokolado",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stepi jajca in sladkor",
      "anlatim": "Celi jajci, rumenjaka, sladkor in sol stepaj 3–4 minute, da zmes postane svetla in penasta.",
      "kontrol": "Je zmes svetla in zračna?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Združi sestavine",
      "anlatim": "Mlačno čokolado vlij k jajčni zmesi. Presej moko in jo nežno vmešaj, da masa ne upade. Z maso napolni modelčke do treh četrtin.",
      "kontrol": "Je masa gladka, so modelčki enakomerno napolnjeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zvrni iz modelčka",
      "anlatim": "Počakaj 1 minuto. Z nožem previdno potegni ob robu, pokrij s krožnikom in zvrni. Takoj postrezi s sladoledom.",
      "kontrol": "Je kolaček lepo odstopil v enem kosu? Zareži v sredino in pokaži tekočo čokolado.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vzhajaj",
      "anlatim": "Testo položi v naoljeno skledo, pokrij in pusti na toplem 60–90 minut, da se volumen podvoji.",
      "kontrol": "Je testo naraslo na dvojno količino?",
      "hedef": "60–90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Pripravi omako",
      "anlatim": "Paradižnik zmešaj z naribanim česnom, soljo, origanom in 1 žlico oljčnega olja. Kuhanja ne potrebuje.",
-     "kontrol": "Je omaka preveč tekoča? Če je odvečna tekočina, jo odcedi."
+     "kontrol": "Je omaka preveč tekoča? Če je odvečna tekočina, jo odcedi.",
+     "foto": true
     },
     {
      "baslik": "Pripravi pečico in testo",
      "anlatim": "Pečico nastavi na najvišjo temperaturo (250–275 °C) in vanjo položi pekač, da se segreva 20–30 minut. Medtem testo razdeli na dva dela, oblikuj krogli in ju pusti počivati 15 minut.",
      "kontrol": "Se pečica in pekač segrevata že vsaj 20 minut?",
      "hedef": "250–275 °C, 20–30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Razvleci testo",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj nadev",
      "anlatim": "Testo prestavi na pomokan papir za peko. Na tanko razmaži 3–4 žlice omake ter natrgaj in potresi mocarelo. Bodi varčen: preveč nadeva bo razmočilo pico.",
      "kontrol": "Je omaka namazana na tanko in ne sega čisto do roba? Je nadeva ravno prav?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Se je na površini naredila pena?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ugneti testo",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti vzhajati",
      "anlatim": "Pokrij in pusti na toplem 40–50 minut, da naraste na dvojno količino.",
      "kontrol": "Je testo naraslo na dvojno velikost?",
      "hedef": "40–50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Pripravi nadev",
      "anlatim": "Sir zmečkaj z vilicami in zmešaj s sesekljanim peteršiljem.",
-     "kontrol": "Je nadev pripravljen?"
+     "kontrol": "Je nadev pripravljen?",
+     "foto": true
     },
     {
      "baslik": "Oblikuj",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti počivati in premaži",
@@ -4899,7 +5087,8 @@
      "kontrol": "So poğače nekoliko narasle in enakomerno premazane?",
      "hedef": "15–20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Speci",
@@ -4907,7 +5096,8 @@
      "kontrol": "Je vrh zlato rjav in spodnji del lepo zapečen?",
      "hedef": "20–25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Ugneti testo",
      "anlatim": "Zmešaj sestavine za testo in gneti 6–8 minut, da dobiš mehko in gladko testo.",
      "kontrol": "Je testo gladko in mehko?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Oblikuj krogle in pusti počivati",
@@ -5061,7 +5252,8 @@
      "kontrol": "So kroglice enako velike?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi nadev",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Segrej pečico",
      "anlatim": "Pečico nastavi na najvišjo temperaturo (250–275 °C) in v njej 20 minut grej prazen pekač.",
      "kontrol": "Se pečica in pekač dobro segrevata?",
      "hedef": "250–275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Razvaljaj testo",
      "anlatim": "Kroglico testa na pomokani površini z valjarjem razvaljaj na 2 mm debeline v oval premera približno 25 cm.",
      "kontrol": "Je testo tanko in povsod enake debeline?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Namaži nadev",
      "anlatim": "Testo prestavi na papir za peko. 2–3 žlice nadeva z vlažnimi rokami ali hrbtno stranjo žlice na tanko razmaži čisto do robov.",
      "kontrol": "Je nadev enakomerno in na tanko razmazan do roba?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Speci",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Zavri vodo",
      "anlatim": "V velikem loncu zavri obilo vode in jo dobro posoli.",
      "kontrol": "Voda močno vre?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj testenine",
      "anlatim": "Špagete kuhaj 2 minuti manj od časa, navedenega na embalaži. Preden jih odcediš, prihrani 1 skodelico vode od kuhanja.",
      "kontrol": "Si prihranil/-a vodo od kuhanja testenin?",
      "hedef": "čas z embalaže - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Na olju popraži česen",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poveži omako",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -5302,7 +5503,8 @@
      "baslik": "Nareži piščanca",
      "anlatim": "Piščanca nareži na kocke in ga popivnaj s papirnato brisačo.",
      "kontrol": "So kosi enake velikosti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Popeci piščanca",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj zelenjavo",
      "anlatim": "Zmanjšaj ogenj na srednjo moč. Dodaj na polmesece narezano čebulo in papriko ter praži 4–5 minut, da se zmehčata. Dodaj česen.",
      "kontrol": "Sta se čebula in paprika zmehčali?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj paradižnik",
      "anlatim": "Dodaj na kocke narezan paradižnik, maslo in začimbe. Kuhaj 5–6 minut, da se paradižnik razpusti in se omaka zgosti.",
      "kontrol": "Se je omaka zgostila?",
      "hedef": "5–6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Preveri, ali je pečeno",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -5445,19 +5651,22 @@
      "baslik": "Stolci kumarice",
      "anlatim": "Kumarice rahlo potolci s plosko stranjo noža ali z valjarjem, da popokajo, nato pa jih nareži na grižljaj velike kose. Stolčena površina bo bolje vpila preliv.",
      "kontrol": "So kumarice počile, so kosi enakomerni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odcedi vodo",
      "anlatim": "Zmešaj s soljo, pusti 5 minut v cedilu in odlij izločeno tekočino.",
      "kontrol": "So kumarice spustile vodo?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Pripravi preliv",
      "anlatim": "V skledi zmešaj strrt česen, sojino omako, kis, sezamovo olje, sladkor in čili kosmiče.",
-     "kontrol": "Se je sladkor stopil?"
+     "kontrol": "Se je sladkor stopil?",
+     "foto": true
     },
     {
      "baslik": "Premešaj in postrezi",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pregneti",
      "anlatim": "Dodaj oljčno olje, sirup iz granatnega jabolka, limonin sok, sol in začimbe. Gneti 3–4 minute, da se pasta enakomerno oprime vsakega zrna.",
      "kontrol": "Je barva bulgurja povsod enakomerna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sesekljaj zelišča",
      "anlatim": "Na drobno sesekljaj mlado čebulo, peteršilj in meto. Paradižnik in kumaro nareži na majhne kocke.",
      "kontrol": "So zelišča drobno sesekljana?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmešaj in poskusi",
      "anlatim": "Vse dodaj k bulgurju in nežno premešaj. Poskusi ter po potrebi prilagodi kislost in sol.",
-     "kontrol": "Si poskusil/-a, je dovolj kislo in slano?"
+     "kontrol": "Si poskusil/-a, je dovolj kislo in slano?",
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -5736,13 +5949,15 @@
      "baslik": "Osuši čičeriko",
      "anlatim": "Pečico segrej na 210 °C. Čičeriko odcedi in s papirnato brisačo temeljito osuši; od tega je odvisno, kako hrustljava bo. Odstopljene lupinice zavrzi.",
      "kontrol": "Je čičerika popolnoma suha?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži zelenjavo",
      "anlatim": "Krompir in korenje nareži na 2 cm velike kocke, čebulo na večje rezine, bučko pa na polmesece. Trša zelenjava naj bo malo manjša.",
      "kontrol": "So koščki približno enake velikosti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Začini in razporedi",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -5759,7 +5975,8 @@
      "kontrol": "So robovi zapečeni in je krompir zmehčan?",
      "hedef": "30–35 min, na polovici premešaj",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi tahinijevo omako",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Postrezi",
@@ -5867,13 +6085,15 @@
      "baslik": "Pripravi brokoli",
      "anlatim": "Brokoli razdeli na cvetke. Trd zunanji del stebla olupi, steblo pa nareži; tudi to gre v juho.",
      "kontrol": "Je steblo olupljeno in so kosi podobne velikosti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmehčaj čebulo",
      "anlatim": "V loncu segrej maslo in olje ter na drobno narezano čebulo praži 4 minute, da se zmehča, vendar ne porjavi. Dodaj na kocke narezan krompir in praži še 1 minuto.",
      "kontrol": "Je čebula postala prosojna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj",
@@ -5881,7 +6101,8 @@
      "kontrol": "Se da steblo brokolija zlahka prebosti z nožem in je barva še vedno sveže zelena?",
      "hedef": "12–15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmešaj s paličnim mešalnikom",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini",
      "anlatim": "Začini s soljo, poprom in muškatnim oreščkom. Segrevaj 2 minuti, vendar pazi, da ne zavre, sicer se mleko lahko sesiri. Postrezi z limono.",
-     "kontrol": "Si poskusil/-a, je dovolj slano?"
+     "kontrol": "Si poskusil/-a, je dovolj slano?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Je koža povsem suha?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zmešaj zeliščno maslo",
      "anlatim": "Maslo zmešaj s strtim česnom, sesekljanimi zelišči, naribano limonino lupinico, mleto papriko in malo soli.",
-     "kontrol": "Je maslo mehko in lepo povezano?"
+     "kontrol": "Je maslo mehko in lepo povezano?",
+     "foto": true
     },
     {
      "baslik": "Namaži pod kožo",
      "anlatim": "S prsti previdno loči kožo od mesa na prsih, pri tem pazi, da je ne strgaš. Polovico masla potisni pod kožo, s preostankom pa premaži piščanca od zunaj. Vse dobro posoli in popraj. Limono prereži na pol in jo položi v votlino, nato pa krače poveži z vrvico.",
      "kontrol": "Je koža ostala cela in je maslo enakomerno razporejeno?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi pekač",
      "anlatim": "Pečico ogrej na 200 °C. Krompir in čebulo zmešaj z oljčnim oljem in soljo ter razporedi po pekaču. Piščanca postavi na sredino, s prsmi navzgor. V pekač prilij vodo.",
      "kontrol": "Je piščanec na sredini, položen na zelenjavo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Speci",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Izmeri pečenost",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti počivati in razreži",
@@ -6056,7 +6285,8 @@
      "kontrol": "Pokaži prerez prsi v kamero: so lepo sočne?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Je voda od izpiranja povsem bistra?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Praži pinjole",
      "anlatim": "V loncu segrej maslo in olje ter praži pinjole 1–2 minuti, da rahlo porjavijo.",
      "kontrol": "So pinjole lepo zlato-rjave in ne zažgane?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Praži čebulo",
      "anlatim": "Dodaj drobno sesekljano čebulo in jo praži približno 5 minut, da se zmehča in postekleni.",
      "kontrol": "Je čebula lepo posteklenela?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Praži riž",
      "anlatim": "Dodaj odcejen riž. Praži ga 3–4 minute, da zrna posteklenijo in se ločijo drugo od drugega.",
      "kontrol": "So zrna posteklenela in se ne sprijemajo več?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj začimbe in vodo",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti počivati",
@@ -6203,7 +6438,8 @@
      "kontrol": "So zrna lepo ločena? Pokaži kameri.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj nadev",
      "anlatim": "V polovici olivnega olja praži pinjole 1 minuto, nato dodaj drobno sesekljano čebulo in praži 8–10 minut, da se zmehča. Dodaj opran riž in praži še 3 minute. Primešaj korinte, začimbe, sladkor, sol in 1 kozarec vroče vode; na šibkem ognju kuhaj 8–10 minut, da riž vsrka vodo. Odstavi, vmešaj sveža zelišča in pusti, da se ohladi do mlačnega.",
      "kontrol": "Je riž vsrkal vodo in je še napol trd (al dente)?",
      "hedef": "napol kuhano",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zvij sarme",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zloži v lonec",
      "anlatim": "Dno lonca obloži s strganimi listi. Sarme tesno položi v krogih s spojenim delom obrnjenim navzdol. Prelij s preostalim olivnim oljem in limoninim sokom ter na vrh položi rezine limone.",
      "kontrol": "So sarme tesno zložene in s spoji navzdol?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi",
      "anlatim": "Odstavi z ognja in pusti, da se sarme s krožnikom vred popolnoma ohladijo v loncu. Postrezi hladno.",
      "kontrol": "Zloži sarme na krožnik in pokaži kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Nareži dunjo",
      "anlatim": "Z dunj obriši dlačice in jih operi. Olupi jih, odstrani peščišča, peške pa zaveži v gazo. Dunjo nareži na tanke paličice debeline vžigalice ali jo grobo naribaj. Da ne potemni, jo polagaj v vodo z limoninim sokom.",
      "kontrol": "So koščki dunje tanki in enakomerni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zavri s sladkorjem",
      "anlatim": "Odcejeno dunjo, vodo, sladkor in gazo s peškami daj v širok lonec. Na srednjem ognju mešaj, dokler se sladkor ne raztopi. Ko zavre, posnemi peno s površine.",
      "kontrol": "Se je sladkor raztopil in si posnel/-a peno?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na šibkem ognju",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripravi kozarce",
      "anlatim": "Medtem ko se marmelada kuha, kozarce pomij s toplo milnico. Še vlažne postavi za 15 minut v pečico, ogreto na 120 °C; pokrovčke prekuhavaj 5 minut.",
      "kontrol": "So kozarci sterilizirani?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Preveri gostoto",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Napolni kozarce",
      "anlatim": "Vročo marmelado nalij v vroče kozarce do 1 cm pod robom. Robove obriši s čisto krpo, kozarce tesno zapri s pokrovčki, jih obrni na glavo in pusti, da se ohladijo.",
      "kontrol": "So robovi kozarcev čisti in pokrovčki tesno zaprti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Nareži pomaranče",
      "anlatim": "Pomaranče s krtačko podrgni pod toplo vodo. Ne da bi jih olupil, jih razreži na četrtinke in nareži na tanke trakove. Peške zaveži v gazo.",
      "kontrol": "So trakovi tanki in peške ločene?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odstrani grenčino",
@@ -6545,7 +6794,8 @@
      "kontrol": "Si vodo zamenjal trikrat in se je lupinica zmehčala?",
      "hedef": "3-krat po 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj s sladkorjem",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripravi kozarce",
      "anlatim": "Medtem ko se marmelada kuha, kozarce operi s toplo milnico. Vlažne postavi za 15 minut v pečico, ogreto na 120 °C; pokrovčke prekuhavaj 5 minut.",
      "kontrol": "So kozarci sterilizirani?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Preveri gostoto",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Napolni kozarce",
      "anlatim": "Vročo marmelado vlij v vroče kozarce do 1 cm pod robom. Obriši robove, pokrovčke dobro privij, obrni na glavo in pusti, da se ohladi.",
      "kontrol": "So robovi kozarcev čisti in pokrovčki tesno zaprti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Pripravi kozarec",
      "anlatim": "Kozarec operi s toplo milnico, poplakni z vrelo vodo in pusti, da se posuši.",
-     "kontrol": "Je kozarec čist in suh?"
+     "kontrol": "Je kozarec čist in suh?",
+     "foto": true
     },
     {
      "baslik": "Nareži zelje",
      "anlatim": "Dva zunanja lista prihrani za pokrivanje vrha. Zelje razreži na četrtinke, odstrani kocen in ga nareži na 2–3 cm široke trakove. Korenje nareži na kolobarje, česen pa olupi.",
      "kontrol": "Je kocen odstranjen in so trakovi enakomerni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripravi slanico",
      "anlatim": "V prekuhano in ohlajeno vodo dodaj kameno sol, kis in sladkor ter mešaj, dokler se sol ne stopi. Ne uporabljaj jodirane soli, saj zelje zmehča.",
-     "kontrol": "Se je sol popolnoma stopila?"
+     "kontrol": "Se je sol popolnoma stopila?",
+     "foto": true
     },
     {
      "baslik": "Naloži v kozarec",
      "anlatim": "Zelje, korenje, česen in peso v plasteh tesno natlači v kozarec, tako da med njimi ni zračnih žepkov.",
      "kontrol": "Je kozarec tesno napolnjen, brez praznih prostorov?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prilij slanico",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pusti fermentirati",
      "anlatim": "Pokrov le rahlo privij. Pusti stati 10–15 dni v temnem prostoru pri 18–22 °C. Če v prvih dneh nastajajo plini, pokrov za kratek čas odpri in spet zapri. Ko se prijetno skisa, postavi v hladilnik.",
      "kontrol": "Si kozarec postavil na hladno in temno mesto?",
-     "hedef": "10–15 dni"
+     "hedef": "10–15 dni",
+     "foto": true
     }
    ],
    "guvenlik": [

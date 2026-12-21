@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cuina el tomàquet",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix els ous",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -278,13 +281,15 @@
      "baslik": "Renta les llenties",
      "anlatim": "Renta les llenties en un colador fins que l'aigua surti ben clara. Comprova que no hi hagi cap pedreta.",
      "kontrol": "Surt clara l'aigua?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Talla les verdures",
      "anlatim": "Talla la ceba, la pastanaga i la patata a trossos irregulars. Com que es trituraran, la forma no importa, però procura que tinguin una mida similar.",
      "kontrol": "Tenen els trossos més o menys la mateixa mida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cuina a foc lent",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tritura la sopa",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ajusta el punt de sabor",
      "anlatim": "Ajusta de sal, pebre negre i comí. Si vols, desglaça unes fulletes de xili en una mica de mantega fosa a la paella i tira-ho per sobre. Serveix-ho amb llimona.",
-     "kontrol": "L'has tastat? Està bé de sal?"
+     "kontrol": "L'has tastat? Està bé de sal?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Escalfa el forn",
      "anlatim": "Posa el forn a 200 °C, o a 190 °C si és amb ventilador. Cobreix la safata amb paper de forn.",
      "kontrol": "Has encès el forn? Està a punt la safata?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Prepara el peix",
      "anlatim": "Renta el bonítol amb aigua freda i eixuga'l molt bé amb paper absorbent. Sala l'interior i afegeix-hi pebre negre i orenga.",
      "kontrol": "Està ben sec el peix? Ha quedat net de sang i de la membrana interior?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara el llit de verdures",
      "anlatim": "Col·loca les cebes a la safata i rega-les amb un rajolí d'oli d'oliva. Posa el peix a sobre amb la pell cap avall i distribueix el tomàquet i el pebrot entremig.",
      "kontrol": "Vigila que els trossos de peix no quedin cavalcats i hi hagi espai entre ells.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
      "anlatim": "Col·loca la safata a la reixeta del mig del forn i cou-ho durant 20 minuts.",
      "kontrol": "Està la safata a la reixeta del mig?",
      "hedef": "20-25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -548,7 +562,8 @@
     {
      "baslik": "Barreja els ingredients secs",
      "anlatim": "Barreja la farina, el sucre, el llevat químic i la sal en un bol.",
-     "kontrol": "No hi ha grumolls?"
+     "kontrol": "No hi ha grumolls?",
+     "foto": true
     },
     {
      "baslik": "Prepara la massa",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar la massa",
      "anlatim": "Deixa reposar la massa durant 5 minuts. Mentrestant, escalfa la paella a foc mitjà-baix.",
      "kontrol": "La paella és al foc i el foc està mitjà-baix?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Aboca el primer pancake",
@@ -584,7 +601,8 @@
      "baslik": "Cou l'altra cara",
      "anlatim": "Després de tombar-lo, cou-lo 1 minut més i passa'l a un plat. Continua de la mateixa manera amb la resta de la massa.",
      "kontrol": "Té un color daurat a banda i banda?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -669,14 +687,16 @@
      "baslik": "Neteja la coliflor",
      "anlatim": "Treu-li les fulles i separa-la en brots. Talla els brots grans per la meitat perquè tots tinguin més o menys la mateixa mida. Renta'ls i escorre'ls.",
      "kontrol": "Tots els trossos tenen la mateixa mida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba",
      "anlatim": "Talla la ceba a daus. Sofregeix-la a l'olla amb l'oli d'oliva a foc mitjà durant 4-5 minuts, fins que quedi transparent i dauradeta.",
      "kontrol": "La ceba s'ha daurat sense cremar-se?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posa-hi el concentrat de tomàquet",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix les verdures",
      "anlatim": "Afegeix la coliflor i la patata tallada a daus, i remena-ho durant 2 minuts. Afegeix-hi la sal, el pebre negre i el xili en flocs.",
      "kontrol": "Les verdures han quedat ben impregnades amb el concentrat de tomàquet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cou a foc lent",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "S'ha reduït l'aigua i l'arròs és tou?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix la llet",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cou a foc lent",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix el sucre",
      "anlatim": "Afegeix el sucre i cou-ho 5 minuts més sense deixar de remenar.",
-     "kontrol": "S'ha dissolt el sucre?"
+     "kontrol": "S'ha dissolt el sucre?",
+     "foto": true
     },
     {
      "baslik": "Dona-li consistència",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Reparteix als bols",
      "anlatim": "Afegeix la vainil·lina i retira-ho del foc. Reparteix-ho en bols, deixa-ho refredar a temperatura ambient i després posa-ho a la nevera. Serveix-ho amb canyella.",
-     "kontrol": "Ensenya els bols a la càmera."
+     "kontrol": "Ensenya els bols a la càmera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Posa a bullir l'aigua",
      "anlatim": "Posa a bullir l'aigua en una olla gran i sala-la.",
      "kontrol": "L'aigua bull a borbollons?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bat la salsa",
      "anlatim": "En un bol, bat els rovells d'ou, l'ou sencer i la major part del formatge. Afegeix-hi molt de pebre negre.",
      "kontrol": "Té textura d'una crema espessa i homogènia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enrosseix la cansalada",
      "anlatim": "Talla la carn en tires. Posa-la en una paella freda i cou-la a foc mitjà durant 4-5 minuts, fins que deixi anar el greix i quedi cruixent per les vores. Apaga el foc.",
      "kontrol": "Les vores han quedat cruixents sense cremar-se?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bull la pasta",
      "anlatim": "Bull els espaguetis 1 minut menys del que indica el paquet. Abans d'escórrer-los, guarda 1 tassa d'aigua de la cocció.",
      "kontrol": "Has guardat l'aigua de la pasta?",
      "hedef": "temps del paquet - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Lliga la salsa",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -1035,13 +1070,15 @@
      "kontrol": "La superfície de la carn ha quedat ben eixuta?",
      "hedef": "com a mínim 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Escalfa la paella",
      "anlatim": "Escalfa molt bé la paella a foc viu i afegeix-hi l'oli. Quan l'oli faci ones i comenci a fumejar lleugerament, ja està llesta.",
      "kontrol": "L'oli fa ones i treu un filet de fum?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Segella la carn",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rega amb mantega",
      "anlatim": "Abaixa el foc a potència mitjana. Afegeix-hi la mantega, l'all i el romaní. Inclina lleugerament la paella i, amb una cullera, ves regant la carn amb la mantega escumosa durant 1-2 minuts.",
      "kontrol": "La mantega fa escuma sense cremar-se?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mesura la temperatura",
      "anlatim": "Clava el termòmetre de costat a la part més gruixuda de la carn. Poc feta: 52-55 °C; al punt: 57-60 °C; molt feta: a partir de 63 °C. Quan arribi a la temperatura que vulguis, treu-la de la paella.",
      "kontrol": "Quant marca el termòmetre?",
      "hedef": "la temperatura desitjada en °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa reposar i talla",
@@ -1073,7 +1113,8 @@
      "kontrol": "Mostra el tall a la càmera.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Refreda el cafè",
      "anlatim": "Prepara el cafè i deixa'l refredar del tot. Si el cafè és calent, desfaria els melindros.",
-     "kontrol": "El cafè s'ha refredat?"
+     "kontrol": "El cafè s'ha refredat?",
+     "foto": true
     },
     {
      "baslik": "Munta la nata",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Incorpora el mascarpone",
      "anlatim": "En un altre bol, barreja el mascarpone i el sucre de llustre amb una espàtula fins que quedi una massa homogènia. Incorpora-hi la nata muntada en dues tandes, amb moviments suaus perquè no s'abaixi.",
      "kontrol": "La barreja ha quedat fina i airejada?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mulla els melindros",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Munta les capes",
      "anlatim": "Posa-hi una capa de crema al damunt, afegeix-hi una altra capa de melindros i acaba amb més crema.",
      "kontrol": "Les capes han quedat ben definides?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
      "anlatim": "Deixa-ho reposar a la nevera durant almenys 4 hores. Abans de servir, empolsa-ho amb cacau passat pel colador.",
-     "kontrol": "Mostra els gots a la càmera."
+     "kontrol": "Mostra els gots a la càmera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Preescalfa el forn a 170 °C. Bat els ous amb el sucre durant 4-5 minuts fins que s'aclareixin i agafin una textura espumosa.",
      "kontrol": "La barreja és de color clar i espumosa?",
      "hedef": "4-5 min, color clar",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Acaba la massa del pa de pessic",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Enforna el pa de pessic",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepara el púding",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xopa el pa de pessic i cobreix-lo amb el púding",
      "anlatim": "Deixa el pa de pessic tebi dins de la font i reparteix-hi la llet freda de manera uniforme amb una cullera. Aboca-hi de seguida el púding calent a sobre i allisa'l amb una espàtula.",
      "kontrol": "El pa de pessic ha quedat ben xopat per tot arreu i el púding està ben allisat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara el ganaix",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aboca el ganaix i deixa reposar",
@@ -1593,12 +1646,14 @@
      "baslik": "Talla el pollastre i arrebossa'l",
      "anlatim": "Talla el pollastre a daus de 2-3 cm i eixuga'ls amb paper absorbent. Barreja'ls amb la sal, el pebre i el midó fins que cada tros quedi cobert per una capa fina.",
      "kontrol": "Cada tros ha quedat cobert de manera fina i uniforme, sense grumolls secs de midó?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa",
      "anlatim": "En un bol, barreja la mel, la salsa de soja, el vinagre, l'all i l'aigua.",
-     "kontrol": "La mel s'ha dissolt i la salsa és fluida?"
+     "kontrol": "La mel s'ha dissolt i la salsa és fluida?",
+     "foto": true
     },
     {
      "baslik": "Enrosseix el pollastre",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glaseja amb la salsa",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix amb sèsam",
@@ -1733,7 +1791,8 @@
      "kontrol": "L'arròs és tou sense haver quedat pastós?",
      "hedef": "10-12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix la meitat de la carn picada",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Passa a pastar la barreja",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dona forma",
      "anlatim": "Mulla't les mans i agafa porcions de la mida d'un ou. Dona'ls una forma ovalada i lleugerament aplanada, d'uns 2 cm de gruix.",
      "kontrol": "Les mandonguilles tenen la mateixa mida i el mateix gruix?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Arrebossa amb farina i ou",
      "anlatim": "Bat els 2 ous restants amb un pessic de sal. Passa les mandonguilles primer per la farina, després per l'ou batut i deixa escolar l'excés.",
      "kontrol": "L'arrebossat és fi i homogeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fregir",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Barreja la massa",
      "anlatim": "Afegeix-hi la farina, la sal i 2 cullerades d'oli d'oliva. Remena amb una cullera fins que no quedi farina seca. No cal pastar; la massa quedarà enganxosa i tova.",
      "kontrol": "Ha quedat farina seca? La massa és enganxosa i tova?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa fermentar",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Estén a la safata",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fes clotets amb els dits",
      "anlatim": "Mulla't les puntes dels dits amb oli i enfonsa'ls per tota la massa fins a tocar el fons per fer clotets. Rega amb la resta d'oli i empolsa-hi comí negre i sèsam.",
      "kontrol": "Els clotets estan repartits uniformement per tota la superfície?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Refreda i talla",
@@ -1932,7 +2003,8 @@
      "kontrol": "Mostra el tall a la càmera: té una molla ben alveolada?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba i el pebrot",
      "anlatim": "Escalfa els greixos a l'olla. Sofregeix la ceba tallada a daus durant 4-5 minuts, afegeix-hi els pebrots trossejats i remena-ho 2 minuts més.",
      "kontrol": "La ceba s'ha tornat transparent sense cremar-se?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix les pastes de tomàquet i pebrot",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix les mongetes i l'aigua",
      "anlatim": "Afegeix les mongetes i barreja-ho bé. Aboca-hi l'aigua calenta; ha de cobrir les mongetes uns dos dits per sobre. No hi posis sal ara, ja que les enduriria.",
      "kontrol": "L'aigua queda dos dits per sobre de les mongetes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina a foc lent",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ajusta la sal i la textura",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
@@ -2163,26 +2241,30 @@
      "baslik": "Neteja les mongetes",
      "anlatim": "Talla'n els extrems i retira els fils si en tenen. Talla-les en 2-3 trossos o al llarg per la meitat, i renta-les.",
      "kontrol": "S'han tret els extrems i els fils?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poxa la ceba",
      "anlatim": "Poxa la ceba tallada en mitges llunes en una olla amb oli d'oliva durant 3-4 minuts, sense que agafi color.",
      "kontrol": "La ceba s'ha estovat sense enrossir-se?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Salteja les mongetes",
      "anlatim": "Afegeix-hi les mongetes i salteja-les durant 3-4 minuts, fins que agafin un color verd viu.",
      "kontrol": "El color de les mongetes s'ha tornat més viu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix-hi el tomàquet",
      "anlatim": "Afegeix-hi el tomàquet ratllat, el sucre, la sal i l'aigua calenta. L'aigua ha de cobrir les mongetes fins a la meitat, no en cal més.",
      "kontrol": "L'aigua arriba fins a la meitat de les mongetes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina a foc lent",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa refredar",
      "anlatim": "Quan les mongetes estiguin toves, apaga el foc. Deixa-les refredar a temperatura ambient amb l'olla tapada. Els plats zeytinyağlı es mengen tebis o freds.",
      "kontrol": "Les mongetes han quedat toves però senceres? Ensenya-les a la càmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Prepara la salsa",
      "anlatim": "Preescalfa el forn a 200 °C. En un bol gran, barreja l'oli d'oliva, el concentrat de tomàquet, l'all, les espècies i la sal.",
-     "kontrol": "La salsa ha quedat homogènia?"
+     "kontrol": "La salsa ha quedat homogènia?",
+     "foto": true
     },
     {
      "baslik": "Arrebossa el pollastre amb la salsa",
      "anlatim": "Eixuga les cuixes de pollastre amb paper de cuina i embadina-les amb la meitat de la salsa.",
      "kontrol": "Totes les cuixes han quedat ben cobertes de salsa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Talla les verdures",
      "anlatim": "Talla les patates a grills, i la ceba i el pebrot a trossos grossos. Barreja-ho amb la resta de la salsa.",
      "kontrol": "Els grills de patata tenen el mateix gruix?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Col·loca-ho a la safata",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Prepara el iogurt",
      "anlatim": "Bat el iogurt amb l'all aixafat i un pessic de sal, i reparteix-lo en dos plats. El iogurt no ha d'estar fred de la nevera; millor a temperatura ambient.",
-     "kontrol": "El iogurt és cremós i queda ben escampat als plats?"
+     "kontrol": "El iogurt és cremós i queda ben escampat als plats?",
+     "foto": true
     },
     {
      "baslik": "Prepara l'aigua",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trenca els ous en un bol",
      "anlatim": "Trenca cada ou en un bol petit individual. Si els passes per un colador fi, en trauràs la clara més líquida i l'ou mantindrà una forma més compacta.",
      "kontrol": "El rovell està sencer? Hi ha cap tros de closca?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Escalfa els ous",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escorre i emplata",
      "anlatim": "Treu l'ou amb una escumadora i recolza'l un segon sobre paper de cuina per absorbir l'aigua. Col·loca'l sobre el iogurt.",
      "kontrol": "Ha caigut aigua de l'ou al plat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Desfés la mantega",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Passa a pastar",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa fermentar",
@@ -2596,7 +2694,8 @@
      "kontrol": "La massa ha doblat el volum?",
      "hedef": "doble de volum, 45-60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fes porcions",
@@ -2604,7 +2703,8 @@
      "kontrol": "Les boletes tenen la mateixa mida?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Escalfa l'oli",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Estira i fregeix",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escorre i serveix",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Escalfa l'almívar",
      "anlatim": "En una olla petita, escalfa la llet, l'aigua i el sucre fins que el sucre es dissolgui. Quan arrenqui el bull, abaixa el foc al mínim perquè es mantingui calent.",
-     "kontrol": "El sucre s'ha dissolt i l'almívar és calent?"
+     "kontrol": "El sucre s'ha dissolt i l'almívar és calent?",
+     "foto": true
     },
     {
      "baslik": "Torra els pinyons",
      "anlatim": "En una olla ampla, fon la mantega i daura els pinyons durant 1-2 minuts fins que agafin una mica de color.",
      "kontrol": "Els pinyons s'han daurat sense cremar-se?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Torra la sèmola",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aboca-hi l'almívar",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa que absorbeixi el líquid",
      "anlatim": "Cou-ho remenant durant 2-3 minuts, fins que l'halva absorbeixi l'almívar i es desprengui de les parets de l'olla. Apaga el foc.",
      "kontrol": "L'halva es desenganxa dels costats de l'olla?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
@@ -2756,7 +2863,8 @@
      "kontrol": "L'halva ha quedat ben solta? Ensenya-la a la càmera.",
      "hedef": "10-15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Prepara el motlle",
      "anlatim": "Preescalfa el forn a 220 °C, a dalt i a baix. Mulla el paper de forn i escorre'l bé; col·loca'l arrugat dins el motlle, deixant que sobresurtin uns 5 cm per les vores.",
      "kontrol": "El paper cobreix completament la base i les vores del motlle?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Barreja el formatge i el sucre",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix els ous un a un",
      "anlatim": "Afegeix els ous d'un en un; bat només el just fins que s'integrin després de cadascun. No hi facis escuma.",
      "kontrol": "La barreja és homogènia i no té escuma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix la nata i la farina",
      "anlatim": "Aboca-hi la nata. Afegeix-hi la farina i la vainilla tamisades i barreja-ho a velocitat baixa. La massa ha de quedar fluida.",
      "kontrol": "La massa és fluida i ben fina?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posa-ho al forn",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa refredar i reposar",
      "anlatim": "Treu-lo del forn i deixa'l refredar al motlle fins que arribi a temperatura ambient; és normal que el centre s'enfonsi una mica. Després, deixa'l reposar a la nevera durant almenys 4 hores.",
      "kontrol": "El pastís ha arribat a temperatura ambient? Ensenya'l a la càmera.",
      "hedef": "1-2 h a temperatura ambient, 4 h a la nevera",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Refreda la crema",
      "anlatim": "Posa la crema en un bol i col·loca el bol sobre aigua amb gel. Refreda-la del tot durant 15-20 minuts remenant de tant en tant; si és calenta, fondrà la nata.",
      "kontrol": "La crema s'ha refredat completament?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Munta la nata",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Combina les cremes",
      "anlatim": "Bat la crema freda perquè quedi ben fina. Incorpora-hi la nata muntada amb una espàtula en 2-3 tandes, amb moviments envolvents perquè no s'abaixi.",
      "kontrol": "La crema queda lleugera i homogènia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Munta els gots",
      "anlatim": "Esmicola les galetes dins d'una bossa. Fes capes als gots en aquest ordre: galeta, crema, rodanxes de plàtan i una altra vegada crema. Corona-ho amb una mica de galeta esmicolada i plàtan.",
      "kontrol": "Es veuen bé les capes? Mostra un got a la càmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
      "anlatim": "Deixa reposar els gots a la nevera almenys 2 hores i serveix-los ben freds.",
      "kontrol": "Has posat els gots a la nevera?",
-     "hedef": "com a mínim 2 h a la nevera"
+     "hedef": "com a mínim 2 h a la nevera",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Les albergínies estan pelades a ratlles i ben eixutes?",
      "hedef": "20 min en aigua amb sal",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fregeix les albergínies",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepara el farcit",
      "anlatim": "En una altra paella, sofregeix la ceba picada durant 3-4 minuts. Afegeix-hi la carn picada i cou-la 5-6 minuts fins que hagi absorbit el suc. Afegeix-hi l'all, 2 pebrots picats, 1 cullerada de concentrat de tomàquet, el tomàquet a daus, la sal i el pebre, i cou-ho 3-4 minuts més. Afegeix-hi el julivert picat.",
      "kontrol": "La carn ha begut tot el líquid? El farcit no ha quedat aigualit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Farcir les albergínies",
      "anlatim": "Escalfa el forn a 190 °C. Col·loca les albergínies a la safata, fes un tall longitudinal al mig i obre-les amb una cullera donant-los forma de barca. Omple-les amb el farcit i posa una rodanxa de tomàquet i un tros de pebrot a sobre de cadascuna.",
      "kontrol": "Les albergínies han quedat ben obertes i el farcit ben repartit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix la salsa i enforna",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
      "anlatim": "Treu-les del forn i deixa-les reposar 10 minuts. Serveix-les acompanyades d'arròs pilav i cacık.",
      "kontrol": "Mostra la safata a la càmera.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ceba, concentrat i tomàquet",
      "anlatim": "Afegeix la ceba i el pebrot picats i sofregir durant 4-5 minuts. Afegeix el concentrat de tomàquet, remena 1 minut i incorpora-hi el tomàquet ratllat.",
      "kontrol": "La ceba s'ha estovat? El concentrat ha deixat anar la seva aroma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina la carn",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escaliva les albergínies",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Neteja l'albergínia",
      "anlatim": "Posa les albergínies en un recipient tapat durant 5 minuts perquè suïn i després pela-les. Fica la polpa en aigua amb llimona perquè no s'ennegreixi. Després, escórre-la molt bé amb les mans i pica-la fina amb el ganivet.",
      "kontrol": "Ha quedat cap tros de pell negra? L'has escorregut bé?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lliga el beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emplata",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar i prepara el farcit",
      "anlatim": "Embolica la massa amb film transparent i deixa-la reposar 30 minuts. Mentrestant, pasta la carn picada amb la ceba, la sal i el pebre negre.",
      "kontrol": "El farcit està ben barrejat?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Estira la massa",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Talla i farceix",
      "anlatim": "Talla la massa en quadrats de 2x2 cm. Al centre de cada quadrat, posa-hi una porció de farcit més petita que un cigró.",
      "kontrol": "Els quadrats són iguals i no tenen massa farcit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tanca en forma de saquet",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bull els mantı",
@@ -3511,7 +3648,8 @@
      "kontrol": "Tasta un mantı: la massa és tova i el farcit està cuit?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Serveix amb la salsa",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix el bulgur",
      "anlatim": "Apaga el foc. Barreja el bulgur amb les llenties calentes i deixa-ho reposar tapat durant 20 minuts perquè s'infusioni.",
      "kontrol": "El bulgur s'ha integrat bé amb les llenties?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba",
      "anlatim": "En una paella amb oli d'oliva, sofregeix la ceba ben picada durant 5-6 minuts fins que comenci a daurar-se. Afegeix-hi els concentrats i sofregeix-ho 1-2 minuts més.",
      "kontrol": "La ceba s'ha daurat i el concentrat s'ha integrat amb l'oli?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pasta la barreja",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dona'ls forma",
      "anlatim": "Mulla't les mans. Agafa porcions de la mida d'una nou i prem-les amb el palmell de la mà per formar peces allargades amb la marca dels dits.",
      "kontrol": "Totes les mandonguilles tenen la mateixa mida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Mantingues el brou calent",
      "anlatim": "Fes bullir el brou de verdures en una olla petita i mantén-lo calent al mínim.",
-     "kontrol": "El brou és calent?"
+     "kontrol": "El brou és calent?",
+     "foto": true
     },
     {
      "baslik": "Enrosseix els bolets",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba i l'arròs",
      "anlatim": "A la mateixa paella, estova la ceba ben picada amb 1 cullerada de mantega durant 3 minuts i afegeix-hi l'all. Afegeix-hi l'arròs i nacra'l durant 1-2 minuts fins que els grans brillin i les vores siguin translúcides.",
      "kontrol": "Els grans d'arròs brillen i tenen les vores translúcides?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Redueix el vi",
      "anlatim": "Afegeix-hi el vi i remena fins que s'hagi evaporat completament. Si no fas servir vi, salta't aquest pas.",
-     "kontrol": "El vi s'ha evaporat del tot?"
+     "kontrol": "El vi s'ha evaporat del tot?",
+     "foto": true
     },
     {
      "baslik": "Cou cullerot a cullerot",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova el punt de cocció",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mantecar amb mantega i parmesà",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa",
      "anlatim": "Barreja el tamarinde, la salsa de peix, el sucre, els flocs de xili i 2 cullerades d'aigua fins que el sucre es dissolgui.",
-     "kontrol": "S'ha dissolt el sucre? Té un gust equilibrat entre àcid, dolç i salat?"
+     "kontrol": "S'ha dissolt el sucre? Té un gust equilibrat entre àcid, dolç i salat?",
+     "foto": true
     },
     {
      "baslik": "Salteja el pollastre",
      "anlatim": "Escalfa bé la paella a foc viu i afegeix-hi 2 cullerades d'oli. Cuina el pollastre tallat a tires fines remenant durant 4-5 minuts. Afegeix-hi l'all en els últims 30 segons.",
      "kontrol": "El pollastre ha canviat de color i és blanc per tot arreu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina l'ou",
      "anlatim": "Aparta el pollastre a un costat. Posa 1 cullerada d'oli a l'espai buit i trenca-hi els ous. Espera 30 segons i remena'ls per quallar-los.",
      "kontrol": "S'ha quallat l'ou?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix els fideus i la salsa",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix amb els brots i els cacauets",
@@ -4119,7 +4273,8 @@
      "kontrol": "El pollastre ha quedat ben cobert de marinada per tot arreu?",
      "hedef": "com a mínim 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enrosseix el pollastre",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ceba, all i gingebre",
      "anlatim": "Afegeix 2 cullerades d'oli a la mateixa paella. Sofregeix la ceba picada ben fina durant 6-8 minuts fins que agafi un color daurat fosc. Afegeix-hi l'all i el gingebre i remena-ho durant 1 minut.",
      "kontrol": "La ceba té un to daurat fosc? L'all no s'està cremant?",
      "hedef": "6-8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Acaba de coure el pollastre a la salsa",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -4262,7 +4421,8 @@
      "baslik": "Eixuga el peix",
      "anlatim": "Raspa la pell amb el llom del ganivet per retirar-ne la humitat. Eixuga molt bé les dues cares del filet amb paper de cuina. Fes 3-4 talls superficials a la pell sense tallar la carn. Sala-ho.",
      "kontrol": "La pell està ben seca? Els talls només afecten la pell?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Redueix la base de la salsa",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Munta la salsa amb mantega",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escalfa la paella",
      "anlatim": "Escalfa la paella a foc mitjà-alt i afegeix-hi l'oli. Quan l'oli faci ones, ja estarà a punt.",
      "kontrol": "L'oli fa ones?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina la part de la pell",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gira i acaba",
      "anlatim": "Gira'ls i cou la part de la carn durant 30-60 segons. A la part més gruixuda hauria d'arribar a 60-63 °C; la carn es tornarà opaca i se separarà fàcilment amb una forquilla.",
      "kontrol": "La carn és opaca? Se separa fàcilment amb una forquilla?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Emplata",
@@ -4406,7 +4571,8 @@
      "kontrol": "Els talls són només a la pell, sense tocar la carn?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Desgreixa la pell en fred",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cou la part de la carn",
      "anlatim": "Gira'ls i cou la part de la carn durant 2-3 minuts. Clava el termòmetre de costat a la part més gruixuda: 54-57 °C al punt rosat, 65 °C o més ben cuit.",
      "kontrol": "Què marca el termòmetre?",
      "hedef": "°C desitjats",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
      "anlatim": "Posa els magrets en un plat amb la pell cap amunt i deixa'ls reposar 8 minuts.",
      "kontrol": "Els magrets estan reposant?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa de taronja",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Talla i emplata",
@@ -4552,7 +4722,8 @@
      "baslik": "Prepara els motlles",
      "anlatim": "Preescalfa el forn a 200 °C. Unfla els motlles amb mantega, empolsa'ls amb cacau i espolsa'n l'excés.",
      "kontrol": "Tota la superfície dels motlles està ben untada i coberta de cacau?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Desfés la xocolata",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bat els ous i el sucre",
      "anlatim": "Bat els ous, els rovells, el sucre i la sal durant 3-4 minuts, fins que la mescla s'aclareixi i agafi volum.",
      "kontrol": "La mescla ha quedat blanquinosa i esponjosa?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Junta-ho tot",
      "anlatim": "Afegeix la xocolata tèbia a la mescla d'ous. Tamisa-hi la farina i barreja-ho suaument sense abaixar la massa. Omple els motlles fins a tres quarts de la seva capacitat.",
      "kontrol": "La massa és homogènia i els motlles estan plens per igual?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Desemmotlla",
      "anlatim": "Deixa-ho reposar 1 minut. Passa un ganivet per les vores, posa un plat a sobre i gira-ho. Serveix-ho de seguida amb gelat.",
      "kontrol": "El coulant ha sortit sencer? Obre el centre i mostra com raja.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa fermentar",
      "anlatim": "Posa la massa en un bol untat amb oli, tapa-la i deixa-la fermentar en un lloc tebi durant 60-90 minuts fins que dobli el volum.",
      "kontrol": "La massa ha doblat el volum?",
      "hedef": "60-90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa",
      "anlatim": "Barreja el tomàquet amb l'all ratllat, la sal, l'orenga i 1 cullerada d'oli d'oliva. No cal coure-la.",
-     "kontrol": "La salsa és massa líquida? Si té massa aigua, cola-la."
+     "kontrol": "La salsa és massa líquida? Si té massa aigua, cola-la.",
+     "foto": true
     },
     {
      "baslik": "Prepara el forn i la massa",
      "anlatim": "Posa el forn a la temperatura màxima (250-275 °C) i escalfa-hi la safata a dins durant 20-30 minuts. Mentrestant, divideix la massa en dues boles i deixa-les reposar 15 minuts.",
      "kontrol": "El forn i la safata porten escalfant-se almenys 20 minuts?",
      "hedef": "250-275 °C, 20-30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Estira la massa",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posa-hi els ingredients",
      "anlatim": "Passa la massa a un paper de forn enfarinat. Escampa-hi una capa fina de 3-4 cullerades de salsa i reparteix-hi la mozzarella esquinçada. No te'n passis: massa ingredients estovarien la pizza.",
      "kontrol": "La capa de salsa és fina i no arriba del tot a la vora? Hi ha pocs ingredients?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "S'ha format escuma a la superfície?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pasta la massa",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa fermentar",
      "anlatim": "Tapa-la i deixa-la reposar en un lloc càlid durant 40-50 minuts fins que dobli el volum.",
      "kontrol": "La massa ha doblat el volum?",
      "hedef": "40-50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Prepara el farcit",
      "anlatim": "Esmolla el formatge amb una forquilla i barreja'l amb el julivert ben picat.",
-     "kontrol": "El farcit està a punt?"
+     "kontrol": "El farcit està a punt?",
+     "foto": true
     },
     {
      "baslik": "Dona forma",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar i pinta",
@@ -4899,7 +5087,8 @@
      "kontrol": "Els poğaçes han crescut una mica i estan pintats de manera uniforme?",
      "hedef": "15-20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -4907,7 +5096,8 @@
      "kontrol": "Tenen un color daurat per sobre i s'han cuit bé per sota?",
      "hedef": "20-25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Pasta la massa",
      "anlatim": "Barreja els ingredients de la massa i pasta durant 6-8 minuts fins a obtenir una massa tova i llisa.",
      "kontrol": "La massa és llisa i tova?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fes boles i deixa reposar",
@@ -5061,7 +5252,8 @@
      "kontrol": "Les boles són de mida uniforme?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara el farcit",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escalfa el forn",
      "anlatim": "Posa el forn a la temperatura màxima (250-275 °C) i escalfa la safata a dins durant 20 minuts.",
      "kontrol": "El forn i la safata s'estan escalfant?",
      "hedef": "250-275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Estira la massa",
      "anlatim": "Sobre el taulell enfarinat, estira cada bola amb el corró fins a obtenir un oval de 25 cm i 2 mm de gruix.",
      "kontrol": "La massa és fina i té el mateix gruix per tot arreu?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posa el farcit",
      "anlatim": "Posa la massa sobre un paper de forn. Escampa-hi 2-3 cullerades de farcit en una capa ben fina fins a les vores, amb les mans humides o amb el dors d'una cullera.",
      "kontrol": "El farcit és una capa fina i uniforme fins a les vores?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Posa l'aigua a bullir",
      "anlatim": "Posa a bullir abundant aigua en una olla gran i sala-la generosament.",
      "kontrol": "L'aigua bull a borbolls?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cou la pasta",
      "anlatim": "Cou els espaguetis 2 minuts menys del temps indicat al paquet. Abans d'escórrer-los, reserva 1 got de l'aigua de cocció.",
      "kontrol": "Has reservat l'aigua de cocció?",
      "hedef": "temps del paquet - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Dora l'all a l'oli",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lliga la salsa",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -5302,7 +5503,8 @@
      "baslik": "Talla el pollastre",
      "anlatim": "Talla el pollastre a daus de bocado i eixuga'l bé amb paper de cuina.",
      "kontrol": "Els trossos tenen una mida semblant?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Segella el pollastre",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afegeix-hi les verdures",
      "anlatim": "Abaixa el foc a mitjà. Afegeix-hi la ceba tallada en mitges llunes i els pebrots, i cou-ho durant 4-5 minuts remenant fins que s'estovin. Afegeix-hi l'all.",
      "kontrol": "La ceba i els pebrots s'han estovat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix-hi el tomàquet",
      "anlatim": "Afegeix-hi el tomàquet tallat a daus, la mantega i les espècies. Deixa-ho coure durant 5-6 minuts fins que el tomàquet es desfaci i la salsa s'espesseixi.",
      "kontrol": "La salsa ha espessit?",
      "hedef": "5-6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -5445,19 +5651,22 @@
      "baslik": "Aixafa el cogombre",
      "anlatim": "Pica suaument els cogombres amb la part plana d'un ganivet o amb un corró fins que s'esquerdin, i després talla'ls a trossos d'una mossegada. La superfície rugosa absorbirà molt millor la salsa.",
      "kontrol": "S'han esquerdat els cogombres i tenen una mida uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Escorre l'aigua",
      "anlatim": "Barreja'ls amb la sal, deixa'ls reposar 5 minuts en un colador i descarta l'aigua que hagin deixat anar.",
      "kontrol": "El cogombre ha deixat anar líquid?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa",
      "anlatim": "En un bol, barreja l'all picat, la salsa de soja, el vinagre, l'oli de sèsam, el sucre i els flocs de xili.",
-     "kontrol": "S'ha dissolt el sucre?"
+     "kontrol": "S'ha dissolt el sucre?",
+     "foto": true
     },
     {
      "baslik": "Barreja i serveix",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Restaura i pasta",
      "anlatim": "Afegeix-hi l'oli d'oliva, la melassa de magrana, el suc de llimona, la sal i les espècies. Pasta-ho durant 3-4 minuts perquè la pasta concentrada impregni cada gra.",
      "kontrol": "El color del bulgur ha quedat completament uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pica les herbes i verdures",
      "anlatim": "Pica ben fins la ceba tendra, el julivert i la menta. Talla el tomàquet i el cogombre a daus petits.",
      "kontrol": "Les herbes estan picades ben fines?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Barreja i tasta",
      "anlatim": "Afegeix-ho tot al bulgur i barreja-ho amb cura. Tasta-ho i ajusta el punt d'acidesa i de sal.",
-     "kontrol": "Ho has tastat? Té el punt just d'acidesa i sal?"
+     "kontrol": "Ho has tastat? Té el punt just d'acidesa i sal?",
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -5736,13 +5949,15 @@
      "baslik": "Asseca els cigrons",
      "anlatim": "Escalfar el forn a 210 °C. Escorre els cigrons i asseca'ls molt bé amb paper de cuina; que quedin cruixents depèn d'això. Descarta les pells que es desprenguin.",
      "kontrol": "Els cigrons estan completament secs?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Talla les verdures",
      "anlatim": "Talla la patata i la pastanaga a daus de 2 cm, la ceba a grills gruixuts i el carbassó a mitges llunes. Fes els trossos de les verdures més dures una mica més petits.",
      "kontrol": "Els trossos tenen més o menys la mateixa mida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Condimenta i escampa",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -5759,7 +5975,8 @@
      "kontrol": "Les vores s'han daurat i la patata està tova?",
      "hedef": "30-35 min, remena a mitja cocció",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la salsa de tahina",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serveix",
@@ -5867,13 +6085,15 @@
      "baslik": "Neteja el bròquil",
      "anlatim": "Separa el bròquil en floretes. Pela la part dura del tronc i talla'l també; també s'afegeix a la sopa.",
      "kontrol": "Has pelat el tronc? Els trossos tenen la mateixa mida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poxa la ceba",
      "anlatim": "Escalfa els greixos a l'olla i sofregeix la ceba picada durant 4 minuts sense que agafi color. Afegeix-hi la patata a daus i remena-ho durant 1 minut.",
      "kontrol": "La ceba s'ha tornat transparent?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina",
@@ -5881,7 +6101,8 @@
      "kontrol": "El tronc del bròquil es punxa fàcilment amb un ganivet? Encara és verd?",
      "hedef": "12-15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tritura",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Condimenta al gust",
      "anlatim": "Condimenta amb sal, pebre negre i nou moscada. Escalfa-ho durant 2 minuts sense que arribi a bullir; la llet es podria tallar. Serveix-ho amb llimona.",
-     "kontrol": "L'has tastat? Està bé de sal?"
+     "kontrol": "L'has tastat? Està bé de sal?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "La pell està completament eixuta?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la mantega d'herbes",
      "anlatim": "Barreja la mantega amb l'all picat, les herbes picades, la ratlladura de llimona, el pebre vermell i una mica de sal.",
-     "kontrol": "La mantega està tova i ben barrejada?"
+     "kontrol": "La mantega està tova i ben barrejada?",
+     "foto": true
     },
     {
      "baslik": "Unta sota la pell",
      "anlatim": "Separa amb els dits la pell del pit de la carn amb cura de no estripar-la. Posa la meitat de la mantega sota la pell i la resta per fora. Salpebra'l per tot arreu. Talla la llimona per la meitat, posa-la a la cavitat i lliga les cuixes amb cordill.",
      "kontrol": "La pell s'ha mantingut sencera? La mantega s'ha repartit uniformement?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la safata",
      "anlatim": "Escalfa el forn a 200 °C. Escampa les patates i la ceba a la safata barrejades amb oli d'oliva i sal. Col·loca el pollastre al mig amb el pit cap amunt. Aboca l'aigua a la safata.",
      "kontrol": "El pollastre està al mig, sobre les verdures?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enforna",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Comprova la cocció",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar i trinxar",
@@ -6056,7 +6285,8 @@
      "kontrol": "Ensenya el tall del pit a la càmera: ha quedat sucós?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "L'aigua de neteja surt ben transparent?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Torra els pinyons",
      "anlatim": "Escalfa els olis a l'olla i torra els pinyons durant 1-2 minuts fins que agafin un color daurat.",
      "kontrol": "Els pinyons s'han daurat sense cremar-se?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix la ceba",
      "anlatim": "Afegeix la ceba picada ben fina i sofregeix-la durant 5 minuts fins que s'estovi i comenci a daurar-se.",
      "kontrol": "La ceba s'ha daurat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sofregeix l'arròs",
      "anlatim": "Afegeix l'arròs escorregut. Sofregeix-lo durant 3-4 minuts, fins que els grans es tornin translúcids i se separin.",
      "kontrol": "Els grans s'han tornat translúcids i no s'enganxen entre ells?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Afegeix les espècies i l'aigua",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa reposar",
@@ -6203,7 +6438,8 @@
      "kontrol": "L'arròs ha quedat solt? Ensenya-ho a la càmera.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cuina el farciment",
      "anlatim": "Amb la meitat de l'oli d'oliva, sofregeix els pinyons 1 minut i la ceba ben picada durant 8-10 minuts fins que s'estovi. Afegeix l'arròs rentat i remena 3 minuts. Afegeix les panses, les espècies, el sucre, la sal i 1 got d'aigua calenta; cou a foc lent durant 8-10 minuts fins que absorbeixi l'aigua. Retira del foc, afegeix les herbes fresques i deixa-ho refredar una mica.",
      "kontrol": "L'arròs ha absorbit l'aigua i ha quedat semicuit?",
      "hedef": "semicuit",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enrotlla",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Col·loca a l'olla",
      "anlatim": "Cobreix el fons de l'olla amb les fulles trencades. Col·loca els rotllets ben junts en cercles amb la vora de tancament cap avall. Ruixa amb la resta d'oli d'oliva i el suc de llimona, i col·loca les rodanxes de llimona per sobre.",
      "kontrol": "Els rotllets estan ben atapeïts i amb la vora cap avall?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa refredar",
      "anlatim": "Retira del foc i deixa-ho refredar a l'olla amb el plat a sobre. Serveix-ho fred.",
      "kontrol": "Col·loca els rotllets en un plat i ensenya'ls a la càmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Talla el codony",
      "anlatim": "Frega la pell dels codonys per treure la borrissol i renta'ls. Pela'ls, treu-ne el cor i lliga les llavors dins una gassa. Talla el codony a tires fines com llumins o ratlla'l gruixut. Posa'l en aigua amb llimona perquè no s'oxidi.",
      "kontrol": "Els trossos de codony són fins i uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fes bullir amb el sucre",
      "anlatim": "Posa el codony escorregut, l'aigua, el sucre i el saquet de gassa amb les llavors en una olla ampla. Remena a foc mitjà fins que el sucre es dissolgui. Retira l'escuma quan comenci a bullir.",
      "kontrol": "El sucre s'ha dissolt i has tret l'escuma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina a foc lent",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepara els pots",
      "anlatim": "Mentre es cou la melmelada, renta els pots amb aigua calenta i sabó. Encara humits, posa'ls al forn a 120 °C durant 15 minuts; bull les tapes durant 5 minuts.",
      "kontrol": "Els pots estan ben esterilitzats?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Comprova el punt",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posa en pots",
      "anlatim": "Omple els pots calents amb la melmelada calenta fins a 1 cm de la vora. Neteja les vores amb un drap net, tanca les tapes ben fort, gira els pots cap per avall i deixa'ls refredar.",
      "kontrol": "Les vores dels pots estan netes i les tapes ben tancades?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Talla les taronges",
      "anlatim": "Frega les taronges sota aigua tèbia amb un raspall. Sense pelar-les, talla-les a quarts i després a tires fines. Lliga les llavors dins d'un bolic de gassa.",
      "kontrol": "Les tires són fines i has separat les llavors?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Treu-ne l'amargor",
@@ -6545,7 +6794,8 @@
      "kontrol": "Has canviat l'aigua tres vegades i la pell s'ha estovat?",
      "hedef": "3 cops 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuina amb sucre",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepara els pots",
      "anlatim": "Mentre es cou la melmelada, renta els pots amb aigua calenta i sabó. Encara humits, posa'ls al forn a 120 °C durant 15 minuts; bull les tapes durant 5 minuts.",
      "kontrol": "Els pots estan esterilitzats?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Comprova el punt de cocció",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Envasa",
      "anlatim": "Omple els pots calents amb la melmelada calenta fins a deixar 1 cm de la vora. Neteja les vores, tanca bé les tapes, posa els pots cap per avall i deixa'ls refredar.",
      "kontrol": "Les vores dels pots han quedat netes i les tapes ben tancades?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Prepara el pot",
      "anlatim": "Renta el pot amb aigua calenta i sabó, escalda'l amb aigua bullent i deixa'l eixugar.",
-     "kontrol": "El pot és net i ben sec?"
+     "kontrol": "El pot és net i ben sec?",
+     "foto": true
     },
     {
      "baslik": "Talla la col",
      "anlatim": "Separa dues de les fulles exteriors i guarda-les per tapar-ho al final. Talla la col en quatre trossos, retira el tronc i talla-la en tires de 2-3 cm d'amplada. Talla la pastanaga a rodanxes i pela els alls.",
      "kontrol": "Has tret el tronc i les tires han quedat uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepara la salmorra",
      "anlatim": "Afegeix la sal gruixuda, el vinagre i el sucre a l'aigua bullida i refredada, i remena fins que la sal es dissolgui. No facis servir sal iodada; estovaria els confitats.",
-     "kontrol": "S'ha dissolt del tot la sal?"
+     "kontrol": "S'ha dissolt del tot la sal?",
+     "foto": true
     },
     {
      "baslik": "Premsa-ho al pot",
      "anlatim": "Posa la col, la pastanaga, l'all i la remolatxa al pot per capes, prement bé perquè no hi quedi cap bossa d'aire.",
      "kontrol": "El pot ha quedat ben atapeït, sense buits?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aboca-hi la salmorra",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixa-ho fermentar",
      "anlatim": "Tanca la tapa sense estrènyer del tot. Deixa-ho reposar en un lloc fosc a 18-22 °C durant 10-15 dies. Si els primers dies fa gas, obre i tanca la tapa ràpidament per alliberar-lo. Quan tingui el punt àcid desitjat, guarda-ho a la nevera.",
      "kontrol": "Has deixat el pot en un lloc fresc i fosc?",
-     "hedef": "10-15 dies"
+     "hedef": "10-15 dies",
+     "foto": true
     }
    ],
    "guvenlik": [

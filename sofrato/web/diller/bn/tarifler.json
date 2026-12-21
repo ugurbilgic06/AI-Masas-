@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "টমেটো রান্না করো",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ডিম যোগ করো",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করো",
@@ -278,13 +281,15 @@
      "baslik": "ডাল ধুয়ে নাও",
      "anlatim": "ডাল ছাঁকনিতে নিয়ে পানি পরিষ্কার না হওয়া পর্যন্ত ধুয়ে নাও। ভেতরে কোনো কাঁকর আছে কিনা দেখে নাও।",
      "kontrol": "পানি কি পরিষ্কার হয়ে এসেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সবজি কাটো",
      "anlatim": "পেঁয়াজ, গাজর ও আলু ডুমো করে কেটে নাও। পরে ব্লেন্ড করা হবে বলে নিখুঁত আকারের প্রয়োজন নেই, শুধু টুকরোগুলোর সাইজ কাছাকাছি রাখো।",
      "kontrol": "টুকরোগুলো কি মোটামুটি একই আকারের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ ভাজো",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ধিম আঁচে ফোটাও",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ব্লেন্ড করে নাও",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "স্বাদ ঠিক করো",
      "anlatim": "লবণ, গোলমরিচ গুঁড়ো আর জিরা গুঁড়ো দিয়ে স্বাদ ঠিক করে নাও। চাইলে আলাদা প্যানে মাখনে শুকনো মরিচ ফ্লেক্স ভেজে ওপরে ছড়িয়ে দিতে পারো। লেবু দিয়ে পরিবেশন করো।",
-     "kontrol": "স্বাদ দেখেছ কি, লবণ কি ঠিক আছে?"
+     "kontrol": "স্বাদ দেখেছ কি, লবণ কি ঠিক আছে?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "ওভেন গরম করো",
      "anlatim": "ওভেন ২০০ °সে.-এ প্রিহিট করো, ফ্যান ওভেন হলে ১৯০ °সে.। ট্রেতে বেকিং পেপার বিছিয়ে দাও।",
      "kontrol": "ওভেন অন করেছ কি, ট্রে কি তৈরি?",
-     "hedef": "২০০ °সে."
+     "hedef": "২০০ °সে.",
+     "foto": true
     },
     {
      "baslik": "মাছ প্রস্তুত করো",
      "anlatim": "মাছগুলো ঠান্ডা পানি দিয়ে ধুয়ে নাও, কাগজের তোয়ালে দিয়ে খুব ভালো করে শুকিয়ে নাও। ভেতরের অংশে লবণ, গোলমরিচ গুঁড়ো ও ওরেগানো ছিটিয়ে দাও।",
      "kontrol": "মাছ কি শুকনো? ভেতরের পর্দা ও রক্ত কি পরিষ্কার করা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সবজির স্তর সাজাও",
      "anlatim": "ট্রেতে পেঁয়াজের রিংগুলো সাজাও, ওপরে অলিভ অয়েল ছড়িয়ে দাও। চামড়ার দিকটি নিচে রেখে মাছগুলো পেঁয়াজের ওপর রাখো, ফাঁকে ফাঁকে টমেটো ও কাঁচামরিচ সাজিয়ে দাও।",
      "kontrol": "মাছের টুকরোগুলো একটার ওপর আরেকটা উঠে নেই তো, মাঝে ফাঁকা জায়গা আছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ওভেনে বেক করো",
      "anlatim": "ট্রেটি ওভেনের মাঝের র্যাকে রাখো এবং ২০ মিনিট বেক করো।",
      "kontrol": "ট্রে কি মাঝের র্যাকে আছে?",
      "hedef": "২০-২৫ মিনিট",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কিনা পরীক্ষা করো",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করো",
@@ -548,7 +562,8 @@
     {
      "baslik": "শুকনো উপকরণগুলো মেশান",
      "anlatim": "বোলে ময়দা, চিনি, বেকিং পাউডার ও লবণ একসাথে মিশিয়ে নিন।",
-     "kontrol": "কোনো দলা অবশিষ্ট নেই তো?"
+     "kontrol": "কোনো দলা অবশিষ্ট নেই তো?",
+     "foto": true
     },
     {
      "baslik": "ব্যাটার তৈরি করুন",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ব্যাটার রেস্টে রাখুন",
      "anlatim": "ব্যাটার ৫ মিনিট রেস্টে রাখুন। এই ফাঁকে প্যানটি মাঝারি-লো আঁচে গরম করে নিন।",
      "kontrol": "প্যান কি চুলার ওপর আছে, আঁচ কি মাঝারি-লো?",
      "hedef": "৫ মিনিট",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "প্রথম প্যানকেক ঢালুন",
@@ -584,7 +601,8 @@
      "baslik": "অন্য পিঠ ভাজুন",
      "anlatim": "উল্টানোর পর আরও ১ মিনিট রান্না করুন, তারপর প্লেটে তুলে নিন। বাকি ব্যাটার দিয়ে একইভাবে তৈরি করুন।",
      "kontrol": "দুই পিঠেই কি সোনালি রঙ এসেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -669,14 +687,16 @@
      "baslik": "ফুলকপি কেটে বেছে নিন",
      "anlatim": "পাতাগুলো ছাড়িয়ে ছোট ছোট টুকরো করে কেটে নিন। বড় টুকরোগুলো মাঝখান দিয়ে কেটে নিন, যাতে সবগুলোর আকার প্রায় একই রকম হয়। ধুয়ে পানি ঝরিয়ে নিন।",
      "kontrol": "টুকরোগুলো কি একই আকারের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ ভাজুন",
      "anlatim": "পেঁয়াজ কিউব করে কেটে নিন। হাঁড়িতে অলিভ অয়েল গরম করে মাঝারি আঁচে ৪-৫ মিনিট পেঁয়াজ হালকা গোলাপি হওয়া পর্যন্ত ভাজুন।",
      "kontrol": "পেঁয়াজ কি নরম ও হালকা গোলাপি হয়েছে, পুড়ে যায়নি তো?",
      "hedef": "৪-৫ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "টমেটো পেস্ট কষিয়ে নিন",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সবজি যোগ করুন",
      "anlatim": "ফুলকপি এবং কিউব করে কাটা আলু দিন, ২ মিনিট নেড়েচেড়ে মিশিয়ে নিন। লবণ, গোলমরিচ গুঁড়া ও চিলি ফ্লেক্স যোগ করুন।",
      "kontrol": "সবজিগুলো কি টমেটো পেস্টে ভালোভাবে মেখে গেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "কম আঁচে রান্না করুন",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কি না পরীক্ষা করুন",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "পানি কি শুকিয়ে এসেছে, চাল কি নরম হয়েছে?",
      "hedef": "১০ মিনিট",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "দুধ যোগ করুন",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ধিম আঁচে ফোটান",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "চিনি যোগ করুন",
      "anlatim": "চিনি দিয়ে নেড়েচেড়ে আরও ৫ মিনিট রান্না করুন।",
-     "kontrol": "চিনি গলে গেছে তো?"
+     "kontrol": "চিনি গলে গেছে তো?",
+     "foto": true
     },
     {
      "baslik": "ঘন করুন",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বাটিতে ঢেলে সাজান",
      "anlatim": "ভ্যানিলা যোগ করে চুলা থেকে নামিয়ে নিন। বাটিতে ঢেলে ঘরের তাপমাত্রায় ঠান্ডা করুন, তারপর ফ্রিজে রাখুন। দারুচিনি গুঁড়া ছিটিয়ে পরিবেশন করুন।",
-     "kontrol": "বাটিগুলো ক্যামেরায় দেখান।"
+     "kontrol": "বাটিগুলো ক্যামেরায় দেখান।",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "পানি ফুটিয়ে নাও",
      "anlatim": "একটি বড় পাত্রে পানি ফুটিয়ে তাতে লবণ দাও।",
      "kontrol": "পানি কি টগবগ করে ফুটছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সস ফেটিয়ে নাও",
      "anlatim": "একটি বাটিতে ডিমের কুসুম, আস্ত ডিম এবং বেশিরভাগ চিজ একসাথে ফেটিয়ে নাও। প্রচুর পরিমাণে গোলমরিচ গুঁড়ো মেশাও।",
      "kontrol": "ঘন এবং মসৃণ ক্রিমের মতো হয়েছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মাংস ভেজে নাও",
      "anlatim": "স্মোকড মাংস লম্বা ফাল্গি করে কেটে নাও। ঠাণ্ডা প্যানে দিয়ে মাঝারি আঁচে ৪-৫ মিনিট ভাজো, যতক্ষণ না চর্বি গলে এবং ধারগুলো মচমচে হয়ে আসে। চুলা বন্ধ করে দাও।",
      "kontrol": "ধারগুলো কি মচমচে হয়েছে, পুড়ে যায়নি তো?",
      "hedef": "৪-৫ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পাস্তা সেদ্ধ করো",
      "anlatim": "প্যাকেটের নির্দেশিত সময়ের চেয়ে ১ মিনিট কম সময় স্প্যাগেটি সেদ্ধ করো। পানি ঝরানোর আগে ১ কাপ পাস্তা সেদ্ধ পানি আলাদা করে তুলে রাখো।",
      "kontrol": "পাস্তা সেদ্ধ পানি তুলে রেখেছ কি?",
      "hedef": "প্যাকেটের সময় - ১ মিনিট",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "সস মিশিয়ে নাও",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করো",
@@ -1035,13 +1070,15 @@
      "kontrol": "মাংসের উপরিভাগ কি পুরোপুরি শুকনা?",
      "hedef": "কমপক্ষে ২০ মিনিট",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "প্যান গরম করো",
      "anlatim": "প্যানটি বেশি আঁচে খুব ভালো করে গরম করে তেল দাও। তেল কেঁপে উঠলে এবং হালকা ধোঁয়া উঠতে শুরু করলে প্যান তৈরি।",
      "kontrol": "তেল কি কেঁপে উঠছে এবং হালকা ধোঁয়া দেখা যাচ্ছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মাংস সিয়ার করো",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মাখন দিয়ে বেস্ট করো",
      "anlatim": "আঁচ মাঝারি করো। মাখন, রসুন এবং রোজমেরি যোগ করো। প্যানটি সামান্য কাত করে চামচ দিয়ে ফেনা ওঠা মাখন ১-২ মিনিট মাংসের ওপর ঢালতে থাকো।",
      "kontrol": "মাখনে কি ফেনা উঠছে অথচ পুড়ে যাচ্ছে না?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "তাপমাত্রা মাপো",
      "anlatim": "থার্মোমিটারটি মাংসের সবচেয়ে পুরু অংশের পাশ দিয়ে ঢুকিয়ে দাও। মিডিয়াম রেয়ারের জন্য ৫২-৫৫ °C, মিডিয়ামের জন্য ৫৭-৬০ °C, ওয়েল ডানের জন্য ৬৩ °C বা তার বেশি। পছন্দের তাপমাত্রায় পৌঁছালে প্যান থেকে নামিয়ে নাও।",
      "kontrol": "থার্মোমিটারে কত দেখাচ্ছে?",
      "hedef": "কাঙ্ক্ষিত °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "রেস্ট দাও এবং কাটো",
@@ -1073,7 +1113,8 @@
      "kontrol": "কাটা অংশটি ক্যামেরায় দেখাও।",
      "hedef": "৫ মিনিট",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "কফি ঠাণ্ডা করো",
      "anlatim": "কফি তৈরি করে পুরোপুরি ঠাণ্ডা করে নাও। গরম কফি বিস্কুট ভেঙে ফেলতে পারে।",
-     "kontrol": "কফি কি ঠাণ্ডা হয়েছে?"
+     "kontrol": "কফি কি ঠাণ্ডা হয়েছে?",
+     "foto": true
     },
     {
      "baslik": "ক্রিম ফেটিয়ে নাও",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মাস্কারপোনে মেশাও",
      "anlatim": "অন্য একটি বাটিতে মাস্কারপোনে ও আইসিং সুগার স্প্যাচুলা দিয়ে মসৃণ হওয়া পর্যন্ত মেশাও। ফেটানো ক্রিম দুইবারে আলতো হাতে ফোল্ড করে মেশাও, যেন বাতাস বের না হয়ে যায়।",
      "kontrol": "মিশ্রণটি কি মসৃণ ও হালকা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বিস্কুট ভিজিয়ে নাও",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "স্তর তৈরি করো",
      "anlatim": "উপরে ক্রিম দাও, এরপর আরও এক স্তর বিস্কুট এবং সবশেষে ক্রিম দিয়ে শেষ করো।",
      "kontrol": "স্তরগুলো কি সমান হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সেট হতে দাও",
      "anlatim": "ফ্রিজে কমপক্ষে ৪ ঘণ্টা রেখে ঠাণ্ডা করো। পরিবেশনের ঠিক আগে ছাঁকনি দিয়ে উপরে কোকো পাউডার ছিটিয়ে দাও।",
-     "kontrol": "গ্লাসগুলো ক্যামেরায় দেখাও।"
+     "kontrol": "গ্লাসগুলো ক্যামেরায় দেখাও।",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "ওভেন ১৭০ ডিগ্রি সেলসিয়াসে প্রিহিট করো। ডিম ও চিনি হালকা রঙ ও ফেনাযুক্ত না হওয়া পর্যন্ত ৪-৫ মিনিট ফেটিয়ে নাও।",
      "kontrol": "মিশ্রণটি কি হালকা রঙের এবং ফেনাযুক্ত হয়েছে?",
      "hedef": "৪-৫ মিনিট, হালকা রঙ",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "কেকের ব্যাটার তৈরি শেষ করো",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "কেক বেক করো",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মহলেবি রান্না করো",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "কেক ভেজাও এবং মহলেবি ঢালো",
      "anlatim": "হালকা গরম কেক বেকিং ডিশেই রাখো, ওপরে চামচ দিয়ে সমানভাবে ঠান্ডা দুধ ছড়িয়ে দাও। গরম মহলেবি সাথে সাথে ওপরে ঢেলে স্প্যাটুলা দিয়ে সমান করে দাও।",
      "kontrol": "কেক কি সব জায়গায় ভিজেছে, মহলেবি কি সমান হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "গানাশ তৈরি করো",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "গানাশ ঢালো এবং সেট হতে দাও",
@@ -1593,12 +1646,14 @@
      "baslik": "মুরগি কাটো এবং কোট করো",
      "anlatim": "মুরগির মাংস ২-৩ সেমি কিউব করে কেটে টিস্যু পেপার দিয়ে শুকিয়ে নাও। লবণ, গোলমরিচ এবং কর্নস্টার্চ দিয়ে প্রতিটি টুকরোয় পাতলা আস্তরণ না পড়া পর্যন্ত মেখে নাও।",
      "kontrol": "প্রতিটি টুকরোয় কি পাতলা ও সমান আস্তরণ পড়েছে, কোনো শুকনো স্টার্চের দলা অবশিষ্ট আছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সস তৈরি করো",
      "anlatim": "একটি বাটিতে মধু, সয়া সস, ভিনেগার, রসুন এবং পানি মিশিয়ে নাও।",
-     "kontrol": "মধু কি গলে গেছে, সস কি মসৃণ ও তরল হয়েছে?"
+     "kontrol": "মধু কি গলে গেছে, সস কি মসৃণ ও তরল হয়েছে?",
+     "foto": true
     },
     {
      "baslik": "মুরগি ভেজে নাও",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কিনা পরীক্ষা করো",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সস দিয়ে চকচকে করো",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "তিল দিয়ে পরিবেশন করো",
@@ -1733,7 +1791,8 @@
      "kontrol": "চাল নরম হয়েছে তো, কিন্তু গলে জাও হয়ে যায়নি তো?",
      "hedef": "১০-১২ মিনিট",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "কিমার অর্ধেকটা ভেজে নাও",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মিশ্রণটি মাখো",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "শেপ দাও",
      "anlatim": "হাত ভিজিয়ে নিয়ে ডিমের আকারের মতো অংশ নাও। ডিম্বাকৃতির এবং সামান্য চ্যাপ্টা, প্রায় ২ সেমি পুরু করে শেপ দাও।",
      "kontrol": "কোফতাগুলো কি একই আকার ও সমান পুরু হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ময়দা ও ডিমে জড়াও",
      "anlatim": "বাকি ২টি ডিম সামান্য লবণ দিয়ে ফেটিয়ে নাও। কোফতাগুলো প্রথমে ময়দায় গড়িয়ে নাও, তারপর ডিমে চুবিয়ে বাড়তি ডিম ঝরিয়ে নাও।",
      "kontrol": "কোটিং কি পাতলা এবং সমান হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ভেজে নাও",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কি না দেখে নাও",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "খামির মেশাও",
      "anlatim": "ময়দা, লবণ ও ২ চামচ অলিভ অয়েল যোগ করো। কোনো শুকনো ময়দা না থাকা পর্যন্ত চামচ দিয়ে মেশাও। মাখার কোনো প্রয়োজন নেই; খামিরটি নরম ও চটচটে হবে।",
      "kontrol": "শুকনো ময়দা রয়ে গেছে কি? খামির কি নরম ও চটচটে হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "খামির ফুলতে দাও",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ট্রেতে ছড়িয়ে দাও",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "আঙুল দিয়ে গর্ত করো",
      "anlatim": "আঙুলের ডগা তেলে ডুবিয়ে পুরো খামিরের নিচে পর্যন্ত ছোট ছোট গর্ত করে নাও। বাকি তেল ওপরে ছড়িয়ে দাও, তারপর কালোজিরা ও তিল ছিটিয়ে দাও।",
      "kontrol": "গর্তগুলো কি পুরো পৃষ্ঠে সমানভাবে পড়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করো",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ঠান্ডা করো ও কাটো",
@@ -1932,7 +2003,8 @@
      "kontrol": "কাটা অংশটি ক্যামেরায় দেখাও: ভেতরের অংশ কি ফাঁপা ও নরম?",
      "hedef": "১০ মিনিট",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ ও মরিচ ভাজো",
      "anlatim": "হাঁড়িতে তেল ও মাখন গরম করো। কুচানো পেঁয়াজ ৪-৫ মিনিট ভাজো, তারপর কাটা মরিচ দিয়ে আরও ২ মিনিট নেড়ে নাও।",
      "kontrol": "পেঁয়াজ কি সোনালি হয়েছে, পুড়ে তো যায়নি?",
      "hedef": "৪-৫ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেস্ট কষিয়ে নাও",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "শিম ও পানি দাও",
      "anlatim": "শিম দিয়ে ভালো করে মিশিয়ে নাও। গরম পানি যোগ করো; পানি যেন শিমের অন্তত দুই আঙুল ওপরে থাকে। লবণ এখনই দেবে না, দিলে শিম শক্ত হয়ে যাবে।",
      "kontrol": "পানি কি শিমের চেয়ে দুই আঙুল উপরে আছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "কম আঁচে রান্না করো",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "লবণ ও ঝোল ঠিক করো",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "দমে রাখো",
@@ -2163,26 +2241,30 @@
      "baslik": "শিম বেছে নিন",
      "anlatim": "আঁশ ও দুই পাশ কেটে পরিষ্কার করে নিন। ২-৩ টুকরো করুন বা লম্বালম্বি অর্ধেক করে কেটে ধুয়ে নিন।",
      "kontrol": "দুপাশ ও আঁশগুলো কি পরিষ্কার করা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ নরম করে নিন",
      "anlatim": "হাঁড়িতে অলিভ অয়েল দিয়ে অর্ধেক চাঁদের আকারে কাটা পেঁয়াজগুলো ৩-৪ মিনিট ভাজুন, যেন রঙ না বদলায় কিন্তু নরম হয়।",
      "kontrol": "পেঁয়াজ কি নরম হয়েছে, লালচে হয়নি তো?",
      "hedef": "৩-৪ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "শিম সাঁতলে নিন",
      "anlatim": "শিম যোগ করুন এবং ৩-৪ মিনিট নাড়াচাড়া করুন; রঙ উজ্জ্বল সবুজ হয়ে ওঠা পর্যন্ত ভাজুন।",
      "kontrol": "শিমের রঙ কি উজ্জ্বল হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "টমেটো যোগ করুন",
      "anlatim": "গ্রেট করা টমেটো, চিনি, লবণ ও গরম পানি যোগ করুন। পানি শিমের অর্ধেক স্তর পর্যন্ত হওয়া উচিত, এর বেশি প্রয়োজন নেই।",
      "kontrol": "পানি কি শিমের অর্ধেক স্তর পর্যন্ত উঠেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ধিম আঁচে রান্না করুন",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ঠান্ডা হতে দিন",
      "anlatim": "শিম নরম হয়ে এলে চুলা বন্ধ করে দিন। ঢাকনা লাগানো অবস্থায় হাঁড়িটি ঘরের তাপমাত্রায় ঠান্ডা হতে দিন। অলিভ অয়েলের পদ হালকা গরম বা ঠান্ডা অবস্থাতেই খাওয়া হয়।",
      "kontrol": "শিম কি নরম কিন্তু অটুট আছে? ক্যামেরায় দেখান।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "সস তৈরি করুন",
      "anlatim": "ওভেন ২০০ °C তাপমাত্রায় প্রিহিট করুন। একটি বড় বাটিতে অলিভ অয়েল, টমেটো পেস্ট, রসুন, মশলা এবং লবণ একসাথে মিশিয়ে নিন।",
-     "kontrol": "সসটি কি মসৃণ হয়েছে?"
+     "kontrol": "সসটি কি মসৃণ হয়েছে?",
+     "foto": true
     },
     {
      "baslik": "চিকেন ম্যারিনেট করুন",
      "anlatim": "ড্রামস্টিকগুলো পেপার টাওয়েল দিয়ে মুছে শুকিয়ে নিন, তারপর সসের অর্ধেক অংশ দিয়ে ভালোভাবে মেখে নিন।",
      "kontrol": "প্রতিটি ড্রামস্টিকে কি সস ভালোভাবে লেগেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সবজি কাটুন",
      "anlatim": "আলুগুলো ওয়েজেস বা ফালির মতো করে কাটুন, এবং পেঁয়াজ ও ক্যাপসিকাম বড় টুকরো করে কাটুন। বাকি সসের সাথে এগুলো মেখে নিন।",
      "kontrol": "আলুর টুকরোগুলো কি সমান পুরুত্বের?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ট্রেইয়ে সাজিয়ে নিন",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কিনা পরীক্ষা করুন",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "দই প্রস্তুত করুন",
      "anlatim": "দইয়ের সাথে থেঁতো করা রসুন ও এক চিমটি লবণ ফেটিয়ে নিন এবং দুটি প্লেটে সমানভাবে ছড়িয়ে দিন। দই যেন অতিরিক্ত ঠান্ডা না থাকে; ঘরের তাপমাত্রার হতে হবে।",
-     "kontrol": "দই কি মসৃণ হয়েছে এবং প্লেটে সুন্দরভাবে ছড়িয়ে দেওয়া গেছে?"
+     "kontrol": "দই কি মসৃণ হয়েছে এবং প্লেটে সুন্দরভাবে ছড়িয়ে দেওয়া গেছে?",
+     "foto": true
     },
     {
      "baslik": "পানি প্রস্তুত করুন",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ডিম বাটিতে ভাঙুন",
      "anlatim": "প্রতিটি ডিম আলাদা ছোট বাটিতে ভেঙে নিন। মিহি ছাঁকনি দিয়ে ছেঁকে নিলে ডিমের পাতলা জলীয় অংশ আলাদা হয়ে ডিমের আকার সুন্দর গোল থাকে।",
      "kontrol": "কুসুম কি আস্ত আছে, খোসার টুকরো পড়েনি তো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ডিম পোচ করুন",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পানি ঝরিয়ে পরিবেশন প্লেটে রাখুন",
      "anlatim": "ছিদ্রযুক্ত চামচ দিয়ে ডিমটি তুলে নিন, এক সেকেন্ড পেপার টাওয়েলে ঠেকিয়ে অতিরিক্ত পানি শুকিয়ে নিন। এরপর প্রস্তুত করা দইয়ের ওপর রাখুন।",
      "kontrol": "ডিমের পানি কি প্লেটে গড়িয়ে পড়েনি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মাখন গরম করুন",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ডো মেখে নিন",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "খামির ফুলতে দিন",
@@ -2596,7 +2694,8 @@
      "kontrol": "ডো কি ফুলে দ্বিগুণ হয়েছে?",
      "hedef": "দ্বিগুণ আকার, ৪৫-৬০ মিনিট",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "লেচি কাটুন",
@@ -2604,7 +2703,8 @@
      "kontrol": "লেচিগুলো কি একই আকারের হয়েছে?",
      "hedef": "১০ মিনিট",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "তেল গরম করুন",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বেলে ভাজুন",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "তেল ঝরিয়ে পরিবেশন করুন",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "শিরার মিশ্রণ গরম করুন",
      "anlatim": "একটি ছোট সসপ্যানে দুধ, জল ও চিনি দিয়ে চিনি গলে যাওয়া পর্যন্ত গরম করুন। ফুটে উঠলে আঁচ একদম কমিয়ে রাখুন, যেন গরম থাকে।",
-     "kontrol": "চিনি কি গলে গেছে এবং শিরাটি কি গরম আছে?"
+     "kontrol": "চিনি কি গলে গেছে এবং শিরাটি কি গরম আছে?",
+     "foto": true
     },
     {
      "baslik": "বাদাম ভাজুন",
      "anlatim": "বড় সসপ্যানে মাখন গলিয়ে নিন, তারপর বাদাম দিয়ে ১-২ মিনিট হালকা বাদামি হওয়া পর্যন্ত ভাজুন।",
      "kontrol": "বাদাম কি হালকা বাদামি হয়েছে, পুড়ে তো যায়নি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সুজি ভাজুন",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "শিরা ঢালুন",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "রস শুকিয়ে নিন",
      "anlatim": "নাড়তে নাড়তে ২-৩ মিনিট রান্না করুন, যতক্ষণ না হালুয়া পুরো শিরা টেনে নেয় এবং পাত্রের গা ছেড়ে আসে। চুলো বন্ধ করুন।",
      "kontrol": "হালুয়া কি পাত্রের ধার ছেড়ে আসছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "দমে রাখুন",
@@ -2756,7 +2863,8 @@
      "kontrol": "হালুয়া কি ঝরঝরে হয়েছে? ক্যামেরায় দেখান।",
      "hedef": "১০-১৫ মিনিট",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "মোল্ড প্রস্তুত করুন",
      "anlatim": "ওভেন ২২০ °সে তাপমাত্রায় উপর-নিচ হিটিং মোডে প্রিহিট করুন। বেকিং পেপার ভিজিয়ে চিপে নিন, তারপর কুঁচকানো অবস্থায় মোল্ডে বসান; কিনারা দিয়ে যেন ৫ সেমি বাইরে বেরিয়ে থাকে।",
      "kontrol": "পেপার কি মোল্ডের তলা ও কিনারাগুলো পুরোপুরি ঢেকেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চিজ ও চিনি মেশান",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "একে একে ডিম মেশান",
      "anlatim": "একটি করে ডিম যোগ করুন; প্রতিটির পর শুধু মিশে যাওয়া পর্যন্ত বিট করুন। অতিরিক্ত ফেটিয়ে ফেনা তুলবেন না।",
      "kontrol": "মিশ্রণটি কি মসৃণ হয়েছে, ফেনা ছাড়া?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ক্রিম ও ময়দা যোগ করুন",
      "anlatim": "ক্রিম ঢেলে দিন। ময়দা ও ভ্যানিলা চেলে যোগ করুন এবং কম গতিতে মেশান। ব্যাটারটি তরল ও পাতলা হবে।",
      "kontrol": "ব্যাটার কি তরল এবং মসৃণ হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ঠান্ডা করে সেট করুন",
      "anlatim": "ওভেন থেকে বের করে মোল্ডেই ঘরের স্বাভাবিক তাপমাত্রায় ঠান্ডা হতে দিন; মাঝখানটা কিছুটা বসে যাবে, এটা স্বাভাবিক। এরপর অন্তত ৪ ঘণ্টা ফ্রিজে রেখে ঠান্ডা করুন।",
      "kontrol": "কেক কি স্বাভাবিক তাপমাত্রায় এসেছে? ক্যামেরায় দেখান।",
      "hedef": "১-২ ঘণ্টা ঘরে, ৪ ঘণ্টা ফ্রিজে",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পুডিং ঠান্ডা করুন",
      "anlatim": "পুডিং একটি বাটিতে ঢেলে নিন এবং বাটিটি বরফজলের ওপর বসান। মাঝে মাঝে নেড়ে ১৫-২০ মিনিটে পুরোপুরি ঠান্ডা করে নিন; গরম পুডিং ক্রিম গলিয়ে ফেলবে।",
      "kontrol": "পুডিং কি পুরোপুরি ঠান্ডা হয়েছে?",
      "hedef": "১৫-২০ মিনিট",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "ক্রিম বিট করুন",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "একসাথে মেশান",
      "anlatim": "ঠান্ডা পুডিং ফেটিয়ে মসৃণ করে নিন। বিট করা ক্রিম স্প্যাচুলা দিয়ে ২-৩ বারে আলতো হাতে মিশিয়ে নিন, যেন ক্রিমের ফোলা ভাব নষ্ট না হয়।",
      "kontrol": "ক্রিম কি হালকা ও মসৃণ হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "গ্লাসে লেয়ার তৈরি করুন",
      "anlatim": "একটি ব্যাগে বিস্কুট গুঁড়ো করে নিন। গ্লাসে পর্যায়ক্রমে বিস্কুট গুঁড়ো, ক্রিম, কলার টুকরো এবং আবার ক্রিম দিন। সবশেষে ওপরে বিস্কুটের গুঁড়ো ও কলা সাজিয়ে দিন।",
      "kontrol": "লেয়ারগুলো কি পরিপাটি হয়েছে? একটি গ্লাস ক্যামেরায় দেখান।",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সেট হতে দিন",
      "anlatim": "গ্লাসগুলো ফ্রিজে কমপক্ষে ২ ঘণ্টা রেখে সেট হতে দিন, এরপর ঠান্ডা ঠান্ডা পরিবেশন করুন।",
      "kontrol": "গ্লাসগুলো ফ্রিজে রেখেছেন কি?",
-     "hedef": "কমপক্ষে ২ ঘণ্টা ফ্রিজে"
+     "hedef": "কমপক্ষে ২ ঘণ্টা ফ্রিজে",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "বেগুনের খোসা কি স্ট্রাইপ করে ছাড়ানো হয়েছে, ভালো করে মোছা হয়েছে কি?",
      "hedef": "২০ মিনিট লবণ জলে",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেগুন ভেজে নিন",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পুরের কিমা রান্না করুন",
      "anlatim": "আরেকটি প্যানে কুচানো পেঁয়াজ ৩-৪ মিনিট ভাজুন। কিমা যোগ করুন এবং জল শুকিয়ে যাওয়া পর্যন্ত ৫-৬ মিনিট রান্না করুন। রসুন, ২টি মরিচ কুচি, ১ চামচ টমেটো পেস্ট, কিউব করে কাটা টমেটো, লবণ ও গোলমরিচ গুঁড়ো দিয়ে ৩-৪ মিনিট রান্না করুন। সবশেষে ধনেপাতা মিশিয়ে নিন।",
      "kontrol": "কিমার জল কি পুরোপুরি টেনে গেছে, পুর যেন বেশি ভেজা না থাকে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেগুনে পুর ভরুন",
      "anlatim": "ওভেন ১৯০ ডিগ্রি সেলসিয়াসে প্রিহিট করুন। বেগুনগুলো বেকিং ট্রেতে সাজিয়ে নিন, মাঝখান দিয়ে লম্বালম্বি চিরে চামচ দিয়ে ফাঁক করে নৌকার মতো আকৃতি দিন। পুর ভরে ওপরে টমেটোর টুকরো ও মরিচ সাজিয়ে দিন।",
      "kontrol": "বেগুনগুলো কি নৌকার মতো খোলা হয়েছে, পুর কি সমানভাবে ভরা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সস দিয়ে বেক করুন",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "রেস্ট করতে দিন",
      "anlatim": "ওভেন থেকে বের করে ১০ মিনিট রেস্ট করতে দিন। পোলাও এবং জাজিকের (শসার রায়তা) সাথে পরিবেশন করুন।",
      "kontrol": "ট্রেটি ক্যামেরায় দেখান।",
      "hedef": "১০ মিনিট",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ, টমেটো পেস্ট ও টমেটো দিন",
      "anlatim": "কুচানো পেঁয়াজ ও মরিচ দিন, ৪-৫ মিনিট সাঁতলে নিন। টমেটো পেস্ট দিয়ে ১ মিনিট ভাজুন, তারপর গ্রেট করা টমেটো যোগ করুন।",
      "kontrol": "পেঁয়াজ নরম হয়েছে কি, টমেটো পেস্টের কাঁচা গন্ধ গেছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মাংস সেদ্ধ করুন",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বেগুন পুড়িয়ে নিন",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বেগুন পরিষ্কার করুন",
      "anlatim": "বেগুনগুলো ঢাকনাযুক্ত পাত্রে ৫ মিনিট রেখে ভাপিয়ে নিন, তারপর খোসা ছাড়িয়ে নিন। ভেতরের অংশ লেবুর রসে মেশানো জলে রাখুন যেন কালো না হয়ে যায়। এরপর অতিরিক্ত জল ভালো করে চিপে নিয়ে ছুরি দিয়ে মিহি করে কেটে নিন।",
      "kontrol": "পোড়া খোসার টুকরো কি রয়ে গেছে, জল ভালো করে চিপে নেওয়া হয়েছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেগুনের পিউরি তৈরি করুন",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বিশ্রামে রাখুন, পুর তৈরি করুন",
      "anlatim": "ডো-টি ক্লিং ফিল্মে মুড়ে ৩০ মিনিট রেখে দিন। এই ফাঁকে কিমার সাথে পেঁয়াজ, নুন ও গোলমরিচ মিশিয়ে মেখে নিন।",
      "kontrol": "ভিতরের পুর কি মাখা হয়েছে?",
      "hedef": "৩০ মিনিট",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "ডো বেলে নিন",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "কাটুন এবং পুর ভরুন",
      "anlatim": "বেলা রুটিটি ২x২ সেমি চৌকো টুকরো করে কাটুন। প্রতিটি টুকরোর মাঝে ছোলার দানার চেয়ে ছোট এক চিমটি পুর রাখুন।",
      "kontrol": "চৌকো টুকরোগুলো কি সমান এবং পুর কি পরিমিত আছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পুঁটলির মতো বন্ধ করুন",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ করুন",
@@ -3511,7 +3648,8 @@
      "kontrol": "একটি মান্তি চেখে দেখুন: ময়দার অংশ কি নরম হয়েছে, ভিতরের পুর কি সেদ্ধ?",
      "hedef": "৮-১০ মিনিট",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সস দিয়ে পরিবেশন করুন",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বুলগুর মেশান",
      "anlatim": "আঁচ বন্ধ করে দিন। গরম ডালে বুলগুর ভালো করে মিশিয়ে নিন, তারপর ঢাকা দিয়ে ২০ মিনিট ভাপে নরম হতে দিন।",
      "kontrol": "বুলগুর কি ডালের সাথে ভালোভাবে মিশেছে?",
      "hedef": "২০ মিনিট",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ সাঁতলান",
      "anlatim": "অলিভ অয়েলে কুচানো পেঁয়াজ ৫-৬ মিনিট হালকা সোনালি হওয়া পর্যন্ত ভাজুন। টমেটো ও পেপার পেস্ট দিয়ে আরও ১-২ মিনিট কষিয়ে নিন।",
      "kontrol": "পেঁয়াজ কি নরম ও সোনালি হয়েছে, পেস্ট কি তেলের সাথে মিশেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মেখে নিন",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "আকার দিন",
      "anlatim": "হাত সামান্য ভিজিয়ে নিন। আখরোটের আকারের অংশ নিয়ে হাতের তালুতে চেপে আঙুলের ছাপযুক্ত লম্বাটে কোফতার আকার দিন।",
      "kontrol": "সব কোফতা কি একই আকারের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "স্টক গরম রাখুন",
      "anlatim": "একটি ছোট সসপ্যানে সবজির স্টক ফুটিয়ে নিন, তারপর একদম নিভু আঁচে গরম রাখুন।",
-     "kontrol": "স্টক কি গরম আছে?"
+     "kontrol": "স্টক কি গরম আছে?",
+     "foto": true
     },
     {
      "baslik": "মাশরুম ভাজুন",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ ও চাল সাঁতলান",
      "anlatim": "একই প্যানে ১ চামচ মাখনে কুচানো পেঁয়াজ ৩ মিনিট নরম করে ভাজুন, রসুন দিন। চাল দিয়ে দিন এবং চালের দানাগুলো চকচকে হয়ে কিনারাগুলো প্রায় স্বচ্ছ হওয়া পর্যন্ত ১-২ মিনিট ভাজুন।",
      "kontrol": "চালের দানাগুলো কি চকচকে এবং কিনারাগুলো হালকা স্বচ্ছ হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ওয়াইন টানিয়ে নিন",
      "anlatim": "ওয়াইন ঢেলে দিন এবং পুরোপুরি বাষ্পীভূত না হওয়া পর্যন্ত নাড়তে থাকুন। ওয়াইন ব্যবহার না করলে এই ধাপটি বাদ দিন।",
-     "kontrol": "ওয়াইন কি পুরোপুরি শুকিয়ে গেছে?"
+     "kontrol": "ওয়াইন কি পুরোপুরি শুকিয়ে গেছে?",
+     "foto": true
     },
     {
      "baslik": "হাতা হাতা করে স্টক দিয়ে রান্না করুন",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "টেক্সচার পরীক্ষা করুন",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মাখন ও পারমেসান মিশিয়ে ফিনিশিং দিন",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সস মিশিয়ে নিন",
      "anlatim": "তেঁতুল, ফিশ সস, চিনি, চিলি ফ্লেক্স এবং ২ চামচ পানি চিনি গলে যাওয়া পর্যন্ত একসাথে মিশিয়ে নিন।",
-     "kontrol": "চিনি কি গলে গেছে? টক, মিষ্টি এবং নোনতা স্বাদের ভারসাম্য ঠিক আছে তো?"
+     "kontrol": "চিনি কি গলে গেছে? টক, মিষ্টি এবং নোনতা স্বাদের ভারসাম্য ঠিক আছে তো?",
+     "foto": true
     },
     {
      "baslik": "চিকেন সাঁতলে নিন",
      "anlatim": "প্যানটি চড়া আঁচে ভালো করে গরম করে ২ চামচ তেল দিন। চিকেনের পাতলা স্ট্রিপগুলো নেড়েচেড়ে ৪-৫ মিনিট রান্না করুন। শেষ ৩০ সেকেন্ডে রসুন যোগ করুন।",
      "kontrol": "চিকেন কি সবদিক থেকে সাদা হয়ে এসেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ডিম রান্না করুন",
      "anlatim": "চিকেন একপাশে সরিয়ে রাখুন। খালি জায়গায় ১ চামচ তেল দিয়ে ডিম ভেঙে দিন। ৩০ সেকেন্ড অপেক্ষা করুন, তারপর নেড়েচেড়ে স্ক্র্যাম্বল করে নিন।",
      "kontrol": "ডিম কি জমে গেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "নুডলস এবং সস যোগ করুন",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "স্প্রাউট এবং বাদাম দিয়ে পরিবেশন করুন",
@@ -4119,7 +4273,8 @@
      "kontrol": "চিকেনের সব অংশে কি ম্যারিনেড ভালো করে লেগেছে?",
      "hedef": "কমপক্ষে ৩০ মিনিট",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চিকেন ভেজে নিন",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ, রসুন ও আদা",
      "anlatim": "একই প্যানে ২ চামচ তেল যোগ করুন। মিহি কুচানো পেঁয়াজ ৬-৮ মিনিট সোনালি-বাদামি হওয়া পর্যন্ত ভাজুন। রসুন ও আদা দিয়ে ১ মিনিট নেড়ে নিন।",
      "kontrol": "পেঁয়াজের রং কি গাঢ় সোনালি হয়েছে, রসুন পুড়ে যায়নি তো?",
      "hedef": "৬-৮ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "গ্রেভি রান্না করুন",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "চিকেন গ্রেভিতে সেদ্ধ করুন",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -4262,7 +4421,8 @@
      "baslik": "মাছ শুকিয়ে নিন",
      "anlatim": "ছুরির পেছনের অংশ দিয়ে চামড়ার ওপর টেনে অতিরিক্ত পানি বের করে নিন। কাগজের তোয়ালে দিয়ে ফিলের দুই পাশ ভালো করে মুছে শুকিয়ে নিন। চামড়ার ওপর ৩-৪টি অগভীর দাগ কাটুন, মাংস যেন না কাটে। লবণ ছিটিয়ে দিন।",
      "kontrol": "চামড়া কি একদম শুকনা, দাগগুলো কি কেবল চামড়াতেই কেটেছেন?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সসের বেস কমিয়ে আনুন",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মাখন দিয়ে সস বাঁধুন",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "প্যান গরম করুন",
      "anlatim": "মাঝারি-উচ্চ আঁচে প্যান গরম করুন, তেল দিন। তেলে হালকা ঢেউ খেললে বুঝবেন তৈরি।",
      "kontrol": "তেলে কি ঢেউ খেলছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চামড়ার দিকটি ভাজুন",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "উল্টে শেষ করুন",
      "anlatim": "উল্টে দিন, মাংসের দিকটি ৩০-৬০ সেকেন্ড রান্না করুন। সবচেয়ে পুরু অংশের তাপমাত্রা ৬০-৬৩ °সে হতে হবে; মাছ অস্বচ্ছ হবে এবং কাঁটাচামচ দিয়ে সহজেই খুলে আসবে।",
      "kontrol": "মাছ কি অস্বচ্ছ হয়েছে, কাঁটাচামচ দিয়ে সহজেই আলাদা করা যাচ্ছে?",
      "hedef": "৬০-৬৩ °সে",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "প্লেটে সাজান",
@@ -4406,7 +4571,8 @@
      "kontrol": "দাগগুলো কি শুধু চামড়াতেই পড়েছে, মাংস তো কাটেনি?",
      "hedef": "২০ মিনিট",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ঠান্ডা প্যানে চামড়ার চর্বি গলিয়ে নিন",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মাংসের দিকটি রান্না করুন",
      "anlatim": "উল্টে দিন এবং মাংসের দিকটি ২-৩ মিনিট রান্না করুন। থার্মোমিটারটি সবচেয়ে পুরু অংশে পাশ থেকে ঢুকিয়ে দেখুন: ৫৪-৫৭ °C হলে গোলাপি (মিডিয়াম), ৬৫ °C বা তার বেশি হলে সম্পূর্ণ সিদ্ধ।",
      "kontrol": "থার্মোমিটারে কত তাপমাত্রা দেখাচ্ছে?",
      "hedef": "কাঙ্ক্ষিত °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বিশ্রামে রাখুন",
      "anlatim": "হাঁসের মাংস একটি প্লেটে তুলে নিন, চামড়ার দিক উপরে রেখে ৮ মিনিট বিশ্রামে রাখুন।",
      "kontrol": "মাংস কি বিশ্রামে রাখা হয়েছে?",
      "hedef": "৮ মিনিট",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "অরেঞ্জ সস তৈরি করুন",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "স্লাইস করুন এবং পরিবেশন করুন",
@@ -4552,7 +4722,8 @@
      "baslik": "মোল্ড প্রস্তুত করুন",
      "anlatim": "ওভেন ২০০ °C তাপমাত্রায় প্রিহিট করুন। মোল্ডগুলোতে মাখন মেখে কোকো পাউডার ছিটিয়ে দিন, অতিরিক্ত কোকো ঝেড়ে ফেলে দিন।",
      "kontrol": "মোল্ডের সর্বত্র কি মাখন ও কোকো লেগেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চকোলেট গলিয়ে নিন",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ডিম ও চিনি ফেটিয়ে নিন",
      "anlatim": "ডিম, কুসুম, চিনি ও লবণ একসাথে ৩-৪ মিনিট ফেটান, যতক্ষণ না মিশ্রণটি হালকা রঙের ও ফোমযুক্ত হয়ে ওঠে।",
      "kontrol": "মিশ্রণটি কি হালকা রঙের এবং ঘন ফোমের মতো হয়েছে?",
      "hedef": "৩-৪ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সব একসাথে মেশান",
      "anlatim": "হালকা গরম চকোলেট ডিমের মিশ্রণে ঢেলে দিন। চালনি দিয়ে ময়দা চেলে দিন এবং আলতো হাতে মিশিয়ে নিন যাতে ফোম বসে না যায়। মোল্ডের চার ভাগের তিন ভাগ পর্যন্ত ব্যাটার ভরুন।",
      "kontrol": "ব্যাটার কি মসৃণ হয়েছে এবং মোল্ডগুলোতে কি সমানভাবে ভরা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মোল্ড থেকে বের করুন",
      "anlatim": "১ মিনিট অপেক্ষা করুন। ছুরির ডগা দিয়ে কিনারার চারপাশ আলগা করে নিন, ওপরে একটি প্লেট রেখে উল্টে দিন। সাথে সাথে আইসক্রিম দিয়ে পরিবেশন করুন।",
      "kontrol": "সুফলে কি ভেঙে না গিয়ে অক্ষত বের হয়েছে? মাঝখানটা কেটে গলিত চকোলেট দেখান।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ফার্মেন্ট হতে দিন",
      "anlatim": "তেল মাখানো বাটিতে ডো রেখে ঢেকে দিন এবং কোনো উষ্ণ জায়গায় ৬০-৯০ মিনিট রেখে দ্বিগুণ ফুলতে দিন।",
      "kontrol": "ডো কি ফুলে দ্বিগুণ হয়েছে?",
      "hedef": "৬০-৯০ মিনিট",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "সস তৈরি করুন",
      "anlatim": "টমেটোর সাথে গ্রেট করা রসুন, লবণ, অরিগ্যানো এবং ১ চামচ অলিভ অয়েল মিশিয়ে নিন। এটি রান্না করার প্রয়োজন নেই।",
-     "kontrol": "সস কি খুব বেশি পাতলা? অতিরিক্ত পানি থাকলে তা ছেঁকে ফেলে দিন।"
+     "kontrol": "সস কি খুব বেশি পাতলা? অতিরিক্ত পানি থাকলে তা ছেঁকে ফেলে দিন।",
+     "foto": true
     },
     {
      "baslik": "ওভেন এবং ডো প্রস্তুত করুন",
      "anlatim": "ওভেন সর্বোচ্চ তাপে (২৫০-২৭৫ °C) চালু করুন এবং ভেতরে ট্রে রেখে ২০-৩০ মিনিট গরম হতে দিন। এই ফাঁকে ডো-টিকে দুই ভাগে ভাগ করে বল তৈরি করে ১৫ মিনিট রেখে দিন।",
      "kontrol": "ওভেন ও ট্রে কি অন্তত ২০ মিনিট ধরে গরম হচ্ছে?",
      "hedef": "২৫০-২৭৫ °C, ২০-৩০ মিনিট",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "ডো বেলুন",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "টপিংস সাজান",
      "anlatim": "ডো ময়দা মাখানো পার্চমেন্ট পেপারের ওপর নিন। পাতলা করে ৩-৪ চামচ সস ছড়িয়ে দিন এবং মোজারেলা চিজ ছিঁড়ে ছিটিয়ে দিন। পরিমিত পরিমাণে দেবেন: বেশি টপিংস দিলে পিৎজা ভিজে নরম হয়ে যাবে।",
      "kontrol": "সস কি পাতলা করে দেওয়া হয়েছে এবং কিনারায় যেন না পৌঁছায়? টপিংস কি পরিমিত?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "উপরে কি ফেনা তৈরি হয়েছে?",
      "hedef": "৫ মিনিট",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ডো মেখে নিন",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ফার্মেন্ট হতে দিন",
      "anlatim": "উপরে ঢাকনা দিয়ে কোনো গরম জায়গায় ডো ফুলে দ্বিগুণ না হওয়া পর্যন্ত ৪০-৫০ মিনিট রেখে দিন।",
      "kontrol": "ডো কি ফুলে দ্বিগুণ হয়েছে?",
      "hedef": "৪০-৫০ মিনিট",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "পুর তৈরি করুন",
      "anlatim": "কাঁটাচামচ দিয়ে চিজ ম্যাশ করে নিন, কুচানো পার্সলে পাতার সঙ্গে মেশান।",
-     "kontrol": "পুর কি তৈরি?"
+     "kontrol": "পুর কি তৈরি?",
+     "foto": true
     },
     {
      "baslik": "আকার দিন",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বিশ্রাম দিন ও প্রলেপ দিন",
@@ -4899,7 +5087,8 @@
      "kontrol": "পোয়াচাগুলো কি কিছুটা ফুলেছে, উপরে সমানভাবে ব্রাশ করা হয়েছে?",
      "hedef": "১৫-২০ মিনিট",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -4907,7 +5096,8 @@
      "kontrol": "উপরটা কি সোনালী এবং নিচটা কি ঠিকঠাক লালচে হয়েছে?",
      "hedef": "২০-২৫ মিনিট",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "ডো মেখে নিন",
      "anlatim": "ডো-এর উপকরণগুলো মিশিয়ে ৬-৮ মিনিট নরম ও মসৃণ ডো তৈরি হওয়া পর্যন্ত মথুন।",
      "kontrol": "ডো কি নরম ও মসৃণ হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "লেচি কেটে বিশ্রাম দিন",
@@ -5061,7 +5252,8 @@
      "kontrol": "লেচিগুলো কি সমান হয়েছে?",
      "hedef": "৩০ মিনিট",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পুর তৈরি করুন",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ওভেন গরম করুন",
      "anlatim": "ওভেন সর্বোচ্চ তাপে (২৫০-২৭৫ °C) চালু করুন, ট্রে ভেতরে রেখে ২০ মিনিট গরম করুন।",
      "kontrol": "ওভেন ও ট্রে কি গরম হচ্ছে?",
      "hedef": "২৫০-২৭৫ °C, ২০ মিনিট",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "রুটি বেলুন",
      "anlatim": "ময়দা ছড়ানো জায়গায় বেলন দিয়ে লেচি ২ মিমি পুরু করে ২৫ সেমি ডিম্বাকৃতি করে বেলুন।",
      "kontrol": "রুটি কি সব জায়গায় সমান পাতলা হয়েছে?",
      "hedef": "২ মিমি",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পুর লাগান",
      "anlatim": "রুটি পার্চমেন্ট পেপারের উপর নিন। ২-৩ টেবিল চামচ পুর ভেজা হাত বা চামচের পিছন দিয়ে ধার পর্যন্ত সমানভাবে পাতলা করে ছড়িয়ে দিন।",
      "kontrol": "পুর কি ধার পর্যন্ত সমান ও পাতলা করে লাগানো হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "জল ফোটান",
      "anlatim": "বড় হাঁড়িতে পর্যাপ্ত জল ফুটিয়ে ভালো করে লবণ দিন।",
      "kontrol": "জল কি টগবগ করে ফুটছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পাস্তা সেদ্ধ করুন",
      "anlatim": "প্যাকেটে লেখা সময়ের চেয়ে ২ মিনিট কম স্প্যাগেটি সেদ্ধ করুন। জল ঝরানোর আগে ১ কাপ পাস্তা সেদ্ধ করার জল তুলে রাখুন।",
      "kontrol": "পাস্তার জল কি আলাদা করে রেখেছেন?",
      "hedef": "প্যাকেটের সময় - ২ মিনিট",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "তেলে রসুন ভাজুন",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সস ও পাস্তা মেশান",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -5302,7 +5503,8 @@
      "baslik": "মুরগির মাংস কেটে নিন",
      "anlatim": "মুরগির মাংস ডুমো ডুমো (কিউব) করে কেটে নিন, কাগজের তোয়ালে দিয়ে মুছে শুকিয়ে নিন।",
      "kontrol": "টুকরোগুলো কি একই আকারের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মাংস সিয়ার করে নিন",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সবজি যোগ করুন",
      "anlatim": "আঁচ মাঝারি করুন। অর্ধচন্দ্রাকারে কাটা পেঁয়াজ ও মরিচ যোগ করুন, নরম হওয়া পর্যন্ত ৪-৫ মিনিট নাড়াচাড়া করুন। রসুন যোগ করুন।",
      "kontrol": "পেঁয়াজ ও মরিচ কি নরম হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "টমেটো যোগ করুন",
      "anlatim": "কিউব করে কাটা টমেটো, মাখন ও মসলাগুলো দিন। টমেটো গলে সস ঘন হওয়া পর্যন্ত ৫-৬ মিনিট রান্না করুন।",
      "kontrol": "সস কি ঘন হয়েছে?",
      "hedef": "৫-৬ মিনিট",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কি না দেখে নিন",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -5445,19 +5651,22 @@
      "baslik": "শসা থেঁতো করুন",
      "anlatim": "ছুরি দিয়ে ফ্ল্যাট করে বা বেলন দিয়ে আলতো চাপ দিয়ে শসা ফাটিয়ে নিন, তারপর কামড় দেওয়ার মতো টুকরো করে কাটুন। ফাটা অংশে সস ভালোভাবে ঢোকে।",
      "kontrol": "শসাগুলো কি ফেটেছে, টুকরোগুলো কি সমান হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পানি ঝরিয়ে নিন",
      "anlatim": "লবণ দিয়ে মেখে ছাঁকনিতে ৫ মিনিট রাখুন এবং বের হওয়া পানি ফেলে দিন।",
      "kontrol": "শসা থেকে কি পানি বের হয়েছে?",
      "hedef": "৫ মিনিট",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "ড্রেসিং তৈরি করুন",
      "anlatim": "একটি বাটিতে থেঁতো করা রসুন, সয়া সস, ভিনেগার, তিলের তেল, চিনি এবং চিলি ফ্লেক্স মিশিয়ে নিন।",
-     "kontrol": "চিনি কি গলে গেছে?"
+     "kontrol": "চিনি কি গলে গেছে?",
+     "foto": true
     },
     {
      "baslik": "মিশিয়ে পরিবেশন করুন",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "মেখে নিন",
      "anlatim": "জলপাই তেল, বেদানার ঘন রস, লেবুর রস, লবণ ও মসলা যোগ করুন। ৩-৪ মিনিট ভালো করে মাখুন যাতে পেস্টের স্বাদ প্রতিটি দানায় পৌঁছে যায়।",
      "kontrol": "বুলগুরের রঙ কি সর্বত্র সমান হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "শাকসবজি কেটে নিন",
      "anlatim": "পেঁয়াজ পাতা, পার্সলে এবং পুদিনা পাতা মিহি করে কুচিয়ে নিন। টমেটো ও শসা ছোট ছোট কিউব করে কাটুন।",
      "kontrol": "শাকপাতাগুলো কি মিহি কুচি হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মেশান ও স্বাদ দেখুন",
      "anlatim": "সবকিছু বুলগুরে যোগ করে আলতো করে মিশিয়ে নিন। স্বাদ চেখে দেখুন, টক ও লবণ প্রয়োজনমতো বাড়িয়ে নিন।",
-     "kontrol": "স্বাদ চেখে দেখেছেন? টক ও লবণ কি ঠিক আছে?"
+     "kontrol": "স্বাদ চেখে দেখেছেন? টক ও লবণ কি ঠিক আছে?",
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -5736,13 +5949,15 @@
      "baslik": "ছোলা শুকিয়ে নিন",
      "anlatim": "ওভেন 210 °C-এ প্রিহিট করুন। ছোলা ছেঁকে নিয়ে পেপার টাওয়েল দিয়ে ভালো করে শুকিয়ে নিন; এটি মুচমুচে হওয়া এর ওপরই নির্ভর করে। আলগা খোসাগুলো ফেলে দিন।",
      "kontrol": "ছোলাগুলো কি একেবারে শুকনো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "সবজি কাটুন",
      "anlatim": "আলু ও গাজর 2 সেমি কিউব করে, পেঁয়াজ মোটা টুকরো করে এবং জুকিনি অর্ধেক চাঁদ আকারে কাটুন। শক্ত সবজির টুকরোগুলো যেন একটু ছোট হয়।",
      "kontrol": "টুকরোগুলো কি মোটামুটি একই সাইজের?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মশলা মাখিয়ে ছড়িয়ে দিন",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -5759,7 +5975,8 @@
      "kontrol": "ধারগুলো কি বাদামি হয়েছে, আলু কি নরম হয়েছে?",
      "hedef": "30-35 মিনিট, মাঝামাঝি সময়ে নেড়ে দিন",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "তাহিনি সস তৈরি করুন",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "পরিবেশন করুন",
@@ -5867,13 +6085,15 @@
      "baslik": "ব্রকলি কেটে নিন",
      "anlatim": "ব্রকলি ফুলগুলোকে আলাদা করে নিন। ডাঁটার শক্ত খোসা ছাড়িয়ে ডাঁটাও কেটে নিন; এটিও স্যুপে যাবে।",
      "kontrol": "ডাঁটার খোসা ছাড়ানো হয়েছে তো, টুকরোগুলো কি একই আকারের?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ নরম করুন",
      "anlatim": "হাঁড়িতে মাখন ও তেল গরম করুন, কুচানো পেঁয়াজ লাল না করে 4 মিনিট ভেজে নরম করে নিন। কিউব করে কাটা আলু দিয়ে 1 মিনিট নাড়ুন।",
      "kontrol": "পেঁয়াজ কি স্বচ্ছ হয়ে এসেছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "রান্না করুন",
@@ -5881,7 +6101,8 @@
      "kontrol": "ব্রকলির ডাঁটায় ছুরি সহজে ঢুকছে কি, রঙ কি এখনও সবুজ আছে?",
      "hedef": "12-15 মিনিট",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ব্লেন্ড করুন",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "স্বাদ ঠিক করুন",
      "anlatim": "নুন, গোলমরিচ ও জায়ফল দিয়ে স্বাদ বাড়িয়ে নিন। 2 মিনিট গরম করুন কিন্তু ফুটাবেন না; দুধ ফেটে যেতে পারে। লেবুর টুকরো দিয়ে পরিবেশন করুন।",
-     "kontrol": "চেখে দেখেছেন কি, নুন কি ঠিক আছে?"
+     "kontrol": "চেখে দেখেছেন কি, নুন কি ঠিক আছে?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "চামড়া কি একদম শুকনো?",
      "hedef": "30 মিনিট",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "হার্ব বাটার তৈরি করুন",
      "anlatim": "মাখনের সাথে থেঁতো করা রসুন, কুচানো হার্বস, লেবুর খোসা কোড়ানো (জেস্ট), লঙ্কা গুঁড়ো ও সামান্য নুন ভালো করে মেশান।",
-     "kontrol": "মাখন কি নরম হয়ে ভালোভাবে মিশে গেছে?"
+     "kontrol": "মাখন কি নরম হয়ে ভালোভাবে মিশে গেছে?",
+     "foto": true
     },
     {
      "baslik": "চামড়ার নিচে মাখুন",
      "anlatim": "আঙুল দিয়ে বুকের চামড়াটি মাংস থেকে সাবধানে আলাদা করুন যাতে ছিঁড়ে না যায়। মাখনের অর্ধেক চামড়ার নিচে এবং বাকিটা ওপরে লাগান। সব জায়গায় নুন ও গোলমরিচ মাখিয়ে নিন। লেবুটি কেটে পেটের ভেতরে ঢুকিয়ে দিন এবং পা দুটো সুতো দিয়ে বেঁধে দিন।",
      "kontrol": "চামড়া ছিঁড়ে যায়নি তো, মাখন কি সমানভাবে লাগানো হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ট্রে সাজিয়ে নিন",
      "anlatim": "ওভেন 200 °C-এ প্রিহিট করুন। আলু ও পেঁয়াজে অলিভ অয়েল এবং নুন মিশিয়ে ট্রেতে বিছিয়ে দিন। মুরগির বুকের অংশ ওপরের দিকে রেখে মাঝখানে বসান। ট্রেতে জল ঢেলে দিন।",
      "kontrol": "মুরগি কি সবজির ওপর, ঠিক মাঝখানে আছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "বেক করুন",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "সেদ্ধ হয়েছে কিনা মাপুন",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বিশ্রাম দিন ও টুকরো করুন",
@@ -6056,7 +6285,8 @@
      "kontrol": "বুকের মাংসের ভেতরের অংশ ক্যামেরায় দেখান: রসালো আছে তো?",
      "hedef": "15 মিনিট",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "ধোয়ার জল কি একদম পরিষ্কার হয়ে গেছে?",
      "hedef": "২০ মিনিট",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পাইন নাট ভেজে নাও",
      "anlatim": "হাঁড়িতে তেল ও মাখন গরম করো, পাইন নাটগুলো হালকা সোনালী না হওয়া পর্যন্ত ১-২ মিনিট ধরে ভাজো।",
      "kontrol": "পাইন নাট হালকা সোনালী হয়েছে তো, বেশি পুড়ে যায়নি তো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "পেঁয়াজ ভাজো",
      "anlatim": "কুচানো পেঁয়াজ দিয়ে দাও, নরম ও হালকা সোনালী না হওয়া পর্যন্ত ৫ মিনিট ভাজো।",
      "kontrol": "পেঁয়াজ কি সোনালী হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চাল ভাজো",
      "anlatim": "জল ঝরানো চাল দিয়ে দাও। চালের দানাগুলো চকচকে স্বচ্ছ হয়ে আসা এবং একে অপরের থেকে আলাদা হওয়া পর্যন্ত ৩-৪ মিনিট ভাজো।",
      "kontrol": "দানাগুলো কি স্বচ্ছ হয়েছে, একে অপরের সঙ্গে লেগে যাচ্ছে না তো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মশলা ও জল যোগ করো",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "দমে রাখো",
@@ -6203,7 +6438,8 @@
      "kontrol": "পোলাও কি ঝরঝরে হয়েছে? ক্যামেরায় দেখাও।",
      "hedef": "১৫ মিনিট",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ভিতরের পুর তৈরি করো",
      "anlatim": "অর্ধেক অলিভ অয়েলে পাইন নাট ১ মিনিট ভাজো, তারপর কুচানো পেঁয়াজ দিয়ে ৮-১০ মিনিট নরম হওয়া পর্যন্ত কষাও। ধুয়ে রাখা চাল দিয়ে ৩ মিনিট নাড়াচাড়া করো। কিশমিশ, মশলাপাতি, চিনি, নুন এবং ১ কাপ গরম জল দিয়ে দাও; ধিম আঁচে জল শুকিয়ে যাওয়া পর্যন্ত ৮-১০ মিনিট রান্না করো। আঁচ থেকে নামিয়ে কুচানো শাকপাতা মিশিয়ে ঠান্ডা হতে দাও।",
      "kontrol": "চাল কি জল টেনে নিয়েছে, অথচ এখনো আধাসেদ্ধ রয়েছে?",
      "hedef": "আধাসেদ্ধ",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "মুড়ে নাও",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "হাঁড়িতে সাজাও",
      "anlatim": "হাঁড়ির তলায় ছেঁড়া পাতাগুলো বিছিয়ে দাও। সারমাগুলোর জোড়ের মুখ নিচের দিকে রেখে গোল করে শক্তভাবে সাজিয়ে দাও। বাকি অলিভ অয়েল ও লেবুর রস উপর দিয়ে ছড়িয়ে দাও, উপরে লেবুর টুকরোগুলো বসিয়ে দাও।",
      "kontrol": "সারমাগুলো কি গায়ে গায়ে ঠেকিয়ে সাজানো হয়েছে, জোড়ের মুখ নিচে আছে তো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "রান্না করো",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ঠান্ডা করো",
      "anlatim": "গ্যাস বন্ধ করে হাঁড়ির ভেতরে প্লেট সমেত ঠান্ডা হতে রেখে দাও। ঠান্ডা পরিবেশন করো।",
      "kontrol": "সারমাগুলো প্লেটে সাজিয়ে ক্যামেরায় দেখাও।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "কুইন্স কেটে নাও",
      "anlatim": "কুইন্স ফলের রোঁয়া মুছে ভালো করে ধুয়ে নাও। খোসা ছাড়িয়ে ভেতরের শক্ত বীজের অংশ বের করে নাও; বীজগুলো একটি পাতলা কাপড়ে পুঁটুলি বেঁধে নাও। ফলগুলো দেশলাই কাঠির মতো সরু করে কেটে নাও অথবা মোটা করে গ্রেট করো। রঙ কালো হওয়া আটকাতে লেবু মেশানো জলে রাখো।",
      "kontrol": "কুইন্সের টুকরোগুলো কি সরু ও সমান মাপের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চিনি দিয়ে ফোটাও",
      "anlatim": "জল ঝরানো কুইন্স, জল, চিনি ও বীজের পুঁটুলি একটি চওড়া হাঁড়িতে নাও। মাঝারি আঁচে চিনি গলে না যাওয়া পর্যন্ত নাড়াচাড়া করো। ফুটে উঠলে ওপরের ফেনা চামচ দিয়ে তুলে ফেলে দাও।",
      "kontrol": "চিনি কি গলে গেছে, ফেনা কি তুলে ফেলেছো?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ধিম আঁচে ফোটাও",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বয়াম প্রস্তুত করো",
      "anlatim": "জ্যাম রান্নার সময় কাচের বয়ামগুলো গরম সাবান-জল দিয়ে ধুয়ে নাও। ভেজা অবস্থাতেই ১২০ ডিগ্রি সেলসিয়াস ওভেনে ১৫ মিনিট রেখে দাও; ঢাকনাগুলো ৫ মিনিট ফুটিয়ে নাও।",
      "kontrol": "বয়ামগুলো কি জীবাণুমুক্ত করা হয়েছে?",
      "hedef": "১৫ মিনিট",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "ঘনত্ব পরীক্ষা করো",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বয়ামে ভরো",
      "anlatim": "গরম জ্যাম গরম বয়ামে ওপর থেকে ১ সেমি ফাঁকা রেখে ঢেলে নাও। বয়ামের মুখ পরিষ্কার কাপড় দিয়ে মুছে ঢাকনা শক্ত করে আটকে দাও, উল্টো করে রেখে ঠান্ডা হতে দাও।",
      "kontrol": "বয়মের মুখগুলো কি পরিষ্কার, ঢাকনা কি শক্তভাবে লাগানো হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "কমলাগুলো কেটে নিন",
      "anlatim": "কমলাগুলো হালকা গরম পানিতে ব্রাশ দিয়ে ঘষে পরিষ্কার করুন। খোসা না ছাড়িয়ে চার টুকরো করে কেটে নিন, তারপর পাতলা লম্বা ফালি করুন। বীজগুলো পাতলা কাপড়ে বেঁধে নিন।",
      "kontrol": "টুকরোগুলো কি পাতলা হয়েছে, বীজগুলো কি আলাদা করা হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "তিতকুটে ভাব দূর করুন",
@@ -6545,7 +6794,8 @@
      "kontrol": "পানি কি তিনবার বদলানো হয়েছে, খোসা কি নরম হয়েছে?",
      "hedef": "৩ বার ১০ মিনিট করে",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "চিনি দিয়ে রান্না করুন",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বয়ামগুলো প্রস্তুত করুন",
      "anlatim": "মোরব্বা রান্নার সময় বয়ামগুলো গরম সাবান-পানিতে ধুয়ে নিন। ভেজা অবস্থাতেই ১২০ ডিগ্রি সেলসিয়াস ওভেনে ১৫ মিনিট রাখুন; ঢাকনাগুলো ৫ মিনিট ফুটিয়ে নিন।",
      "kontrol": "বয়ামগুলো কি জীবাণুমুক্ত করা হয়েছে?",
      "hedef": "১৫ মিনিট",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "ঘনত্ব পরীক্ষা করুন",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "বয়ামে ভরুন",
      "anlatim": "গরম মোরব্বা গরম বয়ামে ওপর থেকে ১ সেমি খালি রেখে ভরুন। বয়ামের মুখ মুছে নিয়ে ঢাকনা শক্ত করে আটকে দিন, তারপর উল্টো করে রেখে ঠান্ডা হতে দিন।",
      "kontrol": "বয়ামের মুখগুলো কি পরিষ্কার, ঢাকনা কি শক্তভাবে বন্ধ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "বয়াম প্রস্তুত করুন",
      "anlatim": "বয়ামটি গরম সাবান-পানিতে ধুয়ে নিন, ফুটন্ত পানি দিয়ে ধুয়ে শুকিয়ে নিন।",
-     "kontrol": "বয়াম কি পরিষ্কার ও শুকনো?"
+     "kontrol": "বয়াম কি পরিষ্কার ও শুকনো?",
+     "foto": true
     },
     {
      "baslik": "বাঁধাকপি কেটে নিন",
      "anlatim": "বাইরের দুটি পাতা আলাদা করে রাখুন, পরে ওপরটা ঢেকে দেওয়ার জন্য লাগবে। বাঁধাকপি চার টুকরো করে শক্ত বোঁটার অংশ কেটে ফেলে দিন, তারপর ২-৩ সেমি চওড়া ফালি করে কাটুন। গাজর গোল গোল করে কাটুন, রসুনের কোয়াগুলো ছাড়িয়ে নিন।",
      "kontrol": "বোঁটা কি ফেলে দেওয়া হয়েছে, ফালিগুলো কি সমান আকারের হয়েছে?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "লবণ-পানির মিশ্রণ তৈরি করুন",
      "anlatim": "ফুটিয়ে ঠান্ডা করা পানিতে খনিজ লবণ, ভিনেগার ও চিনি মিশিয়ে লবণ গলে যাওয়া পর্যন্ত নাড়ুন। আয়োডিনযুক্ত লবণ ব্যবহার করবেন না; এতে আচার নরম হয়ে যায়।",
-     "kontrol": "লবণ কি পুরোপুরি গলে গেছে?"
+     "kontrol": "লবণ কি পুরোপুরি গলে গেছে?",
+     "foto": true
     },
     {
      "baslik": "বয়ামে চেপে ভরুন",
      "anlatim": "বাঁধাকপি, গাজর, রসুন ও বিট স্তরে স্তরে সাজিয়ে কোনো ফাঁকা না রেখে চেপে চেপে বয়ামে ভরুন।",
      "kontrol": "বয়াম কি শক্তভাবে ভর্তি হয়েছে, কোনো ফাঁকা রয়েছে কি?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "লবণ-পানি ঢালুন",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "গাঁজনের জন্য রেখে দিন",
      "anlatim": "ঢাকনাটি আলগা করে বন্ধ করুন। ১৮-২২ ডিগ্রি সেলসিয়াস তাপমাত্রার অন্ধকার জায়গায় ১০-১৫ দিন রেখে দিন। প্রথম দিনগুলোতে গ্যাস জমলে ঢাকনা হালকা খুলে আবার বন্ধ করুন। টক স্বাদ এলে ফ্রিজে রেখে দিন।",
      "kontrol": "বয়ামটি কি ঠান্ডা ও অন্ধকার জায়গায় রাখা হয়েছে?",
-     "hedef": "১০-১৫ দিন"
+     "hedef": "১০-১৫ দিন",
+     "foto": true
     }
    ],
    "guvenlik": [

@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "토마토 익히기",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "달걀 넣기",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -278,13 +281,15 @@
      "baslik": "렌틸콩 씻기",
      "anlatim": "체에 밭쳐 맑은 물이 나올 때까지 렌틸콩을 씻어주세요. 돌 같은 이물질이 없는지 중간에 살펴봐요.",
      "kontrol": "물이 맑아졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "채소 썰기",
      "anlatim": "양파, 당근, 감자를 큼직하게 썰어요. 나중에 블렌더로 갈아줄 거라 모양은 중요하지 않지만 크기는 비슷하게 맞춰주세요.",
      "kontrol": "조각들 크기가 얼추 비슷한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "약불에서 끓이기",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "블렌더로 갈기",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "간 맞추기",
      "anlatim": "소금, 후추, 큐민으로 입맛에 맞게 간을 해요. 원하시면 팬에 버터를 녹여 고춧가루를 살짝 태우듯 볶은 뒤 위에 둘러주세요. 레몬을 곁들여 내요.",
-     "kontrol": "간을 보셨나요? 소금이 충분한가요?"
+     "kontrol": "간을 보셨나요? 소금이 충분한가요?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "오븐 예열하기",
      "anlatim": "오븐을 200°C(컨벡션은 190°C)로 예열해요. 오븐 팬에 종이호일을 깔아주세요.",
      "kontrol": "오븐을 켰나요? 팬 준비가 끝났나요?",
-     "hedef": "200°C"
+     "hedef": "200°C",
+     "foto": true
     },
     {
      "baslik": "생선 손질하기",
      "anlatim": "삼치를 찬물에 헹군 뒤 키친타월로 물기를 꼼꼼히 닦아내요. 안쪽에 소금을 치고 후추와 오레가노를 뿌려주세요.",
      "kontrol": "생선 표면이 뽀송뽀송한가요? 안쪽 검은 막과 핏물이 잘 제거되었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "채소 깔기",
      "anlatim": "팬에 양파를 깔고 올리브유를 골고루 둘러요. 생선의 껍질이 아래로 가도록 양파 위에 얹고, 사이사이에 토마토와 고추를 놓아주세요.",
      "kontrol": "생선끼리 겹치지 않고 알맞게 간격이 떨어져 있나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "오븐에 굽기",
      "anlatim": "팬을 오븐 중간 단에 넣고 20분간 구워주세요.",
      "kontrol": "팬이 오븐 중간 단에 잘 놓였나요?",
      "hedef": "20~25분",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -548,7 +562,8 @@
     {
      "baslik": "가루 재료 섞기",
      "anlatim": "볼에 밀가루, 설탕, 베이킹파우더, 소금을 넣고 섞어주세요.",
-     "kontrol": "뭉친 덩어리가 없나요?"
+     "kontrol": "뭉친 덩어리가 없나요?",
+     "foto": true
     },
     {
      "baslik": "반죽 만들기",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "반죽 휴지하기",
      "anlatim": "반죽을 5분간 그대로 두세요. 그동안 팬을 중약불에서 예열해요.",
      "kontrol": "팬이 가스레인지에 올라가 있고, 불은 중약불인가요?",
      "hedef": "5분",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "첫 번째 팬케이크 굽기",
@@ -584,7 +601,8 @@
      "baslik": "반대쪽 굽기",
      "anlatim": "뒤집은 뒤 1분 정도 더 구워 접시에 담아주세요. 남은 반죽도 같은 방법으로 계속 구워요.",
      "kontrol": "양면 모두 먹음직스러운 황금빛인가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -669,14 +687,16 @@
      "baslik": "콜리플라워 손질하기",
      "anlatim": "잎을 떼어내고 한 입 크기의 송이로 쪼개주세요. 큰 송이는 반으로 잘라 전체 크기를 비슷하게 맞춰요. 물에 깨끗이 씻어 물기를 빼둡니다.",
      "kontrol": "조각들의 크기가 고르게 맞춰졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
      "anlatim": "양파를 깍둑썰기하세요. 냄비에 올리브유를 두르고 중불에서 4~5분간 양파가 투명해질 때까지 볶아주세요.",
      "kontrol": "양파가 타지 않고 연한 갈색빛을 띠나요?",
      "hedef": "4~5분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "토마토 페이스트 볶기",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "채소 넣기",
      "anlatim": "콜리플라워와 깍둑썬 감자를 넣고 2분간 저어가며 볶아주세요. 소금, 후춧가루, 알레포 고춧가루를 넣어요.",
      "kontrol": "채소에 토마토 페이스트가 골고루 묻었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "약불에서 졸이기",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "물이 잦아들고 쌀이 부드럽게 익었나요?",
      "hedef": "10분",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "우유 넣기",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "약불에서 끓이기",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "설탕 넣기",
      "anlatim": "설탕을 넣고 잘 저어주며 5분간 더 끓이세요.",
-     "kontrol": "설탕이 완전히 녹았나요?"
+     "kontrol": "설탕이 완전히 녹았나요?",
+     "foto": true
     },
     {
      "baslik": "농도 맞추기",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "그릇에 담기",
      "anlatim": "바닐린을 넣고 불에서 내려주세요. 그릇에 나누어 담은 뒤 실온에서 식히고, 냉장고에 넣어 차게 보관해요. 시나몬 가루를 뿌려 내세요.",
-     "kontrol": "완성된 그릇을 카메라에 보여주세요."
+     "kontrol": "완성된 그릇을 카메라에 보여주세요.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "물 끓이기",
      "anlatim": "큰 냄비에 물을 끓이고 소금을 넣어주세요.",
      "kontrol": "물이 팔팔 끓고 있나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 섞기",
      "anlatim": "볼에 달걀노른자, 달걀, 치즈 대부분을 넣고 잘 섞어주세요. 후추도 듬뿍 뿌려줍니다.",
      "kontrol": "걸쭉하고 부드러운 크림 같은 질감인가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "베이컨 볶기",
      "anlatim": "베이컨을 길쭉하게 채 썰어주세요. 차가운 팬에 올린 뒤 중불에서 기름이 나오고 가장자리가 바삭해질 때까지 4-5분간 익히고 불을 끕니다.",
      "kontrol": "타지 않고 가장자리가 바삭하게 익었나요?",
      "hedef": "4-5분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "파스타 삶기",
      "anlatim": "스파게티를 포장지에 적힌 시간보다 1분 덜 삶아주세요. 물을 버리기 전에 면수 1컵을 따로 덜어둡니다.",
      "kontrol": "면수를 따로 덜어두셨나요?",
      "hedef": "포장 시간 - 1분",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "소스 버무리기",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -1035,13 +1070,15 @@
      "kontrol": "고기 표면의 물기가 잘 제거되었나요?",
      "hedef": "최소 20분",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "팬 달구기",
      "anlatim": "강불에서 팬을 충분히 달군 뒤 기름을 둘러주세요. 기름 표면에 물결이 일고 옅은 연기가 나기 시작하면 준비 완료입니다.",
      "kontrol": "기름에 물결이 일고 옅은 연기가 피어오르나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "고기 겉면 굽기",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "버터 끼얹기",
      "anlatim": "불을 중불로 줄이세요. 버터, 마늘, 로즈메리를 넣습니다. 팬을 살짝 기울여 거품이 이는 버터를 숟가락으로 떠서 고기 위에 1-2분간 끼얹어주세요(아로제).",
      "kontrol": "버터가 타지 않고 거품이 잘 일고 있나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "온도 측정하기",
      "anlatim": "고기의 가장 두꺼운 부분에 온도계를 옆으로 찔러 넣으세요. 미디엄 레어는 52-55°C, 미디엄은 57-60°C, 웰던은 63°C 이상입니다. 원하는 온도에 도달하면 팬에서 꺼내주세요.",
      "kontrol": "온도계가 몇 도를 가리키고 있나요?",
      "hedef": "목표 온도",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "레스팅 및 썰기",
@@ -1073,7 +1113,8 @@
      "kontrol": "단면을 카메라에 보여주세요.",
      "hedef": "5분",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "커피 식히기",
      "anlatim": "커피를 내려 완전히 식혀주세요. 뜨거운 커피에 쿠키를 적시면 쉽게 부서집니다.",
-     "kontrol": "커피가 충분히 식었나요?"
+     "kontrol": "커피가 충분히 식었나요?",
+     "foto": true
     },
     {
      "baslik": "생크림 휘핑하기",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "마스카포네 섞기",
      "anlatim": "다른 볼에 마스카포네와 슈거파우더를 넣고 스패출러로 멍울 없이 부드럽게 섞어주세요. 휘핑해 둔 생크림을 두 번에 나누어 넣으며 거품이 꺼지지 않도록 살살 섞어줍니다.",
      "kontrol": "크림이 덩어리 없이 부드럽고 가벼운 느낌인가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "쿠키 적시기",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "층층이 쌓기",
      "anlatim": "쿠키 위에 크림을 얹고, 다시 쿠키 한 층과 크림 한 층을 올려 마무리해 주세요.",
      "kontrol": "층이 예쁘고 고르게 쌓였나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "냉장 숙성하기",
      "anlatim": "냉장고에 넣고 최소 4시간 동안 차갑게 굳혀주세요. 드시기 직전에 고운 체로 코코아 파우더를 솔솔 뿌려줍니다.",
-     "kontrol": "완성된 컵을 카메라에 보여주세요."
+     "kontrol": "완성된 컵을 카메라에 보여주세요.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "오븐을 170 °C로 예열하세요. 달걀과 설탕을 밝은 색이 나고 거품이 풍성해질 때까지 4-5분 동안 휘핑해 주세요.",
      "kontrol": "반죽 색이 밝아지고 거품이 풍성해졌나요?",
      "hedef": "4-5분, 밝은 색감",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "케이크 반죽 완성하기",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "케이크 굽기",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "무할레비 만들기",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "케이크 시트 적시고 무할레비 붓기",
      "anlatim": "미지근한 케이크를 용기에 그대로 둔 채, 차가운 우유를 숟가락으로 골고루 뿌려 적셔주세요. 그 위에 뜨거운 무할레비를 바로 붓고 스패출러로 윗면을 평평하게 다듬어 주세요.",
      "kontrol": "케이크 전체가 골고루 촉촉해지고, 무할레비 윗면이 매끄러운가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "가나슈 만들기",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "가나슈 붓고 굳히기",
@@ -1593,12 +1646,14 @@
      "baslik": "닭고기 썰고 튀김옷 입히기",
      "anlatim": "닭고기를 2-3 cm 크기로 깍둑썰기하고, 키친타월로 물기를 닦아내세요. 소금, 후추, 전분을 넣고 고기 겉면에 얇게 코팅되도록 버무려 주세요.",
      "kontrol": "모든 조각에 얇고 고르게 옷이 입혀졌나요? 뭉친 마른 전분 가루는 없나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 만들기",
      "anlatim": "볼에 꿀, 간장, 식초, 다진 마늘, 물을 넣고 잘 섞어주세요.",
-     "kontrol": "꿀이 잘 녹아 소스가 부드럽게 흐르나요?"
+     "kontrol": "꿀이 잘 녹아 소스가 부드럽게 흐르나요?",
+     "foto": true
     },
     {
      "baslik": "닭고기 굽기",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "소스 조려 윤기 내기",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "참깨 뿌려 담아내기",
@@ -1733,7 +1791,8 @@
      "kontrol": "쌀이 죽처럼 뭉개지지 않고 부드럽게 잘 익었나요?",
      "hedef": "10~12분",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "다짐육 절반 볶기",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "반죽 치대기",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "모양 빚기",
      "anlatim": "손에 물을 살짝 묻히고 달걀 크기 정도로 떼어내세요. 약 2cm 두께의 타원형으로 살짝 납작하게 빚어줍니다.",
      "kontrol": "쾨프테의 크기와 두께가 일정하게 빚어졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "밀가루와 달걀물 입히기",
      "anlatim": "남은 달걀 2개에 소금 한 꼬집을 넣고 잘 풀어주세요. 쾨프테에 먼저 밀가루를 묻힌 뒤 달걀물을 입히고 남은 물기는 살짝 털어냅니다.",
      "kontrol": "튀김옷이 얇고 고르게 잘 입혀졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "노릇하게 굽기",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "반죽 섞기",
      "anlatim": "밀가루, 소금, 올리브오일 2큰술을 넣으세요. 날가루가 보이지 않을 때까지 주걱으로 섞어줍니다. 손으로 치댈 필요 없이 진득하고 부드러운 상태면 돼요.",
      "kontrol": "날가루가 남아있지 않고 반죽이 끈적하면서 부드러운가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "발효하기",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "팬에 펼치기",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "손가락으로 홈 내기",
      "anlatim": "손가락 끝에 기름을 묻히고 반죽 바닥까지 닿도록 곳곳에 콕콕 눌러 홈을 파주세요. 남은 올리브오일을 뿌리고 니겔라 씨드와 참깨를 솔솔 뿌려줍니다.",
      "kontrol": "홈이 반죽 전체에 고르게 찍혔나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "식히고 썰기",
@@ -1932,7 +2003,8 @@
      "kontrol": "단면에 먹음직스러운 기공이 잘 살아있나요?",
      "hedef": "10분",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "양파와 고추 볶기",
      "anlatim": "냄비에 식용유와 버터를 두르고 달궈주세요. 잘게 썬 양파를 4~5분간 볶다가 송송 썬 고추를 넣고 2분 더 볶아줍니다.",
      "kontrol": "양파가 타지 않고 투명하게 노릇해졌나요?",
      "hedef": "4~5분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "페이스트 볶기",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "콩과 물 넣기",
      "anlatim": "삶아둔 콩을 넣고 골고루 섞어주세요. 콩 위로 손가락 두 마디 정도 올라오도록 뜨거운 물을 붓습니다. 소금은 콩을 단단하게 만드니 지금 넣지 마세요.",
      "kontrol": "물의 양이 콩 위로 손가락 두 마디 정도 올라오나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "약불에서 푹 끓이기",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "간과 농도 맞추기",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "뜸 들이기",
@@ -2163,26 +2241,30 @@
      "baslik": "그린빈 손질하기",
      "anlatim": "양 끝을 자르고 질긴 섬유질이 있으면 벗겨내세요. 2~3등분하거나 세로로 반을 가른 뒤 씻어주세요.",
      "kontrol": "끝부분과 섬유질이 깔끔하게 다듬어졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
      "anlatim": "냄비에 올리브유를 두르고 반달 모양으로 썬 양파를 넣어 색이 나지 않게 3~4분간 투명해질 때까지 볶으세요.",
      "kontrol": "양파가 갈색으로 타지 않고 부드러워졌나요?",
      "hedef": "3~4분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "그린빈 볶기",
      "anlatim": "그린빈을 넣고 3~4분간 저어가며 볶으세요. 색이 선명한 초록빛으로 변해야 해요.",
      "kontrol": "그린빈 색이 선명해졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "토마토 넣기",
      "anlatim": "간 토마토, 설탕, 소금, 따뜻한 물을 넣으세요. 물은 그린빈이 반 정도만 잠길 정도면 충분해요.",
      "kontrol": "물이 그린빈의 절반 정도 높이까지 오나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "약불에서 푹 익히기",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "식히기",
      "anlatim": "그린빈이 부드러워지면 불을 끄세요. 뚜껑을 덮은 채로 실온까지 식혀주세요. 올리브유 조림 요리는 미지근하거나 차갑게 먹을 때 가장 맛있어요.",
      "kontrol": "그린빈이 뭉개지지 않고 부드럽게 잘 익었나요? 카메라에 보여주세요.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "양념장 만들기",
      "anlatim": "오븐을 200 °C로 예열하세요. 큰 볼에 올리브유, 토마토 페이스트, 다진 마늘, 향신료, 소금을 넣고 골고루 섞으세요.",
-     "kontrol": "양념이 뭉침 없이 잘 섞였나요?"
+     "kontrol": "양념이 뭉침 없이 잘 섞였나요?",
+     "foto": true
     },
     {
      "baslik": "닭다리 버무리기",
      "anlatim": "닭다리의 물기를 키친타월로 닦아낸 뒤, 양념장의 절반을 덜어 골고루 버무리세요.",
      "kontrol": "닭다리마다 양념이 골고루 묻었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "채소 썰기",
      "anlatim": "감자는 웨지 모양으로 썰고, 양파와 파프리카는 큼직하게 썰어주세요. 남은 양념장에 넣고 잘 버무리세요.",
      "kontrol": "감자 조각들의 두께가 일정한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "팬에 담기",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "오븐에 굽기",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "요거트 준비하기",
      "anlatim": "요거트에 다진 마늘과 소금 한 꼬집을 넣고 휘퍼로 잘 섞은 뒤 두 접시에 나누어 펼쳐 담으세요. 요거트는 차갑지 않고 실온 상태여야 해요.",
-     "kontrol": "요거트가 부드럽게 풀려 접시에 고르게 담겼나요?"
+     "kontrol": "요거트가 부드럽게 풀려 접시에 고르게 담겼나요?",
+     "foto": true
     },
     {
      "baslik": "물 준비하기",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "달걀 깨뜨려 담기",
      "anlatim": "달걀을 각각 작은 볼에 하나씩 깨뜨려 담으세요. 고운 체에 한 번 밭쳐 묽은 흰자를 걸러내면 수란 모양이 깔끔하게 잡혀요.",
      "kontrol": "노른자가 터지지 않고 껍질 조각은 없나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "수란 만들기",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "물기 빼고 담기",
      "anlatim": "수란을 건지기 국자로 건져내어 키친타월에 살짝 올려 물기를 빼세요. 준비해 둔 요거트 위에 올리세요.",
      "kontrol": "달걀의 여분 물기가 접시로 흘러나오지 않았나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "버터 소스 끓이기",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "반죽 치대기",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "발효하기",
@@ -2596,7 +2694,8 @@
      "kontrol": "반죽이 두 배로 부풀었나요?",
      "hedef": "2배 크기, 45-60분",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소분하여 둥글리기",
@@ -2604,7 +2703,8 @@
      "kontrol": "반죽 덩어리들의 크기가 균일한가요?",
      "hedef": "10분",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "기름 달구기",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "모양내어 튀기기",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "기름 빼고 서빙하기",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "시럽 데우기",
      "anlatim": "작은 냄비에 우유, 물, 설탕을 넣고 설탕이 녹을 때까지 데워주세요. 끓어오르면 불을 가장 약하게 줄여 따뜻하게 유지합니다.",
-     "kontrol": "설탕이 녹았고 시럽이 따뜻한가요?"
+     "kontrol": "설탕이 녹았고 시럽이 따뜻한가요?",
+     "foto": true
     },
     {
      "baslik": "잣 볶기",
      "anlatim": "넓은 냄비에 버터를 녹이고, 잣을 넣어 연한 갈색빛이 돌 때까지 1-2분간 볶아주세요.",
      "kontrol": "잣이 타지 않고 노릇노릇하게 볶아졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "세몰리나 볶기",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "시럽 붓기",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "국물 졸이기",
      "anlatim": "계속 저어주면서 2-3분간, 헬바가 시럽을 머금고 냄비 가장자리에서 깔끔하게 떨어질 때까지 익혀주세요. 가스불을 끕니다.",
      "kontrol": "헬바가 냄비 가장자리에서 잘 분리되나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "뜸 들이기",
@@ -2756,7 +2863,8 @@
      "kontrol": "헬바의 알갱이가 고슬고슬한가요? 카메라에 보여주세요.",
      "hedef": "10-15분",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "틀 준비하기",
      "anlatim": "오븐을 상하 열선 모드로 220°C에 예열하세요. 종이호일을 물에 적셔 꼭 짠 뒤 구겨진 상태 그대로 틀에 깔아주세요. 테두리 위로 5cm 정도 올라오게 합니다.",
      "kontrol": "종이호일이 틀 바닥과 옆면을 완전히 감쌌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "크림치즈와 설탕 섞기",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "달걀 하나씩 넣기",
      "anlatim": "달걀을 한 개씩 넣으세요. 각 달걀이 잘 섞일 정도로만 가볍게 섞어주며 거품이 일지 않게 주의하세요.",
      "kontrol": "반죽이 거품 없이 매끄러운가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "생크림과 밀가루 넣기",
      "anlatim": "생크림을 넣어주세요. 밀가루와 바닐라파우더는 체에 쳐서 넣고 저속으로 섞어줍니다. 반죽은 묽게 흘러내리는 농도가 됩니다.",
      "kontrol": "반죽이 덩어리 없이 매끄럽고 묽게 흐르나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "식히고 숙성하기",
      "anlatim": "오븐에서 꺼내 틀째로 실온에서 식혀주세요. 가운데가 살짝 가라앉는 것은 정상이에요. 그 후 냉장고에 넣어 최소 4시간 이상 차갑게 굳혀주세요.",
      "kontrol": "케이크가 실온으로 완전히 식었나요? 카메라에 보여주세요.",
      "hedef": "실온 1-2시간, 냉장 4시간",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "푸딩 크림 식히기",
      "anlatim": "푸딩 크림을 볼에 옮겨 담고, 얼음물 위에 볼을 올려놓으세요. 중간중간 저어가며 15~20분 동안 완전히 식혀줍니다. 크림이 따뜻하면 생크림이 녹아내려요.",
      "kontrol": "푸딩 크림이 완전히 차갑게 식었나요?",
      "hedef": "15~20분",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "생크림 휘핑하기",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "크림 섞기",
      "anlatim": "식혀둔 푸딩 크림을 거품기로 가볍게 풀어 부드럽게 만드세요. 휘핑한 생크림을 주걱으로 2~3번에 나누어 넣으며 거품이 꺼지지 않도록 부드럽게 섞어줍니다.",
      "kontrol": "크림이 가볍고 부드럽게 완성되었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "컵에 층층이 담기",
      "anlatim": "비스킷을 비닐백에 넣고 잘게 부수어주세요. 디저트 컵에 비스킷 가루, 크림, 바나나 슬라이스, 다시 크림 순으로 층층이 담습니다. 맨 위에 비스킷 가루와 바나나를 올려 장식하세요.",
      "kontrol": "층이 깔끔하게 나뉘었나요? 컵 하나를 카메라에 보여주세요.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "냉장 숙성하기",
      "anlatim": "완성된 컵을 냉장고에 넣고 최소 2시간 동안 차갑게 굳힌 뒤 시원하게 즐기세요.",
      "kontrol": "디저트 컵을 냉장고에 넣으셨나요?",
-     "hedef": "냉장고에서 최소 2시간"
+     "hedef": "냉장고에서 최소 2시간",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "가지 껍질이 줄무늬로 벗겨졌나요? 물기는 완전히 닦아냈나요?",
      "hedef": "소금물에 20분 담그기",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "가지 튀기기",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "소 볶기",
      "anlatim": "다른 팬에 다진 양파를 넣고 3~4분간 볶아주세요. 다진 고기를 넣고 수분이 날아갈 때까지 5~6분간 볶습니다. 다진 마늘, 고추 2개, 토마토 페이스트 1큰술, 깍둑썬 토마토, 소금, 후추를 넣고 3~4분 더 볶은 뒤 불을 끄고 파슬리를 섞어줍니다.",
      "kontrol": "고기 수분이 날아갔나요? 소가 너무 질척하지 않나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "가지 속 채우기",
      "anlatim": "오븐을 190°C로 예열하세요. 튀긴 가지를 트레이에 올리고 가운데를 세로로 길게 가른 뒤 숟가락으로 살짝 벌려 배 모양을 만듭니다. 준비한 고기소를 넉넉히 채우고 위에 토마토 슬라이스와 고추를 얹어주세요.",
      "kontrol": "가지가 배 모양으로 잘 벌어졌나요? 소가 균일하게 채워졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 붓고 굽기",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "뜸 들이기",
      "anlatim": "오븐에서 꺼내 10분간 잠시 두어 한 김 식힙니다. 밥(필라프)과 차즈크를 곁들여 맛있게 드세요.",
      "kontrol": "완성된 트레이를 카메라에 보여주세요.",
      "hedef": "10분",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "양파, 페이스트, 토마토 넣기",
      "anlatim": "다진 양파와 고추를 넣고 4~5분간 볶아주세요. 토마토 페이스트를 넣고 1분간 볶다가 간 토마토를 더해줍니다.",
      "kontrol": "양파가 부드러워지고 토마토 페이스트 향이 진하게 올라오나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "고기 푹 익히기",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "가지 태우듯 굽기",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "가지 살 발라내기",
      "anlatim": "구운 가지를 뚜껑 있는 용기에 넣고 5분간 뜸을 들여 껍질을 벗깁니다. 갈변을 막기 위해 속살을 레몬물에 담갔다가, 물기를 꽉 짜낸 뒤 칼로 곱게 다져주세요.",
      "kontrol": "탄 껍질 조각이 남지 않았나요? 물기를 꽉 짰나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "베엔디 크림 만들기",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "휴지 및 소 준비",
      "anlatim": "반죽을 랩으로 싸서 30분간 휴지시켜요. 그동안 다진 소고기에 양파, 소금, 후추를 넣고 치대어 소를 만들어요.",
      "kontrol": "고기 소가 잘 치대졌나요?",
      "hedef": "30분",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "반죽 밀기",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "자르고 소 넣기",
      "anlatim": "반죽을 2x2cm 크기의 정사각형으로 잘라요. 각 조각의 가운데에 병아리콩보다 작은 크기로 소를 올려주세요.",
      "kontrol": "정사각형 크기가 일정하고 소가 너무 많지 않나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "보자기처럼 빚기",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "삶기",
@@ -3511,7 +3648,8 @@
      "kontrol": "하나를 맛보세요. 피가 부드럽고 속까지 잘 익었나요?",
      "hedef": "8~10분",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 곁들여 내기",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "불구르 섞기",
      "anlatim": "불을 꺼요. 뜨거운 렌틸콩에 불구르를 넣어 고루 섞은 뒤, 뚜껑을 덮고 20분간 뜸을 들여 불려주세요.",
      "kontrol": "불구르가 렌틸콩과 잘 섞였나요?",
      "hedef": "20분",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
      "anlatim": "올리브유에 잘게 다진 양파를 넣고 노릇해질 때까지 5~6분간 볶아요. 페이스트를 넣고 1~2분 더 볶아주세요.",
      "kontrol": "양파가 노릇하게 익고 페이스트가 오일과 잘 어우러졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "반죽 치대기",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "모양 만들기",
      "anlatim": "손에 물을 살짝 묻혀요. 호두 크기만큼 떼어내 손바닥으로 꼭 쥐어 손가락 자국이 남는 길쭉한 모양으로 빚어주세요.",
      "kontrol": "완자 크기가 일정한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "플레이팅",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "육수 데우기",
      "anlatim": "작은 냄비에 채소 육수를 끓인 뒤, 가장 약한 불로 줄여 따뜻하게 유지해요.",
-     "kontrol": "육수가 따뜻한 상태인가요?"
+     "kontrol": "육수가 따뜻한 상태인가요?",
+     "foto": true
     },
     {
      "baslik": "버섯 볶기",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "양파와 쌀 볶기",
      "anlatim": "같은 팬에 버터 1큰술을 녹이고 잘게 썬 양파를 넣어 3분간 부드럽게 볶다가 마늘을 넣어요. 쌀을 넣고 쌀알이 윤기가 돌며 가장자리가 반투명해질 때까지 1~2분간 볶아주세요.",
      "kontrol": "쌀알에 윤기가 돌고 가장자리가 반투명해졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "와인 졸이기",
      "anlatim": "화이트 와인을 붓고 알코올이 완전히 증발할 때까지 저어줘요. 와인을 쓰지 않는다면 이 단계는 건너뛰세요.",
-     "kontrol": "와인이 완전히 졸아들었나요?"
+     "kontrol": "와인이 완전히 졸아들었나요?",
+     "foto": true
     },
     {
      "baslik": "육수 나눠 부어가며 익히기",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "농도 확인하기",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "버터와 파르메산으로 마무리하기",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "소스 섞기",
      "anlatim": "타마린드, 피시 소스, 설탕, 고춧가루, 물 2큰술을 설탕이 녹을 때까지 섞어주세요.",
-     "kontrol": "설탕이 다 녹았나요? 새콤, 달콤, 짭조름한 맛이 균형을 이루나요?"
+     "kontrol": "설탕이 다 녹았나요? 새콤, 달콤, 짭조름한 맛이 균형을 이루나요?",
+     "foto": true
     },
     {
      "baslik": "닭고기 볶기",
      "anlatim": "팬을 센불에서 충분히 달군 뒤 기름 2큰술을 둘러주세요. 가늘게 썬 닭고기를 넣고 4~5분간 저어가며 볶아줍니다. 마늘은 마지막 30초 전에 넣어주세요.",
      "kontrol": "닭고기 표면이 골고루 하얗게 익었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "달걀 익히기",
      "anlatim": "닭고기를 팬 한쪽으로 밀어두세요. 빈 공간에 기름 1큰술을 두르고 달걀을 깨 넣습니다. 30초간 기다렸다가 휘저어가며 익혀주세요.",
      "kontrol": "달걀이 몽글몽글 뭉쳐졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "면과 소스 넣기",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "숙주와 땅콩 곁들여 담아내기",
@@ -4119,7 +4273,8 @@
      "kontrol": "닭고기에 양념이 골고루 버무려졌나요?",
      "hedef": "최소 30분",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "닭고기 굽기",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "양파, 마늘, 생강 볶기",
      "anlatim": "같은 팬에 기름 2큰술을 둘러주세요. 잘게 다진 양파를 넣고 짙은 갈색빛이 돌 때까지 6~8분간 볶아줍니다. 마늘과 생강을 넣고 1분간 더 볶아주세요.",
      "kontrol": "양파가 짙은 황금빛을 띠나요? 마늘이 타지 않았나요?",
      "hedef": "6~8분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 끓이기",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "소스에 닭고기 익히기",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "담아내기",
@@ -4262,7 +4421,8 @@
      "baslik": "생선 물기 제거하기",
      "anlatim": "껍질 표면을 칼등으로 긁어 수분을 닦아냅니다. 필레 양면의 물기를 키친타월로 꼼꼼히 닦아주세요. 살이 잘리지 않게 주의하며 껍질에만 3~4군데 얕게 칼집을 냅니다. 소금 간을 해주세요.",
      "kontrol": "껍질의 물기가 완벽히 제거되었나요? 칼집은 껍질 쪽에만 났나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "소스 베이스 졸이기",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "버터 유화하기",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "팬 달구기",
      "anlatim": "팬을 중강불에서 달군 뒤 기름을 둘러주세요. 기름 표면에 잔물결이 일면 준비된 상태입니다.",
      "kontrol": "기름에 잔물결이 이나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "껍질 면 굽기",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "뒤집어 마무리하기",
      "anlatim": "뒤집어서 살코기 면을 30~60초간 굽습니다. 가장 두꺼운 부분 기준 60~63 °C가 되어야 하며, 살이 완전히 불투명해지고 포크로 부드럽게 결대로 갈라져야 해요.",
      "kontrol": "살이 불투명하게 잘 익었나요? 포크로 가볍게 떼어지나요?",
      "hedef": "60~63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -4406,7 +4571,8 @@
      "kontrol": "칼집이 껍질에만 나 있고 살코기는 잘리지 않았나요?",
      "hedef": "20분",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "차가운 팬에서 껍질 기름 빼기",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "살코기 쪽 익히기",
      "anlatim": "뒤집어서 살코기 쪽을 2-3분간 익혀요. 가장 두꺼운 부분에 온도계를 옆으로 찔러 넣었을 때 54-57 °C면 핑크빛 미디엄, 65 °C 이상이면 웰던이에요.",
      "kontrol": "온도계가 몇 도를 가리키나요?",
      "hedef": "원하는 온도",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "레스팅하기",
      "anlatim": "오리 가슴살을 접시에 옮겨 담고, 껍질이 위로 가도록 둔 채 8분간 레스팅해요.",
      "kontrol": "오리 가슴살을 잘 쉬게 두고 있나요?",
      "hedef": "8분",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "오렌지 소스 만들기",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "썰어서 플레이팅하기",
@@ -4552,7 +4722,8 @@
      "baslik": "틀 준비하기",
      "anlatim": "오븐을 200 °C로 예열해요. 틀 안쪽에 버터를 골고루 바른 뒤 코코아가루를 얇게 입히고, 여분의 가루는 털어내요.",
      "kontrol": "틀 전체에 버터와 코코아가루가 빈틈없이 입혀졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "초콜릿 녹이기",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "달걀과 설탕 휘핑하기",
      "anlatim": "볼에 달걀, 노른자, 설탕, 소금을 넣고 밝은 미색이 돌며 풍성해질 때까지 3-4분간 휘핑해요.",
      "kontrol": "반죽이 밝은색을 띠며 부피가 충분히 늘어났나요?",
      "hedef": "3-4분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "반죽 섞기",
      "anlatim": "미지근해진 초콜릿을 달걀 거품에 넣어요. 밀가루를 체 쳐 넣고, 거품이 꺼지지 않도록 가볍게 섞어주세요. 반죽을 틀의 4분의 3 높이까지 채워요.",
      "kontrol": "반죽이 매끄럽게 섞였나요? 틀마다 균일하게 담겼나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "틀에서 꺼내기",
      "anlatim": "1분간 그대로 둬요. 가장자리를 칼로 살짝 둘러준 뒤, 접시를 덮어 한 번에 뒤집어 꺼내세요. 아이스크림을 곁들여 따뜻할 때 바로 드세요.",
      "kontrol": "부서지지 않고 온전히 나왔나요? 가운데를 잘라 흘러나오는 초콜릿을 보여주세요.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "발효하기",
      "anlatim": "기름칠한 볼에 반죽을 담고 랩을 씌워, 따뜻한 곳에서 부피가 2배가 될 때까지 60-90분간 발효해요.",
      "kontrol": "반죽이 2배로 부풀었나요?",
      "hedef": "60-90분",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "소스 준비하기",
      "anlatim": "토마토에 다진 마늘, 소금, 오레가노, 올리브유 1큰술을 넣고 섞어요. 따로 끓일 필요는 없어요.",
-     "kontrol": "소스에 물기가 너무 많지 않나요? 물기가 많다면 체에 밭쳐 가볍게 빼주세요."
+     "kontrol": "소스에 물기가 너무 많지 않나요? 물기가 많다면 체에 밭쳐 가볍게 빼주세요.",
+     "foto": true
     },
     {
      "baslik": "오븐과 도우 예열 및 휴지",
      "anlatim": "오븐을 최고 온도(250-275 °C)로 맞추고, 트레이를 넣은 채 20-30분간 뜨겁게 달궈요. 그동안 반죽을 두 덩이로 나누어 둥글리기 한 뒤 15분간 휴지해요.",
      "kontrol": "오븐과 트레이가 최소 20분 이상 충분히 달궈졌나요?",
      "hedef": "250-275 °C, 20-30분",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "도우 늘리기",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "토핑 올리기",
      "anlatim": "도우를 덧가루를 살짝 뿌린 종이호일 위에 올려요. 소스 3-4큰술을 얇게 펴 바르고, 모차렐라 치즈를 찢어서 올려요. 토핑을 너무 많이 얹으면 피자가 눅눅해지니 적당히 올려주세요.",
      "kontrol": "소스가 얇게 발렸나요? 테두리까지 넘치지 않았나요? 토핑 양이 과하지 않나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "표면에 거품이 일어났나요?",
      "hedef": "5분",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "반죽 치대기",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "발효하기",
      "anlatim": "반죽을 덮어 따뜻한 곳에서 크기가 두 배가 될 때까지 40~50분간 발효시키세요.",
      "kontrol": "반죽이 두 배로 부풀었나요?",
      "hedef": "40-50분",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "속재료 준비하기",
      "anlatim": "치즈를 포크로 으깬 뒤, 잘게 다진 파슬리와 섞어주세요.",
-     "kontrol": "속재료가 골고루 섞였나요?"
+     "kontrol": "속재료가 골고루 섞였나요?",
+     "foto": true
     },
     {
      "baslik": "모양 만들기",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "휴지 및 달걀물 바르기",
@@ -4899,7 +5087,8 @@
      "kontrol": "포아차가 약간 부풀었고 달걀물이 골고루 발렸나요?",
      "hedef": "15-20분",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -4907,7 +5096,8 @@
      "kontrol": "윗면이 황금빛을 띠고 밑면도 노릇하게 잘 익었나요?",
      "hedef": "20-25분",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "반죽 치대기",
      "anlatim": "반죽 재료를 한데 섞고 부드럽고 매끄러워질 때까지 6~8분간 치대세요.",
      "kontrol": "반죽이 겉돌지 않고 부드럽고 매끈한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "분할 및 휴지하기",
@@ -5061,7 +5252,8 @@
      "kontrol": "반죽 덩어리들의 크기가 고른가요?",
      "hedef": "30분",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "토핑 준비하기",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "오븐 예열하기",
      "anlatim": "오븐을 최고 온도(250~275°C)로 맞추고, 트레이를 넣은 채로 20분간 미리 달궈주세요.",
      "kontrol": "오븐과 트레이가 충분히 뜨거워지고 있나요?",
      "hedef": "250-275 °C, 20분",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "도우 밀기",
      "anlatim": "덧가루를 뿌린 작업대에서 반죽 덩어리를 밀대로 2mm 두께, 25cm 지름의 타원형으로 얇게 밀어주세요.",
      "kontrol": "반죽이 고르게 얇게 펴졌나요?",
      "hedef": "2mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "토핑 바르기",
      "anlatim": "반죽을 유산지 위에 올리세요. 준비한 토핑 2~3큰술을 물 묻힌 손이나 숟가락 뒷면을 이용해 가장자리 끝까지 얇고 고르게 펴 바르세요.",
      "kontrol": "토핑이 가장자리까지 얇고 고르게 발렸나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "굽기",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "물 끓이기",
      "anlatim": "큰 냄비에 물을 넉넉히 붓고 팔팔 끓인 뒤, 소금을 넉넉히 넣어 간을 맞추세요.",
      "kontrol": "물이 보글보글 세게 끓고 있나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "면 삶기",
      "anlatim": "포장지에 적힌 권장 조리 시간보다 2분 덜 삶아주세요. 면을 건져내기 전에 면수 1컵을 따로 덜어둡니다.",
      "kontrol": "면수를 미리 덜어두셨나요?",
      "hedef": "포장 시간 - 2분",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "마늘 기름 내기",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "에멀전(소스 유화)하기",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅",
@@ -5302,7 +5503,8 @@
      "baslik": "닭고기 썰기",
      "anlatim": "닭고기를 한 입 크기로 깍둑썰기한 뒤 키친타월로 물기를 닦아내요.",
      "kontrol": "조각 크기가 균일한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "닭고기 노릇하게 굽기",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "채소 넣기",
      "anlatim": "불을 중불로 줄여요. 반달 모양으로 썬 양파와 고추를 넣고 4~5분간 부드러워질 때까지 볶아요. 그런 다음 마늘을 넣어요.",
      "kontrol": "양파와 고추가 부드러워졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "토마토 넣기",
      "anlatim": "깍둑썬 토마토와 버터, 향신료를 넣어요. 토마토가 으깨지며 소스가 걸쭉해질 때까지 5~6분간 졸여요.",
      "kontrol": "소스가 알맞게 걸쭉해졌나요?",
      "hedef": "5~6분",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -5445,19 +5651,22 @@
      "baslik": "오이 두드리기",
      "anlatim": "오이를 칼 옆면이나 밀대로 가볍게 내리쳐 금이 가게 한 다음, 한 입 크기로 썰어요. 표면이 거칠어야 소스가 훨씬 잘 배어들어요.",
      "kontrol": "오이가 알맞게 깨졌고 조각 크기가 균일한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "수분 빼기",
      "anlatim": "소금에 버무려 채반에 5분간 올려둔 뒤, 배어 나온 물기를 따라버려요.",
      "kontrol": "오이에서 수분이 빠져나왔나요?",
      "hedef": "5분",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "드레싱 섞기",
      "anlatim": "볼에 다진 마늘, 간장, 식초, 참기름, 설탕, 고춧가루를 넣고 섞어요.",
-     "kontrol": "설탕이 완전히 녹았나요?"
+     "kontrol": "설탕이 완전히 녹았나요?",
+     "foto": true
     },
     {
      "baslik": "버무려 완성하기",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "치대기",
      "anlatim": "올리브유, 석류 시럽, 레몬즙, 소금, 향신료를 넣어요. 살차가 낱알마다 고루 배어들도록 3~4분간 잘 치대어 섞어요.",
      "kontrol": "불가르의 색이 전체적으로 고르게 물들었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "채소 썰기",
      "anlatim": "쪽파, 파슬리, 민트를 잘게 다져요. 토마토와 오이는 작은 크기로 깍둑썰기해요.",
      "kontrol": "허브와 채소가 잘게 썰렸나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "버무리고 간 보기",
      "anlatim": "준비한 채소를 모두 불가르에 넣고 살살 버무려요. 맛을 보고 새콤한 맛과 간을 입맛에 맞게 조절해요.",
-     "kontrol": "맛을 보셨나요? 새콤함과 간이 알맞나요?"
+     "kontrol": "맛을 보셨나요? 새콤함과 간이 알맞나요?",
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -5736,13 +5949,15 @@
      "baslik": "병아리콩 물기 닦기",
      "anlatim": "오븐을 210°C로 예열해요. 병아리콩은 체에 밭쳐 물기를 빼고 키친타월로 완전히 닦아주세요. 바삭함의 비결이에요. 벗겨진 껍질은 골라내요.",
      "kontrol": "병아리콩 물기가 완벽히 말랐나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "채소 썰기",
      "anlatim": "감자와 당근은 2cm 깍둑썰기하고, 양파는 큼직하게 채 썰며, 호박은 반달썰기해요. 단단한 채소는 조금 더 작게 썰어주세요.",
      "kontrol": "채소 조각들의 크기가 대략 비슷한가요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양념해서 펼치기",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "오븐에 굽기",
@@ -5759,7 +5975,8 @@
      "kontrol": "가장자리가 노릇노릇해지고 감자가 부드럽게 익었나요?",
      "hedef": "30-35분, 중간에 섞기",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "타히니 소스 만들기",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "플레이팅하기",
@@ -5867,13 +6085,15 @@
      "baslik": "브로콜리 손질하기",
      "anlatim": "브olccoli를 송이송이 떼어내요. 줄기의 억센 겉껍질을 벗겨낸 뒤 줄기도 썰어주세요. 줄기도 수프에 함께 넣어요.",
      "kontrol": "줄기 껍질을 벗기고 크기를 비슷하게 맞췄나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
      "anlatim": "냄비에 버터와 올리브오일을 두르고 달군 뒤, 다진 양파를 색이 나지 않게 4분간 부드럽게 볶아요. 깍둑썬 감자를 넣고 1분간 더 볶아줘요.",
      "kontrol": "양파가 투명해졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "끓이기",
@@ -5881,7 +6101,8 @@
      "kontrol": "브로콜리 줄기가 칼로 부드럽게 들어가고, 색이 여전히 초록빛인가요?",
      "hedef": "12-15분",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "블렌더로 갈기",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "간 맞추기",
      "anlatim": "소금, 후추, 넛맥으로 간을 맞춰요. 2분간 데우되 끓이지는 마세요. 우유가 엉길 수 있어요. 레몬을 곁들여 내요.",
-     "kontrol": "맛을 보았나요? 간이 잘 맞나요?"
+     "kontrol": "맛을 보았나요? 간이 잘 맞나요?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "껍질의 물기가 완벽히 제거되었나요?",
      "hedef": "30분",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "허브 버터 만들기",
      "anlatim": "실온 버터에 다진 마늘, 잘게 썬 허브, 레몬 제스트, 고춧가루, 소금 약간을 넣고 섞어줘요.",
-     "kontrol": "버터가 부드럽고 재료들과 고루 섞였나요?"
+     "kontrol": "버터가 부드럽고 재료들과 고루 섞였나요?",
+     "foto": true
     },
     {
      "baslik": "껍질 속에 버터 바르기",
      "anlatim": "손가락으로 닭가슴살 껍질을 찢어지지 않게 살살 들어 올려 분리해요. 허브 버터의 절반은 껍질 밑에 넣고, 나머지는 겉면에 골고루 발라줘요. 전체에 소금과 후추를 뿌려요. 레몬을 반으로 잘라 뱃속에 넣고 다리를 조리용 실로 묶어줘요.",
      "kontrol": "껍질이 찢어지지 않고 버터가 고르게 펴 발라졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "팬에 세팅하기",
      "anlatim": "오븐을 200°C로 예열해요. 감자와 양파에 올리브오일과 소금을 버무려 팬 바닥에 깔아줘요. 닭가슴살이 위로 오도록 닭을 채소 가운데에 올려요. 팬 바닥에 물을 부어줘요.",
      "kontrol": "닭이 채소 위 한가운데에 잘 놓였나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "오븐에 굽기",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "익힘 정도 확인하기",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "레스팅 후 썰기",
@@ -6056,7 +6285,8 @@
      "kontrol": "가슴살 단면을 카메라에 보여주세요. 촉촉한 육즙이 보이나요?",
      "hedef": "15분",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "헹군 물이 맑아졌나요?",
      "hedef": "20분",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "잣 볶기",
      "anlatim": "냄비에 버터와 식용유를 두르고 데운 뒤, 잣을 넣고 노릇해질 때까지 1~2분간 볶아주세요.",
      "kontrol": "잣이 타지 않고 노릇노릇하게 볶아졌나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "양파 볶기",
      "anlatim": "잘게 다진 양파를 넣고, 부드러워지고 노릇해질 때까지 5분간 볶아주세요.",
      "kontrol": "양파가 노릇하게 익었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "쌀 볶기",
      "anlatim": "물기를 뺀 쌀을 넣어주세요. 쌀알이 투명해지고 서로 달라붙지 않을 때까지 3~4분간 볶아주세요.",
      "kontrol": "쌀알이 투명해지고 서로 달라붙지 않나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "향신료와 물 넣기",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "뜸 들이기",
@@ -6203,7 +6438,8 @@
      "kontrol": "밥알이 고슬고슬하게 살아있나요? 카메라에 보여주세요.",
      "hedef": "15분",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "속 재료 만들기",
      "anlatim": "올리브유의 절반을 두르고 잣을 1분간 볶은 뒤, 잘게 다진 양파를 넣고 부드러워질 때까지 8~10분간 볶아주세요. 씻은 쌀을 넣고 3분간 더 볶아줍니다. 건포도, 향신료, 설탕, 소금, 따뜻한 물 1컵을 넣고 약불에서 물이 졸아들 때까지 8~10분간 익혀주세요. 불에서 내려 허브를 넣고 식혀주세요.",
      "kontrol": "쌀이 물을 다 흡수했나요? 설익은 상태가 맞나요?",
      "hedef": "설익은 상태",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "말기",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "냄비에 담기",
      "anlatim": "냄비 바닥에 찢어진 포도잎을 깔아주세요. 사르마의 끝부분이 아래로 가도록 하여 원을 그리며 빽빽하게 담아줍니다. 남은 올리브유와 레몬즙을 둘러 뿌리고 그 위에 레몬 슬라이스를 얹어주세요.",
      "kontrol": "사르마가 빽빽하게 담겼나요? 끝부분이 바닥을 향해 있나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "익히기",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "식히기",
      "anlatim": "불에서 내린 뒤 냄비째 접시를 덮은 상태로 식혀주세요. 차갑게 서빙하세요.",
      "kontrol": "사르마를 접시에 담아 카메라에 보여주세요.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "마르멜로 썰기",
      "anlatim": "마르멜로의 솜털을 닦아내고 깨끗이 씻어주세요. 껍질을 벗기고 씨 부분을 파낸 뒤, 씨는 면포에 싸서 묶어둡니다. 마르멜로는 성냥개비 굵기로 채 썰거나 굵게 갈아주세요. 갈변을 막기 위해 레몬물에 담가둡니다.",
      "kontrol": "마르멜로 조각들이 가늘고 고르게 썰렸나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "설탕과 함께 끓이기",
      "anlatim": "물기를 뺀 마르멜로, 물, 설탕, 씨를 싼 면포를 넓은 냄비에 넣으세요. 중불에서 설탕이 녹을 때까지 저어줍니다. 끓어오르면 거품을 걷어내세요.",
      "kontrol": "설탕이 녹았나요? 거품을 걷어냈나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "약불에서 졸이기",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "병 소독하기",
      "anlatim": "잼이 끓는 동안 유리병을 따뜻한 비눗물로 깨끗이 씻어주세요. 물기가 있는 채로 120°C로 예열된 오븐에 15분간 넣어두고, 뚜껑은 끓는 물에 5분간 삶아 소독하세요.",
      "kontrol": "유리병이 잘 소독되었나요?",
      "hedef": "15분",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "농도 확인하기",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "병에 담기",
      "anlatim": "뜨거운 잼을 소독된 뜨거운 병에 윗부분 1cm를 남기고 채워주세요. 입구를 깨끗한 천으로 닦고 뚜껑을 꼭 닫은 뒤, 병을 거꾸로 뒤집어 식혀주세요.",
      "kontrol": "병 입구가 깨끗하고 뚜껑이 꽉 닫혔나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "오렌지 썰기",
      "anlatim": "오렌지를 미온수에 솔로 문질러 씻어요. 껍질째 4등분한 뒤 얇게 채 썰어주세요. 씨는 따로 모아 면포에 싸서 묶어요.",
      "kontrol": "오렌지가 얇게 썰렸나요? 씨는 잘 분리했나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "쓴맛 제거하기",
@@ -6545,7 +6794,8 @@
      "kontrol": "물을 세 번 갈아주었나요? 껍질이 부드러워졌나요?",
      "hedef": "10분씩 3회",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "설탕과 함께 졸이기",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "병 소독하기",
      "anlatim": "잼이 졸아드는 동안 유리병을 따뜻한 비눗물로 씻어요. 물기가 있는 채로 120°C 오븐에서 15분간 두고, 뚜껑은 끓는 물에 5분간 삶아 소독해요.",
      "kontrol": "병 소독을 마쳤나요?",
      "hedef": "15분",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "농도 확인하기",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "병에 담기",
      "anlatim": "뜨거운 잼을 따뜻한 병에 입구에서 1cm 정도 남겨두고 채워요. 입구를 깨끗이 닦은 뒤 뚜껑을 꽉 닫고, 뒤집어서 식혀주세요.",
      "kontrol": "병 입구가 깨끗한가요? 뚜껑이 꽉 닫혔나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "유리병 준비하기",
      "anlatim": "유리병을 따뜻한 비눗물로 닦고 끓는 물로 헹군 뒤 물기를 말려주세요.",
-     "kontrol": "유리병이 깨끗하고 잘 말랐나요?"
+     "kontrol": "유리병이 깨끗하고 잘 말랐나요?",
+     "foto": true
     },
     {
      "baslik": "양배추 썰기",
      "anlatim": "겉잎 두 장은 나중에 맨 위를 덮을 용도로 따로 떼어두세요. 양배추를 4등분해 심지를 잘라내고 2~3cm 너비로 굵직하게 썰어주세요. 당근은 동글동글하게 썰고, 마늘은 껍질을 까둡니다.",
      "kontrol": "심지는 잘라냈나요? 굵기가 고르게 썰렸나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "절임물 만들기",
      "anlatim": "끓여서 식힌 물에 굵은 소금, 식초, 설탕을 넣고 소금이 녹을 때까지 잘 저어주세요. 요오드가 든 소금을 쓰면 피클이 물러지니 피해주세요.",
-     "kontrol": "소금이 완전히 녹았나요?"
+     "kontrol": "소금이 완전히 녹았나요?",
+     "foto": true
     },
     {
      "baslik": "병에 꾹꾹 채우기",
      "anlatim": "양배추, 당근, 마늘, 비트를 층층이 넣어가며 빈틈이 생기지 않도록 꾹꾹 눌러 병에 담아주세요.",
      "kontrol": "병에 빈틈없이 꽉꽉 채워 넣었나요?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "절임물 붓기",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "숙성시키기",
      "anlatim": "뚜껑을 살짝 헐겁게 닫아주세요. 18~22°C의 어두운 곳에서 10~15일간 둡니다. 처음 며칠 동안 가스가 차오르면 뚜껑을 살짝 열었다가 다시 닫아주세요. 기분 좋은 신맛이 돌면 냉장고에 넣어 보관하세요.",
      "kontrol": "유리병을 서늘하고 어두운 곳에 두셨나요?",
-     "hedef": "10~15일"
+     "hedef": "10~15일",
+     "foto": true
     }
    ],
    "guvenlik": [

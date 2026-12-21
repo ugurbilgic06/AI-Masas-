@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "トマトに火を通す",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "卵を加える",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -278,13 +281,15 @@
      "baslik": "レンズ豆を洗う",
      "anlatim": "レンズ豆をザルに入れ、水が透明になるまで洗います。小石などが混ざっていないか確認してください。",
      "kontrol": "水が澄んできましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "野菜を切る",
      "anlatim": "玉ねぎ、にんじん、じゃがいもを粗めに切ります。後でブレンダーにかけるので形は気にしなくて大丈夫ですが、大きさは揃えてください。",
      "kontrol": "切った野菜の大きさはだいたい揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "玉ねぎを炒める",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "弱火で煮る",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ブレンダーにかける",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "味を調える",
      "anlatim": "塩、黒こしょう、クミンで味を調えます。お好みで、フライパンでバターと粗挽き唐辛子を温めたものを回しかけても美味しくいただけます。レモンを添えて召し上がれ。",
-     "kontrol": "味見をしましたか？塩加減はちょうどいいですか？"
+     "kontrol": "味見をしましたか？塩加減はちょうどいいですか？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "オーブンを予熱する",
      "anlatim": "オーブンを200°C（ファン付きの場合は190°C）に予熱します。天板にクッキングシートを敷きます。",
      "kontrol": "オーブンのスイッチを入れ、天板の準備はできましたか？",
-     "hedef": "200°C"
+     "hedef": "200°C",
+     "foto": true
     },
     {
      "baslik": "魚の下準備をする",
      "anlatim": "魚を冷水で洗い、ペーパータオルで水気をしっかり拭き取ります。身の内側に塩をふり、黒こしょうとオレガノを振ります。",
      "kontrol": "魚の水気は拭き取れましたか？内膜や血合いはきれいに取れていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "野菜を敷く",
      "anlatim": "玉ねぎを天板に並べ、オリーブオイルを回しかけます。皮目を下にして魚をのせ、隙間にトマトと青唐辛子を配置します。",
      "kontrol": "魚同士が重ならず、間にすき間がありますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "オーブンで焼く",
      "anlatim": "天板をオーブンの中段に入れ、20分焼きます。",
      "kontrol": "天板は中段に入っていますか？",
      "hedef": "20〜25分",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "焼き加減を確認する",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -548,7 +562,8 @@
     {
      "baslik": "粉類を混ぜる",
      "anlatim": "小麦粉、砂糖、ベーキングパウダー、塩をボウルに入れて混ぜ合わせます。",
-     "kontrol": "ダマは残っていませんか？"
+     "kontrol": "ダマは残っていませんか？",
+     "foto": true
     },
     {
      "baslik": "生地を作る",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "生地を休ませる",
      "anlatim": "生地を5分間休ませます。その間にフライパンを中弱火で温めます。",
      "kontrol": "フライパンは火にかけましたか？中弱火になっていますか？",
      "hedef": "5分",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "1枚目を焼く",
@@ -584,7 +601,8 @@
      "baslik": "もう片面を焼く",
      "anlatim": "裏返してからさらに1分焼き、皿に取り出します。残りの生地も同様に焼きます。",
      "kontrol": "両面ともきれいなきつね色に焼けましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -669,14 +687,16 @@
      "baslik": "カリフラワーの下ごしらえ",
      "anlatim": "葉を取り除き、小房に分けます。大きい房は縦半分に切り、だいたい同じ大きさにそろえます。水洗いして水気を切ります。",
      "kontrol": "大きさがそろっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "玉ねぎを炒める",
      "anlatim": "玉ねぎを角切りにします。鍋にオリーブオイルを熱し、中火で4〜5分、透き通ってほんのり色づくまで炒めます。",
      "kontrol": "玉ねぎは色づきましたか？焦げていませんか？",
      "hedef": "4〜5分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "トマトペーストを炒める",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "野菜を加える",
      "anlatim": "カリフラワーと角切りにしたじゃがいもを加え、2分ほど炒め合わせます。塩、黒こしょう、粗挽き唐辛子を加えます。",
      "kontrol": "野菜全体にトマトペーストが絡まりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "弱火で煮る",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煮え具合を確認する",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "水分が減り、お米はやわらかくなりましたか？",
      "hedef": "10分",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "牛乳を加える",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "弱火で煮る",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "砂糖を加える",
      "anlatim": "砂糖を加え、混ぜながらさらに5分煮ます。",
-     "kontrol": "砂糖は溶けましたか？"
+     "kontrol": "砂糖は溶けましたか？",
+     "foto": true
     },
     {
      "baslik": "とろみをつける",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "器に注ぎ分ける",
      "anlatim": "バニリンを加えて混ぜ、火から下ろします。器に注ぎ分け、粗熱を取ってから冷蔵庫で冷やします。シナモンをふって召し上がれ。",
-     "kontrol": "器をカメラに見せてください。"
+     "kontrol": "器をカメラに見せてください。",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "お湯を沸かす",
      "anlatim": "大きめの鍋でお湯を沸かし、塩を加えます。",
      "kontrol": "お湯はグラグラと沸騰していますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースを混ぜる",
      "anlatim": "ボウルに卵黄、全卵、チーズの大部分を入れてよく混ぜ合わせます。黒こしょうをたっぷり加えます。",
      "kontrol": "とろりと滑らかなクリーム状になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "スモーク肉を炒める",
      "anlatim": "スモーク肉を細切りにします。冷たいフライパンに入れ、中火で脂が溶け出し端がカリッとするまで4〜5分炒めます。火を止めます。",
      "kontrol": "焦げずに、端がカリッとしていますか？",
      "hedef": "4〜5分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "パスタを茹でる",
      "anlatim": "スパゲッティを表示時間より1分短く茹でます。湯切りする前に、茹で汁を1カップ取り分けておきます。",
      "kontrol": "パスタの茹で汁を取り分けましたか？",
      "hedef": "表示時間 - 1分",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "ソースを合わせる",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -1035,13 +1070,15 @@
      "kontrol": "肉の表面はしっかり乾いていますか？",
      "hedef": "少なくとも20分",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "フライパンを熱する",
      "anlatim": "フライパンを強火でしっかり熱し、油をひきます。油がゆらぎ、うっすらと煙が立ち始めたら準備完了です。",
      "kontrol": "油がゆらぎ、薄い煙が出ていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "肉を焼き付ける",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "バターを回しかける（アロゼ）",
      "anlatim": "火を中火に落とします。バター、にんにく、ローズマリーを加えます。フライパンを少し傾け、泡立つバターをスプーンですくいながら1〜2分肉に回しかけます。",
      "kontrol": "バターは焦げずに、しっかり泡立っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "温度を測る",
      "anlatim": "肉の一番厚い部分の側面に温度計を刺します。ミディアムレアは52〜55°C、ミディアムは57〜60°C、ウェルダンは63°C以上です。お好みの温度になったらフライパンから取り出します。",
      "kontrol": "温度計は何°Cを示していますか？",
      "hedef": "お好みの温度",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "休ませてから切る",
@@ -1073,7 +1113,8 @@
      "kontrol": "断面をカメラに見せてください。",
      "hedef": "5分",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "コーヒーを冷ます",
      "anlatim": "コーヒーを淹れて完全に冷まします。温かいコーヒーを使うとビスケットが崩れてしまいます。",
-     "kontrol": "コーヒーは完全に冷めましたか？"
+     "kontrol": "コーヒーは完全に冷めましたか？",
+     "foto": true
     },
     {
      "baslik": "生クリームを泡立てる",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "マスカルポーネと合わせる",
      "anlatim": "別のボウルにマスカルポーネと粉糖を入れ、ゴムベラでなめらかになるまで混ぜます。泡立てた生クリームを2回に分けて加え、泡をつぶさないようにさっくりと混ぜ合わせます。",
      "kontrol": "ふんわりとなめらかに混ざっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ビスケットを浸す",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "層を重ねる",
      "anlatim": "ビスケットの上にクリームを重ね、さらにもう一度ビスケットとクリームを重ねて仕上げます。",
      "kontrol": "きれいな層になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷やす",
      "anlatim": "冷蔵庫で少なくとも4時間冷やします。食べる直前に茶こしでココアパウダーをふりかけます。",
-     "kontrol": "グラスをカメラに見せてください。"
+     "kontrol": "グラスをカメラに見せてください。",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "オーブンを170 °Cに予熱します。卵と砂糖をボウルに入れ、白っぽくもったりと泡立つまで4〜5分間泡立てます。",
      "kontrol": "生地は白っぽくふんわり泡立っていますか？",
      "hedef": "4〜5分、白っぽくもったりするまで",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "スポンジ生地を仕上げる",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "スポンジを焼く",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ムハッレビを炊く",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "スポンジに牛乳を打ち、ムハッレビを流す",
      "anlatim": "粗熱の取れたスポンジを耐熱皿に入れたまま、冷たい牛乳をスプーンで全体に均一に回しかけます。その上に温かいムハッレビをすぐに流し、スパチュラで表面を平らに整えます。",
      "kontrol": "スポンジ全体に牛乳が染み込み、ムハッレビの表面は平らですか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ガナッシュを作る",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ガナッシュを流して冷やす",
@@ -1593,12 +1646,14 @@
      "baslik": "鶏肉を切り、粉をまぶす",
      "anlatim": "鶏肉を2〜3 cmの角切りにし、キッチンペーパーで水気を拭き取ります。塩、こしょう、コーンスターチを加え、全体に薄く粉がいきわたるまでよく和えます。",
      "kontrol": "一切れずつ均一に薄くまぶされ、余分な粉のダマは残っていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "タレを合わせる",
      "anlatim": "ボウルにはちみつ、醤油、酢、にんにく、水を合わせ、よく混ぜます。",
-     "kontrol": "はちみつはしっかり溶け、なめらかに混ざっていますか？"
+     "kontrol": "はちみつはしっかり溶け、なめらかに混ざっていますか？",
+     "foto": true
     },
     {
      "baslik": "鶏肉を焼く",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "火の通りを確認する",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "タレを絡めて照りを出す",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ごまを振って仕上げる",
@@ -1733,7 +1791,8 @@
      "kontrol": "お米はやわらかく、おかゆ状に崩れすぎていませんか？",
      "hedef": "10〜12分",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ひき肉の半分を炒める",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "タネをこねる",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "成形する",
      "anlatim": "手を水でぬらし、卵大のタネを手に取ります。楕円形で少し平らな、厚さ約2cmの形に整えます。",
      "kontrol": "キョフテの大きさと厚みは均一に揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "小麦粉と卵をつける",
      "anlatim": "残りの卵2個に塩ひとつまみを加えて溶きほぐします。キョフテにまず小麦粉をまぶし、次に溶き卵にくぐらせて余分な卵液を切ります。",
      "kontrol": "衣は薄く均一についていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "揚げ焼きにする",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "火通りを確認する",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "生地を混ぜる",
      "anlatim": "小麦粉、塩、オリーブオイル大さじ2を加えます。粉っぽさがなくなるまでスプーンで混ぜ合わせます。こねる必要はありません。生地はべたついて柔らかい状態で正解です。",
      "kontrol": "粉っぽさは残っていませんか？生地はべたついて柔らかいですか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "発酵させる",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "天板に広げる",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "指でくぼみをつける",
      "anlatim": "指先に油をつけ、生地全体に底まで届くよう指先でくぼみをつけていきます。残りのオリーブオイルを回しかけ、ブラッククミンシードとごまを散らします。",
      "kontrol": "くぼみは表面全体にまんべんなく広がっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷まして切り分ける",
@@ -1932,7 +2003,8 @@
      "kontrol": "断面をカメラに見せてください：気泡の気孔がしっかり入っていますか？",
      "hedef": "10分",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "玉ねぎと唐辛子を炒める",
      "anlatim": "鍋に油とバターを熱します。みじん切りにした玉ねぎを4〜5分炒め、刻んだ唐辛子を加えてさらに2分炒め合わせます。",
      "kontrol": "玉ねぎはきつね色になりましたか？焦げていませんか？",
      "hedef": "4〜5分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ペーストを炒める",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "豆とお湯を加える",
      "anlatim": "豆を加えて全体を混ぜ合わせます。熱湯を注ぎます。水加減は豆の頭から指2本分（約3cm）上までが目安です。この段階で塩を入れると豆が硬くなるため、まだ入れないでください。",
      "kontrol": "水かさは豆より指2本分上になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "弱火で煮込む",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "塩加減ととろみを整える",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "蒸らす",
@@ -2163,26 +2241,30 @@
      "baslik": "いんげんの下処理をする",
      "anlatim": "端を切り落とし、筋があれば取ります。2〜3等分に折るか縦半分に切り、水洗いします。",
      "kontrol": "端と筋はきれいに取り除けましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "玉ねぎをしんなり炒める",
      "anlatim": "鍋にオリーブオイルを熱し、半月切りにした玉ねぎを入れて色づかせないように3〜4分しんなりするまで炒めます。",
      "kontrol": "玉ねぎが焼き色をつけず、しんなりしましたか？",
      "hedef": "3〜4分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "いんげんを炒め合わせる",
      "anlatim": "いんげんを加え、鮮やかな緑色になるまで3〜4分炒め合わせます。",
      "kontrol": "いんげんの色が鮮やかになりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "トマトを加える",
      "anlatim": "すりおろしトマト、砂糖、塩、お湯を加えます。お湯はいんげんが半分浸かる程度で十分です。入れすぎないようにしましょう。",
      "kontrol": "水分がいんげんの半分くらいの高さまで来ていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "弱火で煮込む",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷ます",
      "anlatim": "いんげんが柔らかくなったら火を止めます。フタをしたまま鍋ごと室温になるまで冷まします。オリーブオイル煮はぬるめか冷やして食べるのが美味しいです。",
      "kontrol": "いんげんは柔らかく、煮崩れしていませんか？カメラに見せてください。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "ソースを作る",
      "anlatim": "オーブンを200℃に予熱します。大きめのボウルにオリーブオイル、トマトペースト、にんにく、スパイス類、塩を入れてよく混ぜ合わせます。",
-     "kontrol": "ソースはなめらかに混ざり合いましたか？"
+     "kontrol": "ソースはなめらかに混ざり合いましたか？",
+     "foto": true
     },
     {
      "baslik": "鶏肉にソースをからめる",
      "anlatim": "手羽元の水気をペーパータオルで拭き取り、ソースの半量を全体にしっかりとからめます。",
      "kontrol": "すべての手羽元にソースがまんべんなくつきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "野菜を切る",
      "anlatim": "じゃがいもはくし形に、玉ねぎとパプリカは大きめの乱切りにします。残りのソースとよく和えます。",
      "kontrol": "じゃがいもの厚みは均一に揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "天板に並べる",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "オーブンで焼く",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "焼き上がりを確認する",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "ヨーグルトベースを準備する",
      "anlatim": "水切りヨーグルトにすりおろしにんにくと塩ひとつまみを加えてなめらかになるまで混ぜ、2つの器に広げます。冷たすぎないよう、室温に戻しておきましょう。",
-     "kontrol": "ヨーグルトはなめらかに混ざり、器にきれいに広がっていますか？"
+     "kontrol": "ヨーグルトはなめらかに混ざり、器にきれいに広がっていますか？",
+     "foto": true
     },
     {
      "baslik": "お湯を沸かす",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "卵を器に割り入れる",
      "anlatim": "卵を1個ずつ小さな器に割り入れます。目の細かいザルに一度通すと余分な水っぽい白身が落ち、きれいな形に仕上がります。",
      "kontrol": "黄身は崩れていませんか？殻は入っていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ポーチドエッグを作る",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "水気を切って盛り付ける",
      "anlatim": "穴あきおたまで卵をすくい上げ、ペーパータオルの上で一瞬水気を吸い取ります。準備しておいたヨーグルトの上にそっとのせます。",
      "kontrol": "卵の余分な水分が器に垂れていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "唐辛子バターを作る",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "生地をこねる",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "発酵させる",
@@ -2596,7 +2694,8 @@
      "kontrol": "生地は2倍の大きさに膨らみましたか？",
      "hedef": "2倍の大きさ、45〜60分",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "丸める",
@@ -2604,7 +2703,8 @@
      "kontrol": "丸めた生地は同じ大きさになっていますか？",
      "hedef": "10分",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "油を熱する",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "広げて揚げる",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "油を切って盛り付ける",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "シロップを温める",
      "anlatim": "小鍋に牛乳、水、砂糖を入れ、砂糖が溶けるまで温めます。沸騰したら極弱火にし、温かい状態を保ちます。",
-     "kontrol": "砂糖は完全に溶けましたか？シロップは温かいですか？"
+     "kontrol": "砂糖は完全に溶けましたか？シロップは温かいですか？",
+     "foto": true
     },
     {
      "baslik": "松の実を炒める",
      "anlatim": "大きめの鍋でバターを溶かし、松の実を入れてほんのり色づくまで1〜2分炒めます。",
      "kontrol": "松の実は焦げずにほんのり色づきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "セモリナを炒める",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "シロップを加える",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "水分を飛ばす",
      "anlatim": "混ぜ続けながら、ヘルヴァがシロップを吸って鍋肌から離れるようになるまで2〜3分煮詰めます。火を止めます。",
      "kontrol": "ヘルヴァが鍋肌からするりと離れるようになりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "蒸らす",
@@ -2756,7 +2863,8 @@
      "kontrol": "ヘルヴァはポロポロとほぐれていますか？カメラに見せてください。",
      "hedef": "10〜15分",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "型を準備する",
      "anlatim": "オーブンを220°C（上下火）に予熱します。クッキングシートを水で濡らして固く絞り、くしゃくしゃにした状態で型に敷き詰めます。フチから5cmほどはみ出るようにセットしてください。",
      "kontrol": "シートは型の底と側面をすき間なく覆っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "チーズと砂糖を混ぜる",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "卵を1個ずつ加える",
      "anlatim": "卵を1個ずつ加え、その都度混ざりきる程度に優しく混ぜます。泡立てすぎないように注意してください。",
      "kontrol": "生地は気泡が立たず、なめらかな状態ですか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "生クリームと小麦粉を加える",
      "anlatim": "生クリームを加えます。小麦粉とバニラエッセンスをふるい入れ、低速で混ぜ合わせます。とろりと流れるような生地に仕上がります。",
      "kontrol": "生地はダマがなく、なめらかにとろりとしていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷まして寝かせる",
      "anlatim": "オーブンから取り出し、型のまま室温になるまで冷まします。中央が少し沈みますが問題ありません。その後、冷蔵庫で最低4時間冷やします。",
      "kontrol": "ケーキは室温まで冷めましたか？カメラに見せてください。",
      "hedef": "室温で1〜2時間、冷蔵庫で4時間",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ムハッレビを冷ます",
      "anlatim": "ムハッレビをボウルに移し、底を氷水にあてます。時々かき混ぜながら15〜20分かけて完全に冷まします。温かいまま混ぜると生クリームが溶けてしまいます。",
      "kontrol": "ムハッレビは完全に冷めましたか？",
      "hedef": "15〜20分",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "生クリームを泡立てる",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "合わせる",
      "anlatim": "冷えたムハッレビを泡立て器で混ぜてなめらかにします。泡立てた生クリームをヘラで2〜3回に分けて加え、泡を潰さないようにふんわりとさっくり混ぜ合わせます。",
      "kontrol": "クリームは軽やかでなめらかに仕上がっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "グラスに重ねる",
      "anlatim": "ビスケットを袋に入れて細かく砕きます。グラスにビスケット、クリーム、スライスしたバナナ、再びクリームの順に重ねていきます。一番上にビスケットの粉末とバナナを飾り付けます。",
      "kontrol": "層がきれいに見えていますか？グラスをカメラに見せてください。",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷やす",
      "anlatim": "グラスを冷蔵庫で2時間以上冷やし、冷たい状態でお召し上がりください。",
      "kontrol": "グラスを冷蔵庫に入れましたか？",
-     "hedef": "冷蔵庫で2時間以上"
+     "hedef": "冷蔵庫で2時間以上",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "ナスは縞目にむけていますか？水気はしっかり拭き取りましたか？",
      "hedef": "塩水に20分",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ナスを揚げる",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "具材を炒める",
      "anlatim": "別のフライパンでみじん切りにした玉ねぎを3〜4分炒めます。ひき肉を加え、水分が飛ぶまで5〜6分炒めます。にんにく、刻んだ青唐辛子2本分、トマトペースト大さじ1、角切りトマト、塩、黒こしょうを加え、3〜4分炒め合わせます。火を止めて刻みパセリを加えます。",
      "kontrol": "ひき肉の水分はしっかり飛びましたか？具材が水っぽくなっていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ナスに具材を詰める",
      "anlatim": "オーブンを190°Cに予熱します。ナスを天板に並べ、中央に縦の切り込みを入れ、スプーンで開いてボート型にします。具材をたっぷり詰め、上にスライストマトと青唐辛子をのせます。",
      "kontrol": "ナスはボート型に開けましたか？具材は均等に詰まっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースを加えて焼く",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "休ませる",
      "anlatim": "オーブンから取り出し、10分休ませて味を落ち着かせます。ピラフやジャジュク（きゅうりのヨーグルトスープ）と一緒にお召し上がりください。",
      "kontrol": "天板をカメラに見せてください。",
      "hedef": "10分",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "玉ねぎ、トマトペースト、トマトを加える",
      "anlatim": "みじん切りの玉ねぎと青唐辛子を加え、4〜5分炒めます。トマトペーストを加えて1分炒め、すりおろしトマトを加えます。",
      "kontrol": "玉ねぎはしんなりしましたか？トマトペーストの香りが立ってきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "肉を煮込む",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ナスを直火で焼く",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ナスを処理する",
      "anlatim": "ナスをフタ付きの容器に5分入れて蒸らし、皮をむきます。変色を防ぐためレモン水にさっと浸けます。その後、水気をしっかり絞り、包丁で細かく刻みます。",
      "kontrol": "焦げた皮はきれいに除けましたか？水気はしっかり絞れましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ベエンディ（ナスピューレ）を仕上げる",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "生地を休ませ、タネを作る",
      "anlatim": "生地をラップで包み、30分休ませます。その間にひき肉、玉ねぎ、塩、黒こしょうをよく練り合わせます。",
      "kontrol": "肉ダネはしっかり練り上がりましたか？",
      "hedef": "30分",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "生地を伸ばす",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切ってタネをのせる",
      "anlatim": "生地を2x2cmの正方形にカットします。それぞれの正方形の中央に、ひよこ豆より少し小さめの量のタネをのせます。",
      "kontrol": "四角の大きさは均等で、タネをのせすぎていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "巾着状に包む",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "茹でる",
@@ -3511,7 +3648,8 @@
      "kontrol": "1つ味見をしてみてください。生地は柔らかく、中までしっかり火が通っていますか？",
      "hedef": "8〜10分",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースをかけて盛り付ける",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ブルグルを加える",
      "anlatim": "火を止めます。熱いレンズ豆にブルグルを加えて混ぜ、フタをして20分間蒸らします。",
      "kontrol": "ブルグルはレンズ豆としっかり混ざり合いましたか？",
      "hedef": "20分",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "玉ねぎを炒める",
      "anlatim": "フライパンにオリーブオイルを熱し、みじん切りの玉ねぎをきつね色になるまで5〜6分炒めます。ペースト類を加え、さらに1〜2分炒め合わせます。",
      "kontrol": "玉ねぎは色づき、ペーストが油としっかりなじみましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "こねる",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "形をととのえる",
      "anlatim": "手を少し水で濡らします。くるみ大のタネを手に取り、手のひらでギュッと握って指の跡がついた細長い形を作ります。",
      "kontrol": "キョフテの大きさは揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "スープを温めておく",
      "anlatim": "小鍋で野菜ブイヨンをひと煮立ちさせ、ごく弱火にして温かい状態を保ちます。",
-     "kontrol": "スープはしっかり温まっていますか？"
+     "kontrol": "スープはしっかり温まっていますか？",
+     "foto": true
     },
     {
      "baslik": "きのこを炒める",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "玉ねぎとお米を炒める",
      "anlatim": "同じフライパンにバター大さじ1を溶かし、みじん切りの玉ねぎを3分ほどしんなりするまで炒め、にんにくを加えます。お米を加え、米粒に油がまわり、フチが半透明になるまで1〜2分炒めます。",
      "kontrol": "米粒がつややかに輝き、フチが半透明になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ワインを煮詰める",
      "anlatim": "白ワインを加え、水分が完全に飛ぶまで混ぜ合わせます。ワインを使わない場合はこの工程をスキップしてください。",
-     "kontrol": "ワインの水分はしっかり飛びましたか？"
+     "kontrol": "ワインの水分はしっかり飛びましたか？",
+     "foto": true
     },
     {
      "baslik": "スープをお玉1杯ずつ加えながら煮る",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "硬さを確認する",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "バターとパルメザンで仕上げる",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ソースを混ぜる",
      "anlatim": "タマリンドペースト、ナンプラー、砂糖、粗挽き唐辛子、水大さじ2をボウルに入れ、砂糖が溶けるまでよく混ぜ合わせます。",
-     "kontrol": "砂糖は溶けましたか？酸味、甘味、塩味のバランスは取れていますか？"
+     "kontrol": "砂糖は溶けましたか？酸味、甘味、塩味のバランスは取れていますか？",
+     "foto": true
     },
     {
      "baslik": "鶏肉を炒める",
      "anlatim": "フライパンを強火でしっかり熱し、油大さじ2を加えます。細切りにした鶏肉を4〜5分炒め、最後の30秒でにんにくを加えます。",
      "kontrol": "鶏肉の表面全体が白くなりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "卵を炒める",
      "anlatim": "鶏肉をフライパンの端に寄せます。空いたスペースに油大さじ1を入れ、卵を割り入れます。30秒ほどそのまま置き、かき混ぜながら炒り卵を作ります。",
      "kontrol": "卵はふんわり固まりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "麺とソースを加える",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "もやしとピーナッツを加えて仕上げる",
@@ -4119,7 +4273,8 @@
      "kontrol": "鶏肉全体にマリネ液がしっかり絡んでいますか？",
      "hedef": "30分以上",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "鶏肉を焼く",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "玉ねぎ、にんにく、生姜を炒める",
      "anlatim": "同じフライパンに油大さじ2を加えます。みじん切りの玉ねぎを濃いキツネ色になるまで6〜8分炒めます。にんにくと生姜を加え、さらに1分炒めます。",
      "kontrol": "玉ねぎは濃いキツネ色になり、にんにくは焦げていませんか？",
      "hedef": "6〜8分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースを煮込む",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "鶏肉をソースで煮る",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -4262,7 +4421,8 @@
      "baslik": "魚の水気を取る",
      "anlatim": "包丁の背で皮の表面を軽くなでるようにして余分な水分をしごき取ります。切り身の両面をキッチンペーパーでしっかり拭き取ります。身を切らないよう注意しながら、皮に3〜4か所浅く切り込みを入れ、塩を振ります。",
      "kontrol": "皮はサラサラに乾いていますか？切り込みは皮の表面だけに入っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ソースのベースを煮詰める",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "バターを乳化させる",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "フライパンを熱する",
      "anlatim": "フライパンを中強火で熱し、油を加えます。油の表面がゆらゆらと波打ってきたら準備完了です。",
      "kontrol": "油の表面が波打っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "皮目から焼く",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "裏返して仕上げる",
      "anlatim": "裏返し、身の側を30〜60秒焼きます。一番厚い部分の中心温度が60〜63℃になり、身が不透明になってフォークでホロリとほぐれる状態になれば焼き上がりです。",
      "kontrol": "身は白く不透明になり、フォークで簡単にほぐれますか？",
      "hedef": "60〜63℃",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -4406,7 +4571,8 @@
      "kontrol": "切り込みは皮だけに留まり、身まで切れていませんか？",
      "hedef": "20分",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷たいフライパンから皮目をじっくり焼く",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "身側を焼く",
      "anlatim": "裏返して、身側を2〜3分焼きます。一番厚い部分に横から温度計を刺します。54〜57 ℃ならロゼ（ピンク色）、65 ℃以上ならしっかり火が通った状態です。",
      "kontrol": "温度計は何℃を示していますか？",
      "hedef": "お好みの仕上がり温度",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "休ませる",
      "anlatim": "鴨肉をお皿に取り出し、皮目を上にして8分間休ませます。",
      "kontrol": "鴨肉をしっかり休ませていますか？",
      "hedef": "8分",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "オレンジソースを作る",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "スライスして盛り付ける",
@@ -4552,7 +4722,8 @@
      "baslik": "型の準備をする",
      "anlatim": "オーブンを200 ℃に予熱します。型にバターを薄く塗り、ココアパウダーを全体にまぶして余分な粉をはたき落とします。",
      "kontrol": "型の内側全体にバターとココアパウダーが行き渡っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "チョコレートを溶かす",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "卵と砂糖を泡立てる",
      "anlatim": "卵、卵黄、砂糖、塩をボウルに入れ、白っぽくもったりとするまで3〜4分泡立てます。",
      "kontrol": "生地は白っぽくふんわりとボリュームが出ましたか？",
      "hedef": "3〜4分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "生地を合わせる",
      "anlatim": "粗熱を取ったチョコレートを卵の生地に加えます。薄力粉をふるい入れ、泡を消さないようにさっくりと混ぜ合わせます。型の8分目（4分の3）まで生地を流し込みます。",
      "kontrol": "生地はダマなくなめらかですか？それぞれの型に均等に入っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "型から外す",
      "anlatim": "焼き上がり後1分ほど置きます。型の縁に沿ってナイフを一周入れ、お皿を上にかぶせてひっくり返します。お好みでアイスを添え、すぐに召し上がれ。",
      "kontrol": "崩れずに型から外れましたか？真ん中を割ってとろけ出るチョコをチェックしましょう。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "発酵させる",
      "anlatim": "薄く油を塗ったボウルに生地を入れ、ラップや布巾をかけて温かい場所で2倍の大きさになるまで60〜90分発酵させます。",
      "kontrol": "生地の大きさが2倍に膨らみましたか？",
      "hedef": "60〜90分",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "ソースを準備する",
      "anlatim": "トマトにすりおろしたにんにく、塩、オレガノ、オリーブオイル大さじ1を混ぜ合わせます。加熱する必要はありません。",
-     "kontrol": "ソースの水気が多すぎませんか？水分が多い場合は軽く切ってください。"
+     "kontrol": "ソースの水気が多すぎませんか？水分が多い場合は軽く切ってください。",
+     "foto": true
     },
     {
      "baslik": "オーブンと生地を準備する",
      "anlatim": "オーブンを最高温度（250〜275 ℃）に設定し、天板を入れた状態で20〜30分予熱します。その間に生地を2等分して丸め、15分休ませます。",
      "kontrol": "オーブンと天板は少なくとも20分以上しっかり温まっていますか？",
      "hedef": "250〜275 ℃で20〜30分",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "生地を伸ばす",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "トッピングをのせる",
      "anlatim": "打ち粉をしたクッキングシートの上に生地を移します。ソース大さじ3〜4杯を薄く塗り広げ、ちぎったモッツァレラを散らします。具材は少なめに：のせすぎるとピザが水っぽくなってしまいます。",
      "kontrol": "ソースは薄く塗れていて、縁まで広がっていませんか？具材をのせすぎていませんか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "表面に泡が立ってきましたか？",
      "hedef": "5分",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "生地をこねる",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "発酵させる",
      "anlatim": "表面を覆い、暖かい場所で2倍の大きさになるまで40〜50分置きます。",
      "kontrol": "生地が2倍に膨らみましたか？",
      "hedef": "40〜50分",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "具材を準備する",
      "anlatim": "チーズをフォークで潰し、みじん切りにしたパセリと混ぜ合わせます。",
-     "kontrol": "具材の準備はできましたか？"
+     "kontrol": "具材の準備はできましたか？",
+     "foto": true
     },
     {
      "baslik": "成形する",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "休ませて卵液を塗る",
@@ -4899,7 +5087,8 @@
      "kontrol": "ポアチャが少し膨らみ、表面にムラなく塗れましたか？",
      "hedef": "15〜20分",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -4907,7 +5096,8 @@
      "kontrol": "表面はきつね色で、底にも焼き色がつきましたか？",
      "hedef": "20〜25分",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "生地をこねる",
      "anlatim": "生地の材料を混ぜ合わせ、柔らかくなめらかになるまで6〜8分こねます。",
      "kontrol": "生地はなめらかで柔らかくなりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "丸めて休ませる",
@@ -5061,7 +5252,8 @@
      "kontrol": "生地は均等な大きさに分かれていますか？",
      "hedef": "30分",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "具材を準備する",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "オーブンを予熱する",
      "anlatim": "オーブンを最高温度（250〜275℃）に設定し、天板を入れたまま20分予熱します。",
      "kontrol": "オーブンと天板はしっかり温まっていますか？",
      "hedef": "250〜275℃、20分",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "生地を伸ばす",
      "anlatim": "打ち粉をした台で、めん棒を使って生地を厚さ2mm、約25cmの楕円形に薄く伸ばします。",
      "kontrol": "生地は薄く、厚みは均一ですか？",
      "hedef": "2mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "具材を塗る",
      "anlatim": "生地をクッキングシートにのせます。具材大さじ2〜3を、濡らした手かスプーンの背を使って端まで薄く均等に塗り広げます。",
      "kontrol": "具材は端まで薄く均一に塗れていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "焼く",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "お湯を沸かす",
      "anlatim": "大きな鍋にたっぷりのお湯を沸かし、しっかりと塩を加えます。",
      "kontrol": "お湯がグラグラと沸騰していますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "パスタを茹でる",
      "anlatim": "スパゲッティをパッケージの表記時間より2分短く茹でます。湯切りする前に、茹で汁を1カップ取り分けておきます。",
      "kontrol": "茹で汁を取り分けましたか？",
      "hedef": "パッケージの時間 - 2分",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "にんにくをオイルで炒める",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ソースを乳化させる",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -5302,7 +5503,8 @@
      "baslik": "鶏肉を切る",
      "anlatim": "鶏肉を一口大の角切りにし、キッチンペーパーで水気を拭き取ります。",
      "kontrol": "お肉の大きさは均一に揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "鶏肉に焼き色をつける",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "野菜を加える",
      "anlatim": "中火に落とします。半月切りにした玉ねぎと唐辛子を加え、しんなりするまで4〜5分炒めます。にんにくも加えます。",
      "kontrol": "玉ねぎと唐辛子は柔らかくなりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "トマトを加える",
      "anlatim": "角切りにしたトマト、バター、スパイス類を加えます。トマトが崩れてソースにとろみがつくまで、5〜6分煮詰めます。",
      "kontrol": "ソースにとろみがつきましたか？",
      "hedef": "5-6分",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "火の通りを確認する",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -5445,19 +5651,22 @@
      "baslik": "きゅうりをたたく",
      "anlatim": "きゅうりを包丁の側面や麺棒で軽くたたいてひびを入れ、一口大に切ります。表面を崩すことで味がぐっと染み込みやすくなります。",
      "kontrol": "きゅうりにひびが入り、同じくらいの大きさに切れていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "水気を切る",
      "anlatim": "塩をまぶして混ぜ、ざるに上げて5分置き、出てきた余分な水分を捨てます。",
      "kontrol": "きゅうりから水分がしっかり出ましたか？",
      "hedef": "5分",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "タレを混ぜる",
      "anlatim": "ボウルにすりおろしたにんにく、醤油、酢、ごま油、砂糖、粗挽き唐辛子を入れてよく混ぜ合わせます。",
-     "kontrol": "砂糖はしっかり溶けましたか？"
+     "kontrol": "砂糖はしっかり溶けましたか？",
+     "foto": true
     },
     {
      "baslik": "和えて仕上げる",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "よくこねる",
      "anlatim": "オリーブオイル、ざくろエキス、レモン汁、塩、スパイス類を加えます。ペーストがブルグルの一粒一粒に行き渡るよう、手で3〜4分しっかり揉み込むように混ぜます。",
      "kontrol": "ブルグルの色が全体に均一になりましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "野菜とハーブを刻む",
      "anlatim": "青ねぎ、パセリ、ミントをみじん切りにします。トマトときゅうりは小さな角切りにします。",
      "kontrol": "ハーブ類は細かく刻めましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "和えて味を調える",
      "anlatim": "刻んだ野菜とハーブをすべてブルグルに加え、やさしく混ぜ合わせます。味見をして、酸味や塩気を調整してください。",
-     "kontrol": "味見をして、酸味と塩気はちょうど良いですか？"
+     "kontrol": "味見をして、酸味と塩気はちょうど良いですか？",
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -5736,13 +5949,15 @@
      "baslik": "ひよこ豆の水気を切る",
      "anlatim": "オーブンを210℃に予熱します。ひよこ豆の水を切り、キッチンペーパーでしっかり水気を拭き取ります。カリッと仕上がるかどうかの大切なポイントです。外れた皮は取り除いてください。",
      "kontrol": "ひよこ豆はしっかり乾いていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "野菜を切る",
      "anlatim": "じゃがいもとにんじんは2cm角の角切り、玉ねぎは大きめのくし形切り、ズッキーニは半月切りにします。固い野菜は少し小さめに切ると火が通りやすいです。",
      "kontrol": "具材の大きさはおおむね揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "スパイスを絡めて広げる",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "オーブンで焼く",
@@ -5759,7 +5975,8 @@
      "kontrol": "端がこんがりと焼け、じゃがいもは柔らかくなりましたか？",
      "hedef": "30〜35分、途中で一度かき混ぜる",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "タヒニソースを作る",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛り付ける",
@@ -5867,13 +6085,15 @@
      "baslik": "ブロッコリーの下ごしらえ",
      "anlatim": "ブロッコリーを小房に分けます。茎の硬い外皮を厚めにむき、茎も刻みます。茎もスープに使います。",
      "kontrol": "茎の皮はむけましたか？具材の大きさは揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "玉ねぎを炒める",
      "anlatim": "鍋に油とバターを熱し、刻んだ玉ねぎを色づかせないよう4分ほど炒めてしんなりさせます。角切りにしたじゃがいもを加え、さらに1分ほど炒め合わせます。",
      "kontrol": "玉ねぎが透き通ってきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮込む",
@@ -5881,7 +6101,8 @@
      "kontrol": "ブロッコリーの茎にスッと包丁が通りますか？鮮やかな緑色が残っていますか？",
      "hedef": "12〜15分",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ブレンダーにかける",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "味を調える",
      "anlatim": "塩、黒こしょう、ナツメグで味を調えます。2分ほど温めますが、牛乳が分離するおそれがあるため沸騰させないでください。レモンを添えて召し上がれ。",
-     "kontrol": "味見をしましたか？塩加減はちょうどいいですか？"
+     "kontrol": "味見をしましたか？塩加減はちょうどいいですか？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "皮の水気はしっかり拭き取れましたか？",
      "hedef": "30分",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ハーブバターを作る",
      "anlatim": "バターに、すりおろしたにんにく、刻んだハーブ、すりおろしたレモンの皮、パプリカパウダー、塩少々を加えてよく混ぜ合わせます。",
-     "kontrol": "バターは柔らかく、全体が均一に混ざっていますか？"
+     "kontrol": "バターは柔らかく、全体が均一に混ざっていますか？",
+     "foto": true
     },
     {
      "baslik": "皮の下にバターを塗る",
      "anlatim": "皮を破らないように指先を入れ、胸肉と皮をそっと剥がします。ハーブバターの半量を皮の下に塗り込み、残りを皮の外側全体に塗ります。全体に塩と黒こしょうを振ってください。半分に切ったレモンをお腹に詰め、両脚をタコ糸で縛ります。",
      "kontrol": "皮は破れていませんか？バターは全体に均等に塗れましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "天板に並べる",
      "anlatim": "オーブンを200℃に予熱します。じゃがいもと玉ねぎにオリーブオイルと塩を絡めて天板に広げます。鶏肉の胸を上にして中央にのせ、天板にお湯を注ぎます。",
      "kontrol": "鶏肉は野菜の上に、中央にのっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "オーブンで焼く",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "焼き上がりを確認する",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "休ませてから切り分ける",
@@ -6056,7 +6285,8 @@
      "kontrol": "胸肉の断面をカメラに見せてください。ジューシーに仕上がっていますか？",
      "hedef": "15分",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "研ぎ汁は透き通っていますか？",
      "hedef": "20分",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "松の実を炒める",
      "anlatim": "鍋に油脂類を温め、松の実を薄く色づくまで1〜2分炒めます。",
      "kontrol": "松の実は焦げずに、きつね色に色づきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "玉ねぎを炒める",
      "anlatim": "みじん切りにした玉ねぎを加え、しんなりして薄く色づくまで5分炒めます。",
      "kontrol": "玉ねぎは色づきましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "米を炒める",
      "anlatim": "水気を切った米を加えます。米粒が透き通ってパラパラになるまで、3〜4分炒めます。",
      "kontrol": "米粒は透き通って、くっつかずに離れていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "スパイスとお湯を加える",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "蒸らす",
@@ -6203,7 +6438,8 @@
      "kontrol": "ご飯はパラパラに仕上がっていますか？カメラに見せてください。",
      "hedef": "15分",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "具（フィリング）を作る",
      "anlatim": "オリーブオイルの半量で松の実を1分炒め、みじん切りの玉ねぎを加えてしんなりするまで8〜10分炒めます。洗った米を加えて3分炒め合わせます。カレンズ、スパイス、砂糖、塩、お湯1カップを加え、弱火で汁気がなくなるまで8〜10分煮ます。火から下ろし、ハーブ類を混ぜて冷まします。",
      "kontrol": "米は水分を吸い、まだ少し芯が残る半煮えの状態ですか？",
      "hedef": "半煮え状態",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "巻く",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "鍋に並べる",
      "anlatim": "鍋底に破れた葉を敷きます。巻き終わりを下にして、すき間なく円状にきっちりと並べます。残りのオリーブオイルとレモン果汁を回しかけ、上にレモンスライスをのせます。",
      "kontrol": "きっちり隙間なく並び、巻き終わりが下になっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮る",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷ます",
      "anlatim": "火から下ろし、皿をのせたまま鍋の中で冷まします。冷たい状態で召し上がれ。",
      "kontrol": "サルマをお皿に並べて、カメラに見せてください。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "マルメロを切る",
      "anlatim": "マルメロの産毛を拭き取って洗います。皮をむき、芯を取り除いて、種はガーゼに包んで縛ります。果肉をマッチ棒状に細切りにするか、粗めにおろします。変色を防ぐためレモン水につけておきます。",
      "kontrol": "マルメロは細かく均一な大きさに切れていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "砂糖と煮る",
      "anlatim": "水気を切ったマルメロ、水、砂糖、種を包んだガーゼを幅広の鍋に入れます。中火にかけ、砂糖が溶けるまで混ぜます。沸騰したらアクを取り除きます。",
      "kontrol": "砂糖は溶けましたか？アクは取れましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "弱火で煮込む",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瓶を準備する",
      "anlatim": "ジャムを煮ている間に、瓶を熱い石けん水で洗います。濡れたまま120℃のオーブンに15分入れて消毒し、蓋は5分間煮沸消毒します。",
      "kontrol": "瓶の消毒は完了しましたか？",
      "hedef": "15分",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "とろみを確認する",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瓶詰めする",
      "anlatim": "熱いジャムを、温かい瓶の口から1cm下まで詰めます。瓶の口を清潔な布で拭き、蓋を固く閉め、逆さにして冷まします。",
      "kontrol": "瓶の口はきれいですか？蓋はしっかり閉まっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "オレンジを切る",
      "anlatim": "オレンジをぬるま湯の中でブラシを使ってよく洗います。皮をむかずに4等分し、薄切りにします。種はガーゼで包んで縛ります。",
      "kontrol": "薄くスライスできていますか？種は分けましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "苦みを取る",
@@ -6545,7 +6794,8 @@
      "kontrol": "お湯を3回替えましたか？皮は柔らかくなりましたか？",
      "hedef": "10分×3回",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "砂糖で煮る",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瓶を準備する",
      "anlatim": "ジャムを煮ている間に、瓶を温かい石けん水で洗います。濡れたまま120℃のオーブンで15分間加熱します。フタは5分間煮沸消毒します。",
      "kontrol": "瓶は殺菌できましたか？",
      "hedef": "15分",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "とろみを確認する",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瓶詰めする",
      "anlatim": "熱いジャムを温かい瓶の口から1cm下まで注ぎます。縁を拭き、フタをしっかり閉め、逆さにして冷まします。",
      "kontrol": "瓶の縁はきれいですか？フタはきつく閉まっていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "瓶を準備する",
      "anlatim": "瓶を温かい石けん水で洗い、熱湯を回しかけてから乾かしておきます。",
-     "kontrol": "瓶は清潔で乾いていますか？"
+     "kontrol": "瓶は清潔で乾いていますか？",
+     "foto": true
     },
     {
      "baslik": "キャベツを切る",
      "anlatim": "外側の葉を2枚取っておき、後で上を覆うために残します。キャベツを4等分して芯を取り除き、幅2〜3cmのざく切りにします。にんじんは輪切りにし、にんにくは皮をむきます。",
      "kontrol": "芯は取り除きましたか？切り幅は揃っていますか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "漬け汁を作る",
      "anlatim": "湯冷ましに粗塩、酢、砂糖を加え、塩が溶けるまで混ぜます。ヨウ素入りの塩は野菜が柔らかくなってしまうため使わないでください。",
-     "kontrol": "塩は完全に溶けましたか？"
+     "kontrol": "塩は完全に溶けましたか？",
+     "foto": true
     },
     {
      "baslik": "瓶に詰める",
      "anlatim": "キャベツ、にんじん、にんにく、ビーツを隙間ができないよう、手でぎゅっと押さえながら層にして瓶に詰めます。",
      "kontrol": "隙間なくしっかり詰められましたか？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "漬け汁を注ぐ",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "発酵させる",
      "anlatim": "フタを軽く閉めます。18〜22℃の直射日光の当たらない場所で10〜15日間置きます。最初の数日間、ガスが溜まったらフタを少し緩めてガス抜きをしてください。酸味が出て美味しくなったら冷蔵庫に移します。",
      "kontrol": "瓶を涼しく暗い場所に置きましたか？",
-     "hedef": "10〜15日間"
+     "hedef": "10〜15日間",
+     "foto": true
     }
    ],
    "guvenlik": [

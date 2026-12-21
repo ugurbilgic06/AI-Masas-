@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang kamatis",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihalo ang mga itlog",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -278,13 +281,15 @@
      "baslik": "Hugasan ang lentil",
      "anlatim": "Hugasan ang mga lentil sa salaan hanggang sa luminaw ang tubig. Tingnan kung may maliliit na bato.",
      "kontrol": "Malinaw na ba ang tubig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hiwain ang mga gulay",
      "anlatim": "Hiwain nang magaspang ang sibuyas, karot, at patatas. Ibe-blend din naman ang mga ito kaya hindi mahalaga ang hugis, basta magkasinglaki lang.",
      "kontrol": "Halos magkakasinglaki ba ang mga piraso?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang sibuyas",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pakuluin sa mahinang apoy",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "I-blend",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Iakma ang lasa",
      "anlatim": "Iakma ang timpla gamit ang asin, paminta, at komino. Kung gusto mo, magpainit ng mantekilya na may pul biber sa kawali at ibuhos ito sa ibabaw. Ihain kasama ng limon.",
-     "kontrol": "Tinikman mo ba, sapat na ba ang asin?"
+     "kontrol": "Tinikman mo ba, sapat na ba ang asin?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Initin ang hurno",
      "anlatim": "I-set ang hurno sa 200 °C, o 190 °C kung may fan. Lagyan ng baking paper ang bandeha.",
      "kontrol": "Binuksan mo na ba ang hurno, handa na ba ang bandeha?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Ihanda ang isda",
      "anlatim": "Hugasan ang bonito sa malamig na tubig, patuyuin nang maigi gamit ang paper towel. Asinan ang loob na bahagi, budburan ng paminta at oregano.",
      "kontrol": "Tuyo ba ang isda? Malinis na ba ang loob na lamad at bakas ng dugo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ilatag ang mga gulay",
      "anlatim": "Ihanay ang mga sibuyas sa bandeha, wisikan ng langis ng oliba sa ibabaw. Ilagay ang isda na nakaharap sa ilalim ang balat, at isingit ang mga kamatis at sili sa pagitan ng mga ito.",
      "kontrol": "Hindi ba magkapatong ang mga isda, may espasyo ba sa pagitan ng mga ito?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin sa hurno",
      "anlatim": "Ilagay ang bandeha sa gitnang rack ng hurno at lutuin nang 20 minuto.",
      "kontrol": "Nasa gitnang rack ba ang bandeha?",
      "hedef": "20-25 minuto",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Tingnan kung luto na",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -548,7 +562,8 @@
     {
      "baslik": "Pagsamahin ang mga tuyong sangkap",
      "anlatim": "Paghaluin sa mangkok ang harina, asukal, baking powder, at asin.",
-     "kontrol": "Wala na bang buo-buo?"
+     "kontrol": "Wala na bang buo-buo?",
+     "foto": true
     },
     {
      "baslik": "Ihanda ang batter",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahanginin at pahingahin ang batter",
      "anlatim": "Pahingahin ang batter nang 5 minuto. Samantala, painitin ang kawali sa katamtaman hanggang mahinang apoy.",
      "kontrol": "Nasa kalan na ba ang kawali, at katamtaman hanggang mahina ba ang apoy?",
      "hedef": "5 minuto",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Ibuhos ang unang pancake",
@@ -584,7 +601,8 @@
      "baslik": "Lutuin ang kabilang parte",
      "anlatim": "Pagkabaligtad, lutuin pa nang 1 minuto, saka ilagay sa plato. Gawin din ito sa natitirang batter.",
      "kontrol": "Kulay ginto na ba ang magkabilang panig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -669,14 +687,16 @@
      "baslik": "Ihanda ang koliplor",
      "anlatim": "Alisin ang mga dahon, hiwain sa maliliit na sanga (florets). Hatiin sa dalawa ang malalaking piraso upang halos magkasinglaki ang lahat. Hugasan at patuluin.",
      "kontrol": "Magkakasinlaki ba ang mga piraso?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gisahin ang sibuyas",
      "anlatim": "Hiwain nang pa-parisukat ang sibuyas. Igisa sa olive oil sa loob ng kaserolya sa katamtamang apoy nang 4-5 minuto hanggang sa maging manilaw-nilaw.",
      "kontrol": "Naging manilaw-nilaw na ba ang sibuyas, hindi ba nasusunog?",
      "hedef": "4-5 minuto",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang tomato paste",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Idagdag ang mga gulay",
      "anlatim": "Ihalo ang koliplor at ang hiniwang patatas, halu-haluin nang 2 minuto. Idagdag ang asin, paminta, at pul biber.",
      "kontrol": "Nabalutan na ba ng tomato paste ang mga gulay?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin sa mahinang apoy",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Bumaba na ba ang tubig, lumambot na ba ang bigas?",
      "hedef": "10 minuto",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Idagdag ang gatas",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin sa mahinang apoy",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Idagdag ang asukal",
      "anlatim": "Ihalo ang asukal at lutuin pa nang 5 minuto habang hinahalo.",
-     "kontrol": "Natunaw na ba ang asukal?"
+     "kontrol": "Natunaw na ba ang asukal?",
+     "foto": true
     },
     {
      "baslik": "Palaputin",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Isalin sa mga mangkok",
      "anlatim": "Ihalo ang vanilla, alisin sa kalan. Isalin sa mga mangkok, palamigin sa temperatura ng silid, saka ilagay sa refrigerator. Ihain na may budbod ng cinnamon.",
-     "kontrol": "Ipakita ang mga mangkok sa camera."
+     "kontrol": "Ipakita ang mga mangkok sa camera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Pakuluin ang tubig",
      "anlatim": "Magpakulo ng tubig sa malaking kaldero at lagyan ng asin.",
      "kontrol": "Kukulu-kulo na ba nang malakas ang tubig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Batihin ang sarsa",
      "anlatim": "Sa isang mangkok, batihin ang mga pula ng itlog, buong itlog, at halos lahat ng keso. Magdagdag ng maraming paminta.",
      "kontrol": "Malapot at makinis na parang cream na ba ito?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Iprito ang karne",
      "anlatim": "Hiwain ang karne nang maninipis na piraso. Ilagay sa malamig na kawali at lutuin sa katamtamang apoy nang 4-5 minuto hanggang sa lumabas ang mantika at lumutong ang mga gilid. Patayin ang kalan.",
      "kontrol": "Malutong ba ang mga gilid at hindi sunog?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang pasta",
      "anlatim": "Lutuin ang spaghetti nang 1 minuto na mas maikli kaysa sa oras na nasa pakete. Bago salain, magtabi ng 1 tasang pinaglagaan ng pasta.",
      "kontrol": "Nakapagtabi ka na ba ng tubig ng pasta?",
      "hedef": "oras sa pakete - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Pagsamahin ang sarsa",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -1035,13 +1070,15 @@
      "kontrol": "Tuyo na ba ang ibabaw ng karne?",
      "hedef": "hindi bababa sa 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Painitin ang kawali",
      "anlatim": "Painiting mabuti ang kawali sa malakas na apoy, at ilagay ang mantika. Handa na ito kapag gumagalaw-galaw na ang mantika at may manipis nang usok.",
      "kontrol": "Gumagalaw-galaw na ba ang mantika, may manipis bang usok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-sear ang karne",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Buhusan ng mantikilya",
      "anlatim": "Ibaba ang apoy sa katamtaman. Idagdag ang mantikilya, bawang, at rosemary. Bahagyang itagilid ang kawali, at gamit ang kutsara ay buhusan ng bumubulang mantikilya ang ibabaw ng karne nang 1-2 minuto.",
      "kontrol": "Bumabasa ba ang mantikilya nang hindi nasusunog?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sukatin ang temperatura",
      "anlatim": "Ipasok ang thermometer mula sa gilid patungo sa pinakamatabang bahagi ng karne. Medium rare ay 52-55 °C, medium ay 57-60 °C, well-done ay 63 °C pataas. Hanguin sa kawali kapag naabot na ang nais na temperatura.",
      "kontrol": "Ilang grado ang nakikita sa thermometer?",
      "hedef": "nais na °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ipahinga at hiwain",
@@ -1073,7 +1113,8 @@
      "kontrol": "Ipakita ang hiwa sa camera.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Palamigin ang kape",
      "anlatim": "Ihanda ang kape at palamigin ito nang buo. Madudurog ang biskwit kapag mainit ang kape.",
-     "kontrol": "Malamig na ba ang kape?"
+     "kontrol": "Malamig na ba ang kape?",
+     "foto": true
     },
     {
      "baslik": "Batihin ang cream",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihalo ang mascarpone",
      "anlatim": "Sa isa pang mangkok, paghaluin ang mascarpone at powdered sugar gamit ang spatula hanggang sa maging makinis. Dahan-dahang ihalo (fold) ang binating cream sa dalawang bahagi nang hindi napapabagsak ang hangin.",
      "kontrol": "Makinis at magaan ba ang timpla?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Basain ang mga biskwit",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Buuin ang mga layer",
      "anlatim": "Lagyan ng cream sa ibabaw, sundan ng isa pang layer ng biskwit at tapusin gamit ang cream.",
      "kontrol": "Pantay ba ang mga layer?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Palamigin",
      "anlatim": "Palamigin sa refrigerator nang hindi bababa sa 4 na oras. Bago ihain, magbudbod ng cocoa powder gamit ang salaan.",
-     "kontrol": "Ipakita ang mga baso sa camera."
+     "kontrol": "Ipakita ang mga baso sa camera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Painitin ang oven sa 170 °C. Batihin ang mga itlog at asukal sa loob ng 4-5 minuto hanggang sa pumusyaw ang kulay at maging mabula.",
      "kontrol": "Mapusyaw at mabula na ba ang timpla?",
      "hedef": "4-5 minuto, mapusyaw ang kulay",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Buuin ang batter ng cake",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "I-bake ang cake",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang custard",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Basain ang cake at ibuhos ang custard",
      "anlatim": "Iwanan ang maligamgam na cake sa borcam, at pantay-pantay na ibuhos ang malamig na gatas sa ibabaw gamit ang kutsara. Agad na ibuhos ang mainit na custard sa ibabaw at pantayin gamit ang spatula.",
      "kontrol": "Nabasang mabuti ba ang bawat parte ng cake, at pantay ba ang ibabaw ng custard?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ibuhos ang ganache at palamigin",
@@ -1593,12 +1646,14 @@
      "baslik": "Hiwain at balutin ang manok",
      "anlatim": "Hiwain ang manok nang pa-cube na may laking 2-3 cm, patuyuin gamit ang paper towel. Haluin kasama ng asin, paminta, at cornstarch hanggang sa mabalutan nang manipis ang bawat piraso.",
      "kontrol": "Nabalutan ba nang manipis at pantay ang bawat piraso, may natira bang tuyong bukol ng cornstarch?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang sarsa",
      "anlatim": "Pagsamahin sa isang mangkok ang honey, toyo, suka, bawang, at tubig.",
-     "kontrol": "Natunaw ba ang honey, malabnaw at maayos ba ang timpla ng sarsa?"
+     "kontrol": "Natunaw ba ang honey, malabnaw at maayos ba ang timpla ng sarsa?",
+     "foto": true
     },
     {
      "baslik": "Prituhin ang manok",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihalo ang sarsa hanggang kumintab",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain kasama ng linga",
@@ -1733,7 +1791,8 @@
      "kontrol": "Lumalambot ba ang bigas nang hindi nagiging lugaw?",
      "hedef": "10-12 minuto",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gisahin ang kalahati ng giniling",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masahin ang palaman",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hubugin",
      "anlatim": "Basain ang iyong mga kamay at kumuha ng kasinlaki ng itlog na piraso. Hubugin itong habilog at medyo patag na may kapal na mga 2 cm.",
      "kontrol": "Magkakapareho ba ng laki at kapal ang mga köfte?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ibalot sa harina at itlog",
      "anlatim": "Batihin ang natitirang 2 itlog kasama ang isang kurot ng asin. Ipagulong muna ang mga köfte sa harina, pagkatapos ay sa itlog, at patuluin ang labis.",
      "kontrol": "Manipis at pantay ba ang pagkakabalot?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prituhin",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Haluin ang masa",
      "anlatim": "Idagdag ang harina, asin, at 2 kutsarang langis ng oliba. Haluin gamit ang kutsara hanggang sa walang matirang tuyong harina. Huwag masahin; dapat malagkit at malambot ang masa.",
      "kontrol": "May natira bang tuyong harina? Malagkit at malambot ba ang masa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paalsahin",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ilagay at ikalat sa trey",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gumawa ng mga lubog gamit ang daliri",
      "anlatim": "Isawsaw ang dulo ng mga daliri sa mantika at idiin sa buong ibabaw ng masa hanggang sa ilalim upang gumawa ng mga lubog. Ibuhos ang natitirang mantika at budburan ng nigella seeds at linga.",
      "kontrol": "Pantay-pantay bang nakakalat ang mga lubog sa ibabaw?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-bake",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Palamigin at hiwain",
@@ -1932,7 +2003,8 @@
      "kontrol": "Ipakita ang hiwa sa camera: may mga butas-butas ba sa loob?",
      "hedef": "10 minuto",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Igisa ang sibuyas at sili",
      "anlatim": "Initin ang mantikilya at mantika sa kaserolya. Igisa ang hiniwang sibuyas nang 4-5 minuto, idagdag ang hiniwang sili at haluin pa nang 2 minuto.",
      "kontrol": "Naging translucent ba ang sibuyas, hindi ba ito nasusunog?",
      "hedef": "4-5 minuto",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang pastes",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Idagdag ang beans at tubig",
      "anlatim": "Idagdag ang beans at haluin. Ibuhos ang mainit na tubig; dapat mga dalawang daliri ang taas ng tubig mula sa beans. Huwag munang ilagay ang asin ngayon, dahil patitigasin nito ang beans.",
      "kontrol": "Nasa dalawang daliri ba ang taas ng tubig mula sa ibabaw ng beans?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin sa mahinang apoy",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "I-adjust ang asin at lapot",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahingahin bago ihain",
@@ -2163,26 +2241,30 @@
      "baslik": "Linisin ang bitswelas",
      "anlatim": "Putulin ang dulo at tanggalin ang hibla kung meron. Hatiin sa 2-3 piraso o hiwain nang pahaba sa gitna, saka hugasan.",
      "kontrol": "Malinis na ba ang mga dulo at hibla?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Palambutin ang sibuyas",
      "anlatim": "Sa kaserolya, palambutin sa langis ng oliba ang sibuyas na hiniwa nang pahilis (crescent) sa loob ng 3-4 minuto nang hindi pumuputi o pumuputla.",
      "kontrol": "Lumalambot na ba ang sibuyas nang hindi nasusunog o namumula?",
      "hedef": "3-4 minuto",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang bitswelas",
      "anlatim": "Idagdag ang bitswelas, halu-haluin nang 3-4 minuto hanggang maging matingkad na berde ang kulay nito.",
      "kontrol": "Tingkad na ba ang berdeng kulay ng bitswelas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Idagdag ang kamatis",
      "anlatim": "Idagdag ang kinudkod na kamatis, asukal, asin, at mainit na tubig. Dapat umabot sa kalahati ng bitswelas ang tubig, hindi kailangang sobrahan.",
      "kontrol": "Kalahati lang ba ng bitswelas ang lebel ng tubig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pakuluin sa mahinang apoy",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Palamigin",
      "anlatim": "Patayin ang kalan kapag malambot na ang bitswelas. Palamigin sa nakatakip na kaserolya hanggang maging room temperature. Ang mga pagkaing zeytinyağlı ay kinakain nang maligamgam o malamig.",
      "kontrol": "Malambot ba ang bitswelas nang hindi nadudurog? Ipakita sa camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Ihanda ang sarsa",
      "anlatim": "Painitin ang oven sa 200 °C. Sa isang malaking mangkok, paghaluin ang langis ng oliba, tomato paste, bawang, mga pampalasa, at asin.",
-     "kontrol": "Swabe at pantay ba ang sarsa?"
+     "kontrol": "Swabe at pantay ba ang sarsa?",
+     "foto": true
     },
     {
      "baslik": "Pahiran ng sarsa ang manok",
      "anlatim": "Patuyuin ang mga drumstick gamit ang paper towel, saka ipahid ang kalahati ng sarsa.",
      "kontrol": "Nabalot ba ng sarsa ang bawat drumstick?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hiwain ang mga gulay",
      "anlatim": "Hiwain ang patatas nang pa-wedge, at hiwain nang malalaki ang sibuyas at sili. Ihalo ang mga ito sa natitirang sarsa.",
      "kontrol": "Magkakasingkapal ba ang hiwa ng patatas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ayusin sa baking tray",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "I-bake sa oven",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Ihanda ang yogurt",
      "anlatim": "Batihin ang yogurt kasama ang dinurog na bawang at isang kurot na asin, saka ilatag sa dalawang plato. Huwag gumamit ng napakalamig na yogurt; dapat room temperature ito.",
-     "kontrol": "Makinis ba ang yogurt at maayos na nailatag sa mga plato?"
+     "kontrol": "Makinis ba ang yogurt at maayos na nailatag sa mga plato?",
+     "foto": true
     },
     {
      "baslik": "Ihanda ang tubig",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Basagin ang mga itlog sa mangkok",
      "anlatim": "Basagin ang bawat itlog sa magkakahiwalay na maliit na mangkok. Kung sasalain mo sa pinong salaan, mahihiwalay ang malabnaw na puti at mananatiling buo ang itlog.",
      "kontrol": "Buo ba ang pula ng itlog at walang piraso ng balat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-poach ang mga itlog",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Patuluin at iayos",
      "anlatim": "Hanguin ang itlog gamit ang slotted spoon, idampi sandali sa paper towel para maalis ang sobrang tubig. Ilagay sa ibabaw ng yogurt.",
      "kontrol": "Hindi ba tumulo ang tubig ng itlog papunta sa plato?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Initin ang mantikilya",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pagasahin ang masa",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paaalsahin",
@@ -2596,7 +2694,8 @@
      "kontrol": "Dumoble ba ang laki ng masa?",
      "hedef": "doble ang laki, 45-60 minuto",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bilugin",
@@ -2604,7 +2703,8 @@
      "kontrol": "Magkakasinlaki ba ang mga piraso?",
      "hedef": "10 minuto",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Initin ang mantika",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ilatag at iprito",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Patuluin at ihain",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Initin ang sirup",
      "anlatim": "Sa maliit na kaldero, initin ang gatas, tubig, at asukal hanggang matunaw ang asukal. Pagkulo, hinaan sa pinakamababang apoy upang manatiling mainit.",
-     "kontrol": "Natunaw ba ang asukal, mainit ba ang sirup?"
+     "kontrol": "Natunaw ba ang asukal, mainit ba ang sirup?",
+     "foto": true
     },
     {
      "baslik": "I-toast ang pine nuts",
      "anlatim": "Tunawin ang mantikilya sa malaking kaldero, igisa ang pine nuts nang 1-2 minuto hanggang mamula-mula.",
      "kontrol": "Namula-mula ba ang pine nuts at hindi nasunog?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang semolina",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ibuhos ang sirup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Patuyuin ang sabaw",
      "anlatim": "Habang hinahalo, lutuin nang 2-3 minuto hanggang masipsip ng helva ang sirup at humiwalay na ito sa gilid ng kaldero. Patayin ang kalan.",
      "kontrol": "Humihiwalay na ba ang helva sa gilid ng kaldero?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pahanginin at i-steam",
@@ -2756,7 +2863,8 @@
      "kontrol": "Buhaghag at buo-buo ba ang helva? Ipakita sa camera.",
      "hedef": "10-15 minuto",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Ihanda ang hulmahan",
      "anlatim": "Initin ang oven sa 220 °C, gamit ang top and bottom heat setting. Basain at pigain ang parchment paper, at ilatag ito nang lukot sa hulmahan; padaplisin nang 5 cm sa mga gilid.",
      "kontrol": "Nabalot ba nang buo ng papel ang ilalim at gilid ng hulmahan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paghaluin ang keso at asukal",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Isa-isang idagdag ang mga itlog",
      "anlatim": "Isa-isang idagdag ang mga itlog; haluin pagkatapos ng bawat isa hanggang sa magkahalo lamang. Huwag pabubulain.",
      "kontrol": "Makinis ba ang halo at hindi mabula?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Idagdag ang cream at harina",
      "anlatim": "Idagdag ang cream. Ipagpag sa sala ang harina at vanilla, saka haluin sa mababang bilis. Magiging malabnaw ang batter.",
      "kontrol": "Malabnaw at makinis ba ang batter?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-bake",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Palamigin at pagpahingahin",
      "anlatim": "Ilabas sa oven, palamigin sa hulmahan hanggang umabot sa room temperature; bahagyang lulubog ang gitna, normal ito. Pagkatapos, palamigin sa refrigerator nang hindi bababa sa 4 na oras.",
      "kontrol": "Umakma na ba sa room temperature ang cake? Ipakita sa camera.",
      "hedef": "1-2 oras sa kwarto, 4 na oras sa ref",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Palamigin ang custard",
      "anlatim": "Ilipat ang custard sa mangkok at ipatong ang mangkok sa may yelong tubig. Halu-haluin paminsan-minsan hanggang sa tuluyang lumamig sa loob ng 15-20 minuto; matutunaw ng mainit na custard ang krema.",
      "kontrol": "Ganap na bang lumamig ang custard?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Batihin ang krema",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pagsamahin",
      "anlatim": "Batihin ang malamig na custard hanggang sa maging makinis. Gamit ang spatula, dahan-dahang ihalo (fold) ang binating krema sa 2-3 batches nang hindi nawawala ang hangin nito.",
      "kontrol": "Magaan at makinis ba ang krema?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ipatong-patong sa baso",
      "anlatim": "Durugin ang biskwit sa loob ng plastic bag. Sa mga baso, maglagay nang sunod-sunod ng biskwit, krema, hiwa ng saging, at muling krema. Sa pinakaibabaw, maglagay ng dinurog na biskwit at saging.",
      "kontrol": "Maayos ba ang mga layer? Ipakita ang isang baso sa camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Palamigin",
      "anlatim": "Palamigin ang mga baso sa refrigerator nang hindi bababa sa 2 oras, ihain nang malamig.",
      "kontrol": "Nalagay mo na ba ang mga baso sa ref?",
-     "hedef": "hindi bababa sa 2 oras sa ref"
+     "hedef": "hindi bababa sa 2 oras sa ref",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Nabalatan ba nang pa-stripe ang mga talong, napatuyo ba nang mabuti?",
      "hedef": "20 min sa tubig na may asin",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prituhin ang mga talong",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang palaman",
      "anlatim": "Sa isa pang kawali, igisa ang tinadtad na sibuyas nang 3-4 minuto. Idagdag ang giniling, lutuin nang 5-6 minuto hanggang sa matuyo ang katas nito. Ilagay ang bawang, 2 pirasong sili, 1 kutsarang tomato paste, hiniwang kamatis, asin, at paminta, saka lutuin nang 3-4 minuto. Ihalo ang parsley.",
      "kontrol": "Natuyo ba ang katas ng karne, hindi ba masyadong masabaw ang palaman?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Palamnan ang mga talong",
      "anlatim": "Painitin ang oven sa 190 °C. Ihanay ang mga talong sa tray, hiwain ang gitna nang pahaba at buksan gamit ang kutsara para maging parang bangka. Punuin ng palaman, patungan ng hiwa ng kamatis at sili.",
      "kontrol": "Bumuka ba na parang bangka ang mga talong, pantay ba ang pagkakahati ng palaman?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ilagay ang sarsa at i-bake",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahingahin",
      "anlatim": "Ilabas sa oven at pahingahin nang 10 minuto. Ihain kasama ng kanin at cacık.",
      "kontrol": "Ipakita ang tray sa camera.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sibuyas, tomato paste, kamatis",
      "anlatim": "Idagdag ang tinadtad na sibuyas at sili, igisa nang 4-5 minuto. Igisa ang tomato paste nang 1 minuto, saka idagdag ang kinudkod na kamatis.",
      "kontrol": "Lumambot na ba ang sibuyas, lumabas na ba ang bango ng tomato paste?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang karne",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihawin ang mga talong",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Linisin ang talong",
      "anlatim": "Pasingawan ang mga talong sa nakatakip na lalagyan nang 5 minuto, saka balatan. Ilagay ang laman sa tubig na may lemon para hindi mangitim. Pagkatapos, pigain nang mabuti ang katas at tadtarin nang pino gamit ang kutsilyo.",
      "kontrol": "May natira pa bang balat, napiga ba nang mabuti ang katas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gawin ang beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain sa plato",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahingahin, ihanda ang palaman",
      "anlatim": "Balutin ang masa sa cling wrap, pahingahin nang 30 minuto. Samantala, masahin ang giniling na baka kasama ang sibuyas, asin, at paminta.",
      "kontrol": "Naihalo at namasa na ba nang maayos ang palaman?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Ilatag ang masa",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hiwain at lagyan ng palaman",
      "anlatim": "Hiwain ang masa sa mga parisukat na may sukat na 2x2 cm. Maglagay sa gitna ng bawat parisukat ng palamang mas maliit pa sa butil ng garbansos.",
      "kontrol": "Pantay ba ang mga parisukat, at hindi ba sobra ang palaman?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Isara na parang munting balutan",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pakuluan",
@@ -3511,7 +3648,8 @@
      "kontrol": "Tikman ang isang mantı: malambot na ba ang balat, luto na ba ang loob?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihain kasama ang sarsa",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Idagdag ang bulgur",
      "anlatim": "Patayin ang kalan. Ihalo ang bulgur sa mainit na lentil, takpan, at hayaang mababad nang 20 minuto.",
      "kontrol": "Naihalo ba nang maayos ang bulgur sa lentil?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Igisa ang sibuyas",
      "anlatim": "Sa langis ng oliba, igisa ang pinong hiniwang sibuyas nang 5-6 na minuto hanggang sa mamula-mula. Ilagay ang mga paste (salça) at igisa pa nang 1-2 minuto.",
      "kontrol": "Bahagyang namula na ba ang sibuyas, nagsama na ba ang mga paste at langis?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masahin",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hugisan",
      "anlatim": "Basain ang kamay. Kumuha ng kasinglaki ng walnut, pisilin sa palad upang magkaroon ng bakas ng mga daliri at maging pahaba ang hugis ng köfte.",
      "kontrol": "Magkakasinlaki ba ang mga köfte?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Panatilihing mainit ang sabaw",
      "anlatim": "Pakuluan ang sabaw ng gulay sa maliit na kaldero, pagkatapos ay panatilihing mainit sa pinakamahinang apoy.",
-     "kontrol": "Mainit ba ang sabaw?"
+     "kontrol": "Mainit ba ang sabaw?",
+     "foto": true
     },
     {
      "baslik": "Prituhin ang mga kabute",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Igisa ang sibuyas at bigas",
      "anlatim": "Sa parehong kawali, gamit ang 1 kutsarang mantikilya, palambutin ang pinong hiniwang sibuyas nang 3 minuto, saka idagdag ang bawang. Ilagay ang bigas, igisa nang 1-2 minuto hanggang sa kumintab ang mga butil at maging medyo aninag ang mga gilid.",
      "kontrol": "Makintab ba ang mga butil ng bigas at medyo aninag ang gilid?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pasingawin ang alak",
      "anlatim": "Ibuhos ang puting alak at haluin hanggang sa tuluyang sumingaw. Kung hindi gagamit ng alak, laktawan ang hakbang na ito.",
-     "kontrol": "Ganap na bang natuyo ang alak?"
+     "kontrol": "Ganap na bang natuyo ang alak?",
+     "foto": true
     },
     {
      "baslik": "Sandok-sandok na lutuin",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin ang lambot",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pagsamahin gamit ang mantikilya at parmesan",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pagsamahin ang sauce",
      "anlatim": "Haluin ang tamarind paste, patis, asukal, chili flakes, at 2 kutsarang tubig hanggang sa tuluyang matunaw ang asukal.",
-     "kontrol": "Natunaw na ba ang asukal? Balanse ba ang asim, tamis, at alat ng lasa?"
+     "kontrol": "Natunaw na ba ang asukal? Balanse ba ang asim, tamis, at alat ng lasa?",
+     "foto": true
     },
     {
      "baslik": "Igisa ang manok",
      "anlatim": "Initin nang mabuti ang kawali sa malakas na apoy, lagyan ng 2 kutsarang mantika. Igisa ang maninipis na hiwa ng manok nang 4-5 minuto habang hinahalo. Idagdag ang bawang sa huling 30 segundo.",
      "kontrol": "Pumuti na ba ang lahat ng parte ng manok?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang itlog",
      "anlatim": "Iusog ang manok sa gilid ng kawali. Maglagay ng 1 kutsarang mantika sa bakanteng espasyo at basagin doon ang mga itlog. Maghintay nang 30 segundo, saka haluin at lutuin tulad ng scrambled egg.",
      "kontrol": "Nuo na ba at luto na ang itlog?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ilagay ang noodles at sauce",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain kasama ang toge at mani",
@@ -4119,7 +4273,8 @@
      "kontrol": "Nabalot ba nang maigi ng marinade ang bawat piraso ng manok?",
      "hedef": "hindi bababa sa 30 minuto",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Iprito ang manok",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sibuyas, bawang, luya",
      "anlatim": "Magdagdag ng 2 kutsarang mantika sa parehong kawali. Igisa ang pinong hiniwang sibuyas nang 6-8 minuto hanggang sa maging dark golden brown. Ilagay ang bawang at luya, saka igisa nang 1 minuto.",
      "kontrol": "Dark golden brown na ba ang sibuyas, at hindi nasusunog ang bawang?",
      "hedef": "6-8 minuto",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang sarsa",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang manok sa sarsa",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -4262,7 +4421,8 @@
      "baslik": "Patuyuin ang isda",
      "anlatim": "Kayurin ang ibabaw ng balat gamit ang likod ng kutsilyo para maalis ang labis na tubig. Patuyuing mabuti ng paper towel ang magkabilang panig ng fillet. Hiwaan nang mababaw ang balat sa 3-4 na bahagi, huwag hiwain ang laman. Asnan.",
      "kontrol": "Tuyo na ba nang husto ang balat, nasa balat lang ba ang mga hiwa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pakuluin at bawasan ang base ng sarsa",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paluin kasama ang mantikilya",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Initin ang kawali",
      "anlatim": "Initin ang kawali sa katamtaman hanggang mataas na apoy, idagdag ang mantika. Handa na ito kapag medyo gumagalaw na ang mantika (shimmering).",
      "kontrol": "Gumagalaw-galaw na ba ang mantika?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang bahagi ng balat",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Baligtarin at tapusin",
      "anlatim": "Baligtarin at lutuin ang bahagi ng laman nang 30-60 segundo. Dapat ay 60-63 °C sa pinakamatabang bahagi; nagiging opaque ang laman at madaling mahiwalay gamit ang tinidor.",
      "kontrol": "Opaque na ba ang laman, madali na ba itong himayin gamit ang tinidor?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -4406,7 +4571,8 @@
      "kontrol": "Sa balat lang ba ang mga hiwa, hindi ba nahiwa ang laman?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tunawin ang taba ng balat sa malamig na kawali",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang bahagi ng laman",
      "anlatim": "Baligtarin, at lutuin ang bahagi ng laman nang 2-3 minuto. Ipasok ang thermometer nang patagilid sa pinakamakapal na bahagi: 54-57 °C para sa pink, 65 °C pataas para sa well-done.",
      "kontrol": "Ilang degree ang nakalagay sa thermometer?",
      "hedef": "nais na °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pahanginin at ipahinga",
      "anlatim": "Ilipat ang pato sa plato nang nakaitaas ang balat, at hayaang magpahinga nang 8 minuto.",
      "kontrol": "Nagpapahinga ba ang pato?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Gawin ang orange sauce",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hiwain at ihain sa plato",
@@ -4552,7 +4722,8 @@
      "baslik": "Ihanda ang mga molde",
      "anlatim": "Painitin ang oven sa 200 °C. Pahiran ng mantikilya ang mga molde, budburan at balutin ng cocoa powder, at itaktak ang labis.",
      "kontrol": "Napahiran ba ng mantikilya at nabalutan ng kakaw ang bawat sulok ng molde?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tunawin ang tsokolate",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Batihin ang itlog at asukal",
      "anlatim": "Batihin ang mga buong itlog, pula ng itlog, asukal, at asin nang 3-4 minuto hanggang sa maging mapusyaw ang kulay at bumula.",
      "kontrol": "Mapusyaw na ba at makapal ang timpla?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pagsamahin",
      "anlatim": "Ihalo ang maligamgam na tsokolate sa binating itlog. Isala at idagdag ang harina, at marahang haluin upang hindi humupa ang hangin. Punuin ang mga molde hanggang tatlong-kapat (3/4).",
      "kontrol": "Makinis ba ang batter, pantay ba ang pagkakalagay sa mga molde?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-bake",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Alisin sa molde",
      "anlatim": "Pahingahin nang 1 minuto. Daanan ng kutsilyo ang paligid ng gilid, takpan ng plato sa ibabaw at itiwari. Ihain agad kasama ang ice cream.",
      "kontrol": "Buo bang lumabas ang souffle? Hiwain ang gitna at ipakita ang pag-agos nito.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paalsahin",
      "anlatim": "Ilagay sa mangkok na pinahiran ng mantika, takpan, at iwanan sa maaliwalas at maligamgam na lugar nang 60-90 minuto hanggang sa dumoble ang laki.",
      "kontrol": "Dumoble na ba ang laki ng masa?",
      "hedef": "60-90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang sarsa",
      "anlatim": "Paghaluin ang kamatis, ginadgad na bawang, asin, oregano, at 1 kutsarang langis ng oliba. Hindi na kailangang lutuin.",
-     "kontrol": "Masyado bang matubig ang sarsa? Kung labis ang tubig, salain ito."
+     "kontrol": "Masyado bang matubig ang sarsa? Kung labis ang tubig, salain ito.",
+     "foto": true
     },
     {
      "baslik": "Ihanda ang oven at ang masa",
      "anlatim": "Painitin ang oven sa pinakamataas na setting (250-275 °C), at iwanang umiinit ang tray sa loob nang 20-30 minuto. Samantala, hatiin sa dalawa ang masa, bilugin, at pahingahin nang 15 minuto.",
      "kontrol": "Umiinit na ba ang oven at ang tray nang hindi bababa sa 20 minuto?",
      "hedef": "250-275 °C, 20-30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Ilatag ang masa",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ilagay ang mga sahog",
      "anlatim": "Ilipat ang masa sa baking paper na may kaunting harina. Magpahid nang manipis ng 3-4 kutsarang sarsa, at ipagpira-piraso ang mozzarella sa ibabaw. Huwag damihan: kapag masyadong maraming sahog, mababasa at lalamog ang pizza.",
      "kontrol": "Manipis ba ang sarsa at hindi umabot sa pinakagilid? Katamtaman lang ba ang dami ng sahog?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "May bumula ba sa ibabaw?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masahen ang dough",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ipaalsa",
      "anlatim": "Takpan ito at iwan sa isang mainit na lugar nang 40-50 minuto hanggang sa dumoble ang laki.",
      "kontrol": "Dumoble ba ang laki ng masa?",
      "hedef": "40-50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang palaman",
      "anlatim": "Durugin ang keso gamit ang tinidor at ihalo sa pinong tinadtad na parsley.",
-     "kontrol": "Handa na ba ang palaman?"
+     "kontrol": "Handa na ba ang palaman?",
+     "foto": true
     },
     {
      "baslik": "Hubugin",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahanginin at pahiran ang ibabaw",
@@ -4899,7 +5087,8 @@
      "kontrol": "Umakyat ba nang kaunti ang mga poğaça at napahiran ba nang pantay ang ibabaw?",
      "hedef": "15-20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-bake",
@@ -4907,7 +5096,8 @@
      "kontrol": "Golden brown na ba ang ibabaw at naluto ba ang ilalim?",
      "hedef": "20-25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Masahen ang dough",
      "anlatim": "Pagsamahin ang mga sangkap ng masa, at masahin nang 6-8 minuto hanggang maging malambot at makinis.",
      "kontrol": "Makinis at malambot ba ang masa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bilugin at pahingahin",
@@ -5061,7 +5252,8 @@
      "kontrol": "Magkakapantay ba ang laki ng mga bola?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang palaman",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Painitin ang oven",
      "anlatim": "I-set ang oven sa pinakamainit na antas (250-275 °C), at painitin ang tray sa loob nang 20 minuto.",
      "kontrol": "Umiinit na ba ang oven at ang tray?",
      "hedef": "250-275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "I-roll ang masa",
      "anlatim": "Sa ibabaw na may harina, i-roll ang bola ng masa gamit ang rolling pin hanggang maging oval na may kapal na 2 mm at laking 25 cm.",
      "kontrol": "Manipis ba at pantay ang kapal ng masa?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ipahid ang palaman",
      "anlatim": "Ilipat ang masa sa parchment paper. Magpahid ng 2-3 kutsara ng palaman nang manipis hanggang sa mga gilid gamit ang basang kamay o likod ng kutsara.",
      "kontrol": "Manipis ba at pantay ang palaman hanggang sa mga gilid?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-bake",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Pakuluin ang tubig",
      "anlatim": "Magpakulo ng maraming tubig sa malaking kaserol at lagyan ito nang maigi ng asin.",
      "kontrol": "Kumukulo na ba nang malakas ang tubig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pakuluan ang pasta",
      "anlatim": "Lutuin ang spaghetti nang 2 minutong mas maikli kaysa sa oras na nakasaad sa pakete. Bago salain, magtabi ng 1 tasang tubig ng pasta.",
      "kontrol": "Nakapagtabi ka ba ng tubig ng pasta?",
      "hedef": "oras sa pakete - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Lutuin ang bawang sa mantika",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pagsamahin ang sarsa",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -5302,7 +5503,8 @@
      "baslik": "Hiwain ang manok",
      "anlatim": "Hiwain ang manok nang pa-cube at patuyuin gamit ang paper towel.",
      "kontrol": "Pare-pareho ba ang laki ng mga hiwa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-sear ang manok",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Idagdag ang mga gulay",
      "anlatim": "Hinaan ang apoy sa katamtamang lakas. Idagdag ang hiniwang sibuyas at mga sili, haluin nang 4-5 minuto hanggang sa lumambot. Idagdag ang bawang.",
      "kontrol": "Lumambot na ba ang sibuyas at mga sili?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Idagdag ang kamatis",
      "anlatim": "Idagdag ang diced na kamatis, mantikilya, at mga pampalasa. Lutuin nang 5-6 minuto hanggang sa madurog ang kamatis at lumapot ang sarsa.",
      "kontrol": "Lumalapot na ba ang sarsa?",
      "hedef": "5-6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -5445,19 +5651,22 @@
      "baslik": "Pitpitin ang pipino",
      "anlatim": "Bahagyang pukpukin at basagin ang mga pipino gamit ang gilid ng kutsilyo o rolling pin, pagkatapos ay hiwain sa subo-subong laki. Mas kumakapit ang sarsa sa pinitpit na bahagi.",
      "kontrol": "Nabitak ba ang mga pipino at pantay-pantay ba ang hiwa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Patuluin ang tubig",
      "anlatim": "Haluin sa asin, patuluin sa pansala nang 5 minuto, at itapon ang lumabas na tubig.",
      "kontrol": "Nagtubig na ba ang pipino?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Gawin ang dressing",
      "anlatim": "Sa isang mangkok, paghaluin ang dinurog na bawang, toyo, suka, langis ng linga, asukal, at flakes ng sili.",
-     "kontrol": "Natunaw na ba ang asukal?"
+     "kontrol": "Natunaw na ba ang asukal?",
+     "foto": true
     },
     {
      "baslik": "Pagsamahin at ihain",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masahen",
      "anlatim": "Idagdag ang langis ng oliba, pomegranate molasses, katas ng lemon, asin, at mga pampalasa. Masahen nang 3-4 minuto upang kumalat nang husto ang paste sa bawat butil.",
      "kontrol": "Pantay na ba ang kulay ng bulgur sa lahat ng bahagi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hiwain ang mga gulay",
      "anlatim": "Pinuhin ang hiwa sa dahon ng sibuyas, perehil, at mint. Hiwain naman nang maliliit na cube ang kamatis at pipino.",
      "kontrol": "Nahiwa ba nang pino ang mga dahon?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pagsamahin at tikman",
      "anlatim": "Idagdag ang lahat sa bulgur at dahan-dahang haluin. Tikman ito, at iakma ang asim at alat ayon sa iyong panlasa.",
-     "kontrol": "Tinikman mo ba, sapat na ba ang asim at alat?"
+     "kontrol": "Tinikman mo ba, sapat na ba ang asim at alat?",
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -5736,13 +5949,15 @@
      "baslik": "Patuyuin ang chickpeas",
      "anlatim": "Painitin ang oven sa 210 °C. Patuluin ang chickpeas at patuyuing maigi gamit ang paper towel; mahalaga ito para maging malutong. Alisin ang mga natanggal na balat.",
      "kontrol": "Tuyo na bang maigi ang chickpeas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hiwain ang mga gulay",
      "anlatim": "Hiwain ang patatas at karot nang pa-cube na may laking 2 cm, hiwain nang malalaki ang sibuyas, at hiwain ang zucchini nang pa-half-moon. Mas paliitin nang kaunti ang matitigas na gulay.",
      "kontrol": "Halos magkakasinglaki ba ang mga hiwa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Timplahan at ikalat",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "I-bake sa oven",
@@ -5759,7 +5975,8 @@
      "kontrol": "Pumula na ba ang mga gilid at lumambot na ang patatas?",
      "hedef": "30-35 min, haluin sa kalagitnaan",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gawin ang tahini sauce",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihain",
@@ -5867,13 +6085,15 @@
      "baslik": "Ihanda ang broccoli",
      "anlatim": "Paghiwa-hiwain ang broccoli sa maliliit na florets. Balatan ang matigas na labas ng tangkay at hiwain din ito; isasama rin ito sa sopas.",
      "kontrol": "Nabalatan ba ang tangkay at magkakasinglaki ba ang mga piraso?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Palambutin ang sibuyas",
      "anlatim": "Painitin ang mantikilya at olive oil sa kaserolya, palambutin ang tinadtad na sibuyas nang hindi pumuputi o nangungupas nang 4 na minuto. Idagdag ang mga diced na patatas at igisa nang 1 minuto.",
      "kontrol": "Bumanaag at lumambot na ba ang sibuyas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin",
@@ -5881,7 +6101,8 @@
      "kontrol": "Madali na bang tusukin ng kutsilyo ang tangkay ng broccoli at berde pa rin ba ang kulay nito?",
      "hedef": "12-15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-blend",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ayusin ang lasa",
      "anlatim": "Timplahan ng asin, paminta, at nutmeg. Initin nang 2 minuto pero huwag pakuluin para hindi mamuo ang gatas. Ihain kasama ang lemon.",
-     "kontrol": "Natikman mo ba, tama na ba ang asin?"
+     "kontrol": "Natikman mo ba, tama na ba ang asin?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Tuyung-tuyo na ba ang balat?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pagsamahin ang herb butter",
      "anlatim": "Paluin at paghaluin ang mantikilya kasama ang dinurog na bawang, tinadtad na herbs, ginadgad na balat ng lemon, paprika, at kaunting asin.",
-     "kontrol": "Malambot na ba at nahalong maigi ang mantikilya?"
+     "kontrol": "Malambot na ba at nahalong maigi ang mantikilya?",
+     "foto": true
     },
     {
      "baslik": "Ipahid sa ilalim ng balat",
      "anlatim": "Gamit ang mga daliri, maingat na ihiwalay ang balat ng pitso mula sa laman nang hindi napupunit. Ipahid ang kalahati ng mantikilya sa ilalim ng balat, at ang natitira sa labas nito. Budburan ang buong manok ng asin at paminta. Hatiin ang lemon sa dalawa at ipasok sa loob ng manok, saka itali ang mga binti gamit ang twine.",
      "kontrol": "Buo pa ba ang balat at pantay bang naipahid ang mantikilya?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang pan",
      "anlatim": "Painitin ang oven sa 200 °C. Ikalat ang patatas at sibuyas na tinimplahan ng olive oil at asin sa pan. Ilagay ang manok sa gitna nang nakaharap pataas ang pitso. Ibuhos ang tubig sa pan.",
      "kontrol": "Nasa gitna ba ang manok at nakapatong sa mga gulay?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-roast sa oven",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suriin kung luto na",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pahanginin at hiwain",
@@ -6056,7 +6285,8 @@
      "kontrol": "Ipakita ang hiwa ng pitso sa camera: makatas pa ba?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Luminaw na ba ang tubig na pinaghugasan?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "I-toast ang pine nuts",
      "anlatim": "Initin ang mantikilya at mantika sa kaldero, igisa ang pine nuts nang 1-2 minuto hanggang sa mamula-mula.",
      "kontrol": "Namula-mula na ba ang pine nuts nang hindi nasusunog?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang sibuyas",
      "anlatim": "Idagdag ang pinong tinadtad na sibuyas, igisa nang 5 minuto hanggang lumambot at maging translucent.",
      "kontrol": "Namula-mula at lumambot na ba ang sibuyas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Igisa ang bigas",
      "anlatim": "Idagdag ang pinatuling bigas. Igisa nang 3-4 na minuto hanggang sa maging translucent ang mga butil at magkahiwa-hiwalay.",
      "kontrol": "Naging translucent na ba ang mga butil at hindi nagdidikit-dikit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Idagdag ang mga pampalasa at tubig",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pasingawan",
@@ -6203,7 +6438,8 @@
      "kontrol": "Buhaghag ba ang pilaf? Ipakita sa camera.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lutuin ang palaman",
      "anlatim": "Gamit ang kalahati ng langis ng oliba, igisa ang pine nuts nang 1 minuto, at ang pinong tinadtad na sibuyas nang 8-10 minuto hanggang lumambot. Idagdag ang hinugasang bigas at igisa nang 3 minuto. Ilagay ang currants, mga pampalasa, asukal, asin, at 1 tasang mainit na tubig; lutuin sa mahinang apoy nang 8-10 minuto hanggang masipsip ang tubig. Alisin sa apoy, ihalo ang mga sariwang damo, at palamigin nang kaunti.",
      "kontrol": "Nasipsip na ba ng bigas ang tubig ngunit medyo matigas pa sa loob?",
      "hedef": "kalahating luto",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Balutin",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Iayos sa kaldero",
      "anlatim": "Ilatag ang mga punit na dahon sa ilalim ng kaldero. Iayos ang mga sarma nang paikot at masinsin, nakaharap sa ilalim ang pinagtupian. Ibuhos ang natitirang langis ng oliba at katas ng lemon, saka ilagay ang mga hiwa ng lemon sa ibabaw.",
      "kontrol": "Masinsin ba ang pagkakaayos ng mga sarma at nasa ilalim ang mga dulo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Palamigin",
      "anlatim": "Hanguin mula sa kalan at hayaang lumamig sa kaldero kasama ang plato. Ihain nang malamig.",
      "kontrol": "Iayos ang mga sarma sa plato at ipakita sa camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Hiwain ang quince",
      "anlatim": "Punasan ang balahibo ng mga quince at hugasan. Balatan, alisin ang gitnang may buto; itali ang mga buto sa loob ng katsa. Hiwain ang quince nang kasingnipis ng palito ng posporo o kudkurin nang magaspang. Ilagay sa tubig na may lemon para hindi mangitim.",
      "kontrol": "Manipis at pantay-pantay ba ang mga piraso ng quince?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pakuluan kasama ang asukal",
      "anlatim": "Ilagay ang pinatuling quince, tubig, asukal, at ang katsang may buto sa malapad na kaldero. Haluin sa katamtamang apoy hanggang sa matunaw ang asukal. Pagkulo, tanggalin ang mga bula sa ibabaw.",
      "kontrol": "Natunaw na ba ang asukal at naalis mo na ba ang bula?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin sa mahinang apoy",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihanda ang mga garapon",
      "anlatim": "Habang nagluluto ang jam, hugasan ang mga garapon sa mainit na tubig na may sabon. Habang basa pa, ilagay sa oven na may init na 120 °C nang 15 minuto; pakuluan ang mga takip nang 5 minuto.",
      "kontrol": "Nisterilisa na ba ang mga garapon?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Suriin ang lapot",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Isalin sa garapon",
      "anlatim": "Isalin ang mainit na jam sa maiinit na garapon hanggang 1 cm bago mapuno. Punasan ang gilid gamit ang malinis na tela, isarang mabuti ang mga takip, baligtarin, at hayaang lumamig.",
      "kontrol": "Malinis ba ang nguso ng garapon at mahigpit ang mga takip?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Hiwain ang mga kahel",
      "anlatim": "Kuskusin ang mga kahel sa maligamgam na tubig gamit ang brush. Nang hindi binabalatan, hatiin sa apat at hiwain nang maninipis na piraso. Itali ang mga buto sa katsa.",
      "kontrol": "Manipis ba ang mga hiwa, naihiwalay ba ang mga buto?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Alisin ang pait",
@@ -6545,7 +6794,8 @@
      "kontrol": "Napalitan mo ba ang tubig nang tatlong beses, lumambot ba ang balat?",
      "hedef": "3 beses na tig-10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lutuin kasama ang asukal",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ihanda ang mga garapon",
      "anlatim": "Habang niluluto ang marmelada, hugasan ang mga garapon gamit ang mainit at may sabong tubig. Habang basa pa, ilagay sa oven sa 120 °C nang 15 minuto; pakuluan ang mga takip nang 5 minuto.",
      "kontrol": "Nai-sterilize ba ang mga garapon?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Suriin ang lapot",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Igarapon",
      "anlatim": "Isalin ang mainit na marmelada sa maiinit na garapon hanggang 1 cm bago mapuno. Punasan ang bunganga ng garapon, isarang mabuti ang mga takip, itaob, at hayaang lumamig.",
      "kontrol": "Malinis ba ang bunganga ng mga garapon, mahigpit ba ang mga takip?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Ihanda ang garapon",
      "anlatim": "Hugasan ang garapon sa mainit at may sabong tubig, banlawan ng kumukulong tubig, at patuyuin.",
-     "kontrol": "Malinis at tuyo ba ang garapon?"
+     "kontrol": "Malinis at tuyo ba ang garapon?",
+     "foto": true
     },
     {
      "baslik": "Hiwain ang repolyo",
      "anlatim": "Magtabi ng dalawa sa mga panlabas na dahon upang ipantakip sa ibabaw mamaya. Hatiin ang repolyo sa apat, alisin ang gitnang tangkay, at hiwain nang 2-3 cm ang lapad. Hiwain ang karot nang pabilog at balatan ang mga butil ng bawang.",
      "kontrol": "Naalis ba ang tangkay, pantay ba ang mga hiwa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ihanda ang brine",
      "anlatim": "Sa pinakuluang pinalamig na tubig, idagdag ang rock salt, suka, at asukal; haluin hanggang matunaw ang asin. Huwag gumamit ng iodized salt; palalambutin nito ang atsara.",
-     "kontrol": "Ganap bang natunaw ang asin?"
+     "kontrol": "Ganap bang natunaw ang asin?",
+     "foto": true
     },
     {
      "baslik": "Isiksik sa garapon",
      "anlatim": "Iayos sa garapon ang repolyo, karot, bawang, at beetroot nang sali-salitang patong, at idikit nang maigi pababa upang walang maiwang puwang.",
      "kontrol": "Masikip ba ang laman ng garapon, may puwang bang natira?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ibuhos ang brine",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ipaasim",
      "anlatim": "Maluwag lang na isara ang takip. Patagalin nang 10-15 araw sa madilim na lugar sa temperaturang 18-22 °C. Kung may sumisingaw na gas sa mga unang araw, sandaling buksan at muling isara ang takip. Kapag maasim na ang lasa, ilagay sa refrigerator.",
      "kontrol": "Inilagay mo ba ang garapon sa malamig at madilim na lugar?",
-     "hedef": "10-15 araw"
+     "hedef": "10-15 araw",
+     "foto": true
     }
    ],
    "guvenlik": [

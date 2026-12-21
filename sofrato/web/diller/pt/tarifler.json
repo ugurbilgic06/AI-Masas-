@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe os tomates",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione os ovos",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -278,13 +281,15 @@
      "baslik": "Lave as lentilhas",
      "anlatim": "Lave as lentilhas em uma peneira até a água sair límpida. Aproveite para verificar se não há pedrinhas.",
      "kontrol": "A água escorreu transparente?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pique os legumes",
      "anlatim": "Pique a cebola, a cenoura e a batata grosseiramente. Como tudo será batido, o formato não importa, basta ficarem em tamanhos parecidos.",
      "kontrol": "Os pedaços estão com tamanhos parecidos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bata com o mixer",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ajuste o tempero",
      "anlatim": "Acerte o sabor com sal, pimenta-do-reino e cominho. Se quiser, doure um pouco de pimenta em flocos na manteiga e regue por cima. Sirva com fatias de limão.",
-     "kontrol": "Você provou? O sal está no ponto?"
+     "kontrol": "Você provou? O sal está no ponto?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Preaqueça o forno",
      "anlatim": "Aqueça o forno a 200 °C (ou 190 °C em forno com convecção). Forre uma assadeira com papel-manteiga.",
      "kontrol": "Ligou o forno e preparou a assadeira?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Prepare o peixe",
      "anlatim": "Lave o peixe em água fria e seque muito bem com papel-toalha. Tempere a parte interna com sal, pimenta-do-reino e orégano.",
      "kontrol": "O peixe está bem seco? Retirou resíduos de sangue ou membranas internas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Monte a cama de legumes",
      "anlatim": "Distribua as rodelas de cebola na assadeira e regue com um fio de azeite. Disponha os peixes por cima com a pele voltada para baixo e acomode as fatias de tomate e pimentão entre eles.",
      "kontrol": "Os peixes estão bem espaçados, sem ficarem sobrepostos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Leve ao forno",
      "anlatim": "Coloque a assadeira na grade do meio do forno e asse por 20 minutos.",
      "kontrol": "A assadeira está na grade central?",
      "hedef": "20-25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -548,7 +562,8 @@
     {
      "baslik": "Misture os ingredientes secos",
      "anlatim": "Misture a farinha, o açúcar, o fermento e o sal em uma tigela.",
-     "kontrol": "Não sobrou nenhum grumo?"
+     "kontrol": "Não sobrou nenhum grumo?",
+     "foto": true
     },
     {
      "baslik": "Prepare a massa",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe a massa descansar",
      "anlatim": "Deixe a massa descansar por 5 minutos. Enquanto isso, aqueça a frigideira em fogo médio-baixo.",
      "kontrol": "A frigideira está no fogo? A chama está média-baixa?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Despeje a primeira panqueca",
@@ -584,7 +601,8 @@
      "baslik": "Doure o outro lado",
      "anlatim": "Depois de virar, cozinhe por mais 1 minuto e transfira para um prato. Repita o processo com o restante da massa.",
      "kontrol": "Os dois lados estão dourados?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -669,14 +687,16 @@
      "baslik": "Limpe a couve-flor",
      "anlatim": "Retire as folhas e separe os floretes. Corte os floretes maiores ao meio para que fiquem todos mais ou menos do mesmo tamanho. Lave e escorra.",
      "kontrol": "Os pedaços estão do mesmo tamanho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
      "anlatim": "Pique a cebola em cubos. Refogue na panela com azeite em fogo médio por 4 a 5 minutos, até murchar e dourar levemente.",
      "kontrol": "A cebola ficou translúcida e levemente dourada, sem queimar?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue o extrato de tomate",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione os legumes",
      "anlatim": "Adicione a couve-flor e a batata cortada em cubos, misturando por 2 minutos. Adicione o sal, a pimenta-do-reino e a pimenta calabresa em flocos.",
      "kontrol": "Os legumes ficaram bem envolvidos pelo molho de tomate?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "A água secou e o arroz ficou macio?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adicione o leite",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione o açúcar",
      "anlatim": "Adicione o açúcar e cozinhe por mais 5 minutos, mexendo sempre.",
-     "kontrol": "O açúcar dissolveu?"
+     "kontrol": "O açúcar dissolveu?",
+     "foto": true
     },
     {
      "baslik": "Engrosse o doce",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Distribua nas tacinhas",
      "anlatim": "Adicione a baunilha e retire do fogo. Distribua nas tacinhas, deixe esfriar até atingir a temperatura ambiente e depois leve à geladeira. Sirva com canela.",
-     "kontrol": "Mostre as tacinhas para a câmera."
+     "kontrol": "Mostre as tacinhas para a câmera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Ferva a água",
      "anlatim": "Ferva a água em uma panela grande e adicione o sal.",
      "kontrol": "A água está fervendo borbulhante?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bata o molho",
      "anlatim": "Em uma tigela, bata as gemas, o ovo inteiro e a maior parte do queijo. Tempere com bastante pimenta-do-reino.",
      "kontrol": "Ficou parecido com um creme espesso e liso?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Frite o defumado",
      "anlatim": "Corte a carne defumada em tiras. Coloque na frigideira fria e cozinhe em fogo médio por 4-5 minutos, até soltar a gordura e dourar as bordas. Desligue o fogo.",
      "kontrol": "As bordas estão crocantes sem queimar?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe o macarrão",
      "anlatim": "Cozinhe o espaguete por 1 minuto a menos do que o tempo indicado na embalagem. Antes de escorrer, reserve 1 xícara da água do cozimento.",
      "kontrol": "Você reservou a água do macarrão?",
      "hedef": "tempo da embalagem - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Incorpore o molho",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -1035,13 +1070,15 @@
      "kontrol": "A superfície da carne está bem seca?",
      "hedef": "pelo menos 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aqueça a frigideira",
      "anlatim": "Aqueça muito bem a frigideira em fogo alto e adicione o óleo. Está pronto quando o óleo ondular e começar a soltar uma fumaça leve.",
      "kontrol": "O óleo está ondulando e saindo uma fumacinha leve?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sele a carne",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Regue com manteiga",
      "anlatim": "Abaixe o fogo para médio. Adicione a manteiga, o alho e o alecrim. Incline levemente a frigideira e, com uma colher, vá regando a carne com a manteiga espumante por 1-2 minutos.",
      "kontrol": "A manteiga está espumando sem queimar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Meça a temperatura",
      "anlatim": "Insira o termômetro pela lateral na parte mais grossa da carne. Ao ponto para malpassado: 52-55 °C; ao ponto: 57-60 °C; bem passado: 63 °C ou mais. Retire da frigideira ao atingir a temperatura desejada.",
      "kontrol": "Quanto está marcando no termômetro?",
      "hedef": "°C desejada",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Descanse e fatie",
@@ -1073,7 +1113,8 @@
      "kontrol": "Mostre o corte para a câmera.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Esfrie o café",
      "anlatim": "Prepare o café e deixe esfriar completamente. O café quente desmancha os biscoitos.",
-     "kontrol": "O café já esfriou?"
+     "kontrol": "O café já esfriou?",
+     "foto": true
     },
     {
      "baslik": "Bata o creme",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Incorpore o mascarpone",
      "anlatim": "Em outra tigela, misture o mascarpone e o açúcar de confeiteiro com uma espátula até ficar bem liso. Incorpore o creme batido em duas partes, fazendo movimentos delicados para não perder o ar.",
      "kontrol": "A mistura está lisa e aerada?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Umedeça os biscoitos",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Monte as camadas",
      "anlatim": "Coloque uma camada de creme por cima, adicione mais uma camada de biscoitos e finalize com o restante do creme.",
      "kontrol": "As camadas ficaram certinhas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixe gelar",
      "anlatim": "Deixe na geladeira por pelo menos 4 horas. Polvilhe o cacau em pó com a peneira logo antes de servir.",
-     "kontrol": "Mostre os copos para a câmera."
+     "kontrol": "Mostre os copos para a câmera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Preaqueça o forno a 170 °C. Bata os ovos com o açúcar por 4 a 5 minutos, até obter uma mistura clara e bem espumosa.",
      "kontrol": "A mistura está clara e espumosa?",
      "hedef": "4-5 min, cor clara",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Finalize a massa do bolo",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Asse o bolo",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe o creme",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Molhe o bolo e espalhe o creme",
      "anlatim": "Mantenha o bolo morno no refratário e regue por igual com o leite gelado usando uma colher. Despeje o creme quente imediatamente por cima e alise com uma espátula.",
      "kontrol": "O bolo ficou úmido por inteiro e o creme está nivelado?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare a ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cubra com a ganache e leve para gelar",
@@ -1593,12 +1646,14 @@
      "baslik": "Corte e empane o frango",
      "anlatim": "Corte o frango em cubos de 2 a 3 cm e seque com papel-toalha. Misture com sal, pimenta e o amido de milho até que cada pedaço fique com uma camada fina e uniforme.",
      "kontrol": "Cada pedaço está coberto por igual e sem pelotas de amido seco?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare o molho",
      "anlatim": "Em uma tigela, misture o mel, o molho de soja, o vinagre, o alho e a água.",
-     "kontrol": "O mel se dissolveu e o molho está fluido?"
+     "kontrol": "O mel se dissolveu e o molho está fluido?",
+     "foto": true
     },
     {
      "baslik": "Doure o frango",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glacê com o molho",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Finalize com gergelim e sirva",
@@ -1733,7 +1791,8 @@
      "kontrol": "O arroz ficou macio sem empapar?",
      "hedef": "10-12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue metade da carne",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Amasse a mistura",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Modele as almôndegas",
      "anlatim": "Umedeça as mãos e pegue porções do tamanho de um ovo. Modele em formato oval e levemente achatado, com cerca de 2 cm de espessura.",
      "kontrol": "As almôndegas estão do mesmo tamanho e espessura?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Passe na farinha e no ovo",
      "anlatim": "Bata os 2 ovos restantes com uma pitada de sal. Passe as almôndegas primeiro na farinha de trigo, depois no ovo batido, deixando escorrer o excesso.",
      "kontrol": "A camada está fina e uniforme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Frite",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Misture a massa",
      "anlatim": "Adicione a farinha, o sal e 2 colheres de azeite. Misture com uma colher até não sobrar farinha seca. Não precisa sovar; a massa vai ficar grudenta e macia.",
      "kontrol": "Sobrou farinha seca? A massa está grudenta e macia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixe fermentar",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Espalhe na assadeira",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Faça cavidades com os dedos",
      "anlatim": "Mergulhe as pontas dos dedos no azeite e pressione toda a massa até encostar no fundo. Regue com o azeite restante e polvilhe a semente de nigela e o gergelim.",
      "kontrol": "As cavidades ficaram distribuídas por igual na superfície?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Esfrie e corte",
@@ -1932,7 +2003,8 @@
      "kontrol": "Mostre o corte para a câmera: o miolo está bem aerado?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola e a pimenta",
      "anlatim": "Aqueça a manteiga e o óleo na panela. Refogue a cebola picada em cubos por 4-5 minutos, junte as pimentas fatiadas e refogue por mais 2 minutos.",
      "kontrol": "A cebola ficou translúcida sem queimar?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue as pastas de tomate e pimentão",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione o feijão e a água",
      "anlatim": "Junte o feijão e misture bem. Cubra com água quente até passar cerca de dois dedos acima dos grãos. Não coloque sal agora, pois ele pode endurecer o feijão.",
      "kontrol": "A água está dois dedos acima do feijão?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Acerte o sal e a consistência",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe apurar",
@@ -2163,26 +2241,30 @@
      "baslik": "Limpe a vagem",
      "anlatim": "Corte as pontas e puxe os fios laterais, se houver. Corte em 2 a 3 pedaços ou ao meio no sentido do comprimento e lave.",
      "kontrol": "As pontas e os fios foram removidos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
      "anlatim": "Aqueça o azeite na panela e refogue a cebola cortada em meia-lua por 3 a 4 minutos, até amaciar sem dourar.",
      "kontrol": "A cebola ficou macia sem dourar?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Salteie a vagem",
      "anlatim": "Adicione a vagem e mexa por 3 a 4 minutos, até ganhar um tom verde bem vivo.",
      "kontrol": "A cor da vagem ficou mais viva?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adicione o tomate",
      "anlatim": "Junte o tomate ralado, o açúcar, o sal e a água quente. A água deve cobrir a vagem só até a metade; não precisa de mais.",
      "kontrol": "A água está cobrindo a vagem até a metade?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe esfriar",
      "anlatim": "Assim que a vagem estiver macia, desligue o fogo. Deixe esfriar na panela tampada até atingir a temperatura ambiente. Pratos com azeite de oliva são servidos mornos ou frios.",
      "kontrol": "A vagem está macia, mas sem desmanchar? Mostre para a câmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Prepare o molho",
      "anlatim": "Preaqueça o forno a 200 °C. Em uma tigela grande, misture o azeite, o extrato de tomate, o alho, as especiarias e o sal.",
-     "kontrol": "O molho está homogêneo?"
+     "kontrol": "O molho está homogêneo?",
+     "foto": true
     },
     {
      "baslik": "Tempere o frango",
      "anlatim": "Seque os pedaços de frango com papel-toalha e envolva-os em metade do molho.",
      "kontrol": "Todos os pedaços de frango estão bem cobertos com o molho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Corte os legumes",
      "anlatim": "Corte as batatas em gomos e a cebola e o pimentão em pedaços grandes. Misture com o restante do molho.",
      "kontrol": "Os gomos de batata estão com a mesma espessura?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Distribua na assadeira",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o cozimento",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Prepare o iogurte",
      "anlatim": "Bata o iogurte com o alho amassado e uma pitada de sal e espalhe em dois pratos. O iogurte não deve estar gelado; use em temperatura ambiente.",
-     "kontrol": "O iogurte ficou cremoso e bem distribuído nos pratos?"
+     "kontrol": "O iogurte ficou cremoso e bem distribuído nos pratos?",
+     "foto": true
     },
     {
      "baslik": "Aqueça a água",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Quebre os ovos nas tigelas",
      "anlatim": "Quebre cada ovo em uma tigelinha separada. Se passar por uma peneira fina antes, a parte mais líquida da clara escorre e o ovo fica mais compacto.",
      "kontrol": "A gema está intacta e não há pedaços de casca?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe os ovos poché",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escorra e monte",
      "anlatim": "Retire o ovo com uma escumadeira e encoste-o por um segundo em papel-toalha para tirar o excesso de água. Acomode sobre o iogurte.",
      "kontrol": "A água do ovo escorreu no prato?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aqueça a manteiga",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sove a massa",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe fermentar",
@@ -2596,7 +2694,8 @@
      "kontrol": "A massa dobrou de tamanho?",
      "hedef": "dobro do tamanho, 45-60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Faça as bolinhas",
@@ -2604,7 +2703,8 @@
      "kontrol": "As bolinhas estão do mesmo tamanho?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aqueça o óleo",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Abra e frite",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Escorra e sirva",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Aqueça a calda",
      "anlatim": "Na panela pequena, aqueça o leite, a água e o açúcar até dissolver. Quando ferver, abaixe o fogo ao mínimo para mantê-la quente.",
-     "kontrol": "O açúcar derreteu e a calda está quente?"
+     "kontrol": "O açúcar derreteu e a calda está quente?",
+     "foto": true
     },
     {
      "baslik": "Toste os pinolis",
      "anlatim": "Derreta a manteiga na panela grande e doure os pinolis por 1 a 2 minutos até ficarem levemente rosados.",
      "kontrol": "Os pinolis douraram levemente sem queimar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toste a sêmola",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Despeje a calda",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe apurar",
      "anlatim": "Cozinhe mexendo por 2 a 3 minutos, até o helva absorver a calda e começar a se soltar das laterais da panela. Desligue o fogo.",
      "kontrol": "O helva está desgrudando das laterais da panela?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixe descansar",
@@ -2756,7 +2863,8 @@
      "kontrol": "O helva ficou soltinho? Mostre para a câmera.",
      "hedef": "10-15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Prepare a forma",
      "anlatim": "Preaqueça o forno a 220 °C, no modo convencional (aquecimento superior e inferior). Molhe e aperte o papel-manteiga para amassá-lo e forre a forma, deixando sobrar cerca de 5 cm nas bordas.",
      "kontrol": "O papel cobriu completamente o fundo e as laterais da forma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Misture o queijo e o açúcar",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione os ovos um a um",
      "anlatim": "Adicione os ovos um por um, batendo apenas até incorporar após cada adição. Não deixe criar espuma.",
      "kontrol": "A mistura está homogênea e sem espuma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adicione o creme de leite e a farinha",
      "anlatim": "Adicione o creme de leite. Peneire a farinha e o açúcar de baunilha por cima e misture em velocidade baixa. A massa deve ficar líquida e fluida.",
      "kontrol": "A massa está líquida e lisinha?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Esfrie e deixe descansar",
      "anlatim": "Retire do forno e deixe esfriar na forma até a temperatura ambiente; o centro vai afundar um pouco, o que é normal. Em seguida, leve à geladeira por pelo menos 4 horas.",
      "kontrol": "O cheesecake chegou à temperatura ambiente? Mostre para a câmera.",
      "hedef": "1-2 h em temperatura ambiente, 4 h na geladeira",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Esfrie o creme",
      "anlatim": "Passe o creme para uma tigela e coloque-a sobre um banho de gelo. Deixe esfriar completamente mexendo de vez em quando, por 15 a 20 minutos; o creme quente derrete o chantilly.",
      "kontrol": "O creme esfriou por completo?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Bata o creme de leite",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Misture os cremes",
      "anlatim": "Bata o creme já frio para deixá-lo bem lisinho. Incorpore o chantilly delicadamente com uma espátula em 2 a 3 etapas, sem perder o ar.",
      "kontrol": "O creme está leve e aveludado?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Monte nos copos",
      "anlatim": "Triture os biscoitos em um saquinho. Monte nos copos camadas alternadas de biscoito, creme, rodelas de banana e mais creme. Finalize por cima com farelo de biscoito e banana.",
      "kontrol": "As camadas estão certinhas? Mostre um copo para a câmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixe gelar",
      "anlatim": "Deixe os copos na geladeira por pelo menos 2 horas e sirva bem gelado.",
      "kontrol": "Você já colocou os copos na geladeira?",
-     "hedef": "pelo menos 2 horas na geladeira"
+     "hedef": "pelo menos 2 horas na geladeira",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "As berinjelas foram descascadas em tiras e bem secas?",
      "hedef": "20 min na água com sal",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Frite as berinjelas",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe o recheio",
      "anlatim": "Na outra frigideira, refogue a cebola picada por 3 a 4 minutos. Junte a carne moída e cozinhe por 5 a 6 minutos até secar a água. Acrescente o alho, 2 pimentas picadas, 1 colher de extrato, o tomate em cubos, sal e pimenta-do-reino, cozinhando por mais 3 a 4 minutos. Finalize com a salsinha.",
      "kontrol": "A carne secou bem a água? O recheio não ficou aguado?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Recheie as berinjelas",
      "anlatim": "Preaqueça o forno a 190 °C. Arrume as berinjelas na assadeira, faça um corte longitudinal no centro e abra com uma colher formando barquinhas. Preencha com o recheio e decore por cima com fatias de tomate e pimenta.",
      "kontrol": "As berinjelas abriram como barquinhas? O recheio ficou bem distribuído?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Regue com o molho e asse",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe descansar",
      "anlatim": "Retire do forno e deixe descansar por 10 minutos. Sirva com arroz turco e cacık.",
      "kontrol": "Mostre a assadeira para a câmera.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cebola, extrato e tomate",
      "anlatim": "Adicione a cebola e a pimenta picadas e refogue por 4 a 5 minutos. Frite o extrato de tomate por 1 minuto e adicione o tomate ralado.",
      "kontrol": "A cebola murchou? O extrato de tomate liberou seu aroma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe a carne",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Toste as berinjelas",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Limpe a berinjela",
      "anlatim": "Deixe as berinjelas suando em um recipiente fechado por 5 minutos e depois retire a casca. Coloque a polpa em água com limão para não escurecer. Em seguida, esprema muito bem o excesso de líquido e pique fino na faca.",
      "kontrol": "Ficou algum pedacinho de casca? Espremeu bem a água?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare o beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Monte o prato",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Descanse e prepare o recheio",
      "anlatim": "Envolva a massa em filme plástico e deixe descansar por 30 minutos. Enquanto isso, misture a carne moída com a cebola, o sal e a pimenta-do-reino.",
      "kontrol": "O recheio foi bem misturado?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Abra a massa",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Corte e recheie",
      "anlatim": "Corte a massa em quadradinhos de 2x2 cm. Coloque no centro de cada quadrado uma porção de recheio menor que um grão de bico.",
      "kontrol": "Os quadrados estão uniformes e a quantidade de recheio está adequada?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Feche em trouxinha",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe",
@@ -3511,7 +3648,8 @@
      "kontrol": "Prove um mantı: a massa está macia e o recheio bem cozido?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sirva com os molhos",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione o trigo para quibe",
      "anlatim": "Desligue o fogo. Misture o trigo para quibe na lentilha ainda quente, tampe e deixe hidratar por 20 minutos.",
      "kontrol": "O trigo para quibe incorporou bem à lentilha?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
      "anlatim": "Refogue a cebola bem picadinha no azeite por 5-6 minutos até dourar levemente. Adicione os extratos e refogue por mais 1-2 minutos.",
      "kontrol": "A cebola dourou e os extratos se integraram ao azeite?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sove",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Modele",
      "anlatim": "Umedeça as mãos. Pegue porções do tamanho de uma noz e aperte na palma da mão para formar rolinhos com a marca dos dedos.",
      "kontrol": "Os bolinhos estão todos do mesmo tamanho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Mantenha o caldo quente",
      "anlatim": "Ferva o caldo de legumes em uma panela pequena e mantenha-o aquecido em fogo bem baixo.",
-     "kontrol": "O caldo está bem quente?"
+     "kontrol": "O caldo está bem quente?",
+     "foto": true
     },
     {
      "baslik": "Doure os cogumelos",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola e o arroz",
      "anlatim": "Na mesma frigideira, refogue a cebola picadinha em 1 colher de manteiga por 3 minutos até murchar e adicione o alho. Junte o arroz e toste por 1-2 minutos até os grãos brilharem e as bordas ficarem translúcidas.",
      "kontrol": "Os grãos de arroz estão brilhantes e com as bordas translúcidas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Evapore o vinho",
      "anlatim": "Adicione o vinho branco e mexa até que evapore completamente. Se não for usar vinho, pule esta etapa.",
-     "kontrol": "O vinho secou por completo?"
+     "kontrol": "O vinho secou por completo?",
+     "foto": true
     },
     {
      "baslik": "Cozinhe concha por concha",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Finalize com manteiga e parmesão",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepare o molho",
      "anlatim": "Misture o tamarindo, o molho de peixe, o açúcar, a pimenta calabresa e 2 colheres de sopa de água até o açúcar dissolver por completo.",
-     "kontrol": "O açúcar dissolveu? O sabor está equilibrado entre azedo, doce e salgado?"
+     "kontrol": "O açúcar dissolveu? O sabor está equilibrado entre azedo, doce e salgado?",
+     "foto": true
     },
     {
      "baslik": "Refogue o frango",
      "anlatim": "Aqueça bem a frigideira em fogo alto e coloque 2 colheres de sopa de óleo. Adicione o frango em tiras finas e refogue mexendo por 4 a 5 minutos. Nos últimos 30 segundos, junte o alho.",
      "kontrol": "O frango selou e ficou branquinho de todos os lados?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe os ovos",
      "anlatim": "Empurre o frango para a lateral da frigideira. No espaço livre, coloque 1 colher de sopa de óleo e quebre os ovos. Aguarde 30 segundos e depois mexa para cozinhá-los em pedaços.",
      "kontrol": "Os ovos coagularam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Junte o macarrão e o molho",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Finalize com brotos e amendoim",
@@ -4119,7 +4273,8 @@
      "kontrol": "O frango está todo coberto pela marinada?",
      "hedef": "pelo menos 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Doure o frango",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cebola, alho e gengibre",
      "anlatim": "Na mesma frigideira, adicione 2 colheres de sopa de óleo. Refogue a cebola picadinha por 6 a 8 minutos, até ficar dourado-escura. Junte o alho e o gengibre e mexa por 1 minuto.",
      "kontrol": "A cebola está bem douradinha e o alho não queimou?",
      "hedef": "6-8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe o molho",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cozinhe o frango no molho",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -4262,7 +4421,8 @@
      "baslik": "Seque o peixe",
      "anlatim": "Passe as costas da faca sobre a pele para retirar o excesso de umidade. Seque muito bem os dois lados do filé com papel-toalha. Faça 3 a 4 cortes superficiais na pele, sem atingir a carne. Tempere com sal.",
      "kontrol": "A pele está bem sequinha e os cortes atingiram apenas ela?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reduza a base do molho",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulsione com a manteiga",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aqueça a frigideira",
      "anlatim": "Aqueça a frigideira em fogo médio-alto e adicione o óleo. Quando o óleo começar a ondular, está no ponto.",
      "kontrol": "O óleo está ondulando?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Doure o lado da pele",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vire e finalize",
      "anlatim": "Vire e cozinhe o lado da carne por 30 a 60 segundos. A parte mais grossa deve atingir de 60 a 63 °C; a carne fica opaca e se desfaz facilmente com um garfo.",
      "kontrol": "A carne ficou opaca e se solta fácil com o garfo?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Monte o prato",
@@ -4406,7 +4571,8 @@
      "kontrol": "Os cortes estão apenas na pele, sem atingir a carne?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Doure a pele na frigideira fria",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Grelhe o lado da carne",
      "anlatim": "Vire e cozinhe o lado da carne por 2 a 3 minutos. Insira o termômetro pela lateral na parte mais espessa: 54 a 57 °C para o ponto rosado, 65 °C ou mais para bem passado.",
      "kontrol": "Quanto está marcando o termômetro?",
      "hedef": "temperatura desejada em °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deixe descansar",
      "anlatim": "Transfira os peitos de pato para um prato e deixe descansar por 8 minutos com a pele virada para cima.",
      "kontrol": "O pato está descansando?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Faça o molho de laranja",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fatie e sirva",
@@ -4552,7 +4722,8 @@
      "baslik": "Prepare os ramequins",
      "anlatim": "Preaqueça o forno a 200 °C. Unte os ramequins com manteiga, polvilhe com cacau em pó e bata para retirar o excesso.",
      "kontrol": "Os ramequins estão completamente untados e cobertos de cacau?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Derreta o chocolate",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bata os ovos e o açúcar",
      "anlatim": "Bata os ovos, as gemas, o açúcar e o sal por 3 a 4 minutos, até obter uma mistura clara e fofa.",
      "kontrol": "A mistura está clara e volumosa?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Misture tudo",
      "anlatim": "Adicione o chocolate morno à mistura de ovos. Peneire a farinha por cima e incorpore delicadamente para não perder o ar. Preencha três quartos de cada ramequim.",
      "kontrol": "A massa está lisa e os ramequins preenchidos por igual?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Desenforme",
      "anlatim": "Aguarde 1 minuto. Passe uma faca pelas bordas, cubra com um pratinho e vire com cuidado. Sirva imediatamente com sorvete.",
      "kontrol": "O bolinho saiu inteiro? Corte o meio para mostrar o recheio cremoso.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe fermentar",
      "anlatim": "Coloque a massa em uma tigela untada, cubra e deixe descansar em local morno por 60 a 90 minutos, até dobrar de volume.",
      "kontrol": "A massa dobrou de tamanho?",
      "hedef": "60-90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Prepare o molho",
      "anlatim": "Misture o tomate com o alho ralado, sal, orégano e 1 colher de azeite. Não precisa cozinhar.",
-     "kontrol": "O molho ficou muito líquido? Se estiver aguado, escorra o excesso."
+     "kontrol": "O molho ficou muito líquido? Se estiver aguado, escorra o excesso.",
+     "foto": true
     },
     {
      "baslik": "Prepare o forno e a massa",
      "anlatim": "Ligue o forno na temperatura máxima (250-275 °C) e deixe a assadeira preaquecer dentro dele por 20 a 30 minutos. Enquanto isso, divida a massa em duas partes, forme bolas e deixe descansar por 15 minutos.",
      "kontrol": "O forno e a assadeira estão aquecendo há pelo menos 20 minutos?",
      "hedef": "250-275 °C, 20-30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Abra a massa",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione a cobertura",
      "anlatim": "Passe a massa para um pedaço de papel-manteiga enfarinhado. Espalhe 3 a 4 colheres de molho em camada fina e distribua a muçarela em pedaços. Use com moderação: recheio demais deixa a pizza mole.",
      "kontrol": "O molho está fino e sem invadir a borda? A quantidade de queijo é moderada?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Formou espuma na superfície?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sove a massa",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe fermentar",
      "anlatim": "Cubra e deixe descansar em local morno por 40 a 50 minutos, até dobrar de volume.",
      "kontrol": "A massa dobrou de volume?",
      "hedef": "40-50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Prepare o recheio",
      "anlatim": "Amasse o queijo com um garfo e misture com a salsinha bem picada.",
-     "kontrol": "O recheio está pronto?"
+     "kontrol": "O recheio está pronto?",
+     "foto": true
     },
     {
      "baslik": "Modele os pãezinhos",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe descansar e pincele",
@@ -4899,7 +5087,8 @@
      "kontrol": "As poğaças cresceram um pouco e foram pinceladas por igual?",
      "hedef": "15-20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -4907,7 +5096,8 @@
      "kontrol": "A parte de cima está dourada e a base corada?",
      "hedef": "20-25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Sove a massa",
      "anlatim": "Misture os ingredientes da massa e sove por 6 a 8 minutos até ficar macia e lisa.",
      "kontrol": "A massa está lisa e macia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Divida em porções e descanse",
@@ -5061,7 +5252,8 @@
      "kontrol": "As bolinhas estão do mesmo tamanho?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare a cobertura",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aqueça o forno",
      "anlatim": "Ligue o forno na temperatura máxima (250-275 °C) e deixe a assadeira esquentar lá dentro por 20 minutos.",
      "kontrol": "O forno e a assadeira estão bem quentes?",
      "hedef": "250-275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Abra a massa",
      "anlatim": "Em uma bancada enfarinhada, abra a bolinha com o rolo até formar um disco oval de 25 cm e 2 mm de espessura.",
      "kontrol": "A massa está fininha e uniforme por igual?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Espalhe a carne",
      "anlatim": "Transfira a massa para uma folha de papel-manteiga. Espalhe 2 a 3 colheres de sopa da cobertura com as mãos úmidas ou com as costas de uma colher, formando uma camada bem fina até as bordas.",
      "kontrol": "A cobertura está bem fininha e uniforme até as bordas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Ferva a água",
      "anlatim": "Ferva bastante água em uma panela grande e tempere bem com sal.",
      "kontrol": "A água está fervendo em borbulhas intensas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe a massa",
      "anlatim": "Cozinhe o espaguete por 2 minutos a menos do que o tempo indicado na embalagem. Antes de escorrer, reserve 1 xícara da água do cozimento.",
      "kontrol": "Você separou a água do cozimento da massa?",
      "hedef": "tempo da embalagem - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Doure o alho no azeite",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulsione o molho",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -5302,7 +5503,8 @@
      "baslik": "Corte o frango",
      "anlatim": "Corte o frango em cubos médios e seque bem com papel-toalha.",
      "kontrol": "Os pedaços estão do mesmo tamanho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sele o frango",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Adicione os legumes",
      "anlatim": "Abaixe para fogo médio. Adicione a cebola cortada em meia-lua e os pimentões; refogue por 4 a 5 minutos até murcharem. Junte o alho.",
      "kontrol": "A cebola e os pimentões ficaram macios?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adicione o tomate",
      "anlatim": "Adicione o tomate em cubos, a manteiga e os temperos. Cozinhe por 5 a 6 minutos, até o tomate desmanchar e o molho engrossar.",
      "kontrol": "O molho engrossou?",
      "hedef": "5-6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Verifique o cozimento",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -5445,19 +5651,22 @@
      "baslik": "Esmague os pepinos",
      "anlatim": "Bata levemente nos pepinos com a lateral da faca ou com um rolo de massa até racharem e corte em pedaços pequenos. A superfície rústica absorve o molho muito melhor.",
      "kontrol": "Os pepinos racharam e os pedaços ficaram uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Drene o excesso de água",
      "anlatim": "Misture com o sal, deixe descansar em um escorredor por 5 minutos e descarte o líquido que soltar.",
      "kontrol": "O pepino soltou água?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Prepare o molho",
      "anlatim": "Em uma tigela, misture o alho picadinho, o shoyu, o vinagre, o óleo de gergelim, o açúcar e os flocos de pimenta.",
-     "kontrol": "O açúcar dissolveu?"
+     "kontrol": "O açúcar dissolveu?",
+     "foto": true
     },
     {
      "baslik": "Misture e sirva",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Amasse",
      "anlatim": "Adicione o azeite, o melaço de romã, o suco de limão, o sal e os temperos. Amasse com as mãos por 3 a 4 minutos para incorporar o sabor e a cor a cada grão.",
      "kontrol": "A cor do trigo está bem homogênea?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pique os vegetais",
      "anlatim": "Pique a cebolinha, a salsinha e a hortelã bem fininhas. Corte o tomate e o pepino em cubinhos pequenos.",
      "kontrol": "As ervas foram picadas bem fininhas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Misture e acerte o tempero",
      "anlatim": "Adicione tudo ao trigo e misture delicadamente. Prove e ajuste a acidez e o sal.",
-     "kontrol": "Você provou? A acidez e o sal estão equilibrados?"
+     "kontrol": "Você provou? A acidez e o sal estão equilibrados?",
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -5736,13 +5949,15 @@
      "baslik": "Seque o grão-de-bico",
      "anlatim": "Preaqueça o forno a 210 °C. Escorra o grão-de-bico e seque muito bem com papel-toalha; a crocância depende disso. Descarte as cascas que se soltarem.",
      "kontrol": "Os grãos de bico estão bem secos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pique os legumes",
      "anlatim": "Corte a batata e a cenoura em cubos de 2 cm, a cebola em pétalas grossas e a abobrinha em meias-luas. Deixe os legumes mais firmes um pouco menores.",
      "kontrol": "Os pedaços estão mais ou menos do mesmo tamanho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tempere e espalhe",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -5759,7 +5975,8 @@
      "kontrol": "As bordas douraram e a batata ficou macia?",
      "hedef": "30-35 min, mexer na metade do tempo",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare o molho de tahine",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sirva",
@@ -5867,13 +6085,15 @@
      "baslik": "Prepare o brócolis",
      "anlatim": "Separe o brócolis em floretes. Descasque a casca dura do talo e corte-o também; ele também vai para a sopa.",
      "kontrol": "O talo foi descascado e os pedaços estão do mesmo tamanho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
      "anlatim": "Aqueça a manteiga e o azeite na panela e refogue a cebola picada por 4 minutos até murchar, sem dourar. Adicione a batata em cubos e mexa por 1 minuto.",
      "kontrol": "A cebola ficou translúcida?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe",
@@ -5881,7 +6101,8 @@
      "kontrol": "O talo do brócolis é perfurado facilmente com a faca e a cor continua verde?",
      "hedef": "12-15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bata com o mixer",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ajuste o tempero",
      "anlatim": "Tempere com sal, pimenta-do-reino e noz-moscada. Aqueça por 2 minutos, mas não deixe ferver para o leite não talhar. Sirva com limão.",
-     "kontrol": "Provou a sopa? O sal está no ponto?"
+     "kontrol": "Provou a sopa? O sal está no ponto?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "A pele está bem sequinha?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Misture a manteiga de ervas",
      "anlatim": "Misture a manteiga com o alho amassado, as ervas picadas, as raspas de limão, a páprica e um pouco de sal.",
-     "kontrol": "A manteiga está macia e bem misturada?"
+     "kontrol": "A manteiga está macia e bem misturada?",
+     "foto": true
     },
     {
      "baslik": "Passe sob a pele",
      "anlatim": "Com os dedos, solte com cuidado a pele do peito sem rasgar. Espalhe metade da manteiga por baixo da pele e o restante por fora. Tempere tudo com sal e pimenta. Corte o limão ao meio e coloque na cavidade; amarre as pernas com barbante.",
      "kontrol": "A pele ficou intacta e a manteiga foi distribuída por igual?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Monte a assadeira",
      "anlatim": "Preaqueça o forno a 200 °C. Espalhe as batatas e a cebola na assadeira com o azeite e o sal. Coloque o frango no centro com o peito para cima. Despeje a água no fundo da assadeira.",
      "kontrol": "O frango está no centro, por cima dos legumes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asse",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Verifique o cozimento",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Descanse e corte",
@@ -6056,7 +6285,8 @@
      "kontrol": "Mostre o corte do peito para a câmera: está suculento?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "A água da lavagem saiu transparente?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toste o pinoli",
      "anlatim": "Aqueça a manteiga e o óleo na panela e toste o pinoli por 1 a 2 minutos, até começar a dourar.",
      "kontrol": "O pinoli dourou sem queimar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue a cebola",
      "anlatim": "Adicione a cebola bem picadinha e refogue por 5 minutos, até murchar e dourar levemente.",
      "kontrol": "A cebola ficou macia e levemente dourada?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Refogue o arroz",
      "anlatim": "Junte o arroz escorrido. Refogue por 3 a 4 minutos, até que os grãos fiquem translúcidos e se soltem uns dos outros.",
      "kontrol": "Os grãos ficaram translúcidos e soltinhos?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Adicione as especiarias e a água",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe descansar",
@@ -6203,7 +6438,8 @@
      "kontrol": "O arroz está soltinho? Mostre para a câmera.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepare o recheio",
      "anlatim": "Aqueça metade do azeite e doure o pinoli por 1 minuto; acrescente a cebola picadinha e refogue por 8 a 10 minutos até amaciar. Junte o arroz lavado e mexa por 3 minutos. Adicione as passas, as especiarias, o açúcar, o sal e 1 xícara de água quente; cozinhe em fogo baixo por 8 a 10 minutos até secar a água. Retire do fogo, misture as ervas frescas e deixe amornar.",
      "kontrol": "O arroz absorveu a água, mas ainda está al dente?",
      "hedef": "semicozido",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Enrole os charutos",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Acomode na panela",
      "anlatim": "Forre o fundo da panela com folhas rasgadas. Acomode os charutinhos bem juntinhos em círculos, com a emenda virada para baixo. Regue com o azeite restante e o suco de limão, e disponha as rodelas de limão por cima.",
      "kontrol": "Os charutinhos estão bem compactos e com a emenda para baixo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe esfriar",
      "anlatim": "Tire do fogo e deixe esfriar completamente na panela, ainda com o prato por cima. Sirva frio.",
      "kontrol": "Arrume os charutinhos num prato e mostre para a câmera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Pique o marmelo",
      "anlatim": "Retire a penugem dos marmelos esfregando bem e lave-os. Descasque e retire o miolo com as sementes; amarre as sementes no pano fino. Corte a polpa em palitinhos bem finos (como fósforos) ou rale grosso. Deixe em água com limão para não escurecer.",
      "kontrol": "Os pedaços de marmelo estão finos e uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ferva com o açúcar",
      "anlatim": "Coloque o marmelo escorrido, a água, o açúcar e a trouxinha de sementes numa panela ampla. Misture em fogo médio até o açúcar dissolver. Assim que ferver, retire a espuma que subir à superfície.",
      "kontrol": "O açúcar dissolveu e você retirou a espuma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe em fogo baixo",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Esterilize os potes",
      "anlatim": "Enquanto a geleia cozinha, lave os potes com água quente e sabão. Ainda úmidos, leve-os ao forno a 120 °C por 15 minutos; ferva as tampas por 5 minutos.",
      "kontrol": "Os potes e tampas foram esterilizados?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Teste o ponto",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Envase",
      "anlatim": "Despeje a geleia quente nos potes ainda quentes, deixando 1 cm livre até a borda. Limpe as bordas com um pano limpo, feche bem as tampas, vire os potes de cabeça para baixo e deixe esfriar.",
      "kontrol": "As bordas dos potes estão limpas e as tampas bem vedadas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Fatie as laranjas",
      "anlatim": "Esfregue as laranjas em água morna com uma escovinha. Sem descascar, corte-as em quatro e fatie em tiras finas. Amarre as sementes em um pano morim.",
      "kontrol": "As fatias estão finas e as sementes separadas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tire o amargor",
@@ -6545,7 +6794,8 @@
      "kontrol": "Você trocou a água três vezes? As cascas amaciaram?",
      "hedef": "3 vezes de 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cozinhe com o açúcar",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prepare os potes",
      "anlatim": "Enquanto a geleia cozinha, lave os potes com água morna e sabão. Ainda úmidos, deixe-os no forno a 120 °C por 15 minutos; ferva as tampas por 5 minutos.",
      "kontrol": "Os potes foram esterilizados?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Verifique o ponto",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Envase",
      "anlatim": "Despeje a geleia quente nos potes ainda quentes, deixando 1 cm de espaço até a borda. Limpe as bordas, feche bem as tampas, vire de cabeça para baixo e deixe esfriar.",
      "kontrol": "As bordas dos potes estão limpas e as tampas bem fechadas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Prepare o pote",
      "anlatim": "Lave o pote com água morna e sabão, escalde com água fervente e deixe secar naturalmente.",
-     "kontrol": "O pote está limpo e seco?"
+     "kontrol": "O pote está limpo e seco?",
+     "foto": true
     },
     {
      "baslik": "Corte o repolho",
      "anlatim": "Separe duas folhas externas e guarde para cobrir no final. Corte o repolho em quatro, retire o talo central e corte em tiras de 2 a 3 cm de largura. Corte a cenoura em rodelas e descasque os dentes de alho.",
      "kontrol": "O talo central foi retirado? As tiras estão uniformes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare a salmoura",
      "anlatim": "Adicione o sal grosso, o vinagre e o açúcar à água fervida e já fria, mexendo até o sal dissolver por completo. Não use sal iodado, pois ele amolece a conserva.",
-     "kontrol": "O sal dissolveu completamente?"
+     "kontrol": "O sal dissolveu completamente?",
+     "foto": true
     },
     {
      "baslik": "Acomode no pote",
      "anlatim": "Coloque o repolho, a cenoura, o alho e a beterraba em camadas no pote, pressionando bem para não deixar espaços vazios.",
      "kontrol": "O pote está bem compactado, sem bolsas de ar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Despeje a salmoura",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Deixe fermentar",
      "anlatim": "Feche a tampa sem apertar demais. Deixe descansar em local escuro a 18-22 °C por 10-15 dias. Nos primeiros dias, se acumular gás, abra a tampa rapidamente e feche de novo. Quando atingir o ponto ácido desejado, guarde na geladeira.",
      "kontrol": "Você colocou o pote em um local fresco e escuro?",
-     "hedef": "10-15 dias"
+     "hedef": "10-15 dias",
+     "foto": true
     }
    ],
    "guvenlik": [

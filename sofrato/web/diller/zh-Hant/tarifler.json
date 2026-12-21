@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煮蕃茄",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入雞蛋",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤享用",
@@ -278,13 +281,15 @@
      "baslik": "洗扁豆",
      "anlatim": "將扁豆放入濾網中沖洗，直到洗米水般的混濁變為清澈。順便檢查挑出雜石。",
      "kontrol": "水洗到清澈了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切蔬菜",
      "anlatim": "將洋蔥、紅蘿蔔和馬鈴薯粗略切塊。之後會用調理棒攪打，形狀不拘，大小差不多即可。",
      "kontrol": "食材塊大小大致均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒洋蔥",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "轉小火慢燉",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "打成濃湯",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "調味盛盤",
      "anlatim": "用鹽、黑胡椒和孜然粉調味。喜歡的話，可以用小鍋將奶油與辣椒片加熱融化，淋在湯上。搭配檸檬角享用。",
-     "kontrol": "試吃過味道了嗎？鹹度剛好嗎？"
+     "kontrol": "試吃過味道了嗎？鹹度剛好嗎？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "預熱烤箱",
      "anlatim": "將烤箱預熱至 200 °C，旋風模式則設定為 190 °C。在烤盤上鋪好烘焙紙。",
      "kontrol": "烤箱開啟預熱了嗎？烤盤準備好了嗎？",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "處理魚肉",
      "anlatim": "用冷水沖洗狐鰹魚，並用廚房紙巾徹底擦乾。在魚肉面撒上鹽、黑胡椒和牛至調味。",
      "kontrol": "魚肉表面擦乾了嗎？內膜和血漬是否有清理乾淨？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "鋪設蔬菜底",
      "anlatim": "將洋蔥圈鋪在烤盤上，淋上橄欖油。將魚肉魚皮朝下放在洋蔥上，並在魚身周圍擺放蕃茄片與青椒。",
      "kontrol": "魚肉之間有留間隙、沒有重疊在一起嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "放入烤箱烘烤",
      "anlatim": "將烤盤放入烤箱中層，烘烤 20 分鐘。",
      "kontrol": "烤盤放在烤箱中層嗎？",
      "hedef": "20-25 分鐘",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "檢查熟度",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤享用",
@@ -548,7 +562,8 @@
     {
      "baslik": "混合乾性材料",
      "anlatim": "在調理碗中混合麵粉、砂糖、泡打粉和鹽。",
-     "kontrol": "沒有結塊了嗎？"
+     "kontrol": "沒有結塊了嗎？",
+     "foto": true
     },
     {
      "baslik": "調製麵糊",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "靜置麵糊",
      "anlatim": "讓麵糊靜置5分鐘。這段時間以中小火預熱平底鍋。",
      "kontrol": "鍋子已放在爐上、火候維持中小火了嗎？",
      "hedef": "5分鐘",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "煎第一片鬆餅",
@@ -584,7 +601,8 @@
      "baslik": "煎另一面",
      "anlatim": "翻面後再煎1分鐘，即可起鍋盛盤。剩下的麵糊依此類推繼續煎製。",
      "kontrol": "兩面都呈現金黃色了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛盤上桌",
@@ -669,14 +687,16 @@
      "baslik": "處理白花椰菜",
      "anlatim": "摘除葉片，掰成小朵。較大的花朵切半，讓所有小朵大小大致相同。洗淨並瀝乾。",
      "kontrol": "每塊的大小都差不多嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒洋蔥",
      "anlatim": "洋蔥切丁。在鍋中倒入橄欖油，以中火翻炒4-5分鐘，直到洋蔥變軟呈微透明微黃。",
      "kontrol": "洋蔥變軟微黃了嗎？注意沒有燒焦吧？",
      "hedef": "4-5分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒香番茄糊",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入蔬菜",
      "anlatim": "加入白花椰菜和切丁的馬鈴薯，翻炒2分鐘。加入鹽、黑胡椒和乾辣椒片調味。",
      "kontrol": "蔬菜都均勻裹上番茄糊了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "轉小火慢燉",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "確認熟度",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "水分減少、米粒變軟了嗎？",
      "hedef": "10分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入牛奶",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "轉小火慢煮",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加糖",
      "anlatim": "加入細砂糖，邊攪拌邊再煮5分鐘。",
-     "kontrol": "砂糖都完全融化了嗎？"
+     "kontrol": "砂糖都完全融化了嗎？",
+     "foto": true
     },
     {
      "baslik": "勾芡濃稠",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "分裝盛碗",
      "anlatim": "加入香草精拌勻後熄火。分裝入各個點心碗中，先於室溫冷卻，再移入冰箱冷藏。享用前撒上肉桂粉。",
-     "kontrol": "將裝好碗的成品展示在鏡頭前。"
+     "kontrol": "將裝好碗的成品展示在鏡頭前。",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "煮滾水",
      "anlatim": "在大湯鍋中加水煮沸並加入鹽。",
      "kontrol": "水是否有滾沸冒泡？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "調配醬汁",
      "anlatim": "在攪拌盆中加入蛋黃、全蛋及大部分的乳酪拌勻。撒入大量黑胡椒。",
      "kontrol": "質地是否呈現濃稠滑順的乳狀？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香肉品",
      "anlatim": "將煙燻肉切成條狀。放入冷鍋中，以中火煎 4-5 分鐘，直到油脂逼出且邊緣變脆。接著關火。",
      "kontrol": "邊緣是否香脆且沒有燒焦？",
      "hedef": "4-5 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮麵條",
      "anlatim": "將直麵煮至比包裝建議時間少 1 分鐘。瀝乾前先保留 1 杯煮麵水。",
      "kontrol": "煮麵水留下來了嗎？",
      "hedef": "包裝時間 - 1 分鐘",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "乳化拌炒",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤上桌",
@@ -1035,13 +1070,15 @@
      "kontrol": "牛排表面是否完全擦乾？",
      "hedef": "至少 20 分鐘",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "熱鍋熱油",
      "anlatim": "大火將平底鍋徹底燒熱後倒入油。當油面泛起油紋並冒出微煙時即可下鍋。",
      "kontrol": "油面是否泛起油紋並冒微煙？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香表面",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "奶油淋油法",
      "anlatim": "將火轉至中火。加入奶油、大蒜與迷迭香。鍋身微微傾斜，用湯匙舀起冒泡的融化奶油淋在牛排上，持續 1-2 分鐘。",
      "kontrol": "奶油是否冒泡且沒有燒焦？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "測量熟度",
      "anlatim": "將溫度計由側面插入牛排最厚處。三分熟約 52-55 °C、五分熟約 57-60 °C、全熟約 63 °C 以上。達到理想溫度即可起鍋。",
      "kontrol": "溫度計顯示幾度？",
      "hedef": "理想的 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "靜置切片",
@@ -1073,7 +1113,8 @@
      "kontrol": "將切面展示在鏡頭前。",
      "hedef": "5 分鐘",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "放涼咖啡",
      "anlatim": "煮好咖啡並徹底放涼。熱咖啡會使手指餅乾過於軟爛糊碎。",
-     "kontrol": "咖啡是否完全變涼？"
+     "kontrol": "咖啡是否完全變涼？",
+     "foto": true
     },
     {
      "baslik": "打發鮮奶油",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "拌入馬斯卡彭",
      "anlatim": "在另一個盆中用刮刀將馬斯卡彭乳酪與糖粉攪拌至滑順。分兩次輕柔切拌入打發鮮奶油，避免消泡。",
      "kontrol": "質地是否均勻滑順且質地蓬鬆？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "浸泡餅乾",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "組裝分層",
      "anlatim": "鋪上一層乳酪餡，再鋪一層手指餅乾，最後以乳酪餡覆蓋頂部。",
      "kontrol": "分層是否分明整齊？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷藏凝固",
      "anlatim": "放入冰箱冷藏至少 4 小時。享用前用細濾網撒上可可粉。",
-     "kontrol": "將甜點杯端到鏡頭前展示。"
+     "kontrol": "將甜點杯端到鏡頭前展示。",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "烤箱預熱至 170 °C。將雞蛋與細砂糖攪打 4-5 分鐘，直到顏色變淺且呈現濃稠泡沫狀。",
      "kontrol": "蛋糊顏色變淺且充滿細緻泡沫了嗎？",
      "hedef": "4-5 分鐘，顏色變淺",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "完成蛋糕麵糊",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "烘烤蛋糕",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煮奶皇醬",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "浸潤蛋糕並倒入奶皇醬",
      "anlatim": "將微溫的蛋糕留在烤盤中，用湯匙將冰牛奶均勻淋在表面。趁熱立刻倒入煮好的奶皇醬，並用抹刀抹平整。",
      "kontrol": "蛋糕各處都有吸飽牛奶嗎？奶皇醬表面平整嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "製作甘納許",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "淋上甘納許並冷藏靜置",
@@ -1593,12 +1646,14 @@
      "baslik": "切雞肉並裹粉",
      "anlatim": "將雞肉切成 2-3 公分小塊，用廚房紙巾吸乾水分。加入鹽、黑胡椒與玉米澱粉抓勻，讓每塊雞肉都薄薄裹上一層澱粉。",
      "kontrol": "每塊雞肉都有均勻裹上薄粉嗎？有沒有結塊未勻的乾澱粉？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "調製醬汁",
      "anlatim": "在碗中將蜂蜜、醬油、蘋果醋、蒜泥與水攪拌均勻。",
-     "kontrol": "蜂蜜完全融化了嗎？醬汁質地順暢流動嗎？"
+     "kontrol": "蜂蜜完全融化了嗎？醬汁質地順暢流動嗎？",
+     "foto": true
     },
     {
      "baslik": "煎雞肉",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "確認熟度",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "裹上亮澤醬汁",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "撒上芝麻上菜",
@@ -1733,7 +1791,8 @@
      "kontrol": "米粒是否變軟且沒有變成糊狀？",
      "hedef": "10-12 分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒香半數絞肉",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "攪拌搓揉肉餡",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "整形",
      "anlatim": "雙手沾濕，取雞蛋大小的肉餡。捏成橢圓形且略微扁平、厚度約 2 公分的肉餅。",
      "kontrol": "肉丸大小與厚度是否均勻一致？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "裹上麵粉與蛋液",
      "anlatim": "將剩下的 2 顆雞蛋加一小撮鹽打散。肉丸先均勻沾上一層薄麵粉，再裹上蛋液，稍微瀝掉多餘蛋液。",
      "kontrol": "外層裹粉與蛋液是否均勻輕薄？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎炸",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "確認熟度",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "攪拌麵糰",
      "anlatim": "加入麵粉、鹽和 2 匙橄欖油。用湯匙攪拌至看不見乾粉即可。無需揉麵；麵糰質地偏濕黏鬆軟為正常現象。",
      "kontrol": "還有殘留的乾粉嗎？麵糰是否濕黏柔軟？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "發酵",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "鋪入烤盤",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "指尖壓孔",
      "anlatim": "指尖沾少許油，在麵糰表面各處往下戳出深至烤盤底部的凹孔。淋上剩餘的橄欖油，撒上黑種草籽與芝麻。",
      "kontrol": "凹孔是否有均勻分佈在表面上？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "放涼切塊",
@@ -1932,7 +2003,8 @@
      "kontrol": "將切面展示給鏡頭：內部是否有漂亮均勻的氣孔？",
      "hedef": "放涼 10 分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "拌炒洋蔥與青椒",
      "anlatim": "在鍋中加熱奶油與植物油。加入切丁的洋蔥炒 4-5 分鐘，接著放入切碎的青辣椒再翻炒 2 分鐘。",
      "kontrol": "洋蔥變半透明微黃了嗎？有沒有炒焦？",
      "hedef": "4-5 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒香醬糊",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入白豆與熱水",
      "anlatim": "倒入瀝乾的白豆拌勻。注入熱水，水量需高出豆子約兩指寬。現在先不要加鹽，否則白豆會煮不爛。",
      "kontrol": "水面有高出豆子兩指寬的高度嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "轉小火燉煮",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "調味並調整濃稠度",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "燜蒸入味",
@@ -2163,26 +2241,30 @@
      "baslik": "處理四季豆",
      "anlatim": "切除頭尾兩端，若有粗絲則撕除。折成2-3段或縱向剖半，洗淨備用。",
      "kontrol": "頭尾和粗絲都處理乾淨了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒軟洋蔥",
      "anlatim": "在鍋中倒入橄欖油，加入切成半月形的洋蔥絲炒3-4分鐘，使其變軟但不上色。",
      "kontrol": "洋蔥變軟且沒有煎焦變黃嗎？",
      "hedef": "3-4 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌炒四季豆",
      "anlatim": "加入四季豆翻炒3-4分鐘，炒至顏色轉為鮮綠。",
      "kontrol": "四季豆的顏色變鮮綠了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入番茄",
      "anlatim": "倒入番茄泥、糖、鹽和熱水。水量大約淹到四季豆的一半即可，不用太多。",
      "kontrol": "水深有到四季豆的一半高度嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "轉小火慢燉",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "靜置放涼",
      "anlatim": "四季豆煮軟後即可關火。蓋著鍋蓋在鍋中靜置，冷卻至室溫。橄欖油蔬菜料理通常溫熱或放涼後食用。",
      "kontrol": "四季豆熟軟但依然完整沒爛碎嗎？對著鏡頭展示一下。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "調製醬汁",
      "anlatim": "烤箱預熱至 200 °C。在大調理盆中加入橄欖油、番茄糊、蒜泥、香料和鹽拌勻。",
-     "kontrol": "醬汁攪拌滑順了嗎？"
+     "kontrol": "醬汁攪拌滑順了嗎？",
+     "foto": true
     },
     {
      "baslik": "雞腿裹醬",
      "anlatim": "用廚房紙巾擦乾棒棒腿表面水分，沾裹上一半份量的醬汁。",
      "kontrol": "每隻棒棒腿都均勻裹上醬汁了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切蔬菜並拌醬",
      "anlatim": "馬鈴薯切成楔形塊（滾刀塊），洋蔥和甜椒切大塊。與剩下的醬汁充分拌勻。",
      "kontrol": "馬鈴薯塊厚度一致嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "排入烤盤",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "進烤箱烘烤",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "確認熟度",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "準備優格醬",
      "anlatim": "將優格與蒜泥及一小撮鹽攪打均勻，分裝平鋪在兩個盤子裡。優格不能冰冷，需維持在室溫。",
-     "kontrol": "優格口感滑順且平鋪在盤中了嗎？"
+     "kontrol": "優格口感滑順且平鋪在盤中了嗎？",
+     "foto": true
     },
     {
      "baslik": "煮水",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "雞蛋打入小碗",
      "anlatim": "把每顆蛋分別打進獨立的小碗中。若先用細濾網過濾掉稀薄水狀的蛋白，煮出來的蛋形會更完整圓潤。",
      "kontrol": "蛋黃完整無破損、沒有殘留蛋殼嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮水波蛋",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瀝乾並擺盤",
      "anlatim": "用漏勺撈出水波蛋，在廚房紙巾上輕點一秒吸乾水分。將蛋放在鋪好的優格上。",
      "kontrol": "蛋上的多餘水分沒有滴得盤子濕漉漉的吧？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加熱辣椒奶油",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "揉麵糰",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "發酵",
@@ -2596,7 +2694,8 @@
      "kontrol": "麵糰是否膨脹至兩倍大？",
      "hedef": "兩倍大，45-60 分鐘",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "分切滾圓",
@@ -2604,7 +2703,8 @@
      "kontrol": "麵糰大小是否均勻？",
      "hedef": "10 分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "熱油",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "塑形與油炸",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "瀝油與享用",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "加熱糖漿",
      "anlatim": "在小湯鍋中倒入牛奶、水和糖，加熱至糖完全溶解。煮沸後轉至最小火，保溫備用。",
-     "kontrol": "糖是否完全溶解，糖漿是否保持溫熱？"
+     "kontrol": "糖是否完全溶解，糖漿是否保持溫熱？",
+     "foto": true
     },
     {
      "baslik": "炒香松子",
      "anlatim": "在寬底深鍋中融化奶油，加入松子翻炒 1-2 分鐘至微微上色泛金黃。",
      "kontrol": "松子是否微微上色且未燒焦？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "翻炒粗粒小麥粉",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "倒入糖漿",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "收汁",
      "anlatim": "邊煮邊攪拌 2-3 分鐘，直到哈爾瓦完全吸收糖漿並開始離鍋不沾黏。關火。",
      "kontrol": "哈爾瓦是否能順利脫離鍋壁？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "燜蒸",
@@ -2756,7 +2863,8 @@
      "kontrol": "哈爾瓦質地是否粒粒分明？對著鏡頭展示。",
      "hedef": "10-15 分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "準備烤模",
      "anlatim": "烤箱預熱至 220 °C，開啟上下火模式。將烘焙紙沾濕後擰乾，以自然皺褶鋪入烤模中，邊緣高出模具約 5 公分。",
      "kontrol": "烘焙紙是否完全包覆烤模底部與邊緣？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "攪打乳酪與糖",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "逐顆加入雞蛋",
      "anlatim": "雞蛋一顆一顆加入；每加一顆都攪拌至完全融合即可。避免過度攪打起泡。",
      "kontrol": "麵糊是否滑順且未充斥過多氣泡？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入鮮奶油與麵粉",
      "anlatim": "倒入鮮奶油。篩入低筋麵粉與香草精，以低速拌勻。麵糊質地應呈現流動狀。",
      "kontrol": "麵糊是否呈現流動且滑順的狀態？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷卻與熟成",
      "anlatim": "出爐後連同烤模放在室溫下冷卻；中心略微下陷屬正常現象。冷卻後移入冰箱冷藏至少 4 小時。",
      "kontrol": "蛋糕是否已降至室溫？對著鏡頭展示。",
      "hedef": "室溫 1-2 小時，冷藏 4 小時",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷卻奶醬",
      "anlatim": "將奶醬倒入大盆中，隔冰水降溫。偶爾攪拌一下，在 15-20 分鐘內讓它完全冷卻；熱的奶醬會讓鮮奶油融化。",
      "kontrol": "奶醬已經完全冷透了嗎？",
      "hedef": "15-20 分鐘",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "打發鮮奶油",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "混合拌勻",
      "anlatim": "先用打蛋器將冷透的奶醬攪打至滑順。分 2-3 次加入打發的鮮奶油，用刮刀以輕柔翻拌的手法拌勻，避免消泡。",
      "kontrol": "奶醬輕盈又滑順嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "裝杯組裝",
      "anlatim": "把餅乾放進保鮮袋壓碎。在杯中依序鋪上餅乾碎、奶醬、香蕉切片，再鋪上一層奶醬。頂部最後裝飾餅乾碎與香蕉片。",
      "kontrol": "層次分明整齊嗎？拿起一杯展示給鏡頭看。",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷藏定型",
      "anlatim": "將甜點杯放入冰箱冷藏至少 2 小時，冰涼後享用風味最佳。",
      "kontrol": "甜點杯都放進冰箱了嗎？",
-     "hedef": "冷藏至少 2 小時"
+     "hedef": "冷藏至少 2 小時",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "茄子削成條紋狀了嗎？表面有徹底擦乾嗎？",
      "hedef": "鹽水浸泡 20 分鐘",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎炸茄子",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒肉餡",
      "anlatim": "在另一支鍋中將切碎的洋蔥拌炒 3-4 分鐘。加入牛絞肉，炒 5-6 分鐘至水分收乾。加入蒜末、2 根切碎的辣椒、1 大匙番茄糊、番茄丁、鹽與黑胡椒，續煮 3-4 分鐘。最後拌入切碎的歐芹。",
      "kontrol": "絞肉的水分收乾了嗎？肉餡不會湯湯水水的吧？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "填入餡料",
      "anlatim": "烤箱預熱至 190 °C。將茄子排在烤盤上，中間縱向劃一刀，用湯匙輕輕撥開成小舟狀。填入滿滿的肉餡，頂部擺上番茄片和青辣椒。",
      "kontrol": "茄子有撐開成小舟狀嗎？肉餡分量均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "淋醬烘烤",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "靜置片刻",
      "anlatim": "出爐後靜置 10 分鐘。搭配土耳其米飯和黃瓜優格醬（Cacık）一起享用。",
      "kontrol": "將整盤烤好的成品展示給鏡頭看。",
      "hedef": "靜置 10 分鐘",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒香洋蔥、番茄糊與番茄泥",
      "anlatim": "加入切碎的洋蔥和青辣椒，翻炒 4-5 分鐘。加入番茄糊炒香 1 分鐘，接著倒入番茄泥拌勻。",
      "kontrol": "洋蔥炒軟了嗎？番茄糊的香氣散發出來了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "燉煮肉塊",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "火烤茄子",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "處理茄肉",
      "anlatim": "將烤好的茄子放入有蓋容器中燜 5 分鐘使其出汗，接著剝去外皮。將茄肉放入檸檬水中浸泡防止發黑。接著徹底擠乾水分，用刀剁成細泥。",
      "kontrol": "焦黑的外皮都剝乾淨了嗎？水分有徹底擠乾嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "調製起司茄泥（Beğendi）",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤組合",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "醒麵與準備內餡",
      "anlatim": "用保鮮膜將麵糰包好，靜置醒麵 30 分鐘。這段時間將絞肉、洋蔥泥、鹽和黑胡椒抓揉均勻備用。",
      "kontrol": "肉餡是否攪拌均勻入味了？",
      "hedef": "30 分鐘",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "擀開麵糰",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切塊與填餡",
      "anlatim": "將麵皮切成 2x2 公分的小方塊。在每個方塊中央放上比鷹嘴豆還小的一小點肉餡。",
      "kontrol": "方塊大小是否一致？肉餡有沒有放太多？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "捏成小包袱狀",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "下鍋水煮",
@@ -3511,7 +3648,8 @@
      "kontrol": "試吃一顆 Mantı：麵皮變軟了嗎？內餡熟透了嗎？",
      "hedef": "8-10 分鐘",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "淋醬盛盤",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入布格麥",
      "anlatim": "關火。將細碎布格麥拌入熱騰騰的紅扁豆中，蓋上鍋蓋悶 20 分鐘吸收熱氣與水分。",
      "kontrol": "布格麥完全拌入扁豆泥中了嗎？",
      "hedef": "20 分鐘",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "炒香洋蔥",
      "anlatim": "在平底鍋中熱橄欖油，將洋蔥碎炒約 5-6 分鐘至微焦變軟。加入番茄糊與紅椒泥，再拌炒 1-2 分鐘。",
      "kontrol": "洋蔥炒軟上色了嗎？番茄紅椒泥是否與油脂充分融合？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "揉勻材料",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "捏製成型",
      "anlatim": "雙手沾濕。取核桃大小的餡料，在手掌中輕輕握緊，壓出手指握痕的長條肉丸狀。",
      "kontrol": "每個丸子的大小是否一致？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛盤上桌",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "保持高湯溫熱",
      "anlatim": "在小湯鍋中煮沸蔬菜高湯，然後轉微火維持微滾保溫狀態。",
-     "kontrol": "高湯是否維持溫熱？"
+     "kontrol": "高湯是否維持溫熱？",
+     "foto": true
     },
     {
      "baslik": "煎香蘑菇",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒香洋蔥與米粒",
      "anlatim": "在同一個鍋中融化 1 匙奶油，將洋蔥碎炒軟 3 分鐘，再加入蒜末。倒入生米，拌炒 1-2 分鐘，直到米粒油亮、邊緣呈現半透明狀。",
      "kontrol": "米粒是否泛著油光、邊緣微微半透明？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "收乾白酒",
      "anlatim": "倒入白酒，持續攪拌直到酒精與水分完全蒸發。若不加白酒可略過此步驟。",
-     "kontrol": "白酒是否完全收乾了？"
+     "kontrol": "白酒是否完全收乾了？",
+     "foto": true
     },
     {
      "baslik": "逐勺加入高湯燉煮",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "檢查熟度與口感",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "拌入奶油與乾酪乳化",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "調製醬汁",
      "anlatim": "將羅望子醬、魚露、糖、粗辣椒粉和 2 匙水混合攪拌，直到糖完全溶解。",
-     "kontrol": "糖溶解了嗎？酸、甜、鹹的味道是否有達到平衡？"
+     "kontrol": "糖溶解了嗎？酸、甜、鹹的味道是否有達到平衡？",
+     "foto": true
     },
     {
      "baslik": "炒雞肉",
      "anlatim": "大火充分熱鍋，加入 2 匙油。將切成細條的雞肉翻炒 4-5 分鐘。最後 30 秒加入蒜碎拌炒。",
      "kontrol": "雞肉表面是否全部變白熟透？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒蛋",
      "anlatim": "將雞肉推到鍋邊。在空出的一側加入 1 匙油，打入雞蛋。靜置 30 秒，然後炒成蛋碎。",
      "kontrol": "蛋液凝固了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入米粉與醬汁",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加豆芽與花生碎盛盤",
@@ -4119,7 +4273,8 @@
      "kontrol": "雞肉是否均勻裹上醃料？",
      "hedef": "至少 30 分鐘",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香雞肉",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒香洋蔥、蒜碎與薑泥",
      "anlatim": "在同一個鍋中加入 2 匙油。將切碎的洋蔥炒 6-8 分鐘至深金黃色。加入蒜碎和薑泥，翻炒 1 分鐘。",
      "kontrol": "洋蔥呈現深金黃色了嗎？大蒜有沒有燒焦？",
      "hedef": "6-8 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "熬煮醬汁",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "將雞肉在醬汁中煨熟",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤享用",
@@ -4262,7 +4421,8 @@
      "baslik": "擦乾魚肉",
      "anlatim": "用刀背輕輕刮拭魚皮刮除多餘水分。用廚房紙巾徹底擦乾魚排正反兩面。在魚皮上淺劃 3-4 刀，注意不要切入魚肉。撒上適量鹽調味。",
      "kontrol": "魚皮是否完全乾燥？切痕是否僅劃在表皮上？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "濃縮醬汁基底",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "乳化奶油（蒙特醬汁）",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "熱鍋",
      "anlatim": "用中大火加熱平底鍋，倒入油。當油面出現微微波紋時即表示油溫足夠。",
      "kontrol": "油面有出現細緻波紋了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎魚皮面",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "翻面完成煎製",
      "anlatim": "翻面，將魚肉面煎 30-60 秒即可起鍋。最厚部位溫度應達 60-63 °C；魚肉呈現完全不透明，用叉子輕撥即可順利分開。",
      "kontrol": "魚肉變不透明了嗎？用叉子是否容易分開？",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "盛盤",
@@ -4406,7 +4571,8 @@
      "kontrol": "刀痕是否只切在皮層，完全沒傷到鴨肉？",
      "hedef": "20 分鐘",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "冷鍋慢煎逼出鴨油",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "煎熟肉面",
      "anlatim": "翻面，肉朝下煎 2-3 分鐘。將肉類溫度計從最厚處的側面插入：54-57 °C 為粉嫩三分熟，65 °C 以上為全熟。",
      "kontrol": "溫度計顯示的溫度是多少？",
      "hedef": "達到理想溫度",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "靜置",
      "anlatim": "將鴨胸取出放在盤中，皮朝上靜置 8 分鐘鎖住肉汁。",
      "kontrol": "鴨胸是否正在靜置休息？",
      "hedef": "8 分鐘",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "製作香橙醬汁",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "切片與擺盤",
@@ -4552,7 +4722,8 @@
      "baslik": "準備烤模",
      "anlatim": "將烤箱預熱至 200 °C。在模具內側均勻塗抹奶油，撒上一層可可粉，並倒出多餘的可可粉。",
      "kontrol": "烤模內側是否每個角落都塗滿奶油並裹上可可粉？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "融化巧克力",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "攪打蛋與糖",
      "anlatim": "將全蛋、蛋黃、細砂糖和鹽攪打 3-4 分鐘，直到質地膨鬆、顏色變淺。",
      "kontrol": "蛋糊顏色是否變淺且體積明顯變大？",
      "hedef": "3-4 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "混合麵糊",
      "anlatim": "將微溫的巧克力倒入蛋糊中。篩入麵粉，輕柔翻拌均勻，避免消泡。將麵糊倒入模具至七分滿。",
      "kontrol": "麵糊質地是否均勻滑順？各烤模裝的分量是否一致？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "脫模",
      "anlatim": "出爐後靜置 1 分鐘。用小刀輕輕沿著模具邊緣劃一圈，倒扣在盤子上脫模。可立即搭配冰淇淋享用。",
      "kontrol": "舒芙蕾是否完整脫模？切開中心看看熔岩流心效果。",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "發酵",
      "anlatim": "放入抹了油的碗中，蓋上蓋子或保鮮膜，放在溫暖處發酵 60-90 分鐘，直到體積膨脹至兩倍大。",
      "kontrol": "麵團是否已膨脹至兩倍大？",
      "hedef": "60-90 分鐘",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "調製醬汁",
      "anlatim": "將番茄泥與蒜泥、鹽、奧勒岡葉和 1 匙橄欖油混合均勻。無需加熱烹煮。",
-     "kontrol": "醬汁是否過水？若水分太多請先瀝乾部分水分。"
+     "kontrol": "醬汁是否過水？若水分太多請先瀝乾部分水分。",
+     "foto": true
     },
     {
      "baslik": "預熱烤箱與準備麵團",
      "anlatim": "烤箱調至最高溫（250-275 °C），將烤盤放入預熱 20-30 分鐘。期間將麵團分成兩等份揉成球狀，靜置鬆弛 15 分鐘。",
      "kontrol": "烤箱與烤盤是否已充分預熱至少 20 分鐘？",
      "hedef": "250-275 °C，20-30 分鐘",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "推開餅皮",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "鋪上配料",
      "anlatim": "將餅皮移至撒了薄粉的烘焙紙上。均勻抹上 3-4 匙醬汁，撕碎莫札瑞拉起司鋪在表面。配料要克制：放太多會讓披薩濕軟。",
      "kontrol": "醬汁是否薄薄一層且沒有溢出到邊緣？配料分量是否適中？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "表面有產生細小泡沫了嗎？",
      "hedef": "5 分鐘",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "揉製麵糰",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "進行發酵",
      "anlatim": "蓋上保鮮膜或布，放在溫暖處發酵 40-50 分鐘，直到膨脹至兩倍大。",
      "kontrol": "麵糰有膨脹到兩倍大嗎？",
      "hedef": "40-50 分鐘",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "製作內餡",
      "anlatim": "用叉子將起司壓碎，與切碎的歐芹充分拌勻。",
-     "kontrol": "起司餡料準備好了嗎？"
+     "kontrol": "起司餡料準備好了嗎？",
+     "foto": true
     },
     {
      "baslik": "包餡整形",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "二次發酵與刷蛋液",
@@ -4899,7 +5087,8 @@
      "kontrol": "麵包有稍微膨脹嗎？蛋液塗抹得均勻嗎？",
      "hedef": "15-20 分鐘",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -4907,7 +5096,8 @@
      "kontrol": "表面金黃、底部烤上色了嗎？",
      "hedef": "20-25 分鐘",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "揉製麵糰",
      "anlatim": "將所有麵糰材料混合，揉約 6-8 分鐘，直到麵糰質地柔軟光滑。",
      "kontrol": "麵糰質地光滑柔軟了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "分劑子與鬆弛",
@@ -5061,7 +5252,8 @@
      "kontrol": "每個麵劑子大小均勻嗎？",
      "hedef": "30 分鐘",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "製作肉餡",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "預熱烤箱",
      "anlatim": "將烤箱轉至最高溫（250-275 °C），將烤盤留在烤箱內一同預熱 20 分鐘。",
      "kontrol": "烤箱與烤盤都充分加熱了嗎？",
      "hedef": "250-275 °C，20 分鐘",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "擀開麵皮",
      "anlatim": "在灑有薄粉的工作檯上，用擀麵棍將麵劑子擀成厚度約 2 毫米、長約 25 公分的橢圓形薄片。",
      "kontrol": "麵皮夠薄、厚薄均勻嗎？",
      "hedef": "2 毫米",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "抹上肉餡",
      "anlatim": "將麵皮移至烘焙紙上。取 2-3 大匙肉餡，用沾濕的手或湯匙背面，薄薄地均勻抹滿整張麵皮，邊緣也要抹到。",
      "kontrol": "肉餡是否均勻薄塗，且一路延伸至邊緣呢？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "煮水",
      "anlatim": "在大湯鍋中倒入充足的水煮滾，並加入足量的鹽。",
      "kontrol": "水大滾沸騰了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煮義大利麵",
      "anlatim": "將直麵下鍋，煮的時間比包裝指示少 2 分鐘。瀝乾撈起前，先保留 1 杯煮麵水備用。",
      "kontrol": "記得留下煮麵水了嗎？",
      "hedef": "包裝建議時間 - 2 分鐘",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "油煸蒜片",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "乳化醬汁",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤",
@@ -5302,7 +5503,8 @@
      "baslik": "切雞肉",
      "anlatim": "將雞肉切成一口大小的丁狀，用廚房紙巾吸乾水分。",
      "kontrol": "肉塊大小是否均勻？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "煎香雞肉",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "加入蔬菜",
      "anlatim": "轉中火。加入切半月形的洋蔥與辣椒，翻炒 4-5 分鐘至變軟。加入大蒜。",
      "kontrol": "洋蔥和辣椒變軟了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入番茄",
      "anlatim": "加入切丁的番茄、奶油和香料。煮 5-6 分鐘，直到番茄煮爛、醬汁變濃稠。",
      "kontrol": "醬汁變濃稠了嗎？",
      "hedef": "5-6 分鐘",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "檢查熟度",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "盛盤上桌",
@@ -5445,19 +5651,22 @@
      "baslik": "拍裂黃瓜",
      "anlatim": "用刀面或擀麵棍輕輕拍裂小黃瓜，接著切成適口大小。拍裂的表面能更好地吸收醬汁。",
      "kontrol": "黃瓜拍裂了嗎？大小均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "醃漬去水",
      "anlatim": "加鹽拌勻，放在濾網中靜置 5 分鐘，瀝乾釋出的水分。",
      "kontrol": "黃瓜有出水了嗎？",
      "hedef": "5 分鐘",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "調製醬汁",
      "anlatim": "在碗中將蒜末、醬油、醋、香油、糖和辣椒片攪拌均勻。",
-     "kontrol": "糖融化了嗎？"
+     "kontrol": "糖融化了嗎？",
+     "foto": true
     },
     {
      "baslik": "拌勻上桌",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "揉拌入味",
      "anlatim": "加入橄欖油、紅石榴糖漿、檸檬汁、鹽和香料。抓拌 3-4 分鐘，讓醬料均勻包裹每一顆麥粒。",
      "kontrol": "布格麥的顏色分佈均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切配蔬菜",
      "anlatim": "將青蔥、歐芹和薄荷切細碎。番茄與小黃瓜切成小丁。",
      "kontrol": "香草有切得夠細碎嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌勻並試味",
      "anlatim": "將所有蔬菜丁加入布格麥中輕輕拌勻。嚐一下味道，依喜好調整酸度與鹽分。",
-     "kontrol": "嚐過味道了嗎？酸度與鹹度夠嗎？"
+     "kontrol": "嚐過味道了嗎？酸度與鹹度夠嗎？",
+     "foto": true
     },
     {
      "baslik": "盛盤上桌",
@@ -5736,13 +5949,15 @@
      "baslik": "擦乾鷹嘴豆",
      "anlatim": "烤箱預熱至 210 °C。將鷹嘴豆瀝乾，用廚房紙巾徹底擦乾；口感要酥脆全靠這個步驟。脫落的豆皮順手挑掉。",
      "kontrol": "鷹嘴豆完全乾透了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "切蔬菜",
      "anlatim": "馬鈴薯和胡蘿蔔切成 2 公分小塊，洋蔥切粗絲，櫛瓜切半月片。質地較硬的蔬菜可以切得稍微小一點。",
      "kontrol": "切塊的大小大致相同嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌香料並鋪平",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -5759,7 +5975,8 @@
      "kontrol": "邊緣是否烤得焦香微脆、馬鈴薯變鬆軟了嗎？",
      "hedef": "30-35 分鐘，中途翻面一次",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "調製芝麻醬",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "擺盤上菜",
@@ -5867,13 +6085,15 @@
      "baslik": "處理綠花椰菜",
      "anlatim": "將綠花椰菜切成小朵。削去菜梗外層粗硬的皮，再把菜梗切塊；菜梗也可以一起煮湯。",
      "kontrol": "菜梗削皮了嗎？切塊大小是否差不多？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒軟洋蔥",
      "anlatim": "在湯鍋中加熱油脂，加入洋蔥丁炒約 4 分鐘至變軟，但不要炒到變褐色。加入馬鈴薯丁拌炒 1 分鐘。",
      "kontrol": "洋蔥變透明了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "燉煮",
@@ -5881,7 +6101,8 @@
      "kontrol": "菜梗能用刀輕鬆刺穿嗎？顏色還保持鮮綠嗎？",
      "hedef": "12-15 分鐘",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "攪打成濃湯",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "調味",
      "anlatim": "加入鹽、黑胡椒和肉豆蔻粉調味。加熱 2 分鐘但切勿煮滾；否則牛奶可能會結塊。佐以檸檬角享用。",
-     "kontrol": "試吃過了嗎？鹹度夠不夠？"
+     "kontrol": "試吃過了嗎？鹹度夠不夠？",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "雞皮摸起來完全乾爽了嗎？",
      "hedef": "30 分鐘",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌勻香草奶油",
      "anlatim": "將軟化的奶油與蒜泥、切碎的香草、檸檬皮屑、紅椒粉和少許鹽拌勻。",
-     "kontrol": "奶油是否質地柔軟且攪拌均勻了？"
+     "kontrol": "奶油是否質地柔軟且攪拌均勻了？",
+     "foto": true
     },
     {
      "baslik": "將奶油抹入雞皮下",
      "anlatim": "用手指小心地將雞胸處的雞皮與雞肉分離，注意不要撕破。將一半的香草奶油抹入皮下，剩餘的抹在表皮上。全雞內外均勻撒上鹽和黑胡椒。將檸檬對半切開塞入雞腔內，再用棉繩將兩隻雞腿綁緊固定。",
      "kontrol": "雞皮沒有破掉吧？奶油抹得均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "排盤準備入爐",
      "anlatim": "烤箱預熱至 200 °C。將馬鈴薯和洋蔥拌入橄欖油與鹽後鋪在烤盤上。將全雞胸部朝上放在正中間，並在烤盤底部倒入熱水。",
      "kontrol": "全雞是否平穩地放在蔬菜正中間？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "烘烤",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "檢查熟度",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "靜置與分切",
@@ -6056,7 +6285,8 @@
      "kontrol": "把切開的雞胸斷面展示給鏡頭看：肉汁飽滿嗎？",
      "hedef": "15 分鐘",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "洗米水變清澈了嗎？",
      "hedef": "20分鐘",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒香松子",
      "anlatim": "在鍋中加熱奶油與植物油，加入松子翻炒1-2分鐘，直到表面微微金黃。",
      "kontrol": "松子變微金黃色了嗎？注意別炒焦囉！",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "拌炒洋蔥",
      "anlatim": "加入切碎的洋蔥，翻炒約5分鐘至變軟且略帶金黃。",
      "kontrol": "洋蔥變軟並帶金黃色了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "炒米",
      "anlatim": "倒入瀝乾的米。翻炒3-4分鐘，直到米粒呈現半透明且粒粒分明。",
      "kontrol": "米粒變半透明、沒有黏在一起了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加入香料與水",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "燜飯",
@@ -6203,7 +6438,8 @@
      "kontrol": "米飯有粒粒分明嗎？對著鏡頭展示看看吧！",
      "hedef": "15分鐘",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "炒製內餡",
      "anlatim": "取一半的橄欖油熱鍋，將松子炒1分鐘，加入切碎的洋蔥炒8-10分鐘至軟透。加入洗淨的米翻炒3分鐘。接著加入黑醋栗乾、香料、糖、鹽和1杯熱水；以小火煮8-10分鐘至水分收乾。離火，拌入切碎的香草，放涼至微溫。",
      "kontrol": "米粒吸收水分了嗎？是否仍保有一點米心？",
      "hedef": "半熟狀態",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "包卷",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "排入鍋中",
      "anlatim": "在鍋底鋪上破損的葡萄葉。將卷好的飯卷收口朝下，緊密地以同心圓方式排入鍋中。淋上剩餘的橄欖油和檸檬汁，最上方鋪上檸檬片。",
      "kontrol": "飯卷排得夠緊密嗎？收口都朝下了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "燉煮",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "冷卻",
      "anlatim": "離火，盤子留在鍋內，直接在鍋中靜置放涼。冷卻後即可享用。",
      "kontrol": "將飯卷擺盤並展示在鏡頭前吧！",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "處理榅桲",
      "anlatim": "擦去榅桲表面的絨毛並洗淨。削皮、去果核；將果核收集起來用棉布包好綁緊。將果肉切成火柴棒粗細的細絲或粗刨成絲。隨即泡入檸檬水中以防變黑。",
      "kontrol": "果肉切得均勻細緻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加糖煮沸",
      "anlatim": "將瀝乾的榅桲、水、砂糖和果核布包放入寬口鍋中。以中火加熱並攪拌至糖完全融化。煮沸後撇去表面浮沫。",
      "kontrol": "糖都融化了嗎？浮沫撇乾淨了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "小火慢熬",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "消毒果醬罐",
      "anlatim": "熬煮果醬時，用熱肥皂水清洗玻璃罐。趁濕放入預熱至120 °C的烤箱烘乾消毒15分鐘；瓶蓋則放入滾水中煮5分鐘。",
      "kontrol": "果醬罐完成消毒了嗎？",
      "hedef": "15分鐘",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "測試濃稠度",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "裝罐保存",
      "anlatim": "將滾燙的果醬趁熱倒入溫熱的消毒罐中，裝至離罐口約1公分滿。用乾淨抹布擦淨罐口，轉緊瓶蓋，倒扣放置冷卻。",
      "kontrol": "罐口擦乾淨了嗎？蓋子有鎖緊嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "切橙片",
      "anlatim": "用溫水和刷子洗淨柳橙。不削皮直接切成四瓣，再切成細條狀。把橙籽收集起來用紗布包好。",
      "kontrol": "柳橙是否切得夠細、橙籽都挑出來了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "去除苦味",
@@ -6545,7 +6794,8 @@
      "kontrol": "是否已換水三次，橙皮變軟了嗎？",
      "hedef": "滾煮 3 次，每次 10 分鐘",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "加糖熬煮",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "準備玻璃罐",
      "anlatim": "果醬熬煮期間，用溫熱的肥皂水清洗玻璃罐。洗淨後趁濕放入 120 °C 的烤箱烘乾消毒 15 分鐘；瓶蓋放入沸水煮 5 分鐘。",
      "kontrol": "玻璃罐是否已完成消毒？",
      "hedef": "15 分鐘",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "測試濃稠度",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "裝罐密封",
      "anlatim": "將熱果醬裝入溫熱的罐中，裝至離瓶口約 1 公分處。擦淨瓶口邊緣，旋緊瓶蓋，倒扣放置冷卻。",
      "kontrol": "瓶口邊緣乾淨嗎？瓶蓋旋緊了嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "準備玻璃罐",
      "anlatim": "用溫熱的肥皂水清洗玻璃罐，以滾水燙過消毒，瀝乾備用。",
-     "kontrol": "玻璃罐是否乾淨且完全乾燥？"
+     "kontrol": "玻璃罐是否乾淨且完全乾燥？",
+     "foto": true
     },
     {
      "baslik": "切高麗菜",
      "anlatim": "剝下兩片最外層的菜葉留作最後壓頂使用。高麗菜切成四瓣，切除菜芯，再切成 2-3 公分寬的片狀。胡蘿蔔切圓片，大蒜去皮。",
      "kontrol": "菜芯切除了嗎？菜片大小均勻嗎？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "調製鹽水",
      "anlatim": "在煮沸放涼的水中加入天然粗鹽、醋和糖，攪拌至鹽完全溶解。請勿使用加碘鹽，否則泡菜會變軟不脆。",
-     "kontrol": "鹽是否完全溶解了？"
+     "kontrol": "鹽是否完全溶解了？",
+     "foto": true
     },
     {
      "baslik": "裝罐壓實",
      "anlatim": "將高麗菜、胡蘿蔔、大蒜和甜菜根一層層交替放入罐中，用力向下壓緊，不留空隙。",
      "kontrol": "罐中蔬菜是否壓緊壓實、沒有多餘空隙？",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "倒入鹽水",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "靜置發酵",
      "anlatim": "瓶蓋輕輕旋上，無須鎖死。放置於 18-22 °C 的陰涼避光處 10-15 天。前幾天若產氣膨脹，可短暫開蓋排氣後再蓋上。酸味達到理想程度後即可移至冰箱冷藏。",
      "kontrol": "罐子是否放置在陰涼避光處？",
-     "hedef": "10-15 天"
+     "hedef": "10-15 天",
+     "foto": true
     }
    ],
    "guvenlik": [

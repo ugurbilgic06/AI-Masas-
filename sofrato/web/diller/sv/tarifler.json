@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillaga tomaterna",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt äggen",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -278,13 +281,15 @@
      "baslik": "Skölj linserna",
      "anlatim": "Skölj linserna i en sil tills sköljvattnet är helt klart. Kontrollera samtidigt att inga småstenar finns kvar.",
      "kontrol": "Är vattnet helt klart?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skär grönsakerna",
      "anlatim": "Grovhacka lök, morot och potatis. Formen spelar ingen roll eftersom soppan ska mixas, men bitarna bör vara ungefär lika stora.",
      "kontrol": "Är bitarna ungefär lika stora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs löken",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sjud soppan",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mixa soppan",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smaka av",
      "anlatim": "Smaka av med salt, svartpeppar och spiskummin. Hetta gärna upp lite smör med chiliflakes i en stekpanna och ringla över. Servera med citronklyftor.",
-     "kontrol": "Har du smakat av soppan? Är sältan lagom?"
+     "kontrol": "Har du smakat av soppan? Är sältan lagom?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Värm ugnen",
      "anlatim": "Värm ugnen till 200 °C (190 °C varmluft). Klä en plåt med bakplåtspapper.",
      "kontrol": "Är ugnen påslagen och plåten förberedd?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Förbered fisken",
      "anlatim": "Skölj fisken i kallt vatten och torka den helt torr med hushållspapper. Salta köttsidan och krydda med svartpeppar och oregano.",
      "kontrol": "Är fisken torr? Är hinnor och blodrester ordentligt rensade?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör grönsaksbädden",
      "anlatim": "Fördela löken över plåten och ringla över olivolja. Lägg fisken ovanpå med skinnsidan nedåt, och lägg tomatskivor och paprika runtomkring.",
      "kontrol": "Ligger fiskbitarna fritt utan att täcka varandra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ugnsbaka fisken",
      "anlatim": "Sätt in plåten i mitten av ugnen och baka i 20 minuter.",
      "kontrol": "Står plåten på mellersta falsen?",
      "hedef": "20–25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Kontrollera om den är klar",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -548,7 +562,8 @@
     {
      "baslik": "Blanda de torra ingredienserna",
      "anlatim": "Blanda vetemjöl, socker, bakpulver och salt i en skål.",
-     "kontrol": "Är smeten helt klumpfri?"
+     "kontrol": "Är smeten helt klumpfri?",
+     "foto": true
     },
     {
      "baslik": "Gör smeten",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt smeten vila",
      "anlatim": "Låt smeten vila i 5 minuter. Värm under tiden stekpannan på medellåg värme.",
      "kontrol": "Står pannan på spisen och är värmen medellåg?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Grädda första pannkakan",
@@ -584,7 +601,8 @@
      "baslik": "Stek andra sidan",
      "anlatim": "Stek i ytterligare 1 minut efter att du har vänt den och lägg upp på en tallrik. Fortsätt på samma sätt med resten av smeten.",
      "kontrol": "Är båda sidorna gyllenbruna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -669,14 +687,16 @@
      "baslik": "Ansa blomkålen",
      "anlatim": "Ta bort bladen och bryt i buketter. Dela stora buketter så att alla bitar blir ungefär lika stora. Skölj och låt rinna av.",
      "kontrol": "Är bitarna jämnstora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs löken",
      "anlatim": "Finhacka löken. Fräs den i olivolja i kastrullen på medelvärme i 4–5 minuter tills den mjuknat och fått lite färg.",
      "kontrol": "Har löken mjuknat utan att brännas vid?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs tomatpurén",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vänd ner grönsakerna",
      "anlatim": "Tillsätt blomkålen och tärnad potatis, och vänd runt i 2 minuter. Tillsätt salt, svartpeppar och pul biber.",
      "kontrol": "Är grönsakerna täckta av tomatpurén?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sjud på låg värme",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kontrollera att det är klart",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Har vattnet kokat in och har riset blivit mjukt?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt mjölken",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sjud på låg värme",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt sockret",
      "anlatim": "Rör ner sockret och låt sjuda i ytterligare 5 minuter under omrörning.",
-     "kontrol": "Har sockret lösts upp?"
+     "kontrol": "Har sockret lösts upp?",
+     "foto": true
     },
     {
      "baslik": "Red av",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fördela i skålar",
      "anlatim": "Rör ner vaniljsockret och ta kastrullen från värmen. Fördela i portionsskålar, låt svalna i rumstemperatur och ställ sedan i kylen. Pudra över kanel vid servering.",
-     "kontrol": "Visa skålarna för kameran."
+     "kontrol": "Visa skålarna för kameran.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Koka upp vattnet",
      "anlatim": "Koka upp vatten i en stor kastrull och salta ordentligt.",
      "kontrol": "Forskokar vattnet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vispa såsen",
      "anlatim": "Vispa ihop äggulor, det hela ägget och det mesta av osten i en skål. Tillsätt rikligt med svartpeppar.",
      "kontrol": "Är det tjockt och slätt som en kräm?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek köttet",
      "anlatim": "Skär köttet i strimlor. Lägg i en kall stekpanna och stek på medelvärme i 4–5 minuter tills fettet smält ut och kanterna blivit krispiga. Stäng av värmen.",
      "kontrol": "Är kanterna krispiga utan att ha bränts?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka pastan",
      "anlatim": "Koka spaghettin 1 minut kortare än anvisningen på paketet. Spara drygt 2 dl pastavatten innan du häller av.",
      "kontrol": "Sparade du pastavatten?",
      "hedef": "koktid på paketet - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Blanda såsen",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -1035,13 +1070,15 @@
      "kontrol": "Är köttets yta helt torr?",
      "hedef": "minst 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hetta upp pannan",
      "anlatim": "Hetta upp pannan ordentligt på hög värme och tillsätt oljan. När oljan skimrar och ryker lätt är den redo.",
      "kontrol": "Skimrar oljan och ryker den lätt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bryn köttet",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ös med smör",
      "anlatim": "Sänk till medelvärme. Tillsätt smör, vitlök och rosmarin. Luta pannan lätt och ös det skummande smöret över köttet med en sked i 1–2 minuter.",
      "kontrol": "Skummar smöret utan att brännas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mät temperaturen",
      "anlatim": "Stick in termometern från sidan i köttets tjockaste del. Medium rare 52–55 °C, medium 57–60 °C, välstekt 63 °C och uppåt. Ta upp köttet ur pannan när det når önskad temperatur.",
      "kontrol": "Vad visar termometern?",
      "hedef": "önskad °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vila och skiva upp",
@@ -1073,7 +1113,8 @@
      "kontrol": "Visa snittytan för kameran.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Låt kaffet svalna",
      "anlatim": "Brygg kaffet och låt det svalna helt. Varmt kaffe gör att kexen faller sönder.",
-     "kontrol": "Har kaffet svalnat?"
+     "kontrol": "Har kaffet svalnat?",
+     "foto": true
     },
     {
      "baslik": "Vispa grädden",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vänd ner mascarponen",
      "anlatim": "Rör ihop mascarpone och florsocker med en slickepott i en annan skål tills det är helt slätt. Vänd försiktigt ner den vispade grädden i två omgångar utan att luften slås ur.",
      "kontrol": "Är smeten slät och luftig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Doppa kexen",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bygg lagren",
      "anlatim": "Fördela ett lager kräm ovanpå kexen, lägg på ytterligare ett lager kex och avsluta med resten av krämen.",
      "kontrol": "Ser lagren jämna ut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Låt vila",
      "anlatim": "Låt stå i kylen i minst 4 timmar. Pudra över kakao genom en sil precis före servering.",
-     "kontrol": "Visa glasen för kameran."
+     "kontrol": "Visa glasen för kameran.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Värm ugnen till 170 °C. Vispa ägg och socker i 4–5 minuter tills smeten blir ljus och riktigt fluffig.",
      "kontrol": "Är blandningen ljus och pösig?",
      "hedef": "4–5 min, ljus och pösig",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör klart kaksmeten",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Grädda kakan",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Koka vaniljpuddingen",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fukta kakan och bred på puddingen",
      "anlatim": "Låt den ljumma kakan ligga kvar i formen och ringla den kalla mjölken jämnt över med en sked. Häll den varma puddingen direkt ovanpå och släta till ytan med en slickepott.",
      "kontrol": "Är kakan fuktad överallt och puddingen jämnt fördelad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör ganachen",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Häll på ganachen och låt vila",
@@ -1593,12 +1646,14 @@
      "baslik": "Skär och panera kycklingen",
      "anlatim": "Skär kycklingen i 2–3 cm stora kuber och torka av med hushållspapper. Vänd runt med salt, svartpeppar och majsstärkelse tills varje bit har ett tunt, jämnt lager.",
      "kontrol": "Är alla bitar jämnt täckta utan torra stärkelseklumpar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blanda såsen",
      "anlatim": "Rör ihop honung, sojasås, vinäger, riven vitlök och vatten i en skål.",
-     "kontrol": "Har honungen löst sig och är såsen jämn och rinnande?"
+     "kontrol": "Har honungen löst sig och är såsen jämn och rinnande?",
+     "foto": true
     },
     {
      "baslik": "Stek kycklingen",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kontrollera innertemperaturen",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glasera med såsen",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Toppa med sesam och servera",
@@ -1733,7 +1791,8 @@
      "kontrol": "Har riset mjuknat utan att bli grötigt?",
      "hedef": "10–12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek hälften av färsen",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Arbeta ihop färsen",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Forma biffarna",
      "anlatim": "Fukta händerna och ta bitar stora som ägg. Forma till ovala, lätt platta biffar med en tjocklek på cirka 2 cm.",
      "kontrol": "Är biffarna lika stora och jämntjocka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panera i mjöl och ägg",
      "anlatim": "Vispa ihop de resterande 2 äggen med en nypa salt. Vänd biffarna först i mjöl och sedan i äggvispet; låt överflödigt ägg rinna av.",
      "kontrol": "Är paneringen tunn och jämnt fördelad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kontrollera att de är genomstekta",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rör ihop degen",
      "anlatim": "Tillsätt mjöl, salt och 2 msk olivolja. Rör med en slev tills inget torrt mjöl syns. Degen ska inte knådas; den blir kladdig och mjuk.",
      "kontrol": "Finns det några torra mjölrester kvar? Är degen kladdig och mjuk?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Jäs degen",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Platta ut i formen",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gör fördjupningar med fingrarna",
      "anlatim": "Doppa fingertopparna i olja och tryck fördjupningar över hela degen, ända ner till botten. Ringla över resten av oljan och strö över nigellafrön och sesamfrön.",
      "kontrol": "Är fördjupningarna jämnt fördelade över ytan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt svalna och skär upp",
@@ -1932,7 +2003,8 @@
      "kontrol": "Visa snittytan mot kameran: har brödet fina luftbubblor?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fräs lök och paprika",
      "anlatim": "Hetta upp smör och olja i kastrullen. Fräs den finhackade löken i 4–5 minuter, tillsätt hackad paprika och fräs i ytterligare 2 minuter.",
      "kontrol": "Har löken blivit mjuk och glansig utan att brännas?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs puréerna",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt bönor och vatten",
      "anlatim": "Vänd ner bönorna och rör om. Häll på hett vatten så att det täcker bönorna med cirka två fingrars bredd. Vänta med saltet, annars blir bönorna hårda.",
      "kontrol": "Står vattnet cirka två fingrars bredd över bönorna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sjud på låg värme",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smaka av och justera konsistensen",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt vila",
@@ -2163,26 +2241,30 @@
      "baslik": "Ansa bönorna",
      "anlatim": "Skär av ändarna och dra bort eventuella trådar. Dela i 2–3 bitar eller skär på längden, och skölj.",
      "kontrol": "Är ändar och trådar borttagna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mjukstek löken",
      "anlatim": "Mjukstek skivad lök i olivolja i kastrullen i 3–4 minuter utan att den tar färg.",
      "kontrol": "Har löken mjuknat utan att bli brynt?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs bönorna",
      "anlatim": "Tillsätt bönorna och fräs runt i 3–4 minuter tills de får en klarare grön färg.",
      "kontrol": "Har bönorna fått en klarare grön färg?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt tomaterna",
      "anlatim": "Tillsätt riven tomat, socker, salt och varmt vatten. Vattnet ska täcka bönorna till hälften, mer behövs inte.",
      "kontrol": "Når vattnet upp till hälften av bönorna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sjud på låg värme",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt svalna",
      "anlatim": "Stäng av värmen när bönorna har mjuknat. Låt svalna till rumstemperatur med locket på. Rätter tillagade i olivolja serveras ljumma eller kalla.",
      "kontrol": "Är bönorna mjuka utan att falla isär? Visa för kameran.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Förbered marinaden",
      "anlatim": "Värm ugnen till 200 °C. Blanda olivolja, tomatpuré, vitlök, kryddor och salt i en stor skål.",
-     "kontrol": "Är marinaden slät?"
+     "kontrol": "Är marinaden slät?",
+     "foto": true
     },
     {
      "baslik": "Marinera kycklingen",
      "anlatim": "Torka kycklingbenen med hushållspapper och vänd dem i hälften av marinaden.",
      "kontrol": "Är varje kycklingben täckt av marinad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skär grönsakerna",
      "anlatim": "Klyfta potatisen och skär lök och paprika i grova bitar. Blanda med resten av marinaden.",
      "kontrol": "Är potatisklyftorna jämntjocka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fördela på plåten",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rosta i ugnen",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kontrollera innertemperaturen",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Förbered yoghurten",
      "anlatim": "Vispa ihop yoghurten med pressad vitlök och en nypa salt, och bred ut på två tallrikar. Yoghurten får inte vara iskall; den ska vara rumstempererad.",
-     "kontrol": "Är yoghurten slät och fint utbredd på tallrikarna?"
+     "kontrol": "Är yoghurten slät och fint utbredd på tallrikarna?",
+     "foto": true
     },
     {
      "baslik": "Värm vattnet",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knäck äggen i skålar",
      "anlatim": "Knäck varje ägg i en separat liten skål. Låt gärna ägget rinna av i en finmaskig sil så att den lösa vitan försvinner; då håller det ihop bättre.",
      "kontrol": "Är gulan hel och finns det några skalrester?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pochera äggen",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt rinna av och lägg upp",
      "anlatim": "Ta upp ägget med en hålslev och låt det vila helt kort mot hushållspapper för att suga upp överflödigt vatten. Lägg ovanpå yoghurten.",
      "kontrol": "Rinner det inget vatten från ägget ner på tallriken?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bryn smöret",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knåda degen",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt jäsa",
@@ -2596,7 +2694,8 @@
      "kontrol": "Har degen jäst till dubbel storlek?",
      "hedef": "dubbel storlek, 45–60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forma bullar",
@@ -2604,7 +2703,8 @@
      "kontrol": "Är bullarna lika stora?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hetta upp oljan",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Platta ut och fritera",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt rinna av och servera",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Värm sockerlagen",
      "anlatim": "Värm mjölk, vatten och socker i en liten kastrull tills sockret har smält helt. Sänk till lägsta värme när det kokar upp och håll varmt.",
-     "kontrol": "Har sockret löst sig och är lagen varm?"
+     "kontrol": "Har sockret löst sig och är lagen varm?",
+     "foto": true
     },
     {
      "baslik": "Rosta pinjenötterna",
      "anlatim": "Smält smöret i en bred kastrull och rosta pinjenötterna i 1–2 minuter tills de får en lätt gyllene färg.",
      "kontrol": "Är nötterna gyllenbruna utan att ha blivit brända?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rosta mannagrynen",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Häll i sockerlagen",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt vätskan absorberas",
      "anlatim": "Rör om i 2–3 minuter tills helvan absorberat all vätska och släpper från kastrullens kanter. Stäng av plattan.",
      "kontrol": "Släpper helvan från kastrullens kanter?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Låt vila",
@@ -2756,7 +2863,8 @@
      "kontrol": "Är helvan luftig och grynig? Visa för kameran.",
      "hedef": "10–15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Förbered formen",
      "anlatim": "Värm ugnen till 220 °C, över- och undervärme. Blöt bakplåtspappret och krama ur det, lägg det skrynkligt i formen så att det sticker upp 5 cm över kanten.",
      "kontrol": "Täcker pappret botten och kanterna helt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blanda färskost och socker",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt äggen ett i taget",
      "anlatim": "Tillsätt äggen ett i taget och vispa bara precis tills varje ägg har blandats in. Vispa inte upp för mycket luft.",
      "kontrol": "Är smeten slät och inte skummig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt grädde och mjöl",
      "anlatim": "Häll i grädden. Sikta ner mjöl och vaniljsocker, rör försiktigt ihop på låg hastighet. Smeten ska vara rinnig.",
      "kontrol": "Är smeten rinnig och slät?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kyl och låt vila",
      "anlatim": "Ta ut ur ugnen och låt svalna till rumstemperatur i formen; mitten sjunker ihop lite, vilket är helt normalt. Ställ sedan i kylskåp i minst 4 timmar.",
      "kontrol": "Har kakan svalnat till rumstemperatur? Visa för kameran.",
      "hedef": "1–2 tim i rumstemp, 4 tim i kyl",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kyl puddingen",
      "anlatim": "Häll över puddingen i en skål och ställ skålen i ett isbad. Låt svalna helt i 15–20 minuter medan du rör om då och då; varm pudding smälter grädden.",
      "kontrol": "Har puddingen svalnat helt?",
      "hedef": "15–20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Vispa grädden",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vänd ihop",
      "anlatim": "Vispa den kalla puddingen slät. Vänd försiktigt ner den vispade grädden med en slickepott i 2–3 omgångar utan att luften slås ur.",
      "kontrol": "Är krämen fluffig och slät?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Varva i glasen",
      "anlatim": "Krossa kexen i en påse. Varva kexsmulor, kräm, bananskivor och ytterligare kräm i glasen. Toppa med kexsmulor och banan.",
      "kontrol": "Blev lagren jämna och fina? Visa upp ett glas för kameran.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Låt vila",
      "anlatim": "Låt glasen stå i kylskåpet i minst 2 timmar. Servera väl kylda.",
      "kontrol": "Har du ställt in glasen i kylen?",
-     "hedef": "minst 2 timmar i kylen"
+     "hedef": "minst 2 timmar i kylen",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Är auberginerna randigt skalade och ordentligt avtorkade?",
      "hedef": "20 min i saltat vatten",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek auberginerna",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gör fyllningen",
      "anlatim": "Fräs den hackade löken i den andra pannan i 3–4 minuter. Tillsätt nötfärsen och stek i 5–6 minuter tills vätskan kokat in. Tillsätt vitlök, 2 hackade paprikor, 1 msk tomatpuré, tärnad tomat, salt och svartpeppar; stek i 3–4 minuter. Vänd ner persiljan.",
      "kontrol": "Har köttfärsvätskan kokat in så att fyllningen inte är för vattnig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fyll auberginerna",
      "anlatim": "Värm ugnen till 190 °C. Lägg auberginerna i en ugnsform, skär ett längsgående snitt i mitten och öppna försiktigt med en sked till små båtar. Fyll med köttfärsröran och toppa med tomatskivor och paprika.",
      "kontrol": "Är auberginerna öppnade som båtar och fyllningen jämnt fördelad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt sås och grädda",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt vila",
      "anlatim": "Ta ut ur ugnen och låt vila i 10 minuter. Servera med ris och cacık.",
      "kontrol": "Visa upp ugnsformen för kameran.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lök, tomatpuré och tomat",
      "anlatim": "Tillsätt hackad lök och paprika, fräs i 4–5 minuter. Fräs tomatpurén i 1 minut och tillsätt sedan den rivna tomaten.",
      "kontrol": "Har löken mjuknat och doften från tomatpurén kommit fram?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka köttet",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rosta auberginerna",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rensa auberginen",
      "anlatim": "Låt auberginerna ånga av i en täckt skål i 5 minuter och dra sedan av skalet. Lägg fruktköttet i citronvatten så att det inte mörknar. Pressa sedan ur vätskan ordentligt och finhacka med kniv.",
      "kontrol": "Är allt skal borta och har överflödig vätska kramats ur?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör auberginepurén",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lägg upp",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vila degen, förbered fyllningen",
      "anlatim": "Vira in degen i plastfolie och låt den vila i 30 minuter. Blanda under tiden köttfärsen med lök, salt och peppar.",
      "kontrol": "Är fyllningen ordentligt blandad?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Kavla ut degen",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skär och fyll",
      "anlatim": "Skär degen i rutor på 2x2 cm. Lägg en liten klick fyllning, mindre än en kikärta, i mitten av varje ruta.",
      "kontrol": "Är rutorna jämna och inte för fulla med fyllning?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nyp ihop till små knyten",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Koka",
@@ -3511,7 +3648,8 @@
      "kontrol": "Smaka på en mantı: är degen mjuk och fyllningen genomkokt?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servera med sås",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt bulgurn",
      "anlatim": "Stäng av värmen. Rör ner bulgurn i de heta linserna och låt stå och svälla under lock i 20 minuter.",
      "kontrol": "Har bulgurn blandats väl med linserna?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Fräs löken",
      "anlatim": "Fräs finhackad lök i olivolja i 5–6 minuter tills den mjuknat och fått färg. Tillsätt tomat- och paprikapuré och fräs i 1–2 minuter till.",
      "kontrol": "Har löken mjuknat och puréerna blandats väl med oljan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Knåda",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Forma",
      "anlatim": "Fukta händerna. Ta bitar stora som valnötter och krama ihop i handen så att du får avlånga biffar med fingermärken.",
      "kontrol": "Är alla köftesi ungefär lika stora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Håll buljongen varm",
      "anlatim": "Koka upp grönsaksbuljongen i en liten kastrull och låt den sedan stå på lägsta värmen så att den håller sig het.",
-     "kontrol": "Är buljongen riktigt varm?"
+     "kontrol": "Är buljongen riktigt varm?",
+     "foto": true
     },
     {
      "baslik": "Stek svampen",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fräs lök och ris",
      "anlatim": "Mjukstek finhackad lök i 1 msk smör i samma panna i 3 minuter och tillsätt vitlöken. Häll i riset och fräs i 1–2 minuter tills kornen blänker och kanterna blir halvgenomskinliga.",
      "kontrol": "Är riskornen glansiga med lätt genomskinliga kanter?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka in vinet",
      "anlatim": "Häll i vinet och rör om tills det har kokat in helt. Hoppa över detta steg om du inte använder vin.",
-     "kontrol": "Har vinet kokat in helt?"
+     "kontrol": "Har vinet kokat in helt?",
+     "foto": true
     },
     {
      "baslik": "Tillsätt buljong slev för slev",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kontrollera konsistensen",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Montera med smör och parmesan",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Blanda såsen",
      "anlatim": "Rör ihop tamarind, fisksås, socker, chiliflakes och 2 msk vatten tills sockret har löst sig.",
-     "kontrol": "Har sockret löst sig? Är smaken välbalanserad mellan syrligt, sött och salt?"
+     "kontrol": "Har sockret löst sig? Är smaken välbalanserad mellan syrligt, sött och salt?",
+     "foto": true
     },
     {
      "baslik": "Fräs kycklingen",
      "anlatim": "Hetta upp pannan ordentligt på hög värme och tillsätt 2 msk olja. Fräs den tunt strimlade kycklingen under omrörning i 4–5 minuter. Tillsätt vitlöken de sista 30 sekunderna.",
      "kontrol": "Är kycklingen helt vit rakt igenom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek ägget",
      "anlatim": "Skjut kycklingen åt sidan. Häll 1 msk olja på den tomma ytan och knäck i äggen. Vänta i 30 sekunder och rör sedan om tills de stannat.",
      "kontrol": "Har ägget stelnat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt nudlar och sås",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera med groddar och jordnötter",
@@ -4119,7 +4273,8 @@
      "kontrol": "Är kycklingen helt täckt av marinaden?",
      "hedef": "minst 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bryn kycklingen",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lök, vitlök och ingefära",
      "anlatim": "Tillsätt 2 msk olja i samma panna. Fräs den finhackade löken i 6–8 minuter tills den är djupt gyllenbrun. Tillsätt vitlök och ingefära och fräs i 1 minut till.",
      "kontrol": "Är löken djupt gyllenbrun utan att vitlöken bränns?",
      "hedef": "6–8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka såsen",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sjud kycklingen i såsen",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -4262,7 +4421,8 @@
      "baslik": "Torka fisken",
      "anlatim": "Skrapa baksidan av kniven mot skinnet för att pressa ut fukt. Torka båda sidor av filén noga med hushållspapper. Skär 3–4 grunda snitt i skinnet utan att skära i köttet. Salta.",
      "kontrol": "Är skinnet helt torrt och snitten bara i skinnet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka ner såsbasen",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Montera med smör",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hetta upp pannan",
      "anlatim": "Värm pannan på medelhög värme och häll i oljan. När oljan rör sig i vågor är den redo.",
      "kontrol": "Rör sig oljan i vågor?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek skinnsidan",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vänd och avsluta",
      "anlatim": "Vänd fisken och stek köttsidan i 30–60 sekunder. Den tjockaste delen ska nå 60–63 °C; köttet ska vara ogenomskinligt och dela sig lätt med en gaffel.",
      "kontrol": "Är köttet ogenomskinligt och delar sig lätt med en gaffel?",
      "hedef": "60–63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lägg upp",
@@ -4406,7 +4571,8 @@
      "kontrol": "Är snitten bara i skinnet utan att köttet skadats?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek ur skinnet i kall panna",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillaga köttsidan",
      "anlatim": "Vänd och stek köttsidan i 2–3 minuter. Stick in en termometer från sidan i den tjockaste delen: 54–57 °C för rosa (medium rare), 65 °C eller mer för helt genomstekt.",
      "kontrol": "Vad visar termometern?",
      "hedef": "önskad °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Låt vila",
      "anlatim": "Flytta över ankbrösten till en tallrik och låt vila med skinnsidan uppåt i 8 minuter.",
      "kontrol": "Vilar ankbrösten ordentligt?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Gör apelsinsåsen",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skiva upp och servera",
@@ -4552,7 +4722,8 @@
      "baslik": "Förbered formarna",
      "anlatim": "Värm ugnen till 200 °C. Smörj formarna med smör, pudra med kakao och skaka ur överflödet.",
      "kontrol": "Är formarna ordentligt smorda och täckta med kakao överallt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Smält chokladen",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vispa ägg och socker",
      "anlatim": "Vispa hela ägg, äggulor, socker och salt ljust och pösigt i 3–4 minuter.",
      "kontrol": "Är smeten ljus och fluffig med bra volym?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vänd ihop smeten",
      "anlatim": "Häll i den ljumma chokladen i äggsmeten. Sikta ner vetemjölet och vänd försiktigt ihop utan att slå ur luften. Fyll formarna till tre fjärdedelar.",
      "kontrol": "Är smeten slät och formarna jämnt fyllda?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stjälp upp",
      "anlatim": "Låt vila i 1 minut. Dra försiktigt med en kniv runt kanten, lägg en assiett ovanpå och vänd upp och ner. Servera genast med glass.",
      "kontrol": "Kom fondanten ut hel? Skär upp mitten och visa hur den rinner.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäs degen",
      "anlatim": "Låt vila övertäckt i en oljad skål på en varm plats i 60–90 minuter, tills den fördubblats i storlek.",
      "kontrol": "Har degen jäst till dubbel storlek?",
      "hedef": "60–90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Gör såsen",
      "anlatim": "Blanda tomaterna med riven vitlök, salt, oregano och 1 msk olivolja. Såsen behöver inte kokas.",
-     "kontrol": "Är såsen för rinnig? Sila av överflödig vätska om det behövs."
+     "kontrol": "Är såsen för rinnig? Sila av överflödig vätska om det behövs.",
+     "foto": true
     },
     {
      "baslik": "Värm ugnen och förbered degen",
      "anlatim": "Sätt ugnen på högsta värme (250–275 °C) och låt plåten värmas i ugnen i 20–30 minuter. Dela under tiden degen i två delar, forma till bollar och låt vila i 15 minuter.",
      "kontrol": "Har ugnen och plåten blivit ordentligt varma i minst 20 minuter?",
      "hedef": "250–275 °C, 20–30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Baka ut degen",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Toppa pizzan",
      "anlatim": "Lägg degen på ett mjölat bakplåtspapper. Bred ut 3–4 matskedar sås i ett tunt lager och strö över riven eller bruten mozzarella. Ta inte för mycket: för mycket fyllning gör pizzan blöt.",
      "kontrol": "Är såsen tunt pålagd och inte ända ut till kanten? Har du hållit igen på fyllningen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Har det bildats skum på ytan?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Knåda degen",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäs degen",
      "anlatim": "Täck över och låt jäsa på en varm plats i 40–50 minuter tills den fördubblats i storlek.",
      "kontrol": "Har degen jäst till dubbel storlek?",
      "hedef": "40–50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Förbered fyllningen",
      "anlatim": "Mosa osten med en gaffel och blanda med finhackad persilja.",
-     "kontrol": "Är fyllningen klar?"
+     "kontrol": "Är fyllningen klar?",
+     "foto": true
     },
     {
      "baslik": "Forma bröden",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vila och pensla",
@@ -4899,7 +5087,8 @@
      "kontrol": "Har bröden puffat upp lite och är penslingen jämn?",
      "hedef": "15–20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -4907,7 +5096,8 @@
      "kontrol": "Är ovansidan gyllenbrun och har undersidan fått färg?",
      "hedef": "20–25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Knåda degen",
      "anlatim": "Blanda ingredienserna till degen och knåda i 6–8 minuter tills den blir mjuk och smidig.",
      "kontrol": "Är degen smidig och mjuk?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dela och vila",
@@ -5061,7 +5252,8 @@
      "kontrol": "Är bullarna jämnt fördelade?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör fyllningen",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Värm ugnen",
      "anlatim": "Sätt ugnen på högsta värmen (250–275 °C) och låt plåten värmas upp inuti i 20 minuter.",
      "kontrol": "Värms ugnen och plåten ordentligt?",
      "hedef": "250–275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Kavla ut degen",
      "anlatim": "Kavla ut varje bulle på mjölad bänk till en oval form på ca 25 cm och 2 mm tjocklek.",
      "kontrol": "Är degen tunn och jämnt kavlad?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bred på fyllningen",
      "anlatim": "Flytta över degen till ett bakplåtspapper. Bred ut 2–3 matskedar fyllning tunt ända ut i kanten med fuktad hand eller baksidan av en sked.",
      "kontrol": "Är fyllningen tunt och jämnt fördelad ända ut i kanten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Grädda",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Koka upp vattnet",
      "anlatim": "Koka upp rikligt med vatten i en stor kastrull och salta ordentligt.",
      "kontrol": "Kokar vattnet för fullt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka pastan",
      "anlatim": "Koka spaghettin 2 minuter kortare än tiden på paketet. Spara 2 dl av pastavattnet innan du häller av.",
      "kontrol": "Har du sparat pastavatten?",
      "hedef": "koktid på paketet - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Stek vitlöken i oljan",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bind ihop såsen",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -5302,7 +5503,8 @@
      "baslik": "Skär kycklingen",
      "anlatim": "Skär kycklingen i munsbitar och torka den med hushållspapper.",
      "kontrol": "Är bitarna jämnstora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bryn kycklingen",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillsätt grönsakerna",
      "anlatim": "Sänk värmen till medel. Tillsätt skivad lök och paprika, och fräs under omrörning i 4–5 minuter tills de mjuknar. Tillsätt vitlöken.",
      "kontrol": "Har löken och paprikan mjuknat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt tomaten",
      "anlatim": "Tillsätt tärnad tomat, smör och kryddor. Låt puttra i 5–6 minuter tills tomaterna faller sönder och såsen tjocknar.",
      "kontrol": "Har såsen tjocknat?",
      "hedef": "5–6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kontrollera att det är klart",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -5445,19 +5651,22 @@
      "baslik": "Krossa gurkan",
      "anlatim": "Krossa gurkorna lätt med knivens flatsida eller en kavel så att de spricker upp, och skär dem sedan i munsbitar. De ojämna ytorna suger upp dressingen bättre.",
      "kontrol": "Har gurkorna spruckit upp och är bitarna jämnstora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Låt vätskan rinna av",
      "anlatim": "Blanda med salt, låt rinna av i en sil i 5 minuter och häll bort vätskan.",
      "kontrol": "Har gurkan släppt vätska?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Rör ihop dressingen",
      "anlatim": "Blanda pressad vitlök, sojasås, vinäger, sesamolja, socker och chiliflakes i en skål.",
-     "kontrol": "Har sockret löst sig?"
+     "kontrol": "Har sockret löst sig?",
+     "foto": true
     },
     {
      "baslik": "Blanda och servera",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knåda",
      "anlatim": "Tillsätt olivolja, granatäppelsirap, citronsaft, salt och kryddor. Knåda i 3–4 minuter så att purén fördelas jämnt över varje korn.",
      "kontrol": "Har bulgurn en jämn färg överallt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hacka örterna",
      "anlatim": "Finhacka salladslök, persilja och mynta. Skär tomat och gurka i små tärningar.",
      "kontrol": "Är örterna finhackade?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blanda och smaka av",
      "anlatim": "Vänd ner allt försiktigt i bulgurn. Smaka av och justera syra och sälta vid behov.",
-     "kontrol": "Har du smakat av, och är syran och sältan lagom?"
+     "kontrol": "Har du smakat av, och är syran och sältan lagom?",
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -5736,13 +5949,15 @@
      "baslik": "Torka kikärtorna",
      "anlatim": "Värm ugnen till 210 °C. Häll av kikärtorna och torka dem ordentligt med hushållspapper; det är hemligheten bakom att få dem krispiga. Plocka bort skal som lossnat.",
      "kontrol": "Är kikärtorna helt torra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skär grönsakerna",
      "anlatim": "Skär potatis och morot i 2 cm stora tärningar, rödlöken i rejäla klyftor och zucchinin i halvmånar. Skär de hårdare grönsakerna något mindre.",
      "kontrol": "Är bitarna på ett ungefär lika stora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Krydda och sprid ut",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rosta i ugnen",
@@ -5759,7 +5975,8 @@
      "kontrol": "Har kanterna fått fin färg och har potatisen blivit mjuk?",
      "hedef": "30-35 min, rör om efter halva tiden",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gör tahinsåsen",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servera",
@@ -5867,13 +6085,15 @@
      "baslik": "Förbered broccolin",
      "anlatim": "Dela broccolin i buketter. Skala stjälkens hårda yttre och skär den i bitar; den ska också ner i soppan.",
      "kontrol": "Är stjälken skalad och bitarna jämnstora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs löken mjuk",
      "anlatim": "Värm smör och olja i kastrullen. Fräs den hackade löken mjuk i 4 minuter utan att den tar färg. Tillsätt tärnad potatis och vänd runt i 1 minut.",
      "kontrol": "Har löken blivit glansig och genomskinlig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka soppan",
@@ -5881,7 +6101,8 @@
      "kontrol": "Går det lätt att sticka en kniv genom broccolistjälken och är färgen fortfarande fint grön?",
      "hedef": "12-15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mixa slät",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smaka av",
      "anlatim": "Krydda med salt, peppar och lite muskot. Värm i 2 minuter men låt inte koka, då kan mjölken skära sig. Servera med citronklyftor.",
-     "kontrol": "Har du smakat av och är sältan bra?"
+     "kontrol": "Har du smakat av och är sältan bra?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Är skinnet helt torrt?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rör ihop örtsmöret",
      "anlatim": "Blanda smöret med pressad vitlök, finhackade örter, rivet citronskal, paprikapulver och lite salt.",
-     "kontrol": "Är smöret mjukt och väl blandat?"
+     "kontrol": "Är smöret mjukt och väl blandat?",
+     "foto": true
     },
     {
      "baslik": "Smörj under skinnet",
      "anlatim": "Lossa försiktigt bröstskinnet från köttet med fingrarna utan att det spricker. Peta in hälften av örtsmöret under skinnet och fördela resten på utsidan. Krydda hela kycklingen med salt och peppar. Halvera citronen och lägg in den i buken, bind sedan ihop benen med steksnöre.",
      "kontrol": "Höll skinnet och är smöret jämnt fördelat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Förbered formen",
      "anlatim": "Värm ugnen till 200 °C. Blanda potatis och lök med olivolja och salt, och sprid ut i formen. Placera kycklingen i mitten med bröstet uppåt. Häll vattnet runt om i botten på formen.",
      "kontrol": "Ligger kycklingen stadigt i mitten ovanpå grönsakerna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stek i ugnen",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kolla innertemperaturen",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vila och stycka",
@@ -6056,7 +6285,8 @@
      "kontrol": "Visa upp en skiva av kycklingbröstet för kameran: ser det saftigt ut?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Är sköljvattnet helt klart?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rosta nötterna",
      "anlatim": "Hetta upp smör och olja i kastrullen. Rosta pinjenötterna i 1–2 minuter tills de får en fin gyllene färg.",
      "kontrol": "Har pinjenötterna blivit gyllene utan att brännas vid?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs löken",
      "anlatim": "Tillsätt finhackad lök och fräs i 5 minuter tills den mjuknat och blivit glansig.",
      "kontrol": "Har löken mjuknat och fått lite färg?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fräs riset",
      "anlatim": "Tillsätt det avrunna riset. Fräs i 3–4 minuter tills kornen blir genomskinliga och separerar fint från varandra.",
      "kontrol": "Är riskornen genomskinliga och fria från varandra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tillsätt kryddor och vatten",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt ånga av",
@@ -6203,7 +6438,8 @@
      "kontrol": "Är riset luftigt och fint? Visa för kameran.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tillaga fyllningen",
      "anlatim": "Fräs pinjenötterna i hälften av olivoljan i 1 minut, tillsätt sedan den finhackade löken och fräs i 8–10 minuter tills den mjuknat. Vänd ner det sköljda riset och stek i 3 minuter. Tillsätt korinter, kryddor, socker, salt och 1 dl hett vatten. Låt sjuda på låg värme i 8–10 minuter tills vätskan absorberats. Ta av från värmen, rör ner örterna och låt svalna.",
      "kontrol": "Har riset sugit upp vätskan och har fortfarande en fast kärna?",
      "hedef": "halvkokt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rulla dolmarna",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Placera i kastrullen",
      "anlatim": "Täck kastrullens botten med trasiga vinblad. Lägg dolmarna tätt i cirklar med skarven nedåt. Ringla över resterande olivolja och citronsaft, och toppa med citronskivor.",
      "kontrol": "Ligger dolmarna tätt med skarven nedåt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka dolmarna",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt svalna",
      "anlatim": "Ta kastrullen från värmen och låt dolmarna svalna helt i kastrullen med tallriken kvar. Servera kalla.",
      "kontrol": "Lägg upp dolmarna på ett fat och visa för kameran.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Skär kvittenfrukten",
      "anlatim": "Gnugga bort luddet från kvittenfrukterna och skölj dem. Skala frukten och skär ur kärnhusen; knyt in kärnorna i en silduk. Skär kvitten i tändstickstunna stavar eller riv grovt. Lägg i citronvatten så att de inte mörknar.",
      "kontrol": "Är kvittenbitarna tunna och jämnt skurna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka upp med socker",
      "anlatim": "Lägg avrunnen kvitten, vatten, socker och knytet med kärnor i en bred kastrull. Rör om på medelvärme tills sockret smält. Skumma av när det kokar upp.",
      "kontrol": "Har sockret lösts upp och har du skummat av?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sjud på låg värme",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Förbered burkarna",
      "anlatim": "Medan marmeladen kokar diskar du burkarna i varmt såpvatten. Ställ in dem fuktiga i ugnen på 120 °C i 15 minuter; koka locken i 5 minuter.",
      "kontrol": "Är burkarna steriliserade?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Gör marmeladprov",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Häll upp på burk",
      "anlatim": "Fyll de heta burkarna med varm marmelad upp till 1 cm från kanten. Torka av burkkanterna med en ren trasa, skruva på locken ordentligt, vänd uppochner och låt svalna.",
      "kontrol": "Är burkkanterna rena och locken ordentligt åtdragna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Skiva apelsinerna",
      "anlatim": "Skrubba apelsinerna i ljummet vatten med en borste. Klyfta dem i fyra delar utan att skala och skär i tunna strimlor. Knyt in kärnorna i en silduk.",
      "kontrol": "Är strimlorna tunna och kärnorna urskilda?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ta bort beskan",
@@ -6545,7 +6794,8 @@
      "kontrol": "Har du bytt vatten tre gånger och har skalet mjuknat?",
      "hedef": "3 gånger à 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Koka med socker",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Förbered burkarna",
      "anlatim": "Diska burkarna med varmt vatten och diskmedel medan sylten kokar. Ställ in dem fuktiga i ugnen på 120 °C i 15 minuter; koka locken i 5 minuter.",
      "kontrol": "Är burkarna steriliserade?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Gör geléprovet",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Häll upp på burk",
      "anlatim": "Fyll de varma burkarna med varm sylt upp till 1 cm från kanten. Torka av kanterna, skruva på locken ordentligt, vänd burkarna upp och ner och låt svalna.",
      "kontrol": "Är burkarnas kanter rena och locken ordentligt åtdragna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Förbered burken",
      "anlatim": "Diska burken med varmt vatten och diskmedel, skölj med kokhett vatten och låt torka.",
-     "kontrol": "Är burken ren och torr?"
+     "kontrol": "Är burken ren och torr?",
+     "foto": true
     },
     {
      "baslik": "Skär kålen",
      "anlatim": "Spara två av de yttersta bladen för att täcka med senare. Klyfta kålen i fyra delar, skär bort stocken och strimla kålen i 2–3 cm breda bitar. Skär moroten i slantar och skala vitlöksklyftorna.",
      "kontrol": "Är stocken borta och bitarna jämnt skurna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Förbered lagen",
      "anlatim": "Blanda det kokta, avsvalnade vattnet med bergsalt, vinäger och socker. Rör tills saltet har löst sig helt. Använd inte joderat salt – det gör kålen mjuk.",
-     "kontrol": "Har saltet löst sig helt?"
+     "kontrol": "Har saltet löst sig helt?",
+     "foto": true
     },
     {
      "baslik": "Packa burken",
      "anlatim": "Varva kål, morot, vitlök och rödbeta i burken och tryck till ordentligt så att det inte bildas några luftfickor.",
      "kontrol": "Är burken tätt packad utan luftfickor?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Häll på lagen",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Låt fermentera",
      "anlatim": "Skruva på locket löst. Låt stå mörkt i 18–22 °C i 10–15 dagar. Pysa burken snabbt om det bildas gas de första dagarna. Ställ in i kylskåp när smaken har blivit behagligt syrlig.",
      "kontrol": "Har du ställt burken på en sval och mörk plats?",
-     "hedef": "10–15 dagar"
+     "hedef": "10–15 dagar",
+     "foto": true
     }
    ],
    "guvenlik": [

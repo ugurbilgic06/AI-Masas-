@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε τις ντομάτες",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα αυγά",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -278,13 +281,15 @@
      "baslik": "Πλύνε τις φακές",
      "anlatim": "Ξέπλυνε τις φακές σε ένα σουρωτήρι μέχρι το νερό να τρέχει διάφανο. Έλεγξε ενδιάμεσα για τυχόν πετραδάκια.",
      "kontrol": "Βγαίνει καθαρό το νερό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κόψε τα λαχανικά",
      "anlatim": "Χοντροκόψε το κρεμμύδι, το καρότο και την πατάτα. Το σχήμα δεν έχει σημασία αφού θα πολτοποιηθούν, αρκεί να έχουν παρόμοιο μέγεθος.",
      "kontrol": "Έχουν τα κομμάτια περίπου το ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σιγοβράσε",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πολτοποίησε με το μπλέντερ",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Προσάρμοσε τη γεύση",
      "anlatim": "Δοκίμασε και βάλε αλάτι, μαύρο πιπέρι και κύμινο. Αν θέλεις, κάψε λίγο μπούκοβο σε λιωμένο βούτυρο σε ένα τηγανάκι και περίχυσε από πάνω. Σέρβιρε με λεμόνι.",
-     "kontrol": "Δοκίμασες; Είναι αρκετό το αλάτι;"
+     "kontrol": "Δοκίμασες; Είναι αρκετό το αλάτι;",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Προθέρμανε τον φούρνο",
      "anlatim": "Ρύθμισε τον φούρνο στους 200 °C, ή στους 190 °C στον αέρα. Στρώσε λαδόκολλα στο ταψί.",
      "kontrol": "Άναψες τον φούρνο; Είναι έτοιμο το ταψί;",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε το ψάρι",
      "anlatim": "Ξέπλυνε τις παλαμίδες με κρύο νερό και στέγνωσέ τες πολύ καλά με χαρτί κουζίνας. Αλάτισε το εσωτερικό τους και πασπάλισε με μαύρο πιπέρι και ρίγανη.",
      "kontrol": "Είναι στεγνό το ψάρι; Έχει καθαριστεί η εσωτερική μεμβράνη και το αίμα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Φτιάξε τη στρώση λαχανικών",
      "anlatim": "Άπλωσε τα κρεμμύδια στο ταψί και ράντισε με ελαιόλαδο. Τοποθέτησε τα ψάρια από πάνω με την πέτσα προς τα κάτω και βάλε ανάμεσά τους ντομάτα και πιπεριά.",
      "kontrol": "Μήπως τα ψάρια πατάνε το ένα πάνω στο άλλο; Υπάρχει κενό ανάμεσά τους;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε στον φούρνο",
      "anlatim": "Βάλε το ταψί στη μεσαία σχάρα του φούρνου και ψήσε για 20 λεπτά.",
      "kontrol": "Είναι το ταψί στη μεσαία σχάρα;",
      "hedef": "20-25 λεπτά",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Έλεγξε αν ψήθηκε",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -548,7 +562,8 @@
     {
      "baslik": "Ανακάτεψε τα στερεά υλικά",
      "anlatim": "Ανακάτεψε στο μπολ το αλεύρι, τη ζάχαρη, το μπέικιν πάουντερ και το αλάτι.",
-     "kontrol": "Έχουν διαλυθεί οι σβόλοι;"
+     "kontrol": "Έχουν διαλυθεί οι σβόλοι;",
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τον χυλό",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ξεκούρασε τον χυλό",
      "anlatim": "Άφησε τον χυλό να ξεκουραστεί για 5 λεπτά. Στο μεταξύ, ζέστανε το τηγάνι σε μέτρια προς χαμηλή φωτιά.",
      "kontrol": "Είναι το τηγάνι στο μάτι σε μέτρια προς χαμηλή φωτιά;",
      "hedef": "5 λεπτά",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Ρίξε το πρώτο pancake",
@@ -584,7 +601,8 @@
      "baslik": "Ψήσε την άλλη πλευρά",
      "anlatim": "Αφού το γυρίσεις, ψήσε για άλλο 1 λεπτό και μετάφερέ το σε πιάτο. Συνέχισε με τον ίδιο τρόπο για τον υπόλοιπο χυλό.",
      "kontrol": "Έχουν πάρει και οι δύο πλευρές ένα χρυσαφένιο χρώμα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -669,14 +687,16 @@
      "baslik": "Καθάρισε το κουνουπίδι",
      "anlatim": "Αφαίρεσε τα φύλλα και κόψε το σε μπουκετάκια. Κόψε τα μεγάλα μπουκετάκια στη μέση ώστε να έχουν όλα περίπου το ίδιο μέγεθος. Πλύνε και στράγγιξε καλά.",
      "kontrol": "Έχουν όλα τα κομμάτια το ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
      "anlatim": "Κόψε το κρεμμύδι σε κυβάκια. Σόταρέ το στην κατσαρόλα με το ελαιόλαδο σε μέτρια φωτιά για 4-5 λεπτά, μέχρι να γυαλίσει.",
      "kontrol": "Έχει μαλακώσει το κρεμμύδι χωρίς να καεί;",
      "hedef": "4-5 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε τον πελτέ",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα λαχανικά",
      "anlatim": "Ρίξε το κουνουπίδι και την πατάτα κομμένη σε κύβους και ανακάτεψε για 2 λεπτά. Πρόσθεσε το αλάτι, το μαύρο πιπέρι και το μπούκοβο.",
      "kontrol": "Καλύφθηκαν τα λαχανικά με τον πελτέ;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σιγoβράσε",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε αν ψήθηκε",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Μειώθηκε το νερό; Έχει μαλακώσει το ρύζι;",
      "hedef": "10 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε το γάλα",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σιγoβράσε",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τη ζάχαρη",
      "anlatim": "Πρόσθεσε τη ζάχαρη και μαγείρεψε για άλλα 5 λεπτά ανακατεύοντας.",
-     "kontrol": "Έχει λιώσει η ζάχαρη;"
+     "kontrol": "Έχει λιώσει η ζάχαρη;",
+     "foto": true
     },
     {
      "baslik": "Δώσε υφή",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Μοίρασε στα μπολ",
      "anlatim": "Πρόσθεσε τη βανιλίνη και απόσυρε από τη φωτιά. Μοίρασε σε μπολάκια, άφησε να κρυώσει σε θερμοκρασία δωματίου και μετά βάλε στο ψυγείο. Σέρβιρε με κανέλα.",
-     "kontrol": "Δείξε τα μπολάκια στην κάμερα."
+     "kontrol": "Δείξε τα μπολάκια στην κάμερα.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Βράσε το νερό",
      "anlatim": "Βράσε νερό σε μια μεγάλη κατσαρόλα και πρόσθεσε αλάτι.",
      "kontrol": "Κοχλάζει το νερό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Χτύπησε τη σάλτσα",
      "anlatim": "Χτύπησε σε ένα μπολ τους κρόκους, το ολόκληρο αυγό και το μεγαλύτερο μέρος του τυριού. Πρόσθεσε άφθονο μαύρο πιπέρι.",
      "kontrol": "Έγινε σαν μια παχύρρευστη και λεία κρέμα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σοτάρισε το αλλαντικό",
      "anlatim": "Κόψε το καπνιστό κρέας σε λωρίδες. Βάλ' το σε κρύο τηγάνι και ψήσε σε μέτρια φωτιά για 4-5 λεπτά μέχρι να βγάλει το λίπος του και να γίνουν τραγανές οι άκρες. Σβήσε τη φωτιά.",
      "kontrol": "Είναι οι άκρες τραγανές χωρίς να έχουν καεί;",
      "hedef": "4-5 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Βράσε τα ζυμαρικά",
      "anlatim": "Βράσε τα σπαγγέτι 1 λεπτό λιγότερο από τον χρόνο της συσκευασίας. Πριν σουρώσεις, κράτησε 1 φλιτζάνι από το νερό των ζυμαρικών.",
      "kontrol": "Κράτησες νερό από τα ζυμαρικά;",
      "hedef": "χρόνος συσκευασίας - 1 λεπτό",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Δέσε τη σάλτσα",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -1035,13 +1070,15 @@
      "kontrol": "Είναι στεγνή η επιφάνεια του κρέατος;",
      "hedef": "τουλάχιστον 20 λεπτά",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κάψε το τηγάνι",
      "anlatim": "Ζέστανε καλά το τηγάνι σε δυνατή φωτιά και πρόσθεσε το λάδι. Μόλις το λάδι αρχίσει να κυματίζει και να βγάζει ελαφρύ καπνό, είναι έτοιμο.",
      "kontrol": "Κυματίζει το λάδι; Βγάζει ελαφρύ καπνό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Θωράκισε το κρέας",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Περίχυσε με βούτυρο",
      "anlatim": "Χαμήλωσε τη φωτιά σε μέτρια. Πρόσθεσε το βούτυρο, το σκόρδο και το δεντρολίβανο. Γείρε ελαφρώς το τηγάνι και με ένα κουτάλι περίχυνε το κρέας με το αφρώδες βούτυρο για 1-2 λεπτά.",
      "kontrol": "Αφρίζει το βούτυρο χωρίς να καίγεται;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Μέτρησε τη θερμοκρασία",
      "anlatim": "Βάλε το θερμόμετρο από το πλάι, στο πιο παχύ σημείο του κρέατος. Medium rare 52-55 °C, medium 57-60 °C, καλοψημένο 63 °C και πάνω. Μόλις φτάσει στην επιθυμητή θερμοκρασία, βγάλ' το από το τηγάνι.",
      "kontrol": "Πόσο δείχνει το θερμόμετρο;",
      "hedef": "επιθυμητοί °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησέ το να ξεκουραστεί και κόψε",
@@ -1073,7 +1113,8 @@
      "kontrol": "Δείξε την τομή στην κάμερα.",
      "hedef": "5 λεπτά",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Κρύωσε τον καφέ",
      "anlatim": "Ετοίμασε τον καφέ και άφησέ τον να κρυώσει εντελώς. Ο ζεστός καφές θα διαλύσει τα μπισκότα.",
-     "kontrol": "Κρύωσε ο καφές;"
+     "kontrol": "Κρύωσε ο καφές;",
+     "foto": true
     },
     {
      "baslik": "Χτύπησε την κρέμα",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ενσωμάτωσε το μασκαρπόνε",
      "anlatim": "Σε ένα άλλο μπολ, ανακάτεψε με τη σπάτουλα το μασκαρπόνε και τη ζάχαρη άχνη μέχρι να ομογενοποιηθούν. Ενσωμάτωσε τη χτυπημένη κρέμα σε δύο δόσεις, με απαλές κινήσεις για να μην ξεφουσκώσει.",
      "kontrol": "Είναι το μείγμα λείο και αφράτο;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Βούτηξε τα μπισκότα",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Στήσε τις στρώσεις",
      "anlatim": "Βάλε κρέμα από πάνω, συνέχισε με άλλη μία στρώση μπισκότων και ολοκλήρωσε με κρέμα.",
      "kontrol": "Είναι ομοιόμορφες οι στρώσεις;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησε να σταθεί",
      "anlatim": "Άφησέ το στο ψυγείο για τουλάχιστον 4 ώρες. Πριν σερβίρεις, πασπάλισε με κακάο χρησιμοποιώντας ένα σουρωτήρι.",
-     "kontrol": "Δείξε τα ποτήρια στην κάμερα."
+     "kontrol": "Δείξε τα ποτήρια στην κάμερα.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Προθέρμανε τον φούρνο στους 170 °C. Χτύπα τα αυγά και τη ζάχαρη για 4-5 λεπτά μέχρι να ασπρίσουν και να αφρατέψουν.",
      "kontrol": "Έχει το μείγμα ανοιχτό χρώμα και αφράτη υφή;",
      "hedef": "4-5 λεπτά, ανοιχτό χρώμα",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ολοκλήρωσε τη ζύμη του κέικ",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ψήσε το κέικ",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε την κρέμα",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σιρόπιασε το κέικ και άπλωσε την κρέμα",
      "anlatim": "Άφησε το χλιαρό κέικ μέσα στο πυρέξ και ράντισέ το ομοιόμορφα με ένα κουτάλι χρησιμοποιώντας το κρύο γάλα. Ρίξε αμέσως από πάνω τη ζεστή κρέμα και ίσιωσέ την με μια σπάτουλα.",
      "kontrol": "Βράχηκε το κέικ παντού; Είναι η κρέμα λεία και ίσια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε την γκανάζ",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ρίξε την γκανάζ και άφησέ το να ξεκουραστεί",
@@ -1593,12 +1646,14 @@
      "baslik": "Κόψε και πανάρισε το κοτόπουλο",
      "anlatim": "Κόψε το κοτόπουλο σε κύβους 2-3 εκ. και στέγνωσέ το με χαρτί κουζίνας. Ανακάτεψέ το με το αλάτι, το πιπέρι και το κορν φλάουρ μέχρι να καλυφθεί κάθε κομμάτι με μια λεπτή στρώση.",
      "kontrol": "Καλύφθηκε κάθε κομμάτι λεπτά και ομοιόμορφα; Έμειναν σβόλοι από στεγνό κορν φλάουρ;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη σάλτσα",
      "anlatim": "Σε ένα μπολ, ανακάτεψε το μέλι, τη σάλτσα σόγιας, το ξίδι, το σκόρδο και το νερό.",
-     "kontrol": "Έλιωσε το μέλι; Είναι η σάλτσα ρευστή;"
+     "kontrol": "Έλιωσε το μέλι; Είναι η σάλτσα ρευστή;",
+     "foto": true
     },
     {
      "baslik": "Σοτάρισε το κοτόπουλο",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το ψήσιμο",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Γλασάρισε με τη σάλτσα",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε με σουσάμι",
@@ -1733,7 +1791,8 @@
      "kontrol": "Μαλάκωσε το ρύζι χωρίς να λασπώσει;",
      "hedef": "10-12 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε τον μισό κιμά",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ζύμωσε το μείγμα",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πλάσε τους κεφτέδες",
      "anlatim": "Βρέξε τα χέρια σου και πάρε κομμάτια σε μέγεθος αυγού. Δώσε οβάλ και ελαφρώς πεπλατυσμένο σχήμα, πάχους περίπου 2 εκ.",
      "kontrol": "Έχουν οι κεφτέδες το ίδιο μέγεθος και πάχος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πανάρισε σε αλεύρι και αυγό",
      "anlatim": "Χτύπα τα υπόλοιπα 2 αυγά με μια πρέζα αλάτι. Πέρασε τους κεφτέδες πρώτα από το αλεύρι, μετά από το αυγό και τίναξε απαλά να φύγει η περίσσεια.",
      "kontrol": "Είναι η επικάλυψη λεπτή και ομοιόμορφη;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Τηγάνισε",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το ψήσιμο",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ανάμειξε τη ζύμη",
      "anlatim": "Πρόσθεσε το αλεύρι, το αλάτι και 2 κουταλιές ελαιόλαδο. Ανακάτεψε με κουτάλι μέχρι να μην φαίνεται καθόλου στεγνό αλεύρι. Δεν χρειάζεται ζύμωμα· η ζύμη θα είναι κολλώδης και μαλακή.",
      "kontrol": "Έμεινε στεγνό αλεύρι; Είναι η ζύμη κολλώδης και μαλακή;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησε να φουσκώσει",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άπλωσε στο ταψί",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κάνε λακκάκια με τα δάχτυλα",
      "anlatim": "Βούτηξε τα δάχτυλά σου σε λάδι και πίεσε παντού τη ζύμη μέχρι κάτω για να ανοίξεις λακκάκια. Περίχυσε με το υπόλοιπο λάδι και πασπάλισε με μαυροκούκι και σουσάμι.",
      "kontrol": "Κατανεμήθηκαν τα λακκάκια ομοιόμορφα στην επιφάνεια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να κρυώσει και κόψε",
@@ -1932,7 +2003,8 @@
      "kontrol": "Δείξε την τομή στην κάμερα: έχει ωραίες κυψέλες στο εσωτερικό;",
      "hedef": "10 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι και την πιπεριά",
      "anlatim": "Ζέστανε τα λιπαρά στην κατσαρόλα. Σόταρε το ψιλοκομμένο κρεμμύδι για 4-5 λεπτά, πρόσθεσε τις κομμένες πιπεριές και ανακάτεψε για άλλα 2 λεπτά.",
      "kontrol": "Μαλάκωσε το κρεμμύδι χωρίς να καεί;",
      "hedef": "4-5 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε τους πελτέδες",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα φασόλια και το νερό",
      "anlatim": "Ρίξε τα φασόλια και ανακάτεψε. Πρόσθεσε το ζεστό νερό· πρέπει να σκεπάζει τα φασόλια κατά δύο δάχτυλα. Μην βάλεις αλάτι τώρα, γιατί θα σκληρύνει τα φασόλια.",
      "kontrol": "Είναι το νερό δύο δάχτυλα πάνω από τα φασόλια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σιγόβρασε σε χαμηλή φωτιά",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ρύθμισε το αλάτι και τη σάλτσα",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να ξεκουραστεί",
@@ -2163,26 +2241,30 @@
      "baslik": "Καθάρισε τα φασολάκια",
      "anlatim": "Κόψε τις άκρες και αφαίρεσε τις ίνες αν υπάρχουν. Κόψε τα σε 2-3 κομμάτια ή κατά μήκος στη μέση και πλύνε τα καλά.",
      "kontrol": "Καθαρίστηκαν οι άκρες και οι ίνες;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
      "anlatim": "Σε μια κατσαρόλα με ελαιόλαδο, σόταρε το κρεμμύδι κομμένο σε μισοφέγγαρα για 3-4 λεπτά, μέχρι να μαλακώσει χωρίς να πάρει χρώμα.",
      "kontrol": "Μαλάκωσε το κρεμμύδι χωρίς να καεί;",
      "hedef": "3-4 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε τα φασολάκια",
      "anlatim": "Πρόσθεσε τα φασολάκια και σόταρέ τα για 3-4 λεπτά, μέχρι να αποκτήσουν ζωντανό πράσινο χρώμα.",
      "kontrol": "Ζωντάνεψε το χρώμα στα φασολάκια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε την ντομάτα",
      "anlatim": "Πρόσθεσε την τριμμένη ντομάτα, τη ζάχαρη, το αλάτι και το ζεστό νερό. Το νερό πρέπει να καλύπτει τα φασολάκια μέχρι τη μέση, όχι παραπάνω.",
      "kontrol": "Το νερό φτάνει μέχρι τη μέση από τα φασολάκια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σιγόβρασε",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να κρυώσει",
      "anlatim": "Μόλις μαλακώσουν τα φασολάκια, σβήσε τη φωτιά. Άφησέ τα να κρυώσουν σε θερμοκρασία δωματίου με κλειστό το καπάκι. Τα λαδερά τρώγονται χλιαρά ή κρύα.",
      "kontrol": "Είναι τα φασολάκια μαλακά αλλά όχι λιωμένα; Δείξε στην κάμερα.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Ετοίμασε τη σάλτσα",
      "anlatim": "Προθέρμανε τον φούρνο στους 200 °C. Σε ένα μεγάλο μπολ, ανακάτεψε το ελαιόλαδο, τον πελτέ, το σκόρδο, τα μπαχαρικά και το αλάτι.",
-     "kontrol": "Έγινε η σάλτσα ομοιόμορφη;"
+     "kontrol": "Έγινε η σάλτσα ομοιόμορφη;",
+     "foto": true
     },
     {
      "baslik": "Μαρίναρε το κοτόπουλο",
      "anlatim": "Στέγνωσε τα μπουτάκια με χαρτί κουζίνας και άλειψέ τα με τη μισή σάλτσα.",
      "kontrol": "Καλύφθηκε κάθε μπουτάκι με τη σάλτσα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κόψε τα λαχανικά",
      "anlatim": "Κόψε τις πατάτες κυδωνάτες και το κρεμμύδι με την πιπεριά σε μεγάλα κομμάτια. Ανακάτεψέ τα με την υπόλοιπη σάλτσα.",
      "kontrol": "Έχουν οι πατάτες το ίδιο πάχος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άπλωσε στο ταψί",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ψήσε στον φούρνο",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το ψήσιμο",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Ετοίμασε το γιαούρτι",
      "anlatim": "Χτύπησε το γιαούρτι με το λιωμένο σκόρδο και μια πρέζα αλάτι και άπλωσέ το σε δύο πιάτα. Το γιαούρτι δεν πρέπει να είναι παγωμένο, αλλά σε θερμοκρασία δωματίου.",
-     "kontrol": "Έγινε το γιαούρτι λείο και απλώθηκε στα πιάτα;"
+     "kontrol": "Έγινε το γιαούρτι λείο και απλώθηκε στα πιάτα;",
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε το νερό",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σπάσε τα αυγά σε μπολ",
      "anlatim": "Σπάσε κάθε αυγό ξεχωριστά σε ένα μικρό μπολάκι. Αν το περάσεις από ψιλό σουρωτήρι, θα φύγει το περιττό υγρό ασπράδι και το αυγό θα μείνει συμπαγές.",
      "kontrol": "Είναι ο κρόκος άθικτος; Υπάρχουν κομμάτια από τσόφλι;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ποσάρισε τα αυγά",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Στράγγιξε και σέρβιρε",
      "anlatim": "Βγάλε το αυγό με την τρυπητή κουτάλα, ακούμπησέ το για ένα δευτερόλεπτο σε χαρτί κουζίνας να φύγουν τα νερά και τοποθέτησέ το πάνω στο γιαούρτι.",
      "kontrol": "Στράγγιξαν καλά τα νερά του αυγού;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κάψε το βούτυρο",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ζύμωσε τη ζύμη",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να φουσκώσει",
@@ -2596,7 +2694,8 @@
      "kontrol": "Διπλασιάστηκε σε όγκο η ζύμη;",
      "hedef": "διπλάσιος όγκος, 45-60 λεπτά",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πλάσε μπαλάκια",
@@ -2604,7 +2703,8 @@
      "kontrol": "Έχουν τα μπαλάκια το ίδιο μέγεθος;",
      "hedef": "10 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ζέστανε το λάδι",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άνοιξε και τηγάνισε",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Στραγγίξε και σέρβιρε",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Ζέστανε το σιρόπι",
      "anlatim": "Σε μια μικρή κατσαρόλα, ζέστανε το γάλα, το νερό και τη ζάχαρη μέχρι να λιώσει η ζάχαρη. Μόλις πάρει βράση, χαμήλωσε τη φωτιά στο ελάχιστο για να μείνει ζεστό.",
-     "kontrol": "Έλιωσε η ζάχαρη; Είναι ζεστό το σιρόπι;"
+     "kontrol": "Έλιωσε η ζάχαρη; Είναι ζεστό το σιρόπι;",
+     "foto": true
     },
     {
      "baslik": "Καβούρδισε το κουκουνάρι",
      "anlatim": "Λιώσε το βούτυρο στη μεγάλη κατσαρόλα και καβούρδισε το κουκουνάρι για 1-2 λεπτά μέχρι να πάρει ελαφρύ χρώμα.",
      "kontrol": "Πήρε χρώμα το κουκουνάρι χωρίς να σκουρύνει πολύ;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Καβούρδισε το σιμιγδάλι",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ρίξε το σιρόπι",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να απορροφηθούν τα υγρά",
      "anlatim": "Μαγείρεψε ανακατεύοντας για 2-3 λεπτά, μέχρι ο χαλβάς να απορροφήσει το σιρόπι και να ξεκολλάει από τα τοιχώματα της κατσαρόλας. Κλείσε το μάτι.",
      "kontrol": "Ξεκολλάει ο χαλβάς από τα τοιχώματα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησε να ξεκουραστεί",
@@ -2756,7 +2863,8 @@
      "kontrol": "Είναι σπυρωτός ο χαλβάς; Δείξε τον στην κάμερα.",
      "hedef": "10-15 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Ετοίμασε τη φόρμα",
      "anlatim": "Προθέρμανε τον φούρνο στους 220 °C, στις αντιστάσεις πάνω-κάτω. Βρέξε και στύψε το αντικολλητικό χαρτί, τοποθέτησέ το τσαλακωμένο στη φόρμα, αφήνοντας να προεξέχει 5 εκ. από τα πλαϊνά.",
      "kontrol": "Καλύπτει το χαρτί πλήρως τη βάση και τα τοιχώματα της φόρμας;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Χτύπησε το τυρί με τη ζάχαρη",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα αυγά ένα-ένα",
      "anlatim": "Πρόσθεσε τα αυγά ένα προς ένα, ανακατεύοντας μετά από κάθε αυγό μόνο μέχρι να ενσωματωθεί. Μην το αφρίσεις.",
      "kontrol": "Είναι το μείγμα λείο και χωρίς περιττό αφρό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε την κρέμα και το αλεύρι",
      "anlatim": "Πρόσθεσε την κρέμα γάλακτος. Κοσκίνισε το αλεύρι και τη βανιλίνη και ανακάτεψε σε χαμηλή ταχύτητα. Το μείγμα πρέπει να είναι ρευστό.",
      "kontrol": "Είναι το μείγμα ρευστό και λείο;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να κρυώσει και να σταθεί",
      "anlatim": "Βγάλε από τον φούρνο και άφησέ το μέσα στη φόρμα να έρθει σε θερμοκρασία δωματίου· το κέντρο θα βουλιάξει λίγο, αυτό είναι φυσιολογικό. Στη συνέχεια, βάλ' το στο ψυγείο για τουλάχιστον 4 ώρες.",
      "kontrol": "Έφτασε το γλυκό σε θερμοκρασία δωματίου; Δείξε το στην κάμερα.",
      "hedef": "1-2 ώρες σε θερμοκρασία δωματίου, 4 ώρες στο ψυγείο",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κρύωσε την κρέμα",
      "anlatim": "Μετάφερε την κρέμα σε ένα μπολ και βάλε το μπολ μέσα σε παγωμένο νερό. Ανακατεύοντας κατά διαστήματα, άφησέ τη να κρυώσει τελείως για 15-20 λεπτά· η ζεστή κρέμα θα λιώσει τη σαντιγί.",
      "kontrol": "Κρύωσε τελείως η κρέμα;",
      "hedef": "15-20 λεπτά",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Χτύπα την κρέμα γάλακτος",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ένωσε τα υλικά",
      "anlatim": "Χτύπα την κρύα κρέμα για να γίνει λεία. Ενσωμάτωσε τη σαντιγί με μια σπάτουλα σε 2-3 δόσεις, με απαλές κινήσεις για να μην ξεφουσκώσει.",
      "kontrol": "Είναι η κρέμα ανάλαφρη και λεία;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Στήσε στα ποτήρια",
      "anlatim": "Θρυμμάτισε τα μπισκότα σε ένα σακουλάκι. Βάλε στα ποτήρια διαδοχικά μπισκότο, κρέμα, φέτες μπανάνας και πάλι κρέμα. Γαρνίρισε από πάνω με τριμμένο μπισκότο και μπανάνα.",
      "kontrol": "Είναι ομοιόμορφες οι στρώσεις; Δείξε ένα ποτήρι στην κάμερα.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησε να σταθεί",
      "anlatim": "Άφησε τα ποτήρια στο ψυγείο για τουλάχιστον 2 ώρες και σέρβιρε παγωμένο.",
      "kontrol": "Έβαλες τα ποτήρια στο ψυγείο;",
-     "hedef": "τουλάχιστον 2 ώρες στο ψυγείο"
+     "hedef": "τουλάχιστον 2 ώρες στο ψυγείο",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Καθαρίστηκαν ριγωτά οι μελιτζάνες; Στεγνώθηκαν καλά;",
      "hedef": "20 λεπτά σε αλατόνερο",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Τηγάνισε τις μελιτζάνες",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη γέμιση",
      "anlatim": "Στο άλλο τηγάνι σόταρε το ψιλοκομμένο κρεμμύδι για 3-4 λεπτά. Πρόσθεσε τον κιμά και μαγείρεψε για 5-6 λεπτά μέχρι να πιει τα υγρά του. Πρόσθεσε το σκόρδο, τις 2 πιπεριές, 1 κουταλιά πελτέ, την ντομάτα σε κυβάκια, αλάτι και πιπέρι και μαγείρεψε για 3-4 λεπτά. Στο τέλος ρίξε τον μαϊντανό.",
      "kontrol": "Ήπιε ο κιμάς τα υγρά του; Έμεινε η γέμιση χωρίς περιττά ζουμιά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Γέμισε τις μελιτζάνες",
      "anlatim": "Προθέρμανε τον φούρνο στους 190 °C. Άπλωσε τις μελιτζάνες στο ταψί, χάραξέ τες κατά μήκος στη μέση και άνοιξέ τες με ένα κουτάλι σχηματίζοντας βαρκούλες. Γέμισέ τες με τον κιμά και βάλε από πάνω φέτες ντομάτας και πιπεριά.",
      "kontrol": "Άνοιξαν οι μελιτζάνες σαν βαρκούλες; Μοιράστηκε ισόποσα η γέμιση;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τη σάλτσα και ψήσε",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να σταθεί",
      "anlatim": "Βγάλε από τον φούρνο και άφησε να σταθεί για 10 λεπτά. Σέρβιρε με πιλάφι και τζατζίκι.",
      "kontrol": "Δείξε το ταψί στην κάμερα.",
      "hedef": "10 λεπτά",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κρεμμύδι, πελτές, ντομάτα",
      "anlatim": "Πρόσθεσε το ψιλοκομμένο κρεμμύδι και την πιπεριά και σόταρε για 4-5 λεπτά. Καβούρδισε τον πελτέ για 1 λεπτό και ρίξε την τριμμένη ντομάτα.",
      "kontrol": "Μαλάκωσε το κρεμμύδι; Έβγαλε ο πελτές τα αρώματά του;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε το κρέας",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κάπνισε τις μελιτζάνες",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Καθάρισε τη μελιτζάνα",
      "anlatim": "Κλείσε τις μελιτζάνες σε σκεύος με καπάκι για 5 λεπτά να ιδρώσουν και ξεφλούδισέ τες. Βάλε τη σάρκα σε νερό με λεμόνι για να μην μαυρίσει. Έπειτα στύψ' τη καλά να φύγουν τα υγρά και ψιλόκοψέ τη με μαχαίρι.",
      "kontrol": "Έμειναν καθόλου κομματάκια φλούδας; Στύφτηκαν καλά τα υγρά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Δέσε το beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Στήσε το πιάτο",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ξεκούρασε, ετοίμασε τη γέμιση",
      "anlatim": "Τύλιξε τη ζύμη με μεμβράνη, άφησέ τη να ξεκουραστεί για 30 λεπτά. Εν τω μεταξύ, ζύμωσε τον κιμά με το κρεμμύδι, το αλάτι και το μαύρο πιπέρι.",
      "kontrol": "Ζυμώθηκε καλά η γέμιση;",
      "hedef": "30 λεπτά",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Άνοιξε το φύλλο",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κόψε και γέμισε",
      "anlatim": "Κόψε τη ζύμη σε τετράγωνα 2x2 εκ. Βάλε στο κέντρο κάθε τετραγώνου γέμιση μικρότερη από ρεβίθι.",
      "kontrol": "Είναι τα τετράγωνα ομοιόμορφα, μήπως η γέμιση είναι υπερβολική;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κλείσε σαν μπογαλάκι",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Βράσε",
@@ -3511,7 +3648,8 @@
      "kontrol": "Δοκίμασε ένα mantı: μαλάκωσε η ζύμη, ψήθηκε η γέμιση;",
      "hedef": "8-10 λεπτά",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε με τις σάλτσες",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε το πλιγούρι",
      "anlatim": "Σβήσε τη φωτιά. Ανακάτεψε το πλιγούρι μέσα στις ζεστές φακές και άφησέ το με κλειστό καπάκι για 20 λεπτά να φουσκώσει.",
      "kontrol": "Ενσωματώθηκε το πλιγούρι στις φακές;",
      "hedef": "20 λεπτά",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
      "anlatim": "Σόταρε το ψιλοκομμένο κρεμμύδι στο ελαιόλαδο για 5-6 λεπτά μέχρι να ροδίσει. Πρόσθεσε τους πελτέδες και σοτάρισε για άλλα 1-2 λεπτά.",
      "kontrol": "Ρόδισε το κρεμμύδι, ενσωματώθηκε ο πελτές στο λάδι;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ζύμωσε",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πλάσε",
      "anlatim": "Βρέξε τα χέρια σου. Πάρε κομμάτια σε μέγεθος καρυδιού και σφίξε τα στην παλάμη σου σχηματίζοντας μακρόστενους κεφτέδες με τα αποτυπώματα των δαχτύλων.",
      "kontrol": "Έχουν οι κεφτέδες το ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Κράτησε τον ζωμό ζεστό",
      "anlatim": "Βράσε τον ζωμό λαχανικών σε μικρή κατσαρόλα και μετά κράτησέ τον ζεστό στη χαμηλότερη φωτιά.",
-     "kontrol": "Είναι ο ζωμός ζεστός;"
+     "kontrol": "Είναι ο ζωμός ζεστός;",
+     "foto": true
     },
     {
      "baslik": "Σόταρε τα μανιτάρια",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σοτάρισε το κρεμμύδι και το ρύζι",
      "anlatim": "Στο ίδιο τηγάνι, μαλάκωσε το ψιλοκομμένο κρεμμύδι σε 1 κουταλιά βούτυρο για 3 λεπτά και πρόσθεσε το σκόρδο. Ρίξε το ρύζι και σοτάρισε για 1-2 λεπτά μέχρι οι κόκκοι να γυαλίσουν και οι άκρες τους να γίνουν ημιδιαφανείς.",
      "kontrol": "Είναι οι κόκκοι του ρυζιού γυαλιστεροί και οι άκρες ημιδιαφανείς;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Εξάτμισε το κρασί",
      "anlatim": "Πρόσθεσε το κρασί και ανακάτευε μέχρι να εξατμιστεί εντελώς. Αν δεν χρησιμοποιείς κρασί, παρέλειψε αυτό το βήμα.",
-     "kontrol": "Εξατμίστηκε εντελώς το κρασί;"
+     "kontrol": "Εξατμίστηκε εντελώς το κρασί;",
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε κουτάλα-κουτάλα",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε την υφή",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Δέσε με βούτυρο και παρμεζάνα",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ανάμειξε τη σάλτσα",
      "anlatim": "Ανακάτεψε τον ταμάρινδο, τη fish sauce, τη ζάχαρη, το μπούκοβο και 2 κουταλιές νερό μέχρι να διαλυθεί η ζάχαρη.",
-     "kontrol": "Διαλύθηκε η ζάχαρη; Είναι η γεύση ισορροπημένη ανάμεσα σε ξινό, γλυκό και αλμυρό;"
+     "kontrol": "Διαλύθηκε η ζάχαρη; Είναι η γεύση ισορροπημένη ανάμεσα σε ξινό, γλυκό και αλμυρό;",
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κοτόπουλο",
      "anlatim": "Ζέστανε καλά το τηγάνι σε δυνατή φωτιά και πρόσθεσε 2 κουταλιές λάδι. Σόταρε το κοτόπουλο κομμένο σε λεπτές λωρίδες για 4-5 λεπτά ανακατεύοντας. Πρόσθεσε το σκόρδο τα τελευταία 30 δευτερόλεπτα.",
      "kontrol": "Άσπρισε το κοτόπουλο από όλες τις πλευρές;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε το αυγό",
      "anlatim": "Σπρώξε το κοτόπουλο στην άκρη. Βάλε 1 κουταλιά λάδι στον κενό χώρο και σπάσε τα αυγά. Περίμενε 30 δευτερόλεπτα και μετά ψήσε τα ανακατεύοντας.",
      "kontrol": "Έπηξε το αυγό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα noodles και τη σάλτσα",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε με φύτρες και φιστίκια",
@@ -4119,7 +4273,8 @@
      "kontrol": "Καλύφθηκε το κοτόπουλο ομοιόμορφα με τη μαρινάδα;",
      "hedef": "τουλάχιστον 30 λεπτά",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σοτάρισε το κοτόπουλο",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κρεμμύδι, σκόρδο, τζίντζερ",
      "anlatim": "Πρόσθεσε 2 κουταλιές λάδι στο ίδιο τηγάνι. Σοτάρισε το ψιλοκομμένο κρεμμύδι για 6-8 λεπτά μέχρι να πάρει βαθύ χρυσαφένιο χρώμα. Πρόσθεσε το σκόρδο και το τζίντζερ και ανακάτεψε για 1 λεπτό.",
      "kontrol": "Έχει το κρεμμύδι βαθύ χρυσαφένιο χρώμα; Πρόσεξες να μην καεί το σκόρδο;",
      "hedef": "6-8 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε τη σάλτσα",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε το κοτόπουλο στη σάλτσα",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -4262,7 +4421,8 @@
      "baslik": "Στέγνωσε το ψάρι",
      "anlatim": "Πέρασε απαλά τη ράχη του μαχαιριού πάνω από την πέτσα για να απομακρύνεις την υγρασία. Στέγνωσε πολύ καλά και τις δύο πλευρές του φιλέτου με χαρτί κουζίνας. Χάραξε ελαφρά την πέτσα σε 3-4 σημεία, χωρίς να κόψεις το ψαχνό. Αλάτισε.",
      "kontrol": "Είναι η πέτσα εντελώς στεγνή; Είναι τα χαράγματα μόνο στην πέτσα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Συμπύκνωσε τη βάση της σάλτσας",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Δέσε με το βούτυρο",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ζέστανε το τηγάνι",
      "anlatim": "Ζέστανε το τηγάνι σε μέτρια προς δυνατή φωτιά και πρόσθεσε το λάδι. Μόλις το λάδι αρχίσει να κυματίζει, είναι έτοιμο.",
      "kontrol": "Κυματίζει το λάδι;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε από την πλευρά της πέτσας",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Γύρισε και ολοκλήρωσε",
      "anlatim": "Γύρισε το φιλέτο και ψήσε από την πλευρά του ψαχνού για 30-60 δευτερόλεπτα. Στο πιο παχύ σημείο πρέπει να φτάσει τους 60-63 °C· το ψάρι γίνεται αδιαφανές και ξεχωρίζει εύκολα σε νιφάδες με το πιρούνι.",
      "kontrol": "Έγινε το ψαχνό αδιαφανές; Ξεχωρίζει εύκολα με το πιρούνι;",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Στήσε το πιάτο",
@@ -4406,7 +4571,8 @@
      "kontrol": "Οι χαρακιές έγιναν μόνο στην πέτσα, χωρίς να κοπεί το κρέας;",
      "hedef": "20 λεπτά",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Λιώσε το λίπος της πέτσας σε κρύο τηγάνι",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ψήσε από την πλευρά του κρέατος",
      "anlatim": "Γύρισε την πάπια και ψήσε από την πλευρά του κρέατος για 2-3 λεπτά. Βάλε το θερμόμετρο πλαγίως στο παχύτερο σημείο: 54-57 °C για ροζέ, 65 °C και πάνω για καλοψημένο.",
      "kontrol": "Πόσο δείχνει το θερμόμετρο;",
      "hedef": "επιθυμητή θερμοκρασία",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άφησε το κρέας να ξεκουραστεί",
      "anlatim": "Μετάφερε τα στήθη σε ένα πιάτο με την πέτσα προς τα πάνω και άφησέ τα να ξεκουραστούν για 8 λεπτά.",
      "kontrol": "Ξεκουράζεται η πάπια;",
      "hedef": "8 λεπτά",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Φτιάξε τη σάλτσα πορτοκαλιού",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Κόψε σε φέτες και σέρβιρε",
@@ -4552,7 +4722,8 @@
      "baslik": "Προετοίμασε τα φορμάκια",
      "anlatim": "Προθέρμανε τον φούρνο στους 200 °C. Άλειψε τα φορμάκια με βούτυρο, πασπάλισέ τα με κακάο και τίναξε το περιττό.",
      "kontrol": "Έχουν καλυφθεί τα φορμάκια παντού με βούτυρο και κακάο;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Λιώσε τη σοκολάτα",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Χτύπα τα αυγά με τη ζάχαρη",
      "anlatim": "Χτύπα τα αυγά, τους κρόκους, τη ζάχαρη και το αλάτι για 3-4 λεπτά, μέχρι το μείγμα να ανοίξει σε χρώμα και να αφρατέψει.",
      "kontrol": "Έχει γίνει το μείγμα ανοιχτόχρωμο και αφράτο;",
      "hedef": "3-4 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ένωσε τα υλικά",
      "anlatim": "Πρόσθεσε τη χλιαρή σοκολάτα στο μείγμα των αυγών. Κοσκίνισε μέσα το αλεύρι και ανακάτεψε απαλά για να μη χαθεί ο όγκος. Γέμισε τα φορμάκια μέχρι τα τρία τέταρτα.",
      "kontrol": "Είναι το μείγμα ομοιογενές; Μοιράστηκε ισόποσα στα φορμάκια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ξεφόρμαρε",
      "anlatim": "Άφησέ τα να σταθούν για 1 λεπτό. Πέρασε ένα μαχαίρι γύρω από τα τοιχώματα, σκέπασε με ένα πιάτο και αναποδογύρισε. Σέρβιρε αμέσως με παγωτό.",
      "kontrol": "Βγήκε το σουφλέ ολόκληρο; Κόψε το κέντρο και δείξε τη ρευστότητά του.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να φουσκώσει",
      "anlatim": "Βάλε τη ζύμη σε λαδωμένο μπολ, σκέπασέ την και άφησέ την σε ζεστό μέρος για 60-90 λεπτά, μέχρι να διπλασιαστεί σε όγκο.",
      "kontrol": "Έχει διπλασιαστεί η ζύμη;",
      "hedef": "60-90 λεπτά",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη σάλτσα",
      "anlatim": "Ανακάτεψε την ντομάτα με το τριμμένο σκόρδο, το αλάτι, τη ρίγανη και 1 κουταλιά ελαιόλαδο. Δεν χρειάζεται μαγείρεμα.",
-     "kontrol": "Μήπως η σάλτσα είναι πολύ νερουλή; Αν έχει περιττά υγρά, στράγγιξέ την."
+     "kontrol": "Μήπως η σάλτσα είναι πολύ νερουλή; Αν έχει περιττά υγρά, στράγγιξέ την.",
+     "foto": true
     },
     {
      "baslik": "Προετοίμασε τον φούρνο και τη ζύμη",
      "anlatim": "Άναψε τον φούρνο στην υψηλότερη θερμοκρασία (250-275 °C) και άφησε το ταψί μέσα να κάψει για 20-30 λεπτά. Στο μεταξύ, χώρισε τη ζύμη στα δύο, πλάσε δύο μπάλες και άφησέ τες να ξεκουραστούν για 15 λεπτά.",
      "kontrol": "Προθερμαίνονται ο φούρνος και το ταψί για τουλάχιστον 20 λεπτά;",
      "hedef": "250-275 °C, 20-30 λεπτά",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Άνοιξε τη ζύμη",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Βάλε τα υλικά",
      "anlatim": "Μετάφερε τη ζύμη σε αλευρωμένη λαδόκολλα. Άπλωσε απαλά 3-4 κουταλιές σάλτσα σε λεπτή στρώση και σκόρπισε από πάνω κομματάκια μοτσαρέλας. Μην υπερβάλλεις: τα πολλά υλικά πανιάζουν την πίτσα.",
      "kontrol": "Είναι η στρώση της σάλτσας λεπτή, χωρίς να φτάνει στις άκρες; Είναι τα υλικά με μέτρο;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Σχηματίστηκε αφρός στην επιφάνεια;",
      "hedef": "5 λεπτά",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ζύμωσε τη ζύμη",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να φουσκώσει",
      "anlatim": "Σκέπασε τη ζύμη και άφησέ τη σε ζεστό μέρος για 40-50 λεπτά, μέχρι να διπλασιαστεί σε όγκο.",
      "kontrol": "Διπλασιάστηκε η ζύμη σε όγκο;",
      "hedef": "40-50 λεπτά",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη γέμιση",
      "anlatim": "Λιώσε το τυρί με ένα πιρούνι και ανάμειξέ το με τον ψιλοκομμένο μαϊντανό.",
-     "kontrol": "Είναι έτοιμη η γέμιση;"
+     "kontrol": "Είναι έτοιμη η γέμιση;",
+     "foto": true
     },
     {
      "baslik": "Πλάσε τα πογατσάκια",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να ξεκουραστούν και άλειψε",
@@ -4899,7 +5087,8 @@
      "kontrol": "Φούσκωσαν ελαφρώς; Αλείφτηκαν ομοιόμορφα;",
      "hedef": "15-20 λεπτά",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -4907,7 +5096,8 @@
      "kontrol": "Έχουν χρυσαφένιο χρώμα από πάνω και ροδοκοκκίνισαν από κάτω;",
      "hedef": "20-25 λεπτά",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Ζύμωσε τη ζύμη",
      "anlatim": "Ανάμειξε τα υλικά της ζύμης και ζύμωσε για 6-8 λεπτά μέχρι να έχεις μια απαλή και λεία ζύμη.",
      "kontrol": "Είναι η ζύμη λεία και απαλή;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Χώρισε σε μπαλάκια και άφησε να ξεκουραστεί",
@@ -5061,7 +5252,8 @@
      "kontrol": "Είναι τα μπαλάκια ισομεγέθη;",
      "hedef": "30 λεπτά",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη γέμιση",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Προθέρμανε τον φούρνο",
      "anlatim": "Άναψε τον φούρνο στην υψηλότερη θερμοκρασία (250-275 °C) και άφησε το ταψί μέσα να κάψει για 20 λεπτά.",
      "kontrol": "Ζεσταίνεται ο φούρνος και το ταψί;",
      "hedef": "250-275 °C, 20 λεπτά",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Άνοιξε τη ζύμη",
      "anlatim": "Σε αλευρωμένο πάγκο, άνοιξε το μπαλάκι με τον πλάστη σε οβάλ σχήμα 25 εκ. και πάχους 2 χιλιοστών.",
      "kontrol": "Είναι η ζύμη λεπτή και ομοιόμορφη παντού;",
      "hedef": "2 χλστ.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Άπλωσε τη γέμιση",
      "anlatim": "Μετάφερε τη ζύμη σε λαδόκολλα. Άπλωσε λεπτά 2-3 κουταλιές της σούπας γέμιση μέχρι τις άκρες, χρησιμοποιώντας βρεγμένα χέρια ή το πίσω μέρος ενός κουταλιού.",
      "kontrol": "Απλώθηκε η γέμιση λεπτά και ομοιόμορφα μέχρι την άκρη;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Βράσε το νερό",
      "anlatim": "Βράσε άφθονο νερό σε μια μεγάλη κατσαρόλα και αλάτισέ το καλά.",
      "kontrol": "Κοχλάζει το νερό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Βράσε τα ζυμαρικά",
      "anlatim": "Βράσε τα σπαγγέτι 2 λεπτά λιγότερο από τον χρόνο της συσκευασίας. Πριν σουρώσεις, κράτησε 1 φλιτζάνι από το νερό των ζυμαρικών.",
      "kontrol": "Κράτησες νερό από τα ζυμαρικά;",
      "hedef": "χρόνος συσκευασίας - 2 λεπτά",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Σοτάρισε το σκόρδο στο λάδι",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Δέσε τη σάλτσα",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -5302,7 +5503,8 @@
      "baslik": "Κόψε το κοτόπουλο",
      "anlatim": "Κόψε το κοτόπουλο σε μπουκιές και στέγνωσέ το καλά με χαρτί κουζίνας.",
      "kontrol": "Έχουν τα κομμάτια το ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Θωράκισε το κοτόπουλο",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα λαχανικά",
      "anlatim": "Χαμήλωσε τη φωτιά σε μέτρια ένταση. Πρόσθεσε το κρεμμύδι κομμένο σε μισοφέγγαρα και τις πιπεριές. Σοτάρισε για 4-5 λεπτά μέχρι να μαλακώσουν. Πρόσθεσε το σκόρδο.",
      "kontrol": "Μαλάκωσαν το κρεμμύδι και οι πιπεριές;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε την ντομάτα",
      "anlatim": "Πρόσθεσε την ντομάτα κομμένη σε κυβάκια, το βούτυρο και τα μπαχαρικά. Μαγείρεψε για 5-6 λεπτά, μέχρι να λιώσει η ντομάτα και να δέσει η σάλτσα.",
      "kontrol": "Έδεσε η σάλτσα;",
      "hedef": "5-6 λεπτά",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το ψήσιμο",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -5445,19 +5651,22 @@
      "baslik": "Σπάσε τα αγγούρια",
      "anlatim": "Χτύπα ελαφρά τα αγγούρια με την επίπεδη πλευρά του μαχαιριού ή με έναν πλάστη για να ραγίσουν, και μετά κόψε τα σε μπουκιές. Οι ραγισμένες επιφάνειες απορροφούν καλύτερα τη σάλτσα.",
      "kontrol": "Ράγισαν τα αγγούρια; Είναι τα κομμάτια ομοιόμορφα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Στραγγίξε τα υγρά",
      "anlatim": "Ανάμιξέ τα με αλάτι, άφησέ τα στο σουρωτήρι για 5 λεπτά και πέταξε τα υγρά που θα βγάλουν.",
      "kontrol": "Έβγαλαν υγρά τα αγγούρια;",
      "hedef": "5 λεπτά",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη σάλτσα",
      "anlatim": "Σε ένα μπολ, ανακάτεψε το λιωμένο σκόρδο, τη σάλτσα σόγιας, το ξίδι, το σησαμέλαιο, τη ζάχαρη και το μπούκοβο.",
-     "kontrol": "Έλιωσε η ζάχαρη;"
+     "kontrol": "Έλιωσε η ζάχαρη;",
+     "foto": true
     },
     {
      "baslik": "Ανακάτεψε και σέρβιρε",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ζύμωσε",
      "anlatim": "Πρόσθεσε το ελαιόλαδο, το πετιμέζι ροδιού, τον χυμό λεμονιού, το αλάτι και τα μπαχαρικά. Ζύμωσε για 3-4 λεπτά ώστε να πάει ο πελτές σε κάθε κόκκο.",
      "kontrol": "Έχει το πλιγούρι ομοιόμορφο χρώμα παντού;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψιλόκοψε τα φρέσκα υλικά",
      "anlatim": "Ψιλόκοψε το φρέσκο κρεμμυδάκι, τον μαϊντανό και τον δυόσμο. Κόψε την ντομάτα και το αγγούρι σε μικρά κυβάκια.",
      "kontrol": "Ψιλοκόπηκαν καλά τα μυρωδικά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ανάμιξε και δοκίμασε",
      "anlatim": "Πρόσθεσε όλα τα υλικά στο πλιγούρι και ανακάτεψε απαλά. Δοκίμασε και προσάρμοσε την οξύτητα και το αλάτι.",
-     "kontrol": "Δοκίμασες; Είναι εντάξει η οξύτητα και το αλάτι;"
+     "kontrol": "Δοκίμασες; Είναι εντάξει η οξύτητα και το αλάτι;",
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -5736,13 +5949,15 @@
      "baslik": "Στέγνωσε τα ρεβίθια",
      "anlatim": "Προθέρμανε τον φούρνο στους 210 °C. Στράγγιξε τα ρεβίθια και στέγνωσέ τα πολύ καλά με χαρτί κουζίνας· από αυτό εξαρτάται το πόσο τραγανά θα γίνουν. Πέταξε τις φλούδες που έχουν ξεκολλήσει.",
      "kontrol": "Είναι τα ρεβίθια εντελώς στεγνά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Κόψε τα λαχανικά",
      "anlatim": "Κόψε την πατάτα και το καρότο σε κύβους 2 εκ., το κρεμμύδι σε χοντρές φέτες και το κολοκυθάκι σε μισοφέγγαρα. Φρόντισε τα σκληρά λαχανικά να είναι λίγο μικρότερα.",
      "kontrol": "Έχουν τα κομμάτια περίπου το ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Καρύκευσε και άπλωσε",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -5759,7 +5975,8 @@
      "kontrol": "Ρόδισαν οι άκρες; Μάλωσαν οι πατάτες;",
      "hedef": "30-35 λεπτά, ανακάτεψε στα μισά",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Φτιάξε τη σάλτσα ταχίνι",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Σέρβιρε",
@@ -5867,13 +6085,15 @@
      "baslik": "Καθάρισε το μπρόκολο",
      "anlatim": "Χώρισε το μπρόκολο σε μπουκετάκια. Ξεφλούδισε την εξωτερική σκληρή φλούδα από το κοτσάνι και κόψε το κι αυτό· μπαίνει κι αυτό στη σούπα.",
      "kontrol": "Ξεφλουδίστηκε το κοτσάνι; Είναι τα κομμάτια στο ίδιο μέγεθος;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
      "anlatim": "Ζέστανε τα λάδια στην κατσαρόλα και σόταρε το ψιλοκομμένο κρεμμύδι για 4 λεπτά χωρίς να πάρει χρώμα. Πρόσθεσε την πατάτα σε κύβους και γύρισέ την για 1 λεπτό.",
      "kontrol": "Έγινε διάφανο το κρεμμύδι;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε",
@@ -5881,7 +6101,8 @@
      "kontrol": "Τρυπιέται εύκολα το κοτσάνι με το μαχαίρι; Είναι το χρώμα ακόμα πράσινο;",
      "hedef": "12-15 λεπτά",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πολτοποίησε",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Διόρθωσε τη γεύση",
      "anlatim": "Νόστιμισε με αλάτι, πιπέρι και μοσχοκάρυδο. Ζέστανε για 2 λεπτά αλλά μην αφήσεις να πάρει βράση, γιατί μπορεί να κόψει το γάλα. Σέρβιρε με λεμόνι.",
-     "kontrol": "Δοκίμασες; Είναι εντάξει το αλάτι;"
+     "kontrol": "Δοκίμασες; Είναι εντάξει το αλάτι;",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Είναι η πέτσα εντελώς στεγνή;",
      "hedef": "30 λεπτά",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε το αρωματικό βούτυρο",
      "anlatim": "Ανακάτεψε το βούτυρο με το λιωμένο σκόρδο, τα ψιλοκομμένα μυρωδικά, το ξύσμα λεμονιού, την πάπρικα και λίγο αλάτι.",
-     "kontrol": "Είναι το βούτυρο μαλακό και καλά ανακατεμένο;"
+     "kontrol": "Είναι το βούτυρο μαλακό και καλά ανακατεμένο;",
+     "foto": true
     },
     {
      "baslik": "Άπλωσε κάτω από την πέτσα",
      "anlatim": "Με τα δάχτυλά σου, ξεκόλλησε προσεκτικά την πέτσα του στήθους από το κρέας χωρίς να τη σκίσεις. Άπλωσε το μισό βούτυρο κάτω από την πέτσα και το υπόλοιπο εξωτερικά. Αλατοπιπέρωσε παντού. Κόψε το λεμόνι στη μέση, βάλτο στην κοιλιά και δέσε τα πόδια με σπάγκο.",
      "kontrol": "Έμεινε η πέτσα άθικτη; Απλώθηκε ομοιόμορφα το βούτυρο;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε το ταψί",
      "anlatim": "Προθέρμανε τον φούρνο στους 200 °C. Άπλωσε τις πατάτες και το κρεμμύδι στο ταψί με ελαιόλαδο και αλάτι. Τοποθέτησε το κοτόπουλο στη μέση με το στήθος προς τα πάνω. Ρίξε το νερό στο ταψί.",
      "kontrol": "Είναι το κοτόπουλο στη μέση, πάνω από τα λαχανικά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ψήσε",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το ψήσιμο",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ξεκούρασε και κόψε",
@@ -6056,7 +6285,8 @@
      "kontrol": "Δείξε το κομμένο στήθος στην κάμερα: είναι ζουμερό;",
      "hedef": "15 λεπτά",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Βγήκε διάφανο το νερό του ξεπλύματος;",
      "hedef": "20 λεπτά",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Καβούρδισε το κουκουνάρι",
      "anlatim": "Ζέστανε τα λίπη στην κατσαρόλα και καβούρδισε το κουκουνάρι για 1-2 λεπτά μέχρι να ροδίσει ελαφρά.",
      "kontrol": "Ρόδισε το κουκουνάρι χωρίς να σκουρύνει;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το κρεμμύδι",
      "anlatim": "Πρόσθεσε το ψιλοκομμένο κρεμμύδι και σόταρε για 5 λεπτά μέχρι να μαλακώσει και να γυαλίσει.",
      "kontrol": "Γυάλισε και μαλάκωσε το κρεμμύδι;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σόταρε το ρύζι",
      "anlatim": "Πρόσθεσε το στραγγισμένο ρύζι. Σόταρε για 3-4 λεπτά μέχρι οι κόκκοι να γίνουν διάφανοι και να ξεχωρίζουν μεταξύ τους.",
      "kontrol": "Έγιναν διάφανοι οι κόκκοι και δεν κολλάνε μεταξύ τους;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Πρόσθεσε τα μπαχαρικά και το νερό",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησέ το να «τραβήξει»",
@@ -6203,7 +6438,8 @@
      "kontrol": "Είναι σπυρωτό το πιλάφι; Δείξε το στην κάμερα.",
      "hedef": "15 λεπτά",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τη γέμιση",
      "anlatim": "Στο μισό ελαιόλαδο καβούρδισε το κουκουνάρι για 1 λεπτό και σόταρε το ψιλοκομμένο κρεμμύδι για 8-10 λεπτά μέχρι να μαλακώσει. Πρόσθεσε το πλυμένο ρύζι και γύρισέ το για 3 λεπτά. Ρίξε τις σταφίδες, τα μπαχαρικά, τη ζάχαρη, το αλάτι και 1 φλιτζάνι ζεστό νερό. Σιγόβρασε σε χαμηλή φωτιά για 8-10 λεπτά μέχρι να απορροφηθεί το νερό. Απόσυρε από τη φωτιά, πρόσθεσε τα μυρωδικά και άφησε να κρυώσει ελαφρά.",
      "kontrol": "Απορροφήθηκε το νερό; Κρατάει ακόμα το ρύζι;",
      "hedef": "μισομαγειρεμένο",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Τύλιξε τα σαρμαδάκια",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Στρώσε στην κατσαρόλα",
      "anlatim": "Στρώσε στον πάτο της κατσαρόλας τα σκισμένα φύλλα. Τοποθέτησε τα σαρμαδάκια σφιχτά σε κύκλους, με την ένωση προς τα κάτω. Περίχυσε με το υπόλοιπο ελαιόλαδο και τον χυμό λεμονιού και τοποθέτησε από πάνω τις φέτες λεμονιού.",
      "kontrol": "Είναι καλά σφιχτά τοποθετημένα με την ένωση προς τα κάτω;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Μαγείρεψε",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησε να κρυώσει",
      "anlatim": "Απόσυρε από τη φωτιά και άφησέ τα να κρυώσουν μέσα στην κατσαρόλα μαζί με το πιάτο. Σέρβιρέ τα κρύα.",
      "kontrol": "Βάλε τα σαρμαδάκια σε πιατέλα και δείξε τα στην κάμερα.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Κόψε το κυδώνι",
      "anlatim": "Σκούπισε το χνούδι από τα κυδώνια και πλύνε τα. Καθάρισε τη φλούδα, αφαίρεσε τα κουκούτσια και δέσε τα κουκούτσια μέσα σε ένα τουλουπάνι. Κόψε το κυδώνι σε λεπτά σπιρτόξυλα ή τρίψε το στη χοντρή πλευρά του τρίφτη. Βάλε τα κομμάτια σε νερό με λεμόνι για να μη μαυρίσουν.",
      "kontrol": "Είναι τα κομμάτια του κυδωνιού λεπτά και ομοιόμορφα;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Βράσε με τη ζάχαρη",
      "anlatim": "Βάλε σε μια φαρδιά κατσαρόλα τα στραγγισμένα κυδώνια, το νερό, τη ζάχαρη και το τουλουπάνι με τα κουκούτσια. Ανακάτεψε σε μέτρια φωτιά μέχρι να λιώσει η ζάχαρη. Μόλις πάρει βράση, ξάφρισε.",
      "kontrol": "Έλιωσε η ζάχαρη; Αφαίρεσες τον αφρό;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Σιγόβρασε σε χαμηλή φωτιά",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Προετοίμασε τα βάζα",
      "anlatim": "Όσο βράζει το γλυκό, πλύνε τα βάζα με ζεστό νερό και σαπούνι. Όπως είναι νωπά, βάλ' τα στον φούρνο στους 120 °C για 15 λεπτά. Βράσε τα καπάκια για 5 λεπτά.",
      "kontrol": "Αποστειρώθηκαν τα βάζα;",
      "hedef": "15 λεπτά",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το δέσιμο",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Βάλ' το σε βάζα",
      "anlatim": "Γέμισε τα ζεστά βάζα με το καυτό γλυκό, αφήνοντας 1 εκ. κενό από το χείλος. Σκούπισε τα στόμια με καθαρό πανί, κλείσε σφιχτά τα καπάκια, αναποδογύρισε τα βάζα και άφησέ τα να κρυώσουν.",
      "kontrol": "Είναι καθαρά τα χείλη των βάζων; Είναι καλά σφιγμένα τα καπάκια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Κόψε τα πορτοκάλια",
      "anlatim": "Τρίψε καλά τα πορτοκάλια με μια βούρτσα σε χλιαρό νερό. Χωρίς να τα ξεφλουδίσεις, κόψ' τα στα τέσσερα και μετά σε λεπτές λωρίδες. Δέσε τα κουκούτσια μέσα σε τουλουπάνι.",
      "kontrol": "Είναι λεπτές οι λωρίδες; Ξεχώρισες τα κουκούτσια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ξεπίκρισε",
@@ -6545,7 +6794,8 @@
      "kontrol": "Άλλαξες το νερό τρεις φορές; Μάλωσαν οι φλούδες;",
      "hedef": "3 φορές από 10 λεπτά",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Βράσε με τη ζάχαρη",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε τα βάζα",
      "anlatim": "Όσο βράζει η μαρμελάδα, πλύνε τα βάζα με ζεστό νερό και σαπούνι. Όπως είναι νωπά, βάλ' τα στον φούρνο στους 120 °C για 15 λεπτά. Βράσε τα καπάκια για 5 λεπτά.",
      "kontrol": "Αποστειρώθηκαν τα βάζα;",
      "hedef": "15 λεπτά",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Έλεγξε το δέσιμο",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Γέμισε τα βάζα",
      "anlatim": "Μοίρασε την καυτή μαρμελάδα στα ζεστά βάζα αφήνοντας 1 εκ. περιθώριο από το χείλος. Σκούπισε τα χείλη, κλείσε σφιχτά τα καπάκια, αναποδογύρισε τα βάζα και άφησέ τα να κρυώσουν.",
      "kontrol": "Είναι καθαρά τα χείλη των βάζων; Έκλεισαν καλά τα καπάκια;",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Ετοίμασε το βάζο",
      "anlatim": "Πλύνε το βάζο με ζεστό νερό και σαπούνι, ξέπλυνέ το με βραστό νερό και άφησέ το να στεγνώσει.",
-     "kontrol": "Είναι το βάζο καθαρό και στεγνό;"
+     "kontrol": "Είναι το βάζο καθαρό και στεγνό;",
+     "foto": true
     },
     {
      "baslik": "Κόψε το λάχανο",
      "anlatim": "Κράτησε στην άκρη δύο από τα εξωτερικά φύλλα για να σκεπάσεις στο τέλος. Κόψε το λάχανο στα τέσσερα, αφαίρεσε το κοτσάνι και κόψ' το σε λωρίδες πάχους 2-3 εκ. Κόψε το καρότο σε ροδέλες και ξεφλούδισε τα σκόρδα.",
      "kontrol": "Αφαιρέθηκε το κοτσάνι; Είναι ομοιόμορφες οι λωρίδες;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ετοίμασε την άλμη",
      "anlatim": "Πρόσθεσε στο βρασμένο και κρύο νερό το χοντρό αλάτι, το ξύδι και τη ζάχαρη, και ανακάτεψε μέχρι να λιώσει το αλάτι. Μη χρησιμοποιήσεις ιωδιούχο αλάτι, γιατί μαλακώνει το τουρσί.",
-     "kontrol": "Έλιωσε εντελώς το αλάτι;"
+     "kontrol": "Έλιωσε εντελώς το αλάτι;",
+     "foto": true
     },
     {
      "baslik": "Γέμισε το βάζο",
      "anlatim": "Βάλε στο βάζο το λάχανο, το καρότο, το σκόρδο και το παντζάρι σε στρώσεις, πιέζοντας καλά ώστε να μη μείνουν καθόλου κενά.",
      "kontrol": "Είναι το βάζο σφιχτά γεμάτο; Έμειναν καθόλου κενά;",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ρίξε την άλμη",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Άφησέ το να ωριμάσει",
      "anlatim": "Κλείσε το καπάκι χαλαρά. Άφησέ το σε σκοτεινό μέρος στους 18-22 °C για 10-15 ημέρες. Αν τις πρώτες μέρες μαζευτούν αέρια, άνοιξε στιγμιαία το καπάκι και ξανακλείσε το. Μόλις αποκτήσει ξινή γεύση, βάλ' το στο ψυγείο.",
      "kontrol": "Έβαλες το βάζο σε δροσερό και σκοτεινό μέρος;",
-     "hedef": "10-15 ημέρες"
+     "hedef": "10-15 ημέρες",
+     "foto": true
     }
    ],
    "guvenlik": [

@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "టమాటాలను ఉడికించండి",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గుడ్లను వేయండి",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -278,13 +281,15 @@
      "baslik": "పప్పును కడగండి",
      "anlatim": "పప్పును జల్లెడలో వేసి, నీరు తేటగా వచ్చే వరకు కడగండి. రాళ్ళు ఏమైనా ఉన్నాయేమో చూసుకోండి.",
      "kontrol": "నీరు తేటగా మారిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను తరగండి",
      "anlatim": "ఉల్లిపాయ, క్యారెట్, బంగాళాదుంపలను ముక్కలుగా తరగండి. బ్లెండ్ చేస్తాం కాబట్టి ఆకారం ముఖ్యం కాదు, కానీ అన్నీ దాదాపు సమాన పరిమాణంలో ఉండాలి.",
      "kontrol": "ముక్కలన్నీ దాదాపు ఒకే సైజులో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయలను వేయించండి",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించండి",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బ్లెండర్‌తో మెత్తగా చేయండి",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "రుచిని సరిచూసుకోండి",
      "anlatim": "ఉప్పు, మిరియాల పొడి, జీలకర్ర పొడి వేసి రుచి సరిచూసుకోండి. ఇష్టమైతే పాన్‌లో వెన్న వేడి చేసి చిల్లీ ఫ్లేక్స్ వేసి పైన పోయండి. నిమ్మకాయతో వడ్డించండి.",
-     "kontrol": "రుచి చూశారా, ఉప్పు సరిపోయిందా?"
+     "kontrol": "రుచి చూశారా, ఉప్పు సరిపోయిందా?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "ఓవెన్‌ను వేడి చేయండి",
      "anlatim": "ఓవెన్‌ను 200 °C వద్ద ప్రీహీట్ చేయండి, ఫ్యాన్ ఉన్నట్లయితే 190 °C. ట్రేలో బేకింగ్ పేపర్‌ను పరవండి.",
      "kontrol": "ఓవెన్ ఆన్ చేశారా, ట్రే సిద్ధంగా ఉందా?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "చేపను సిద్ధం చేయండి",
      "anlatim": "చేప ముక్కలను చల్లని నీటితో కడిగి, పేపర్ టవల్‌తో తడి లేకుండా తుడవండి. లోపలి భాగంలో ఉప్పు, మిరియాల పొడి, ఒరెగానో చల్లండి.",
      "kontrol": "చేప పూర్తిగా ఆరిపోయిందా? లోపలి పొర, రక్తం శుభ్రమయ్యాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను సర్దండి",
      "anlatim": "ట్రేలో ఉల్లిపాయలను పరిచి, పైన ఆలివ్ నూనె చిలకరించండి. చర్మం కిందకు ఉండేలా చేప ముక్కలను వాటిపై ఉంచండి, మధ్యలో టమాటా, మిర్చి ముక్కలను సర్దండి.",
      "kontrol": "చేప ముక్కలు ఒకదానిపై ఒకటి పడకుండా, మధ్యలో ఖాళీ ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఓవెన్‌లో బేక్ చేయండి",
      "anlatim": "ట్రేను ఓవెన్ మధ్య రాక్‌లో ఉంచి 20 నిమిషాలు బేక్ చేయండి.",
      "kontrol": "ట్రే మధ్య రాక్‌లోనే ఉందా?",
      "hedef": "20-25 నిమిషాలు",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో పరీక్షించండి",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -548,7 +562,8 @@
     {
      "baslik": "పొడి పదార్థాలను కలపండి",
      "anlatim": "గిన్నెలో మైదా పిండి, పంచదార, బేకింగ్ పౌడర్ మరియు ఉప్పు వేసి కలపండి.",
-     "kontrol": "గడ్డలేమీ లేకుండా బాగా కలిసాయా?"
+     "kontrol": "గడ్డలేమీ లేకుండా బాగా కలిసాయా?",
+     "foto": true
     },
     {
      "baslik": "పిండి మిశ్రమాన్ని సిద్ధం చేయండి",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పిండిని కాసేపు పక్కన ఉంచండి",
      "anlatim": "పిండి మిశ్రమాన్ని 5 నిమిషాలు నాననివ్వండి. ఈ సమయంలో పాన్‌ను మీడియం-సిమ్ మంటపై వేడి చేయండి.",
      "kontrol": "పాన్ పొయ్యి మీద ఉందా, మంట మీడియం-సిమ్‌లో ఉందా?",
      "hedef": "5 నిమి",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "మొదటి పాన్‌కేక్ వేయండి",
@@ -584,7 +601,8 @@
      "baslik": "రెండో వైపు కాల్చండి",
      "anlatim": "తిప్పిన తర్వాత మరో 1 నిమిషం కాల్చి, ప్లేట్‌లోకి తీయండి. మిగిలిన పిండితో కూడా ఇలాగే పాన్‌కేక్‌లు వేయండి.",
      "kontrol": "రెండు వైపులా బంగారు రంగులోకి మారాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సర్వ్ చేయండి",
@@ -669,14 +687,16 @@
      "baslik": "కాలీఫ్లవర్‌ను ముక్కలు చేయండి",
      "anlatim": "ఆకులను తీసివేసి, పువ్వులుగా విడదీయండి. పెద్ద పువ్వులను సగానికి కట్ చేయండి, అన్నీ దాదాపు ఒకే పరిమాణంలో ఉండేలా చూసుకోండి. కడిగి నీళ్లను వడకట్టండి.",
      "kontrol": "ముక్కలన్నీ ఒకే పరిమాణంలో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయలను వేయించండి",
      "anlatim": "ఉల్లిపాయను చిన్న ముక్కలుగా తరగండి. పాత్రలో ఆలివ్ నూనె వేసి మీడియం మంటపై 4-5 నిమిషాలు, లేత గులాబీ రంగులోకి వచ్చే వరకు వేయించండి.",
      "kontrol": "ఉల్లిపాయలు మగ్గాయా, మాడిపోవడం లేదు కదా?",
      "hedef": "4-5 నిమి",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "టొమాటో పేస్ట్‌ను వేయించండి",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను కలపండి",
      "anlatim": "కాలీఫ్లవర్ మరియు ముక్కలుగా కోసిన బంగాళాదుంపలను వేసి, 2 నిమిషాలు కలపండి. ఉప్పు, మిరియాల పొడి మరియు చిల్లీ ఫ్లేక్స్ వేయండి.",
      "kontrol": "ముక్కలన్నింటికీ పేస్ట్ బాగా పట్టిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించండి",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో చూడండి",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "నీళ్లు ఇంకిపోయాయా, బియ్యం మెత్తబడిందా?",
      "hedef": "10 నిమి",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పాలు పోయండి",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించండి",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పంచదార కలపండి",
      "anlatim": "పంచదార వేసి, కలుపుతూ మరో 5 నిమిషాలు ఉడికించండి.",
-     "kontrol": "పంచదార కరిగిపోయిందా?"
+     "kontrol": "పంచదార కరిగిపోయిందా?",
+     "foto": true
     },
     {
      "baslik": "చిక్కదనం తీసుకురండి",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గిన్నెల్లోకి తీసుకోండి",
      "anlatim": "వెనిలిన్ కలిపి, పొయ్యి మీద నుండి దించండి. గిన్నెల్లోకి పోసి, గది ఉష్ణోగ్రత వద్ద చల్లారనిచ్చిన తర్వాత ఫ్రిజ్‌లో పెట్టండి. దాల్చిన చెక్క పొడితో సర్వ్ చేయండి.",
-     "kontrol": "గిన్నెలను కెమెరాకు చూపించండి."
+     "kontrol": "గిన్నెలను కెమెరాకు చూపించండి.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "నీటిని మరిగించండి",
      "anlatim": "పెద్ద గిన్నెలో నీటిని మరిగించి, ఉప్పు వేయండి.",
      "kontrol": "నీరు బాగా మరుగుతోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సాస్‌ను గిలకొట్టండి",
      "anlatim": "ఒక గిన్నెలో గుడ్డు పచ్చసొనలు, మొత్తం గుడ్డు మరియు ఎక్కువ భాగం జున్ను వేసి బాగా గిలకొట్టండి. పుష్కలంగా మిరియాల పొడి కలపండి.",
      "kontrol": "చిక్కని, మృదువైన క్రీమ్ లాగా అయిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మాంసాన్ని వేయించండి",
      "anlatim": "స్మోక్డ్ మాంసాన్ని పొడవాటి ముక్కలుగా తరగండి. చల్లని పాన్‌లో వేసి, మధ్యస్థ మంటపై నూనె తేలి అంచులు క్రిస్పీగా మారే వరకు 4-5 నిమిషాలు వేయించండి. స్టవ్ ఆపేయండి.",
      "kontrol": "అంచులు మాడిపోకుండా క్రిస్పీగా మారాయా?",
      "hedef": "4-5 నిమిషాలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పాస్తాను ఉడికించండి",
      "anlatim": "ప్యాకెట్‌పై ఉన్న సమయం కంటే స్పగెట్టిని 1 నిమిషం తక్కువగా ఉడికించండి. నీటిని వడకట్టే ముందు 1 కప్పు పాస్తా నీటిని పక్కన పెట్టుకోండి.",
      "kontrol": "పాస్తా నీటిని పక్కన పెట్టారా?",
      "hedef": "ప్యాకెట్ సమయం - 1 నిమిషం",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "సాస్‌ను కలపండి",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -1035,13 +1070,15 @@
      "kontrol": "మాంసం ఉపరితలం పొడిగా ఉందా?",
      "hedef": "కనీసం 20 నిమిషాలు",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పాన్‌ను వేడి చేయండి",
      "anlatim": "పాన్‌ను ఎక్కువ మంటపై బాగా వేడి చేసి, నూనె వేయండి. నూనె మెరుస్తూ తేలికపాటి పొగ రావడం ప్రారంభించినప్పుడు సిద్ధమైనట్లు.",
      "kontrol": "నూనె తేలుతూ, తేలికపాటి పొగ వస్తోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "స్టీక్‌ను సీర్ చేయండి",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వెన్నతో బేస్ట్ చేయండి",
      "anlatim": "మంటను మధ్యస్థంగా ఉంచండి. వెన్న, వెల్లుల్లి మరియు రోజ్‌మేరీని కలపండి. పాన్‌ను కొద్దిగా వంచి, నురుగు కట్టిన వెన్నను చెంచాతో 1-2 నిమిషాలు మాంసంపై పోస్తూ ఉండండి.",
      "kontrol": "వెన్న మాడిపోకుండా నురుగు వస్తోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉష్ణోగ్రతను కొలవండి",
      "anlatim": "మాంసం అత్యంత మందపాటి భాగంలోకి పక్కనుండి థర్మామీటర్‌ను గుచ్చండి. మీడియం రేర్ 52-55 °C, మీడియం 57-60 °C, వెల్ డన్ 63 °C మరియు అంతకంటే ఎక్కువ. కావలసిన ఉష్ణోగ్రత రాగానే పాన్ నుండి తీయండి.",
      "kontrol": "థర్మామీటర్ ఎంత చూపిస్తోంది?",
      "hedef": "కావలసిన °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "విశ్రాంతినిచ్చి ముక్కలుగా కోయండి",
@@ -1073,7 +1113,8 @@
      "kontrol": "కోసిన భాగాన్ని కెమెరాకు చూపించండి.",
      "hedef": "5 నిమిషాలు",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "కాఫీని చల్లార్చండి",
      "anlatim": "కాఫీని తయారు చేసి పూర్తిగా చల్లారనివ్వండి. వేడి కాఫీ బిస్కెట్లను నానబెట్టి మెత్తగా చేసేస్తుంది.",
-     "kontrol": "కాఫీ చల్లారిందా?"
+     "kontrol": "కాఫీ చల్లారిందా?",
+     "foto": true
     },
     {
      "baslik": "క్రీమ్‌ను విప్ చేయండి",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "మస్కార్పోన్‌ను కలపండి",
      "anlatim": "మరొక గిన్నెలో మస్కార్పోన్ మరియు షుగర్ పౌడర్‌ను స్పేట్యులాతో మృదువుగా మారే వరకు కలపండి. విప్ చేసిన క్రీమ్‌ను రెండు దఫాలుగా వేస్తూ, గాలి పోకుండా నెమ్మదిగా కలపండి.",
      "kontrol": "మిశ్రమం మృదువుగా మరియు తేలికగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బిస్కెట్లను ముంచండి",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పొరలుగా పేర్చండి",
      "anlatim": "దానిపై క్రీమ్ వేసి, మళ్లీ ఒక పొర బిస్కెట్లు మరియు పైన క్రీమ్‌తో ముగించండి.",
      "kontrol": "పొరలు సరిగ్గా అమరాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చల్లబరచండి",
      "anlatim": "ఫ్రిజ్‌లో కనీసం 4 గంటల పాటు ఉంచండి. వడ్డించే ముందు జల్లెడతో కోకో పౌడర్‌ను పైనుంచి చల్లండి.",
-     "kontrol": "గ్లాసులను కెమెరాకు చూపించండి."
+     "kontrol": "గ్లాసులను కెమెరాకు చూపించండి.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "ఓవెన్‌ను 170 °C వద్ద ప్రీహీట్ చేయండి. గుడ్లు మరియు చక్కెరను రంగు తేలికపడి నురుగు వచ్చే వరకు 4-5 నిమిషాలు బాగా విస్క్ చేయండి.",
      "kontrol": "మిశ్రమం లేత రంగులోకి మారి నురుగుగా ఉందా?",
      "hedef": "4-5 నిమిషాలు, లేత రంగు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కేక్ బ్యాటర్ సిద్ధం చేయండి",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కేక్‌ను బేక్ చేయండి",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పుడ్డింగ్ ఉడికించండి",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కేక్‌ను తడిపి పుడ్డింగ్ పోయండి",
      "anlatim": "గోరువెచ్చని కేక్‌ను డిష్‌లోనే ఉంచి, దానిపై చల్లని పాలను చెంచాతో సమానంగా చల్లండి. వెంటనే వేడి పుడ్డింగ్‌ను దానిపై పోసి స్పాట్యులాతో సమానంగా పరచండి.",
      "kontrol": "కేక్ అంతటా తడిసిందా, పుడ్డింగ్ సమానంగా పరచబడిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "గనాష్ సిద్ధం చేయండి",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గనాష్ పోసి సెట్ అవ్వనివ్వండి",
@@ -1593,12 +1646,14 @@
      "baslik": "చికెన్‌ను తరిగి కోటింగ్ వేయండి",
      "anlatim": "చికెన్‌ను 2-3 సెం.మీ చతురస్రాకార ముక్కలుగా తరిగి, పేపర్ టవల్‌తో తడిని తుడవండి. ప్రతి ముక్కపై పలుచని పొరలా అంటుకునే వరకు ఉప్పు, మిరియాల పొడి మరియు మొక్కజొన్న పిండితో కలపండి.",
      "kontrol": "ప్రతి ముక్కపై పిండి సమానంగా పట్టిందా, పొడి పిండి ఉండలేమైనా మిగిలాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సాస్ సిద్ధం చేయండి",
      "anlatim": "గిన్నెలో తేనె, సోయా సాస్, వెనిగర్, వెల్లుల్లి మరియు నీళ్లు వేసి కలపండి.",
-     "kontrol": "తేనె కరిగిపోయిందా, సాస్ జారుడుగా ఉందా?"
+     "kontrol": "తేనె కరిగిపోయిందా, సాస్ జారుడుగా ఉందా?",
+     "foto": true
     },
     {
      "baslik": "చికెన్‌ను వేయించండి",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో తనిఖీ చేయండి",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సాస్‌తో మెరిపించండి",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "నువ్వులతో వడ్డించండి",
@@ -1733,7 +1791,8 @@
      "kontrol": "బియ్యం మెత్తబడిందా, మరీ ముద్దగా కాకుండా ఉందా?",
      "hedef": "10-12 నిమిషాలు",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సగం ఖీమాను వేయించుకో",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "మిశ్రమాన్ని కలుపుకో",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఆకారాన్ని ఇవ్వు",
      "anlatim": "చేతులు తడి చేసుకుని, గుడ్డు పరిమాణంలో మిశ్రమాన్ని తీసుకో. దాదాపు 2 సెం.మీ. మందంతో, కోడిగుడ్డు ఆకారంలో కాస్త చదునుగా చేయి.",
      "kontrol": "కోఫ్తాలన్నీ ఒకే పరిమాణంలో, ఒకే మందంలో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పిండి, గుడ్డు పూత పూయి",
      "anlatim": "మిగిలిన 2 గుడ్లలో చిటికెడు ఉప్పు వేసి బాగా గిలకొట్టుకో. కోఫ్తాలను ముందుగా పిండిలో దొర్లించి, ఆపై గుడ్డు సొనలో ముంచి, అదనంగా ఉన్నదాన్ని కారనివ్వు.",
      "kontrol": "పూత పలుచగా, అన్ని వైపులా సమానంగా పట్టిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "నూనెలో వేయించుకో",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో సరిచూసుకో",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పిండిని కలుపుకో",
      "anlatim": "పిండి, ఉప్పు, 2 చెంచాల ఆలివ్ నూనె వేయి. పొడి పిండి ఏమీ లేకుండా గరిటెతో బాగా కలపాలి. చేత్తో కలపాల్సిన అవసరం లేదు; పిండి జిగురుగా, చాలా మెత్తగా ఉంటుంది.",
      "kontrol": "పొడి పిండి ఏమైనా మిగిలిందా? పిండి జిగురుగా, మెత్తగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పులియబెట్టు",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ట్రేలో పరచుకో",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వేళ్లతో గుంటలు చేయి",
      "anlatim": "వేళ్లను నూనెలో ముంచి, పిండి అంతటా అడుగు భాగం వరకు గుంటలు పెట్టు. మిగిలిన నూనెను పైన పోసి, నల్లజీలకర్ర మరియు నువ్వులు చల్లు.",
      "kontrol": "గుంటలు పైభాగమంతా సమానంగా విస్తరించాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయి",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "చల్లార్చి కట్ చేయి",
@@ -1932,7 +2003,8 @@
      "kontrol": "కట్ చేసిన భాగాన్ని కెమెరాకు చూపించు: లోపల గుల్లగా గాలి గదులు ఏర్పడ్డాయా?",
      "hedef": "10 నిమిషాలు",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయ, పచ్చిమిర్చి వేయించు",
      "anlatim": "గిన్నెలో వెన్న, నూనె వేడి చేయి. సన్నగా తరిగిన ఉల్లిపాయను 4-5 నిమిషాలు వేయించి, తరిగిన పచ్చిమిర్చిని కూడా వేసి మరో 2 నిమిషాలు వేగనివ్వు.",
      "kontrol": "ఉల్లిపాయలు లేత గులాబీ రంగులోకి మారాయా, మాడిపోలేదు కదా?",
      "hedef": "4-5 నిమిషాలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పేస్ట్‌లను వేయించు",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బీన్స్, నీళ్లు కలుపు",
      "anlatim": "బీన్స్ వేసి కలపాలి. వేడి నీటిని పోయి; నీరు బీన్స్ కంటే రెండు వేళ్ల పైవరకు ఉండాలి. ఉప్పును ఇప్పుడే వేయవద్దు, అది బీన్స్‌ను గట్టిపడేలా చేస్తుంది.",
      "kontrol": "నీటి మట్టం బీన్స్ కంటే రెండు వేళ్ల ఎత్తులో ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించు",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉప్పు, చిక్కదనం సరిచూసుకో",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "మగ్గనివ్వు",
@@ -2163,26 +2241,30 @@
      "baslik": "బీన్స్ శుభ్రం చేయండి",
      "anlatim": "చివర్లను కత్తిరించి, పీచు ఉంటే తీసేయండి. 2-3 ముక్కలుగా లేదా నిలువుగా రెండుగా కట్ చేసి, కడగండి.",
      "kontrol": "చివర్లు మరియు పీచు తొలగించారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయను మగ్గించండి",
      "anlatim": "పాత్రలో ఆలివ్ నూనె వేసి, సన్నగా పొడవుగా తరిగిన ఉల్లిపాయలను రంగు మారకుండా 3-4 నిమిషాలు మెత్తబడేవరకు మగ్గించండి.",
      "kontrol": "ఉల్లిపాయలు రంగు మారకుండా మెత్తబడ్డాయా?",
      "hedef": "3-4 నిమిషాలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బీన్స్ వేయించండి",
      "anlatim": "బీన్స్ వేసి, రంగు తాజాగా ముదురు ఆకుపచ్చగా మారే వరకు 3-4 నిమిషాలు కలపండి.",
      "kontrol": "బీన్స్ రంగు తాజాగా మారిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "టమాటా జోడించండి",
      "anlatim": "తురిమిన టమాటా, చక్కెర, ఉప్పు మరియు వేడి నీళ్లు వేయండి. నీరు బీన్స్ సగం వరకు మునిగేలా ఉంటే చాలు, అంతకంటే ఎక్కువ అవసరం లేదు.",
      "kontrol": "నీరు బీన్స్ సగం ఎత్తు వరకు వచ్చిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించండి",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "చల్లారనివ్వండి",
      "anlatim": "బీన్స్ మెత్తబడ్డాక స్టవ్ ఆపేయండి. మూత పెట్టిన పాత్రలోనే గది ఉష్ణోగ్రతకు వచ్చే వరకు చల్లారనివ్వండి. ఆలివ్ నూనె వంటకాలను గోరువెచ్చగా లేదా చల్లగా తింటారు.",
      "kontrol": "బీన్స్ చెదిరిపోకుండా మెత్తగా ఉడికాయా? కెమెరాకు చూపించండి.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "సాస్ సిద్ధం చేయండి",
      "anlatim": "ఓవెన్‌ను 200 °C కు ప్రీహీట్ చేయండి. వెడల్పాటి గిన్నెలో ఆలివ్ నూనె, టమాటా పేస్ట్, వెల్లుల్లి, మసాలాలు మరియు ఉప్పు కలపండి.",
-     "kontrol": "సాస్ అంతా సమానంగా కలిసిపోయిందా?"
+     "kontrol": "సాస్ అంతా సమానంగా కలిసిపోయిందా?",
+     "foto": true
     },
     {
      "baslik": "చికెన్‌కు సాస్ పట్టించండి",
      "anlatim": "లెగ్‌పీసులను పేపర్ టవల్‌తో తడి లేకుండా తుడిచి, సగం సాస్‌ను వాటికి బాగా పట్టించండి.",
      "kontrol": "ప్రతి లెగ్‌పీస్‌కు సాస్ పూర్తిగా పట్టిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను తరగండి",
      "anlatim": "బంగాళాదుంపలను బద్దలుగా, ఉల్లిపాయ మరియు క్యాప్సికమ్‌ను పెద్ద ముక్కలుగా తరగండి. మిగిలిన సాస్‌తో వీటిని కలపండి.",
      "kontrol": "బంగాళాదుంప ముక్కలన్నీ ఒకే మందంలో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ట్రేలో సర్దండి",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో తనిఖీ చేయండి",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "పెరుగు సిద్ధం చేయండి",
      "anlatim": "పెరుగులో దంచిన వెల్లుల్లి మరియు చిటికెడు ఉప్పు వేసి బాగా గిలకొట్టి, రెండు ప్లేట్లలో పరచండి. పెరుగు మరీ చల్లగా ఉండకూడదు; గది ఉష్ణోగ్రత వద్ద ఉండాలి.",
-     "kontrol": "పెరుగు ఉండలు లేకుండా మెత్తగా ఉండి, ప్లేట్లలో సమంగా పరుచుకుందా?"
+     "kontrol": "పెరుగు ఉండలు లేకుండా మెత్తగా ఉండి, ప్లేట్లలో సమంగా పరుచుకుందా?",
+     "foto": true
     },
     {
      "baslik": "నీటిని సిద్ధం చేయండి",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గుడ్లను గిన్నెలో కొట్టండి",
      "anlatim": "ప్రతి గుడ్డును విడివిడిగా ఒక చిన్న గిన్నెలో కొట్టండి. సన్నని జల్లెడలో వేస్తే పల్చని తెల్లసొన వేరై, గుడ్డు చెదిరిపోకుండా ముద్దగా ఉంటుంది.",
      "kontrol": "పచ్చసొన పగలకుండా ఉందా, పెంకు ముక్కలు ఏమైనా పడ్డాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "గుడ్లను ఉడికించండి",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడకట్టి అమర్చండి",
      "anlatim": "గుడ్డును చిల్లుల గరిటెతో తీసి, ఒక్క సెకను పాటు పేపర్ టవల్ మీద ఉంచి అదనపు నీటిని పీల్చేలా చేయండి. పెరుగు మీద ఉంచండి.",
      "kontrol": "గుడ్డులోని నీరు ప్లేట్‌లోకి కారడం లేదా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "వెన్నను వేడి చేయండి",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పిండిని కలపండి",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పులియబెట్టండి",
@@ -2596,7 +2694,8 @@
      "kontrol": "పిండి పరిమాణం రెట్టింపు అయిందా?",
      "hedef": "రెట్టింపు పరిమాణం, 45-60 నిమిషాలు",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉండలుగా చేయండి",
@@ -2604,7 +2703,8 @@
      "kontrol": "ఉండలన్నీ ఒకే పరిమాణంలో ఉన్నాయా?",
      "hedef": "10 నిమిషాలు",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "నూనె వేడి చేయండి",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వత్తి వేయించండి",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "నూనె వడకట్టి వడ్డించండి",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "పాకం వేడి చేయండి",
      "anlatim": "చిన్న గిన్నెలో పాలు, నీళ్లు మరియు పంచదార వేసి కరిగే వరకు వేడి చేయండి. మరిగిన తర్వాత మంట పూర్తిగా తగ్గించి వేడిగా ఉంచండి.",
-     "kontrol": "పంచదార కరిగిందా, పాకం వేడిగా ఉందా?"
+     "kontrol": "పంచదార కరిగిందా, పాకం వేడిగా ఉందా?",
+     "foto": true
     },
     {
      "baslik": "నట్స్ వేయించండి",
      "anlatim": "వెడల్పాటి గిన్నెలో వెన్న కరిగించి, నట్స్ వేసి 1-2 నిమిషాలు లేత గులాబీ రంగు వచ్చేవరకు వేయించండి.",
      "kontrol": "నట్స్ మాడిపోకుండా దోరగా వేగాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "రవ్వను వేయించండి",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పాకం పోయండి",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "నీరు ఇంకేవరకు ఉడికించండి",
      "anlatim": "కలుపుతూ 2-3 నిమిషాలు, హల్వా పాకాన్ని పీల్చుకుని గిన్నె అంచులను వదిలేవరకు ఉడికించండి. స్టవ్ ఆపేయండి.",
      "kontrol": "హల్వా గిన్నె అంచులను వదులుతోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మగ్గనివ్వండి",
@@ -2756,7 +2863,8 @@
      "kontrol": "హల్వా పొడిపొడిగా ఉందా? కెమెరాకు చూపించండి.",
      "hedef": "10-15 నిమిషాలు",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "టిన్‌ను సిద్ధం చేయండి",
      "anlatim": "ఓవెన్‌ను పై-కింది సెట్టింగ్‌లో 220 °C వద్ద వేడి చేయండి. బేకింగ్ పేపర్‌ను తడిపి పిండి, నలిగిన రూపంలో టిన్‌లో అమర్చండి; అంచుల నుండి 5 సెం.మీ. పైకి పొడుచుకు రావాలి.",
      "kontrol": "పేపర్ టిన్ అడుగుభాగం మరియు అంచులను పూర్తిగా కప్పి ఉంచిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చీజ్ మరియు పంచదారను కలపండి",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గుడ్లను ఒక్కొక్కటిగా వేయండి",
      "anlatim": "గుడ్లను ఒక్కొక్కటిగా కలపండి; ప్రతి గుడ్డు వేసిన తర్వాత అది కలిసే వరకే కలపండి. నురుగు రానివ్వకండి.",
      "kontrol": "మిశ్రమం నురుగు లేకుండా మృదువుగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "క్రీమ్ మరియు మైదా కలపండి",
      "anlatim": "క్రీమ్ వేయండి. మైదా మరియు వెనిలిన్‌ను జల్లించి వేసి, తక్కువ స్పీడ్‌లో కలపండి. మిశ్రమం జారుడుగా ఉంటుంది.",
      "kontrol": "మిశ్రమం ఉండలు లేకుండా జారుడుగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "చల్లార్చి నిలవ ఉంచండి",
      "anlatim": "ఓవెన్ నుండి తీసి, టిన్‌లోనే గది ఉష్ణోగ్రతకు వచ్చే వరకు చల్లారనివ్వండి; మధ్యభాగం కొద్దిగా దిగుతుంది, అది సహజం. ఆ తర్వాత కనీసం 4 గంటలు ఫ్రిజ్‌లో ఉంచండి.",
      "kontrol": "కేక్ గది ఉష్ణోగ్రతకు వచ్చిందా? కెమెరాకు చూపించండి.",
      "hedef": "గదిలో 1-2 గంటలు, ఫ్రిజ్‌లో 4 గంటలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పుడ్డింగ్ చల్లార్చండి",
      "anlatim": "పుడ్డింగ్‌ను ఒక గిన్నెలోకి తీసుకుని, ఆ గిన్నెను ఐస్ నీళ్లపై ఉంచండి. అప్పుడప్పుడు కలుపుతూ 15-20 నిమిషాల్లో పూర్తిగా చల్లారనివ్వండి; వేడి పుడ్డింగ్ వల్ల క్రీమ్ కరిగిపోతుంది.",
      "kontrol": "పుడ్డింగ్ పూర్తిగా చల్లబడిందా?",
      "hedef": "15-20 నిమిషాలు",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "క్రీమ్‌ను విప్ చేయండి",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కలపండి",
      "anlatim": "చల్లారిన పుడ్డింగ్‌ను గరిటెతో బాగా కలిపి నునుపుగా చేయండి. విప్ చేసిన క్రీమ్‌ను స్పాచులాతో 2-3 సార్లు కొద్దికొద్దిగా వేస్తూ నురుగు తగ్గకుండా సున్నితంగా కలపండి.",
      "kontrol": "క్రీమ్ తేలికగా, నునుపుగా అయిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "గ్లాసుల్లో లేయర్లుగా వేయండి",
      "anlatim": "బిస్కెట్లను కవర్‌లో వేసి పొడి చేసుకోండి. గ్లాసుల్లో వరుసగా బిస్కెట్ పొడి, క్రీమ్, అరటిపండు ముక్కలు, మళ్లీ క్రీమ్ వేయండి. పైన బిస్కెట్ పొడి, అరటిపండు ముక్కలతో అలంకరించండి.",
      "kontrol": "లేయర్లు సరిగ్గా అమరాయా? ఒక గ్లాసును కెమెరాకు చూపించండి.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఫ్రిజ్‌లో ఉంచండి",
      "anlatim": "గ్లాసులను కనీసం 2 గంటల పాటు ఫ్రిజ్‌లో ఉంచి, చల్లగా సర్వ్ చేయండి.",
      "kontrol": "గ్లాసులను ఫ్రిజ్‌లో పెట్టారా?",
-     "hedef": "కనీసం 2 గంటలు ఫ్రిజ్‌లో"
+     "hedef": "కనీసం 2 గంటలు ఫ్రిజ్‌లో",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "వంకాయల తొక్క చారలుగా తీసి, తడి లేకుండా బాగా తుడిచారా?",
      "hedef": "20 నిమిషాలు ఉప్పు నీటిలో",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "వంకాయలను వేయించండి",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కీమా మిశ్రమం వండండి",
      "anlatim": "మరొక బాణలిలో తరిగిన ఉల్లిపాయను 3-4 నిమిషాలు వేయించండి. కీమా వేసి, నీరంతా ఇంకిపోయే వరకు 5-6 నిమిషాలు ఉడికించండి. వెల్లుల్లి, 2 మిర్చి, 1 చెంచా టొమాటో పేస్ట్, తరిగిన టమోటా, ఉప్పు మరియు మిరియాల పొడి వేసి 3-4 నిమిషాలు ఉడికించండి. చివరగా కొత్తిమీర కలపండి.",
      "kontrol": "కీమాలో నీరు ఇంకిపోయిందా, మసాలా మరీ పల్చగా లేకుండా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "వంకాయలను స్టఫ్ చేయండి",
      "anlatim": "ఒవెన్‌ను 190 °C కు ప్రీహీట్ చేయండి. వంకాయలను ట్రేలో పేర్చి, మధ్యలో నిలువుగా చీల్చి, చెంచాతో పడవ ఆకారంలో తెరవండి. కీమా మిశ్రమాన్ని నింపి, పైభాగంలో టమోటా ముక్క, పచ్చిమిర్చి ఉంచండి.",
      "kontrol": "వంకాయలు పడవలా తెరుచుకున్నాయా, స్టఫింగ్ సమానంగా నింపారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సాస్ వేసి బేక్ చేయండి",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కాసేపు విశ్రాంతినివ్వండి",
      "anlatim": "ఒవెన్ నుండి తీసి 10 నిమిషాలు పక్కన ఉంచండి. అన్నం మరియు పెరుగు పచ్చడితో సర్వ్ చేయండి.",
      "kontrol": "ట్రేని కెమెరాకు చూపించండి.",
      "hedef": "10 నిమిషాలు",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయ, పేస్ట్, టమోటా",
      "anlatim": "తరిగిన ఉల్లిపాయ మరియు మిర్చి వేసి 4-5 నిమిషాలు వేయించండి. టొమాటో పేస్ట్‌ను 1 నిమిషం వేయించి, తురిమిన టమోటాను కలపండి.",
      "kontrol": "ఉల్లిపాయ మెత్తబడిందా, పేస్ట్ పచ్చివాసన పోయిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మాంసాన్ని ఉడికించండి",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వంకాయలను కాల్చండి",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వంకాయ గుజ్జు తీయండి",
      "anlatim": "వంకాయలను మూత ఉన్న గిన్నెలో 5 నిమిషాలు ఉంచి ఆవిరి పట్టనిచ్చి, తొక్క తీయండి. రంగు నల్లబడకుండా ఉండేందుకు గుజ్జును నిమ్మరసం కలిపిన నీటిలో వేయండి. తర్వాత నీటిని బాగా పిండి, కత్తితో సన్నగా తరగండి.",
      "kontrol": "తొక్క ముక్కలేమైనా మిగిలిపోయాయా, నీటిని బాగా పిండారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బెహెందీ (వంకాయ ప్యూరీ) తయారుచేయండి",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ప్లేటింగ్‌ చేయండి",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "నాననివ్వండి, స్టఫింగ్ సిద్ధం చేయండి",
      "anlatim": "పిండికి క్లింగ్ ఫిల్మ్ చుట్టి, 30 నిమిషాలు నాననివ్వండి. ఈలోపు ఖీమాను ఉల్లిపాయ, ఉప్పు మరియు మిరియాల పొడితో కలపండి.",
      "kontrol": "లోపలి స్టఫింగ్ బాగా కలిసిందా?",
      "hedef": "30 నిమి",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "పిండిని వత్తండి",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కత్తిరించి నింపండి",
      "anlatim": "పిండిని 2x2 సెం.మీ చతురస్రాలుగా కత్తిరించండి. ప్రతి చతురస్రం మధ్యలో శనగగింజ కంటే చిన్న సైజు స్టఫింగ్ పెట్టండి.",
      "kontrol": "ముక్కలు సమానంగా ఉన్నాయా, స్టఫింగ్ మరీ ఎక్కువ కాలేదా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మూటలా మూయండి",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికించండి",
@@ -3511,7 +3648,8 @@
      "kontrol": "ఒక మాంతీని రుచి చూడండి: పిండి మెత్తబడిందా, లోపల ఉడికిందా?",
      "hedef": "8-10 నిమి",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సాస్‌తో వడ్డించండి",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బుల్గుర్ వేయండి",
      "anlatim": "పొయ్యి ఆపివేయండి. వేడి పప్పులో బుల్గుర్ వేసి కలపండి, మూత పెట్టి 20 నిమిషాలు మగ్గనివ్వండి.",
      "kontrol": "బుల్గుర్ పప్పులో బాగా కలిసిందా?",
      "hedef": "20 నిమి",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయలను వేయించండి",
      "anlatim": "ఆలివ్ నూనెలో సన్నగా తరిగిన ఉల్లిపాయలను 5-6 నిమిషాలు లేత గులాబీ రంగు వచ్చే వరకు వేయించండి. టమాటో, పెప్పర్ పేస్ట్‌లు వేసి మరో 1-2 నిమిషాలు వేయించండి.",
      "kontrol": "ఉల్లిపాయ వేగిందా, పేస్ట్ నూనెతో కలిసిపోయిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కలపండి",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఆకారం ఇవ్వండి",
      "anlatim": "చేతులు తడి చేసుకోండి. అక్రోట్ సైజు ముద్దలను తీసుకుని, చేతితో నొక్కుతూ వేలిముద్రలు పడేలా పొడవాటి కొఫ్తేలుగా చేయండి.",
      "kontrol": "కొఫ్తేలు అన్నీ ఒకే పరిమాణంలో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "నీటిని వేడిగా ఉంచండి",
      "anlatim": "కూరగాయల రసాన్ని చిన్న గిన్నెలో మరిగించి, ఆపై అతి తక్కువ మంటపై వేడిగా ఉంచండి.",
-     "kontrol": "రసం వేడిగా ఉందా?"
+     "kontrol": "రసం వేడిగా ఉందా?",
+     "foto": true
     },
     {
      "baslik": "పుట్టగొడుగులను వేయించండి",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయ మరియు బియ్యాన్ని వేయించండి",
      "anlatim": "అదే పాన్‌లో 1 చెంచా వెన్నలో సన్నగా తరిగిన ఉల్లిపాయలను 3 నిమిషాలు మెత్తబడేవరకు వేయించి, వెల్లుల్లి కలపండి. బియ్యం వేసి, గింజలు మెరుస్తూ అంచులు పారదర్శకంగా మారే వరకు 1-2 నిమిషాలు వేయించండి.",
      "kontrol": "బియ్యం గింజలు మెరుస్తూ, అంచులు పాక్షిక పారదర్శకంగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "వైన్ ఇగర్చండి",
      "anlatim": "వైన్ పోసి, అది పూర్తిగా ఆవిరైపోయే వరకు కలపండి. మీరు వైన్ వాడకపోతే ఈ దశను దాటవేయండి.",
-     "kontrol": "వైన్ పూర్తిగా ఇగిరిపోయిందా?"
+     "kontrol": "వైన్ పూర్తిగా ఇగిరిపోయిందా?",
+     "foto": true
     },
     {
      "baslik": "గరిటెడు గరిటెడుగా ఉడికించండి",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పాకాన్ని తనిఖీ చేయండి",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వెన్న మరియు పార్మెసాన్‌తో ముగించండి",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సాస్ కలపండి",
      "anlatim": "చింతపండు గుజ్జు, ఫిష్ సాస్, చక్కెర, చిల్లీ ఫ్లేక్స్ మరియు 2 స్పూన్ల నీటిని చక్కెర కరిగే వరకు బాగా కలపండి.",
-     "kontrol": "చక్కెర కరిగిందా? పులుపు, తీపి, ఉప్పు రుచులు సమపాళ్లలో సరిపోయాయా?"
+     "kontrol": "చక్కెర కరిగిందా? పులుపు, తీపి, ఉప్పు రుచులు సమపాళ్లలో సరిపోయాయా?",
+     "foto": true
     },
     {
      "baslik": "చికెన్ వేయించండి",
      "anlatim": "బాణలిని మంటపై బాగా వేడి చేసి, 2 స్పూన్ల నూనె వేయండి. సన్నగా తరిగిన చికెన్ ముక్కలను 4-5 నిమిషాలు కలుపుతూ వేయించండి. చివరి 30 సెకన్లలో వెల్లుల్లిని చేర్చండి.",
      "kontrol": "చికెన్ అన్ని వైపులా తెల్లగా మారిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "గుడ్లను వేయించండి",
      "anlatim": "చికెన్‌ను బాణలిలో ఒక పక్కకు జరపండి. ఖాళీగా ఉన్న చోట 1 స్పూన్ నూనె వేసి, గుడ్లను పగలగొట్టి వేయండి. 30 సెకన్లు ఆగి, ఆపై కలుపుతూ వేయించండి (స్క్ర్యాంబుల్ చేయండి).",
      "kontrol": "గుడ్డు ముక్కలుగా చక్కగా ఉడికిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "నూడుల్స్, సాస్ కలపండి",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "మొలకలు, పల్లీలతో సర్వ్ చేయండి",
@@ -4119,7 +4273,8 @@
      "kontrol": "చికెన్ ముక్కలన్నింటికీ మ్యారినేడ్ సరిగ్గా పట్టిందా?",
      "hedef": "కనీసం 30 నిమిషాలు",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చికెన్‌ను వేయించండి",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయ, వెల్లుల్లి, అల్లం",
      "anlatim": "అదే బాణలిలో 2 స్పూన్ల నూనె వేయండి. సన్నగా తరిగిన ఉల్లిపాయలను 6-8 నిమిషాలు బంగారు రంగు వచ్చేవరకు వేయించండి. వెల్లుల్లి, అల్లం వేసి మరో 1 నిమిషం వేయించండి.",
      "kontrol": "ఉల్లిపాయ బంగారు రంగులోకి మారిందా, వెల్లుల్లి మాడిపోకుండా ఉందా?",
      "hedef": "6-8 నిమిషాలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "గ్రేవీని ఉడికించండి",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "చికెన్‌ను గ్రేవీలో ఉడికించండి",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సర్వ్ చేయండి",
@@ -4262,7 +4421,8 @@
      "baslik": "చేపను తడి లేకుండా తుడవండి",
      "anlatim": "కత్తి వెనుక భాగంతో చర్మంపై గీకి అదనపు తడిని తీసివేయండి. పేపర్ టవల్‌తో ఫిల్లెట్‌కు ఇరువైపులా పూర్తిగా తుడవండి. చర్మంపై 3-4 చోట్ల పైపైన గాట్లు పెట్టండి, మాంసాన్ని కోయకండి. ఉప్పు చల్లండి.",
      "kontrol": "చర్మం పూర్తిగా పొడిగా ఉందా, గాట్లు కేవలం చర్మానికే పడ్డాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సాస్ బేస్‌ను మరిగించండి",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వెన్నతో సాస్ తయారుచేయండి",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బాణలిని వేడి చేయండి",
      "anlatim": "బాణలిని మీడియం-హై మంటపై వేడి చేసి, నూనె వేయండి. నూనెలో చిన్న అలల మాదిరిగా కదలిక కనిపించగానే సిద్ధమైనట్లే.",
      "kontrol": "నూనె కాగి కదులుతోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చర్మం వైపు వేయించండి",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "తిప్పి పూర్తి చేయండి",
      "anlatim": "చేపను తిప్పి, మాంసం వైపు 30-60 సెకన్లు వేయించండి. అత్యంత మందపాటి భాగంలో ఉష్ణోగ్రత 60-63 °C ఉండాలి; మాంసం పూర్తిగా తెల్లబడి ముల్లుతో సులభంగా విడిపోతుంది.",
      "kontrol": "చేప మాంసం పూర్తిగా తెల్లబడిందా, ఫోర్క్‌తో సులభంగా విడిపోతోందా?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ప్లేట్‌లో సర్వ్ చేయండి",
@@ -4406,7 +4571,8 @@
      "kontrol": "గాట్లు చర్మానికే పడ్డాయా, మాంసం కోసుకుపోలేదా?",
      "hedef": "20 నిమి",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చల్లని పాన్‌లో చర్మాన్ని కరిగించండి",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "మాంసం వైపు ఉడికించండి",
      "anlatim": "తిప్పి, మాంసం వైపు 2-3 నిమిషాలు ఉడికించండి. థర్మామీటర్‌ను మందంగా ఉన్న భాగంలోకి పక్క నుండి గుచ్చండి: 54-57 °C గులాబీ రంగు (మీడియం), 65 °C మరియు అంతకంటే ఎక్కువ ఉంటే పూర్తిగా ఉడికినట్లు.",
      "kontrol": "థర్మామీటర్ ఎంత చూపిస్తోంది?",
      "hedef": "కావాల్సిన °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కాసేపు పక్కన ఉంచండి",
      "anlatim": "బాతు ముక్కలను ప్లేట్‌లోకి తీసుకుని, చర్మం పైకి ఉండేలా 8 నిమిషాలు విశ్రాంతిగా ఉంచండి.",
      "kontrol": "బాతు ముక్కలు విశ్రాంతి తీసుకుంటున్నాయా?",
      "hedef": "8 నిమి",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "ఆరెంజ్ సాస్ తయారు చేయండి",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ముక్కలుగా కోసి సర్వ్ చేయండి",
@@ -4552,7 +4722,8 @@
      "baslik": "కప్పులను సిద్ధం చేయండి",
      "anlatim": "ఓవెన్‌ను 200 °C వద్ద వేడి చేయండి. కప్పులకు వెన్న రాసి, కోకో పౌడర్‌ను అన్నివైపులా చల్లి, మిగిలిన అదనపు పొడిని దులిపేయండి.",
      "kontrol": "కప్పుల లోపల అంతటా వెన్న, కోకో సరిగ్గా పట్టాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చాక్లెట్‌ను కరిగించండి",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "గుడ్డు మరియు చక్కెరను గిలకొట్టండి",
      "anlatim": "గుడ్లు, పచ్చసొనలు, పంచదార మరియు ఉప్పును రంగు తేలికగా మారి పొంగేవరకు 3-4 నిమిషాలు బాగా గిలకొట్టండి.",
      "kontrol": "మిశ్రమం లేత రంగులోకి మారి పొంగిందా?",
      "hedef": "3-4 నిమి",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కలపండి",
      "anlatim": "గోరువెచ్చని చాక్లెట్‌ను గుడ్డు మిశ్రమంలో కలపండి. మైదా పిండిని జల్లించి వేసి, గాలి పోకుండా మెల్లగా కలపండి. కప్పుల్లో ముప్పావు వంతు వరకు నింపండి.",
      "kontrol": "మిశ్రమం మృదువుగా ఉందా, కప్పుల్లో సమానంగా నింపారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కప్పుల నుండి తీయండి",
      "anlatim": "1 నిమిషం ఆగండి. కత్తితో అంచుల చుట్టూ మెల్లగా కదిలించి, పైన ప్లేట్ పెట్టి తిరగవేయండి. వెంటనే ఐస్‌క్రీమ్‌తో వడ్డించండి.",
      "kontrol": "సుఫ్లే విరగకుండా బయటకు వచ్చిందా? మధ్యలో కట్ చేసి లోపల చాక్లెట్ కారుతుందో లేదో చూపించండి.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పులియబెట్టండి",
      "anlatim": "నూనె రాసిన గిన్నెలో ఉంచి, మూత పెట్టి, వెచ్చని ప్రదేశంలో పరిమాణం రెట్టింపు అయ్యే వరకు 60-90 నిమిషాలు ఉంచండి.",
      "kontrol": "పిండి రెట్టింపు పరిమాణంలో పెరిగిందా?",
      "hedef": "60-90 నిమి",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "సాస్ సిద్ధం చేయండి",
      "anlatim": "టమాటో గుజ్జును తురిమిన వెల్లుల్లి, ఉప్పు, ఒరెగానో మరియు 1 చెంచా ఆలివ్ నూనెతో కలపండి. ఉడికించాల్సిన అవసరం లేదు.",
-     "kontrol": "సాస్ మరీ నీరుగా ఉందా? ఎక్కువ నీరు ఉంటే వడకట్టండి."
+     "kontrol": "సాస్ మరీ నీరుగా ఉందా? ఎక్కువ నీరు ఉంటే వడకట్టండి.",
+     "foto": true
     },
     {
      "baslik": "ఓవెన్ మరియు పిండిని సిద్ధం చేయండి",
      "anlatim": "ఓవెన్‌ను గరిష్ట ఉష్ణోగ్రతకు (250-275 °C) పెట్టి, ట్రేని లోపల ఉంచి 20-30 నిమిషాలు వేడి చేయండి. ఈ సమయంలో పిండిని రెండు ముద్దలుగా చేసి, 15 నిమిషాలు విశ్రాంతిగా ఉంచండి.",
      "kontrol": "ఓవెన్ మరియు ట్రే కనీసం 20 నిమిషాల నుండి వేడెక్కుతున్నాయా?",
      "hedef": "250-275 °C, 20-30 నిమి",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "పిజ్జా బేస్‌ను వెడల్పు చేయండి",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "టాపింగ్స్ వేయండి",
      "anlatim": "పిండిని బేకింగ్ పేపర్‌పైకి తీసుకోండి. 3-4 చెంచాల సాస్‌ను పలుచగా పరవండి, మొజారెల్లా ముక్కలను తుంపి చల్లండి. తక్కువగా వేయండి: ఎక్కువ టాపింగ్స్ వేస్తే పిజ్జా మెత్తబడిపోతుంది.",
      "kontrol": "సాస్ పలుచగా ఉందా, అంచుల వరకు వ్యాపించకుండా చూసుకున్నారా? టాపింగ్స్ పరిమితంగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "పైభాగంలో నురుగు వచ్చిందా?",
      "hedef": "5 నిమి.",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పిండిని కలపండి",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పులియబెట్టండి",
      "anlatim": "గిన్నెపై మూతపెట్టి, వెచ్చని ప్రదేశంలో పరిమాణం రెట్టింపు అయ్యే వరకు 40-50 నిమిషాలు ఉంచండి.",
      "kontrol": "పిండి రెట్టింపు పరిమాణంలో పెరిగిందా?",
      "hedef": "40-50 నిమి.",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "స్టఫింగ్ సిద్ధం చేయండి",
      "anlatim": "చీజ్‌ను ఫోర్క్‌తో మెదిపి, సన్నగా తరిగిన కొత్తిమీరతో కలపండి.",
-     "kontrol": "స్టఫింగ్ సిద్ధంగా ఉందా?"
+     "kontrol": "స్టఫింగ్ సిద్ధంగా ఉందా?",
+     "foto": true
     },
     {
      "baslik": "ఆకారాన్ని ఇవ్వండి",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "విశ్రాంతి ఇవ్వండి, మిశ్రమాన్ని రాయండి",
@@ -4899,7 +5087,8 @@
      "kontrol": "పోగాచాలు కాస్త ఉబ్బాయా, పైన సమానంగా పూత పడిందా?",
      "hedef": "15-20 నిమి.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -4907,7 +5096,8 @@
      "kontrol": "పైన బంగారు రంగు వచ్చి, అడుగుభాగం చక్కగా వేగిందా?",
      "hedef": "20-25 నిమి.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "పిండిని కలపండి",
      "anlatim": "పిండి పదార్థాలన్నింటినీ కలిపి, మృదువుగా మరియు జిగురు లేకుండా అయ్యే వరకు 6-8 నిమిషాలు బాగా కలపండి.",
      "kontrol": "పిండి మృదువుగా, నునుపుగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ముద్దలు చేసి నాననివ్వండి",
@@ -5061,7 +5252,8 @@
      "kontrol": "ముద్దలు అన్నీ సమానంగా ఉన్నాయా?",
      "hedef": "30 నిమి.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మిశ్రమాన్ని సిద్ధం చేయండి",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఓవెన్‌ను వేడి చేయండి",
      "anlatim": "ఓవెన్‌ను అత్యధిక ఉష్ణోగ్రత వద్ద (250-275 °C) ఉంచి, ట్రేని లోపల పెట్టి 20 నిమిషాలు వేడి చేయండి.",
      "kontrol": "ఓవెన్ మరియు ట్రే వేడెక్కుతున్నాయా?",
      "hedef": "250-275 °C, 20 నిమి.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "పిండిని ఒత్తండి",
      "anlatim": "పిండి చల్లిన బల్లపై ఒక్కో ముద్దను రోలింగ్ పిన్‌తో 2 మి.మీ. మందంతో, 25 సెం.మీ. అండాకారంలో సన్నగా ఒత్తండి.",
      "kontrol": "పిండి సన్నగా, అన్ని చోట్లా సమానంగా ఉందా?",
      "hedef": "2 మి.మీ.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కీమా మిశ్రమాన్ని రాయండి",
      "anlatim": "ఒత్తిన పిండిని బేకింగ్ పేపర్‌పై ఉంచండి. 2-3 టేబుల్ స్పూన్ల కీమా మిశ్రమాన్ని తడి చేత్తో లేదా చెంచా వెనుక భాగంతో అంచుల వరకు పలుచగా పరచండి.",
      "kontrol": "మిశ్రమం పలుచగా మరియు అంచుల వరకు సమానంగా ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "నీటిని మరిగించండి",
      "anlatim": "పెద్ద పాత్రలో ధారాళంగా నీటిని మరిగించి, సరిపడా ఉప్పు వేయండి.",
      "kontrol": "నీరు బాగా మరుగుతోందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పాస్తాను ఉడికించండి",
      "anlatim": "ప్యాకెట్‌పై ఉన్న సమయం కంటే 2 నిమిషాలు తక్కువగా స్పగెట్టిని ఉడికించండి. నీటిని వడకట్టే ముందు 1 కప్పు పాస్తా నీటిని తీసి పక్కన పెట్టుకోండి.",
      "kontrol": "పాస్తా నీటిని తీసి పక్కన పెట్టుకున్నారా?",
      "hedef": "ప్యాకెట్ సమయం - 2 నిమి.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "వెల్లుల్లిని నూనెలో వేయించండి",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సాస్‌ను కలపండి",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సర్వ్ చేయండి",
@@ -5302,7 +5503,8 @@
      "baslik": "చికెన్ తరగండి",
      "anlatim": "చికెన్‌ను చిన్న ముక్కలుగా తరగండి, పేపర్ టవల్‌తో తడి లేకుండా తుడుచుకోండి.",
      "kontrol": "ముక్కలన్నీ ఒకే సైజులో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చికెన్‌ను వేయించండి",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను వేయండి",
      "anlatim": "మంటను మీడియంకి తగ్గించండి. సన్నగా తరిగిన ఉల్లిపాయలు, క్యాప్సికమ్ ముక్కలను వేసి, మెత్తబడే వరకు 4-5 నిమిషాలు వేయించండి. వెల్లుల్లిని జోడించండి.",
      "kontrol": "ఉల్లిపాయలు, క్యాప్సికమ్ మెత్తబడ్డాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "టమాటాలు వేయండి",
      "anlatim": "చిన్నగా తరిగిన టమాటాలు, వెన్న, మసాలా దినుసులు వేయండి. టమాటాలు మెత్తబడి గ్రేవీ చిక్కబడే వరకు 5-6 నిమిషాలు ఉడికించండి.",
      "kontrol": "గ్రేవీ చిక్కబడిందా?",
      "hedef": "5-6 నిమిషాలు",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో సరిచూసుకోండి",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -5445,19 +5651,22 @@
      "baslik": "కీరదోసకాయను చిదమండి",
      "anlatim": "కీరదోసకాయలను కత్తి ఫ్లాట్ భాగంతో లేదా చపాతీ కర్రతో మెల్లగా కొట్టి పగలగొట్టండి, ఆపై చిన్న ముక్కలుగా కోయండి. ఇలా చిదమడం వల్ల సాస్ ముక్కల లోపలికి బాగా పడుతుంది.",
      "kontrol": "కీరదోసకాయలు పగిలాయా, ముక్కలన్నీ సమానంగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "నీటిని తీసేయండి",
      "anlatim": "ఉప్పు వేసి కలిపి, జల్లెడలో 5 నిమిషాలు ఉంచండి, ఊరిన నీటిని పారబోయండి.",
      "kontrol": "కీరదోసకాయ నీరు వదిలిందా?",
      "hedef": "5 నిమిషాలు",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "సాస్ కలపండి",
      "anlatim": "ఒక గిన్నెలో దంచిన వెల్లుల్లి, సోయా సాస్, వెనిగర్, నువ్వుల నూనె, చక్కెర, చిల్లీ ఫ్లేక్స్ వేసి బాగా కలపండి.",
-     "kontrol": "చక్కెర కరిగిపోయిందా?"
+     "kontrol": "చక్కెర కరిగిపోయిందా?",
+     "foto": true
     },
     {
      "baslik": "కలిపి వడ్డించండి",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "కలపండి",
      "anlatim": "ఆలివ్ నూనె, దానిమ్మ మొలాసెస్, నిమ్మరసం, ఉప్పు, మసాలా దినుసులు వేయండి. పేస్ట్ ప్రతి గింజకూ సమానంగా పట్టేలా 3-4 నిమిషాలు కలపండి.",
      "kontrol": "బుల్గుర్ అంతా ఒకే రంగులోకి మారిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఆకుకూరలను తరగండి",
      "anlatim": "ఉల్లికాడలు, కొత్తిమీర, పుదీనాను సన్నగా తరగండి. టమాటో, కీరదోసకాయను చిన్న ముక్కలుగా కోయండి.",
      "kontrol": "ఆకుకూరలు సన్నగా తరిగారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కలిపి రుచి చూడండి",
      "anlatim": "వీటన్నింటినీ బుల్గుర్‌లో వేసి సున్నితంగా కలపండి. రుచి చూసి, పులుపు, ఉప్పు సరిచేసుకోండి.",
-     "kontrol": "రుచి చూశారా, పులుపు మరియు ఉప్పు సరిపోయాయా?"
+     "kontrol": "రుచి చూశారా, పులుపు మరియు ఉప్పు సరిపోయాయా?",
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -5736,13 +5949,15 @@
      "baslik": "శనగల తడి ఆరబెట్టండి",
      "anlatim": "ఓవెన్‌ను 210 °C కి ప్రీహీట్ చేయండి. శనగల నీళ్లు వడకట్టి, పేపర్ టవల్‌తో పూర్తిగా తడి లేకుండా తుడుచుకోండి; అవి క్రిస్పీగా రావడం దీనిపైనే ఆధారపడి ఉంటుంది. ఊడివచ్చిన పొట్టును తీసేయండి.",
      "kontrol": "శనగలు పూర్తిగా పొడిగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "కూరగాయలను తరగండి",
      "anlatim": "బంగాళాదుంప, క్యారెట్‌లను 2 సెం.మీ ముక్కలుగా, ఉల్లిపాయను పెద్ద ముక్కలుగా, జుకినీని అర్ధచంద్రాకారంలో తరగండి. గట్టి కూరగాయల ముక్కలు కాస్త చిన్నవిగా ఉండాలి.",
      "kontrol": "ముక్కలన్నీ దాదాపు ఒకే సైజులో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మసాలాలు కలిపి పరవండి",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "బేక్ చేయండి",
@@ -5759,7 +5975,8 @@
      "kontrol": "అంచులు ఎర్రగా వేగాయా, బంగాళాదుంప మెత్తబడిందా?",
      "hedef": "30-35 నిమిషాలు, మధ్యలో ఒకసారి కలపండి",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "తహినీ సాస్ సిద్ధం చేయండి",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "వడ్డించండి",
@@ -5867,13 +6085,15 @@
      "baslik": "బ్రోకలీని సిద్ధం చేయండి",
      "anlatim": "బ్రోకలీని చిన్న పువ్వులుగా విడదీయండి. కాడకున్న గట్టి తొక్కను తీసి, కాడను కూడా తరగండి; అది కూడా సూప్‌లో ఉపయోగపడుతుంది.",
      "kontrol": "కాడ చెక్కారా, ముక్కలన్నీ ఒకే పరిమాణంలో ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయను మగ్గించండి",
      "anlatim": "పాత్రలో వెన్న, నూనె వేడి చేసి, తరిగిన ఉల్లిపాయ రంగు మారకుండా 4 నిమిషాలు మెత్తబడేవరకు వేయించండి. బంగాళాదుంప ముక్కలు వేసి 1 నిమిషం వేయించండి.",
      "kontrol": "ఉల్లిపాయ పారదర్శకంగా మారిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉడికించండి",
@@ -5881,7 +6101,8 @@
      "kontrol": "బ్రోకలీ కాడ కత్తితో సులభంగా దిగుతోందా, రంగు ఇంకా ఆకుపచ్చగానే ఉందా?",
      "hedef": "12-15 నిమిషాలు",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బ్లెండ్ చేయండి",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "రుచిని సరిచూసుకోండి",
      "anlatim": "ఉప్పు, మిరియాల పొడి మరియు జాజికాయ పొడితో రుచిని సరిచేయండి. 2 నిమిషాలు వేడి చేయండి కానీ మరిగించవద్దు; పాలు విరిగిపోయే ప్రమాదం ఉంది. నిమ్మరసంతో వడ్డించండి.",
-     "kontrol": "రుచి చూశారా, ఉప్పు సరిపోయిందా?"
+     "kontrol": "రుచి చూశారా, ఉప్పు సరిపోయిందా?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "చర్మం పూర్తిగా పొడిగా ఉందా?",
      "hedef": "30 నిమిషాలు",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "హెర్బ్ వెన్నను కలపండి",
      "anlatim": "వెన్నను దంచిన వెల్లుల్లి, తరిగిన మూలికలు, నిమ్మ తొక్క తురుము, కారం పొడి మరియు కొద్దిగా ఉప్పుతో కలపండి.",
-     "kontrol": "వెన్న మెత్తగా మరియు బాగా కలిసిపోయిందా?"
+     "kontrol": "వెన్న మెత్తగా మరియు బాగా కలిసిపోయిందా?",
+     "foto": true
     },
     {
      "baslik": "చర్మం కింద రాయండి",
      "anlatim": "మీ వేళ్ళతో రొమ్ము భాగాన చర్మాన్ని మాంసం నుండి చిరిగిపోకుండా వేరు చేయండి. వెన్నలో సగం చర్మం కింద, మిగిలిన సగాన్ని పైన రాయండి. అంతటా ఉప్పు, మిరియాల పొడి చల్లండి. నిమ్మకాయను సగానికి కోసి లోపల ఉంచి, కాళ్లను దారంతో కట్టండి.",
      "kontrol": "చర్మం చిరిగిపోలేదా, వెన్న సమానంగా వ్యాపించిందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ట్రేను సిద్ధం చేయండి",
      "anlatim": "ఓవెన్‌ను 200 °C కి ప్రీహీట్ చేయండి. బంగాళాదుంపలు, ఉల్లిపాయలను ఆలివ్ నూనె, ఉప్పుతో కలిపి ట్రేలో పరవండి. చికెన్ రొమ్ము భాగం పైకి ఉండేలా మధ్యలో ఉంచండి. ట్రేలో నీళ్లు పోయండి.",
      "kontrol": "చికెన్ కూరగాయల పైన, మధ్యలో ఉందా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "రోస్ట్ చేయండి",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఉడికిందో లేదో సరిచూడండి",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సేదతీర్చి కట్ చేయండి",
@@ -6056,7 +6285,8 @@
      "kontrol": "రొమ్ము భాగం కోసిన ముక్కను కెమెరాకు చూపించండి: జ్యూసీగా ఉందా?",
      "hedef": "15 నిమిషాలు",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "కడిగిన నీరు స్పష్టంగా మారిందా?",
      "hedef": "20 నిమిషాలు",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పైన్ నట్స్ వేయించండి",
      "anlatim": "పాత్రలో నూనె, వెన్న వేడి చేసి, పైన్ నట్స్ లేత బంగారు రంగు వచ్చేవరకు 1-2 నిమిషాలు వేయించండి.",
      "kontrol": "పైన్ నట్స్ లేత బంగారు రంగులోకి మారాయా, మాడిపోలేదా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉల్లిపాయలను వేయించండి",
      "anlatim": "సన్నగా తరిగిన ఉల్లిపాయలను వేసి, మెత్తబడి లేత గులాబీ రంగులోకి మారే వరకు 5 నిమిషాలు వేయించండి.",
      "kontrol": "ఉల్లిపాయలు మగ్గాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "బియ్యాన్ని వేయించండి",
      "anlatim": "వడకట్టిన బియ్యాన్ని కలపండి. గింజలు పారదర్శకంగా మారి ఒకదానికొకటి వేరుపడే వరకు 3-4 నిమిషాలు వేయించండి.",
      "kontrol": "గింజలు పారదర్శకంగా మారి, ఒకదానికొకటి అంటుకోకుండా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "మసాలాలు మరియు నీళ్లు కలపండి",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "దమ్‌లో ఉంచండి",
@@ -6203,7 +6438,8 @@
      "kontrol": "పిలావ్ పొడిపొడిగా వచ్చిందా? కెమెరాకు చూపించండి.",
      "hedef": "15 నిమిషాలు",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "లోపలి మిశ్రమాన్ని తయారుచేయండి",
      "anlatim": "సగం ఆలివ్ నూనెలో పైన్ నట్స్‌ను 1 నిమిషం, సన్నగా తరిగిన ఉల్లిపాయలను మెత్తబడేవరకు 8-10 నిమిషాలు వేయించండి. కడిగిన బియ్యం వేసి 3 నిమిషాలు వేయించండి. ద్రాక్ష, మసాలాలు, చక్కెర, ఉప్పు, 1 కప్పు వేడి నీళ్లు పోసి; తక్కువ మంటపై నీరు ఇంకిపోయే వరకు 8-10 నిమిషాలు ఉడికించండి. స్టవ్ పైనుంచి దించి, ఆకుకూరలు కలిపి చల్లారనివ్వండి.",
      "kontrol": "బియ్యం నీటిని పీల్చుకుని, ఇంకా సగం ఉడికినట్లుగా ఉందా?",
      "hedef": "సగం ఉడికినది",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చుట్టండి",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "పాత్రలో పేర్చండి",
      "anlatim": "పాత్ర అడుగున చిరిగిన ఆకులను పరచండి. చుట్టిన సార్మాలను అంచులు కిందకు ఉండేలా, గుండ్రంగా దగ్గరదగ్గరగా పేర్చండి. మిగిలిన ఆలివ్ నూనె, నిమ్మరసం చల్లి, పైన నిమ్మకాయ ముక్కలను ఉంచండి.",
      "kontrol": "సార్మాలు ఒత్తుగా ఉన్నాయా, అంచులు కిందకు ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉడికించండి",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "చల్లారనివ్వండి",
      "anlatim": "స్టవ్ పైనుంచి దించి, ప్లేట్‌తో సహా పాత్రలోనే చల్లారనివ్వండి. చల్లగా వడ్డించండి.",
      "kontrol": "సార్మాలను ప్లేట్‌లో పేర్చి కెమెరాకు చూపించండి.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "క్విన్స్‌ను తరగండి",
      "anlatim": "క్విన్స్ పండ్లపై ఉండే నూగును తుడిచి కడగండి. తొక్క తీసి, గింజల భాగాన్ని వేరుచేయండి; గింజలను నూలు గుడ్డలో మూటకట్టండి. పండును అగ్గిపుల్లలంత సన్నగా తరగండి లేదా లావుగా తురమండి. రంగు మారకుండా ఉండేందుకు నిమ్మరసం కలిపిన నీటిలో వేయండి.",
      "kontrol": "ముక్కలు సన్నగా, సమానంగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చక్కెరతో ఉడికించండి",
      "anlatim": "నీళ్లు తీసేసిన క్విన్స్ ముక్కలు, నీరు, చక్కెర మరియు గింజల మూటను వెడల్పాటి పాత్రలోకి తీసుకోండి. మధ్యస్థ మంటపై చక్కెర కరిగే వరకు కలపండి. మరుగుతున్నప్పుడు వచ్చే నురుగును తొలగించండి.",
      "kontrol": "చక్కెర కరిగిందా, నురుగు తీసేశారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "సన్నని మంటపై ఉడికించండి",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "జాడీలను సిద్ధం చేయండి",
      "anlatim": "జామ్ ఉడుకుతున్నప్పుడు సీసాలను వేడి సబ్బు నీటితో కడగండి. తడిగా ఉన్నప్పుడే 120 °C ఓవెన్‌లో 15 నిమిషాలు ఉంచండి; మూతలను 5 నిమిషాలు మరిగించండి.",
      "kontrol": "సీసాలు క్రిమిరహితం (స్టెరిలైజ్) చేయబడ్డాయా?",
      "hedef": "15 నిమిషాలు",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "పాకం పదును పరీక్షించండి",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సీసాల్లో నింపండి",
      "anlatim": "వేడి జామ్‌ను వేడి సీసాలలో పైవరకు 1 సెం.మీ ఖాళీ ఉంచి నింపండి. అంచులను శుభ్రమైన గుడ్డతో తుడిచి, మూతలను గట్టిగా మూసి, తిరగవేసి చల్లారనివ్వండి.",
      "kontrol": "సీసాల మూతులు శుభ్రంగా ఉన్నాయా, మూతలు గట్టిగా బిగించారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "నారింజ ముక్కలు కోయండి",
      "anlatim": "నారింజ పండ్లను గోరువెచ్చని నీటిలో బ్రష్‌తో రుద్ది కడగండి. తొక్క తీయకుండా నాలుగు ముక్కలుగా కోసి, సన్నని చీలికలుగా తరగండి. గింజలను మస్లిన్ వస్త్రంలో మూట కట్టండి.",
      "kontrol": "ముక్కలు సన్నగా ఉన్నాయా, గింజలు వేరు చేశారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "చేదు తీసేయండి",
@@ -6545,7 +6794,8 @@
      "kontrol": "నీళ్లను మూడు సార్లు మార్చారా, తొక్క మెత్తబడిందా?",
      "hedef": "3 సార్లు 10 నిమిషాలు",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "పంచదారతో ఉడికించండి",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సీసాలు సిద్ధం చేయండి",
      "anlatim": "జామ్ ఉడుకుతున్నప్పుడు సీసాలను వేడి సబ్బు నీటితో కడగండి. తడిగా ఉండగానే 120 °C ఓవెన్‌లో 15 నిమిషాలు ఉంచండి; మూతలను 5 నిమిషాలు మరిగించండి.",
      "kontrol": "సీసాలు క్రిమిరహితం అయ్యాయా?",
      "hedef": "15 నిమిషాలు",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "పాకం సరిచూడండి",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "సీసాల్లో నింపండి",
      "anlatim": "వేడి జామ్‌ను వేడి సీసాల్లో పైభాగం 1 సెం.మీ ఖాళీ ఉండేలా నింపండి. అంచులను తుడిచి, మూతలు గట్టిగా పెట్టి, తలకిందులుగా ఉంచి చల్లారనివ్వండి.",
      "kontrol": "సీసా అంచులు శుభ్రంగా ఉన్నాయా, మూతలు గట్టిగా పెట్టారా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "సీసాను సిద్ధం చేయండి",
      "anlatim": "సీసాను వేడి సబ్బు నీటితో కడిగి, మరిగే నీళ్లతో శుభ్రం చేసి, ఆరనివ్వండి.",
-     "kontrol": "సీసా శుభ్రంగా, పొడిగా ఉందా?"
+     "kontrol": "సీసా శుభ్రంగా, పొడిగా ఉందా?",
+     "foto": true
     },
     {
      "baslik": "క్యాబేజీని తరగండి",
      "anlatim": "బయటి ఆకుల్లో రెండింటిని తీసి పక్కన పెట్టండి, చివర్లో పైన కప్పడానికి అవి కావాలి. క్యాబేజీని నాలుగు భాగాలుగా కోసి, మధ్యలోని గట్టి భాగాన్ని తీసేసి, 2-3 సెం.మీ వెడల్పు ముక్కలుగా తరగండి. క్యారెట్‌ను గుండ్రని ముక్కలుగా కోయండి, వెల్లుల్లి పొట్టు తీయండి.",
      "kontrol": "మధ్య గట్టి భాగం తీసేశారా, ముక్కలు సమానంగా ఉన్నాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉప్పునీటి ద్రావణం సిద్ధం చేయండి",
      "anlatim": "మరిగించి చల్లార్చిన నీటిలో రాళ్ల ఉప్పు, వెనిగర్ మరియు పంచదార వేసి, ఉప్పు కరిగే వరకు కలపండి. అయోడిన్ ఉప్పు వాడకండి; అది ఊరగాయను మెత్తబరుస్తుంది.",
-     "kontrol": "ఉప్పు పూర్తిగా కరిగిందా?"
+     "kontrol": "ఉప్పు పూర్తిగా కరిగిందా?",
+     "foto": true
     },
     {
      "baslik": "సీసాలో అదిమి నింపండి",
      "anlatim": "క్యాబేజీ, క్యారెట్, వెల్లుల్లి మరియు బీట్‌రూట్‌లను వరుసల వారీగా, మధ్యలో ఖాళీ లేకుండా గట్టిగా అదుముతూ సీసాలో నింపండి.",
      "kontrol": "సీసా గట్టిగా నిండిందా, ఏమైనా ఖాళీలు మిగిలాయా?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ఉప్పునీరు పోయండి",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ఊరనివ్వండి",
      "anlatim": "మూతను వదులుగా పెట్టండి. 18-22 °C ఉండే చీకటి ప్రదేశంలో 10-15 రోజులు ఉంచండి. మొదటి రోజుల్లో గ్యాస్ వస్తే మూతను కాసేపు తీసి మళ్లీ పెట్టండి. పులుపు వచ్చాక ఫ్రిజ్‌లో పెట్టుకోండి.",
      "kontrol": "సీసాను చల్లని, చీకటి ప్రదేశంలో ఉంచారా?",
-     "hedef": "10-15 రోజులు"
+     "hedef": "10-15 రోజులు",
+     "foto": true
     }
    ],
    "guvenlik": [

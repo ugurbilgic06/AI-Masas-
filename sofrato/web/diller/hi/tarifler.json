@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "टमाटर पकाएं",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "अंडे डालें",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -278,13 +281,15 @@
      "baslik": "दाल धोएं",
      "anlatim": "दाल को छलनी में पानी साफ होने तक धोएं। ध्यान से देख लें कि कहीं कोई कंकड़ न हो।",
      "kontrol": "क्या पानी बिल्कुल साफ बह रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सब्जियां काटें",
      "anlatim": "प्याज, गाजर और आलू को मोटे टुकड़ों में काट लें। बाद में ब्लेंड करना है इसलिए आकार मायने नहीं रखता, बस टुकड़े लगभग एक जैसे हों।",
      "kontrol": "क्या टुकड़े लगभग एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्याज भूनें",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ब्लेंड करें",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "स्वाद सेट करें",
      "anlatim": "नमक, काली मिर्च और जीरा डालकर स्वादानुसार तैयार करें। चाहें तो पैन में मक्खन गरम करके उसमें कुटी हुई लाल मिर्च का तड़का ऊपर से लगाएं। नींबू के साथ परोसें।",
-     "kontrol": "क्या आपने चखकर देख लिया, क्या नमक ठीक है?"
+     "kontrol": "क्या आपने चखकर देख लिया, क्या नमक ठीक है?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "ओवन गरम करें",
      "anlatim": "ओवन को 200 °C पर सेट करें, अगर फैन वाला है तो 190 °C। ट्रे पर पार्चमेंट पेपर बिछाएं।",
      "kontrol": "क्या ओवन चालू कर दिया है और ट्रे तैयार है?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "मछली तैयार करें",
      "anlatim": "मछली को ठंडे पानी से धोएं, पेपर टॉवल से अच्छी तरह पोंछकर सुखाएं। अंदर की तरफ नमक लगाएं, काली मिर्च और थाइम छिड़कें।",
      "kontrol": "क्या मछली सूख गई है? क्या अंदर की झिल्ली और खून साफ कर दिया गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सब्जियों का बेस बनाएं",
      "anlatim": "ट्रे पर प्याज फैलाएं, ऊपर से जैतून का तेल छिड़कें। मछली को स्किन वाली साइड नीचे रखते हुए प्याज के ऊपर रखें, बीच-बीच में टमाटर और मिर्च सजाएं।",
      "kontrol": "क्या मछली के टुकड़े एक-दूसरे के ऊपर तो नहीं चढ़ रहे, क्या उनके बीच जगह है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ओवन में बेक करें",
      "anlatim": "ट्रे को ओवन के बीच वाले रैक पर रखें और 20 मिनट तक बेक करें।",
      "kontrol": "क्या ट्रे बीच वाले रैक पर है?",
      "hedef": "20-25 मिनट",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -548,7 +562,8 @@
     {
      "baslik": "सूखी सामग्री मिलाएं",
      "anlatim": "बाउल में मैदा, चीनी, बेकिंग पाउडर और नमक एक साथ मिलाएं।",
-     "kontrol": "कोई गांठ तो नहीं बची?"
+     "kontrol": "कोई गांठ तो नहीं बची?",
+     "foto": true
     },
     {
      "baslik": "घोल तैयार करें",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "घोल को आराम दें",
      "anlatim": "घोल को 5 मिनट के लिए रख दें। इस दौरान पैन को मध्यम-धीमी आंच पर गर्म करें।",
      "kontrol": "पैन गैस पर है और आंच मध्यम-धीमी है?",
      "hedef": "5 मिनट",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "पहला पैनकेक डालें",
@@ -584,7 +601,8 @@
      "baslik": "दूसरी तरफ से पकाएं",
      "anlatim": "पलटने के बाद 1 मिनट और पकाएं, फिर प्लेट में निकाल लें। बचे हुए घोल से भी इसी तरह पैनकेक तैयार करें।",
      "kontrol": "क्या दोनों तरफ से सुनहरा रंग आ गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -669,14 +687,16 @@
      "baslik": "फूलगोभी काटें",
      "anlatim": "पत्तियां अलग करें और टुकड़ों में काट लें। बड़े टुकड़ों को बीच से आधा कर लें, ताकि सभी लगभग एक ही आकार के रहें। धोकर पानी निथार लें।",
      "kontrol": "क्या सभी टुकड़े एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्याज भूनें",
      "anlatim": "प्याज को छोटे टुकड़ों में काटें। पतीले में जैतून का तेल डालकर मध्यम आंच पर 4-5 मिनट, हल्का गुलाबी होने तक भूनें।",
      "kontrol": "प्याज हल्का गुलाबी हो गया है ना, जल तो नहीं रहा?",
      "hedef": "4-5 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "टमाटर का पेस्ट भूनें",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "सब्जियां डालें",
      "anlatim": "फूलगोभी और कटे हुए आलू डालें, 2 मिनट तक चलाएं। नमक, काली मिर्च और कुटी हुई लाल मिर्च डालें।",
      "kontrol": "क्या सब्जियां पेस्ट में अच्छी तरह लिपट गई हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "क्या पानी कम हो गया है और चावल नरम हो गए हैं?",
      "hedef": "10 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "दूध डालें",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "चीनी डालें",
      "anlatim": "चीनी डालें और चलाते हुए 5 मिनट और पकाएं।",
-     "kontrol": "क्या चीनी घुल गई है?"
+     "kontrol": "क्या चीनी घुल गई है?",
+     "foto": true
     },
     {
      "baslik": "गाढ़ा करें",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "कटोरियों में निकालें",
      "anlatim": "वैनिला मिलाएं और आंच से उतार लें। कटोरियों में बांटें, कमरे के तापमान पर ठंडा होने दें, फिर फ्रिज में रख दें। दालचीनी छिड़क कर परोसें।",
-     "kontrol": "कटोरियों को कैमरे के सामने दिखाएं।"
+     "kontrol": "कटोरियों को कैमरे के सामने दिखाएं।",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "पानी उबालें",
      "anlatim": "बड़े पतीले में पानी उबालें और उसमें नमक डालें।",
      "kontrol": "क्या पानी खौल रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस फेंटें",
      "anlatim": "एक कटोरी में अंडे की जर्दी, पूरा अंडा और ज़्यादातर चीज़ फेंट लें। खूब सारी काली मिर्च डालें।",
      "kontrol": "क्या यह गाढ़ी और चिकनी क्रीम जैसी बनी है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मीट क्रिस्पी करें",
      "anlatim": "मीट को पतली पट्टियों में काटें। ठंडे पैन में डालें और मध्यम आंच पर 4-5 मिनट तक पकाएं, जब तक कि चर्बी पिघल न जाए और किनारे कुरकुरे न हो जाएं। गैस बंद कर दें।",
      "kontrol": "क्या किनारे कुरकुरे हैं, जले तो नहीं?",
      "hedef": "4-5 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पास्ता उबालें",
      "anlatim": "स्पेगेटी को पैकेट पर लिखे समय से 1 मिनट कम उबालें। छानने से पहले 1 कप पास्ता का पानी अलग निकाल लें।",
      "kontrol": "क्या आपने पास्ता का पानी अलग रख लिया?",
      "hedef": "पैकेट का समय - 1 मिनट",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "सॉस को मिलाएं",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -1035,13 +1070,15 @@
      "kontrol": "क्या मीट की सतह सूखी है?",
      "hedef": "कम से कम 20 मिनट",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पैन गर्म करें",
      "anlatim": "पैन को तेज़ आंच पर खूब गर्म करें और तेल डालें। जब तेल में हल्की लहरें दिखें और हल्का धुआं उठने लगे, तो पैन तैयार है।",
      "kontrol": "क्या तेल में लहरें और हल्का धुआं दिख रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मीट को सीयर करें",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मक्खन से तर करें",
      "anlatim": "आंच को मध्यम कर दें। मक्खन, लहसुन और रोज़मेरी डालें। पैन को थोड़ा तिरछा करें और चम्मच से झागदार मक्खन को 1-2 मिनट तक मीट के ऊपर डालते रहें।",
      "kontrol": "क्या मक्खन झाग छोड़ रहा है बिना जले?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "तापमान जांचें",
      "anlatim": "थर्मामीटर को मीट के सबसे मोटे हिस्से में साइड से डालें। मीडियम रेयर के लिए 52-55 °C, मीडियम के लिए 57-60 °C, और वेल डन के लिए 63 °C या उससे अधिक। मनचाहा तापमान आने पर पैन से निकाल लें।",
      "kontrol": "थर्मामीटर कितना तापमान दिखा रहा है?",
      "hedef": "मनचाहा °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "रेस्ट दें और काटें",
@@ -1073,7 +1113,8 @@
      "kontrol": "कटा हुआ हिस्सा कैमरे को दिखाएं।",
      "hedef": "5 मिनट",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "कॉफी ठंडी करें",
      "anlatim": "कॉफी तैयार करें और पूरी तरह ठंडी होने दें। गर्म कॉफी से बिस्कुट गल जाएंगे।",
-     "kontrol": "क्या कॉफी पूरी तरह ठंडी हो गई?"
+     "kontrol": "क्या कॉफी पूरी तरह ठंडी हो गई?",
+     "foto": true
     },
     {
      "baslik": "क्रीम व्हिप करें",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मस्कार्पोने मिलाएं",
      "anlatim": "दूसरे कटोरे में मस्कार्पोने और पिसी चीनी को स्पैचुला से चिकना होने तक मिलाएं। फेंट कर रखी क्रीम को दो बार में हल्के हाथों से फोल्ड करें ताकि हवा न निकले।",
      "kontrol": "क्या मिश्रण चिकना और हल्का बना है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बिस्कुट भिगोएं",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परतें लगाएं",
      "anlatim": "ऊपर से क्रीम डालें, फिर एक परत बिस्कुट की लगाएं और अंत में ऊपर क्रीम फैलाएं।",
      "kontrol": "क्या परतें साफ और सुंदर दिख रही हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ठंडा करें",
      "anlatim": "फ्रिज में कम से कम 4 घंटे के लिए सेट होने दें। परोसने से ठीक पहले छलनी से कोको पाउडर छिड़कें।",
-     "kontrol": "ग्लास कैमरे को दिखाएं।"
+     "kontrol": "ग्लास कैमरे को दिखाएं।",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "ओवन को 170 °C पर प्रीहीट करें। अंडों और चीनी को हल्का रंग आने और झागदार होने तक 4-5 मिनट तक फेंटें।",
      "kontrol": "क्या मिश्रण हल्के रंग का और झागदार हो गया है?",
      "hedef": "4-5 मिनट, हल्का रंग",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "केक का बैटर तैयार करें",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "केक बेक करें",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "कस्टर्ड (मुहल्लेबी) पकाएं",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "केक को भिगोएं और कस्टर्ड डालें",
      "anlatim": "हल्के गर्म केक को डिश में ही रहने दें, चम्मच से ऊपर ठंडा दूध एकसमान रूप से डालें। तुरंत गर्म कस्टर्ड को ऊपर डालकर स्पैटुला से बराबर फैलाएं।",
      "kontrol": "क्या केक पूरी तरह भीग गया है और कस्टर्ड की सतह एकसमान है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "गनाश तैयार करें",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "गनाश डालें और ठंडा होने दें",
@@ -1593,12 +1646,14 @@
      "baslik": "चिकन काटें और कोट करें",
      "anlatim": "चिकन को 2-3 सेमी के चौकोर टुकड़ों में काटें और पेपर टॉवल से थपथपाकर सुखा लें। नमक, काली मिर्च और कॉर्नस्टार्च डालकर अच्छी तरह मिलाएं ताकि हर टुकड़े पर एक पतली परत चढ़ जाए।",
      "kontrol": "क्या हर टुकड़े पर बराबर परत चढ़ी है, क्या सूखा कॉर्नस्टार्च बचा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस तैयार करें",
      "anlatim": "एक कटोरी में शहद, सोया सॉस, सिरका, लहसुन और पानी को एक साथ मिला लें।",
-     "kontrol": "क्या शहद घुल गया है और सॉस अच्छी तरह मिल गया है?"
+     "kontrol": "क्या शहद घुल गया है और सॉस अच्छी तरह मिल गया है?",
+     "foto": true
     },
     {
      "baslik": "चिकन तलें",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "सॉस में लपेटें",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "तिल डालकर परोसें",
@@ -1733,7 +1791,8 @@
      "kontrol": "क्या चावल नरम हो गए हैं और चिपचिपे नहीं हुए?",
      "hedef": "10-12 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "आधा कीमा भूनें",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मिश्रण को गूंधें",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आकार दें",
      "anlatim": "हाथ गीले करें, अंडे के आकार के टुकड़े लें। अंडाकार और थोड़े चपटे, लगभग 2 सेमी मोटे आकार में बनाएं।",
      "kontrol": "क्या कोफ्ते एक ही आकार और एक जैसी मोटाई के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मैदे और अंडे में लपेटें",
      "anlatim": "बचे हुए 2 अंडों को एक चुटकी नमक के साथ फेंट लें। कोफ्तों को पहले मैदे में, फिर अंडे में लपेटें, और अतिरिक्त अंडा टपकने दें।",
      "kontrol": "क्या कोटिंग पतली और एकसार है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "तलें",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आटा मिलाएं",
      "anlatim": "मैदा, नमक और 2 चम्मच जैतून का तेल डालें। चम्मच से सूखा आटा खत्म होने तक मिलाएं। गूंधना नहीं है; आटा चिपचिपा और नरम रहेगा।",
      "kontrol": "क्या सूखा मैदा बचा है? क्या आटा चिपचिपा और नरम है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "खमीर उठने दें",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ट्रे में फैलाएं",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "उंगलियों से गड्ढे बनाएं",
      "anlatim": "उंगलियों के पोरों को तेल में डुबोएं, आटे में नीचे तक जगह-जगह गड्ढे बनाएं। बचा हुआ तेल ऊपर डालें, कलोंजी और तिल छिड़कें।",
      "kontrol": "क्या गड्ढे सतह पर बराबर दूरी पर बने हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ठंडा करें और काटें",
@@ -1932,7 +2003,8 @@
      "kontrol": "कटा हुआ हिस्सा कैमरे में दिखाएं: क्या अंदर अच्छी जाली बनी है?",
      "hedef": "10 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "प्याज और मिर्च भूनें",
      "anlatim": "पतीले में तेल और मक्खन गरम करें। बारीक कटे प्याज को 4-5 मिनट भूनें, कटी मिर्च डालकर 2 मिनट और चलाएं।",
      "kontrol": "क्या प्याज पारदर्शी हो गया है और जल तो नहीं रहा?",
      "hedef": "4-5 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पेस्ट को भूनें",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बीन्स और पानी डालें",
      "anlatim": "बीन्स डालकर मिलाएं। गरम पानी डालें; पानी बीन्स से दो उंगली ऊपर होना चाहिए। नमक अभी न डालें, इससे बीन्स सख्त हो सकती हैं।",
      "kontrol": "क्या पानी बीन्स से दो उंगली ऊपर है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "नमक और गाढ़ापन जांचें",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "दम पर रखें",
@@ -2163,26 +2241,30 @@
      "baslik": "फलियों को साफ करें",
      "anlatim": "किनारों को काट लें और रेशे हों तो निकाल दें। 2-3 टुकड़ों में तोड़ें या लंबाई में दो हिस्सों में काटें, फिर धो लें।",
      "kontrol": "क्या किनारे और रेशे साफ हो गए हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्याज को नरम करें",
      "anlatim": "बर्तन में जैतून का तेल गर्म करें और आधे चांद के आकार में कटे प्याज को बिना रंग बदले 3-4 मिनट तक नरम होने तक भूनें।",
      "kontrol": "क्या प्याज बिना भूरे हुए नरम हो गए हैं?",
      "hedef": "3-4 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "फलियों को भूनें",
      "anlatim": "फलियां डालें और 3-4 मिनट तक चलाएं; उनका रंग चमकदार हरा हो जाना चाहिए।",
      "kontrol": "क्या फलियों का रंग निखर आया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "टमाटर डालें",
      "anlatim": "कद्दूकस किया हुआ टमाटर, चीनी, नमक और गर्म पानी डालें। पानी फलियों को आधा ढकने जितना होना चाहिए, उससे ज्यादा की जरूरत नहीं है।",
      "kontrol": "क्या पानी फलियों के आधे स्तर तक आ रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ठंडा होने दें",
      "anlatim": "फलियां नरम हो जाने पर गैस बंद कर दें। बर्तन का ढक्कन बंद रखकर कमरे के तापमान तक ठंडा होने दें। ऑलिव ऑयल वाले व्यंजन हल्के गर्म या ठंडे ही खाए जाते हैं।",
      "kontrol": "क्या फलियां नरम हैं लेकिन टूटी नहीं हैं? कैमरे में दिखाएं।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "सॉस तैयार करें",
      "anlatim": "ओवन को 200 °C पर प्रीहीट करें। एक बड़े कटोरे में जैतून का तेल, टोमैटो पेस्ट, लहसुन, मसाले और नमक अच्छी तरह मिलाएं।",
-     "kontrol": "क्या सॉस एकसार और चिकना है?"
+     "kontrol": "क्या सॉस एकसार और चिकना है?",
+     "foto": true
     },
     {
      "baslik": "चिकन पर सॉस लगाएं",
      "anlatim": "ड्रमस्टिक्स को पेपर टॉवल से सुखाएं और आधे सॉस में अच्छी तरह लपेट लें।",
      "kontrol": "क्या हर ड्रमस्टिक पर सॉस अच्छी तरह लग गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सब्जियां काटें",
      "anlatim": "आलू को फांकों (वेजेस) में काटें, प्याज और शिमला मिर्च के बड़े टुकड़े करें। बाकी बचे सॉस के साथ इन्हें मिला लें।",
      "kontrol": "क्या आलू के टुकड़े एक जैसी मोटाई के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ट्रे में सजाएं",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "दही तैयार करें",
      "anlatim": "दही को कुटे हुए लहसुन और एक चुटकी नमक के साथ फेंटें, फिर दो प्लेटों में फैलाएं। दही बहुत ठंडा नहीं होना चाहिए; कमरे के तापमान पर हो।",
-     "kontrol": "क्या दही चिकना हो गया है और प्लेटों में फैल गया है?"
+     "kontrol": "क्या दही चिकना हो गया है और प्लेटों में फैल गया है?",
+     "foto": true
     },
     {
      "baslik": "पानी तैयार करें",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "अंडों को कटोरी में फोड़ें",
      "anlatim": "हर अंडे को अलग-अलग छोटी कटोरी में फोड़ें। बारीक छलनी से छानने पर उसका पतला सफेदी वाला हिस्सा अलग हो जाता है, जिससे अंडा बिखरता नहीं है।",
      "kontrol": "क्या जर्दी साबुत है और छिलके का कोई टुकड़ा तो नहीं गिरा?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "अंडे पोच करें",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पानी निकालें और प्लेट में रखें",
      "anlatim": "अंडे को झरनी से निकालें, एक सेकंड के लिए पेपर टॉवल पर रखकर अतिरिक्त पानी सोख लें। फिर इसे दही के ऊपर रखें।",
      "kontrol": "क्या अंडे का पानी प्लेट में तो नहीं बह रहा?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मक्खन गर्म करें",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आटा गूंधें",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आटा फूलने दें",
@@ -2596,7 +2694,8 @@
      "kontrol": "क्या आटा फूलकर दोगुना हो गया है?",
      "hedef": "दोगुना आकार, 45-60 मिनट",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "लोइयां बनाएं",
@@ -2604,7 +2703,8 @@
      "kontrol": "क्या सभी लोइयां एक ही आकार की हैं?",
      "hedef": "10 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "तेल गरम करें",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आकार दें और तलें",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "तेल निकालें और परोसें",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "चाशनी तैयार करें",
      "anlatim": "छोटे सॉसपैन में दूध, पानी और चीनी को चीनी घुलने तक गरम करें। उबाल आने पर आंच एकदम धीमी कर दें ताकि यह गरम रहे।",
-     "kontrol": "क्या चीनी पूरी तरह घुल गई है और चाशनी गरम है?"
+     "kontrol": "क्या चीनी पूरी तरह घुल गई है और चाशनी गरम है?",
+     "foto": true
     },
     {
      "baslik": "चिलगोजे भूनें",
      "anlatim": "चौड़े बर्तन में मक्खन पिघलाएं और चिलगोजे को 1-2 मिनट तक हल्का गुलाबी होने तक भूनें।",
      "kontrol": "क्या चिलगोजे हल्के गुलाबी हो गए हैं और जले तो नहीं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सूजी भूनें",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "चाशनी डालें",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "रस सोखने दें",
      "anlatim": "लगातार चलाते हुए 2-3 मिनट तक पकाएं, जब तक कि हलवा चाशनी को सोख न ले और बर्तन के किनारे छोड़ने न लगे। गैस बंद कर दें।",
      "kontrol": "क्या हलवा बर्तन के किनारे छोड़ रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "दम पर रखें",
@@ -2756,7 +2863,8 @@
      "kontrol": "क्या हलवा एकदम खिला-खिला बना है? कैमरे में दिखाएं।",
      "hedef": "10-15 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "टिन तैयार करें",
      "anlatim": "ओवन को ऊपर-नीचे दोनों रॉड ऑन करके 220 °C पर प्रीहीट करें। बेकिंग पेपर को गीला करके निचोड़ लें और सिलवटों के साथ टिन में बिछाएं; किनारे से 5 सेमी बाहर निकला होना चाहिए।",
      "kontrol": "क्या पेपर ने टिन के तले और किनारों को पूरी तरह ढक लिया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चीज़ और चीनी मिलाएं",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "एक-एक करके अंडे डालें",
      "anlatim": "अंडे एक-एक करके डालें; हर अंडे के बाद बस मिलने तक ही फेंटें। बहुत ज़्यादा झाग न बनाएं।",
      "kontrol": "क्या बैटर चिकना है और बहुत झागदार तो नहीं है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "क्रीम और मैदा मिलाएं",
      "anlatim": "क्रीम डालें। मैदा और वैनिला को छानकर डालें और धीमी गति पर मिलाएं। बैटर पतला और बहने जैसा होगा।",
      "kontrol": "क्या बैटर चिकना और बहने जैसा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ठंडा करें और सेट होने दें",
      "anlatim": "ओवन से निकालें और टिन में ही कमरे के तापमान पर ठंडा होने दें; बीच का हिस्सा थोड़ा धंसेगा, यह बिल्कुल सामान्य है। फिर कम से कम 4 घंटे के लिए फ्रिज में रखें।",
      "kontrol": "क्या केक कमरे के तापमान पर आ गया है? कैमरे में दिखाएं।",
      "hedef": "1-2 घंटे कमरे में, 4 घंटे फ्रिज में",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पुडिंग को ठंडा करें",
      "anlatim": "पुडिंग को एक कटोरे में निकालें और कटोरे को बर्फ के पानी के ऊपर रखें। बीच-बीच में चलाते हुए 15-20 मिनट में पूरी तरह ठंडा कर लें; गरम पुडिंग क्रीम को पिघला देगी।",
      "kontrol": "क्या पुडिंग पूरी तरह ठंडी हो गई है?",
      "hedef": "15-20 मिनट",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "क्रीम फेंटें",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मिलाएं",
      "anlatim": "ठंडी पुडिंग को फेंटकर एकसार कर लें। फेंटी हुई क्रीम को स्पैटुला से 2-3 बार में हल्के हाथों से मिलाएं ताकि इसकी हवा न निकले।",
      "kontrol": "क्या क्रीम हल्की और चिकनी है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "गिलासों में परतें लगाएं",
      "anlatim": "बिस्कुट को एक थैली में डालकर चूरा कर लें। गिलासों में बारी-बारी से बिस्कुट, क्रीम, केले के टुकड़े और फिर से क्रीम डालें। सबसे ऊपर बिस्कुट का चूरा और केला रखें।",
      "kontrol": "क्या परतें ठीक से बनी हैं? एक गिलास कैमरे में दिखाएं।",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ठंडा होने दें",
      "anlatim": "गिलासों को कम से कम 2 घंटे फ्रिज में ठंडा होने दें, फिर ठंडा-ठंडा परोसें।",
      "kontrol": "क्या आपने गिलास फ्रिज में रख दिए हैं?",
-     "hedef": "कम से कम 2 घंटे फ्रिज में"
+     "hedef": "कम से कम 2 घंटे फ्रिज में",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "क्या बैंगन धारियों में छिल गए हैं और अच्छी तरह सूख गए हैं?",
      "hedef": "20 मिनट नमक वाले पानी में",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बैंगन तलें",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "भरावन पकाएं",
      "anlatim": "दूसरे पैन में कटे हुए प्याज को 3-4 मिनट भूनें। कीमा डालें और पानी सूखने तक 5-6 मिनट पकाएं। लहसुन, 2 कटी मिर्च, 1 चम्मच टमाटर का पेस्ट, कटे टमाटर, नमक और काली मिर्च डालें, 3-4 मिनट पकाएं। पार्सले मिलाएं।",
      "kontrol": "क्या कीमे का पानी सूख गया है, भरावन ज्यादा गीला तो नहीं है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बैंगन भरें",
      "anlatim": "ओवन को 190 °C पर प्रीहीट करें। बैंगन को ट्रे में रखें, बीच से लंबाई में चीरा लगाएं और चम्मच से फैलाकर नाव जैसा आकार दें। भरावन भरें, ऊपर टमाटर के टुकड़े और मिर्च रखें।",
      "kontrol": "क्या बैंगन नाव की तरह खुल गए हैं और भरावन बराबर भरा गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस डालें और बेक करें",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "दम पर रखें",
      "anlatim": "ओवन से निकालें और 10 मिनट के लिए रख दें। पुलाव और जाजिक (ककड़ी का रायता) के साथ परोसें।",
      "kontrol": "ट्रे को कैमरे में दिखाएं।",
      "hedef": "10 मिनट",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "प्याज, पेस्ट और टमाटर",
      "anlatim": "कटा हुआ प्याज और मिर्च डालें, 4-5 मिनट भूनें। टमाटर का पेस्ट डालकर 1 मिनट भूनें, फिर कद्दूकस किया हुआ टमाटर डालें।",
      "kontrol": "क्या प्याज नरम हो गया है और पेस्ट की खुशबू आने लगी है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मीट को पकाएं",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बैंगन भूनें",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बैंगन साफ करें",
      "anlatim": "बैंगन को ढक्कन वाले बर्तन में 5 मिनट भाप में रहने दें, फिर छिलके उतार लें। गूदे को नींबू वाले पानी में डालें ताकि काला न पड़े। फिर पानी अच्छी तरह निचोड़ लें और चाकू से बारीक काट लें।",
      "kontrol": "क्या छिलके का कोई टुकड़ा तो नहीं बचा, क्या पानी निचोड़ लिया गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्यूरी (बेएंथी) तैयार करें",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आराम दें, भरावन बनाएं",
      "anlatim": "आटे को क्लिंग फिल्म में लपेटकर 30 मिनट के लिए रख दें। इस बीच, कीमे को प्याज, नमक और काली मिर्च के साथ अच्छी तरह मिला लें।",
      "kontrol": "क्या भरावन का मिश्रण अच्छे से तैयार हो गया है?",
      "hedef": "30 मिनट",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "आटा बेलें",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "काटें और भरें",
      "anlatim": "आटे की शीट को 2x2 सेमी के चौकोर टुकड़ों में काटें। हर टुकड़े के बीच में चने से भी छोटा कीमे का हिस्सा रखें।",
      "kontrol": "क्या चौकोर टुकड़े बराबर हैं और भरावन जरूरत से ज्यादा तो नहीं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पोटली की तरह बंद करें",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "उबालें",
@@ -3511,7 +3648,8 @@
      "kontrol": "एक मांतस चखकर देखें: क्या आटा नरम हो गया है और अंदर से पक गया है?",
      "hedef": "8-10 मिनट",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस के साथ परोसें",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बुलगुर मिलाएं",
      "anlatim": "गैस बंद कर दें। बुलगुर को गर्म दाल में मिला दें और ढक्कन बंद करके 20 मिनट के लिए फूलने दें।",
      "kontrol": "क्या बुलगुर दाल के साथ अच्छी तरह मिल गई है?",
      "hedef": "20 मिनट",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "प्याज भूनें",
      "anlatim": "जैतून के तेल में बारीक कटे प्याज को 5-6 मिनट हल्का गुलाबी होने तक भूनें। पेस्ट (टोमैटो और लाल मिर्च पेस्ट) डालें और 1-2 मिनट और भूनें।",
      "kontrol": "क्या प्याज गुलाबी हो गया है और पेस्ट तेल के साथ अच्छी तरह मिल गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मिश्रण को गूंथें",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आकार दें",
      "anlatim": "हाथ गीले करें। अखरोट के आकार के हिस्से लें और हथेली में दबाकर उंगलियों के निशान वाले लंबे कोफ्ते बनाएं।",
      "kontrol": "क्या सभी कोफ्ते एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "ब्रोथ को गर्म रखें",
      "anlatim": "छोटे पतीले में वेज ब्रोथ को उबालें, फिर धीमी आंच पर गर्म ही रहने दें।",
-     "kontrol": "क्या ब्रोथ गर्म है?"
+     "kontrol": "क्या ब्रोथ गर्म है?",
+     "foto": true
     },
     {
      "baslik": "मशरूम भूनें",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "प्याज और चावल भूनें",
      "anlatim": "उसी पैन में 1 चम्मच मक्खन डालकर बारीक कटे प्याज को 3 मिनट तक नरम करें, फिर लहसुन डालें। चावल डालें और 1-2 मिनट तक भूनें, जब तक कि दाने चमकदार और किनारे हल्के पारदर्शी न दिखने लगें।",
      "kontrol": "क्या चावल के दाने चमकदार और किनारे हल्के पारदर्शी हो गए हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "वाइन को सुखाएं",
      "anlatim": "वाइन डालें और पूरी तरह भाप बनकर उड़ जाने तक चलाते रहें। अगर वाइन नहीं इस्तेमाल कर रहे हैं, तो यह स्टेप छोड़ दें।",
-     "kontrol": "क्या वाइन पूरी तरह सूख चुकी है?"
+     "kontrol": "क्या वाइन पूरी तरह सूख चुकी है?",
+     "foto": true
     },
     {
      "baslik": "करछुल-करछुल करके पकाएं",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "टेक्सचर जांचें",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मक्खन और परमेज़न मिलाएं",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "सॉस तैयार करें",
      "anlatim": "इमली, फिश सॉस, चीनी, चिली फ्लेक्स और 2 चम्मच पानी को तब तक मिलाएँ जब तक चीनी घुल न जाए।",
-     "kontrol": "क्या चीनी घुल गई है? क्या स्वाद खट्टा, मीठा और नमकीन के बीच संतुलित है?"
+     "kontrol": "क्या चीनी घुल गई है? क्या स्वाद खट्टा, मीठा और नमकीन के बीच संतुलित है?",
+     "foto": true
     },
     {
      "baslik": "चिकन को भूनें",
      "anlatim": "पैन को तेज़ आँच पर अच्छी तरह गर्म करें, 2 चम्मच तेल डालें। पतली स्ट्रिप्स में कटे चिकन को 4-5 मिनट चलाते हुए पकाएँ। आखिरी 30 सेकंड में लहसुन डालें।",
      "kontrol": "क्या चिकन हर तरफ से सफेद हो गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "अंडा पकाएँ",
      "anlatim": "चिकन को पैन के एक किनारे कर दें। खाली जगह पर 1 चम्मच तेल डालें और अंडे फोड़ें। 30 सेकंड रुकें, फिर चलाते हुए भुर्जी की तरह पकाएँ।",
      "kontrol": "क्या अंडा जम गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "नूडल्स और सॉस मिलाएँ",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "स्प्राउट्स और मूँगफली डालकर परोसें",
@@ -4119,7 +4273,8 @@
      "kontrol": "क्या चिकन पूरी तरह मैरीनेड से ढक गया है?",
      "hedef": "कम से कम 30 मिनट",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चिकन को भूनें",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "प्याज़, लहसुन, अदरक भूनें",
      "anlatim": "उसी पैन में 2 चम्मच तेल डालें। बारीक कटे प्याज़ को 6-8 मिनट गहरा सुनहरा होने तक भूनें। लहसुन और अदरक डालकर 1 मिनट तक चलाएँ।",
      "kontrol": "क्या प्याज़ गहरा सुनहरा हो गया है और लहसुन जल तो नहीं रहा?",
      "hedef": "6-8 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस पकाएँ",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "चिकन को सॉस में पकाएँ",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -4262,7 +4421,8 @@
      "baslik": "मछली को सुखाएँ",
      "anlatim": "चाकू की उल्टी धार से स्किन को खुरचकर अतिरिक्त नमी निकालें। फ़िले के दोनों हिस्सों को पेपर टॉवल से अच्छी तरह पोंछकर सुखाएँ। स्किन पर 3-4 हल्के कट लगाएँ, ध्यान रहे कि मांस न कटे। नमक छिड़कें।",
      "kontrol": "क्या स्किन बिल्कुल सूखी है और कट सिर्फ स्किन पर ही लगे हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सॉस का बेस रिड्यूस करें",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मक्खन मिलाकर सॉस बाँधें",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पैन गर्म करें",
      "anlatim": "पैन को मध्यम-तेज़ आँच पर गर्म करें, तेल डालें। जब तेल में हल्की तरंगें दिखने लगें, तो यह तैयार है।",
      "kontrol": "क्या तेल में लहरें दिख रही हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "स्किन वाली साइड पकाएँ",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पलटें और समाप्त करें",
      "anlatim": "पलटें और मांस वाली तरफ से 30-60 सेकंड पकाएँ। सबसे मोटे हिस्से का तापमान 60-63 °C होना चाहिए; मछली अपारदर्शी होकर काँटे से आसानी से अलग होनी चाहिए।",
      "kontrol": "क्या मांस अपारदर्शी हो गया है और काँटे से आसानी से अलग हो रहा है?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्लेटिंग करें",
@@ -4406,7 +4571,8 @@
      "kontrol": "क्या कट सिर्फ त्वचा पर ही लगे हैं, मांस तो नहीं कटा?",
      "hedef": "20 मिनट",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ठंडे पैन में त्वचा की चर्बी पिघलाएं",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मांस वाली साइड पकाएं",
      "anlatim": "पलटें और मांस वाली तरफ से 2-3 मिनट तक पकाएं। थर्मामीटर को सबसे मोटे हिस्से में साइड से डालें: 54-57 °C गुलाबी (मीडियम) के लिए, 65 °C और उससे अधिक पूरी तरह पके (वेल-डन) के लिए।",
      "kontrol": "थर्मामीटर पर तापमान कितना दिख रहा है?",
      "hedef": "वांछित °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "रेस्ट करने दें",
      "anlatim": "डक ब्रेस्ट को प्लेट में निकालें और त्वचा को ऊपर रखते हुए 8 मिनट तक रेस्ट करने दें।",
      "kontrol": "क्या डक ब्रेस्ट रेस्ट कर रही है?",
      "hedef": "8 मिनट",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "ऑरेंज सॉस बनाएं",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "स्लाइस करें और प्लेट में सजाएं",
@@ -4552,7 +4722,8 @@
      "baslik": "मोल्ड तैयार करें",
      "anlatim": "ओवन को 200 °C पर प्रीहीट करें। मोल्ड्स को मक्खन से चिकना करें, कोको पाउडर छिड़ककर कोट करें और अतिरिक्त पाउडर झाड़कर निकाल दें।",
      "kontrol": "क्या मोल्ड्स में हर जगह मक्खन और कोको पाउडर लग गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चॉकलेट पिघलाएं",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "अंडे और चीनी को फेंटें",
      "anlatim": "अंडे, अंडे की जर्दी, चीनी और नमक को हल्का रंग और फूला हुआ होने तक 3-4 मिनट तक फेंटें।",
      "kontrol": "क्या मिश्रण हल्के रंग का और गाढ़ा-फूला हुआ हो गया है?",
      "hedef": "3-4 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सबको एक साथ मिलाएं",
      "anlatim": "हल्की गर्म चॉकलेट को अंडे के मिश्रण में मिलाएं। मैदा छानकर डालें और हल्के हाथों से मिलाएं ताकि झाग न बैठे। मोल्ड्स को तीन-चौथाई तक भरें।",
      "kontrol": "क्या बैटर एकसार और चिकना है, क्या मोल्ड्स बराबर भरे हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "मोल्ड से निकालें",
      "anlatim": "1 मिनट रुकें। किनारों पर चाकू घुमाएं, ऊपर प्लेट रखकर पलट दें। आइसक्रीम के साथ तुरंत परोसें।",
      "kontrol": "क्या सूफले साबुत बाहर निकला? बीच से काटकर इसका पिघला हुआ अंदरूनी हिस्सा दिखाएं।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आटा फूलने दें (फर्मेन्ट करें)",
      "anlatim": "हल्के तेल लगे कटोरे में ढककर, किसी गर्म जगह पर 60-90 मिनट के लिए रख दें, जब तक कि यह आकार में दोगुना न हो जाए।",
      "kontrol": "क्या आटा फूलकर दोगुना हो गया है?",
      "hedef": "60-90 मिनट",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "सॉस तैयार करें",
      "anlatim": "टमाटर को कद्दूकस किए लहसुन, नमक, ऑरिगेनो और 1 चम्मच जैतून के तेल के साथ मिलाएं। इसे पकाने की जरूरत नहीं है।",
-     "kontrol": "क्या सॉस बहुत पतली है? अगर पानी ज्यादा हो तो छान लें।"
+     "kontrol": "क्या सॉस बहुत पतली है? अगर पानी ज्यादा हो तो छान लें।",
+     "foto": true
     },
     {
      "baslik": "ओवन और आटा तैयार करें",
      "anlatim": "ओवन को उच्चतम तापमान (250-275 °C) पर चालू करें और ट्रे को अंदर रखकर 20-30 मिनट तक गर्म होने दें। इस दौरान आटे को दो भागों में बांटकर लोई बनाएं और 15 मिनट रेस्ट करने दें।",
      "kontrol": "क्या ओवन और ट्रे कम से कम 20 मिनट से गर्म हो रहे हैं?",
      "hedef": "250-275 °C, 20-30 मिनट",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "आटा फैलाएं",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "टॉपिंग्स डालें",
      "anlatim": "फैले हुए बेस को मैदे लगे पार्चमेंट पेपर पर रखें। 3-4 चम्मच सॉस की पतली परत लगाएं, मोज़ेरेला को तोड़कर ऊपर फैलाएं। सामग्री कम ही रखें: बहुत अधिक टॉपिंग्स पिज़्ज़ा को गीला कर देती हैं।",
      "kontrol": "क्या सॉस की परत पतली है और किनारों तक नहीं फैली है? क्या टॉपिंग्स कम मात्रा में हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "क्या सतह पर झाग बन गया है?",
      "hedef": "5 मिनट",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "आटा गूंथें",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "आटा फूलने दें",
      "anlatim": "ढककर किसी गर्म जगह पर 40-50 मिनट तक रखें, जब तक आटा दोगुना न हो जाए।",
      "kontrol": "क्या आटा फूलकर दोगुना हो गया है?",
      "hedef": "40-50 मिनट",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "स्टफ़िंग तैयार करें",
      "anlatim": "चीज़ को कांटे से मैश करें और बारीक कटे हरे धनिए के साथ मिला लें।",
-     "kontrol": "क्या स्टफ़िंग तैयार है?"
+     "kontrol": "क्या स्टफ़िंग तैयार है?",
+     "foto": true
     },
     {
      "baslik": "आकार दें",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "रेस्ट दें और ऊपर मिश्रण लगाएं",
@@ -4899,7 +5087,8 @@
      "kontrol": "क्या पोआचा थोड़े फूल गए हैं और ऊपर मिश्रण एकसार लग गया है?",
      "hedef": "15-20 मिनट",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -4907,7 +5096,8 @@
      "kontrol": "क्या ऊपर से सुनहरा और नीचे से अच्छी तरह सिक गया है?",
      "hedef": "20-25 मिनट",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "आटा गूंथें",
      "anlatim": "आटे की सामग्री को मिलाएं, और 6-8 मिनट तक एक चिकना और नरम आटा बनने तक गूंथें।",
      "kontrol": "क्या आटा चिकना और नरम है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "लोइयां बनाएं और रेस्ट दें",
@@ -5061,7 +5252,8 @@
      "kontrol": "क्या लोइयां बराबर आकार की हैं?",
      "hedef": "30 मिनट",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "टॉपिंग तैयार करें",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "अवन गरम करें",
      "anlatim": "अवन को उच्चतम तापमान (250-275 °C) पर चालू करें और ट्रे को अंदर रखकर 20 मिनट तक गरम होने दें।",
      "kontrol": "क्या अवन और ट्रे अच्छी तरह गरम हो रहे हैं?",
      "hedef": "250-275 °C, 20 मिनट",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "आटा बेलें",
      "anlatim": "आटे वाली सतह पर लोई को बेलन से 2 मिमी मोटाई और 25 सेमी के अंडाकार आकार में बेलें।",
      "kontrol": "क्या आटा पतला और सब जगह से बराबर है?",
      "hedef": "2 मिमी",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "टॉपिंग फैलाएं",
      "anlatim": "बेले हुए आटे को पार्चमेंट पेपर पर रखें। 2-3 बड़े चम्मच कीमे का मिश्रण गीले हाथों से या चम्मच के पिछले हिस्से से किनारों तक पतली परत में फैलाएं।",
      "kontrol": "क्या टॉपिंग पतली और किनारों तक एकसार फैली है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "पानी उबालें",
      "anlatim": "एक बड़े बर्तन में खूब सारा पानी उबालें और उसमें अच्छी तरह नमक डालें।",
      "kontrol": "क्या पानी में तेज़ उबाल आ रहा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पास्ता उबालें",
      "anlatim": "स्पेगेटी को पैकेट पर लिखे समय से 2 मिनट कम उबालें। छानने से पहले 1 कप पास्ता का पानी अलग निकाल लें।",
      "kontrol": "क्या आपने पास्ता का पानी अलग निकाल कर रख लिया है?",
      "hedef": "पैकेट का समय - 2 मिनट",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "लहसुन को तेल में पकाएं",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "सॉस को इमल्सीफाई करें",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -5302,7 +5503,8 @@
      "baslik": "चिकन काटें",
      "anlatim": "चिकन को छोटे क्यूब्स में काटें, पेपर टॉवल से थपथपाकर सुखाएं।",
      "kontrol": "क्या सारे टुकड़े एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चिकन को सीयर करें",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "सब्जियां डालें",
      "anlatim": "आंच को मध्यम कर दें। आधे चांद के आकार में कटे प्याज और मिर्च डालें, 4-5 मिनट तक नरम होने तक चलाएं। लहसुन डालें।",
      "kontrol": "क्या प्याज और मिर्च नरम हो गए हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "टमाटर डालें",
      "anlatim": "बारीक कटे टमाटर, मक्खन और मसाले डालें। टमाटर गलने और सॉस गाढ़ा होने तक 5-6 मिनट तक पकाएं।",
      "kontrol": "क्या सॉस गाढ़ा हो गया है?",
      "hedef": "5-6 मिनट",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -5445,19 +5651,22 @@
      "baslik": "खीरे को कुचलें",
      "anlatim": "खीरे को चाकू के चपटे हिस्से या बेलन से हल्के से मारकर दरारें बनाएं, फिर बाइट-साइज टुकड़ों में काट लें। कुचली हुई सतह सॉस को बेहतर सोखती है।",
      "kontrol": "क्या खीरे दरक गए हैं और टुकड़े एक समान हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "अतिरिक्त पानी निकालें",
      "anlatim": "नमक के साथ मिलाएं, छलनी में 5 मिनट के लिए छोड़ दें और निकला हुआ पानी फेंक दें।",
      "kontrol": "क्या खीरे ने पानी छोड़ दिया?",
      "hedef": "5 मिनट",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "सॉस तैयार करें",
      "anlatim": "कटोरे में कुचला हुआ लहसुन, सोया सॉस, सिरका, तिल का तेल, चीनी और कुटी हुई लाल मिर्च मिलाकर फेंटें।",
-     "kontrol": "क्या चीनी घुल गई है?"
+     "kontrol": "क्या चीनी घुल गई है?",
+     "foto": true
     },
     {
      "baslik": "मिलाएं और परोसें",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "गूंधें",
      "anlatim": "जैतून का तेल, अनार का शीरा, नींबू का रस, नमक और मसाले डालें। 3-4 मिनट तक अच्छी तरह गूंधें ताकि पेस्ट हर दाने पर लग जाए।",
      "kontrol": "क्या बुलगुर का रंग हर तरफ एक जैसा हो गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सब्जियां काटें",
      "anlatim": "हरा प्याज, पार्सले और पुदीने को बारीक काट लें। टमाटर और खीरे को छोटे क्यूब्स में काटें।",
      "kontrol": "क्या हरी जड़ी-बूटियां बारीक कटी हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मिलाएं और चखें",
      "anlatim": "सब कुछ बुलगुर में डालकर हल्के हाथों से मिलाएं। चखकर देखें, खटास और नमक संतुलित करें।",
-     "kontrol": "क्या आपने चखा, क्या खट्टा और नमक एकदम सही है?"
+     "kontrol": "क्या आपने चखा, क्या खट्टा और नमक एकदम सही है?",
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -5736,13 +5949,15 @@
      "baslik": "चनों को सुखाएं",
      "anlatim": "ओवन को 210 °C पर पहले से गरम करें। चनों का पानी छान लें और पेपर टॉवल से अच्छी तरह सुखा लें; इनका कुरकुरा होना इसी पर निर्भर करता है। अलग हुए छिलकों को हटा दें।",
      "kontrol": "क्या चने बिल्कुल सूखे हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "सब्ज़ियों को काटें",
      "anlatim": "आलू और गाजर को 2 सेमी के क्यूब्स में, प्याज को मोटे टुकड़ों में और ज़ुकिनी को आधे चांद के आकार में काटें। सख्त सब्ज़ियों के टुकड़े थोड़े छोटे रखें।",
      "kontrol": "क्या टुकड़े लगभग एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मसाला लगाएं और फैलाएं",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "बेक करें",
@@ -5759,7 +5975,8 @@
      "kontrol": "क्या किनारे सुनहरे हो गए हैं और आलू नरम हो गए हैं?",
      "hedef": "30-35 मिनट, बीच में एक बार चलाएं",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ताहिनी सॉस बनाएं",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "परोसें",
@@ -5867,13 +6085,15 @@
      "baslik": "ब्रोकली को काटें",
      "anlatim": "ब्रोकली को छोटे टुकड़ों (फ्लोरेट्स) में अलग करें। डंठल का सख्त छिलका छीलें और उसे भी काट लें; वह भी सूप में जाएगा।",
      "kontrol": "क्या डंठल छिल गया है और टुकड़े एक ही आकार के हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्याज को नरम करें",
      "anlatim": "पतीले में मक्खन और तेल गरम करें, कटे हुए प्याज को बिना रंग बदले 4 मिनट तक नरम होने तक भूनें। कटे हुए आलू डालें और 1 मिनट तक चलाएं।",
      "kontrol": "क्या प्याज पारदर्शी हो गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पकाएं",
@@ -5881,7 +6101,8 @@
      "kontrol": "क्या ब्रोकली का डंठल चाकू से आसानी से चुभ रहा है और रंग अभी भी हरा है?",
      "hedef": "12-15 मिनट",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ब्लेंड करें",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "स्वाद संतुलित करें",
      "anlatim": "नमक, काली मिर्च और जायफल पाउडर डालकर मिलाएं। 2 मिनट तक गरम करें लेकिन उबालें नहीं; दूध फट सकता है। नींबू के साथ परोसें।",
-     "kontrol": "क्या आपने चखकर देखा, नमक ठीक है?"
+     "kontrol": "क्या आपने चखकर देखा, नमक ठीक है?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "क्या त्वचा पूरी तरह सूखी है?",
      "hedef": "30 मिनट",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "हर्ब बटर तैयार करें",
      "anlatim": "मक्खन को पिसे हुए लहसुन, बारीक कटे हर्ब्स, कद्दूकस किए नींबू के छिलके (ज़ेस्ट), लाल मिर्च पाउडर और थोड़े नमक के साथ मिलाएं।",
-     "kontrol": "क्या मक्खन नरम है और अच्छी तरह मिल गया है?"
+     "kontrol": "क्या मक्खन नरम है और अच्छी तरह मिल गया है?",
+     "foto": true
     },
     {
      "baslik": "त्वचा के नीचे लगाएं",
      "anlatim": "अपनी उंगलियों से ब्रेस्ट की त्वचा को बिना फाड़े मांस से धीरे-धीरे अलग करें। आधा मक्खन त्वचा के नीचे लगाएं और बाकी बाहर की तरफ मलें। पूरे चिकन पर नमक और काली मिर्च लगाएं। नींबू को आधा काटकर अंदर भरें और पैरों को धागे से बांधें।",
      "kontrol": "क्या त्वचा फटी तो नहीं और मक्खन समान रूप से लग गया है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ट्रे तैयार करें",
      "anlatim": "ओवन को 200 °C पर पहले से गरम करें। आलू और प्याज को जैतून के तेल और नमक के साथ ट्रे में फैलाएं। चिकन को ब्रेस्ट साइड ऊपर रखते हुए बीच में रखें। ट्रे में पानी डालें।",
      "kontrol": "क्या चिकन सब्ज़ियों के ऊपर और बीच में रखा है?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "रोस्ट करें",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पकने की जांच करें",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "रेस्ट करने दें और काटें",
@@ -6056,7 +6285,8 @@
      "kontrol": "ब्रेस्ट का कटा हुआ हिस्सा कैमरे को दिखाएं: क्या यह जूसी है?",
      "hedef": "15 मिनट",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "क्या धोने का पानी बिल्कुल साफ हो गया?",
      "hedef": "20 मिनट",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चिलगोज़ा भूनें",
      "anlatim": "पतीले में मक्खन और तेल गर्म करें, चिलगोज़े को 1-2 मिनट हल्का सुनहरा होने तक भूनें।",
      "kontrol": "क्या चिलगोज़ा हल्का सुनहरा हो गया, जला तो नहीं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "प्याज़ भूनें",
      "anlatim": "बारीक कटा प्याज़ डालें और नरम होकर हल्का गुलाबी होने तक 5 मिनट भूनें।",
      "kontrol": "क्या प्याज़ हल्का गुलाबी हो गया?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चावल भूनें",
      "anlatim": "छाना हुआ चावल डालें। 3-4 मिनट तक भूनें, जब तक कि दाने पारदर्शी न दिखने लगें और अलग-अलग न होने लगें।",
      "kontrol": "क्या दाने पारदर्शी हो गए हैं और आपस में चिपक तो नहीं रहे?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "मसाले और पानी डालें",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "दम दें",
@@ -6203,7 +6438,8 @@
      "kontrol": "क्या पुलाव खिला-खिला बना है? कैमरे में दिखाएं।",
      "hedef": "15 मिनट",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "भरावन तैयार करें",
      "anlatim": "आधे ज़ैतून के तेल में चिलगोज़े को 1 मिनट भूनें, फिर बारीक कटा प्याज़ डालकर 8-10 मिनट नरम होने तक पकाएं। धुले चावल डालकर 3 मिनट चलाएं। किशमिश, मसाले, चीनी, नमक और 1 कप गर्म पानी डालें; धीमी आंच पर पानी सूखने तक 8-10 मिनट पकाएं। आंच से उतारें, हरी जड़ी-बूटियां मिलाएं और ठंडा होने दें।",
      "kontrol": "क्या चावल ने पानी सोख लिया है और अभी भी अधपका (हल्का कड़ा) है?",
      "hedef": "अधपका",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "रोल बनाएं",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "पतीले में सजाएं",
      "anlatim": "पतीले के तले में फटे हुए पत्ते बिछा दें। रोल्स को उनके मुड़े हुए सिरे नीचे रखते हुए गोल घेरे में सटा-सटाकर लगाएं। ऊपर से बचा हुआ ज़ैतून का तेल और नींबू का रस छिड़कें, फिर नींबू के स्लाइस रखें।",
      "kontrol": "क्या रोल्स आपस में सटे हुए हैं और मुड़े हुए हिस्से नीचे हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "पकाएं",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ठंडा करें",
      "anlatim": "गैस से उतारें, प्लेट लगे रहने दें और पतीले में ही ठंडा होने दें। ठंडा ही परोसें।",
      "kontrol": "रोल्स को प्लेट में सजाकर कैमरे में दिखाएं।",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "श्रीफल काटें",
      "anlatim": "श्रीफल के रोएं पोंछकर धो लें। छिलका उतारें, बीज वाला कड़ा हिस्सा निकालें; बीजों को मलमल के कपड़े में बांध लें। फल को माचिस की तीली जैसा पतला काटें या मोटा कद्दूकस कर लें। काला पड़ने से बचाने के लिए नींबू वाले पानी में डालते जाएं।",
      "kontrol": "क्या श्रीफल के टुकड़े पतले और एक बराबर कटे हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चीनी के साथ उबालें",
      "anlatim": "छाना हुआ श्रीफल, पानी, चीनी और बीजों की पोटली को चौड़े पतीले में डालें। मध्यम आंच पर चीनी घुलने तक चलाएं। उबाल आने पर ऊपर आया झाग निकाल दें।",
      "kontrol": "क्या चीनी घुल गई और आपने झाग हटा दिया?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "धीमी आंच पर पकाएं",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "जार तैयार करें",
      "anlatim": "मुरब्बा पकते समय जार को गर्म साबुन वाले पानी से धोएं। गीले जार को 120 °C ओवन में 15 मिनट के लिए रखें; ढक्कनों को 5 मिनट तक उबालें।",
      "kontrol": "क्या जार कीटाणुरहित (स्टरलाइज़) हो गए हैं?",
      "hedef": "15 मिनट",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "गाढ़ापन जांचें",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "जार में भरें",
      "anlatim": "गर्म मुरब्बे को गर्म जार में ऊपर से 1 सेमी खाली रखते हुए भरें। जार के किनारों को साफ कपड़े से पोंछें, ढक्कन कसकर बंद करें, उल्टा करके ठंडा होने के लिए रख दें।",
      "kontrol": "क्या जार के मुंह साफ हैं और ढक्कन कसकर बंद हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "संतरे काटें",
      "anlatim": "संतरे को गुनगुने पानी में ब्रश से रगड़कर धो लें। बिना छिलका उतारे चार टुकड़ों में काटें और पतली पट्टियों में स्लाइस करें। बीजों को मलमल के कपड़े में बांध लें।",
      "kontrol": "क्या टुकड़े पतले हैं और बीज अलग कर लिए गए हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "कड़वाहट निकालें",
@@ -6545,7 +6794,8 @@
      "kontrol": "क्या आपने पानी तीन बार बदला और क्या छिलके नरम हो गए हैं?",
      "hedef": "3 बार 10 मिनट",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "चीनी के साथ पकाएं",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "जार तैयार करें",
      "anlatim": "मुरब्बा पकने के दौरान जार को गर्म साबुन वाले पानी से धोएं। गीले जार को 120 °C पर ओवन में 15 मिनट रखें; ढक्कनों को 5 मिनट तक उबालें।",
      "kontrol": "क्या जार स्टरलाइज़ हो गए हैं?",
      "hedef": "15 मिनट",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "गाढ़ेपन की जांच करें",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "जार में भरें",
      "anlatim": "गर्म मुरब्बे को गर्म जार में ऊपर से 1 सेमी खाली रखते हुए भरें। किनारों को पोंछें, ढक्कन कसकर बंद करें, उल्टा करके ठंडा होने दें।",
      "kontrol": "क्या जार के किनारे साफ हैं और ढक्कन कसकर बंद हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "जार तैयार करें",
      "anlatim": "जार को गर्म साबुन वाले पानी से धोएं, उबलते पानी से खंगालें और सूखने दें।",
-     "kontrol": "जार साफ़ और सूखा है?"
+     "kontrol": "जार साफ़ और सूखा है?",
+     "foto": true
     },
     {
      "baslik": "पत्तागोभी काटें",
      "anlatim": "बाहरी पत्तों में से दो को अलग रख लें, बाद में ऊपर से ढकने के लिए बचाएं। पत्तागोभी को चार हिस्सों में काटें, बीच का कड़ा डंठल निकालें और 2-3 सेमी चौड़ी पट्टियों में काट लें। गाजर को गोल टुकड़ों में काटें, लहसुन की कलियां छील लें।",
      "kontrol": "कड़ा डंठल निकाल दिया, पट्टियां एक समान कटी हैं?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "नमकीन पानी तैयार करें",
      "anlatim": "उबले और ठंडे हुए पानी में सेंधा नमक, सिरका और चीनी डालें; नमक घुलने तक मिलाएं। आयोडीन युक्त नमक का उपयोग न करें; यह अचार को नरम कर देता है।",
-     "kontrol": "नमक पूरी तरह घुल गया?"
+     "kontrol": "नमक पूरी तरह घुल गया?",
+     "foto": true
     },
     {
      "baslik": "जार में दबाकर भरें",
      "anlatim": "पत्तागोभी, गाजर, लहसुन और चुकंदर को परत-दर-परत, बीच में बिल्कुल जगह न छोड़ते हुए दबा-दबाकर जार में भरें।",
      "kontrol": "जार कसकर भरा है, कोई खाली जगह तो नहीं बची?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "नमकीन पानी डालें",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "फर्मेंट होने दें",
      "anlatim": "ढक्कन को ढीला बंद करें। 18-22 °C वाली किसी अंधेरी जगह पर 10-15 दिनों के लिए रख दें। शुरुआती दिनों में अगर गैस बने, तो ढक्कन को थोड़ी देर खोलकर फिर बंद कर दें। स्वाद खट्टा हो जाने पर फ्रिज में रख दें।",
      "kontrol": "जार को किसी ठंडी और अंधेरी जगह पर रख दिया?",
-     "hedef": "10-15 दिन"
+     "hedef": "10-15 दिन",
+     "foto": true
     }
    ],
    "guvenlik": [

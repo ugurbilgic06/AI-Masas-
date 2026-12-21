@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคี่ยวมะเขือเทศ",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ไข่",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -278,13 +281,15 @@
      "baslik": "ล้างถั่วเลนทิล",
      "anlatim": "ล้างถั่วเลนทิลผ่านกระชอนจนน้ำใส ระหว่างล้างให้สังเกตและเก็บเศษกรวดออกด้วย",
      "kontrol": "น้ำล้างใสแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "หั่นผัก",
      "anlatim": "หั่นหอมใหญ่ แครอท และมันฝรั่งเป็นชิ้นหยาบๆ ไม่ต้องกังวลเรื่องรูปทรงเพราะจะต้องนำไปปั่น แต่ควรหั่นให้ชิ้นขนาดใกล้เคียงกัน",
      "kontrol": "ชิ้นผักมีขนาดใกล้เคียงกันแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ต้มด้วยไฟอ่อน",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปั่นให้เนียน",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปรุงรส",
      "anlatim": "ปรุงรสด้วยเกลือ พริกไทยดำ และยี่หร่าป่นตามชอบ หากต้องการ สามารถละลายเนยในกระทะแล้วใส่พริกป่นตุรกีลงไปผัดจนหอม นำมาราดด้านบนได้ เสิร์ฟพร้อมเลมอนฝาน",
-     "kontrol": "ชิมรสดูหรือยัง เค็มพอดียังเอ่ย?"
+     "kontrol": "ชิมรสดูหรือยัง เค็มพอดียังเอ่ย?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "วอร์มเตาอบ",
      "anlatim": "วอร์มเตาอบที่อุณหภูมิ 200 °C (หากใช้ระบบพัดลมให้ตั้งที่ 190 °C) รองกระดาษไขบนถาดอบ",
      "kontrol": "เปิดเตาอบและเตรียมถาดอบพร้อมแล้วใช่ไหม?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "เตรียมปลา",
      "anlatim": "ล้างปลาด้วยน้ำเย็น แล้วใช้กระดาษอเนกประสงค์ซับให้แห้งสนิท โรยเกลือ พริกไทยดำ และไทม์แห้งลงบนเนื้อปลาด้านใน",
      "kontrol": "ปลาแห้งดีแล้วใช่ไหม? ทำความสะอาดเยื่อด้านในและคราบเลือดออกหมดแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดเรียงผักรองปลา",
      "anlatim": "เรียงหอมใหญ่ลงบนถาดอบ ราดน้ำมันมะกอกให้ทั่ว วางปลาลงไปโดยให้ด้านหนังคว่ำลง จากนั้นวางมะเขือเทศและพริกแทรกไว้ระหว่างชิ้นปลา",
      "kontrol": "ชิ้นปลาไม่ทับซ้อนกันและมีระยะห่างพอเหมาะใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "นำเข้าเตาอบ",
      "anlatim": "วางถาดอบไว้ที่ชั้นกลางของเตาอบ แล้วอบเป็นเวลา 20 นาที",
      "kontrol": "ถาดอบอยู่ชั้นกลางของเตาแล้วใช่ไหม?",
      "hedef": "20-25 นาที",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "เช็กความสุก",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -548,7 +562,8 @@
     {
      "baslik": "ผสมของแห้ง",
      "anlatim": "ผสมแป้ง น้ำตาล ผงฟู และเกลือลงในชามผสมให้เข้ากัน",
-     "kontrol": "ไม่มีเม็ดแป้งจับตัวเป็นก้อนแล้วใช่ไหม?"
+     "kontrol": "ไม่มีเม็ดแป้งจับตัวเป็นก้อนแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "เตรียมแป้งแพนเค้ก",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักแป้ง",
      "anlatim": "พักแป้งไว้ 5 นาที ระหว่างนี้ตั้งกระทะบนไฟกลางค่อนอ่อนให้อุ่น",
      "kontrol": "กระทะอยู่บนเตาและใช้ไฟกลางค่อนอ่อนแล้วใช่ไหม?",
      "hedef": "5 นาที",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "หยอดแพนเค้กชิ้นแรก",
@@ -584,7 +601,8 @@
      "baslik": "ทอดอีกด้าน",
      "anlatim": "หลังจากกลับด้านแล้ว ทอดต่ออีก 1 นาที แล้วตักขึ้นใส่จาน ทำต่อแบบเดิมกับแป้งที่เหลือ",
      "kontrol": "ทั้งสองด้านเป็นสีเหลืองทองสวยแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -669,14 +687,16 @@
      "baslik": "เตรียมกะหล่ำดอก",
      "anlatim": "เด็ดใบออกแล้วหั่นเป็นช่อๆ ดอกใหญ่ให้ผ่าครึ่ง เพื่อให้ทุกชิ้นมีขนาดใกล้เคียงกัน ล้างน้ำแล้วสะเด็ดน้ำให้แห้ง",
      "kontrol": "ชิ้นกะหล่ำดอกขนาดพอๆ กันแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่",
      "anlatim": "หั่นหอมใหญ่เป็นลูกเต๋า นำไปผัดกับน้ำมันมะกอกในหม้อด้วยไฟกลางประมาณ 4-5 นาทีจนเริ่มใสและนิ่ม",
      "kontrol": "หอมใหญ่นิ่มและใสขึ้นแล้ว ไม่ไหม้ใช่ไหม?",
      "hedef": "4-5 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดมะเขือเทศเข้มข้น",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ผัก",
      "anlatim": "ใส่กะหล่ำดอกและมันฝรั่งหั่นเต๋าลงไป ผัดให้เข้ากัน 2 นาที จากนั้นใส่เกลือ พริกไทยดำ และพริกป่นตุรกี",
      "kontrol": "ซอสมะเขือเทศเคลือบผักทั่วดีแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวด้วยไฟอ่อน",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เช็กความสุก",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "น้ำแห้งลงและข้าวนุ่มแล้วใช่ไหม?",
      "hedef": "10 นาที",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เติมนม",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคี่ยวด้วยไฟอ่อน",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่น้ำตาล",
      "anlatim": "ใส่น้ำตาลทรายลงไป คนให้เข้ากันแล้วเคี่ยวต่ออีก 5 นาที",
-     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม?"
+     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "ปรับความข้น",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตักใส่ถ้วย",
      "anlatim": "ใส่วานิลลาลงไป แล้วยกลงจากเตา ตักแบ่งใส่ถ้วย พักไว้ให้เย็นที่อุณหภูมิห้อง แล้วนำไปแช่ตู้เย็น โรยหน้าด้วยผงอบเชยก่อนเสิร์ฟ",
-     "kontrol": "โชว์ถ้วยขนมให้กล้องดูหน่อย"
+     "kontrol": "โชว์ถ้วยขนมให้กล้องดูหน่อย",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "ต้มน้ำ",
      "anlatim": "ต้มน้ำในหม้อใบใหญ่ให้เดือดแล้วใส่เกลือ",
      "kontrol": "น้ำเดือดพล่านแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ตีซอส",
      "anlatim": "ตีไข่แดง ไข่ไก่ทั้งฟอง และชีสส่วนใหญ่ในชามผสมเข้าด้วยกัน โรยพริกไทยดำบดสดลงไปเยอะๆ",
      "kontrol": "ข้นเนียนเหมือนเนื้อครีมแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทอดเนื้อรมควัน",
      "anlatim": "หั่นเนื้อรมควันเป็นเส้น ใส่ลงในกระทะที่ยังไม่ร้อน เปิดไฟกลาง ทอดประมาณ 4-5 นาทีจนน้ำมันเริ่มออกและขอบกรอบ จากนั้นปิดเตา",
      "kontrol": "ขอบกรอบดีและไม่ไหม้ใช่ไหม?",
      "hedef": "4-5 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ลวกเส้นพาสต้า",
      "anlatim": "ต้มเส้นสปาเกตตีให้น้อยกว่าเวลาที่ระบุบนซอง 1 นาที ก่อนเทน้ำทิ้ง ให้ตักน้ำต้มเส้นแยกไว้ 1 ถ้วย",
      "kontrol": "เก็บน้ำต้มเส้นแยกไว้แล้วหรือยัง?",
      "hedef": "เวลาบนซอง - 1 นาที",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "คลุกเคล้าซอส",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -1035,13 +1070,15 @@
      "kontrol": "ผิวเนื้อแห้งสนิทดีหรือยัง?",
      "hedef": "อย่างน้อย 20 นาที",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ตั้งกระทะให้ร้อนจัด",
      "anlatim": "ตั้งกระทะด้วยไฟแรงจนร้อนจัด ใส่น้ำมันลงไป เมื่อน้ำมันเริ่มเป็นคลื่นและมีควันบางๆ ลอยขึ้นมา แสดงว่าพร้อมแล้ว",
      "kontrol": "น้ำมันเป็นคลื่นและมีควันบางๆ ลอยขึ้นมาแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เซียร์เนื้อ",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "อาบเนย",
      "anlatim": "หรี่ไฟลงเป็นไฟกลาง ใส่เนย กระเทียม และโรสแมรี่ เอียงกระทะเล็กน้อย ใช้ช้อนตักเนยที่เป็นฟองราดบนชิ้นเนื้ออย่างต่อเนื่องประมาณ 1-2 นาที",
      "kontrol": "เนยขึ้นฟองดีและไม่ไหม้ใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "วัดอุณหภูมิ",
      "anlatim": "เสียบเทอร์โมมิเตอร์เข้าทางด้านข้างตรงจุดที่หนาที่สุดของเนื้อ มีเดียมแรร์ 52-55 °C, มีเดียม 57-60 °C, เวลดัน 63 °C ขึ้นไป เมื่อได้อุณหภูมิที่ต้องการ ให้นำขึ้นจากกระทะทันที",
      "kontrol": "เทอร์โมมิเตอร์แสดงอุณหภูมิเท่าไหร่?",
      "hedef": "°C ที่ต้องการ",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "พักเนื้อแล้วหั่น",
@@ -1073,7 +1113,8 @@
      "kontrol": "โชว์รอยตัดหน้ากล้องหน่อย!",
      "hedef": "5 นาที",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "พักกาแฟให้เย็น",
      "anlatim": "ชงกาแฟแล้วพักไว้จนเย็นสนิท กาแฟร้อนจะทำให้บิสกิตเละและแตกตัว",
-     "kontrol": "กาแฟเย็นสนิทแล้วหรือยัง?"
+     "kontrol": "กาแฟเย็นสนิทแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "ตีวิปครีม",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผสมมาสคาร์โปเน",
      "anlatim": "ใส่มาสคาร์โปเนและน้ำตาลไอซิ่งลงในชามผสมอีกใบ ใช้ไม้พายคนจนเนียนเป็นเนื้อเดียวกัน จากนั้นแบ่งวิปครีมที่ตีไว้ใส่ลงไป 2 รอบ ตะล่อมเบามือเพื่อไม่ให้ฟองอากาศยุบตัว",
      "kontrol": "เนื้อครีมเนียนนุ่มและบางเบาดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จุ่มบิสกิต",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ประกอบชั้น",
      "anlatim": "ตักครีมปาดทับด้านบน ตามด้วยชั้นบิสกิตอีกชั้น แล้วปิดท้ายด้วยชั้นครีมด้านบนสุด",
      "kontrol": "ชั้นเลเยอร์เรียงตัวสวยงามดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "แช่เย็นพักไว้",
      "anlatim": "แช่ตู้เย็นไว้อย่างน้อย 4 ชั่วโมง ก่อนเสิร์ฟให้ร่อนผงโกโก้โรยหน้าผ่านกระชอน",
-     "kontrol": "โชว์แก้วขนมหน้ากล้องหน่อย!"
+     "kontrol": "โชว์แก้วขนมหน้ากล้องหน่อย!",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "วอร์มเตาอบที่ 170 °C ตีไข่ไก่กับน้ำตาลทราย 4-5 นาทีจนสีจางลงและฟูเป็นฟองละเอียด",
      "kontrol": "ส่วนผสมสีจางลงและขึ้นฟูดีไหม?",
      "hedef": "4-5 นาที สีจางลง",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผสมเนื้อเค้กให้เสร็จ",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "อบเค้ก",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "กวนคัสตาร์ดพุดดิ้ง",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พรมเค้กแล้วราดคัสตาร์ด",
      "anlatim": "วางเค้กอุ่นๆ ไว้ในถาดอบ ใช้ช้อนตักนมเย็นราดให้ทั่วเสมอกัน จากนั้นเทคัสตาร์ดร้อนๆ ทับลงไปทันทีแล้วใช้พายปาดให้เรียบ",
      "kontrol": "เค้กชุ่มทั่วถึง และคัสตาร์ดเรียบเนียนไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทำกานาช",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ราดกานาชแล้วพักให้เซ็ตตัว",
@@ -1593,12 +1646,14 @@
      "baslik": "หั่นไก่และคลุกแป้ง",
      "anlatim": "หั่นไก่เป็นชิ้นเต๋าขนาด 2-3 ซม. ซับให้แห้งด้วยกระดาษอเนกประสงค์ คลุกเคล้ากับเกลือ พริกไทย และแป้งข้าวโพดจนแป้งเคลือบชิ้นไก่บางๆ ทั่วทุกชิ้น",
      "kontrol": "แป้งเคลือบทั่วทุกชิ้นบางๆ สม่ำเสมอดี และไม่มีแป้งแห้งจับตัวเป็นก้อนใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผสมซอส",
      "anlatim": "ผสมน้ำผึ้ง ซีอิ๊วขาว น้ำส้มสายชู กระเทียม และน้ำเปล่าลงในชาม",
-     "kontrol": "น้ำผึ้งละลายหมด และซอสเข้ากันดีไหม?"
+     "kontrol": "น้ำผึ้งละลายหมด และซอสเข้ากันดีไหม?",
+     "foto": true
     },
     {
      "baslik": "ทอดไก่",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เช็กความสุก",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคลือบด้วยซอส",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "โรยงาแล้วเสิร์ฟ",
@@ -1733,7 +1791,8 @@
      "kontrol": "ข้าวนุ่มดีแล้วและไม่เละเป็นโจ๊กใช่ไหม?",
      "hedef": "10-12 นาที",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดเนื้อบดครึ่งหนึ่ง",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "นวดส่วนผสม",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปั้นเป็นชิ้น",
      "anlatim": "ชโลมมือด้วยน้ำเล็กน้อย ปั้นชิ้นเนื้อขนาดประมาณไข่ไก่ ทำเป็นทรงรีและแบนเล็กน้อย หนาประมาณ 2 ซม.",
      "kontrol": "ชิ้นเคอฟเตมีขนาดและความหนาเท่าๆ กันดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "คลุกแป้งและชุบไข่",
      "anlatim": "ตีไข่ไก่ 2 ฟองที่เหลือกับเกลือเล็กน้อย นำเคอฟเตไปคลุกแป้งบางๆ จากนั้นชุบไข่ให้ทั่ว แล้วสะเด็ดส่วนเกินออก",
      "kontrol": "เคลือบแป้งและไข่บางเสมอกันดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทอด",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตรวจเช็กความสุก",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผสมแป้ง",
      "anlatim": "ใส่แป้งสาลี เกลือ และน้ำมันมะกอก 2 ช้อนโต๊ะ ใช้ช้อนคนจนไม่เห็นผงแป้งแห้ง ไม่ต้องนวด แป้งจะเหนียวและนุ่ม",
      "kontrol": "มีผงแป้งแห้งเหลืออยู่ไหม? โดเหนียวและนุ่มดีใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "พักแป้งให้ขึ้นฟู",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "แผ่แป้งลงถาด",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใช้นิ้วกดให้เป็นรอยบุ๋ม",
      "anlatim": "จุ่มปลายนิ้วลงในน้ำมัน แล้วกดลงบนแป้งให้ทั่วจนถึงก้นถาด ราดน้ำมันส่วนที่เหลือลงไป แล้วโรยเม็ดนิกเกลลาและงาขาว",
      "kontrol": "รอยบุ๋มกระจายทั่วเสมอกันดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบ",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้เย็นและตัดแบ่ง",
@@ -1932,7 +2003,8 @@
      "kontrol": "โชว์รอยตัดให้กล้องดู: เนื้อในมีโพรงอากาศโปร่งสวยไหม?",
      "hedef": "10 นาที",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผัดหอมหัวใหญ่และพริก",
      "anlatim": "ตั้งน้ำมันและเนยในหม้อ ผัดหอมหัวใหญ่หั่นเต๋าประมาณ 4-5 นาที จากนั้นใส่พริกลงไปผัดต่ออีก 2 นาที",
      "kontrol": "หอมหัวใหญ่ใสและนิ่มลงแล้ว ไม่ไหม้ใช่ไหม?",
      "hedef": "4-5 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดซอสพริกและมะเขือเทศเข้มข้น",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ถั่วและเติมน้ำ",
      "anlatim": "ใส่ถั่วขาวลงไปคนให้เข้ากัน เติมน้ำร้อนให้ท่วมระดับถั่วประมาณ 2 ข้อนิ้วมือ อย่าเพิ่งใส่เกลือตอนนี้เพราะจะทำให้ถั่วสุกยากและกระด้าง",
      "kontrol": "น้ำท่วมสูงกว่าถั่วประมาณ 2 ข้อนิ้วมือไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวด้วยไฟอ่อน",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปรุงรสและปรับความข้น",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้เข้าเนื้อ",
@@ -2163,26 +2241,30 @@
      "baslik": "เตรียมถั่วแขก",
      "anlatim": "ตัดหัวท้ายและดึงเสี้ยนข้างออกถ้ามี หั่นเป็น 2-3 ท่อน หรือผ่าครึ่งตามยาว แล้วล้างให้สะอาด",
      "kontrol": "ตัดปลายและดึงเสี้ยนออกหมดแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่ให้นุ่ม",
      "anlatim": "ใส่น้ำมันมะกอกลงในหม้อ ใส่หอมใหญ่หั่นเสี้ยวลงผัด 3-4 นาทีจนนุ่ม แต่ไม่ต้องให้เปลี่ยนสี",
      "kontrol": "หอมใหญ่นุ่มลงและยังไม่เกรียมใช่ไหม?",
      "hedef": "3-4 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดถั่วแขก",
      "anlatim": "ใส่ถั่วแขกลงไป ผัดประมาณ 3-4 นาทีจนสีเขียวสดขึ้น",
      "kontrol": "สีของถั่วแขกดูสดใสขึ้นแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่มะเขือเทศ",
      "anlatim": "ใส่มะเขือเทศขูด น้ำตาล เกลือ และน้ำร้อน น้ำควรท่วมประมาณครึ่งหนึ่งของถั่ว ไม่จำเป็นต้องใส่เยอะกว่านี้",
      "kontrol": "น้ำสูงถึงประมาณครึ่งหนึ่งของถั่วแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวด้วยไฟอ่อน",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้เย็น",
      "anlatim": "พอถั่วนุ่มแล้วให้ปิดเตา ปิดฝาหม้อพักทิ้งไว้จนเย็นลงที่อุณหภูมิห้อง อาหารจานน้ำมันมะกอกนิยมทานแบบอุ่นหรือเย็น",
      "kontrol": "ถั่วนุ่มแต่ยังไม่เละใช่ไหม? โชว์ให้กล้องดูหน่อย",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "เตรียมซอสหมัก",
      "anlatim": "วอร์มเตาอบที่ 200 °C ในชามใบใหญ่ ผสมน้ำมันมะกอก มะเขือเทศเข้มข้น กระเทียม เครื่องเทศต่างๆ และเกลือเข้าด้วยกัน",
-     "kontrol": "ซอสเนียนเข้ากันดีแล้วใช่ไหม?"
+     "kontrol": "ซอสเนียนเข้ากันดีแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "คลุกไก่กับซอส",
      "anlatim": "ซับน่องไก่ให้แห้งด้วยกระดาษอเนกประสงค์ แล้วนำไปคลุกกับซอสครึ่งหนึ่งที่เตรียมไว้",
      "kontrol": "น่องไก่ทุกชิ้นเคลือบซอสทั่วถึงแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "หั่นผัก",
      "anlatim": "หั่นมันฝรั่งเป็นชิ้นเสี้ยว หั่นหอมใหญ่และพริกหวานเป็นชิ้นใหญ่ นำไปคลุกกับซอสที่เหลือ",
      "kontrol": "ชิ้นมันฝรั่งหนาเท่าๆ กันไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดเรียงใส่ถาด",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "นำเข้าอบ",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เช็กความสุก",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "เตรียมโยเกิร์ต",
      "anlatim": "ตีโยเกิร์ตผสมกับกระเทียมบดและเกลือเล็กน้อย แล้วปาดลงในจาน 2 ใบ โยเกิร์ตต้องไม่เย็นจัด ควรอยู่ที่อุณหภูมิห้อง",
-     "kontrol": "โยเกิร์ตเนียนเข้ากันและปาดลงจานเรียบร้อยแล้วใช่ไหม?"
+     "kontrol": "โยเกิร์ตเนียนเข้ากันและปาดลงจานเรียบร้อยแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "เตรียมน้ำต้ม",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตอกไข่ใส่ถ้วย",
      "anlatim": "ตอกไข่แต่ละฟองแยกใส่ถ้วยใบเล็ก หากกรองผ่านกระชอนตาถี่เพื่อแยกไข่ขาวเหลวๆ ออก ไข่จะจับตัวเป็นก้อนสวยขึ้น",
      "kontrol": "ไข่แดงยังสมบูรณ์และไม่มีเศษเปลือกไข่ใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทำไข่ดาวน้ำ",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "สะเด็ดน้ำและจัดเสิร์ฟ",
      "anlatim": "ช้อนไข่ขึ้นด้วยกระชอนโปร่ง แตะลงบนกระดาษอเนกประสงค์เบาๆ สักครู่เพื่อซับน้ำออก แล้ววางลงบนโยเกิร์ต",
      "kontrol": "ไม่มีน้ำจากไข่ไหลนองลงจานใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดเนยพริก",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "นวดแป้ง",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักแป้งให้ขึ้นฟู",
@@ -2596,7 +2694,8 @@
      "kontrol": "แป้งขยายตัวเป็นสองเท่าแล้วหรือยัง?",
      "hedef": "ขึ้นฟูสองเท่า, 45-60 นาที",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ปั้นก้อนแป้ง",
@@ -2604,7 +2703,8 @@
      "kontrol": "ก้อนแป้งมีขนาดเท่าๆ กันไหม?",
      "hedef": "10 นาที",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ตั้งน้ำมันให้ร้อน",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "แผ่แป้งและทอด",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "สะเด็ดน้ำมันและเสิร์ฟ",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "ต้มน้ำเชื่อม",
      "anlatim": "ต้มนม น้ำเปล่า และน้ำตาลในหม้อใบเล็กจนน้ำตาลละลาย พอน้ำเชื่อมเดือดให้หรี่ไฟลงต่ำสุดเพื่ออุ่นร้อนไว้",
-     "kontrol": "น้ำตาลละลายหมดและน้ำเชื่อมร้อนดีแล้วหรือยัง?"
+     "kontrol": "น้ำตาลละลายหมดและน้ำเชื่อมร้อนดีแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "คั่วถั่วไพน์นัท",
      "anlatim": "ละลายเนยในหม้อใบใหญ่ ใส่ถั่วไพน์นัทลงไปคั่ว 1-2 นาที จนเริ่มเปลี่ยนเป็นสีเหลืองทองอ่อนๆ",
      "kontrol": "ถั่วเปลี่ยนสีสวยและไม่ไหม้ใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "คั่วแป้งเซโมลินา",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เทน้ำเชื่อม",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคี่ยวให้น้ำงวด",
      "anlatim": "คนต่อเนื่อง 2-3 นาที จนขนมฮัลวาดูดซับน้ำเชื่อมและเริ่มร่อนออกจากขอบหม้อ แล้วปิดเตา",
      "kontrol": "เนื้อขนมร่อนออกจากขอบหม้อแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "บ่มระอุ",
@@ -2756,7 +2863,8 @@
      "kontrol": "เนื้อขนมร่วนซุยเป็นเม็ดสวยไหม? โชว์ให้กล้องดูหน่อย",
      "hedef": "10-15 นาที",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "เตรียมพิมพ์เค้ก",
      "anlatim": "วอร์มเตาอบที่ 220 °C ไฟบน-ล่าง ขยำกระดาษไขรองอบชุบน้ำหมาดๆ แล้วกรุลงในพิมพ์ ให้ขอบกระดาษเลยพิมพ์ขึ้นมาประมาณ 5 ซม.",
      "kontrol": "กระดาษคลุมก้นและขอบพิมพ์มิดชิดดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ตีครีมชีสกับน้ำตาล",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ไข่ทีละฟอง",
      "anlatim": "ตอกไข่ใส่ทีละฟอง ตีพอให้เข้ากันหลังใส่แต่ละฟอง อย่าตีนานจนเกิดฟองอากาศ",
      "kontrol": "ส่วนผสมเนียนละเอียดและไม่มีฟองอากาศมากไปใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่วิปปิ้งครีมและแป้ง",
      "anlatim": "ใส่วิปปิ้งครีม ร่อนแป้งสาลีและกลิ่นวานิลลาตามลงไป ผสมด้วยความเร็วต่ำ แบทเทอร์ที่ได้จะค่อนข้างเหลว",
      "kontrol": "แบทเทอร์เนียนละเอียดและไหลเป็นสายดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบเค้ก",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้เย็นและเซ็ตตัว",
      "anlatim": "นำออกจากเตา พักไว้ในพิมพ์จนเย็นลงที่อุณหภูมิห้อง (ตรงกลางจะยุบตัวลงเล็กน้อยซึ่งเป็นปกติ) จากนั้นนำไปแช่ตู้เย็นอย่างน้อย 4 ชั่วโมง",
      "kontrol": "เค้กเย็นลงเท่าอุณหภูมิห้องแล้วหรือยัง? โชว์ให้กล้องดูหน่อย",
      "hedef": "พักอุณหภูมิห้อง 1-2 ชม., แช่เย็น 4 ชม.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักคัสตาร์ดให้เย็น",
      "anlatim": "เทคัสตาร์ดใส่ชามผสม แล้ววางซ้อนบนชามน้ำแข็ง คนเป็นระยะๆ จนเย็นสนิทประมาณ 15-20 นาที หากคัสตาร์ดยังร้อนจะทำให้ครีมละลาย",
      "kontrol": "คัสตาร์ดเย็นสนิทดีแล้วหรือยัง?",
      "hedef": "15-20 นาที",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "ตีวิปปิ้งครีม",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผสมเข้าด้วยกัน",
      "anlatim": "ตีคัสตาร์ดที่เย็นแล้วให้เนียนอีกครั้ง นำวิปครีมที่ตีไว้มาตะล่อมด้วยพายยางทีละน้อย แบ่งใส่ 2-3 รอบอย่างเบามือไม่ให้ยุบ",
      "kontrol": "เนื้อครีมเบาฟูและเนียนละเอียดดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดใส่แก้วเป็นชั้นๆ",
      "anlatim": "บดบิสกิตในถุงให้ละเอียด จัดเรียงใส่แก้วเป็นชั้นๆ เริ่มจากบิสกิต ครีม กล้วยหอมหั่นแว่น และตามด้วยครีมอีกครั้ง ตกแต่งด้านบนสุดด้วยเศษบิสกิตและกล้วยหอม",
      "kontrol": "ชั้นขนมดูสวยงามเรียบร้อยดีไหม? ชูแก้วให้กล้องดูหน่อย",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "แช่เย็นพักไว้",
      "anlatim": "นำแก้วขนมไปแช่ตู้เย็นอย่างน้อย 2 ชั่วโมง เสิร์ฟแบบเย็นๆ",
      "kontrol": "นำแก้วขนมเข้าตู้เย็นเรียบร้อยแล้วหรือยัง?",
-     "hedef": "แช่เย็นอย่างน้อย 2 ชั่วโมง"
+     "hedef": "แช่เย็นอย่างน้อย 2 ชั่วโมง",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "มะเขือยาวปอกเปลือกเป็นลายทางและซับแห้งดีแล้วหรือยัง?",
      "hedef": "แช่น้ำเกลือ 20 นาที",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทอดมะเขือยาว",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผัดไส้เนื้อบด",
      "anlatim": "ผัดหอมหัวใหญ่สับในกระทะอีกใบ 3-4 นาที ใส่เนื้อบดลงไปผัดจนน้ำแห้งประมาณ 5-6 นาที ใส่กระเทียม พริกเขียว 2 เม็ด มะเขือเทศเข้มข้น 1 ช้อน มะเขือเทศหั่นเต๋า เกลือ และพริกไทยดำ ผัดต่ออีก 3-4 นาที แล้วจึงใส่พาร์สลีย์",
      "kontrol": "เนื้อบดผัดจนน้ำแห้งดีแล้ว ไส้ไม่แฉะเกินไปใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ยัดไส้มะเขือยาว",
      "anlatim": "วอร์มเตาอบที่ 190 °C วางมะเขือยาวลงในถาดอบ กรีดตามยาวตรงกลางแล้วใช้ช้อนช่วยแผ่ออกให้เป็นทรงเรือ ตักไส้ใส่ลงไปให้เต็ม วางมะเขือเทศฝานและพริกเขียวตกแต่งด้านบน",
      "kontrol": "ผ่าเปิดมะเขือยาวเป็นทรงเรือเรียบร้อยและใส่ไส้กระจายเท่ากันดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ราดซอสแล้วนำไปอบ",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักก่อนเสิร์ฟ",
      "anlatim": "นำออกจากเตาอบแล้วพักไว้ 10 นาที เสิร์ฟคู่กับข้าวพิลาฟและซุปโยเกิร์ตแตงกวาจาจิก (cacık)",
      "kontrol": "ชูถาดอาหารให้กล้องดูหน่อย",
      "hedef": "10 นาที",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่หอมหัวใหญ่ ซอส และมะเขือเทศ",
      "anlatim": "ใส่หอมหัวใหญ่และพริกเขียวสับ ผัดต่อ 4-5 นาที ใส่มะเขือเทศเข้มข้นลงไปผัด 1 นาที แล้วตามด้วยมะเขือเทศขูด",
      "kontrol": "หอมหัวใหญ่นิ่มลงและมะเขือเทศเข้มข้นส่งกลิ่นหอมดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวเนื้อ",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เผามะเขือยาว",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ลอกเปลือกมะเขือยาว",
      "anlatim": "ใส่มะเขือยาวในภาชนะปิดฝาไว้ 5 นาทีเพื่อให้ไอน้ำช่วยให้ลอกเปลือกง่ายขึ้น จากนั้นลอกเปลือกออก นำเนื้อมะเขือไปแช่ในน้ำผสมน้ำเลมอนเพื่อไม่ให้ดำ บีบน้ำออกให้แห้งสนิทแล้วสับให้ละเอียด",
      "kontrol": "ลอกเปลือกออกหมดเกลี้ยงและบีบน้ำออกจนแห้งดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ปรุงครีมมะเขือเผา (เบย์เอนดี)",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักแป้งและเตรียมไส้",
      "anlatim": "ห่อแป้งโดด้วยพลาสติกแรป พักไว้ 30 นาที ระหว่างนี้ นวดเนื้อบดกับหอมใหญ่ เกลือ และพริกไทยดำให้เข้ากัน",
      "kontrol": "นวดส่วนผสมไส้เข้ากันดีแล้วหรือยัง?",
      "hedef": "30 นาที",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "รีดแป้ง",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตัดและใส่ไส้",
      "anlatim": "ตัดแผ่นแป้งเป็นสี่เหลี่ยมจัตุรัสขนาด 2x2 ซม. วางไส้ลงตรงกลางแต่ละชิ้น โดยให้มีขนาดเล็กกว่าเมล็ดถั่วลูกไก่",
      "kontrol": "แผ่นแป้งมีขนาดเท่าๆ กัน และไม่ใส่ไส้เยอะเกินไปใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ห่อทรงถุงทอง",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ต้มมันตือ",
@@ -3511,7 +3648,8 @@
      "kontrol": "ลองชิมดูสักชิ้น: แป้งนุ่มและไส้ด้านในสุกดีแล้วหรือยัง?",
      "hedef": "8-10 นาที",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ราดซอสและเสิร์ฟ",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ข้าวสาลีบุลกูร์",
      "anlatim": "ปิดเตา ใส่ข้าวสาลีบุลกูร์ลงไปคลุกกับถั่วเลนทิลร้อนๆ ปิดฝาหม้อแล้วพักไว้ 20 นาทีเพื่อให้ระอุและนุ่มขึ้น",
      "kontrol": "บุลกูร์คลุกเคล้าเข้ากับถั่วเลนทิลดีแล้วหรือยัง?",
      "hedef": "20 นาที",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่",
      "anlatim": "ผัดหอมใหญ่สับละเอียดในน้ำมันมะกอกประมาณ 5-6 นาที จนเริ่มเปลี่ยนเป็นสีเหลืองทอง ใส่มะเขือเทศเข้มข้นและพริกหวานบดเข้มข้นลงไป ผัดต่ออีก 1-2 นาที",
      "kontrol": "หอมใหญ่สุกนุ่มสีสวยและซอสเข้มข้นเข้ากันดีกับน้ำมันแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "นวดส่วนผสม",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปั้นเป็นชิ้น",
      "anlatim": "ชโลมมือด้วยน้ำเล็กน้อย ปั้นส่วนผสมเป็นก้อนขนาดเท่าผลวอลนัท จากนั้นกำมือบีบเบาๆ ให้เป็นทรงรีที่มีรอยนิ้วมือสวยงาม",
      "kontrol": "เคอฟเตทุกชิ้นมีขนาดเท่าๆ กันไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "อุ่นน้ำสต๊อกให้ร้อน",
      "anlatim": "ต้มน้ำสต๊อกผักในหม้อใบเล็กจนเดือด จากนั้นหรี่ไฟลงสุดเพื่ออุ่นให้ร้อนอยู่ตลอดเวลา",
-     "kontrol": "น้ำสต๊อกร้อนพร้อมใช้แล้วหรือยัง?"
+     "kontrol": "น้ำสต๊อกร้อนพร้อมใช้แล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "ผัดเห็ดให้เหลืองสวย",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่และข้าว",
      "anlatim": "ใช้กระทะใบเดิม ใส่เนย 1 ช้อนโต๊ะ ผัดหอมใหญ่สับละเอียดประมาณ 3 นาทีจนนิ่ม แล้วใส่กระเทียมลงไป ใส่ข้าวริซอตโตตามลงไป ผัดประมาณ 1-2 นาทีจนเมล็ดข้าวขึ้นเงาและขอบเริ่มใส",
      "kontrol": "เมล็ดข้าวเป็นมันเงาและขอบเริ่มโปร่งแสงแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่ไวน์ขาวและเคี่ยวให้งวด",
      "anlatim": "เทไวน์ขาวลงไป คนอย่างสม่ำเสมอจนแอลกอฮอล์และของเหลวระเหยไปจนหมด หากไม่ใช้ไวน์ให้ข้ามขั้นตอนนี้ได้เลย",
-     "kontrol": "ไวน์งวดและแห้งสนิทแล้วหรือยัง?"
+     "kontrol": "ไวน์งวดและแห้งสนิทแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "ค่อยๆ เติมน้ำสต๊อกทีละกระบวย",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เช็กความสุกและเนื้อสัมผัส",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผสมเนยและพาร์เมซานชีส",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผสมซอส",
      "anlatim": "ผสมน้ำมะขามเปียก น้ำปลา น้ำตาล พริกป่น และน้ำเปล่า 2 ช้อนโต๊ะ คนจนน้ำตาลละลายเข้ากันดี",
-     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม? รสชาติกลมกล่อมเปรี้ยว หวาน เค็ม สมดุลดีหรือยัง?"
+     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม? รสชาติกลมกล่อมเปรี้ยว หวาน เค็ม สมดุลดีหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "ผัดไก่",
      "anlatim": "ตั้งกระทะด้วยไฟแรงจนร้อน ใส่น้ำมัน 2 ช้อนโต๊ะ ใส่เนื้อไก่หั่นเส้นลงไปผัดประมาณ 4-5 นาทีจนสุก ใส่กระเทียมลงไปผัดต่อในช่วง 30 วินาทีสุดท้าย",
      "kontrol": "เนื้อไก่สุกเปลี่ยนเป็นสีขาวทั่วทุกชิ้นแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดไข่",
      "anlatim": "ดันไก่ไปไว้ข้างกระทะ ใส่น้ำมัน 1 ช้อนโต๊ะลงในที่ว่าง ตอกไข่ใส่ลงไป รอประมาณ 30 วินาที แล้วยีไข่ให้พอสุก",
      "kontrol": "ไข่เริ่มเซ็ตตัวสุกแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่เส้นและซอส",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ถั่วงอก ถั่วลิสง และจัดเสิร์ฟ",
@@ -4119,7 +4273,8 @@
      "kontrol": "เครื่องหมักเคลือบเนื้อไก่ทั่วถึงดีแล้วใช่ไหม?",
      "hedef": "อย่างน้อย 30 นาที",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทอดไก่",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผัดหอม กระเทียม และขิง",
      "anlatim": "ใส่น้ำมัน 2 ช้อนโต๊ะลงในกระทะใบเดิม ใส่หอมใหญ่สับละเอียดลงไปผัด 6-8 นาทีจนเป็นสีเหลืองทองเข้ม ใส่กระเทียมและขิงลงไปผัดต่ออีก 1 นาที",
      "kontrol": "หอมใหญ่เป็นสีเหลืองทองเข้มและกระเทียมไม่ไหม้ใช่ไหม?",
      "hedef": "6-8 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวซอส",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคี่ยวไก่ในซอส",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -4262,7 +4421,8 @@
      "baslik": "ซับปลาให้แห้ง",
      "anlatim": "ใช้สันมีดขูดรีดน้ำออกจากหนังปลา ใช้กระดาษอเนกประสงค์ซับเนื้อปลาทั้งสองด้านให้แห้งสนิท กรีดบั้งตื้นๆ บนหนังปลา 3-4 รอย ระวังอย่าให้บาดเข้าเนื้อ แล้วโรยเกลือให้ทั่ว",
      "kontrol": "หนังปลาแห้งสนิทและรอยบั้งอยู่แค่บนหนังใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวส่วนผสมซอส",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตีเนยให้เข้ากัน",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตั้งกระทะ",
      "anlatim": "ตั้งกระทะด้วยไฟกลางค่อนไปทางแรง ใส่น้ำมัน เมื่อน้ำมันเริ่มร้อนเป็นคลื่นบางๆ แสดงว่าพร้อมแล้ว",
      "kontrol": "น้ำมันเริ่มร้อนระยิบระยับเป็นคลื่นแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทอดด้านหนัง",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "กลับด้านและปิดไฟ",
      "anlatim": "กลับด้านปลา ทอดด้านเนื้อต่ออีก 30-60 วินาที ส่วนที่หนาที่สุดควรมีอุณหภูมิ 60-63 °C เนื้อปลาจะเปลี่ยนเป็นสีขาวขุ่นและใช้ส้อมแยกชิ้นเนื้อได้ง่าย",
      "kontrol": "เนื้อปลาสุกเป็นสีขาวขุ่นและใช้ส้อมตักแยกได้ง่ายแล้วใช่ไหม?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดจาน",
@@ -4406,7 +4571,8 @@
      "kontrol": "รอยบั้งอยู่แค่บนชั้นหนังโดยไม่เข้าเนื้อใช่ไหม?",
      "hedef": "20 นาที",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เจียวหนังในกระทะเย็น",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปรุงด้านเนื้อ",
      "anlatim": "พลิกกลับด้าน ทอดด้านเนื้อต่อ 2-3 นาที เสียบเทอร์โมมิเตอร์วัดอุณหภูมิเนื้อเข้าทางด้านข้างตรงส่วนที่หนาที่สุด: 54-57 °C สำหรับระดับมีเดียมแรร์ (สีชมพู), 65 °C ขึ้นไปสำหรับระดับสุกทั่วถึง",
      "kontrol": "เทอร์โมมิเตอร์อ่านค่าได้เท่าไหร่?",
      "hedef": "°C ที่ต้องการ",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "พักเนื้อ",
      "anlatim": "ย้ายอกเป็ดใส่จาน พักเนื้อโดยหงายด้านหนังขึ้นเป็นเวลา 8 นาที",
      "kontrol": "พักอกเป็ดครบเวลาหรือยัง?",
      "hedef": "8 นาที",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "ทำซอสส้ม",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "หั่นและจัดจาน",
@@ -4552,7 +4722,8 @@
      "baslik": "เตรียมพิมพ์",
      "anlatim": "วอร์มเตาอบที่ 200 °C ทาเนยให้ทั่วพิมพ์ โรยผงโกโก้ให้เคลือบติดทั่ว แล้วเคาะส่วนเกินออก",
      "kontrol": "พิมพ์เคลือบเนยและผงโกโก้ทั่วถึงดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ละลายช็อกโกแลต",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตีไข่กับน้ำตาล",
      "anlatim": "ตีไข่ไก่ ไข่แดง น้ำตาลทราย และเกลือเป็นเวลา 3-4 นาที จนฟูและสีซีดลง",
      "kontrol": "ส่วนผสมฟูและสีซีดลงแล้วหรือยัง?",
      "hedef": "3-4 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผสมส่วนผสม",
      "anlatim": "เทช็อกโกแลตอุ่นลงในส่วนผสมไข่ ร่อนแป้งใส่ลงไป ตะล่อมเบามืออย่าให้ยุบ เทใส่พิมพ์ประมาณสามในสี่ของพิมพ์",
      "kontrol": "เนื้อแป้งเนียนดี และแบ่งใส่พิมพ์เท่าๆ กันไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบ",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เคาะออกจากพิมพ์",
      "anlatim": "พักไว้ 1 นาที ใช้มีดกรีดเบาๆ รอบขอบ คว่ำจานลงบนพิมพ์แล้วพลิกกลับด้าน เสิร์ฟคู่กับไอศกรีมทันที",
      "kontrol": "ซูเฟล่หลุดออกจากพิมพ์สวยงามดีไหม? ผ่าตรงกลางเพื่อโชว์ไส้ลาวาเยิ้มๆ ให้กล้องดู",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักแป้งให้ขึ้นฟู",
      "anlatim": "ใส่ในชามที่ทาน้ำมันไว้ ปิดฝา พักไว้ในที่อุ่น 60-90 นาที จนขึ้นฟูเป็นสองเท่า",
      "kontrol": "แป้งขึ้นฟูเป็นสองเท่าแล้วหรือยัง?",
      "hedef": "60-90 นาที",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "เตรียมซอส",
      "anlatim": "ผสมมะเขือเทศกับกระเทียมขูด เกลือ ออริกาโน และน้ำมันมะกอก 1 ช้อนโต๊ะเข้าด้วยกัน ไม่ต้องนำไปปรุงสุก",
-     "kontrol": "ซอสเหลวไปไหม? ถ้ามีน้ำมากเกินไปให้กรองน้ำออก"
+     "kontrol": "ซอสเหลวไปไหม? ถ้ามีน้ำมากเกินไปให้กรองน้ำออก",
+     "foto": true
     },
     {
      "baslik": "เตรียมเตาอบและแป้งโด",
      "anlatim": "เปิดเตาอบที่ความร้อนสูงสุด (250-275 °C) ใส่ถาดอบเข้าไปวอร์มรอไว้ 20-30 นาที ระหว่างนี้แบ่งแป้งออกเป็นสองก้อน ปั้นเป็นทรงกลม แล้วพักไว้ 15 นาที",
      "kontrol": "เตาอบและถาดอบวอร์มร้อนมาอย่างน้อย 20 นาทีแล้วใช่ไหม?",
      "hedef": "250-275 °C, 20-30 นาที",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "แผ่แป้งพิซซ่า",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่หน้าพิซซ่า",
      "anlatim": "ย้ายแป้งไปวางบนกระดาษไขที่โรยแป้งไว้ ทาซอสบางๆ 3-4 ช้อนโต๊ะ ฉีกมอซซาเรลล่าโรยกระจายให้ทั่ว ใส่แต่น้อย เพราะหน้าเยอะเกินไปจะทำให้พิซซ่าแฉะ",
      "kontrol": "ทาซอสบางๆ และไม่เลอะออกไปที่ขอบใช่ไหม? ใส่เครื่องปริมาณพอเหมาะหรือเปล่า?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบ",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "เกิดฟองขึ้นที่ผิวหน้าแล้วหรือยัง?",
      "hedef": "5 นาที",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "นวดแป้งโด",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้แป้งขึ้นฟู",
      "anlatim": "คลุมชามไว้ พักในที่อุ่นประมาณ 40-50 นาที จนแป้งขยายตัวเป็นสองเท่า",
      "kontrol": "แป้งโดฟูขึ้นเป็นสองเท่าแล้วหรือยัง?",
      "hedef": "40-50 นาที",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "เตรียมไส้",
      "anlatim": "ใช้ส้อมบดชีสให้ละเอียด แล้วคลุกเคล้ากับพาร์สลีย์สับละเอียด",
-     "kontrol": "ไส้พร้อมแล้วใช่ไหม?"
+     "kontrol": "ไส้พร้อมแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "ขึ้นรูป",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักแป้งและทาหน้า",
@@ -4899,7 +5087,8 @@
      "kontrol": "โพอาชาฟูขึ้นเล็กน้อยและทาไข่ทั่วถึงดีแล้วหรือยัง?",
      "hedef": "15-20 นาที",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบ",
@@ -4907,7 +5096,8 @@
      "kontrol": "ด้านบนเป็นสีเหลืองทองและด้านล่างสุกเกรียมดีหรือยัง?",
      "hedef": "20-25 นาที",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "นวดแป้ง",
      "anlatim": "ผสมส่วนผสมของแป้งโดเข้าด้วยกัน นวดประมาณ 6-8 นาที จนได้แป้งที่เนียนนุ่ม",
      "kontrol": "แป้งโดเนียนนุ่มดีแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "แบ่งก้อนและพักแป้ง",
@@ -5061,7 +5252,8 @@
      "kontrol": "ก้อนแป้งมีขนาดเท่ากันดีไหม?",
      "hedef": "30 นาที",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เตรียมหน้าเนื้อบด",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "วอร์มเตาอบ",
      "anlatim": "เปิดเตาอบที่อุณหภูมิสูงสุด (250-275 °C) ใส่ถาดอบเข้าไปวอร์มรอไว้ล่วงหน้า 20 นาที",
      "kontrol": "เตาอบและถาดอบร้อนได้ที่แล้วหรือยัง?",
      "hedef": "250-275 °C, 20 นาที",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "รีดแป้ง",
      "anlatim": "โรยแป้งบนโต๊ะแล้วใช้ไม้นวดแป้งรีดแป้งแต่ละก้อนให้หนาประมาณ 2 มม. เป็นรูปวงรีขนาด 25 ซม.",
      "kontrol": "แป้งบางและหนาสม่ำเสมอกันทั่วทั้งแผ่นไหม?",
      "hedef": "2 มม.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทาหน้า",
      "anlatim": "ย้ายแผ่นแป้งไปวางบนกระดาษไข ตักส่วนผสมเนื้อบด 2-3 ช้อนโต๊ะ ใช้มือชุบน้ำหรือหลังช้อนปาดเกลี่ยบางๆ ให้ทั่วจนชิดขอบ",
      "kontrol": "ทาไส้บางและสม่ำเสมอจนถึงขอบดีหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "อบ",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "ต้มน้ำ",
      "anlatim": "ต้มน้ำปริมาณมากในหม้อใบใหญ่ให้เดือด แล้วใส่เกลือลงไปให้พอเค็ม",
      "kontrol": "น้ำเดือดพล่านแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ลวกเส้นพาสต้า",
      "anlatim": "ต้มเส้นสปาเกตตีโดยลดเวลาลง 2 นาทีจากที่ระบุบนซอง ก่อนเทน้ำทิ้ง ให้ตักน้ำต้มพาสต้าแยกเก็บไว้ 1 ถ้วยตวง",
      "kontrol": "ตักน้ำต้มพาสต้าแยกไว้แล้วใช่ไหม?",
      "hedef": "เวลาตามซอง - 2 นาที",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "เจียวกระเทียมในน้ำมัน",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "คลุกเคล้าซอส",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -5302,7 +5503,8 @@
      "baslik": "หั่นเนื้อไก่",
      "anlatim": "หั่นไก่เป็นชิ้นลูกเต๋าพอดีคำ แล้วซับให้แห้งด้วยกระดาษอเนกประสงค์สำหรับงานครัว",
      "kontrol": "ชิ้นไก่มีขนาดเท่าๆ กันไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จี่เนื้อไก่",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ใส่ผัก",
      "anlatim": "ลดไฟลงเหลือปานกลาง ใส่หอมใหญ่ที่หั่นครึ่งวงกลมและพริกลงไป ผัดประมาณ 4-5 นาทีจนเริ่มนิ่ม แล้วจึงใส่กระเทียม",
      "kontrol": "หอมใหญ่และพริกนิ่มลงหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่มะเขือเทศ",
      "anlatim": "ใส่มะเขือเทศหั่นเต๋า เนย และเครื่องปรุงรสลงไป ผัดต่อ 5-6 นาทีจนมะเขือเทศสุกนิ่มเละและน้ำซอสเริ่มงวดเข้มข้น",
      "kontrol": "น้ำซอสเข้มข้นขึ้นหรือยัง?",
      "hedef": "5-6 นาที",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ตรวจเช็กความสุก",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -5445,19 +5651,22 @@
      "baslik": "บุบแตงกวา",
      "anlatim": "ใช้สันมีดหรือไม้นวดแป้งทุบแตงกวาเบาๆ ให้แตกพอปริ จากนั้นหั่นเป็นชิ้นพอดีคำ ผิวที่แตกจะช่วยให้น้ำยำซึมเข้าเนื้อได้ดียิ่งขึ้น",
      "kontrol": "แตงกวาแตกออกและหั่นขนาดพอดีคำเท่ากันไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "รีดน้ำออก",
      "anlatim": "คลุกแตงกวากับเกลือ พักไว้ในกระชอน 5 นาที แล้วเทน้ำที่ไหลออกมาทิ้ง",
      "kontrol": "แตงกวาคายน้ำออกมาหรือยัง?",
      "hedef": "5 นาที",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "ผสมน้ำยำ",
      "anlatim": "ผสมกระเทียมสับละเอียด ซีอิ๊วขาว น้ำส้มสายชู น้ำมันงา น้ำตาล และพริกป่นหยาบลงในชามผสม",
-     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม?"
+     "kontrol": "น้ำตาลละลายหมดแล้วใช่ไหม?",
+     "foto": true
     },
     {
      "baslik": "คลุกเคล้าและจัดเสิร์ฟ",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "นวดให้เข้ากัน",
      "anlatim": "ใส่น้ำมันมะกอก ซอสทับทิม น้ำเลมอน เกลือ และเครื่องปรุงรส นวดต่อประมาณ 3-4 นาทีเพื่อให้ซอสซึมเข้าเนื้อบุลกูร์ทุกเม็ด",
      "kontrol": "สีของบุลกูร์สม่ำเสมอทั่วกันดีแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ซอยผักและสมุนไพร",
      "anlatim": "ซอยต้นหอม พาร์สลีย์ และสะระแหน่ให้ละเอียด ส่วนมะเขือเทศและแตงกวาให้หั่นเป็นชิ้นสี่เหลี่ยมลูกเต๋าเล็กๆ",
      "kontrol": "ผักและสมุนไพรซอยละเอียดดีแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "คลุกเคล้าและชิมรส",
      "anlatim": "นำผักทั้งหมดใส่ลงในบุลกูร์แล้วคลุกเคล้าเบาๆ ให้เข้ากัน ชิมรสชาติแล้วปรับความเปรี้ยวและเค็มตามชอบ",
-     "kontrol": "ลองชิมแล้วหรือยัง รสเปรี้ยวและเค็มพอดีไหม?"
+     "kontrol": "ลองชิมแล้วหรือยัง รสเปรี้ยวและเค็มพอดีไหม?",
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -5736,13 +5949,15 @@
      "baslik": "ซับถั่วลูกไก่ให้แห้ง",
      "anlatim": "วอร์มเตาอบที่ 210 °C กรองน้ำออกจากถั่วลูกไก่แล้วใช้กระดาษอเนกประสงค์ซับให้แห้งสนิท ความกรอบขึ้นอยู่กับขั้นตอนนี้ เก็บเปลือกที่หลุดออกทิ้งไป",
      "kontrol": "ถั่วลูกไก่แห้งสนิทดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "หั่นผัก",
      "anlatim": "หั่นมันฝรั่งและแครอทเป็นทรงเต๋าขนาด 2 ซม. หั่นหอมใหญ่เป็นชิ้นหนา และหั่นซูกินีเป็นเสี้ยวพระจันทร์ ผักเนื้อแข็งให้หั่นชิ้นเล็กกว่าเล็กน้อย",
      "kontrol": "ชิ้นผักมีขนาดใกล้เคียงกันหรือไม่?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "คลุกเครื่องเทศแล้วเกลี่ยลงถาด",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "นำเข้าอบ",
@@ -5759,7 +5975,8 @@
      "kontrol": "ขอบเริ่มเกรียมสวยและมันฝรั่งนิ่มดีหรือยัง?",
      "hedef": "30-35 นาที กลับด้านตอนครึ่งทาง",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ทำซอสทาฮินี",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "จัดเสิร์ฟ",
@@ -5867,13 +6085,15 @@
      "baslik": "เตรียมบรอกโคลี",
      "anlatim": "ตัดบรอกโคลีเป็นช่อเล็กๆ ปอกเปลือกแข็งด้านนอกของก้านออก แล้วหั่นก้านเป็นชิ้น นำไปต้มในซุปด้วยกันได้เลย",
      "kontrol": "ปอกก้านแล้ว และหั่นชิ้นขนาดเท่าๆ กันหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่ให้นุ่ม",
      "anlatim": "ตั้งเนยและน้ำมันในหม้อให้ร้อน ใส่หอมใหญ่สับลงไปผัดประมาณ 4 นาทีจนนิ่มโดยไม่ให้เปลี่ยนสี ใส่มันฝรั่งหั่นเต๋าลงไปผัดต่ออีก 1 นาที",
      "kontrol": "หอมใหญ่สุกใสหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ต้มซุป",
@@ -5881,7 +6101,8 @@
      "kontrol": "ใช้ปลายมีดแทงก้านบรอกโคลีได้ง่าย และสียังเขียวสดอยู่ไหม?",
      "hedef": "12-15 นาที",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ปั่นให้เนียน",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ปรุงรส",
      "anlatim": "ปรุงรสด้วยเกลือ พริกไทยดำ และจันทน์เทศป่น อุ่นต่ออีก 2 นาทีแต่ห้ามปล่อยให้เดือด เพราะนมอาจจะแตกตัวได้ เสิร์ฟพร้อมเลมอนฝาน",
-     "kontrol": "ชิมรสชาติหรือยัง เค็มพอดีไหม?"
+     "kontrol": "ชิมรสชาติหรือยัง เค็มพอดีไหม?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "หนังไก่แห้งสนิทดีแล้วหรือยัง?",
      "hedef": "30 นาที",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผสมเนยสมุนไพร",
      "anlatim": "ผสมเนยกับกระเทียมบด สมุนไพรสับ ผิวเลมอนขูด ปาปริก้า และเกลือเล็กน้อยเข้าด้วยกัน",
-     "kontrol": "เนยนุ่มและผสมเข้ากันดีแล้วหรือยัง?"
+     "kontrol": "เนยนุ่มและผสมเข้ากันดีแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "ทาเนยใต้หนังไก่",
      "anlatim": "ใช้นิ้วค่อยๆ สอดแยกหนังส่วนอกออกจากเนื้อระวังอย่าให้ขาด ทาเนยครึ่งหนึ่งลงใต้ผิวหนัง และทาส่วนที่เหลือให้ทั่วผิวด้านนอก โรยเกลือและพริกไทยดำให้ทั่ว ผ่าครึ่งเลมอนยัดใส่ในช่องท้อง แล้วใช้เชือกมัดขาทั้งสองข้างเข้าด้วยกัน",
      "kontrol": "หนังไม่ฉีกขาด และเนยกระจายตัวสม่ำเสมอดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "จัดถาดอบ",
      "anlatim": "วอร์มเตาอบที่ 200 °C เกลี่ยมันฝรั่งและหอมใหญ่ที่คลุกน้ำมันมะกอกกับเกลือลงในถาด วางไก่ตรงกลางโดยหงายส่วนอกขึ้น เทน้ำร้อนลงที่ก้นถาด",
      "kontrol": "ไก่วางอยู่ตรงกลางบนเตียงผักพอดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "นำเข้าอบ",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ตรวจเช็กความสุก",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักเนื้อแล้วหั่นเสิร์ฟ",
@@ -6056,7 +6285,8 @@
      "kontrol": "โชว์รอยตัดตรงเนื้ออกให้กล้องดูหน่อย ฉ่ำน่ากินไหม?",
      "hedef": "15 นาที",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "น้ำซาวข้าวใสแล้วหรือยัง?",
      "hedef": "20 นาที",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "คั่วไพน์นัท",
      "anlatim": "ตั้งหม้อใส่เนยและน้ำมันพืชให้ร้อน ใส่ไพน์นัทลงคั่ว 1-2 นาทีจนเริ่มเปลี่ยนเป็นสีเหลืองทองอ่อนๆ",
      "kontrol": "ไพน์นัทเป็นสีเหลืองทองสวยและไม่ไหม้ใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดหอมใหญ่",
      "anlatim": "ใส่หอมใหญ่สับละเอียดลงไป ผัดประมาณ 5 นาทีจนนิ่มและเริ่มเป็นสีเหลืองทอง",
      "kontrol": "หอมใหญ่สุกนิ่มเป็นสีเหลืองทองแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ผัดข้าว",
      "anlatim": "ใส่ข้าวที่สะเด็ดน้ำแล้วลงไป ผัด 3-4 นาทีจนเมล็ดข้าวเริ่มใสและร่วนแยกออกจากกัน",
      "kontrol": "เมล็ดข้าวดูใสขึ้นและไม่ติดกันเป็นก้อนใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ใส่เครื่องเทศและน้ำซุป",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ดงข้าว",
@@ -6203,7 +6438,8 @@
      "kontrol": "ข้าวร่วนสวยเรียงเมล็ดไหม? ลองโชว์ให้กล้องดูสิ",
      "hedef": "15 นาที",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ผัดไส้ข้าว",
      "anlatim": "ใส่น้ำมันมะกอกครึ่งหนึ่งลงในกระทะ ผัดไพน์นัท 1 นาที แล้วใส่หอมใหญ่สับละเอียดลงผัด 8-10 นาทีจนนิ่ม ใส่ข้าวที่ล้างแล้วลงไปผัดต่อ 3 นาที ใส่ลูกเกดดำ เครื่องเทศ น้ำตาล เกลือ และน้ำร้อน 1 ถ้วยตวง ต้มด้วยไฟอ่อน 8-10 นาทีจนข้าวดูดน้ำหมด ยกลงจากเตา ใส่สมุนไพรสดสับลงไป คลุกเคล้าแล้วพักให้พออุ่น",
      "kontrol": "ข้าวดูดน้ำหมดและเมล็ดยังกรุบๆ สุกเพียงครึ่งเดียวใช่ไหม?",
      "hedef": "สุกปานกลาง (กึ่งสุกกึ่งดิบ)",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ห่อใบองุ่น",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เรียงลงหม้อ",
      "anlatim": "ปูใบองุ่นที่ขาดหรือไม่สวยรองก้นหม้อ เรียงใบองุ่นที่ห่อแล้วโดยคว่ำรอยพับลงด้านล่าง จัดเรียงเป็นวงกลมแน่นๆ ติดกัน ราดน้ำมันมะกอกที่เหลือและน้ำเลมอนให้ทั่ว วางเลมอนหั่นแว่นทับด้านบน",
      "kontrol": "เรียงชิ้นงานชิดแน่นดีและคว่ำรอยพับลงด้านล่างแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ต้ม",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "พักให้เย็น",
      "anlatim": "ยกลงจากเตา พักทิ้งไว้ในหม้อโดยไม่ต้องเอาจานออกจนเย็นสนิท เสิร์ฟแบบเย็น",
      "kontrol": "จัดใส่จานแล้วโชว์ให้กล้องดูหน่อยสิ",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "หั่นผลควินซ์",
      "anlatim": "เช็ดขนปุยบนผลควินซ์ออกแล้วล้างให้สะอาด ปอกเปลือก ผ่าเอาแกนและเมล็ดออก แล้วห่อเมล็ดไว้ในผ้าขาวบาง หั่นเนื้อควินซ์เป็นเส้นบางเท่าก้านไม้ขีดหรือขูดเป็นเส้นหยาบๆ แช่ในน้ำผสมน้ำเลมอนทันทีเพื่อไม่ให้เนื้อผลไม้คล้ำดำ",
      "kontrol": "ชิ้นควินซ์บางและขนาดสม่ำเสมอกันดีไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ต้มกับน้ำตาล",
      "anlatim": "สะเด็ดน้ำเนื้อควินซ์แล้วใส่ลงในหม้อทรงกว้าง ตามด้วยน้ำเปล่า น้ำตาลทราย และห่อผ้าขาวบางที่ใส่เมล็ดไว้ คนด้วยไฟกลางจนน้ำตาลละลาย พอน้ำเชื่อมเริ่มเดือดให้ช้อนฟองออก",
      "kontrol": "น้ำตาลละลายหมดและช้อนฟองออกเรียบร้อยแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวด้วยไฟอ่อน",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เตรียมขวดโหล",
      "anlatim": "ระหว่างเคี่ยวแยม ให้ล้างขวดโหลด้วยน้ำอุ่นผสมน้ำยาล้างจาน นำเข้าอบในเตาอบที่อุณหภูมิ 120 °C ทั้งที่ยังเปียกอยู่เป็นเวลา 15 นาที ส่วนฝาขวดให้นำไปต้มในน้ำเดือด 5 นาที",
      "kontrol": "ขวดโหลผ่านการฆ่าเชื้อเรียบร้อยแล้วใช่ไหม?",
      "hedef": "15 นาที",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "เช็กความข้นหนืด",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "บรรจุขวดโหล",
      "anlatim": "ตักแยมร้อนๆ ใส่ลงในขวดโหลที่ยังอุ่นอยู่ โดยเว้นช่องว่างจากปากขวดโหลไว้ประมาณ 1 ซม. เช็ดขอบปากขวดด้วยผ้าสะอาด ปิดฝาให้แน่นสนิท คว่ำขวดโหลลงแล้ววางพักไว้จนเย็นสนิท",
      "kontrol": "ขอบปากขวดสะอาดดีและปิดฝาแน่นสนิทแล้วใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "หั่นส้ม",
      "anlatim": "ขัดผิวส้มในน้ำอุ่นด้วยแปรง หั่นส้มเป็นสี่ส่วนโดยไม่ต้องปอกเปลือก แล้วซอยเป็นเส้นบางๆ รวบรวมเมล็ดทั้งหมดห่อผูกไว้ในผ้าขาวบาง",
      "kontrol": "เส้นส้มบางได้ที่และแยกเมล็ดออกเรียบร้อยแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ลดความขม",
@@ -6545,7 +6794,8 @@
      "kontrol": "เปลี่ยนน้ำครบ 3 ครั้งและเปลือกส้มนุ่มลงแล้วหรือยัง?",
      "hedef": "10 นาที 3 รอบ",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เคี่ยวกับน้ำตาล",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "เตรียมขวดโหล",
      "anlatim": "ระหว่างเคี่ยวแยม ให้ล้างขวดโหลด้วยน้ำสบู่อุ่น นำเข้าเตาอบที่อุณหภูมิ 120 °C ขณะยังเปียกเป็นเวลา 15 นาที และต้มฝาขวดในน้ำเดือด 5 นาที",
      "kontrol": "ขวดโหลผ่านการฆ่าเชื้อเรียบร้อยแล้วหรือยัง?",
      "hedef": "15 นาที",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "ตรวจเช็กความข้น",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "บรรจุขวด",
      "anlatim": "ตักแยมร้อนๆ ลงในขวดโหลที่ยังอุ่นอยู่ โดยเว้นช่องว่างจากปากขวดไว้ 1 ซม. เช็ดปากขวดให้สะอาด ปิดฝาให้สนิท คว่ำขวดลงแล้วปล่อยทิ้งไว้ให้เย็น",
      "kontrol": "ปากขวดสะอาดและปิดฝาแน่นหนาดีแล้วหรือยัง?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "เตรียมขวดโหล",
      "anlatim": "ล้างขวดโหลด้วยน้ำสบู่อุ่น ลวกด้วยน้ำเดือด แล้วผึ่งทิ้งไว้ให้แห้งสนิท",
-     "kontrol": "ขวดโหลสะอาดและแห้งสนิทแล้วหรือยัง?"
+     "kontrol": "ขวดโหลสะอาดและแห้งสนิทแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "หั่นกะหล่ำปลี",
      "anlatim": "แกะใบนอกสองใบแยกไว้สำหรับปิดด้านบน ผ่ากะหล่ำปลีเป็นสี่ส่วน ตัดแกนกลางออก แล้วหั่นเป็นชิ้นกว้างประมาณ 2-3 ซม. หั่นแครอทเป็นแว่น และปอกเปลือกกระเทียม",
      "kontrol": "ตัดแกนออกแล้วและหั่นชิ้นได้ขนาดเท่าๆ กันหรือไม่?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เตรียมน้ำดอง",
      "anlatim": "ใส่เกลือสินเธาว์ น้ำส้มสายชู และน้ำตาลลงในน้ำต้มสุกที่เย็นแล้ว คนจนเกลือละลายหมด ห้ามใช้เกลือเสริมไอโอดีนเพราะจะทำให้ผักดองนิ่มเละ",
-     "kontrol": "เกลือละลายหมดจดแล้วหรือยัง?"
+     "kontrol": "เกลือละลายหมดจดแล้วหรือยัง?",
+     "foto": true
     },
     {
      "baslik": "บรรจุลงขวดโหล",
      "anlatim": "เรียงกะหล่ำปลี แครอท กระเทียม และบีทรูทสลับกันเป็นชั้นๆ ลงในขวดโหล โดยกดให้แน่นสนิทไม่ให้มีช่องว่าง",
      "kontrol": "อัดผักลงขวดแน่นดีและไม่มีช่องว่างหลงเหลือใช่ไหม?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "เทน้ำดอง",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "หมักทิ้งไว้",
      "anlatim": "ปิดฝาหลวมๆ วางไว้ในที่มืด อุณหภูมิ 18-22 °C เป็นเวลา 10-15 วัน หากมีแก๊สดันในช่วงวันแรกๆ ให้แง้มฝาเปิดระบายแก๊สสักครู่แล้วปิด เมื่อได้รสเปรี้ยวตามชอบแล้วให้นำไปแช่ตู้เย็น",
      "kontrol": "วางขวดโหลไว้ในที่เย็นและพ้นแสงแล้วหรือยัง?",
-     "hedef": "10-15 วัน"
+     "hedef": "10-15 วัน",
+     "foto": true
     }
    ],
    "guvenlik": [

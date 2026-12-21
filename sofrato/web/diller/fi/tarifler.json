@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kypsennä tomaatti",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää kananmunat",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -278,13 +281,15 @@
      "baslik": "Huuhtele linssit",
      "anlatim": "Huuhtele linssit siivilässä, kunnes valumisvesi on kirkasta. Tarkista samalla, ettei joukossa ole pieniä kiviä.",
      "kontrol": "Onko vesi kirkasta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pilko kasvikset",
      "anlatim": "Pilko sipuli, porkkana ja peruna karkeasti. Koska keitto soseutetaan, muodolla ei ole väliä, kunhan palat ovat suunnilleen samankokoisia.",
      "kontrol": "Ovatko palat suunnilleen samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hauduta miedolla lämmöllä",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soseuta keitto",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viimeistele maku",
      "anlatim": "Viimeistele maku suolalla, mustapippurilla ja juustokuminalla. Halutessasi voit kuumentaa pannulla voissa hieman chilirouhetta ja valuttaa sitä keiton pinnalle. Tarjoile sitruunalohkojen kera.",
-     "kontrol": "Maistoitko keittoa, onko suolaa tarpeeksi?"
+     "kontrol": "Maistoitko keittoa, onko suolaa tarpeeksi?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Kuumenna uuni",
      "anlatim": "Kuumenna uuni 200 °C:seen (kiertoilma 190 °C). Vuoraa uunipelti leivinpaperilla.",
      "kontrol": "Laitoitko uunin päälle, onko pelti valmiina?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Valmistele kala",
      "anlatim": "Huuhtele kalat kylmällä vedellä ja kuivaa huolellisesti talouspaperilla. Suolaa sisäpuoli ja ripottele päälle mustapippuria sekä timjamia.",
      "kontrol": "Onko kala kuiva? Ovatko sisäkalvot ja verihyytymät puhdistettu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rakenna kasvispeti",
      "anlatim": "Levitä sipulit pellille ja pirskota päälle oliiviöljyä. Aseta kalat päälle nahkapuoli alaspäin ja asettele väleihin tomaattia ja paprikaa.",
      "kontrol": "Eiväthän kalat ole päällekkäin, onko niiden välissä tilaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista uunissa",
      "anlatim": "Laita pelti uunin keskitasolle ja paista 20 minuuttia.",
      "kontrol": "Onko pelti uunin keskitasolla?",
      "hedef": "20–25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -548,7 +562,8 @@
     {
      "baslik": "Sekoita kuivat aineet",
      "anlatim": "Sekoita jauhot, sokeri, leivinjauhe ja suola kulhossa.",
-     "kontrol": "Eihän seoksessa ole paakkuja?"
+     "kontrol": "Eihän seoksessa ole paakkuja?",
+     "foto": true
     },
     {
      "baslik": "Valmista taikina",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna taikinan levätä",
      "anlatim": "Anna taikinan levätä 5 minuuttia. Kuumenna sillä välin pannu keski-miedolla lämmöllä.",
      "kontrol": "Onko pannu liedellä ja lämpö keski-miedolla?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Paista ensimmäinen pannukakku",
@@ -584,7 +601,8 @@
      "baslik": "Paista toinen puoli",
      "anlatim": "Paista kääntämisen jälkeen vielä 1 minuutti ja siirrä lautaselle. Paista loput taikinasta samalla tavalla.",
      "kontrol": "Ovatko molemmat puolet kauniin kullanruskeita?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -669,14 +687,16 @@
      "baslik": "Käsittele kukkakaali",
      "anlatim": "Poista lehdet ja jaa kukinnoiksi. Leikkaa suuret kukinnot puoliksi, jotta kaikki palat ovat suunnilleen samankokoisia. Pese ja valuta.",
      "kontrol": "Ovatko palat samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
      "anlatim": "Kuutioi sipuli. Kuullota sitä kattilassa oliiviöljyssä keskilämmöllä 4–5 minuuttia, kunnes se pehmenee ja kuultaa.",
      "kontrol": "Onko sipuli kuultavaa eikä pala?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota tomaattipyre",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää kasvikset",
      "anlatim": "Lisää kukkakaali ja kuutioitu peruna, pyörittele kattilassa 2 minuuttia. Lisää suola, mustapippuri ja pul biber -chilihiutaleet.",
      "kontrol": "Ovatko kasvikset saaneet tasaisen tomaattipinnan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hauduta miedolla lämmöllä",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Onko vesi imeytynyt ja riisi pehmennyt?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää maito",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keitä miedolla lämmöllä",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää sokeri",
      "anlatim": "Lisää sokeri ja keitä sekoitellen vielä 5 minuuttia.",
-     "kontrol": "Onko sokeri liuennut?"
+     "kontrol": "Onko sokeri liuennut?",
+     "foto": true
     },
     {
      "baslik": "Sakeuta vanukas",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jaa kulhoihin",
      "anlatim": "Lisää vaniljasokeri ja ota kattila liedeltä. Jaa seos kulhoihin, anna jäähtyä huoneenlämmössä ja siirrä sitten jääkaappiin. Viimeistele kanelilla ennen tarjoilua.",
-     "kontrol": "Näytä kulhoja kameralle."
+     "kontrol": "Näytä kulhoja kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Kiehauta vesi",
      "anlatim": "Kiehauta vesi isossa kattilassa ja lisää suola.",
      "kontrol": "Kiehuuko vesi kunnolla kuplien?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vatkaa kastike",
      "anlatim": "Vatkaa kulhossa keltuaiset, kokonainen kananmuna ja suurin osa juustosta. Lisää reilusti mustapippuria.",
      "kontrol": "Onko seos paksua ja tasaista kuin kerma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista liha",
      "anlatim": "Leikkaa liha suikaleiksi. Laita kylmälle pannulle ja paista keskilämmöllä 4–5 minuuttia, kunnes rasva sulaa ja reunat rapsakoituvat. Sammuta liesi.",
      "kontrol": "Ovatko reunat rapeita palamatta?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä pasta",
      "anlatim": "Keitä spagettia 1 minuutti vähemmän kuin pakkauksen ohjeessa. Ota talteen 2,5 dl pastan keitinvettä ennen valuttamista.",
      "kontrol": "Otitko keitinvettä talteen?",
      "hedef": "pakkauksen aika - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Sido kastike",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -1035,13 +1070,15 @@
      "kontrol": "Onko lihan pinta kuiva?",
      "hedef": "vähintään 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuumenna pannu",
      "anlatim": "Kuumenna pannu kunnolla kuumaksi kovalla lämmöllä ja lisää öljy. Pannu on valmis, kun öljy alkaa väreillä ja kevyesti savuta.",
      "kontrol": "Väreileekö öljy, nouseeko siitä ohutta savua?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruskista liha",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valele voilla",
      "anlatim": "Laske lämpö keskitasolle. Lisää voi, valkosipuli ja rosmariini. Kallista pannua kevyesti ja valele vaahtoavaa voita lusikalla lihan päälle 1–2 minuutin ajan.",
      "kontrol": "Vaahtoaako voi palamatta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mittaa lämpötila",
      "anlatim": "Työnnä paistomittari sivusta lihan paksuimpaan kohtaan. Medium miinus 52–55 °C, medium 57–60 °C, kypsä 63 °C ja yli. Ota pannulta, kun haluttu lämpötila on saavutettu.",
      "kontrol": "Mitä lämpömittari näyttää?",
      "hedef": "haluttu °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä ja viipaloi",
@@ -1073,7 +1113,8 @@
      "kontrol": "Näytä leikkauspintaa kameralle.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Jäähdytä kahvi",
      "anlatim": "Valmista kahvi ja anna sen jäähtyä kokonaan. Kuuma kahvi hajottaa keksit.",
-     "kontrol": "Onko kahvi jäähtynyt?"
+     "kontrol": "Onko kahvi jäähtynyt?",
+     "foto": true
     },
     {
      "baslik": "Vaahdota kerma",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yhdistä mascarponeen",
      "anlatim": "Sekoita toisessa kulhossa mascarpone ja tomusokeri nuolijalla tasaiseksi. Kääntele kermavaahto joukkoon kahdessa erässä varoen vaahdon lässähtämistä.",
      "kontrol": "Onko seos tasaista ja kuohkeaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kastele keksit",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kokoa kerrokset",
      "anlatim": "Lusikoi päälle kreemiä ja tee vielä toinen kerros kekseistä ja kreemistä.",
      "kontrol": "Ovatko kerrokset siistit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anna tekeytyä",
      "anlatim": "Anna tekeytyä jääkaapissa vähintään 4 tuntia. Sihtaa päälle kaakaojauhetta ennen tarjoilua.",
-     "kontrol": "Näytä laseja kameralle."
+     "kontrol": "Näytä laseja kameralle.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Kuumenna uuni 170 °C:seen. Vatkaa kananmunia ja sokeria 4-5 minuuttia, kunnes seos on vaaleaa ja kuohkeaa vaahtoa.",
      "kontrol": "Onko vaahto vaaleaa ja kuohkeaa?",
      "hedef": "4-5 min, vaaleaa vaahtoa",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Viimeistele kakkutaikina",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paista kakku",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keitä vanukastäyte",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kostuta kakku ja levitä vanukas",
      "anlatim": "Jätä haalea kakku vuokaan ja lusikoi kylmä maito tasaisesti sen päälle. Kaada heti päälle kuuma vanukas ja tasoita pinta nuolijalla.",
      "kontrol": "Onko kakku kostunut tasaisesti joka puolelta ja vanukaspinta suora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kaada ganache ja anna tekeytyä",
@@ -1593,12 +1646,14 @@
      "baslik": "Paloittele ja leivity kana",
      "anlatim": "Leikkaa kana 2-3 cm:n kuutioiksi ja kuivaa ne talouspaperilla. Sekoita kananpalat suolan, mustapippurin ja maissitärkkelyksen kanssa, kunnes jokainen pala on saanut ohuen tasaisen pinnan.",
      "kontrol": "Onko jokainen pala ohuen ja tasaisen kerroksen peitossa ilman kuivia tärkkelyspakkuja?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista kastike",
      "anlatim": "Sekoita kulhossa hunaja, soijakastike, omenasiiderietikka, valkosipuli ja vesi.",
-     "kontrol": "Onko hunaja liuennut ja kastike juoksevaa?"
+     "kontrol": "Onko hunaja liuennut ja kastike juoksevaa?",
+     "foto": true
     },
     {
      "baslik": "Paista kana",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuumenna kastikkeen kanssa",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viimeistele seesaminsiemenillä ja tarjoile",
@@ -1733,7 +1791,8 @@
      "kontrol": "Onko riisi pehmeää, mutta ei puuroitunutta?",
      "hedef": "10–12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruskista puolet jauhelihasta",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vaivaa taikina",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Muotoile pihvit",
      "anlatim": "Kostuta kätesi ja ota taikinasta kananmunan kokoisia paloja. Muotoile niistä soikeita, hieman litteitä ja noin 2 cm:n paksuisia pihvejä.",
      "kontrol": "Ovatko pihvit samankokoisia ja yhtä paksuja?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Leivitä jauhossa ja munassa",
      "anlatim": "Vatkaa loput 2 kananmunaa ripauksella suolaa. Pyörittele pihvit ensin vehnäjauhoissa ja kasta sitten kananmunaan; anna ylimääräisen valua pois.",
      "kontrol": "Onko leivitys ohut ja tasainen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sekoita taikina",
      "anlatim": "Lisää jauhot, suola ja 2 rkl oliiviöljyä. Sekoita lusikalla, kunnes kuivaa jauhoa ei enää näy. Älä vaivaa; taikinasta kuuluu tulla tahmeaa ja pehmeää.",
      "kontrol": "Jäikö kuivaa jauhoa? Onko taikina tahmeaa ja pehmeää?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kohota",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Levitä pellille",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paina sormilla kuoppia",
      "anlatim": "Kasta sormenpäät öljyyn ja painele taikinaan syviä kuoppia pohjaan asti kauttaaltaan. Valuta loppu öljy pinnalle ja ripottele päälle mustakuminaa sekä seesaminsiemeniä.",
      "kontrol": "Ovatko kuopat jakautuneet tasaisesti pinnalle?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäähdytä ja leikkaa",
@@ -1932,7 +2003,8 @@
      "kontrol": "Näytä leikkauspintaa kameralle: onko sisus ilmava ja huokoinen?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli ja paprika",
      "anlatim": "Kuumenna voi ja öljy kattilassa. Kuullota kuutioitua sipulia 4–5 minuuttia, lisää paloitellut paprikat ja paista vielä 2 minuuttia.",
      "kontrol": "Ovatko sipulit pehmenneet saamatta liikaa väriä?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota tahnat",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää pavut ja vesi",
      "anlatim": "Lisää pavut ja sekoita. Kaada joukkoon kuumaa vettä niin, että pinta ylittää pavut noin kahden sormenleveyden verran. Älä lisää suolaa vielä, jotta pavut eivät kovetu.",
      "kontrol": "Ulottuuko vesi kaksi sormenleveyttä papujen yläpuolelle?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hauduta miedolla lämmöllä",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Säädä suola ja koostumus",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä",
@@ -2163,26 +2241,30 @@
      "baslik": "Perkaa pavut",
      "anlatim": "Leikkaa päät pois ja poista mahdolliset kuidut. Paloittele pavut 2–3 osaan tai halkaise pituussuunnassa ja pese ne.",
      "kontrol": "Ovatko kannat ja kuidut poissa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
      "anlatim": "Kuullota puolikuiksi leikattua sipulia kattilassa oliiviöljyssä 3–4 minuuttia, kunnes se pehmenee muttei ota väriä.",
      "kontrol": "Onko sipuli pehmeää ilman paistopintaa?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kääntele pavut",
      "anlatim": "Lisää pavut ja kääntele 3–4 minuuttia, kunnes niiden väri muuttuu kirkkaan vihreäksi.",
      "kontrol": "Onko papujen väri kirkastunut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää tomaatti",
      "anlatim": "Lisää raastettu tomaatti, sokeri, suola ja kuuma vesi. Veden tulisi peittää pavut noin puoliväliin saakka, enempää ei tarvita.",
      "kontrol": "Yltääkö vesi papujen puoliväliin?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hauduta miedolla lämmöllä",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna jäähtyä",
      "anlatim": "Kun pavut ovat pehmeitä, ota kattila pois liedeltä. Anna jäähtyä huoneenlämpöiseksi kansi suljettuna. Oliiviöljyruoat nautitaan haaleina tai kylminä.",
      "kontrol": "Ovatko pavut pehmeitä mutta pysyneet ehjinä? Näytä kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Valmista kastike",
      "anlatim": "Kuumenna uuni 200 °C:seen. Sekoita suuressa kulhossa oliiviöljy, tomaattipyree, valkosipuli, mausteet ja suola.",
-     "kontrol": "Onko kastike tasaista?"
+     "kontrol": "Onko kastike tasaista?",
+     "foto": true
     },
     {
      "baslik": "Mausta kanat",
      "anlatim": "Kuivaa kanankoivet talouspaperilla ja pyörittele ne puolessa kastikemäärästä.",
      "kontrol": "Ovatko kaikki koivet peittyneet kastikkeeseen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paloittele kasvikset",
      "anlatim": "Leikkaa perunat lohkoiksi sekä sipuli ja paprika reiluiksi paloiksi. Sekoita ne loppuun kastikkeeseen.",
      "kontrol": "Ovatko perunalohkot keskenään samanpaksuisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Asettele pellille",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paista uunissa",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Valmistele jogurtti",
      "anlatim": "Sekoita jogurtin joukkoon murskattu valkosipuli ja ripaus suolaa vispilällä. Jaa seos kahdelle lautaselle. Jogurtti ei saa olla jääkaappikylmää, vaan huoneenlämpöistä.",
-     "kontrol": "Onko jogurtti tasaista ja levitetty lautasille?"
+     "kontrol": "Onko jogurtti tasaista ja levitetty lautasille?",
+     "foto": true
     },
     {
      "baslik": "Kuumenna vesi",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Riko munat kulhoihin",
      "anlatim": "Riko jokainen muna omaan pieneen kulhoonsa. Jos valutat munan ensin tiheän siivilän läpi, vetinen valkuainen poistuu ja uppomunasta tulee siistimpi.",
      "kontrol": "Onko keltuainen ehjä, onko mukana kuoren palasia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kypsennä munat",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valuta ja asettele",
      "anlatim": "Nosta muna reikäkauhalla ja anna sen levähtää hetki talouspaperin päällä ylimääräisen veden poistamiseksi. Nosta se jogurtin päälle.",
      "kontrol": "Eihän lautaselle valunut ylimääräistä vettä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuumenna voi",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vaivaa taikina",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kohota",
@@ -2596,7 +2694,8 @@
      "kontrol": "Onko taikina kohonnut kaksinkertaiseksi?",
      "hedef": "kaksinkertainen, 45–60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pyörittele palloiksi",
@@ -2604,7 +2703,8 @@
      "kontrol": "Ovatko taikinapallot saman kokoisia?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuumenna öljy",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Muotoile ja paista",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valuta ja tarjoile",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Kuumenna sokeriliemi",
      "anlatim": "Kuumenna maito, vesi ja sokeri pienessä kattilassa, kunnes sokeri sulaa. Kun seos kiehahtaa, laske lämpö pienimmälle ja pidä lämpimänä.",
-     "kontrol": "Onko sokeri sulanut, onko liemi kuumaa?"
+     "kontrol": "Onko sokeri sulanut, onko liemi kuumaa?",
+     "foto": true
     },
     {
      "baslik": "Paahda pinjansiemenet",
      "anlatim": "Sulata voi laakeassa kattilassa ja paahda pinjansiemeniä 1–2 minuuttia, kunnes ne saavat hieman väriä.",
      "kontrol": "Saimatko siemenet vähän väriä palamatta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paahda mannasuurimot",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kaada sokeriliemi",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna nesteen imeytyä",
      "anlatim": "Keitä sekoittaen 2–3 minuuttia, kunnes halva imee liemen ja irtoaa kattilan reunoista. Sammuta liesi.",
      "kontrol": "Irtoaako halva kattilan reunoista?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä",
@@ -2756,7 +2863,8 @@
      "kontrol": "Onko halva kuohkeaa ja irtonaista? Näytä kameralle.",
      "hedef": "10–15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Valmistele vuoka",
      "anlatim": "Kuumenna uuni 220 °C:seen ylä- ja alalämmölle. Kastele leivinpaperi ja purista kuivaksi, asettele se rypistyneenä vuokaan niin, että reunojen yli jää 5 cm.",
      "kontrol": "Peittääkö paperi vuoan pohjan ja reunat kokonaan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sekoita tuorejuusto ja sokeri",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää munat yksitellen",
      "anlatim": "Lisää munat yksi kerrallaan; sekoita jokaisen jälkeen vain sen verran, että muna sekoittuu joukkoon. Älä vaahdota.",
      "kontrol": "Onko seos tasaista eikä vaahtoavaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää kerma ja jauhot",
      "anlatim": "Lisää kerma. Siivilöi jauhot ja vanilliinisokeri joukkoon, sekoita matalalla teholla. Taikinasta tulee juoksevaa.",
      "kontrol": "Onko taikina juoksevaa ja tasaista?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäähdytä ja anna vetäytyä",
      "anlatim": "Ota uunista ja anna jäähtyä vuoassa huoneenlämpöiseksi; keskusta laskee hieman, mikä on normaalia. Anna sen jälkeen vetäytyä jääkaapissa vähintään 4 tuntia.",
      "kontrol": "Onko kakku huoneenlämpöinen? Näytä kameralle.",
      "hedef": "1–2 t huoneenlämmössä, 4 t jääkaapissa",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäähdytä vanukas",
      "anlatim": "Kaada vanukas kulhoon ja aseta kulho jäiseen vesihauteeseen. Jäähdytä kokonaan kylmäksi 15–20 minuutissa välillä sekoitellen; lämmin vanukas sulattaa kermavaahdon.",
      "kontrol": "Onko vanukas jäähtynyt täysin kylmäksi?",
      "hedef": "15–20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Vaahdota kerma",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yhdistä",
      "anlatim": "Vatkaa jäähtynyt vanukas tasaiseksi ja notkeaksi. Kääntele kermavaahto joukkoon nuolijalla 2–3 erässä varovasti nostellen, jotta ilmavuus säilyy.",
      "kontrol": "Onko kreemi ilmavaa ja tasaista?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kokoa laseihin",
      "anlatim": "Murenna keksit pussissa. Kerrosta laseihin vuorotellen keksimurua, kreemiä, banaaniviipaleita ja taas kreemiä. Viimeistele pinta keksimuruilla ja banaanilla.",
      "kontrol": "Ovatko kerrokset siistejä? Näytä yhtä lasia kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anna tekeytyä",
      "anlatim": "Anna lasien tekeytyä jääkaapissa vähintään 2 tuntia ja tarjoa kylminä.",
      "kontrol": "Laitoitko lasit jääkaappiin?",
-     "hedef": "vähintään 2 t jääkaapissa"
+     "hedef": "vähintään 2 t jääkaapissa",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Ovatko munakoisot raidallisiksi kuorittuja ja täysin kuivia?",
      "hedef": "20 min suolavedessä",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista munakoisot",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valmista jauhelihatäyte",
      "anlatim": "Kuullota hienonnettua sipulia toisella pannulla 3–4 minuuttia. Lisää jauheliha ja paista 5–6 minuuttia, kunnes neste on haihtunut. Lisää valkosipuli, 2 pilkottua paprikaa, 1 rkl tomaattipyreetä, kuutioitu tomaatti, suola ja mustapippuri; hauduta 3–4 minuuttia. Sekoita lopuksi joukkoon persilja.",
      "kontrol": "Haihtuiko neste jauhelihasta, eihän täyte ole liian vetistä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Täytä munakoisot",
      "anlatim": "Kuumenna uuni 190 °C:seen. Asettele munakoisot uunivuokaan, viillä niiden keskelle pituussuuntainen viilto ja avaa varovasti lusikalla venemäiseksi taskuksi. Täytä jauhelihaseoksella ja asettele päälle tomaattiviipaleita ja paprikaa.",
      "kontrol": "Aukeavatko munakoisot venemäisesti, jakautuiko täyte tasaisesti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää kastike ja paista uunissa",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä",
      "anlatim": "Ota ruoka uunista ja anna vetäytyä 10 minuuttia. Tarjoa riisin ja cacıkin kanssa.",
      "kontrol": "Näytä vuokaa kameralle.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sipuli, pyree ja tomaatti",
      "anlatim": "Lisää pilkottu sipuli ja paprika, kuullota 4–5 minuuttia. Paista tomaattipyreetä minuutin verran ja sekoita joukkoon raastettu tomaatti.",
      "kontrol": "Onko sipuli pehmennyt, alkaako pyreen raaka tuoksu taittua?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hauduta liha",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paahda munakoisot",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuori ja hienonna munakoiso",
      "anlatim": "Anna munakoisojen höyrystyä kannellisessa astiassa 5 minuuttia ja poista sitten kuoret. Laita hedelmäliha sitruunaveteen tummumisen estämiseksi. Purista neste huolellisesti pois ja hienonna veitsellä.",
      "kontrol": "Jäikö hedelmälihaan kuoren paloja, puristitko ylimääräisen nesteen pois?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista munakoisopyree",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kokoa annos",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna levätä, tee täyte",
      "anlatim": "Kääri taikina tuorekelmuun ja anna levätä 30 minuuttia. Vaivaa sillä välin jauheliha, sipuli, suola ja mustapippuri sekaisin.",
      "kontrol": "Onko täyte vaivattu tasaiseksi?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Kauli taikina",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Leikkaa ja täytä",
      "anlatim": "Leikkaa taikina 2x2 cm:n neliöiksi. Aseta jokaisen neliön keskelle kikhernettä pienempi nokare täytettä.",
      "kontrol": "Ovatko neliöt samankokoisia eikä täytettä ole liikaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sulje nyyteiksi",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keitä",
@@ -3511,7 +3648,8 @@
      "kontrol": "Maista yhtä mantia: onko taikina pehmeää ja täyte kypsää?",
      "hedef": "8–10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Viimeistele kastikkeilla ja tarjoile",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää bulgur",
      "anlatim": "Ota kattila liedeltä. Sekoita bulgur kuumien linssien joukkoon ja anna hautua kannen alla 20 minuuttia.",
      "kontrol": "Onko bulgur sekoittunut tasaisesti linssien joukkoon?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
      "anlatim": "Kuullota hienonnettua sipulia oliiviöljyssä 5–6 minuuttia, kunnes se pehmenee ja saa hieman väriä. Lisää tahnat ja kuullota vielä 1–2 minuuttia.",
      "kontrol": "Onko sipuli pehmeää ja tahna sekoittunut öljyyn?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vaivaa murekemassa",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Muotoile",
      "anlatim": "Kostuta kätesi. Ota saksanpähkinän kokoisia paloja ja purista ne kämmenessäsi pitkulaisiksi pyöryköiksi niin, että niihin jää sormenjäljet.",
      "kontrol": "Ovatko pyörykät samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Pidä liemi kuumana",
      "anlatim": "Kiehauta kasvisliemi pienessä kattilassa ja pidä se kuumana aivan miedolla lämmöllä.",
-     "kontrol": "Onko liemi kuumaa?"
+     "kontrol": "Onko liemi kuumaa?",
+     "foto": true
     },
     {
      "baslik": "Paista sienet",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli ja riisi",
      "anlatim": "Kuullota hienonnettua sipulia samalla pannulla 1 rkl:ssa voita 3 minuuttia, lisää valkosipuli. Lisää riisi ja kuullota 1–2 minuuttia, kunnes jyvät kiiltävät ja niiden reunat muuttuvat läpikuultaviksi.",
      "kontrol": "Kiiltävätkö riisinjyvät ja ovatko niiden reunat läpikuultavia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Haihduta viini",
      "anlatim": "Kaada joukkoon viini ja sekoittele, kunnes se on täysin haihtunut. Jos et käytä viiniä, hyppää tämän vaiheen yli.",
-     "kontrol": "Onko viini haihtunut kokonaan?"
+     "kontrol": "Onko viini haihtunut kokonaan?",
+     "foto": true
     },
     {
      "baslik": "Kypsennä kauhallinen kerrallaan",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyysaste",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viimeistele voilla ja parmesaanilla",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sekoita kastike",
      "anlatim": "Sekoita tamarindi, kalakastike, sokeri, chilihiutaleet ja 2 rkl vettä, kunnes sokeri on liuennut.",
-     "kontrol": "Onko sokeri liuennut? Onko maku tasapainoisen hapan, makea ja suolainen?"
+     "kontrol": "Onko sokeri liuennut? Onko maku tasapainoisen hapan, makea ja suolainen?",
+     "foto": true
     },
     {
      "baslik": "Ruskista kana",
      "anlatim": "Kuumenna pannu kunnolla kovalla lämmöllä ja lisää 2 rkl öljyä. Paista ohuita kanasuikaleita käännellen 4–5 minuuttia. Lisää valkosipuli viimeisen 30 sekunnin aikana.",
      "kontrol": "Onko kana muuttunut kauttaaltaan vaaleaksi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kypsennä kananmuna",
      "anlatim": "Työnnä kana pannun sivuun. Lisää vapaalle puolelle 1 rkl öljyä ja riko kananmunat joukkoon. Odota 30 sekuntia ja kypsennä sitten sekoitellen.",
      "kontrol": "Onko kananmuna hyytynyt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää nuudelit ja kastike",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile iduilla ja pähkinöillä",
@@ -4119,7 +4273,8 @@
      "kontrol": "Onko kana peittynyt marinadiin kauttaaltaan?",
      "hedef": "vähintään 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruskista kana",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sipuli, valkosipuli ja inkivääri",
      "anlatim": "Lisää samalle pannulle 2 rkl öljyä. Kuullota hienonnettua sipulia 6–8 minuuttia syvän kullanruskeaksi. Lisää valkosipuli ja inkivääri, kuullota vielä minuutti.",
      "kontrol": "Onko sipuli kullanruskeaa? Eihän valkosipuli pala?",
      "hedef": "6–8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä kastike",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hauduta kana kastikkeessa",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viimeistele ja tarjoile",
@@ -4262,7 +4421,8 @@
      "baslik": "Kuivaa kala",
      "anlatim": "Kaavi veitsen selkäpuolella nahan pinnalta liika kosteus pois. Kuivaa fileen molemmat puolet huolellisesti talouspaperilla. Tee nahkaan 3–4 pintaviiltoa lihaa leikkaamatta. Mausta suolalla.",
      "kontrol": "Onko nahka täysin kuiva? Ovatko viillot vain nahassa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä kastikepohja kokoon",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sido voilla",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuumenna pannu",
      "anlatim": "Kuumenna pannu keskilämmöllä tai hieman kovemmalla ja lisää öljy. Pannu on valmis, kun öljy väreilee kevyesti.",
      "kontrol": "Väreileekö öljy?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista nahkapuoli",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Käännä ja viimeistele",
      "anlatim": "Käännä ja paista lihapuolta vain 30–60 sekuntia. Paksuimman kohdan sisälämmön tulisi olla 60–63 °C; liha on muuttunut läpikuultamattomaksi ja lohkeaa haarukalla helposti.",
      "kontrol": "Onko liha läpikuultamatonta? Lohkeaako se helposti haarukalla?",
      "hedef": "60–63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kokoa annos",
@@ -4406,7 +4571,8 @@
      "kontrol": "Ovatko viillot vain nahassa ilman, että liha vaurioitui?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sulata rasva kylmällä pannulla",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kypsennä lihapuoli",
      "anlatim": "Käännä ja paista lihapuolta 2–3 minuuttia. Työnnä paistolämpömittari sivusta paksuimpaan kohtaan: 54–57 °C on mehevän punertava (rosé), 65 °C tai enemmän täysin kypsä.",
      "kontrol": "Mitä lämpömittari näyttää?",
      "hedef": "haluttu lämpötila",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä",
      "anlatim": "Nosta ankanrinnat lautaselle ja anna vetäytyä nahkapuoli ylöspäin 8 minuuttia.",
      "kontrol": "Ovatko ankanrinnat vetäytymässä?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Tee appelsiinikastike",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viipaloi ja asettele lautaselle",
@@ -4552,7 +4722,8 @@
      "baslik": "Valmistele vuoat",
      "anlatim": "Kuumenna uuni 200 °C:seen. Voitele vuoat voilla, jauhota kaakaojauheella ja kopauta ylimääräinen pois.",
      "kontrol": "Ovatko vuoat kauttaaltaan voideltuja ja kaakaojauheella peitettyjä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sulata suklaa",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vahdota munat ja sokeri",
      "anlatim": "Vatkaa kokonaiset kananmunat, keltuaiset, sokeri ja suola vaaleaksi ja kuohkeaksi vaahdoksi, noin 3–4 minuuttia.",
      "kontrol": "Onko seos vaaleaa ja kuohkeaa?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yhdistä ainekset",
      "anlatim": "Lisää haalea suklaaseos munavaahtoon. Siivilöi joukkoon vehnäjauhot ja kääntele varovasti tasaiseksi, jotta vaahto ei laske. Täytä vuoat kolmeen neljäsosaan asti.",
      "kontrol": "Onko taikina tasaista ja ovatko vuoat täytetty tasaisesti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kumoa vuoasta",
      "anlatim": "Anna levätä 1 minuutti. Irrota reunat varovasti veitsellä, aseta lautanen vuoan päälle ja kumoa varoen. Tarjoile heti jäätelön kera.",
      "kontrol": "Irtosiko leivos ehjänä? Leikkaa keskeltä auki ja näytä valuva sydän.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kohota",
      "anlatim": "Anna kohota öljytyssä, peitetyssä kulhossa lämpimässä paikassa kaksinkertaiseksi noin 60–90 minuuttia.",
      "kontrol": "Onko taikina kohonnut kaksinkertaiseksi?",
      "hedef": "60–90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Valmista kastike",
      "anlatim": "Sekoita tomaatit, raastettu valkosipuli, suola, oregano ja 1 rkl oliiviöljyä. Kastiketta ei tarvitse keittää.",
-     "kontrol": "Onko kastike liian vetistä? Siivilöi tarvittaessa ylimääräinen neste pois."
+     "kontrol": "Onko kastike liian vetistä? Siivilöi tarvittaessa ylimääräinen neste pois.",
+     "foto": true
     },
     {
      "baslik": "Valmistele uuni ja taikina",
      "anlatim": "Kuumenna uuni kuumimmalle teholleen (250–275 °C) ja esilämmitä peltiä uunissa 20–30 minuuttia. Jaa taikina sillä välin kahteen osaan, pyörittele palloiksi ja anna levätä 15 minuuttia.",
      "kontrol": "Ovatko uuni ja pelti kuumenneet vähintään 20 minuuttia?",
      "hedef": "250–275 °C, 20–30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Muotoile pizzapohja",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää täytteet",
      "anlatim": "Siirrä taikinapohja jauhotetulle leivinpaperille. Levitä ohuelti 3–4 rkl kastiketta ja ripottele päälle revitty mozzarella. Maltti on valttia: liiallinen täyte tekee pizzasta vetisen.",
      "kontrol": "Onko kastiketta ohuelti ja reunoja varoen? Ovatko täytteet sopivan maltillisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Onko pinnalle muodostunut vaahtoa?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vaivaa taikina",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kohota",
      "anlatim": "Peitä taikina ja anna kohota lämpimässä paikassa kaksinkertaiseksi 40–50 minuuttia.",
      "kontrol": "Onko taikina kohonnut kaksinkertaiseksi?",
      "hedef": "40–50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Valmista täyte",
      "anlatim": "Murenna juusto haarukalla ja sekoita joukkoon hienonnettu persilja.",
-     "kontrol": "Onko täyte valmis?"
+     "kontrol": "Onko täyte valmis?",
+     "foto": true
     },
     {
      "baslik": "Muotoile",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kohota ja voitele",
@@ -4899,7 +5087,8 @@
      "kontrol": "Ovatko poğaçat hieman kohonneet ja pinta voideltu tasaisesti?",
      "hedef": "15–20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -4907,7 +5096,8 @@
      "kontrol": "Onko pinta kullanruskea ja pohja kypsä?",
      "hedef": "20–25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Vaivaa taikina",
      "anlatim": "Sekoita taikinan ainekset ja vaivaa 6–8 minuuttia pehmeäksi ja kimmoisaksi taikinaksi.",
      "kontrol": "Onko taikina kimmoisaa ja pehmeää?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paloittele ja anna levätä",
@@ -5061,7 +5252,8 @@
      "kontrol": "Ovatko taikinapallot samankokoisia?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista täyte",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuumenna uuni",
      "anlatim": "Kuumenna uuni kuumimmalle teholle (250–275 °C) ja kuumenna uunipeltiä uunissa 20 minuuttia.",
      "kontrol": "Kuumenevatko uuni ja pelti?",
      "hedef": "250–275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Kauli taikina",
      "anlatim": "Kauli taikinapallo jauhotetulla työtasolla 2 mm:n paksuiseksi, noin 25 cm:n kokoiseksi soikioksi.",
      "kontrol": "Onko taikina ohut ja kauttaaltaan tasainen?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Levitä täyte",
      "anlatim": "Siirrä pohja leivinpaperille. Levitä 2–3 ruokalusikallista täytettä kostutetuin käsin tai lusikan selällä ohuelti aivan reunoille asti.",
      "kontrol": "Onko täyte levitetty ohuesti ja tasaisesti reunoille asti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Kiehauta vesi",
      "anlatim": "Kiehauta runsaasti vettä isossa kattilassa ja mausta kunnolla suolalla.",
      "kontrol": "Kiehuuko vesi kunnolla poreillen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä pasta",
      "anlatim": "Keitä spagettia 2 minuuttia pakkauksen ohjetta vähemmän. Ota talteen 1 lasillinen pastan keitinvettä ennen valuttamista.",
      "kontrol": "Otitko keitinvettä talteen?",
      "hedef": "pakkauksen aika - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Kypsennä valkosipuli öljyssä",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sido kastike",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -5302,7 +5503,8 @@
      "baslik": "Paloittele kana",
      "anlatim": "Leikkaa kana suupaloiksi ja kuivaa talouspaperilla.",
      "kontrol": "Ovatko palat samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ruskista kana",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lisää vihannekset",
      "anlatim": "Laske lämpö keskitasolle. Lisää puolikuiksi suikaloitu sipuli ja paprikat, kuullota 4–5 minuuttia, kunnes ne pehmenevät. Lisää valkosipuli.",
      "kontrol": "Ovatko sipuli ja paprikat pehmenneet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää tomaatti",
      "anlatim": "Lisää kuutioidut tomaatit, voi ja mausteet. Kypsennä 5–6 minuuttia, kunnes tomaatit pehmenevät ja kastike sakenee.",
      "kontrol": "Onko kastike samentunut ja sakeutunut?",
      "hedef": "5–6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tarkista kypsyys",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -5445,19 +5651,22 @@
      "baslik": "Murskaa kurkku",
      "anlatim": "Murskaa kurkut kevyesti veitsen lappeella tai kaulimella painaen, jotta ne halkeilevat, ja leikkaa sitten suupaloiksi. Halkeillut pinta imee kastikkeen paremmin.",
      "kontrol": "Ovatko kurkut halkeilleet ja palat tasakokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valuta neste",
      "anlatim": "Sekoita kurkut suolan kanssa, anna levätä siivilässä 5 minuuttia ja valuta irronnut neste pois.",
      "kontrol": "Irtosiko kurkuista nestettä?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Sekoita kastike",
      "anlatim": "Sekoita kulhossa murskattu valkosipuli, soijakastike, etikka, seesamiöljy, sokeri ja chilihiutaleet.",
-     "kontrol": "Onko sokeri liuennut?"
+     "kontrol": "Onko sokeri liuennut?",
+     "foto": true
     },
     {
      "baslik": "Yhdistä ja tarjoile",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vaivaa maut tasaiseksi",
      "anlatim": "Lisää oliiviöljy, granaattiomenamelassi, sitruunamehu, suola ja mausteet. Vaivaa 3–4 minuuttia, jotta tahnat ja mausteet leviävät tasaisesti jokaiseen jyvään.",
      "kontrol": "Onko bulgurin väri kauttaaltaan tasainen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pilko yrtit ja kasvikset",
      "anlatim": "Hienonna kevätsipuli, persilja ja minttu ohuiksi. Leikkaa tomaatti ja kurkku pieniksi kuutioiksi.",
      "kontrol": "Onko yrtit hienonnettu tarpeeksi hienoksi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sekoita ja maista",
      "anlatim": "Lisää kaikki bulgurin joukkoon ja kääntele varovasti sekaisin. Maista ja säädä hapon sekä suolan määrää tarvittaessa.",
-     "kontrol": "Maistoitko jo? Ovatko hapokkuus ja suola kohdallaan?"
+     "kontrol": "Maistoitko jo? Ovatko hapokkuus ja suola kohdallaan?",
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -5736,13 +5949,15 @@
      "baslik": "Kuivaa kikherneet",
      "anlatim": "Kuumenna uuni 210 °C:seen. Valuta kikherneet ja kuivaa ne huolellisesti talouspaperilla; rapeus riippuu tästä. Poista irronneet kuoret.",
      "kontrol": "Ovatko kikherneet aivan kuivia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paloittele kasvikset",
      "anlatim": "Leikkaa peruna ja porkkana 2 cm:n kuutioiksi, sipuli reiluiksi lohkoiksi ja kesäkurpitsa puolikuiksi. Jätä kovemmat kasvikset hieman pienemmiksi.",
      "kontrol": "Ovatko palat suunnilleen samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mausta ja levitä",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paahda uunissa",
@@ -5759,7 +5975,8 @@
      "kontrol": "Ovatko reunat ruskistuneet ja perunat pehmenneet?",
      "hedef": "30–35 min, sekoita puolivälissä",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista tahinikastike",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tarjoile",
@@ -5867,13 +6085,15 @@
      "baslik": "Käsittele parsakaali",
      "anlatim": "Jaa parsakaali kukinnoiksi. Kuori varren kova kuori ja paloittele myös varsi; se tulee mukaan keittoon.",
      "kontrol": "Onko varsi kuorittu ja palat samankokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
      "anlatim": "Kuumenna rasvat kattilassa ja kuullota hienonnettua sipulia 4 minuuttia ruskistamatta. Lisää kuutioitu peruna ja kääntele 1 minuutti.",
      "kontrol": "Onko sipuli muuttunut läpikuultavaksi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä",
@@ -5881,7 +6101,8 @@
      "kontrol": "Uppouuko veitsi helposti parsakaalin varteen ja onko väri yhä kirkkaan vihreä?",
      "hedef": "12–15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soseuta",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Viimeistele maku",
      "anlatim": "Mausta suolalla, mustapippurilla ja muskottipähkinällä. Kuumenna 2 minuuttia, mutta älä anna kiehua, jotta maito ei juoksetu. Tarjoile sitruunan kera.",
-     "kontrol": "Maistoitko keittoa, onko suolaa sopivasti?"
+     "kontrol": "Maistoitko keittoa, onko suolaa sopivasti?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Onko nahka aivan kuiva?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sekoita yrttivoi",
      "anlatim": "Sekoita voihin hienonnettu valkosipuli, silputut yrtit, raastettu sitruunankuori, paprikajauhe ja ripaus suolaa.",
-     "kontrol": "Onko voi pehmeää ja sekoittunut kunnolla?"
+     "kontrol": "Onko voi pehmeää ja sekoittunut kunnolla?",
+     "foto": true
     },
     {
      "baslik": "Levitä nahan alle",
      "anlatim": "Irrota rintanahkan reunaa lihasta sormillasi varovasti repimättä. Levitä puolet voista nahan alle ja loput pintaan. Mausta joka puolelta suolalla ja mustapippurilla. Puolita sitruuna ja laita se sisälle, sido koivet yhteen paistinarulla.",
      "kontrol": "Pysyikö nahka ehjänä ja jakautuiko voi tasaisesti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kokoa vuoka",
      "anlatim": "Kuumenna uuni 200 °C:seen. Levitä perunat ja sipuli vuokaan oliiviöljyn ja suolan kanssa. Aseta kana keskelle rintapuoli ylöspäin. Kaada vesi vuoan pohjalle.",
      "kontrol": "Onko kana kasvisten päällä keskellä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paista uunissa",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mittaa kypsyys",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna vetäytyä ja leikkaa",
@@ -6056,7 +6285,8 @@
      "kontrol": "Näytä leikattua rintafileetä kameralle: onko se mehukas?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Onko huuhteluvesi täysin kirkasta?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Paahda pinjansiemenet",
      "anlatim": "Kuumenna voi ja öljy kattilassa. Paahda pinjansiemeniä 1–2 minuuttia, kunnes ne saavat kevyesti vaaleanruskean sävyn.",
      "kontrol": "Ovatko pinjansiemenet saaneet kauniin värin palamatta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota sipuli",
      "anlatim": "Lisää hienoksi silputtu sipuli ja kuullota noin 5 minuuttia, kunnes se pehmenee ja saa hieman väriä.",
      "kontrol": "Onko sipuli pehmeää ja kuultavaa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota riisi",
      "anlatim": "Lisää valutettu riisi kattilaan. Kuullota sekoitellen 3–4 minuuttia, kunnes jyvät muuttuvat läpikuultaviksi ja erottuvat selvästi toisistaan.",
      "kontrol": "Ovatko riisinjyvät läpikuultavia eivätkä tartu toisiinsa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lisää mausteet ja neste",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hauduta ja höyrytä",
@@ -6203,7 +6438,8 @@
      "kontrol": "Onko riisi irtonaista ja ilmavaa? Näytä kameralle.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valmista täyte",
      "anlatim": "Kuumenna puolet oliiviöljystä ja paahda pinjansiemeniä 1 minuutti. Lisää hienonnettu sipuli ja kuullota 8–10 minuuttia, kunnes se on pehmeää. Lisää pesty riisi ja kuullota 3 minuuttia. Lisää korintit, mausteet, sokeri, suola ja 1 lasillinen kuumaa vettä; anna kypsyä miedolla lämmöllä 8–10 minuuttia, kunnes vesi on imeytynyt. Nosta levyltä, sekoita joukkoon hienonnetut yrtit ja anna jäähtyä.",
      "kontrol": "Onko neste imeytynyt ja riisi yhä hieman napakkaa?",
      "hedef": "puolikypsä täyte",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kääri kääryleet",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lado kattilaan",
      "anlatim": "Vuoraa kattilan pohja repeytyneillä viininlehdillä. Lado kääryleet kattilaan saumapuoli alaspäin, tiiviisti vierekkäin ympyrän muotoon. Valuta päälle loppu oliiviöljy ja sitruunamehu, ja asettele pinnalle sitruunaviipaleet.",
      "kontrol": "Ovatko kääryleet tiiviisti vierekkäin ja saumapuoli alaspäin?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kypsennä",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jäähdytä",
      "anlatim": "Nosta kattila liedeltä ja anna kääryleiden jäähtyä rauhassa kattilassa lautasen alla. Tarjoa kylmänä tai huoneenlämpöisenä.",
      "kontrol": "Asettele valmiit kääryleet tarjoiluvadille ja näytä kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Paloittele kvittenit",
      "anlatim": "Pyyhi kvittenien nukkapinta pois ja pese ne. Kuori hedelmät ja poista siemenkodat; solmi siemenet harsokankaan sisään. Leikkaa kvittenit tulitikkumaisen ohuiksi suikaleiksi tai raasta ne karkeasti. Laita palat sitruunaveteen, jotta ne eivät tummu.",
      "kontrol": "Ovatko hedelmäpalat ohuita ja tasakokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kiehauta sokerin kanssa",
      "anlatim": "Laita valutetut kvittenit, vesi, sokeri ja harsopussiin sidotut siemenet laakeaan kattilaan. Sekoita keskilämmöllä, kunnes sokeri liukenee. Kuori pinnalle kertyvä vaahto, kun seos kiehahtaa.",
      "kontrol": "Onko sokeri sulanut ja vaahto kuorittu pinnalta?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä miedolla lämmöllä",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valmistele purkit",
      "anlatim": "Pese lasipurkit kuumalla saippuavedellä hillon kiehuessa. Laita kosteat purkit 120 °C:seen uuniin 15 minuutiksi. Keitä kansia vedessä 5 minuuttia.",
      "kontrol": "Ovatko purkit ja kannet steriloituja?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Tarkista koostumus",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Purkita",
      "anlatim": "Annostele kuuma hillo kuumiin purkkeihin jättäen noin 1 cm ilmatilaa reunaan. Pyyhi purkkien suut puhtaalla liinalla, sulje kannet tiukasti, käännä purkit ylösalaisin ja anna jäähtyä.",
      "kontrol": "Ovatko purkkien reunat puhtaat ja kannet kiristetty tiukasti?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Viipaloi appelsiinit",
      "anlatim": "Pese appelsiinit lämpimässä vedessä harjalla harjaten. Leikkaa ne kuorineen neljään osaan ja viipaloi ohuiksi suikaleiksi. Sido siemenet harsonyyttiin.",
      "kontrol": "Ovatko viipaleet ohuita ja siemenet eroteltu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poista karvaus",
@@ -6545,7 +6794,8 @@
      "kontrol": "Vaihdoitko veden kolme kertaa ja ovatko kuoret pehmenneet?",
      "hedef": "3 kertaa 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Keitä sokerin kanssa",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Valmistele purkit",
      "anlatim": "Pese lasipurkit kuumalla saippuavedellä hillon kiehuessa. Laita ne kosteina 120 °C uuniin 15 minuutiksi; keitä kansia vedessä 5 minuuttia.",
      "kontrol": "Onko purkit steriloitu?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Tarkista koostumus",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Purkita",
      "anlatim": "Annostele kuuma hillo kuumiin purkkeihin niin, että yläreunaan jää noin 1 cm tilaa. Pyyhi reunat puhtaiksi, sulje kannet tiukasti, käännä purkit ylösalaisin ja anna jäähtyä.",
      "kontrol": "Ovatko purkkien reunat puhtaat ja kannet tiukasti kiinni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Valmistele purkki",
      "anlatim": "Pese purkki kuumalla saippuavedellä, huuhtele kiehuvalla vedellä ja anna kuivua.",
-     "kontrol": "Onko purkki puhdas ja kuiva?"
+     "kontrol": "Onko purkki puhdas ja kuiva?",
+     "foto": true
     },
     {
      "baslik": "Suikaloi kaali",
      "anlatim": "Ota kaksi ulointa lehteä talteen myöhempää suojausta varten. Leikkaa kaali neljään osaan, poista kanta ja leikkaa kaali 2–3 cm leveiksi suikaleiksi. Viipaloi porkkana kiekoiksi ja kuori valkosipulinkynnet.",
      "kontrol": "Onko kanta poistettu ja suikaleet tasakokoisia?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Valmista mausteliemi",
      "anlatim": "Sekoita keitettyyn ja jäähdytettyyn veteen karkea suola, etikka ja sokeri. Sekoita, kunnes suola on liuennut kokonaan. Älä käytä jodioitua suolaa, sillä se pehmentää säilykkeen.",
-     "kontrol": "Onko suola liuennut kokonaan?"
+     "kontrol": "Onko suola liuennut kokonaan?",
+     "foto": true
     },
     {
      "baslik": "Lado ainekset purkkiin",
      "anlatim": "Lado kaali, porkkanat, valkosipulit ja punajuuri purkkiin kerroksittain ja painele tiiviisti niin, ettei väliin jää ilmataskuja.",
      "kontrol": "Onko purkki täytetty tiiviisti ilman tyhjiä koloja?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kaada liemi",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anna tekeytyä",
      "anlatim": "Sulje kansi löyhästi. Anna tekeytyä pimeässä paikassa 18–22 °C lämmössä 10–15 päivää. Jos ensimmäisinä päivinä muodostuu painetta, raota kantta hetkeksi. Siirrä purkki jääkaappiin, kun maku on mukavan hapan.",
      "kontrol": "Laitoitko purkin viileään ja pimeään paikkaan?",
-     "hedef": "10–15 päivää"
+     "hedef": "10–15 päivää",
+     "foto": true
     }
    ],
    "guvenlik": [

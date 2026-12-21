@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطبخ الطماطم",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف البيض",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التقديم",
@@ -278,13 +281,15 @@
      "baslik": "اغسل العدس",
      "anlatim": "اغسل العدس في مصفاة حتى يصبح الماء المنساب منه صافياً. تأكد من خلوه من أي شوائب أو حصى صغيرة.",
      "kontrol": "هل أصبح الماء صافياً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قطّع الخضار",
      "anlatim": "قطّع البصل والجزر والبطاطس تقطيعاً عشوائياً خشناً. الشكل ليس مهماً لأنها ستُخلط لاحقاً، لكن احرص على أن تكون الأحجام متقاربة.",
      "kontrol": "هل القطع متقاربة في الحجم تقريباً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قلّب البصل",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطبخ على نار هادئة",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخلط الشوربة",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اضبط التتبيل",
      "anlatim": "اضبط النكهة بالملح والفلفل الأسود والكمون. يمكنك إذابة القليل من الزبدة في مقلاة مع رقائق الفلفل الحار وسكبها على الوجه حسب الرغبة. قدّمها مع شرائح الليمون.",
-     "kontrol": "هل تذوّقت الشوربة؟ هل الملح مناسب؟"
+     "kontrol": "هل تذوّقت الشوربة؟ هل الملح مناسب؟",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "سخّن الفرن",
      "anlatim": "اضبط الفرن على 200 درجة مئوية، أو 190 درجة مئوية إذا كان مزوداً بمروحة. افرد ورق الزبدة في صينية الفرن.",
      "kontrol": "هل شغّلت الفرن والصينية جاهزة؟",
-     "hedef": "200 درجة مئوية"
+     "hedef": "200 درجة مئوية",
+     "foto": true
     },
     {
      "baslik": "جهّز السمك",
      "anlatim": "اغسل قطع السمك بالماء البارد، وجففها تماماً بمناشف ورقية. تبل الجانب الداخلي بالملح، ورش الفلفل الأسود والزعتر المجفف.",
      "kontrol": "هل السمك جاف تماماً؟ هل تم تنظيف الغشاء الداخلي وبقايا الدم جيداً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "رتّب طبقة الخضار",
      "anlatim": "رتّب حلقات البصل في الصينية، ورش فوقها القليل من زيت الزيتون. ضع قطع السمك بحيث يكون الجلد للأسفل، ووزّع شرائح الطماطم والفلفل بينها.",
      "kontrol": "هل قطع السمك متباعدة دون أن تتراكب فوق بعضها؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخبز في الفرن",
      "anlatim": "ضع الصينية على الرف الأوسط من الفرن واخبز لمدة 20 دقيقة.",
      "kontrol": "هل الصينية على الرف الأوسط؟",
      "hedef": "20-25 دقيقة",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "تحقق من النضج",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التقديم",
@@ -548,7 +562,8 @@
     {
      "baslik": "اخلط المكونات الجافة",
      "anlatim": "اخلط الدقيق والسكر والبيكنج باودر والملح في الوعاء.",
-     "kontrol": "هل اختفت التكتلات؟"
+     "kontrol": "هل اختفت التكتلات؟",
+     "foto": true
     },
     {
      "baslik": "جهّز الخليط",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أرح الخليط",
      "anlatim": "اترك الخليط يرتاح لمدة 5 دقائق. في هذه الأثناء، سخّن المقلاة على نار متوسطة إلى هادئة.",
      "kontrol": "هل المقلاة على الموقد، والنار متوسطة إلى هادئة؟",
      "hedef": "5 دقائق",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "اسكب أول قطعة بان كيك",
@@ -584,7 +601,8 @@
      "baslik": "اطهِ الوجه الآخر",
      "anlatim": "بعد القَلب، اطهِ لمدة دقيقة إضافية ثم انقلها إلى طبق. أكمل باقي الخليط بالطريقة نفسها.",
      "kontrol": "هل أصبح كلا الوجهين بلون ذهبي؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قدّم الطبق",
@@ -669,14 +687,16 @@
      "baslik": "نظّف القرنبيط وقطّعه",
      "anlatim": "أزل الأوراق وقسّمه إلى زهرات. اقطع الزهرات الكبيرة إلى نصفين لتكون كلها بالحجم نفسه تقريباً. اغسلها وصفّها.",
      "kontrol": "هل القطع متساوية الحجم تقريباً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "شوّح البصل",
      "anlatim": "قطّع البصل إلى مكعبات. شوّحه في القدر مع زيت الزيتون على نار متوسطة لمدة 4-5 دقائق حتى يذبل ويصبح ذهبياً فاتحاً.",
      "kontrol": "هل ذبل البصل دون أن يحترق؟",
      "hedef": "4-5 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "شوّح معجون الطماطم",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف الخضار",
      "anlatim": "أضف القرنبيط والبطاطس المقطعة مكعبات، وقلّب لمدة دقيقتين. أضف الملح والفلفل الأسود ورقائق الفلفل الحار.",
      "kontrol": "هل تغلفت الخضار بمعجون الطماطم جيداً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطهِ على نار هادئة",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تحقق من النضج",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "هل جف الماء وأصبح الأرز طرياً؟",
      "hedef": "10 دقائق",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف الحليب",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطهِ على نار هادئة",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف السكر",
      "anlatim": "أضف السكر واطهِ مع التحريك لمدة 5 دقائق إضافية.",
-     "kontrol": "هل ذاب السكر تماماً؟"
+     "kontrol": "هل ذاب السكر تماماً؟",
+     "foto": true
     },
     {
      "baslik": "اضبط القوام",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "وزّع في أوعية التقديم",
      "anlatim": "أضف الفانيليا وارفعه عن النار. وزّعه في أوعية التقديم، اتركه يبرد في درجة حرارة الغرفة، ثم ضعه في الثلاجة. قدّمه مع القرفة.",
-     "kontrol": "اعرض الأوعية أمام الكاميرا."
+     "kontrol": "اعرض الأوعية أمام الكاميرا.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "اغلِ الماء",
      "anlatim": "اغلِ الماء في قدر كبيرة وأضف الملح.",
      "kontrol": "هل يغلي الماء بقوة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخفق الصلصة",
      "anlatim": "في وعاء، اخفق صفار البيض والبيضة الكاملة ومعظم الجبن. أضف كمية وفيرة من الفلفل الأسود.",
      "kontrol": "هل القوام كثيف وناعم كالكريم؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حمّر اللحم المقدد",
      "anlatim": "قطّع اللحم المقدد إلى شرائح. ضعه في مقلاة باردة، واطهه على نار متوسطة لمدة 4-5 دقائق حتى يذوب دهنه وتصبح أطرافه مقرمشة. أطفئ النار.",
      "kontrol": "هل الأطراف مقرمشة وغير محترقة؟",
      "hedef": "4-5 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اسلق المعكرونة",
      "anlatim": "اسلق السباغيتي لمدة تقل بدقيقة واحدة عن المدة المكتوبة على العبوة. قبل تصفيتها، احتفظ بكوب واحد من ماء السلق.",
      "kontrol": "هل احتفظت بماء سلق المعكرونة؟",
      "hedef": "مدة العبوة - دقيقة واحدة",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "اجمع الصلصة",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قدّم الطبق",
@@ -1035,13 +1070,15 @@
      "kontrol": "هل سطح اللحم جاف؟",
      "hedef": "20 دقيقة على الأقل",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "سخّن المقلاة",
      "anlatim": "سخّن المقلاة جيداً على نار عالية، ثم أضف الزيت. يكون الزيت جاهزاً عندما يتموج ويتصاعد منه دخان خفيف.",
      "kontrol": "هل الزيت يتموج ويتصاعد منه دخان خفيف؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حمّر اللحم (تشويح بالصدمة)",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "سقِّ اللحم بالزبدة",
      "anlatim": "اخفض النار إلى درجة متوسطة. أضف الزبدة والثوم وإكليل الجبل. أمِل المقلاة قليلاً، واسكب الزبدة الرغوية بالملعقة فوق اللحم باستمرار لمدة 1-2 دقيقة.",
      "kontrol": "هل تصنع الزبدة رغوة من دون أن تحترق؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قس درجة الحرارة",
      "anlatim": "أدخل ميزان الحرارة من الجانب في أسمك جزء من اللحم. نصف استواء خفيف (ميديوم رير) 52-55 درجة مئوية، نصف استواء (ميديوم) 57-60 درجة مئوية، كامل الاستواء (ويل دان) 63 درجة مئوية فأكثر. ارفعه من المقلاة عند الوصول للدرجة المطلوبة.",
      "kontrol": "كم تبلغ قراءة ميزان الحرارة؟",
      "hedef": "الدرجة المئوية المطلوبة",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أرح اللحم وقطّعه",
@@ -1073,7 +1113,8 @@
      "kontrol": "اعرض الشريحة من الداخل أمام الكاميرا.",
      "hedef": "5 دقائق",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "برّد القهوة",
      "anlatim": "حضّر القهوة واتركها تبرد تماماً. القهوة الساخنة تجعل البسكويت يتفتت.",
-     "kontrol": "هل بردت القهوة؟"
+     "kontrol": "هل بردت القهوة؟",
+     "foto": true
     },
     {
      "baslik": "اخفق الكريمة",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف الماسكاربوني",
      "anlatim": "في وعاء آخر، اخلط الماسكاربوني وسكر البودرة بالسباتولا حتى يصبح الخليط ناعماً. أضف الكريمة المخفوقة على دفعتين بالتقليب برفق من أسفل لأعلى دون أن تهبط.",
      "kontrol": "هل الخليط ناعم وخفيف؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "غمّس البسكويت",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "شكّل الطبقات",
      "anlatim": "ضع الكريمة فوق البسكويت، ثم أضف طبقة أخرى من البسكويت وأنهِ بطبقة من الكريمة.",
      "kontrol": "هل الطبقات مرتبة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أرح الحلى",
      "anlatim": "اتركه يرتاح في الثلاجة لمدة 4 ساعات على الأقل. انخل الكاكاو فوقه بالمصفاة قبل التقديم مباشرة.",
-     "kontrol": "اعرض الكاسات أمام الكاميرا."
+     "kontrol": "اعرض الكاسات أمام الكاميرا.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "سخّن الفرن مسبقًا إلى 170 درجة مئوية. اخفق البيض والسكر لمدة 4-5 دقائق حتى يفتحّ لونه ويصبح رغويًا وقشديًا.",
      "kontrol": "هل الخليط فاتح اللون ورغوي؟",
      "hedef": "4-5 دقائق ولون فاتح",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "إكمال خليط الكيك",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "خبز الكيك",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "طهي المهلبية",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تشريب الكيك وسكب المهلبية",
      "anlatim": "اترك الكيك الدافئ في صينية البايركس، ووزع الحليب البارد بالتساوي فوقه باستخدام الملعقة. اسكب المهلبية الساخنة مباشرة فوقه وساوِ سطحها بالسباتولا.",
      "kontrol": "هل تشرب الكيك من كل الجهات، وهل سطح المهلبية متساوٍ؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تحضير الغناش",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "سكب الغناش والتبريد",
@@ -1593,12 +1646,14 @@
      "baslik": "تقطيع الدجاج وتغليفه",
      "anlatim": "قطّع الدجاج إلى مكعبات بحجم 2-3 سم، وجففها بمناديل المطبخ. اخلطها مع الملح والفلفل الأسود والنشا حتى تتغلف كل قطعة بطبقة رقيقة.",
      "kontrol": "هل تغطت كل قطعة بطبقة رقيقة ومتساوية، ودون وجود تكتلات نشا جافة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تحضير الصلصة",
      "anlatim": "في وعاء، اخلط العسل وصلصة الصويا والخل والثوم والماء.",
-     "kontrol": "هل ذاب العسل وأصبحت الصلصة انسيابية؟"
+     "kontrol": "هل ذاب العسل وأصبحت الصلصة انسيابية؟",
+     "foto": true
     },
     {
      "baslik": "قلي الدجاج",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التأكد من النضج",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "إضفاء لمعة الصلصة",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التقديم مع السمسم",
@@ -1733,7 +1791,8 @@
      "kontrol": "هل نضج الأرز وأصبح طرياً دون أن يتعجن؟",
      "hedef": "10-12 دقيقة",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "احمس نصف كمية اللحم المفروم",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اعجن الخليط",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "شكّل الكفتة",
      "anlatim": "بلل يديك بالماء وخذ قطعاً بحجم البيضة. شكّلها على هيئة أقراص بيضاوية ومسطحة قليلاً بسماكة 2 سم تقريباً.",
      "kontrol": "هل حبات الكفتة متساوية في الحجم والسماكة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "غلّف بالدقيق والبيض",
      "anlatim": "اخفق البيضتين المتبقيتين مع رشة ملح. غمس حبات الكفتة أولاً في الدقيق، ثم في البيض، ودع الفائض يسيل.",
      "kontrol": "هل طبقة التغطية خفيفة وموزعة بالتساوي؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اقلِ الكفتة",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تحقق من النضج",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخلط العجينة",
      "anlatim": "أضف الدقيق والملح وملعقتين من زيت الزيتون. اخلط المكونات بالملعقة حتى يختفي أي أثر للدقيق الجاف. لا داعي للعجن؛ ستكون العجينة لزجة وطرية.",
      "kontrol": "هل تبقى أي دقيق جاف؟ هل العجينة لزجة وطرية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "دعه يختمر",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "افرد العجينة في الصينية",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اصنع فجوات بأصابعك",
      "anlatim": "اغمس أطراف أصابعك في الزيت، واصنع فجوات عميقة تصل للقاع في جميع أنحاء العجينة. وزع باقي زيت الزيتون على الوجه، ورش حبة البركة والسمسم.",
      "kontrol": "هل الفجوات موزعة بالتساوي على السطح؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخبز",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "دعه يبرد وقطعه",
@@ -1932,7 +2003,8 @@
      "kontrol": "أظهر الجزء المقطوع للكاميرا: هل القوام الداخلي إسفنجي مليء بالمسام؟",
      "hedef": "10 دقائق",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "احمس البصل والفلفل",
      "anlatim": "سخن الزبدة والزيت في القدر. احمس البصل المفروم مكعبات لمدة 4-5 دقائق، ثم أضف الفلفل المفروم وقلّب لمدة دقيقتين إضافيتين.",
      "kontrol": "هل ذبل البصل واكتسب لوناً خفيفاً دون أن يحترق؟",
      "hedef": "4-5 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "احمس معجون الطماطم والفلفل",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف الفاصولياء والماء",
      "anlatim": "أضف الفاصولياء وقلّب المكونات. اسكب الماء الساخن بحيث يرتفع عن مستوى الفاصولياء بمقدار إصبعين. لا تضف الملح الآن حتى لا تصبح الفاصولياء قاسية.",
      "kontrol": "هل يعلو مستوى الماء الفاصولياء بمقدار إصبعين؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطهِ على نار هادئة",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اضبط الملح والقوام",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اتركها ترتاح",
@@ -2163,26 +2241,30 @@
      "baslik": "نظّف الفاصولياء",
      "anlatim": "اقطع أطراف الفاصولياء وانزع الخيوط الجانبية إن وُجدت. قسّمها إلى قطعتين أو ثلاث، أو اقطعها طوليًا إلى نصفين، ثم اغسلها.",
      "kontrol": "هل تم تنظيف الأطراف ونزع الخيوط؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "ذبّل البصل",
      "anlatim": "في القدر، ذبّل البصل المقطّع إلى أهِلّة في زيت الزيتون لمدة 3-4 دقائق دون أن يتغير لونه.",
      "kontrol": "هل ذبل البصل دون أن يتحمر؟",
      "hedef": "3-4 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قلّب الفاصولياء",
      "anlatim": "أضف الفاصولياء وقلّبها لمدة 3-4 دقائق حتى يتحول لونها إلى أخضر زاهٍ.",
      "kontrol": "هل أصبح لون الفاصولياء زاهيًا؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف الطماطم",
      "anlatim": "أضف الطماطم المبشورة، السكر، الملح والماء الساخن. يجب أن يغطي الماء الفاصولياء حتى منتصفها فقط، لا داعي للإكثار.",
      "kontrol": "هل يصل الماء إلى منتصف الفاصولياء؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطبخ على نار هادئة",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اتركها لتبرد",
      "anlatim": "عندما تنضج الفاصولياء، أطفئ النار. اتركها لتبرد داخل القدر المغطى حتى تصل إلى درجة حرارة الغرفة. أطباق زيت الزيتون تؤكل دافئة أو باردة.",
      "kontrol": "هل الفاصولياء طرية لكن دون أن تتفتت؟ اعرضها للكاميرا.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "حضّر التتبيلة",
      "anlatim": "سخّن الفرن مسبقًا إلى 200 °C. في وعاء واسع، اخلط زيت الزيتون مع معجون الطماطم، الثوم، البهارات والملح.",
-     "kontrol": "هل أصبحت التتبيلة متجانسة؟"
+     "kontrol": "هل أصبحت التتبيلة متجانسة؟",
+     "foto": true
     },
     {
      "baslik": "تبّل الدجاج",
      "anlatim": "جفف دبابيس الدجاج بمناشف ورقية، ثم غلّفها بنصف كمية التتبيلة.",
      "kontrol": "هل تغطت كل قطعة دجاج بالتتبيلة جيدًا؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قطّع الخضار",
      "anlatim": "قطّع البطاطس إلى أصابع عريضة (ويدجز)، وقطّع البصل والفلفل إلى قطع كبيرة. اخلطها مع باقي التتبيلة.",
      "kontrol": "هل قطع البطاطس بنفس السُمك تقريبًا؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "رتّب في الصينية",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخبز في الفرن",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تحقق من النضج",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "حضّر الزبادي",
      "anlatim": "اخفق الزبادي مع الثوم المهروس ورشة ملح، ووزعه على طبقين. احرص ألا يكون الزبادي باردًا جدًا، بل بدرجة حرارة الغرفة.",
-     "kontrol": "هل الزبادي ناعم وخالٍ من التكتلات وموزع في الأطباق؟"
+     "kontrol": "هل الزبادي ناعم وخالٍ من التكتلات وموزع في الأطباق؟",
+     "foto": true
     },
     {
      "baslik": "حضّر الماء",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اكسر البيض في وعاء",
      "anlatim": "اكسر كل بيضة على حدة في وعاء صغير. إذا مررتها عبر مصفاة ناعمة سيتخلص البياض من جزئه السائل الزائد ويبقى البيض متماسكًا.",
      "kontrol": "هل الصفار سليم وهل تخلصت من بقايا القشر؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اسلق البيض",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "صفّ وضع في الطبق",
      "anlatim": "أخرج البيضة بالملعقة المثقوبة، والمسها للحظة بمنديل ورقي لامتصاص الماء الزائد. ضعها مباشرة فوق الزبادي.",
      "kontrol": "هل تأكدت من عدم تسرب ماء البيض إلى الطبق؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "سخّن الزبدة",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "عجن العجين",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التخمير",
@@ -2596,7 +2694,8 @@
      "kontrol": "هل تضاعف حجم العجين؟",
      "hedef": "يتضاعف الحجم، 45-60 دقيقة",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تقسيم العجين إلى كرات",
@@ -2604,7 +2703,8 @@
      "kontrol": "هل الكرات متساوية في الحجم؟",
      "hedef": "10 دقائق",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تسخين الزيت",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "الفرد والقلي",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التصفية والتقديم",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "تسخين الشربات",
      "anlatim": "في قدر صغير، سخّن الحليب والماء والسكر حتى يذوب السكر. عندما يغلي المزيج، خفّف النار إلى أدنى درجة ليبقى ساخناً.",
-     "kontrol": "هل ذاب السكر وهل الشربات ساخن؟"
+     "kontrol": "هل ذاب السكر وهل الشربات ساخن؟",
+     "foto": true
     },
     {
      "baslik": "تحميص الصنوبر",
      "anlatim": "أذب الزبدة في قدر واسع، وحمّص الصنوبر لمدة 1-2 دقيقة حتى يصبح لونه وردياً ذهبياً.",
      "kontrol": "هل تحول الصنوبر إلى لون وردي ذهبي دون أن يحترق؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تحميص السميد",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "سكب الشربات",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تشريب السوائل",
      "anlatim": "اطبخ المزيج مع التحريك لمدة 2-3 دقائق حتى تتشرب الحلاوة الشربات وتبدأ بالانفصال عن حواف القدر. أطفئ الموقد.",
      "kontrol": "هل تنفصل الحلاوة عن حواف القدر؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "التهدئة والراحة",
@@ -2756,7 +2863,8 @@
      "kontrol": "هل قوام الحلاوة حبة بحبة وغير معجن؟ أظهره للكاميرا.",
      "hedef": "10-15 دقيقة",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "تحضير القالب",
      "anlatim": "سخّن الفرن مسبقاً على 220 درجة مئوية (تشغيل علوي وسفلي). بلّل ورقة الزبدة واعصرها جيداً، ثم افردها وهي مجعدة داخل القالب بحيث ترتفع 5 سم عن الحواف.",
      "kontrol": "هل غطى الورق قاع القالب وجوانبه بالكامل؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "خلط الجبن والسكر",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "إضافة البيض حبة حبة",
      "anlatim": "أضف البيض واحدة تلو الأخرى؛ واخلط بعد كل بيضة حتى تندمج فقط دون خفق زائد.",
      "kontrol": "هل الخليط ناعم وخالٍ من الرغوة الزائدة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "إضافة الكريمة والدقيق",
      "anlatim": "أضف الكريمة. انخل الدقيق والفانيليا فوق الخليط، واخفق على سرعة هادئة. سيكون قوام الخليط سائلاً.",
      "kontrol": "هل الخليط سائل وناعم؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "الخبز",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التبريد والراحة",
      "anlatim": "أخرجه من الفرن، واتركه يبرد داخل القالب حتى يصل لدرجة حرارة الغرفة؛ سيهبط الوسط قليلاً وهذا طبيعي تماماً. بعد ذلك، ضعه في الثلاجة لمدة 4 ساعات على الأقل.",
      "kontrol": "هل أصبحت الكيكة بدرجة حرارة الغرفة؟ أظهرها للكاميرا.",
      "hedef": "1-2 ساعة بحرارة الغرفة، 4 ساعات في الثلاجة",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "برّد المهلبية",
      "anlatim": "انقل المهلبية إلى وعاء، وضعه فوق وعاء آخر به ماء مثلج. برّدها تماماً خلال 15-20 دقيقة مع التحريك من حين لآخر؛ فالمهلبية الساخنة ستذيب الكريمة.",
      "kontrol": "هل بردت المهلبية تماماً؟",
      "hedef": "15-20 دقيقة",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "اخفق الكريمة",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اجمع المكونات",
      "anlatim": "اخفق المهلبية الباردة حتى تصبح ناعمة الملمس. أضف الكريمة المخفوقة بالسباتولا على 2-3 دفعات، وقلّب برفق دون أن تهبط.",
      "kontrol": "هل الكريمة خفيفة وناعمة القوام؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "رتّب الطبقات في الأكواب",
      "anlatim": "فتت البسكويت داخل كيس. ضع في الأكواب بالتناوب: البسكويت، ثم الكريمة، ثم شرائح الموز، ثم الكريمة مرة أخرى. زيّن السطح بفتات البسكويت والموز.",
      "kontrol": "هل الطبقات مرتبة؟ اعرض كوباً أمام الكاميرا.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اتركه يرتاح",
      "anlatim": "دع الأكواب ترتاح في الثلاجة لمدة ساعتين على الأقل، وقدّمها باردة.",
      "kontrol": "هل وضعت الأكواب في الثلاجة؟",
-     "hedef": "ساعتان على الأقل في الثلاجة"
+     "hedef": "ساعتان على الأقل في الثلاجة",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "هل قُشر الباذنجان بشكل مخطط وجُفف تماماً؟",
      "hedef": "20 دقيقة في الماء المملح",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اقلِ الباذنجان",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطبخ الحشوة",
      "anlatim": "في المقلاة الأخرى، قلّب البصل المفروم لمدة 3-4 دقائق. أضف اللحم المفروم واطبخه لمدة 5-6 دقائق حتى يجف ماؤه. أضف الثوم، وحبتي الفلفل، وملعقة معجون الطماطم، والطماطم المقطعة مكعبات، والملح والفلفل الأسود، واطبخ لمدة 3-4 دقائق. أضف البقدونس أخيراً.",
      "kontrol": "هل جف ماء اللحم المفروم وأصبحت الحشوة غير سائلة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "احشُ الباذنجان",
      "anlatim": "سخّن الفرن إلى 190 مئوية. رتّب الباذنجان في الصينية، واشق وسطه طولياً وافتحه بالملعقة ليأخذ شكل القارب. املأه بالحشوة، وضع فوق كل حبة شريحة طماطم وقرن فلفل.",
      "kontrol": "هل فُتح الباذنجان كالقوارب ووُزعت الحشوة بالتساوي؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف الصلصة واخبز",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اتركه يرتاح",
      "anlatim": "أخرجه من الفرن ودعه يرتاح لمدة 10 دقائق. قدّمه مع الأرز وسلطة الجاجيك (لبن بالخيار).",
      "kontrol": "اعرض الصينية أمام الكاميرا.",
      "hedef": "10 دقائق",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "البصل، والمعجون، والطماطم",
      "anlatim": "أضف البصل والفلفل المفرومين، وقلّب لمدة 4-5 دقائق. أضف معجون الطماطم وحمّصه لدقيقة واحدة، ثم أضف الطماطم المبشورة.",
      "kontrol": "هل طري البصل وظهرت رائحة معجون الطماطم الزكية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطبخ اللحم",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اشوِ الباذنجان",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "نظّف الباذنجان",
      "anlatim": "ضع الباذنجان في وعاء محكم الإغلاق لمدة 5 دقائق ليعرق، ثم قشّره. ضع اللب في ماء بليمون كي لا يسود، ثم اعصره جيداً من الماء وافرمه ناعماً بالسكين.",
      "kontrol": "هل أزيلت كل القشور وعُصر الباذنجان جيداً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حضّر صلصة البيندي",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قدّم الطبق",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أرح العجينة وحضّر الحشوة",
      "anlatim": "غلّف العجينة بغلاف بلاستيكي ودعها ترتاح لمدة 30 دقيقة. في هذه الأثناء، اعجن اللحم المفروم مع البصل والملح والفلفل الأسود.",
      "kontrol": "هل تم عجن الحشوة جيدًا؟",
      "hedef": "30 دقيقة",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "افرد العجينة",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قطّع واحشِ",
      "anlatim": "قطّع العجينة إلى مربعات بحجم 2×2 سم. ضع في منتصف كل مربع كمية من الحشوة أصغر من حبة الحمص.",
      "kontrol": "هل المربعات متساوية والكمية مناسبة دون زيادة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أغلقها مثل الصرة",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اسلق",
@@ -3511,7 +3648,8 @@
      "kontrol": "تذوق حبة مانتي: هل طريت العجينة ونضجت الحشوة؟",
      "hedef": "8-10 دقائق",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قدّم مع الصلصة",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف البرغل",
      "anlatim": "أطفئ النار. اخلط البرغل مع العدس الساخن، وغطّ القدر ودعه يتشرب لمدة 20 دقيقة.",
      "kontrol": "هل اختلط البرغل جيدًا بالعدس؟",
      "hedef": "20 دقيقة",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "حمّس البصل",
      "anlatim": "حمّس البصل المفروم ناعمًا في زيت الزيتون لمدة 5-6 دقائق حتى يذبل ويتحول للون الوردي. أضف معجون الطماطم ومعجون الفليفلة وحمّس لمدة 1-2 دقيقة إضافية.",
      "kontrol": "هل ذبل البصل وامتزجت المعاجين بالزيت؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اعجن",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "شكّل الكفتة",
      "anlatim": "بلل يديك بالماء. خذ قطعًا بحجم حبة الجوز، واضغط عليها براحة يدك لتشكيل أصابع كفتة تظهر عليها بصمات الأصابع.",
      "kontrol": "هل حبات الكفتة متساوية في الحجم؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قدّم الطبق",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "حافظ على حرارة المرق",
      "anlatim": "اغلِ مرق الخضار في قدر صغير، ثم اتركه على أهدأ نار ليظل ساخنًا.",
-     "kontrol": "هل المرق ساخن؟"
+     "kontrol": "هل المرق ساخن؟",
+     "foto": true
     },
     {
      "baslik": "اقلِ الفطر",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "حمّس البصل والأرز",
      "anlatim": "في نفس المقلاة، ذوّب ملعقة زبدة وذبّل فيها البصل المفروم ناعمًا لمدة 3 دقائق، ثم أضف الثوم. أضف الأرز وحمّسه لمدة 1-2 دقيقة حتى تلمع الحبات وتصبح أطرافها شبه شفافة.",
      "kontrol": "هل حبات الأرز لامعة وأطرافها شبه شفافة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "شرب السائل",
      "anlatim": "أضف النبيذ الأبيض وحرّك حتى يتبخر تمامًا. إذا كنت لا تستخدم النبيذ، فتجاوز هذه الخطوة.",
-     "kontrol": "هل تشرب الأرز السائل بالكامل؟"
+     "kontrol": "هل تشرب الأرز السائل بالكامل؟",
+     "foto": true
     },
     {
      "baslik": "اطهُ بالمغرفة تدريجيًا",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تحقق من القوام",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ادمج بالزبدة والبارميزان",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخلط الصلصة",
      "anlatim": "اخلط التمر الهندي، صلصة السمك، السكر، رقائق الفلفل الحار وملعقتين كبيرتين من الماء حتى يذوب السكر.",
-     "kontrol": "هل ذاب السكر؟ هل الطعم متوازن بين الحامض والحلو والمالح؟"
+     "kontrol": "هل ذاب السكر؟ هل الطعم متوازن بين الحامض والحلو والمالح؟",
+     "foto": true
     },
     {
      "baslik": "شوّح الدجاج",
      "anlatim": "سخّن المقلاة جيدًا على نار عالية، وأضف ملعقتين كبيرتين من الزيت. اطهُ شرائح الدجاج الرفيعة مع التقليب لمدة 4-5 دقائق. أضف الثوم في آخر 30 ثانية.",
      "kontrol": "هل تحول لون الدجاج إلى الأبيض من جميع الجهات؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطهُ البيض",
      "anlatim": "ادفع الدجاج إلى جانب المقلاة. ضع ملعقة كبيرة من الزيت في المساحة الفارغة واكسر البيض فيها. انتظر 30 ثانية، ثم قلّبه حتى ينضج.",
      "kontrol": "هل تماسك البيض؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف النودلز والصلصة",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قدّم مع البراعم والفول السوداني",
@@ -4119,7 +4273,8 @@
      "kontrol": "هل تغطى الدجاج بالتتبيلة من جميع الجهات؟",
      "hedef": "30 دقيقة على الأقل",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حمّر الدجاج",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "البصل والثوم والزنجبيل",
      "anlatim": "أضف ملعقتين كبيرتين من الزيت إلى المقلاة نفسها. شوّح البصل المفروم ناعمًا لمدة 6-8 دقائق حتى يكتسب لونًا ذهبيًا داكنًا. أضف الثوم والزنجبيل وقلّب لمدة دقيقة واحدة.",
      "kontrol": "هل أصبح البصل بلون ذهبي داكن، وهل الثوم لم يحترق؟",
      "hedef": "6-8 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطهُ الصلصة",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطهُ الدجاج في الصلصة",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قدّم الطبق",
@@ -4262,7 +4421,8 @@
      "baslik": "جفف السمك",
      "anlatim": "اكشط ظهر السكين على الجلد لإزالة الرطوبة الزائدة. جفف جانبي الفيليه جيدًا بمناشف ورقية. اصنع 3-4 شقوق سطحية في الجلد دون قطع اللحم. تبل بالملح.",
      "kontrol": "هل الجلد جاف تمامًا، وهل الشقوق سطحية على الجلد فقط؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قلّص قاعدة الصلصة",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اربط بالزبدة",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "سخّن المقلاة",
      "anlatim": "سخّن المقلاة على نار متوسطة إلى عالية، ثم أضف الزيت. عندما يبدأ الزيت بالتموج، تكون جاهزة.",
      "kontrol": "هل الزيت متموج؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطهُ جانب الجلد",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اقلب وأنهِ الطهي",
      "anlatim": "اقلب السمك، واطهُ جانب اللحم لمدة 30-60 ثانية. يجب أن تصل حرارة أسمك نقطة إلى 60-63 درجة مئوية؛ بحيث يصبح اللحم معتمًا ويتفكك بسهولة بالشوكة.",
      "kontrol": "هل أصبح اللحم معتمًا ويتفكك بسهولة بالشوكة؟",
      "hedef": "60-63 درجة مئوية",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "رتّب الطبق",
@@ -4406,7 +4571,8 @@
      "kontrol": "هل الشقوق في الجلد فقط دون أن تجرح اللحم؟",
      "hedef": "20 دقيقة",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أذب دهن الجلد في مقلاة باردة",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطهِ جهة اللحم",
      "anlatim": "اقلب الصدور واطهِ جهة اللحم لمدة 2-3 دقائق. أدخل ميزان الحرارة من الجانب في الجزء الأكثر سمكًا: 54-57 مئوية للون الوردي، و65 مئوية فما فوق للنضج الكامل.",
      "kontrol": "كم تُظهر قراءة ميزان الحرارة؟",
      "hedef": "درجة الحرارة المطلوبة",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "دع اللحم يرتاح",
      "anlatim": "انقل صدور البط إلى طبق، ودعها ترتاح بحيث يكون الجلد لأعلى لمدة 8 دقائق.",
      "kontrol": "هل تركت البط يرتاح؟",
      "hedef": "8 دقائق",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "حضّر صلصة البرتقال",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قطّع وقدّم",
@@ -4552,7 +4722,8 @@
      "baslik": "جهّز القوالب",
      "anlatim": "سخّن الفرن إلى 200 مئوية. ادهن القوالب بالزبدة، وغلفها بالكاكاو، ثم انفض الفائض.",
      "kontrol": "هل القوالب مدهونة ومغلفة بالكاكاو جيدًا من الداخل بالكامل؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أذب الشوكولاتة",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخفق البيض والسكر",
      "anlatim": "اخفق البيض وصفار البيض والسكر والملح لمدة 3-4 دقائق حتى يصبح المزيج فاتح اللون ورغويًا وكثيفًا.",
      "kontrol": "هل أصبح المزيج فاتح اللون وزاد حجمه؟",
      "hedef": "3-4 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخلط المكونات",
      "anlatim": "أضف الشوكولاتة الدافئة إلى خليط البيض. انخل الدقيق فوق المزيج، وقلّب برفق دون إخراج الهواء منه. املأ القوالب حتى ثلاثة أرباعها.",
      "kontrol": "هل الخليط ناعم ومتجانس، وهل القوالب ممتلئة بالتساوي؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخبز",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أخرج السوفليه من القالب",
      "anlatim": "انتظر دقيقة واحدة. مرر سكينًا برفق حول الحواف، وضع طبق التقديم فوق القالب واقلبه. قدّمه فورًا مع الآيس كريم.",
      "kontrol": "هل خرج السوفليه سليمًا من القالب؟ اقطع المنتصف واعرض الشوكولاتة الذائبة أمام الكاميرا.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "خمّر العجينة",
      "anlatim": "ضعها في وعاء مدهون بالزيت وغطّها، ثم اتركها في مكان دافئ لمدة 60-90 دقيقة حتى يتضاعف حجمها.",
      "kontrol": "هل تضاعف حجم العجينة؟",
      "hedef": "60-90 دقيقة",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "حضّر الصلصة",
      "anlatim": "اخلط الطماطم مع الثوم المبشور والملح والزعتر وملعقة من زيت الزيتون. لا داعي لطهيها.",
-     "kontrol": "هل الصلصة سائلة أكثر من اللازم؟ صفِّ الماء الزائد إن وُجد."
+     "kontrol": "هل الصلصة سائلة أكثر من اللازم؟ صفِّ الماء الزائد إن وُجد.",
+     "foto": true
     },
     {
      "baslik": "جهّز الفرن والعجينة",
      "anlatim": "شغّل الفرن على أعلى درجة حرارة (250-275 مئوية)، وسخّن الصينية بداخله لمدة 20-30 دقيقة. في هذه الأثناء، قسّم العجينة إلى كرتين، ودعهما ترتاحان لمدة 15 دقيقة.",
      "kontrol": "هل يسخن الفرن والصينية منذ 20 دقيقة على الأقل؟",
      "hedef": "250-275 مئوية، 20-30 دقيقة",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "افرد العجينة",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف المكونات",
      "anlatim": "انقل العجينة إلى ورقة زبدة مرشوشة بقليل من الدقيق. وزّع 3-4 ملاعق من الصلصة بطبقة رقيقة، ثم فتت الموزاريلا ووزعها فوقها. لا تكثر: كثرة المكونات تجعل البيتزا رطبة وغير مقرمشة.",
      "kontrol": "هل طبقة الصلصة رقيقة ولم تصل إلى الحواف؟ وهل كمية المكونات معتدلة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخبز",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "هل تشكلت رغوة على السطح؟",
      "hedef": "5 دقائق",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "عجن العجينة",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التخمير",
      "anlatim": "غطِّ العجينة، واتركها في مكان دافئ لمدة 40-50 دقيقة حتى يتضاعف حجمها.",
      "kontrol": "هل تضاعف حجم العجينة؟",
      "hedef": "40-50 دقيقة",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "تحضير الحشوة",
      "anlatim": "اهرس الجبنة بالشوكة واخلطها مع البقدونس المفروم ناعماً.",
-     "kontrol": "هل الحشوة جاهزة؟"
+     "kontrol": "هل الحشوة جاهزة؟",
+     "foto": true
     },
     {
      "baslik": "التشكيل",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "الراحة ودهن الوجه",
@@ -4899,7 +5087,8 @@
      "kontrol": "هل انتفخت الفطائر قليلاً، وهل دهنت الوجه بالتساوي؟",
      "hedef": "15-20 دقيقة",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "الخبز",
@@ -4907,7 +5096,8 @@
      "kontrol": "هل أصبح الوجه ذهبياً ونضجت القاعدة؟",
      "hedef": "20-25 دقيقة",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "عجن العجينة",
      "anlatim": "اخلط مكونات العجينة واعجنها لمدة 6-8 دقائق حتى تصبح العجينة ناعمة وطرية.",
      "kontrol": "هل العجينة ناعمة وطرية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "التقسيم والراحة",
@@ -5061,7 +5252,8 @@
      "kontrol": "هل الكرات متساوية الحجم؟",
      "hedef": "30 دقيقة",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تحضير الحشوة",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "تسخين الفرن",
      "anlatim": "شغّل الفرن على أعلى درجة حرارة (250-275 درجة مئوية)، وسخّن الصينية بداخله لمدة 20 دقيقة.",
      "kontrol": "هل يسخن الفرن والصينية جيداً؟",
      "hedef": "250-275 درجة مئوية، 20 دقيقة",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "فرد العجينة",
      "anlatim": "افرد كرة العجين على سطح مرشوش بالدقيق بالشوبك حتى تصبح بيضاوية بقطر 25 سم وسماكة 2 مم.",
      "kontrol": "هل العجينة رقيقة ومتساوية من جميع الجهات؟",
      "hedef": "2 مم",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "توزيع الحشوة",
      "anlatim": "انقل العجينة إلى ورق زبدة. وزّع 2-3 ملاعق كبيرة من الحشوة بطبقة رقيقة حتى الأطراف باستخدام يد مبللة أو ظهر ملعقة.",
      "kontrol": "هل الحشوة رقيقة وموزعة بالتساوي حتى الحواف؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "الخبز",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "غلي الماء",
      "anlatim": "اغلِ كمية وفيرة من الماء في قدر كبير وأضف إليه الملح جيداً.",
      "kontrol": "هل يغلي الماء بقوة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "سلق المعكرونة",
      "anlatim": "اسلق السباغيتي لمدة تقل بدقيقتين عن المدة المحددة على العبوة. قبل التصفية، احتفظ بكوب من ماء السلق جانباً.",
      "kontrol": "هل احتفظت بماء سلق المعكرونة؟",
      "hedef": "مدة العبوة - دقيقتان",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "طهي الثوم في الزيت",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "دمج الصلصة",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التقديم",
@@ -5302,7 +5503,8 @@
      "baslik": "قطّع الدجاج",
      "anlatim": "قطّع الدجاج إلى مكعبات متوسطة، ثم جففه جيداً بالمناديل الورقية.",
      "kontrol": "هل القطع متساوية في الحجم؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حمّر الدجاج",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أضف الخضار",
      "anlatim": "اخفض النار إلى متوسطة. أضف البصل المقطع جوانح والفلفل، وقلّب لمدة 4-5 دقائق حتى تذبل الخضار. أضف الثوم.",
      "kontrol": "هل أصبح البصل والفلفل طريين؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف الطماطم",
      "anlatim": "أضف الطماطم المفرومة والزبدة والبهارات. اطهها لمدة 5-6 دقائق حتى تذوب الطماطم وتتكثف الصلصة.",
      "kontrol": "هل تكثفت الصلصة؟",
      "hedef": "5-6 دقائق",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تحقق من النضج",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التقديم",
@@ -5445,19 +5651,22 @@
      "baslik": "هشّم الخيار",
      "anlatim": "اضغط على حبات الخيار برفق بالجانب المسطح للسكين أو بالشوبك حتى تتشقق، ثم قطّعها إلى قطع صغيرة. الأسطح المتشققة تمتص التتبيلة بشكل أفضل.",
      "kontrol": "هل تشقق الخيار وهل القطع متساوية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "صفّ الماء الزائد",
      "anlatim": "اخلطه مع الملح، واتركه في مصفاة لمدة 5 دقائق، ثم تخلص من الماء الناتج.",
      "kontrol": "هل فرز الخيار ماءه؟",
      "hedef": "5 دقائق",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "حضّر الصلصة",
      "anlatim": "في وعاء، اخلط الثوم المهروس وصلصة الصويا والخل وزيت السمسم والسكر ورقائق الفلفل الحار.",
-     "kontrol": "هل ذاب السكر؟"
+     "kontrol": "هل ذاب السكر؟",
+     "foto": true
     },
     {
      "baslik": "اخلط وقدّم",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "ادعك البرغل",
      "anlatim": "أضف زيت الزيتون، دبس الرمان، عصير الليمون، الملح والبهارات. ادعكه لمدة 3-4 دقائق حتى يمتزج المعجون بكل حبة برغل.",
      "kontrol": "هل أصبح لون البرغل متجانساً في كل مكان؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "فرم الخضار",
      "anlatim": "افرم البصل الأخضر والبقدونس والنعناع فرماً ناعماً. قطّع الطماطم والخيار إلى مكعبات صغيرة.",
      "kontrol": "هل فُرمت الأعشاب ناعماً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخلط وتذوّق",
      "anlatim": "أضف جميع الخضار إلى البرغل وقلّب برفق. تذوق واضبط الحموضة والملح حسب ذوقك.",
-     "kontrol": "هل تذوقت، وهل الحموضة والملح مضبوطان؟"
+     "kontrol": "هل تذوقت، وهل الحموضة والملح مضبوطان؟",
+     "foto": true
     },
     {
      "baslik": "التقديم",
@@ -5736,13 +5949,15 @@
      "baslik": "جفف الحمص",
      "anlatim": "سخن الفرن إلى 210 درجة مئوية. صف الحمص وجففه جيداً بمناشف ورقية؛ فقرمشته تعتمد على هذه الخطوة. تخلص من القشور المنفصلة.",
      "kontrol": "هل حبات الحمص جافة تماماً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قطع الخضار",
      "anlatim": "قطع البطاطس والجزر إلى مكعبات بحجم 2 سم، والبصل إلى شرائح سميكة، والكوسة إلى أنصاف دوائر. اجعل الخضار الصلبة أصغر حجماً قليلاً.",
      "kontrol": "هل القطع متقاربة في الحجم تقريباً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تبل وافرد",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اخبز بالفرن",
@@ -5759,7 +5975,8 @@
      "kontrol": "هل تحمرت الأطراف وأصبحت البطاطس طرية؟",
      "hedef": "30-35 دقيقة، مع التقليب في المنتصف",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حضر صلصة الطحينة",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قدم الطبق",
@@ -5867,13 +6085,15 @@
      "baslik": "نظف البروكلي وقطعه",
      "anlatim": "افصل البروكلي إلى زهرات صغيرة. قشر الطبقة الخارجية الصلبة من الساق وقطع الساق أيضاً؛ فهي تضاف إلى الشوربة.",
      "kontrol": "هل قشرت الساق، وهل القطع متساوية الحجم؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "شوح البصل",
      "anlatim": "سخن الزبدة والزيت في القدر، وشوح البصل المفروم لمدة 4 دقائق حتى يذبل دون أن يتغير لونه. أضف مكعبات البطاطس وقلب لمدة دقيقة.",
      "kontrol": "هل أصبح البصل شفافاً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطبخ الشوربة",
@@ -5881,7 +6101,8 @@
      "kontrol": "هل يسهل غرز السكين في ساق البروكلي، وهل لا يزال لونه أخضر؟",
      "hedef": "12-15 دقيقة",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخلط بالخلاط",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اضبط المذاق",
      "anlatim": "تبل بالملح، والفلفل الأسود، وجوزة الطيب. سخنها لمدة دقيقتين ولكن لا تدعها تغلي كي لا ينفصل الحليب. قدمها مع الليمون.",
-     "kontrol": "هل تذوقتها، وهل ملحها مناسب؟"
+     "kontrol": "هل تذوقتها، وهل ملحها مناسب؟",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "هل الجلد جاف تماماً؟",
      "hedef": "30 دقيقة",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخلط زبدة الأعشاب",
      "anlatim": "اخلط الزبدة مع الثوم المهروس، والأعشاب المفرومة، وبشر قشر الليمون، والبابريكا، وقليل من الملح.",
-     "kontrol": "هل الزبدة طرية وممتزجة جيداً؟"
+     "kontrol": "هل الزبدة طرية وممتزجة جيداً؟",
+     "foto": true
     },
     {
      "baslik": "ادهن تحت الجلد",
      "anlatim": "افصل جلد الصدر عن اللحم بأصابعك بحذر دون تمزيقه. ادهن نصف كمية الزبدة تحت الجلد، والمتبقي على السطح الخارجي. تبل كل الأجزاء بالملح والفلفل الأسود. اقطع الليمونة إلى نصفين وضعها بالداخل، ثم اربط الساقين بالخيط.",
      "kontrol": "هل الجلد سليم دون تمزق، وهل الزبدة موزعة بالتساوي؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "جهز الصينية",
      "anlatim": "سخن الفرن إلى 200 درجة مئوية. افرد البطاطس والبصل في الصينية مع زيت الزيتون والملح. ضع الدجاجة في المنتصف بحيث يكون الصدر للأعلى. صب الماء في الصينية.",
      "kontrol": "هل الدجاجة في المنتصف فوق الخضار؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اخبز بالفرن",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "قس درجة النضج",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "أرح الدجاج وقطعه",
@@ -6056,7 +6285,8 @@
      "kontrol": "اعرض شريحة من الصدر أمام الكاميرا: هل هي طرية وعصارية؟",
      "hedef": "15 دقيقة",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "هل أصبح ماء الغسيل صافياً؟",
      "hedef": "20 دقيقة",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حمّص الصنوبر",
      "anlatim": "سخّن الزيوت في القدر، وحمّص الصنوبر لمدة دقيقة إلى دقيقتين حتى يكتسب لوناً ذهبياً وردياً.",
      "kontrol": "هل تحوّل الصنوبر إلى الذهبي الوردي دون أن يحترق؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اقلِ البصل",
      "anlatim": "أضف البصل المفروم ناعماً، وقلّبه لمدة 5 دقائق حتى يذبل ويصبح ذهبياً وردياً.",
      "kontrol": "هل أصبح البصل ذهبياً وردياً؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "قلّب الأرز",
      "anlatim": "أضف الأرز المصفى. قلّبه لمدة 3-4 دقائق حتى تصبح الحبات شفافة وتنفصل عن بعضها البعض.",
      "kontrol": "هل أصبحت الحبات شفافة ولا تلتصق ببعضها؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "أضف البهارات والماء",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اتركه يتهدى",
@@ -6203,7 +6438,8 @@
      "kontrol": "هل حبات الأرز نثريّة ومفلفلة؟ اعرضها على الكاميرا.",
      "hedef": "15 دقيقة",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اطبخ الحشوة",
      "anlatim": "حمّص الصنوبر في نصف كمية زيت الزيتون لمدة دقيقة، ثم أضف البصل المفروم ناعماً وقلّبه لمدة 8-10 دقائق حتى يذبل. أضف الأرز المغسول وقلّبه لمدة 3 دقائق. أضف الكشمش، والبهارات، والسكر، والملح، وكوباً واحداً من الماء الساخن؛ اطبخه على نار هادئة لمدة 8-10 دقائق حتى يتشرب الماء. ارفعه عن النار، وأضف الخضار المفرومة، واتركه ليبرد قليلاً.",
      "kontrol": "هل شرب الأرز الماء وما زال نصف ناضج (نصف استواء)؟",
      "hedef": "نصف ناضج",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اللف",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "رتّب في القدر",
      "anlatim": "افرش قاع القدر بالأوراق الممزقة. رص حبات السارما بشكل دائري محكم بحيث تكون نهاية اللف إلى الأسفل. وزّع باقي زيت الزيتون وعصير الليمون، وضع شرائح الليمون في الأعلى.",
      "kontrol": "هل اللفائف متراصة بإحكام ونهايات اللف نحو الأسفل؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "الطهي",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التبريد",
      "anlatim": "ارفعه عن النار، واتركه يبرد في القدر مع بقاء الطبق فوقه. يُقدَّم بارداً.",
      "kontrol": "رتّب حبات السارما في طبق واعرضها على الكاميرا.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "قطّع السفرجل",
      "anlatim": "امسح وبر السفرجل واغسله. قشّره وأزل اللب الداخلي؛ اربط البذور في قطعة شاش. قطّع السفرجل إلى أصابع رفيعة كأعواد الثقاب أو ابشره بخشونة. ضعه في ماء بالليمون حتى لا يتغير لونه.",
      "kontrol": "هل قطع السفرجل رفيعة ومتساوية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اغلِ مع السكر",
      "anlatim": "ضع السفرجل المصفى والماء والسكر وصرة بذور السفرجل في قدر واسع. قلّب على نار متوسطة حتى يذوب السكر. عند الغليان، تخلّص من الرغوة المتكونة.",
      "kontrol": "هل ذاب السكر وتخلصت من الرغوة بالكامل؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطبخ على نار هادئة",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "جهّز البرطمانات",
      "anlatim": "أثناء طهي المربى، اغسل البرطمانات بماء ساخن وصابون. ضعها وهي مبللة في فرن بحرارة 120 مئوية لمدة 15 دقيقة؛ واغلِ الأغطية لمدة 5 دقائق.",
      "kontrol": "هل تم تعقيم البرطمانات؟",
      "hedef": "15 دقيقة",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "افحص القوام",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "التعبئة في البرطمانات",
      "anlatim": "اسكب المربى الساخن في البرطمانات الساخنة مع ترك مسافة 1 سم من الفوهة. امسح حوافها بقماش نظيف، وأغلق الأغطية بإحكام، ثم اقلب البرطمانات واتركها لتبرد.",
      "kontrol": "هل فوهات البرطمانات نظيفة والأغطية مغلقة بإحكام؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "قطّع البرتقال",
      "anlatim": "ادعك حبات البرتقال بفرشاة تحت ماء دافئ. قطّعها إلى أربعة أجزاء دون تقشيرها، ثم قطّعها إلى شرائح طولية رفيعة. اجمع البذور واربطها في قطعة شاش.",
      "kontrol": "هل الشرائح رفيعة وتم فصل البذور؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "تخلّص من المرارة",
@@ -6545,7 +6794,8 @@
      "kontrol": "هل غيّرت الماء ثلاث مرات وطريت القشور؟",
      "hedef": "3 مرات لمدة 10 دقائق",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اطه مع السكر",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "حضّر البرطمانات",
      "anlatim": "أثناء نضج المربى، اغسل البرطمانات بماء ساخن وصابون. اتركها وهي مبللة في فرن بحرارة 120 °م لمدة 15 دقيقة؛ واغلِ الأغطية لمدة 5 دقائق.",
      "kontrol": "هل تم تعقيم البرطمانات؟",
      "hedef": "15 دقيقة",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "تحقق من القوام",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "عبّئ في البرطمانات",
      "anlatim": "اسكب المربى الساخن في البرطمانات الساخنة مع ترك فراغ 1 سم من الأعلى. امسح الحواف، وأحكم إغلاق الأغطية، واقلب البرطمانات رأسًا على عقب حتى تبرد.",
      "kontrol": "هل حواف البرطمانات نظيفة والأغطية محكمة؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "حضّر البرطمان",
      "anlatim": "اغسل البرطمان بالماء الساخن والصابون، ثم اشطفه بالماء المغلي واتركه ليجف تماماً.",
-     "kontrol": "هل البرطمان نظيف وجاف؟"
+     "kontrol": "هل البرطمان نظيف وجاف؟",
+     "foto": true
     },
     {
      "baslik": "قطّع الملفوف",
      "anlatim": "افصل ورقتين من الأوراق الخارجية واحتفظ بهما لتغطية السطح لاحقاً. قطّع حبة الملفوف إلى أربعة أجزاء، وانزع الجذع القاسي، ثم قطّعها إلى شرائح بعرض 2-3 سم. قطّع الجزر إلى دوائر، وقشّر فصوص الثوم.",
      "kontrol": "هل أزلت الجذع، وهل الشرائح متساوية؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "حضّر المحلول الملحي",
      "anlatim": "أضف الملح الصخري والخل والسكر إلى الماء الذي سبق غليه وتبريده، وحرّك حتى يذوب الملح. لا تستخدم الملح المعالج باليود؛ لأنه يسبب طراوة المخلل وفقدان قرمشته.",
-     "kontrol": "هل ذاب الملح تماماً؟"
+     "kontrol": "هل ذاب الملح تماماً؟",
+     "foto": true
     },
     {
      "baslik": "كبس المكونات في البرطمان",
      "anlatim": "ضع الملفوف والجزر والثوم والشمندر في البرطمان على شكل طبقات، مع الضغط جيداً لعدم ترك أي فراغات هوائية بينها.",
      "kontrol": "هل البرطمان ممتلئ ومضغوط بإحكام، دون فراغات؟",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "اسكب المحلول الملحي",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "اتركه ليتخلل",
      "anlatim": "أغلق الغطاء دون إحكام شديد. اتركه في مكان مظلم بدرجة حرارة 18-22 °م لمدة 10-15 يوماً. إذا تصاعدت غازات في الأيام الأولى، افتح الغطاء لبرهة ثم أعد إغلاقه. انقله إلى الثلاجة بمجرد أن يكتسب الحموضة المطلوبة.",
      "kontrol": "هل وضعت البرطمان في مكان بارد ومظلم؟",
-     "hedef": "10-15 يوماً"
+     "hedef": "10-15 يوماً",
+     "foto": true
     }
    ],
    "guvenlik": [

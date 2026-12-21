@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu cà chua",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm trứng",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -278,13 +281,15 @@
      "baslik": "Vo đậu lăng",
      "anlatim": "Rửa sạch đậu lăng trong rây cho đến khi nước trong. Kiểm tra xem có lẫn sạn đá không.",
      "kontrol": "Nước rửa đã trong chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt rau củ",
      "anlatim": "Cắt khúc hành tây, cà rốt và khoai tây. Vì sau đó sẽ xay nhuyễn nên hình dáng không quan trọng, chỉ cần kích thước tương đương nhau.",
      "kontrol": "Các miếng rau củ có kích thước tương đương nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào hành tây",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu lửa nhỏ",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xay nhuyễn",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nêm nếm gia vị",
      "anlatim": "Nêm nếm lại với muối, tiêu đen và thì là Ai Cập. Nếu thích, bạn có thể đun nóng bơ với ớt bột vảy trên chảo rồi rưới lên trên. Dùng kèm với chanh.",
-     "kontrol": "Bạn đã nếm thử chưa, độ mặn đã vừa chưa?"
+     "kontrol": "Bạn đã nếm thử chưa, độ mặn đã vừa chưa?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Làm nóng lò",
      "anlatim": "Bật lò ở 200 °C, hoặc 190 °C nếu dùng quạt đối lưu. Lót giấy nến vào khay nướng.",
      "kontrol": "Bạn đã bật lò chưa, khay nướng đã sẵn sàng chưa?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Sơ chế cá",
      "anlatim": "Rửa cá palamut bằng nước lạnh, thấm thật khô bằng khăn giấy. Xát muối, rắc tiêu đen và cỏ xạ hương lên phần thịt bên trong.",
      "kontrol": "Cá đã khô ráo chưa? Màng đen bên trong và máu thừa đã được làm sạch chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xếp lớp rau củ lót",
      "anlatim": "Xếp các khoanh hành tây lên khay, rưới dầu ô liu lên trên. Đặt cá lên lớp hành tây với phần da úp xuống dưới, xếp cà chua và ớt xen kẽ xung quanh.",
      "kontrol": "Các miếng cá có bị đè lên nhau không, giữa chúng có khoảng trống không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng cá",
      "anlatim": "Đặt khay vào rãnh giữa của lò và nướng trong 20 phút.",
      "kontrol": "Khay đã ở rãnh giữa chưa?",
      "hedef": "20-25 phút",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -548,7 +562,8 @@
     {
      "baslik": "Trộn nguyên liệu khô",
      "anlatim": "Trộn đều bột mì, đường, bột nở và muối trong tô.",
-     "kontrol": "Hỗn hợp đã hết vón cục chưa?"
+     "kontrol": "Hỗn hợp đã hết vón cục chưa?",
+     "foto": true
     },
     {
      "baslik": "Pha bột bánh",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để bột nghỉ",
      "anlatim": "Để bột nghỉ trong 5 phút. Trong lúc đó, làm nóng chảo trên lửa vừa - nhỏ.",
      "kontrol": "Chảo đã đặt lên bếp chưa, lửa đã để mức vừa - nhỏ chưa?",
      "hedef": "5 phút",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Rót chiếc bánh đầu tiên",
@@ -584,7 +601,8 @@
      "baslik": "Rán mặt còn lại",
      "anlatim": "Sau khi lật, rán thêm 1 phút nữa rồi cho ra đĩa. Tiếp tục làm tương tự với phần bột còn lại.",
      "kontrol": "Cả hai mặt bánh đã vàng óng chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -669,14 +687,16 @@
      "baslik": "Sơ chế súp lơ trắng",
      "anlatim": "Tách bỏ lá, cắt thành từng nhánh nhỏ. Cắt đôi các nhánh lớn để các miếng có kích thước tương đương nhau. Rửa sạch và để ráo.",
      "kontrol": "Các miếng súp lơ đã đều nhau chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào hành tây",
      "anlatim": "Thái hành tây hạt lựu. Cho vào nồi cùng dầu ô liu, xào trên lửa vừa trong 4-5 phút cho đến khi hành chuyển màu trong và hơi xém nhẹ.",
      "kontrol": "Hành đã mềm thơm và không bị cháy chứ?",
      "hedef": "4-5 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào cà chua cô đặc",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm rau củ",
      "anlatim": "Cho súp lơ trắng và khoai tây thái hạt lựu vào, đảo đều trong 2 phút. Nêm muối, tiêu đen và ớt vảy.",
      "kontrol": "Rau củ đã được áo đều một lớp sốt cà chua chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu trên lửa nhỏ",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Nước đã cạn và hạt gạo đã mềm chưa?",
      "hedef": "10 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm sữa",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đun liu riu trên lửa nhỏ",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm đường",
      "anlatim": "Cho đường vào, vừa khuấy vừa nấu thêm 5 phút nữa.",
-     "kontrol": "Đường đã tan hoàn toàn chưa?"
+     "kontrol": "Đường đã tan hoàn toàn chưa?",
+     "foto": true
     },
     {
      "baslik": "Tạo độ sánh",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Múc ra chén",
      "anlatim": "Cho vani vào, tắt bếp. Múc chè ra các chén nhỏ, để nguội ở nhiệt độ phòng rồi cho vào tủ lạnh. Rắc bột quế lên trên trước khi thưởng thức.",
-     "kontrol": "Đưa các chén thành phẩm lên trước camera nhé."
+     "kontrol": "Đưa các chén thành phẩm lên trước camera nhé.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Đun sôi nước",
      "anlatim": "Đun sôi nước trong nồi lớn và thêm muối.",
      "kontrol": "Nước đã sôi sùng sục chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đánh sốt trứng",
      "anlatim": "Đánh đều lòng đỏ trứng, trứng nguyên quả và phần lớn phô mai trong tô. Rắc thêm thật nhiều tiêu đen.",
      "kontrol": "Hỗn hợp đã sánh mịn như kem chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo thịt xông khói",
      "anlatim": "Cắt thịt xông khói thành sợi. Cho vào chảo nguội, bật lửa vừa và đảo 4-5 phút cho mỡ tứa ra và mép thịt giòn lại. Tắt bếp.",
      "kontrol": "Mép thịt đã giòn mà không bị cháy chứ?",
      "hedef": "4-5 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Luộc mì",
      "anlatim": "Luộc mì spaghetti ít hơn 1 phút so với thời gian ghi trên bao bì. Trước khi chắt nước, nhớ giữ lại 1 cốc nước luộc mì.",
      "kontrol": "Bạn đã giữ lại nước luộc mì chưa?",
      "hedef": "thời gian trên bao bì - 1 phút",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Trộn sốt",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trình bày",
@@ -1035,13 +1070,15 @@
      "kontrol": "Bề mặt thịt đã khô ráo chưa?",
      "hedef": "ít nhất 20 phút",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm nóng chảo",
      "anlatim": "Làm nóng chảo trên lửa lớn, sau đó cho dầu ăn vào. Khi dầu bắt đầu gợn sóng và bốc khói mỏng là chảo đã sẵn sàng.",
      "kontrol": "Dầu đã gợn sóng và có làn khói mỏng chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo thịt",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rưới bơ thơm",
      "anlatim": "Hạ lửa vừa. Cho bơ, tỏi và hương thảo vào. Nghiêng nhẹ chảo rồi dùng thìa liên tục múc phần bơ đang sủi bọt rưới lên miếng thịt trong 1-2 phút.",
      "kontrol": "Bơ có đang sủi bọt thơm lừng mà không bị cháy chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đo nhiệt độ",
      "anlatim": "Xiên nhiệt kế từ bên cạnh vào phần dày nhất của miếng thịt. Tái vừa (medium rare) 52-55 °C, chín vừa (medium) 57-60 °C, chín kỹ (well done) từ 63 °C trở lên. Đạt độ chín mong muốn thì gắp ra ngay.",
      "kontrol": "Nhiệt kế đang hiển thị bao nhiêu độ?",
      "hedef": "đạt nhiệt độ mong muốn",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Để thịt nghỉ và thái miếng",
@@ -1073,7 +1113,8 @@
      "kontrol": "Đưa lát thịt đã cắt lên trước camera nhé.",
      "hedef": "5 phút",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Làm nguội cà phê",
      "anlatim": "Pha cà phê và để nguội hoàn toàn. Cà phê còn nóng sẽ làm bánh sampa bị nhũn nát.",
-     "kontrol": "Cà phê đã nguội hẳn chưa?"
+     "kontrol": "Cà phê đã nguội hẳn chưa?",
+     "foto": true
     },
     {
      "baslik": "Đánh bông kem tươi",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trộn mascarpone",
      "anlatim": "Trong một tô khác, dùng phới dẹt khuấy đều mascarpone và đường bột cho đến khi mịn mượt. Nhẹ nhàng trộn kem tươi đã đánh bông vào làm hai lần theo kỹ thuật fold, tránh làm xẹp bọt khí.",
      "kontrol": "Hỗn hợp kem đã mịn màng và bông xốp chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nhúng bánh sampa",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xếp các lớp",
      "anlatim": "Phủ một lớp kem lên trên, tiếp tục thêm một lớp bánh sampa rồi kết thúc bằng một lớp kem trên cùng.",
      "kontrol": "Các lớp bánh và kem đã đều đẹp chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm lạnh",
      "anlatim": "Để trong ngăn mát tủ lạnh ít nhất 4 tiếng. Trước khi thưởng thức, dùng rây rắc đều bột ca cao lên bề mặt.",
-     "kontrol": "Đưa các ly tiramisu lên trước camera nhé."
+     "kontrol": "Đưa các ly tiramisu lên trước camera nhé.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Làm nóng lò nướng ở 170 °C. Đánh trứng và đường trong 4-5 phút cho đến khi hỗn hợp chuyển màu sáng và bông xốp bọt.",
      "kontrol": "Hỗn hợp đã sáng màu và bông xốp chưa?",
      "hedef": "4-5 phút, sáng màu",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hoàn thành bột bánh",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu kem sữa muhallebi",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Làm ẩm bánh và đổ muhallebi",
      "anlatim": "Để nguyên cốt bánh còn ấm trong khuôn, dùng thìa rưới đều sữa tươi lạnh lên trên. Đổ ngay lớp muhallebi còn nóng lên trên và dùng phới dẹt dàn phẳng.",
      "kontrol": "Cốt bánh đã thấm đều sữa chưa, lớp muhallebi đã phẳng chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị sốt ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Phủ ganache và làm mát",
@@ -1593,12 +1646,14 @@
      "baslik": "Thái gà và tẩm bột",
      "anlatim": "Cắt gà thành khối vuông 2-3 cm, thấm khô bằng khăn giấy. Trộn đều với muối, tiêu và tinh bột ngô cho đến khi từng miếng gà được phủ một lớp bột mỏng.",
      "kontrol": "Từng miếng gà đã được phủ đều lớp bột mỏng chưa, còn vón cục bột khô không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pha nước sốt",
      "anlatim": "Khuấy đều mật ong, nước tương, giấm, tỏi và nước lọc trong tô.",
-     "kontrol": "Mật ong đã tan hết chưa, sốt có độ sánh lỏng mịn màng không?"
+     "kontrol": "Mật ong đã tan hết chưa, sốt có độ sánh lỏng mịn màng không?",
+     "foto": true
     },
     {
      "baslik": "Chiên gà",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đảo sốt cho bóng bẩy",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rắc mè và thưởng thức",
@@ -1733,7 +1791,8 @@
      "kontrol": "Cơm đã mềm nhưng không bị nhão nát chứ?",
      "hedef": "10-12 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào một nửa chỗ thịt băm",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nhào trộn nhân",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo hình",
      "anlatim": "Làm ướt tay, lấy từng phần nhân cỡ bằng quả trứng. Nặn thành hình bầu dục hơi dẹt, dày khoảng 2 cm.",
      "kontrol": "Các viên chả có đều nhau về kích thước và độ dày không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tẩm bột và nhúng trứng",
      "anlatim": "Đánh tan 2 quả trứng còn lại với một chút muối. Lăn từng viên chả qua bột mì, sau đó nhúng ngập vào trứng rồi để chảy bớt phần thừa.",
      "kontrol": "Lớp áo ngoài mỏng và phủ đều chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chiên chả",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trộn bột",
      "anlatim": "Thêm bột mì, muối và 2 thìa dầu ô liu vào. Dùng muỗng trộn đều cho đến khi không còn bột khô. Không cần nhồi; khối bột sẽ mềm và hơi dính tay.",
      "kontrol": "Còn sót bột khô không? Bột có mềm và dính không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ủ bột",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dàn bột ra khay",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo vết lõm bằng ngón tay",
      "anlatim": "Nhúng các đầu ngón tay vào dầu ăn, ấn sâu xuống khắp mặt bánh chạm tới đáy khay để tạo các lỗ lõm. Rưới phần dầu ô liu còn lại lên, sau đó rắc mè đen và mè trắng.",
      "kontrol": "Các vết lõm đã được ấn đều khắp bề mặt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để nguội và cắt bánh",
@@ -1932,7 +2003,8 @@
      "kontrol": "Đưa lát cắt trước ống kính: ruột bánh có nhiều lỗ khí xốp đẹp không?",
      "hedef": "10 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xào hành tây và ớt",
      "anlatim": "Đun nóng bơ và dầu ăn trong nồi. Cho hành tây thái hạt lựu vào xào 4-5 phút, sau đó cho ớt xanh đã thái nhỏ vào đảo thêm 2 phút nữa.",
      "kontrol": "Hành tây đã trong mềm và không bị cháy chứ?",
      "hedef": "4-5 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào các loại sốt salça",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cho đậu và nước vào",
      "anlatim": "Trút phần đậu vào đảo đều. Rót nước nóng vào sao cho mực nước ngập trên mặt đậu khoảng hai đốt ngón tay. Chưa cho muối lúc này vì sẽ làm hạt đậu bị sượng.",
      "kontrol": "Mực nước đã cao hơn mặt đậu chừng hai đốt ngón tay chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ninh trên lửa nhỏ",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nêm muối và chỉnh độ sánh",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ nghỉ",
@@ -2163,26 +2241,30 @@
      "baslik": "Sơ chế đậu",
      "anlatim": "Cắt bỏ hai đầu cuống và tước xơ nếu có. Bẻ làm 2-3 khúc hoặc chẻ đôi theo chiều dọc, sau đó rửa sạch.",
      "kontrol": "Đầu cuống và xơ đã được làm sạch chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm mềm hành tây",
      "anlatim": "Cho dầu ô liu vào nồi, phi hành tây cắt múi cau trong 3-4 phút cho mềm nhưng không để đổi màu.",
      "kontrol": "Hành đã mềm và không bị cháy vàng chứ?",
      "hedef": "3-4 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đảo đậu",
      "anlatim": "Cho đậu vào, đảo đều trong 3-4 phút cho đến khi đậu chuyển sang màu xanh tươi.",
      "kontrol": "Màu sắc của đậu đã tươi hơn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm cà chua",
      "anlatim": "Thêm cà chua bào nhuyễn, đường, muối và nước nóng vào. Nước chỉ cần ngập một nửa lượng đậu, không nên cho quá nhiều.",
      "kontrol": "Mực nước đã ngập ngang nửa lượng đậu chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu lửa nhỏ",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để nguội",
      "anlatim": "Khi đậu đã mềm, tắt bếp. Giữ nguyên nắp nồi và để nguội về nhiệt độ phòng. Các món nấu dầu ô liu thường ăn khi còn ấm nhẹ hoặc dùng lạnh.",
      "kontrol": "Đậu đã mềm nhưng không bị nát chứ? Hãy giơ lên camera kiểm tra nhé.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Pha sốt ướp",
      "anlatim": "Làm nóng lò nướng ở 200 °C. Trong một tô lớn, trộn đều dầu ô liu, cà chua cô đặc, tỏi, các loại gia vị và muối.",
-     "kontrol": "Hỗn hợp sốt đã mịn đều chưa?"
+     "kontrol": "Hỗn hợp sốt đã mịn đều chưa?",
+     "foto": true
     },
     {
      "baslik": "Tẩm sốt cho gà",
      "anlatim": "Thấm khô đùi gà bằng khăn giấy, sau đó bọc đều với một nửa lượng sốt.",
      "kontrol": "Từng đùi gà đã được phủ kín sốt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt rau củ",
      "anlatim": "Cắt khoai tây hình múi cau, hành tây và ớt chuông cắt miếng lớn. Trộn đều với phần sốt còn lại.",
      "kontrol": "Các miếng khoai tây có độ dày đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xếp vào khay",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nướng trong lò",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Chuẩn bị sữa chua",
      "anlatim": "Đánh đều sữa chua với tỏi nghiền và một nhúm muối, sau đó dàn đều ra hai đĩa. Đảm bảo sữa chua ở nhiệt độ phòng, không dùng khi còn quá lạnh.",
-     "kontrol": "Sữa chua đã mịn mượt và được dàn đều ra đĩa chưa?"
+     "kontrol": "Sữa chua đã mịn mượt và được dàn đều ra đĩa chưa?",
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị nước chần",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đập trứng ra chén",
      "anlatim": "Đập từng quả trứng vào một chén nhỏ riêng biệt. Nếu lọc qua rây mắt nhỏ để bỏ phần lòng trắng lỏng, trứng khi chần sẽ gọn gàng hơn.",
      "kontrol": "Lòng đỏ có còn nguyên vẹn và không bị dính mảnh vỏ chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chần trứng",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vớt và xếp trứng",
      "anlatim": "Dùng vá có lỗ vớt trứng ra, chạm nhẹ đáy vá vào khăn giấy một giây để thấm bớt nước thừa. Nhẹ nhàng đặt trứng lên đĩa sữa chua.",
      "kontrol": "Trứng đã ráo nước và không làm loãng đĩa sữa chua chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun bơ ớt",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nhào bột",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ bột",
@@ -2596,7 +2694,8 @@
      "kontrol": "Bột đã nở gấp đôi chưa?",
      "hedef": "nở gấp đôi, 45-60 phút",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chia phần bột",
@@ -2604,7 +2703,8 @@
      "kontrol": "Các viên bột có đều kích thước không?",
      "hedef": "10 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun nóng dầu",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo hình và chiên",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vớt ráo dầu và thưởng thức",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Nấu si-rô",
      "anlatim": "Trong một chiếc nồi nhỏ, đun sữa, nước và đường cho đến khi đường tan hết. Khi sôi, hạ lửa xuống mức nhỏ nhất để giữ si-rô luôn nóng.",
-     "kontrol": "Đường đã tan hết và si-rô có còn nóng không?"
+     "kontrol": "Đường đã tan hết và si-rô có còn nóng không?",
+     "foto": true
     },
     {
      "baslik": "Rang hạt thông",
      "anlatim": "Làm tan chảy bơ trong nồi rộng, cho hạt thông vào đảo đều trong 1-2 phút cho đến khi ngả màu hồng nhạt.",
      "kontrol": "Hạt thông đã chuyển sang màu hồng nhạt và không bị cháy chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rang bột semolina",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đổ si-rô",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đun cạn nước",
      "anlatim": "Vừa khuấy vừa nấu trong 2-3 phút cho đến khi helva hút hết si-rô và róc khỏi thành nồi. Tắt bếp.",
      "kontrol": "Helva đã róc khỏi thành nồi chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ủ helva",
@@ -2756,7 +2863,8 @@
      "kontrol": "Helva đã tơi xốp chưa? Giơ trước ống kính.",
      "hedef": "10-15 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Chuẩn bị khuôn",
      "anlatim": "Làm nóng lò trước ở 220 °C, chế độ hai lửa trên dưới. Làm ướt giấy nến rồi vắt ráo, lót phần giấy đã vò nhàu vào khuôn sao cho mép giấy cao hơn thành khuôn khoảng 5 cm.",
      "kontrol": "Giấy nến đã bao phủ kín toàn bộ đáy và thành khuôn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đánh cream cheese và đường",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cho từng quả trứng vào",
      "anlatim": "Cho từng quả trứng vào một; sau mỗi quả chỉ trộn cho đến khi vừa hòa quyện. Không đánh bông tạo bọt khí.",
      "kontrol": "Hỗn hợp có mịn mượt và không bị nổi bọt chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm kem tươi và bột mì",
      "anlatim": "Cho kem tươi vào. Rây bột mì và vani vào âu, trộn đều ở tốc độ thấp. Hỗn hợp bột lúc này sẽ hơi lỏng mịn.",
      "kontrol": "Hỗn hợp bột có lỏng mịn và mượt mà không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để nguội và làm lạnh",
      "anlatim": "Lấy bánh ra khỏi lò, để nguyên trong khuôn cho nguội về nhiệt độ phòng; phần giữa bánh sẽ hơi xẹp xuống một chút, điều này hoàn toàn bình thường. Sau đó cho vào tủ lạnh ít nhất 4 tiếng.",
      "kontrol": "Bánh đã nguội về nhiệt độ phòng chưa? Giơ trước ống kính.",
      "hedef": "1-2 tiếng ở nhiệt độ phòng, 4 tiếng trong tủ lạnh",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Làm nguội custard",
      "anlatim": "Đổ custard ra tô, đặt tô vào âu nước đá. Thỉnh thoảng khuấy đều trong 15-20 phút cho nguội hoàn toàn; nếu custard còn ấm sẽ làm chảy kem.",
      "kontrol": "Custard đã nguội hoàn toàn chưa?",
      "hedef": "15-20 phút",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Đánh bông kem tươi",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trộn đều",
      "anlatim": "Dùng phới đánh đều phần custard đã nguội cho mịn mượt. Dùng phới dẹt nhẹ nhàng trộn phần kem tươi đã đánh bông vào làm 2-3 lần, tránh làm xẹp kem.",
      "kontrol": "Hỗn hợp kem có nhẹ xốp và mịn mượt không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xếp vào ly",
      "anlatim": "Cho bánh quy vào túi đập vụn. Xếp lần lượt vào ly một lớp bánh quy, một lớp kem, các lát chuối rồi thêm một lớp kem nữa. Rắc vụn bánh quy và đặt vài lát chuối lên trên cùng.",
      "kontrol": "Các lớp đã đều đẹp chưa? Hãy giơ một ly lên trước ống kính nhé.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Để lạnh",
      "anlatim": "Để các ly vào tủ lạnh ít nhất 2 tiếng, dùng lạnh.",
      "kontrol": "Bạn đã cho các ly vào tủ lạnh chưa?",
-     "hedef": "ít nhất 2 tiếng trong tủ lạnh"
+     "hedef": "ít nhất 2 tiếng trong tủ lạnh",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Cà tím đã gọt vỏ sọc dưa và thấm thật khô chưa?",
      "hedef": "20 phút ngâm nước muối",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chiên cà tím",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xào nhân thịt",
      "anlatim": "Ở một chảo khác, xào hành tây cắt nhỏ trong 3-4 phút. Cho thịt băm vào xào 5-6 phút đến khi cạn nước. Thêm tỏi, 2 quả ớt băm, 1 muỗng cà chua cô đặc, cà chua cắt hạt lựu, muối và tiêu vào xào 3-4 phút. Cuối cùng trộn ngò tây vào.",
      "kontrol": "Thịt băm đã cạn nước chưa, nhân có bị quá nhiều nước không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nhồi cà tím",
      "anlatim": "Làm nóng lò nướng ở 190 °C. Xếp cà tím vào khay, rạch một đường dọc giữa thân rồi dùng thìa tách nhẹ tạo hình chiếc thuyền. Nhồi nhân vào giữa, đặt lát cà chua và ớt lên trên.",
      "kontrol": "Cà tím đã được mở thành hình thuyền chưa, nhân có được chia đều không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm sốt và nướng",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nghỉ",
      "anlatim": "Lấy ra khỏi lò và để nghỉ 10 phút. Thưởng thức cùng cơm pilaf và sốt sữa chua cacık.",
      "kontrol": "Hãy giơ khay nướng lên trước ống kính nhé.",
      "hedef": "10 phút",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hành, sốt cà chua, cà chua tươi",
      "anlatim": "Cho hành tây và ớt băm vào xào 4-5 phút. Thêm cà chua cô đặc vào xào 1 phút, rồi cho tiếp cà chua bào vào.",
      "kontrol": "Hành tây đã mềm chưa, sốt cà chua cô đặc đã dậy mùi thơm chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hầm thịt",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nướng cà tím",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bóc vỏ cà tím",
      "anlatim": "Cho cà tím vào hộp đậy kín nắp 5 phút cho dễ bóc hơi, rồi lột sạch vỏ. Cho phần ruột vào tô nước chanh loãng để không bị thâm đen. Sau đó vắt thật ráo nước và băm nhuyễn bằng dao.",
      "kontrol": "Có còn sót mẩu vỏ cháy nào không, cà đã được vắt ráo nước chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu sốt beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bày ra đĩa",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nghỉ bột, chuẩn bị nhân",
      "anlatim": "Bọc bột bằng màng bọc thực phẩm, để nghỉ 30 phút. Trong lúc đó, nhồi thịt băm với hành tây, muối và tiêu đen.",
      "kontrol": "Phần nhân đã được trộn đều chưa?",
      "hedef": "30 phút",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Cán bột",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cắt và cho nhân",
      "anlatim": "Cắt bột thành các hình vuông 2x2 cm. Đặt vào giữa mỗi miếng vuông một lượng nhân nhỏ hơn hạt đậu gà.",
      "kontrol": "Các miếng vuông có đều nhau không, nhân có bị quá nhiều không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gói hình tay nải",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Luộc",
@@ -3511,7 +3648,8 @@
      "kontrol": "Thử một chiếc mantı: vỏ bột đã mềm và nhân bên trong đã chín chưa?",
      "hedef": "8-10 phút",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rưới sốt và thưởng thức",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm bulgur",
      "anlatim": "Tắt bếp. Trộn bulgur vào phần đậu lăng còn nóng, đậy nắp lại và ủ trong 20 phút.",
      "kontrol": "Bulgur đã ngấm đều vào đậu lăng chưa?",
      "hedef": "20 phút",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Xào hành tây",
      "anlatim": "Xào hành tây cắt nhỏ với dầu ô liu trong 5-6 phút cho đến khi ngả vàng. Thêm tương cà chua và ớt cô đặc vào, xào thêm 1-2 phút nữa.",
      "kontrol": "Hành tây đã ngả vàng chưa, phần tương cô đặc đã hòa quyện với dầu chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nhồi hỗn hợp",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo hình",
      "anlatim": "Làm ướt tay. Lấy từng phần to cỡ quả óc chó, nắm chặt trong lòng bàn tay để tạo thành những viên thon dài có in dấu ngón tay.",
      "kontrol": "Các viên köfte có đều kích cỡ không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Giữ nóng nước dùng",
      "anlatim": "Đun sôi nước dùng rau củ trong nồi nhỏ, sau đó để lửa nhỏ nhất để giữ nóng.",
-     "kontrol": "Nước dùng đã đủ nóng chưa?"
+     "kontrol": "Nước dùng đã đủ nóng chưa?",
+     "foto": true
     },
     {
      "baslik": "Áp chảo nấm",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xào hành tây và gạo",
      "anlatim": "Dùng lại chảo đó, cho 1 muỗng bơ vào xào hành tây cắt nhỏ trong 3 phút cho mềm, rồi thêm tỏi. Cho gạo vào đảo 1-2 phút cho đến khi hạt gạo bóng bẩy và mép hạt hơi trong.",
      "kontrol": "Hạt gạo đã bóng và mép hạt đã hơi trong suốt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu cạn rượu vang",
      "anlatim": "Rót rượu vang vào và đảo đều cho đến khi bay hơi hoàn toàn. Nếu không dùng rượu, bạn hãy bỏ qua bước này.",
-     "kontrol": "Rượu vang đã cạn hoàn toàn chưa?"
+     "kontrol": "Rượu vang đã cạn hoàn toàn chưa?",
+     "foto": true
     },
     {
      "baslik": "Nấu từng môi nước dùng",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hoàn thiện với bơ và parmesan",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pha sốt",
      "anlatim": "Khuấy đều nước cốt me, nước mắm, đường, ớt bột và 2 thìa nước cho đến khi đường tan hoàn toàn.",
-     "kontrol": "Đường đã tan chưa? Vị chua, ngọt và mặn đã cân bằng chưa?"
+     "kontrol": "Đường đã tan chưa? Vị chua, ngọt và mặn đã cân bằng chưa?",
+     "foto": true
     },
     {
      "baslik": "Xào thịt gà",
      "anlatim": "Làm nóng chảo thật kỹ trên lửa lớn, cho 2 thìa dầu ăn vào. Cho thịt gà thái lát mỏng vào đảo đều trong 4-5 phút. Thêm tỏi vào trong 30 giây cuối cùng.",
      "kontrol": "Thịt gà đã chuyển màu trắng đều các mặt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào trứng",
      "anlatim": "Gạt thịt gà sang một bên chảo. Cho 1 thìa dầu ăn vào khoảng trống, đập trứng vào. Chờ 30 giây rồi đảo nhẹ cho trứng chín tơi.",
      "kontrol": "Trứng đã đông lại chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm phở và sốt",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bày ra đĩa cùng giá và đậu phộng",
@@ -4119,7 +4273,8 @@
      "kontrol": "Thịt gà đã được áo đều lớp gia vị ướp chưa?",
      "hedef": "ít nhất 30 phút",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo gà",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xào hành, tỏi, gừng",
      "anlatim": "Cho 2 thìa dầu vào chính chiếc chảo đó. Xào hành tây băm nhỏ trong 6-8 phút đến khi chuyển màu vàng nâu đậm. Thêm tỏi và gừng vào đảo đều trong 1 phút.",
      "kontrol": "Hành đã có màu vàng nâu đậm chưa, tỏi có bị cháy không?",
      "hedef": "6-8 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu sốt",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu gà cùng sốt",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trình bày món ăn",
@@ -4262,7 +4421,8 @@
      "baslik": "Làm khô cá",
      "anlatim": "Dùng sống dao gạt nhẹ trên bề mặt da để loại bỏ nước đọng. Thấm thật khô hai mặt miếng phi lê bằng khăn giấy bếp. Khía nhẹ 3-4 đường trên lớp da, cẩn thận không cắt vào phần thịt. Rắc muối đều hai mặt.",
      "kontrol": "Da cá đã hoàn toàn khô ráo chưa, các vết khía chỉ nằm trên phần da chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun cô cạn phần nền sốt",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Khuấy quyện với bơ",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Làm nóng chảo",
      "anlatim": "Làm nóng chảo trên lửa vừa - lớn rồi cho dầu ăn vào. Khi dầu bắt đầu gợn sóng lăn tăn là chảo đã sẵn sàng.",
      "kontrol": "Dầu ăn đã gợn sóng lăn tăn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo mặt da",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lật mặt và hoàn thiện",
      "anlatim": "Lật cá lại và áp chảo phần thịt trong 30-60 giây. Phần dày nhất cần đạt khoảng 60-63 °C; thịt cá chuyển màu đục và tách thớ dễ dàng bằng nĩa.",
      "kontrol": "Thịt cá đã đục màu hoàn toàn và dễ tách bằng nĩa chưa?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Trình bày ra đĩa",
@@ -4406,7 +4571,8 @@
      "kontrol": "Vết khía chỉ nằm ở phần da, không chạm vào thịt chứ?",
      "hedef": "20 phút",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo da từ chảo lạnh",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu mặt thịt",
      "anlatim": "Lật mặt thịt và áp chảo trong 2-3 phút. Cắm nhiệt kế từ bên hông vào phần dày nhất: 54-57 °C cho mức thịt hồng mềm (medium-rare), từ 65 °C trở lên là chín kỹ.",
      "kontrol": "Nhiệt kế đang hiển thị bao nhiêu độ?",
      "hedef": "đạt °C mong muốn",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Để thịt nghỉ",
      "anlatim": "Gắp ức vịt ra đĩa, hướng mặt da lên trên và để thịt nghỉ trong 8 phút.",
      "kontrol": "Ức vịt đang được để nghỉ chứ?",
      "hedef": "8 phút",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Làm sốt cam",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thái lát và bày đĩa",
@@ -4552,7 +4722,8 @@
      "baslik": "Chuẩn bị khuôn",
      "anlatim": "Làm nóng lò trước ở 200 °C. Quét một lớp bơ đều quanh lòng khuôn, rây bột cacao phủ kín rồi gõ nhẹ cho bột thừa rơi ra.",
      "kontrol": "Khuôn đã được phủ đều bơ và bột cacao chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun chảy chocolate",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đánh trứng và đường",
      "anlatim": "Đánh đều trứng nguyên quả, lòng đỏ trứng, đường và muối trong 3-4 phút cho đến khi hỗn hợp chuyển màu sáng ngà và bông xốp.",
      "kontrol": "Hỗn hợp đã sáng màu và bông mịn lên chưa?",
      "hedef": "3-4 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Trộn bột",
      "anlatim": "Trút phần chocolate còn ấm vào hỗn hợp trứng. Rây bột mì vào cùng, dùng phới trộn nhẹ nhàng từ dưới lên (fold) để không làm vỡ bọt khí. Chia bột vào các khuôn đến 3/4 độ cao.",
      "kontrol": "Hỗn hợp bột có mịn mượt không, lượng bột trong các khuôn đã đều nhau chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gỡ bánh ra đĩa",
      "anlatim": "Để bánh nghỉ khoảng 1 phút. Dùng mũi dao lướt nhẹ một vòng quanh mép khuôn, đặt đĩa lên trên rồi úp ngược lại. Dùng ngay khi còn nóng cùng một viên kem.",
      "kontrol": "Bánh có rơi ra nguyên vẹn không? Hãy xắn nhẹ phần giữa để khoe lớp nhân chocolate tan chảy nhé.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ bột",
      "anlatim": "Đặt bột vào tô đã thoa dầu, đậy kín nắp hoặc màng bọc thực phẩm, để ở nơi ấm áp trong 60-90 phút cho đến khi nở gấp đôi.",
      "kontrol": "Khối bột đã nở to gấp đôi chưa?",
      "hedef": "60-90 phút",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Làm sốt",
      "anlatim": "Khuấy đều cà chua với tỏi băm, muối, lá oregano và 1 muỗng dầu ô liu. Không cần nấu chín sốt trước.",
-     "kontrol": "Sốt có quá nhiều nước không? Nếu thấy lỏng quá hãy chắt bớt nước cà chua."
+     "kontrol": "Sốt có quá nhiều nước không? Nếu thấy lỏng quá hãy chắt bớt nước cà chua.",
+     "foto": true
     },
     {
      "baslik": "Làm nóng lò và chuẩn bị bột",
      "anlatim": "Bật lò nướng ở mức nhiệt cao nhất (250-275 °C), đặt sẵn khay nướng bên trong và làm nóng trước 20-30 phút. Trong lúc đó, chia khối bột làm đôi, vo tròn lại rồi để bột nghỉ 15 phút.",
      "kontrol": "Lò nướng và khay nướng đã được làm nóng trước ít nhất 20 phút chưa?",
      "hedef": "250-275 °C, 20-30 phút",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Mở rộng đế bánh",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rải nhân bánh",
      "anlatim": "Đặt đế bánh lên tờ giấy nến có phủ chút bột mì. Múc 3-4 muỗng sốt thoa một lớp mỏng đều, xé nhỏ phô mai mozzarella rải lên trên. Rải lượng vừa phải: quá nhiều nhân sẽ khiến đế pizza bị ỉu nước.",
      "kontrol": "Lớp sốt có mỏng vừa phải và không bị tràn ra viền bánh không? Lượng nhân có vừa vặn không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Trên bề mặt đã nổi bọt chưa?",
      "hedef": "5 phút",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nhào bột",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ bột",
      "anlatim": "Đậy kín bột lại, để ở nơi ấm áp trong 40-50 phút cho đến khi bột nở gấp đôi.",
      "kontrol": "Bột đã nở gấp đôi chưa?",
      "hedef": "40-50 phút",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị nhân",
      "anlatim": "Dùng nĩa dằm nhuyễn phô mai, trộn đều với ngò tây băm nhỏ.",
-     "kontrol": "Phần nhân đã sẵn sàng chưa?"
+     "kontrol": "Phần nhân đã sẵn sàng chưa?",
+     "foto": true
     },
     {
      "baslik": "Tạo hình",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nghỉ bột và quét mặt bánh",
@@ -4899,7 +5087,8 @@
      "kontrol": "Bánh đã nở nhẹ chưa, mặt bánh đã được quét đều chưa?",
      "hedef": "15-20 phút",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -4907,7 +5096,8 @@
      "kontrol": "Mặt bánh đã vàng óng và đáy bánh đã vàng giòn chưa?",
      "hedef": "20-25 phút",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Nhào bột",
      "anlatim": "Trộn các nguyên liệu làm bột lại với nhau, nhào trong 6-8 phút cho đến khi được khối bột mềm mịn.",
      "kontrol": "Bột đã mịn và mềm chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chia phần và để bột nghỉ",
@@ -5061,7 +5252,8 @@
      "kontrol": "Các viên bột đã đều nhau chưa?",
      "hedef": "30 phút",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Làm phần nhân",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Làm nóng lò",
      "anlatim": "Bật lò nướng ở mức nhiệt cao nhất (250-275 °C), đặt khay nướng bên trong và làm nóng trước 20 phút.",
      "kontrol": "Lò và khay nướng đang nóng dần lên chưa?",
      "hedef": "250-275 °C, 20 phút",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Cán bột",
      "anlatim": "Rắc bột áo lên bàn bếp, dùng cây cán bột cán viên bột thành hình bầu dục dày 2 mm, dài khoảng 25 cm.",
      "kontrol": "Bột đã mỏng và đều ở mọi chỗ chưa?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Phết nhân",
      "anlatim": "Đặt miếng bột lên giấy nến. Lấy 2-3 thìa canh nhân, dùng tay ướt hoặc lưng thìa phết một lớp thật mỏng trải đều ra tận mép.",
      "kontrol": "Nhân đã được phết mỏng và đều ra tận mép chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng bánh",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Đun sôi nước",
      "anlatim": "Đun sôi nhiều nước trong một chiếc nồi lớn và nêm thật đậm muối.",
      "kontrol": "Nước đã sôi sùng sục chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Luộc mì",
      "anlatim": "Luộc mì spaghetti ít hơn thời gian ghi trên bao bì 2 phút. Trước khi chắt mì, giữ lại 1 cốc nước luộc mì.",
      "kontrol": "Bạn đã giữ lại nước luộc mì chưa?",
      "hedef": "thời gian trên gói - 2 phút",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Phi thơm tỏi trong dầu",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tạo xốt nhũ hóa",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -5302,7 +5503,8 @@
      "baslik": "Thái thịt gà",
      "anlatim": "Thái thịt gà thành những miếng vuông vừa ăn, dùng khăn giấy thấm khô.",
      "kontrol": "Các miếng thịt có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Áp chảo thịt gà",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thêm rau củ",
      "anlatim": "Hạ lửa xuống mức vừa. Thêm hành tây thái múi cau mỏng và các loại ớt vào, đảo đều trong 4-5 phút cho mềm. Thêm tỏi vào.",
      "kontrol": "Hành tây và ớt đã mềm chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm cà chua",
      "anlatim": "Cho cà chua cắt hạt lựu, bơ và các loại gia vị vào. Nấu trong 5-6 phút cho đến khi cà chua nhuyễn và nước sốt sánh lại.",
      "kontrol": "Nước sốt đã sánh lại chưa?",
      "hedef": "5-6 phút",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Trình bày",
@@ -5445,19 +5651,22 @@
      "baslik": "Đập dập dưa chuột",
      "anlatim": "Dùng mặt phẳng của dao hoặc cây cán bột đập nhẹ cho dưa chuột nứt ra, sau đó cắt thành từng miếng vừa ăn. Bề mặt dập nát sẽ giúp ngấm sốt tốt hơn.",
      "kontrol": "Dưa chuột đã nứt ra chưa, các miếng có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chắt bớt nước",
      "anlatim": "Trộn dưa chuột với muối, để trong rổ ráo nước 5 phút rồi đổ bỏ phần nước tiết ra.",
      "kontrol": "Dưa chuột đã ra bớt nước chưa?",
      "hedef": "5 phút",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Pha nước sốt",
      "anlatim": "Trong một chiếc tô, khuấy đều tỏi băm, xì dầu, giấm, dầu mè, đường và ớt vảy.",
-     "kontrol": "Đường đã tan hết chưa?"
+     "kontrol": "Đường đã tan hết chưa?",
+     "foto": true
     },
     {
      "baslik": "Trộn đều và thưởng thức",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nhào trộn",
      "anlatim": "Thêm dầu ô liu, sốt lựu cô đặc, nước cốt chanh, muối và các loại gia vị vào. Nhào trộn kỹ trong 3-4 phút để màu sắc ngấm đều từng hạt bulgur.",
      "kontrol": "Màu sắc của bulgur đã đồng đều chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt nhỏ rau củ",
      "anlatim": "Băm nhỏ hành lá, ngò tây và bạc hà tươi. Cà chua và dưa chuột cắt hạt lựu nhỏ.",
      "kontrol": "Các loại rau thơm đã được băm nhỏ mịn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Trộn đều và nêm nếm",
      "anlatim": "Cho tất cả rau củ vào tô bulgur và trộn nhẹ tay. Nếm thử để gia giảm độ chua mặn cho vừa miệng.",
-     "kontrol": "Bạn đã nếm thử chưa, độ chua và mặn đã vừa chưa?"
+     "kontrol": "Bạn đã nếm thử chưa, độ chua và mặn đã vừa chưa?",
+     "foto": true
     },
     {
      "baslik": "Trình bày",
@@ -5736,13 +5949,15 @@
      "baslik": "Làm khô đậu gà",
      "anlatim": "Làm nóng lò nướng ở 210 °C. Đổ đậu gà ra rổ cho ráo nước, dùng khăn giấy thấm thật khô; đậu có giòn hay không là nhờ bước này. Nhặt bỏ phần vỏ đậu bị bong ra.",
      "kontrol": "Đậu gà đã khô ráo hoàn toàn chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cắt rau củ",
      "anlatim": "Khoai và cà rốt cắt khối vuông 2 cm, hành tây cắt múi cau dày, bí ngòi cắt hình bán nguyệt. Các loại củ cứng nên cắt nhỏ hơn một chút.",
      "kontrol": "Các miếng rau củ có kích cỡ tương đương nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Trộn gia vị và dàn đều",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nướng lò",
@@ -5759,7 +5975,8 @@
      "kontrol": "Các cạnh đã xém vàng và khoai đã mềm chưa?",
      "hedef": "30-35 phút, đảo đều ở giữa thời gian",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pha sốt tahini",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Thưởng thức",
@@ -5867,13 +6085,15 @@
      "baslik": "Sơ chế bông cải xanh",
      "anlatim": "Tách bông cải xanh thành các nhánh nhỏ. Gọt bỏ lớp vỏ xơ cứng bên ngoài thân, sau đó cắt khúc phần thân; phần này cũng sẽ được nấu súp.",
      "kontrol": "Thân bông cải đã được gọt vỏ và các miếng cắt có đều nhau không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào mềm hành tây",
      "anlatim": "Đun nóng bơ và dầu ô liu trong nồi, xào hành tây cắt nhỏ khoảng 4 phút cho mềm nhưng không để đổi màu. Cho khoai tây cắt hạt lựu vào đảo đều trong 1 phút.",
      "kontrol": "Hành tây đã chuyển màu trong chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu súp",
@@ -5881,7 +6101,8 @@
      "kontrol": "Dùng mũi dao xiên qua thân bông cải có dễ dàng không, và rau có còn giữ được màu xanh tươi không?",
      "hedef": "12-15 phút",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xay nhuyễn",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nêm nếm gia vị",
      "anlatim": "Nêm muối, tiêu đen và bột nhục đậu khấu cho vừa khẩu vị. Đun nóng lại trong 2 phút nhưng không để sôi bùng kẻo sữa bị kết tủa. Dùng kèm với chanh.",
-     "kontrol": "Bạn đã nếm thử chưa, độ mặn đã vừa miệng chưa?"
+     "kontrol": "Bạn đã nếm thử chưa, độ mặn đã vừa miệng chưa?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Da gà đã khô ráo hoàn toàn chưa?",
      "hedef": "30 phút",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Trộn bơ thảo mộc",
      "anlatim": "Trộn đều bơ với tỏi băm nhuyễn, thảo mộc cắt nhỏ, vỏ chanh vàng bào vụn, ớt bột và một chút muối.",
-     "kontrol": "Bơ đã mềm và quyện đều các nguyên liệu chưa?"
+     "kontrol": "Bơ đã mềm và quyện đều các nguyên liệu chưa?",
+     "foto": true
     },
     {
      "baslik": "Xoa bơ dưới da",
      "anlatim": "Dùng ngón tay nhẹ nhàng luồn tách phần da ức khỏi thịt mà không làm rách da. Thoa một nửa lượng bơ vào bên dưới lớp da, phần bơ còn lại xoa đều bên ngoài. Rắc muối và tiêu đen khắp mình gà. Cắt đôi quả chanh nhét vào trong bụng gà, rồi dùng dây buộc chặt hai chân lại.",
      "kontrol": "Da gà có bị rách không, bơ đã được thoa đều chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị khay nướng",
      "anlatim": "Làm nóng lò nướng ở 200 °C. Trộn khoai tây và hành tây với dầu ô liu và muối rồi dàn đều lên khay. Đặt gà vào chính giữa, phần ức hướng lên trên. Rót nước nóng vào khay.",
      "kontrol": "Gà đã nằm ngay ngắn ở giữa, phía trên lớp rau củ chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nướng lò",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ chín",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để thịt nghỉ và chặt miếng",
@@ -6056,7 +6285,8 @@
      "kontrol": "Đưa lát cắt phần ức lên trước camera: thịt có còn mọng nước không?",
      "hedef": "15 phút",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Nước vo gạo đã trong chưa?",
      "hedef": "20 phút",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rang hạt thông",
      "anlatim": "Đun nóng bơ và dầu ăn trong nồi, rang hạt thông 1-2 phút cho đến khi ngả vàng nâu nhẹ.",
      "kontrol": "Hạt thông đã ngả vàng nâu nhẹ chưa, có bị cháy sém không?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xào hành tây",
      "anlatim": "Cho hành tây băm nhỏ vào, xào khoảng 5 phút cho mềm và chuyển màu trong.",
      "kontrol": "Hành tây đã mềm và trong lại chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đảo gạo",
      "anlatim": "Cho gạo đã ráo nước vào. Đảo đều 3-4 phút cho đến khi hạt gạo trở nên trong và tơi rời nhau.",
      "kontrol": "Hạt gạo đã trong và không còn dính vào nhau chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Thêm gia vị và nước",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ cơm",
@@ -6203,7 +6438,8 @@
      "kontrol": "Cơm có tơi xốp từng hạt không? Đưa lên camera kiểm tra nhé.",
      "hedef": "15 phút",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nấu nhân cơm",
      "anlatim": "Lấy một nửa lượng dầu ô liu xào hạt thông trong 1 phút, sau đó cho hành tây băm nhỏ vào xào 8-10 phút cho mềm. Thêm gạo đã vo vào đảo đều 3 phút. Cho nho khô, gia vị, đường, muối và 1 cốc nước nóng vào; đun nhỏ lửa 8-10 phút cho ngấm hết nước. Nhấc khỏi bếp, trộn đều các loại rau thơm vào rồi để nguội bớt.",
      "kontrol": "Gạo đã rút hết nước nhưng hạt vẫn hơi sượng nhẹ chưa?",
      "hedef": "chín tái",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cuộn lá",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xếp vào nồi",
      "anlatim": "Trải các lá nho rách xuống đáy nồi. Xếp các cuộn lá nho theo vòng tròn khít nhau, mặt mép gấp úp xuống dưới. Rưới phần dầu ô liu còn lại cùng nước cốt chanh lên, rồi phủ các lát chanh lên trên cùng.",
      "kontrol": "Các cuộn lá nho đã được xếp chặt tay và mép gấp úp xuống dưới chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu chín",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Để nguội",
      "anlatim": "Nhấc nồi khỏi bếp, giữ nguyên đĩa úp và để nguội hoàn toàn ngay trong nồi. Thưởng thức khi đã nguội.",
      "kontrol": "Xếp các cuộn lá ra đĩa rồi đưa lên camera kiểm tra nhé.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Sơ chế mộc qua",
      "anlatim": "Lau sạch lớp lông tơ trên vỏ quả mộc qua rồi rửa sạch. Gọt vỏ, bỏ lõi hạt; bọc hạt vào một miếng vải thưa. Thái mộc qua thành sợi mỏng như que diêm hoặc bào sợi to. Ngâm ngay vào nước pha chanh để không bị thâm.",
      "kontrol": "Các sợi mộc qua đã mỏng và đều nhau chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun với đường",
      "anlatim": "Vớt mộc qua để ráo cho vào nồi rộng cùng với nước, đường và túi vải đựng hạt. Khuấy đều trên lửa vừa cho đến khi đường tan hết. Khi sôi thì hớt sạch bọt.",
      "kontrol": "Đường đã tan hết và bạn đã hớt sạch bọt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Đun nhỏ lửa",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị hũ thủy tinh",
      "anlatim": "Trong lúc nấu mứt, rửa sạch hũ bằng nước xà phòng ấm. Đặt hũ còn ướt vào lò nướng ở 120 °C trong 15 phút; luộc nắp hũ trong nước sôi 5 phút.",
      "kontrol": "Hũ thủy tinh đã được tiệt trùng sạch sẽ chưa?",
      "hedef": "15 phút",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ sánh",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đóng hũ",
      "anlatim": "Múc mứt còn nóng vào các hũ thủy tinh ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ bằng khăn sạch, vặn chặt nắp rồi úp ngược hũ xuống để nguội.",
      "kontrol": "Miệng hũ đã lau sạch và nắp đã được vặn chặt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Cắt lát cam",
      "anlatim": "Chà rửa sạch cam trong nước ấm bằng bàn chải. Giữ nguyên vỏ, bổ làm tư rồi thái thành các dải mỏng. Bọc hạt cam vào khăn xô và buộc chặt lại.",
      "kontrol": "Các lát cam đã mỏng đều và hạt đã được tách riêng chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Khử đắng",
@@ -6545,7 +6794,8 @@
      "kontrol": "Bạn đã thay nước đủ 3 lần và vỏ cam đã mềm chưa?",
      "hedef": "3 lần x 10 phút",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nấu với đường",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Chuẩn bị hũ thủy tinh",
      "anlatim": "Trong lúc nấu mứt, rửa sạch hũ bằng nước xà phòng ấm. Khi hũ còn ướt, cho vào lò nướng ở 120 °C trong 15 phút; luộc nắp hũ trong nước sôi 5 phút.",
      "kontrol": "Các hũ đã được tiệt trùng chưa?",
      "hedef": "15 phút",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Kiểm tra độ sánh",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Đóng hũ",
      "anlatim": "Rót mứt còn nóng vào các hũ ấm, chừa lại khoảng 1 cm cách miệng hũ. Lau sạch miệng hũ, vặn chặt nắp, úp ngược hũ xuống và để nguội hoàn toàn.",
      "kontrol": "Miệng hũ đã sạch và nắp đã được đóng chặt chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Chuẩn bị hũ",
      "anlatim": "Rửa hũ bằng nước xà phòng ấm, tráng lại bằng nước sôi rồi để ráo nước hoàn toàn.",
-     "kontrol": "Hũ đã sạch và khô ráo chưa?"
+     "kontrol": "Hũ đã sạch và khô ráo chưa?",
+     "foto": true
     },
     {
      "baslik": "Cắt bắp cải",
      "anlatim": "Tách riêng hai lá ngoài cùng để chèn lên trên cùng sau này. Bổ bắp cải làm tư, cắt bỏ phần lõi cứng, thái thành các bản rộng 2-3 cm. Cắt cà rốt thành khoanh tròn và bóc vỏ tỏi.",
      "kontrol": "Đã bỏ lõi và cắt bắp cải đều tay chưa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pha nước ngâm",
      "anlatim": "Hòa tan muối hạt, giấm và đường vào nước đun sôi để nguội, khuấy cho đến khi muối tan hết. Không dùng muối i-ốt vì sẽ làm dưa bị mềm nhũn.",
-     "kontrol": "Muối đã tan hoàn toàn chưa?"
+     "kontrol": "Muối đã tan hoàn toàn chưa?",
+     "foto": true
     },
     {
      "baslik": "Xếp vào hũ",
      "anlatim": "Xếp bắp cải, cà rốt, tỏi và củ dền thành từng lớp vào hũ, dùng tay ấn chặt để không còn khoảng trống giữa các lớp.",
      "kontrol": "Rau củ đã được nén chặt và không còn kẽ hở lớn chứ?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rót nước ngâm",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ủ dưa",
      "anlatim": "Đậy hờ nắp hũ. Để ở nơi tối, nhiệt độ 18-22 °C trong 10-15 ngày. Vài ngày đầu nếu có bọt khí sinh ra, hãy mở hé nắp một lát rồi đóng lại. Khi dưa đạt độ chua ưng ý, chuyển vào bảo quản trong tủ lạnh.",
      "kontrol": "Bạn đã đặt hũ ở nơi thoáng mát và tránh ánh sáng chưa?",
-     "hedef": "10-15 ngày"
+     "hedef": "10-15 ngày",
+     "foto": true
     }
    ],
    "guvenlik": [

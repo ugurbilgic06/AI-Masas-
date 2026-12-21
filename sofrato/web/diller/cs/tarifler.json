@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Povař rajčata",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej vejce",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servíruj",
@@ -278,13 +281,15 @@
      "baslik": "Propláchni čočku",
      "anlatim": "Čočku proplachuj v cedníku, dokud neodtéká čistá voda. Zkontroluj, zda v ní nejsou kamínky.",
      "kontrol": "Je odtékající voda čirá?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nakrájej zeleninu",
      "anlatim": "Cibuli, mrkev a bramboru nakrájej nahrubo. Vzhledem k tomu, že se polévka bude mixovat, na tvaru nezáleží, jen ať jsou kousky podobně velké.",
      "kontrol": "Jsou kousky zhruba stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj cibuli",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vař na mírném plameni",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozmixuj",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dochuť",
      "anlatim": "Dochuť solí, pepřem a římským kmínem. Pokud chceš, rozpusť na pánvi máslo s chilli vločkami a polévku jím zakápni. Podávej s citronem.",
-     "kontrol": "Ochutnal/a jsi? Je polévka dostatečně osolená?"
+     "kontrol": "Ochutnal/a jsi? Je polévka dostatečně osolená?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Předehřej troubu",
      "anlatim": "Troubu předehřej na 200 °C, při horkovzduchu na 190 °C. Plech vylož pečicím papírem.",
      "kontrol": "Zapnul/a jsi troubu? Je plech připravený?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Připrav rybu",
      "anlatim": "Pelamidu opláchni studenou vodou a důkladně osuš papírovou utěrkou. Vnitřní stranu osol, opepři a posypej oreganem.",
      "kontrol": "Je ryba suchá? Jsou odstraněné vnitřní blány a zbytky krve?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vytvoř zeleninové lůžko",
      "anlatim": "Cibuli rozprostři na plech a pokapej olivovým olejem. Na ni polož rybu kůží dolů a mezi kusy ryby naaranžuj rajčata a papriku.",
      "kontrol": "Nepřekrývají se kusy ryby? Je mezi nimi dostatek místa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upeč v troubě",
      "anlatim": "Plech vlož do střední části trouby a peč 20 minut.",
      "kontrol": "Je plech ve střední poloze trouby?",
      "hedef": "20–25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Zkontroluj propečení",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servíruj",
@@ -548,7 +562,8 @@
     {
      "baslik": "Smíchej suché přísady",
      "anlatim": "V míse smíchej mouku, cukr, kypřicí prášek a sůl.",
-     "kontrol": "Nezůstaly v ní žádné hrudky?"
+     "kontrol": "Nezůstaly v ní žádné hrudky?",
+     "foto": true
     },
     {
      "baslik": "Připrav těsto",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech těsto odpočinout",
      "anlatim": "Nech těsto 5 minut odpočinout. Mezitím rozehřej pánev na středně mírném plameni.",
      "kontrol": "Je pánev na sporáku a plamen středně mírný?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Nalij první lívanec",
@@ -584,7 +601,8 @@
      "baslik": "Upeč druhou stranu",
      "anlatim": "Po otočení peč ještě 1 minutu a přendej na talíř. Se zbytkem těsta pokračuj stejným způsobem.",
      "kontrol": "Jsou obě strany zlatavé?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Podávej",
@@ -669,14 +687,16 @@
      "baslik": "Očisti květák",
      "anlatim": "Odkroj listy a rozeber na růžičky. Větší růžičky rozkroj napůl, aby byly všechny zhruba stejně velké. Omyj a nech okapat.",
      "kontrol": "Jsou kousky stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj cibuli",
      "anlatim": "Cibuli nakrájej na kostičky. V hrnci na olivovém oleji ji restuj na středním plameni 4–5 minut dosklovata.",
      "kontrol": "Zesklovatěla cibule a nepřipaluje se?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj protlak",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej zeleninu",
      "anlatim": "Přidej květák a na kostky nakrájené brambory a 2 minuty promíchávej. Přidej sůl, pepř a chilli vločky.",
      "kontrol": "Obalila se zelenina protlakem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vař na mírném plameni",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj měkkost",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Voda se vyvařila a rýže změkla?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přilij mléko",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vař na mírném plameni",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej cukr",
      "anlatim": "Přisyp cukr a za stálého míchání vař dalších 5 minut.",
-     "kontrol": "Rozpustil se cukr?"
+     "kontrol": "Rozpustil se cukr?",
+     "foto": true
     },
     {
      "baslik": "Zahusti pudink",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozděl do misek",
      "anlatim": "Vimíchej vanilin a odstav ze sporáku. Rozděl do misek, nech vychladnout na pokojovou teplotu a poté dej do lednice. Podávej se skořicí.",
-     "kontrol": "Ukaž misky na kameru."
+     "kontrol": "Ukaž misky na kameru.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Uveď vodu k varu",
      "anlatim": "Ve velkém hrnci přiveď vodu k varu a osol ji.",
      "kontrol": "Vře voda klokotem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vyšlehej omáčku",
      "anlatim": "V míse prošlehej žloutky, celé vejce a většinu sýra. Přidej štědrou dávku pepře.",
      "kontrol": "Vznikl hustý a hladký krém?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč maso",
      "anlatim": "Maso nakrájej na proužky. Dej ho do studené pánve a opékej na středním plameni 4–5 minut, dokud nepustí tuk a okraje nebudou křupavé. Vypni plotýnku.",
      "kontrol": "Jsou okraje křupavé a nepřipalují se?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvař těstoviny",
      "anlatim": "Špagety vař o 1 minutu méně, než uvádí návod na obalu. Před slitím si odeber 1 hrnek vody z těstovin.",
      "kontrol": "Odebral/a sis vodu z těstovin?",
      "hedef": "doba z obalu - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Spoj omáčku",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Podávej",
@@ -1035,13 +1070,15 @@
      "kontrol": "Je povrch masa suchý?",
      "hedef": "alespoň 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozpal pánev",
      "anlatim": "Pánev na vysokém plameni pořádně rozpal a přidej olej. Jakmile se olej zavlní a začne lehce kouřit, je hotovo.",
      "kontrol": "Vlní se olej a mírně kouří?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zatáhni maso",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přelévej máslem",
      "anlatim": "Stáhni plamen na střední stupeň. Přidej máslo, česnek a rozmarýn. Pánev mírně nakloň a lžící 1–2 minuty přelévej maso pěnícím máslem.",
      "kontrol": "Máslo pění, ale nepřipaluje se?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Změř teplotu",
      "anlatim": "Z boku zapíchni teploměr do nejtlustší části masa. Medium rare je 52–55 °C, medium 57–60 °C, well done 63 °C a více. Jakmile dosáhne požadované teploty, vyndej maso z pánve.",
      "kontrol": "Kolik ukazuje teploměr?",
      "hedef": "požadovaná teplota ve °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech odpočinout a nakrájej",
@@ -1073,7 +1113,8 @@
      "kontrol": "Ukaž řez na kameru.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Nech vychladnout kávu",
      "anlatim": "Připrav kávu a nech ji zcela vychladnout. Horká káva by piškoty rozmočila.",
-     "kontrol": "Je káva studená?"
+     "kontrol": "Je káva studená?",
+     "foto": true
     },
     {
      "baslik": "Ušlehej smetanu",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej mascarpone",
      "anlatim": "V jiné míse promíchej stěrkou mascarpone s moučkovým cukrem dohladka. Ušlehanou smetanu opatrně nadvakrát vmíchej, aby krém nespadl.",
      "kontrol": "Je směs hladká a lehká?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Namoč piškoty",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vrstvi",
      "anlatim": "Navrch dej vrstvu krému, přidej další vrstvu piškotů a zakonči krémem.",
      "kontrol": "Jsou vrstvy rovnoměrné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech odležet",
      "anlatim": "Nech v chladničce odležet alespoň 4 hodiny. Před podáváním popraš kakaem přes sítko.",
-     "kontrol": "Ukaž skleničky na kameru."
+     "kontrol": "Ukaž skleničky na kameru.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Předehřej troubu na 170 °C. Vejce s cukrem šlehej 4–5 minut, dokud směs nezesvětlá a nevznikne hustá pěna.",
      "kontrol": "Je směs světlá a nadýchaná?",
      "hedef": "4–5 min, světlá barva",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dokonči těsto na korpus",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Upeč korpus",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uvař pudinkový krém",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Navlhči korpus a nanes krém",
      "anlatim": "Vlažný korpus nech v míse a rovnoměrně ho lžící pokapej studeným mlékem. Hned na něj nalij horký pudinkový krém a uhlaď stěrkou.",
      "kontrol": "Vsáklo se mléko všude a je krém rovnoměrně uhlazený?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nalij ganache a nech vychladit",
@@ -1593,12 +1646,14 @@
      "baslik": "Nakrájej a obal kuře",
      "anlatim": "Kuře nakrájej na kostky o velikosti 2–3 cm a osuš papírovou utěrkou. Promíchej se solí, pepřem a škrobem tak, aby byl každý kousek tence obalený.",
      "kontrol": "Je každý kousek tence a rovnoměrně obalený? Nezůstaly nikde suché hrudky škrobu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav omáčku",
      "anlatim": "V misce promíchej med, sójovou omáčku, ocet, česnek a vodu.",
-     "kontrol": "Rozpustil se med a je omáčka hezky tekutá?"
+     "kontrol": "Rozpustil se med a je omáčka hezky tekutá?",
+     "foto": true
     },
     {
      "baslik": "Opeč kuře",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj propečení",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Obal v omáčce",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dozdob sezamem a podávej",
@@ -1733,7 +1791,8 @@
      "kontrol": "Je rýže měkká a nerozvařená na kaši?",
      "hedef": "10–12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč polovinu masa",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vypracuj masovou směs",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vytvaruj karbanátky",
      "anlatim": "Navlhči si ruce a odebírej kousky velké přibližně jako vejce. Vytvaruj oválné, mírně zploštělé karbanátky o tloušťce asi 2 cm.",
      "kontrol": "Mají karbanátky stejnou velikost i tloušťku?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Obal v mouce a vejci",
      "anlatim": "Zbylá 2 vejce prošlehej se špetkou soli. Karbanátky obal nejprve v mouce, pak ve vejci a přebytek nech okapat.",
      "kontrol": "Je obal rovnoměrný a tenký?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Usměž",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj propečení",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umíchej těsto",
      "anlatim": "Přidej mouku, sůl a 2 lžíce olivového oleje. Lžící míchej tak dlouho, dokud nezmizí suchá mouka. Těsto se nehněte; má být lepivé a měkké.",
      "kontrol": "Nezůstala nikde suchá mouka? Je těsto měkké a lepivé?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech vykynout",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozprostři na plech",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prsty vytvoř důlky",
      "anlatim": "Namoč si konečky prstů do oleje a po celé ploše těsta vytvoř důlky až ke dnu. Pokapej zbývajícím olejem a posyp černuchou a sezamem.",
      "kontrol": "Jsou důlky rovnoměrně po celém povrchu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upeč",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vychladnout a nakrájej",
@@ -1932,7 +2003,8 @@
      "kontrol": "Ukaž řez na kameru: má hezkou pórovitou střídku?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Orestuj cibuli a papriku",
      "anlatim": "V hrnci rozehřej máslo i olej. Nadrobno nakrájenou cibuli opékej 4–5 minut, přidej nakrájenou papriku a míchej další 2 minuty.",
      "kontrol": "Zesklovatěla cibule? Nepřipaluje se?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj protlaky",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej fazole a vodu",
      "anlatim": "Přisyp fazole a promíchej. Přilij horkou vodu tak, aby sahala zhruba dva prsty nad fazole. Sůl zatím nepřidávej, fazole by ztvrdly.",
      "kontrol": "Sahá voda dva prsty nad fazole?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vař na mírném ohni",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dochuť a uprav hustotu",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech odstát",
@@ -2163,26 +2241,30 @@
      "baslik": "Očisti fazolky",
      "anlatim": "Odkroj konce a pokud mají vlákna, stáhni je. Překroj na 2–3 části nebo podélně rozkroj a omyj.",
      "kontrol": "Jsou konce a vlákna odstraněné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech změknout cibuli",
      "anlatim": "V hrnci na olivovém oleji opékej cibuli nakrájenou na půlkolečka 3–4 minuty doměkka tak, aby nechytila barvu.",
      "kontrol": "Je cibule měkká a neosmažená dohněda?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj fazolky",
      "anlatim": "Přidej fazolky a 3–4 minuty je míchej, dokud nezískají svěže zelenou barvu.",
      "kontrol": "Získaly fazolky svěží barvu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidej rajčata",
      "anlatim": "Přidej nastrouhaná rajčata, cukr, sůl a horkou vodu. Voda by měla fazolky zakrývat jen do poloviny, víc není potřeba.",
      "kontrol": "Sahá voda do poloviny fazolek?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dus na mírném ohni",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vychladnout",
      "anlatim": "Jakmile fazolky změknou, vypni sporák. Nech je v přiklopeném hrnci vychladnout na pokojovou teplotu. Pokrmy na olivovém oleji se podávají vlažné nebo studené.",
      "kontrol": "Jsou fazolky měkké, ale nerozpadají se? Ukaž je na kameru.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Připrav marinádu",
      "anlatim": "Předehřej troubu na 200 °C. Ve velké míse promíchej olivový olej, rajčatový protlak, česnek, koření a sůl.",
-     "kontrol": "Je marináda hladká?"
+     "kontrol": "Je marináda hladká?",
+     "foto": true
     },
     {
      "baslik": "Obal kuře v marinádě",
      "anlatim": "Kuřecí paličky osuš papírovou utěrkou a obal v polovině marinády.",
      "kontrol": "Je každá palička pokrytá marinádou?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nakrájej zeleninu",
      "anlatim": "Brambory nakrájej na měsíčky, cibuli a papriku na větší kousky. Promíchej se zbytkem marinády.",
      "kontrol": "Jsou měsíčky brambor stejně silné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozlož na plech",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Upeč v troubě",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj propečení",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Připrav jogurt",
      "anlatim": "Jogurt prošlehej s utřeným česnekem a špetkou soli a rozetři na dva talíře. Jogurt nesmí být ledový; měl by mít pokojovou teplotu.",
-     "kontrol": "Je jogurt hladký a rozprostřený na talířích?"
+     "kontrol": "Je jogurt hladký a rozprostřený na talířích?",
+     "foto": true
     },
     {
      "baslik": "Připrav vodu",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozklepni vejce do misky",
      "anlatim": "Každé vejce rozklepni zvlášť do malé misky. Pokud ho procedíš přes jemné sítko, oddělí se řídký bílek a vejce zůstane kompaktní.",
      "kontrol": "Je žloutek celý a nejsou v něm kousky skořápky?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvař vejce",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech okapat a naservíruj",
      "anlatim": "Vejce vyjmi děrovanou lžící a na vteřinu polož na papírovou utěrku, aby se odsála přebytečná voda. Polož ho na jogurt.",
      "kontrol": "Neroztekla se voda z vejce na talíř?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozpal máslo",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uhněť těsto",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vykynout",
@@ -2596,7 +2694,8 @@
      "kontrol": "Zdvojnásobilo těsto svůj objem?",
      "hedef": "dvojnásobný objem, 45–60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vytvaruj bochánky",
@@ -2604,7 +2703,8 @@
      "kontrol": "Jsou bochánky stejně velké?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozpal olej",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozetáhni a usmaž",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech okapat a podávej",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Zahřej sirup",
      "anlatim": "V malém rendlíku zahřívej mléko, vodu a cukr, dokud se cukr nerozpustí. Jakmile směs vzkypí, stáhni plamen na minimum a udržuj ji horkou.",
-     "kontrol": "Rozpustil se cukr a je sirup horký?"
+     "kontrol": "Rozpustil se cukr a je sirup horký?",
+     "foto": true
     },
     {
      "baslik": "Opraž oříšky",
      "anlatim": "V širokém hrnci rozpusť máslo a oříšky opékej 1–2 minuty, dokud nezezlátnou.",
      "kontrol": "Mají oříšky zlatavou barvu a nespálily se?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opraž krupici",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vlij sirup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vstřebat tekutinu",
      "anlatim": "Za stálého míchání vař 2–3 minuty, dokud chalva nevsákne sirup a nezačne se oddělovat od stěn hrnce. Vypni sporák.",
      "kontrol": "Odděluje se chalva od stěn hrnce?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech dojít",
@@ -2756,7 +2863,8 @@
      "kontrol": "Je chalva sypká a nadýchaná? Ukaž ji na kameru.",
      "hedef": "10–15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Připrav formu",
      "anlatim": "Předehřej troubu na 220 °C na horní a dolní ohřev. Pečicí papír navlhči, vyždímej a zmačkaný ho vlož do formy tak, aby přesahoval okraje o 5 cm.",
      "kontrol": "Pokrývá papír zcela dno i stěny formy?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Promíchej sýr s cukrem",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidávej vejce po jednom",
      "anlatim": "Vejce přidávej jedno po druhém; po každém promíchej jen tolik, aby se spojilo s hmotou. Nešlehej do pěny.",
      "kontrol": "Je směs hladká a bez zbytečné pěny?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidej smetanu a mouku",
      "anlatim": "Přilij smetanu. Přes síto prosej mouku a vanilin a na nízké otáčky promíchej. Těsto má být tekuté.",
      "kontrol": "Je těsto tekuté a dokonale hladké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upeč",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vychladnout a odležet",
      "anlatim": "Vyndej z trouby a nech ve formě vychladnout na pokojovou teplotu; střed trochu klesne, což je normální. Poté dej alespoň na 4 hodiny do lednice.",
      "kontrol": "Má dort pokojovou teplotu? Ukaž ho na kameru.",
      "hedef": "1–2 hodiny v místnosti, 4 hodiny v lednici",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vychlaď krém",
      "anlatim": "Přendej krém do mísy a tu posaď do ledové lázně. Za občasného promíchání nech 15–20 minut zcela vychladnout; horký pudink by šlehačku rozpustil.",
      "kontrol": "Je krém už úplně studený?",
      "hedef": "15–20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Ušlehej smetanu",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Spoj obě části",
      "anlatim": "Vychladlý pudinkový krém prošlehej dohladka. Stěrkou do něj opatrně na 2–3krát vmíchej šlehačku, aby nespadla.",
      "kontrol": "Je krém lehký a nadýchaný?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Navrstvi do skleniček",
      "anlatim": "Sušenky podrť v sáčku. Do skleniček postupně vrstvi sušenky, krém, plátky banánu a znovu krém. Navrch dej sušenkové drobečky a banán.",
      "kontrol": "Jsou vrstvy úhledné? Ukaž skleničku na kameru.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech vychladit",
      "anlatim": "Skleničky ulož alespoň na 2 hodiny do lednice a podávej vychlazené.",
      "kontrol": "Máš skleničky v lednici?",
-     "hedef": "alespoň 2 hodiny v lednici"
+     "hedef": "alespoň 2 hodiny v lednici",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Jsou lilky pruhovaně oloupané a dobře osušené?",
      "hedef": "20 min ve slané vodě",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč lilky",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Připrav masovou náplň",
      "anlatim": "Na druhé pánvi orestuj nakrájenou cibuli (3–4 minuty). Přidej mleté maso a opékej 5–6 minut, dokud se neodpaří tekutina. Přidej česnek, 2 nakrájené papriky, 1 lžíci protlaku, na kostičky nakrájené rajče, sůl a pepř a vař 3–4 minuty. Nakonec vmíchej petrželku.",
      "kontrol": "Odpařila se z masa tekutina? Není směs příliš vodnatá?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Naplň lilky",
      "anlatim": "Předehřej troubu na 190 °C. Lilky poskládej do pekáče, podélně je uprostřed nařízni a lžící rozevři do tvaru lodiček. Naplň je směsí a navrch polož plátek rajčete a papriku.",
      "kontrol": "Mají lilky tvar lodiček? Je náplň rovnoměrně rozdělená?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidej omáčku a zapeč",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech odpočinout",
      "anlatim": "Vyndej z trouby a nech 10 minut odpočinout. Podávej s rýží a cacıkem.",
      "kontrol": "Ukaž pekáč na kameru.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cibule, protlak, rajčata",
      "anlatim": "Přidej nakrájenou cibuli a papriku a restuj 4–5 minut. Minutu zarestuj protlak a pak přidej nastrouhané rajče.",
      "kontrol": "Změkla cibule? Rozvoněl se rajčatový protlak?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvař maso",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Opeč lilky",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Očisti lilek",
      "anlatim": "Lilky nech 5 minut zapařit v uzavřené nádobě a poté je oloupej. Dužinu vlož do vody s citronem, aby nezhnědla. Pak ji důkladně vymačkej a nasekej nožem najemno.",
      "kontrol": "Nezůstaly na lilku kousky spálené slupky? Je voda dobře vymačkaná?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav beğendi (pyré)",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Naservíruj",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech odpočinout a připrav náplň",
      "anlatim": "Zabal těsto do potravinářské fólie a nech ho 30 minut odpočívat. Mezitím prohněť mleté maso s cibulí, solí a pepřem.",
      "kontrol": "Je masová náplň dobře propracovaná?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Rozválej těsto",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nakrájej a naplň",
      "anlatim": "Nakrájej těsto na čtverečky 2x2 cm. Do středu každého čtverečku dej kousíček náplně menší než kulička cizrny.",
      "kontrol": "Jsou čtverečky stejně velké a není náplně příliš mnoho?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zabal do uzlíčku",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uvař",
@@ -3511,7 +3648,8 @@
      "kontrol": "Ochutnej jeden kousek: je těsto měkké a náplň uvnitř hotová?",
      "hedef": "8–10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Podávej s omáčkou",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidej bulgur",
      "anlatim": "Vypni sporák. Bulgur vmíchej do horké čočky, přiklop pokličkou a nech 20 minut odstát.",
      "kontrol": "Je bulgur rovnoměrně promíchaný s čočkou?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Orestuj cibuli",
      "anlatim": "Na olivovém oleji smaž najemno nakrájenou cibuli 5–6 minut dozlatova. Přidej protlaky a restuj ještě 1–2 minuty.",
      "kontrol": "Změkla cibule a spojily se protlaky s olejem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prohněť směs",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vytvaruj köfte",
      "anlatim": "Navlhči si ruce. Odebírej kousky velikosti vlašského ořechu a v dlani je sevři do podlouhlých válečků s otisky prstů.",
      "kontrol": "Jsou všechny kousky zhruba stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Podávej",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Udržuj vývar horký",
      "anlatim": "Zeleninový vývar přiveď v malém hrnci k varu a pak ho nech na nejmírnějším plameni stále teplý.",
-     "kontrol": "Je vývar horký?"
+     "kontrol": "Je vývar horký?",
+     "foto": true
     },
     {
      "baslik": "Opeč houby",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Orestuj cibuli a rýži",
      "anlatim": "Ve stejné pánvi nech na 1 lžíci másla 3 minuty zesklovatět jemně nakrájenou cibuli a přidej česnek. Přisyp rýži a 1–2 minuty restuj, dokud se zrnka neobalí tukem a jejich okraje nezprůsvitní.",
      "kontrol": "Jsou zrnka rýže lesklá a po okrajích poloprůsvitná?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech odpařit víno",
      "anlatim": "Přilij víno a míchej, dokud se úplně neodpaří. Pokud víno nepoužíváš, tento krok přeskoč.",
-     "kontrol": "Odpařilo se víno beze zbytku?"
+     "kontrol": "Odpařilo se víno beze zbytku?",
+     "foto": true
     },
     {
      "baslik": "Vař po naběračkách",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj strukturu",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zjemni máslem a parmazánem",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Promíchej omáčku",
      "anlatim": "Tamarind, rybí omáčku, cukr, chilli vločky a 2 lžíce vody míchej, dokud se cukr úplně nerozpustí.",
-     "kontrol": "Rozpustil se cukr? Je chuť vyvážená mezi kyselou, sladkou a slanou?"
+     "kontrol": "Rozpustil se cukr? Je chuť vyvážená mezi kyselou, sladkou a slanou?",
+     "foto": true
     },
     {
      "baslik": "Orestuj kuře",
      "anlatim": "Pánev pořádně rozpal na vysokém plameni a přidej 2 lžíce oleje. Kuřecí maso nakrájené na tenké proužky restuj za stálého míchání 4–5 minut. Česnek přidej na posledních 30 sekund.",
      "kontrol": "Zat わ zatáhlo se maso ze všech stran a zbělelo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Udělej vejce",
      "anlatim": "Maso odsuň na stranu pánve. Do volného místa dej 1 lžíci oleje a vyklepni vejce. Počkej 30 sekund a pak je míchej do ztuhnutí.",
      "kontrol": "Srazila se vejce?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidej nudle a omáčku",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Podávej s klíčky a arašídy",
@@ -4119,7 +4273,8 @@
      "kontrol": "Je kuře ze všech stran rovnoměrně obalené marinádou?",
      "hedef": "alespoň 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč kuře",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cibule, česnek a zázvor",
      "anlatim": "Do stejné pánve přidej 2 lžíce oleje. Najemno nakrájenou cibuli restuj 6–8 minut dozlatova až dotmava. Přidej česnek se zázvorem a minutu míchej.",
      "kontrol": "Má cibule tmavě zlatou barvu a nepřipaluje se česnek?",
      "hedef": "6–8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvař omáčku",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Povař kuře v omáčce",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Podávej",
@@ -4262,7 +4421,8 @@
      "baslik": "Osuš rybu",
      "anlatim": "Hřbetem nože seškrábni z kůže přebytečnou vlhkost. Obě strany filetu důkladně osuš papírovou utěrkou. Kůži na 3–4 místech mělce nařízni, maso neprořezávej. Osol.",
      "kontrol": "Je kůže úplně suchá a jsou zářezy pouze v kůži?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svař základ na omáčku",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zašlehej máslo",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozpal pánev",
      "anlatim": "Pánev zahřej na středně vysokém plameni a přidej olej. Jakmile se na oleji tvoří vlnky, je připravená.",
      "kontrol": "Vlní se olej?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč stranu s kůží",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Otoč a dopeč",
      "anlatim": "Otoč a peč masovou stranu 30–60 sekund. V nejsilnější části by teplota měla dosáhnout 60–63 °C; maso ztratí průsvitnost a snadno se odděluje vidličkou.",
      "kontrol": "Je maso neprůsvitné a dá se snadno oddělit vidličkou?",
      "hedef": "60–63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servíruj",
@@ -4406,7 +4571,8 @@
      "kontrol": "Jsou zářezy jen v kůži, není maso naříznuté?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vypeč kůži na studené pánvi",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Opeč masovou stranu",
      "anlatim": "Otoč a opékej masovou stranu 2–3 minuty. Z boku zapíchni teploměr do nejtlustší části: 54–57 °C pro růžové maso, 65 °C a více pro zcela propečené.",
      "kontrol": "Kolik ukazuje teploměr?",
      "hedef": "požadovaná teplota",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech odpočinout",
      "anlatim": "Přendej kachní prsa na talíř a nech je kůží nahoru 8 minut odpočívat.",
      "kontrol": "Odpočívá maso?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Připrav pomerančovou omáčku",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nakrájej a servíruj",
@@ -4552,7 +4722,8 @@
      "baslik": "Připrav formičky",
      "anlatim": "Předehřej troubu na 200 °C. Formičky vymaž máslem, vysyp kakaem a přebytek vyklepni.",
      "kontrol": "Jsou formičky rovnoměrně vymazané a vysypané kakaem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozpusť čokoládu",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vyšlehej vejce s cukrem",
      "anlatim": "Vejce, žloutky, cukr a sůl šlehej 3–4 minuty do světlé a nadýchané pěny.",
      "kontrol": "Je směs světlá a má objem?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Spoj těsto",
      "anlatim": "Vlažnou čokoládu vlij do vaječné pěny. Prosej mouku a opatrně promíchej, aby směs nespadla. Naplň formičky do tří čtvrtin.",
      "kontrol": "Je těsto hladké a formičky naplněné rovnoměrně?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upeč",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vyklop z formičky",
      "anlatim": "Nech 1 minutu odstát. Nožem opatrně objeď okraje, přiklop talířkem a překlop. Ihned podávej se zmrzlinou.",
      "kontrol": "Vyklopil se dezert v celku? Rozkroj střed a ukaž tekutou čokoládu.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vykynout",
      "anlatim": "Vlož do vymazané mísy, zakryj a nech na teplém místě kynout 60–90 minut, dokud nezdvojnásobí svůj objem.",
      "kontrol": "Zdvojnásobilo těsto svůj objem?",
      "hedef": "60–90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Připrav omáčku",
      "anlatim": "Rajčata smíchej s prolisovaným česnekem, solí, oreganem a 1 lžící olivového oleje. Není třeba ji vařit.",
-     "kontrol": "Není omáčka příliš vodnatá? Pokud ano, slij přebytečnou tekutinu."
+     "kontrol": "Není omáčka příliš vodnatá? Pokud ano, slij přebytečnou tekutinu.",
+     "foto": true
     },
     {
      "baslik": "Připrav troubu a těsto",
      "anlatim": "Troubu předehřej na maximum (250–275 °C) a vlož do ní plech, aby se 20–30 minut nahříval. Mezitím rozděl těsto na dva díly, vytvaruj z nich bochánky a nech 15 minut odpočinout.",
      "kontrol": "Nahřívá se trouba s plechem alespoň 20 minut?",
      "hedef": "250–275 °C, 20–30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Vytvaruj těsto",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozlož ingredience",
      "anlatim": "Těsto přesuň na pomoučený pečicí papír. V tenké vrstvě rozetři 3–4 lžíce omáčky a navrch natrhej mozzarellu. Ingrediencemi šetři: příliš mnoho oblohy pizzu rozmočí.",
      "kontrol": "Je omáčka v tenké vrstvě a nesahá až k okraji? Není oblohy moc?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upeč",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Vytvořila se na povrchu pěna?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vypracujte těsto",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nechte vykynout",
      "anlatim": "Přikryjte a nechte na teplém místě 40–50 minut kynout, dokud nezdvojnásobí svůj objem.",
      "kontrol": "Zdvojnásobilo těsto svůj objem?",
      "hedef": "40–50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Připravte náplň",
      "anlatim": "Sýr rozmačkejte vidličkou a promíchejte s najemno nasekanou petrželkou.",
-     "kontrol": "Je náplň hotová?"
+     "kontrol": "Je náplň hotová?",
+     "foto": true
     },
     {
      "baslik": "Vytvarujte bochánky",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nechte odpočinout a potřete",
@@ -4899,7 +5087,8 @@
      "kontrol": "Povyskočily bochánky trochu a jsou rovnoměrně potřené?",
      "hedef": "15–20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upečte",
@@ -4907,7 +5096,8 @@
      "kontrol": "Mají zlatavou barvu a jsou zespodu propečené?",
      "hedef": "20–25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Vypracujte těsto",
      "anlatim": "Smíchejte suroviny na těsto a hněťte 6–8 minut, dokud nezískáte vláčné a hladké těsto.",
      "kontrol": "Je těsto hladké a vláčné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozdělte a nechte odpočinout",
@@ -5061,7 +5252,8 @@
      "kontrol": "Jsou bochánky stejně velké?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připravte masovou směs",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rozpalte troubu",
      "anlatim": "Zapněte troubu na maximum (250–275 °C) a nechte v ní plech 20 minut nahřívat.",
      "kontrol": "Nahřívá se trouba i plech?",
      "hedef": "250–275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Rozválejte těsto",
      "anlatim": "Na pomoučněném válu rozválejte bochánek válečkem na ovál o tloušťce 2 mm a délce přibližně 25 cm.",
      "kontrol": "Je těsto tenké a všude rovnoměrné?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Naneste směs",
      "anlatim": "Přeneste těsto na pečicí papír. 2–3 lžíce směsi rozetřete mokrou rukou nebo hřbetem lžíce v tenké vrstvě až k samotným okrajům.",
      "kontrol": "Je směs nanesená v tenké a rovnoměrné vrstvě až k okrajům?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Upečte",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Dejte vařit vodu",
      "anlatim": "Ve velkém hrnci přiveďte k varu vydatné množství vody a dobře ji osolte.",
      "kontrol": "Vře voda klokotem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvařte těstoviny",
      "anlatim": "Špagety vařte o 2 minuty méně, než je uvedeno na obalu. Před slitím odeberte 1 hrnek vody z těstovin.",
      "kontrol": "Odebrali jste vodu z těstovin?",
      "hedef": "čas na obalu - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Opečte česnek na oleji",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Spojte omáčku",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servírujte",
@@ -5302,7 +5503,8 @@
      "baslik": "Nakrájejte kuře",
      "anlatim": "Kuřecí maso nakrájejte na kostky a osušte papírovou utěrkou.",
      "kontrol": "Jsou kousky stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestujte kuře",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Přidejte zeleninu",
      "anlatim": "Snižte plamen na střední stupeň. Přidejte cibuli nakrájenou na půlkolečka a papriky, restujte 4–5 minut, dokud nezměknou. Přidejte česnek.",
      "kontrol": "Změkla cibule a papriky?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidejte rajčata",
      "anlatim": "Přidejte na kostičky nakrájená rajčata, máslo a koření. Vařte 5–6 minut, dokud se rajčata nerozpadnou a omáčka nezhoustne.",
      "kontrol": "Zkoustla omáčka?",
      "hedef": "5–6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zkontrolujte propečení",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servírujte",
@@ -5445,19 +5651,22 @@
      "baslik": "Rozdrťte okurku",
      "anlatim": "Okurky jemně rozdrťte plochou stranou nože nebo válečkem, aby praskly, a pak je nakrájejte na kousky velikosti sousta. Narušený povrch lépe nasákne zálivku.",
      "kontrol": "Jsou okurky popraskané a kousky rovnoměrné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zbavte okurku vody",
      "anlatim": "Promíchejte se solí, nechte 5 minut v sítku okapat a vyteklou tekutinu vylijte.",
      "kontrol": "Pustila okurka vodu?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Rozmíchejte zálivku",
      "anlatim": "V misce prošlehejte prolisovaný česnek, sójovou omáčku, ocet, sezamový olej, cukr a chilli vločky.",
-     "kontrol": "Rozpustil se cukr?"
+     "kontrol": "Rozpustil se cukr?",
+     "foto": true
     },
     {
      "baslik": "Promíchejte a podávejte",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Propracujte",
      "anlatim": "Přidejte olivový olej, melasu z granátového jablka, citronovou šťávu, sůl a koření. Prohněťte 3–4 minuty, aby se protlak dostal ke každému zrnku.",
      "kontrol": "Má bulgur všude stejnoměrnou barvu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nakrájejte zeleninu a bylinky",
      "anlatim": "Jarní cibulku, petrželku a mátu nasekejte nadrobno. Rajčata a okurku nakrájejte na malé kostičky.",
      "kontrol": "Jsou bylinky nasekané najemno?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Promíchejte a ochutnejte",
      "anlatim": "Vše přidejte k bulguru a zlehka promíchejte. Ochutnejte a podle potřeby dolaďte kyselost a sůl.",
-     "kontrol": "Ochutnali jste, je kyselost a slanost v rovnováze?"
+     "kontrol": "Ochutnali jste, je kyselost a slanost v rovnováze?",
+     "foto": true
     },
     {
      "baslik": "Servírujte",
@@ -5736,13 +5949,15 @@
      "baslik": "Osuš cizrnu",
      "anlatim": "Předehřej troubu na 210 °C. Cizrnu sceď a papírovou utěrkou důkladně osuš; na tom závisí její křupavost. Uvolněné slupky vyhoď.",
      "kontrol": "Je cizrna zcela suchá?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nakrájej zeleninu",
      "anlatim": "Brambory a mrkev nakrájej na 2cm kostky, cibuli na silnější klínky a cuketu na půlkolečka. Tvrdší zeleninu krájej o něco menší.",
      "kontrol": "Jsou kousky přibližně stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Okořeň a rozprostři",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dej péct",
@@ -5759,7 +5975,8 @@
      "kontrol": "Jsou okraje opečené a brambory měkké?",
      "hedef": "30–35 min, v polovině promíchej",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav tahini omáčku",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servíruj",
@@ -5867,13 +6085,15 @@
      "baslik": "Očisti brokolici",
      "anlatim": "Brokolici rozeber na růžičky. Košťál oloupej od tvrdé slupky a nakrájej; přijde do polévky také.",
      "kontrol": "Je košťál oloupaný a kousky stejně velké?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nech změknout cibuli",
      "anlatim": "V hrnci rozehřej máslo s olejem a nakrájenou cibuli nech zhruba 4 minuty změknout bez zhnědnutí. Přidej na kostky nakrájenou bramboru a minutu míchej.",
      "kontrol": "Zesklovatěla cibule?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Povař",
@@ -5881,7 +6101,8 @@
      "kontrol": "Lze do brokolicového košťálu snadno píchnout nožem a je barva stále svěže zelená?",
      "hedef": "12–15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rozmixuj",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dochuť",
      "anlatim": "Dochuť solí, pepřem a muškátovým oříškem. Prohřívej 2 minuty, ale nevař; mléko by se mohlo srazit. Podávej s citronem.",
-     "kontrol": "Ochutnal/a jsi polévku, je dost slaná?"
+     "kontrol": "Ochutnal/a jsi polévku, je dost slaná?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Je kůže zcela suchá?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Umíchej bylinkové máslo",
      "anlatim": "Máslo promíchej s prolisovaným česnekem, nasekanými bylinkami, nastrouhanou citronovou kůrou, mletou paprikou a trochou soli.",
-     "kontrol": "Je máslo měkké a rovnoměrně promíchané?"
+     "kontrol": "Je máslo měkké a rovnoměrně promíchané?",
+     "foto": true
     },
     {
      "baslik": "Vmasíruj pod kůži",
      "anlatim": "Prsty opatrně uvolni kůži na prsou od masa, aby se neprotrhla. Polovinu bylinkového másla vetři pod kůži a zbytkem potři povrch. Celé kuře osol a opepři. Do dutiny vlož rozpůlený citron a nohy svaž provázkem.",
      "kontrol": "Zůstala kůže celá a je máslo nanesené rovnoměrně?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav pekáč",
      "anlatim": "Předehřej troubu na 200 °C. Brambory a cibuli promíchej s olivovým olejem a solí a rozprostři do pekáče. Doprostřed polož kuře prsíčky nahoru. Na dno pekáče vlij vodu.",
      "kontrol": "Leží kuře uprostřed na zelenině?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dej péct",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zkontroluj propečení",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech odpočinout a naporcuj",
@@ -6056,7 +6285,8 @@
      "kontrol": "Ukaž řez prsou na kameru: je maso šťavnaté?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Odtéká z rýže čirá voda?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Opeč oříšky",
      "anlatim": "V hrnci rozehřej máslo s olejem a piniové oříšky opékej 1–2 minuty dozlatova.",
      "kontrol": "Mají oříšky zlatavou barvu a nejsou spálené?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Osmahni cibuli",
      "anlatim": "Přidej najemno nakrájenou cibuli a opékej ji zhruba 5 minut, dokud nezměkne a nezesklovatí.",
      "kontrol": "Zesklovatěla cibule?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Orestuj rýži",
      "anlatim": "Přisyp scezenou rýži. Za stálého míchání restuj 3–4 minuty, dokud zrnka nezprůsvitní a neoddělí se od sebe.",
      "kontrol": "Jsou zrnka zprůsvitnělá a nelepí se k sobě?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Přidej koření a tekutinu",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech dojít",
@@ -6203,7 +6438,8 @@
      "kontrol": "Je pilaf krásně sypký? Ukaž ho na kameru.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Připrav náplň",
      "anlatim": "Na polovině olivového oleje opeč oříšky (1 minutu), přidej jemně nasekanou cibuli a opékej 8–10 minut doměkka. Vmíchej propláchnutou rýži a 3 minuty restuj. Přidej rybíz, koření, cukr, sůl a 1 hrnek horké vody; na mírném ohni vař 8–10 minut, dokud se tekutina nevsákne. Odstav z plotny, vmíchej bylinky a nech zchladnout.",
      "kontrol": "Vsákla se voda a rýže zůstala napůl pevná?",
      "hedef": "napůl uvařená",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zabal závitky",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vyrovnej do hrnce",
      "anlatim": "Dno hrnce vylož potrhanými listy. Na ně těsně do kruhu skládej závitky spojem dolů. Zakápni zbylým olivovým olejem a citronovou šťávou, navrch rozlož plátky citronu.",
      "kontrol": "Jsou závitky vyskládané těsně vedle sebe a spojem dolů?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvař",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech vychladnout",
      "anlatim": "Odstav z ohně a nech v hrnci i se zatíženým talířem zcela vychladnout. Podávej za studena.",
      "kontrol": "Závitky naservíruj na talíř a ukaž na kameru.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Nakrájej kdoule",
      "anlatim": "Z kdoulí otři chmýří a omyj je. Oloupej slupku a vykroj jádřince; jadérka zavaž do kousku gázy. Kdoule nakrájej na tenké sirčičky nebo nahrubo nastrouhej. Aby nezhnědly, vlož je do vody s trochou citronu.",
      "kontrol": "Jsou kousky kdoulí tenké a stejnoměrné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Povař s cukrem",
      "anlatim": "Scezené kdoule, vodu, cukr i balíček s jadérky dej do širokého hrnce. Na středním plameni míchej, dokud se cukr nerozpustí. Jakmile směs vzkypí, posbírej pěnu.",
      "kontrol": "Rozpustil se cukr a sebral jsi pěnu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vař na mírném ohni",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Připrav sklenice",
      "anlatim": "Zatímco se džem vaří, umyj sklenice horkou jarovou vodou. Ještě vlhké je dej na 15 minut do trouby vyhřáté na 120 °C; víčka povař 5 minut ve vroucí vodě.",
      "kontrol": "Jsou sklenice vysterilizované?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Zkontroluj konzistenci",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Naplň sklenice",
      "anlatim": "Horký džem nalij do nahřátých sklenic tak, aby pod okrajem zůstal 1 cm volný. Hrdla otři čistou utěrkou, víčka pevně dotáhni, otoč sklenice dnem vzhůru a nech vychladnout.",
      "kontrol": "Jsou hrdla sklenic čistá a víčka pevně utažená?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Nakrájej pomeranče",
      "anlatim": "Pomeranče vydrhni kartáčkem ve vlažné vodě. Bez loupání kůry je rozkroj na čtvrtiny a nakrájej na tenké proužky. Jadérka zavaž do plátýnka.",
      "kontrol": "Jsou plátky tenké a jadérka oddělená?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zbav kůru hořkosti",
@@ -6545,7 +6794,8 @@
      "kontrol": "Vyměnil/a jsi vodu třikrát a kůra změkla?",
      "hedef": "3krát 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Povař s cukrem",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Připrav sklenice",
      "anlatim": "Zatímco se marmeláda vaří, umyj sklenice horkou jarovou vodou. Ještě mokré je vlož na 15 minut do trouby vyhřáté na 120 °C; víčka vyvař 5 minut ve vodě.",
      "kontrol": "Jsou sklenice sterilizované?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Zkontroluj konzistenci",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Naplň do sklenic",
      "anlatim": "Horkou marmeládu nalij do vyhřátých sklenic tak, aby pod okrajem zůstal 1 cm volný. Otři okraje, víčka pevně dotáhni, otoč dnem vzhůru a nech vychladnout.",
      "kontrol": "Jsou hrdla sklenic čistá a víčka pevně utažená?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Připrav sklenici",
      "anlatim": "Sklenici důkladně umyj horkou jarovou vodou, vypláchni vroucí vodou a nech uschnout.",
-     "kontrol": "Je sklenice čistá a suchá?"
+     "kontrol": "Je sklenice čistá a suchá?",
+     "foto": true
     },
     {
      "baslik": "Nakrájej zelí",
      "anlatim": "Odděl dva vnější listy a schovej si je na zakrytí vršku. Zelí rozkroj na čtvrtiny, vyřízni košťál a nakrájej na 2–3 cm široké proužky. Mrkev nakrájej na kolečka a oloupej česnek.",
      "kontrol": "Je košťál pryč a jsou proužky rovnoměrné?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Připrav nálev",
      "anlatim": "Do převařené a vychladlé vody přidej kamennou sůl, ocet a cukr a míchej, dokud se sůl nerozpustí. Nepoužívej jodizovanou sůl – zelenina by změkla.",
-     "kontrol": "Rozpustila se sůl úplně?"
+     "kontrol": "Rozpustila se sůl úplně?",
+     "foto": true
     },
     {
      "baslik": "Napěchuj do sklenice",
      "anlatim": "Zelí, mrkev, česnek a červenou řepu vrstvi střídavě do sklenice a pevně stlačuj, aby mezi zeleninou nezůstaly vzduchové bubliny.",
      "kontrol": "Je sklenice pevně napěchovaná a bez vzduchových kapes?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zalij nálevem",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nech fermentovat",
      "anlatim": "Víčko zavři jen volně. Sklenici ulož na 10–15 dní na temné místo s teplotou 18–22 °C. Pokud v prvních dnech uniká plyn, víčko krátce pootevři a hned zavři. Jakmile příjemně zkysne, přendej ji do lednice.",
      "kontrol": "Uložil/a jsi sklenici na chladné a temné místo?",
-     "hedef": "10–15 dní"
+     "hedef": "10–15 dní",
+     "foto": true
     }
    ],
    "guvenlik": [

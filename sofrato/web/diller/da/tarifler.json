@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilbered tomaterne",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt æggene",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servering",
@@ -278,13 +281,15 @@
      "baslik": "Skyl linserne",
      "anlatim": "Skyl linserne i en sigte, indtil vandet er helt klart. Tjek indimellem, om der skulle være småsten.",
      "kontrol": "Er skyllevandet helt klart?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hak grøntsagerne",
      "anlatim": "Hak løg, gulerod og kartoffel groft. Da det skal blendes senere, gør formen ikke så meget, men sørg for, at stykkerne er nogenlunde lige store.",
      "kontrol": "Er stykkerne omtrent lige store?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits løget",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kog ved svag varme",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Blend suppen",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smag til",
      "anlatim": "Smag til med salt, peber og spidskommen. Varm eventuelt chiliflager op i smeltet smør på en lille pande, og dryp det over ved servering. Servér med frisk citron.",
-     "kontrol": "Har du smagt på suppen? Er saltbalancen god?"
+     "kontrol": "Har du smagt på suppen? Er saltbalancen god?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Forvarm ovnen",
      "anlatim": "Varm ovnen op til 200 °C, eller 190 °C ved varmluft. Beklæd bagepladen med bagepapir.",
      "kontrol": "Har du tændt for ovnen, og er bagepladen klar?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Klargør fisken",
      "anlatim": "Skyl fiskene med koldt vand, og dup dem helt tørre med køkkenrulle. Salt kødsiden, og krydr med sort peber og timian.",
      "kontrol": "Er fisken helt tør? Er den indre hinde og eventuelle blodrester fjernet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Byg grøntsagsbunden",
      "anlatim": "Fordel løgene på bagepladen, og dryp med lidt olivenolie. Læg fiskestykkerne ovenpå med skindsiden nedad, og fordel tomater og peberfrugt ind imellem dem.",
      "kontrol": "Ligger fiskene frit uden at overlappe hinanden?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag i ovnen",
      "anlatim": "Sæt bagepladen på midterste rille i ovnen, og bag i 20 minutter.",
      "kontrol": "Er bagepladen placeret på den midterste rille?",
      "hedef": "20-25 min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Tjek om fisken er færdig",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servering",
@@ -548,7 +562,8 @@
     {
      "baslik": "Bland de tørre ingredienser",
      "anlatim": "Bland mel, sukker, bagepulver og salt i en skål.",
-     "kontrol": "Er alle klumper væk?"
+     "kontrol": "Er alle klumper væk?",
+     "foto": true
     },
     {
      "baslik": "Lav dejen",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad dejen hvile",
      "anlatim": "Lad dejen hvile i 5 minutter. Varm imens panden op over middel-lav varme.",
      "kontrol": "Er panden på blusset, og er varmen middel-lav?",
      "hedef": "5 min.",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Hæld den første pandekage på",
@@ -584,7 +601,8 @@
      "baslik": "Bag den anden side",
      "anlatim": "Bag den i 1 minut mere efter vending, og læg den på en tallerken. Fortsæt på samme måde med resten af dejen.",
      "kontrol": "Er begge sider gyldenbrune?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servering",
@@ -669,14 +687,16 @@
      "baslik": "Klargør blomkålen",
      "anlatim": "Fjern bladene, og del blomkålen i buketter. Halvér de store buketter, så alle er nogenlunde lige store. Skyl og dryp af.",
      "kontrol": "Er stykkerne lige store?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits løget",
      "anlatim": "Skær løget i tern. Svits det i olivenolie i gryden over middel varme i 4-5 minutter, indtil det er gyldent og blødt.",
      "kontrol": "Er løget gyldent uden at brænde på?",
      "hedef": "4-5 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits tomatpuréen",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt grøntsagerne",
      "anlatim": "Tilsæt blomkål og kartofler i tern, og vend det rundt i 2 minutter. Tilsæt salt, peber og chiliflager.",
      "kontrol": "Er grøntsagerne dækket af tomatpuréen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog ved lav varme",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek mørheden",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Er vandet kogt ind, og er risene møre?",
      "hedef": "10 min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt mælken",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kog ved lav varme",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt sukker",
      "anlatim": "Tilsæt sukkeret, og kog videre under omrøring i 5 minutter mere.",
-     "kontrol": "Er sukkeret opløst?"
+     "kontrol": "Er sukkeret opløst?",
+     "foto": true
     },
     {
      "baslik": "Jævn buddingen",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fordel i skåle",
      "anlatim": "Tilsæt vaniljesukker, og tag gryden af varmen. Fordel i skåle, lad dem køle af til stuetemperatur, og stil dem derefter i køleskabet. Servér med kanel.",
-     "kontrol": "Vis skålene til kameraet."
+     "kontrol": "Vis skålene til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Kog vandet",
      "anlatim": "Bring vandet i kog i en stor gryde og tilsæt salt.",
      "kontrol": "Spilkoger vandet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pisk saucen sammen",
      "anlatim": "Pisk æggeblommer, det hele æg og størstedelen af osten sammen i en skål. Tilsæt rigeligt sort peber.",
      "kontrol": "Er det som en tyk og glat creme?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg kødet",
      "anlatim": "Skær kødet i strimler. Læg det på en kold pande, og steg ved middel varme i 4-5 minutter, indtil fedtet smelter fra og kanterne bliver sprøde. Sluk for blusset.",
      "kontrol": "Er kanterne sprøde uden at være brankede?",
      "hedef": "4-5 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog pastaen",
      "anlatim": "Kog spaghettien 1 minut mindre end pakkens anvisning. Gem 1 kop pastavand, inden du hælder vandet fra.",
      "kontrol": "Huskede du at gemme pastavandet?",
      "hedef": "pakkens tid - 1 min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Saml saucen",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Server",
@@ -1035,13 +1070,15 @@
      "kontrol": "Er kødets overflade tør?",
      "hedef": "mindst 20 min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Varm panden godt op",
      "anlatim": "Varm panden godt op ved høj varme, og tilsæt olien. Når olien bølger og begynder at ryge let, er den klar.",
      "kontrol": "Bølger olien, og ryger den en smule?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Brun kødet af",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dryp med smør",
      "anlatim": "Skru ned til middel varme. Tilsæt smør, hvidløg og rosmarin. Vip panden let, og øs det skummende smør over kødet med en ske i 1-2 minutter.",
      "kontrol": "Skummer smørret uden at branke?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mål temperaturen",
      "anlatim": "Stik termometret ind i den tykkeste del af kødet fra siden. Medium-rare er 52-55 °C, medium er 57-60 °C, og gennemstegt er 63 °C og derover. Tag kødet af panden, når det når den ønskede temperatur.",
      "kontrol": "Hvad viser termometret?",
      "hedef": "ønsket °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hvil og skær for",
@@ -1073,7 +1113,8 @@
      "kontrol": "Vis skærefladen til kameraet.",
      "hedef": "5 min.",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Afkøl kaffen",
      "anlatim": "Bryg kaffen og lad den køle helt af. Varm kaffe gør kiksene smattede.",
-     "kontrol": "Er kaffen helt kold?"
+     "kontrol": "Er kaffen helt kold?",
+     "foto": true
     },
     {
      "baslik": "Pisk fløden",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vend mascarponen i",
      "anlatim": "Rør mascarpone og flormelis helt glat med en dejskraber i en anden skål. Vend flødeskummet forsigtigt i ad to omgange uden at slå luften ud.",
      "kontrol": "Er cremen glat og luftig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dyp kiksene",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Byg lagene",
      "anlatim": "Kom et lag creme over, og slut af med endnu et lag kiks og creme.",
      "kontrol": "Er lagene pæne og jævne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad trække",
      "anlatim": "Lad desserten hvile i køleskabet i mindst 4 timer. Sigt kakaopulver over lige inden servering.",
-     "kontrol": "Vis glassene til kameraet."
+     "kontrol": "Vis glassene til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Varm ovnen op til 170 °C. Pisk æg og sukker sammen i 4-5 minutter, til massen er lys, luftig og skummende.",
      "kontrol": "Er blandingen blevet lys og skummende?",
      "hedef": "4-5 min, lys og luftig",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Færdiggør kagedejen",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bag kagen",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kog vaniljecremen",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Væd kagen, og fordel cremen",
      "anlatim": "Lad den lune kage blive i fadet, og fordel den kolde mælk jævnt over bunden med en ske. Hæld straks den varme creme over, og glat den ud med en dejskraber.",
      "kontrol": "Er hele kagen vædet, og ligger cremen i et jævnt lag?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lav ganachen",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hæld ganachen på, og stil på køl",
@@ -1593,12 +1646,14 @@
      "baslik": "Skær og vend kyllingen",
      "anlatim": "Skær kyllingen i tern på 2-3 cm, og dup dem tørre med køkkenrulle. Vend kødet med salt, peber og maizena, til alle stykker er dækket af et tyndt, fint lag.",
      "kontrol": "Er alle stykker dækket tyndt og jævnt uden tørre klumper af maizena?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bland saucen",
      "anlatim": "Rør honning, sojasauce, eddike, hvidløg og vand godt sammen i en skål.",
-     "kontrol": "Er honningen opløst, og er saucen flydende?"
+     "kontrol": "Er honningen opløst, og er saucen flydende?",
+     "foto": true
     },
     {
      "baslik": "Steg kyllingen",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek tilberedningen",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glasér i saucen",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Drys med sesam, og servér",
@@ -1733,7 +1791,8 @@
      "kontrol": "Er risene møre uden at være blevet til grød?",
      "hedef": "10-12 min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits halvdelen af kødet",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ælt farsen",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Form frikadellerne",
      "anlatim": "Fugt hænderne, og tag portioner på størrelse med et æg. Form dem ovale og let flade med en tykkelse på ca. 2 cm.",
      "kontrol": "Er frikadellerne ensartede i størrelse og tykkelse?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vend i mel og æg",
      "anlatim": "Pisk de resterende 2 æg sammen med en knivspids salt. Vend først frikadellerne i mel og derefter i æg; lad overskydende æg dryppe af.",
      "kontrol": "Er paneringen tynd og jævn?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek tilberedningen",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rør dejen sammen",
      "anlatim": "Tilsæt mel, salt og 2 spsk. olivenolie. Rør med en ske, til der ikke er tørt mel tilbage. Ingen æltning; dejen skal være klistret og blød.",
      "kontrol": "Er alt tørt mel rørt ud? Er dejen klistret og blød?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad hæve",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fordel på bagepladen",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lav fordybninger med fingrene",
      "anlatim": "Dyp fingerspidserne i olie, og prik dybe fordybninger helt ned til bunden over hele dejen. Dryp den resterende olie over, og drys med nigellafrø og sesamfrø.",
      "kontrol": "Er fordybningerne jævnt fordelt over hele overfladen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag brødet",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afkøl og skær for",
@@ -1932,7 +2003,8 @@
      "kontrol": "Vis snitfladen foran kameraet: er krummen luftig med fine huller?",
      "hedef": "10 min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Svits løg og peberfrugt",
      "anlatim": "Varm smør og olie op i gryden. Svits de finthakkede løg i 4-5 minutter, tilsæt hakket peberfrugt, og steg i yderligere 2 minutter.",
      "kontrol": "Er løgene klare og bløde uden at være brankede?",
      "hedef": "4-5 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rist puréerne",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt bønner og vand",
      "anlatim": "Vend bønnerne i gryden, og rør godt rundt. Tilsæt varmt vand, så det dækker bønnerne med to fingres bredde. Vent med saltet, da det kan gøre bønnerne hårde.",
      "kontrol": "Står vandet to fingre over bønnerne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad simre ved svag varme",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smag til og tjek konsistensen",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad trække",
@@ -2163,26 +2241,30 @@
      "baslik": "Klargør bønnerne",
      "anlatim": "Skær enderne af, og fjern eventuelle tråde. Knæk eller skær dem i 2-3 stykker eller på langs, og skyl dem.",
      "kontrol": "Er ender og tråde fjernet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sautér løget",
      "anlatim": "Varm olivenolie i gryden, og steg løget i halve skiver i 3-4 minutter, til det er blødt uden at have taget farve.",
      "kontrol": "Er løget blødt uden at være brunet?",
      "hedef": "3-4 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vend bønnerne i",
      "anlatim": "Tilsæt bønnerne, og svits dem i 3-4 minutter, indtil farven bliver frisk og klar grøn.",
      "kontrol": "Har bønnerne fået en frisk grøn farve?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt tomat",
      "anlatim": "Tilsæt revet tomat, sukker, salt og varmt vand. Vandet skal dække bønnerne halvt, mere behøves ikke.",
      "kontrol": "Dækker vandet cirka halvvejs op ad bønnerne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad simre ved svag varme",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad køle af",
      "anlatim": "Sluk for varmen, når bønnerne er møre. Lad dem køle af til stuetemperatur i gryden med låget på. Retter med olivenolie nydes traditionelt lune eller kolde.",
      "kontrol": "Er bønnerne møre, men stadig intakte? Vis det til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Lav marinaden",
      "anlatim": "Forvarm ovnen til 200 °C. Rør olivenolie, tomatpuré, hvidløg, krydderier og salt sammen i en stor skål.",
-     "kontrol": "Er marinaden ensartet og glat?"
+     "kontrol": "Er marinaden ensartet og glat?",
+     "foto": true
     },
     {
      "baslik": "Vend kyllingen i marinaden",
      "anlatim": "Dup kyllingeunderlårene tørre med køkkenrulle, og vend dem i halvdelen af marinaden.",
      "kontrol": "Er alle kyllingelår dækket af marinade?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skær grøntsagerne",
      "anlatim": "Skær kartoflerne i både, og skær løg og peberfrugt i grove stykker. Vend det hele godt i resten af marinaden.",
      "kontrol": "Er kartoffelbådene nogenlunde lige tykke?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fordel i bradepanden",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Steg i ovnen",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek tilberedningen",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Klargør yoghurten",
      "anlatim": "Rør yoghurten sammen med presset hvidløg og en knivspids salt, og fordel den på to tallerkener. Yoghurten må ikke være iskold; sørg for, at den har stuetemperatur.",
-     "kontrol": "Er yoghurten cremet og jævnt fordelt på tallerkenerne?"
+     "kontrol": "Er yoghurten cremet og jævnt fordelt på tallerkenerne?",
+     "foto": true
     },
     {
      "baslik": "Klargør vandet",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Slå æggene ud i skåle",
      "anlatim": "Slå hvert æg ud i en lille skål for sig. Hælder du ægget igennem en finmasket si først, drænes den tynde æggehvide fra, så ægget holder formen bedre.",
      "kontrol": "Er blommen hel, og er der ingen æggeskal i skålen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pochér æggene",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afdryp og anret",
      "anlatim": "Tag ægget op med en hulske, og lad det hvile et sekund på et stykke køkkenrulle for at suge overskydende vand. Læg det forsigtigt oven på yoghurten.",
      "kontrol": "Løber der ikke vand ud på tallerkenen fra ægget?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Brun smørret",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ælt dejen",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad dejen hæve",
@@ -2596,7 +2694,8 @@
      "kontrol": "Er dejen hævet til dobbelt størrelse?",
      "hedef": "dobbelt størrelse, 45-60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Form boller",
@@ -2604,7 +2703,8 @@
      "kontrol": "Er bollerne lige store?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Varm olien op",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Flad ud og steg",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afdryp og servér",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Varm siruppen",
      "anlatim": "Varm mælk, vand og sukker i en lille gryde, indtil sukkeret er opløst. Skru ned på laveste blus ved kogepunktet, så den holder sig varm.",
-     "kontrol": "Er sukkeret opløst, og er siruppen varm?"
+     "kontrol": "Er sukkeret opløst, og er siruppen varm?",
+     "foto": true
     },
     {
      "baslik": "Rist pinjekernerne",
      "anlatim": "Smelt smørret i en stor gryde, og rist pinjekernerne i 1-2 minutter, til de tager let farve.",
      "kontrol": "Har pinjekernerne fået farve uden at blive mørke?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rist semuljen",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hæld siruppen ved",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kog væsken ind",
      "anlatim": "Kog under omrøring i 2-3 minutter, indtil halvaen har absorberet siruppen og slipper grydens sider. Sluk for blusset.",
      "kontrol": "Slipper halvaen siderne af gryden?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad den trække",
@@ -2756,7 +2863,8 @@
      "kontrol": "Er halvaen let og grynet? Vis den til kameraet.",
      "hedef": "10-15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Klargør formen",
      "anlatim": "Varm ovnen op til 220 °C over- og undervarme. Skyl bagepapiret, vrid det, og læg det krøllede papir i formen, så det rager 5 cm op over kanten.",
      "kontrol": "Dækker papiret formens bund og sider fuldstændigt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rør ost og sukker sammen",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt æggene et ad gangen",
      "anlatim": "Tilsæt æggene et efter et; rør kun efter hvert æg, til det lige netop er optaget. Pisk ikke luft ind.",
      "kontrol": "Er massen ensartet og uden for meget skum?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt fløde og mel",
      "anlatim": "Tilsæt piskefløden. Sigt mel og vaniljesukker i, og rør ved lav hastighed. Dejen skal være tyndtflydende.",
      "kontrol": "Er dejen flydende og helt glat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag kagen",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afkøl og lad hvile",
      "anlatim": "Tag kagen ud af ovnen, og lad den køle af til stuetemperatur i formen; midten falder lidt sammen, hvilket er helt normalt. Stil den derefter på køl i mindst 4 timer.",
      "kontrol": "Har kagen nået stuetemperatur? Vis den til kameraet.",
      "hedef": "1-2 timer ved stuetemp., 4 timer på køl",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afkøl cremen",
      "anlatim": "Hæld cremen over i en skål, og stil skålen i et isbad. Køl den helt af i 15-20 minutter under jævnlig omrøring; varm creme smelter flødeskummet.",
      "kontrol": "Er cremen kølet helt af?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Pisk fløden",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vend sammen",
      "anlatim": "Pisk den kolde creme igennem, så den bliver helt glat. Vend flødeskummet i med en dejskraber over 2-3 omgange uden at slå luften ud.",
      "kontrol": "Er cremen let og silkeblød?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Læg i glas",
      "anlatim": "Knus kiksene i en frysepose. Læg kiks, creme, bananskiver og atter creme lagvis i glassene. Slut af med kiksekrummer og banan på toppen.",
      "kontrol": "Er lagene pæne og jævne? Vis et glas til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad trække",
      "anlatim": "Lad glassene hvile i køleskabet i mindst 2 timer, og servér dem kolde.",
      "kontrol": "Har du sat glassene på køl?",
-     "hedef": "mindst 2 timer på køl"
+     "hedef": "mindst 2 timer på køl",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Er auberginerne skrællet i striber og tørret grundigt?",
      "hedef": "20 min i saltvand",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg auberginerne",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilbered fyldet",
      "anlatim": "Svits det hakkede løg på en anden pande i 3-4 minutter. Tilsæt hakket kød, og steg i 5-6 minutter, til væsken er fordampet. Tilsæt hvidløg, 2 hakkede peberfrugter, 1 spsk tomatpuré, tomat i tern, salt og peber, og lad det simre i 3-4 minutter. Rør persillen i til sidst.",
      "kontrol": "Har kødet opsuget al væden, så fyldet ikke er for vådt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fyld auberginerne",
      "anlatim": "Forvarm ovnen til 190 °C. Læg auberginerne i fadet, rids dem på langs i midten, og åbn dem forsigtigt med en ske som en lille båd. Fordel fyldet i, og læg en tomatskive og peberfrugt ovenpå.",
      "kontrol": "Er auberginerne åbnet som både, og er fyldet jævnt fordelt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt sauce og bag",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad hvile",
      "anlatim": "Tag fadet ud af ovnen, og lad det hvile i 10 minutter. Servér med rispilaf og cacık.",
      "kontrol": "Vis fadet til kameraet.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Løg, tomatpuré og tomat",
      "anlatim": "Tilsæt hakket løg og peberfrugt, og svits i 4-5 minutter. Tilsæt tomatpuré og rist i 1 minut, tilsæt derefter revet tomat.",
      "kontrol": "Er løgene blevet bløde, og har tomatpuréen afgivet sin aroma?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad kødet simre",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gril auberginerne",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pil og hak auberginen",
      "anlatim": "Lad auberginerne dampe af i en lukket beholder i 5 minutter, og pil skindet af. Læg kødet i vand med lidt citronsaft, så det ikke mørkner. Pres derefter væden godt fra, og hak det fint med en kniv.",
      "kontrol": "Er alt skind fjernet, og er overskydende væde presset helt ud?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lav beğendi-cremen",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anret",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad hvile, og forbered fyldet",
      "anlatim": "Pak dejen ind i husholdningsfilm, og lad den hvile i 30 minutter. Ælt imens det hakkede kød sammen med løg, salt og peber.",
      "kontrol": "Er fyldet æltet godt sammen?",
      "hedef": "30 min.",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Rul dejen ud",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skær ud og fyld",
      "anlatim": "Skær dejen ud i firkanter på 2x2 cm. Læg en lille portion fyld, mindre end en kikært, i midten af hver firkant.",
      "kontrol": "Er firkanterne ensartede, og er der ikke for meget fyld på?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fold som små pakker",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kog",
@@ -3511,7 +3648,8 @@
      "kontrol": "Smag på en mantı: Er dejen mør, og er fyldet gennemtilberedt?",
      "hedef": "8-10 min.",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anret med sauce",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt bulgur",
      "anlatim": "Sluk for varmen. Rør bulguren i de varme linser, læg låg på, og lad det trække i 20 minutter.",
      "kontrol": "Er bulguren blandet godt sammen med linserne?",
      "hedef": "20 min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Svits løgene",
      "anlatim": "Svits det finthakkede løg i olivenolie i 5-6 minutter, til det er gyldent og blødt. Tilsæt tomat- og peberfrugtpasta, og svits videre i 1-2 minutter.",
      "kontrol": "Er løget blevet blødt, og er puréen rørt godt ud i olien?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ælt massen",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Form köfterne",
      "anlatim": "Fugt dine hænder. Tag portioner på størrelse med en valnød, og klem dem sammen i håndfladen, så der dannes aflange köfter med aftryk af dine fingre.",
      "kontrol": "Er köfterne ensartede i størrelsen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Servér",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Hold bouillonen varm",
      "anlatim": "Bring grøntsagsbouillonen i kog i en lille gryde, og lad den derefter stå varm ved laveste blus.",
-     "kontrol": "Er bouillonen rygende varm?"
+     "kontrol": "Er bouillonen rygende varm?",
+     "foto": true
     },
     {
      "baslik": "Steg svampene",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Svits løg og ris",
      "anlatim": "Svits finthakket løg i 1 spsk smør på samme pande i 3 minutter, til det er blødt, og tilsæt hvidløg. Tilsæt risene, og rist dem i 1-2 minutter, indtil kornene skinner og kanterne bliver gennemskinnelige.",
      "kontrol": "Er riskornene blanke med halvgennemsigtige kanter?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog vinen ind",
      "anlatim": "Hæld vinen ved, og rør rundt, indtil den er helt fordampet. Springer du vinen over, går du bare videre til næste trin.",
-     "kontrol": "Er vinen kogt helt ind?"
+     "kontrol": "Er vinen kogt helt ind?",
+     "foto": true
     },
     {
      "baslik": "Tilsæt bouillon lidt efter lidt",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek konsistensen",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rør smør og parmesan i",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rør saucen sammen",
      "anlatim": "Rør tamarind, fiskesauce, sukker, chiliflager og 2 spsk vand sammen, indtil sukkeret er opløst.",
-     "kontrol": "Er sukkeret opløst? Er smagen velafbalanceret mellem surt, sødt og salt?"
+     "kontrol": "Er sukkeret opløst? Er smagen velafbalanceret mellem surt, sødt og salt?",
+     "foto": true
     },
     {
      "baslik": "Steg kyllingen",
      "anlatim": "Varm panden godt op over høj varme, og tilsæt 2 spsk olie. Svits kyllingen i tynde strimler i 4-5 minutter under omrøring. Tilsæt hvidløget i de sidste 30 sekunder.",
      "kontrol": "Er kyllingen blevet hvid overalt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg æggene",
      "anlatim": "Skub kyllingen til den ene side af panden. Kom 1 spsk olie på det frie område, og slå æggene ud. Vent 30 sekunder, og rør dem derefter sammen som røræg.",
      "kontrol": "Har æggene sat sig?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt nudler og sauce",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Server med spirer og nødder",
@@ -4119,7 +4273,8 @@
      "kontrol": "Er al kyllingen dækket jævnt af marinaden?",
      "hedef": "mindst 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Brun kyllingen",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Løg, hvidløg og ingefær",
      "anlatim": "Tilsæt 2 spsk olie til samme pande. Steg det finthakkede løg i 6-8 minutter, til det er dybt gyldent. Tilsæt hvidløg og ingefær, og svits i 1 minut under omrøring.",
      "kontrol": "Er løget dybt gyldent, uden at hvidløget brænder på?",
      "hedef": "6-8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog saucen",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad kyllingen simre i saucen",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servering",
@@ -4262,7 +4421,8 @@
      "baslik": "Tør fisken grundigt",
      "anlatim": "Skrab forsigtigt overskydende væske af skindet med bagsiden af en kniv. Dup begge sider af fileten helt tørre med køkkenrulle. Rids skindet let 3-4 steder uden at skære i kødet. Krydr med salt.",
      "kontrol": "Er skindet helt tørt, og går ridserne kun i skindet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reducer saucebasen",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pisk smørret i",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Varm panden op",
      "anlatim": "Varm panden op over middel-høj varme, og tilsæt olien. Panden er klar, når olien bølger let.",
      "kontrol": "Bølger olien let i overfladen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg på skindsiden",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vend og færdiggør",
      "anlatim": "Vend fisken, og steg den på kødsiden i 30-60 sekunder. Kernetemperaturen på det tykkeste sted skal være 60-63 °C; kødet skal være uigennemsigtigt og let flage, når du rører med en gaffel.",
      "kontrol": "Er kødet blevet uigennemsigtigt og deler det sig let med en gaffel?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Anretning",
@@ -4406,7 +4571,8 @@
      "kontrol": "Er snittene kun i skindet, uden at kødet er skåret over?",
      "hedef": "20 min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Smelt fedtet af på en kold pande",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Steg kødsiden",
      "anlatim": "Vend andebrysterne, og steg kødsiden i 2-3 minutter. Stik stegetermometret ind fra siden på det tykkeste sted: 54-57 °C for rosa, 65 °C og derover for gennemstegt.",
      "kontrol": "Hvad viser termometret?",
      "hedef": "ønsket °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lad kødet hvile",
      "anlatim": "Læg andebrysterne over på en tallerken med skindsiden opad, og lad dem hvile i 8 minutter.",
      "kontrol": "Hviler andebrysterne?",
      "hedef": "8 min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Lav appelsinsaucen",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skær ud og anret",
@@ -4552,7 +4722,8 @@
      "baslik": "Klargør formene",
      "anlatim": "Varm ovnen op til 200 °C. Smør formene grundigt med smør, drys med kakaopulver så det dækker indersiden, og ryst det overskydende ud.",
      "kontrol": "Er formene dækket overalt med smør og kakao?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Smelt chokoladen",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pisk æg og sukker",
      "anlatim": "Pisk hele æg, æggeblommer, sukker og salt sammen i 3-4 minutter, indtil blandingen er lys og luftig.",
      "kontrol": "Er blandingen lys og fuld af volumen?",
      "hedef": "3-4 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vend det sammen",
      "anlatim": "Hæld den lunkne chokolade i æggemassen. Sigt melet i, og vend forsigtigt rundt, uden at luften slås ud. Fyld formene tre fjerdedele op.",
      "kontrol": "Er dejen ensartet og glat, og er formene fyldt lige meget?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag kagerne",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vend ud af formene",
      "anlatim": "Lad dem hvile i 1 minut. Før forsigtigt en kniv rundt langs kanten, læg en tallerken over, og vend formen på hovedet. Servér straks med vaniljeis.",
      "kontrol": "Kom fondanten hel ud? Skær midten op, og vis den flydende chokolade.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad dejen hæve",
      "anlatim": "Læg dejen i en smurt skål, dæk den til, og lad den hæve et lunt sted i 60-90 minutter, indtil den har fordoblet sin størrelse.",
      "kontrol": "Er dejen hævet til dobbelt størrelse?",
      "hedef": "60-90 min.",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Lav saucen",
      "anlatim": "Rør tomaterne sammen med fintrevet hvidløg, salt, oregano og 1 spsk. olivenolie. Den skal ikke koges.",
-     "kontrol": "Er saucen for våd? Sigt overskydende væske fra, hvis det er nødvendigt."
+     "kontrol": "Er saucen for våd? Sigt overskydende væske fra, hvis det er nødvendigt.",
+     "foto": true
     },
     {
      "baslik": "Forvarm ovnen og gør dejen klar",
      "anlatim": "Tænd ovnen på højeste varme (250-275 °C), og lad bagepladen varme op derinde i 20-30 minutter. Del imens dejen i to kugler, og lad dem hvile i 15 minutter.",
      "kontrol": "Har ovnen og bagepladen varmet op i mindst 20 minutter?",
      "hedef": "250-275 °C, 20-30 min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Form bunden",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Læg fyld på",
      "anlatim": "Læg bunden over på et stykke meldrysset bagepapir. Fordel 3-4 spsk. sauce i et tyndt lag, og riv mozzarellaen ud over. Hold igen: for meget fyld gør pizzaen blød og våd.",
      "kontrol": "Er saucen lagt i et tyndt lag uden at nå helt ud til kanten? Er mængden af fyld tilpas let?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag pizzaen",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Skummer det på overfladen?",
      "hedef": "5 min.",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ælt dejen",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad dejen hæve",
      "anlatim": "Dæk den til, og lad den hæve et lunt sted i 40-50 minutter, til den er vokset til dobbelt størrelse.",
      "kontrol": "Er dejen hævet til dobbelt størrelse?",
      "hedef": "40-50 min.",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Gør fyldet klar",
      "anlatim": "Mos osten med en gaffel, og bland den med finthakket persille.",
-     "kontrol": "Er fyldet klar?"
+     "kontrol": "Er fyldet klar?",
+     "foto": true
     },
     {
      "baslik": "Form brødene",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Efterhæv og pensl",
@@ -4899,7 +5087,8 @@
      "kontrol": "Er de hævet en smule op, og er penslingen jævn?",
      "hedef": "15-20 min.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag",
@@ -4907,7 +5096,8 @@
      "kontrol": "Er toppen gylden, og har bunden fået farve?",
      "hedef": "20-25 min.",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Ælt dejen",
      "anlatim": "Bland ingredienserne til dejen, og ælt i 6-8 minutter, indtil du har en blød og smidig dej.",
      "kontrol": "Er dejen glat og blød?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Del i kugler, og lad hvile",
@@ -5061,7 +5252,8 @@
      "kontrol": "Er kuglerne lige store?",
      "hedef": "30 min.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gør fyldet klar",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Varm ovnen op",
      "anlatim": "Skru ovnen op på højeste varme (250-275 °C), og lad bagepladen varme op derinde i 20 minutter.",
      "kontrol": "Varmer ovnen og bagepladen op?",
      "hedef": "250-275 °C, 20 min.",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Rul dejen ud",
      "anlatim": "Rul en dejkugle ud med kagerulle på et meldrysset bord til en 2 mm tynd oval på ca. 25 cm.",
      "kontrol": "Er dejen tynd og ensartet overalt?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fordel fyldet",
      "anlatim": "Flyt dejen over på bagepapir. Smør 2-3 spsk. fyld ud i et tyndt lag helt ud til kanten med våde hænder eller bagsiden af en ske.",
      "kontrol": "Er fyldet tyndt og jævnt fordelt helt ud til kanten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bag",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Kog vandet op",
      "anlatim": "Bring rigeligt med vand i kog i en stor gryde, og tilsæt godt med salt.",
      "kontrol": "Spilkoger vandet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog pastaen",
      "anlatim": "Kog spaghettien 2 minutter mindre end anvisningen på pakken. Gem 2 dl pastavand, inden du hælder vandet fra.",
      "kontrol": "Har du gemt pastavandet?",
      "hedef": "pakkens tid - 2 min.",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Steg hvidløget i olien",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Saml saucen",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servér",
@@ -5302,7 +5503,8 @@
      "baslik": "Skær kyllingen",
      "anlatim": "Skær kyllingen i mundrette tern, og dup dem tørre med køkkenrulle.",
      "kontrol": "Er stykkerne lige store?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Brun kyllingen",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tilsæt grøntsagerne",
      "anlatim": "Skru ned til middel varme. Tilsæt løg skåret i halve ringe og peberfrugter, og svits i 4-5 minutter, til de bliver bløde. Tilsæt hvidløg.",
      "kontrol": "Er løg og peberfrugter blevet bløde?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt tomaten",
      "anlatim": "Tilsæt hakkede tomater, smør og krydderier. Lad det simre i 5-6 minutter, til tomaterne koger ud og saucen tykner.",
      "kontrol": "Er saucen tyknet?",
      "hedef": "5-6 min.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tjek tilberedningen",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Server",
@@ -5445,19 +5651,22 @@
      "baslik": "Knus agurken",
      "anlatim": "Slå let på agurkerne med den flade side af en kniv eller en kagerulle, så de flækker, og skær dem derefter i mundrette bidder. De ru overflader optager dressingen bedre.",
      "kontrol": "Er agurkerne flækket, og er bidderne ensartede?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dræn væsken fra",
      "anlatim": "Bland med salt, lad det trække i en sigte i 5 minutter, og hæld den overskydende væske fra.",
      "kontrol": "Har agurkerne afgivet væske?",
      "hedef": "5 min.",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Rør dressingen sammen",
      "anlatim": "Rør presset hvidløg, sojasauce, eddike, sesamolie, sukker og chiliflager sammen i en skål.",
-     "kontrol": "Er sukkeret opløst?"
+     "kontrol": "Er sukkeret opløst?",
+     "foto": true
     },
     {
      "baslik": "Vend sammen og server",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ælt",
      "anlatim": "Tilsæt olivenolie, granatæblesirup, citronsaft, salt og krydderier. Ælt i 3-4 minutter, så pastaen fordeler sig jævnt i alle korn.",
      "kontrol": "Har bulguren en ensartet farve overalt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Snit grøntsager og urter",
      "anlatim": "Hak forårsløg, persille og mynte fint. Skær tomater og agurk i små tern.",
      "kontrol": "Er krydderurterne finthakkede?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bland og smag til",
      "anlatim": "Kom det hele ned til bulguren, og vend det forsigtigt sammen. Smag til, og juster med syre og salt.",
-     "kontrol": "Har du smagt til, og er der nok syre og salt?"
+     "kontrol": "Har du smagt til, og er der nok syre og salt?",
+     "foto": true
     },
     {
      "baslik": "Server",
@@ -5736,13 +5949,15 @@
      "baslik": "Tør kikærterne",
      "anlatim": "Varm ovnen op til 210 °C. Hæld vandet fra kikærterne, og tør dem grundigt med køkkenrulle; det er hemmeligheden bag sprødheden. Fjern eventuelle løse hinder.",
      "kontrol": "Er kikærterne helt tørre?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skær grøntsagerne",
      "anlatim": "Skær kartoffel og gulerod i tern på 2 cm, løget i grove både og squashen i halve måner. De hårde grøntsager må gerne være lidt mindre.",
      "kontrol": "Er stykkerne nogenlunde lige store?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Krydr og fordel",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bag i ovnen",
@@ -5759,7 +5975,8 @@
      "kontrol": "Er kanterne gyldne, og er kartoflerne møre?",
      "hedef": "30-35 min., vend halvvejs",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lav tahindressingen",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Anret",
@@ -5867,13 +6085,15 @@
      "baslik": "Klargør broccolien",
      "anlatim": "Del broccolien i buketter. Skræl den seje yderside af stokken, og skær stokken i tern; den skal også i suppen.",
      "kontrol": "Er stokken skrællet, og er stykkerne ensartede i størrelse?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits løget",
      "anlatim": "Varm smør og olie i gryden, og lad det hakkede løg simre i 4 minutter uden at tage farve. Tilsæt kartoffeltern, og vend det rundt i 1 minut.",
      "kontrol": "Er løget blevet gennemsigtigt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog suppen",
@@ -5881,7 +6101,8 @@
      "kontrol": "Er broccolistokken mør, når du stikker i den med en kniv, og er farven stadig flot grøn?",
      "hedef": "12-15 min.",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blend suppen",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Smag til",
      "anlatim": "Smag til med salt, peber og fintrevet muskatnød. Varm suppen igennem i 2 minutter uden at lade den koge, da mælken kan skille. Server med frisk citron.",
-     "kontrol": "Har du smagt på den? Er der salt nok?"
+     "kontrol": "Har du smagt på den? Er der salt nok?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Er skindet helt tørt?",
      "hedef": "30 min.",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rør urtesmørret",
      "anlatim": "Rør smørret sammen med presset hvidløg, finthakkede urter, fintrevet citronskal, paprika og lidt salt.",
-     "kontrol": "Er smørret blødt og rørt helt ensartet?"
+     "kontrol": "Er smørret blødt og rørt helt ensartet?",
+     "foto": true
     },
     {
      "baslik": "Fordel under skindet",
      "anlatim": "Løsn forsigtigt brystskindet fra kødet med fingrene uden at rive det i stykker. Smør halvdelen af urtesmørret ind under skindet og resten udvendigt. Krydr grundigt overalt med salt og peber. Halver citronen og læg den ind i kyllingen, og bind benene sammen med kødsnor.",
      "kontrol": "Er skindet intakt, og er smørret fordelt jævnt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gør bradepanden klar",
      "anlatim": "Varm ovnen op til 200 °C. Vend kartofler og løg med olivenolie og salt, og fordel dem i bradepanden. Læg kyllingen midt på med brystet opad. Hæld vandet ved i bunden af bradepanden.",
      "kontrol": "Ligger kyllingen stabilt oven på grøntsagerne i midten?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Steg i ovnen",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tjek kernetemperaturen",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hvil og parter",
@@ -6056,7 +6285,8 @@
      "kontrol": "Vis et snit af brystet til kameraet: er det saftigt?",
      "hedef": "15 min.",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Er skyllevandet helt klart?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rist pinjekernerne",
      "anlatim": "Varm smør og olie op i gryden, og rist pinjekernerne i 1-2 minutter, indtil de er gyldne.",
      "kontrol": "Er pinjekernerne let gyldne uden at være brankede?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits løget",
      "anlatim": "Tilsæt finthakket løg, og svits det i 5 minutter, til det er blødt og let gyldent.",
      "kontrol": "Er løget blevet blødt og gyldent?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Svits risene",
      "anlatim": "Tilsæt de afdryppede ris. Svits i 3-4 minutter, indtil kornene bliver klare og skiller fra hinanden.",
      "kontrol": "Er riskornene blevet gennemsigtige og skiller ad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tilsæt krydderier og vand",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad trække",
@@ -6203,7 +6438,8 @@
      "kontrol": "Er risene luftige og perfekt adskilte? Vis det til kameraet.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lav fyldet",
      "anlatim": "Rist pinjekernerne i halvdelen af olivenolien i 1 minut, tilsæt finthakket løg, og svits i 8-10 minutter, til det er helt blødt. Kom de skyllede ris i, og vend rundt i 3 minutter. Tilsæt ribs, krydderier, sukker, salt og 1 kop varmt vand; lad det simre ved svag varme i 8-10 minutter, til vandet er absorberet. Tag af varmen, rør krydderurterne i, og lad det køle af.",
      "kontrol": "Har risene opsuget vandet og stadig et let bid?",
      "hedef": "halvkogt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rul vinbladene",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Læg i gryden",
      "anlatim": "Dæk bunden af gryden med flossede blade. Læg rullerne tæt sammen i cirkler med lukningen nedad. Dryp resten af olivenolien og citronsaften over, og fordel citronskiver på toppen.",
      "kontrol": "Ligger rullerne tæt, og vender samlingerne nedad?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog rullerne",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Afkøl",
      "anlatim": "Tag gryden af blusset, og lad rullerne køle helt af i gryden sammen med tallerkenen. Serveres kold.",
      "kontrol": "Anret rullerne pænt på et fad, og vis det til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Snit kvæderne",
      "anlatim": "Gnid dunene af kvæderne, og skyl dem grundigt. Skræl dem, fjern kernehuset, og bind kernerne ind i et stykke klæde. Skær kvæderne i tændstiktynde stave eller riv dem groft. Læg dem straks i citronvand, så de ikke bliver mørke.",
      "kontrol": "Er kvædestykkerne tynde og ensartede?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog op med sukker",
      "anlatim": "Kom afdryppede kvædestykker, vand, sukker og posen med kerner i en bred gryde. Rør rundt over middel varme, til sukkeret er smeltet. Skum grundigt af, når det koger op.",
      "kontrol": "Er sukkeret helt opløst, og har du fjernet skummet?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog ved svag varme",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gør glassene klar",
      "anlatim": "Vask sylteglassene i varmt sæbevand, mens syltetøjet koger. Sæt dem våde i ovnen ved 120 °C i 15 minutter. Kog lågene i en gryde med vand i 5 minutter.",
      "kontrol": "Er glassene blevet steriliseret?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Tjek konsistensen",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hæld på glas",
      "anlatim": "Hæld det skoldhede syltetøj på de varme glas, så der er 1 cm fri luft foroven. Tør kanten af med en ren klud, skru lågene helt stramt til, vend glassene på hovedet, og lad dem køle af.",
      "kontrol": "Er kanten af glassene helt ren, og sidder lågene stramt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Skær appelsinerne",
      "anlatim": "Skrub appelsinerne i lunkent vand med en børste. Skær dem i kvarte med skrællen på, og skær dem derefter i tynde strimler. Bind kernerne ind i et stykke klæde.",
      "kontrol": "Er strimlerne tynde, og er kernerne sorteret fra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fjern bitterheden",
@@ -6545,7 +6794,8 @@
      "kontrol": "Har du skiftet vandet tre gange, og er skrællen blevet blød?",
      "hedef": "3 x 10 min.",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kog med sukker",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Klargør glassene",
      "anlatim": "Vask glassene i varmt sæbevand, mens marmeladen koger. Sæt dem våde i ovnen ved 120 °C i 15 minutter; kog lågene i 5 minutter.",
      "kontrol": "Er glassene steriliserede?",
      "hedef": "15 min.",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Tjek konsistensen",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Hæld på glas",
      "anlatim": "Hæld den varme marmelade i de varme glas, så der er 1 cm fri i toppen. Tør kanten af, luk lågene tæt til, vend glassene på hovedet, og lad dem køle af.",
      "kontrol": "Er glassenes kanter rene, og er lågene skruet stramt på?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Klargør glasset",
      "anlatim": "Vask glasset i varmt sæbevand, skold det med kogende vand, og lad det tørre.",
-     "kontrol": "Er glasset rent og tørt?"
+     "kontrol": "Er glasset rent og tørt?",
+     "foto": true
     },
     {
      "baslik": "Snit kålen",
      "anlatim": "Fjern to af de yderste blade, og gem dem til at dække toppen til sidst. Del kålen i fire, fjern stokken, og snit den i 2-3 cm brede strimler. Skær guleroden i skiver, og pil hvidløgsfeddene.",
      "kontrol": "Er stokken fjernet, og er strimlerne ensartede?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Forbered lagen",
      "anlatim": "Rør stensalt, eddike og sukker ud i det kogte, afkølede vand, indtil saltet er helt opløst. Brug ikke salt med jod; det gør kålen blød.",
-     "kontrol": "Er saltet helt opløst?"
+     "kontrol": "Er saltet helt opløst?",
+     "foto": true
     },
     {
      "baslik": "Fyld glasset",
      "anlatim": "Læg kål, gulerod, hvidløg og rødbede lagvis i glasset, og pres det godt sammen undervejs, så der ikke er lufthuller.",
      "kontrol": "Er glasset pakket tæt, uden tomrum?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hæld lagen over",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lad det gære",
      "anlatim": "Luk låget løst. Lad glasset stå mørkt ved 18-22 °C i 10-15 dage. Åbn og luk låget hurtigt de første dage, hvis der dannes tryk. Sæt glasset i køleskabet, når smagen er syrlig og god.",
      "kontrol": "Har du stillet glasset et køligt og mørkt sted?",
-     "hedef": "10-15 dage"
+     "hedef": "10-15 dage",
+     "foto": true
     }
    ],
    "guvenlik": [

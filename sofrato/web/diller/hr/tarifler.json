@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj rajčice",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj jaja",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -278,13 +281,15 @@
      "baslik": "Operi leću",
      "anlatim": "Ispiraj leću u cjedilu dok voda ne postane bistra. Provjeri ima li slučajno kamenčića.",
      "kontrol": "Je li voda bistra?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži povrće",
      "anlatim": "Grubo nareži luk, mrkvu i krumpir. Oblik nije važan jer će se miksati, samo pazi da su komadi približno jednake veličine.",
      "kontrol": "Jesu li komadi otprilike iste veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poprži luk",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Izmiksaj štapnim mikserom",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini po ukusu",
      "anlatim": "Začini solju, crnim paprom i kimom. Po želji u tavi otopi maslac s tucanom paprikom i prelij preko juhe. Posluži s limunom.",
-     "kontrol": "Jesi li probao/la, ima li dovoljno soli?"
+     "kontrol": "Jesi li probao/la, ima li dovoljno soli?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Zagrij pećnicu",
      "anlatim": "Zagrij pećnicu na 200 °C, ili na 190 °C ako koristiš ventilator. Lim za pečenje obloži papirom za pečenje.",
      "kontrol": "Jesi li uključio/la pećnicu i pripremio/la lim?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Pripremi ribu",
      "anlatim": "Operi palamidu hladnom vodom i dobro je posuši papirnatim ručnikom. Unutrašnjost posoli te pospi crnim paprom i majčinom dušicom.",
      "kontrol": "Je li riba suha? Jesu li unutrašnja opna i tragovi krvi očišćeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Složi posteljicu od povrća",
      "anlatim": "Rasporedi kolutove luka po limu i prelij s malo maslinova ulja. Položi ribu preko luka s kožom prema dolje, a između komada ribe poslaži rajčice i papriku.",
      "kontrol": "Pazi da se komadi ribe ne preklapaju; ima li dovoljno razmaka među njima?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci u pećnici",
      "anlatim": "Stavi lim na srednju rešetku pećnice i peci 20 minuta.",
      "kontrol": "Je li lim na srednjoj rešetki?",
      "hedef": "20-25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Provjeri pečenost",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -548,7 +562,8 @@
     {
      "baslik": "Pomiješaj suhe sastojke",
      "anlatim": "U zdjeli pomiješaj brašno, šećer, prašak za pecivo i sol.",
-     "kontrol": "Nema više grudica?"
+     "kontrol": "Nema više grudica?",
+     "foto": true
     },
     {
      "baslik": "Pripremi tijesto",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odmori tijesto",
      "anlatim": "Ostavi tijesto da odmori 5 minuta. U međuvremenu zagrij tavu na srednje slaboj vatri.",
      "kontrol": "Je li tava na štednjaku, a vatra srednje slaba?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Ulij prvu palačinku",
@@ -584,7 +601,8 @@
      "baslik": "Ispeci drugu stranu",
      "anlatim": "Nakon okretanja peci još 1 minutu pa prebaci na tanjur. Nastavi na isti način s preostalim tijestom.",
      "kontrol": "Jesu li obje strane zlatnožute boje?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -669,14 +687,16 @@
      "baslik": "Očisti cvjetaču",
      "anlatim": "Odstrani listove i razdvoji je na cvjetove. Veće cvjetove prereži napola kako bi svi bili približno iste veličine. Operi i ocijedi.",
      "kontrol": "Jesu li komadi iste veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirjaj luk",
      "anlatim": "Luk nareži na kockice. Pirjaj ga u loncu na maslinovom ulju na srednjoj vatri 4–5 minuta, dok ne postane staklast.",
      "kontrol": "Je li luk postao staklast, a da nije zagorio?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kratko poprži koncentrat rajčice",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj povrće",
      "anlatim": "Dodaj cvjetaču i krumpir narezan na kockice te miješaj 2 minute. Dodaj sol, crni papar i ljutu tucanu papriku.",
      "kontrol": "Je li povrće obloženo koncentratom rajčice?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri je li kuhano",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Je li voda ishlapjela i je li riža omekšala?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj mlijeko",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj šećer",
      "anlatim": "Dodaj šećer i kuhaj uz miješanje još 5 minuta.",
-     "kontrol": "Je li se šećer otopio?"
+     "kontrol": "Je li se šećer otopio?",
+     "foto": true
     },
     {
      "baslik": "Zgusni smjesu",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Raspodijeli u zdjelice",
      "anlatim": "Umiješaj vanilin šećer pa makni s vatre. Raspodijeli u zdjelice, ohladi na sobnoj temperaturi, a zatim stavi u hladnjak. Posluži posuto cimetom.",
-     "kontrol": "Pokaži zdjelice kameri."
+     "kontrol": "Pokaži zdjelice kameri.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Zakuhaj vodu",
      "anlatim": "U velikom loncu zakuhaj vodu i posoli je.",
      "kontrol": "Vrije li voda snažno?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Umuti umak",
      "anlatim": "U zdjeli umuti žumanjke, cijelo jaje i većinu sira. Dodaj obilno svježe mljevenog papra.",
      "kontrol": "Izgleda li kao gusta i glatka krema?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Preprži meso",
      "anlatim": "Nareži meso na trakice. Stavi ga u hladnu tavu i prži na srednjoj vatri 4-5 minuta dok ne pusti masnoću i rubovi ne postanu hrskavi. Ugasi vatru.",
      "kontrol": "Jesu li rubovi hrskavi i paziš li da ne zagore?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj tjesteninu",
      "anlatim": "Kuhaj špagete 1 minutu kraće od vremena navedenog na pakiranju. Prije cijeđenja sačuvaj 1 šalicu vode od kuhanja.",
      "kontrol": "Jesi li sačuvao/la vodu od tjestenine?",
      "hedef": "vrijeme s pakiranja - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Poveži umak",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -1035,13 +1070,15 @@
      "kontrol": "Je li površina mesa suha?",
      "hedef": "barem 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zagrij tavu",
      "anlatim": "Dobro zagrij tavu na jakoj vatri, zatim dodaj ulje. Kad se ulje počne lagano presijavati i puštati tanki dim, spremno je.",
      "kontrol": "Presijava li se ulje i izlazi li lagani dim?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zapeci meso",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prelijevaj maslacem",
      "anlatim": "Smanji vatru na srednju jačinu. Dodaj maslac, češnjak i ružmarin. Lagano nagni tavu pa žlicom prelijevaj zapjenjeni maslac preko mesa 1-2 minute.",
      "kontrol": "Pjeni li se maslac bez da zagorijeva?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Izmjeri temperaturu",
      "anlatim": "Ubodi termometar s bočne strane u najdeblji dio mesa. Slabo pečeno (medium-rare) je 52-55 °C, srednje pečeno (medium) 57-60 °C, a jače pečeno (well-done) 63 °C i više. Kad dosegne željenu temperaturu, izvadi ga iz tave.",
      "kontrol": "Koliko pokazuje termometar?",
      "hedef": "željeni °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odmori i nareži",
@@ -1073,7 +1113,8 @@
      "kontrol": "Pokaži presjek kameri.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Ohladi kavu",
      "anlatim": "Pripremi kavu i potpuno je ohladi. Vruća kava će razmočiti piškote.",
-     "kontrol": "Je li se kava ohladila?"
+     "kontrol": "Je li se kava ohladila?",
+     "foto": true
     },
     {
      "baslik": "Istuci vrhnje",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umiješaj mascarpone",
      "anlatim": "U drugoj zdjeli lopaticom pomiješaj mascarpone i šećer u prahu dok smjesa ne postane glatka. Iz dva puta nježno umiješaj tučeno vrhnje, pazeći da ne izbiješ zrak.",
      "kontrol": "Je li smjesa glatka i prozračna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Namoči piškote",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Složi slojeve",
      "anlatim": "Preko piškota stavi kremu, dodaj još jedan sloj piškota i završi kremom.",
      "kontrol": "Jesu li slojevi uredni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ohladi",
      "anlatim": "Ostavi u hladnjaku najmanje 4 sata. Prije posluživanja kroz cjedilo posipaj kakaom.",
-     "kontrol": "Pokaži čaše kameri."
+     "kontrol": "Pokaži čaše kameri.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Zagrij pećnicu na 170 °C. Miksaj jaja i šećer 4-5 minuta dok smjesa ne posvijetli i ne postane pjenasta.",
      "kontrol": "Je li smjesa svijetla i pjenasta?",
      "hedef": "4-5 min, svijetla boja",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dovrši smjesu za biskvit",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ispeci biskvit",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj kremu",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Natopi biskvit i prelij kremom",
      "anlatim": "Mlaki biskvit ostavi u posudi pa ga žlicom ravnomjerno prelij hladnim mlijekom. Odmah preko njega izlij vruću kremu i poravnaj špatulom.",
      "kontrol": "Je li biskvit posvuda natopljen i je li krema ravna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prelij ganache i ohladi",
@@ -1593,12 +1646,14 @@
      "baslik": "Nareži i uvaljaj piletinu",
      "anlatim": "Nareži piletinu na kockice veličine 2-3 cm i posuši papirnatim ručnikom. Pomiješaj sa solju, paprom i škrobom dok svaki komad ne bude tanko obložen.",
      "kontrol": "Je li svaki komad tanko i ravnomjerno obložen i ima li suhih grudica škroba?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi umak",
      "anlatim": "U posudi pomiješaj med, soja umak, ocat, češnjak i vodu.",
-     "kontrol": "Je li se med otopio i je li umak tekuć?"
+     "kontrol": "Je li se med otopio i je li umak tekuć?",
+     "foto": true
     },
     {
      "baslik": "Ispeci piletinu",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri je li meso pečeno",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glaziraj umakom",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži sa sezamom",
@@ -1733,7 +1791,8 @@
      "kontrol": "Je li riža omekšala, a da se nije raskuhala u kašu?",
      "hedef": "10-12 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Preprži polovicu mesa",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umijesi smjesu",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Oblikuj",
      "anlatim": "Navlaži ruke i uzimaj komade veličine jajeta. Oblikuj ovalne i blago spljoštene polpete debljine oko 2 cm.",
      "kontrol": "Jesu li polpete jednake veličine i debljine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uvaljaj u brašno i jaje",
      "anlatim": "Preostala 2 jaja razmuti s prstohvatom soli. Polpete prvo uvaljaj u brašno, zatim u jaje i pusti da se višak ocijedi.",
      "kontrol": "Je li sloj tanak i ravnomjeran?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Isprži",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri pečenost",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Izmiješaj tijesto",
      "anlatim": "Dodaj brašno, sol i 2 žlice maslinovog ulja. Miješaj žlicom dok ne nestane suhog brašna. Nema miješenja; tijesto treba biti ljepljivo i meko.",
      "kontrol": "Je li ostalo suhog brašna? Je li tijesto meko i ljepljivo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ostavi da se digne",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rasporedi u tepsiju",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Napravi udubljenja prstima",
      "anlatim": "Umoči vrške prstiju u ulje i utisni udubljenja po cijelom tijestu sve do dna. Pokapaj preostalim uljem te pospi čurekotom i sezamom.",
      "kontrol": "Jesu li udubljenja ravnomjerno raspoređena po površini?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ispeci",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi i nareži",
@@ -1932,7 +2003,8 @@
      "kontrol": "Pokaži prerez kameri: je li unutrašnjost rupičasta i prozračna?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poprži luk i papriku",
      "anlatim": "U loncu zagrij maslac i ulje. Sitno sjeckani luk prži 4-5 minuta, dodaj narezanu papriku i miješaj još 2 minute.",
      "kontrol": "Je li luk zastaklio i paziš li da ne zagori?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poprži paste",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj grah i vodu",
      "anlatim": "Umiješaj grah. Ulij vruću vodu tako da bude dva prsta iznad graha. Nemoj još soliti jer sol stvrdnjava zrno graha.",
      "kontrol": "Je li razina vode dva prsta iznad graha?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini i podesi gustoću",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da odmori",
@@ -2163,26 +2241,30 @@
      "baslik": "Očisti mahune",
      "anlatim": "Odreži krajeve i ukloni niti ako ih ima. Prepolovi ili nareži na 2-3 dijela po dužini, pa operi.",
      "kontrol": "Jesu li krajevi i niti uklonjeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Omekšaj luk",
      "anlatim": "U loncu na maslinovom ulju dinstaj luk narezan na polumjesece 3-4 minute da omekša, pazeći da ne poprimi boju.",
      "kontrol": "Je li luk omekšao bez prženja?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Propirjaj mahune",
      "anlatim": "Dodaj mahune i pirjaj 3-4 minute dok ne poprime žarku zelenu boju.",
      "kontrol": "Jesu li mahune poprimile žarku boju?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj rajčicu",
      "anlatim": "Dodaj naribanu rajčicu, šećer, sol i vruću vodu. Voda bi trebala dopirati do pola visine mahuna, nije potrebno više.",
      "kontrol": "Dopire li voda do polovice mahuna?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da se ohladi",
      "anlatim": "Kad mahune omekšaju, ugasi vatru. Ostavi ih u poklopljenom loncu da se ohlade na sobnu temperaturu. Jela na maslinovom ulju poslužuju se mlaka ili hladna.",
      "kontrol": "Jesu li mahune meke, ali čitave? Pokaži kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Pripremi marinadu",
      "anlatim": "Zagrij pećnicu na 200 °C. U velikoj zdjeli pomiješaj maslinovo ulje, koncentrat rajčice, češnjak, začine i sol.",
-     "kontrol": "Je li marinada glatka?"
+     "kontrol": "Je li marinada glatka?",
+     "foto": true
     },
     {
      "baslik": "Uvaljaj piletinu u marinadu",
      "anlatim": "Batake posuši papirnatim ručnikom i uvaljaj u polovicu pripremljene marinade.",
      "kontrol": "Je li svaki batak obložen marinadom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži povrće",
      "anlatim": "Krumpir nareži na kriške, a luk i papriku na krupnije komade. Pomiješaj ih s preostalom marinadom.",
      "kontrol": "Jesu li kriške krumpira jednake debljine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posloži u protvan",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Peci u pećnici",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri je li pečeno",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Pripremi jogurt",
      "anlatim": "Razmuti jogurt sa zgnječenim češnjakom i prstohvatom soli pa ga raspodijeli na dva tanjura. Jogurt ne smije biti leden, već sobne temperature.",
-     "kontrol": "Je li jogurt kremast i ravnomjerno raspoređen po tanjurima?"
+     "kontrol": "Je li jogurt kremast i ravnomjerno raspoređen po tanjurima?",
+     "foto": true
     },
     {
      "baslik": "Pripremi vodu",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Razbij jaja u zdjelicu",
      "anlatim": "Svako jaje zasebno razbij u malu zdjelicu. Ako ga procijediš kroz fino cjedilo, riješit ćeš se vodenastog dijela bjelanjka pa će jaje ostati urednijeg oblika.",
      "kontrol": "Je li žumanjak čitav i ima li komadića ljuske?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poširaj jaja",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ocijedi i posluži",
      "anlatim": "Izvadi jaje šupljikavom žlicom, na sekundu ga spusti na papirnati ručnik da upije višak vode, pa ga položi na jogurt.",
      "kontrol": "Je li se višak vode ocijedio tako da ne razrijedi jogurt?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rastopi maslac",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umijesi tijesto",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da se diže",
@@ -2596,7 +2694,8 @@
      "kontrol": "Je li se tijesto udvostručilo?",
      "hedef": "dvostruki volumen, 45-60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Oblikuj loptice",
@@ -2604,7 +2703,8 @@
      "kontrol": "Jesu li loptice jednake veličine?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zagrij ulje",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Razvuci i prži",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ocijedi i posluži",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Zagrij sirup",
      "anlatim": "U malom loncu zagrij mlijeko, vodu i šećer dok se šećer ne otopi. Kad zakuha, smanji vatru na najmanje i drži na toplom.",
-     "kontrol": "Je li se šećer otopio i je li sirup vruć?"
+     "kontrol": "Je li se šećer otopio i je li sirup vruć?",
+     "foto": true
     },
     {
      "baslik": "Poprži pinjole",
      "anlatim": "U širokom loncu otopi maslac pa prži pinjole 1-2 minute dok blago ne porumene.",
      "kontrol": "Jesu li pinjoli porumenjeli, a da nisu zagorjeli?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poprži griz",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ulij sirup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ukuhaj tekućinu",
      "anlatim": "Kuhaj miješajući 2-3 minute, dok halva ne upije sirup i ne počne se odvajati od stijenki lonca. Ugasi štednjak.",
      "kontrol": "Odvaja li se halva od stijenki lonca?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ostavi da odstoji",
@@ -2756,7 +2863,8 @@
      "kontrol": "Je li halva rastresita? Pokaži kameri.",
      "hedef": "10-15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Pripremi kalup",
      "anlatim": "Zagrij pećnicu na 220 °C, klasično grijanje gornji-donji grijač. Smoči papir za pečenje, zgužvaj ga, pa njime obloži kalup tako da viri 5 cm iznad rubova.",
      "kontrol": "Prekriva li papir u potpunosti dno i rubove kalupa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Izmiksaj sir i šećer",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj jaja jedno po jedno",
      "anlatim": "Ubacuj jedno po jedno jaje; nakon svakog miksaj samo dok se ne sjedini. Nemoj previše pjeniti smjesu.",
      "kontrol": "Je li smjesa glatka i bez previše pjene?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj vrhnje i brašno",
      "anlatim": "Ulij vrhnje. Prosij brašno i vanilin šećer pa kratko promiješaj na niskoj brzini. Smjesa će biti tekuća.",
      "kontrol": "Je li smjesa tekuća i glatka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ispeci",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi i odmori",
      "anlatim": "Izvadi iz pećnice i ostavi u kalupu da se ohladi na sobnu temperaturu; sredina će malo splasnuti, to je normalno. Zatim ga stavi u hladnjak na najmanje 4 sata.",
      "kontrol": "Je li se kolač ohladio na sobnu temperaturu? Pokaži kameri.",
      "hedef": "1-2 h sobna temp., 4 h hladnjak",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi kremu",
      "anlatim": "Prebaci kremu u zdjelu i stavi je u vodenu kupelj s ledom. Povremeno miješaj i potpuno ohladi za 15-20 minuta; topla krema otopit će šlag.",
      "kontrol": "Je li se krema potpuno ohladila?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Istuci šlag",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sjedini",
      "anlatim": "Ohlađenu kuhanu kremu kratko izmiksaj da postane glatka. Špatulom u 2-3 navrata nježno umiješaj tučeni šlag pazeći da ne izgubi volumen.",
      "kontrol": "Je li krema lagana i glatka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Složi u čaše",
      "anlatim": "Kekse usitni u vrećici. U čaše redom slaži kekse, kremu, ploške banane i ponovno kremu. Na sam vrh stavi mrvice keksa i bananu.",
      "kontrol": "Jesu li slojevi uredni? Pokaži jednu čašu kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odmori",
      "anlatim": "Ostavi čaše u hladnjaku najmanje 2 sata i posluži hladno.",
      "kontrol": "Jesi li stavio čaše u hladnjak?",
-     "hedef": "najmanje 2 sata u hladnjaku"
+     "hedef": "najmanje 2 sata u hladnjaku",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Jesu li patlidžani oguljeni na pruge i dobro posušeni?",
      "hedef": "20 min u slanoj vodi",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Isprži patlidžane",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj nadjev",
      "anlatim": "U drugoj tavi pirjaj nasjeckani luk 3-4 minute. Dodaj mljeveno meso i pirjaj 5-6 minuta dok tekućina ne ispari. Dodaj češnjak, 2 nasjeckane paprike, 1 žlicu koncentrata rajčice, rajčicu narezanu na kockice, sol i papar te kuhaj 3-4 minute. Umiješaj peršin.",
      "kontrol": "Je li tekućina iz mesa isparila, nadjev ne smije biti vodenast?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Napuni patlidžane",
      "anlatim": "Zagrij pećnicu na 190 °C. Posloži patlidžane u posudu za pečenje, zareži ih po dužini i žlicom otvori u oblik lađice. Napuni ih nadjevom te na vrh stavi plošku rajčice i papriku.",
      "kontrol": "Jesu li patlidžani otvoreni poput lađica i je li nadjev ravnomjerno raspoređen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj umak i zapeci",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odmori",
      "anlatim": "Izvadi iz pećnice i ostavi da odstoji 10 minuta. Posluži uz rižu i cacık.",
      "kontrol": "Pokaži posudu za pečenje kameri.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Luk, koncentrat rajčice, rajčica",
      "anlatim": "Dodaj nasjeckani luk i papriku pa pirjaj 4-5 minuta. Prži koncentrat rajčice 1 minutu, zatim dodaj naribanu rajčicu.",
      "kontrol": "Je li luk omekšao i je li koncentrat rajčice zamirisao?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj meso",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ispeci patlidžane",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Očisti patlidžan",
      "anlatim": "Ostavi patlidžane u poklopljenoj posudi 5 minuta da se napare, pa ih oguli. Meso patlidžana stavi u vodu s limunom da ne potamni. Zatim dobro istisni tekućinu i nožem sitno nasjeckaj.",
      "kontrol": "Je li ostalo komadića kore i je li tekućina dobro ocijeđena?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dovrši beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odmori i pripremi nadjev",
      "anlatim": "Zamotaj tijesto u prozirnu foliju i ostavi da odmara 30 minuta. Za to vrijeme umijesi mljeveno meso s lukom, solju i paprom.",
      "kontrol": "Je li nadjev dobro izmiješan?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Razvaljaj tijesto",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nareži i napuni",
      "anlatim": "Nareži tijesto na kvadratiće 2x2 cm. U sredinu svakog kvadratića stavi komadić nadjeva manji od zrna slanutka.",
      "kontrol": "Jesu li kvadratići jednaki i paziš li da nadjeva nema previše?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zatvori u paketiće",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Skuhaj",
@@ -3511,7 +3648,8 @@
      "kontrol": "Probaj jedan mantı: je li tijesto omekšalo i je li nadjev kuhan?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posluži s preljevom",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj bulgur",
      "anlatim": "Ugasi štednjak. Umiješaj bulgur u vruću leću, poklopi i ostavi da nabubri 20 minuta.",
      "kontrol": "Je li se bulgur dobro sjedinio s lećom?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Poprži luk",
      "anlatim": "Na maslinovom ulju prži sitno sjeckani luk 5-6 minuta dok ne postane staklast. Dodaj koncentrat rajčice i pastu od paprike pa prži još 1-2 minute.",
      "kontrol": "Je li luk omekšao i jesu li se paste sjedinile s uljem?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Umijesi smjesu",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Oblikuj köfte",
      "anlatim": "Navlaži ruke vodom. Uzmi komadiće veličine oraha i stisni ih dlanom tako da ostane trag prstiju te dobiješ duguljasti oblik.",
      "kontrol": "Jesu li köfte jednake veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Drži temeljac vrućim",
      "anlatim": "Zakuhaj povrtni temeljac u malom loncu, a zatim ga ostavi na najslabijoj vatri da ostane vruć.",
-     "kontrol": "Je li temeljac vruć?"
+     "kontrol": "Je li temeljac vruć?",
+     "foto": true
     },
     {
      "baslik": "Poprži gljive",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poprži luk i rižu",
      "anlatim": "U istoj tavi na 1 žlici maslaca dinstaj sitno sjeckani luk 3 minute dok ne omekša, pa dodaj češnjak. Ubaci rižu i tostiraj 1-2 minute dok zrna ne postanu sjajna, a rubovi lagano prozirni.",
      "kontrol": "Jesu li zrna riže sjajna i s poluprozirnim rubovima?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ulij i reduciraj vino",
      "anlatim": "Ulij vino i miješaj dok potpuno ne ispari. Ako ne koristiš vino, preskoči ovaj korak.",
-     "kontrol": "Je li vino potpuno isparilo?"
+     "kontrol": "Je li vino potpuno isparilo?",
+     "foto": true
     },
     {
      "baslik": "Kuhaj dodajući temeljac zaimaču po zaimaču",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri teksturu",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dovrši maslacem i parmezanom",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Promiješaj umak",
      "anlatim": "Pomiješaj tamarind, riblji umak, šećer, tucanu papriku i 2 žlice vode dok se šećer ne otopi.",
-     "kontrol": "Je li se šećer otopio? Je li okus uravnotežen između kiselog, slatkog i slanog?"
+     "kontrol": "Je li se šećer otopio? Je li okus uravnotežen između kiselog, slatkog i slanog?",
+     "foto": true
     },
     {
      "baslik": "Poprži piletinu",
      "anlatim": "Dobro zagrij tavu na jakoj vatri, dodaj 2 žlice ulja. Piletinu narezanu na tanke trakice peci 4-5 minuta uz miješanje. Češnjak dodaj u posljednjih 30 sekundi.",
      "kontrol": "Je li piletina posvuda pobijelila?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ispeci jaja",
      "anlatim": "Gurni piletinu u stranu. Na prazan dio tave dodaj 1 žlicu ulja i razbij jaja. Pričekaj 30 sekundi, a zatim ih ispeci miješajući.",
      "kontrol": "Jesu li se jaja stisnula?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj rezance i umak",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži s klicama i kikirikijem",
@@ -4119,7 +4273,8 @@
      "kontrol": "Je li piletina sa svih strana prekrivena marinadom?",
      "hedef": "najmanje 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poprži piletinu",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Luk, češnjak, đumbir",
      "anlatim": "U istu tavu dodaj 2 žlice ulja. Sitno nasjeckani luk prži 6-8 minuta dok ne dobije tamnozlatnu boju. Dodaj češnjak i đumbir pa miješaj 1 minutu.",
      "kontrol": "Je li luk tamnozlatne boje? Pazi da češnjak ne zagori.",
      "hedef": "6-8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj umak",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dovrši piletinu u umaku",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -4262,7 +4421,8 @@
      "baslik": "Posuši ribu",
      "anlatim": "Tupom stranom noža ostruži višak vlage s kože. Obje strane fileta temeljito posuši papirnatim ručnikom. Kožu plitko zareži na 3-4 mjesta, pazeći da ne zarežeš meso. Posoli.",
      "kontrol": "Je li koža potpuno suha? Jesu li zarezi samo na koži?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reduciraj bazu za umak",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poveži maslacem",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zagrij tavu",
      "anlatim": "Zagrij tavu na srednje jakoj vatri, dodaj ulje. Spremno je kad se ulje počne lagano presijavati i mreškati.",
      "kontrol": "Mreška li se ulje?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ispeci stranu s kožom",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Okreni i dovrši",
      "anlatim": "Okreni i peci stranu s mesom 30-60 sekundi. Na najdebljem dijelu temperatura treba biti 60-63 °C; meso postaje neprozirno i lako se odvaja vilicom.",
      "kontrol": "Je li meso postalo neprozirno i odvaja li se lako vilicom?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -4406,7 +4571,8 @@
      "kontrol": "Jesu li rezovi samo na koži, tako da meso nije zarezano?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Otopi masnoću iz kože na hladnoj tavi",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Peci stranu mesa",
      "anlatim": "Preokreni i peci na strani mesa 2-3 minute. Zabodi termometar bočno u najdeblji dio: 54-57 °C za ružičasto pečeno, 65 °C i više za potpuno pečeno.",
      "kontrol": "Koju temperaturu pokazuje termometar?",
      "hedef": "željena °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Odmori meso",
      "anlatim": "Prebaci pačetinu na tanjur i ostavi je s kožom prema gore da odmori 8 minuta.",
      "kontrol": "Odmaraju li se pačja prsa?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Pripremi umak od naranče",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Nareži i posluži",
@@ -4552,7 +4722,8 @@
      "baslik": "Pripremi kalupe",
      "anlatim": "Zagrij pećnicu na 200 °C. Kalupe premaži maslacem, pospi kakaom i otresi višak.",
      "kontrol": "Jesu li kalupi posvuda namašćeni i posuti kakaom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Otopi čokoladu",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umuti jaja i šećer",
      "anlatim": "Jaja, žumanjke, šećer i sol muti 3-4 minute dok smjesa ne postane svijetla i pjenasta.",
      "kontrol": "Je li smjesa svijetla i voluminozna?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sjedini smjesu",
      "anlatim": "Mlačnu čokoladu dodaj smjesi od jaja. Prosij brašno unutra i pažljivo promiješaj da smjesa ne splasne. Napuni kalupe do tri četvrtine.",
      "kontrol": "Je li smjesa glatka i jesu li kalupi ravnomjerno napunjeni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Izvadi iz kalupa",
      "anlatim": "Ostavi da odstoji 1 minutu. Nožem prijeđi uz rubove, poklopi tanjurom i preokreni. Posluži odmah uz sladoled.",
      "kontrol": "Je li sufle izašao cijeli? Zareži sredinu i pokaži kako curi.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da se diže",
      "anlatim": "Stavi u nauljenu zdjelu, pokrij i ostavi na toplom mjestu 60-90 minuta dok se volumen ne udvostruči.",
      "kontrol": "Je li se tijesto udvostručilo?",
      "hedef": "60-90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Pripremi umak",
      "anlatim": "Rajčicu pomiješaj s naribanim češnjakom, soli, origanom i 1 žlicom maslinova ulja. Nije potrebno kuhati.",
-     "kontrol": "Je li umak previše vodenast? Ako ima viška tekućine, ocijedi."
+     "kontrol": "Je li umak previše vodenast? Ako ima viška tekućine, ocijedi.",
+     "foto": true
     },
     {
      "baslik": "Pripremi pećnicu i tijesto",
      "anlatim": "Zagrij pećnicu na najvišu temperaturu (250-275 °C) i u njoj grij lim za pečenje 20-30 minuta. U međuvremenu podijeli tijesto na dva dijela, oblikuj kugle i ostavi da odstoje 15 minuta.",
      "kontrol": "Griju li se pećnica i lim već najmanje 20 minuta?",
      "hedef": "250-275 °C, 20-30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Razvuci tijesto",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stavi nadjev",
      "anlatim": "Prebaci tijesto na pobrašnjen papir za pečenje. Tanko nanesi 3-4 žlice umaka i rasporedi natrganu mozzarellu. Nemoj pretjerivati: previše nadjeva razmočit će pizzu.",
      "kontrol": "Je li umak nanesen u tankom sloju i nije došao do samog ruba? Nisi pretjerao s nadjevom?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Je li se na površini stvorila pjena?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Umijesi tijesto",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da se diže",
      "anlatim": "Pokrij i ostavi na toplome 40–50 minuta, dok se volumen ne udvostruči.",
      "kontrol": "Je li se tijesto udvostručilo?",
      "hedef": "40–50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Pripremi nadjev",
      "anlatim": "Sir zgnječi vilicom i pomiješaj sa sitno sjeckanim peršinom.",
-     "kontrol": "Je li nadjev spreman?"
+     "kontrol": "Je li nadjev spreman?",
+     "foto": true
     },
     {
      "baslik": "Oblikuj poğače",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odmori i premaži",
@@ -4899,7 +5087,8 @@
      "kontrol": "Jesu li poğače malo narasle i ravnomjerno premazane?",
      "hedef": "15–20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -4907,7 +5096,8 @@
      "kontrol": "Je li površina zlatnožuta, a dno lijepo pečeno?",
      "hedef": "20–25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Umijesi tijesto",
      "anlatim": "Pomiješaj sastojke za tijesto i mijesi 6–8 minuta dok ne dobiješ meko i glatko tijesto.",
      "kontrol": "Je li tijesto glatko i mekano?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Podijeli i odmori",
@@ -5061,7 +5252,8 @@
      "kontrol": "Jesu li loptice jednake veličine?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi nadjev",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zagrij pećnicu",
      "anlatim": "Uključi pećnicu na najjače (250–275 °C) i zagrijavaj lim u njoj 20 minuta.",
      "kontrol": "Zagrijavaju li se pećnica i lim?",
      "hedef": "250–275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Razvaljaj tijesto",
      "anlatim": "Na pobrašnjenoj površini valjkom razvaljaj lopticu na debljinu od 2 mm u oval promjera oko 25 cm.",
      "kontrol": "Je li tijesto tanko i posvuda jednake debljine?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nanesi nadjev",
      "anlatim": "Prebaci tijesto na papir za pečenje. Vlažnom rukom ili stražnjom stranom žlice tanko nanesi 2–3 žlice nadjeva sve do samih rubova.",
      "kontrol": "Je li nadjev nanesen tanko i ravnomjerno do rubova?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peci",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Zakuhaj vodu",
      "anlatim": "U velikom loncu zakuhaj puno vode i dobro je posoli.",
      "kontrol": "Kipi li voda snažno?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj tjesteninu",
      "anlatim": "Kuhaj špagete 2 minute kraće nego što piše na pakiranju. Prije cijeđenja sačuvaj 1 šalicu vode od kuhanja.",
      "kontrol": "Jesi li sačuvao vodu od kuhanja?",
      "hedef": "vrijeme s pakiranja - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Poprži češnjak na ulju",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulgiraj umak",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -5302,7 +5503,8 @@
      "baslik": "Nareži piletinu",
      "anlatim": "Piletinu nareži na kockice veličine zalogaja i posuši kuhinjskim papirom.",
      "kontrol": "Jesu li komadići ujednačene veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zapeci piletinu",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dodaj povrće",
      "anlatim": "Smanji vatru na srednju jačinu. Dodaj luk narezan na polumjesece i papriku pa prži 4-5 minuta dok ne omekšaju. Dodaj češnjak.",
      "kontrol": "Jesu li luk i paprika omekšali?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj rajčicu",
      "anlatim": "Dodaj rajčicu narezanu na kockice, maslac i začine. Kuhaj 5-6 minuta dok se rajčica ne raspadne i umak ne zgusne.",
      "kontrol": "Je li se umak zgusnuo?",
      "hedef": "5-6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Provjeri je li pečeno",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -5445,19 +5651,22 @@
      "baslik": "Zgnječi krastavac",
      "anlatim": "Krastavce lagano udari plosnatom stranom noža ili valjkom za tijesto da napuknu, a zatim ih nareži na zalogaje. Zdrobljena površina bolje upija umak.",
      "kontrol": "Jesu li krastavci napukli i narezani na podjednake zalogaje?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ocijedi vodu",
      "anlatim": "Pomiješaj sa solju, ostavi u cjedilu 5 minuta i ocijedi tekućinu koju puste.",
      "kontrol": "Jesu li krastavci pustili vodu?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Pripremi umak",
      "anlatim": "U zdjeli pomiješaj protisnuti češnjak, soja umak, ocat, sezamovo ulje, šećer i tucanu ljutu papriku.",
-     "kontrol": "Je li se šećer otopio?"
+     "kontrol": "Je li se šećer otopio?",
+     "foto": true
     },
     {
      "baslik": "Pomiješaj i posluži",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Umijesi",
      "anlatim": "Dodaj maslinovo ulje, sirup od nara, limunov sok, sol i začine. Mijesi rukom 3-4 minute kako bi se pasta ravnomjerno rasporedila po svakom zrnu.",
      "kontrol": "Je li boja bulgura posvuda ujednačena?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nasjeckaj začinsko bilje i povrće",
      "anlatim": "Mladi luk, peršin i metvicu sitno nasjeckaj. Rajčicu i krastavac nareži na sitne kockice.",
      "kontrol": "Je li začinsko bilje sitno nasjeckano?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Promiješaj i kušaj",
      "anlatim": "Sve dodaj bulguru i nježno promiješaj. Kušaj te po želji prilagodi kiselost i sol.",
-     "kontrol": "Jesi li kušao/la? Je li dovoljno slano i kiselo?"
+     "kontrol": "Jesi li kušao/la? Je li dovoljno slano i kiselo?",
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -5736,13 +5949,15 @@
      "baslik": "Posuši slanutak",
      "anlatim": "Zagrij pećnicu na 210 °C. Ocijedi slanutak i dobro ga posuši papirnatim ručnikom; hrskavost ovisi o tome. Ukloni kožice koje su se odvojile.",
      "kontrol": "Je li slanutak potpuno suh?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Nareži povrće",
      "anlatim": "Krumpir i mrkvu nareži na kockice od 2 cm, luk na veće ploške, a tikvicu na polumjesece. Tvrđe povrće neka bude malo sitnije narezano.",
      "kontrol": "Jesu li komadi otprilike iste veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Začini i rasporedi",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ispeci",
@@ -5759,7 +5975,8 @@
      "kontrol": "Jesu li rubovi zapečeni i je li krumpir omekšao?",
      "hedef": "30–35 min, promiješaj na pola pečenja",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi umak od tahinija",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Posluži",
@@ -5867,13 +6085,15 @@
      "baslik": "Očisti brokulu",
      "anlatim": "Razdvoji brokulu na cvjetove. Oguli tvrdu koru sa stabljike pa i nju nareži; i ona ide u juhu.",
      "kontrol": "Je li stabljika oguljena i jesu li komadi podjednake veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Omekšaj luk",
      "anlatim": "U loncu zagrij maslac i ulje pa pirjaj nasjeckani luk 4 minute pazeći da ne potamni. Dodaj krumpir narezan na kockice i miješaj 1 minutu.",
      "kontrol": "Je li luk postao staklast?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj",
@@ -5881,7 +6101,8 @@
      "kontrol": "Može li se stabljika brokule lako probosti nožem i je li boja još uvijek zelena?",
      "hedef": "12–15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Izmiksaj",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Začini po ukusu",
      "anlatim": "Začini solju, paprom i muškatnim oraščićem. Zagrijavaj 2 minute, ali pazi da ne zakipi jer bi se mlijeko moglo zgrušati. Posluži s limunom.",
-     "kontrol": "Jesi li kušao/la juhu, ima li dovoljno soli?"
+     "kontrol": "Jesi li kušao/la juhu, ima li dovoljno soli?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Je li koža potpuno suha?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi začinski maslac",
      "anlatim": "Pomiješaj maslac s protisnutim češnjakom, sjeckanim začinskim biljem, naribanom limunovom koricom, mljevenom paprikom i malo soli.",
-     "kontrol": "Je li maslac mekan i dobro izmiješan?"
+     "kontrol": "Je li maslac mekan i dobro izmiješan?",
+     "foto": true
     },
     {
      "baslik": "Premaži ispod kože",
      "anlatim": "Prstima pažljivo odvoji kožu na prsima od mesa, pazeći da je ne podereš. Polovicu maslaca utrljaj ispod kože, a ostatak izvana. Cijelo pile posoli i popapri. Limun prereži napola i stavi u šupljinu, pa zaveži batake špagom.",
      "kontrol": "Je li koža ostala čitava i je li maslac ravnomjerno raspoređen?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi lim za pečenje",
      "anlatim": "Zagrij pećnicu na 200 °C. Krumpir i luk pomiješaj s maslinovim uljem i solju pa rasporedi po limu. Na sredinu stavi pile s prsima okrenutima prema gore. Ulij vodu u lim.",
      "kontrol": "Je li pile položeno na sredinu, preko povrća?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ispeci",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Provjeri je li pečeno",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Odmori i razreži",
@@ -6056,7 +6285,8 @@
      "kontrol": "Pokaži prerezana prsa kameri: jesu li sočna?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Je li voda od ispiranja postala bistra?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Preprži pinjole",
      "anlatim": "U loncu zagrij maslac i ulje pa prži pinjole 1-2 minute dok blago ne porumene.",
      "kontrol": "Jesu li pinjoli blago porumenjeli bez da zagore?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pirjaj luk",
      "anlatim": "Dodaj sitno nasjeckani luk i pirjaj oko 5 minuta dok ne omekša i blago porumeni.",
      "kontrol": "Je li luk blago porumenio?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Preprži rižu",
      "anlatim": "Dodaj ocijeđenu rižu. Prži 3-4 minute dok zrna ne postanu staklasta i ne počnu se odvajati jedno od drugog.",
      "kontrol": "Jesu li zrna postala staklasta i ne lijepe li se jedno za drugo?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dodaj začine i vodu",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da odstoji",
@@ -6203,7 +6438,8 @@
      "kontrol": "Je li svako zrno pilava zasebno? Pokaži kameri.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripremi nadjev",
      "anlatim": "Na polovici maslinova ulja prži pinjole 1 minutu, zatim dodaj sitno sjeckani luk i pirjaj 8-10 minuta dok ne omekša. Dodaj opranu rižu i miješaj 3 minute. Dodaj ribiz, začine, šećer, sol i 1 čašu vruće vode; kuhaj na laganoj vatri 8-10 minuta dok ne upije vodu. Makni s vatre, umiješaj svježe začinsko bilje i pusti da se prohladi.",
      "kontrol": "Je li riža upila vodu i ostala polukuhana?",
      "hedef": "polukuhano",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zamotaj",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Poredaj u lonac",
      "anlatim": "Dno lonca prekrij oštećenim listovima. Sarmice slaži gusto u krug, sa spojem okrenutim prema dolje. Prelij preostalim maslinovim uljem i limunovim sokom, a na vrh poslaži ploške limuna.",
      "kontrol": "Jesu li sarmice gusto poslagane sa spojem prema dolje?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Skuhaj",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ohladi",
      "anlatim": "Makni s vatre i ostavi da se ohladi u loncu zajedno s tanjurom. Posluži hladno.",
      "kontrol": "Poslaži sarmice na tanjur i pokaži kameri.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Nareži dunje",
      "anlatim": "Očisti dlačice s dunja i operi ih. Oguli koru, ukloni koštice i zaveži ih u komadić gaze. Dunje nareži na tanke štapiće debljine šibice ili ih krupno naribaj. Stavi ih u vodu s limunom da ne potamne.",
      "kontrol": "Jesu li komadići dunje tanki i podjednake veličine?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj sa šećerom",
      "anlatim": "Ocijeđene dunje, vodu, šećer i gazu s košticama stavi u široki lonac. Miješaj na srednjoj vatri dok se šećer ne otopi. Kad zakipi, ukloni pjenu s površine.",
      "kontrol": "Je li se šećer otopio i jesi li uklonio/uklonila pjenu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj na laganoj vatri",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripremi teglice",
      "anlatim": "Dok se slatko kuha, operi teglice toplom vodom i deterdžentom. Dok su još vlažne, stavi ih u pećnicu zagrijanu na 120 °C na 15 minuta; poklopce prokuhaj 5 minuta.",
      "kontrol": "Jesu li teglice sterilizirane?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Provjeri gustoću",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Puni u teglice",
      "anlatim": "Vruće slatko ulij u vruće teglice tako da ostane 1 cm do vrha. Rubove obriši čistom krpom, čvrsto zatvori poklopce, okreni teglice naopako i ostavi da se ohlade.",
      "kontrol": "Jesu li rubovi teglica čisti i jesu li poklopci čvrsto zatvoreni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Nareži naranče",
      "anlatim": "Naranče dobro istrljaj četkicom u toploj vodi. Ne guli im koru, nego ih prereži na četiri dijela i nareži na tanke trakice. Koštice zaveži u gazu.",
      "kontrol": "Jesu li trakice tanke i jesu li koštice odvojene?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ukloni gorčinu",
@@ -6545,7 +6794,8 @@
      "kontrol": "Jesi li promijenio/la vodu tri puta i je li kora omekšala?",
      "hedef": "3 puta po 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuhaj sa šećerom",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pripremi staklenke",
      "anlatim": "Dok se slatko kuha, operi staklenke toplom vodom i deterdžentom. Dok su još vlažne, stavi ih u pećnicu na 120 °C na 15 minuta; poklopce prokuhaj 5 minuta u vodi.",
      "kontrol": "Jesu li staklenke sterilizirane?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Provjeri gustoću",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Spremi u staklenke",
      "anlatim": "Vruće slatko ulij u vruće staklenke, ostavljajući 1 cm do vrha. Obriši rubove, čvrsto zatvori poklopce, okreni naopako i ostavi da se ohladi.",
      "kontrol": "Jesu li rubovi staklenki čisti i poklopci čvrsto zatvoreni?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Pripremi staklenku",
      "anlatim": "Operi staklenku vrućom vodom i deterdžentom, prelij je kipućom vodom i ostavi da se osuši.",
-     "kontrol": "Je li staklenka čista i suha?"
+     "kontrol": "Je li staklenka čista i suha?",
+     "foto": true
     },
     {
      "baslik": "Nareži kupus",
      "anlatim": "Odvoji dva vanjska lista i sačuvaj ih za prekrivanje vrha. Kupus prereži na četiri dijela, odstrani korijen i nareži na trake širine 2-3 cm. Mrkvu nareži na kolutiće, a češnjak oguli.",
      "kontrol": "Je li korijen odstranjen i jesu li trake ujednačene?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pripremi salamuru",
      "anlatim": "U prokuhanu i ohlađenu vodu dodaj krupnu sol, ocat i šećer pa miješaj dok se sol ne otopi. Nemoj koristiti jodiranu sol jer omekšava zimnicu.",
-     "kontrol": "Je li se sol potpuno otopila?"
+     "kontrol": "Je li se sol potpuno otopila?",
+     "foto": true
     },
     {
      "baslik": "Napuni staklenku",
      "anlatim": "Slaži kupus, mrkvu, češnjak i ciklu u slojevima, čvrsto pritiskajući kako ne bi ostalo praznog prostora.",
      "kontrol": "Je li staklenka gusto napunjena i ima li praznog prostora?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ulij salamuru",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ostavi da fermentira",
      "anlatim": "Labavo zatvori poklopac. Ostavi staklenku 10-15 dana na tamnom mjestu pri temperaturi od 18 do 22 °C. Ako se prvih dana pojave plinovi, kratko otvori i zatvori poklopac. Kad postane kiselo, premjesti u hladnjak.",
      "kontrol": "Jesi li stavio/la staklenku na hladno i tamno mjesto?",
-     "hedef": "10-15 dana"
+     "hedef": "10-15 dana",
+     "foto": true
     }
    ],
    "guvenlik": [

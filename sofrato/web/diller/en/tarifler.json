@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook down the tomatoes",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the eggs",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -278,13 +281,15 @@
      "baslik": "Rinse the lentils",
      "anlatim": "Rinse the lentils in a fine-mesh strainer under running water until it runs clear. Check for any small pebbles or debris.",
      "kontrol": "Is the water running clear?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chop the vegetables",
      "anlatim": "Roughly chop the onion, carrot, and potato. Since you will blend them later, the exact shape doesn't matter, but keep them similar in size.",
      "kontrol": "Are the pieces roughly the same size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté the onion",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Simmer",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Blend until smooth",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Season and garnish",
      "anlatim": "Season with salt, black pepper, and ground cumin. If you like, sizzle some Aleppo-style chili flakes in melted butter and drizzle it over the top. Serve with fresh lemon wedges.",
-     "kontrol": "Have you tasted it? Does it have enough salt?"
+     "kontrol": "Have you tasted it? Does it have enough salt?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Preheat the oven",
      "anlatim": "Preheat the oven to 400 °F (200 °C), or 375 °F (190 °C) if convection. Line a baking sheet with parchment paper.",
      "kontrol": "Is the oven preheating, and is the baking sheet ready?",
-     "hedef": "400 °F (200 °C)"
+     "hedef": "400 °F (200 °C)",
+     "foto": true
     },
     {
      "baslik": "Prep the fish",
      "anlatim": "Rinse the bonito with cold water and pat thoroughly dry with paper towels. Season the flesh side with salt, black pepper, and dried oregano.",
      "kontrol": "Is the fish completely dry? Have the inner membranes and bloodline been cleaned?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Layer the vegetables",
      "anlatim": "Arrange the onion slices on the baking sheet and drizzle with olive oil. Place the fish on top, skin side down, and tuck the tomatoes and peppers around the fillets.",
      "kontrol": "Are the fillets placed without overlapping, with space between them?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
      "anlatim": "Place the baking sheet on the middle rack of the oven and bake for 20 minutes.",
      "kontrol": "Is the pan on the center rack?",
      "hedef": "20–25 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -548,7 +562,8 @@
     {
      "baslik": "Mix the dry ingredients",
      "anlatim": "Whisk together the flour, sugar, baking powder, and salt in a bowl.",
-     "kontrol": "Are there any lumps left?"
+     "kontrol": "Are there any lumps left?",
+     "foto": true
     },
     {
      "baslik": "Make the batter",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest the batter",
      "anlatim": "Let the batter rest for 5 minutes. Meanwhile, heat the skillet over medium-low heat.",
      "kontrol": "Is the skillet on the stove over medium-low heat?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Pour the first pancake",
@@ -584,7 +601,8 @@
      "baslik": "Cook the other side",
      "anlatim": "After flipping, cook for 1 minute more, then transfer to a plate. Repeat with the remaining batter.",
      "kontrol": "Are both sides golden brown?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -669,14 +687,16 @@
      "baslik": "Prep the cauliflower",
      "anlatim": "Remove the leaves and cut into florets. Halve any large florets so they are all roughly the same size. Rinse and drain.",
      "kontrol": "Are the pieces roughly the same size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté the onion",
      "anlatim": "Dice the onion. Sauté in olive oil over medium heat for 4–5 minutes until soft and translucent.",
      "kontrol": "Is the onion soft and translucent without burning?",
      "hedef": "4–5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook the tomato paste",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the vegetables",
      "anlatim": "Add the cauliflower and diced potato; stir-fry for 2 minutes. Add the salt, black pepper, and Aleppo-style chili flakes.",
      "kontrol": "Are the vegetables evenly coated with the tomato paste?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer on low",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Has the water reduced and the rice softened?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add the milk",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Simmer gently",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the sugar",
      "anlatim": "Stir in the sugar and cook for 5 more minutes, stirring continuously.",
-     "kontrol": "Has the sugar completely dissolved?"
+     "kontrol": "Has the sugar completely dissolved?",
+     "foto": true
     },
     {
      "baslik": "Thicken the pudding",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ladle into bowls",
      "anlatim": "Stir in the vanilla, then remove from the heat. Divide into dessert bowls, let cool to room temperature, then chill in the fridge. Serve dusted with cinnamon.",
-     "kontrol": "Show the bowls to the camera."
+     "kontrol": "Show the bowls to the camera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Boil the water",
      "anlatim": "Bring water to a boil in a large pot and salt it.",
      "kontrol": "Is the water at a rolling boil?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Whisk the sauce",
      "anlatim": "In a bowl, whisk together the egg yolks, whole egg, and most of the cheese. Add plenty of black pepper.",
      "kontrol": "Is it thick and smooth like a cream?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Crisp the beef",
      "anlatim": "Cut the smoked beef into strips. Place it in a cold skillet and cook over medium heat for 4-5 minutes until the fat renders and the edges get crispy. Turn off the heat.",
      "kontrol": "Are the edges crispy without burning?",
      "hedef": "4-5 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook the pasta",
      "anlatim": "Boil the spaghetti for 1 minute less than the package instructions. Reserve 1 cup of pasta water before draining.",
      "kontrol": "Did you reserve the pasta water?",
      "hedef": "package time - 1 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Toss the sauce",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -1035,13 +1070,15 @@
      "kontrol": "Is the surface of the meat completely dry?",
      "hedef": "at least 20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Heat the pan",
      "anlatim": "Heat the skillet thoroughly over high heat, then add the oil. It is ready when the oil shimmers and starts to smoke lightly.",
      "kontrol": "Is the oil shimmering with wisps of smoke?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sear the steak",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Baste with butter",
      "anlatim": "Reduce the heat to medium. Add the butter, garlic, and rosemary. Tilt the pan slightly and spoon the foaming butter over the steak for 1-2 minutes.",
      "kontrol": "Is the butter foaming without burning?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Check the temperature",
      "anlatim": "Insert the thermometer horizontally into the thickest part of the meat. Medium-rare is 52-55 °C (125-130 °F), medium is 57-60 °C (135-140 °F), and well-done is 63 °C (145 °F) and above. Remove from the pan once it reaches your desired temperature.",
      "kontrol": "What does the thermometer read?",
      "hedef": "desired °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rest and slice",
@@ -1073,7 +1113,8 @@
      "kontrol": "Show the cross-section to the camera.",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Cool the coffee",
      "anlatim": "Brew the coffee and let it cool completely. Hot coffee will make the cookies fall apart.",
-     "kontrol": "Has the coffee cooled down?"
+     "kontrol": "Has the coffee cooled down?",
+     "foto": true
     },
     {
      "baslik": "Whip the cream",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fold in the mascarpone",
      "anlatim": "In another bowl, mix the mascarpone and powdered sugar with a spatula until smooth. Gently fold in the whipped cream in two additions, taking care not to deflate it.",
      "kontrol": "Is the mixture smooth and airy?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dip the cookies",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Build the layers",
      "anlatim": "Spoon some cream over the cookies, then finish with another layer of ladyfingers and cream.",
      "kontrol": "Are the layers neat and even?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chill",
      "anlatim": "Chill in the refrigerator for at least 4 hours. Dust with cocoa powder through a fine-mesh sieve right before serving.",
-     "kontrol": "Show the glasses to the camera."
+     "kontrol": "Show the glasses to the camera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Preheat the oven to 170 °C (340 °F). Beat the eggs and sugar for 4-5 minutes until pale and frothy.",
      "kontrol": "Is the mixture pale and foamy?",
      "hedef": "4-5 mins, pale color",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Finish the cake batter",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bake the cake",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the custard",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soak the cake and pour the custard",
      "anlatim": "Keep the warm cake in the baking dish and spoon the cold milk evenly all over it. Immediately pour the hot custard over the top and smooth it with a spatula.",
      "kontrol": "Is the cake evenly soaked, and is the custard smooth on top?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Make the ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pour the ganache and chill",
@@ -1593,12 +1646,14 @@
      "baslik": "Cut and coat the chicken",
      "anlatim": "Cut the chicken into 2-3 cm (1-inch) cubes and pat dry with paper towels. Toss with salt, black pepper, and cornstarch until each piece is lightly and evenly coated.",
      "kontrol": "Is every piece lightly and evenly coated, with no dry clumps of starch left?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Make the sauce",
      "anlatim": "In a bowl, mix together the honey, soy sauce, vinegar, garlic, and water.",
-     "kontrol": "Has the honey dissolved, and is the sauce smooth and pourable?"
+     "kontrol": "Has the honey dissolved, and is the sauce smooth and pourable?",
+     "foto": true
     },
     {
      "baslik": "Sear the chicken",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Glaze with the sauce",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garnish and serve",
@@ -1733,7 +1791,8 @@
      "kontrol": "Is the rice tender without turning mushy?",
      "hedef": "10-12 mins",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Brown half of the meat",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knead the mixture",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Shape the patties",
      "anlatim": "Wet your hands and take egg-sized portions of the mixture. Shape them into slightly flattened, oval patties about 3/4 inch thick.",
      "kontrol": "Are the patties uniform in size and thickness?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dredge in flour and egg",
      "anlatim": "Whisk the remaining 2 eggs with a pinch of salt. Coat the patties first in flour, then dip them into the egg, letting any excess drip off.",
      "kontrol": "Is the coating thin and even?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fry the patties",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mix the dough",
      "anlatim": "Add the flour, salt, and 2 tablespoons of olive oil. Stir with a spoon until no dry flour remains. No kneading needed; the dough will be sticky and soft.",
      "kontrol": "Is there any dry flour left? Is the dough soft and sticky?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Let it rise",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Spread onto the pan",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dimple the dough",
      "anlatim": "Dip your fingertips in oil and press deep dimples all over the dough, right down to the bottom of the pan. Drizzle with the remaining oil, then sprinkle with nigella and sesame seeds.",
      "kontrol": "Are the dimples evenly distributed across the surface?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cool and slice",
@@ -1932,7 +2003,8 @@
      "kontrol": "Show the cut slice to the camera: is the crumb light and airy?",
      "hedef": "10 mins",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sauté the onion and pepper",
      "anlatim": "Heat the butter and oil in the pot. Sauté the diced onion for 4-5 minutes, then add the chopped peppers and cook for 2 more minutes.",
      "kontrol": "Are the onions translucent without burning?",
      "hedef": "4-5 mins",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook the pastes",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the beans and water",
      "anlatim": "Toss in the beans and stir to combine. Pour in the hot water; it should cover the beans by about an inch. Hold off on the salt for now, as it can keep the beans tough.",
      "kontrol": "Is the water about an inch above the beans?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer on low",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Season and finish",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Let it rest",
@@ -2163,26 +2241,30 @@
      "baslik": "Trim the green beans",
      "anlatim": "Trim the ends and pull away any tough strings. Snap or cut into 2-3 pieces, or slice in half lengthwise, then wash thoroughly.",
      "kontrol": "Are the ends trimmed and strings removed?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soften the onion",
      "anlatim": "In a pot with olive oil, sauté the half-moon-sliced onion for 3-4 minutes until softened without letting it brown.",
      "kontrol": "Is the onion softened without browning?",
      "hedef": "3-4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté the green beans",
      "anlatim": "Add the green beans and sauté for 3-4 minutes until their color turns vibrant green.",
      "kontrol": "Did the green beans turn bright green?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add the tomatoes",
      "anlatim": "Add the grated tomatoes, sugar, salt, and hot water. The water should come about halfway up the beans; no more is needed.",
      "kontrol": "Does the liquid come halfway up the beans?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer on low heat",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Let cool",
      "anlatim": "Turn off the heat once the beans are tender. Leave the pot covered and let them cool to room temperature. Olive oil dishes are best enjoyed warm or chilled.",
      "kontrol": "Are the beans tender but still holding their shape? Show the camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Make the marinade",
      "anlatim": "Preheat the oven to 400 °F (200 °C). In a large bowl, whisk together the olive oil, tomato paste, garlic, spices, and salt.",
-     "kontrol": "Is the sauce smooth and well blended?"
+     "kontrol": "Is the sauce smooth and well blended?",
+     "foto": true
     },
     {
      "baslik": "Coat the chicken",
      "anlatim": "Pat the drumsticks dry with paper towels, then toss them in half of the sauce to coat thoroughly.",
      "kontrol": "Is every drumstick coated in sauce?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chop the vegetables",
      "anlatim": "Cut the potatoes into wedges and roughly chop the onion and bell pepper. Toss them with the remaining sauce.",
      "kontrol": "Are the potato wedges cut into even thicknesses?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Arrange on the baking sheet",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Prepare the yogurt base",
      "anlatim": "Whisk the yogurt with minced garlic and a pinch of salt, then divide between two plates. Make sure the yogurt isn't ice-cold; it should be at room temperature.",
-     "kontrol": "Is the yogurt smooth and spread onto both plates?"
+     "kontrol": "Is the yogurt smooth and spread onto both plates?",
+     "foto": true
     },
     {
      "baslik": "Prepare the poaching water",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Crack the eggs into bowls",
      "anlatim": "Crack each egg into its own small bowl. Straining each egg through a fine-mesh sieve first will drain the watery white and help keep the egg neat and compact.",
      "kontrol": "Is the yolk intact, with no shell fragments?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Poach the eggs",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Drain and plate",
      "anlatim": "Lift the egg out with a slotted spoon, briefly touch the bottom to a paper towel to blot excess water, and place it gently over the yogurt.",
      "kontrol": "Did excess water drain off without pooling on the plate?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sizzle the butter",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knead the dough",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Let it rise",
@@ -2596,7 +2694,8 @@
      "kontrol": "Has the dough doubled in size?",
      "hedef": "doubled, 45–60 min",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Shape into balls",
@@ -2604,7 +2703,8 @@
      "kontrol": "Are the dough balls all the same size?",
      "hedef": "10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Heat the oil",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Shape and fry",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Drain and serve",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Heat the syrup",
      "anlatim": "In a small pot, heat the milk, water, and sugar until the sugar dissolves. Once it comes to a boil, turn the heat to the lowest setting to keep it warm.",
-     "kontrol": "Has the sugar dissolved, and is the syrup warm?"
+     "kontrol": "Has the sugar dissolved, and is the syrup warm?",
+     "foto": true
     },
     {
      "baslik": "Toast the pine nuts",
      "anlatim": "Melt the butter in a wide pot and toast the pine nuts for 1–2 minutes until lightly golden.",
      "kontrol": "Are the pine nuts lightly golden and not browned too dark?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toast the semolina",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pour in the syrup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Simmer until absorbed",
      "anlatim": "Cook, stirring continuously, for 2–3 minutes until the halva absorbs the syrup and pulls away from the sides of the pot. Turn off the heat.",
      "kontrol": "Does the halva pull away from the sides of the pot?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Let it rest",
@@ -2756,7 +2863,8 @@
      "kontrol": "Is the halva fluffy and separated? Show it to the camera.",
      "hedef": "10–15 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Prep the pan",
      "anlatim": "Preheat the oven to 425 °F (220 °C), top and bottom heat. Wet and crumple a sheet of parchment paper, squeeze out excess water, then press it into the pan, letting it overhang the rim by about 2 inches.",
      "kontrol": "Does the paper completely line the bottom and sides of the pan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Beat cheese and sugar",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add eggs one by one",
      "anlatim": "Add the eggs one at a time, mixing after each just until combined. Do not overmix or create foam.",
      "kontrol": "Is the batter smooth and free of foam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add cream and flour",
      "anlatim": "Pour in the cream. Sift in the flour and vanilla, then mix on low speed until combined. The batter will be thin and pourable.",
      "kontrol": "Is the batter smooth and fluid?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cool and rest",
      "anlatim": "Remove from the oven and cool completely in the pan to room temperature; the center will sink slightly, which is normal. Then chill in the refrigerator for at least 4 hours.",
      "kontrol": "Has the cheesecake cooled to room temperature? Show it to the camera.",
      "hedef": "1–2 hr at room temp, 4 hr in the fridge",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cool the custard",
      "anlatim": "Transfer the custard to a bowl and place it in an ice water bath. Stir occasionally to cool it completely in 15-20 minutes; warm custard will melt the cream.",
      "kontrol": "Has the custard cooled down completely?",
      "hedef": "15-20 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Whip the cream",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fold together",
      "anlatim": "Whisk the cooled custard until smooth. Gently fold in the whipped cream with a spatula in 2-3 additions without deflating it.",
      "kontrol": "Is the cream light, airy, and smooth?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Layer in glasses",
      "anlatim": "Crush the biscuits in a bag. Layer biscuits, cream, banana slices, and more cream alternately into serving glasses. Top with biscuit crumbs and banana slices.",
      "kontrol": "Are the layers neat? Show one glass to the camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chill",
      "anlatim": "Chill the glasses in the refrigerator for at least 2 hours, and serve cold.",
      "kontrol": "Did you put the glasses in the fridge?",
-     "hedef": "chill for at least 2 hours"
+     "hedef": "chill for at least 2 hours",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Are the eggplants peeled in zebra stripes and dried completely?",
      "hedef": "20 min in salted water",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fry the eggplants",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the filling",
      "anlatim": "In the other skillet, sauté the chopped onion for 3-4 minutes. Add the ground beef and cook for 5-6 minutes until the juices evaporate. Add the garlic, 2 peppers, 1 tablespoon tomato paste, diced tomato, salt, and black pepper; cook for 3-4 minutes. Stir in the parsley.",
      "kontrol": "Have the beef juices evaporated, and is the filling not watery?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stuff the eggplants",
      "anlatim": "Preheat the oven to 375°F (190°C). Arrange the eggplants in the baking dish, slit them lengthwise down the center, and open them up gently with a spoon to make little boats. Fill with the meat mixture, then top with tomato slices and peppers.",
      "kontrol": "Are the eggplants shaped like little boats, and is the filling evenly divided?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add sauce and bake",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest",
      "anlatim": "Remove from the oven and let rest for 10 minutes. Serve with rice pilaf and cacık.",
      "kontrol": "Show the baking dish to the camera.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Onion, tomato paste, and tomato",
      "anlatim": "Add the chopped onion and pepper, then sauté for 4-5 minutes. Cook the tomato paste for 1 minute, then add the grated tomato.",
      "kontrol": "Are the onions softened, and is the tomato paste fragrant?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer the meat",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Roast the eggplants",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Clean the eggplant",
      "anlatim": "Let the eggplants steam in a covered bowl for 5 minutes, then peel off the skins. Place the flesh in lemon water to prevent browning. Then squeeze out excess liquid thoroughly and chop finely with a knife.",
      "kontrol": "Are all skin pieces removed, and is excess water squeezed out?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Make the eggplant purée",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Plate and serve",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest and make the filling",
      "anlatim": "Wrap the dough in plastic wrap and let it rest for 30 minutes. Meanwhile, knead the ground beef with the onion, salt, and black pepper.",
      "kontrol": "Is the filling well mixed?",
      "hedef": "30 min",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Roll out the dough",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cut and fill",
      "anlatim": "Cut the dough into 2x2 cm squares. Place a tiny dot of filling—smaller than a chickpea—in the center of each square.",
      "kontrol": "Are the squares even, and is the amount of filling just right?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pinch shut",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Boil",
@@ -3511,7 +3648,8 @@
      "kontrol": "Taste one mantı: is the dough tender and the filling cooked through?",
      "hedef": "8-10 min",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauce and serve",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stir in the bulgur",
      "anlatim": "Turn off the heat. Stir the bulgur into the hot lentils, cover with the lid, and let it steam for 20 minutes.",
      "kontrol": "Is the bulgur thoroughly mixed into the lentils?",
      "hedef": "20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Sauté the onion",
      "anlatim": "Sauté the finely chopped onion in olive oil for 5–6 minutes until soft and lightly golden. Add the tomato and pepper pastes, and cook for another 1–2 minutes.",
      "kontrol": "Is the onion softened and the pastes well blended with the oil?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Knead the mixture",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Shape",
      "anlatim": "Moisten your hands with water. Grab walnut-sized portions and squeeze firmly in your palm to create oblong patties with distinct finger impressions.",
      "kontrol": "Are the patties all about the same size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Keep the broth hot",
      "anlatim": "Bring the vegetable broth to a simmer in a small saucepan, then keep it hot over the lowest heat.",
-     "kontrol": "Is the broth hot and gently steaming?"
+     "kontrol": "Is the broth hot and gently steaming?",
+     "foto": true
     },
     {
      "baslik": "Sauté the mushrooms",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the onion and toast the rice",
      "anlatim": "In the same skillet, soften the finely chopped onion in 1 tablespoon of butter for 3 minutes, then add the garlic. Stir in the rice and toast for 1–2 minutes until glossy and translucent around the edges.",
      "kontrol": "Are the rice grains glossy with translucent edges?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Deglaze with wine",
      "anlatim": "Pour in the wine and stir until completely absorbed and evaporated. If not using wine, simply skip this step.",
-     "kontrol": "Has the wine completely cooked off?"
+     "kontrol": "Has the wine completely cooked off?",
+     "foto": true
     },
     {
      "baslik": "Add broth ladle by ladle",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check the texture",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Finish with butter and parmesan",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mix the sauce",
      "anlatim": "Whisk together the tamarind, fish sauce, sugar, red pepper flakes, and 2 tablespoons of water until the sugar completely dissolves.",
-     "kontrol": "Has the sugar dissolved? Is the flavor balanced between sweet, sour, and salty?"
+     "kontrol": "Has the sugar dissolved? Is the flavor balanced between sweet, sour, and salty?",
+     "foto": true
     },
     {
      "baslik": "Sauté the chicken",
      "anlatim": "Heat the pan well over high heat and add 2 tablespoons of oil. Stir-fry the thinly sliced chicken for 4-5 minutes. Toss in the garlic for the final 30 seconds.",
      "kontrol": "Has the chicken turned completely white on all sides?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook the eggs",
      "anlatim": "Push the chicken to the side. Pour 1 tablespoon of oil into the cleared space and crack in the eggs. Let them sit for 30 seconds, then scramble until just set.",
      "kontrol": "Are the eggs scrambled and set?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add noodles and sauce",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Garnish and serve",
@@ -4119,7 +4273,8 @@
      "kontrol": "Is the chicken evenly coated with the marinade?",
      "hedef": "at least 30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sear the chicken",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sauté aromatics",
      "anlatim": "Add 2 tablespoons of oil to the same skillet. Sauté the finely chopped onion for 6-8 minutes until deep golden brown. Stir in the garlic and ginger and cook for 1 minute.",
      "kontrol": "Is the onion deep golden, and is the garlic protected from burning?",
      "hedef": "6-8 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer the sauce",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Simmer the chicken in sauce",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -4262,7 +4421,8 @@
      "baslik": "Dry the fish",
      "anlatim": "Gently scrape the back of a knife across the skin to remove excess moisture. Pat both sides of the fillet thoroughly dry with paper towels. Score the skin lightly in 3-4 places, taking care not to cut into the flesh. Season with salt.",
      "kontrol": "Is the skin bone dry, and are the cuts only through the skin?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reduce the sauce base",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mount with butter",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Heat the skillet",
      "anlatim": "Heat the skillet over medium-high heat and add the oil. It is ready when the oil begins to shimmer.",
      "kontrol": "Is the oil shimmering?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook skin-side down",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Flip and finish",
      "anlatim": "Flip and sear the flesh side for 30-60 seconds. The thickest part should reach 140-145 °F (60-63 °C); the fish will turn fully opaque and flake easily with a fork.",
      "kontrol": "Is the fish opaque and flaking easily with a fork?",
      "hedef": "140-145 °F (60-63 °C)",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Plate",
@@ -4406,7 +4571,8 @@
      "kontrol": "Are the cuts only in the skin without piercing the meat?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Render the skin in a cold skillet",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the meat side",
      "anlatim": "Flip and cook the meat side for 2–3 minutes. Insert a thermometer sideways into the thickest part: 130–135 °F (54–57 °C) for medium-rare pink, 150 °F (65 °C) and above for well-done.",
      "kontrol": "What does the thermometer read?",
      "hedef": "desired °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rest",
      "anlatim": "Transfer the duck to a plate skin-side up and let rest for 8 minutes.",
      "kontrol": "Is the duck resting?",
      "hedef": "8 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Make the orange sauce",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Slice and plate",
@@ -4552,7 +4722,8 @@
      "baslik": "Prep the ramekins",
      "anlatim": "Preheat the oven to 400 °F (200 °C). Grease the ramekins with butter, coat with cocoa powder, and tap out the excess.",
      "kontrol": "Are the ramekins completely coated with butter and cocoa powder?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Melt the chocolate",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Whisk the eggs and sugar",
      "anlatim": "Whisk the whole eggs, yolks, sugar, and salt for 3–4 minutes until pale and fluffy.",
      "kontrol": "Is the mixture pale and voluminous?",
      "hedef": "3–4 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Combine",
      "anlatim": "Pour the lukewarm chocolate into the egg mixture. Sift in the flour and gently fold together without deflating. Fill the ramekins three-quarters full.",
      "kontrol": "Is the batter smooth and are the ramekins evenly filled?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Unmold",
      "anlatim": "Let rest for 1 minute. Run a knife around the edges, place a plate on top, and invert. Serve immediately with ice cream.",
      "kontrol": "Did the cake unmold intact? Cut open the center to show the molten core.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Proof",
      "anlatim": "Cover in an oiled bowl and let rise in a warm spot for 60–90 minutes until doubled in size.",
      "kontrol": "Has the dough doubled in size?",
      "hedef": "60–90 min",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Make the sauce",
      "anlatim": "Mix the tomatoes with grated garlic, salt, oregano, and 1 tablespoon of olive oil. No cooking needed.",
-     "kontrol": "Is the sauce watery? Drain any excess liquid if necessary."
+     "kontrol": "Is the sauce watery? Drain any excess liquid if necessary.",
+     "foto": true
     },
     {
      "baslik": "Preheat oven and prep dough",
      "anlatim": "Set the oven to its highest setting (480–525 °F / 250–275 °C) and heat the baking sheet inside for 20–30 minutes. Meanwhile, divide the dough into two balls and let rest for 15 minutes.",
      "kontrol": "Have the oven and baking sheet been heating for at least 20 minutes?",
      "hedef": "250–275 °C, 20–30 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Stretch the dough",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the toppings",
      "anlatim": "Transfer the dough onto floured parchment paper. Spread 3–4 tablespoons of sauce thinly, then tear and scatter the mozzarella. Keep it light: too many toppings will make the pizza soggy.",
      "kontrol": "Is the sauce spread thinly without reaching the outer edge? Are the toppings kept light?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Has foam formed on the surface?",
      "hedef": "5 min",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Knead the dough",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Let it rise",
      "anlatim": "Cover it and let it rest in a warm spot for 40-50 minutes until it doubles in size.",
      "kontrol": "Has the dough doubled in size?",
      "hedef": "40-50 min",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Prepare the filling",
      "anlatim": "Mash the cheese with a fork and mix it with finely chopped parsley.",
-     "kontrol": "Is the filling ready?"
+     "kontrol": "Is the filling ready?",
+     "foto": true
     },
     {
      "baslik": "Shape the pastries",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest and brush the tops",
@@ -4899,7 +5087,8 @@
      "kontrol": "Have the poğaçalar puffed up slightly, and are the tops evenly brushed?",
      "hedef": "15-20 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -4907,7 +5096,8 @@
      "kontrol": "Are the tops golden and the bottoms nicely browned?",
      "hedef": "20-25 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Knead the dough",
      "anlatim": "Mix the dough ingredients together and knead for 6-8 minutes until smooth and soft.",
      "kontrol": "Is the dough smooth and soft?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Portion and rest",
@@ -5061,7 +5252,8 @@
      "kontrol": "Are the dough balls equal in size?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Prepare the topping",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Preheat the oven",
      "anlatim": "Set the oven to its highest setting (250-275 °C / 480-525 °F) and heat the baking sheet inside for 20 minutes.",
      "kontrol": "Are the oven and baking sheet heating up?",
      "hedef": "250-275 °C, 20 min",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Roll out the dough",
      "anlatim": "On a floured work surface, roll out a dough ball with a rolling pin into a 2 mm thin, 25 cm oval.",
      "kontrol": "Is the dough thin and even all over?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Spread the topping",
      "anlatim": "Transfer the dough onto a piece of parchment paper. Using wet hands or the back of a spoon, thinly spread 2-3 tablespoons of topping all the way to the edges.",
      "kontrol": "Is the topping spread thinly and evenly right to the edges?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bake",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Boil the water",
      "anlatim": "Bring a large pot of water to a rolling boil and season generously with salt.",
      "kontrol": "Is the water boiling vigorously?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook the pasta",
      "anlatim": "Boil the spaghetti for 2 minutes less than the package instructions. Before draining, reserve 1 cup of pasta water.",
      "kontrol": "Did you reserve the pasta water?",
      "hedef": "package time - 2 min",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Gently cook the garlic in oil",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulsify the sauce",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -5302,7 +5503,8 @@
      "baslik": "Chop the chicken",
      "anlatim": "Cut the chicken into bite-sized cubes and pat dry with paper towels.",
      "kontrol": "Are the pieces evenly sized?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sear the chicken",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Add the vegetables",
      "anlatim": "Turn the heat down to medium. Add the half-moon sliced onion and peppers, then stir for 4–5 minutes until softened. Stir in the garlic.",
      "kontrol": "Have the onion and peppers softened?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add the tomato",
      "anlatim": "Add the diced tomato, butter, and seasonings. Cook for 5–6 minutes until the tomatoes break down and the sauce thickens.",
      "kontrol": "Has the sauce thickened?",
      "hedef": "5–6 min",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -5445,19 +5651,22 @@
      "baslik": "Smash the cucumbers",
      "anlatim": "Lightly crush the cucumbers using the flat side of a knife or a rolling pin until cracked, then cut into bite-sized pieces. The craggy edges help hold the dressing better.",
      "kontrol": "Are the cucumbers cracked and cut into uniform pieces?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Drain excess water",
      "anlatim": "Toss with salt, let sit in a colander for 5 minutes, and discard the drained liquid.",
      "kontrol": "Did the cucumbers release their liquid?",
      "hedef": "5 min",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Mix the dressing",
      "anlatim": "In a bowl, whisk together the minced garlic, soy sauce, vinegar, sesame oil, sugar, and chili flakes.",
-     "kontrol": "Has the sugar dissolved?"
+     "kontrol": "Has the sugar dissolved?",
+     "foto": true
     },
     {
      "baslik": "Toss and serve",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Knead",
      "anlatim": "Add the olive oil, pomegranate molasses, lemon juice, salt, and spices. Knead for 3–4 minutes so the paste coats every single grain evenly.",
      "kontrol": "Is the bulgur an even, uniform color throughout?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chop the herbs and vegetables",
      "anlatim": "Finely chop the scallions, parsley, and fresh mint. Finely dice the tomato and cucumber.",
      "kontrol": "Are the herbs finely chopped?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mix and taste",
      "anlatim": "Add everything to the bulgur and gently toss together. Taste and adjust the tanginess and salt as needed.",
-     "kontrol": "Did you taste it? Are the tartness and salt just right?"
+     "kontrol": "Did you taste it? Are the tartness and salt just right?",
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -5736,13 +5949,15 @@
      "baslik": "Dry the chickpeas",
      "anlatim": "Preheat the oven to 210 °C. Drain the chickpeas and pat them thoroughly dry with paper towels; crispiness depends on this. Discard any loose skins.",
      "kontrol": "Are the chickpeas bone dry?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Chop the vegetables",
      "anlatim": "Cut the potatoes and carrots into 2 cm cubes, slice the onion into thick wedges, and cut the zucchini into half-moons. Keep the harder vegetables slightly smaller.",
      "kontrol": "Are the pieces roughly the same size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Season and spread",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Roast",
@@ -5759,7 +5975,8 @@
      "kontrol": "Are the edges browned and are the potatoes tender?",
      "hedef": "30-35 min, toss halfway",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Make the tahini sauce",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Serve",
@@ -5867,13 +6085,15 @@
      "baslik": "Prep the broccoli",
      "anlatim": "Cut the broccoli into florets. Peel the tough outer skin of the stem and chop the tender core; it goes right into the soup too.",
      "kontrol": "Is the stem peeled, and are the pieces roughly the same size?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soften the onion",
      "anlatim": "Heat the butter and olive oil in the pot and cook the chopped onion for 4 minutes until softened without letting it brown. Add the diced potato and sauté for 1 minute.",
      "kontrol": "Has the onion turned translucent?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer",
@@ -5881,7 +6101,8 @@
      "kontrol": "Can a knife easily pierce the broccoli stem, and is the color still bright green?",
      "hedef": "12-15 min",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blend",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Season and finish",
      "anlatim": "Season with salt, black pepper, and nutmeg. Warm gently for 2 minutes without letting it boil, or the milk may curdle. Serve with lemon wedges.",
-     "kontrol": "Did you taste it? Is the salt level just right?"
+     "kontrol": "Did you taste it? Is the salt level just right?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Is the skin completely dry?",
      "hedef": "30 min",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mix the herb butter",
      "anlatim": "Mix the softened butter with the minced garlic, chopped herbs, lemon zest, paprika, and a pinch of salt.",
-     "kontrol": "Is the butter soft and thoroughly blended?"
+     "kontrol": "Is the butter soft and thoroughly blended?",
+     "foto": true
     },
     {
      "baslik": "Rub under the skin",
      "anlatim": "Gently separate the breast skin from the meat with your fingers, taking care not to tear it. Rub half of the butter under the skin and spread the rest all over the outside. Season generously all over with salt and pepper. Halve the lemon and place it inside the cavity, then tie the legs together with kitchen twine.",
      "kontrol": "Is the skin intact, and is the butter evenly distributed?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Set up the pan",
      "anlatim": "Preheat the oven to 200 °C. Toss the potatoes and onion with olive oil and salt, and spread them across the roasting pan. Place the chicken breast-side up in the center. Pour the hot water into the bottom of the pan.",
      "kontrol": "Is the chicken resting centered on top of the vegetables?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Roast",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Check for doneness",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest and carve",
@@ -6056,7 +6285,8 @@
      "kontrol": "Show the sliced breast to the camera: is it juicy?",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Is the rinse water running clear?",
      "hedef": "20 min",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toast the pine nuts",
      "anlatim": "Heat the butter and oil in a pot, then toast the pine nuts for 1–2 minutes until lightly golden.",
      "kontrol": "Are the pine nuts lightly golden without burning?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté the onion",
      "anlatim": "Add the finely chopped onion and sauté for 5 minutes until soft and translucent.",
      "kontrol": "Is the onion soft and translucent?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sauté the rice",
      "anlatim": "Add the drained rice. Sauté for 3–4 minutes until the grains turn translucent and separate easily.",
      "kontrol": "Are the grains translucent and no longer sticking together?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Add the spices and liquid",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rest and fluff",
@@ -6203,7 +6438,8 @@
      "kontrol": "Are the rice grains fluffy and separate? Show the camera.",
      "hedef": "15 min",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cook the filling",
      "anlatim": "In half of the olive oil, toast the pine nuts for 1 minute, then add the finely chopped onions and sauté for 8–10 minutes until softened. Add the rinsed rice and stir for 3 minutes. Stir in the currants, spices, sugar, salt, and 1 cup of hot water; simmer over low heat for 8–10 minutes until the liquid is absorbed. Remove from the heat, fold in the chopped fresh herbs, and let cool to lukewarm.",
      "kontrol": "Has the rice absorbed the liquid while remaining parboiled (al dente)?",
      "hedef": "parboiled",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Roll the leaves",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Arrange in the pot",
      "anlatim": "Line the bottom of the pot with any torn leaves. Arrange the rolls snugly in concentric circles, seam side down. Drizzle with the remaining olive oil and lemon juice, then top with the lemon slices.",
      "kontrol": "Are the rolls packed snugly with their seams facing down?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cool",
      "anlatim": "Remove from the heat and let them cool completely in the pot with the plate still on top. Serve cold.",
      "kontrol": "Arrange the rolls on a serving platter and show the camera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Prep the quince",
      "anlatim": "Rub off the fuzz from the quinces and wash them. Peel, core, and tie the seeds into a piece of cheesecloth. Julienne the quince into matchstick-thin strips or coarsely grate. Place in water with a splash of lemon juice to prevent browning.",
      "kontrol": "Are the quince pieces thin and uniformly cut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Boil with sugar",
      "anlatim": "Transfer the drained quince, water, sugar, and the cheesecloth pouch of seeds to a wide pot. Stir over medium heat until the sugar dissolves. Once it comes to a boil, skim off any foam from the surface.",
      "kontrol": "Has the sugar dissolved, and have you skimmed off the foam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Simmer gently",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sterilize the jars",
      "anlatim": "While the jam is simmering, wash the jars with hot soapy water. Place them wet in a 250 °F (120 °C) oven for 15 minutes; boil the lids in water for 5 minutes.",
      "kontrol": "Are the jars fully sterilized?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Check the set",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jar and seal",
      "anlatim": "Ladle the hot jam into hot jars, leaving 1/2 inch (1 cm) of headspace. Wipe the rims clean with a clean cloth, seal tightly with the lids, turn upside down, and let cool completely.",
      "kontrol": "Are the jar rims clean and the lids tightly sealed?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Slice the oranges",
      "anlatim": "Scrub the oranges in warm water with a brush. Without peeling, cut into quarters and slice into thin strips. Tie the seeds inside a cheesecloth.",
      "kontrol": "Are the slices thin and the seeds set aside?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Debitter the peels",
@@ -6545,7 +6794,8 @@
      "kontrol": "Did you change the water three times, and are the peels tender?",
      "hedef": "3 times 10 min",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cook with sugar",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Prep the jars",
      "anlatim": "While the marmalade cooks, wash the jars with hot soapy water. Place them wet into a 120 °C oven for 15 minutes; boil the lids for 5 minutes.",
      "kontrol": "Are the jars sterilized?",
      "hedef": "15 min",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Check the set",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Jar the marmalade",
      "anlatim": "Ladle the hot marmalade into hot jars, leaving 1 cm of headspace. Wipe the rims clean, seal tightly with lids, and turn upside down to cool.",
      "kontrol": "Are the jar rims clean and the lids on tight?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Prep the jar",
      "anlatim": "Wash the jar with hot soapy water, rinse with boiling water, and let it dry completely.",
-     "kontrol": "Is the jar clean and dry?"
+     "kontrol": "Is the jar clean and dry?",
+     "foto": true
     },
     {
      "baslik": "Chop the cabbage",
      "anlatim": "Set aside two outer leaves to cover the top later. Quarter the cabbage, remove the core, and slice into 2-3 cm wide strips. Slice the carrot into rounds and peel the garlic cloves.",
      "kontrol": "Is the core removed and are the strips even?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Make the brine",
      "anlatim": "Stir the rock salt, vinegar, and sugar into the boiled and cooled water until the salt completely dissolves. Never use iodized salt; it will make the pickles soft.",
-     "kontrol": "Has the salt fully dissolved?"
+     "kontrol": "Has the salt fully dissolved?",
+     "foto": true
     },
     {
      "baslik": "Pack the jar",
      "anlatim": "Pack the cabbage, carrot, garlic, and beetroot into the jar in layers, pressing down firmly so no air pockets remain.",
      "kontrol": "Is the jar tightly packed with no gaps?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pour the brine",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Let it ferment",
      "anlatim": "Close the lid loosely. Store in a dark place at 18-22 °C for 10-15 days. If gas builds up in the first few days, burp the jar briefly. Transfer to the fridge once it develops a tangy flavor.",
      "kontrol": "Did you place the jar in a cool, dark spot?",
-     "hedef": "10-15 days"
+     "hedef": "10-15 days",
+     "foto": true
     }
    ],
    "guvenlik": [

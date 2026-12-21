@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pomidoru bişir",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yumurtaları əlavə et",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -278,13 +281,15 @@
      "baslik": "Mərciməyi yu",
      "anlatim": "Mərciməyi aşsüzəndə, suyu şəffaflaşana qədər yu. Arasında daş olub-olmadığını yoxla.",
      "kontrol": "Su şəffaflaşdımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tərəvəzləri doğra",
      "anlatim": "Soğanı, yerkökünü və kartofu iricə doğra. Blenderdən keçəcəyi üçün forması vacib deyil, ölçüləri bir-birinə yaxın olsun.",
      "kontrol": "Hissələr təxminən eyni ölçüdədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soğanı qovur",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Vam odda bişir",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Blenderdən keçir",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dadını tənzimlə",
      "anlatim": "Duz, qara istiot və zirə ilə dadını tənzimlə. İstəsən tavada kərə yağında pul bibər qızdırıb üzərinə gəzdir. Limonla süfrəyə ver.",
-     "kontrol": "Dadına baxdınmı, duzu kifayətdirmi?"
+     "kontrol": "Dadına baxdınmı, duzu kifayətdirmi?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Sobanı qızdır",
      "anlatim": "Sobanı 200 °C-yə tənzimlə, ventilyatorludursa 190 °C. Siniyə yağlı kağız sər.",
      "kontrol": "Sobanı yandırdınmı, sini hazırdırmı?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Balığı hazırla",
      "anlatim": "Palamutları soyuq su ilə yu, kağız dəsmalla yaxşıca qurut. İç hissəsini duzla, qara istiot və kəklikotu səp.",
      "kontrol": "Balıq qurudurmu? Daxili pərdəsi və qanı təmizlənibmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tərəvəz yatağını hazırla",
      "anlatim": "Soğanları siniyə düz, üzərinə zeytun yağı gəzdir. Balıqları dərisi altda qalacaq şəkildə üzərinə qoy, aralarına pomidor və bibər yerləşdir.",
      "kontrol": "Balıqlar üst-üstə düşmür ki, aralarında boşluq varmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sobada bişir",
      "anlatim": "Sinini sobanın orta rəfinə qoy və 20 dəqiqə bişir.",
      "kontrol": "Sini orta rəfdədirmi?",
      "hedef": "20-25 dəq",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Bişməyini yoxla",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -548,7 +562,8 @@
     {
      "baslik": "Quru ərzaqları qarışdır",
      "anlatim": "Unu, şəkər tozunu, qabartma tozunu və duzu qabda qarışdır.",
-     "kontrol": "Düyün qalmadı ki?"
+     "kontrol": "Düyün qalmadı ki?",
+     "foto": true
     },
     {
      "baslik": "Xəmiri hazırla",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xəmiri dincəlt",
      "anlatim": "Xəmiri 5 dəqiqə dincəlt. Bu vaxtda tavanı orta-zəif odda qızdır.",
      "kontrol": "Tava ocaqdadır, od orta-zəifdir?",
      "hedef": "5 dəq",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "İlk pankeyki tök",
@@ -584,7 +601,8 @@
      "baslik": "O biri üzünü bişir",
      "anlatim": "Çevirdikdən sonra 1 dəqiqə daha bişir, boşqaba qoy. Qalan xəmirlə də eyni şəkildə davam et.",
      "kontrol": "Hər iki üzü də qızılı rəngdədir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -669,14 +687,16 @@
      "baslik": "Gül kələmini təmizlə",
      "anlatim": "Yarpaqlarını ayır, qönçələrinə böl. Böyük qönçələri ikiyə böl, hamısı təxminən eyni boyda olsun. Yu və suyunu süz.",
      "kontrol": "Tikələr eyni boydadır?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soğanı qovur",
      "anlatim": "Soğanı kubik doğra. Qazanda zeytun yağında orta odda 4-5 dəqiqə, rəngi dönənə qədər qovur.",
      "kontrol": "Soğan qızardı? Yanmır ki?",
      "hedef": "4-5 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tomat pastasını qovur",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tərəvəzləri əlavə et",
      "anlatim": "Gül kələmini və kubik doğranmış kartofu əlavə et, 2 dəqiqə qarışdıraraq qovur. Duz, qara istiot və pul bibəri əlavə et.",
      "kontrol": "Tərəvəzlər tomatla yaxşıca qarışdı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zəif odda bişir",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bişməsini yoxla",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Su çəkildi? Düyü yumşaldı?",
      "hedef": "10 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Südü əlavə et",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Zəif odda bişir",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Şəkər tozunu əlavə et",
      "anlatim": "Şəkər tozunu əlavə et və qarışdıraraq 5 dəqiqə daha bişir.",
-     "kontrol": "Şəkər tozu əridi?"
+     "kontrol": "Şəkər tozu əridi?",
+     "foto": true
     },
     {
      "baslik": "Qatılıq ver",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kasalara bölüşdür",
      "anlatim": "Vanilini əlavə et, ocaqdan götür. Kasalara bölüşdür, otaq temperaturunda soyut, sonra soyuducuya qoy. Darçınla süfrəyə ver.",
-     "kontrol": "Kasaları kameraya göstər."
+     "kontrol": "Kasaları kameraya göstər.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Suyu qaynat",
      "anlatim": "Böyük qazanda suyu qaynat və duzla.",
      "kontrol": "Su qaynaya-qaynamı qaynayır?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousu çal",
      "anlatim": "Kasada yumurta sarılarını, bütöv yumurtanı və pendirin çoxunu çal. Bol qara istiot əlavə et.",
      "kontrol": "Qatı və hamar bir qaymaq kimidir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Əti qızart",
      "anlatim": "Hisə verilmiş əti zolaq şəklində doğra. Soyuq tavaya qoy, orta odda yağı çıxıb kənarları qıtırlaşana qədər 4-5 dəqiqə bişir. Ocağı söndür.",
      "kontrol": "Kənarları qıtırlaşıb, yanmayıb ki?",
      "hedef": "4-5 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Makaronu bişir",
      "anlatim": "Spagettini qablaşdırmadakı vaxtdan 1 dəqiqə az bişir. Süzməzdən əvvəl 1 stəkan makaron suyu ayır.",
      "kontrol": "Makaron suyunu ayırdın?",
      "hedef": "paket vaxtı - 1 dəq",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Sousu bağla",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -1035,13 +1070,15 @@
      "kontrol": "Ətlərin səthi qurudur?",
      "hedef": "ən azı 20 dəq",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tavanı qızdır",
      "anlatim": "Tavanı yüksək odda yaxşıca qızdır, yağı əlavə et. Yağ dalğalanıb yüngülcə tüstülənəndə hazırdır.",
      "kontrol": "Yağ dalğalanır, yüngül tüstü var?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Əti möhürlə",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kərə yağı ilə islat",
      "anlatim": "Odu orta səviyyəyə endir. Kərə yağı, sarımsaq və rozmarini əlavə et. Tavanı bir az əy, köpüklənən kərə yağını qaşıqla 1-2 dəqiqə ətin üzərinə gəzdir.",
      "kontrol": "Kərə yağı köpüklənir, amma yanmır?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dərəcəsini ölç",
      "anlatim": "Termometri ətin ən qalın yerinə yandan batır. Az-orta bişmiş 52-55 °C, orta bişmiş 57-60 °C, tam bişmiş 63 °C və daha yuxarı. İstədiyin dərəcəyə çatanda tavadan çıxar.",
      "kontrol": "Termometr neçə dərəcə göstərir?",
      "hedef": "istənilən °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dincəlt və dilimlə",
@@ -1073,7 +1113,8 @@
      "kontrol": "Kəsilmiş hissəni kameraya göstər.",
      "hedef": "5 dəq",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Qəhvəni soyut",
      "anlatim": "Qəhvəni hazırla və tamamilə soyut. İsti qəhvə peçenyeni dağıdır.",
-     "kontrol": "Qəhvə soyudumu?"
+     "kontrol": "Qəhvə soyudumu?",
+     "foto": true
     },
     {
      "baslik": "Qaymağı çal",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Maskarponeni qat",
      "anlatim": "Başqa bir kasada maskarpone ilə şəkər kirşanını spatula ilə hamar olana qədər qarışdır. Çalınmış qaymağı iki dəfəyə, söndürmədən qat.",
      "kontrol": "Qarışıq hamar və yüngüldür?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Peçenyeləri islat",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Qatları yığ",
      "anlatim": "Üstünə krem qoy, daha bir qat peçenye və krem ilə tamamla.",
      "kontrol": "Qatlar səliqəlidir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dincəlt",
      "anlatim": "Soyuducuda ən azı 4 saat saxla. Süfrəyə verməzdən əvvəl kakaonu süzgəclə üzərinə səp.",
-     "kontrol": "Qədəhləri kameraya göstər."
+     "kontrol": "Qədəhləri kameraya göstər.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Sobanı 170 °C-yə qədər qızdır. Yumurtaları və şəkəri rəngi açılıb köpük-köpük olana qədər 4-5 dəqiqə çırp.",
      "kontrol": "Qarışıq açıq rəngli və köpüklüdürmü?",
      "hedef": "4-5 dəq, açıq rəng",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Biskvit xəmirini tamamla",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Biskviti bişir",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Südlü kremi bişir",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Biskviti islat və kremi tök",
      "anlatim": "İlıq biskviti borcamda saxla, üstünə soyuq südü qaşıqla bərabər gəzdir. İsti kremi dərhal üstünə töküb spatulayla hamarla.",
      "kontrol": "Biskvit hər tərəfdən islandımı, krem hamardırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Qanajı hazırla",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Qanajı tök və dincəlt",
@@ -1593,12 +1646,14 @@
      "baslik": "Toyuğu doğra və qatla",
      "anlatim": "Toyuğu 2-3 sm ölçüdə kub şəklində doğra, mətbəx kağızı ilə qurut. Duz, istiot və nişasta ilə hər bir tikə nazik təbəqə ilə örtülənə qədər qarışdır.",
      "kontrol": "Hər tikə nazik və bərabər örtüldümü, quru nişasta topası qaldımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousu hazırla",
      "anlatim": "Qasada bal, soya sousu, sirkə, sarımsaq və suyu qarışdır.",
-     "kontrol": "Bal əridimi, sous axıcıdırmı?"
+     "kontrol": "Bal əridimi, sous axıcıdırmı?",
+     "foto": true
     },
     {
      "baslik": "Toyuğu qızart",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bişməsini yoxla",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sousla parıldat",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Küncütlə servis et",
@@ -1733,7 +1791,8 @@
      "kontrol": "Düyü yumşaldı, amma lapa olmadı ki?",
      "hedef": "10-12 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Qiymənin yarısını qovur",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "İçliyi yoğur",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Forma ver",
      "anlatim": "Əlini islat, yumurta böyüklüyündə hissələr götür. Oval və bir qədər yastı, təxminən 2 sm qalınlığında forma ver.",
      "kontrol": "Küftələr eyni ölçüdə və eyni qalınlıqdadırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Una və yumurtaya batır",
      "anlatim": "Qalan 2 yumurtanı bir çimdik duzla çal. Küftələri əvvəlcə una, sonra yumurtaya batır, artığını süzdür.",
      "kontrol": "Üzləmə nazik və bərabərdirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Qızart",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bişməsini yoxla",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xəmiri qarışdır",
      "anlatim": "Un, duz və 2 qaşıq zeytun yağını əlavə et. Qaşıqla quru un qalmayana qədər qarışdır. Yoğurmaq lazım deyil; xəmir yapışqan və yumşaq olacaq.",
      "kontrol": "Quru un qaldımı? Xəmir yapışqan və yumşaqdırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Mayalandır",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tavaya yay",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Barmaqla batıqlar aç",
      "anlatim": "Barmaq uclarını yağa batır, xəmirin hər tərəfinə dibinə qədər batıqlar aç. Qalan yağı gəzdir, çörəkotu və küncüt səp.",
      "kontrol": "Batıqlar səthə bərabər paylandımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soyut və kəs",
@@ -1932,7 +2003,8 @@
      "kontrol": "Kəsiyini kameraya göstər: içi məsaməlidirmi?",
      "hedef": "10 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soğan və bibəri qovur",
      "anlatim": "Qazanda yağları qızdır. Kub şəklində doğranmış soğanı 4-5 dəqiqə qovur, doğranmış bibərləri əlavə edib 2 dəqiqə daha çevir.",
      "kontrol": "Soğan şəffaflaşdımı, yanmır ki?",
      "hedef": "4-5 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tomat pastalarını qovur",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Lobyanı və suyu əlavə et",
      "anlatim": "Lobyanı əlavə edib qarışdır. İsti suyu tök; su lobyanın üzərinə iki barmaq çıxmalıdır. Duzu indi əlavə etmə, lobyanı bərkidir.",
      "kontrol": "Su lobyadan iki barmaq yuxarıdadırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vam odda bişir",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Duzunu və qatılığını tənzimlə",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dəmə qoy",
@@ -2163,26 +2241,30 @@
      "baslik": "Lobyaları təmizlə",
      "anlatim": "Uclarını kəs, teli varsa çıxar. 2-3 hissəyə böl və ya uzununa ikiyə kəs, yu.",
      "kontrol": "Ucları və telləri təmizləndi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soğanı yumşalt",
      "anlatim": "Qazanda zeytun yağında yarımdairə doğranmış soğanı 3-4 dəqiqə, rəngi dəyişmədən yumşalt.",
      "kontrol": "Soğan yumşaldı, qızarmadı ki?",
      "hedef": "3-4 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lobyaları qovur",
      "anlatim": "Lobyaları əlavə et, 3-4 dəqiqə qarışdır; rəngi canlı yaşıl olsun.",
      "kontrol": "Lobyanın rəngi canlandı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pomidoru əlavə et",
      "anlatim": "Sürtgəcdən keçirilmiş pomidoru, şəkər tozunu, duzu və isti suyu əlavə et. Su lobyanın yarısına qədər çıxmalıdır, artığına ehtiyac yoxdur.",
      "kontrol": "Su lobyanın yarısına çatır?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vam odda bişir",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soyumağa qoy",
      "anlatim": "Lobya yumşalandan sonra ocağı söndür. Qapağı bağlı qazanda otaq temperaturuna qədər soyut. Zeytun yağlı yeməklər ilıq və ya soyuq yeyilir.",
      "kontrol": "Lobya yumşaqdır, amma əzilməyib ki? Kameraya göstər.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Sousu hazırla",
      "anlatim": "Sobanı 200 °C-də qızdır. Geniş qabda zeytun yağı, tomat pastası, sarımsaq, ədviyyatlar və duzu qarışdır.",
-     "kontrol": "Sous hamar və eynicinslidir?"
+     "kontrol": "Sous hamar və eynicinslidir?",
+     "foto": true
     },
     {
      "baslik": "Toyuğu sousa bula",
      "anlatim": "Toyuq budcuqlarını kağız dəsmalla quru, sousun yarısına bula.",
      "kontrol": "Hər budcuq sousla örtüldü?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tərəvəzləri doğra",
      "anlatim": "Kartofları alma dilimi şəklində, soğanı və bibəri iri doğra. Qalan sousla qarışdır.",
      "kontrol": "Kartof dilimləri eyni qalınlıqdadır?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tavaya düz",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sobada bişir",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bişməyini yoxla",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Qatığı hazırla",
      "anlatim": "Qatığı əzilmiş sarımsaq və bir çimdik duzla çal, iki boşqaba yay. Qatıq buz kimi olmasın; otaq temperaturunda olsun.",
-     "kontrol": "Qatıq hamardır, boşqablara yayıldı?"
+     "kontrol": "Qatıq hamardır, boşqablara yayıldı?",
+     "foto": true
     },
     {
      "baslik": "Suyu hazırla",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yumurtaları kasaya sındır",
      "anlatim": "Hər yumurtanı ayrı kiçik bir kasaya sındır. İncə süzgəcdən keçirsən, sulu ağı ayrılar, yumurta səliqəli qalar.",
      "kontrol": "Sarısı bütövdür, qabıq qırığı var?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yumurtaları bişir",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süz və yerləşdir",
      "anlatim": "Yumurtanı kəfkir ilə götür, bir saniyə kağız dəsmala toxundurub artıq suyunu çəkdir. Qatığın üstünə qoy.",
      "kontrol": "Yumurtanın suyu boşqaba axmadı ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kərə yağını dağ et",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Xəmiri yoğur",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mayalandır",
@@ -2596,7 +2694,8 @@
      "kontrol": "Xəmir iki qatına çıxdımı?",
      "hedef": "iki qatı, 45-60 dəq",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kündələ",
@@ -2604,7 +2703,8 @@
      "kontrol": "Kündələr eyni ölçüdədirmi?",
      "hedef": "10 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yağı qızdır",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aç və qızart",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yağını süz və servis et",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Şərbəti qızdır",
      "anlatim": "Kiçik qazanda süd, su və şəkəri şəkər əriyənə qədər qızdır. Qaynayanda odu ən zəifə qoy, isti qalsın.",
-     "kontrol": "Şəkər əridimi, şərbət istidirmi?"
+     "kontrol": "Şəkər əridimi, şərbət istidirmi?",
+     "foto": true
     },
     {
      "baslik": "Fıstığı qovur",
      "anlatim": "Geniş qazanda kərə yağını ərit, fıstığı 1-2 dəqiqə çəhrayılaşana qədər qovur.",
      "kontrol": "Fıstıq qızardımı, yanmadı ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Manna yarmasını qovur",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Şərbəti tök",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suyunu çəkdir",
      "anlatim": "Qarışdıraraq 2-3 dəqiqə, halva şərbəti çəkib qazanın kənarından ayrılana qədər bişir. Ocağı söndür.",
      "kontrol": "Halva qazanın kənarından ayrılırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dəmə qoy",
@@ -2756,7 +2863,8 @@
      "kontrol": "Halva dənə-dənə oldumu? Kameraya göstər.",
      "hedef": "10-15 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Qəlibi hazırla",
      "anlatim": "Sobanı 220 °C-yə qızdır, alt-üst rejimində. Yağlı kağızı isladıb sıx, büzüşmüş halda qəlibə yerləşdir; kənarlardan 5 sm çıxsın.",
      "kontrol": "Kağız qəlibin dibini və kənarlarını tam örtdümü?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pendir və şəkəri qarışdır",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yumurtaları bir-bir əlavə et",
      "anlatim": "Yumurtaları bir-bir əlavə et; hər birindən sonra sadəcə qarışana qədər qarışdır. Köpükləndirmə.",
      "kontrol": "Qarışıq hamardırmı, köpüklü deyil ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Qaymaq və unu əlavə et",
      "anlatim": "Qaymağı əlavə et. Unu və vanilini ələyərək qat, aşağı sürətdə qarışdır. Məhlul axıcı olacaq.",
      "kontrol": "Məhlul axıcı və hamardırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soyut və dincəlt",
      "anlatim": "Sobadan çıxar, qəlibdə otaq temperaturuna qədər soyut; ortası bir az çökəcək, bu normaldır. Sonra ən az 4 saat soyuducuda saxla.",
      "kontrol": "Kek otaq temperaturuna çatdımı? Kameraya göstər.",
      "hedef": "1-2 saat otaqda, 4 saat soyuducuda",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mühəlləbini soyut",
      "anlatim": "Mühəlləbini qaba tök, qabı da buzlu suyun içinə yerləşdir. Arada bir qarışdıraraq 15-20 dəqiqəyə tamamilə soyut; isti mühəlləbi qaymağı əridər.",
      "kontrol": "Mühəlləbi tamamilə soyudumu?",
      "hedef": "15-20 dəq",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Qaymağı çırp",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Birləşdir",
      "anlatim": "Soyuq mühəlləbini çırparaq hamar hala gətir. Çırpılmış qaymağı spatulayla 2-3 dəfəyə, havasını söndürmədən ehtiyatla qat.",
      "kontrol": "Krem yüngül və hamardırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Stəkanlara qat-qat yığ",
      "anlatim": "Pecenyeni paketdə xırdala. Stəkanlara növbə ilə pecenye, krem, banan dilimləri və yenidən krem qoy. Ən üstə pecenye qırıntısı və banan yerləşdir.",
      "kontrol": "Qatlar səliqəlidirmi? Bir stəkanı kameraya göstər.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dincəlt",
      "anlatim": "Stəkanları ən azı 2 saat soyuducuda dincəlt, soyuq servis et.",
      "kontrol": "Stəkanları soyuducuya qoydunmu?",
-     "hedef": "ən azı 2 saat soyuducuda"
+     "hedef": "ən azı 2 saat soyuducuda",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Badımcanlar zolaqlı soyuldumu, yaxşıca quruduldumu?",
      "hedef": "20 dəq duzlu su",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Badımcanları qızart",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "İçliyi bişir",
      "anlatim": "Digər tavada doğranmış soğanı 3-4 dəqiqə qovur. Qiyməni əlavə et, suyunu çəkənə qədər 5-6 dəqiqə bişir. Sarımsaq, 2 bibər, 1 qaşıq tomat pastası, kubik doğranmış pomidor, duz və istiotu əlavə et, 3-4 dəqiqə bişir. Cəfərini qat.",
      "kontrol": "Qiymə suyunu çəkdimi, içlik sulu qalmayıb ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Badımcanları doldur",
      "anlatim": "Sobanı 190 °C-yə qədər qızdır. Badımcanları siniyə düz, ortalarını uzununa yar və qaşıqla açıb qayıq şəklinə sal. İçliyi doldur, üzərlərinə pomidor dilimi və bibər qoy.",
      "kontrol": "Badımcanlar qayıq kimi açıldımı, içlik bərabər paylandımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousu əlavə et və sobaya qoy",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dincəlt",
      "anlatim": "Sobadan çıxarıb 10 dəqiqə dincəlt. Plov və caciklə servis et.",
      "kontrol": "Siniyi kameraya göstər.",
      "hedef": "10 dəq",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soğan, tomat pastası, pomidor",
      "anlatim": "Doğranmış soğan və bibəri əlavə et, 4-5 dəqiqə qovur. Tomat pastasını 1 dəqiqə qovur, rəndələnmiş pomidoru əlavə et.",
      "kontrol": "Soğan yumşaldımı, tomat pastasının iyi çıxdımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Əti bişir",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Badımcanları közlə",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Badımcanı təmizlə",
      "anlatim": "Badımcanları qapaqlı qabda 5 dəqiqə tərlət, qabıqlarını soy. İçini limonlu suya qoy ki, qaralmasın. Sonra suyunu yaxşıca sıx və bıçaqla narın doğra.",
      "kontrol": "Qabıq qırıntısı qaldımı, suyu sıxıldımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bəyəndini hazırla",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə çək",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dincəlt, içi hazırla",
      "anlatim": "Xəmiri streç plyonkaya bük, 30 dəqiqə dincəlt. Bu arada qiyməni soğan, duz və qara istiotla yoğur.",
      "kontrol": "İçlik yoğruldu?",
      "hedef": "30 dəq",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Xəmiri yay",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kəs və doldur",
      "anlatim": "Xəmiri 2x2 sm ölçüdə kvadratlara kəs. Hər kvadratın ortasına noxud dənəsindən kiçik içlik qoy.",
      "kontrol": "Kvadratlar bərabərdirmi, içlik çox deyil ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Büküm kimi bağla",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Qaynat",
@@ -3511,7 +3648,8 @@
      "kontrol": "Bir mantının dadına bax: xəmir yumşaldımı, içi bişdimi?",
      "hedef": "8-10 dəq",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousla süfrəyə ver",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bulquru əlavə et",
      "anlatim": "Ocağı söndür. Bulquru isti mərciməyə qatıb qarışdır, qapağı bağlı şəkildə 20 dəqiqə dəmə qoy.",
      "kontrol": "Bulqur mərciməyə qarışdımı?",
      "hedef": "20 dəq",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Soğanı qovur",
      "anlatim": "Zeytun yağında xırda doğranmış soğanı 5-6 dəqiqə çəhrayılaşana qədər qovur. Pastaları əlavə et, 1-2 dəqiqə daha qovur.",
      "kontrol": "Soğan çəhrayılaşdımı, pasta yağla qarışdımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yoğur",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Forma ver",
      "anlatim": "Əlini islat. Qoz boyda parçalar götür, ovcunda sıxaraq barmaq izli uzunsov küftələr düzəlt.",
      "kontrol": "Küftələr eyni ölçüdədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Bulyonu isti saxla",
      "anlatim": "Tərəvəz bulyonunu kiçik qazanda qaynat, sonra ən zəif odda isti saxla.",
-     "kontrol": "Bulyon istidirmi?"
+     "kontrol": "Bulyon istidirmi?",
+     "foto": true
     },
     {
      "baslik": "Göbələyi qızart",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soğan və düyünü qovur",
      "anlatim": "Eyni tavada 1 qaşıq kərə yağında xırda doğranmış soğanı 3 dəqiqə yumşalt, sarımsağı əlavə et. Düyünü tök, dənələr parıldayıb kənarları yarı şəffaf olana qədər 1-2 dəqiqə qovur.",
      "kontrol": "Düyü dənələri parlaq, kənarları yarı şəffafdırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Şərabı çəkdir",
      "anlatim": "Şərabı əlavə et və tamamilə buxarlanana qədər qarışdır. Şərab işlətmirsənsə, bu mərhələni keç.",
-     "kontrol": "Şərab tam çəkildimi?"
+     "kontrol": "Şərab tam çəkildimi?",
+     "foto": true
     },
     {
      "baslik": "Çömçə-çömçə bişir",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Konsistensiyanı yoxla",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kərə yağı və parmezanla bağla",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sousu qarışdır",
      "anlatim": "Tamarind, balıq sousu, şəkər tozu, pul bibər və 2 qaşıq suyu şəkər əriyənə qədər qarışdır.",
-     "kontrol": "Şəkər əridimi? Dadı turş, şirin və duzlu arasında balanslıdırmı?"
+     "kontrol": "Şəkər əridimi? Dadı turş, şirin və duzlu arasında balanslıdırmı?",
+     "foto": true
     },
     {
      "baslik": "Toyuğu sote et",
      "anlatim": "Tavanı güclü odda yaxşıca qızdır, 2 qaşıq yağ əlavə et. Nazik zolaq doğranmış toyuğu 4-5 dəqiqə çevirərək bişir. Sarımsağı son 30 saniyədə qat.",
      "kontrol": "Toyuğun hər tərəfi ağardımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yumurtanı bişir",
      "anlatim": "Toyuğu kənara çək. Boş qalan yerə 1 qaşıq yağ tök, yumurtaları qır. 30 saniyə gözlə, sonra qarışdıraraq bişir.",
      "kontrol": "Yumurta bərkidimi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Əriştə və sousu əlavə et",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Cücərti və fındıqla süfrəyə ver",
@@ -4119,7 +4273,8 @@
      "kontrol": "Toyuğun hər tərəfi marinadla örtüldümü?",
      "hedef": "ən azı 30 dəq",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toyuğu qızart",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soğan, sarımsaq, zəncəfil",
      "anlatim": "Eyni tavaya 2 qaşıq yağ əlavə et. Xırda doğranmış soğanı 6-8 dəqiqə tünd qızılı rəng alana qədər qovur. Sarımsaq və zəncəfili əlavə edib 1 dəqiqə qarışdır.",
      "kontrol": "Soğan tünd qızılı rəngdədirmi, sarımsaq yanmır ki?",
      "hedef": "6-8 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousu bişir",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Toyuğu sousda bişir",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -4262,7 +4421,8 @@
      "baslik": "Balığı qurut",
      "anlatim": "Dərinin üstünü bıçağın arxası ilə sıyıraraq suyunu çıxar. Filenin hər iki tərəfini kağız dəsmalla yaxşıca qurut. Dərini 3-4 yerdən səthi kəs, əti kəsmə. Duzla.",
      "kontrol": "Dəri qupqurudurmu, kəsiklər təkcə dəridədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sousun əsasını çəkdir",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kərə yağı ilə bağla",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tavanı qızdır",
      "anlatim": "Tavanı orta-yüksək odda qızdır, yağı əlavə et. Yağ dalğalananda hazırdır.",
      "kontrol": "Yağ dalğalanırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dəri tərəfini bişir",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Çevir və tamamla",
      "anlatim": "Çevir, ət tərəfini 30-60 saniyə bişir. Ən qalın yerində temperatur 60-63 °C olmalıdır; ət şəffaflığını itirib çəngəllə asanlıqla ayrılmalıdır.",
      "kontrol": "Ət şəffaflığını itirdimi, çəngəllə asanlıqla ayrılırmı?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Boşqaba yığ",
@@ -4406,7 +4571,8 @@
      "kontrol": "Cızıqlar yalnız dəridədirmi, ət kəsilməyib ki?",
      "hedef": "20 dəq",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dərini soyuq tavada ərit",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ət tərəfini bişir",
      "anlatim": "Çevir, ət tərəfini 2-3 dəqiqə bişir. Termometri ən qalın yerinə yandan sal: 54-57 °C çəhrayı, 65 °C və yuxarısı tam bişmişdir.",
      "kontrol": "Termometr neçə dərəcə göstərir?",
      "hedef": "istənilən °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dincəldir",
      "anlatim": "Ördəkləri boşqaba al, dərisi üstdə olmaqla 8 dəqiqə dincəldir.",
      "kontrol": "Ördəklər dincəlirmi?",
      "hedef": "8 dəq",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Portağal sousunu hazırla",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dilimlə və servis et",
@@ -4552,7 +4722,8 @@
      "baslik": "Qəlibləri hazırla",
      "anlatim": "Sobanı 200 °C-yə qədər qızdır. Qəlibləri kərə yağı ilə yağla, kakao ilə ört, artığını çırp.",
      "kontrol": "Qəliblərin hər tərəfi yağlı və kakaoludurmu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Şokoladı ərit",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yumurta və şəkəri çırp",
      "anlatim": "Yumurtaları, sarıları, şəkəri və duzu açıq rəngli və qabarıq olana qədər 3-4 dəqiqə çırp.",
      "kontrol": "Qarışıq açıq rəngli və həcmlidirmi?",
      "hedef": "3-4 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Birləşdir",
      "anlatim": "Ilıq şokoladı yumurtalı qarışığa əlavə et. Unu ələyərək qat, havasını söndürmədən qarışdır. Qəlibləri dörddə üçünə qədər doldur.",
      "kontrol": "Xəmir hamardırmı, qəliblər bərabər dolubmu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Qəlibdən çıxar",
      "anlatim": "1 dəqiqə gözlət. Kənarlarını bıçaqla keç, boşqabı üstünə qoyub tərs çevir. Dondurma ilə dərhal servis et.",
      "kontrol": "Sufle bütöv çıxdımı? Ortasını kəsib axıcılığını göstər.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mayalandır",
      "anlatim": "Yağlanmış kasada, üstü örtülü şəkildə, ilıq yerdə iki qatına çıxana qədər 60-90 dəqiqə saxla.",
      "kontrol": "Xəmir iki qatına çıxdımı?",
      "hedef": "60-90 dəq",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Sousu hazırla",
      "anlatim": "Pomidoru rəndələnmiş sarımsaq, duz, kəklikotu və 1 qaşıq zeytun yağı ilə qarışdır. Bişirməyə ehtiyac yoxdur.",
-     "kontrol": "Sous suludurmu? Artıq suyu varsa süz."
+     "kontrol": "Sous suludurmu? Artıq suyu varsa süz.",
+     "foto": true
     },
     {
      "baslik": "Sobanı və xəmiri hazırla",
      "anlatim": "Sobanı ən yüksək dərəcəyə (250-275 °C) qoy, tavanı içində 20-30 dəqiqə qızdır. Bu zaman xəmiri ikiyə bölüb kündələ, 15 dəqiqə dincəldir.",
      "kontrol": "Soba və tava ən azı 20 dəqiqədir qızırmı?",
      "hedef": "250-275 °C, 20-30 dəq",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Xəmiri yay",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ərzaqları qoy",
      "anlatim": "Xəmiri unlu yağlı kağıza al. 3-4 qaşıq sousu nazik yay, motsarellanı xırdalayıb səp. Az qoy: çox ərzaq pitsanı nəmləndirər.",
      "kontrol": "Sous nazikdirmi, kənara qədər yayılmayıb ki? Ərzaq azdırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Səthində köpük yarandımı?",
      "hedef": "5 dəq",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Xəmiri yoğur",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Mayalandır",
      "anlatim": "Üzərini ört, ilıq yerdə iki qatına çıxana qədər 40-50 dəqiqə saxla.",
      "kontrol": "Xəmir iki qatına çıxdımı?",
      "hedef": "40-50 dəq",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "İçliyi hazırla",
      "anlatim": "Pendiri çəngəllə əz, xırda doğranmış cəfəri ilə qarışdır.",
-     "kontrol": "İçlik hazırdırmı?"
+     "kontrol": "İçlik hazırdırmı?",
+     "foto": true
     },
     {
      "baslik": "Forma ver",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dincəlt və üzərinə qarışımı çək",
@@ -4899,7 +5087,8 @@
      "kontrol": "Poğaçalar bir az qabardımı, üzərlərinə bərabər çəkildimi?",
      "hedef": "15-20 dəq",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -4907,7 +5096,8 @@
      "kontrol": "Üzəri qızılı rəngdədirmi, altı qızardımı?",
      "hedef": "20-25 dəq",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Xəmiri yoğur",
      "anlatim": "Xəmir ərzaqlarını qarışdır, 6-8 dəqiqə yumşaq və hamar xəmir olanadək yoğur.",
      "kontrol": "Xəmir hamar və yumşaqdırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kündələ və dincəlt",
@@ -5061,7 +5252,8 @@
      "kontrol": "Kündələr bərabərdirmi?",
      "hedef": "30 dəq",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "İçliyi hazırla",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sobanı qızdır",
      "anlatim": "Sobanı ən yüksək dərəcəyə (250-275 °C) qoy, topsini içində 20 dəqiqə qızdır.",
      "kontrol": "Soba və topsi qızırmı?",
      "hedef": "250-275 °C, 20 dəq",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Xəmiri yay",
      "anlatim": "Unlu masada kündəni oxlovla 2 mm qalınlığında, 25 sm-lik oval şəkildə yay.",
      "kontrol": "Xəmir nazik və hər yerdə bərabərdirmi?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "İçliyi çək",
      "anlatim": "Xəmiri yağlı kağıza keçir. 2-3 xörək qaşığı içliyi nəm əllə və ya qaşığın arxası ilə kənarlarına qədər nazik yay.",
      "kontrol": "İçlik nazik və kənarlarına qədər bərabərdirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Suyu qaynat",
      "anlatim": "Böyük qazanda bol suyu qaynat və yaxşıca duzla.",
      "kontrol": "Su qaynayıb coşurmu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Makaronu bişir",
      "anlatim": "Spagettini qablaşdırmadakı vaxtdan 2 dəqiqə az bişir. Süzməzdən əvvəl 1 stəkan makaron suyu ayır.",
      "kontrol": "Makaron suyunu ayırdınmı?",
      "hedef": "qablaşdırma vaxtı - 2 dəq",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Sarımsağı yağda bişir",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sousu qatlaşdır",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -5302,7 +5503,8 @@
      "baslik": "Toyuğu doğra",
      "anlatim": "Toyuğu quşbaşı doğra, kağız dəsmalla qurut.",
      "kontrol": "Tikələr eyni ölçüdədir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Toyuğu möhürlə",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tərəvəzləri əlavə et",
      "anlatim": "Ocağı orta dərəcəyə gətir. Yarımay doğranmış soğanı və bibərləri əlavə et, 4-5 dəqiqə yumşalana qədər qarışdıraraq qovur. Sarımsağı əlavə et.",
      "kontrol": "Soğan və bibərlər yumşaldı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pomidoru əlavə et",
      "anlatim": "Kubik doğranmış pomidoru, kərə yağını və ədviyyatları əlavə et. 5-6 dəqiqə, pomidor əriyib sous qatılaşana qədər bişir.",
      "kontrol": "Sous qatılaşdı?",
      "hedef": "5-6 dəq",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişməsini yoxla",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -5445,19 +5651,22 @@
      "baslik": "Xiyarı əz",
      "anlatim": "Xiyarları bıçağın yastı üzü ilə və ya oxlovla ehmalca vuraraq çatlat, sonra tikə-tikə kəs. Əzilmiş hissələr sousu daha yaxşı çəkir.",
      "kontrol": "Xiyarlar çatladı, tikələr bərabərdir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Suyunu süz",
      "anlatim": "Duzla qarışdır, aşsüzəndə 5 dəqiqə saxla və çıxan suyunu at.",
      "kontrol": "Xiyar su buraxdı?",
      "hedef": "5 dəq",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Sousu qarışdır",
      "anlatim": "Kasada əzilmiş sarımsaq, soya sousu, sirkə, küncüt yağı, şəkər tozu və pul bibəri qarışdır.",
-     "kontrol": "Şəkər tozu əridi?"
+     "kontrol": "Şəkər tozu əridi?",
+     "foto": true
     },
     {
      "baslik": "Qarışdır və süfrəyə ver",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Yoğur",
      "anlatim": "Zeytun yağı, narşərab, limon şirəsi, duz və ədviyyatları əlavə et. 3-4 dəqiqə yoğur ki, pasta hər dənəsinə hopsun.",
      "kontrol": "Bulqurun rəngi hər yerdə eynidir?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Göyərtiləri doğra",
      "anlatim": "Göy soğanı, cəfərini və nanəni xırda-xırda qıy. Pomidor və xiyarı kiçik kubik şəklində doğra.",
      "kontrol": "Göyərtilər incə qıyıldı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Qarışdır və dadına bax",
      "anlatim": "Hamısını bulqura əlavə edib ehtiyatla qarışdır. Dadına bax, turşuluğunu və duzunu tənzimlə.",
-     "kontrol": "Dadına baxdın, turşusu və duzu yerindədir?"
+     "kontrol": "Dadına baxdın, turşusu və duzu yerindədir?",
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -5736,13 +5949,15 @@
      "baslik": "Noxudu qurut",
      "anlatim": "Sobanı 210 °C-yə qədər qızdır. Noxudu süz, kağız dəsmalla yaxşıca qurut; xırçıltılı olması bundan asılıdır. Qopan qabıqları at.",
      "kontrol": "Noxudlar qupqurudurmu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tərəvəzləri doğra",
      "anlatim": "Kartof və kökü 2 sm kub, soğanı iri dilim, kabaçoku isə yarımay şəklində doğra. Bərk tərəvəzlər bir az daha kiçik olsun.",
      "kontrol": "Parçalar təxminən eyni ölçüdədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ədviyyatla və yay",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sobaya ver",
@@ -5759,7 +5975,8 @@
      "kontrol": "Kənarları qızardı, kartof yumşaldımı?",
      "hedef": "30-35 dəq, ortasında qarışdır",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tahin sousunu hazırla",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süfrəyə ver",
@@ -5867,13 +6085,15 @@
      "baslik": "Brokolini təmizlə",
      "anlatim": "Brokolini qönçələrinə ayır. Saplağın sərt qabığını soy, saplağı da doğra; o da şorbaya qatılır.",
      "kontrol": "Saplaq soyuldu, parçalar eyni ölçüdədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soğanı qovur",
      "anlatim": "Qazanda yağları qızdır, doğranmış soğanı rəngi dəyişmədən 4 dəqiqə qovuraraq yumşalt. Kub doğranmış kartofu əlavə edib 1 dəqiqə çevir.",
      "kontrol": "Soğan şəffaflaşdımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -5881,7 +6101,8 @@
      "kontrol": "Brokoli saplağı bıçaqla asanlıqla deşilir, rəngi hələ də yaşıldırmı?",
      "hedef": "12-15 dəq",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Blenderdən keçir",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dadını tənzimlə",
      "anlatim": "Duz, qara istiot və cövüzlə dadlandır. 2 dəqiqə qızdır amma qaynatma; süd çürüyə bilər. Limonla süfrəyə ver.",
-     "kontrol": "Dadına baxdınmı, duzu bəs edir?"
+     "kontrol": "Dadına baxdınmı, duzu bəs edir?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Dəri qupqurudurmu?",
      "hedef": "30 dəq",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Göyərtili kərə yağını qarışdır",
      "anlatim": "Kərə yağını əzilmiş sarımsaq, xırdalanmış göyərtilər, sürtgəcdən keçirilmiş limon qabığı, toz bibər və bir az duzla qarışdır.",
-     "kontrol": "Kərə yağı yumşaq və yaxşıca qarışdırılıbmı?"
+     "kontrol": "Kərə yağı yumşaq və yaxşıca qarışdırılıbmı?",
+     "foto": true
     },
     {
      "baslik": "Dərinin altına sürt",
      "anlatim": "Barmaqlarınla sinə dərisini ətdən cırmadan ayır. Kərə yağının yarısını dərinin altına, qalanını çölünə sürt. Hər tərəfini duzla və istiotla. Limonu yarı bölüb içinə qoy, ayaqlarını iplə bağla.",
      "kontrol": "Dəri cırılmadı, kərə yağı bərabər paylandımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Listi hazırla",
      "anlatim": "Sobanı 200 °C-yə qədər qızdır. Kartof və soğanı zeytun yağı və duzla listə yay. Toyuğu sinəsi yuxarı baxacaq şəkildə ortaya qoy. Suyu listə tök.",
      "kontrol": "Toyuq tərəvəzlərin üstündə, ortadadırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sobaya ver",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bişməsini yoxla",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dincəlt və hissələrə böl",
@@ -6056,7 +6285,8 @@
      "kontrol": "Sinə ətinin kəsiyini kameraya göstər: şirəlidirmi?",
      "hedef": "15 dəq",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Yuma suyu duruldumu?",
      "hedef": "20 dəq",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fıstığı qovur",
      "anlatim": "Qazanda yağları qızdır, fıstığı 1-2 dəqiqə çəhrayılaşana qədər qovur.",
      "kontrol": "Fıstıq çəhrayılaşdı, qaralmadı ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Soğanı qovur",
      "anlatim": "Xırda doğranmış soğanı əlavə et, 5 dəqiqə yumşalıb saralana qədər qovur.",
      "kontrol": "Soğan saraldımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Düyünü qovur",
      "anlatim": "Süzülmüş düyünü əlavə et. 3-4 dəqiqə, dənələr şəffaflaşıb bir-birindən ayrılana qədər qovur.",
      "kontrol": "Dənələr şəffaflaşdımı, bir-birinə yapışmır ki?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ədviyyatı və suyu əlavə et",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dəmə qoy",
@@ -6203,7 +6438,8 @@
      "kontrol": "Pilov dən-dəndirmi? Kameraya göstər.",
      "hedef": "15 dəq",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "İçliyi bişir",
      "anlatim": "Zeytun yağının yarısında fıstığı 1 dəqiqə, xırda doğranmış soğanı 8-10 dəqiqə yumşalana qədər qovur. Yuyulmuş düyünü əlavə edib 3 dəqiqə qarışdıraraq qovur. Kişmiş, ədviyyatlar, şəkər, duz və 1 stəkan qaynar suyu əlavə et; zəif odda suyunu çəkənə qədər 8-10 dəqiqə bişir. Ocaqdan götür, göyərtiləri qat, ilıqlanmağa qoy.",
      "kontrol": "Düyü suyunu çəkdimi, hələ də yarıdiridirmi?",
      "hedef": "yarıbişmiş",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bük",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Qazana düz",
      "anlatim": "Qazanın dibinə cırıq yarpaqları sərt. Dolmaları birləşmə yeri alta gələcək şəkildə, sıx-sıx dairəvi düz. Qalan zeytun yağını və limon suyunu gəzdir, üstünə limon dilimlərini qoy.",
      "kontrol": "Dolmalar sıxdırmı, birləşmə yerləri altdadırmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bişir",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Soyut",
      "anlatim": "Ocaqdan götür, boşqabı ilə birlikdə qazanda soyumağa qoy. Soyuq süfrəyə ver.",
      "kontrol": "Dolmaları boşqaba düzüb kameraya göstər.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Heyvanı doğra",
      "anlatim": "Heyvaların tükünü silib yu. Qabıqlarını soy, toxumluq hissəsini çıxar; tumları tənzifə bağla. Heyvanı kibrit çöpü incəliyində doğra və ya irigözlü sürtgəcdən keçir. Qaralmasın deyə limonlu suya qoy.",
      "kontrol": "Heyva hissələri incə və eynidirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Şəkərlə qaynat",
      "anlatim": "Süzülmüş heyvanı, suyu, şəkəri və tum bağlamasını geniş qazana tök. Orta odda şəkər əriyənə qədər qarışdır. Qaynayanda kəfini yığ.",
      "kontrol": "Şəkər əridimi, kəfini yığdınmı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Zəif odda bişir",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bankaları hazırla",
      "anlatim": "Mürəbbə bişərkən bankaları isti sabunlu su ilə yu. Nəm halda 120 °C sobada 15 dəqiqə saxla; qapaqları 5 dəqiqə qaynat.",
      "kontrol": "Bankalar sterilizasiya edildimi?",
      "hedef": "15 dəq",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Qatılığı yoxla",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bankalara yığ",
      "anlatim": "İsti mürəbbəni isti bankalara ağzından 1 sm qalana qədər doldur. Ağızlarını təmiz parça ilə sil, qapaqlarını möhkəm bağla, tərs çevirib soyumağa qoy.",
      "kontrol": "Banka ağızları təmizdirmi, qapaqlar möhkəmdirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Portağalları dilimlə",
      "anlatim": "Portağalları ilıq suda fırça ilə sürt. Qabıqlarını soymadan dörd yerə böl, nazik zolaqlar şəklində dilimlə. Çərdəkləri tənzifə büküb bağla.",
      "kontrol": "Dilimlər nazikdirmi, çərdəklər ayrıldımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Acısını çıxar",
@@ -6545,7 +6794,8 @@
      "kontrol": "Suyunu üç dəfə dəyişdinmi, qabıq yumşaldımı?",
      "hedef": "3 dəfə 10 dəq",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Şəkərlə bişir",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bankaları hazırla",
      "anlatim": "Mürəbbə bişərkən bankaları isti sabunlu su ilə yu. Nəm vəziyyətdə 120 °C sobada 15 dəqiqə saxla; qapaqları 5 dəqiqə qaynat.",
      "kontrol": "Bankalar sterilizasiya edildimi?",
      "hedef": "15 dəq",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Qatılığı yoxla",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bankalara yığ",
      "anlatim": "İsti mürəbbəni isti bankalara ağzında 1 sm boşluq qalana qədər doldur. Ağızlarını sil, qapaqları möhkəm bağla, tərs çevirib soyumağa qoy.",
      "kontrol": "Banka ağızları təmizdirmi, qapaqlar möhkəmdirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Bankanı hazırla",
      "anlatim": "Bankanı isti sabunlu su ilə yu, qaynar sudan keçir, qurumağa qoy.",
-     "kontrol": "Banka təmiz və qurudurmu?"
+     "kontrol": "Banka təmiz və qurudurmu?",
+     "foto": true
     },
     {
      "baslik": "Kələmi doğra",
      "anlatim": "Kənar yarpaqlardan ikisini ayır, sonra üstünü örtmək üçün saxla. Kələmi dörd yerə böl, özəyini çıxar, 2-3 sm enində zolaqlar şəklində doğra. Yerkökünü halqa-halqa doğra, sarımsaqları soy.",
      "kontrol": "Özək çıxarıldımı, zolaqlar bərabər ölçüdədirmi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Salamuranı hazırla",
      "anlatim": "Qaynadılıb soyudulmuş suya qaya duzunu, sirkəni və şəkər tozunu əlavə et, duz əriyənə qədər qarışdır. Yodlu duz işlətmə; turşunu yumşaldar.",
-     "kontrol": "Duz tamamilə əridimi?"
+     "kontrol": "Duz tamamilə əridimi?",
+     "foto": true
     },
     {
      "baslik": "Bankaya yığ",
      "anlatim": "Kələm, yerkökü, sarımsaq və çuğunduru qat-qat, aralarında boşluq qalmayacaq şəkildə basaraq bankaya doldur.",
      "kontrol": "Banka kip doldurulubmu, boşluq qaldımı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Salamuranı tök",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Gözlət",
      "anlatim": "Qapağı çox sıxmadan ört. 18-22 °C temperaturda, qaranlıq yerdə 10-15 gün saxla. İlk günlərdə qaz yığılarsa, qapağı bir anlıq açıb bağla. Dadı turşuyanda soyuducuya qoy.",
      "kontrol": "Bankanı sərin və qaranlıq yerə qoydunmu?",
-     "hedef": "10-15 gün"
+     "hedef": "10-15 gün",
+     "foto": true
     }
    ],
    "guvenlik": [

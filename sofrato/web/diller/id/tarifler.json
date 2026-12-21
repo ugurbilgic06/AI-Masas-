@@ -150,7 +150,8 @@
      "bak": true,
      "kurtarma": [
       "Biberler kararmaya başladıysa ateşi kıs, domatesi hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak tomat",
@@ -161,7 +162,8 @@
      "kurtarma": [
       "Çok sulu kaldıysa ateşi biraz aç, 2 dakika daha karıştırarak pişir.",
       "Dibi tutmaya başladıysa ateşi kıs, 1-2 kaşık su ekleyip dibini kazı."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan telur",
@@ -171,7 +173,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla kurumaya başladıysa hemen ocaktan al; kalan ısıda pişmeye devam eder."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -278,13 +281,15 @@
      "baslik": "Cuci miju-miju",
      "anlatim": "Cuci miju-miju dalam saringan hingga air bilasannya jernih. Periksa apakah ada kerikil di antaranya.",
      "kontrol": "Apakah airnya sudah jernih?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Potong sayuran",
      "anlatim": "Potong kasar bawang bombay, wortel, dan kentang. Bentuknya tidak harus rapi karena akan dihaluskan, cukup pastikan ukurannya seragam.",
      "kontrol": "Apakah ukuran potongannya kurang lebih sama?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang bombay",
@@ -304,7 +309,8 @@
      "bak": true,
      "kurtarma": [
       "Un tencerenin dibine yapıştıysa ateşi kıs, mercimek ve suyu hemen ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -315,7 +321,8 @@
      "kurtarma": [
       "Taşmaya başladıysa kapağı aç ve ateşi kıs.",
       "Dibi tuttuysa karıştırma; üst kısmı temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Haluskan dengan blender",
@@ -326,12 +333,14 @@
      "kurtarma": [
       "Çok koyuysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 5 dakika daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sesuaikan rasa",
      "anlatim": "Bumbui dengan garam, lada hitam, dan jintan bubuk sesuai selera. Jika suka, lelehkan mentega dengan serpihan cabai di wajan lalu siramkan ke atas sup. Sajikan dengan irisan lemon.",
-     "kontrol": "Sudah dicicipi? Apakah rasa asinnya sudah pas?"
+     "kontrol": "Sudah dicicipi? Apakah rasa asinnya sudah pas?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -420,26 +429,30 @@
      "baslik": "Panaskan oven",
      "anlatim": "Atur oven ke suhu 200 °C, atau 190 °C jika menggunakan kipas (konveksi). Lapisi loyang dengan kertas roti.",
      "kontrol": "Apakah oven sudah dinyalakan dan loyang siap?",
-     "hedef": "200 °C"
+     "hedef": "200 °C",
+     "foto": true
     },
     {
      "baslik": "Siapkan ikan",
      "anlatim": "Cuci ikan palamut dengan air dingin, lalu keringkan sampai benar-benar kering menggunakan tisu dapur. Beri garam, lada hitam, dan timi pada bagian dalamnya.",
      "kontrol": "Apakah ikan sudah kering? Selaput hitam dan sisa darah di dalamnya sudah bersih?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Susun alas sayuran",
      "anlatim": "Tata irisan bawang bombay di loyang, lalu perciki dengan minyak zaitun. Letakkan ikan di atasnya dengan sisi kulit menghadap ke bawah, lalu selipkan tomat dan cabai di antaranya.",
      "kontrol": "Apakah ikannya tidak saling menumpuk dan ada jarak di antaranya?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang di oven",
      "anlatim": "Masukkan loyang ke rak tengah oven dan panggang selama 20 menit.",
      "kontrol": "Apakah loyang berada di rak tengah?",
      "hedef": "20-25 mnt",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Periksa kematangan",
@@ -449,7 +462,8 @@
      "bak": true,
      "kurtarma": [
       "Ortası hâlâ yarı saydamsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -548,7 +562,8 @@
     {
      "baslik": "Campur bahan kering",
      "anlatim": "Campur tepung terigu, gula, baking powder, dan garam di dalam mangkuk.",
-     "kontrol": "Tidak ada gumpalan tersisa?"
+     "kontrol": "Tidak ada gumpalan tersisa?",
+     "foto": true
     },
     {
      "baslik": "Siapkan adonan",
@@ -559,14 +574,16 @@
      "kurtarma": [
       "Çok koyuysa 1-2 kaşık süt ekle.",
       "Çok sulu olduysa 1 kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan adonan",
      "anlatim": "Istirahatkan adonan selama 5 menit. Sementara itu, panaskan wajan dengan api sedang-kecil.",
      "kontrol": "Apakah wajan sudah di atas kompor dengan api sedang-kecil?",
      "hedef": "5 mnt",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Tuang panekuk pertama",
@@ -584,7 +601,8 @@
      "baslik": "Masak sisi lainnya",
      "anlatim": "Setelah dibalik, masak selama 1 menit lagi, lalu pindahkan ke piring. Lanjutkan proses yang sama untuk sisa adonan.",
      "kontrol": "Apakah kedua sisinya berwarna kuning keemasan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -669,14 +687,16 @@
      "baslik": "Siangi kembang kol",
      "anlatim": "Buang daunnya, potong-potong per kuntum. Belah kuntum yang besar menjadi dua agar ukurannya kurang lebih seragam. Cuci bersih dan tiriskan.",
      "kontrol": "Apakah potongannya berukuran sama?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang",
      "anlatim": "Potong dadu bawang bombay. Tumis dalam panci dengan minyak zaitun di atas api sedang selama 4-5 menit hingga layu dan harum.",
      "kontrol": "Bawang sudah layu dan tidak gosong?",
      "hedef": "4-5 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis pasta tomat",
@@ -685,13 +705,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan sayuran",
      "anlatim": "Masukkan kembang kol dan kentang yang sudah dipotong dadu, aduk selama 2 menit. Tambahkan garam, lada hitam, dan serpihan cabai.",
      "kontrol": "Apakah sayuran sudah terlapisi pasta tomat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -701,7 +723,8 @@
      "bekle_dk": 20,
      "kurtarma": [
       "Su çok azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Periksa tingkat kematangan",
@@ -710,7 +733,8 @@
      "bak": true,
      "kurtarma": [
       "Hâlâ sertse 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ]
   },
@@ -800,7 +824,8 @@
      "kontrol": "Apakah airnya sudah menyusut dan beras sudah empuk?",
      "hedef": "10 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tambahkan susu",
@@ -809,7 +834,8 @@
      "bak": true,
      "kurtarma": [
       "Taşmak üzereyse tencereyi ocaktan kaldır, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -819,12 +845,14 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Dibi tutmaya başladıysa karıştırma, sütü temiz bir tencereye aktar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tambahkan gula",
      "anlatim": "Tambahkan gula pasir dan masak sambil diaduk selama 5 menit lagi.",
-     "kontrol": "Apakah gulanya sudah larut?"
+     "kontrol": "Apakah gulanya sudah larut?",
+     "foto": true
     },
     {
      "baslik": "Kentalkan adonan",
@@ -834,12 +862,14 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızlıca çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bagi ke dalam mangkuk",
      "anlatim": "Tambahkan vanili, lalu angkat dari kompor. Bagi ke dalam mangkuk saji, biarkan dingin di suhu ruang, lalu masukkan ke dalam kulkas. Sajikan dengan taburan kayu manis.",
-     "kontrol": "Tunjukkan mangkuk ke kamera."
+     "kontrol": "Tunjukkan mangkuk ke kamera.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -922,27 +952,31 @@
      "baslik": "Rebus air",
      "anlatim": "Didihkan air dalam panci besar dan beri garam.",
      "kontrol": "Apakah airnya sudah mendidih bergolak?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kocok saus",
      "anlatim": "Dalam mangkuk, kocok kuning telur, telur utuh, dan sebagian besar keju. Tambahkan banyak lada hitam.",
      "kontrol": "Apakah teksturnya sudah kental dan lembut seperti krim?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Goreng daging asap",
      "anlatim": "Potong daging asap memanjang. Masukkan ke wajan dingin, masak di atas api sedang selama 4-5 menit hingga lemaknya keluar dan tepiannya renyah. Matikan kompor.",
      "kontrol": "Apakah tepiannya sudah renyah dan tidak gosong?",
      "hedef": "4-5 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rebus pasta",
      "anlatim": "Rebus spageti dengan waktu 1 menit lebih singkat dari petunjuk kemasan. Sisihkan 1 gelas air rebusan pasta sebelum ditiriskan.",
      "kontrol": "Sudahkah kamu menyisihkan air rebusan pasta?",
      "hedef": "waktu kemasan - 1 mnt",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Campur saus",
@@ -953,7 +987,8 @@
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
       "Sos çok sulu kaldıysa çok kısık ateşte 10-15 saniye karıştır, sonra al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -1035,13 +1070,15 @@
      "kontrol": "Apakah permukaan daging sudah benar-benar kering?",
      "hedef": "minimal 20 mnt",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panaskan wajan",
      "anlatim": "Panaskan wajan di atas api besar, lalu tuang minyak. Minyak siap digunakan saat permukaannya mulai bergelombang dan mengeluarkan sedikit asap tipis.",
      "kontrol": "Apakah minyak sudah bergelombang dan mengeluarkan asap tipis?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Searing daging",
@@ -1052,20 +1089,23 @@
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
       "Et tavaya yapışıyorsa zorlama; kabuk bağlayınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Siram dengan mentega",
      "anlatim": "Kecilkan api ke sedang. Masukkan mentega, bawang putih, dan rosemari. Miringkan sedikit wajannya, lalu siram-siramkan busa mentega cair ke atas daging menggunakan sendok selama 1-2 menit.",
      "kontrol": "Apakah mentega berbusa tanpa menjadi gosong?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ukur suhunya",
      "anlatim": "Tusukkan termometer dari bagian samping ke titik terdalam daging. Medium rare 52-55 °C, medium 57-60 °C, well done 63 °C ke atas. Angkat dari wajan begitu mencapai suhu yang diinginkan.",
      "kontrol": "Berapa derajat yang tertera di termometer?",
      "hedef": "°C yang diinginkan",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Istirahatkan dan iris",
@@ -1073,7 +1113,8 @@
      "kontrol": "Tunjukkan potongan daging ke kamera.",
      "hedef": "5 mnt",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1154,7 +1195,8 @@
     {
      "baslik": "Dinginkan kopi",
      "anlatim": "Seduh kopi dan biarkan sampai benar-benar dingin. Kopi yang masih panas akan membuat biskuit hancur.",
-     "kontrol": "Apakah kopinya sudah dingin?"
+     "kontrol": "Apakah kopinya sudah dingin?",
+     "foto": true
     },
     {
      "baslik": "Kocok krim",
@@ -1164,13 +1206,15 @@
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Campurkan mascarpone",
      "anlatim": "Di mangkuk lain, aduk mascarpone dan gula halus dengan spatula hingga lembut. Masukkan krim kocok secara bertahap dalam dua bagian, aduk perlahan agar busanya tidak kempis.",
      "kontrol": "Apakah adonannya sudah lembut dan terasa ringan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Celupkan biskuit",
@@ -1179,18 +1223,21 @@
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Susun lapisan",
      "anlatim": "Beri lapisan krim di atasnya, tambahkan satu lapis biskuit lagi, dan tutup kembali dengan lapisan krim.",
      "kontrol": "Apakah lapisannya tampak rapi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dinginkan di kulkas",
      "anlatim": "Dinginkan di dalam kulkas minimal 4 jam. Sebelum disajikan, ayak dan taburkan bubuk kakao di atasnya.",
-     "kontrol": "Tunjukkan gelas-gelasnya ke kamera."
+     "kontrol": "Tunjukkan gelas-gelasnya ke kamera.",
+     "foto": true
     }
    ]
   },
@@ -1423,7 +1470,8 @@
      "anlatim": "Panaskan oven hingga 170 °C. Kocok telur dan gula pasir selama 4-5 menit hingga warnanya memucat dan mengembang berbusa.",
      "kontrol": "Apakah adonan berwarna pucat dan berbusa?",
      "hedef": "4-5 menit, warna pucat",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Selesaikan adonan bolu",
@@ -1432,7 +1480,8 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa çırpma teliyle birkaç tur karıştır; uzun süre çırpma, kek sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Panggang bolu",
@@ -1443,7 +1492,8 @@
      "bak": true,
      "kurtarma": [
       "Kürdan ıslak çıkıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak puding muhallebi",
@@ -1454,13 +1504,15 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Dibi tuttuysa kazıma; üstteki temiz kısmı başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Basahi bolu dan tuang puding",
      "anlatim": "Biarkan bolu hangat tetap di dalam loyang, lalu tuangkan susu dingin secara merata dengan sendok ke atasnya. Segera tuang puding muhallebi yang masih panas di atasnya dan ratakan dengan spatula.",
      "kontrol": "Apakah seluruh bagian bolu sudah terbasahi dan permukaan puding rata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Siapkan ganache",
@@ -1471,7 +1523,8 @@
      "kurtarma": [
       "Çikolata tam erimediyse kaseyi 20 saniye kaynar suyun üstünde tut.",
       "Ganaj kesilip yağı ayrıldıysa 1-2 kaşık sıcak süt ekleyip ortadan karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tuang ganache dan istirahatkan",
@@ -1593,12 +1646,14 @@
      "baslik": "Potong ayam dan baluri",
      "anlatim": "Potong ayam bentuk dadu ukuran 2-3 cm, keringkan dengan tisu dapur. Campur dengan garam, lada hitam, dan tepung maizena hingga setiap potongan terlapisi tipis.",
      "kontrol": "Apakah setiap potongan terlapisi tipis dan merata, tanpa gumpalan maizena kering?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Siapkan saus",
      "anlatim": "Campurkan madu, kecap asin, cuka, bawang putih, dan air di dalam mangkuk.",
-     "kontrol": "Apakah madu sudah larut dan sausnya cair merata?"
+     "kontrol": "Apakah madu sudah larut dan sausnya cair merata?",
+     "foto": true
     },
     {
      "baslik": "Goreng ayam",
@@ -1609,7 +1664,8 @@
      "kurtarma": [
       "Tavuk su salıp haşlanıyorsa tava kalabalıktır: yarısını alıp iki seferde pişir.",
       "Kaplama tavaya yapışıyorsa zorlama; kızarınca kendiliğinden ayrılır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Periksa kematangan",
@@ -1619,7 +1675,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse 2 dakika daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Balur dengan saus mengilap",
@@ -1630,7 +1687,8 @@
      "kurtarma": [
       "Sos fazla koyulaşıp karamelleşiyorsa ocağı kapat, 1-2 kaşık su ekle.",
       "Sos sulu kaldıysa 30 saniye daha kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan dengan taburan wijen",
@@ -1733,7 +1791,8 @@
      "kontrol": "Apakah beras sudah empuk dan tidak menjadi bubur?",
      "hedef": "10-12 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis separuh daging cincang",
@@ -1743,7 +1802,8 @@
      "bak": true,
      "kurtarma": [
       "Kıyma topaklanıyorsa tahta kaşıkla ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uleni adonan",
@@ -1752,19 +1812,22 @@
      "bak": true,
      "kurtarma": [
       "Harç çok yumuşak ve dağılıyorsa 1-2 kaşık galeta unu ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Beri bentuk",
      "anlatim": "Basahi tanganmu, ambil adonan sebesar telur. Bentuk oval dan agak pipih dengan ketebalan sekitar 2 cm.",
      "kontrol": "Apakah köfte berukuran dan berketebalan sama?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Balur dengan tepung dan telur",
      "anlatim": "Kocok 2 butir telur yang tersisa dengan sejumput garam. Gulingkan köfte ke dalam tepung terigu terlebih dahulu, lalu celupkan ke telur, tiriskan kelebihannya.",
      "kontrol": "Apakah balutannya tipis dan merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Goreng",
@@ -1775,7 +1838,8 @@
      "kurtarma": [
       "Dışı hemen koyulaşıyorsa yağ çok kızgın: ateşi kıs.",
       "Kaplama dağılıp yağa karışıyorsa yağ yeterince ısınmamıştır; bir dakika bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Periksa kematangan",
@@ -1785,7 +1849,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kalan köfteleri daha kısık ateşte, her yüzü 1 dakika fazla pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1879,13 +1944,15 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa su çok sıcaktı ya da maya bayattı; yeni mayayla baştan başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Aduk adonan",
      "anlatim": "Tambahkan tepung terigu, garam, dan 2 sendok makan minyak zaitun. Aduk dengan sendok hingga tidak ada tepung kering yang tersisa. Tidak perlu diuleni; adonan akan lengket dan lembut.",
      "kontrol": "Apakah masih ada tepung kering? Apakah adonannya lengket dan lembut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fermentasikan adonan",
@@ -1896,7 +1963,8 @@
      "bak": true,
      "kurtarma": [
       "Ev soğuksa kaseyi, yalnız lambası yanan kapalı fırına koy; fırını açma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ratakan di loyang",
@@ -1907,13 +1975,15 @@
      "bak": true,
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir, sonra yeniden yay."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Buat lekukan dengan jari",
      "anlatim": "Celupkan ujung jari ke dalam minyak, buat lekukan di seluruh adonan hingga menyentuh dasar loyang. Tuangkan sisa minyak zaitun, lalu taburi dengan jintan hitam dan biji wijen.",
      "kontrol": "Apakah lekukan tersebar merata di permukaan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -1924,7 +1994,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü renk aldı ama altı soluk kaldıysa tepsiyi son 5 dakika alt rafa al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dinginkan dan potong",
@@ -1932,7 +2003,8 @@
      "kontrol": "Tunjukkan potongan roti ke kamera: apakah bagian dalamnya berpori?",
      "hedef": "10 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2030,14 +2102,16 @@
      "bekle_dk": 10,
      "kurtarma": [
       "Islatmayı unuttuysan fasulyeyi kaynar suda 2 dakika haşla, ocağı kapat, kapağı kapalı 1 saat beklet, sonra devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tumis bawang dan cabai",
      "anlatim": "Panaskan minyak dan mentega di panci. Tumis bawang bombay yang dipotong dadu selama 4-5 menit, masukkan irisan cabai dan tumis selama 2 menit lagi.",
      "kontrol": "Apakah bawang sudah layu transparan dan tidak gosong?",
      "hedef": "4-5 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis pasta tomat dan cabai",
@@ -2046,13 +2120,15 @@
      "bak": true,
      "kurtarma": [
       "Salça yanmaya başladıysa hemen 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tambahkan kacang dan air",
      "anlatim": "Masukkan kacang dan aduk rata. Tuangkan air panas; permukaan air harus sekitar dua ruas jari di atas kacang. Jangan tambahkan garam sekarang, karena bisa membuat kacang keras.",
      "kontrol": "Apakah air berada dua ruas jari di atas permukaan kacang?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -2062,7 +2138,8 @@
      "bekle_dk": 60,
      "kurtarma": [
       "Su azalıp dibi tutmak üzereyse yarım su bardağı sıcak su ekle; soğuk su fasulyeyi sertleştirir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Atur garam dan kekentalan",
@@ -2072,7 +2149,8 @@
      "kurtarma": [
       "Suyu fazla azaldıysa biraz sıcak su ekle.",
       "Çok sulu kaldıysa kapağı açık 10 dakika pişir; bir kepçe fasulyeyi ezip geri katabilirsin."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan",
@@ -2163,26 +2241,30 @@
      "baslik": "Siapkan buncis",
      "anlatim": "Potong kedua ujungnya, buang serat kasarnya jika ada. Bagi menjadi 2-3 bagian atau belah memanjang, lalu cuci bersih.",
      "kontrol": "Apakah ujung dan serat kasarnya sudah dibersihkan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang bombai hingga layu",
      "anlatim": "Tumis bawang bombai yang telah diiris bulan sabit di panci dengan minyak zaitun selama 3-4 menit sampai layu tanpa berubah warna kecokelatan.",
      "kontrol": "Apakah bawang bombai sudah layu dan tidak gosong/kecokelatan?",
      "hedef": "3-4 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis buncis",
      "anlatim": "Masukkan buncis, tumis bolak-balik selama 3-4 menit hingga warnanya berubah menjadi hijau cerah.",
      "kontrol": "Apakah warna buncis sudah terlihat lebih cerah?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tambahkan tomat",
      "anlatim": "Tambahkan tomat parut, gula, garam, dan air panas. Air cukup merendam buncis hingga setengahnya, tidak perlu berlebihan.",
      "kontrol": "Apakah air mencapai setengah tinggi buncis?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -2192,13 +2274,15 @@
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Biarkan dingin",
      "anlatim": "Setelah buncis empuk, matikan kompor. Biarkan dingin hingga mencapai suhu ruang dalam panci tertutup. Hidangan zeytinyağlı paling nikmat disantap hangat atau dingin.",
      "kontrol": "Apakah buncis empuk tetapi tidak hancur? Tunjukkan ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -2303,19 +2387,22 @@
     {
      "baslik": "Siapkan bumbu marinasi",
      "anlatim": "Panaskan oven hingga 200 °C. Di mangkuk besar, campurkan minyak zaitun, pasta tomat, bawang putih, rempah-rempah, dan garam.",
-     "kontrol": "Apakah bumbu sudah tercampur rata dan lembut?"
+     "kontrol": "Apakah bumbu sudah tercampur rata dan lembut?",
+     "foto": true
     },
     {
      "baslik": "Balurkan ayam ke bumbu",
      "anlatim": "Keringkan paha ayam dengan tisu dapur, lalu lumuri dengan setengah bagian bumbu.",
      "kontrol": "Apakah setiap paha ayam sudah terlapisi bumbu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Potong sayuran",
      "anlatim": "Potong kentang bentuk baji (wedges), potong kasar bawang bombai dan paprika. Campurkan dengan sisa bumbu.",
      "kontrol": "Apakah potongan kentang memiliki ketebalan yang sama?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Susun di loyang",
@@ -2324,7 +2411,8 @@
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -2334,7 +2422,8 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Periksa kematangan",
@@ -2344,7 +2433,8 @@
      "bak": true,
      "kurtarma": [
       "Patatesler pişti ama tavuk pişmediyse patatesleri al, tavuğu 10 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2438,7 +2528,8 @@
     {
      "baslik": "Siapkan yoghurt",
      "anlatim": "Kocok yoghurt bersama bawang putih halus dan sejumput garam, lalu ratakan di atas dua piring saji. Pastikan yoghurt tidak dingin dari kulkas; gunakan yoghurt bersuhu ruang.",
-     "kontrol": "Apakah yoghurt sudah lembut dan rata di piring?"
+     "kontrol": "Apakah yoghurt sudah lembut dan rata di piring?",
+     "foto": true
     },
     {
      "baslik": "Siapkan air",
@@ -2448,13 +2539,15 @@
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pecahkan telur ke mangkuk",
      "anlatim": "Pecahkan setiap telur ke dalam mangkuk kecil terpisah. Jika disaring sebentar dengan saringan halus, bagian putih telur yang terlalu encer akan terpisah sehingga telur tetap padat saat dimasak.",
      "kontrol": "Apakah kuning telur utuh dan tidak ada serpihan cangkang?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rebus telur apung (poach)",
@@ -2465,13 +2558,15 @@
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
       "Yumurta dibe yapıştıysa kaşıkla nazikçe kaldır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tiriskan dan sajikan",
      "anlatim": "Angkat telur dengan sendok berlubang, sentuhkan sebentar ke tisu dapur untuk menyerap sisa airnya. Letakkan di atas yoghurt.",
      "kontrol": "Apakah air dari telur tidak menetes ke piring?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panaskan mentega",
@@ -2480,7 +2575,8 @@
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2579,7 +2675,8 @@
      "bak": true,
      "kurtarma": [
       "10 dakikada köpük oluşmadıysa maya bayattı ya da sıvı çok sıcaktı; yeni mayayla başla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uleni adonan",
@@ -2588,7 +2685,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fermentasikan",
@@ -2596,7 +2694,8 @@
      "kontrol": "Apakah adonan sudah mengembang dua kali lipat?",
      "hedef": "dua kali lipat, 45-60 mnt",
      "bekle_dk": 45,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bagi menjadi bulatan",
@@ -2604,7 +2703,8 @@
      "kontrol": "Apakah bulatan adonan berukuran sama?",
      "hedef": "10 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panaskan minyak",
@@ -2614,7 +2714,8 @@
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
       "Deneme parçası hemen kararıyorsa yağ çok kızgın; ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pipihkan dan goreng",
@@ -2624,7 +2725,8 @@
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tiriskan dan sajikan",
@@ -2716,13 +2818,15 @@
     {
      "baslik": "Panaskan sirup",
      "anlatim": "Di panci kecil, panaskan susu, air, dan gula hingga gula larut. Begitu mendidih, kecilkan api ke paling rendah dan biarkan tetap panas.",
-     "kontrol": "Apakah gula sudah larut dan sirup tetap panas?"
+     "kontrol": "Apakah gula sudah larut dan sirup tetap panas?",
+     "foto": true
     },
     {
      "baslik": "Sangrai kacang",
      "anlatim": "Lelehkan mentega di panci lebar, sangrai kacang selama 1-2 menit hingga berwarna sedikit kecokelatan.",
      "kontrol": "Apakah kacang sudah kecokelatan dan tidak gosong?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sangrai semolina",
@@ -2733,7 +2837,8 @@
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
       "Renk hiç değişmiyorsa ateşi biraz aç ama karıştırmayı bırakma."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tuang sirup",
@@ -2742,13 +2847,15 @@
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak hingga meresap",
      "anlatim": "Aduk terus selama 2-3 menit hingga halva menyerap sirup dan mulai lepas dari dinding panci. Matikan kompor.",
      "kontrol": "Apakah halva sudah terlepas dari dinding panci?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Istirahatkan",
@@ -2756,7 +2863,8 @@
      "kontrol": "Apakah tekstur halva sudah terurai berbutir? Tunjukkan ke kamera.",
      "hedef": "10-15 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2844,7 +2952,8 @@
      "baslik": "Siapkan loyang",
      "anlatim": "Panaskan oven hingga 220 °C dengan api atas-bawah. Basahi kertas roti lalu peras, tata dalam keadaan kusut ke dalam loyang; sisakan lebihan sekitar 5 cm di tepinya.",
      "kontrol": "Apakah kertas roti sudah menutupi dasar dan seluruh dinding loyang?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kocok keju dan gula",
@@ -2853,19 +2962,22 @@
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan telur satu per satu",
      "anlatim": "Tambahkan telur satu per satu; setelah tiap telur masuk, kocok sebentar saja hanya sampai tercampur. Jangan sampai berbusa.",
      "kontrol": "Apakah adonan lembut merata dan tidak berbusa?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tambahkan krim dan tepung",
      "anlatim": "Tuang krim kental. Masukkan tepung dan vanili sambil diayak, lalu aduk dengan kecepatan rendah. Tekstur adonan akan cair.",
      "kontrol": "Apakah adonan cair dan mulus tanpa gumpalan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -2877,14 +2989,16 @@
      "kurtarma": [
       "Üstü 25. dakikada çok koyulaştıysa üstünü alüminyum folyoyla ört.",
       "Ortası sıvı gibi dalgalanıyorsa 5 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dinginkan dan istirahatkan",
      "anlatim": "Keluarkan dari oven, biarkan dingin di dalam loyang hingga mencapai suhu ruang; bagian tengahnya akan sedikit turun, ini normal. Kemudian simpan di dalam kulkas minimal selama 4 jam.",
      "kontrol": "Apakah kuenya sudah mencapai suhu ruang? Tunjukkan ke kamera.",
      "hedef": "1-2 jam suhu ruang, 4 jam kulkas",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2986,14 +3100,16 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dinginkan puding",
      "anlatim": "Pindahkan puding ke dalam mangkuk, lalu letakkan mangkuk di atas wadah berisi air es. Aduk sesekali dan dinginkan sepenuhnya selama 15-20 menit; puding yang panas bisa melelehkan krim.",
      "kontrol": "Apakah puding sudah dingin sepenuhnya?",
      "hedef": "15-20 mnt",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Kocok krim",
@@ -3002,25 +3118,29 @@
      "bak": true,
      "kurtarma": [
       "Krema tanelenmeye başladıysa çırpmayı bırak, 2 kaşık soğuk sıvı krema ekleyip kaşıkla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Campurkan adonan",
      "anlatim": "Kocok puding dingin agar kembali lembut dan licin. Masukkan krim kocok secara bertahap dalam 2-3 kali menggunakan spatula, aduk perlahan agar udara tidak kempis.",
      "kontrol": "Apakah adonan krim terasa ringan dan lembut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Susun di gelas",
      "anlatim": "Hancurkan biskuit di dalam kantong plastik. Masukkan berturut-turut ke dalam gelas: biskuit, krim, irisan pisang, dan krim lagi. Beri taburan remah biskuit dan irisan pisang di atasnya.",
      "kontrol": "Apakah lapisannya tersusun rapi? Tunjukkan salah satu gelas ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Dinginkan di kulkas",
      "anlatim": "Istirahatkan gelas di dalam kulkas setidaknya selama 2 jam, sajikan dingin.",
      "kontrol": "Sudahkah kamu memasukkan gelas ke dalam kulkas?",
-     "hedef": "minimal 2 jam di kulkas"
+     "hedef": "minimal 2 jam di kulkas",
+     "foto": true
     }
    ]
   },
@@ -3127,7 +3247,8 @@
      "kontrol": "Apakah kulit terung sudah dikupas belang dan dikeringkan dengan baik?",
      "hedef": "20 mnt rendam air garam",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Goreng terung",
@@ -3136,19 +3257,22 @@
      "bak": true,
      "kurtarma": [
       "Patlıcan yağı çekip süngerleşiyorsa yağ yeterince kızgın değil; ateşi aç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak isian daging",
      "anlatim": "Di wajan lain, tumis bawang bombai cincang selama 3-4 menit. Masukkan daging giling, masak selama 5-6 menit hingga airnya menyusut. Tambahkan bawang putih, 2 buah cabai, 1 sendok makan pasta tomat, tomat potong dadu, garam, dan lada hitam, masak selama 3-4 menit. Masukkan daun peterseli.",
      "kontrol": "Apakah air daging sudah menyusut dan isiannya tidak terlalu berair?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Isi terung",
      "anlatim": "Panaskan oven ke suhu 190 °C. Tata terung di atas loyang, belah bagian tengahnya memanjang dan buka perlahan dengan sendok hingga membentuk perahu. Isi dengan adonan daging, lalu letakkan irisan tomat dan cabai di atasnya.",
      "kontrol": "Apakah terung terbuka menyerupai perahu dan isiannya terbagi merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Beri saus dan panggang",
@@ -3158,14 +3282,16 @@
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü erken kararıyorsa folyoyla ört."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan",
      "anlatim": "Keluarkan dari oven dan diamkan selama 10 menit. Sajikan hangat bersama nasi pilaf dan cacık.",
      "kontrol": "Tunjukkan loyang ke kamera.",
      "hedef": "10 mnt",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3299,13 +3425,15 @@
      "bak": true,
      "kurtarma": [
       "Et su saldıysa kapağı açık bırak, su çekilince kızarmaya başlar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bawang bombai, pasta tomat, tomat",
      "anlatim": "Tambahkan potongan bawang bombai dan cabai, tumis selama 4-5 menit. Tumis pasta tomat selama 1 menit, lalu masukkan tomat parut.",
      "kontrol": "Apakah bawang sudah layu dan aroma sedap pasta tomat sudah keluar?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak daging",
@@ -3315,7 +3443,8 @@
      "bekle_dk": 75,
      "kurtarma": [
       "Su azaldıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bakar terung",
@@ -3324,13 +3453,15 @@
      "bak": true,
      "kurtarma": [
       "Sapa yakın sert yer kaldıysa o kısmı biraz daha közle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kupas terung",
      "anlatim": "Diamkan terung dalam wadah tertutup selama 5 menit agar menguap, lalu kupas kulitnya. Masukkan daging terung ke dalam air perasan lemon agar tidak menghitam. Kemudian peras sisa airnya kuat-kuat dan cincang halus dengan pisau.",
      "kontrol": "Apakah tidak ada sisa kulit yang menempel dan airnya sudah diperas tuntas?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak saus beğendi",
@@ -3341,7 +3472,8 @@
      "kurtarma": [
       "Topaklandıysa ocaktan al, çırpma teliyle hızla çırp.",
       "Fazla koyuysa bir iki kaşık süt ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan di piring",
@@ -3470,14 +3602,16 @@
      "kurtarma": [
       "Çok sertse ellerini ıslatıp yoğurmaya devam et.",
       "Yapışıyorsa bir kaşık un ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan, siapkan isian",
      "anlatim": "Bungkus adonan dengan plastic wrap, istirahatkan selama 30 menit. Sementara itu, uleni daging cincang bersama bawang bombay, garam, dan lada hitam.",
      "kontrol": "Apakah bahan isian sudah tercampur rata?",
      "hedef": "30 mnt",
-     "bekle_dk": 30
+     "bekle_dk": 30,
+     "foto": true
     },
     {
      "baslik": "Pipihkan adonan",
@@ -3488,13 +3622,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendirip yeniden aç.",
       "Yapışıyorsa altına ve üstüne un serp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Potong dan beri isian",
      "anlatim": "Potong adonan menjadi kotak-kotak berukuran 2x2 cm. Taruh isian berukuran lebih kecil dari sebutir kacang arab di tengah setiap kotak.",
      "kontrol": "Apakah ukuran kotaknya seragam dan isiannya tidak berlebihan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rapatkan seperti bungkusan",
@@ -3503,7 +3639,8 @@
      "bak": true,
      "kurtarma": [
       "Kenarlar yapışmıyorsa parmağını hafif ıslatıp bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Rebus",
@@ -3511,7 +3648,8 @@
      "kontrol": "Cicipi satu mantı: apakah kulitnya sudah lembut dan isiannya matang?",
      "hedef": "8-10 mnt",
      "bekle_dk": 8,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sajikan dengan saus",
@@ -3637,20 +3775,23 @@
      "bak": true,
      "kurtarma": [
       "Dibi tutmaya başladıysa ateşi kıs, yarım su bardağı su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan bulgur",
      "anlatim": "Matikan api. Aduk bulgur ke dalam lentil yang masih panas, tutup panci dan diamkan selama 20 menit agar bulgur mekar.",
      "kontrol": "Apakah bulgur sudah tercampur rata dengan lentil?",
      "hedef": "20 mnt",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang",
      "anlatim": "Tumis bawang bombay cincang halus dengan minyak zaitun selama 5-6 menit hingga layu dan harum. Tambahkan pasta tomat dan pasta cabai, tumis kembali selama 1-2 menit.",
      "kontrol": "Apakah bawang bombay sudah layu dan pasta tomat menyatu sempurna dengan minyak?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uleni adonan",
@@ -3660,13 +3801,15 @@
      "kurtarma": [
       "Harç kuru ve dağılıyorsa 2-3 kaşık sıcak su ekleyip yoğur.",
       "Bulgur hâlâ sertse 10 dakika daha demlendir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bentuk köfte",
      "anlatim": "Basahi tanganmu. Ambil adonan seukuran buah kenari, remas dalam genggaman tangan hingga membentuk köfte lonjong dengan bekas cetakan jari.",
      "kontrol": "Apakah ukuran setiap köfte seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -3774,7 +3917,8 @@
     {
      "baslik": "Jaga kaldu tetap panas",
      "anlatim": "Didihkan kaldu sayur di panci kecil, lalu pertahankan tetap panas dengan api paling kecil.",
-     "kontrol": "Apakah kaldu tetap panas?"
+     "kontrol": "Apakah kaldu tetap panas?",
+     "foto": true
     },
     {
      "baslik": "Tumis jamur",
@@ -3783,18 +3927,21 @@
      "bak": true,
      "kurtarma": [
       "Mantar su saldıysa yüksek ateşte suyu çekilene kadar pişirmeye devam et; sonra kızarır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tumis bawang dan beras",
      "anlatim": "Di wajan yang sama, lelehkan 1 sendok makan mentega lalu tumis bawang bombay cincang halus selama 3 menit hingga layu, masukkan bawang putih. Tambahkan beras, sangrai selama 1-2 menit hingga bulir beras mengilap dan bagian tepinya agak transparan.",
      "kontrol": "Apakah bulir beras terlihat berkilau dan bagian tepinya mulai transparan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reduksi wine",
      "anlatim": "Tuangkan wine dan aduk terus hingga menguap sempurna. Jika tidak menggunakan wine, lewati langkah ini.",
-     "kontrol": "Apakah cairan wine sudah terserap dan menguap seluruhnya?"
+     "kontrol": "Apakah cairan wine sudah terserap dan menguap seluruhnya?",
+     "foto": true
     },
     {
      "baslik": "Masak bertahap sendok demi sendok",
@@ -3805,7 +3952,8 @@
      "kurtarma": [
       "Su bittiyse sıcak su kullan; soğuk su pişmeyi durdurur.",
       "Pirinç dibe yapışıyorsa ateşi biraz kıs, daha sık karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Periksa tingkat kematangan",
@@ -3815,7 +3963,8 @@
      "bak": true,
      "kurtarma": [
       "Fazla koyulaştıysa bir kepçe daha sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Satukan dengan mentega dan parmesan",
@@ -3946,24 +4095,28 @@
      "bak": true,
      "kurtarma": [
       "Fazla yumuşadıysa soğuk sudan geçir, tavada daha kısa çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Campur saus",
      "anlatim": "Campurkan asam jawa, saus ikan, gula, cabai bubuk kasar, dan 2 sendok air sampai gulanya larut.",
-     "kontrol": "Apakah gula sudah larut? Rasanya seimbang antara asam, manis, dan gurih?"
+     "kontrol": "Apakah gula sudah larut? Rasanya seimbang antara asam, manis, dan gurih?",
+     "foto": true
     },
     {
      "baslik": "Tumis ayam",
      "anlatim": "Panaskan wajan dengan api besar, tambahkan 2 sendok minyak. Masak potongan ayam yang diiris tipis sambil dibolak-balik selama 4-5 menit. Masukkan bawang putih di 30 detik terakhir.",
      "kontrol": "Apakah seluruh bagian ayam sudah memutih?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak telur",
      "anlatim": "Sisihkan ayam ke pinggir wajan. Beri 1 sendok minyak di area yang kosong, pecahkan telur ke dalamnya. Diamkan 30 detik, lalu orak-arik hingga matang.",
      "kontrol": "Apakah telur sudah matang membeku?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masukkan kwetiau dan saus",
@@ -3973,7 +4126,8 @@
      "kurtarma": [
       "Erişte sertse 2-3 kaşık su ekleyip çevirmeye devam et.",
       "Tavaya yapışıyorsa biraz yağ ekle, ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan dengan tauge dan kacang",
@@ -4119,7 +4273,8 @@
      "kontrol": "Apakah seluruh bagian ayam terbalut rata oleh bumbu marinasi?",
      "hedef": "minimal 30 mnt",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Goreng ayam",
@@ -4128,14 +4283,16 @@
      "bak": true,
      "kurtarma": [
       "Marine tavaya yapışıp yanıyorsa ateşi bir kademe kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bawang bombai, bawang putih, jahe",
      "anlatim": "Tambahkan 2 sendok minyak ke wajan yang sama. Tumis bawang bombai iris halus selama 6-8 menit hingga berwarna cokelat keemasan tua. Masukkan bawang putih dan jahe, tumis cepat selama 1 menit.",
      "kontrol": "Apakah bawang berwarna keemasan pekat dan bawang putih tidak gosong?",
      "hedef": "6-8 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak saus",
@@ -4146,7 +4303,8 @@
      "bak": true,
      "kurtarma": [
       "Sos sıçratıyorsa kapağı yarım kapat, ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak ayam dalam saus",
@@ -4157,7 +4315,8 @@
      "bak": true,
      "kurtarma": [
       "Sos çok koyulaştıysa birkaç kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -4262,7 +4421,8 @@
      "baslik": "Keringkan ikan",
      "anlatim": "Gunakan punggung pisau untuk mengikis kelembapan dari permukaan kulit. Keringkan kedua sisi fillet secara menyeluruh dengan tisu dapur. Kerat dangkal kulitnya di 3-4 tempat, jangan sampai memotong dagingnya. Beri garam.",
      "kontrol": "Apakah kulit sudah benar-benar kering dan keratan hanya pada bagian kulit?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Reduksi dasar saus",
@@ -4272,7 +4432,8 @@
      "bak": true,
      "kurtarma": [
       "Tamamen buharlaştıysa 2 kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Emulsikan dengan mentega",
@@ -4283,13 +4444,15 @@
      "kurtarma": [
       "Sos ayrılmaya başladıysa ocaktan al, 1 kaşık soğuk su ya da bir küp soğuk tereyağı ekleyip hızla çırp.",
       "Sos soğuyup katılaşıyorsa ocağa çok kısa değdirerek çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Panaskan wajan",
      "anlatim": "Panaskan wajan di atas api sedang-tinggi, tuangkan minyak. Wajan siap saat minyak mulai tampak bergelombang.",
      "kontrol": "Apakah minyak sudah bergelombang?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak sisi kulit",
@@ -4300,14 +4463,16 @@
      "kurtarma": [
       "Deri tavaya yapıştıysa zorlama; çıtırlaşınca kendiliğinden ayrılır.",
       "Deri kararıyor ama et çiğse ateşi orta seviyeye indir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Balik dan selesaikan",
      "anlatim": "Balik ikan, masak sisi dagingnya selama 30-60 detik. Bagian paling tebal harus mencapai suhu 60-63 °C; daging menjadi buram pekat dan mudah terkelupas lembut dengan garpu.",
      "kontrol": "Apakah dagingnya sudah berwarna buram pekat dan mudah terkelupas dengan garpu?",
      "hedef": "60-63 °C",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tata di piring",
@@ -4406,7 +4571,8 @@
      "kontrol": "Apakah keratan hanya mengenai kulit dan dagingnya tidak terpotong?",
      "hedef": "20 mnt",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Renyahkan kulit di wajan dingin",
@@ -4418,21 +4584,24 @@
      "kurtarma": [
       "Deri çabuk kararıyorsa ateşi kıs; amaç yağı yavaş eritmek.",
       "Tavada çok yağ birikirse kaşıkla al, yoksa deri kızarmaz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak sisi daging",
      "anlatim": "Balik bebek, lalu masak sisi dagingnya selama 2-3 menit. Tusukkan termometer daging dari samping ke bagian yang paling tebal: 54-57 °C untuk kematangan merah muda (medium-rare), 65 °C ke atas untuk matang sempurna (well-done).",
      "kontrol": "Berapa suhu yang ditunjukkan termometer?",
      "hedef": "suhu °C yang diinginkan",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Istirahatkan",
      "anlatim": "Pindahkan dada bebek ke piring saji dengan sisi kulit menghadap ke atas, istirahatkan selama 8 menit.",
      "kontrol": "Apakah bebek sedang diistirahatkan?",
      "hedef": "8 mnt",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Buat saus jeruk",
@@ -4443,7 +4612,8 @@
      "kurtarma": [
       "Bal yanmaya başladıysa hemen portakal suyunu ekle.",
       "Fazla koyulaştıysa bir iki kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Iris dan sajikan",
@@ -4552,7 +4722,8 @@
      "baslik": "Siapkan cetakan",
      "anlatim": "Panaskan oven hingga 200 °C. Olesi cetakan dengan mentega, lapisi dengan bubuk kakao, lalu ketuk untuk membuang kelebihannya.",
      "kontrol": "Apakah seluruh bagian cetakan sudah terolesi mentega dan tertutup kakao?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Lelehkan cokelat",
@@ -4561,20 +4732,23 @@
      "bak": true,
      "kurtarma": [
       "Çikolata topaklanıp matlaştıysa bir kaşık sıcak süt ekleyip hızla karıştır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kocok telur dan gula",
      "anlatim": "Kocok telur, kuning telur, gula pasir, dan garam selama 3-4 menit hingga warnanya pucat dan mengembang.",
      "kontrol": "Apakah adonan sudah berwarna pucat dan mengembang?",
      "hedef": "3-4 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Satukan adonan",
      "anlatim": "Tuang cokelat hangat ke dalam adonan telur. Masukkan tepung terigu sambil diayak, aduk perlahan agar adonan tidak kempis. Isi cetakan hingga tiga perempat penuh.",
      "kontrol": "Apakah adonan halus tanpa gumpalan dan cetakan terisi merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -4585,13 +4759,15 @@
      "bak": true,
      "kurtarma": [
       "Ortası tamamen sertleştiyse fazla pişmiştir; sonrakini 1-2 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Keluarkan dari cetakan",
      "anlatim": "Diamkan selama 1 menit. Sisir bagian pinggirnya dengan pisau tipis, tutup dengan piring saji, lalu balikkan perlahan. Sajikan segera bersama es krim.",
      "kontrol": "Apakah kuenya keluar utuh? Potong bagian tengahnya dan tunjukkan lelehan cokelatnya.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4699,26 +4875,30 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa 1-2 kaşık un ekle; çok sertse ellerini ıslatıp yoğur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fermentasikan",
      "anlatim": "Letakkan adonan di dalam mangkuk yang sudah diolesi minyak, tutup rapat, dan diamkan di tempat hangat selama 60-90 menit hingga mengembang dua kali lipat.",
      "kontrol": "Apakah adonan sudah mengembang dua kali lipat?",
      "hedef": "60-90 mnt",
-     "bekle_dk": 60
+     "bekle_dk": 60,
+     "foto": true
     },
     {
      "baslik": "Siapkan saus",
      "anlatim": "Campur tomat dengan bawang putih parut, garam, oregano, dan 1 sendok makan minyak zaitun. Tidak perlu dimasak.",
-     "kontrol": "Apakah sausnya terlalu berair? Tiriskan jika airnya berlebih."
+     "kontrol": "Apakah sausnya terlalu berair? Tiriskan jika airnya berlebih.",
+     "foto": true
     },
     {
      "baslik": "Siapkan oven dan adonan",
      "anlatim": "Panaskan oven pada suhu tertinggi (250-275 °C), lalu panaskan loyang atau batu pizza di dalamnya selama 20-30 menit. Sementara itu, bagi adonan menjadi dua bagian, bulatkan, dan istirahatkan selama 15 menit.",
      "kontrol": "Apakah oven dan loyang sudah dipanaskan setidaknya selama 20 menit?",
      "hedef": "250-275 °C, 20-30 mnt",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Bentuk adonan",
@@ -4728,13 +4908,15 @@
      "kurtarma": [
       "Hamur geri çekiliyorsa 5 dakika dinlendir.",
       "Delindiyse kenardan biraz hamur alıp yamala."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Beri topping",
      "anlatim": "Pindahkan adonan ke atas kertas roti yang ditaburi sedikit tepung. Ratakan 3-4 sendok makan saus tipis-tipis, lalu sobek-sobek dan taburkan mozzarella. Beri topping secukupnya: terlalu banyak topping akan membuat pizza lembek dan basah.",
      "kontrol": "Apakah saus dioles tipis dan tidak sampai ke tepi? Apakah toppingnya tidak berlebihan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -4745,7 +4927,8 @@
      "bak": true,
      "kurtarma": [
       "Üstü pişti ama altı soluksa son 2 dakika tepsiyi en alt rafa al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4861,7 +5044,8 @@
      "kontrol": "Apakah terbentuk busa di permukaan?",
      "hedef": "5 mnt",
      "bekle_dk": 5,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Uleni adonan",
@@ -4870,19 +5054,22 @@
      "bak": true,
      "kurtarma": [
       "Unu bir anda ekleme; hamur kulak memesi kıvamına gelince dur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Fermentasikan",
      "anlatim": "Tutup adonan, diamkan di tempat hangat selama 40-50 menit hingga mengembang dua kali lipat.",
      "kontrol": "Apakah adonan sudah mengembang dua kali lipat?",
      "hedef": "40-50 mnt",
-     "bekle_dk": 40
+     "bekle_dk": 40,
+     "foto": true
     },
     {
      "baslik": "Siapkan isian",
      "anlatim": "Hancurkan keju dengan garpu, lalu campurkan dengan peterseli yang dicincang halus.",
-     "kontrol": "Apakah isiannya sudah siap?"
+     "kontrol": "Apakah isiannya sudah siap?",
+     "foto": true
     },
     {
      "baslik": "Beri bentuk",
@@ -4891,7 +5078,8 @@
      "bak": true,
      "kurtarma": [
       "İç kenara bulaştıysa kenar yapışmaz; kenarı temizleyip yeniden bastır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan dan olesi permukaan",
@@ -4899,7 +5087,8 @@
      "kontrol": "Apakah poğaça sedikit mengembang dan olesannya merata?",
      "hedef": "15-20 mnt",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -4907,7 +5096,8 @@
      "kontrol": "Apakah bagian atasnya berwarna keemasan dan bagian bawahnya kecokelatan?",
      "hedef": "20-25 mnt",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5053,7 +5243,8 @@
      "baslik": "Uleni adonan",
      "anlatim": "Campurkan bahan adonan, uleni selama 6-8 menit hingga menjadi adonan yang lembut dan elastis.",
      "kontrol": "Apakah adonan elastis dan lembut?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bagi dan istirahatkan",
@@ -5061,7 +5252,8 @@
      "kontrol": "Apakah ukuran bulatan adonan sama besar?",
      "hedef": "30 mnt",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Siapkan topping",
@@ -5070,27 +5262,31 @@
      "bak": true,
      "kurtarma": [
       "Harç çok suluysa domatesin suyunu süz ya da bir kaşık daha salça ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Panaskan oven",
      "anlatim": "Nyalakan oven pada suhu tertinggi (250-275 °C), lalu panaskan loyang di dalamnya selama 20 menit.",
      "kontrol": "Apakah oven dan loyang sedang memanas?",
      "hedef": "250-275 °C, 20 mnt",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Pipihkan adonan",
      "anlatim": "Di atas meja bertabur tepung, pipihkan bulatan adonan dengan rolling pin setebal 2 mm hingga berbentuk oval sekitar 25 cm.",
      "kontrol": "Apakah adonan tipis dan ketebalannya merata di semua bagian?",
      "hedef": "2 mm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Oleskan topping",
      "anlatim": "Pindahkan adonan ke atas kertas roti. Ratakan 2-3 sendok makan adonan topping tipis-tipis sampai ke tepian dengan tangan basah atau punggung sendok.",
      "kontrol": "Apakah toppingnya tipis dan merata hingga ke bagian tepi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -5101,7 +5297,8 @@
      "bak": true,
      "kurtarma": [
       "Kurudu ve kırılıyorsa sonrakini 1 dakika eksik pişir."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5179,14 +5376,16 @@
      "baslik": "Didihkan air",
      "anlatim": "Didihkan banyak air dalam panci besar dan beri garam secukupnya.",
      "kontrol": "Apakah airnya sudah mendidih bergolak?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rebus pasta",
      "anlatim": "Rebus spageti dengan durasi 2 menit lebih singkat dari petunjuk kemasan. Sebelum ditiriskan, sisihkan 1 cangkir air rebusan pasta.",
      "kontrol": "Sudahkah kamu menyisihkan air rebusan pasta?",
      "hedef": "waktu kemasan - 2 mnt",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang putih dalam minyak",
@@ -5196,7 +5395,8 @@
      "bak": true,
      "kurtarma": [
       "Sarımsak kahverengileştiyse acılaşır; yağı dök, yeniden yap."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Satukan saus",
@@ -5207,7 +5407,8 @@
      "kurtarma": [
       "Kuru kaldıysa birkaç kaşık daha makarna suyu ekle.",
       "Sulu kaldıysa 30 saniye daha çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -5302,7 +5503,8 @@
      "baslik": "Potong ayam",
      "anlatim": "Potong dadu daging ayam, lalu keringkan dengan tisu dapur.",
      "kontrol": "Apakah ukuran potongannya seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis ayam hingga kecokelatan",
@@ -5311,20 +5513,23 @@
      "bak": true,
      "kurtarma": [
       "Tavuk su saldıysa yüksek ateşte suyu çekene kadar çevir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tambahkan sayuran",
      "anlatim": "Kecilkan api ke sedang. Masukkan bawang bombai yang diiris bulan sabit dan cabai, tumis selama 4-5 menit hingga layu. Masukkan bawang putih.",
      "kontrol": "Apakah bawang bombai dan cabai sudah empuk?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tambahkan tomat",
      "anlatim": "Masukkan tomat yang dipotong dadu, mentega, dan bumbu-bumbu. Masak selama 5-6 menit hingga tomat hancur dan saus mengental.",
      "kontrol": "Apakah sausnya sudah mengental?",
      "hedef": "5-6 mnt",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Periksa tingkat kematangan",
@@ -5334,7 +5539,8 @@
      "bak": true,
      "kurtarma": [
       "İçi pembeyse kapağı kapatıp 2 dakika daha pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -5445,19 +5651,22 @@
      "baslik": "Memarkan mentimun",
      "anlatim": "Pukul perlahan mentimun dengan sisi datar pisau atau rolling pin hingga retak, lalu potong seukuran satu gigitan. Permukaan yang retak akan menyerap saus lebih baik.",
      "kontrol": "Apakah mentimun sudah retak dan potongannya seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tiriskan airnya",
      "anlatim": "Campur dengan garam, diamkan di saringan selama 5 menit, lalu buang air yang keluar.",
      "kontrol": "Apakah mentimun sudah mengeluarkan air?",
      "hedef": "5 mnt",
-     "bekle_dk": 5
+     "bekle_dk": 5,
+     "foto": true
     },
     {
      "baslik": "Campur saus",
      "anlatim": "Campurkan bawang putih parut, kecap asin, cuka, minyak wijen, gula, dan serpihan cabai di dalam mangkuk.",
-     "kontrol": "Apakah gulanya sudah larut?"
+     "kontrol": "Apakah gulanya sudah larut?",
+     "foto": true
     },
     {
      "baslik": "Aduk dan sajikan",
@@ -5591,24 +5800,28 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Hâlâ sertse 2-3 kaşık sıcak su serp, 5 dakika daha beklet."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Uleni",
      "anlatim": "Tambahkan minyak zaitun, sirup delima, air lemon, garam, dan rempah-rempah. Uleni selama 3-4 menit agar pasta tomat tercampur merata ke setiap butir bulgur.",
      "kontrol": "Apakah warna bulgurnya sudah merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Cincang rempah segar",
      "anlatim": "Cincang halus daun bawang, peterseli, dan mint. Potong dadu kecil tomat dan mentimun.",
      "kontrol": "Apakah rempah segar sudah dicincang halus?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Aduk dan cicipi",
      "anlatim": "Masukkan semuanya ke dalam bulgur lalu aduk perlahan. Cicipi rasanya, lalu sesuaikan tingkat keasaman dan garamnya.",
-     "kontrol": "Sudahkah dicicipi, apakah rasa asam dan asinnya pas?"
+     "kontrol": "Sudahkah dicicipi, apakah rasa asam dan asinnya pas?",
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -5736,13 +5949,15 @@
      "baslik": "Keringkan kacang arab",
      "anlatim": "Panaskan oven ke suhu 210 °C. Tiriskan kacang arab, keringkan dengan tisu dapur sampai benar-benar kering; ini kunci agar renyah. Buang kulit yang terlepas.",
      "kontrol": "Apakah kacang arab sudah benar-benar kering?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Potong sayuran",
      "anlatim": "Potong kentang dan wortel menjadi dadu 2 cm, iris bawang bombai agak tebal, dan potong zucchini bentuk setengah lingkaran. Potong sayuran yang keras sedikit lebih kecil.",
      "kontrol": "Apakah ukuran potongannya kurang lebih seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Bumbui dan ratakan",
@@ -5751,7 +5966,8 @@
      "bak": true,
      "kurtarma": [
       "Sığmıyorsa iki tepsi kullan; üst üste binen sebze kızarmaz, haşlanır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -5759,7 +5975,8 @@
      "kontrol": "Apakah pinggirannya kecokelatan dan kentang sudah empuk?",
      "hedef": "30-35 mnt, aduk di tengah waktu",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Buat saus tahini",
@@ -5768,7 +5985,8 @@
      "bak": true,
      "kurtarma": [
       "Kesilmiş gibi görünüyorsa bir kaşık daha su ekleyip çırp."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sajikan",
@@ -5867,13 +6085,15 @@
      "baslik": "Siapkan brokoli",
      "anlatim": "Potong-potong brokoli menjadi kuntum-kuntum kecil. Kupas bagian luar batang yang keras, lalu potong-potong batangnya; bagian ini juga dipakai untuk sup.",
      "kontrol": "Apakah batang sudah dikupas dan potongannya berukuran seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang bombai",
      "anlatim": "Panaskan minyak dan mentega di panci, tumis irisan bawang bombai selama 4 menit sampai lembut tanpa kecokelatan. Masukkan potongan kentang dan aduk selama 1 menit.",
      "kontrol": "Apakah bawang bombai sudah transparan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak",
@@ -5881,7 +6101,8 @@
      "kontrol": "Apakah batang brokoli mudah ditusuk pisau dan warnanya masih tetap hijau cerah?",
      "hedef": "12-15 mnt",
      "bekle_dk": 12,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Haluskan dengan blender",
@@ -5891,12 +6112,14 @@
      "kurtarma": [
       "Çok koyuysa sıcak su ekle.",
       "Çok suluysa kapağı açık birkaç dakika kaynat."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Bumbui sesuai selera",
      "anlatim": "Bumbui dengan garam, lada hitam, dan pala bubuk. Hangatkan selama 2 menit tetapi jangan sampai mendidih; susu bisa pecah. Sajikan dengan irisan lemon.",
-     "kontrol": "Sudah dicicipi? Apakah rasa asinnya pas?"
+     "kontrol": "Sudah dicicipi? Apakah rasa asinnya pas?",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6010,24 +6233,28 @@
      "kontrol": "Apakah kulit ayam sudah benar-benar kering?",
      "hedef": "30 mnt",
      "bekle_dk": 30,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Buat adonan mentega herba",
      "anlatim": "Campurkan mentega dengan bawang putih halus, cincangan herba, parutan kulit lemon, paprika bubuk, dan sedikit garam.",
-     "kontrol": "Apakah mentega sudah lembut dan tercampur rata?"
+     "kontrol": "Apakah mentega sudah lembut dan tercampur rata?",
+     "foto": true
     },
     {
      "baslik": "Oleskan ke bawah kulit",
      "anlatim": "Gunakan jari untuk memisahkan kulit dada dari dagingnya secara perlahan tanpa merobeknya. Oleskan setengah bagian mentega ke bawah kulit, dan sisanya ke permukaan luar. Bumbui seluruh bagian dengan garam dan lada hitam. Belah dua lemon, masukkan ke rongga ayam, lalu ikat kedua kakinya dengan benang dapur.",
      "kontrol": "Kulit tidak sobek, dan mentega tersebar merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Susun loyang",
      "anlatim": "Panaskan oven ke suhu 200 °C. Ratakan kentang dan bawang bombai yang sudah dicampur minyak zaitun dan garam di atas loyang. Letakkan ayam di bagian tengah dengan posisi dada menghadap ke atas. Tuangkan air ke dasar loyang.",
      "kontrol": "Apakah ayam berada di tengah dan berada di atas sayuran?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Panggang",
@@ -6038,7 +6265,8 @@
      "kurtarma": [
       "Deri erken koyulaşırsa üstünü folyoyla ört.",
       "Tepsi kuruduysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Ukur kematangan",
@@ -6048,7 +6276,8 @@
      "bak": true,
      "kurtarma": [
       "74 °C'nin altındaysa 10 dakika daha pişirip yeniden ölç."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Istirahatkan dan potong",
@@ -6056,7 +6285,8 @@
      "kontrol": "Tunjukkan potongan dada ke kamera: apakah masih juicy?",
      "hedef": "15 mnt",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6167,25 +6397,29 @@
      "kontrol": "Apakah air cuciannya sudah bening?",
      "hedef": "20 mnt",
      "bekle_dk": 20,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sangrai kacang pinus",
      "anlatim": "Panaskan minyak dan mentega di panci, sangrai kacang pinus selama 1-2 menit hingga berwarna keemasan.",
      "kontrol": "Apakah kacang pinus sudah berwarna keemasan dan tidak gosong?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tumis bawang bombai",
      "anlatim": "Masukkan bawang bombai cincang, tumis selama 5 menit hingga layu dan berwarna keemasan.",
      "kontrol": "Apakah bawang bombai sudah berwarna keemasan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sangrai beras",
      "anlatim": "Masukkan beras yang sudah ditiriskan. Sangrai selama 3-4 menit hingga butirannya menjadi agak transparan dan terpisah satu sama lain.",
      "kontrol": "Apakah butirannya sudah agak transparan dan tidak saling menempel?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tambahkan rempah dan air",
@@ -6195,7 +6429,8 @@
      "bekle_dk": 15,
      "kurtarma": [
       "Kapağı açıp karıştırma; pilav lapa olur."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Diamkan hingga tanak",
@@ -6203,7 +6438,8 @@
      "kontrol": "Apakah nasinya pulen terurai (pera)? Tunjukkan ke kamera.",
      "hedef": "15 mnt",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6323,14 +6559,16 @@
      "bak": true,
      "kurtarma": [
       "Yapraklar hâlâ çok tuzluysa bir kez daha kaynar suda bekletip süz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masak bahan isian",
      "anlatim": "Tumis kacang pinus dengan separuh minyak zaitun selama 1 menit, lalu masukkan bawang bombai cincang dan tumis selama 8-10 menit hingga layu. Tambahkan beras yang sudah dicuci dan aduk selama 3 menit. Masukkan kismis, rempah-rempah, gula, garam, dan 1 gelas air panas; masak di atas api kecil selama 8-10 menit hingga airnya terserap. Angkat dari api, campurkan dedaunan herba, lalu biarkan hangat.",
      "kontrol": "Apakah beras sudah menyerap air dan masih setengah matang?",
      "hedef": "setengah matang",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Gulung sarma",
@@ -6340,13 +6578,15 @@
      "kurtarma": [
       "Yaprak yırtıksa ikinci bir yaprakla yamala.",
       "Çok sıkı sardıysan pişerken patlar; biraz gevşek sar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tata di panci",
      "anlatim": "Alasi dasar panci dengan daun-daun yang sobek. Tata gulungan sarma rapat-rapat melingkar dengan bagian ujung lipatan berada di bawah. Siramkan sisa minyak zaitun dan air perasan lemon, lalu letakkan irisan lemon di atasnya.",
      "kontrol": "Apakah sarma tersusun rapat dan lipatannya berada di bawah?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak",
@@ -6357,13 +6597,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç pişmeden su bittiyse yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Dinginkan",
      "anlatim": "Angkat dari api, biarkan dingin di dalam panci bersama piringnya. Sajikan dalam keadaan dingin.",
      "kontrol": "Tata sarma di piring saji dan tunjukkan ke kamera.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6431,13 +6673,15 @@
      "baslik": "Potong buah quince",
      "anlatim": "Bersihkan bulu halus pada quince lalu cuci bersih. Kupas kulitnya dan buang bagian bijinya; ikat biji-biji tersebut di dalam kain kasa. Iris tipis quince seukuran korek api atau parut kasar. Masukkan ke dalam air lemon agar tidak menghitam.",
      "kontrol": "Apakah potongan quince tipis dan seragam?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rebus dengan gula",
      "anlatim": "Masukkan quince yang sudah ditiriskan, air, gula, dan bungkusan biji ke dalam panci lebar. Aduk di atas api sedang hingga gula larut. Begitu mendidih, buang busa yang muncul di permukaan.",
      "kontrol": "Apakah gula sudah larut dan busanya sudah dibuang?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak dengan api kecil",
@@ -6449,14 +6693,16 @@
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle.",
       "Renk açık kaldıysa kapağı kapatıp kısık ateşte 15 dakika daha pişir; ayva kapak altında pembeleşir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Siapkan stoples",
      "anlatim": "Sambil menunggu selai matang, cuci stoples dengan air sabun panas. Selagi basah, masukkan ke dalam oven bersuhu 120 °C selama 15 menit; rebus tutupnya selama 5 menit.",
      "kontrol": "Apakah stoples sudah disterilkan?",
      "hedef": "15 mnt",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Periksa kekentalan",
@@ -6466,13 +6712,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan ke stoples",
      "anlatim": "Tuang selai yang masih panas ke dalam stoples hangat hingga menyisakan ruang 1 cm dari bibir stoples. Bersihkan bibir stoples dengan kain bersih, tutup rapat-rapat, lalu balikkan stoples dan biarkan hingga dingin.",
      "kontrol": "Apakah bibir stoples bersih dan tutupnya terpasang rapat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6537,7 +6785,8 @@
      "baslik": "Iris jeruk",
      "anlatim": "Gosok jeruk dengan sikat di bawah air hangat. Belah empat tanpa dikupas, lalu iris tipis memanjang. Ikat biji-bijinya di dalam kain kasa.",
      "kontrol": "Apakah irisannya tipis dan bijinya sudah dipisahkan?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Hilangkan rasa pahit",
@@ -6545,7 +6794,8 @@
      "kontrol": "Apakah kamu sudah mengganti airnya tiga kali dan kulitnya melunak?",
      "hedef": "3 kali 10 mnt",
      "bekle_dk": 10,
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Masak dengan gula",
@@ -6556,14 +6806,16 @@
      "bak": true,
      "kurtarma": [
       "Şerbet erken koyulaştıysa yarım su bardağı sıcak su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Siapkan stoples",
      "anlatim": "Saat selai dimasak, cuci stoples dengan air sabun panas. Saat masih basah, masukkan ke dalam oven bersuhu 120 °C selama 15 menit; rebus tutupnya selama 5 menit.",
      "kontrol": "Apakah stoples sudah disterilkan?",
      "hedef": "15 mnt",
-     "bekle_dk": 15
+     "bekle_dk": 15,
+     "foto": true
     },
     {
      "baslik": "Periksa kekentalan",
@@ -6573,13 +6825,15 @@
      "bak": true,
      "kurtarma": [
       "Kırışmıyorsa 5 dakika daha kaynatıp yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Masukkan ke dalam stoples",
      "anlatim": "Tuang selai panas ke dalam stoples panas, sisakan ruang 1 cm dari bibir stoples. Bersihkan bibir stoples, tutup rapat-rapat, lalu balikkan dan biarkan dingin.",
      "kontrol": "Apakah bibir stoples bersih dan tutupnya rapat?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6666,24 +6920,28 @@
     {
      "baslik": "Siapkan stoples",
      "anlatim": "Cuci stoples dengan air sabun panas, bilas dengan air mendidih, lalu biarkan mengering.",
-     "kontrol": "Apakah stoples sudah bersih dan kering?"
+     "kontrol": "Apakah stoples sudah bersih dan kering?",
+     "foto": true
     },
     {
      "baslik": "Potong kubis",
      "anlatim": "Sisihkan dua lembar daun bagian luar untuk menutup bagian atas nanti. Belah kubis menjadi empat, buang bagian pangkalnya yang keras, lalu iris memanjang selebar 2-3 cm. Iris wortel berbentuk bulat dan kupas bawang putih.",
      "kontrol": "Apakah pangkal kerasnya sudah dibuang dan potongannya merata?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Siapkan air garam",
      "anlatim": "Campurkan garam kasar, cuka, dan gula ke dalam air matang yang sudah dingin, lalu aduk sampai garam larut. Jangan gunakan garam beryodium; garam ini bisa membuat acar lembek.",
-     "kontrol": "Apakah garam sudah larut sepenuhnya?"
+     "kontrol": "Apakah garam sudah larut sepenuhnya?",
+     "foto": true
     },
     {
      "baslik": "Padatkan ke dalam stoples",
      "anlatim": "Susun kubis, wortel, bawang putih, dan bit berlapis-lapis ke dalam stoples sambil ditekan kuat-kuat agar tidak ada celah udara.",
      "kontrol": "Apakah stoples terisi padat tanpa rongga udara?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tuang air garam",
@@ -6692,13 +6950,15 @@
      "bak": true,
      "kurtarma": [
       "Salamura yetmediyse aynı oranda biraz daha hazırla: 1 litre suya 40 g tuz."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Diamkan",
      "anlatim": "Tutup stoples secara longgar. Simpan di tempat gelap bersuhu 18-22 °C selama 10-15 hari. Jika timbul gas pada hari-hari pertama, buka tutupnya sebentar lalu tutup kembali. Simpan di lemari es setelah rasanya menjadi asam.",
      "kontrol": "Apakah stoples sudah ditaruh di tempat yang sejuk dan gelap?",
-     "hedef": "10-15 hari"
+     "hedef": "10-15 hari",
+     "foto": true
     }
    ],
    "guvenlik": [
