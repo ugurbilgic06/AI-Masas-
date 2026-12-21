@@ -17,14 +17,14 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enst
 
 - Ad (30): Müzik Hocam: Canlı Müzik Dersi
 - Alt başlık (30): Her enstrümanı hocanla öğren
-- Tanıtım metni (170): Telefonun her notanı dinler, canlı yapay zekâ hocan seninle konuşur, duruşuna bakar ve kaldığın yerden sürdürür. Gitar, piyano, keman, ukulele, bas ve bağlama.
+- Tanıtım metni (170): Sen çal, telefonun dinlesin. Canlı yapay zekâ hocan seninle konuşur, duruşuna bakar, kaldığın yerden sürdürür. Gitar, piyano, keman, ukulele, bas, bağlama.
 - Anahtar sözcükler (100): gitar,piyano,keman,bağlama,saz,ukulele,bas,akort,metronom,ders,nota,akor,müzik,enstrüman,kurs
 - Açıklama:
 
 Müzik Hocam ile istediğin enstrümanı, sesle konuşan canlı bir yapay zekâ hocayla öğrenirsin.
 
 SEN ÇAL, TELEFON DİNLESİN
-Telefonun mikrofonu her notanı, akorunu ve ritmini anında ölçer. Ölçüm telefonda yapılır, kayıtların telefondan çıkmaz.
+Telefonun mikrofonu çaldığın notayı, akoru ve ritmi anında ölçer. Ölçüm telefonda yapılır; telefon dinlerken sesin hiçbir yere gönderilmez.
 
 HOCAN SESLE ANLATSIN
 Canlı hoca seninle senin dilinde konuşur, ön kameradan duruşuna ve ellerine bakar, telefonun ölçümüyle nerede takıldığını söyler. İlerlemeni hatırlar, bir sonraki derste kaldığın yerden sürer.
@@ -53,14 +53,14 @@ Gizlilik: https://enstruman.vardan.systems/gizlilik
 
 - Name (30): My Music Teacher: Live Lessons
 - Subtitle (30): Learn any instrument with AI
-- Promotional text (170): Your phone hears every note while a live AI teacher talks you through it, watches your hands and picks up where you left off. Guitar, piano, violin, ukulele, bass.
+- Promotional text (170): You play, your phone listens. A live AI teacher talks you through it, checks your posture and picks up where you left off. Guitar, piano, violin, ukulele, bass.
 - Keywords (100): guitar,piano,violin,ukulele,bass,tuner,metronome,lessons,chords,learn,music,instrument,saz,oud
 - Description:
 
 My Music Teacher helps you learn an instrument with a live AI teacher who talks with you.
 
 YOU PLAY, YOUR PHONE LISTENS
-Your phone's microphone measures every note, chord and rhythm in real time. It all happens on your phone; your recordings never leave it.
+Your phone's microphone measures the notes, chords and rhythm you play in real time. The measuring happens on your phone; while it listens, your audio is not sent anywhere.
 
 YOUR TEACHER TALKS YOU THROUGH IT
 The live teacher speaks with you in your language, looks at your posture and hands through the front camera, and uses the phone's measurements to tell you exactly where you got stuck. It remembers your progress and continues from there next time.
