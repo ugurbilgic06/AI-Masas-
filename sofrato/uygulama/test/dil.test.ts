@@ -37,7 +37,8 @@ describe("dil", () => {
     expect(saatDakika(d)).toBe("20.00");
     expect(saatDakika(new Date(2026, 11, 22, 9, 5))).toBe("09.05");
     dilKur("en", {});
-    expect(saatDakika(d).replace(/\s/g, " ")).toBe("8:00 PM");
+    // Boşluk bölünmez: satır sonunda "PM" alt satıra inmez.
+    expect(saatDakika(d)).toBe("8:00\u00a0PM");
   });
 
   it("tb yalnız <b> bırakır", () => {

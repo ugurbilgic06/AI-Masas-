@@ -5,7 +5,7 @@
 //   · Yazı ailesi yalnız --baslik, --govde ve --mono.
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const kok = fileURLToPath(new URL("../src/", import.meta.url));
@@ -14,7 +14,7 @@ const dosyalar = [];
   for (const f of readdirSync(d)) {
     const y = join(d, f);
     if (statSync(y).isDirectory()) gez(y);
-    else if (/\.(svelte|css)$/.test(f) && !y.endsWith("tasarim/temel.css")) dosyalar.push(y);
+    else if (/\.(svelte|css)$/.test(f) && relative(kok, y).split(sep).join("/") !== "tasarim/temel.css") dosyalar.push(y);
   }
 })(kok);
 
