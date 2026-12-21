@@ -318,14 +318,21 @@ let HAK = null; // uygulama modu: son /api/hak yanıtı
 let HAFIZA = null; // son /api/hafiza yanıtı: karneler, hafıza açık mı
 let HAFIZA_YAZ = null; // izin ekranındaki hafıza seçiminin yazımı; prova bağlanmadan önce kısaca beklenir
 
-// Model ara sıra aracı çağırmak yerine çağrıyı konuşmasının yazısına döküyor: (Ekrana yazalım) ekrana_yaz(metin="…").
-// Altyazıda yalnız koçun sözü kalır; yazıya dökülen ipucu, araç çağrılmış gibi ekrana düşer. Yazı parça parça geldiği
-// için bitmemiş çağrı ve yarım araç adı da gösterilmez.
+// Model ara sıra aracı çağırmak yerine çağrıyı konuşmasının yazısına döküyor: (Ekrana yazalım) ekrana_yaz(metin="…")
+// ya da <tool_code> ekrana_yaz(metin="…") </tool_code>. Altyazıda yalnız koçun sözü kalır; yazıya dökülen ipucu, araç
+// çağrılmış gibi ekrana düşer. Yazı parça parça geldiği için bitmemiş çağrı, etiket ve yarım araç adı da gösterilmez.
 const ARAC_BASI = /(?:\([^()\n]*\)\s*)?(?:print\s*\(\s*)?(?:default_api\.)?\b(?:(ekrana_yaz)|hafiza|karne(?=\s*[({][({\s"']*(?:ozet|iyi|gelistir)))\s*[({]+/;
+const KOD_BLOGU = /<([a-z]\w*)>([\s\S]*?)(<\/\1>|$)|```(?:\w+\s*\n)?([\s\S]*?)(```|$)/gi;
 function aracYazisi(ham) {
   let metin = "";
-  let kalan = String(ham || "");
   let ipucu = "";
+  let kalan = String(ham || "").replace(KOD_BLOGU, (_, ad, ic1, son1, ic2, son2) => {
+    const ic = ad ? ic1 : ic2;
+    // Kapanmamış blokta çağrı bittiyse koç söze dönmüş olabilir: çağrıyı aşağıdaki döngü ayıklar, sözü kalır.
+    if (!(ad ? son1 : son2) && /[)}]/.test(ic)) return " " + ic;
+    ipucu = aracYazisi(ic).ipucu || ipucu;
+    return " ";
+  });
   for (let b = kalan.match(ARAC_BASI); b; b = kalan.match(ARAC_BASI)) {
     metin += kalan.slice(0, b.index);
     kalan = kalan.slice(b.index + b[0].length);
@@ -338,7 +345,7 @@ function aracYazisi(ham) {
     kalan = kalan.slice(son).replace(/^[)}\s]+/, " ");
   }
   metin = (metin + kalan)
-    .replace(/```\w*/g, "")
+    .replace(/<\/?\w*>|<\/?\w*$|`+/g, " ")
     .replace(/(?:[\w.]*_[\w.]*|\bkarne\s*[({][\w\s"'({]*)$/, "")
     .replace(/\n\s*\([^()\n]*\)?\s*\w*$/, "")
     .replace(/\s+/g, " ")

@@ -300,7 +300,7 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     await page.click("#kontrol");
     await page.waitForFunction(() => !document.querySelector("#ipucu").hidden, null, { timeout: 8000 });
     const gorulen = await page.evaluate(() => window.GORULEN);
-    yaz("D yazıya dökülen araç çağrısı altyazıda görünmüyor, ipucu ekrana düşüyor", (await yazi(page, "#ipucu")) === "Keep your hands visible" && gorulen.length > 1 && gorulen.every((x) => !/_|metin|\(/.test(x)) && (await yazi(page, "#altyazi")) === "Your posture is upright, nice.", JSON.stringify([await yazi(page, "#altyazi"), await yazi(page, "#ipucu")]));
+    yaz("D yazıya dökülen araç çağrısı altyazıda görünmüyor, ipucu ekrana düşüyor", (await yazi(page, "#ipucu")) === "Keep your hands visible" && gorulen.length > 1 && gorulen.every((x) => !/[_<>]|metin|tool|\(/.test(x)) && (await yazi(page, "#altyazi")) === "Your posture is upright, nice.", JSON.stringify([await yazi(page, "#altyazi"), await yazi(page, "#ipucu")]));
     const ayikla = await page.evaluate(() => {
       const d = [
         ['Bize kendinden bahseder misin?\n    \n    (Ekrana tip yazalım)\n    ekrana_yaz(metin="Kamera göz hizasında")', "Bize kendinden bahseder misin?", "Kamera göz hizasında"],
@@ -310,11 +310,14 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
         ['Teşekkürler. karne(ozet="İyi geçti.", iyi=["Dik durdun"], gelistir=["Yavaşla"])', "Teşekkürler.", ""],
         ["Peki, hafiza(hatirla=false) hafızamı sildim.", "Peki, hafızamı sildim.", ""],
         ["Karne (kısa bir özet) birazdan ekranda.", "Karne (kısa bir özet) birazdan ekranda.", ""],
+        ['Böylece temas daha güçlü olur.\n<tool_code>\nekrana_yaz(metin="Gözlerini kameraya odakla")\n</tool_code>', "Böylece temas daha güçlü olur.", "Gözlerini kameraya odakla"],
+        ['Durmayı dene.\n\n<tool_code>\nprint(ekrana_yaz(metin="Aralarda nefes al"))\n</tool_code>\nPeki, neden bu iş?', "Durmayı dene. Peki, neden bu iş?", "Aralarda nefes al"],
+        ['Güzel. <tool_code>ekrana_yaz(metin="Kameraya bak") Şimdi yeniden dene.', "Güzel. Şimdi yeniden dene.", "Kameraya bak"],
       ];
       // Her örnek harf harf de verilir: hiçbir ara adımda araç adı ya da değişkeni görünmemeli.
       return d.map(([ham, metin, ipucu]) => {
         const s = aracYazisi(ham);
-        const sizinti = [...ham].map((_, i) => aracYazisi(ham.slice(0, i + 1)).metin).find((x) => /_|metin|hatirla|ozet=|karne\(|yazalım/.test(x));
+        const sizinti = [...ham].map((_, i) => aracYazisi(ham.slice(0, i + 1)).metin).find((x) => /[_<>`]|metin|hatirla|ozet=|karne\(|yazalım|tool|print/.test(x) || (ham.includes("<tool_code>") && /ekran/.test(x)));
         return s.metin === metin && s.ipucu === ipucu && !sizinti ? "" : JSON.stringify([s, sizinti]);
       }).filter(Boolean);
     });

@@ -156,7 +156,7 @@ function oturum(ws) {
       else if (/^(hayır|no)\b/i.test(m.trim())) yanit("Anladım.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt.", hedef: "Ocak başında iş görüşmesi" } });
       // Gerçek modelde görülen hata: aracı çağırmak yerine çağrıyı konuşmasının yazısına dökmek (sayfa ayıklar)
-      else if (/How do I look/i.test(m)) yanit("Your posture is upright, nice.\n\n(Let me put it on screen)\nekrana_yaz(metin=\"Keep your hands visible\")");
+      else if (/How do I look/i.test(m)) yanit("Your posture is upright, nice.\n\n(Let me put it on screen)\n<tool_code>\nekrana_yaz(metin=\"Keep your hands visible\")\n</tool_code>");
       else if (/Nasıl görünüyorum/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
       else if (/sessiz|quiet/i.test(m)) yanit("Hazır olduğunda devam edebilirsin.");
       else yanit("Merhaba! Telefonu göz hizasına koy ve biraz geri dur. İlk soru: bize kendinden bahseder misin?");
