@@ -1,6 +1,6 @@
 // Mantia ekranları (Playwright, vite dev'deki window.__mantia kancasıyla), iPhone 13 boyutunda (390×844, 2x).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı klasörü]
-// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, sen. EKRAN_ADRES başka sürümü çeker.
+// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, sen, ilk, canli. EKRAN_ADRES başka sürümü çeker.
 import { createRequire } from "node:module";
 const require = createRequire("/opt/");
 let chromium;
@@ -46,4 +46,46 @@ if (listede("defter")) { await git("defter"); await cek("defter"); await git("ka
 if (listede("uyum")) { await git("uyum", "m.ui.kisiId=null"); await cek("uyum-liste"); await git("uyum", "m.ui.kisiId='k1'"); await cek("uyum-detay"); await git("kisi", "m.ui.kisiId='k1'"); await cek("kisi"); }
 if (listede("abonelik")) { await git("abonelik"); await cek("abonelik"); }
 if (listede("sen")) { await git("sen"); await cek("sen"); }
+
+// İlk açılış: onay ve profil kurulumu (boş kayıt).
+if (listede("ilk")) {
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
+  const s2 = await c2.newPage();
+  await s2.goto(ADRES); await s2.waitForTimeout(1500);
+  await s2.screenshot({ path: `${CIKTI}/onay.png` }); console.log("ok onay");
+  await s2.evaluate(() => { const m = window.__mantia; m.kayit.onay = { t: Date.now(), surum: 1 }; m.git("kurulum"); });
+  await s2.waitForTimeout(900);
+  await s2.screenshot({ path: `${CIKTI}/kurulum.png` }); console.log("ok kurulum");
+  await c2.close();
+}
 await b.close();
+
+// Canlı okuma (kahve): sahte kamera ve mikrofon, sahte modelin araç sırası (sembol, yakın çekim, bekleyen zamanlayıcı).
+if (listede("canli")) {
+  const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
+  await fetch("http://127.0.0.1:8790/ayar?bekle=1").catch(() => {});
+  const b3 = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"] });
+  const c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London", permissions: ["camera", "microphone"] });
+  await c3.addInitScript((t) => localStorage.setItem("mantia", JSON.stringify({ cihaz: "ekran-canli-" + t, ayar: { kamera: "environment", kulaklik: false, rehber: "selene" }, onay: { t, surum: 1 }, profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } } })), Date.now());
+  const s3 = await c3.newPage();
+  s3.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
+  const cek3 = async (ad) => { await s3.screenshot({ path: `${CIKTI}/${ad}.png` }); console.log("ok", ad); };
+  const dene = async (ad, secici, sure = 40000) => { try { await s3.locator(secici).first().waitFor({ timeout: sure }); await s3.waitForTimeout(700); await cek3(ad); } catch { console.log("gelmedi:", ad); } };
+  await s3.goto(ADRES); await s3.waitForTimeout(1500);
+  await s3.evaluate(() => window.__mantia.hazirlikAc("kahve")); await s3.waitForTimeout(2600);
+  await cek3("hazirlik");
+  await s3.locator("button.dugme").last().click();
+  await s3.getByRole("button", { name: "Call Selene" }).waitFor({ timeout: 20000 });
+  await s3.waitForTimeout(2600);
+  await cek3("canli-hazirlik");
+  await s3.getByRole("button", { name: "Call Selene" }).click();
+  await s3.locator(".kontroller").waitFor({ timeout: 20000 });
+  await dene("canli-altyazi", ".altyazi");
+  await dene("canli-sembol", ".semboller li");
+  await dene("canli-yakin", ".sayim");
+  await dene("canli-bekleme", ".bekleme-baslik", 60000);
+  await s3.getByRole("button", { name: "End reading" }).first().click();
+  await s3.waitForTimeout(2500);
+  await cek3("okuma-sonu");
+  await b3.close();
+}
