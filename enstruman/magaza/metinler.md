@@ -1,6 +1,6 @@
-# Müzik Hocam / My Music Teacher: mağaza metinleri (taslak, 21 Ara 2026)
+# Müzik Hocam / My Music Teacher: mağaza metinleri (21 Ara 2026)
 
-Gönderim ve satış ayrıca kartla sorulur (MK-012). Bu dosya yalnız metinlerdir; mağazaya henüz bir şey girilmedi.
+Gönderim ve satış ayrıca kartla sorulur (MK-012). Metinler 21 Ara akşamı iki mağazaya da taslak olarak girildi; incelemeye gönderilmedi.
 Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enstruman.
 
 ## Ortak bilgiler
@@ -10,7 +10,7 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enst
 - Kullanım koşulları: https://enstruman.vardan.systems/kosullar (TR), https://enstruman.vardan.systems/terms (EN)
 - Yaş derecesi: 18+ (canlı hoca Google Gemini API ile çalışır; Gemini ek şartları 18 yaş altını yasaklar). Kumar, şiddet, cinsellik yok. Kullanıcıların birbirine yazdığı içerik yok.
 - Kategori: Eğitim (birincil), Müzik (ikincil).
-- Ülkeler: Çin hariç tüm ülkeler (Mirac 17.11 UTC fiyat kartı).
+- Ülkeler: Çin ve Google Gemini API'nin desteklemediği yerler kapalı (Mirac 21 Ara 17.11 ve 20.35 UTC kartları): Hong Kong, Makao, Rusya, Belarus, Myanmar, Afganistan, İran, Küba ve Play'deki "Rest of world". Kaynak: ai.google.dev/available_regions; Gemini API şartları uygulamayı yalnız bu listedeki yerlerde sunmaya izin veriyor.
 - Abonelik grubu: "Müzik Hocam" (enstruman_hoca_aylik, enstruman_usta_aylik, enstruman_hoca_yillik); tüketilebilir: enstruman_ek_10, enstruman_ek_30.
 
 ## Metinler (kaynak dosyalar)
@@ -23,7 +23,15 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enst
 
 ## App Review notu (EN)
 
-No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with the live teacher"; every install gets a one-time 10 free minutes, so no purchase is needed to review it. In a live lesson the teacher first plays the example (the app plays it with a cursor on screen), then plays along with the student at a slower tempo, then listens while the student plays alone and corrects them. The teacher is a Google Gemini model reached through our server; audio and occasional camera frames are sent only during a live lesson and are not stored by us (Google may keep them for up to 55 days for abuse monitoring). The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. Restore Purchases is in Settings and on the paywall.
+No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with the live teacher" and confirm that you are 18 or older. Live lessons are free to try without a purchase: every new install normally gets 10 free live minutes, and 60 while the app is in review. In a live lesson the teacher first plays the example (the app plays it with a cursor on screen), then plays along with the student at a slower tempo, then listens while the student plays alone and corrects them. The teacher is a Google Gemini model reached through our server; audio and occasional camera frames are sent only during a live lesson and are not stored by us (Google may keep them for up to 55 days for abuse monitoring). The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. They only add live minutes; no feature is behind the paywall. Restore Purchases is in Settings and on the paywall. Terms of use and privacy policy are linked on the paywall and in the description.
+
+## Google Play "App access" (EN)
+
+Play, giriş istemeyen ama ücretli bölümü olan uygulamadan da incelemecinin o bölümü ücretsiz deneyebileceği yolu istiyor (support.google.com/googleplay/android-developer/answer/15748846). Kullanıcı adı ve parola boş bırakılır, açıklama alanına şu girilir:
+
+> No sign-in, no codes. Nothing is behind the paywall except more live minutes: lessons, tuner, metronome and the live AI teacher all work right after install. While in review, every install gets 60 free live minutes. To open the teacher: choose an instrument, open Lesson 1, tap "Play with the live teacher", tap "I'm 18 or older and I agree", allow microphone and camera. Works from any network; internet is required.
+
+Sunucu ayarı: gönderim onaylanınca yönetim işiyle `inceleme_bitis` ileri bir tarihe alınır (cihaz başına 60 dk, ağ başına günde 4 saat); uygulama yayına girince geçmiş bir tarihe çekilir, zaten süresi dolunca kendiliğinden kapanır.
 
 ## Veri gizliliği beyanı (App Privacy / Data safety), taslak
 

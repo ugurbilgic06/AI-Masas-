@@ -325,6 +325,56 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("Panelde kişisel bilgi yok (cihaz kimliği, IP)", !/gonderilse-de-saklanmaz|deneme-|178\.105/.test(sonra.r.metin));
 }
 
+// 11) Süre sınırları (0.3.5): mağaza incelemesi sürerken ücretsiz süre ve ağ tavanı yükselir, tarih geçince kendiliğinden
+//     eski hâline döner; ağ tavanı ve günlük tavan yalnız ücretsiz denemeleri durdurur, ek dakikası olan derse girer ve
+//     onun ek dakikası ücretsiz sayaçlara yazılmaz.
+{
+  const fs = await import("node:fs");
+  const RC = D + "/kayit/rc-durum.json";
+  const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const durumAl = (c, yokla = false) => fetch(`${YEREL}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`).then((r) => r.json());
+  const sayfa = (await al(`/yonetim?kod=${KOD}`)).metin;
+  const once = Object.fromEntries(["ip_gunluk_sn", "gunluk_tavan_sn", "ucretsiz_sn"].map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]));
+  // Derse girmeyi dener: "hazir" ya da ret kodu.
+  const gir = async (cihaz, sureMs = 0) => {
+    const d = ders({ cihaz, enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil: "tr" });
+    await d.acildi;
+    const x = await d.bekleOlay((x) => x.type === "hoca.hazir" || x.type === "hoca.durdu", 10000, "giriş").catch(() => ({ type: "yok" }));
+    if (sureMs) await bekle(sureMs);
+    if (x.type === "hoca.hazir") d.gonder({ type: "bitir" });
+    await bekle(400);
+    d.ws.close();
+    return x.type === "hoca.hazir" ? "hazir" : x.kod || x.type;
+  };
+  const YARIN = new Date(Date.now() + 86400e3).toISOString(), GECMIS = "2026-01-01";
+
+  await ayar({ ip_gunluk_sn: "0", ucretsiz_sn: "600", inceleme_bitis: GECMIS });
+  const c1 = rastgeleCihaz();
+  const n1 = await durumAl(c1), g1 = await gir(c1);
+  not("inceleme kapalı: 10 dk ve ağ tavanı geçerli", n1.hak_sn === 600 && g1 === "ip_tavan", `${n1.hak_sn} sn, ${g1}`);
+  await ayar({ inceleme_bitis: YARIN });
+  const n2 = await durumAl(c1), g2 = await gir(c1);
+  not("inceleme açık: 60 dk ve ağ tavanı yüksek", n2.hak_sn === 3600 && g2 === "hazir", `${n2.hak_sn} sn, ${g2}`);
+  await ayar({ inceleme_bitis: GECMIS });
+  const n3 = await durumAl(c1);
+  const ayarSonra = (await al(`/yonetim?kod=${KOD}`)).metin;
+  not("inceleme bitince ayarlar eski hâlinde", n3.hak_sn === 600 && /name="ucretsiz_sn" value="600"/.test(ayarSonra) && /name="ip_gunluk_sn" value="0"/.test(ayarSonra), `${n3.hak_sn} sn`);
+
+  // Ek dakika alan (abone olmayan): sahte RevenueCat'te 10 dakikalık paket. Ağ ve ücretsiz günlük tavan dolu olsa da girer.
+  const alici = rastgeleCihaz();
+  let eski = {};
+  try { eski = JSON.parse(fs.readFileSync(RC, "utf8")); } catch {}
+  fs.writeFileSync(RC, JSON.stringify({ ...eski, [alici]: { entitlements: {}, subscriptions: {}, non_subscriptions: { enstruman_ek_10: [{ id: "paket-" + alici, purchase_date: new Date().toISOString(), store: "app_store", is_sandbox: true }] } } }));
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", gunluk_tavan_sn: "0", ucretsiz_sn: "1" });
+  const e1 = await durumAl(alici, true), e2 = await durumAl(rastgeleCihaz());
+  not("ek dakikalı: canlı hoca açık, ücretsiz deneme günlük tavanda", e1.paket_sn === 600 && e1.servis === true && e2.servis === false && e2.servis_neden === "yogun", `paket ${e1.paket_sn}, servis ${e1.servis}/${e2.servis}, ${e2.servis_neden}`);
+  const g3 = await gir(alici, 2600), g4 = await gir(rastgeleCihaz());
+  not("ek dakikalı derse girer, ücretsiz deneme girmez", g3 === "hazir" && g4 !== "hazir", `${g3}, ${g4}`);
+  const e3 = await durumAl(alici);
+  not("ek dakikadan düşer", e3.paket_sn < 600 && e3.paket_sn >= 590, `${e3.paket_sn} sn kaldı`);
+  await ayar({ satis_acik: "0", ...once, inceleme_bitis: GECMIS });
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);
