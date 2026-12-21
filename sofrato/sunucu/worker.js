@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.7.0";
+const SURUM = "0.7.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -319,6 +319,10 @@ function araYazisi(dk) {
   if (dk < 60) return `${dk} dakika önce`;
   const sa = Math.floor(dk / 60);
   return `${sa} saat${dk % 60 ? ` ${dk % 60} dakika` : ""} önce`;
+}
+/** Uygulamadan çıkıp dönen kullanıcıya şefin ilk sözü (canlı oturum ve öz test). */
+function donusIstegi(dondu) {
+  return `Kullanıcı ${araYazisi(dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve ${dondu >= 45 ? "önce tencereye ya da tezgâha bakmak istediğini söyle." : "sıradaki işi söyle."}`;
 }
 // Şefin hafızasına yazılmaması gerekenler (özel nitelikli veri). Asıl kural talimatta; bu yalnız güvenlik ağı.
 const HASSAS_NOT = /alerj|allerg|hamile|pregnan|gebe|emzir|breastfeed|diyabet|diabet|şeker hasta|çölyak|colyak|celiac|coeliac|hastal|illness|disease|ilaç|medic|tansiyon|kalp|kanser|cancer|helal|halal|kosher|koşer|dini|dinî|relig|oruç|ramazan|ramadan|lent|perhiz|kilo ver|zayıfla|weight loss/i;
@@ -1902,8 +1906,7 @@ export class Oturum extends DurableObject {
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
       else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu.${o.dondu > 0 ? " Kullanıcı bu arada uygulamadan uzak kaldı." : ""} Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
-      else if (o.dondu != null)
-        yukariGonder({ type: "response.create", response: { instructions: `Kullanıcı ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve ${o.dondu >= 45 ? "önce tencereye ya da tezgâha bakmak istediğini söyle." : "sıradaki işi söyle."}${dilde}` } });
+      else if (o.dondu != null) yukariGonder({ type: "response.create", response: { instructions: donusIstegi(o.dondu) + dilde } });
     };
 
     // ---- Yukarı bağlantı (OpenRouter Realtime) ----
@@ -2327,7 +2330,13 @@ async function ozTest(env, istek) {
     }
   });
   const ozAyar = istek.ses ? { ...ayar, ses: String(istek.ses).slice(0, 40) } : ayar;
-  ws.send(JSON.stringify(oturumAyari(tarif, adim, true, ozAyar, { sef: sefKodu(istek.sef), dil: dilKodu(istek.dil) })));
+  // Kaldığı yerden devam ve hafıza da denenebilir: ozet, dondu, hafiza, hatirla (canlı oturumdaki gibi).
+  const ek = { sef: sefKodu(istek.sef), dil: dilKodu(istek.dil) };
+  if (istek.ozet) ek.ozet = temizMetin(istek.ozet, 3000);
+  if (istek.dondu != null) ek.dondu = Math.max(0, Math.min(1440, parseInt(istek.dondu, 10) || 0));
+  if (istek.hafiza) ek.hafiza = temizMetin(istek.hafiza, 1500);
+  if (istek.hatirla) ek.hatirla = true;
+  ws.send(JSON.stringify(oturumAyari(tarif, adim, true, ozAyar, ek)));
   await new Promise((c) => setTimeout(c, 800));
   if (kare) ws.send(JSON.stringify({ type: "input_video_buffer.append", video: b64(kare) }));
   if (istek.yakin && kare) ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + b64(kare) }] } }));
@@ -2345,6 +2354,9 @@ async function ozTest(env, istek) {
       await new Promise((c) => setTimeout(c, 90));
     }
     sonuc.sorudanSonra = Date.now();
+  } else if (istek.donus) {
+    // Dönüş: canlı oturumdaki gibi şef ilk sözü kendisi söyler (kullanıcı mesajı yok).
+    ws.send(JSON.stringify({ type: "response.create", response: { instructions: donusIstegi(ek.dondu ?? 0) + (ek.dil && ek.dil !== "tr" && DILLER[ek.dil] ? ` ${DILLER[ek.dil]} konuş.` : "") } }));
   } else {
     // Yazılı soru kullanıcı mesajı olarak gider; şef talimatı (oturum ayarı) yerinde kalır.
     ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: istek.metin || "Merhaba şefim, ilk adımı anlatır mısın?" }] } }));
