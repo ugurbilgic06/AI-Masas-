@@ -222,5 +222,5 @@ Gizli: `YONETIM_KODU` (yönetim sayfası `/yonetim?kod=...`).
   (bir ondalık); `oztest` cihazı ve `test-` üyeliği sayılmaz. Ekibin gerçek telefondaki denemeleri ayrılamaz:
   `ekip_dahil: true`. Bölüm anahtarı `[a-z0-9_]{2,30}`, en çok 12 bölüm, `adlar` Türkçe ≤30 harf.
 - Canlıdan örnek: `iste` `{"is":"panel_ozet"}` (2. sürüm için `"v":2`) → `kayit` `tur='panel_ozet'`.
-  Göç: `sunucu/goc-panel.sql`. Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`, 31 kontrol; örnek
+  Göç: `sunucu/goc-panel.sql`. Deneme: `deneme/panel-deneme.cjs` (yerelde `PANEL_IP=127.0.0.1`, 29 kontrol; örnek
   provaları `WRANGLER` ile yerel D1'e yazar ve siler).
