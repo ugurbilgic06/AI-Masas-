@@ -22,6 +22,7 @@ const VARSAYILAN = {
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
   ses: "", // boşsa rehberin kendi sesi (REHBERLER)
   abone_katki_usd: 30, // gelir monitörü: bir abonenin ömür boyu net katkısı (USD); başa baş ölçütü
+  yasal_acik: 0, // 1: gizlilik, koşullar, destek ve kaynaklar sayfaları yayında (Mirac'ın yasal metin onayıyla açılır)
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
   plus_dk: 30, // Mantia Plus: abonelik ayı başına canlı okuma dakikası
   pro_dk: 90, // Mantia Pro: abonelik ayı başına canlı okuma dakikası
@@ -424,7 +425,9 @@ const ana = {
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
       if (yol === "/robots.txt") return robots();
-      if (yol === "/sitemap.xml") return siteHaritasi();
+      if (yol === "/sitemap.xml") return siteHaritasi(!!+(await merkez(env).ayarlar()).yasal_acik);
+      if (YASAL_YOL.has(yol) && !yerelMi(url) && !+(await merkez(env).ayarlar()).yasal_acik)
+        return new Response("This page isn't published yet.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol, yerelMi(url));
     } catch (e) {
@@ -530,8 +533,10 @@ function robots() {
   });
 }
 
-function siteHaritasi() {
-  const yollar = ["/", "/privacy", "/terms", "/support", "/sources"];
+// Yasal sayfalar (gizlilik, koşullar, destek, kaynaklar) yasal_acik=1 olana dek yayında değildir.
+const YASAL_YOL = new Set(["/privacy", "/terms", "/support", "/sources", "/privacy.html", "/terms.html", "/support.html", "/sources.html"]);
+function siteHaritasi(yasal) {
+  const yollar = yasal ? ["/", "/privacy", "/terms", "/support", "/sources"] : ["/"];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}${y}</loc></url>`).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
@@ -2566,7 +2571,7 @@ ${monitorHtml(mon, kod)}
 <h3>Canlı okuma</h3>
 ${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan, herkes (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
 <h3>Abonelik ve mağaza</h3>
-${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}
+${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}
 <h3>Davet</h3>
 ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce okuyacağı süre (sn)")}${alan("davet_gun", "Davet kodu ilk okumadan sonra kaç gün girilebilir")}
 <h3>Yazılı yorumlar</h3>

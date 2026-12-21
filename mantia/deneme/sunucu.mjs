@@ -114,16 +114,18 @@ try {
   kontrol("davet kapalı", davet.j?.ok && davet.j.acik === false, JSON.stringify(davet.j));
 
   console.log("Günlük burç");
+  d1(`DELETE FROM burc WHERE tarih = '${bugun}'`); // önceki denemenin üretimi sayılmasın
+  const gunlukBas = (await modelGunlugu()).length - 1;
   const g1 = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=en`);
   kontrol("günlük burç yazıldı", g1.j?.ok && g1.j.metin?.length > 50 && g1.j.isaret === "leo", JSON.stringify(g1.j).slice(0, 160));
   kontrol("günlük burç önbelleğe açık", (g1.h.get("cache-control") || "").includes("public"), g1.h.get("cache-control"));
   const g2 = await al(`/api/gunluk?isaret=pisces&tarih=${bugun}&dil=en`);
-  const gunlukIstek = (await modelGunlugu()).filter((x) => x.includes("metin gunluk") && x.includes("dil=English")).length;
+  const gunlukIstek = (await modelGunlugu()).slice(gunlukBas).filter((x) => x.includes("metin gunluk") && x.includes("dil=English")).length;
   kontrol("ikinci burç aynı üretimden (tek model isteği)", g2.j?.ok && gunlukIstek === 1, "istek=" + gunlukIstek);
-  const gModel = (await modelGunlugu()).find((x) => x.includes("metin gunluk"));
+  const gModel = (await modelGunlugu()).slice(gunlukBas).find((x) => x.includes("metin gunluk"));
   kontrol("gök verisi sunucudan (istemciden değil)", gModel && !/gok=0kr/.test(gModel), gModel);
   const gEs = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=es`);
-  kontrol("İspanyolca burç ayrı üretim", gEs.j?.ok && (await modelGunlugu()).some((x) => x.includes("metin gunluk") && x.includes("dil=Spanish")));
+  kontrol("İspanyolca burç ayrı üretim", gEs.j?.ok && (await modelGunlugu()).slice(gunlukBas).some((x) => x.includes("metin gunluk") && x.includes("dil=Spanish")));
   const gTr = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=de&_ulke=TR`);
   kontrol("kapalı ülkede yeni üretim yok", gTr.http === 403, String(gTr.http));
   const gEski = await al(`/api/gunluk?isaret=leo&tarih=2020-01-01&dil=en`);
