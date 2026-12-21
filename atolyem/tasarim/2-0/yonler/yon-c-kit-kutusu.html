@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<!-- DESIGN TOKENS
+Palette / roles
+  Mürekkep #191A17 — text, keylines, pictograms and hard sticker offsets
+  Kağıt #FFFDF5 — kit stock, phone surfaces, solid camera overlays
+  Limon #FFDA38 — photo-to-kit entry, selected answers and primary actions
+  Gök #A3CEFA — yarn and crochet workshop
+  Sakız #FFB2CC — beads and charms workshop
+  Kayısı #FFA574 — clay workshop
+  Filiz #B7DE94 — embroidery workshop and positive recognition
+  Stone #ECEBE5 — presentation board; secondary ink #55564F
+Type / DM Sans 400–1000, IBM Plex Mono 500–600; Noto Sans KR and JP for localized marks
+  Board 76 / 36 / 18 / 14 / 13; mobile 32 / 27 / 23 / 20 / 17 / 15 / 13 px
+Spacing / 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 80 px
+Radii / 5 label, 8 option, 11 kit, 15 hero, 22 pill, 44 device
+Borders / 1 px frame and rules, 1.5 px components, 2 px primary labels, 3 px hard offsets
+Components
+  01 Brand stamp — open carton pictogram and tightly tracked heavy localized wordmark.
+  02 Camera sticker — lemon stock, illustrated compact camera, ink keyline and offset backing.
+  03 Workshop box — color-coded shelf pack with a die-cut hanging tab and custom craft drawing.
+  04 Project card — indexed parts label over a cover photograph, with an information band below.
+  05 Kit configurator — compact fact sheet, numbered questions and high-contrast selected options.
+  06 Live instruction tray — solid caption stock, teacher tab, bead sequence and isolated controls.
+-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atölyem — Yön C / Kit kutusu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800;850;900;950;1000&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@900&family=Noto+Sans+KR:wght@900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#191A17;
+  --paper:#FFFDF5;
+  --yellow:#FFDA38;
+  --blue:#A3CEFA;
+  --pink:#FFB2CC;
+  --orange:#FFA574;
+  --green:#B7DE94;
+  --board:#ECEBE5;
+  --muted:#55564F;
+  --rule:#AAA99F;
+  --faint:#DEDDD3;
+  --white:#FFFFFF;
+  --cream:#FFE6AF;
+  --lilac:#C9B8EA;
+  --pearl:#FAF9F0;
+  --powder:#F8B8CB;
+  --coral:#FF8069;
+  --clear:transparent;
+  --sans:"DM Sans",sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --kr:"Noto Sans KR",sans-serif;
+  --jp:"Noto Sans JP",sans-serif;
+  --line:1.5px solid var(--ink);
+  --heavy:2px solid var(--ink);
+}
+* { box-sizing:border-box }
+html,body { margin:0; padding:0; width:1840px; min-width:1840px; background:var(--board); color:var(--ink) }
+body { font-family:var(--sans); font-size:15px; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+h1,h2,h3,h4,p,figure,fieldset,legend,ul,ol,dl,dd { margin:0; padding:0 }
+button { appearance:none; border:none; margin:0; padding:0; font:inherit; color:inherit; background:var(--clear); cursor:pointer; text-align:inherit; -webkit-tap-highlight-color:var(--clear) }
+button:focus-visible, input:focus-visible + span { outline:3px solid var(--ink); outline-offset:3px }
+button:active { transform:translateY(1px) }
+svg { display:block; flex-shrink:0 }
+img { display:block; width:100%; height:100%; object-fit:cover }
+.icon { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+.mono { font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+.board { width:1840px; padding:0 80px 48px }
+.registration { width:13px; height:13px; position:relative; display:inline-block; flex:none }
+.registration::before,.registration::after { position:absolute; background:var(--ink); content:""; top:6px; left:0; width:13px; height:1px }
+.registration::after { transform:rotate(90deg) }
+.barcode { width:76px; height:23px; color:var(--ink) }
+.brand-text { font-weight:1000; line-height:1; letter-spacing:-.067em }
+.brand-text[lang="ko"] { font-family:var(--kr); font-weight:900; letter-spacing:-.067em }
+.brand-text[lang="ja"] { font-family:var(--jp); font-weight:900; letter-spacing:-.065em }
+.board-head { height:307px; position:relative; padding-top:42px }
+.head-grid { display:grid; grid-template-columns:628px 440px 612px; height:198px }
+.direction { position:relative; padding-right:30px }
+.direction-index { display:flex; align-items:center; gap:14px; height:28px }
+.direction-index span { display:inline-flex; align-items:center; justify-content:center; height:27px; padding:0 15px; background:var(--ink); color:var(--paper); border-radius:6px; font-size:14px; line-height:1; letter-spacing:.055em }
+.direction-index .barcode { width:82px; height:21px }
+.direction h1 { font-size:76px; line-height:1.05; font-weight:1000; letter-spacing:-.073em; margin:11px 0 10px -4px }
+.direction p { font-size:17px; font-weight:500; letter-spacing:-.021em; line-height:1.4; max-width:577px }
+.kit-illustration { position:absolute; width:190px; height:148px; right:32px; top:-14px; transform:rotate(-5deg) }
+.language-panel { border-left:1px solid var(--rule); border-right:1px solid var(--rule); padding:3px 32px 0 35px }
+.head-label { font:600 13px/18px var(--mono); text-transform:uppercase; letter-spacing:.085em; display:flex; align-items:center; gap:12px; white-space:nowrap }
+.head-label::after { content:""; flex:1; border-top:1px dashed var(--rule) }
+.language-grid { display:grid; grid-template-columns:44% 56%; margin-top:16px; row-gap:20px }
+.language-sample { display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0 }
+.language-sample small { font:500 13px/16px var(--mono); color:var(--muted) }
+.language-sample .brand-text { font-size:34px; line-height:1.08; white-space:nowrap }
+.language-sample .brand-text[lang="en"] { font-size:29px; line-height:36px }
+.language-sample .brand-text[lang="ko"],.language-sample .brand-text[lang="ja"] { font-size:29px; line-height:36px }
+.spec-panel { padding:3px 0 0 34px }
+.palette { display:grid; grid-template-columns:repeat(7,1fr); margin-top:12px }
+.swatch { min-width:0 }
+.swatch-color { height:39px; background:var(--swatch); border-block:var(--line); border-left:var(--line) }
+.swatch:first-child .swatch-color { border-radius:8px 0 0 8px }
+.swatch:last-child .swatch-color { border-right:var(--line); border-radius:0 8px 8px 0 }
+.swatch-name { font-size:13px; line-height:17px; font-weight:750; margin-top:6px; letter-spacing:-.02em }
+.swatch-code { font:500 12px/16px var(--mono); color:var(--muted) }
+.type-line { display:flex; align-items:center; gap:15px; margin-top:19px; padding-top:13px; border-top:1px dashed var(--rule) }
+.type-sample { font-size:30px; line-height:35px; font-weight:900; letter-spacing:-.052em; white-space:nowrap }
+.type-sample.mono { font-size:23px; font-weight:600; letter-spacing:-.04em }
+.type-name { font-size:14px; line-height:17px; font-weight:700; letter-spacing:-.015em; white-space:nowrap }
+.type-name small { font:500 12px/15px var(--mono); color:var(--muted); display:block }
+.type-sep { height:32px; width:1px; background:var(--rule); margin:0 9px }
+.head-rule { position:absolute; top:269px; left:0; right:0; display:flex; align-items:center; gap:10px }
+.head-rule::before { content:""; flex:1; border-top:1px solid var(--ink); order:1 }
+.head-rule .registration:last-child { order:2 }
+.phones { display:grid; grid-template-columns:repeat(4,390px); gap:40px }
+.phone { width:390px; height:844px; border-radius:44px; border:1px solid var(--ink); overflow:hidden; position:relative; isolation:isolate; background:var(--paper); letter-spacing:-.018em }
+.phone-caption { display:flex; gap:12px; align-items:center; margin-top:20px; font-size:14px; line-height:22px; font-weight:700; letter-spacing:-.01em }
+.caption-index { min-width:33px; height:23px; display:inline-grid; place-items:center; border:1px solid var(--ink); border-radius:5px; font:600 13px/1 var(--mono); background:var(--tag) }
+.caption-rule { flex:1; border-top:1px solid var(--rule) }
+.phone-caption .registration { transform:scale(.77) }
+.status { height:47px; display:flex; align-items:center; justify-content:space-between; padding:3px 26px 0 29px; font-size:16px; font-weight:800; letter-spacing:-.025em; position:relative; z-index:5 }
+.status svg { width:76px; height:17px; color:var(--ink) }
+.home-area { position:absolute; bottom:0; height:34px; left:0; right:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; background:var(--paper); z-index:5 }
+.home-area::after { content:""; border-radius:10px; background:var(--ink); width:134px; height:5px }
+.page-pad { padding-inline:16px }
+.circle-button { width:44px; height:44px; display:grid; place-items:center; border:var(--line); border-radius:50%; background:var(--paper); flex-shrink:0 }
+.circle-button .icon { width:23px; height:23px; stroke-width:2.1 }
+.black-arrow { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--paper); flex-shrink:0 }
+.black-arrow .icon { width:19px; height:19px; stroke-width:2.2 }
+.offset { position:relative; isolation:isolate; border:var(--heavy); border-radius:14px; background:var(--yellow) }
+.offset::before { content:""; position:absolute; z-index:-2; background:var(--ink); border:var(--heavy); inset:-2px; border-radius:inherit; transform:translate(3px,3px) }
+.offset::after { content:""; position:absolute; z-index:-1; inset:-1px; background:inherit; border:1px solid var(--ink); border-radius:inherit }
+.section-title { font-size:22px; line-height:26px; font-weight:900; letter-spacing:-.05em; display:flex; align-items:center; gap:8px }
+.section-title .icon { width:23px; height:23px; stroke-width:2.2 }
+.section-title .rule { flex:1; border-top:1px dashed var(--rule); margin-left:5px }
+.home-brand { display:flex; align-items:center; justify-content:space-between; height:54px }
+.wordmark { display:flex; align-items:center; gap:6px }
+.wordmark .brand-text { font-size:33px }
+.wordmark .box-mark { width:38px; height:38px }
+.account { font-weight:650; font-size:14px; display:flex; align-items:center; justify-content:center; gap:6px; height:44px; padding:0 0 0 8px }
+.account .icon { width:22px; height:22px; stroke-width:1.8 }
+.account span { padding-right:2px }
+.camera-hero { display:block; margin-top:7px; width:calc(100% - 3px); height:146px; padding:13px 14px 12px; text-align:left; border-radius:15px }
+.hero-title { font-size:27px; font-weight:950; line-height:27px; letter-spacing:-.056em; display:block; margin-bottom:8px }
+.hero-title .black-arrow { display:inline-grid; vertical-align:1px; width:24px; height:24px; margin-left:3px }
+.hero-title .black-arrow svg { width:17px; height:17px }
+.hero-copy { display:block; font-size:15px; font-weight:550; line-height:18px; letter-spacing:-.022em }
+.hero-camera { width:110px; height:91px; position:absolute; right:13px; top:-6px; transform:rotate(3deg); overflow:visible }
+.resume { display:flex; align-items:center; height:65px; margin-top:17px; gap:11px }
+.resume-photo { width:65px; height:65px; border:var(--line); border-radius:10px; overflow:hidden; flex-shrink:0 }
+.resume-photo img { transform:scale(1.14) }
+.resume-info { flex:1; min-width:0 }
+.resume-eyebrow { font-size:13px; line-height:16px; font-weight:600; color:var(--muted) }
+.resume h3 { font-size:18px; font-weight:850; line-height:23px; letter-spacing:-.035em }
+.resume-progress { display:flex; align-items:center; gap:7px; margin-top:3px }
+.track { display:flex; align-items:center; gap:2px }
+.track i { display:block; width:9px; height:6px; border-radius:1px; background:var(--faint) }
+.track i:nth-child(-n+3) { background:var(--ink) }
+.step-count { font-size:13px; font-weight:600; white-space:nowrap; line-height:16px }
+.resume-button { display:flex; align-items:center; justify-content:center; gap:5px; border:var(--line); border-radius:9px; font-size:14px; font-weight:750; height:44px; width:99px }
+.resume-button .icon { width:17px; height:17px; stroke-width:2.1 }
+.workshops { margin-top:16px }
+.box-grid { margin-top:15px; display:grid; grid-template-columns:1fr 1fr; row-gap:16px; column-gap:10px }
+.pack { position:relative; border:var(--line); background:var(--pack); border-radius:9px; height:62px; display:flex; align-items:center; gap:5px; padding:0 5px 0 6px; min-width:0 }
+.pack::before { content:""; display:block; position:absolute; width:42px; height:8px; background:var(--pack); border:var(--line); border-bottom:0; border-radius:6px 6px 0 0; left:50%; transform:translateX(-50%); top:-9px }
+.pack::after { content:""; position:absolute; height:3px; width:18px; border-radius:3px; background:var(--ink); top:-5px; left:50%; transform:translateX(-50%) }
+.pack-ico { width:44px; height:47px; flex:none }
+.pack-name { display:block; font-size:15px; font-weight:850; line-height:18px; letter-spacing:-.036em; white-space:nowrap }
+.pack-bottom { display:flex; align-items:center; gap:7px; margin-top:4px; font-size:13px; font-weight:600; line-height:16px; white-space:nowrap }
+.new-sticker { background:var(--paper); border:1px solid var(--ink); border-radius:5px; padding:0 4px; font-size:13px; font-weight:800; letter-spacing:-.025em; line-height:16px; transform:rotate(-5deg) }
+.soon { font-size:13px; color:var(--muted); font-weight:500; letter-spacing:-.008em; margin-top:8px; line-height:17px }
+.soon b { font-weight:750 }
+.viral { margin-top:13px }
+.viral-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:8px }
+.trending-card { min-width:0; display:flex; flex-direction:column; align-items:stretch }
+.trending-img { width:100%; height:71px; overflow:hidden; border:var(--line); border-radius:9px }
+.trending-img img { object-position:center 54% }
+.trending-card:nth-child(1) img { transform:scale(1.13); object-position:center 58% }
+.trending-card:nth-child(3) img { transform:scale(1.12) }
+.trending-name { font-size:15px; font-weight:800; line-height:16.5px; letter-spacing:-.032em; margin-top:5px }
+.trending-source { color:var(--muted); font-size:13px; font-weight:550; line-height:17px; letter-spacing:-.025em; margin-top:2px; white-space:nowrap }
+.tab-bar { background:var(--paper); border-top:var(--line); position:absolute; bottom:34px; left:0; right:0; display:grid; grid-template-columns:78px 93px 121px 96px; height:66px; z-index:5 }
+.tab-bar button { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:3px 0 4px; gap:4px; color:var(--muted); font-size:13px; line-height:16px; font-weight:600; letter-spacing:-.025em }
+.tab-bar button:first-child,.tab-bar .camera-tab { color:var(--ink); font-weight:800 }
+.tab-bar .icon { width:25px; height:25px; stroke-width:1.8 }
+.tab-bar .active-icon { width:26px; height:26px }
+.tab-camera { display:grid; place-items:center; border:var(--heavy); border-radius:13px; width:61px; height:39px; background:var(--yellow) }
+.tab-bar .camera-tab { gap:3px }
+.tab-camera .icon { stroke-width:2; width:26px; height:26px }
+/* Workshop package */
+.workshop-head { height:228px; background:var(--pink); border-bottom:var(--heavy); position:relative }
+.workshop-top { height:44px; display:flex; align-items:center; gap:10px; position:relative; z-index:2 }
+.pack-id { font:600 13px/1 var(--mono); letter-spacing:.025em; border:1px solid var(--ink); border-radius:5px; height:25px; padding:0 8px; display:inline-flex; align-items:center; background:var(--paper); white-space:nowrap }
+.workshop-count { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:700; margin-left:1px }
+.workshop-count::before { content:""; width:4px; height:4px; background:var(--ink); border-radius:50%; margin-right:3px }
+.workshop-head h2 { font-size:29px; line-height:33px; font-weight:950; letter-spacing:-.058em; margin-top:9px; position:relative; z-index:2 }
+.workshop-head p { font-size:15px; line-height:19px; font-weight:550; margin-top:6px; width:209px; position:relative; z-index:2; letter-spacing:-.02em }
+.workshop-snapshot { position:absolute; width:126px; height:142px; top:66px; right:18px; transform:rotate(6deg); border:var(--heavy); background:var(--paper); border-radius:9px; padding:5px; z-index:1 }
+.workshop-snapshot .snapshot-image { border-radius:4px; width:100%; height:100%; overflow:hidden; border:1px solid var(--ink) }
+.workshop-snapshot img { transform:scale(1.32); object-position:48% 50% }
+.tape { position:absolute; width:65px; height:20px; top:-10px; left:50%; transform:translateX(-50%) rotate(-10deg); background:var(--yellow); border:1px solid var(--ink); z-index:2; clip-path:polygon(0 0,100% 0,97% 16%,100% 33%,97% 52%,100% 70%,97% 85%,100% 100%,0 100%,3% 84%,0 69%,3% 51%,0 33%,3% 16%) }
+.charm-sticker { position:absolute; width:54px; height:56px; right:-13px; bottom:-13px; transform:rotate(-12deg); overflow:visible }
+.workshop-spark { position:absolute; width:23px; height:23px; top:89px; right:148px; z-index:3; transform:rotate(-11deg) }
+.chip-scroll { padding:0 12px; height:61px; display:flex; gap:4px; align-items:center; overflow-x:auto; scrollbar-width:none }
+.chip-scroll::-webkit-scrollbar { display:none }
+.filter { min-height:44px; display:grid; align-items:center; flex:1 0 auto; cursor:pointer; white-space:nowrap }
+.filter span { min-height:34px; font-size:13px; font-weight:650; letter-spacing:-.037em; border:1px solid var(--ink); border-radius:22px; padding:0 7px; display:grid; place-items:center; white-space:nowrap }
+.filter[aria-pressed="true"] span { color:var(--paper); background:var(--ink); font-weight:750 }
+.workshop-camera { height:63px; display:flex; align-items:center; width:calc(100% - 3px); padding:0 11px 0 8px; gap:7px; border-radius:12px }
+.workshop-camera .mini-cam { width:51px; height:47px; transform:rotate(-3deg); overflow:visible }
+.workshop-camera strong { flex:1; font-size:17px; font-weight:850; line-height:20px; letter-spacing:-.04em; display:block }
+.workshop-camera .black-arrow { width:29px; height:29px }
+.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 11px; margin-top:19px }
+.project { border:var(--line); border-radius:11px; overflow:hidden; width:100%; display:flex; flex-direction:column; height:205px; background:var(--paper) }
+.project[hidden] { display:none }
+.project-photo { position:relative; height:145px; width:100%; overflow:hidden; border-bottom:var(--line); flex-shrink:0 }
+.project-photo img { object-position:50% 52% }
+.project:nth-child(1) img { transform:scale(1.09); object-position:center 60% }
+.project:nth-child(2) img { transform:scale(1.02); object-position:center 51% }
+.project:nth-child(3) img { transform:scale(1.09) }
+.part-label { position:absolute; left:-1px; top:-1px; background:var(--paper); border-right:var(--line); border-bottom:var(--line); border-radius:0 0 8px 0; display:flex; align-items:stretch; height:25px; overflow:hidden; font-size:13px; line-height:23px; font-weight:650; letter-spacing:-.025em }
+.part-label b { display:grid; place-items:center; font:600 13px/1 var(--mono); background:var(--pink); border-right:1px solid var(--ink); padding:0 6px }
+.part-label span { padding:0 7px }
+.project-details { padding:8px 7px 6px; width:100% }
+.project-details h3 { white-space:nowrap; font-size:15px; line-height:18px; font-weight:850; letter-spacing:-.044em }
+.project-meta { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:550; line-height:17px; color:var(--muted); margin-top:5px; letter-spacing:-.02em }
+.project-meta span { display:flex; align-items:center; gap:4px }
+.project-meta svg { width:14px; height:14px; stroke-width:1.8 }
+.skill { display:flex; align-items:flex-end; gap:2px; height:11px }
+.skill i { display:block; width:3px; background:var(--faint); height:5px; border-radius:1px }
+.skill i:nth-child(2) { height:8px }
+.skill i:nth-child(3) { height:11px }
+.skill i:first-child,.skill.medium i:nth-child(2) { background:var(--ink) }
+/* Result sheet */
+.result-top { height:44px; display:flex; align-items:center; justify-content:space-between }
+.result-top h2 { font-size:20px; font-weight:900; letter-spacing:-.044em }
+.result-top .barcode { width:44px; height:21px }
+.result-body { padding:0 16px }
+.result-summary { height:183px; margin-top:14px; display:grid; grid-template-columns:128px 1fr; gap:14px }
+.source-picture { height:179px; position:relative; border:var(--line); border-radius:9px; padding:4px; background:var(--paper); margin-top:2px }
+.source-frame { height:100%; width:100%; overflow:hidden; border:1px solid var(--ink); border-radius:5px }
+.source-frame img { transform:scale(1.69); transform-origin:52% 50%; object-position:51% 48% }
+.source-picture .tape { background:var(--pink); height:17px; width:55px; top:-8px; transform:translateX(-50%) rotate(-7deg) }
+.summary-info { padding-top:0 }
+.success { display:inline-flex; gap:5px; align-items:center; font-size:13px; font-weight:700; line-height:20px; white-space:nowrap; letter-spacing:-.025em }
+.success .check-mark { display:grid; width:18px; height:18px; border-radius:50%; background:var(--green); place-items:center; border:1px solid var(--ink) }
+.check-mark .icon { width:13px; height:13px; stroke-width:2.6 }
+.summary-info h3 { font-size:23px; line-height:23px; font-weight:950; letter-spacing:-.05em; margin:4px 0 6px; max-width:201px }
+.facts { font-size:13px; line-height:21px; font-weight:650; letter-spacing:-.014em }
+.facts > div { display:grid; grid-template-columns:53px 1fr; align-items:center; height:21px }
+.facts dt { color:var(--muted); font-weight:550 }
+.facts dd { display:flex; align-items:center; gap:5px; white-space:nowrap }
+.color-dots { display:flex; gap:4px; align-items:center; margin-left:1px }
+.color-dots i { display:block; width:14px; height:14px; background:var(--bead); border-radius:50%; border:1px solid var(--ink) }
+.questions { margin-top:13px; border-top:1px dashed var(--rule); padding-top:11px }
+.question { min-width:0; border:0; margin:0 0 5px }
+.question:last-child { margin-bottom:0 }
+.question legend { display:flex; align-items:center; float:left; gap:7px; font-size:15px; font-weight:800; letter-spacing:-.024em; line-height:21px; width:100% }
+.q-num { display:inline-flex; align-items:center; justify-content:center; font:600 13px/17px var(--mono); color:var(--muted); letter-spacing:-.04em }
+.q-num::after { content:""; display:inline-block; border-right:1px solid var(--rule); height:13px; margin-left:7px }
+.options { clear:both; display:flex; align-items:center; gap:6px; width:100%; height:44px }
+.option { flex:1; align-items:center; justify-content:stretch; height:44px; position:relative; display:flex; cursor:pointer }
+.option input { appearance:none; position:absolute; opacity:0; inset:0; margin:0; width:100%; cursor:pointer }
+.option > span { display:flex; align-items:center; justify-content:center; border:1px solid var(--ink); height:35px; border-radius:8px; width:100%; font-size:14px; font-weight:600; line-height:16px; gap:5px; white-space:nowrap; letter-spacing:-.02em; position:relative; pointer-events:none }
+.option input:checked + span { background:var(--yellow); border:var(--line); font-weight:800 }
+.option .icon { height:15px; width:15px; stroke-width:2.6; display:none }
+.option input:checked + span .icon { display:block }
+.bead-options { gap:5px }
+.bead-options .option { flex:1 1 auto }
+.bead-options .option > span { font-size:13px; letter-spacing:-.03em; padding-inline:5px }
+.materials { margin-top:7px; padding-top:9px; border-top:1px dashed var(--rule) }
+.materials-title { display:flex; align-items:center; justify-content:space-between; height:22px }
+.materials-title h3 { font-size:18px; font-weight:900; line-height:22px; letter-spacing:-.04em }
+.materials-title .icon { width:23px; height:23px; stroke-width:1.7 }
+.materials-list { list-style:none; margin-top:5px; font-size:14px; font-weight:500; letter-spacing:-.017em; line-height:18px }
+.materials-list li { display:flex; gap:8px; white-space:nowrap; align-items:center }
+.materials-list li::before { content:""; border:1px solid var(--ink); border-radius:50%; width:6px; height:6px; background:var(--pink); flex-shrink:0 }
+.materials-list li:nth-child(2)::before { background:var(--pearl) }
+.materials-list li:nth-child(3)::before { background:var(--powder) }
+.materials-list li:nth-child(4)::before { background:var(--blue) }
+.materials-list li:nth-child(5)::before { background:var(--yellow) }
+.materials-list li:nth-child(6)::before { background:var(--green) }
+.start-lesson { margin-top:13px; height:51px; border-radius:11px; display:flex; justify-content:center; align-items:center; gap:10px; position:relative; width:calc(100% - 3px); font-size:18px; font-weight:900; letter-spacing:-.035em }
+.start-lesson > .icon { width:24px; height:24px }
+.start-lesson .black-arrow { position:absolute; right:11px; width:27px; height:27px }
+.save-list { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; height:44px; margin-top:4px; font-size:15px; font-weight:700; line-height:18px }
+.save-list .icon { width:18px; height:18px }
+.save-list[aria-pressed="true"] .icon { fill:var(--yellow) }
+.privacy { display:flex; align-items:center; justify-content:center; gap:5px; color:var(--muted); font-size:13px; font-weight:500; line-height:18px; margin-top:0 }
+.privacy .icon { width:14px; height:14px; stroke-width:1.7 }
+/* Camera lesson */
+.live-phone { background:var(--paper) }
+.camera-feed { position:absolute; inset:0; z-index:-2; overflow:hidden }
+.camera-feed img { object-position:50% 50%; width:100%; height:100% }
+.live-phone .status { background:var(--paper); border-bottom:1px solid var(--ink) }
+.live-top { display:flex; padding:13px 16px 0; gap:7px; align-items:center }
+.live-tag { display:flex; align-items:center; justify-content:center; border:var(--heavy); height:40px; border-radius:10px; font-size:15px; line-height:1; font-weight:800; background:var(--yellow); gap:5px; letter-spacing:-.025em; padding:0 12px }
+.live-tag .mono { font-size:15px; font-weight:600 }
+.live-time { background:var(--paper); font-weight:650; padding-inline:10px }
+.live-time .icon { width:17px; height:17px; stroke-width:2; margin-right:1px }
+.live-close { margin-left:auto; border:var(--heavy) }
+.live-progress { position:absolute; display:flex; gap:4px; left:18px; top:116px; align-items:center }
+.live-progress i { width:27px; height:7px; background:var(--paper); border:1px solid var(--ink); border-radius:3px }
+.live-progress i:nth-child(-n+3) { background:var(--yellow) }
+.focus-frame { position:absolute; width:146px; height:109px; left:50%; top:363px; transform:translateX(-50%); pointer-events:none }
+.focus-frame i { display:block; position:absolute; width:23px; height:23px; border-color:var(--paper); border-style:solid; border-width:0 }
+.focus-frame i:nth-child(1) { top:0; left:0; border-top-width:3px; border-left-width:3px; border-top-left-radius:7px }
+.focus-frame i:nth-child(2) { top:0; right:0; border-top-width:3px; border-right-width:3px; border-top-right-radius:7px }
+.focus-frame i:nth-child(3) { bottom:0; left:0; border-bottom-width:3px; border-left-width:3px; border-bottom-left-radius:7px }
+.focus-frame i:nth-child(4) { bottom:0; right:0; border-bottom-width:3px; border-right-width:3px; border-bottom-right-radius:7px }
+.lesson-sheet { position:absolute; left:16px; right:19px; bottom:143px; border-radius:14px; background:var(--paper); padding:20px 15px 14px; height:171px }
+.teacher-tab { display:flex; align-items:center; gap:7px; padding:0 13px; position:absolute; top:-19px; left:13px; height:34px; border:var(--heavy); border-radius:8px; background:var(--yellow); font-size:15px; font-weight:850; letter-spacing:-.02em; transform:rotate(-2deg) }
+.teacher-tab .icon { width:21px; height:21px; stroke-width:2.1 }
+.lesson-sheet p { font-size:17px; font-weight:550; line-height:22px; letter-spacing:-.022em }
+.lesson-sheet p strong { font-weight:850 }
+.instruction-divider { border-top:1px dashed var(--rule); margin:11px 0 9px }
+.sequence-info { display:flex; justify-content:space-between; align-items:center; gap:9px; height:22px }
+.sequence-info h3 { font-size:15px; font-weight:800; line-height:20px; letter-spacing:-.015em }
+.sequence-count { font:600 15px/20px var(--mono); letter-spacing:-.04em }
+.sequence { display:flex; justify-content:space-between; align-items:center; position:relative; height:26px; margin:6px 1px 0 }
+.sequence::before { position:absolute; content:""; left:0; right:0; top:50%; border-top:1px solid var(--ink); z-index:-1 }
+.sequence .bead { display:block; width:19px; height:19px; border-radius:50%; border:var(--line); background:var(--bead); position:relative }
+.sequence .bead::before { content:""; position:absolute; display:block; width:5px; height:4px; border-radius:50%; top:3px; left:3px; background:var(--white) }
+.sequence .current { outline:2px solid var(--ink); outline-offset:3px }
+.sequence .current::after { content:""; position:absolute; width:0; height:0; border-left:5px solid var(--clear); border-right:5px solid var(--clear); border-top:6px solid var(--ink); top:-14px; left:50%; transform:translateX(-50%) }
+.live-controls { position:absolute; left:0; right:0; bottom:34px; height:88px; border-top:var(--heavy); background:var(--paper); display:grid; grid-template-columns:repeat(4,1fr); padding:8px 5px 0 }
+.live-controls button { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; font-size:13px; line-height:17px; font-weight:700; letter-spacing:-.025em; white-space:nowrap }
+.control-icon { display:grid; place-items:center; width:46px; height:46px; background:var(--paper); border:var(--line); border-radius:50% }
+.control-icon .icon { width:23px; height:23px; stroke-width:1.9 }
+.live-controls .mic .control-icon { background:var(--yellow) }
+.live-controls .stop .control-icon { background:var(--coral) }
+.live-controls .stop-square { width:17px; height:17px; background:var(--ink); border-radius:3px }
+.live-controls button[aria-pressed="true"]:not(.mic) .control-icon { background:var(--yellow) }
+.live-controls .mic[aria-pressed="false"] .control-icon { background:var(--faint) }
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="status-icons" viewBox="0 0 76 17">
+    <g fill="currentColor">
+      <rect x="0" y="10" width="3" height="5" rx="1"/>
+      <rect x="4.5" y="7.5" width="3" height="7.5" rx="1"/>
+      <rect x="9" y="5" width="3" height="10" rx="1"/>
+      <rect x="13.5" y="2" width="3" height="13" rx="1"/>
+      <path d="M23 5.1a12.6 12.6 0 0 1 18 0l-2.2 2.2a9.5 9.5 0 0 0-13.6 0Zm3.8 3.8a7.3 7.3 0 0 1 10.4 0l-2.1 2.2a4.4 4.4 0 0 0-6.2 0Zm3.7 3.8a2.15 2.15 0 0 1 3 0L32 14.6Z"/>
+      <rect x="48" y="2" width="24" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="50" y="4" width="20" height="9" rx="2"/>
+      <path d="M73.5 6q4 2.5 0 5Z"/>
+    </g>
+  </symbol>
+  <symbol id="barcode" viewBox="0 0 80 24">
+    <path d="M1 0h2v24H1zm4 0h1v24H5zm4 0h4v24H9zm6 0h2v24h-2zm5 0h1v24h-1zm3 0h3v24h-3zm5 0h1v24h-1zm4 0h4v24h-4zm6 0h1v24h-1zm3 0h2v24h-2zm4 0h5v24h-5zm7 0h1v24h-1zm4 0h3v24h-3zm5 0h1v24h-1zm4 0h2v24h-2zm4 0h4v24h-4zm6 0h1v24h-1zm3 0h2v24h-2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="account" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.2"/><path d="M5.5 19c.7-3 3.4-4.5 6.5-4.5s5.8 1.5 6.5 4.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.5h3l1.7-3h6.6l1.7 3h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9.5h1"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 6a2 2 0 0 1 2-2H10l2.4 3h7.1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z"/><path d="M2.5 10h19"/></symbol>
+  <symbol id="compass" viewBox="0 0 26 26">
+    <circle cx="13" cy="13" r="11" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="m18.7 7.3-3.5 7.9-7.9 3.5 3.5-7.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-linejoin="round"/>
+    <circle cx="13" cy="13" r="1.5" fill="var(--paper)"/>
+  </symbol>
+  <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-7 0h7v7"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 4v3"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+  <symbol id="steps" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+  <symbol id="materials" viewBox="0 0 24 24"><path d="M7 6H5a2 2 0 0 0-2 2v12h18V8a2 2 0 0 0-2-2h-2M3 12h18M8 6l1-3h6l1 3M8 6h8m-6 5v3h4v-3"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 1c1.2 10 5 13.8 15 15-10 1.2-13.8 5-15 15C14.8 21 11 17.2 1 16 11 14.8 14.8 11 16 1Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+  <symbol id="box-mark" viewBox="0 0 44 44">
+    <g stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="var(--yellow)" d="m5 16 17-6 17 6v18l-17 7-17-7Z"/>
+      <path fill="var(--orange)" d="m22 23 17-7v18l-17 7Z"/>
+      <path fill="var(--paper)" d="m5 16 17 7 17-7-17-6Z"/>
+      <path fill="var(--yellow)" d="m5 16-3 6 17 7 3-6Zm17 7 4 6 16-7-3-6Z"/>
+      <path fill="none" d="M22 23v17M20 2v5M8 6l4 4m20-1 4-4"/>
+      <path fill="var(--ink)" stroke="none" d="m30 30 5-2v3l-5 2Z"/>
+    </g>
+  </symbol>
+  <symbol id="camera-art" viewBox="0 0 125 100">
+    <g transform="rotate(-11 60 55)" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 36q0-8 8-8h11l5-10h29l6 10h20q8 0 8 8v42q0 8-8 8H21q-8 0-8-8Z" fill="var(--ink)" stroke-width="3" transform="translate(2 3)"/>
+      <path d="M13 36q0-8 8-8h11l5-10h29l6 10h20q8 0 8 8v42q0 8-8 8H21q-8 0-8-8Z" fill="var(--paper)" stroke-width="3"/>
+      <path d="M13 44h87v31H13Z" fill="var(--pink)" stroke-width="2.6"/>
+      <path d="M23 28v-6q0-2 2-2h5q2 0 2 2v6" fill="var(--pink)" stroke-width="2.6"/>
+      <rect x="76" y="32" width="15" height="8" rx="2" fill="var(--yellow)" stroke-width="2"/>
+      <circle cx="53" cy="58" r="24" fill="var(--paper)" stroke-width="3"/>
+      <circle cx="53" cy="58" r="17.5" fill="var(--ink)" stroke-width="2"/>
+      <circle cx="53" cy="58" r="12.8" fill="var(--blue)" stroke-width="2"/>
+      <path d="M45 57q1-7 8-8" fill="none" stroke="var(--white)" stroke-width="4"/>
+      <circle cx="60" cy="64" r="2.5" fill="var(--white)" stroke="none"/>
+      <circle cx="23" cy="37" r="3" fill="var(--ink)" stroke-width="1"/>
+      <path d="M89 53v12m-5-12v12" stroke-width="2"/>
+    </g>
+    <use href="#star" x="83" y="1" width="30" height="30"/>
+    <path d="M106 40l11-2m-13 11 9 5M11 19 5 12m12 3-1-9" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="yarn-art" viewBox="0 0 54 54">
+    <g stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 6l23 38m3-39L20 46" fill="none"/>
+      <circle cx="14" cy="5" r="3" fill="var(--paper)"/><circle cx="42" cy="5" r="3" fill="var(--paper)"/>
+      <circle cx="26" cy="29" r="18" fill="var(--paper)"/>
+      <path d="M10 23q17 1 30 15M13 17q19 3 30 15M19 13q15 3 25 13M9 31q9 0 22 14m-12-1q6-11 19-16m-24 12q5-11 17-16M29 46q15-9 19-1 2 4 5 0" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="bead-art" viewBox="0 0 54 54">
+    <g stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 8Q8 4 6 21t19 17Q46 40 45 21T24 8Z" fill="none"/>
+      <circle cx="22" cy="8" r="4.5" fill="var(--paper)"/>
+      <circle cx="13" cy="10" r="4.5" fill="var(--yellow)"/>
+      <circle cx="7" cy="17" r="4.3" fill="var(--paper)"/>
+      <circle cx="7" cy="26" r="4.3" fill="var(--pink)"/>
+      <circle cx="13" cy="33" r="4.5" fill="var(--paper)"/>
+      <circle cx="22" cy="36" r="4.5" fill="var(--blue)"/>
+      <circle cx="31" cy="35" r="4.5" fill="var(--paper)"/>
+      <circle cx="39" cy="30" r="4.5" fill="var(--yellow)"/>
+      <circle cx="44" cy="22" r="4.5" fill="var(--paper)"/>
+      <circle cx="42" cy="13" r="4.3" fill="var(--pink)"/>
+      <circle cx="34" cy="8" r="4.5" fill="var(--paper)"/>
+      <path d="M35 40c-5-8-16-1-9 6l9 6 9-7c5-7-5-12-9-5Z" fill="var(--pink)"/>
+      <path d="M26 14q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z" fill="var(--ink)" stroke-width="1"/>
+    </g>
+  </symbol>
+  <symbol id="clay-art" viewBox="0 0 54 54">
+    <g stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 8h24v5l-4 3v5c0 5 10 7 10 16 0 8-7 12-18 12S9 45 9 37c0-9 10-11 10-16v-5l-4-3Z" fill="var(--paper)"/>
+      <ellipse cx="27" cy="8" rx="12" ry="3.4" fill="var(--orange)"/>
+      <path d="M19 17q8 3 16 0M10 33q5-6 11 0t11 0q6-6 12 0M12 41q6-6 11 0t11 0q5-5 9-1" fill="none"/>
+      <path d="M46 7q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z" fill="var(--yellow)" stroke-width="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="embroidery-art" viewBox="0 0 54 54">
+    <g stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="21" y="3" width="11" height="8" rx="2" fill="var(--paper)"/>
+      <path d="M17 5h19" fill="none"/>
+      <circle cx="26" cy="29" r="20" fill="var(--paper)"/>
+      <circle cx="26" cy="29" r="16.5" fill="none" stroke-width="1.4"/>
+      <path d="M25 40q1-6 1-10m0 7q-7 1-9-5 6-2 9 5Zm1-2q7 0 9-6-6-1-9 6Z" fill="var(--green)"/>
+      <path d="M25 19c-2-6-9-2-6 3-7 0-4 8 1 6-1 6 7 6 7 0 6 3 9-4 4-6 3-5-4-8-6-3Z" fill="var(--pink)" stroke-width="1.6"/>
+      <circle cx="25" cy="24" r="2.4" fill="var(--yellow)" stroke-width="1.5"/>
+      <path d="m33 28 16-19q4-5 1 1L33 28Zm16-17q-1 10 2 15" fill="none" stroke-width="1.7"/>
+    </g>
+  </symbol>
+  <symbol id="heart-charm" viewBox="0 0 60 62">
+    <g stroke="var(--ink)" stroke-linejoin="round" stroke-width="2.2">
+      <circle cx="17" cy="7" r="5" fill="var(--paper)"/>
+      <circle cx="10" cy="15" r="5" fill="var(--blue)"/>
+      <circle cx="12" cy="25" r="5" fill="var(--paper)"/>
+      <circle cx="20" cy="31" r="5" fill="var(--pink)"/>
+      <circle cx="30" cy="29" r="5" fill="var(--yellow)"/>
+      <circle cx="39" cy="24" r="5" fill="var(--paper)"/>
+      <path d="M39 34C26 19 12 38 25 48l14 11 14-12c13-12-5-26-14-13Z" fill="var(--pink)"/>
+      <path d="M27 38q2-4 6-3" stroke="var(--paper)" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="kit-art" viewBox="0 0 200 156">
+    <g stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+      <path d="m31 68 64-21 63 20-63 26Z" fill="var(--paper)"/>
+      <path d="m31 68 64-21 63 20-63 26Z" fill="var(--orange)"/>
+      <g transform="rotate(-24 69 56)">
+        <rect x="56" y="12" width="23" height="75" rx="3" fill="var(--yellow)"/>
+        <path d="M57 20h10m-10 8h6m-6 8h10m-10 8h6m-6 8h10m-10 8h6m-6 8h10" fill="none" stroke-width="2"/>
+      </g>
+      <g transform="rotate(17 119 49)">
+        <path d="m109 43 20 43-4 2-19-26-8 25-5-2 3-44Z" fill="var(--paper)"/>
+        <circle cx="106" cy="52" r="3" fill="var(--ink)" stroke="none"/>
+        <path d="M105 45C84 47 80 23 94 19q15-4 13 17l2 9m4-4q-7-27 10-28c14 0 13 24-10 31Z" fill="var(--blue)"/>
+        <path d="M101 36q-11 0-9-8 1-7 7-4 6 4 2 12Zm15-2q1-13 7-14 6 2 2 8-3 4-9 6Z" fill="var(--paper)" stroke-width="2"/>
+      </g>
+      <g transform="rotate(11 82 63)">
+        <path d="M68 42h30v39H68Z" fill="var(--pink)"/>
+        <ellipse cx="83" cy="42" rx="17" ry="5" fill="var(--paper)"/>
+        <ellipse cx="83" cy="42" rx="6" ry="2" fill="var(--ink)" stroke="none"/>
+        <path d="m68 51 29 7m-29-1 29 7m-29-1 29 7m-29-1 29 7" fill="none" stroke-width="1.8"/>
+      </g>
+      <path d="m31 68 64 25 63-26v56l-63 26-64-26Z" fill="var(--yellow)"/>
+      <path d="m95 93 63-26v56l-63 26Z" fill="var(--orange)"/>
+      <path d="m31 68-15 16 64 26 15-17Zm64 25 14 17 63-26-14-17Z" fill="var(--yellow)"/>
+      <path d="M95 93v56"/>
+      <path d="m41 101 34 14v16l-34-14Z" fill="var(--paper)" stroke-width="2"/>
+      <path d="m46 108 13 5m-13 0 21 8" fill="none" stroke-width="2"/>
+      <path d="m110 123 14-6m-14 12 24-10" fill="none" stroke-width="2"/>
+      <g fill="var(--paper)">
+        <circle cx="143" cy="59" r="6"/>
+        <circle cx="148" cy="70" r="6" fill="var(--green)"/>
+        <circle cx="150" cy="82" r="6"/>
+        <circle cx="156" cy="92" r="6" fill="var(--pink)"/>
+        <circle cx="167" cy="97" r="6"/>
+        <circle cx="178" cy="93" r="6" fill="var(--blue)"/>
+      </g>
+      <path d="M171 109c-10-12-24 1-13 11l13 10 13-11c10-10-5-22-13-10Z" fill="var(--pink)"/>
+      <path d="M24 25q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13Z" fill="var(--paper)" stroke-width="2.4"/>
+      <path d="M158 17q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10Z" fill="var(--yellow)" stroke-width="2.1"/>
+      <path d="m15 64-9-4m12 13-11 1m173-25 9-4m-6 13 9 2" fill="none"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+
+<main class="board">
+  <header class="board-head">
+    <div class="head-grid">
+      <section class="direction" aria-labelledby="direction-name">
+        <div class="direction-index"><span class="mono">YÖN C</span><svg class="barcode" aria-hidden="true"><use href="#barcode"/></svg></div>
+        <h1 id="direction-name">Kit kutusu</h1>
+        <svg class="kit-illustration" aria-hidden="true"><use href="#kit-art"/></svg>
+        <p>Her atölye kendi rengiyle rafta yerini bulur, her proje numaralı bir kit kartına dönüşür. Sarı kamera etiketine dokunmak, hocanla yeni bir kutu açmak gibidir.</p>
+      </section>
+      <section class="language-panel" aria-label="Dört dilde marka imzası">
+        <div class="head-label">Marka imzası</div>
+        <div class="language-grid">
+          <div class="language-sample"><small>TR</small><span class="brand-text" lang="tr">Atölyem</span></div>
+          <div class="language-sample"><small>EN</small><span class="brand-text" lang="en">My Workshop</span></div>
+          <div class="language-sample"><small>KO</small><span class="brand-text" lang="ko">나의 공방</span></div>
+          <div class="language-sample"><small>JA</small><span class="brand-text" lang="ja">マイ工房</span></div>
+        </div>
+      </section>
+      <section class="spec-panel" aria-label="Renkler ve tipografi">
+        <div class="head-label">Renk paleti</div>
+        <div class="palette">
+          <div class="swatch" style="--swatch:var(--ink)"><div class="swatch-color"></div><div class="swatch-name">Mürekkep</div><div class="swatch-code">#191A17</div></div>
+          <div class="swatch" style="--swatch:var(--paper)"><div class="swatch-color"></div><div class="swatch-name">Kağıt</div><div class="swatch-code">#FFFDF5</div></div>
+          <div class="swatch" style="--swatch:var(--yellow)"><div class="swatch-color"></div><div class="swatch-name">Limon</div><div class="swatch-code">#FFDA38</div></div>
+          <div class="swatch" style="--swatch:var(--blue)"><div class="swatch-color"></div><div class="swatch-name">Gök</div><div class="swatch-code">#A3CEFA</div></div>
+          <div class="swatch" style="--swatch:var(--pink)"><div class="swatch-color"></div><div class="swatch-name">Sakız</div><div class="swatch-code">#FFB2CC</div></div>
+          <div class="swatch" style="--swatch:var(--orange)"><div class="swatch-color"></div><div class="swatch-name">Kayısı</div><div class="swatch-code">#FFA574</div></div>
+          <div class="swatch" style="--swatch:var(--green)"><div class="swatch-color"></div><div class="swatch-name">Filiz</div><div class="swatch-code">#B7DE94</div></div>
+        </div>
+        <div class="type-line">
+          <div class="type-sample">Aa Ğğ</div>
+          <div class="type-name">DM Sans<small>500 — 1000</small></div>
+          <div class="type-sep"></div>
+          <div class="type-sample mono">03/08</div>
+          <div class="type-name">IBM Plex Mono<small>500 — 600</small></div>
+        </div>
+      </section>
+    </div>
+    <div class="head-rule" aria-hidden="true"><i class="registration"></i><i class="registration"></i></div>
+  </header>
+
+  <div class="phones">
+    <figure>
+      <section class="phone home-phone" aria-label="Ana sayfa">
+        <div class="status"><span>9:41</span><svg aria-label="Sinyal, Wi-Fi ve pil"><use href="#status-icons"/></svg></div>
+        <div class="page-pad">
+          <header class="home-brand">
+            <div class="wordmark"><svg class="box-mark" aria-hidden="true"><use href="#box-mark"/></svg><span class="brand-text">Atölyem</span></div>
+            <button class="account" type="button"><svg class="icon"><use href="#account"/></svg><span>Hesap</span></button>
+          </header>
+          <button class="camera-hero offset" type="button">
+            <span class="hero-title">Fotoğrafını çek,<br>hocayla yap <span class="black-arrow"><svg class="icon"><use href="#arrow"/></svg></span></span>
+            <svg class="hero-camera" aria-hidden="true"><use href="#camera-art"/></svg>
+            <span class="hero-copy">Beğendiğin el işinin fotoğrafını çek; malzemeyi ve adımları çıkaralım, hocan kamerayla birlikte yapsın.</span>
+          </button>
+          <section class="resume" aria-labelledby="resume-name">
+            <div class="resume-photo"><img src="../../../web/projeler/tig-fiyonk.jpg" alt="Kırmızı tığ fiyonk"></div>
+            <div class="resume-info">
+              <div class="resume-eyebrow">Kaldığın yer</div>
+              <h3 id="resume-name">Tığ fiyonk</h3>
+              <div class="resume-progress">
+                <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="step-count">3/7 adım</span>
+              </div>
+            </div>
+            <button class="resume-button" type="button">Devam et <svg class="icon"><use href="#arrow"/></svg></button>
+          </section>
+          <section class="workshops">
+            <h2 class="section-title">Atölyeler<span class="rule"></span></h2>
+            <div class="box-grid">
+              <button type="button" class="pack" style="--pack:var(--blue)">
+                <svg class="pack-ico" aria-hidden="true"><use href="#yarn-art"/></svg>
+                <span><span class="pack-name">Örgü ve tığ</span><span class="pack-bottom">31 proje</span></span>
+              </button>
+              <button type="button" class="pack" style="--pack:var(--pink)">
+                <svg class="pack-ico" aria-hidden="true"><use href="#bead-art"/></svg>
+                <span><span class="pack-name">Boncuk ve takı</span><span class="pack-bottom">12 proje <span class="new-sticker">YENİ</span></span></span>
+              </button>
+              <button type="button" class="pack" style="--pack:var(--orange)">
+                <svg class="pack-ico" aria-hidden="true"><use href="#clay-art"/></svg>
+                <span><span class="pack-name">Kil</span><span class="pack-bottom">8 proje <span class="new-sticker">YENİ</span></span></span>
+              </button>
+              <button type="button" class="pack" style="--pack:var(--green)">
+                <svg class="pack-ico" aria-hidden="true"><use href="#embroidery-art"/></svg>
+                <span><span class="pack-name">Nakış</span><span class="pack-bottom">6 proje <span class="new-sticker">YENİ</span></span></span>
+              </button>
+            </div>
+            <p class="soon"><b>Yakında:</b> Dikiş, Kağıt, Boya, Mum, Deri</p>
+          </section>
+          <section class="viral">
+            <h2 class="section-title">Şu an viral <svg class="icon" aria-hidden="true"><use href="#trend"/></svg><span class="rule"></span></h2>
+            <div class="viral-grid">
+              <button type="button" class="trending-card">
+                <span class="trending-img"><img src="../gorsel/boncuk-canta-susu.jpg" alt="Boncuklu çanta süsü"></span>
+                <span class="trending-name">Boncuklu<br>çanta süsü</span>
+                <span class="trending-source">Seul'de viral</span>
+              </button>
+              <button type="button" class="trending-card">
+                <span class="trending-img"><img src="../gorsel/utu-boncugu.jpg" alt="Boncuklardan yapılmış çilek"></span>
+                <span class="trending-name">Ütü boncuğu<br>çilek</span>
+                <span class="trending-source">Şanghay'da viral</span>
+              </button>
+              <button type="button" class="trending-card">
+                <span class="trending-img"><img src="../../../web/projeler/tig-lale.jpg" alt="Pembe tığ lale"></span>
+                <span class="trending-name">Tığ lale</span>
+                <span class="trending-source">TikTok'ta viral</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <nav class="tab-bar" aria-label="Ana menü">
+          <button type="button" aria-current="page"><svg class="active-icon"><use href="#compass"/></svg>Keşfet</button>
+          <button type="button"><svg class="icon"><use href="#grid"/></svg>Atölyeler</button>
+          <button type="button" class="camera-tab"><span class="tab-camera"><svg class="icon"><use href="#camera"/></svg></span>Fotoğraftan yap</button>
+          <button type="button"><svg class="icon"><use href="#folder"/></svg>Projelerim</button>
+        </nav>
+        <div class="home-area" aria-hidden="true"></div>
+      </section>
+      <figcaption class="phone-caption"><span class="caption-index" style="--tag:var(--blue)">01</span>Ana sayfa<span class="caption-rule"></span><i class="registration"></i></figcaption>
+    </figure>
+
+    <figure>
+      <section class="phone workshop-phone" aria-label="Atölye: Boncuk ve takı">
+        <header class="workshop-head">
+          <div class="status"><span>9:41</span><svg aria-label="Sinyal, Wi-Fi ve pil"><use href="#status-icons"/></svg></div>
+          <div class="page-pad">
+            <div class="workshop-top">
+              <button class="circle-button" type="button" aria-label="Geri"><svg class="icon"><use href="#back"/></svg></button>
+              <span class="pack-id">ATÖLYE 02</span>
+              <span class="workshop-count">12 proje</span>
+            </div>
+            <h2>Boncuk ve takı</h2>
+            <p>Çanta süsü, telefon askısı, bileklik, ütü boncuğu. Hocan boncuk sırasını kamerayla takip eder.</p>
+          </div>
+          <div class="workshop-snapshot">
+            <span class="tape"></span>
+            <div class="snapshot-image"><img src="../gorsel/boncuk-bileklik.jpg" alt="İnci ve papatyalı bileklikler"></div>
+            <svg class="charm-sticker" aria-hidden="true"><use href="#heart-charm"/></svg>
+          </div>
+          <svg class="workshop-spark" aria-hidden="true"><use href="#star"/></svg>
+        </header>
+        <nav class="chip-scroll" aria-label="Teknikler">
+          <button type="button" class="filter" aria-pressed="true" data-filter="all"><span>Hepsi</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="charm"><span>Çanta süsü</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="strap"><span>Telefon askısı</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="bracelet"><span>Bileklik</span></button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="fuse"><span>Ütü boncuğu</span></button>
+        </nav>
+        <div class="page-pad">
+          <button class="workshop-camera offset" type="button">
+            <svg class="mini-cam" aria-hidden="true"><use href="#camera-art"/></svg>
+            <strong>Fotoğraftan boncuk<br>deseni çıkar</strong>
+            <span class="black-arrow"><svg class="icon"><use href="#arrow"/></svg></span>
+          </button>
+          <section class="project-grid" aria-label="Boncuk ve takı projeleri">
+            <button class="project" type="button" data-technique="charm">
+              <span class="project-photo">
+                <img src="../gorsel/boncuk-canta-susu.jpg" alt="Pembe kalpli boncuklu çanta süsü">
+                <span class="part-label"><b>01</b><span>190 parça</span></span>
+              </span>
+              <span class="project-details">
+                <span class="sr-only">Proje:</span>
+                <span style="display:block;font-size:15px;line-height:18px;font-weight:850;letter-spacing:-.044em;white-space:nowrap">Boncuklu çanta süsü</span>
+                <span class="project-meta"><span><i class="skill"><i></i><i></i><i></i></i>Başlangıç</span><span><svg class="icon"><use href="#clock"/></svg>40 dk</span></span>
+              </span>
+            </button>
+            <button class="project" type="button" data-technique="strap">
+              <span class="project-photo">
+                <img src="../gorsel/boncuk-telefon-askisi.jpg" alt="Çiçek motifli boncuklu telefon askısı">
+                <span class="part-label"><b>02</b><span>240 parça</span></span>
+              </span>
+              <span class="project-details">
+                <span style="display:block;font-size:15px;line-height:18px;font-weight:850;letter-spacing:-.044em;white-space:nowrap">Çiçekli telefon askısı</span>
+                <span class="project-meta"><span><i class="skill"><i></i><i></i><i></i></i>Başlangıç</span><span><svg class="icon"><use href="#clock"/></svg>60 dk</span></span>
+              </span>
+            </button>
+            <button class="project" type="button" data-technique="bracelet">
+              <span class="project-photo">
+                <img src="../gorsel/boncuk-bileklik.jpg" alt="Papatya desenli boncuk bileklik">
+                <span class="part-label"><b>03</b><span>156 parça</span></span>
+              </span>
+              <span class="project-details">
+                <span style="display:block;font-size:15px;line-height:18px;font-weight:850;letter-spacing:-.044em;white-space:nowrap">Papatya bileklik</span>
+                <span class="project-meta"><span><i class="skill medium"><i></i><i></i><i></i></i>Orta</span><span><svg class="icon"><use href="#clock"/></svg>75 dk</span></span>
+              </span>
+            </button>
+            <button class="project" type="button" data-technique="fuse">
+              <span class="project-photo">
+                <img src="../gorsel/utu-boncugu.jpg" alt="Ütü boncuğundan piksel çilek">
+                <span class="part-label"><b>04</b><span>86 parça</span></span>
+              </span>
+              <span class="project-details">
+                <span style="display:block;font-size:15px;line-height:18px;font-weight:850;letter-spacing:-.044em;white-space:nowrap">Ütü boncuğu çilek</span>
+                <span class="project-meta"><span><i class="skill"><i></i><i></i><i></i></i>Başlangıç</span><span><svg class="icon"><use href="#clock"/></svg>30 dk</span></span>
+              </span>
+            </button>
+          </section>
+        </div>
+        <div class="home-area" aria-hidden="true"></div>
+      </section>
+      <figcaption class="phone-caption"><span class="caption-index" style="--tag:var(--pink)">02</span>Atölye: Boncuk ve takı<span class="caption-rule"></span><i class="registration"></i></figcaption>
+    </figure>
+
+    <figure>
+      <section class="phone result-phone" aria-label="Fotoğraftan yap: sonuç">
+        <div class="status"><span>9:41</span><svg aria-label="Sinyal, Wi-Fi ve pil"><use href="#status-icons"/></svg></div>
+        <div class="result-body">
+          <header class="result-top">
+            <button class="circle-button" type="button" aria-label="Geri"><svg class="icon"><use href="#back"/></svg></button>
+            <h2>Fotoğraftan yap</h2>
+            <svg class="barcode" aria-hidden="true"><use href="#barcode"/></svg>
+          </header>
+          <section class="result-summary">
+            <div class="source-picture">
+              <span class="tape"></span>
+              <div class="source-frame"><img src="../gorsel/kullanici-foto.jpg" alt="Bez çantaya takılı pembe ve inci boncuklu süs"></div>
+            </div>
+            <div class="summary-info">
+              <div class="success"><span class="check-mark"><svg class="icon"><use href="#check"/></svg></span>Bunu birlikte yapabiliriz</div>
+              <h3>Boncuklu<br>çanta süsü</h3>
+              <dl class="facts">
+                <div><dt>Teknik:</dt><dd>boncuk dizme</dd></div>
+                <div><dt>Boy:</dt><dd>yaklaşık 12 cm</dd></div>
+                <div><dt>Renk:</dt><dd>4 <span class="color-dots" aria-label="Pudra pembe, lila, krem, inci"><i style="--bead:var(--powder)"></i><i style="--bead:var(--lilac)"></i><i style="--bead:var(--cream)"></i><i style="--bead:var(--pearl)"></i></span></dd></div>
+                <div><dt>Seviye:</dt><dd>Başlangıç</dd></div>
+                <div><dt>Süre:</dt><dd>yaklaşık 40 dk</dd></div>
+              </dl>
+            </div>
+          </section>
+          <form class="questions" aria-label="Kitini özelleştir">
+            <fieldset class="question">
+              <legend><span class="q-num">01</span>Boyu ne olsun?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="size" value="10"><span><svg class="icon"><use href="#check"/></svg>10 cm</span></label>
+                <label class="option"><input type="radio" name="size" value="12" checked><span><svg class="icon"><use href="#check"/></svg>12 cm</span></label>
+                <label class="option"><input type="radio" name="size" value="15"><span><svg class="icon"><use href="#check"/></svg>15 cm</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question">
+              <legend><span class="q-num">02</span>Elinde hangi boncuk var?</legend>
+              <div class="options bead-options">
+                <label class="option"><input type="radio" name="beads" value="2" checked><span>2 mm kum boncuk</span></label>
+                <label class="option"><input type="radio" name="beads" value="4"><span>4 mm cam boncuk</span></label>
+                <label class="option"><input type="radio" name="beads" value="none"><span>Henüz yok</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question">
+              <legend><span class="q-num">03</span>Kilit</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="clasp" value="hook" checked><span><svg class="icon"><use href="#check"/></svg>Kancalı</span></label>
+                <label class="option"><input type="radio" name="clasp" value="ring"><span><svg class="icon"><use href="#check"/></svg>Halkalı</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <section class="materials">
+            <div class="materials-title"><h3>Malzemeler</h3><svg class="icon" aria-hidden="true"><use href="#materials"/></svg></div>
+            <ul class="materials-list">
+              <li>2 mm kum boncuk, 4 renk, toplam yaklaşık 180 adet</li>
+              <li>6 inci boncuk</li>
+              <li>1 kalp boncuk</li>
+              <li>Şeffaf misina 40 cm</li>
+              <li>Kancalı kilit ve 5 cm zincir</li>
+              <li>Boncuk iğnesi</li>
+            </ul>
+          </section>
+          <button type="button" class="start-lesson offset">
+            <svg class="icon"><use href="#camera"/></svg>
+            Hocayla başla
+            <span class="black-arrow"><svg class="icon"><use href="#arrow"/></svg></span>
+          </button>
+          <button type="button" class="save-list" aria-pressed="false"><svg class="icon"><use href="#bookmark"/></svg>Malzeme listesini kaydet</button>
+          <p class="privacy"><svg class="icon"><use href="#lock"/></svg>Fotoğrafın saklanmaz.</p>
+        </div>
+        <div class="home-area" aria-hidden="true"></div>
+      </section>
+      <figcaption class="phone-caption"><span class="caption-index" style="--tag:var(--yellow)">03</span>Fotoğraftan yap: sonuç<span class="caption-rule"></span><i class="registration"></i></figcaption>
+    </figure>
+
+    <figure>
+      <section class="phone live-phone" aria-label="Canlı ders">
+        <div class="camera-feed"><img src="../gorsel/ders-boncuk.jpg" alt="Ahşap masa üzerinde boncukları iğneye geçiren eller"></div>
+        <div class="status"><span>9:41</span><svg aria-label="Sinyal, Wi-Fi ve pil"><use href="#status-icons"/></svg></div>
+        <header class="live-top">
+          <div class="live-tag">Adım <span class="mono">3/8</span></div>
+          <div class="live-tag live-time"><svg class="icon"><use href="#clock"/></svg>Kalan <span class="mono">41:20</span></div>
+          <button type="button" class="circle-button live-close" aria-label="Dersi kapat"><svg class="icon"><use href="#cross"/></svg></button>
+        </header>
+        <div class="live-progress" aria-label="8 adımdan 3. adım"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="focus-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <section class="lesson-sheet offset">
+          <h2 class="teacher-tab"><svg class="icon"><use href="#wave"/></svg>Hocan</h2>
+          <p>Güzel gidiyor. Sıradaki: <strong>2 pembe, 1 inci.</strong> İnciyi geçirirken iğneyi düz tut.</p>
+          <div class="instruction-divider"></div>
+          <div class="sequence-info"><h3>Boncuk</h3><span class="sequence-count">18 / 46</span></div>
+          <div class="sequence" aria-label="Boncuk sırası: sıradaki iki pembe boncuk ve bir inci">
+            <i class="bead" style="--bead:var(--pearl)"></i>
+            <i class="bead" style="--bead:var(--lilac)"></i>
+            <i class="bead" style="--bead:var(--cream)"></i>
+            <i class="bead" style="--bead:var(--powder)"></i>
+            <i class="bead" style="--bead:var(--pearl)"></i>
+            <i class="bead current" style="--bead:var(--powder)"></i>
+            <i class="bead" style="--bead:var(--powder)"></i>
+            <i class="bead" style="--bead:var(--pearl)"></i>
+            <i class="bead" style="--bead:var(--lilac)"></i>
+            <i class="bead" style="--bead:var(--cream)"></i>
+            <i class="bead" style="--bead:var(--powder)"></i>
+            <i class="bead" style="--bead:var(--pearl)"></i>
+          </div>
+        </section>
+        <nav class="live-controls" aria-label="Ders kontrolleri">
+          <button type="button" class="mic" aria-pressed="true"><span class="control-icon"><svg class="icon"><use href="#mic"/></svg></span>Mikrofon</button>
+          <button type="button" class="zoom" aria-pressed="false"><span class="control-icon"><svg class="icon"><use href="#zoom"/></svg></span>Yakın çekim</button>
+          <button type="button"><span class="control-icon"><svg class="icon"><use href="#steps"/></svg></span>Adımlar</button>
+          <button type="button" class="stop"><span class="control-icon"><span class="stop-square"></span></span>Bitir</button>
+        </nav>
+        <div class="home-area" aria-hidden="true"></div>
+      </section>
+      <figcaption class="phone-caption"><span class="caption-index" style="--tag:var(--green)">04</span>Canlı ders<span class="caption-rule"></span><i class="registration"></i></figcaption>
+    </figure>
+  </div>
+</main>
+<script>
+  const filters = document.querySelectorAll('.filter');
+  const projects = document.querySelectorAll('.project');
+  filters.forEach(filter => {
+    filter.addEventListener('click', () => {
+      filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
+      projects.forEach(project => {
+        project.hidden = filter.dataset.filter !== 'all' && project.dataset.technique !== filter.dataset.filter;
+      });
+    });
+  });
+  document.querySelectorAll('.save-list, .mic, .zoom').forEach(button => {
+    button.addEventListener('click', () => {
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(active));
+      if (button.classList.contains('zoom')) {
+        document.querySelector('.camera-feed img').style.transform = active ? 'scale(1.35)' : 'none';
+      }
+    });
+  });
+</script>
+</body>
+</html>

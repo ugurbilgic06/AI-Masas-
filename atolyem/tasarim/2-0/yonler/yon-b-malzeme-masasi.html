@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<!-- DESIGN TOKENS
+Palette
+  #EDEAE3  Taş        — presentation board
+  #FCF9F2  Kâğıt      — application canvas, opaque photographic label plates
+  #E8E0D2  Yulaf      — quiet fills, inactive progress
+  #C99F74  Meşe       — photographic material reference
+  #E9B5AD  Pudra      — material reference, pink beads
+  #B83B23  Kiremit    — camera actions, workshop signature, current state
+  #67594E  Ceviz      — supporting text
+  #291F1A  Espresso   — primary text, selected controls, live lesson chrome
+  #D9D0C3  Ayraç      — fine dividers
+  #A39889  Çerçeve    — device and control outlines
+Type
+  Newsreader 500–650, optical display sizes: 80 / 42 / 40 / 36 / 32 / 30
+  DM Sans 400–700, interface sizes: 18 / 17 / 16 / 15 / 14 / 13
+  Noto Sans KR and Noto Sans JP 700 for localized wordmarks only
+Spacing
+  4 / 6 / 8 / 10 / 12 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 80 px
+Radii
+  4 px detail / 8 px photograph / 12 px action / 16 px caption / 44 px device / 100 px pill
+Borders
+  1 px devices, dividers and choices / 1.5 px camera frame / 2 px icons
+Components
+  01. Workshop signature — eight-loop vermilion flower beside a tightly set localized wordmark.
+  02. Material tile — edge-to-edge oak photograph, editorial caption and project count.
+  03. Camera invitation — solid vermilion plate, hand-drawn camera and an editorial invitation.
+  04. Project entry — landscape photograph above a two-line name and difficulty/time caption.
+  05. Photo reading — framed source photograph, ruled facts and single-choice controls.
+  06. Live teacher — opaque caption plate, bead sequence and large independent camera controls.
+-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1840, initial-scale=1">
+<title>Atölyem — B · Malzeme masası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..750&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Noto+Sans+JP:wght@700&amp;family=Noto+Sans+KR:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --board: #EDEAE3;
+  --paper: #FCF9F2;
+  --oat: #E8E0D2;
+  --oak: #C99F74;
+  --pink: #E9B5AD;
+  --clay: #B83B23;
+  --walnut: #67594E;
+  --ink: #291F1A;
+  --rule: #D9D0C3;
+  --outline: #A39889;
+  --board-rule: #CEC7BB;
+  --white: #FFFFFF;
+  --clear: transparent;
+  --pink-bead: #EBA7AF;
+  --lilac-bead: #C6ADD2;
+  --cream-bead: #EDDAAF;
+  --pearl-bead: #FFFDF8;
+  --bead-line: #AB8E78;
+  --bead-edge: #B5A18B;
+  --live-line: #594C43;
+  --live-fill: #453932;
+  --live-dot: #F17F64;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --phone-w: 390px;
+  --phone-h: 844px;
+  --inset: 18px;
+}
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+body {
+  width: 1840px;
+  min-width: 1840px;
+  background: var(--board);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, summary { font: inherit; }
+button, summary {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: var(--clear);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--clear);
+}
+button { text-align: inherit; }
+button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+button:active { opacity: .8; }
+h1, h2, h3, p, figure, dl, dd, ul, fieldset, legend { margin: 0; padding: 0; }
+a { color: inherit; }
+img { display: block; object-fit: cover; }
+svg { display: block; flex: none; }
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flower { width: 30px; height: 30px; color: var(--clay); flex: none; }
+.definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+.serif { font-family: var(--serif); font-optical-sizing: auto; }
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  color: var(--walnut);
+}
+.board { width: 1840px; padding: 0 80px 48px; }
+.board-header {
+  height: 293px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+.header-content {
+  display: grid;
+  grid-template-columns: 646px 484px 550px;
+  align-items: stretch;
+  min-height: 181px;
+}
+.introduction { padding-right: 37px; }
+.direction-tag {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.direction-tag .direction {
+  color: var(--clay);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+}
+.direction-tag .direction::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--clay);
+}
+.direction-tag .slash { font-weight: 400; color: var(--outline); }
+.introduction h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 80px;
+  line-height: 1.02;
+  letter-spacing: -4.3px;
+  margin: 19px 0 7px;
+  white-space: nowrap;
+}
+.introduction h1 em { font-weight: 450; letter-spacing: -4px; }
+.rationale {
+  max-width: 592px;
+  font-size: 17px;
+  line-height: 25px;
+  letter-spacing: -.3px;
+  color: var(--walnut);
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.signatures, .design-system { border-left: 1px solid var(--board-rule); }
+.signatures { padding: 3px 32px 0 39px; }
+.signature-grid {
+  display: grid;
+  grid-template-columns: 177px 1fr;
+  row-gap: 31px;
+  align-items: center;
+  margin-top: 31px;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 35px;
+  white-space: nowrap;
+}
+.signature .flower { width: 28px; height: 28px; }
+.signature .latin {
+  font-family: var(--serif);
+  font-weight: 620;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -1.8px;
+  padding-top: 5px;
+}
+.signature .english { font-size: 30px; letter-spacing: -1.7px; }
+.signature .korean {
+  font-family: "Noto Sans KR", var(--sans);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -1.4px;
+  font-weight: 700;
+}
+.signature .japanese {
+  font-family: "Noto Sans JP", var(--sans);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -1.7px;
+  font-weight: 700;
+}
+.design-system { padding: 3px 0 0 39px; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 17px;
+}
+.swatch { min-width: 0; }
+.swatch-color { height: 46px; width: 100%; background: var(--swatch); }
+.swatch:first-child .swatch-color { border-radius: 5px 0 0 5px; }
+.swatch:last-child .swatch-color { border-radius: 0 5px 5px 0; }
+.swatch-name {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -.15px;
+  font-weight: 650;
+}
+.swatch-code {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  color: var(--walnut);
+  letter-spacing: .05px;
+  font-variant-numeric: tabular-nums;
+}
+.specimens {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 16px;
+  height: 34px;
+}
+.specimen { display: flex; align-items: center; gap: 10px; }
+.specimen .sample { font-size: 29px; line-height: 1; letter-spacing: -1.7px; }
+.specimen .sample.serif { font-size: 35px; font-weight: 500; padding-top: 5px; }
+.specimen .sample.sans { font-weight: 600; font-size: 27px; }
+.specimen .face-name { font-size: 13px; color: var(--walnut); font-weight: 550; }
+.specimen-rule { width: 1px; height: 22px; background: var(--board-rule); }
+.screens {
+  display: grid;
+  grid-template-columns: repeat(4, var(--phone-w));
+  gap: 40px;
+  width: 1680px;
+}
+.device { width: var(--phone-w); }
+.phone {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  border-radius: 44px;
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -.2px;
+}
+.screen-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  letter-spacing: -.15px;
+}
+.screen-caption .number {
+  color: var(--clay);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.screen-caption .caption-rule {
+  display: inline-block;
+  width: 23px;
+  height: 1px;
+  background: var(--outline);
+}
+.status-bar {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 47px;
+  height: 47px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 27px 0 32px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.status-time { font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -.5px; }
+.status-icons { display: flex; align-items: center; gap: 6px; color: inherit; }
+.status-icons svg { fill: currentColor; }
+.status-icons .signal { width: 17px; height: 13px; }
+.status-icons .wifi { width: 17px; height: 13px; }
+.status-icons .battery { width: 25px; height: 13px; }
+.home-indicator {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 34px;
+  height: 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  padding-bottom: 8px;
+}
+.home-indicator::after {
+  content: "";
+  width: 134px;
+  height: 5px;
+  border-radius: 100px;
+  display: block;
+  background: currentColor;
+}
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.scroll::-webkit-scrollbar, .horizontal::-webkit-scrollbar { display: none; }
+.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.inset { padding-left: var(--inset); padding-right: var(--inset); }
+.round-control {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.back-control {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.back-control .icon { width: 23px; height: 23px; stroke-width: 1.8; }
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: var(--clay);
+  color: var(--white);
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -.35px;
+}
+.section-heading {
+  font-family: var(--serif);
+  font-size: 31px;
+  font-weight: 560;
+  line-height: 33px;
+  letter-spacing: -1.35px;
+}
+.meta {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 450;
+  color: var(--walnut);
+  letter-spacing: -.1px;
+}
+.dot-separator {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 6px 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.home-head {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-wordmark {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 625;
+  font-size: 41px;
+  line-height: 1;
+  letter-spacing: -2.25px;
+  white-space: nowrap;
+}
+.app-wordmark span { padding-top: 6px; }
+.app-wordmark .flower { width: 35px; height: 35px; }
+.profile { margin-right: -4px; }
+.profile .profile-outline {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--outline);
+  display: grid;
+  place-items: center;
+}
+.profile .icon { width: 21px; height: 21px; }
+.resume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  margin-top: 8px;
+}
+.resume img { width: 64px; height: 64px; border-radius: 8px; flex: none; }
+.resume-text { flex: 1; min-width: 0; }
+.resume-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 2px;
+  gap: 5px;
+  white-space: nowrap;
+}
+.resume-name { font-weight: 700; font-size: 17px; letter-spacing: -.5px; }
+.resume .step { font-size: 13px; font-weight: 500; color: var(--walnut); letter-spacing: -.3px; }
+.resume-progress {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--oat);
+  overflow: hidden;
+}
+.resume-progress::before {
+  display: block;
+  content: "";
+  width: 42.857%;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--clay);
+}
+.resume-button {
+  width: 89px;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--ink);
+  flex: none;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.3px;
+}
+.resume-button span {
+  border: 1px solid var(--outline);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+}
+.resume-button .icon { width: 15px; height: 15px; stroke-width: 2; }
+.camera-invitation {
+  width: 100%;
+  min-height: 158px;
+  margin-top: 16px;
+  padding: 16px 17px 15px 18px;
+  display: block;
+  border-radius: 12px;
+  background: var(--clay);
+  color: var(--paper);
+  text-align: left;
+  overflow: hidden;
+}
+.invitation-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 61px;
+}
+.invitation-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 530;
+  letter-spacing: -1.25px;
+  line-height: .96;
+  display: block;
+  padding-top: 2px;
+}
+.invitation-title em { font-weight: 475; }
+.invitation-title .icon {
+  display: inline-block;
+  width: 26px;
+  height: 24px;
+  vertical-align: -3px;
+  margin-left: 5px;
+  stroke-width: 1.6;
+}
+.camera-sketch {
+  width: 78px;
+  height: 65px;
+  margin: -4px 3px 0 0;
+  transform: rotate(-8deg);
+  color: var(--paper);
+}
+.invitation-description {
+  display: block;
+  max-width: 318px;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: -.26px;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.workshops { margin-top: 19px; scroll-margin-top: 8px; }
+.workshops .section-heading { height: 32px; padding-top: 2px; }
+.workshop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 12px;
+  margin-top: 7px;
+}
+.material-tile {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.tile-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  width: 100%;
+  height: 109px;
+}
+.tile-img img { width: 100%; height: 100%; object-position: center; }
+.tile-img .granny { object-position: 50% 53%; }
+.tile-img .strap { object-position: 50% 53%; }
+.tile-img .clay-photo { object-position: 50% 48%; }
+.tile-img .embroidery { object-position: 50% 53%; }
+.tile-title {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -.45px;
+}
+.material-tile .meta { display: flex; align-items: center; gap: 7px; line-height: 17px; }
+.new-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--clay);
+  font-size: 13px;
+  letter-spacing: .3px;
+  font-weight: 700;
+}
+.new-label::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--outline); }
+.upcoming { margin-top: 10px; }
+.upcoming summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--walnut);
+}
+.upcoming summary::-webkit-details-marker, .materials summary::-webkit-details-marker { display: none; }
+.upcoming summary .icon { width: 17px; height: 17px; }
+.upcoming[open] summary .icon, .materials[open] .chevron { transform: rotate(180deg); }
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 6px;
+  padding: 2px 0 12px;
+}
+.upcoming-grid img { width: 100%; aspect-ratio: 1; border-radius: 5px; }
+.upcoming-grid figcaption { font-size: 13px; color: var(--walnut); margin-top: 4px; }
+.viral { margin-top: 18px; padding-bottom: 22px; }
+.viral-grid {
+  display: flex;
+  gap: 12px;
+  margin: 9px -18px 0;
+  padding: 0 18px 6px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 18px;
+}
+.viral-grid .project { flex: 0 0 165px; scroll-snap-align: start; }
+.viral-grid .project img { height: 154px; }
+.yarn-gallery { padding: 4px 0 24px; }
+.yarn-gallery[hidden] { display: none; }
+.yarn-gallery .horizontal { display: flex; gap: 8px; }
+.yarn-gallery img { height: 120px; width: 120px; border-radius: 8px; }
+.tab-bar {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 70px;
+  display: grid;
+  grid-template-columns: 77px 91px 123px 87px;
+  padding: 2px 5px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--walnut);
+}
+.tab {
+  height: 67px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: -.4px;
+}
+.tab-icon { height: 34px; display: grid; place-items: center; }
+.tab .icon { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--clay); font-weight: 700; }
+.tab-camera { color: var(--clay); font-weight: 650; }
+.tab-camera .tab-icon {
+  width: 54px;
+  height: 34px;
+  border-radius: 100px;
+  background: var(--clay);
+  color: var(--white);
+}
+.tab-camera .icon { width: 23px; height: 23px; }
+.workshop-hero {
+  height: 192px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.workshop-hero img { width: 100%; height: 100%; object-position: 50% 51%; }
+.workshop-page { padding: 16px 18px 12px; }
+.workshop-title {
+  font-size: 42px;
+  line-height: 44px;
+  font-family: var(--serif);
+  font-weight: 555;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+.workshop-description {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 450;
+  letter-spacing: -.27px;
+  color: var(--walnut);
+}
+.filters {
+  margin: 8px -18px 0;
+  padding: 0 18px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  scroll-padding-left: 18px;
+}
+.filter {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  flex: none;
+  font-weight: 550;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -.25px;
+}
+.filter span {
+  padding: 0 13px;
+  border-radius: 100px;
+  border: 1px solid var(--outline);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.filter[aria-pressed="true"] span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.workshop-camera {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  height: 54px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15.5px;
+  white-space: nowrap;
+  letter-spacing: -.48px;
+  font-weight: 650;
+}
+.workshop-camera .icon:first-child { width: 25px; height: 25px; }
+.workshop-camera .icon:last-child { margin-left: auto; width: 21px; height: 21px; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px 12px;
+  margin-top: 16px;
+}
+.project {
+  text-align: left;
+  min-width: 0;
+  display: block;
+}
+.project[hidden] { display: none; }
+.project img { width: 100%; height: 114px; border-radius: 8px; object-position: center; }
+.project img.charm { object-position: 50% 52%; }
+.project img.phone-strap { object-position: 50% 53%; }
+.project img.strawberry { object-position: 50% 55%; }
+.project-name {
+  display: block;
+  margin-top: 7px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 19px;
+  letter-spacing: -.48px;
+  white-space: nowrap;
+}
+.project .meta { display: block; margin-top: 1px; }
+.result-navigation {
+  flex: 0 0 44px;
+  height: 44px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.result-navigation .round-control { position: absolute; left: 7px; top: 0; }
+.result-navigation .icon { width: 23px; height: 23px; }
+.result-navigation h2 { font-size: 16px; font-weight: 650; letter-spacing: -.35px; }
+.result-body { padding: 8px 18px 0; }
+.result-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--clay);
+  height: 20px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.3px;
+}
+.result-kicker .flower { width: 20px; height: 20px; }
+.result-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 38px;
+  font-weight: 555;
+  letter-spacing: -1.55px;
+  white-space: nowrap;
+  margin-top: 9px;
+}
+.photo-facts {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  height: 194px;
+  gap: 14px;
+  margin-top: 7px;
+}
+.source-photo {
+  position: relative;
+  width: 146px;
+  height: 194px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.source-photo img {
+  width: 100%;
+  height: 100%;
+  object-position: 50% 55%;
+  transform: scale(1.47);
+  transform-origin: 51% 63%;
+}
+.focus-frame {
+  position: absolute;
+  inset: 18px 30px 17px;
+  color: var(--white);
+  pointer-events: none;
+}
+.focus-frame svg { width: 100%; height: 100%; overflow: visible; }
+.facts {
+  height: 194px;
+  display: grid;
+  grid-template-rows: repeat(5,1fr);
+  font-variant-numeric: tabular-nums;
+}
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.fact:last-child { border-bottom: 0; }
+.fact dt {
+  color: var(--walnut);
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: -.2px;
+}
+.fact dd {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+  white-space: nowrap;
+}
+.color-reading { display: flex; align-items: center; gap: 8px; }
+.bead-swatches { display: inline-flex; align-items: center; gap: 3px; }
+.bead {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--bead-edge);
+  border-radius: 50%;
+  background: var(--bead);
+  flex: none;
+}
+.pink { --bead: var(--pink-bead); }
+.lilac { --bead: var(--lilac-bead); }
+.cream { --bead: var(--cream-bead); }
+.pearl { --bead: var(--pearl-bead); }
+.questions { margin-top: 18px; display: grid; gap: 10px; }
+.question { border: 0; min-width: 0; }
+.question legend {
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -.25px;
+}
+.choices {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+}
+.choices.bead-choices { grid-template-columns: 1fr 1fr 79px; }
+.choices.two-choices { grid-template-columns: 1fr 1fr; }
+.choice {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+}
+.choice span {
+  border-radius: 100px;
+  border: 1px solid var(--outline);
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 5px;
+}
+.bead-choices .choice { font-size: 13px; letter-spacing: -.3px; }
+.choice[aria-pressed="true"] span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.materials { margin-top: 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.materials summary {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  list-style: none;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -.2px;
+}
+.materials summary .icon { width: 20px; height: 20px; }
+.materials summary .chevron { margin-left: auto; width: 18px; height: 18px; }
+.materials-list {
+  padding: 2px 8px 16px 28px;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--walnut);
+}
+.materials-list li + li { margin-top: 6px; }
+.materials-list li::marker { color: var(--clay); }
+.result-actions {
+  flex: 0 0 132px;
+  height: 132px;
+  background: var(--paper);
+  padding: 9px 18px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.start-lesson { width: 100%; height: 52px; font-size: 17px; }
+.start-lesson .icon { width: 22px; height: 22px; }
+.save-materials {
+  height: 44px;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -.25px;
+}
+.save-materials .icon { width: 18px; height: 18px; }
+.save-materials[aria-pressed="true"] { color: var(--clay); }
+.save-materials[aria-pressed="true"] .icon { fill: currentColor; }
+.privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--walnut);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 450;
+}
+.privacy .icon { width: 14px; height: 14px; }
+.live { background: var(--ink); border-color: var(--ink); }
+.live-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  width: 100%;
+  object-position: center center;
+}
+.live .status-bar, .live .home-indicator { background: var(--ink); color: var(--paper); }
+.live-main { flex: 1; position: relative; }
+.lesson-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+}
+.lesson-info {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 16px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -.25px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.lesson-step { display: flex; align-items: center; gap: 7px; font-weight: 650; }
+.lesson-step::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live-dot); }
+.live-divider { width: 1px; height: 16px; background: var(--live-line); }
+.close-lesson { background: var(--ink); color: var(--paper); }
+.close-lesson .icon { width: 22px; height: 22px; }
+.teacher-panel {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 16px 16px 15px;
+}
+.teacher-heading {
+  color: var(--clay);
+  height: 23px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.teacher-heading .flower { width: 23px; height: 23px; }
+.teacher-heading h2 { font-size: 16px; font-weight: 700; letter-spacing: -.35px; }
+.wave { width: 52px; height: 22px; margin-left: auto; }
+.teacher-speech {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 450;
+  line-height: 23px;
+  letter-spacing: -.4px;
+}
+.teacher-speech strong { font-weight: 700; }
+.sequence {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 15px;
+  margin-top: 14px;
+  height: 44px;
+}
+.sequence-count {
+  flex: none;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -.25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sequence-count b { font-weight: 750; }
+.sequence-count .after { color: var(--walnut); font-weight: 500; }
+.bead-thread {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 28px;
+}
+.bead-thread::before {
+  position: absolute;
+  content: "";
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 1px;
+  background: var(--bead-line);
+}
+.bead-thread .bead { position: relative; z-index: 1; width: 15px; height: 15px; }
+.bead-thread .bead.current { outline: 2px solid var(--clay); outline-offset: 3px; margin: 0 3px; }
+.bead-thread .bead.current::after {
+  position: absolute;
+  width: 0;
+  height: 0;
+  content: "";
+  border-left: 3px solid var(--clear);
+  border-right: 3px solid var(--clear);
+  border-top: 4px solid var(--clay);
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.live-controls {
+  flex: 0 0 93px;
+  height: 93px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 7px 0;
+}
+.live-control {
+  display: flex;
+  height: 82px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--paper);
+  font-size: 13px;
+  letter-spacing: -.15px;
+  line-height: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.live-control .control-disc {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--live-fill);
+}
+.live-control .icon { width: 23px; height: 23px; }
+.live-control[aria-pressed="true"] .control-disc {
+  background: var(--paper);
+  color: var(--ink);
+}
+.live-control.finish .control-disc { background: var(--clay); color: var(--white); }
+.live-control.finish .icon { width: 21px; height: 21px; }
+.live.zoomed .live-image { transform: scale(1.28); transform-origin: 50% 53%; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll { scroll-behavior: auto; }
+}
+@media print {
+  @page { size: 1840px 1230px; margin: 0; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="petal" d="M24 20.2C19.4 16.3 17.9 9.4 20.4 5.2C22.1 2.3 25.8 2.3 27.6 5.2C30.1 9.4 28.6 16.3 24 20.2Z"/>
+    <symbol id="flower" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(45 24 24)"/>
+        <use href="#petal" transform="rotate(90 24 24)"/>
+        <use href="#petal" transform="rotate(135 24 24)"/>
+        <use href="#petal" transform="rotate(180 24 24)"/>
+        <use href="#petal" transform="rotate(225 24 24)"/>
+        <use href="#petal" transform="rotate(270 24 24)"/>
+        <use href="#petal" transform="rotate(315 24 24)"/>
+      </g>
+    </symbol>
+    <symbol id="signal" viewBox="0 0 18 13">
+      <rect x=".5" y="8" width="3" height="4.5" rx=".8"/>
+      <rect x="5.1" y="5.6" width="3" height="6.9" rx=".8"/>
+      <rect x="9.7" y="3" width="3" height="9.5" rx=".8"/>
+      <rect x="14.3" y=".5" width="3" height="12" rx=".8"/>
+    </symbol>
+    <symbol id="wifi" viewBox="0 0 18 14">
+      <path d="M.3 3.7Q9-3.2 17.7 3.7L15.8 5.8Q9 .6 2.2 5.8ZM3.6 7.3Q9 2.9 14.4 7.3L12.5 9.4Q9 6.7 5.5 9.4ZM6.8 10.8Q9 9 11.2 10.8L9 13.4Z"/>
+    </symbol>
+    <symbol id="battery" viewBox="0 0 26 13">
+      <rect x=".6" y=".7" width="22.1" height="11.6" rx="3.1" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+      <rect x="2.5" y="2.5" width="18.4" height="8" rx="1.55"/>
+      <path d="M24 4.2Q26.8 6.5 24 8.8Z"/>
+    </symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H4m7-7-7 7 7 7"/>
+    </symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24">
+      <path d="m5 9 7 7 7-7"/>
+    </symbol>
+    <symbol id="user" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.7" r="3.8"/>
+      <path d="M4.5 20.2c.5-4.1 3.1-6.3 7.5-6.3s7 2.2 7.5 6.3"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M4.1 6.6h3.2l1.8-2.7h5.8l1.8 2.7h3.2A2.1 2.1 0 0 1 22 8.7v9.2a2.1 2.1 0 0 1-2.1 2.1H4.1A2.1 2.1 0 0 1 2 17.9V8.7a2.1 2.1 0 0 1 2.1-2.1Z"/>
+      <circle cx="12" cy="13" r="4.1"/>
+      <path d="M18.7 9.6h.1"/>
+    </symbol>
+    <symbol id="camera-sketch" viewBox="0 0 86 72">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21.5h12.2l4.2-7.1c.7-1.1 1.4-1.5 2.8-1.5h17.2c1.3 0 2.2.4 2.9 1.5l4.2 7.1h12.8a5.8 5.8 0 0 1 5.8 5.8v29a5.8 5.8 0 0 1-5.8 5.8H12a5.8 5.8 0 0 1-5.8-5.8v-29a5.8 5.8 0 0 1 5.8-5.8Z"/>
+        <path d="M12.5 20.5v-4h9v4M61.1 28.7h5.5M64 13l3.6-7.5m2.6 11.2 8.4-3.8M58.1 11.7l-.8-7"/>
+        <circle cx="40" cy="41" r="15.2"/>
+      </g>
+      <use href="#flower" x="29" y="30" width="22" height="22"/>
+    </symbol>
+    <symbol id="explore" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.4"/>
+      <path d="m16.6 7.4-2.8 6.4-6.4 2.8 2.8-6.4Z"/>
+      <circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.6"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.6"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.6"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.6"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 24 24">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2.4 2.6H19A2 2 0 0 1 21 8.5v9.7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+      <path d="M3 10h18"/>
+    </symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24">
+      <path d="M6 4.6A1.6 1.6 0 0 1 7.6 3h8.8A1.6 1.6 0 0 1 18 4.6V21l-6-4.3L6 21Z"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2.4"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+    </symbol>
+    <symbol id="materials" viewBox="0 0 24 24">
+      <path d="m3.5 7 8.5-4.5L20.5 7v10L12 21.5 3.5 17ZM3.5 7l8.5 4.5L20.5 7M12 11.5v10M7.8 4.8l8.5 4.5"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5"/>
+    </symbol>
+    <symbol id="mic" viewBox="0 0 24 24">
+      <rect x="8.5" y="2" width="7" height="13" rx="3.5"/>
+      <path d="M5 10v1.5a7 7 0 0 0 14 0V10M12 18.5V22m-3 0h6"/>
+    </symbol>
+    <symbol id="mic-off" viewBox="0 0 24 24">
+      <path d="M8.5 5.7V5.5a3.5 3.5 0 0 1 7 0v7M8.5 9v2.5a3.5 3.5 0 0 0 5.2 3.1M5 10v1.5a7 7 0 0 0 11.8 5.1M19 10v1.5c0 .9-.2 1.7-.4 2.3M12 18.5V22m-3 0h6M3 3l18 18"/>
+    </symbol>
+    <symbol id="zoom" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.2"/>
+      <path d="m16 16 5 5M10.5 7v7M7 10.5h7"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="stop" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 52 22">
+      <path d="M2 10v2m4-5v8m4-11v14m4-9v4m4-11v18m4-15v12m4-8v4m4-7v10m4-13v16m4-11v6m4-8v10m4-7v4m4-3v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="board">
+  <header class="board-header">
+    <div class="header-content">
+      <section class="introduction" aria-labelledby="direction-name">
+        <div class="direction-tag eyebrow">
+          <span class="direction">YÖN B</span>
+          <span class="slash">/</span>
+          <span>ATÖLYEM</span>
+        </div>
+        <h1 id="direction-name">Malzeme <em>masası</em></h1>
+        <p class="rationale">Meşe masadaki her malzeme ayrı bir atölyeye kapı açar. Tek bir fotoğrafla, sevdiğin el işini hocanla adım adım yaparsın.</p>
+      </section>
+
+      <section class="signatures" aria-labelledby="brand-heading">
+        <h2 class="eyebrow" id="brand-heading">MARKA İMZASI</h2>
+        <div class="signature-grid">
+          <div class="signature">
+            <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+            <span class="latin">Atölyem</span>
+          </div>
+          <div class="signature" lang="en">
+            <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+            <span class="latin english">My Workshop</span>
+          </div>
+          <div class="signature" lang="ko">
+            <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+            <span class="korean">나의 공방</span>
+          </div>
+          <div class="signature" lang="ja">
+            <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+            <span class="japanese">マイ工房</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="design-system" aria-labelledby="palette-heading">
+        <h2 class="eyebrow" id="palette-heading">RENK VE YAZI</h2>
+        <div class="palette">
+          <div class="swatch" style="--swatch:var(--paper)">
+            <div class="swatch-color"></div><span class="swatch-name">Kâğıt</span><span class="swatch-code">#FCF9F2</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--oat)">
+            <div class="swatch-color"></div><span class="swatch-name">Yulaf</span><span class="swatch-code">#E8E0D2</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--oak)">
+            <div class="swatch-color"></div><span class="swatch-name">Meşe</span><span class="swatch-code">#C99F74</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--pink)">
+            <div class="swatch-color"></div><span class="swatch-name">Pudra</span><span class="swatch-code">#E9B5AD</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--clay)">
+            <div class="swatch-color"></div><span class="swatch-name">Kiremit</span><span class="swatch-code">#B83B23</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--walnut)">
+            <div class="swatch-color"></div><span class="swatch-name">Ceviz</span><span class="swatch-code">#67594E</span>
+          </div>
+          <div class="swatch" style="--swatch:var(--ink)">
+            <div class="swatch-color"></div><span class="swatch-name">Espresso</span><span class="swatch-code">#291F1A</span>
+          </div>
+        </div>
+        <div class="specimens" aria-label="Yazı karakterleri">
+          <div class="specimen">
+            <span class="sample serif">Aa</span><span class="face-name">Newsreader</span>
+          </div>
+          <span class="specimen-rule"></span>
+          <div class="specimen">
+            <span class="sample sans">Aa</span><span class="face-name">DM Sans</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <div class="screens">
+    <figure class="device">
+      <article class="phone home" id="home-screen" aria-label="Ana sayfa">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg class="signal"><use href="#signal"/></svg>
+            <svg class="wifi"><use href="#wifi"/></svg>
+            <svg class="battery"><use href="#battery"/></svg>
+          </div>
+        </div>
+
+        <div class="scroll home-scroll" tabindex="0" aria-label="Keşfet">
+          <div class="inset">
+            <header class="home-head">
+              <h2 class="app-wordmark">
+                <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+                <span>Atölyem</span>
+              </h2>
+              <button class="round-control profile" aria-label="Hesap">
+                <span class="profile-outline"><svg class="icon" aria-hidden="true"><use href="#user"/></svg></span>
+              </button>
+            </header>
+
+            <section class="resume" aria-labelledby="resume-title">
+              <img src="../../../web/projeler/tig-fiyonk.jpg" alt="Meşe masa üzerinde kırmızı tığ fiyonk">
+              <div class="resume-text">
+                <div class="meta" id="resume-title">Kaldığın yer</div>
+                <div class="resume-line">
+                  <span class="resume-name">Tığ fiyonk</span>
+                  <span class="step">3/7 adım</span>
+                </div>
+                <div class="resume-progress" role="progressbar" aria-label="Tığ fiyonk" aria-valuemin="0" aria-valuemax="7" aria-valuenow="3"></div>
+              </div>
+              <button class="resume-button">
+                <span>Devam et<svg class="icon" aria-hidden="true"><use href="#chevron-right"/></svg></span>
+              </button>
+            </section>
+
+            <button class="camera-invitation" data-screen="result-screen">
+              <span class="invitation-top">
+                <span class="invitation-title">Fotoğrafını çek,<br><em>hocayla yap</em><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span>
+                <svg class="camera-sketch" aria-hidden="true"><use href="#camera-sketch"/></svg>
+              </span>
+              <span class="invitation-description">Beğendiğin el işinin fotoğrafını çek; malzemeyi ve adımları çıkaralım, hocan kamerayla birlikte yapsın.</span>
+            </button>
+
+            <section class="workshops" id="workshops" aria-labelledby="workshop-heading">
+              <h2 class="section-heading" id="workshop-heading">Atölyeler</h2>
+              <div class="workshop-grid">
+                <button class="material-tile" id="yarn-tile" aria-expanded="false" aria-controls="yarn-gallery">
+                  <span class="tile-img"><img class="granny" src="../../../web/projeler/tig-granny-canta.jpg" alt="Çiçek motifli pembe örgü çanta"></span>
+                  <span class="tile-title">Örgü ve tığ</span>
+                  <span class="meta">31 proje</span>
+                </button>
+                <button class="material-tile" data-screen="bead-screen">
+                  <span class="tile-img"><img class="strap" src="../gorsel/boncuk-telefon-askisi.jpg" alt="Renkli boncuklardan çiçekli telefon askısı"></span>
+                  <span class="tile-title">Boncuk ve takı</span>
+                  <span class="meta">12 proje <span class="new-label">YENİ</span></span>
+                </button>
+                <button class="material-tile">
+                  <span class="tile-img"><img class="clay-photo" src="../gorsel/kil.jpg" alt="Kilden papatya tabak ve küçük mantar"></span>
+                  <span class="tile-title">Kil</span>
+                  <span class="meta">8 proje <span class="new-label">YENİ</span></span>
+                </button>
+                <button class="material-tile">
+                  <span class="tile-img"><img class="embroidery" src="../gorsel/nakis.jpg" alt="Kasnakta el işlemeli kır çiçekleri"></span>
+                  <span class="tile-title">Nakış</span>
+                  <span class="meta">6 proje <span class="new-label">YENİ</span></span>
+                </button>
+              </div>
+
+              <details class="upcoming">
+                <summary>
+                  <span>Yakında: Dikiş, Kağıt, Boya, Mum, Deri</span>
+                  <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+                </summary>
+                <div class="upcoming-grid">
+                  <figure><img src="../gorsel/sashiko.jpg" alt="Sashiko ile onarılmış kot"><figcaption>Dikiş</figcaption></figure>
+                  <figure><img src="../gorsel/kagit.jpg" alt="Katlanmış kağıt turnalar"><figcaption>Kağıt</figcaption></figure>
+                  <figure><img src="../gorsel/boya.jpg" alt="Suluboya defteri"><figcaption>Boya</figcaption></figure>
+                  <figure><img src="../gorsel/mum.jpg" alt="El yapımı mum"><figcaption>Mum</figcaption></figure>
+                  <figure><img src="../gorsel/deri.jpg" alt="Dikilmiş deri cüzdan"><figcaption>Deri</figcaption></figure>
+                </div>
+              </details>
+            </section>
+
+            <section class="viral" aria-labelledby="viral-heading">
+              <h2 class="section-heading" id="viral-heading">Şu an viral</h2>
+              <div class="viral-grid horizontal">
+                <button class="project" data-screen="result-screen">
+                  <img src="../gorsel/boncuk-canta-susu.jpg" alt="Pembe boncuklu çanta süsü">
+                  <span class="project-name">Boncuklu çanta süsü</span>
+                  <span class="meta">Seul'de viral</span>
+                </button>
+                <button class="project">
+                  <img src="../gorsel/utu-boncugu.jpg" alt="Ütü boncuğundan kırmızı çilek">
+                  <span class="project-name">Ütü boncuğu çilek</span>
+                  <span class="meta">Şanghay'da viral</span>
+                </button>
+                <button class="project">
+                  <img src="../../../web/projeler/tig-lale.jpg" alt="Pembe tığ lale">
+                  <span class="project-name">Tığ lale</span>
+                  <span class="meta">TikTok'ta viral</span>
+                </button>
+              </div>
+            </section>
+            <section class="yarn-gallery" id="yarn-gallery" hidden aria-label="Örgü ve tığ projeleri">
+              <div class="horizontal">
+                <img src="../../../web/projeler/amigurumi-cilek.jpg" alt="Amigurumi çilek">
+                <img src="../../../web/projeler/tig-kova-sapka.jpg" alt="Tığ kova şapka">
+                <img src="../../../web/projeler/sis-bere.jpg" alt="Şişle örülmüş mavi bere">
+                <img src="../../../web/projeler/tig-telefon-cantasi.jpg" alt="Tığ telefon çantası">
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <nav class="tab-bar" aria-label="Ana menü">
+          <button class="tab" aria-current="page" data-home-nav="explore">
+            <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#explore"/></svg></span>
+            <span>Keşfet</span>
+          </button>
+          <button class="tab" data-home-nav="workshops">
+            <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span>
+            <span>Atölyeler</span>
+          </button>
+          <button class="tab tab-camera" data-screen="result-screen">
+            <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg></span>
+            <span>Fotoğraftan yap</span>
+          </button>
+          <button class="tab" data-home-nav="projects">
+            <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></span>
+            <span>Projelerim</span>
+          </button>
+        </nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </article>
+      <figcaption class="screen-caption"><span class="number">01</span><span class="caption-rule"></span>Ana sayfa</figcaption>
+    </figure>
+
+    <figure class="device">
+      <article class="phone" id="bead-screen" aria-label="Atölye: Boncuk ve takı">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg class="signal"><use href="#signal"/></svg>
+            <svg class="wifi"><use href="#wifi"/></svg>
+            <svg class="battery"><use href="#battery"/></svg>
+          </div>
+        </div>
+        <div class="scroll workshop-scroll" tabindex="0" aria-label="Boncuk ve takı atölyesi">
+          <div class="workshop-hero">
+            <img src="../gorsel/boncuk-bileklik.jpg" alt="Meşe masada inci, yeşil boncuk ve papatya bileklikler">
+            <button class="round-control back-control" aria-label="Geri" data-screen="home-screen">
+              <svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg>
+            </button>
+          </div>
+
+          <div class="workshop-page">
+            <h2 class="workshop-title">Boncuk ve takı</h2>
+            <p class="workshop-description">Çanta süsü, telefon askısı, bileklik, ütü boncuğu. Hocan boncuk sırasını kamerayla takip eder.</p>
+
+            <div class="filters horizontal" role="group" aria-label="Teknik">
+              <button class="filter" data-filter="all" aria-pressed="true"><span>Hepsi</span></button>
+              <button class="filter" data-filter="charm" aria-pressed="false"><span>Çanta süsü</span></button>
+              <button class="filter" data-filter="strap" aria-pressed="false"><span>Telefon askısı</span></button>
+              <button class="filter" data-filter="bracelet" aria-pressed="false"><span>Bileklik</span></button>
+              <button class="filter" data-filter="fuse" aria-pressed="false"><span>Ütü boncuğu</span></button>
+            </div>
+
+            <button class="action workshop-camera" data-screen="result-screen">
+              <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>
+              <span>Fotoğraftan boncuk deseni çıkar</span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </button>
+
+            <section class="project-grid" aria-label="Boncuk projeleri">
+              <button class="project" data-technique="charm" data-screen="result-screen">
+                <img class="charm" src="../gorsel/boncuk-canta-susu.jpg" alt="Kalp boncuklu pembe çanta süsü">
+                <span class="project-name">Boncuklu çanta süsü</span>
+                <span class="meta">Başlangıç<span class="dot-separator"></span>40 dk</span>
+              </button>
+              <button class="project" data-technique="strap">
+                <img class="phone-strap" src="../gorsel/boncuk-telefon-askisi.jpg" alt="Renkli çiçekli boncuk dizisi">
+                <span class="project-name">Çiçekli telefon askısı</span>
+                <span class="meta">Başlangıç<span class="dot-separator"></span>60 dk</span>
+              </button>
+              <button class="project" data-technique="bracelet">
+                <img src="../gorsel/boncuk-bileklik.jpg" alt="İnci ve papatya bileklikler">
+                <span class="project-name">Papatya bileklik</span>
+                <span class="meta">Orta<span class="dot-separator"></span>75 dk</span>
+              </button>
+              <button class="project" data-technique="fuse">
+                <img class="strawberry" src="../gorsel/utu-boncugu.jpg" alt="Ütü boncuklarından iki çilek">
+                <span class="project-name">Ütü boncuğu çilek</span>
+                <span class="meta">Başlangıç<span class="dot-separator"></span>30 dk</span>
+              </button>
+            </section>
+          </div>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </article>
+      <figcaption class="screen-caption"><span class="number">02</span><span class="caption-rule"></span>Atölye: Boncuk ve takı</figcaption>
+    </figure>
+
+    <figure class="device">
+      <article class="phone" id="result-screen" aria-label="Fotoğraftan yap: sonuç">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg class="signal"><use href="#signal"/></svg>
+            <svg class="wifi"><use href="#wifi"/></svg>
+            <svg class="battery"><use href="#battery"/></svg>
+          </div>
+        </div>
+        <header class="result-navigation">
+          <button class="round-control" aria-label="Geri" data-screen="bead-screen">
+            <svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg>
+          </button>
+          <h2>Fotoğraftan yap</h2>
+        </header>
+
+        <div class="scroll result-scroll" tabindex="0" aria-label="Fotoğraf sonucu ve proje seçenekleri">
+          <div class="result-body">
+            <div class="result-kicker">
+              <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+              <span>Bunu birlikte yapabiliriz</span>
+            </div>
+            <h3 class="result-title">Boncuklu çanta süsü</h3>
+
+            <div class="photo-facts">
+              <figure class="source-photo">
+                <img src="../gorsel/kullanici-foto.jpg" alt="Kafede bez çantaya takılı pembe ve lila boncuklu süs">
+                <div class="focus-frame" aria-hidden="true">
+                  <svg viewBox="0 0 84 157" preserveAspectRatio="none" fill="none">
+                    <rect x=".75" y=".75" width="82.5" height="155.5" rx="6" stroke="currentColor" stroke-width="1"/>
+                    <path d="M.75 17V6A5.25 5.25 0 0 1 6 .75h11M67 .75h11A5.25 5.25 0 0 1 83.25 6v11M83.25 140v11a5.25 5.25 0 0 1-5.25 5.25H67m-50 0H6A5.25 5.25 0 0 1 .75 151v-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </figure>
+              <dl class="facts">
+                <div class="fact"><dt>Teknik</dt><dd>boncuk dizme</dd></div>
+                <div class="fact"><dt>Boy</dt><dd>yaklaşık 12 cm</dd></div>
+                <div class="fact">
+                  <dt>Renk</dt>
+                  <dd class="color-reading">
+                    <span>4</span>
+                    <span class="bead-swatches" aria-label="Pudra pembe, lila, krem, inci">
+                      <i class="bead pink" title="Pudra pembe"></i>
+                      <i class="bead lilac" title="Lila"></i>
+                      <i class="bead cream" title="Krem"></i>
+                      <i class="bead pearl" title="İnci"></i>
+                    </span>
+                  </dd>
+                </div>
+                <div class="fact"><dt>Seviye</dt><dd>Başlangıç</dd></div>
+                <div class="fact"><dt>Süre</dt><dd>yaklaşık 40 dk</dd></div>
+              </dl>
+            </div>
+
+            <div class="questions">
+              <fieldset class="question">
+                <legend>Boyu ne olsun?</legend>
+                <div class="choices" data-choices="length">
+                  <button class="choice" aria-pressed="false"><span>10 cm</span></button>
+                  <button class="choice" aria-pressed="true"><span>12 cm</span></button>
+                  <button class="choice" aria-pressed="false"><span>15 cm</span></button>
+                </div>
+              </fieldset>
+
+              <fieldset class="question">
+                <legend>Elinde hangi boncuk var?</legend>
+                <div class="choices bead-choices" data-choices="bead">
+                  <button class="choice" aria-pressed="true"><span>2 mm kum boncuk</span></button>
+                  <button class="choice" aria-pressed="false"><span>4 mm cam boncuk</span></button>
+                  <button class="choice" aria-pressed="false"><span>Henüz yok</span></button>
+                </div>
+              </fieldset>
+
+              <fieldset class="question">
+                <legend>Kilit</legend>
+                <div class="choices two-choices" data-choices="clasp">
+                  <button class="choice" aria-pressed="true"><span>Kancalı</span></button>
+                  <button class="choice" aria-pressed="false"><span>Halkalı</span></button>
+                </div>
+              </fieldset>
+            </div>
+
+            <details class="materials">
+              <summary>
+                <svg class="icon" aria-hidden="true"><use href="#materials"/></svg>
+                <span>Malzemeler</span>
+                <svg class="icon chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+              </summary>
+              <ul class="materials-list">
+                <li>2 mm kum boncuk, 4 renk, toplam yaklaşık 180 adet</li>
+                <li>6 inci boncuk</li>
+                <li>1 kalp boncuk</li>
+                <li>Şeffaf misina 40 cm</li>
+                <li>Kancalı kilit ve 5 cm zincir</li>
+                <li>Boncuk iğnesi</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <footer class="result-actions">
+          <button class="action start-lesson" data-screen="lesson-screen">
+            Hocayla başla
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </button>
+          <button class="save-materials" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>
+            <span>Malzeme listesini kaydet</span>
+          </button>
+          <p class="privacy">
+            <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+            Fotoğrafın saklanmaz.
+          </p>
+        </footer>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </article>
+      <figcaption class="screen-caption"><span class="number">03</span><span class="caption-rule"></span>Fotoğraftan yap: sonuç</figcaption>
+    </figure>
+
+    <figure class="device">
+      <article class="phone live" id="lesson-screen" aria-label="Canlı ders">
+        <img class="live-image" src="../gorsel/ders-boncuk.jpg" alt="Canlı kamera: meşe masada eller boncukları iğneye diziyor">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <svg class="signal"><use href="#signal"/></svg>
+            <svg class="wifi"><use href="#wifi"/></svg>
+            <svg class="battery"><use href="#battery"/></svg>
+          </div>
+        </div>
+
+        <div class="live-main">
+          <header class="lesson-header">
+            <div class="lesson-info">
+              <span class="lesson-step">Adım 3/8</span>
+              <span class="live-divider" aria-hidden="true"></span>
+              <span>Kalan 41:20</span>
+            </div>
+            <button class="round-control close-lesson" aria-label="Dersi kapat" data-screen="result-screen">
+              <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+            </button>
+          </header>
+
+          <aside class="teacher-panel" aria-label="Hocanın yönlendirmesi">
+            <div class="teacher-heading">
+              <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+              <h2>Hocan</h2>
+              <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+            </div>
+            <p class="teacher-speech">Güzel gidiyor. Sıradaki: <strong>2 pembe, 1 inci.</strong><br>İnciyi geçirirken iğneyi düz tut.</p>
+            <div class="sequence">
+              <div class="sequence-count">Boncuk <b>18</b><span class="after"> / 46</span></div>
+              <div class="bead-thread" role="img" aria-label="Boncuk dizisi: lila, krem, inci, pembe, pembe, inci, pembe, pembe, inci, lila. Sıradaki boncuk pembe.">
+                <i class="bead lilac"></i>
+                <i class="bead cream"></i>
+                <i class="bead pearl"></i>
+                <i class="bead pink current"></i>
+                <i class="bead pink"></i>
+                <i class="bead pearl"></i>
+                <i class="bead pink"></i>
+                <i class="bead pink"></i>
+                <i class="bead pearl"></i>
+                <i class="bead lilac"></i>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="live-controls" aria-label="Ders araçları">
+          <button class="live-control microphone" aria-pressed="true">
+            <span class="control-disc"><svg class="icon" aria-hidden="true"><use href="#mic"/></svg></span>
+            <span>Mikrofon</span>
+          </button>
+          <button class="live-control zoom-control" aria-pressed="false">
+            <span class="control-disc"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+            <span>Yakın çekim</span>
+          </button>
+          <button class="live-control">
+            <span class="control-disc"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span>
+            <span>Adımlar</span>
+          </button>
+          <button class="live-control finish" data-screen="result-screen">
+            <span class="control-disc"><svg class="icon" aria-hidden="true"><use href="#stop"/></svg></span>
+            <span>Bitir</span>
+          </button>
+        </nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </article>
+      <figcaption class="screen-caption"><span class="number">04</span><span class="caption-rule"></span>Canlı ders</figcaption>
+    </figure>
+  </div>
+</main>
+
+<script>
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const exclusivelySelect = (group, active) => {
+    group.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button === active));
+    });
+  };
+
+  document.querySelectorAll('.choices').forEach(group => {
+    group.addEventListener('click', event => {
+      const choice = event.target.closest('.choice');
+      if (choice) exclusivelySelect(group, choice);
+    });
+  });
+
+  const filters = document.querySelector('.filters');
+  filters.addEventListener('click', event => {
+    const filter = event.target.closest('.filter');
+    if (!filter) return;
+    exclusivelySelect(filters, filter);
+    const selected = filter.dataset.filter;
+    document.querySelectorAll('.project-grid .project').forEach(project => {
+      project.hidden = selected !== 'all' && project.dataset.technique !== selected;
+    });
+    const left = filter.getBoundingClientRect().left - filters.getBoundingClientRect().left;
+    if (left < 12 || left + filter.offsetWidth > filters.clientWidth - 12) {
+      filters.scrollBy({left: left - 18, behavior: motion});
+    }
+  });
+
+  document.querySelectorAll('[data-screen]').forEach(button => {
+    button.addEventListener('click', () => {
+      const target = document.getElementById(button.dataset.screen);
+      if (!target) return;
+      const content = target.querySelector('.scroll');
+      if (content) content.scrollTo({top: 0, behavior: motion});
+      const bounds = target.getBoundingClientRect();
+      if (bounds.left < 0 || bounds.right > window.innerWidth || bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        target.scrollIntoView({behavior: motion, block: 'nearest', inline: 'center'});
+      }
+    });
+  });
+
+  const homeScroll = document.querySelector('.home-scroll');
+  document.querySelectorAll('[data-home-nav]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-home-nav]').forEach(other => other.removeAttribute('aria-current'));
+      tab.setAttribute('aria-current', 'page');
+      const destination = tab.dataset.homeNav;
+      let top = 0;
+      if (destination === 'workshops') {
+        top = document.querySelector('.workshops').getBoundingClientRect().top -
+          homeScroll.getBoundingClientRect().top + homeScroll.scrollTop - 10;
+      }
+      if (destination === 'projects') {
+        top = document.querySelector('.resume').getBoundingClientRect().top -
+          homeScroll.getBoundingClientRect().top + homeScroll.scrollTop - 10;
+      }
+      homeScroll.scrollTo({top, behavior: motion});
+    });
+  });
+
+  const yarnTile = document.getElementById('yarn-tile');
+  const yarnGallery = document.getElementById('yarn-gallery');
+  yarnTile.addEventListener('click', () => {
+    yarnGallery.hidden = !yarnGallery.hidden;
+    yarnTile.setAttribute('aria-expanded', String(!yarnGallery.hidden));
+    if (!yarnGallery.hidden) homeScroll.scrollTo({top: homeScroll.scrollHeight, behavior: motion});
+  });
+
+  const materials = document.querySelector('.materials');
+  const resultScroll = document.querySelector('.result-scroll');
+  materials.addEventListener('toggle', () => {
+    if (materials.open) {
+      resultScroll.scrollTo({top: resultScroll.scrollHeight, behavior: motion});
+    }
+  });
+
+  const save = document.querySelector('.save-materials');
+  save.addEventListener('click', () => {
+    const saved = save.getAttribute('aria-pressed') !== 'true';
+    save.setAttribute('aria-pressed', String(saved));
+    save.querySelector('span').textContent = saved ? 'Malzeme listesi kaydedildi' : 'Malzeme listesini kaydet';
+  });
+
+  const mic = document.querySelector('.microphone');
+  mic.addEventListener('click', () => {
+    const active = mic.getAttribute('aria-pressed') !== 'true';
+    mic.setAttribute('aria-pressed', String(active));
+    mic.querySelector('use').setAttribute('href', active ? '#mic' : '#mic-off');
+  });
+
+  const zoom = document.querySelector('.zoom-control');
+  zoom.addEventListener('click', () => {
+    const active = zoom.getAttribute('aria-pressed') !== 'true';
+    zoom.setAttribute('aria-pressed', String(active));
+    document.querySelector('.live').classList.toggle('zoomed', active);
+  });
+})();
+</script>
+</body>
+</html>
