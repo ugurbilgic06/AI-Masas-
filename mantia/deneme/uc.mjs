@@ -174,15 +174,17 @@ try {
       const redler = kanallar.filter((k) => k.red).length;
       not("kalıcı kopma → 5 denemeden sonra bitiş ekranı", redler === 5, `${redler} deneme, ${Date.now() - t1} ms`);
       await ekran(page, "3-kopma-bitis");
-      // 2c: "Try again" okuma öncesine, oradan yeni okuma bağlanır
+      // 2c: okuma başlamıştı: "Continue where you left off" ile aynı okuma, internet gelince kaldığı yerden bağlanır
       reddet = false;
-      await page.getByRole("button", { name: "Try again" }).click();
-      await bekle(600);
-      const hazirlik = (await ekranAdi(page)) === "hazirlik";
-      await page.locator(".alt-alan button.dugme").click();
-      await rehberiCagir(page).catch(() => {});
+      await page.getByRole("button", { name: "Continue where you left off" }).click();
+      await page.getByText("Welcome back").waitFor({ timeout: 15000 });
+      const surdur = page.getByRole("button", { name: "Continue with Selene" });
+      await surdur.waitFor({ timeout: 20000 });
+      await bekle(1200);
+      await surdur.click();
+      await canliBekle(page, 20000).catch(() => {});
       const canli = (await hal(page)) === "canli";
-      not("\"Try again\" ile yeni okuma bağlanıyor", hazirlik && canli, `hazırlık: ${hazirlik}, canlı: ${canli}`);
+      not("kopan okuma \"Continue where you left off\" ile sürüyor", canli, `canlı: ${canli}`);
       await ekran(page, "4-tekrar");
     } catch (e) {
       not("bağlantı kopması akışı", false, e.message.split("\n")[0]);

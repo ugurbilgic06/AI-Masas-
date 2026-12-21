@@ -53,6 +53,31 @@ describe("dil", () => {
     expect(bozuk).toEqual([]);
   });
 
+  it("sözlüklerde dilin yazısına ait olmayan harf yok (sunucudaki ceviriYazisi ile aynı kural)", () => {
+    // Çeviri modeli arada başka alfabeden harf katıyor ("Gl знания", "Vedik (C恍otiş)"). Latin her dilde serbest (Mantia, WhatsApp).
+    const YAZI: Record<string, string> = {
+      el: "Greek", bg: "Cyrillic", mk: "Cyrillic", uk: "Cyrillic", ru: "Cyrillic", kk: "Cyrillic", hy: "Armenian", ka: "Georgian",
+      he: "Hebrew", hi: "Devanagari", th: "Thai", ja: "Han Hiragana Katakana", ko: "Hangul Han", "zh-Hant": "Han Bopomofo",
+    };
+    const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [ad, sozluk] of Object.entries(sozlukler)) {
+      const dil = ad.replace(/^.*\/|\.json$/g, "");
+      const yazi = YAZI[dil] ?? "";
+      const izin = new RegExp(`[${["Latin", "Common", "Inherited", ...yazi.split(" ").filter(Boolean)].map((y) => `\\p{Script=${y}}`).join("")}]`, "u");
+      const kelimeler = /^(Greek|Cyrillic|Armenian|Georgian)$/.test(yazi) ? `(?=\\p{L})\\p{Script=${yazi}}` : "";
+      const karisik = kelimeler ? new RegExp(`\\p{Script=Latin}${kelimeler}|${kelimeler}\\p{Script=Latin}`, "u") : null;
+      for (const [k, v] of Object.entries(sozluk)) {
+        for (const x of typeof v === "string" ? [v] : Object.values(v as Record<string, string>)) {
+          const yabanci = [...x.matchAll(/\p{L}/gu)].some(([h]) => !izin.test(h) && !k.includes(h));
+          const turkce = dil !== "tr" && dil !== "az" && /[ığşİĞŞ]/.test(x) && !/[ığşİĞŞ]/.test(k);
+          if (yabanci || turkce || karisik?.test(x)) bozuk.push(`${dil}: ${k} → ${x}`);
+        }
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
   it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {
     const kodlar = new Set<string>(DILLER.map((d) => d.kod));
     const sozlukler = Object.keys(import.meta.glob(["../src/diller/*.json", "!../src/diller/kaynak.json"])).map((y) => y.replace(/^.*\/|\.json$/g, ""));
