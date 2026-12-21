@@ -637,18 +637,26 @@ function karoCiz(k: Kalip, karo: Karo, plan: SayfaPlani, sira: number, toplam: n
 }
 
 /** Kalıp projesinin kapak resmi (kare JPEG, data adresi): parçalar kâğıt zeminde, kesim ve dikiş çizgileriyle. */
-export function kalipKapak(k: Kalip, boyut = 480): string | null {
+/** Proje kapağı: kareli kâğıt üstünde parçalar. Görsel 16:9'dur ama parçalar ortadaki kareye sığar; proje ekranındaki
+ *  geniş alanda da kartlardaki kare kırpımda da parçaların hepsi görünür. */
+export function kalipKapak(k: Kalip, en = 640, boy = 360): string | null {
   try {
     const c = document.createElement("canvas");
-    c.width = c.height = boyut;
+    c.width = en;
+    c.height = boy;
     const x = c.getContext("2d")!;
     x.fillStyle = "#FBFAF4";
-    x.fillRect(0, 0, boyut, boyut);
+    x.fillRect(0, 0, en, boy);
+    const kare = boy / 12;
+    x.strokeStyle = "#E7E3D6";
+    x.lineWidth = 1;
+    for (let gx = (en / 2) % kare; gx < en; gx += kare) x.strokeRect(Math.round(gx) + 0.5, -1, 0, boy + 2);
+    for (let gy = 0; gy < boy; gy += kare) x.strokeRect(-1, Math.round(gy) + 0.5, en + 2, 0);
     const d = onizlemeDuzeni(k);
-    const kenar = boyut * 0.1;
-    const o = Math.min((boyut - 2 * kenar) / d.en, (boyut - 2 * kenar) / d.boy);
-    const ox = (boyut - d.en * o) / 2;
-    const oy = (boyut - d.boy * o) / 2;
+    const kenar = boy * 0.09;
+    const o = Math.min((boy - 2 * kenar) / d.en, (boy - 2 * kenar) / d.boy);
+    const ox = (en - d.en * o) / 2;
+    const oy = (boy - d.boy * o) / 2;
     for (const q of d.parcalar) {
       x.setTransform(o, 0, 0, o, ox + q.x * o, oy + q.y * o);
       x.lineJoin = "round";

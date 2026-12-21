@@ -495,14 +495,35 @@
       "renk": "#4E7FA8",
       "durum": "kapali",
       "projeler": "web/atolyeler/dikis.json",
+      "projeler_en": "web/atolyeler/dikis.en.json",
       "hoca": {
-        "rol": "el dikişi, onarım, nakış ve dikiş makinesinde temel dikiş",
-        "usta_dili": "iğne, iplik, düğüm, teyel, ilik, geri iğne, gizli dikiş, sap işi, zincir işi, yaprak işi, saten dolgu, Fransız düğümü, kanaviçe, etamin, kasnak, mulina, desen aktarma, dikiş payı, ön yüz, ters yüz, kıvırma, düz dikiş, zikzak, dikiş uzunluğu, iplik gerginliği, masura, makine ayağı, geri dikiş, ütü",
-        "sayim": "Dikiş boyunu, dikiş payını ya da ölçüyü görmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Ölçüden emin olmadığını açıkça söyle; gerekirse mezura ya da cetvelle ölçmesini iste. Arka yüzü görmen gerekirse işi ya da kasnağı çevirmesini iste.",
+        "rol": "el dikişi, onarım, dikiş makinesinde temel dikiş ve ölçüden kalıpla giysi dikimi",
+        "usta_dili": "iğne, iplik, düğüm, teyel, geri iğne, gizli dikiş, ilik, dikiş payı, ön yüz, ters yüz, kıvırma, düz dikiş, zikzak, esnek dikiş, overlok, dikiş uzunluğu, iplik gerginliği, masura, makine ayağı, geri dikiş, kalıp, deneme karesi, kumaş katı, düz boy, çentik, tünel, lastik, büzgü, kol oyuğu, kol tepesi, yaka bandı, ribana, örme kumaş, dokuma kumaş, terzi tebeşiri, mezura, ütü",
+        "sayim": "Dikiş boyunu, dikiş payını ya da ölçüyü görmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Ölçüden emin olmadığını açıkça söyle; gerekirse mezura ya da cetvelle ölçüp kameraya tutmasını iste. Kalıpta deneme karesini, kumaş katı kenarını ve düz boy okunu kontrol ettir. Arka yüzü görmen gerekirse kumaşı çevirmesini iste.",
         "ornek": "Dikiş payı 1,5 cm · dikiş uzunluğu 2,5",
         "guvenlik": "İğne, toplu iğne, makas, ütü ve dikiş makinesi kullanılırken dikkatli olmasını hatırlat: makinede parmaklar iğneden uzak durur, iplik geçirirken, iğne ya da masura değiştirirken makine kapatılır, konuşurken ayak pedaldan çekilir, ütü kullanılmadığında dik bırakılır. Tehlikeli bir şey görürsen önce durdur."
       },
       "kategoriler": [
+        {
+          "id": "kalip",
+          "ad": "Ölçüden kalıp",
+          "ad_en": "Patterns to your size",
+          "ne": []
+        },
+        {
+          "id": "giyim",
+          "ad": "Giyim",
+          "ad_en": "Clothing",
+          "ne": [
+            "giyim"
+          ]
+        },
+        {
+          "id": "makine",
+          "ad": "Makinede dikiş",
+          "ad_en": "Machine sewing",
+          "ne": []
+        },
         {
           "id": "onarim",
           "ad": "Onarım ve tadilat",
@@ -515,18 +536,6 @@
           "id": "el-dikisi",
           "ad": "El dikişi",
           "ad_en": "Hand sewing",
-          "ne": []
-        },
-        {
-          "id": "nakis",
-          "ad": "Nakış",
-          "ad_en": "Embroidery",
-          "ne": []
-        },
-        {
-          "id": "makine",
-          "ad": "Makinede dikiş",
-          "ad_en": "Machine sewing",
           "ne": []
         },
         {
@@ -549,6 +558,19 @@
       "raflar": [
         {
           "tur": "devam"
+        },
+        {
+          "tur": "liste",
+          "id": "kalip",
+          "baslik": "Kendi ölçünle dik",
+          "baslik_en": "Sew it to your size",
+          "alt": "Kalıp senin ölçülerinle çizilir",
+          "alt_en": "The pattern is drafted to your measurements",
+          "kosul": {
+            "kategori": [
+              "kalip"
+            ]
+          }
         },
         {
           "tur": "kategoriler"
@@ -576,7 +598,14 @@
         }
       ],
       "aciklama": "El dikişi, onarım, makinede dikiş, kalıp",
-      "aciklama_en": "Hand sewing, mending, machine sewing, patterns"
+      "aciklama_en": "Hand sewing, mending, machine sewing, patterns",
+      "hoca_en": {
+        "rol": "hand sewing, mending, basic machine sewing and sewing garments from patterns drafted to the user's measurements",
+        "usta_dili": "needle, thread, knot, backstitch, slip stitch, buttonhole, seam allowance, right side, wrong side, hem, straight stitch, zigzag, stretch stitch, overlocker, stitch length, thread tension, bobbin, presser foot, pattern, test square, place on fold, grainline, notch, casing, elastic, gathers, armhole, sleeve cap, neckband, ribbing, knit fabric, woven fabric, tailor's chalk, tape measure, iron",
+        "sayim": "If you need to see the stitch length, the seam allowance or a measurement and you're not sure, call the yakin_cekim_iste tool. Say plainly when you're not sure of a measurement; if needed, ask the user to measure with a tape measure or ruler and hold it up to the camera. On a pattern, have them check the test square, the fold edge and the grainline arrow. If you need to see the back, ask them to turn the fabric over.",
+        "ornek": "Seam allowance 1.5 cm · stitch length 2.5",
+        "guvenlik": "Remind the user to take care with needles, pins, scissors, the iron and the sewing machine: fingers stay away from the needle, the machine is switched off when threading or changing the needle or bobbin, the foot comes off the pedal while talking, and the iron is stood upright when not in use. If you see something dangerous, stop first."
+      }
     }
   ],
   "ne": [

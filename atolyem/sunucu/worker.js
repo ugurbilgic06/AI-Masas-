@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.1";
+const SURUM = "0.14.0";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -295,6 +295,10 @@ const kategorisi = (p) => (Array.isArray(p.kategori) ? p.kategori : p.kategori ?
 // kimliğiyle her zaman bulunur. Yönetim ayarı katalog_acik 2 olunca hepsi herkese açılır.
 const katalogNo = (p) => (+p?.katalog > 1 ? Math.floor(+p.katalog) : 1);
 const kataloga = (liste, k) => (Array.isArray(liste) ? liste.filter((p) => p && katalogNo(p) <= k) : []);
+/** Örgü dışı katalogların sınırı: uygulamanın gönderdiği k (yoksa 2, 1.2 ve 2.0) ya da katalog_acik, hangisi büyükse. */
+async function katalogSiniri(env, k) {
+  return Math.max(Math.floor(+k) || 2, await acikKatalog(env));
+}
 async function acikKatalog(env) {
   try {
     return Math.max(1, Math.floor(+(await merkez(env).ayarlar()).katalog_acik) || 1);
@@ -353,7 +357,9 @@ async function vitrin(env, url) {
   const gorunur = (await atolyeler(env)).filter((a) => atolyeGorunur(a, ayar, deneme));
   const at = gorunur.find((a) => a.id === url.searchParams.get("atolye")) || gorunur[0];
   const en = ingilizceMi(dilAl(url.searchParams.get("dil") || ""));
-  const { kategoriler, raflar } = raflariCoz(at, await atolyeProjeleri(env, at), ayar, en);
+  // 2.1: raflar ve kategori sayıları uygulamanın tanıdığı katalogla (k; 1.2 ve 2.0 göndermez, 2 sayılır).
+  const k = Math.max(Math.floor(+url.searchParams.get("k")) || 2, Math.max(1, Math.floor(+ayar.katalog_acik) || 1));
+  const { kategoriler, raflar } = raflariCoz(at, kataloga(await atolyeProjeleri(env, at), k), ayar, en);
   // 2.0: İngilizcede yalnız İngilizce kataloğu olan atölyeler görünür (örgü hep).
   const dilde = en ? gorunur.filter((a) => a.id === "orgu" || a.projeler_en) : gorunur;
   const meta = await atolyeMeta(env);
@@ -396,7 +402,9 @@ async function projelerIstek(env, url) {
   const at = await atolyeBul(env, await merkez(env).ayarlar(), istenen, (url.searchParams.get("deneme") || "").slice(0, 60));
   // 2.0: örgü dışındaki atölyenin İngilizcesi projeler_en'den gelir; kataloğu olmayan atölye İngilizcede yoktur.
   if (!at || (ingilizceMi(dil) && !at.projeler_en)) return json({ ok: false, projeler: [] }, 404);
-  return json({ projeler: await atolyeProjeleri(env, at, dil) });
+  // 2.1: örgü dışı kataloglarda da katalog kapısı: kalıp projeleri ("katalog": 3) Kalıp ekranı olan uygulamaya (k=3)
+  // gider. Örgü dışı atölyeyi yalnız 1.2 ve sonrası ister; 1.2 ve 2.0 k=2 gönderir, k gelmezse 2 sayılır.
+  return json({ projeler: kataloga(await atolyeProjeleri(env, at, dil), await katalogSiniri(env, url.searchParams.get("k"))) });
 }
 
 // ---------- hoca talimatı ----------
@@ -644,6 +652,11 @@ const US_YAZIM = [
   [/\b([Aa])luminium\b/g, "$1luminum"],
   [/\b([Cc])osy\b/g, "$1ozy"],
   [/\b([Ww])hilst\b/g, "$1hile"],
+  // 2.1 dikiş: İngiltere'deki overlocker ve viscose ABD'de serger ve rayon
+  [/\b([Oo])verlocker(s?)\b/g, (m, o, s) => (o === "O" ? "S" : "s") + "erger" + s],
+  [/\b([Vv])iscose\b/g, (m, v) => (v === "V" ? "R" : "r") + "ayon"],
+  [/\b([Cc])ushion pad(s?)\b/g, (m, c, s) => (c === "C" ? "P" : "p") + "illow form" + s],
+  [/(?<!pin )\b([Cc])ushion(s?)\b/g, (m, c, s) => (c === "C" ? "P" : "p") + "illow" + s],
 ];
 const usMetin = (x) => US_YAZIM.reduce((m, [a, b]) => m.replace(a, b), x);
 const US_ATLA = new Set(["id", "proje", "atolye", "kategori", "etiket", "renk", "ne", "seviye", "eklendi", "dal", "kaynak_id", "renkler", "satirlar", "durum", "tur"]);
@@ -1359,8 +1372,10 @@ async function desenIstek(req, env, ctx, url) {
   if (!cihazMi(cihaz)) return cevap({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
   // 2.0: tur "foto" = beğenilen bitmiş işin fotoğrafından tarif (Fotoğraftan yap), "piksel" = telefonda çıkarılan
   // ütü boncuğu deseni (model yok). Tur gelmezse 1.1'deki gibi yazılı desen okunur.
-  const tur = g.tur === "foto" ? "foto" : g.tur === "piksel" ? "piksel" : "desen";
+  // 2.1: tur "kalip" = ölçüden kalıp (kalıp telefonda çizilir, sunucu dikiş adımlarını yazar; model yok).
+  const tur = g.tur === "foto" ? "foto" : g.tur === "piksel" ? "piksel" : g.tur === "kalip" ? "kalip" : "desen";
   if (tur === "piksel") return pikselIstek(env, g, cihaz, dil, cevap);
+  if (tur === "kalip") return kalipIstek(env, g, cihaz, dil, cevap);
   const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
   if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
     return cevap({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
@@ -1387,8 +1402,9 @@ async function desenIstek(req, env, ctx, url) {
     const deneme = String(g.deneme || "").slice(0, 60);
     const ats = (await atolyeler(env)).filter((a) => a.id !== "dikis" || atolyeGorunur(a, ayar, deneme)).filter((a) => atolyeGorunur(a, ayar, deneme) && (!en || a.id === "orgu" || a.projeler_en));
     const katalog = [];
+    const kf = await katalogSiniri(env, g.k); // 2.1 k=3 gönderir: kalıp projeleri de benzer olarak önerilebilir
     for (const a of ats) {
-      const l = await atolyeProjeleri(env, a, dil).catch(() => []);
+      const l = kataloga(await atolyeProjeleri(env, a, dil).catch(() => []), kf);
       for (const p of l) if (p && p.id !== "serbest" && Array.isArray(p.adimlar) && p.adimlar.length) katalog.push({ id: p.id, baslik: p.baslik, atolye: a.id });
     }
     const secili = ats.find((a) => a.id === g.atolye) || null;
@@ -1681,6 +1697,187 @@ async function pikselIstek(env, g, cihaz, dil, cevap) {
   if ((n?.n || 0) > 30) return cevap({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene." }, 429);
   const proje = { ...pikselProje(px, dil, g.baslik), renk: "#CDB8E5" };
   const id = yzsizKimlik("piksel");
+  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
+  const v = { ok: true, proje: { id: "desen-" + id, desen: true, ...proje } };
+  return cevap(dil === "en-US" ? usYazim(v) : v);
+}
+
+// ---------- 2.1: ölçüden kalıp ----------
+// Kalıp telefonda çizilir (uygulama/src/icerik/kalip.ts); sunucuya yalnız ölçüler (cm), adımlara giren sayılar
+// (degerler), birim ve kâğıt gelir. Sunucu dikiş adımlarını bu sayılarla kendisi yazar (kullanıcı metni hocaya
+// gitmez) ve projeyi ders için cihaza bağlı saklar. Model yok; kayıt "kp" önekli kimlikle desen hakkından düşmez.
+const KALIP_OLCU = {
+  kese: { en: [15, 50], boy: [15, 60] },
+  etek: { bel: [50, 130], basen: [70, 150], boy: [35, 100] },
+  tisort: { gogus: [70, 150], boy: [50, 90], omuz: [32, 56], kol: [10, 65] },
+};
+const KALIP_DEGER = {
+  kese: ["kesim_en", "kesim_boy", "ip", "tunel", "kivir", "pay", "kumas_boy", "kumas_en"],
+  etek: ["lastik", "lastik_en", "yan_pay", "tunel", "kivir", "uc_pay", "kumas_boy", "kumas_en"],
+  tisort: ["pay", "uc_pay", "bant_en", "bant_boy", "kumas_boy", "kumas_en"],
+};
+const KALIP_BILGI = {
+  kese: { ad: "Büzgülü kese", en: "Drawstring bag", seviye: "Başlangıç", sure: 60 },
+  etek: { ad: "A kesim lastikli etek", en: "Elastic-waist A-line skirt", seviye: "Başlangıç", sure: 120 },
+  tisort: { ad: "Rahat kesim tişört", en: "Relaxed-fit T-shirt", seviye: "Orta", sure: 180 },
+};
+const KALIP_KESIR = ["", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"];
+
+/** Ölçüyü uygulamadaki olcuYaz gibi yazar: santim 0,5'e yuvarlanır (Türkçede virgül); inç kesirle, 4 inçten kısası
+ *  1/8'e, uzunu 1/4'e. */
+function kalipOlcu(cm, birim, dil) {
+  if (birim === "in") {
+    const inc = cm / 2.54;
+    const adim = inc < 4 ? 8 : 4;
+    const sekizde = Math.round(inc * adim) * (8 / adim);
+    const tam = Math.floor(sekizde / 8), kes = sekizde % 8;
+    return `${tam || !kes ? tam : ""}${KALIP_KESIR[kes]} in`;
+  }
+  const v = String(Math.round(cm * 2) / 2);
+  return `${ingilizceMi(dil) ? v : v.replace(".", ",")} cm`;
+}
+
+/** Gelen kalıp özetini doğrular: { tur, olculer, degerler, birim, kagit }; bozuksa null. */
+function kalipDogrula(k) {
+  const tur = k?.tur;
+  if (!Object.hasOwn(KALIP_OLCU, tur) || !k.olculer || typeof k.olculer !== "object" || !k.degerler || typeof k.degerler !== "object") return null;
+  const olculer = {};
+  for (const [id, [min, max]] of Object.entries(KALIP_OLCU[tur])) {
+    const v = Number(k.olculer[id]);
+    if (!Number.isFinite(v) || v < min - 1e-6 || v > max + 1e-6) return null;
+    olculer[id] = Math.round(v * 10) / 10;
+  }
+  const degerler = {};
+  for (const id of KALIP_DEGER[tur]) {
+    const v = Number(k.degerler[id]);
+    if (!Number.isFinite(v) || v <= 0 || v > 500) return null;
+    degerler[id] = Math.round(v * 100) / 100;
+  }
+  return { tur, olculer, degerler, birim: k.birim === "in" ? "in" : "cm", kagit: k.kagit === "Letter" ? "Letter" : "A4" };
+}
+
+/** Kalıp projesinin adımları ve malzemeleri. Sayılar kalıbın kendisinden gelir; Türkçe ve İngilizce (İngiliz yazımı,
+ *  en-US'e usYazim çevirir) aynı adımlardır. */
+function kalipProje(k, dil) {
+  const en = ingilizceMi(dil);
+  const o = (cm) => kalipOlcu(cm, k.birim, dil);
+  const d = k.degerler, m = k.olculer;
+  const kare = k.birim === "in" ? (en ? "2 × 2 in" : "2 × 2 inç") : "5 × 5 cm";
+  const makine = en
+    ? { baslik: "Set up the machine", anlatim: "Thread the machine with the power off and wind the bobbin. Choose straight stitch, length 2.5, and sew a short test line on a fabric scrap.", kontrol: "Is the test line straight on both sides, without loops of bobbin thread on top? If there are loops, have them check the upper thread tension and threading.", hedef: "Straight stitch, length 2.5" }
+    : { baslik: "Makineyi hazırla", anlatim: "Makine kapalıyken üst ipliği ve masurayı tak. Düz dikişi seç, dikiş uzunluğunu 2,5 yap ve bir kumaş artığında kısa bir deneme dikişi yap.", kontrol: "Deneme dikişi iki yüzde de düz mü, alt iplik üstte ilmek yapmıyor mu? Yapıyorsa üst iplik gerginliğini ve iplik geçişini kontrol ettir.", hedef: "Düz dikiş, uzunluk 2,5" };
+  const birlestir = en
+    ? { baslik: "Print and tape the pattern", anlatim: "Print the pattern pages at 100% (Actual size) and measure the test square on the first page. Lay the pages out by their codes, A1 top left. Trim the right and bottom margins along the frame line and tape the pages so the lines continue. Cut the pattern out along the solid line.", kontrol: `Is the test square ${kare}? Do the lines meet without shifting where the pages join?`, hedef: `Test square ${kare}` }
+    : { baslik: "Kalıbı bas ve birleştir", anlatim: "Kalıp sayfalarını ölçek %100 (Gerçek boyut) seçerek bas ve ilk sayfadaki deneme karesini ölç. Sayfaları kodlarına göre diz, A1 sol üstte. Sağ ve alt boşlukları çerçeve çizgisinden kes, çizgiler devam edecek şekilde bantla. Kalıbı düz çizgiden kes.", kontrol: `Deneme karesi ${kare} mi? Sayfaların birleştiği yerde çizgiler kaymadan devam ediyor mu?`, hedef: `Deneme karesi ${kare}` };
+  let adimlar, malzemeler, alt;
+  if (k.tur === "kese") {
+    const isaret = d.kivir + 2 * d.tunel;
+    alt = en ? `Width ${o(m.en)} · Height ${o(m.boy)}` : `En ${o(m.en)} · Boy ${o(m.boy)}`;
+    adimlar = en
+      ? [
+          { baslik: "Cut the fabric", anlatim: `On the wrong side of the fabric, draw two rectangles with tailor's chalk and a ruler, each ${o(d.kesim_en)} wide and ${o(d.kesim_boy)} long. You don't need a paper pattern. The ${o(d.pay)} at the edges is seam allowance and the ${o(d.kivir + d.tunel)} at the top is for the casing. Cut along the lines.`, kontrol: "Are both pieces the same size, with square corners? If you can't see the measurement, ask them to hold the tape measure up to the camera.", hedef: `2 pieces, ${o(d.kesim_en)} × ${o(d.kesim_boy)}` },
+          makine,
+          { baslik: "Mark where the side seams stop", anlatim: `On both side edges of each piece, make a chalk mark ${o(isaret)} down from the top edge. The side seam stops at this mark; the part above it stays open so the cord can go through.`, kontrol: "Are the marks at the same height on all four edges?", hedef: `${o(isaret)} from the top` },
+          { baslik: "Sew the sides and bottom", anlatim: `Put the pieces right sides together and pin. Start at the mark on one side: sew down that side, across the bottom and up the other side to the mark with a ${o(d.pay)} seam allowance. Backstitch at the start and end, and turn the corners with the needle down in the fabric.`, kontrol: `Does the seam stop at the mark on both sides, is the allowance ${o(d.pay)} all the way, and is there backstitching at both ends?`, hedef: `${o(d.pay)} seam allowance` },
+          { baslik: "Press and finish the openings", anlatim: "Press the side seam allowances open. Above the mark, where the seam is open, fold the allowances to the wrong side too, press them and stitch close to their edges down to the mark. This keeps the openings for the cord neat.", kontrol: "Are the allowances pressed open and flat, and are the edges of the openings stitched?" },
+          { baslik: "Sew the casing", anlatim: `With the bag still inside out, fold the top edge ${o(d.kivir)} to the wrong side and press, then fold another ${o(d.tunel)} and press and pin. Stitch close to the lower edge of the fold. Sew the front and back casings separately and leave the side openings free.`, kontrol: `Is the casing ${o(d.tunel)} all the way along, and are both side openings still open?`, hedef: `${o(d.tunel)} casing` },
+          { baslik: "Thread the cords", anlatim: `Turn the bag right side out and push the corners out with the back of a pen. Cut two cords ${o(d.ip)} long. Put a safety pin on the end of the first cord: go in at the left opening, through the front casing, back through the back casing and out at the left opening again, then knot the two ends together. Thread the second cord the same way from the right opening. Pull both cords outwards and the bag closes.`, kontrol: "Do both cords go through both casings, and does the top gather evenly when pulled?", hedef: `2 cords, ${o(d.ip)} each` },
+        ]
+      : [
+          { baslik: "Kumaşı kes", anlatim: `Kumaşın tersine terzi tebeşiri ve cetvelle iki dikdörtgen çiz: her biri ${o(d.kesim_en)} eninde, ${o(d.kesim_boy)} boyunda. Kâğıt kalıp gerekmez. Kenarlardaki ${o(d.pay)} dikiş payı, üstteki ${o(d.kivir + d.tunel)} tünel payıdır. Çizgilerden kes.`, kontrol: "İki parça da aynı ölçüde mi, köşeler dik mi? Ölçüyü göremiyorsan mezurayı kameraya tutmasını iste.", hedef: `2 parça, ${o(d.kesim_en)} × ${o(d.kesim_boy)}` },
+          makine,
+          { baslik: "Yan dikişin bittiği yeri işaretle", anlatim: `Her parçanın iki yan kenarına, üst kenardan ${o(isaret)} aşağıya tebeşirle bir işaret koy. Yan dikiş bu işarette durur; üstte kalan kısım ipin geçeceği ağız olarak açık kalır.`, kontrol: "İşaretler dört kenarda da aynı yükseklikte mi?", hedef: `Üstten ${o(isaret)}` },
+          { baslik: "Yanları ve altı dik", anlatim: `Parçaları ön yüzleri birbirine bakacak şekilde üst üste koy ve iğnele. Bir yandaki işaretten başla: o yanı, altı ve öteki yanı yine işarete kadar ${o(d.pay)} payla dik. Başta ve sonda birkaç dikiş geri dik, köşelerde iğne kumaştayken dön.`, kontrol: `Dikiş iki yanda da işarette mi duruyor, pay her yerde ${o(d.pay)} mi, başta ve sonda geri dikiş var mı?`, hedef: `${o(d.pay)} dikiş payı` },
+          { baslik: "Payları ütüle, ağızları temizle", anlatim: "Yan dikiş paylarını ütüyle açık bastır. İşaretin üstünde açık kalan kısımda payları da tersine katlayıp ütüle ve kenarlarına yakın, işarete kadar dik. Böylece ipin geçeceği ağızlar temiz kalır.", kontrol: "Paylar açık ve düz mü, ağızların kenarları dikilmiş mi?" },
+          { baslik: "Tüneli dik", anlatim: `Kese ters yüzündeyken üst kenarı tersine ${o(d.kivir)} kıvırıp ütüle, sonra ${o(d.tunel)} daha kıvırıp ütüle ve iğnele. Kıvrımın alt kenarına yakın dik. Ön ve arka tüneli ayrı ayrı dik, yan ağızları kapatma.`, kontrol: `Tünel her yerde ${o(d.tunel)} mi, iki yandaki ağızlar açık mı?`, hedef: `${o(d.tunel)} tünel` },
+          { baslik: "İpleri geçir", anlatim: `Keseyi yüzüne çevir, köşeleri kalemin arkasıyla dışarı it. İki ipi ${o(d.ip)} kes. Birinci ipin ucuna çengelli iğne tak: sol ağızdan girip ön tünelden geç, arka tünelden dönüp yine sol ağızdan çık ve iki ucu düğümle. İkinci ipi aynı şekilde sağ ağızdan geçir. İki ipi iki yana çekince kese büzülür.`, kontrol: "İki ip de iki tünelden geçiyor mu, çekince ağız düzgün büzülüyor mu?", hedef: `2 ip, her biri ${o(d.ip)}` },
+        ];
+    malzemeler = en
+      ? [`Woven cotton fabric: ${o(d.kumas_boy)} (${o(d.kumas_en)} wide)`, `Cord: 2 × ${o(d.ip)}`, "Sewing machine and matching thread", "Pins, scissors, ruler or tape measure, tailor's chalk", "Safety pin", "Iron"]
+      : [`Pamuklu dokuma kumaş: ${o(d.kumas_boy)} (${o(d.kumas_en)} enli)`, `İp ya da kordon: 2 × ${o(d.ip)}`, "Dikiş makinesi ve kumaşa uygun dikiş ipliği", "Toplu iğne, makas, cetvel ya da mezura, terzi tebeşiri", "Çengelli iğne", "Ütü"];
+  } else if (k.tur === "etek") {
+    const tunel = d.tunel - d.kivir, uc = d.uc_pay - d.kivir;
+    alt = en ? `Waist ${o(m.bel)} · Hips ${o(m.basen)} · Length ${o(m.boy)}` : `Bel ${o(m.bel)} · Basen ${o(m.basen)} · Boy ${o(m.boy)}`;
+    adimlar = en
+      ? [
+          birlestir,
+          { baslik: "Cut the fabric", anlatim: "Fold the fabric in half lengthwise, right sides together. Put the pattern's PLACE ON FOLD edge on the fold and the grainline arrow parallel to the fabric's edge, then pin and cut. Cut a second piece the same way: one is the front and one the back.", kontrol: "Were both pieces cut on the fold, and are they symmetrical when opened out?", hedef: "2 pieces, on the fold" },
+          { baslik: "Set up and finish the edges", anlatim: "Thread the machine with the power off, choose straight stitch, length 2.5, and test it on a scrap. Then finish the side edges of both pieces with zigzag or an overlocker so they don't fray.", kontrol: "Is the test line straight on both sides? Does the zigzag wrap the edge of the fabric?", hedef: "Straight stitch, length 2.5" },
+          { baslik: "Sew the side seams", anlatim: `Put the front and back right sides together and pin the sides. Sew both sides from waist to hem with a ${o(d.yan_pay)} seam allowance, backstitching at the start and end. Press the allowances open.`, kontrol: `Is the allowance ${o(d.yan_pay)} all the way, are both sides the same length, and are the allowances pressed open?`, hedef: `${o(d.yan_pay)} seam allowance` },
+          { baslik: "Fold the waist casing", anlatim: `Fold the waist edge ${o(d.kivir)} to the wrong side and press, then fold another ${o(tunel)} and press and pin. Keep the side seam allowances flat inside the fold.`, kontrol: `Is the fold ${o(tunel)} all the way round, and do the side seams line up?`, hedef: `${o(tunel)} casing` },
+          { baslik: "Sew the casing", anlatim: `Stitch close to the lower edge of the fold all the way round, leaving a ${o(5)} gap at the back for the elastic. Backstitch at the start and end.`, kontrol: `Does the stitching catch the edge of the fold, and is there a ${o(5)} gap?`, hedef: `${o(5)} gap` },
+          { baslik: "Thread the elastic", anlatim: `Cut the elastic to ${o(d.lastik)}. Put a safety pin on one end and pin the other end next to the gap so it can't slip in. Work the safety pin through the casing all the way round and out of the same gap.`, kontrol: "Is the elastic lying flat inside the casing without twisting, with both ends outside?", hedef: `Elastic ${o(d.lastik)}, ${o(d.lastik_en)} wide` },
+          { baslik: "Join the elastic", anlatim: `Overlap the ends of the elastic by ${o(2.5)} and zigzag back and forth over them a few times. Let the elastic go into the casing, spread the gathers evenly round the waist and close the gap with straight stitch.`, kontrol: "Is the elastic untwisted, the join secure and the gathering even?", hedef: `${o(2.5)} overlap` },
+          { baslik: "Hem the skirt", anlatim: `Try the skirt on and check the length. Fold the hem ${o(d.kivir)} to the wrong side and press, then fold another ${o(uc)} and press and pin. Stitch close to the edge of the fold all the way round and give it a final press.`, kontrol: `Is the hem ${o(uc)} all the way round, and is the stitching straight?`, hedef: `${o(uc)} hem` },
+        ]
+      : [
+          birlestir,
+          { baslik: "Kumaşı kes", anlatim: "Kumaşı ön yüzü içte kalacak şekilde boyuna ikiye katla. Kalıbın KUMAŞ KATI kenarını katın üstüne, düz boy okunu kumaşın kenarına paralel koy, iğnele ve kes. İkinci parçayı da aynı şekilde kes: biri ön, biri arka olacak.", kontrol: "İki parça da katın üstünden mi kesildi, açınca iki yanı simetrik mi?", hedef: "2 parça, kumaş katına" },
+          { baslik: "Makineyi hazırla, kenarları temizle", anlatim: "Makine kapalıyken üst ipliği ve masurayı tak, düz dikişi seç, dikiş uzunluğunu 2,5 yap ve bir kumaş artığında dene. Sonra iki parçanın yan kenarlarını, sökülmesin diye zikzakla ya da overlokla temizle.", kontrol: "Deneme dikişi iki yüzde de düz mü? Yan kenarlardaki zikzak kumaşın kenarını sarıyor mu?", hedef: "Düz dikiş, uzunluk 2,5" },
+          { baslik: "Yan dikişleri dik", anlatim: `Ön ve arka parçayı ön yüzleri birbirine bakacak şekilde üst üste koy, yanları iğnele. İki yanı belden etek ucuna ${o(d.yan_pay)} payla dik, başta ve sonda geri dikiş yap. Payları ütüyle açık bastır.`, kontrol: `Pay her yerde ${o(d.yan_pay)} mi, iki yan aynı uzunlukta mı, paylar açık ütülenmiş mi?`, hedef: `${o(d.yan_pay)} dikiş payı` },
+          { baslik: "Bel tünelini kıvır", anlatim: `Bel kenarını tersine ${o(d.kivir)} kıvırıp ütüle, sonra ${o(tunel)} daha kıvırıp ütüle ve iğnele. Yan dikiş payları kıvrımın içinde düz dursun.`, kontrol: `Kıvrım her yerde ${o(tunel)} mi, yan dikişler üst üste geliyor mu?`, hedef: `${o(tunel)} tünel` },
+          { baslik: "Tüneli dik", anlatim: `Kıvrımın alt kenarına yakın, çepeçevre dik; arkada lastiği geçirmek için ${o(5)} açıklık bırak. Başta ve sonda geri dikiş yap.`, kontrol: `Dikiş kıvrımın kenarını yakalıyor mu, ${o(5)} açıklık kaldı mı?`, hedef: `${o(5)} açıklık` },
+          { baslik: "Lastiği geçir", anlatim: `Lastiği ${o(d.lastik)} kes. Bir ucuna çengelli iğne tak, öteki ucunu kaçmasın diye açıklığın yanına toplu iğneyle tuttur. Çengelli iğneyi tünelin içinde ilerleterek lastiği çepeçevre dolaştır ve aynı açıklıktan çıkar.`, kontrol: "Lastik tünelin içinde bükülmeden mi duruyor, iki ucu da dışarıda mı?", hedef: `Lastik ${o(d.lastik)}, ${o(d.lastik_en)} enli` },
+          { baslik: "Lastiği birleştir", anlatim: `Lastiğin iki ucunu ${o(2.5)} üst üste bindir ve zikzakla birkaç kez gidip gelerek dik. Lastiği tünele yerleştir, büzgüyü bel boyunca eşit dağıt ve açıklığı düz dikişle kapat.`, kontrol: "Lastik bükülmemiş mi, birleşim sağlam mı, büzgü eşit mi?", hedef: `${o(2.5)} bindirme` },
+          { baslik: "Etek ucunu dik", anlatim: `Eteği giyip boyuna bak. Etek ucunu tersine ${o(d.kivir)} kıvırıp ütüle, sonra ${o(uc)} daha kıvırıp ütüle ve iğnele. Kıvrımın kenarına yakın çepeçevre dik ve son kez ütüle.`, kontrol: `Etek ucu her yerde ${o(uc)} mi, dikiş düz mü?`, hedef: `${o(uc)} etek ucu` },
+        ];
+    malzemeler = en
+      ? [`Drapey woven fabric (linen, poplin, viscose): ${o(d.kumas_boy)} (${o(d.kumas_en)} wide)`, `Elastic: ${o(d.lastik)}, ${o(d.lastik_en)} wide`, `Printer, ${k.kagit} paper and tape`, "Sewing machine and matching thread", "Pins, scissors, tape measure, tailor's chalk", "Safety pin", "Iron"]
+      : [`Dökümlü dokuma kumaş (keten, poplin, viskon): ${o(d.kumas_boy)} (${o(d.kumas_en)} enli)`, `Lastik: ${o(d.lastik)}, ${o(d.lastik_en)} enli`, `Yazıcı, ${k.kagit} kâğıt ve bant`, "Dikiş makinesi ve kumaşa uygun dikiş ipliği", "Toplu iğne, makas, mezura, terzi tebeşiri", "Çengelli iğne", "Ütü"];
+  } else {
+    const ic = d.uc_pay - 0.5;
+    alt = en ? `Chest ${o(m.gogus)} · Length ${o(m.boy)} · Shoulders ${o(m.omuz)} · Sleeve ${o(m.kol)}` : `Göğüs ${o(m.gogus)} · Boy ${o(m.boy)} · Omuz ${o(m.omuz)} · Kol ${o(m.kol)}`;
+    adimlar = en
+      ? [
+          birlestir,
+          { baslik: "Cut the fabric", anlatim: `Fold the knit fabric in half lengthwise so the stretch runs across. Place the front and back with their PLACE ON FOLD edges on the fold and the sleeve with its grainline arrow parallel to the fabric's edge, then cut; cutting the folded fabric once gives two sleeves. Cut the neckband ${o(d.bant_en)} × ${o(d.bant_boy)} with the stretch running along its length. Mark the front and back with chalk.`, kontrol: "Are the front, back, two sleeves and neckband cut, with the fabric's stretch running across the body?", hedef: "Front 1, back 1, sleeves 2, neckband 1" },
+          { baslik: "Set up the machine for knits", anlatim: "With the power off, fit a ballpoint (jersey or stretch) needle. Choose a stretch stitch or a narrow zigzag (width 1 to 1.5, length 2.5) and test it on a scrap: the stitching shouldn't snap when you stretch it. If you have an overlocker, you can use it for the seams.", kontrol: "Does the test stitching snap when stretched, or does the fabric go wavy? If it's wavy, tell them to sew without pulling or pushing the fabric.", hedef: "Narrow zigzag, length 2.5" },
+          { baslik: "Sew the shoulders", anlatim: `Put the front and back right sides together. Sew the shoulders with a ${o(d.pay)} seam allowance and press the allowances towards the back.`, kontrol: "Are both shoulder seams the same length, and does the stitching stretch?", hedef: `${o(d.pay)} seam allowance` },
+          { baslik: "Make the neckband", anlatim: `Sew the short ends of the neckband right sides together with a ${o(d.pay)} seam allowance to make a loop. Press the allowances open, then fold the loop in half lengthwise, wrong sides together.`, kontrol: "Is the loop untwisted, and do the raw edges line up when folded?" },
+          { baslik: "Attach the neckband", anlatim: `Divide the band and the neckline into quarters and mark them with pins; put the band's seam at the centre back. Pin the band to the right side with its raw edges level with the neckline edge, matching the marks. Sew with a ${o(d.pay)} seam allowance, stretching the band to fit but not the neckline. Press the allowances towards the body.`, kontrol: "Is the band stretched evenly round the neck, with no tucks or puckers, and does the neckline lie flat?", hedef: "Stretch the band, not the neckline" },
+          { baslik: "Set in the sleeves", anlatim: `Match the notch at the top of the sleeve cap to the shoulder seam and the ends of the sleeve to the side edges of the body. Pin the sleeve into the armhole, right sides together, and sew with a ${o(d.pay)} seam allowance. Set in the other sleeve the same way.`, kontrol: "Does the sleeve cap sit on the shoulder seam, with no tucks in the armhole?", hedef: `${o(d.pay)} seam allowance` },
+          { baslik: "Sew the sides and underarms", anlatim: `Fold the T-shirt right sides together. Starting at one sleeve end, sew along the underarm, through the armpit and down the side to the hem in one line with a ${o(d.pay)} seam allowance, matching the underarm seams. Sew the other side the same way.`, kontrol: "Do the underarm seams line up, and are both sides the same length?", hedef: `${o(d.pay)} seam allowance` },
+          { baslik: "Hem the sleeves", anlatim: `Fold the sleeve ends ${o(d.uc_pay)} to the wrong side, press and pin. From the right side, stitch all the way round ${o(ic)} from the edge with a stretch stitch or a twin needle, so the folded edge is caught in the stitching.`, kontrol: "Is the fold even, does the stitching catch the folded edge, and does it hold when stretched?", hedef: `${o(d.uc_pay)} hem` },
+          { baslik: "Hem the body", anlatim: `Fold the hem ${o(d.uc_pay)} to the wrong side too, press and pin, then stitch all the way round from the right side ${o(ic)} from the edge. Finally, press all the seams.`, kontrol: "Is the hem the same width all the way round, and does the stitching stretch?", hedef: `${o(d.uc_pay)} hem` },
+        ]
+      : [
+          birlestir,
+          { baslik: "Kumaşı kes", anlatim: `Örme kumaşı, esneyen yönü yatayda kalacak şekilde boyuna ikiye katla. Ön ve arka bedeni KUMAŞ KATI kenarları katın üstünde, kolu düz boy oku kumaşın kenarına paralel olacak şekilde yerleştir ve kes; katlı kumaştan bir kez kesince iki kol çıkar. Yaka bandını, esneyen yön uzunlamasına gelecek şekilde ${o(d.bant_en)} × ${o(d.bant_boy)} kes. Önü ve arkayı tebeşirle işaretle.`, kontrol: "Ön, arka, iki kol ve yaka bandı kesildi mi, kumaşın esneyen yönü bedende yatayda mı?", hedef: "Ön 1, arka 1, kol 2, yaka bandı 1" },
+          { baslik: "Makineyi örme kumaşa hazırla", anlatim: "Makine kapalıyken örme kumaş iğnesi (jarse ya da streç) tak. Esnek dikiş ya da dar zikzak seç (en 1-1,5, uzunluk 2,5) ve bir kumaş artığında dene: dikiş esnetince kopmamalı. Overlok makinen varsa birleştirme dikişlerinde onu da kullanabilirsin.", kontrol: "Deneme dikişi esnetince kopuyor mu, kumaş dalgalanıyor mu? Dalgalanıyorsa kumaşı çekmeden ve itmeden dikmesini söyle.", hedef: "Dar zikzak, uzunluk 2,5" },
+          { baslik: "Omuzları dik", anlatim: `Ön ve arka bedeni ön yüzleri birbirine bakacak şekilde üst üste koy. Omuzları ${o(d.pay)} payla dik, payları arkaya doğru ütüle.`, kontrol: "İki omuz dikişi aynı uzunlukta mı, dikiş esniyor mu?", hedef: `${o(d.pay)} dikiş payı` },
+          { baslik: "Yaka bandını hazırla", anlatim: `Yaka bandının kısa kenarlarını ön yüzleri içte kalacak şekilde ${o(d.pay)} payla dikip halka yap. Payları açık bastır, sonra halkayı tersi içte kalacak şekilde uzunlamasına ikiye katla.`, kontrol: "Halka bükülmemiş mi, ikiye katlanınca kesik kenarlar hizalı mı?" },
+          { baslik: "Yaka bandını tak", anlatim: `Halkayı ve yaka oyuğunu dörde bölüp toplu iğneyle işaretle; bandın birleşim yeri arka ortaya gelsin. Bandı, kesik kenarları yaka oyuğunun kenarıyla hizalı olacak şekilde ön yüze iğnele, işaretler eşleşsin. Bandı yakaya oturacak kadar esneterek ${o(d.pay)} payla dik; yaka kumaşını esnetme. Payları bedene doğru ütüle.`, kontrol: "Bant yaka boyunca eşit esnemiş mi, kırışık ya da büzgü var mı, yaka düz yatıyor mu?", hedef: "Bant esner, yaka esnemez" },
+          { baslik: "Kolları tak", anlatim: `Kol tepesindeki çentiği omuz dikişine, kolun iki ucunu beden yanlarına denk getir. Kolu ön yüzler birbirine bakacak şekilde kol oyuğuna iğnele ve ${o(d.pay)} payla dik. Öteki kolu da aynı şekilde tak.`, kontrol: "Kol tepesi omuz dikişine oturmuş mu, kol oyuğunda kırışık var mı?", hedef: `${o(d.pay)} dikiş payı` },
+          { baslik: "Yanları ve kol altlarını dik", anlatim: `Tişörtü ön yüzleri içte kalacak şekilde katla. Bir kol ucundan başla: kol altını, koltuk altından geçip beden yanını etek ucuna kadar tek dikişle, ${o(d.pay)} payla dik; koltuk altı dikişleri üst üste gelsin. Öteki yanı da aynı şekilde dik.`, kontrol: "Koltuk altındaki dikişler üst üste gelmiş mi, iki yan aynı uzunlukta mı?", hedef: `${o(d.pay)} dikiş payı` },
+          { baslik: "Kol uçlarını dik", anlatim: `Kol uçlarını tersine ${o(d.uc_pay)} kıvırıp ütüle ve iğnele. Ön yüzden, kenardan ${o(ic)} içeriden esnek dikişle ya da çift iğneyle çepeçevre dik; kıvrılan kenar dikişin içinde kalsın.`, kontrol: "Kıvrım eşit mi, dikiş kıvrılan kenarı yakalıyor mu, esnetince kopmuyor mu?", hedef: `${o(d.uc_pay)} kıvırma` },
+          { baslik: "Etek ucunu dik", anlatim: `Etek ucunu da tersine ${o(d.uc_pay)} kıvırıp ütüle ve iğnele, ön yüzden kenardan ${o(ic)} içeriden çepeçevre dik. Son olarak bütün dikişleri ütüle.`, kontrol: "Etek ucu her yerde aynı genişlikte mi, dikiş esniyor mu?", hedef: `${o(d.uc_pay)} kıvırma` },
+        ];
+    malzemeler = en
+      ? [`Stretchy knit fabric (cotton jersey): ${o(d.kumas_boy)} (${o(d.kumas_en)} wide)`, `Ribbing or the same fabric for the neckband: ${o(d.bant_en)} × ${o(d.bant_boy)}`, `Printer, ${k.kagit} paper and tape`, "Sewing machine (stretch stitch or zigzag)", "Ballpoint needle and polyester thread", "Pins, scissors, tape measure, tailor's chalk", "Iron"]
+      : [`Esnek örme kumaş (süprem, penye): ${o(d.kumas_boy)} (${o(d.kumas_en)} enli)`, `Yaka bandı için ribana ya da aynı kumaştan ${o(d.bant_en)} × ${o(d.bant_boy)}`, `Yazıcı, ${k.kagit} kâğıt ve bant`, "Dikiş makinesi (esnek dikiş ya da zikzak)", "Örme kumaş iğnesi ve polyester dikiş ipliği", "Toplu iğne, makas, mezura, terzi tebeşiri", "Ütü"];
+  }
+  const b = KALIP_BILGI[k.tur];
+  return {
+    baslik: en ? b.en : b.ad,
+    alt,
+    dal: "diger",
+    seviye: b.seviye,
+    sure_dk: b.sure,
+    malzemeler,
+    adimlar,
+    atolye: "dikis",
+    kaynak: "kalip",
+    kalip: { tur: k.tur, olculer: k.olculer, birim: k.birim, kagit: k.kagit },
+  };
+}
+
+async function kalipIstek(env, g, cihaz, dil, cevap) {
+  const k = kalipDogrula(g.kalip);
+  if (!k) return cevap({ ok: false, kod: "kalip", neden: ingilizceMi(dil) ? "The pattern couldn't be saved. Could you try again?" : "Kalıp kaydedilemedi. Bir daha dener misin?" }, 400);
+  const n = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind("k:" + cihaz, gun()).first();
+  if ((n?.n || 0) > 30) return cevap({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene." }, 429);
+  const proje = { ...kalipProje(k, dil), renk: "#4E7FA8" };
+  const id = yzsizKimlik("kalip");
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(proje)).run();
   const v = { ok: true, proje: { id: "desen-" + id, desen: true, ...proje } };
   return cevap(dil === "en-US" ? usYazim(v) : v);

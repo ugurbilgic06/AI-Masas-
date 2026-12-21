@@ -182,7 +182,7 @@ export async function fotoOkut(cihaz: string, gorsel: string, atolye: string | n
     const r = await fetch(`${API}/api/desen`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cihaz, tur: "foto", gorseller: [gorsel], ...(atolye ? { atolye } : {}), ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
+      body: JSON.stringify({ cihaz, tur: "foto", gorseller: [gorsel], k: KATALOG, ...(atolye ? { atolye } : {}), ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
       signal: iptal.signal,
     });
     const j = (await r.json()) as DesenSonucu;
@@ -194,7 +194,6 @@ export async function fotoOkut(cihaz: string, gorsel: string, atolye: string | n
   }
 }
 
-/** Ütü boncuğu deseni: desen telefonda çıkarılır, sunucu adımları yazıp ders için saklar (model yok). */
 /** 2.1 Ölçüden kalıp: kalıp telefonda çizilir; sunucu ölçülerle dikiş adımlarını yazar ve projeyi kaydeder (model yok). */
 export async function kalipKaydet(cihaz: string, kalip: KalipOzeti): Promise<DesenSonucu> {
   try {
@@ -210,6 +209,7 @@ export async function kalipKaydet(cihaz: string, kalip: KalipOzeti): Promise<Des
   }
 }
 
+/** Ütü boncuğu deseni: desen telefonda çıkarılır, sunucu adımları yazıp ders için saklar (model yok). */
 export async function pikselKaydet(cihaz: string, piksel: Piksel, baslik: string): Promise<DesenSonucu> {
   try {
     const r = await fetch(`${API}/api/desen`, {
