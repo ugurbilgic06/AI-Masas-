@@ -22,8 +22,9 @@ export function ozet() {
   console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);
   if (kalan.length) {
     console.log("Kalanlar:\n- " + kalan.join("\n- "));
-    process.exitCode = 1;
   }
+  // Açık kalan okuma bağlantıları süreci bekletmesin.
+  process.exit(kalan.length ? 1 : 0);
 }
 
 export const al = async (yol) => {

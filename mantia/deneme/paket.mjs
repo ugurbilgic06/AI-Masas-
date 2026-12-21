@@ -21,7 +21,10 @@ async function ayar(alanlar) {
 }
 const durum = async (cihaz, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${cihaz}${yokla ? "&yokla=1" : ""}`)).json();
 const rcYaz = (veri) => fs.writeFileSync(RC, JSON.stringify(veri));
-const satinAlma = (id, gunOnce = 0) => ({ id, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
+// Satın alma kimliği her çalıştırmada yeni: aynı kimlik yeniden kullanılırsa sunucu bunu geri yükleme sayar ve önceki
+// denemeden kalan süreyi taşır.
+const NO = randomBytes(4).toString("hex");
+const satinAlma = (id, gunOnce = 0) => ({ id: `${id}_${NO}`, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
 
 // Canlı okuma (sesli harita sohbeti): sunucu her 30 sn'de ve sonda kullanımı yazar. Kapanınca kodu döner.
 function okuma(cihaz, sureMs) {
