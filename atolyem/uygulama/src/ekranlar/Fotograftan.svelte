@@ -795,7 +795,8 @@
 
   .ayarlar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* Pano boyutu kendi genişliğinde; renk sayısı kalan yeri alır (İngilizce "12 colors" da sığsın). */
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 8px;
     margin: 16px var(--kenar) 0;
   }
@@ -806,8 +807,8 @@
 
   .ayarlar .segment button {
     min-height: 40px;
-    padding: 0 6px;
-    font-size: 13.5px;
+    padding: 0 5px;
+    font-size: 13px;
   }
 
   .pano-alan {

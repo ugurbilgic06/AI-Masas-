@@ -44,16 +44,28 @@ const DESEN = {
 };
 // 2.0 Fotoğraftan yap ("foto" şeması): küçük resimde "el işi yok", yoksa seçilen atölyede (yoksa kil) hazır bir tarif.
 const FOTO = {
-  uygun: true, neden: "", emin: true, atolye: "kil", teknik: "fırın istemeyen kil", baslik: "Deneme kil tabak", alt: "Fotoğraftan çıkarılan küçük tabak", seviye: "Başlangıç",
-  malzemeler: ["Fırın istemeyen kil, 150 g", "Merdane", "Çatal ya da kürdan"],
+  uygun: true, neden: "", emin: true, atolye: "kil", teknik: "fırın istemeyen kil", baslik: "Benekli mantar figür", alt: "Fırın istemeyen kilden kırmızı şapkalı küçük mantar", seviye: "Başlangıç",
+  malzemeler: ["Fırın istemeyen kil: beyaz 30 g, kırmızı 20 g", "Kürdan", "Biraz su ve ince fırça"],
   adimlar: [
-    { baslik: "Kili yoğur", anlatim: "Kili 2 dakika yoğur, ceviz büyüklüğünde bir parça ayır.", kontrol: "Kil yumuşak ve çatlaksız mı?", hedef: "" },
-    { baslik: "Plaka aç", anlatim: "Merdaneyle 5 mm kalınlığında plaka aç.", kontrol: "Plaka her yerde aynı kalınlıkta mı?", hedef: "5 mm plaka" },
-    { baslik: "Kenarı kaldır", anlatim: "Kenarları parmaklarınla hafifçe yukarı kıvır.", kontrol: "Kenar her yerde aynı yükseklikte mi?", hedef: "" },
-    { baslik: "Kurut", anlatim: "Düz bir yerde 24-48 saat kurumaya bırak.", kontrol: "Yüzeyde çatlak var mı?", hedef: "24-48 saat" },
+    { baslik: "Gövdeyi yuvarla", anlatim: "Beyaz kilden ceviz büyüklüğünde bir parça al, yuvarlayıp alttan hafifçe genişlet.", kontrol: "Gövde kendi başına dik duruyor mu?", hedef: "3 cm boy" },
+    { baslik: "Şapkayı şekillendir", anlatim: "Kırmızı kilden misket büyüklüğünde top yap, başparmağınla altını çukurlaştır.", kontrol: "Şapkanın kenarı her yerde aynı kalınlıkta mı?", hedef: "" },
+    { baslik: "Birleştir, benek ekle", anlatim: "Gövdenin tepesini ıslatıp şapkayı oturt. Beyaz kilden pirinç tanesi kadar benekler yapıp şapkaya bastır.", kontrol: "Şapka ortada ve benekler iyice yapışmış mı?", hedef: "7-9 benek" },
+    { baslik: "Kurut", anlatim: "Düz bir yerde 24 saat kurumaya bırak.", kontrol: "Yüzeyde çatlak var mı?", hedef: "24 saat" },
   ],
   benzer: ["kil-papatya-tabak", "boyle-bir-proje-yok", "kil-mumluk", "kil-papatya-tabak"],
-  belirsiz: ["Çap fotoğraftan tahmin edildi"],
+  belirsiz: ["Boyu fotoğraftan tahmin edildi"],
+};
+// İngilizce istem (set atolye to …) gelince aynı tarif İngilizce: mağaza ekranları ve İngilizce denemeler için.
+const FOTO_EN = {
+  ...FOTO, teknik: "air-dry clay", baslik: "Spotted mushroom figure", alt: "A small red-capped mushroom in air-dry clay",
+  malzemeler: ["Air-dry clay: 1 oz white, 3/4 oz red", "Toothpick", "A little water and a fine brush"],
+  adimlar: [
+    { baslik: "Roll the stem", anlatim: "Take a walnut-sized piece of white clay, roll it and widen the base slightly.", kontrol: "Does the stem stand up on its own?", hedef: "1.2 in tall" },
+    { baslik: "Shape the cap", anlatim: "Roll a marble-sized ball of red clay and press a hollow into the underside with your thumb.", kontrol: "Is the cap's edge the same thickness all around?", hedef: "" },
+    { baslik: "Join and add spots", anlatim: "Dampen the top of the stem and set the cap on it. Press rice-sized dots of white clay onto the cap.", kontrol: "Is the cap centered, with the spots stuck down?", hedef: "7-9 spots" },
+    { baslik: "Let it dry", anlatim: "Leave it on a flat surface for 24 hours.", kontrol: "Any cracks on the surface?", hedef: "24 hours" },
+  ],
+  belirsiz: ["Height estimated from the photo"],
 };
 function desenOku(req, res) {
   let govde = "";
@@ -69,7 +81,8 @@ function desenOku(req, res) {
       const sistem = String((x.messages || [])[0]?.content || "");
       const secili = (sistem.match(/atolye alanına ([a-z0-9-]+) yaz|set atolye to ([a-z0-9-]+)/) || []).slice(1).find(Boolean);
       log("foto", "secili=" + (secili || "yok"), "katalog=" + (sistem.match(/\n[a-z0-9-]+: /g) || []).length);
-      icerik = yok ? { ...FOTO, uygun: false, neden: "Fotoğrafta bir el işi göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : { ...FOTO, atolye: secili || FOTO.atolye };
+      const f = /set atolye to|You are /.test(sistem) ? FOTO_EN : FOTO;
+      icerik = yok ? { ...f, uygun: false, neden: f === FOTO ? "Fotoğrafta bir el işi göremedim." : "I couldn't see a craft piece in the photo.", adimlar: [], malzemeler: [], belirsiz: [] } : { ...f, atolye: secili || f.atolye };
     }
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });

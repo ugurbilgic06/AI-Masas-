@@ -54,10 +54,17 @@ try {
     await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
     await page.getByRole("button", { name: d.kabul }).click();
     await page.getByText(d.akis).waitFor();
+    // Keşfet: dün yarım kalmış bir proje (kaldığın yer kartı), altında akış.
+    await page.evaluate(() => {
+      const k = JSON.parse(localStorage.getItem("atolyem"));
+      k.ilerleme = { ...k.ilerleme, "amigurumi-cilek": { adim: 3, tamam: [0, 1, 2], son: Date.now() - 20 * 3600e3 } };
+      k.son_proje = "amigurumi-cilek";
+      localStorage.setItem("atolyem", JSON.stringify(k));
+    });
+    await page.reload();
+    await page.locator("section.devam").waitFor();
+    await page.getByText(d.akis).waitFor();
     await bekle(1500);
-    // Keşfet: akışın ilk kartı ekranın ortasında görünsün.
-    await page.locator("section.akis").scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollTo(0, document.querySelector("section.akis").getBoundingClientRect().top + window.scrollY - 90));
     await cek("kesfet");
 
     await sekme(1);
@@ -82,7 +89,8 @@ try {
     await page.locator(".segment button", { hasText: d.boncuk }).first().click();
     await page.locator("button.mod").click();
     await page.locator("input[type=file]:not([capture])").setInputFiles(BONCUK);
-    await page.locator("svg.piksel, .izgara-kap svg, svg").first().waitFor();
+    await page.locator(".pano-alan svg").first().waitFor();
+    await page.locator('.segment.genis button').nth(1).click(); // Yakın / Close: arka plan azalır
     await bekle(1500);
     await page.evaluate(() => window.scrollTo(0, 0));
     await cek("piksel");
