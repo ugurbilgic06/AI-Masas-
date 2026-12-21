@@ -9,12 +9,14 @@ import { akorKarari, kromaHesapla, notaVarligi } from "./kroma";
 import { adCevir, akorCoz, notaAdi, notaMidi, notalar as notaListesi, sureler as sureListesi, type Adlandirma } from "./nota";
 import { dogru, hizala, ortanca, parcalar, tepeler, yuzdelik, type Beklenen, type NotaParcasi } from "./olaylar";
 import { SR, type Kareler } from "./ozellik";
+import { genlikSpektrumu } from "./fft";
+import { bolmeAdi, desenCoz, desenVurusu, olcuVurusu, vurusAdi } from "./vurmali";
 
 export type Vurus = { vurus: number; tur: string };
 export type AkorYeri = { ad: string; bas: number; sure: number; notalar: number[]; teller: string[] };
 
 export type Plan = {
-  tur: "nota" | "akor" | "ritim" | "serbest";
+  tur: "nota" | "akor" | "ritim" | "serbest" | "vurmali";
   tempo: number;
   /** Sayım vuruşu (alıştırmadan önce). */
   sayim: number;
@@ -28,6 +30,13 @@ export type Plan = {
   sureSn: number;
   /** Ekrandaki ve rapordaki adı. */
   baslik: string;
+  /** Bir ölçüdeki vuruş (metronomun ölçü başı vurgusu; yoksa 4). */
+  olcu?: number;
+  /** Vurmalı desen: bir vuruştaki bölüm, bir turdaki bölüm ve vuruş sayısı, yazımı. */
+  bolum?: number;
+  desenBoy?: number;
+  desenVurus?: number;
+  desenYazi?: string;
 };
 
 const VURUS_TURU = new Set(["A", "Y", "V", "X"]);
@@ -92,6 +101,28 @@ export function planKur(adim: Adim, enst: Enstruman | undefined, katalog: Pick<K
     return { ...bos, tur: "ritim", vurusSayisi: tekrar * olcu, vuruslar };
   }
   if (adim.tur === "serbest") return { ...bos, tur: "serbest", sayim: 0, sureSn: Math.max(10, Math.min(300, h.sure_sn || 60)) };
+  if (adim.tur === "vurmali" && h.desen) {
+    const d = desenCoz(h.desen, { bolum: h.bolum, olcu: h.olcu_yazi });
+    if (!d) return null;
+    const tempo = Math.max(30, Math.min(260, Math.round(ek.tempo || h.tempo || d.tempo)));
+    const tekrar = Math.max(1, Math.min(8, ek.tekrar || h.tekrar || 2));
+    const turVurus = desenVurusu(d);
+    const vuruslar: Vurus[] = [];
+    for (let r = 0; r < tekrar; r++) d.bolmeler.forEach((bl, i) => bl.length && vuruslar.push({ vurus: r * turVurus + i / d.bolum, tur: bl.join("") }));
+    const yazi = d.bolmeler.map((bl) => (bl.length ? bl.join("") : "-")).join(d.bolmeler.some((bl) => bl.length > 1) ? " " : "");
+    return {
+      ...bos,
+      tempo,
+      tur: "vurmali",
+      vurusSayisi: Math.round(tekrar * turVurus * 1000) / 1000,
+      vuruslar,
+      olcu: olcuVurusu(d),
+      bolum: d.bolum,
+      desenBoy: d.bolmeler.length,
+      desenVurus: vuruslar.length / tekrar,
+      desenYazi: yazi,
+    };
+  }
   return null;
 }
 
@@ -219,6 +250,7 @@ export function degerlendir(p: Plan, kayit: Kayit, b: Baglam): Sonuc {
   if (p.tur === "nota") return notaDegerlendir(p, kayit, b);
   if (p.tur === "akor") return akorDegerlendir(p, kayit, b);
   if (p.tur === "ritim") return ritimDegerlendir(p, kayit, b);
+  if (p.tur === "vurmali") return vurmaliDegerlendir(p, kayit, b);
   return serbestDegerlendir(p, kayit, b);
 }
 
@@ -466,6 +498,143 @@ function ritimDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   // Ölçü ölçü (dört ölçüye kadar) zamanında sayısı: hangi ölçüde bozulduğu.
   const olcuVurus = Math.max(1, Math.round(p.vurusSayisi / Math.max(1, Math.ceil(p.vurusSayisi / 4))));
   void olcuVurus;
+  if (e.gecikme == null) parca.push(R(dil, "(Zamanlama, cihaz gecikmesi bilinmediği için öğrencinin kendi ortalamasına göre.)", "(Timing is relative to the student's own average because the device latency is unknown.)"));
+  return { basarili, puan: Math.round(100 * oran), baslik: basarili ? t("Ritim yerinde") : oran >= 0.6 ? t("Yaklaştın") : t("Bir daha deneyelim"), satirlar, rapor: parca.join(" ") };
+}
+
+// ---------------------------------------------------------------- vurmalı (darbuka, def, cajón...)
+
+/** Vuruşun parlaklığı (log10): 0,9-3,3 kHz enerjisinin 50-300 Hz enerjisine oranı. Düm (derinin ortası) pes, tek ve
+ *  ka (kenar) tiz. Üst sınır 3,3 kHz: metronom tıkları (3,6 ve 4,2 kHz) karışmasın. */
+function parlaklik(kayit: Kayit, t: number, is: { re: Float32Array; im: Float32Array; c: Float32Array }): number | null {
+  const N = 512;
+  const bas = Math.round((t - 0.012 - kayit.sesT0) * SR);
+  if (bas < 0 || bas + N > kayit.sesN) return null;
+  const m = genlikSpektrumu(kayit.ses, bas, N, is.c, is.re, is.im);
+  const hz = SR / N;
+  let alt = 0;
+  let ust = 0;
+  for (let i = Math.ceil(50 / hz); i <= Math.floor(300 / hz); i++) alt += m[i] * m[i];
+  for (let i = Math.ceil(900 / hz); i <= Math.floor(3300 / hz); i++) ust += m[i] * m[i];
+  return Math.log10((ust + 1e-12) / (alt + 1e-12));
+}
+
+export type TiniOlcumu = { ayri: boolean; fark: number; pesTiz: number; tizPes: number; pesN: number; tizN: number };
+
+/** Pes (D) ve tiz (T, K, S, H) vuruşların tınısı: ikisi de en az ikişer kez duyulduysa ölçülür. */
+function tiniOlc(p: Plan, kayit: Kayit, duyulanT: (number | null)[]): TiniOlcumu | null {
+  const is = { re: new Float32Array(512), im: new Float32Array(512), c: new Float32Array(257) };
+  const pes: number[] = [];
+  const tiz: number[] = [];
+  duyulanT.forEach((x, i) => {
+    if (x == null) return;
+    const tur = p.vuruslar[i].tur;
+    // Bateride bas davul + hi-hat gibi karışık bölümler ayrılamaz.
+    const pesMi_ = tur === "D";
+    const tizMi = !tur.includes("D");
+    if (!pesMi_ && !tizMi) return;
+    const v = parlaklik(kayit, x, is);
+    if (v == null) return;
+    (pesMi_ ? pes : tiz).push(v);
+  });
+  if (pes.length < 2 || tiz.length < 2) return null;
+  const mP = ortanca(pes);
+  const mT = ortanca(tiz);
+  const fark = mT - mP;
+  if (fark < 0.35) return { ayri: false, fark, pesTiz: 0, tizPes: 0, pesN: pes.length, tizN: tiz.length };
+  const esik = (mP + mT) / 2;
+  return { ayri: true, fark, pesTiz: pes.filter((x) => x > esik).length, tizPes: tiz.filter((x) => x < esik).length, pesN: pes.length, tizN: tiz.length };
+}
+
+function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
+  const { dil, enst } = ba;
+  const k = kayit.kareler;
+  const b = 60 / p.tempo;
+  const gurultu = gurultuTabani(k, kayit.t0);
+  if (sessizMi(k, gurultu, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
+  const e = vuruslariEsle(p, kayit, gurultu);
+  const idx = e.duyulanT.map((x, i) => (x != null ? i : -1)).filter((i) => i >= 0);
+  const z = zamanlama(
+    idx.map((i) => e.beklenenT[i]),
+    idx.map((i) => e.duyulanT[i] as number),
+    e.gecikme,
+  );
+  const enKisa = Math.min(...aralik(p.vuruslar)) * b;
+  const tol = Math.min(0.08, Math.max(0.04, 0.35 * enKisa));
+  const n = p.vuruslar.length;
+  const sapma = new Map<number, number>();
+  idx.forEach((i, j) => sapma.set(i, z.sapmalar[j]));
+  const zamaninda = z.sapmalar.filter((x) => Math.abs(x) <= tol).length;
+  const eksik = n - idx.length;
+  const oran = zamaninda / Math.max(1, n);
+  const tini = tiniOlc(p, kayit, e.duyulanT);
+  const tiniHata = tini && tini.ayri ? tini.pesTiz + tini.tizPes : 0;
+  const basarili = oran >= 0.8 && !(tini && tini.ayri && tiniHata > 0.3 * (tini.pesN + tini.tizN));
+  const enstId = enst?.id;
+  const adD = vurusAdi("D", enstId);
+  const adT = vurusAdi("T", enstId);
+
+  // Desendeki en zor yer: aynı sıradaki vuruşların turlar boyunca ortalama sapması ve eksikliği.
+  const turBoy = Math.max(1, Math.round(p.desenVurus ?? n));
+  let zor: { j: number; eksik: number; ort: number; adet: number } | null = null;
+  if (n >= turBoy * 2) {
+    for (let j = 0; j < turBoy; j++) {
+      const hepsi = p.vuruslar.map((_, i) => i).filter((i) => i % turBoy === j);
+      const s = hepsi.map((i) => sapma.get(i)).filter((x): x is number => x != null);
+      const ek = hepsi.length - s.length;
+      const ort = s.length ? s.reduce((a, x) => a + x, 0) / s.length : 0;
+      const kotu = ek / hepsi.length >= 0.5 || (s.length >= 2 && Math.abs(ort) > tol);
+      if (kotu && (!zor || ek > zor.eksik || (ek === zor.eksik && Math.abs(ort) > Math.abs(zor.ort)))) zor = { j, eksik: ek, ort, adet: hepsi.length };
+    }
+  }
+
+  const satirlar: Satir[] = [{ durum: basarili ? "iyi" : oran >= 0.6 ? "orta" : "kotu", metin: t("{0}/{1} vuruş zamanında", zamaninda, n) }];
+  if (eksik) satirlar.push({ durum: "kotu", metin: t("{0} vuruş duyulmadı", eksik) });
+  if (e.fazla) satirlar.push({ durum: "orta", metin: t("{0} fazladan vuruş", e.fazla) });
+  if (idx.length >= 4 && Math.abs(z.tempoOran - 1) >= 0.08) satirlar.push({ durum: "orta", metin: z.tempoOran > 1 ? t("Tempo hızlandı") : t("Tempo yavaşladı") });
+  if (tini && !tini.ayri) satirlar.push({ durum: "orta", metin: t("{0} ile {1} birbirine çok benziyor", adD, adT) });
+  else if (tini && tini.pesTiz) satirlar.push({ durum: "orta", metin: t("{0} vuruşun {1} tanesi tiz çıktı", adD, tini.pesTiz) });
+  if (tini && tini.ayri && tini.tizPes) satirlar.push({ durum: "orta", metin: t("{0} vuruşun {1} tanesi pes çıktı", adT, tini.tizPes) });
+
+  const turSayisi = Math.max(1, Math.round(n / turBoy));
+  const parca: string[] = [
+    R(
+      dil,
+      `Vurmalı alıştırma "${p.baslik}" (desen ${p.desenYazi ?? "?"}), tempo ${p.tempo}, ${turSayisi} tur: ${n} vuruştan ${zamaninda}'i zamanında (±${ms(tol)} ms).`,
+      `Percussion exercise "${p.baslik}" (pattern ${p.desenYazi ?? "?"}), tempo ${p.tempo}, ${turSayisi} rounds: ${zamaninda} of ${n} strokes on time (±${ms(tol)} ms).`,
+    ),
+  ];
+  if (idx.length) parca.push(R(dil, `Ortalama sapma ${ms(z.ortMutlak)} ms.`, `Average deviation ${ms(z.ortMutlak)} ms.`));
+  if (eksik) parca.push(R(dil, `${eksik} vuruş duyulmadı.`, `${eksik} strokes not heard.`));
+  if (e.fazla) parca.push(R(dil, `${e.fazla} fazladan vuruş (susması gereken yerde).`, `${e.fazla} extra strokes (where there should be a rest).`));
+  const tc = idx.length >= 4 ? tempoCumlesi(z, p.tempo, dil) : null;
+  if (tc) parca.push(tc.charAt(0).toUpperCase() + tc.slice(1) + ".");
+  if (zor) {
+    const ad = bolmeAdi([...p.vuruslar[zor.j].tur], enstId);
+    const ne =
+      zor.eksik / zor.adet >= 0.5
+        ? R(dil, `${zor.adet} turun ${zor.eksik}'inde duyulmadı`, `not heard in ${zor.eksik} of ${zor.adet} rounds`)
+        : zor.ort > 0
+          ? R(dil, `genelde ${ms(zor.ort)} ms geç`, `usually ${ms(zor.ort)} ms late`)
+          : R(dil, `genelde ${ms(-zor.ort)} ms erken`, `usually ${ms(-zor.ort)} ms early`);
+    parca.push(R(dil, `En çok zorlanılan yer: desenin ${zor.j + 1}. vuruşu (${ad}), ${ne}.`, `Hardest spot: stroke ${zor.j + 1} of the pattern (${ad}), ${ne}.`));
+  }
+  if (tini) {
+    if (!tini.ayri)
+      parca.push(
+        R(
+          dil,
+          `Tını: ${adD} ile ${adT} birbirine çok benziyor, telefon ayırt edemedi (${adD} derinin ortasından pes, ${adT} kenardan tiz çıkmalı).`,
+          `Tone: ${adD} and ${adT} sound very alike; the phone could not tell them apart (${adD} should be deep from the middle of the head, ${adT} bright from the edge).`,
+        ),
+      );
+    else {
+      const ek: string[] = [];
+      if (tini.pesTiz) ek.push(R(dil, `${tini.pesN} ${adD} vuruşunun ${tini.pesTiz}'i tiz duyuldu (${adT} gibi)`, `${tini.pesTiz} of ${tini.pesN} ${adD} strokes sounded bright (like ${adT})`));
+      if (tini.tizPes) ek.push(R(dil, `${tini.tizN} tiz vuruşun ${tini.tizPes}'i pes duyuldu (${adD} gibi)`, `${tini.tizPes} of ${tini.tizN} bright strokes sounded deep (like ${adD})`));
+      parca.push(ek.length ? R(dil, `Tını: ${ek.join("; ")}.`, `Tone: ${ek.join("; ")}.`) : R(dil, `Tını: ${adD} ve tiz vuruşlar ayrı ve doğru duyuldu.`, `Tone: ${adD} and the bright strokes were clearly different and correct.`));
+    }
+  }
   if (e.gecikme == null) parca.push(R(dil, "(Zamanlama, cihaz gecikmesi bilinmediği için öğrencinin kendi ortalamasına göre.)", "(Timing is relative to the student's own average because the device latency is unknown.)"));
   return { basarili, puan: Math.round(100 * oran), baslik: basarili ? t("Ritim yerinde") : oran >= 0.6 ? t("Yaklaştın") : t("Bir daha deneyelim"), satirlar, rapor: parca.join(" ") };
 }

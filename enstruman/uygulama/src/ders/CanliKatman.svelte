@@ -26,7 +26,11 @@
               ? t("Hoca düşünüyor")
               : hoca.alt === "caliyor"
                 ? t("Telefon dinliyor")
-                : t("Hoca dinliyor"),
+                : hoca.alt === "gosteriyor"
+                  ? t("Hoca çalıyor")
+                  : hoca.alt === "birlikte"
+                    ? t("Birlikte çalıyorsunuz")
+                    : t("Hoca dinliyor"),
   );
   const dakika = $derived(Math.max(0, Math.ceil(hoca.kalan / 60)));
   let bildir = $state<{ ders: string; adim: number; sozler: string[] } | null>(null);
@@ -59,7 +63,15 @@
         {:else if hoca.altyazi}
           <p class="altyazi">{hoca.altyazi}</p>
         {:else if hoca.hal === "canli"}
-          <p class="soluk">{hoca.alt === "caliyor" ? t("Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.") : t("Konuş, sor ya da çal. Hoca seni dinliyor.")}</p>
+          <p class="soluk">
+            {hoca.alt === "caliyor"
+              ? t("Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.")
+              : hoca.alt === "gosteriyor"
+                ? t("Ekrana bak: hoca önce kendisi çalıyor.")
+                : hoca.alt === "birlikte"
+                  ? t("İmleci takip et ve hocayla birlikte çal. Hoca kameradan elini izliyor; telefon bu turda ölçmez.")
+                  : t("Konuş, sor ya da çal. Hoca seni dinliyor.")}
+          </p>
         {/if}
       {/if}
       {#if hoca.uyari}<p class="uyari">{hoca.uyari}</p>{/if}
@@ -143,6 +155,12 @@
 
   .canli.caliyor .nokta {
     background: #ffda57;
+  }
+
+  .canli.gosteriyor .nokta,
+  .canli.birlikte .nokta {
+    background: #bef544;
+    animation: nabiz 0.6s ease-in-out infinite;
   }
 
   .baglaniyor .nokta {

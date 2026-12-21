@@ -5,6 +5,7 @@ import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
 const gunluk = [];
+let tanisDeseni = "maksum";
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -18,6 +19,8 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  // Denemede tanışma dersinde gösterilecek desen: /desen?ad=ciftetelli (varsayılan maksum).
+  if (req.url.startsWith("/desen")) { tanisDeseni = new URL(req.url, "http://x").searchParams.get("ad") || "maksum"; res.writeHead(200); return res.end(tanisDeseni); }
   // Çeviri hattı denemesi: istemin boyunu günlüğe yazar, girdideki kimliklerle sahte bir çeviri döner.
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") {
     let govde = "";
@@ -61,6 +64,8 @@ function baglanti(ws) {
   let ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, sonMetin = "";
   // Talimat "Yalnız English konuş" diyorsa hoca İngilizce konuşur (mağaza görselleri ve İngilizce deneme için).
   let en = false;
+  // Tanışma dersi ve vurmalı enstrüman: hoca deseni gösterir (ornek_cal), birlikte çalar (birlikte_cal), sonra dinler.
+  let tanisVurmali = false;
   const s = (tr, ing) => (en ? ing : tr);
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
@@ -97,6 +102,8 @@ function baglanti(ws) {
         ? yanit("rapor-iyi", s("Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", "Your phone says every note was right and your timing was steady. Great, let's move on."), [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
         : yanit("rapor-hata", s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger closer to the fret and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
     }
+    if (t.startsWith("[Uygulama] Tanışma dersi başladı") && tanisVurmali)
+      return yanit("tanis-goster", s("Merhaba, ben yapay zekâ hocanım. İlk ritmimiz maksum: önce ben çalayım, ekrandan izle.", "Hi, I'm your AI teacher. Our first rhythm is maqsum: let me play it first, watch the screen."), [{ ad: "ornek_cal", arg: { desen: tanisDeseni, tempo: 90, tekrar: 1 } }]);
     if (t.startsWith("[Uygulama]")) return yanit("uygulama", s("Merhaba, ben yapay zekâ hocanım. Hazırsan Çal'a bas, seni dinliyorum.", "Hi, I'm your AI teacher. When you're ready, tap Play and I'll listen."), [{ ad: "dinle", arg: { tempo: 60, tekrar: 1 } }]);
     return yanit("istek", s("Tamam, devam edelim.", "Okay, let's keep going."));
   }
@@ -107,7 +114,8 @@ function baglanti(ws) {
       ayarli = true;
       const t = x.session.instructions || "";
       en = t.includes("Yalnız English konuş");
-      const isaret = ["Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
+      tanisVurmali = t.includes("Bu bir tanışma dersi") && t.includes("Bu bir vurmalı enstrüman");
+      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));
@@ -123,7 +131,14 @@ function baglanti(ws) {
         kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
         break;
       case "conversation.item.create":
-        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
+        if (x.item.type === "function_call_output") {
+          log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
+          // Gerçek model araç çıktısından sonra kendiliğinden sürer: göster → birlikte → sen çal.
+          let c = {};
+          try { c = JSON.parse(x.item.output); } catch {}
+          if (c.durum === "calindi") setTimeout(() => yanit("ornek-bitti", s("Şimdi birlikte, yavaşça.", "Now together, slowly."), [{ ad: "birlikte_cal", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 50, tekrar: 1 } }]), 200);
+          else if (c.durum === "bitti") setTimeout(() => yanit("birlikte-bitti", s("Güzel. Şimdi tek başına.", "Nice. Now on your own."), [{ ad: "dinle", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 60, tekrar: 1 } }]), 200);
+        }
         else {
           const metin = (x.item.content || []).filter((c) => c.type === "input_text").map((c) => c.text).join(" ");
           if (metin) sonMetin = metin;

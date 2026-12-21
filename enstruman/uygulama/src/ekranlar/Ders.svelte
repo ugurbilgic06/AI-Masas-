@@ -1,7 +1,9 @@
 <script lang="ts">
   // Ders: alıştırmalar sırayla. Her alıştırmada anlatım, görsel (nota dizisi, akor şekli, klavye, vuruş deseni),
-  // tempo ve örnek; "Çal" ile telefon dinler ve değerlendirir. Canlı hoca açıksa üstte sahne şeridi: hoca
-  // alıştırmaları yürütür, telefonun raporuyla düzeltir. "tanis-<enstrüman>" dersinde alıştırma yok, yalnız hoca.
+  // tempo ve örnek; "Birlikte çal" rehber sesle (ölçmeden), "Çal" ile telefon dinler ve değerlendirir. Canlı hoca açıksa
+  // üstte sahne şeridi: hoca göster (örnek), birlikte çal, sen çal (dinle) düzeniyle yürütür, telefonun raporuyla
+  // düzeltir. "tanis-<enstrüman>" dersinde listede alıştırma yok: hoca desen ya da notalar verdikçe ekranda
+  // "Hocanın alıştırması" açılır (derste de bir parçayı ayrıca göstermek için).
   import { onMount } from "svelte";
   import { dil, t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
@@ -9,9 +11,11 @@
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
-  import { akorOkunusu, notaAdi, notalar as notaListesi } from "../muzik/nota";
+  import { akorOkunusu, notaAdi, notaMidi, notalar as notaListesi } from "../muzik/nota";
+  import { desenCoz, desenYazimi } from "../muzik/vurmali";
+  import type { Adim } from "../icerik/tipler";
   import { Alistirma } from "../ders/alistirma.svelte";
-  import { CanliHoca } from "../ders/canli.svelte";
+  import { CanliHoca, type AracSonucu, type HocaAlistirmasi } from "../ders/canli.svelte";
   import { Metronom } from "../ders/metronom.svelte";
   import { sesMotoru } from "../ders/ses";
   import AkortPaneli from "../ders/AkortPaneli.svelte";
@@ -24,6 +28,7 @@
   import NotaDizisi from "../tasarim/bilesenler/NotaDizisi.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import RitimDeseni from "../tasarim/bilesenler/RitimDeseni.svelte";
+  import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SonucKarti from "../tasarim/bilesenler/SonucKarti.svelte";
 
@@ -39,9 +44,11 @@
   const adimlar = ders?.adimlar ?? [];
   // svelte-ignore state_referenced_locally
   let no = $state(Math.max(0, Math.min(Math.max(0, adimlar.length - 1), ilkAdim ?? il.adim ?? 0)));
-  const adim = $derived(adimlar[no]);
+  /** Hocanın derste verdiği alıştırma (tanışmada ve bir parçayı ayrıca göstermek için); adım değişince kalkar. */
+  let gecici = $state<Adim | null>(null);
+  const adim = $derived<Adim | undefined>(gecici ?? adimlar[no]);
   const h = $derived(adim?.hedef ?? {});
-  const alistirma = new Alistirma(e, () => adimlar[no]);
+  const alistirma = new Alistirma(e, () => gecici ?? adimlar[no]);
   const metronom = new Metronom();
   let digerSonuc = $state<Sonuc | null>(null);
   let bitti = $state(false);
@@ -60,7 +67,8 @@
   const calisPlan = $derived(alistirma.hal !== "hazir" && alistirma.plan ? alistirma.plan : goruntuPlan);
   const sonuc = $derived(alistirma.sonuc ?? digerSonuc);
   const calisiyor = $derived(alistirma.hal === "sayim" || alistirma.hal === "caliyor");
-  const zamanli = $derived(!!adim && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "ritim" || adim.tur === "serbest"));
+  const zamanli = $derived(!!adim && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "ritim" || adim.tur === "serbest" || adim.tur === "vurmali"));
+  const vDesen = $derived(adim?.tur === "vurmali" && adim.hedef?.desen ? desenCoz(adim.hedef.desen, { bolum: adim.hedef.bolum, olcu: adim.hedef.olcu_yazi, ad: adim.baslik }) : null);
   const akorAdlari = $derived(h.akorlar ? [...new Set(h.akorlar.split(/\s+/).filter(Boolean))] : []);
   const etkinAkor = $derived.by(() => {
     const p = calisPlan;
@@ -79,7 +87,7 @@
     });
     return d;
   });
-  const TUR_ADI: Record<string, string> = { durus: t("Hazırlık"), akort: t("Akort"), nota: t("Notalar"), bul: t("Notayı bul"), akor: t("Akorlar"), ritim: t("Ritim"), serbest: t("Serbest çal") };
+  const TUR_ADI: Record<string, string> = { durus: t("Hazırlık"), akort: t("Akort"), nota: t("Notalar"), bul: t("Notayı bul"), akor: t("Akorlar"), ritim: t("Ritim"), serbest: t("Serbest çal"), vurmali: t("Ritim deseni") };
 
   onMount(() => {
     const gorunurluk = () => {
@@ -114,8 +122,9 @@
   async function calistir(tempo: number | null, tekrar: number | null): Promise<Sonuc | null> {
     metronom.durdur();
     const adimNo = no;
+    const hocadan = !!gecici;
     const s = await alistirma.baslat({ tempo, tekrar });
-    if (s) sonucKaydet(s, adimNo);
+    if (s && !hocadan) sonucKaydet(s, adimNo);
     return s;
   }
 
@@ -129,7 +138,7 @@
   function olcumBitti(rapor: string, basarili: boolean, baslik: string) {
     const s: Sonuc = { basarili, puan: basarili ? 100 : 0, baslik, satirlar: [{ durum: basarili ? "iyi" : "orta", metin: rapor }], rapor };
     digerSonuc = s;
-    sonucKaydet(s, no);
+    if (!gecici) sonucKaydet(s, no);
     if (bekleyenRapor) {
       bekleyenRapor(rapor);
       bekleyenRapor = null;
@@ -143,6 +152,11 @@
   }
 
   function adimaGit(n: number, hocadan = false) {
+    if (gecici && n === no) {
+      // Hocanın alıştırmasından dersteki adıma dönüş.
+      geciciKaldir();
+      return;
+    }
     if (n === no && !bitti) return;
     if (n >= adimlar.length) {
       bitti = true;
@@ -154,6 +168,7 @@
     metronom.durdur();
     digerSonuc = null;
     takilirsan = false;
+    gecici = null;
     bekleyenRapor?.(null);
     bekleyenRapor = null;
     if (hocadan && !il.tamam.includes(no)) ui.adimTamam(dersId, no, null);
@@ -164,10 +179,110 @@
     kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  /** Öğrenci örneği ya da birlikte çalmayı kendisi başlattı (hocanın aracı değil); canlı hoca açıksa ona haber verilir. */
+  let kendiGosterim: "ornek" | "birlikte" | null = null;
+
   function ornek() {
     sesMotoru();
+    if (alistirma.ornekCaliyor) {
+      alistirma.ornekDurdur();
+      return;
+    }
+    const sure = alistirma.ornekCal();
+    if (!sure || !hoca) return;
+    kendiGosterim = "ornek";
+    hoca.ogrenciGosterimi("ornek", true);
+    const bas = Date.now();
+    const bak = () => {
+      if (kendiGosterim !== "ornek") return;
+      if (alistirma.ornekCaliyor && Date.now() - bas < sure * 1000 + 3000) return void setTimeout(bak, 150);
+      kendiGosterim = null;
+      hoca?.ogrenciGosterimi("ornek", false, alistirmaOzeti(null, 1));
+    };
+    setTimeout(bak, 150);
+  }
+
+  async function birlikteCal() {
+    sesMotoru();
+    metronom.durdur();
     if (alistirma.ornekCaliyor) alistirma.ornekDurdur();
-    else alistirma.ornekCal();
+    if (hoca) {
+      kendiGosterim = "birlikte";
+      hoca.ogrenciGosterimi("birlikte", true);
+    }
+    const sure = await alistirma.birlikte({});
+    if (kendiGosterim === "birlikte") {
+      kendiGosterim = null;
+      hoca?.ogrenciGosterimi("birlikte", false, sure != null ? alistirmaOzeti(null, 2) : "yarıda kesildi");
+    }
+  }
+
+  // ---------- hocanın alıştırması ----------
+
+  /** Hocanın verdiği desen ya da notalardan alıştırma; okunamazsa null. */
+  function hocaAlistirmasi(x: HocaAlistirmasi | null): Adim | null {
+    if (!x || !e) return null;
+    const baslik = String(x.baslik ?? "").replace(/\s+/g, " ").trim().slice(0, 48);
+    if (x.desen) {
+      const d = desenCoz(x.desen, { bolum: x.bolum, olcu: x.olcu, ad: baslik });
+      if (!d) return null;
+      return { tur: "vurmali", baslik: baslik || d.ad, anlatim: "", hocadan: true, hedef: { desen: d.id === "ozel" ? desenYazimi(d) : d.id, bolum: d.bolum, olcu_yazi: d.olcu || undefined, tempo: d.tempo } };
+    }
+    if (x.notalar) {
+      const parca = String(x.notalar).trim().split(/\s+/).filter(Boolean).slice(0, 24);
+      if (!parca.length || parca.some((p) => p !== "-" && notaMidi(p) == null) || parca.every((p) => p === "-")) return null;
+      const tempo = undefined;
+      return { tur: "nota", baslik: baslik || t("Hocanın ezgisi"), anlatim: "", hocadan: true, hedef: { notalar: parca.join(" "), sureler: x.sureler ? String(x.sureler).slice(0, 120) : undefined, tempo } };
+    }
+    return null;
+  }
+
+  /** Hoca yeni bir alıştırma verdiyse ekranda açar. Okunamazsa hata metni döner. */
+  function geciciUygula(x: HocaAlistirmasi | null): string | null {
+    if (!x || (!x.desen && !x.notalar)) return null;
+    const yeni = hocaAlistirmasi(x);
+    if (!yeni) return x.desen ? "Desen okunamadı: yalnız D, T, K, S, H ve - kullan ya da hazır ritim adı ver." : "Notalar okunamadı: bilimsel ad kullan (C4, F#3, Bb4), sus için -.";
+    const ayni = gecici && JSON.stringify(gecici.hedef) === JSON.stringify(yeni.hedef) && gecici.baslik === yeni.baslik;
+    if (!ayni) {
+      alistirma.kapat();
+      alistirma.sifirla();
+      alistirma.tempo = null;
+      metronom.durdur();
+      digerSonuc = null;
+      gecici = yeni;
+      kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    return null;
+  }
+
+  function geciciKaldir() {
+    alistirma.kapat();
+    alistirma.sifirla();
+    alistirma.tempo = null;
+    digerSonuc = null;
+    gecici = null;
+  }
+
+  /** Ekrandaki alıştırmanın hocaya giden kısa tanımı. */
+  function alistirmaOzeti(tempo: number | null, tekrar: number | null): string {
+    const a = adim;
+    if (!a) return "";
+    const baslik = a.baslik;
+    if (a.tur === "vurmali" && vDesen) return `"${baslik}" deseni ${desenYazimi(vDesen)}${vDesen.olcu ? ` (${vDesen.olcu})` : ""}, tempo ${tempo ?? alistirma.gecerliTempo}, ${tekrar ?? 1} tur; ekranda imleçle gösterildi`;
+    if (a.tur === "nota" && a.hedef?.notalar) return `"${baslik}" notaları ${a.hedef.notalar}, tempo ${tempo ?? alistirma.gecerliTempo}; ekranda gösterildi`;
+    return `"${baslik}" (${a.tur})`;
+  }
+
+  async function ornekBekle(tempo: number | null, tekrar: number | null): Promise<AracSonucu> {
+    if (alistirma.hal === "sayim" || alistirma.hal === "caliyor" || alistirma.hal === "degerlendiriliyor") return { hata: "Öğrenci şu an çalıyor; örnek çalınmadı." };
+    metronom.durdur();
+    const sure = alistirma.ornekCal(tempo, tekrar);
+    if (!sure) return { hata: tanis || !adimlar.length ? "Ekranda çalınacak alıştırma yok. ornek_cal aracına desen (vurmalıda) ya da notalar ver." : "Bu alıştırmanın çalınacak örneği yok (duruş ya da hazırlık)." };
+    const bas = Date.now();
+    while (alistirma.ornekCaliyor && Date.now() - bas < sure * 1000 + 3000) await new Promise((c) => setTimeout(c, 100));
+    const gecen = (Date.now() - bas) / 1000;
+    if (gecen + 0.6 < sure) return { durduruldu: true };
+    return { sure: Math.round(sure * 10) / 10, ozet: alistirmaOzeti(tempo, tekrar) };
   }
 
   function tempoDegistir(d: number) {
@@ -214,17 +329,38 @@
           adimlar.forEach((_, i) => il.tamam.includes(i) || ui.adimTamam(dersId, i, null));
           bitti = true;
         },
-        dinle: async (tempo, tekrar) => {
+        dinle: async (tempo, tekrar, ek) => {
+          const hata = geciciUygula(ek);
+          if (hata) return `Telefon dinlemedi: ${hata}`;
           if (adim?.tur === "akort" || adim?.tur === "bul") {
             digerSonuc = null;
             return new Promise((c) => (bekleyenRapor = c));
           }
           if (!zamanli) return "Bu alıştırma hazırlık; telefon ölçmez. Kameradan bak ya da öğrenciye sor.";
+          if (tempo) alistirma.tempo = tempo;
           const s = await calistir(tempo, tekrar);
           return s ? s.rapor : null;
         },
-        ornek: (tempo) => {
-          if (!alistirma.ornekCaliyor) alistirma.ornekCal(tempo);
+        ornek: async (tempo, tekrar, ek) => {
+          const hata = geciciUygula(ek);
+          if (hata) return { hata };
+          // Hocanın temposu ekranda da görünsün (öğrenci sonra aynı tempoda çalar).
+          if (tempo && zamanli) alistirma.tempo = tempo;
+          return ornekBekle(tempo, tekrar);
+        },
+        birlikte: async (tempo, tekrar, ek) => {
+          const hata = geciciUygula(ek);
+          if (hata) return { hata };
+          if (!zamanli || adim?.tur === "serbest") return { hata: "Bu alıştırmada birlikte çalma yok (yalnız notalı, akorlu, ritim ve vurmalı alıştırmalarda)." };
+          metronom.durdur();
+          if (tempo) alistirma.tempo = tempo;
+          const bas = Date.now();
+          const sure = await alistirma.birlikte({ tempo, tekrar });
+          if (sure == null) {
+            if (alistirma.hal === "sayim" || alistirma.hal === "caliyor" || alistirma.hal === "degerlendiriliyor") return { hata: "Öğrenci şu an çalıyor; birlikte çalma başlamadı." };
+            return Date.now() - bas < 400 ? { hata: "Bu alıştırmanın birlikte çalınacak notası ya da vuruşu yok." } : { durduruldu: true };
+          }
+          return { sure: Math.round(sure), ozet: alistirmaOzeti(tempo, tekrar ?? 2) };
         },
         metronom: (acik, tempo) => {
           if (tempo) metronom.degistir(tempo);
@@ -306,7 +442,7 @@
       <p class="kart bilgi-kart" role="status">{hocaNeden}</p>
     {/if}
 
-    {#if tanis && e}
+    {#if tanis && e && !gecici}
       <section class="tanis">
         <div class={["tanis-resim", "alan", `aile-${e.aile}`]}><EnstrumanResmi {e} olcek={0.78} /></div>
         <span class="rozet tam">{t("Hocayla tanış")}</span>
@@ -323,7 +459,7 @@
         </div>
         {#if !hoca}<button type="button" class="dugme hoca-dugme" onclick={hocaHazirla}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>{/if}
       </section>
-    {:else if bitti && ders}
+    {:else if bitti && ders && !gecici}
       <section class="bitti">
         <div class="kutlama">
           <svg class="patlama" viewBox="0 0 100 100" aria-hidden="true">{@html PATLAMA}</svg>
@@ -341,6 +477,14 @@
         <button type="button" class="dugme ince" onclick={() => adimaGit(0)}>{t("Dersi baştan al")}</button>
       </section>
     {:else if adim && e}
+      {#if gecici}
+        <section class="adim hocadan">
+          <p class="adim-ust"><span class="rozet hoca-rozet"><Simge ad="hoca" boyut={14} /> {t("Hocanın alıştırması")}</span> <span class="kucuk soluk-yazi">{TUR_ADI[adim.tur] ?? ""}</span></p>
+          <h1 class="h1 adim-baslik">{adim.baslik}</h1>
+          <p class="anlatim">{t("Önce dinle, sonra hocayla birlikte çal, en son tek başına çal.")}</p>
+          <button type="button" class="bag geri-bag" disabled={calisiyor} onclick={geciciKaldir}><Simge ad="geri" boyut={16} /> {tanis ? t("Tanışmaya dön") : bitti ? t("Ders sonuna dön") : t("Dersteki alıştırmaya dön")}</button>
+        </section>
+      {:else}
       <nav class="adimlar" aria-label={t("Alıştırmalar")}>
         {#each adimlar as a, i (i)}
           <button type="button" class={["adim-nokta", { simdiki: i === no, tamam: il.tamam.includes(i) }]} aria-label={t("{0}. alıştırma: {1}", i + 1, adimMetni(a, "baslik"))} aria-current={i === no ? "step" : undefined} disabled={calisiyor} onclick={() => adimaGit(i)}>
@@ -355,6 +499,7 @@
         <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
         {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
       </section>
+      {/if}
 
       <section class="gorsel">
         {#if alistirma.hal === "sayim"}
@@ -391,6 +536,8 @@
             </p>
           {/if}
           {#if h.vurus}<RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />{/if}
+        {:else if adim.tur === "vurmali" && vDesen}
+          <VurusDeseni desen={vDesen} konum={alistirma.konum} enstId={e.id} tempo={alistirma.gecerliTempo} />
         {:else if adim.tur === "ritim" && h.vurus}
           <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.vurus} />
           {#if h.tel}<p class="kucuk soluk-yazi">{h.tel}</p>{/if}
@@ -449,7 +596,7 @@
     {/if}
   </div>
 
-  {#if adim && e && !bitti && !tanis}
+  {#if adim && e && (gecici || (!bitti && !tanis))}
     <div class="alt-alan eylem">
       <div class="eylem-ic">
         {#if zamanli}
@@ -457,25 +604,45 @@
             {#if adim.tur === "serbest"}
               <button type="button" class="dugme" onclick={() => alistirma.bitir()}>{t("Bitir")}</button>
             {:else}
+              {#if alistirma.birlikteMi}<p class="birlikte-not kucuk" aria-live="polite">{t("Birlikte çalıyoruz: imleci takip et. Bu turda telefon ölçmez.")}</p>{/if}
               <button type="button" class="dugme ikincil" onclick={() => alistirma.iptal()}><Simge ad="dur" boyut={18} /> {t("Durdur")}</button>
             {/if}
           {:else if alistirma.hal === "sonuc" && sonuc}
             <div class="iki">
               <button type="button" class={["dugme", { ikincil: sonuc.basarili }]} onclick={cal}><Simge ad="tekrar" boyut={18} /> {t("Tekrar çal")}</button>
-              <button type="button" class={["dugme", { ikincil: !sonuc.basarili }]} onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{no + 1 < adimlar.length ? t("Sonraki") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
-            </div>
-          {:else}
-            <div class="iki">
-              {#if adim.tur !== "serbest"}
-                <button type="button" class="dugme ikincil" disabled={alistirma.hal === "degerlendiriliyor"} onclick={ornek}><Simge ad={alistirma.ornekCaliyor ? "dur" : "hoparlor"} boyut={18} /> {alistirma.ornekCaliyor ? t("Durdur") : t("Örneği dinle")}</button>
+              {#if gecici}
+                <button type="button" class={["dugme", { ikincil: !sonuc.basarili }]} onclick={geciciKaldir}>{t("Tamam")} <Simge ad="tamam" boyut={18} /></button>
+              {:else}
+                <button type="button" class={["dugme", { ikincil: !sonuc.basarili }]} onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{no + 1 < adimlar.length ? t("Sonraki") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
               {/if}
-              <button type="button" class="dugme" disabled={alistirma.hal === "degerlendiriliyor"} onclick={cal}><Simge ad="cal" boyut={18} /> {t("Çal")}</button>
+            </div>
+            {#if adim.tur !== "serbest"}
+              <div class="yol-alt">
+                <button type="button" class="bag" onclick={ornek}><Simge ad={alistirma.ornekCaliyor ? "dur" : "hoparlor"} boyut={16} /> {alistirma.ornekCaliyor ? t("Durdur") : t("Dinle")}</button>
+                <button type="button" class="bag" onclick={birlikteCal}><Simge ad="birlikte" boyut={16} /> {t("Birlikte çal")}</button>
+              </div>
+            {/if}
+          {:else if adim.tur === "serbest"}
+            <button type="button" class="dugme" disabled={alistirma.hal === "degerlendiriliyor"} onclick={cal}><Simge ad="cal" boyut={18} /> {t("Çal")}</button>
+          {:else}
+            <div class="yol" role="group" aria-label={t("Dinle, birlikte çal, sen çal")}>
+              <button type="button" class="dugme ikincil yol-adim" disabled={alistirma.hal === "degerlendiriliyor"} onclick={ornek}>
+                <span class="yol-no sayi" aria-hidden="true">1</span><Simge ad={alistirma.ornekCaliyor ? "dur" : "hoparlor"} boyut={18} /> <span>{alistirma.ornekCaliyor ? t("Durdur") : t("Dinle")}</span>
+              </button>
+              <button type="button" class="dugme ikincil yol-adim" disabled={alistirma.hal === "degerlendiriliyor"} onclick={birlikteCal}>
+                <span class="yol-no sayi" aria-hidden="true">2</span><Simge ad="birlikte" boyut={18} /> <span>{t("Birlikte")}</span>
+              </button>
+              <button type="button" class="dugme yol-adim" disabled={alistirma.hal === "degerlendiriliyor"} onclick={cal}>
+                <span class="yol-no sayi" aria-hidden="true">3</span><Simge ad="cal" boyut={18} /> <span>{t("Sen çal")}</span>
+              </button>
             </div>
           {/if}
         {:else if adim.tur === "durus"}
           <button type="button" class="dugme" onclick={hazirim}>{t("Hazırım")} <Simge ad="ileri" boyut={18} /></button>
         {:else if digerSonuc}
           <button type="button" class="dugme" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{no + 1 < adimlar.length ? t("Sonraki") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
+        {:else if gecici}
+          <button type="button" class="dugme ince" onclick={geciciKaldir}>{t("Kapat")}</button>
         {:else}
           <button type="button" class="dugme ince" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{t("Bu alıştırmayı geç")}</button>
         {/if}
@@ -884,6 +1051,64 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+  }
+
+  /* Dinle → birlikte çal → sen çal: üç adım tek sırada, numaralı. */
+  .yol {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 8px;
+  }
+  .yol-adim {
+    position: relative;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 64px;
+    padding: 10px 6px 8px;
+    font-size: 14.5px;
+    line-height: 1.15;
+  }
+  .yol-adim > span:last-child {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .yol-no {
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0.55;
+  }
+  .yol-alt {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 2px;
+  }
+  .yol-alt .bag {
+    font-size: 14px;
+  }
+  .birlikte-not {
+    margin: 0 0 8px;
+    color: var(--murekkep);
+    text-align: center;
+  }
+  .hocadan {
+    padding: 14px 16px;
+    border: 1.5px solid var(--hoca);
+    border-radius: var(--r-kart);
+    background: var(--hoca-zemin);
+  }
+  .hoca-rozet {
+    background: var(--hoca);
+    color: #102e28;
+  }
+  .geri-bag {
+    min-height: 40px;
+    font-size: 14px;
   }
 
   .onay {

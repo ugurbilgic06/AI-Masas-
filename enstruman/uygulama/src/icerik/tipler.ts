@@ -56,9 +56,15 @@ export type Hedef = {
   tel?: string;
   sure_sn?: number;
   teller?: string;
+  /** Vurmalı desen: "DT-TD-T-" ya da hazır ritim adı (muzik/vurmali.ts). */
+  desen?: string;
+  /** Desende bir vuruştaki bölüm sayısı (2 = sekizlik). */
+  bolum?: number;
+  /** Desenin ekrandaki ölçüsü ("9/8"). */
+  olcu_yazi?: string;
 };
 
-export type AdimTuru = "durus" | "akort" | "nota" | "bul" | "akor" | "ritim" | "serbest";
+export type AdimTuru = "durus" | "akort" | "nota" | "bul" | "akor" | "ritim" | "serbest" | "vurmali";
 
 /** Ekranda görünen adım metinlerinin İngilizcesi (araclar/dersler-uret.py ekler; hocanın ölçütü çevrilmez). */
 export type AdimEn = Partial<Record<"baslik" | "anlatim" | "bak" | "kurtarma" | "ipucu" | "yer", string>>;
@@ -73,6 +79,8 @@ export type Adim = {
   ipucu?: string;
   hedef?: Hedef;
   en?: AdimEn;
+  /** Hocanın derste o an verdiği alıştırma (dersin listesinde yok; ilerlemeye yazılmaz). */
+  hocadan?: boolean;
 };
 
 export type Ders = {

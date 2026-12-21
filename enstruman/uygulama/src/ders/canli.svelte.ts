@@ -6,9 +6,11 @@
 //   her hâlden ──bitir──▶ bitti
 //
 // Notaları hoca duymaz: telefon dinler ve ölçer (Alistirma), hocaya yalnız "(Telefon raporu) ..." metni gider.
-// Öğrenci çalarken (sayım ve çalış) ve hoca konuşurken (kulaklıksız) mikrofon hocaya gitmez. Hoca araçlarla
-// uygulamayı sürer: dinle (çalışı başlat), ornek (örneği çal), metronom, yaz, yakin (yakın fotoğraf), adim,
-// ders_bitti, hatirla. Kaldığı yerden devam: sunucunun yolladığı iz satırları dersin ilerlemesinde saklanır,
+// Öğrenci çalarken (sayım ve çalış), örnek ve birlikte çalma sürerken ve hoca konuşurken (kulaklıksız) mikrofon
+// hocaya gitmez. Hoca araçlarla uygulamayı sürer: ornek (göster: ekranda göster ve çal), birlikte (rehber sesle
+// birlikte çal), dinle (sen çal: telefon ölçer), metronom, yaz, yakin (yakın fotoğraf), adim, ders_bitti, hatirla.
+// ornek ve birlikte bitince (ya da çalınamazsa) uygulama "arac_bitti" yollar; hoca o zamana kadar susar.
+// Hoca desen ya da notalar verirse ekranda yeni (dersin listesinde olmayan) bir alıştırma açılır. Kaldığı yerden devam: sunucunun yolladığı iz satırları dersin ilerlemesinde saklanır,
 // yeniden bağlanırken özet olarak gider. Hocanın notları (hafıza) yalnız telefonda durur.
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
@@ -22,7 +24,12 @@ import { Kamera } from "./kamera";
 import { sesMotoru } from "./ses";
 
 export type CanliHal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
-export type CanliAlt = "dinliyor" | "dusunuyor" | "konusuyor" | "caliyor";
+export type CanliAlt = "dinliyor" | "dusunuyor" | "konusuyor" | "caliyor" | "gosteriyor" | "birlikte";
+
+/** Hocanın araçla verdiği alıştırma: vurmalı desen ya da ezgi (notalar). */
+export type HocaAlistirmasi = { desen?: string; bolum?: number; olcu?: string; notalar?: string; sureler?: string; baslik?: string };
+/** Örnek ve birlikte çalmanın sonucu: çalınan süre ve ne çalındığı, ya da neden çalınamadığı. */
+export type AracSonucu = { sure: number; ozet: string } | { hata: string } | { durduruldu: true };
 
 export type CanliBaglam = {
   cihaz: string;
@@ -39,9 +46,12 @@ export type CanliBaglam = {
   /** Hoca sıradaki alıştırmaya geçti (öncekini tamamladı). */
   adimaGec(n: number): void;
   dersBitti(): void;
-  /** Hoca dinle dedi: çalış başlar; telefon raporu döner (iptalde null). */
-  dinle(tempo: number | null, tekrar: number): Promise<string | null>;
-  ornek(tempo: number | null): void;
+  /** Hoca dinle dedi: çalış başlar; telefon raporu döner (iptalde null). ek: yeni alıştırma. */
+  dinle(tempo: number | null, tekrar: number, ek: HocaAlistirmasi | null): Promise<string | null>;
+  /** Göster: alıştırmayı ekranda gösterip çalar; örnek bitince sonuç. */
+  ornek(tempo: number | null, tekrar: number | null, ek: HocaAlistirmasi | null): Promise<AracSonucu>;
+  /** Birlikte çal: sayım, rehber ses ve imleç; telefon ölçmez. */
+  birlikte(tempo: number | null, tekrar: number | null, ek: HocaAlistirmasi | null): Promise<AracSonucu>;
   metronom(acik: boolean, tempo: number | null): void;
   /** Öğrenci çalıyor mu (sayım dahil): mikrofon hocaya gitmez. */
   caliyorMu(): boolean;
@@ -73,6 +83,8 @@ type Olay = {
   satir?: string;
   not?: string;
   adim?: number;
+  ek?: HocaAlistirmasi | null;
+  cagri?: string;
 };
 
 const SESSIZ_BEKLE_MS = 180_000;
@@ -116,6 +128,8 @@ export class CanliHoca {
   hatirlandi = $state<string | null>(null);
   /** Bu derste yakın zamanda konuşuldu: hoca kaldığı yerden sürdürür. */
   kaldigiYer = $state(false);
+  /** Hocanın örneği ya da birlikte çalma sürüyor: mikrofon hocaya gitmez. */
+  private gosterim: "gosteriyor" | "birlikte" | null = null;
   /** Bekleme nedeni: sessizlik, uygulama arka planda ya da öğrenci "Duraklat"a bastı (konuşunca kendiliğinden dönmez). */
   mola = $state<"sessiz" | "arka_plan" | "elle" | null>(null);
   /** Hoca "dinle" dedi, sayım hocanın susmasını bekliyor: bu arada mikrofon sesi gitmez. */
@@ -228,6 +242,8 @@ export class CanliHoca {
       if (h) q.set("hafiza", h);
       q.set("hatirla", "1");
     }
+    // Örnek ve birlikte çalma bitince "arac_bitti" yollanır: hoca o zamana kadar bekler.
+    q.set("gosterim", "1");
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {
@@ -278,7 +294,7 @@ export class CanliHoca {
         this.kalanT = Date.now();
         this.sonKonusma = Date.now();
         this.hal = "canli";
-        this.alt = this.b.caliyorMu() ? "caliyor" : "dinliyor";
+        this.alt = this.bosAlt();
         this.dondu = null;
         this.mola = null;
         this.kareDongusu();
@@ -288,7 +304,7 @@ export class CanliHoca {
         this.yanitVar = true;
         this.susturuldu = false;
         this.yeniYanit = true;
-        if (!sesMotoru().caliyor && !this.b.caliyorMu()) this.alt = "dusunuyor";
+        if (!sesMotoru().caliyor && !this.b.caliyorMu() && !this.gosterim) this.alt = "dusunuyor";
         break;
       case "response.done":
         this.yanitVar = false;
@@ -334,7 +350,7 @@ export class CanliHoca {
     this.kuyrukZ = window.setTimeout(() => {
       if (sesMotoru().caliyor) return;
       this.sonKonusma = Date.now();
-      if (this.hal === "canli") this.alt = this.b.caliyorMu() || this.dinlemeBekliyor ? "caliyor" : "dinliyor";
+      if (this.hal === "canli") this.alt = this.bosAlt();
     }, ms);
   }
 
@@ -355,15 +371,16 @@ export class CanliHoca {
   sesiKes() {
     sesMotoru().kes();
     this.susturuldu = this.yanitVar;
-    if (this.hal === "canli") this.alt = this.b.caliyorMu() ? "caliyor" : "dinliyor";
+    if (this.hal === "canli") this.alt = this.bosAlt();
   }
 
   private mikrofonParcasi(pcm: ArrayBuffer, rms: number) {
     const konusma = rms > Math.max(0.018, this.taban * 3);
     if (konusma) this.sonKonusma = Date.now();
     else this.taban = this.taban * 0.97 + rms * 0.03;
-    if (this.b.caliyorMu() || this.dinlemeBekliyor) {
-      // Çalarken (ve hoca "dinle" deyip sayım beklenirken) ses hocaya gitmez: notaları telefon ölçer.
+    if (this.b.caliyorMu() || this.dinlemeBekliyor || this.gosterim) {
+      // Çalarken (ve hoca "dinle" deyip sayım beklenirken, örnek ve birlikte çalma sürerken) ses hocaya gitmez:
+      // notaları telefon ölçer, örneğin sesi de hocaya geri gitmesin.
       // Çalış sürdükçe sessizlik molası işlemez.
       this.sonKonusma = Date.now();
       return;
@@ -428,6 +445,21 @@ export class CanliHoca {
     titres("hafif");
   }
 
+  /** Öğrenci örneği ya da birlikte çalmayı kendisi başlattı ya da bitirdi: hoca sussun, mikrofon modele gitmesin, sonra haber alsın. */
+  ogrenciGosterimi(ad: "ornek" | "birlikte", basladi: boolean, ozet = "") {
+    if (basladi) {
+      if (this.hazir) this.sesiKes();
+      this.gosterim = ad === "birlikte" ? "birlikte" : "gosteriyor";
+      if (this.hal === "canli") this.alt = this.gosterim;
+    } else {
+      if (!this.gosterim) return;
+      this.gosterim = null;
+      this.sonKonusma = Date.now();
+      if (this.hal === "canli") this.alt = this.bosAlt();
+    }
+    if (this.hazir) this.gonder({ type: "ogrenci_gosterim", ad, basladi, ozet: ozet.slice(0, 300) });
+  }
+
   /** Öğrenci "Çal"a kendisi bastı: hoca sussun, rapor gelince değerlendirsin. */
   calmayaBasladi() {
     if (!this.hazir) return;
@@ -445,6 +477,36 @@ export class CanliHoca {
   /** Öğrenci alıştırmayı kendisi değiştirdi. */
   adimDegisti(n: number) {
     this.gonder({ type: "adim", n });
+  }
+
+  /** Hoca konuşmuyorken durum: örnek/birlikte, çalış ya da dinleme. */
+  private bosAlt(): CanliAlt {
+    return this.gosterim ?? (this.b.caliyorMu() || this.dinlemeBekliyor ? "caliyor" : "dinliyor");
+  }
+
+  /** Göster ya da birlikte çal: hoca susunca başlar, bitince sonucu sunucuya yollar (hoca o zamana kadar bekler). */
+  private async gosterimYap(x: Olay) {
+    const birlikte = x.ad === "birlikte";
+    this.gosterim = birlikte ? "birlikte" : "gosteriyor";
+    if (this.alt !== "konusuyor") this.alt = this.gosterim;
+    let r: AracSonucu;
+    try {
+      await this.hocaSussun();
+      if (this.hal === "bitti" || this.hal === "bekliyor") r = { durduruldu: true };
+      else {
+        if (this.hal === "canli") this.alt = birlikte ? "birlikte" : "gosteriyor";
+        r = birlikte ? await this.b.birlikte(x.tempo ?? null, x.tekrar ?? null, x.ek ?? null) : await this.b.ornek(x.tempo ?? null, x.tekrar ?? null, x.ek ?? null);
+      }
+    } catch (e) {
+      console.error(e);
+      r = { hata: "Uygulama bu örneği çalamadı." };
+    }
+    this.gosterim = null;
+    // Çalarken öğrenci konuşmadı sayılır: sessizlik molası hemen işlemesin.
+    this.sonKonusma = Date.now();
+    if (this.hal === "canli") this.alt = this.bosAlt();
+    if (this.hal === "bitti") return;
+    this.gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, ...r });
   }
 
   private arac(x: Olay) {
@@ -468,7 +530,7 @@ export class CanliHoca {
           .then(() => {
             // Bu arada ders bittiyse ya da öğrenci duraklattıysa çalış başlamaz.
             if (this.hal === "bitti" || this.hal === "bekliyor") return null;
-            const p = this.b.dinle(x.tempo ?? null, x.tekrar ?? 1);
+            const p = this.b.dinle(x.tempo ?? null, x.tekrar ?? 1, x.ek ?? null);
             // Sayım başladı (ya da alıştırma ölçmüyor): bundan sonrasını caliyorMu korur.
             this.dinlemeBekliyor = false;
             if (this.hal === "canli" && this.b.caliyorMu()) this.alt = "caliyor";
@@ -482,7 +544,8 @@ export class CanliHoca {
           });
         break;
       case "ornek":
-        this.b.ornek(x.tempo ?? null);
+      case "birlikte":
+        void this.gosterimYap(x);
         break;
       case "metronom":
         this.b.metronom(!!x.acik, x.tempo ?? null);
