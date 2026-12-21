@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
+import { DILLER, dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
 
 afterEach(() => dilKur("en", {}));
 
@@ -12,6 +12,8 @@ describe("dil", () => {
     expect(dilEslestir("iw")).toBe("he");
     expect(dilEslestir("no")).toBe("nb");
     expect(dilEslestir("tr-TR")).toBe("tr");
+    expect(dilEslestir("az-Latn-AZ")).toBe("az");
+    expect(dilEslestir("kk-KZ")).toBe("kk");
     expect(dilEslestir("xx")).toBeNull();
   });
 
@@ -49,6 +51,13 @@ describe("dil", () => {
       }
     }
     expect(bozuk).toEqual([]);
+  });
+
+  it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {
+    const kodlar = new Set<string>(DILLER.map((d) => d.kod));
+    const sozlukler = Object.keys(import.meta.glob(["../src/diller/*.json", "!../src/diller/kaynak.json"])).map((y) => y.replace(/^.*\/|\.json$/g, ""));
+    expect(sozlukler.length).toBeGreaterThan(40);
+    expect(sozlukler.filter((k) => !kodlar.has(k))).toEqual([]);
   });
 
   it("tb yalnız <b> bırakır", () => {

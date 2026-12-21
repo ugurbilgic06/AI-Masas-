@@ -7,7 +7,8 @@
 
 export type DilKodu = (typeof DILLER)[number]["kod"];
 
-/** Desteklenebilecek diller, kendi adlarıyla. Seçim listesinde yalnız sözlüğü olanlar görünür (dilSecenekleri). */
+/** Desteklenebilecek diller, kendi adlarıyla. Seçim listesinde yalnız sözlüğü olanlar görünür (dilSecenekleri).
+ *  Sunucunun çevirdiği her dil burada olmalı (test/dil.test.ts denetler), yoksa o dilin sözlüğü hiç görünmez. */
 export const DILLER = [
   { kod: "en", ad: "English" },
   { kod: "de", ad: "Deutsch" },
@@ -19,6 +20,8 @@ export const DILLER = [
   { kod: "pl", ad: "Polski" },
   { kod: "ro", ad: "Română" },
   { kod: "tr", ad: "Türkçe" },
+  { kod: "az", ad: "Azərbaycan dili" },
+  { kod: "kk", ad: "Қазақ тілі" },
   { kod: "ru", ad: "Русский" },
   { kod: "uk", ad: "Українська" },
   { kod: "he", ad: "עברית" },
@@ -36,8 +39,12 @@ export const DILLER = [
   { kod: "da", ad: "Dansk" },
   { kod: "nb", ad: "Norsk bokmål" },
   { kod: "fi", ad: "Suomi" },
+  { kod: "et", ad: "Eesti" },
+  { kod: "lv", ad: "Latviešu" },
+  { kod: "lt", ad: "Lietuvių" },
   { kod: "el", ad: "Ελληνικά" },
   { kod: "hy", ad: "Հայերեն" },
+  { kod: "ka", ad: "ქართული" },
   { kod: "sr", ad: "Srpski" },
   { kod: "mk", ad: "Македонски" },
   { kod: "sq", ad: "Shqip" },
@@ -45,6 +52,7 @@ export const DILLER = [
   { kod: "sk", ad: "Slovenčina" },
   { kod: "hu", ad: "Magyar" },
   { kod: "hr", ad: "Hrvatski" },
+  { kod: "bs", ad: "Bosanski" },
   { kod: "bg", ad: "Български" },
   { kod: "sl", ad: "Slovenščina" },
   { kod: "ca", ad: "Català" },
