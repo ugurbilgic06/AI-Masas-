@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.14.1";
+const SURUM = "0.14.2";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -214,6 +214,68 @@ async function katalog(env, dil) {
     raflar: rf.map((r) => ({ ...r, ...(k.raflar.get(r.id)?.ad ? { ad: k.raflar.get(r.id).ad } : {}), ...(k.raflar.get(r.id)?.alt ? { alt: k.raflar.get(r.id).alt } : {}) })),
     dil,
   };
+}
+
+// ---------- Vardan paneli: toplu kullanım özeti ----------
+// Panel sunucusu 15 dakikada bir GET /api/panel-ozet okur; yalnız onun IPv4 adresine yanıt verilir, başkasına 404.
+// Yalnız sayı döner: cihaz kimliği, IP, tarif ya da konuşma metni yok. Sayılar gizlilik metnindeki kayıtlardan çıkar:
+// pişirme kayıtları (oturum, 180 gün) ve istek kayıtları (kayit, 30 gün; daha eski günlerde o bölümler null).
+// Uygulamanın açılışı sunucuya yazılmadığından aktif ve yeni cihaz ölçülmez (null); hesap olmadığından kayit alanı yok.
+// Ekip denemeleri ayrılamadığı için ekip_dahil: true. Gün Türkiye günüdür, en çok son 35 gün, eskiden yeniye.
+const PANEL_IP = "178.105.28.169";
+const PANEL_GUN = 35;
+const PANEL_ADLAR = {
+  canli_sef: "Canlı şef (toplam)",
+  tarifle_pisirme: "Tarifle pişirme",
+  sef_okulu: "Şef okulu",
+  serbest_pisirme: "Serbest pişirme",
+  acil_sef: "Acil şef",
+  sofra_kur: "Sofra kur",
+  sefe_sor: "Şefe sor",
+  gordugunu_pisir: "Gördüğünü pişir",
+  kendi_tarifin: "Kendi tarifin",
+  sef_onersin: "Şef önersin",
+  dolap_foto: "Dolabı fotoğrafla",
+};
+const PANEL_CANLI = ["tarifle_pisirme", "sef_okulu", "serbest_pisirme", "acil_sef", "sofra_kur", "sefe_sor"];
+const PANEL_ISTEK = ["gordugunu_pisir", "kendi_tarifin", "sef_onersin", "dolap_foto"];
+
+async function panelOzeti(env) {
+  const simdi = Date.now();
+  const gunBasi = (g) => Date.parse(`${g}T00:00:00+03:00`);
+  const trGun = (s) => `strftime('%Y-%m-%d', ${s} / 1000 + 10800, 'unixepoch')`;
+  const pencere = gunBasi(gun(simdi - (PANEL_GUN - 1) * 86400e3));
+  const okul = (await tarifler(env).catch(() => [])).filter((t) => t.raf === "okul" || (t.raflar || []).includes("okul")).map((t) => t.id);
+  const bolum = `CASE WHEN tarif = '${SOR}' THEN 'sefe_sor' WHEN tarif = '${SOFRA}' THEN 'sofra_kur' WHEN tarif = '${ACIL}' THEN 'acil_sef' WHEN tarif = 'serbest' THEN 'serbest_pisirme' WHEN tarif IN (SELECT value FROM json_each(?)) THEN 'sef_okulu' ELSE 'tarifle_pisirme' END`;
+  const [ilk, toplam, canli, istek] = await env.DB.batch([
+    env.DB.prepare("SELECT MIN(basla) AS m FROM oturum"),
+    env.DB.prepare(`SELECT ${trGun("basla")} AS g, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, SUM(COALESCE(sure_sn, 0)) AS sn FROM oturum WHERE basla >= ? GROUP BY g`).bind(pencere),
+    env.DB.prepare(`SELECT ${trGun("basla")} AS g, ${bolum} AS b, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, SUM(COALESCE(sure_sn, 0)) AS sn FROM oturum WHERE basla >= ? GROUP BY g, b`).bind(JSON.stringify(okul), pencere),
+    // Kayıt yazısı 20.000 karakterde kesilebildiği için JSON okuma json_valid ile korunur (CASE sırayı garanti eder).
+    env.DB.prepare(
+      `WITH k AS (SELECT zaman, tur, CASE WHEN json_valid(veri) THEN json_extract(veri, '$.ok') END AS ok, CASE WHEN json_valid(veri) THEN json_extract(veri, '$.tur') END AS alt,
+         CASE WHEN json_valid(veri) THEN json_extract(veri, '$.cihaz') END AS c FROM kayit WHERE tur IN ('gor', 'desen', 'dolap') AND zaman >= ?)
+       SELECT ${trGun("zaman")} AS g, CASE WHEN tur = 'gor' THEN 'gordugunu_pisir' WHEN tur = 'desen' THEN 'kendi_tarifin' WHEN alt = 'foto' THEN 'dolap_foto' ELSE 'sef_onersin' END AS b,
+         COUNT(DISTINCT c) AS kisi, COUNT(*) AS adet FROM k WHERE ok = 1 AND (tur IN ('gor', 'desen') OR alt IN ('oneri', 'foto')) GROUP BY g, b`
+    ).bind(pencere),
+  ]);
+  const harita = (r, anahtar) => new Map((r.results || []).map((x) => [anahtar(x), x]));
+  const top = harita(toplam, (x) => x.g);
+  const cb = harita(canli, (x) => `${x.g}|${x.b}`);
+  const ib = harita(istek, (x) => `${x.g}|${x.b}`);
+  const canliSayi = (x) => ({ kisi: x?.kisi ?? 0, adet: x?.adet ?? 0, dakika: Math.round(((x?.sn ?? 0) / 60) * 10) / 10 });
+  const olcumBas = ilk.results?.[0]?.m ? gun(ilk.results[0].m) : gun(simdi);
+  const gunler = [];
+  for (let t = Math.max(pencere, gunBasi(olcumBas)); t <= simdi; t += 86400e3) {
+    const g = gun(t);
+    const kullanim = { canli_sef: canliSayi(top.get(g)) };
+    for (const b of PANEL_CANLI) kullanim[b] = canliSayi(cb.get(`${g}|${b}`));
+    // İstek kayıtları 30 gün tutulur: günün başı bu sınırdan eskiyse o gün eksik olabilir, ölçülmemiş sayılır.
+    const tam = t >= simdi - 30 * 86400e3;
+    for (const b of PANEL_ISTEK) kullanim[b] = tam ? { kisi: ib.get(`${g}|${b}`)?.kisi ?? 0, adet: ib.get(`${g}|${b}`)?.adet ?? 0 } : null;
+    gunler.push({ gun: g, aktif: null, yeni: null, kullanim });
+  }
+  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, gunler, adlar: PANEL_ADLAR };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
@@ -696,6 +758,8 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      // Vardan paneli: yalnız panel sunucusunun IPv4 adresi (yerel denemede localhost) okur; başkasına sayfa yokmuş gibi 404.
+      if (yol === "/api/panel-ozet") return req.headers.get("CF-Connecting-IP") === PANEL_IP || yerelMi(url) ? json(await panelOzeti(env)) : new Response("Bulunamadı", { status: 404 });
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
