@@ -5119,3 +5119,19 @@ body {
     box-shadow: none !important;
   }
 }
+
+/* ===== 23 · Gizlilik sayfası listesi (web 0.3.2) =====
+   Gizlilik sayfasındaki maddeler "<strong>Başlık.</strong> metin" biçiminde: ızgarada metin 24 px'lik
+   numara sütununa düşüp hece hece kırılıyordu. Burada madde düz blok, numara solda sabit. */
+main.ekran .izin-liste li {
+  display: block;
+  position: relative;
+  padding-left: 36px;
+  overflow-wrap: break-word;
+}
+
+main.ekran .izin-liste li::before {
+  position: absolute;
+  left: 0;
+  top: 17px;
+}

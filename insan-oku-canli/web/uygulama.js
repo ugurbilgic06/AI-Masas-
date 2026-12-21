@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.3.1";
+const SURUM = "0.3.2";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -9,7 +9,7 @@ const AYNI = !KABUK && (location.hostname === SUNUCU || location.hostname === "1
 const API = AYNI ? "" : "https://" + SUNUCU;
 const WS = AYNI ? (location.protocol === "https:" ? "wss://" : "ws://") + location.host : "wss://" + SUNUCU;
 const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
-const IZIN_SURUM = 1; // izin metni değişirse artırılır, kullanıcı yeniden onaylar
+const IZIN_SURUM = 2; // izin metni değişirse artırılır, kullanıcı yeniden onaylar
 const Q0 = new URLSearchParams(location.search);
 // Uygulama modu: erişim kodu yok; kalan dakikalar cihaz ve üyelik kimliğiyle sunucudan okunur (sitede ?uygulama=1 ile denenir).
 const UYGULAMA = KABUK || Q0.get("uygulama") === "1";
@@ -65,10 +65,11 @@ const M = {
     izin_baslik: "Başlamadan önce",
     izin_1: "Prova sırasında telefonunun ön kamerası ve mikrofonu açık olur.",
     izin_2: "Koçun seni görüp yanıt verebilmesi için iki saniyede bir kamera karesi ve sesin, yapay zekâ hizmetini sağlayan Google'a (Gemini) OpenRouter üzerinden aktarılır. Bu iki şirket ABD'dedir.",
-    izin_3: "İnsan Oku görüntünü ve sesini kaydetmez. Yalnız prova süresi gibi kullanım bilgisi tutulur.",
+    izin_3: "İnsan Oku görüntünü ve sesini kaydetmez, yüz ya da ses izi çıkarmaz, seni tanımak için kullanmaz. Yalnız prova süresi gibi kullanım bilgisi tutulur.",
     izin_4: "Koç yapay zekâdır ve yanılabilir. Yalnız görünen davranışı yorumlar; duygu, niyet ya da yalan tespiti yapmaz.",
+    izin_5: "Yüz görüntüsü ve ses bazı ülkelerde ve ABD eyaletlerinde (Illinois, Teksas, Washington gibi) biyometrik veri sayılır. Bunlar yalnız prova sırasında sana anlık ipucu vermek için ve yalnız prova süresince işlenir; satılmaz, kiralanmaz. Ayrıntılar gizlilik bilgisinde.",
     izin_yas: "18 yaşından büyüğüm.",
-    izin_riza: "Kamera görüntümün ve sesimin bu amaçla yurt dışındaki bu hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.",
+    izin_riza: "Yüz görüntümün ve sesimin, biyometrik veri sayılabilecek bilgiler dahil, yukarıda yazan amaçla ve süreyle işlenmesine ve yurt dışındaki bu hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.",
     izin_dugme: "Kabul et ve başla",
     durum: { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Koç konuşuyor", dusunuyor: "Koç bakıyor…", kapali: "Bağlantı yok" },
     ai_etiket: "Yapay zekâ koç · yanılabilir",
@@ -143,10 +144,11 @@ const M = {
     izin_baslik: "Before you start",
     izin_1: "During practice your phone's front camera and microphone are on.",
     izin_2: "So the coach can see you and reply, a camera frame every two seconds and your voice are sent to Google (Gemini), the AI provider, through OpenRouter. Both companies are in the USA.",
-    izin_3: "We don't record your video or voice. Only usage details such as session length are kept.",
+    izin_3: "We don't record your video or voice, don't create face or voice prints, and don't use them to identify you. Only usage details such as session length are kept.",
     izin_4: "The coach is an AI and can be wrong. It only comments on visible behavior; it does not detect emotions, intentions or lies.",
+    izin_5: "In some countries and US states (such as Illinois, Texas and Washington), face images and voice count as biometric data. They are processed only to give you live tips during practice and only while it lasts; they are never sold or leased. Details are in the privacy notice.",
     izin_yas: "I am 18 or older.",
-    izin_riza: "I explicitly consent to my camera image and voice being sent to these providers abroad for this purpose.",
+    izin_riza: "I explicitly consent to my face image and voice, including information that may count as biometric data, being processed for the purpose and period described above and sent to these providers.",
     izin_dugme: "Accept and start",
     durum: { baglaniyor: "Connecting…", dinliyor: "Listening", sessiz: "Mic off", konusuyor: "Coach speaking", dusunuyor: "Coach is looking…", kapali: "No connection" },
     ai_etiket: "AI coach · can be wrong",
