@@ -11,7 +11,7 @@ import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, gorselPay
 import { fotolariSil, fotoYaz } from "./fotolar";
 import { bekle, hatirlatmaZamani, rastgeleId } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
-import { desenMi, SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
+import { ACIL, adimsizMi, desenMi, SERBEST, type AcilSorun, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { defterOzeti, defterTemizle, EN_COK_KAYIT, yeniRozetler, type DefterKaydi } from "../icerik/defter";
 import { planTemizle, plandaMi } from "../icerik/plan";
 import { cihazOlcusu } from "./cihazYereli";
@@ -200,7 +200,7 @@ export function hazirlikHepsi(id: string, malzeme: number, ekipman: number) {
 }
 /** Yeni başlayan pişirmede önce hazırlık ekranı açılır; yarım kalan pişirme ve serbest pişirme doğrudan başlar. */
 export function hazirlikGerekli(p: Tarif): boolean {
-  if (p.id === SERBEST || (!p.malzemeler.length && !p.ekipman?.length)) return false;
+  if (adimsizMi(p) || (!p.malzemeler.length && !p.ekipman?.length)) return false;
   const il = ilerlemeOku(p.id);
   const bitti = p.adimlar.length > 0 && p.adimlar.every((_, i) => il.tamam.includes(i));
   return bitti || (il.adim === 0 && il.tamam.length === 0);
@@ -485,9 +485,10 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, tarifBitti: false, kare: null, sonNot: null };
     return git("son", p);
   }
-  if (p.id === SERBEST && !secenek.devam) kayit.ilerleme[SERBEST] = { adim: 0, tamam: [] }; // yeni serbest pişirme baştan
+  if (adimsizMi(p) && !secenek.devam) kayit.ilerleme[p.id] = { adim: 0, tamam: [] }; // yeni serbest pişirme ve acil şef baştan
   const il = ilerlemeAl(p.id);
-  kayit.son_tarif = p.id;
+  // Acil şef "kaldığın yerden devam" kartına ve hatırlatmaya girmez.
+  if (p.id !== ACIL) kayit.son_tarif = p.id;
   kaydet();
   // Ders sürerken hatırlatma gelmesin; ders bitince yenisi kurulur.
   if (kayit.hatirlatma) void hatirlatmaIptal();
@@ -506,7 +507,7 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
     },
     hafizaAcik,
     hafiza: () => (hafizaAcik() ? hafizaMetni(kayit.hafiza, defter()) : ""),
-    hatirla: (not) => hafizayaEkle(not, p.id === SERBEST ? undefined : p.id),
+    hatirla: (not) => hafizayaEkle(not, adimsizMi(p) ? undefined : p.id),
     hemen: !!secenek.hemen,
   });
   d.sesiAc();
@@ -514,6 +515,17 @@ export function dersBaslat(p: Tarif, secenek: { devam?: boolean; hemen?: boolean
   ders.defter = null;
   ders.etkin = d;
   git("ders", p);
+}
+
+/**
+ * Acil şef: tarifsiz, kısa kurtarma oturumu. Dokunuşun içinde çağrılır; masa kontrolü beklenmeden şef bağlanır.
+ * Tarif kartı serbest pişirmenin katalog kaydından kurulur (renk, kapak); sunucu oturumu "acil" kimliğiyle açar.
+ */
+export function acilBaslat(sorun: AcilSorun) {
+  const temel = tarifBul(SERBEST);
+  if (!temel || ders.etkin) return;
+  const p: Tarif = { ...temel, id: ACIL, baslik: t("Acil şef"), alt: t("Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler."), adimlar: [], malzemeler: [], acil: sorun };
+  dersBaslat(p, { hemen: true });
 }
 
 function dersBitti(s: Sonuc) {
@@ -633,7 +645,7 @@ export const hatirlatmaSor = (p: Tarif | null) => hatirlatmaMumkun() && kayit.ha
 
 /** Hatırlatılacak tarif: başlanmış, bitmemiş, serbest ders değil. */
 function hatirlatilacak(p: Tarif | null): Tarif | null {
-  if (!p || p.id === SERBEST) return null;
+  if (!p || adimsizMi(p)) return null;
   const il = ilerlemeOku(p.id);
   return il.tamam.length < p.adimlar.length ? p : null;
 }
@@ -721,7 +733,7 @@ export async function verileriSil() {
 }
 
 // Yerel denemede (vite dev) ekran betikleri motoru buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul, geri, hazirlik };
+if (import.meta.env.DEV) (window as unknown as { __sofrato: unknown }).__sofrato = { ders, ui, kayit, durum, kesfet, git, tarifBul, geri, hazirlik, acilBaslat };
 
 // ---------- dil ve ölçü ----------
 /** Dil değişince uygulama yeniden açılır (sözlük, katalog ve tarih biçimleri baştan yüklenir). */

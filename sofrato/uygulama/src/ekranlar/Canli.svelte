@@ -7,6 +7,7 @@
   import { kayit, panelAc } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
   import { sefBul } from "../icerik/sefler";
+  import { acilEtiketi } from "../icerik/acil";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -117,7 +118,7 @@
       <div class="plakalar">
         {#if d.serbest}
           <div class="plaka serbest-plakasi">
-            {t("Serbest pişirme")}
+            {d.acil ? t("Acil şef") : t("Serbest pişirme")}
           </div>
         {:else}
           <div
@@ -493,9 +494,11 @@
             >
               <div class="ders-baslik-grubu">
                 <h1 class="ders-baslik">
-                  {d.serbest
-                    ? t("Serbest pişirme")
-                    : adim?.baslik ?? d.tarif.baslik}
+                  {d.acil
+                    ? acilEtiketi(d.tarif.acil)
+                    : d.serbest
+                      ? t("Serbest pişirme")
+                      : adim?.baslik ?? d.tarif.baslik}
                 </h1>
 
                 {#if !d.serbest && adim}
@@ -520,9 +523,11 @@
                 </div>
               {:else}
                 <p class="anlatim">
-                  {d.serbest
-                    ? t("Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.")
-                    : adim?.anlatim ?? d.tarif.alt}
+                  {d.acil
+                    ? t("Tencereni kameraya göster, ne pişirdiğini söyle; şef kurtarma yolunu adım adım söyler.")
+                    : d.serbest
+                      ? t("Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.")
+                      : adim?.anlatim ?? d.tarif.alt}
                 </p>
               {/if}
 
@@ -717,10 +722,11 @@
 
   .kamera-ust,
   .plakalar,
+  /* Kamerayı çevir ile bitir arasında geniş boşluk: ıslak elle yanlışlıkla bitirilmesin. */
   .kamera-dugmeleri {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 18px;
   }
 
   .kamera-ust {

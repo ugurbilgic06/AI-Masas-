@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.9.0";
+const SURUM = "0.10.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -397,7 +397,7 @@ Pişirme düzeni:
 - Malzeme eksikse makul bir ikame öner ve tadı nasıl değiştireceğini söyle.
 - Yemek dışındaki konulara girme; nazikçe pişirmeye dön.
 
-${serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
+${tarif.acil ? acilMetni(tarif.acil) : serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
 ${porsiyon}Malzemeler: ${malzemeler}
 ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.alerjen?.length ? `Alerjenler: ${tarif.alerjen.join(", ")}\n` : ""}${tarif.guvenlik?.length ? `Güvenlik notları: ${tarif.guvenlik.join(" ")}\n` : ""}Adımlar:
 ${liste}
@@ -412,6 +412,38 @@ ${liste}
 // kısa tutulur (SOR_MAX_SN); süre canlı şef süresinden düşer.
 const SOR = "sor";
 const SOR_MAX_SN = 360;
+
+// ---------- Acil şef: tarifsiz kısa kurtarma ----------
+// Pişirirken bir şey ters gidince tek dokunuşla açılan kısa canlı yardım (ACIL_MAX_SN). Kamera açık; şef önce
+// güvenliğe, sonra soruna bakar ve tek tek somut kurtarma adımı verir. Süre canlı şef süresinden düşer.
+const ACIL = "acil";
+const ACIL_MAX_SN = 180;
+const ACIL_SORUNLARI = {
+  tuz: "Yemeğin tuzu fazla kaçtı.",
+  dip: "Yemeğin dibi tuttu ya da yanmaya başladı.",
+  kesildi: "Sos ya da sütlü, yoğurtlu, kremalı bir karışım kesildi (topaklandı ya da yağı ayrıldı).",
+  kivam: "Kıvam tutmadı (fazla sulu ya da fazla koyu; hamur, krema ya da sos istenen kıvamda değil).",
+  diger: "Bir şey ters gidiyor; ne olduğunu kullanıcı anlatacak.",
+};
+const ACIL_BILGI = {
+  tuz: "Tuz fazlası: önce ne yemeği olduğunu ve ne kadar tuzlu olduğunu sor. Sulu yemekte tuzsuz sıvı (su, tuzsuz et ya da sebze suyu) ya da tuzsuz ana malzeme ekleyip hacmi büyütmek en güvenilir yoldur; biraz ekşi (limon, sirke), bir tutam şeker ya da yoğurt, krema gibi yağlı bir eşlik tuzu daha az hissettirir. Patatesin tuzu emdiğine dair kesin söz verme, etkisi azdır. Kuru yemekte (pilav, kızartma, fırın) tuzsuz bir eşlik öner (yoğurt, sade pilav, salata).",
+  dip: "Dibi tutma: önce ocağı kapatsın ya da kıssın, dibi kesinlikle kazımasın. Üstteki yanmamış kısmı hemen temiz bir tencereye alsın, yanık dip eski tencerede kalsın. Birkaç dakika sonra koklayıp tadına baksın; hafif is tadı kaldıysa bir parça soğan, biraz yoğurt ya da krema, baharat ya da limon maskeleyebilir. Yanık tencereyi sonra ıslatarak temizlemesini söyle.",
+  kesildi: "Kesilen sos: önce ateşten alsın. Mayonez ya da hollandez gibi yağlı emülsiyonda temiz bir kaba bir kaşık ılık su ya da yeni bir yumurta sarısı koyup kesilen sosu azar azar, sürekli çırparak eklesin. Yoğurtlu, sütlü ya da kremalı sosta ateşi kısıp hızla çırpsın; gerekirse birkaç kaşık sıcak sıvıyla ya da biraz nişasta bulamacıyla toparlasın, blenderdan geçirmek de kurtarabilir. Bir dahaki sefere yoğurdu sıcak sıvıyla ılıştırıp ekleyeceğini kısaca söyle.",
+  kivam: "Kıvam: önce nasıl olması gerektiğini sor ve kameradan bak. Fazla sulu sosta kapağı açıp kaynatarak suyunu çektirsin ya da soğuk suyla açılmış bir tatlı kaşığı nişasta veya unu azar azar ekleyip birkaç dakika kaynatsın. Fazla koyuysa sıcak sıvıyı azar azar eklesin. Hamur yapışıyorsa unu kaşık kaşık, kuruysa suyu ya da yağı kaşık kaşık eklesin; birden çok eklemesin.",
+  diger: "Kullanıcının anlatmasını dinle, kameradan bak; görüntü yetmezse yakın çekim iste.",
+};
+const acilTarifi = (sorun) => ({ id: ACIL, baslik: "Acil şef", acil: ACIL_SORUNLARI[sorun] ? sorun : "diger", adimlar: [{ baslik: "Yemeği kurtar" }], malzemeler: [] });
+const acilMetni = (sorun) => `Bu bir ACİL ŞEF oturumu: kullanıcı pişirirken bir sorunla karşılaştı ve tarifsiz, kısa bir kurtarma yardımı istiyor. Seçtiği sorun: ${ACIL_SORUNLARI[sorun]}
+Nasıl ilerlersin:
+- Selamlaşmayı tek kısa cümleye indir; kendini uzun uzun tanıtma.
+- Önce güvenlik: alev, duman ya da kızgın yağ görürsen önce ocağı kapattır (yağ yangınına su dökülmez, kapak kapatılır).
+- Ne pişirdiğini ve ne olduğunu bir iki kısa soruyla öğren, tencereyi kameradan gör; görüntü yetmezse yakın çekim iste.
+- Kurtarma yolunu her seferinde tek somut adım olarak söyle; kullanıcı yapınca sonucuna kameradan ya da tadına baktırarak karar ver.
+- Yemek kurtarılamayacak durumdaysa dürüstçe söyle ve elde kalanla ne yapılabileceğini öner.
+- Süren yaklaşık 3 dakika: uzatma, konuyu dağıtma. İş bitince tek cümleyle bir dahaki sefer için bir ipucu ver.
+- adimi_tamamla aracını kullanma. Bekleme gerekirse zamanlayici_kur kullanabilirsin.
+Bilgi: ${ACIL_BILGI[sorun] || ACIL_BILGI.diger}
+`;
 
 async function sorTarifi(env, liste, dil) {
   const ceviri = dil && dil !== "tr" ? (await dilKatalogu(env, dil).catch(() => null))?.tarifler : null;
@@ -2535,6 +2567,8 @@ export class Oturum extends DurableObject {
       // Şefe sor: Dolap listesi ve kullanıcının yerel saati (öğün tahmini). Dolap sunucuda saklanmaz.
       dolap: q.get("tarif") === SOR ? dolapMalzemeleri(String(q.get("dolap") || "").split(","), dilKodu(q.get("dil"))).slice(0, 30) : [],
       saat: q.get("tarif") === SOR && /^\d{1,2}$/.test(q.get("saat") || "") ? Math.min(23, parseInt(q.get("saat"), 10)) : null,
+      // Acil şef: kullanıcının seçtiği sorun (sözlükteki kimliklerden biri; değilse "diger").
+      sorun: q.get("tarif") === ACIL ? String(q.get("sorun") || "diger").slice(0, 12) : "",
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -2648,9 +2682,10 @@ export class Oturum extends DurableObject {
         return;
       }
     } else if (o.tarif === SOR) tarif = await sorTarifi(env, liste, o.dil);
+    else if (o.tarif === ACIL) tarif = acilTarifi(o.sorun);
     else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
     // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
-    if (!tarif.desen && !tarif.sor && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
+    if (!tarif.desen && !tarif.sor && !tarif.acil && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
     o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -2719,6 +2754,8 @@ export class Oturum extends DurableObject {
       const dilde = o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "";
       const ilk = (tarif.sor
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün canının ne çektiğini sor."
+        : tarif.acil
+        ? `Tek kısa cümleyle sakinleştir (sorunu biliyorsun: ${ACIL_SORUNLARI[tarif.acil]}), telefonu tencereyi görecek şekilde tutmasını iste ve ne pişirdiğini sor. Selamlamayı uzatma.`
         : tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
@@ -2998,14 +3035,23 @@ export class Oturum extends DurableObject {
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
 
     // Süre ve kota
-    const tekOturum = tarif.sor ? Math.min(SOR_MAX_SN, ayar.oturum_max_sn) : ayar.oturum_max_sn;
+    const tekOturum = tarif.sor ? Math.min(SOR_MAX_SN, ayar.oturum_max_sn) : tarif.acil ? Math.min(ACIL_MAX_SN, ayar.oturum_max_sn) : ayar.oturum_max_sn;
     const izinliSn = Math.min(izin.kalan_sn, tekOturum);
     const kotaBiter = izin.kalan_sn <= tekOturum;
-    if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "sofrato.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
+    const acilBiter = !!tarif.acil && !kotaBiter;
+    if (izinliSn > 40)
+      zamanlayicilar.push(
+        setTimeout(() => {
+          gonder({ type: "sofrato.uyari", kalan_sn: 30, kota: kotaBiter, acil: acilBiter });
+          // Acil şefte son yarım dakikada şef kurtarmayı toparlasın (bir sonraki yanıtında).
+          if (acilBiter) yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: "[Uygulama] Acil şef süresinin son 30 saniyesi. Kurtarmayı tek cümleyle toparla, bir dahaki sefer için kısa bir ipucu ver." }] } });
+        }, (izinliSn - 30) * 1000),
+      );
     zamanlayicilar.push(
       setTimeout(() => {
         if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
         else if (tarif.sor) bitir("sor_sure", "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.");
+        else if (tarif.acil) bitir("acil_sure", "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );

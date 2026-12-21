@@ -200,23 +200,31 @@
     white-space: nowrap;
   }
 
+  /* Son dakika: koyu plakada koyu kırmızı yazı uzaktan okunmuyordu; kırmızı zemin, açık yazı. */
   .zaman.son {
     border-color: var(--kamera-tehlike);
+    background: var(--kamera-tehlike);
   }
 
   .zaman.son .zaman-sure,
-  .zaman.son .zaman-simge {
-    color: var(--kamera-tehlike);
+  .zaman.son .zaman-simge,
+  .zaman.son .zaman-etiket {
+    color: var(--kamera-yazi);
   }
 
   .zaman.onay {
-    border-color: var(--kamera-tehlike);
-    box-shadow: inset 0 0 0 1px var(--kamera-tehlike);
+    border-color: var(--kamera-vurgu);
+    box-shadow: inset 0 0 0 1px var(--kamera-vurgu);
   }
 
   .zaman.onay .zaman-simge,
   .zaman.onay .zaman-etiket {
-    color: var(--kamera-tehlike);
+    color: var(--kamera-vurgu);
+  }
+
+  .zaman.son.onay .zaman-simge,
+  .zaman.son.onay .zaman-etiket {
+    color: var(--kamera-yazi);
   }
 
   .zaman.onay .zaman-etiket {

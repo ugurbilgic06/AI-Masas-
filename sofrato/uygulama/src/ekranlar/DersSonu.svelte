@@ -4,9 +4,9 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun, tarifBul } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
-  import { SERBEST } from "../icerik/tipler";
+  import { ACIL, adimsizMi, SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
   import { kayitAc, kayitBul, puanVer, rozetBul, unvanDurumu } from "../cekirdek/defter.svelte";
   import { kaydet, kayit } from "../cekirdek/uygulama.svelte";
@@ -14,7 +14,8 @@
   const s = ders.sonuc as Sonuc;
   const p = ders.tarif;
   const saatYazi = saatDakika(new Date());
-  const serbest = p?.id === SERBEST;
+  const serbest = adimsizMi(p);
+  const acil = p?.id === ACIL;
   const il = $derived(p ? ilerlemeOku(p.id) : null);
   const n = p?.adimlar.length ?? 0;
 
@@ -32,6 +33,7 @@
     if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
     if (engel) return t("Pişirme durdu.");
     if (s.tarifBitti) return t("Afiyet olsun!");
+    if (acil) return t("Umarım yemeğin kurtuldu.");
     if (s.ilerlenen > 0) return t("{0} adım ilerledin.", s.ilerlenen);
     if (s.sureDk > 0) return t("Şefle {0} dakika pişirdin.", s.sureDk);
     return t("Pişirme bitti.");
@@ -47,6 +49,7 @@
         ? t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.", davetDk())
         : t("Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.");
     }
+    if (s.kod === "acil_sure") return t("Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
     if (s.neden && s.kod !== "kullanici") return t(s.neden);
     return "";
   });
@@ -59,7 +62,7 @@
   });
   const sirada = $derived(!serbest && p && il && !s.tarifBitti ? p.adimlar[il.adim]?.baslik : null);
 
-  const paylasilir = !!(p && s.kare && !engel && !s.tarifBitti);
+  const paylasilir = !!(p && s.kare && !engel && !s.tarifBitti && !acil);
 
   // Pişirme defterine düşen kayıt ve bu pişirmeyle kazanılan rozetler (bir kez kutlanır).
   const defterKaydi = ders.defter;
@@ -70,9 +73,20 @@
     kaydet();
   }
 
-  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : t("Pişirmeye dön"));
+  // Acil şef bitince (kopma, izin ve duraklatma dışında) aynı 3 dakikayı yinelemek yerine şefle serbest pişirmeye geçilir.
+  const acilDevam = acil && !["izin", "baglanti", "arka_plan"].includes(s.kod);
+  const donusYazi = $derived(
+    s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
+  );
   // Duraklatılan ya da kopan pişirmeye dönüşte şef masa kontrolü beklemeden kaldığı yerden sürdürür.
-  const donus = () => p && dersBaslat(p, { devam: true, hemen: s.kod === "arka_plan" || s.kod === "baglanti" });
+  function donus() {
+    if (acilDevam) {
+      const serbestTarif = tarifBul(SERBEST);
+      if (serbestTarif) dersBaslat(serbestTarif, { hemen: true });
+      return;
+    }
+    if (p) dersBaslat(p, { devam: true, hemen: s.kod === "arka_plan" || s.kod === "baglanti" });
+  }
   const kutlama = $derived(s.tarifBitti && baslik === t("Afiyet olsun!"));
 
   // Yarım kalan tarif için hatırlatma yalnızca bir kez sorulur.

@@ -20,7 +20,7 @@ import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
-import { SERBEST, type Tarif } from "../icerik/tipler";
+import { ACIL, ACIL_SN, adimsizMi, type Tarif } from "../icerik/tipler";
 import { profilGonder, type Profil } from "../icerik/profil";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
@@ -99,6 +99,7 @@ type Olay = {
   kare_max_ms?: number;
   kalan_sn?: number;
   kota?: boolean;
+  acil?: boolean;
   kod?: string;
   neden?: string;
   ad?: string;
@@ -199,7 +200,8 @@ export class Ders {
   constructor(tarif: Tarif, b: DersBaglami) {
     this.tarif = tarif;
     this.b = b;
-    this.kalan = this.kalanBaz = b.kalanSn;
+    // Acil şefte sayaç kalan canlı şef süresini değil, 3 dakikalık kurtarma süresini gösterir.
+    this.kalan = this.kalanBaz = tarif.acil ? Math.min(b.kalanSn, ACIL_SN) : b.kalanSn;
     this.baslangicTamam = b.ilerleme.tamam.length;
     const il = b.ilerleme;
     const simdi = Date.now();
@@ -228,8 +230,12 @@ export class Ders {
   get ilerleme() {
     return this.b.ilerleme;
   }
+  /** Adımsız oturum: serbest pişirme ya da acil şef. */
   get serbest() {
-    return this.tarif.id === SERBEST;
+    return adimsizMi(this.tarif);
+  }
+  get acil() {
+    return this.tarif.id === ACIL;
   }
   get kulaklik() {
     return this.b.ayar.kulaklik;
@@ -312,6 +318,7 @@ export class Ders {
       sef: sefBul(this.b.ayar.sef).id,
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
+    if (this.tarif.acil) q.set("sorun", this.tarif.acil);
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;
@@ -377,7 +384,7 @@ export class Ders {
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
         this.kareMaxMs = Math.max(this.kareMs, x.kare_max_ms || 6000);
         this.sonIz = null; // yeni bağlantıda ilk kare hemen gider
-        if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
+        if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = this.tarif.acil ? Math.min(x.kalan_sn, ACIL_SN) : x.kalan_sn;
         this.kalanT = Date.now();
         this.baslaT ||= Date.now();
         this.basladi = true;
@@ -417,6 +424,7 @@ export class Ders {
       case "sofrato.uyari":
         // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
         if (x.kota) this.uyar(t("Canlı şef sürenin son 30 saniyesi."));
+        else if (x.acil) this.uyar(t("Acil şefin son 30 saniyesi."));
         break;
       case "sofrato.durdu":
         this.durdu(x);

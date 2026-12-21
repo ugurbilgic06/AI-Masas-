@@ -183,6 +183,7 @@ function baglanti(ws) {
       ayarli = true;
       { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); if (/Kullanıcının mutfak profili/.test(t)) log("profil-notu", JSON.stringify((t.match(/Kullanıcının mutfak profili:\n((?:- [^\n]*\n?)+)/) || [])[1] || "")); if (/Kullanıcıyı önceki pişirmelerinden tanıyorsun/.test(t)) log("hafiza-notu", JSON.stringify(((t.match(/tanıyorsun[^\n]*\n([\s\S]*?)\nBunları yerinde/) || [])[1] || "").replace(/\n/g, " | ").slice(0, 220))); if (/hatirla aracıyla/.test(t)) log("hatirla-kurali"); if (/pişirmeye ara verdi ve şimdi geri döndü/.test(t)) log("donus-notu", JSON.stringify((t.match(/Kullanıcı ([^\n]*?) pişirmeye ara verdi/) || [])[1] || "")); if (/Şimdiye kadar olanlar/.test(t) && !/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\n(?:Kullanıcı|Bu oturum)/) || [])[1] || ""; log("ozet-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } if (/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\nBağlantı arka planda/) || [])[1] || ""; log("yenileme-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir/" + oz.length + "kr", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } }
       { const t = x.session.instructions || ""; if (/birlikte karar veriyorsunuz/.test(t)) { sor = true; log("sor-notu", "katalog=" + ((t.match(/Katalog \(kimlik[^\n]*\n([\s\S]*?)\n\n/) || [])[1] || "").split("\n").filter(Boolean).length, "dolap=" + JSON.stringify((t.match(/Dolap listesi \(uygulamaya kendisi yazdı\): ([^\n]*?)\. Bunlarla/) || [])[1] || ""), "saat=" + ((t.match(/yerel saati (\d+)\.00/) || [])[1] || "-"), "profil=" + /Kullanıcının mutfak profili/.test(t)); } }
+      { const t = x.session.instructions || ""; if (/ACİL ŞEF oturumu/.test(t)) log("acil-notu", JSON.stringify((t.match(/Seçtiği sorun: ([^\n]*)/) || [])[1] || ""), "bilgi=" + /Bilgi: /.test(t)); }
       log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
@@ -197,7 +198,7 @@ function baglanti(ws) {
         break;
       case "conversation.item.create":
         if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
-        else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","));
+        else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : c.text ? ":" + JSON.stringify(c.text.slice(0, 70)) : "")).join(","));
         break;
       case "input_audio_buffer.append": {
         sesParca++;

@@ -495,13 +495,11 @@
                     aria-pressed={secili}
                     onclick={() => kacinDegistir(a)}
                   >
-                    <span class="cip-isareti" aria-hidden="true">
-                      {#if secili}
+                    {#if secili}
+                      <span class="cip-isareti" aria-hidden="true">
                         <Simge ad="tamam" boyut={16} kalinlik={2.5} />
-                      {:else}
-                        <Simge ad="arti" boyut={16} />
-                      {/if}
-                    </span>
+                      </span>
+                    {/if}
                     {etiketAdi(a)}
                   </button>
                 {/each}
@@ -1143,6 +1141,11 @@
   .ses.konusuyor {
     border-color: var(--vurgu);
     background: var(--vurgu);
+    color: var(--ters);
+  }
+
+  /* Dalga kendi rengini vurgudan alır; kırmızı düğmede görünmesi için yazı rengine çekilir. */
+  .ses.konusuyor .ses-isareti :global(svg) {
     color: var(--ters);
   }
 

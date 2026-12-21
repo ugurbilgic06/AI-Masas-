@@ -66,6 +66,8 @@ export type Tarif = {
   dolap?: boolean;
   /** Gördüğünü pişir: tarifin okunduğu kaynak türü (tiktok, youtube, instagram, web, metin, yemek). */
   gor?: string;
+  /** Acil şef: kullanıcının seçtiği sorun (yalnız uygulamanın kurduğu acil şef tarifinde). */
+  acil?: AcilSorun;
   /** Kaynağın adresi, başlığı ve hesabı (tarif sayfasında "Kaynak" olarak gösterilir). */
   kaynak?: TarifKaynagi;
 };
@@ -75,6 +77,15 @@ export type TarifKaynagi = { tur: string; url?: string; ad?: string; yazar?: str
 export type Katalog = { surum?: number; raflar: Raf[]; tarifler: Tarif[] };
 
 export const SERBEST = "serbest";
+
+/** Acil şef: tarifsiz, kısa (3 dk) kurtarma oturumu. Sunucu bu kimliği ve sorun kodunu tanır. */
+export const ACIL = "acil";
+/** Acil şefin tek oturumu en çok bu kadar sürer (sunucudaki ACIL_MAX_SN ile aynı). */
+export const ACIL_SN = 180;
+export const ACIL_SORUNLARI = ["tuz", "dip", "kesildi", "kivam", "diger"] as const;
+export type AcilSorun = (typeof ACIL_SORUNLARI)[number];
+/** Adımı olmayan oturumlar: serbest pişirme ve acil şef. */
+export const adimsizMi = (p: { id: string } | null | undefined): boolean => p?.id === SERBEST || p?.id === ACIL;
 
 /** Kendi tariflerinin kimlik öneki (sunucu dersi bu kimlikle açar). */
 export const DESEN_ON = "desen-";

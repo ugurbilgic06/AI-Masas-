@@ -1,11 +1,13 @@
 <script lang="ts">
   import SefSahnesi from "../tasarim/bilesenler/SefSahnesi.svelte";
+  import AcilSef from "../tasarim/bilesenler/AcilSef.svelte";
   import { sorBaslat } from "../cekirdek/sohbet.svelte";
   import { sefBul } from "../icerik/sefler";
   import { t } from "../dil/dil";
   import { onMount } from "svelte";
   import {
     aboneMi,
+    acilBaslat,
     davet,
     dersBaslat,
     desenAcik,
@@ -269,6 +271,11 @@
       {sorBaslat}
       serbestBaslat={() => serbest && dersBaslat(serbest)}
     />
+
+    {#if serbest}
+      <!-- Acil şef: tuzu kaçtı, dibi tuttu... tek dokunuşla 3 dakikalık kurtarma -->
+      <AcilSef baslat={acilBaslat} />
+    {/if}
 
     {#if desenAcik()}
       <!-- Gördüğünü pişir: bağlantıdan, yemek ya da tarif fotoğrafından şefle pişirme -->
