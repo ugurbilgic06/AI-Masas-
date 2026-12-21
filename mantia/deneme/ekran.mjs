@@ -8,10 +8,12 @@ let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = await import("playwright")); }
 import { mkdirSync } from "node:fs";
 const ADRES = process.env.EKRAN_ADRES || "http://127.0.0.1:5173/";
+// Mağaza görselleri için EKRAN_OLCEK=3 (390×844 → 1170×2532); varsayılan 2.
+const OLCEK = Number(process.env.EKRAN_OLCEK) || 2;
 const CIKTI = process.argv[3] || `${process.env.MANTIA_DENEME || "/tmp/mantia-deneme"}/ekran`;
 mkdirSync(CIKTI, { recursive: true });
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
 const simdi = Date.now();
 await ctx.addInitScript(([t, g]) => {
   localStorage.setItem("mantia", JSON.stringify({
@@ -94,7 +96,7 @@ if (listede("sen")) { await git("sen"); await cek("sen"); }
 
 // İlk açılış: onay ve profil kurulumu (boş kayıt).
 if (listede("ilk")) {
-  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London" });
   const s2 = await c2.newPage();
   await s2.goto(ADRES); await s2.waitForTimeout(1500);
   await s2.screenshot({ path: `${CIKTI}/onay.png` }); console.log("ok onay");
@@ -110,7 +112,7 @@ if (listede("canli")) {
   const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
   await fetch("http://127.0.0.1:8790/ayar?bekle=1").catch(() => {});
   const b3 = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"] });
-  const c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London", permissions: ["camera", "microphone"] });
+  const c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, locale: "en-US", timezoneId: "Europe/London", permissions: ["camera", "microphone"] });
   await c3.addInitScript((t) => localStorage.setItem("mantia", JSON.stringify({ cihaz: "ekran-canli-" + t, ayar: { kamera: "environment", kulaklik: false, rehber: "selene" }, onay: { t, surum: 1 }, profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } } })), Date.now());
   const s3 = await c3.newPage();
   s3.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));

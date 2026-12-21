@@ -58,7 +58,7 @@ function metinYaz(req, res) {
     }
     let icerik;
     if (tur === "gunluk") {
-      icerik = Object.fromEntries(ISARETLER.map((s, i) => [s, { baslik: `A ${["quiet", "bright", "steady", "curious"][i % 4]} turn`, metin: `With the Moon moving through your ${i + 1}th solar house, ${s} is invited to slow down and notice what is already working. A small, honest conversation could open more than you expect. Today, ask yourself what you want to keep and what you're ready to let go.` }]));
+      icerik = Object.fromEntries(ISARETLER.map((s, i) => [s, { baslik: `A ${["quiet", "bright", "steady", "curious"][i % 4]} turn`, metin: `With the Moon moving through your ${i + 1}th solar house, ${s[0].toUpperCase() + s.slice(1)} is invited to slow down and notice what is already working. A small, honest conversation could open more than you expect. Today, ask yourself what you want to keep and what you're ready to let go.` }]));
     } else if (tur === "uyum") {
       icerik = { baslik: "Fire meets steady earth", metin: "Your Sun and their Moon share an easy trine, so warmth comes naturally between you. Venus and Mars ask for patience: one of you moves fast, the other likes to be sure. Talk plans through before deciding. A growth edge: say what you need out loud rather than hoping it is noticed." };
     } else {
