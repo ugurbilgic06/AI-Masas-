@@ -22,7 +22,7 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
   };
 
   // 1) Sitede uygulama modu, ek paketli üye: kodsuz giriş, rozet, prova, düşüm
-  await ayar({ uygulama_acik: "1", satis_acik: "1", ucretsiz_sn: "40" });
+  await ayar({ uygulama_acik: "1", satis_acik: "1", ucretsiz_sn: "40", rc_ios: "appl_yerel", kodlar: "TEST01:120:Yerel" });
   {
     const { ctx, page } = await yeniSayfa();
     const wsUrl = [];
@@ -40,7 +40,7 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     const once = await hak(`cihaz=${cihaz}&uye=test-ek-0001&platform=web`);
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
-    await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.check("#onay-yas"); await page.check("#onay-riza"); await page.check("input[name=hafiza][value=evet]");
     await page.click("#izin-kabul");
     await page.waitForSelector("#ekran-canli:not([hidden])");
     await page.waitForFunction(() => ["dinliyor", "konusuyor"].includes(document.querySelector("#durum").dataset.durum), null, { timeout: 15000 });
@@ -235,7 +235,7 @@ const hak = async (q) => (await fetch(`${TABAN}/api/hak?${q}&dil=tr`)).json();
     await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
-    await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.check("#onay-yas"); await page.check("#onay-riza"); await page.check("input[name=hafiza][value=evet]");
     await page.click("#izin-kabul");
     await page.waitForFunction(() => ["dinliyor", "konusuyor"].includes(document.querySelector("#durum").dataset.durum), null, { timeout: 15000 });
     await page.waitForTimeout(1500);

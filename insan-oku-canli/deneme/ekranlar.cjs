@@ -43,7 +43,7 @@ const kopru = () => {
   const prova = async (page) => {
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
-    await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.check("#onay-yas"); await page.check("#onay-riza"); await page.check("input[name=hafiza][value=evet]");
     await page.click("#izin-kabul");
     await page.waitForFunction(() => ["dinliyor", "konusuyor"].includes(document.querySelector("#durum").dataset.durum), null, { timeout: 15000 });
   };
@@ -61,7 +61,7 @@ const kopru = () => {
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
     await cek(page, "02-izin");
-    await page.check("#onay-yas"); await page.check("#onay-riza");
+    await page.check("#onay-yas"); await page.check("#onay-riza"); await page.check("input[name=hafiza][value=evet]");
     await page.waitForTimeout(400);
     await cek(page, "03-izin-onay");
     const t0 = Date.now();

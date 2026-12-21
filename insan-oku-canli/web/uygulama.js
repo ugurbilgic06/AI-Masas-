@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.3.3";
+const SURUM = "0.4.0";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -9,7 +9,8 @@ const AYNI = !KABUK && (location.hostname === SUNUCU || location.hostname === "1
 const API = AYNI ? "" : "https://" + SUNUCU;
 const WS = AYNI ? (location.protocol === "https:" ? "wss://" : "ws://") + location.host : "wss://" + SUNUCU;
 const PLATFORM = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
-const IZIN_SURUM = 2; // izin metni değişirse artırılır, kullanıcı yeniden onaylar
+const IZIN_SURUM = 3; // izin metni değişirse artırılır, kullanıcı yeniden onaylar (3: hafıza sorusu, web 0.4.0)
+const YARIM_MS = 28 * 60000; // sunucu yarım kalan provanın izini 30 dk tutar
 const Q0 = new URLSearchParams(location.search);
 // Uygulama modu: erişim kodu yok; kalan dakikalar cihaz ve üyelik kimliğiyle sunucudan okunur (sitede ?uygulama=1 ile denenir).
 const UYGULAMA = KABUK || Q0.get("uygulama") === "1";
@@ -65,12 +66,51 @@ const M = {
     izin_baslik: "Başlamadan önce",
     izin_1: "Prova sırasında telefonunun ön kamerası ve mikrofonu açık olur.",
     izin_2: "Koçun seni görüp yanıt verebilmesi için iki saniyede bir kamera karesi ve sesin, yapay zekâ hizmetini sağlayan Google'a (Gemini) OpenRouter üzerinden aktarılır. Bu iki şirket ABD'dedir.",
-    izin_3: "İnsan Oku görüntünü ve sesini kaydetmez, yüz ya da ses izi çıkarmaz, seni tanımak için kullanmaz. Yalnız prova süresi gibi kullanım bilgisi tutulur.",
+    izin_3: "İnsan Oku görüntünü ve sesini kaydetmez, yüz ya da ses izi çıkarmaz, seni tanımak için kullanmaz. Prova süresi gibi kullanım bilgisi tutulur; karnen yalnız aşağıda izin verirsen saklanır.",
     izin_4: "Koç yapay zekâdır ve yanılabilir. Yalnız görünen davranışı yorumlar; duygu, niyet ya da yalan tespiti yapmaz.",
     izin_5: "Yüz görüntüsü ve ses bazı ülkelerde ve ABD eyaletlerinde (Illinois, Teksas, Washington gibi) biyometrik veri sayılır. Bunlar yalnız prova sırasında sana anlık ipucu vermek için ve yalnız prova süresince işlenir; satılmaz, kiralanmaz. Ayrıntılar gizlilik bilgisinde.",
     izin_yas: "18 yaşından büyüğüm.",
     izin_riza: "Yüz görüntümün ve sesimin, biyometrik veri sayılabilecek bilgiler dahil, yukarıda yazan amaçla ve süreyle işlenmesine ve yurt dışındaki bu hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.",
+    izin_hafiza: "Koç bir sonraki provada seni hatırlasın mı?",
+    izin_hafiza_alt: "Evet dersen karnelerin ve provada söylediğin hedef 180 gün sunucumuzda saklanır (en çok son 10 prova). Görüntün ve sesin saklanmaz. Gelişimin ekranından istediğin an kapatıp silebilirsin.",
+    izin_hafiza_evet: "Evet, hatırlasın.",
+    izin_hafiza_hayir: "Hayır, saklama. Yarım kalan provaya da dönemem.",
     izin_dugme: "Kabul et ve başla",
+    geri: "Geri",
+    gelisim: "Gelişimin",
+    gelisim_alt: "Son provalarının karneleri, en yenisi en üstte.",
+    gelisim_bos: "Henüz karnen yok. Bir provayı Bitir düğmesiyle tamamlayınca karnen burada görünür.",
+    gelisim_kapali: "Koçun hafızası kapalı. Açarsan yeni karnelerin burada toplanır.",
+    gelisim_sor: "Koçun hafızası henüz açık değil. Açarsan karnelerin burada toplanır ve koç seni hatırlar.",
+    gelisim_sira: "Sıradaki alıştırman",
+    gelisim_hedef: "Hedefin",
+    gelisim_karneler: "Karnelerin",
+    gelisim_yok: "Karnelerin şu an açılamadı. İnternetini kontrol edip tekrar dene.",
+    gelisim_sayi: (n, dk) => `${n} prova · ${dk} dk`,
+    gk_sira: (m) => `Sıradaki alıştırman: ${m}`,
+    gk_bos: "Provanı bitirince karnen burada durur.",
+    gk_kapali: "Koçun hafızası kapalı.",
+    kayit_meta: (tarih, dk) => `${tarih} · ${dk} dk`,
+    bugun: "Bugün",
+    dun: "Dün",
+    hafiza_baslik: "Koçun hafızası",
+    hafiza_anahtar: "Koç beni hatırlasın",
+    hafiza_acik: "Karnelerin ve söylediğin hedef 180 gün sunucumuzda saklanır; en çok son 10 prova durur. Görüntün ve sesin saklanmaz.",
+    hafiza_kapali: "Kapalıyken karne ve hedef saklanmaz; koç her provaya baştan başlar.",
+    hafiza_sil: "Hafızamı sil",
+    sil_baslik: "Hafızan silinsin mi?",
+    sil_metin: "Karnelerin, hedefin ve yarım kalan provan silinir. Bu geri alınamaz.",
+    sil_evet: "Sil",
+    kapat_baslik: "Koç seni unutsun mu?",
+    kapat_metin: "Hafıza kapanır; karnelerin ve hedefin silinir. Bu geri alınamaz.",
+    kapat_evet: "Kapat ve sil",
+    hafiza_silindi: "Hafızan silindi.",
+    hafiza_kapandi: "Hafıza kapandı, karnelerin silindi.",
+    hafiza_acildi: "Hafıza açıldı. Koç bundan sonraki provalarını hatırlar.",
+    hafiza_hata: "Şu an olmadı. İnternetini kontrol edip tekrar dene.",
+    yarim_baslik: "Yarım kalan provan var",
+    yarim_metin: (ad, dk) => `${ad}, ${dk < 1 ? "az önce" : `${dk} dk önce`}. Koç kaldığınız yerden sürer.`,
+    yarim_dugme: "Kaldığın yerden devam et",
     durum: { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Koç konuşuyor", dusunuyor: "Koç bakıyor…", kapali: "Bağlantı yok" },
     ai_etiket: "Yapay zekâ koç · yanılabilir",
     bildir: "Bildir",
@@ -144,12 +184,51 @@ const M = {
     izin_baslik: "Before you start",
     izin_1: "During practice your phone's front camera and microphone are on.",
     izin_2: "So the coach can see you and reply, a camera frame every two seconds and your voice are sent to Google (Gemini), the AI provider, through OpenRouter. Both companies are in the USA.",
-    izin_3: "We don't record your video or voice, don't create face or voice prints, and don't use them to identify you. Only usage details such as session length are kept.",
+    izin_3: "We don't record your video or voice, don't create face or voice prints, and don't use them to identify you. Usage details such as session length are kept; your reports are saved only if you allow it below.",
     izin_4: "The coach is an AI and can be wrong. It only comments on visible behavior; it does not detect emotions, intentions or lies.",
     izin_5: "In some countries and US states (such as Illinois, Texas and Washington), face images and voice count as biometric data. They are processed only to give you live tips during practice and only while it lasts; they are never sold or leased. Details are in the privacy notice.",
     izin_yas: "I am 18 or older.",
     izin_riza: "I explicitly consent to my face image and voice, including information that may count as biometric data, being processed for the purpose and period described above and sent to these providers.",
+    izin_hafiza: "Should the coach remember you next time?",
+    izin_hafiza_alt: "If you say yes, your reports and any goal you mention during practice are kept on our server for 180 days (the last 10 practices at most). Your video and voice are not saved. You can turn this off and delete everything from the Your progress screen at any time.",
+    izin_hafiza_evet: "Yes, remember me.",
+    izin_hafiza_hayir: "No, don't save anything. I also can't return to an unfinished practice.",
     izin_dugme: "Accept and start",
+    geri: "Back",
+    gelisim: "Your progress",
+    gelisim_alt: "Reports from your recent practices, newest first.",
+    gelisim_bos: "No reports yet. Complete a practice with the Finish button and your report will appear here.",
+    gelisim_kapali: "The coach's memory is off. Turn it on and your new reports will collect here.",
+    gelisim_sor: "The coach's memory isn't on yet. Turn it on to collect your reports here and have the coach remember you.",
+    gelisim_sira: "Your next exercise",
+    gelisim_hedef: "Your goal",
+    gelisim_karneler: "Your reports",
+    gelisim_yok: "Couldn't open your reports right now. Check your internet and try again.",
+    gelisim_sayi: (n, dk) => `${n} practice${n === 1 ? "" : "s"} · ${dk} min`,
+    gk_sira: (m) => `Your next exercise: ${m}`,
+    gk_bos: "Finish a practice and your report stays here.",
+    gk_kapali: "The coach's memory is off.",
+    kayit_meta: (tarih, dk) => `${tarih} · ${dk} min`,
+    bugun: "Today",
+    dun: "Yesterday",
+    hafiza_baslik: "The coach's memory",
+    hafiza_anahtar: "Let the coach remember me",
+    hafiza_acik: "Your reports and any goal you mention are kept on our server for 180 days; the last 10 practices at most. Your video and voice are not saved.",
+    hafiza_kapali: "While this is off, no report or goal is saved and the coach starts fresh every time.",
+    hafiza_sil: "Delete my memory",
+    sil_baslik: "Delete the coach's memory?",
+    sil_metin: "Your reports, your goal and any unfinished practice will be deleted. This can't be undone.",
+    sil_evet: "Delete",
+    kapat_baslik: "Should the coach forget you?",
+    kapat_metin: "Memory turns off, and your reports and goal are deleted. This can't be undone.",
+    kapat_evet: "Turn off and delete",
+    hafiza_silindi: "The coach's memory was deleted.",
+    hafiza_kapandi: "Memory is off and your reports were deleted.",
+    hafiza_acildi: "Memory is on. The coach will remember your practices from now on.",
+    hafiza_hata: "That didn't work. Check your internet and try again.",
+    yarim_baslik: "You have an unfinished practice",
+    yarim_metin: (ad, dk) => `${ad}, ${dk < 1 ? "just now" : `${dk} min ago`}. The coach picks up where you left off.`,
+    yarim_dugme: "Continue where you left off",
     durum: { baglaniyor: "Connecting…", dinliyor: "Listening", sessiz: "Mic off", konusuyor: "Coach speaking", dusunuyor: "Coach is looking…", kapali: "No connection" },
     ai_etiket: "AI coach · can be wrong",
     bildir: "Report",
@@ -224,6 +303,8 @@ let SON_NOTLAR = []; // "Hocayı bildir" için hocanın son sözleri (yalnız be
 let PROVA = null;
 let KALAN_SN = null;
 let HAK = null; // uygulama modu: son /api/hak yanıtı
+let HAFIZA = null; // son /api/hafiza yanıtı: karneler, hafıza açık mı
+let HAFIZA_YAZ = null; // izin ekranındaki hafıza seçiminin yazımı; prova bağlanmadan önce kısaca beklenir
 
 // ---------- ekran ----------
 function metinleriYaz() {
@@ -236,6 +317,7 @@ function metinleriYaz() {
     if (typeof v === "string") e.textContent = v;
   });
   $$("[data-m-ph]").forEach((e) => (e.placeholder = t(e.dataset.mPh)));
+  $$("[data-m-etiket]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.mEtiket)));
   senaryolariCiz();
   if (UYGULAMA && HAK) {
     hakYaz(HAK);
@@ -256,8 +338,11 @@ function metinleriYaz() {
     nedenler.append(l);
   });
   if (PROVA) PROVA.durum(PROVA.sonDurum || "baglaniyor");
+  girisCiz();
+  if (!$("#ekran-gelisim").hidden) gelisimCiz();
 }
 function goster(ad) {
+  if (ad === "giris") girisCiz();
   $$(".ekran").forEach((e) => (e.hidden = e.id !== "ekran-" + ad));
   window.scrollTo(0, 0);
 }
@@ -287,6 +372,7 @@ function senaryolariCiz() {
       D.senaryo = id;
       kaydet();
       $$(".senaryo").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      baslaYaz();
     });
     li.append(b);
     ul.append(li);
@@ -461,6 +547,170 @@ async function uyelikAc() {
 }
 const yenile = () => (UYGULAMA ? hakKontrol() : kodKontrol(D.kod));
 
+// ---------- hafıza: Gelişimin ekranı, yarım kalan prova (web 0.4.0) ----------
+// Karneler ve hedef sunucudadır (GET/POST /api/hafiza); telefonda yalnız seçim (D.hafiza: evet / hayir; sunucuya
+// ulaşmadıysa D.hafizaBekler) ve yarım kalan provanın senaryosu ile saati (D.yarim) durur. Sunucunun kaydı esastır:
+// her okumada seçim ona eşitlenir.
+async function hafizaIste(islem) {
+  const r = islem
+    ? await fetch(`${API}/api/hafiza`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz: D.cihaz, islem }) })
+    : await fetch(`${API}/api/hafiza?cihaz=${enc(D.cihaz)}`, { cache: "no-store" });
+  const j = await r.json();
+  if (!j.ok) throw new Error("hafiza");
+  return j;
+}
+async function hafizaSecimiYaz() {
+  await hafizaIste(D.hafiza === "evet" ? "ac" : "kapat");
+  delete D.hafizaBekler;
+  kaydet();
+}
+async function hafizaOku() {
+  try {
+    if (D.hafizaBekler && !PROVA) await hafizaSecimiYaz();
+    const j = await hafizaIste();
+    HAFIZA = { kapali: !!j.kapali, izin: j.izin || null, provalar: (Array.isArray(j.provalar) ? j.provalar : []).filter((x) => x && x.karne && x.karne.ozet) };
+    if (HAFIZA.kapali) {
+      D.hafiza = "hayir";
+      delete D.yarim;
+    } else if (HAFIZA.izin) D.hafiza = "evet";
+    kaydet();
+  } catch {
+    return false;
+  }
+  $$(".alt-cubuk [data-gelisim]").forEach((b) => (b.hidden = !gelisimVar()));
+  girisCiz();
+  return true;
+}
+const hafizaAcik = () => !!HAFIZA && !HAFIZA.kapali && (!!HAFIZA.izin || D.hafiza === "evet");
+// İlk kez gelen kullanıcıya boş ekranın kapısı gösterilmez; hafıza seçimi yapılmışsa ya da karne varsa görünür.
+const gelisimVar = () => !!HAFIZA && (HAFIZA.kapali || hafizaAcik() || HAFIZA.provalar.length > 0);
+function yarimAl() {
+  const y = D.yarim;
+  const gecen = y ? Date.now() - y.zaman : 0;
+  return y && D.hafiza !== "hayir" && M.tr.senaryolar[y.senaryo] && gecen > -60000 && gecen < YARIM_MS ? { senaryo: y.senaryo, dk: Math.max(0, Math.floor(gecen / 60000)) } : null;
+}
+function yarimYaz(senaryo) {
+  if (senaryo) D.yarim = { senaryo, zaman: Date.now() };
+  else delete D.yarim;
+  kaydet();
+}
+function baslaYaz() {
+  const y = yarimAl();
+  $("#basla").textContent = y && y.senaryo === D.senaryo ? t("yarim_dugme") : t("basla");
+}
+function girisCiz() {
+  const y = yarimAl();
+  $("#yarim-not").hidden = !y;
+  if (y) $("#yarim-metin").textContent = t("yarim_metin")(t("senaryolar")[y.senaryo][0], y.dk);
+  baslaYaz();
+  $("#gelisim-ac").hidden = !gelisimVar();
+  if (!gelisimVar()) return;
+  const son = HAFIZA.provalar[0];
+  $("#gk-metin").textContent = son ? (son.karne.alistirma ? t("gk_sira")(son.karne.alistirma) : son.karne.ozet) : HAFIZA.kapali ? t("gk_kapali") : t("gk_bos");
+}
+const provaDk = (sn) => Math.max(1, Math.round((sn || 0) / 60));
+function tarihYaz(ms) {
+  const d = new Date(ms);
+  const g = new Date();
+  const fark = Math.round((new Date(g.getFullYear(), g.getMonth(), g.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400e3);
+  if (fark === 0) return t("bugun");
+  if (fark === 1) return t("dun");
+  return new Intl.DateTimeFormat(D.dil === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "long", ...(d.getFullYear() !== g.getFullYear() ? { year: "numeric" } : {}) }).format(d);
+}
+function oge(ad, sinif, metin) {
+  const e = document.createElement(ad);
+  if (sinif) e.className = sinif;
+  if (metin) e.textContent = metin;
+  return e;
+}
+function kayitCiz(x, acik) {
+  const k = x.karne;
+  const d = oge("details", "kayit");
+  d.dataset.senaryo = x.senaryo;
+  d.open = acik;
+  const s = oge("summary");
+  const ust = oge("span", "kayit-ust");
+  ust.append(oge("strong", "", (t("senaryolar")[x.senaryo] || [x.senaryo])[0]), oge("span", "", t("kayit_meta")(tarihYaz(x.zaman), provaDk(x.sure_sn))));
+  s.append(ust);
+  const g = oge("div", "kayit-ic");
+  g.append(oge("p", "kayit-ozet", k.ozet));
+  for (const [ad, liste] of [["iyi", k.iyi], ["gelistir", k.gelistir]]) {
+    if (!Array.isArray(liste) || !liste.length) continue;
+    const ul = oge("ul", "karne-liste " + ad);
+    liste.forEach((m) => ul.append(oge("li", "", m)));
+    g.append(oge("h3", ad, t(ad)), ul);
+  }
+  if (k.alistirma) g.append(oge("h3", "alistirma-baslik", t("alistirma")), oge("p", "kayit-alistirma", k.alistirma));
+  d.append(s, g);
+  return d;
+}
+function gelisimCiz() {
+  const p = HAFIZA ? HAFIZA.provalar : [];
+  const son = p[0];
+  const hedef = (p.find((x) => x.hedef) || {}).hedef;
+  $("#gelisim-meta").hidden = !p.length;
+  $("#gelisim-meta").textContent = t("gelisim_sayi")(p.length, p.reduce((a, x) => a + provaDk(x.sure_sn), 0));
+  $("#gelisim-alt").textContent = !HAFIZA ? t("gelisim_yok") : p.length ? t("gelisim_alt") : HAFIZA.kapali ? t("gelisim_kapali") : hafizaAcik() ? t("gelisim_bos") : t("gelisim_sor");
+  $("#gelisim-alistirma-blok").hidden = !(son && son.karne.alistirma);
+  $("#gelisim-alistirma").textContent = (son && son.karne.alistirma) || "";
+  $("#gelisim-hedef-blok").hidden = !hedef;
+  $("#gelisim-hedef").textContent = hedef || "";
+  $("#gelisim-liste-blok").hidden = !p.length;
+  const liste = $("#gelisim-liste");
+  const acikKalan = new Set($$("details[open]", liste).map((e) => e.dataset.zaman));
+  const ilk = !liste.childElementCount;
+  liste.textContent = "";
+  p.forEach((x, i) => {
+    const d = kayitCiz(x, ilk ? i === 0 : acikKalan.has(String(x.zaman)));
+    d.dataset.zaman = x.zaman;
+    liste.append(d);
+  });
+  $("#hafiza-blok").hidden = !HAFIZA;
+  $("#hafiza-anahtar").setAttribute("aria-checked", String(hafizaAcik()));
+  $("#hafiza-aciklama").textContent = hafizaAcik() ? t("hafiza_acik") : t("hafiza_kapali");
+  $("#hafiza-sil").hidden = !p.length;
+}
+let GELISIM_GERI = "giris"; // Gelişimin ekranından dönülecek ekran; "uygulama": İnsan Oku'ya dönülür
+async function gelisimAc(geri) {
+  GELISIM_GERI = geri;
+  $("#gelisim-liste").textContent = "";
+  if (HAFIZA) gelisimCiz();
+  await hafizaOku();
+  gelisimCiz();
+  goster("gelisim");
+}
+// Geri alınamayan işler bir kez sorulur.
+function sor(baslik, metin, evet) {
+  const p = $("#onay-pencere");
+  $("#onay-baslik").textContent = baslik;
+  $("#onay-metin").textContent = metin;
+  $("#onay-evet").textContent = evet;
+  p.returnValue = "";
+  if (!p.showModal) return Promise.resolve(window.confirm(baslik + "\n" + metin));
+  p.showModal();
+  return new Promise((c) => p.addEventListener("close", () => c(p.returnValue === "evet"), { once: true }));
+}
+async function hafizaDegistir(islem, tamam) {
+  const a = $("#hafiza-anahtar");
+  const s = $("#hafiza-sil");
+  a.disabled = s.disabled = true;
+  try {
+    await hafizaIste(islem);
+    if (islem !== "sil") {
+      D.hafiza = islem === "ac" ? "evet" : "hayir";
+      delete D.hafizaBekler;
+    }
+    if (islem !== "ac") delete D.yarim;
+    kaydet();
+    await hafizaOku();
+    bildir(t(tamam));
+  } catch {
+    bildir(t("hafiza_hata"));
+  }
+  a.disabled = s.disabled = false;
+  gelisimCiz();
+}
+
 // ---------- canlı prova ----------
 function b64(buf) {
   const u = new Uint8Array(buf);
@@ -540,6 +790,9 @@ class Prova {
       return;
     }
     this.uyanikTut();
+    // İzin ekranındaki hafıza seçimi sunucuya yazılmadan bağlanılmaz (koç yeniden sormasın); en çok 2,5 sn beklenir.
+    if (HAFIZA_YAZ) await Promise.race([HAFIZA_YAZ, bekle(2500)]);
+    if (this.bitti) return;
     this.baglan(false);
     this.zaman.push(setInterval(() => this.saniye(), 1000));
   }
@@ -565,7 +818,7 @@ class Prova {
   }
   baglan(devam) {
     const giris = UYGULAMA ? `uye=${enc(D.uye || "")}` : `k=${enc(D.kod || "")}`;
-    const u = `${WS}/api/canli?${giris}&dil=${D.dil}&senaryo=${encodeURIComponent(this.senaryo)}&cihaz=${encodeURIComponent(D.cihaz)}&platform=${PLATFORM}&surum=${SURUM}&devam=${devam ? 1 : 0}`;
+    const u = `${WS}/api/canli?${giris}&dil=${D.dil}&senaryo=${encodeURIComponent(this.senaryo)}&cihaz=${encodeURIComponent(D.cihaz)}&platform=${PLATFORM}&surum=${SURUM}&devam=${devam ? 1 : 0}${D.hafiza === "evet" ? `&izin=${IZIN_SURUM}` : ""}`;
     this.hazir = false;
     const ws = new WebSocket(u);
     this.ws = ws;
@@ -621,6 +874,7 @@ class Prova {
         break;
       case "io.karne":
         this.karne = x.karne;
+        yarimYaz(null);
         clearTimeout(this.karneZ);
         // Hoca teşekkür cümlesini bitirsin; en çok 8 sn beklenir.
         this.karneZ = setTimeout(() => this.bitir(null, "karne"), 8000);
@@ -741,6 +995,11 @@ class Prova {
   saniye() {
     const kalan = this.kalanSn - (Date.now() - this.kalanT) / 1000;
     $("#kalan").textContent = saat(this.hazir || this.kalanSn ? kalan : KALAN_SN || 0);
+    // Uygulama kapanırsa bile yarım kalan provaya dönülebilsin.
+    if (this.hazir && !this.karne && Date.now() - this.basla > 20000 && Date.now() - (this.yarimT || 0) > 10000) {
+      this.yarimT = Date.now();
+      yarimYaz(this.senaryo);
+    }
     if (!this.hazir || this.karneIstendi) return;
     const sessiz = Date.now() - this.sonKonusma;
     if (this.hocaKonusuyor || this.yanitVar) return;
@@ -801,12 +1060,15 @@ class Prova {
     $("#kamera").srcObject = null;
     $("#karne-bekle").hidden = true;
     PROVA = null;
+    // Karnesi çıkan ya da kullanıcının hemen bitirdiği prova yarım sayılmaz.
+    if (this.karne || kod === "kullanici") yarimYaz(null);
+    else if (this.yarimT) yarimYaz(this.senaryo);
     const dk = Math.max(1, Math.round((Date.now() - this.basla) / 60000));
     if (this.karne) karneGoster(this.karne, this.senaryo, dk);
     else if (UYGULAMA && HAK_KODLARI.has(kod)) hakKontrol();
     else if (neden) mesajGoster(neden);
     else yenile();
-    if (this.karne || neden) setTimeout(() => tazeKalan(), 1500);
+    if (this.karne || neden) setTimeout(() => (tazeKalan(), hafizaOku()), 1500);
   }
 }
 
@@ -851,6 +1113,11 @@ function karneGoster(k, senaryo, dk) {
 }
 function mesajGoster(metin) {
   $("#mesaj-metin").textContent = metin;
+  // Prova yarım kaldıysa ilk düğme kaldığı yerden sürdürür.
+  const y = yarimAl();
+  $("#mesaj-devam").hidden = !y;
+  $("#mesaj-basa").className = y ? "ikincil genis" : "birincil genis";
+  $("#mesaj-donus").hidden = !!y || !UYGULAMA || (!KABUK && !window.IOCanli);
   goster("mesaj");
 }
 
@@ -902,20 +1169,53 @@ $("#basla").addEventListener("click", () => {
   if (D.izin !== IZIN_SURUM) {
     $("#onay-yas").checked = false;
     $("#onay-riza").checked = false;
-    $("#izin-kabul").disabled = true;
+    // Hafıza için önceden verilmiş bir yanıt varsa (koçun sorusuna ya da Gelişimin'de) o seçili gelir; yoksa boş.
+    $$("input[name=hafiza]").forEach((r) => (r.checked = r.value === D.hafiza));
+    izinDurum();
     goster("izin");
     return;
   }
   provaBaslat();
 });
-const izinDurum = () => ($("#izin-kabul").disabled = !($("#onay-yas").checked && $("#onay-riza").checked));
+const hafizaSecimi = () => ($("input[name=hafiza]:checked") || {}).value || "";
+const izinDurum = () => ($("#izin-kabul").disabled = !($("#onay-yas").checked && $("#onay-riza").checked && hafizaSecimi()));
 $("#onay-yas").addEventListener("change", izinDurum);
 $("#onay-riza").addEventListener("change", izinDurum);
+$$("input[name=hafiza]").forEach((r) => r.addEventListener("change", izinDurum));
 $("#izin-kabul").addEventListener("click", () => {
   if ($("#izin-kabul").disabled) return;
   D.izin = IZIN_SURUM;
   D.izinT = Date.now();
+  D.hafiza = hafizaSecimi();
+  D.hafizaBekler = 1;
+  if (D.hafiza === "hayir") delete D.yarim;
   kaydet();
+  HAFIZA_YAZ = hafizaSecimiYaz().catch(() => {});
+  provaBaslat();
+});
+$$("[data-gelisim]").forEach((b) => b.addEventListener("click", () => gelisimAc((b.closest(".ekran").id || "").replace("ekran-", "") || "giris")));
+$("[data-gelisim-geri]").addEventListener("click", () => {
+  if (GELISIM_GERI === "uygulama") location.href = DONUS;
+  else if (GELISIM_GERI === "giris") yenile();
+  else goster(GELISIM_GERI);
+});
+$("#hafiza-anahtar").addEventListener("click", async () => {
+  if (!hafizaAcik()) hafizaDegistir("ac", "hafiza_acildi");
+  else if (!HAFIZA.provalar.length || (await sor(t("kapat_baslik"), t("kapat_metin"), t("kapat_evet")))) hafizaDegistir("kapat", "hafiza_kapandi");
+});
+$("#hafiza-sil").addEventListener("click", async () => {
+  if (await sor(t("sil_baslik"), t("sil_metin"), t("sil_evet"))) hafizaDegistir("sil", "hafiza_silindi");
+});
+$("#mesaj-devam").addEventListener("click", () => {
+  // Dakika bittiyse ya da koç kapalıysa önce kalan hak ekranı gelir.
+  const y = yarimAl();
+  if (!y || (UYGULAMA && HAK && (HAK.kod || HAK.toplam_kalan_sn < 20))) {
+    yenile();
+    return;
+  }
+  D.senaryo = y.senaryo;
+  kaydet();
+  senaryolariCiz();
   provaBaslat();
 });
 $$("[data-geri]").forEach((b) => b.addEventListener("click", () => goster("giris")));
@@ -950,5 +1250,13 @@ if (UYGULAMA) {
   // Uygulamada dönüş ve üyelik düğmeleri görünür; dil uygulamadan gelir. Gizlilik metni sunucudadır.
   $$("[data-donus], #uyelik-ac").forEach((e) => (e.hidden = !KABUK && !window.IOCanli));
   if (KABUK) $$("[data-dil-degis]").forEach((e) => (e.hidden = true));
-  hakKontrol(Q0.get("yokla") === "1");
-} else kodKontrol(D.kod);
+  // Uygulama "ekran=gelisim" ile (ör. Profil'den) doğrudan Gelişimin ekranını açabilir; geri tuşu uygulamaya döner.
+  if (Q0.get("ekran") === "gelisim") gelisimAc(KABUK || window.IOCanli ? "uygulama" : "giris");
+  else {
+    hakKontrol(Q0.get("yokla") === "1");
+    hafizaOku();
+  }
+} else {
+  kodKontrol(D.kod);
+  hafizaOku();
+}

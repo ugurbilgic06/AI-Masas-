@@ -96,6 +96,16 @@
       </p>
       <h1 data-m="baslik"></h1>
       <p class="alt" data-m="alt"></p>
+      <div id="yarim-not" class="yarim-not" hidden>
+        <strong data-m="yarim_baslik"></strong>
+        <span id="yarim-metin"></span>
+      </div>
+      <button id="gelisim-ac" class="gelisim-karti" type="button" data-gelisim hidden>
+        <span class="gk-yazi">
+          <strong data-m="gelisim"></strong>
+          <span id="gk-metin"></span>
+        </span>
+      </button>
       <h2 data-m="senaryo_baslik"></h2>
       <ul id="senaryolar" class="senaryolar"></ul>
     </div>
@@ -138,12 +148,13 @@
     <footer class="alt-cubuk">
       <button id="uyelik-ac" class="birincil genis" type="button" data-m="uyelik_dugme" hidden></button>
       <button class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
+      <button class="metin-dugme" type="button" data-gelisim data-m="gelisim" hidden></button>
     </footer>
   </section>
 
   <section id="ekran-izin" class="ekran duz" hidden>
     <header class="ust">
-      <button class="geri" type="button" data-geri aria-label="Geri">
+      <button class="geri" type="button" data-geri data-m-etiket="geri">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -175,6 +186,18 @@
         <input type="checkbox" id="onay-riza">
         <span data-m="izin_riza"></span>
       </label>
+      <fieldset class="hafiza-soru">
+        <legend data-m="izin_hafiza"></legend>
+        <p data-m="izin_hafiza_alt"></p>
+        <label class="onay">
+          <input type="radio" name="hafiza" value="evet">
+          <span data-m="izin_hafiza_evet"></span>
+        </label>
+        <label class="onay">
+          <input type="radio" name="hafiza" value="hayir">
+          <span data-m="izin_hafiza_hayir"></span>
+        </label>
+      </fieldset>
       <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
     </div>
     <footer class="alt-cubuk">
@@ -259,7 +282,10 @@
     </div>
     <footer class="alt-cubuk">
       <button class="birincil genis" type="button" data-yeni data-m="yeni"></button>
-      <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
+      <div class="alt-satir">
+        <button class="metin-dugme" type="button" data-gelisim data-m="gelisim" hidden></button>
+        <button class="metin-dugme" type="button" data-bildir data-m="bildir"></button>
+      </div>
     </footer>
   </section>
 
@@ -270,10 +296,66 @@
       <p class="alt" id="mesaj-metin"></p>
     </div>
     <footer class="alt-cubuk">
-      <button class="birincil genis" type="button" data-yeni data-m="tekrar"></button>
-      <button class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
+      <button id="mesaj-devam" class="birincil genis" type="button" data-m="yarim_dugme" hidden></button>
+      <button id="mesaj-basa" class="birincil genis" type="button" data-yeni data-m="tekrar"></button>
+      <button id="mesaj-donus" class="ikincil genis" type="button" data-donus data-m="donus_dugme" hidden></button>
     </footer>
   </section>
+
+  <section id="ekran-gelisim" class="ekran duz" hidden>
+    <header class="ust">
+      <button class="geri" type="button" data-gelisim-geri data-m-etiket="geri">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="marka">
+        <img src="simge.svg" alt="" width="28" height="28">
+        <span data-m="marka"></span>
+      </div>
+    </header>
+    <div class="icerik dar">
+      <p class="rozet" id="gelisim-meta" hidden></p>
+      <h1 data-m="gelisim"></h1>
+      <p class="alt" id="gelisim-alt"></p>
+      <div class="alistirma" id="gelisim-alistirma-blok" hidden>
+        <h2 data-m="gelisim_sira"></h2>
+        <p id="gelisim-alistirma"></p>
+      </div>
+      <div class="hedef-blok" id="gelisim-hedef-blok" hidden>
+        <h2 data-m="gelisim_hedef"></h2>
+        <p id="gelisim-hedef"></p>
+      </div>
+      <div class="karne-blok" id="gelisim-liste-blok" hidden>
+        <h2 data-m="gelisim_karneler"></h2>
+        <div id="gelisim-liste" class="kayitlar"></div>
+      </div>
+      <div class="hafiza-blok" id="hafiza-blok" hidden>
+        <h2 data-m="hafiza_baslik"></h2>
+        <div class="anahtar-satir">
+          <span id="hafiza-etiket" data-m="hafiza_anahtar"></span>
+          <button id="hafiza-anahtar" class="anahtar" type="button" role="switch" aria-checked="false" aria-labelledby="hafiza-etiket" aria-describedby="hafiza-aciklama"><i></i></button>
+        </div>
+        <p id="hafiza-aciklama"></p>
+        <button id="hafiza-sil" class="metin-dugme sil" type="button" data-m="hafiza_sil"></button>
+      </div>
+      <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
+    </div>
+    <footer class="alt-cubuk">
+      <button class="birincil genis" type="button" data-yeni data-m="yeni"></button>
+    </footer>
+  </section>
+
+  <dialog id="onay-pencere" class="pencere" aria-labelledby="onay-baslik" aria-describedby="onay-metin">
+    <form method="dialog">
+      <h2 id="onay-baslik"></h2>
+      <p class="alt" id="onay-metin"></p>
+      <div class="pencere-dugmeler">
+        <button class="ikincil" value="vazgec" type="submit" data-m="vazgec"></button>
+        <button class="birincil tehlike" value="evet" type="submit" id="onay-evet"></button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="bildir-pencere" class="pencere">
     <form method="dialog" id="bildir-form">
