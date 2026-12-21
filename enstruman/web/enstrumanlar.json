@@ -1,0 +1,2576 @@
+{
+ "surum": 1,
+ "aileler": [
+  {
+   "id": "telli",
+   "ad": "Telliler (mızraplı ve parmaklı)",
+   "en": "Plucked strings"
+  },
+  {
+   "id": "yayli",
+   "ad": "Yaylılar",
+   "en": "Bowed strings"
+  },
+  {
+   "id": "klavyeli",
+   "ad": "Klavyeliler",
+   "en": "Keyboards"
+  },
+  {
+   "id": "kamisli",
+   "ad": "Serbest kamışlılar (mızıka, akordeon)",
+   "en": "Free reeds"
+  },
+  {
+   "id": "tahta",
+   "ad": "Üflemeli tahtalar ve flütler",
+   "en": "Woodwinds and flutes"
+  },
+  {
+   "id": "bakir",
+   "ad": "Üflemeli bakırlar",
+   "en": "Brass"
+  },
+  {
+   "id": "davul",
+   "ad": "Davullar ve vurmalılar",
+   "en": "Drums and percussion"
+  },
+  {
+   "id": "ezgili",
+   "ad": "Ezgili vurmalılar",
+   "en": "Melodic percussion"
+  },
+  {
+   "id": "ses",
+   "ad": "Ses (şan)",
+   "en": "Voice"
+  }
+ ],
+ "bolgeler": [
+  {
+   "id": "anadolu",
+   "ad": "Anadolu ve Kafkasya",
+   "en": "Anatolia and the Caucasus"
+  },
+  {
+   "id": "arap",
+   "ad": "Arap dünyası ve Kuzey Afrika",
+   "en": "Arab world and North Africa"
+  },
+  {
+   "id": "iran",
+   "ad": "İran ve Orta Asya",
+   "en": "Iran and Central Asia"
+  },
+  {
+   "id": "guney-asya",
+   "ad": "Güney Asya",
+   "en": "South Asia"
+  },
+  {
+   "id": "cin",
+   "ad": "Çin",
+   "en": "China"
+  },
+  {
+   "id": "japonya-kore",
+   "ad": "Japonya ve Kore",
+   "en": "Japan and Korea"
+  },
+  {
+   "id": "guneydogu-asya",
+   "ad": "Güneydoğu Asya",
+   "en": "Southeast Asia"
+  },
+  {
+   "id": "avrupa",
+   "ad": "Avrupa",
+   "en": "Europe"
+  },
+  {
+   "id": "latin",
+   "ad": "Latin Amerika ve Karayipler",
+   "en": "Latin America and the Caribbean"
+  },
+  {
+   "id": "afrika",
+   "ad": "Afrika",
+   "en": "Africa"
+  },
+  {
+   "id": "kuzey-amerika",
+   "ad": "Kuzey Amerika ve Okyanusya",
+   "en": "North America and Oceania"
+  }
+ ],
+ "sistemler": [
+  {
+   "id": "bati",
+   "ad": "Batı (12 eşit ses)",
+   "en": "Western (12-tone)"
+  },
+  {
+   "id": "makam",
+   "ad": "Makam (koma ve çeyrek sesler)",
+   "en": "Maqam (microtones)"
+  },
+  {
+   "id": "raga",
+   "ad": "Raga (Hint)",
+   "en": "Raga (Indian)"
+  },
+  {
+   "id": "pentatonik",
+   "ad": "Doğu Asya pentatoniği",
+   "en": "East Asian pentatonic"
+  },
+  {
+   "id": "gamelan",
+   "ad": "Gamelan",
+   "en": "Gamelan"
+  },
+  {
+   "id": "ritim",
+   "ad": "Ritim",
+   "en": "Rhythm"
+  }
+ ],
+ "katmanlar": [
+  {
+   "id": "tam",
+   "ad": "Tam okul",
+   "en": "Full school"
+  },
+  {
+   "id": "baslangic",
+   "ad": "Başlangıç okulu (yakında)",
+   "en": "Starter school (soon)"
+  },
+  {
+   "id": "tanis",
+   "ad": "Tanış",
+   "en": "Meet"
+  }
+ ],
+ "enstrumanlar": [
+  {
+   "id": "gitar",
+   "ad": "Gitar",
+   "en": "Guitar",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tam",
+   "dinleme": "cok",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Pop, rock, klasik ve flamenkonun ortak dili; altı tel.",
+   "alt_en": "The common language of pop, rock, classical and flamenco; six strings.",
+   "tanit": "İspanya kökenli altı telli çalgı; dünyada en çok öğrenilen enstrüman. Akustik, klasik (naylon telli) ve elektro türleri var.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+     ]
+    },
+    {
+     "id": "drop-d",
+     "ad": "Drop D",
+     "en": "Drop D",
+     "teller": [
+      "D2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar",
+   "ad": "Bas gitar",
+   "en": "Bass guitar",
+   "aile": "telli",
+   "bolge": "kuzey-amerika",
+   "sistem": "bati",
+   "katman": "tam",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya",
+    "yukselen"
+   ],
+   "ulke": [],
+   "alt": "Grubun ritim ve armoni temeli; dört kalın tel.",
+   "alt_en": "The rhythm and harmony foundation of a band; four heavy strings.",
+   "tanit": "1950'lerde ABD'de yaygınlaşan elektro bas; parmakla ya da penayla çalınır, davulla birlikte grubun temelini kurar.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart (4 tel)",
+     "en": "Standard (4-string)",
+     "teller": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ukulele",
+   "ad": "Ukulele",
+   "en": "Ukulele",
+   "aile": "telli",
+   "bolge": "kuzey-amerika",
+   "sistem": "bati",
+   "katman": "tam",
+   "dinleme": "cok",
+   "etiket": [
+    "ucuz",
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Hawaii'nin dört telli küçük gitarı; ilk akorlar için en kolay başlangıç.",
+   "alt_en": "Hawaii's little four-string guitar; the easiest start for your first chords.",
+   "tanit": "19. yüzyılda Hawaii'de Portekiz göçmenlerinin getirdiği küçük gitardan doğdu. Hafif, ucuz ve naylon telli; birkaç akorla şarkı çalınır.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart (G-C-E-A)",
+     "en": "Standard (G-C-E-A)",
+     "teller": [
+      "G4",
+      "C4",
+      "E4",
+      "A4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baglama",
+   "ad": "Bağlama",
+   "en": "Bağlama (saz)",
+   "aile": "telli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tam",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "AZ"
+   ],
+   "alt": "Anadolu'nun uzun saplı sazı; türkünün kalbi, koma perdeleriyle.",
+   "alt_en": "Anatolia's long-necked lute; the heart of Turkish folk, with microtonal frets.",
+   "tanit": "Türk halk müziğinin temel sazı; uzun saplı ve kısa saplı türleri, bozuk ve bağlama düzeni gibi akortları var. Perdeleri koma sesleri verir; tezeneyle (mızrapla) ya da parmakla (şelpe) çalınır.",
+   "akortlar": [
+    {
+     "id": "bozuk",
+     "ad": "Bozuk düzen (kara düzen)",
+     "en": "Bozuk tuning",
+     "teller": [
+      "A3",
+      "D4",
+      "G3"
+     ],
+     "adlar": [
+      "Alt tel",
+      "Orta tel",
+      "Üst tel"
+     ],
+     "oktavsiz": true,
+     "not": "Sazın boyuna göre gerçek ses değişebilir; akort aracı oktavı değil notayı denetler."
+    }
+   ]
+  },
+  {
+   "id": "ud",
+   "ad": "Ud",
+   "en": "Oud",
+   "aile": "telli",
+   "bolge": "arap",
+   "sistem": "makam",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "SA",
+    "EG",
+    "IQ",
+    "SY",
+    "LB",
+    "JO",
+    "AE",
+    "MA"
+   ],
+   "alt": "Perdesiz, armut gövdeli; Türk ve Arap makam müziğinin temel sazı.",
+   "alt_en": "Fretless, pear-shaped; the core lute of Turkish and Arabic maqam music.",
+   "tanit": "Perdesiz kısa saplı lavta; Türk, Arap ve Fars müziğinde makam çalmanın temel çalgısı. Mızrapla çalınır, perdesiz olduğu için koma sesleri parmakla bulunur."
+  },
+  {
+   "id": "kanun",
+   "ad": "Kanun",
+   "en": "Qanun",
+   "aile": "telli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "EG",
+    "SY",
+    "LB"
+   ],
+   "alt": "Kucakta çalınan, mandallarıyla koma sesleri veren telli çalgı.",
+   "alt_en": "A lap zither whose small levers give microtonal pitches.",
+   "tanit": "Yamuk gövdeli, üç telli sıralarla 70'ten fazla teli olan çalgı; parmaklara takılan yüksüklerle çalınır, mandallar perdeyi koma koma değiştirir."
+  },
+  {
+   "id": "tanbur",
+   "ad": "Tanbur",
+   "en": "Tanbur",
+   "aile": "telli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Uzun saplı, ince perdeli; Klasik Türk müziğinin incelikli sesi.",
+   "alt_en": "Long neck, fine frets; the refined voice of Turkish classical music.",
+   "tanit": "Çok uzun saplı, yuvarlak gövdeli, sık perdeli saz; Klasik Türk müziğinde makamların inceliklerini en iyi gösteren çalgılardan."
+  },
+  {
+   "id": "cura",
+   "ad": "Cura",
+   "en": "Cura",
+   "aile": "telli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Bağlama ailesinin en küçüğü; tiz ve parlak sesli.",
+   "alt_en": "The smallest member of the bağlama family; bright and high.",
+   "tanit": "Bağlama ailesinin en küçük ve en tiz sazı; türkülerde parlak bir renk katar."
+  },
+  {
+   "id": "tar",
+   "ad": "Tar",
+   "en": "Tar",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "AZ",
+    "IR"
+   ],
+   "alt": "Kafkasya ve İran'ın çift gövdeli, deri kapaklı uzun saplı sazı.",
+   "alt_en": "The double-bowled, skin-topped lute of the Caucasus and Iran.",
+   "tanit": "Sekiz biçimli çift gövdeli, ince deri kapaklı uzun saplı saz; Azerbaycan muğamı ve İran dastgah müziğinin başlıca çalgısı."
+  },
+  {
+   "id": "setar",
+   "ad": "Setar",
+   "en": "Setar",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IR"
+   ],
+   "alt": "İran'ın parmakla çalınan ince, uzun saplı sazı.",
+   "alt_en": "Iran's slender long-necked lute, played with the fingernail.",
+   "tanit": "Adı \"üç tel\" demek ama bugün dört tellidir; işaret parmağının tırnağıyla çalınır, sessiz ve içe dönük bir sesi vardır."
+  },
+  {
+   "id": "dutar",
+   "ad": "Dutar",
+   "en": "Dutar",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TM",
+    "UZ",
+    "TJ"
+   ],
+   "alt": "Orta Asya'nın iki telli uzun saplı sazı.",
+   "alt_en": "Central Asia's two-string long-necked lute.",
+   "tanit": "Türkmen, Özbek ve Tacik müziğinde yaygın iki telli saz; perdeleri bağırsak ya da naylonla bağlanır."
+  },
+  {
+   "id": "dombra",
+   "ad": "Dombra",
+   "en": "Dombra",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "KZ"
+   ],
+   "alt": "Kazak bozkırlarının iki telli halk sazı.",
+   "alt_en": "The two-string folk lute of the Kazakh steppe.",
+   "tanit": "Kazakların ulusal sazı; iki telli, çoğunlukla perdeli, armut gövdeli. Kyuy denen hızlı çalgı parçalarıyla bilinir."
+  },
+  {
+   "id": "komuz",
+   "ad": "Komuz",
+   "en": "Komuz",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "KG"
+   ],
+   "alt": "Kırgızların üç telli, perdesiz halk sazı.",
+   "alt_en": "The Kyrgyz three-string fretless lute.",
+   "tanit": "Kırgızistan'ın ulusal sazı; üç telli ve perdesiz, tek parça ağaçtan oyulur; sağ elin hareketleriyle gösterişli çalınır."
+  },
+  {
+   "id": "rubab",
+   "ad": "Rebab (Afgan rubabı)",
+   "en": "Rubab",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "AF"
+   ],
+   "alt": "Afganistan'ın derin gövdeli, sempatik telli sazı.",
+   "alt_en": "Afghanistan's deep-bodied lute with sympathetic strings.",
+   "tanit": "Afganistan'ın ulusal sazı; deri kaplı derin gövde, kısa sap ve titreşerek eşlik eden sempatik teller."
+  },
+  {
+   "id": "santur",
+   "ad": "Santur",
+   "en": "Santur",
+   "aile": "telli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "IR"
+   ],
+   "alt": "Tokmaklarla vurularak çalınan yamuk gövdeli telli çalgı.",
+   "alt_en": "A trapezoid hammered dulcimer played with light mallets.",
+   "tanit": "İran müziğinin çok telli çalgısı; hafif tahta tokmaklarla vurularak çalınır."
+  },
+  {
+   "id": "gimbri",
+   "ad": "Gimbri",
+   "en": "Guembri",
+   "aile": "telli",
+   "bolge": "arap",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "MA"
+   ],
+   "alt": "Fas Gnawa müziğinin deri kaplı üç telli bas sazı.",
+   "alt_en": "The skin-covered three-string bass lute of Moroccan Gnawa.",
+   "tanit": "Fas'ın Gnawa geleneğinde kullanılan kalın sesli üç telli saz; hem ezgi hem vurmalı ritim gibi çalınır."
+  },
+  {
+   "id": "sitar",
+   "ad": "Sitar",
+   "en": "Sitar",
+   "aile": "telli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Kuzey Hint müziğinin sempatik telli, kabak gövdeli sazı.",
+   "alt_en": "North India's gourd-bodied lute with sympathetic strings.",
+   "tanit": "Kuzey Hint klasik müziğinin simgesi; oynak perdeleri teli çekerek kayan sesler (meend) yapmayı sağlar, sempatik teller ses halesi verir."
+  },
+  {
+   "id": "sarod",
+   "ad": "Sarod",
+   "en": "Sarod",
+   "aile": "telli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Perdesiz, metal klavyeli Hint sazı; kayan sesleriyle bilinir.",
+   "alt_en": "A fretless Indian lute with a metal fingerboard and gliding tones.",
+   "tanit": "Perdesiz, metal kaplı klavyeli saz; Hindustani müziğinde ragaların kayan seslerini çalmaya uygundur."
+  },
+  {
+   "id": "veena",
+   "ad": "Veena",
+   "en": "Veena",
+   "aile": "telli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Güney Hint (Karnatik) müziğinin büyük gövdeli perdeli sazı.",
+   "alt_en": "The large fretted lute of South Indian (Carnatic) music.",
+   "tanit": "Saraswati veena: Karnatik müziğin en eski çalgılarından; büyük gövde, perdeli uzun sap ve dem telleri."
+  },
+  {
+   "id": "tanpura",
+   "ad": "Tanpura",
+   "en": "Tanpura",
+   "aile": "telli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Hint müziğinde sürekli dem veren, ezgi çalmayan telli.",
+   "alt_en": "Gives the continuous drone in Indian music; it never plays the melody.",
+   "tanit": "Dört telli uzun saplı çalgı; telleri sırayla çekilerek şarkıcıya ve çalgıcılara sürekli bir dem (drone) sağlar."
+  },
+  {
+   "id": "guzheng",
+   "ad": "Guzheng",
+   "en": "Guzheng",
+   "aile": "telli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in 21 telli, kaydırılabilir köprülü kanunu.",
+   "alt_en": "China's 21-string zither with movable bridges.",
+   "tanit": "Çin'in en yaygın geleneksel çalgılarından; sağ el telleri çeker, sol el köprünün öte yanından basarak sesi büker. Pentatonik akortludur."
+  },
+  {
+   "id": "pipa",
+   "ad": "Pipa",
+   "en": "Pipa",
+   "aile": "telli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in armut gövdeli dört telli lavtası; hızlı tremolosuyla ünlü.",
+   "alt_en": "China's pear-shaped four-string lute, famous for fast tremolo.",
+   "tanit": "Dik tutulan dört telli lavta; beş parmakla yapılan hızlı tremolo ve savaş sahnelerini anlatan virtüöz parçalarıyla bilinir."
+  },
+  {
+   "id": "guqin",
+   "ad": "Guqin",
+   "en": "Guqin",
+   "aile": "telli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in yedi telli, perdesiz, binlerce yıllık kanunu.",
+   "alt_en": "China's ancient seven-string fretless zither.",
+   "tanit": "Çin'in en eski telli çalgılarından; alimlerin ve şairlerin sakin, iç dünyaya dönük sazı. Perdesizdir, armonikler ve kaydırmalarla çalınır."
+  },
+  {
+   "id": "yangqin",
+   "ad": "Yangqin",
+   "en": "Yangqin",
+   "aile": "telli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in tokmakla çalınan telli çalgısı.",
+   "alt_en": "China's hammered dulcimer.",
+   "tanit": "Santurun Çin'deki akrabası; bambu tokmaklarla vurulur, hem ezgi hem armoni çalar."
+  },
+  {
+   "id": "shamisen",
+   "ad": "Shamisen",
+   "en": "Shamisen",
+   "aile": "telli",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "JP"
+   ],
+   "alt": "Japonya'nın üç telli, deri kaplı, büyük mızrapla çalınan sazı.",
+   "alt_en": "Japan's three-string skin-covered lute, played with a large plectrum.",
+   "tanit": "Kabuki tiyatrosundan halk müziğine Japonya'nın tanınmış sazı; büyük bachi mızrabıyla hem teli çeker hem deriye vurur."
+  },
+  {
+   "id": "koto",
+   "ad": "Koto",
+   "en": "Koto",
+   "aile": "telli",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "JP"
+   ],
+   "alt": "Japonya'nın 13 telli, oynak köprülü kanunu.",
+   "alt_en": "Japan's 13-string zither with movable bridges.",
+   "tanit": "Yere uzatılarak çalınan uzun kanun; parmak uçlarına takılan mızraplarla çalınır, köprüler kaydırılarak akort edilir."
+  },
+  {
+   "id": "biwa",
+   "ad": "Biwa",
+   "en": "Biwa",
+   "aile": "telli",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "JP"
+   ],
+   "alt": "Japonya'nın hikâye anlatıcılarının armut gövdeli lavtası.",
+   "alt_en": "The pear-shaped lute of Japan's storytellers.",
+   "tanit": "Yüksek perdeli, büyük mızrapla çalınan lavta; tarihte gezgin anlatıcılar destanları biwa eşliğinde söylerdi."
+  },
+  {
+   "id": "gayageum",
+   "ad": "Gayageum",
+   "en": "Gayageum",
+   "aile": "telli",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "KR"
+   ],
+   "alt": "Kore'nin 12 telli, parmakla çekilen kanunu.",
+   "alt_en": "Korea's 12-string zither, plucked with the fingers.",
+   "tanit": "Kore'nin en bilinen geleneksel çalgısı; ipek telleri parmakla çekilir, sol el köprünün öbür yanında basarak titreşim ve kaydırma yapar."
+  },
+  {
+   "id": "dan-bau",
+   "ad": "Đàn bầu",
+   "en": "Đàn bầu",
+   "aile": "telli",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "VN"
+   ],
+   "alt": "Vietnam'ın tek telli sazı; kayan, ağlayan sesler çıkarır.",
+   "alt_en": "Vietnam's one-string zither with crying, sliding tones.",
+   "tanit": "Tek telli çalgı; esnek kol bükülerek perde değiştirilir, ezgiler armoniklerle çalınır."
+  },
+  {
+   "id": "sasando",
+   "ad": "Sasando",
+   "en": "Sasando",
+   "aile": "telli",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "ID"
+   ],
+   "alt": "Endonezya'nın palmiye yaprağı rezonatörlü tüp kanunu.",
+   "alt_en": "Indonesia's tube zither inside a palm-leaf resonator.",
+   "tanit": "Rote adasının çalgısı; bambu bir tüpün çevresindeki teller, yelpaze gibi açılan palmiye yaprağının içinde tınlar."
+  },
+  {
+   "id": "arp",
+   "ad": "Arp",
+   "en": "Harp",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Dik duran, parmakla çekilen çok telli çalgı.",
+   "alt_en": "A tall many-stringed instrument plucked with the fingers.",
+   "tanit": "Dünyanın en eski çalgılarından; konser arpının 47 teli ve yedi pedalı vardır, kelt arpı daha küçüktür."
+  },
+  {
+   "id": "mandolin",
+   "ad": "Mandolin",
+   "en": "Mandolin",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Dört çift telli küçük lavta; İtalyan halk müziğinden bluegrass'a.",
+   "alt_en": "A small lute with four pairs of strings; from Italian folk to bluegrass.",
+   "tanit": "Kemanla aynı akortlu dört çift telli küçük lavta; penayla ve hızlı tremoloyla çalınır.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buzuki",
+   "ad": "Buzuki",
+   "en": "Bouzouki",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "GR"
+   ],
+   "alt": "Yunanistan'ın uzun saplı, metal telli sazı.",
+   "alt_en": "Greece's long-necked, metal-stringed lute.",
+   "tanit": "Rebetiko ve Yunan halk müziğinin sazı; penayla parlak ve hızlı çalınır."
+  },
+  {
+   "id": "balalayka",
+   "ad": "Balalayka",
+   "en": "Balalaika",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "RU"
+   ],
+   "alt": "Rusya'nın üçgen gövdeli üç telli halk sazı.",
+   "alt_en": "Russia's triangular three-string folk lute.",
+   "tanit": "Üçgen gövdesiyle tanınan Rus halk sazı; parmakla hızlı tremolo ve akorlarla çalınır."
+  },
+  {
+   "id": "kantele",
+   "ad": "Kantele",
+   "en": "Kantele",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "FI"
+   ],
+   "alt": "Finlandiya'nın kucakta çalınan ulusal kanunu.",
+   "alt_en": "Finland's national lap zither.",
+   "tanit": "Fin destanı Kalevala'da geçen ulusal çalgı; kucakta tutulup parmaklarla çekilir."
+  },
+  {
+   "id": "cimbalom",
+   "ad": "Simbalom",
+   "en": "Cimbalom",
+   "aile": "telli",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "HU"
+   ],
+   "alt": "Macaristan'ın tokmakla çalınan büyük telli çalgısı.",
+   "alt_en": "Hungary's large hammered dulcimer.",
+   "tanit": "Macar ve Roman müziğinin pedallı büyük telli çalgısı; pamuk sarılı tokmaklarla çalınır."
+  },
+  {
+   "id": "charango",
+   "ad": "Charango",
+   "en": "Charango",
+   "aile": "telli",
+   "bolge": "latin",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "BO",
+    "PE"
+   ],
+   "alt": "And Dağları'nın on telli küçük sazı.",
+   "alt_en": "The ten-string little lute of the Andes.",
+   "tanit": "Bolivya ve Peru'nun küçük sazı; beş çift teli parlak ve hızlı akorlarla çalınır."
+  },
+  {
+   "id": "cuatro",
+   "ad": "Cuatro",
+   "en": "Cuatro",
+   "aile": "telli",
+   "bolge": "latin",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "VE",
+    "PR"
+   ],
+   "alt": "Venezuela'nın dört telli küçük gitarı.",
+   "alt_en": "Venezuela's four-string little guitar.",
+   "tanit": "Venezuela müziğinin ritim sazı; ukuleleye benzer ama farklı akortludur."
+  },
+  {
+   "id": "cavaquinho",
+   "ad": "Cavaquinho",
+   "en": "Cavaquinho",
+   "aile": "telli",
+   "bolge": "latin",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "BR",
+    "PT"
+   ],
+   "alt": "Brezilya'nın samba ve choro müziğindeki dört telli küçük sazı.",
+   "alt_en": "Brazil's four-string little guitar of samba and choro.",
+   "tanit": "Portekiz kökenli küçük gitar; Brezilya'da sambanın ritim akorlarını ve choro ezgilerini çalar."
+  },
+  {
+   "id": "tres",
+   "ad": "Tres",
+   "en": "Tres",
+   "aile": "telli",
+   "bolge": "latin",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "CU"
+   ],
+   "alt": "Küba'nın üç çift telli gitarı; son müziğinin sesi.",
+   "alt_en": "Cuba's guitar with three pairs of strings; the voice of son.",
+   "tanit": "Küba son müziğinin ayırt edici sazı; üç çift teli parlak ve ritmik ezgiler çalar."
+  },
+  {
+   "id": "berimbau",
+   "ad": "Berimbau",
+   "en": "Berimbau",
+   "aile": "telli",
+   "bolge": "latin",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "BR"
+   ],
+   "alt": "Brezilya'nın tek telli müzik yayı; capoeira'nın ritmini verir.",
+   "alt_en": "Brazil's one-string musical bow that drives capoeira.",
+   "tanit": "Su kabağı rezonatörlü tek telli yay; tel çubukla vurulur, bir taşla perde değiştirilir."
+  },
+  {
+   "id": "kora",
+   "ad": "Kora",
+   "en": "Kora",
+   "aile": "telli",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "ML",
+    "SN",
+    "GM",
+    "GN"
+   ],
+   "alt": "Batı Afrika griotlarının 21 telli kabak gövdeli arp-lavtası.",
+   "alt_en": "The 21-string gourd harp-lute of West African griots.",
+   "tanit": "Mali, Senegal ve Gambiya'nın anlatıcı müzisyenlerinin (griot) çalgısı; iki elin başparmak ve işaret parmağıyla çalınır."
+  },
+  {
+   "id": "ngoni",
+   "ad": "Ngoni",
+   "en": "Ngoni",
+   "aile": "telli",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "ML"
+   ],
+   "alt": "Batı Afrika'nın deri kaplı, kayık gövdeli lavtası.",
+   "alt_en": "West Africa's skin-covered, boat-shaped lute.",
+   "tanit": "Malili müzisyenlerin sazı; blues'un Afrika'daki akrabalarından sayılır."
+  },
+  {
+   "id": "krar",
+   "ad": "Krar",
+   "en": "Krar",
+   "aile": "telli",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "ET",
+    "ER"
+   ],
+   "alt": "Etiyopya'nın beş ya da altı telli lir çalgısı.",
+   "alt_en": "Ethiopia's five- or six-string lyre.",
+   "tanit": "Etiyopya ve Eritre'nin lir biçimli çalgısı; şarkılara eşlik etmek için çekilir ya da penayla çalınır."
+  },
+  {
+   "id": "banjo",
+   "ad": "Banjo",
+   "en": "Banjo",
+   "aile": "telli",
+   "bolge": "kuzey-amerika",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Deri kapaklı gövdeli, parlak sesli; bluegrass ve folkun sesi.",
+   "alt_en": "Skin-topped and bright; the sound of bluegrass and folk.",
+   "tanit": "Afrika kökenli çalgılardan ABD'de gelişti; beş telli banjo parmak mızraplarıyla hızlı \"roll\" desenleriyle çalınır.",
+   "akortlar": [
+    {
+     "id": "acik-sol",
+     "ad": "Açık Sol (5 tel)",
+     "en": "Open G (5-string)",
+     "teller": [
+      "G4",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keman",
+   "ad": "Keman",
+   "en": "Violin",
+   "aile": "yayli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tam",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Orkestranın en tiz yaylısı; klasikten halk müziğine, Türk müziğinden caza.",
+   "alt_en": "The highest bowed string; from classical to folk, Turkish music to jazz.",
+   "tanit": "17. yüzyılda İtalya'da bugünkü hâlini aldı; perdesizdir, sesler kulakla ve parmak yeriyle bulunur. Türk müziğinde de çok yaygındır.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viyola",
+   "ad": "Viyola",
+   "en": "Viola",
+   "aile": "yayli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Kemandan biraz büyük, daha sıcak ve koyu sesli yaylı.",
+   "alt_en": "A little larger than the violin, with a warmer, darker voice.",
+   "tanit": "Kemanla aynı tutulur ama beşli aralık daha pes akortludur; alto anahtarıyla okunur.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "C3",
+      "G3",
+      "D4",
+      "A4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cello",
+   "ad": "Çello",
+   "en": "Cello",
+   "aile": "yayli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Dizlerin arasında çalınan, insan sesine en yakın yaylı.",
+   "alt_en": "Played between the knees; the bowed string closest to the human voice.",
+   "tanit": "Oturarak, ucundaki demirle yere dayanarak çalınır; geniş ses alanı insan sesine benzetilir.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "C2",
+      "G2",
+      "D3",
+      "A3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kontrbas",
+   "ad": "Kontrbas",
+   "en": "Double bass",
+   "aile": "yayli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Orkestranın ve cazın en kalın yaylısı.",
+   "alt_en": "The deepest bowed string of the orchestra and jazz.",
+   "tanit": "Ayakta ya da yüksek tabureyle çalınır; cazda parmakla çekilir (pizzicato), orkestrada yayla çalınır.",
+   "akortlar": [
+    {
+     "id": "standart",
+     "ad": "Standart",
+     "en": "Standard",
+     "teller": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kemence",
+   "ad": "Karadeniz kemençesi",
+   "en": "Black Sea kemenche",
+   "aile": "yayli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Karadeniz'in üç telli, dizde dik tutulan yaylısı; horon ezgileri.",
+   "alt_en": "The Black Sea's upright three-string fiddle; the tunes of the horon dance.",
+   "tanit": "Dar ve uzun gövdeli, üç telli yaylı; teller çoğunlukla ikişer ikişer birlikte çalınır, hızlı horon ezgileriyle bilinir."
+  },
+  {
+   "id": "klasik-kemence",
+   "ad": "Klasik kemençe",
+   "en": "Classical kemenche",
+   "aile": "yayli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Armut gövdeli, üç telli; Klasik Türk müziğinin incelikli yaylısı.",
+   "alt_en": "Pear-shaped with three strings; the refined fiddle of Turkish classical music.",
+   "tanit": "Armudi kemençe: tırnaklarla telin yanından dokunularak perdesiz çalınır, makamların ince seslerini verir."
+  },
+  {
+   "id": "kabak-kemane",
+   "ad": "Kabak kemane",
+   "en": "Kabak kemane",
+   "aile": "yayli",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Su kabağı gövdeli Anadolu halk yaylısı.",
+   "alt_en": "An Anatolian folk fiddle with a gourd body.",
+   "tanit": "Gövdesi su kabağından yapılan, dizde dik tutulan halk yaylısı; Türkmen ve Yörük ezgileriyle bilinir."
+  },
+  {
+   "id": "kamancheh",
+   "ad": "Kamança",
+   "en": "Kamancheh",
+   "aile": "yayli",
+   "bolge": "iran",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IR",
+    "AZ",
+    "AM"
+   ],
+   "alt": "İran ve Kafkasya'nın dikey tutulan, uzun saplı yaylısı.",
+   "alt_en": "The upright spike fiddle of Iran and the Caucasus.",
+   "tanit": "Küçük yuvarlak deri kapaklı gövde ve ucundaki demir çubukla dik tutulur; çalarken çalgı döndürülerek tel değiştirilir."
+  },
+  {
+   "id": "rebap",
+   "ad": "Rebap",
+   "en": "Rebab",
+   "aile": "yayli",
+   "bolge": "arap",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "EG",
+    "JO",
+    "SA"
+   ],
+   "alt": "Arap dünyasının eski yaylı çalgısı.",
+   "alt_en": "An ancient bowed instrument of the Arab world.",
+   "tanit": "Pek çok yaylının atası sayılan çalgı; Bedevi şiirine tek telli rebap eşlik eder."
+  },
+  {
+   "id": "sarangi",
+   "ad": "Sarangi",
+   "en": "Sarangi",
+   "aile": "yayli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IN",
+    "PK"
+   ],
+   "alt": "Kuzey Hindistan'ın insan sesini taklit eden yaylısı.",
+   "alt_en": "North India's bowed instrument that imitates the human voice.",
+   "tanit": "Parmakların tırnak dibiyle telin yanından dokunarak çalınır; onlarca sempatik teliyle şan müziğine eşlik eder."
+  },
+  {
+   "id": "erhu",
+   "ad": "Erhu",
+   "en": "Erhu",
+   "aile": "yayli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in iki telli, yayı teller arasında geçen yaylısı.",
+   "alt_en": "China's two-string fiddle with the bow between the strings.",
+   "tanit": "Piton derisi kaplı küçük gövdeli iki telli yaylı; yay iki telin arasından geçer, ses insanın şarkı söylemesine benzer."
+  },
+  {
+   "id": "haegeum",
+   "ad": "Haegeum",
+   "en": "Haegeum",
+   "aile": "yayli",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "KR"
+   ],
+   "alt": "Kore'nin iki telli dikey yaylısı.",
+   "alt_en": "Korea's two-string upright fiddle.",
+   "tanit": "Erhuya benzer iki telli yaylı; telleri klavyeye değil havada basılarak çalınır."
+  },
+  {
+   "id": "masenqo",
+   "ad": "Masenqo",
+   "en": "Masenqo",
+   "aile": "yayli",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "ET"
+   ],
+   "alt": "Etiyopya'nın tek telli, elmas gövdeli yaylısı.",
+   "alt_en": "Ethiopia's one-string diamond-bodied fiddle.",
+   "tanit": "Etiyopyalı azmari şarkıcıların tek telli yaylısı; şarkıya eşlik eder ve yorum yapar gibi çalınır."
+  },
+  {
+   "id": "piyano",
+   "ad": "Piyano",
+   "en": "Piano",
+   "aile": "klavyeli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tam",
+   "dinleme": "cok",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "88 tuş; hem ezgi hem armoni, bütün müziklerin ortak dili.",
+   "alt_en": "88 keys; melody and harmony together, the shared language of all music.",
+   "tanit": "18. yüzyılda İtalya'da icat edildi; tuşa basınca keçeli bir çekiç teli vurur. Dijital piyano ve klavye de aynı tuş düzenini kullanır."
+  },
+  {
+   "id": "org",
+   "ad": "Org",
+   "en": "Organ",
+   "aile": "klavyeli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Borulardan ya da elektronik devrelerden ses veren pedallı klavyeli.",
+   "alt_en": "A keyboard with pipes or electronics and a pedalboard.",
+   "tanit": "Kilise orgu borulara hava göndererek, elektronik org devrelerle ses verir; ayak pedallarıyla bas çalınır."
+  },
+  {
+   "id": "klavsen",
+   "ad": "Klavsen",
+   "en": "Harpsichord",
+   "aile": "klavyeli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Telleri çekilerek çalınan Barok dönemin klavyelisi.",
+   "alt_en": "The Baroque keyboard whose strings are plucked.",
+   "tanit": "Piyanodan önceki dönemin klavyelisi; tuşa basınca bir mızrap teli çeker, ses gücü değişmez."
+  },
+  {
+   "id": "akordeon",
+   "ad": "Akordeon",
+   "en": "Accordion",
+   "aile": "kamisli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "cok",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Körükle havalanan serbest kamışlı; tango, musette ve halk müziği.",
+   "alt_en": "A bellows-driven free reed; tango, musette and folk.",
+   "tanit": "Sağ elde klavye ya da düğmeler, sol elde bas ve akor düğmeleri; körük açılıp kapandıkça kamışlar titreşir."
+  },
+  {
+   "id": "armonyum",
+   "ad": "Armonyum",
+   "en": "Harmonium",
+   "aile": "kamisli",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "IN",
+    "PK"
+   ],
+   "alt": "Körüğü elle basılan küçük klavyeli; Hint ve Pakistan müziğinde yaygın.",
+   "alt_en": "A small hand-pumped keyboard, widespread in Indian and Pakistani music.",
+   "tanit": "Bir elle körük basılırken öbür elle çalınan serbest kamışlı klavye; ilahiler ve kavvali müziği eşliğinde."
+  },
+  {
+   "id": "bandoneon",
+   "ad": "Bandoneon",
+   "en": "Bandoneon",
+   "aile": "kamisli",
+   "bolge": "latin",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "AR",
+    "UY"
+   ],
+   "alt": "Düğmeli, körüklü; Arjantin tangosunun ruhu.",
+   "alt_en": "Button keys and bellows; the soul of Argentine tango.",
+   "tanit": "Almanya'da yapıldı, Buenos Aires'te tangonun sesi oldu; aynı düğme körük açılırken ve kapanırken farklı ses verir."
+  },
+  {
+   "id": "mizika",
+   "ad": "Mızıka",
+   "en": "Harmonica",
+   "aile": "kamisli",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz",
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Cebe sığan serbest kamışlı; blues ve folkun sesi.",
+   "alt_en": "A pocket-sized free reed; the sound of blues and folk.",
+   "tanit": "Üflerken ve çekerken farklı ses veren kamışlar; 10 delikli diatonik mızıka blues ve folkta en yaygın olanı."
+  },
+  {
+   "id": "hulusi",
+   "ad": "Hulusi",
+   "en": "Hulusi",
+   "aile": "kamisli",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz"
+   ],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in su kabağı hazneli serbest kamışlı flütü; yumuşak sesli ve kolay.",
+   "alt_en": "China's gourd free-reed pipe; mellow and easy.",
+   "tanit": "Yunnan'ın çalgısı; su kabağı hazneye takılı bambu borularda serbest kamış titreşir, ses yumuşak ve kesintisizdir."
+  },
+  {
+   "id": "khaen",
+   "ad": "Khaen",
+   "en": "Khaen",
+   "aile": "kamisli",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "LA",
+    "TH"
+   ],
+   "alt": "Laos ve Tayland'ın bambu borulu ağız orgu.",
+   "alt_en": "The bamboo mouth organ of Laos and Thailand.",
+   "tanit": "İki sıra bambu borunun her birinde metal serbest kamış vardır; üflerken ve çekerken akorlar çalınır."
+  },
+  {
+   "id": "flut",
+   "ad": "Flüt",
+   "en": "Flute",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Yan tutulan, kamışsız üflemeli; orkestranın parlak sesi.",
+   "alt_en": "Held sideways with no reed; the bright voice of the orchestra.",
+   "tanit": "Metal yapılmasına rağmen tahta üflemeliler ailesindendir; dudakla yan delikten üflenir."
+  },
+  {
+   "id": "blok-flut",
+   "ad": "Blok flüt",
+   "en": "Recorder",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz",
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Düz tutulan, kolay ses veren okul flütü; ucuz ve hafif.",
+   "alt_en": "Held straight; the easy, cheap and light school flute.",
+   "tanit": "Ağızlığı sesi kendisi oluşturur; Rönesans ve Barok müziğinin de ciddi çalgısıdır."
+  },
+  {
+   "id": "klarnet",
+   "ad": "Klarnet",
+   "en": "Clarinet",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Tek kamışlı; klasik, caz ve Roman müziğinin sesi.",
+   "alt_en": "Single reed; the sound of classical, jazz and Romani music.",
+   "tanit": "Tek kamışlı silindirik borulu üflemeli; Türkiye'de Sol klarnet Roman ve fasıl müziğinin yıldızıdır."
+  },
+  {
+   "id": "saksafon",
+   "ad": "Saksafon",
+   "en": "Saxophone",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Metal gövdeli ama tek kamışlı; cazın simgesi.",
+   "alt_en": "Metal body but a single reed; the icon of jazz.",
+   "tanit": "1840'larda Belçikalı Adolphe Sax icat etti; alto ve tenor saksafon en yaygın olanlarıdır."
+  },
+  {
+   "id": "obua",
+   "ad": "Obua",
+   "en": "Oboe",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Çift kamışlı, şarkı söyler gibi sesli.",
+   "alt_en": "Double reed with a singing voice.",
+   "tanit": "Orkestra akordunu La sesiyle veren çalgı; çift kamışı çalgıcı kendisi hazırlar."
+  },
+  {
+   "id": "fagot",
+   "ad": "Fagot",
+   "en": "Bassoon",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Orkestranın kalın sesli çift kamışlısı.",
+   "alt_en": "The orchestra's deep double reed.",
+   "tanit": "Uzun borusu ikiye katlanmış çift kamışlı; hem esprili hem hüzünlü sesler çıkarır."
+  },
+  {
+   "id": "ney",
+   "ad": "Ney",
+   "en": "Ney",
+   "aile": "tahta",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "IR",
+    "EG"
+   ],
+   "alt": "Kamıştan yapılan; Mevlevi ve Klasik Türk müziğinin üfleme sazı.",
+   "alt_en": "Made of reed cane; the end-blown flute of Mevlevi and Turkish classical music.",
+   "tanit": "Kamıştan yapılan, uçtan üflenen flüt; ses çıkarmak sabır ister, nefesin incelikleriyle makamları dile getirir."
+  },
+  {
+   "id": "kaval",
+   "ad": "Kaval",
+   "en": "Kaval",
+   "aile": "tahta",
+   "bolge": "anadolu",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "BG",
+    "MK"
+   ],
+   "alt": "Çobanların iki ucu açık uzun flütü.",
+   "alt_en": "The shepherd's long open-ended flute.",
+   "tanit": "Anadolu ve Balkanlar'ın uçtan üflenen uzun flütü; dairesel nefesle uzun ezgiler çalınır."
+  },
+  {
+   "id": "zurna",
+   "ad": "Zurna",
+   "en": "Zurna",
+   "aile": "tahta",
+   "bolge": "anadolu",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Çift kamışlı; davulla düğünlerin gür sesi.",
+   "alt_en": "Double reed; the loud voice of weddings with the drum.",
+   "tanit": "Konik borulu çift kamışlı üflemeli; açık havada davulla birlikte çalınır, dairesel nefes kullanılır."
+  },
+  {
+   "id": "tulum",
+   "ad": "Tulum",
+   "en": "Tulum",
+   "aile": "tahta",
+   "bolge": "anadolu",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "GE"
+   ],
+   "alt": "Karadeniz'in keçi derisi tulumlu gaydası.",
+   "alt_en": "The Black Sea bagpipe with a goatskin bag.",
+   "tanit": "Doğu Karadeniz'in demsiz gaydası; iki paralel borusu tulumdaki havayla sürekli çalar."
+  },
+  {
+   "id": "duduk",
+   "ad": "Duduk",
+   "en": "Duduk",
+   "aile": "tahta",
+   "bolge": "anadolu",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "AM",
+    "AZ",
+    "GE"
+   ],
+   "alt": "Kayısı ağacından çift kamışlı; hüzünlü sesiyle Kafkasya'nın sembolü.",
+   "alt_en": "Apricot wood and a wide double reed; the mournful voice of the Caucasus.",
+   "tanit": "Büyük çift kamışlı kısa flüt; ikinci bir duduk sürekli dem tutar. Ermeni duduğu UNESCO listesindedir."
+  },
+  {
+   "id": "mizmar",
+   "ad": "Mizmar",
+   "en": "Mizmar",
+   "aile": "tahta",
+   "bolge": "arap",
+   "sistem": "makam",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "EG"
+   ],
+   "alt": "Arap dünyasının zurnaya benzeyen çift kamışlısı.",
+   "alt_en": "The Arab world's zurna-like double reed.",
+   "tanit": "Mısır halk müziği ve düğünlerinde çalınan gür sesli çift kamışlı üflemeli."
+  },
+  {
+   "id": "bansuri",
+   "ad": "Bansuri",
+   "en": "Bansuri",
+   "aile": "tahta",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Kuzey Hindistan'ın bambu yan flütü.",
+   "alt_en": "North India's bamboo transverse flute.",
+   "tanit": "Krişna'nın flütü olarak bilinir; kayan sesler ve süslemelerle ragalar çalınır."
+  },
+  {
+   "id": "shehnai",
+   "ad": "Shehnai",
+   "en": "Shehnai",
+   "aile": "tahta",
+   "bolge": "guney-asya",
+   "sistem": "raga",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Hindistan'ın düğün ve tören çift kamışlısı.",
+   "alt_en": "India's double reed for weddings and ceremonies.",
+   "tanit": "Zurnanın akrabası çift kamışlı; Kuzey Hindistan'da uğur getirdiğine inanılan sesiyle törenlerde çalınır."
+  },
+  {
+   "id": "dizi",
+   "ad": "Dizi",
+   "en": "Dizi",
+   "aile": "tahta",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in zar kaplı delikli bambu yan flütü.",
+   "alt_en": "China's bamboo flute with a buzzing membrane hole.",
+   "tanit": "Bir deliği ince bir zarla kaplıdır; bu zar sese parlak, vızıltılı bir renk verir."
+  },
+  {
+   "id": "suona",
+   "ad": "Suona",
+   "en": "Suona",
+   "aile": "tahta",
+   "bolge": "cin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "CN"
+   ],
+   "alt": "Çin'in gür sesli çift kamışlısı.",
+   "alt_en": "China's loud double reed.",
+   "tanit": "Zurnanın Çin'deki akrabası; düğün ve cenaze törenlerinde açık havada çalınır."
+  },
+  {
+   "id": "shakuhachi",
+   "ad": "Shakuhachi",
+   "en": "Shakuhachi",
+   "aile": "tahta",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "JP"
+   ],
+   "alt": "Japonya'nın uçtan üflenen bambu flütü.",
+   "alt_en": "Japan's end-blown bamboo flute.",
+   "tanit": "Zen rahiplerinin meditasyon çalgısı; beş delikle ve baş hareketleriyle ince sesler bulunur."
+  },
+  {
+   "id": "daegeum",
+   "ad": "Daegeum",
+   "en": "Daegeum",
+   "aile": "tahta",
+   "bolge": "japonya-kore",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "KR"
+   ],
+   "alt": "Kore'nin zar delikli büyük bambu flütü.",
+   "alt_en": "Korea's large bamboo flute with a buzzing membrane.",
+   "tanit": "Kore saray ve halk müziğinin büyük yan flütü; zar deliği sese canlı bir titreşim katar."
+  },
+  {
+   "id": "gayda",
+   "ad": "İskoç gaydası",
+   "en": "Bagpipes",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "GB"
+   ],
+   "alt": "İskoçya'nın tulumlu, dem borulu gaydası.",
+   "alt_en": "Scotland's bagpipe with drones.",
+   "tanit": "Tulumdaki hava ezgi borusunu ve üç dem borusunu sürekli çalar; dokuz notalık ezgilerle çalınır."
+  },
+  {
+   "id": "tin-whistle",
+   "ad": "Tin whistle",
+   "en": "Tin whistle",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz"
+   ],
+   "ulke": [
+    "IE"
+   ],
+   "alt": "İrlanda'nın altı delikli ucuz metal düdüğü.",
+   "alt_en": "Ireland's cheap six-hole whistle.",
+   "tanit": "İrlanda halk müziğinin cebe sığan düdüğü; blok flüt gibi kolay ses verir."
+  },
+  {
+   "id": "quena",
+   "ad": "Quena",
+   "en": "Quena",
+   "aile": "tahta",
+   "bolge": "latin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "PE",
+    "BO"
+   ],
+   "alt": "And Dağları'nın uçtan üflenen kamış flütü.",
+   "alt_en": "The end-blown cane flute of the Andes.",
+   "tanit": "Ağızlığı çentikli uçtan üflenen flüt; And müziğinin hüzünlü ezgilerini çalar."
+  },
+  {
+   "id": "zampona",
+   "ad": "Zampoña",
+   "en": "Pan flute",
+   "aile": "tahta",
+   "bolge": "latin",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "PE",
+    "BO"
+   ],
+   "alt": "And Dağları'nın sıra sıra borulu pan flütü.",
+   "alt_en": "The Andean pan pipes.",
+   "tanit": "Farklı uzunlukta kamış borular yan yana bağlanır; iki sıra boru iki çalgıcı arasında bölüşülerek de çalınır."
+  },
+  {
+   "id": "okarina",
+   "ad": "Okarina",
+   "en": "Ocarina",
+   "aile": "tahta",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz",
+    "yukselen"
+   ],
+   "ulke": [],
+   "alt": "Kil ya da plastikten kapalı hazneli küçük flüt; ucuz ve kolay.",
+   "alt_en": "A small vessel flute of clay or plastic; cheap and easy.",
+   "tanit": "19. yüzyılda İtalya'da bugünkü hâlini aldı; parmak delikleriyle bir oktav kadar ses verir, öğrenmesi kolaydır."
+  },
+  {
+   "id": "didgeridoo",
+   "ad": "Didgeridoo",
+   "en": "Didgeridoo",
+   "aile": "tahta",
+   "bolge": "kuzey-amerika",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "AU"
+   ],
+   "alt": "Avustralya Aborjinlerinin dairesel nefesle çalınan uzun borusu.",
+   "alt_en": "The Aboriginal Australian drone pipe played with circular breathing.",
+   "tanit": "Termitlerin oyduğu okaliptüs dalından yapılır; dudak titreşimiyle sürekli dem ve ritmik sesler çıkarılır."
+  },
+  {
+   "id": "yerli-flutu",
+   "ad": "Kuzey Amerika yerli flütü",
+   "en": "Native American flute",
+   "aile": "tahta",
+   "bolge": "kuzey-amerika",
+   "sistem": "pentatonik",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz"
+   ],
+   "ulke": [
+    "US"
+   ],
+   "alt": "İki hazneli, kolay ses veren ahşap flüt.",
+   "alt_en": "A two-chamber wooden flute that sounds easily.",
+   "tanit": "Hava önce bir hazneye üflenir, bir blokun altından ses hazesine geçer; pentatonik akortludur ve kolay ses verir."
+  },
+  {
+   "id": "trompet",
+   "ad": "Trompet",
+   "en": "Trumpet",
+   "aile": "bakir",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Üç pistonlu, parlak ve güçlü; cazdan bandoya.",
+   "alt_en": "Three valves, bright and strong; from jazz to marching band.",
+   "tanit": "Dudakların ağızlıkta titreşmesiyle ses verir; pistonlar boru uzunluğunu değiştirir."
+  },
+  {
+   "id": "trombon",
+   "ad": "Trombon",
+   "en": "Trombone",
+   "aile": "bakir",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Sürgülü bakır; kayan sesleri ve caz big band'leriyle.",
+   "alt_en": "The slide brass; glissandos and jazz big bands.",
+   "tanit": "Pistonsuz; sürgü ileri geri itilerek perde değiştirilir."
+  },
+  {
+   "id": "korno",
+   "ad": "Korno",
+   "en": "French horn",
+   "aile": "bakir",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Kıvrık borulu, yumuşak ve sıcak sesli orkestra bakırı.",
+   "alt_en": "The coiled orchestral brass with a warm, soft tone.",
+   "tanit": "Yaklaşık dört metrelik kıvrık boru; sağ el kalağın içinde durarak sesi biçimlendirir."
+  },
+  {
+   "id": "tuba",
+   "ad": "Tuba",
+   "en": "Tuba",
+   "aile": "bakir",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Bakırların en kalını.",
+   "alt_en": "The deepest brass.",
+   "tanit": "Bando ve orkestranın bas çalgısı; büyük ağızlığı ve geniş borusuyla derin sesler verir."
+  },
+  {
+   "id": "bateri",
+   "ad": "Bateri",
+   "en": "Drum kit",
+   "aile": "davul",
+   "bolge": "kuzey-amerika",
+   "sistem": "ritim",
+   "katman": "baslangic",
+   "dinleme": "vurmali",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Davul seti; pop, rock ve cazın ritim motoru.",
+   "alt_en": "The drum kit; the rhythm engine of pop, rock and jazz.",
+   "tanit": "20. yüzyıl başında ABD'de tek kişinin çaldığı set olarak doğdu: bas davul, trampet, tomlar ve ziller."
+  },
+  {
+   "id": "darbuka",
+   "ad": "Darbuka",
+   "en": "Darbuka",
+   "aile": "davul",
+   "bolge": "anadolu",
+   "sistem": "ritim",
+   "katman": "baslangic",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "EG",
+    "MA"
+   ],
+   "alt": "Kadeh biçimli tek yüzlü; düm ve tek vuruşlarıyla Orta Doğu ritimleri.",
+   "alt_en": "The goblet drum; Middle Eastern rhythms in dum and tek.",
+   "tanit": "Ortadaki \"düm\" (kalın) ve kenardaki \"tek\" (ince) vuruşlarla usuller çalınır; Roman havası, çiftetelli, maksum gibi."
+  },
+  {
+   "id": "davul",
+   "ad": "Davul",
+   "en": "Davul",
+   "aile": "davul",
+   "bolge": "anadolu",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Anadolu'nun tokmak ve çubukla çalınan büyük davulu.",
+   "alt_en": "Anatolia's big drum, played with a beater and a thin stick.",
+   "tanit": "İki yüzlü büyük davul; bir yüzüne kalın tokmakla, öbürüne ince çubukla (çırpı) vurulur, zurnayla birlikte çalınır."
+  },
+  {
+   "id": "bendir",
+   "ad": "Bendir",
+   "en": "Bendir",
+   "aile": "davul",
+   "bolge": "anadolu",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "TR",
+    "MA",
+    "DZ"
+   ],
+   "alt": "Çerçeve davul; Anadolu ve Kuzey Afrika'nın tasavvuf ritmi.",
+   "alt_en": "A frame drum; the Sufi rhythm of Anatolia and North Africa.",
+   "tanit": "Büyük çerçeve davul; Kuzey Afrika türünde derinin altındaki teller vızıltılı bir ses katar."
+  },
+  {
+   "id": "kudum",
+   "ad": "Kudüm",
+   "en": "Kudüm",
+   "aile": "davul",
+   "bolge": "anadolu",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Mevlevi müziğinin çift küçük davulu.",
+   "alt_en": "The pair of small kettledrums of Mevlevi music.",
+   "tanit": "Bakır gövdeli iki küçük davul; Klasik Türk müziğinde usulü (ritim kalıbını) tutar."
+  },
+  {
+   "id": "def",
+   "ad": "Def (tef)",
+   "en": "Def (tambourine)",
+   "aile": "davul",
+   "bolge": "anadolu",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "TR"
+   ],
+   "alt": "Zilli çerçeve davul.",
+   "alt_en": "A frame drum with jingles.",
+   "tanit": "Çerçevesine küçük ziller takılı çerçeve davul; halk ve sanat müziğinde ritim tutar."
+  },
+  {
+   "id": "riq",
+   "ad": "Rık",
+   "en": "Riq",
+   "aile": "davul",
+   "bolge": "arap",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "EG",
+    "SY",
+    "LB"
+   ],
+   "alt": "Arap klasik müziğinin zilli küçük çerçeve davulu.",
+   "alt_en": "The small jingled frame drum of Arabic classical music.",
+   "tanit": "Balık derisi kaplı küçük çerçeve davul; parmaklarla incelikli vuruşlar ve zil sesleriyle çalınır."
+  },
+  {
+   "id": "daf",
+   "ad": "Daf",
+   "en": "Daf",
+   "aile": "davul",
+   "bolge": "iran",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "IR",
+    "IQ"
+   ],
+   "alt": "İran ve Kürt müziğinin halkalı büyük çerçeve davulu.",
+   "alt_en": "The large ringed frame drum of Iranian and Kurdish music.",
+   "tanit": "İç tarafında metal halkalar olan büyük çerçeve davul; güçlü ve ritmik vuruşlarla çalınır."
+  },
+  {
+   "id": "tombak",
+   "ad": "Tombak",
+   "en": "Tombak",
+   "aile": "davul",
+   "bolge": "iran",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "IR"
+   ],
+   "alt": "İran'ın kadeh biçimli ahşap davulu.",
+   "alt_en": "Iran's goblet drum carved from wood.",
+   "tanit": "Zarb da denir; parmak ve avuçla çok çeşitli ve hızlı vuruşlar yapılır."
+  },
+  {
+   "id": "tabla",
+   "ad": "Tabla",
+   "en": "Tabla",
+   "aile": "davul",
+   "bolge": "guney-asya",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [
+    "IN",
+    "PK"
+   ],
+   "alt": "Kuzey Hindistan'ın iki parçalı akortlu davulu.",
+   "alt_en": "North India's tuned pair of hand drums.",
+   "tanit": "Sağdaki küçük davul akortludur, soldaki büyük davulda avuçla ses bükülür; vuruşlar hece adlarıyla (bol) öğrenilir."
+  },
+  {
+   "id": "mridangam",
+   "ad": "Mridangam",
+   "en": "Mridangam",
+   "aile": "davul",
+   "bolge": "guney-asya",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "IN"
+   ],
+   "alt": "Güney Hindistan'ın iki yüzlü fıçı davulu.",
+   "alt_en": "South India's double-headed barrel drum.",
+   "tanit": "Karnatik müziğin ana davulu; iki yüzüyle hem kalın hem akortlu ince sesler verir."
+  },
+  {
+   "id": "dholak",
+   "ad": "Dholak",
+   "en": "Dholak",
+   "aile": "davul",
+   "bolge": "guney-asya",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "IN",
+    "PK"
+   ],
+   "alt": "Hint ve Pakistan halk müziğinin iki yüzlü davulu.",
+   "alt_en": "The double-headed folk drum of India and Pakistan.",
+   "tanit": "Düğün ve halk şarkılarının davulu; iki eliyle çalınır."
+  },
+  {
+   "id": "taiko",
+   "ad": "Taiko",
+   "en": "Taiko",
+   "aile": "davul",
+   "bolge": "japonya-kore",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "JP"
+   ],
+   "alt": "Japonya'nın güçlü, bagetle çalınan büyük davulları.",
+   "alt_en": "Japan's powerful big drums played with sticks.",
+   "tanit": "Ağır bagetlerle vurulan büyük davullar; topluluk hâlinde, koreografiyle çalınır."
+  },
+  {
+   "id": "janggu",
+   "ad": "Janggu",
+   "en": "Janggu",
+   "aile": "davul",
+   "bolge": "japonya-kore",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "KR"
+   ],
+   "alt": "Kore'nin kum saati biçimli iki yüzlü davulu.",
+   "alt_en": "Korea's hourglass-shaped double drum.",
+   "tanit": "İki yüzü farklı ses verir; bir yüzü bambu çubukla, öbürü elle ya da tokmakla çalınır."
+  },
+  {
+   "id": "djembe",
+   "ad": "Djembe",
+   "en": "Djembe",
+   "aile": "davul",
+   "bolge": "afrika",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [
+    "ML",
+    "GN",
+    "SN"
+   ],
+   "alt": "Batı Afrika'nın elle çalınan kadeh davulu.",
+   "alt_en": "West Africa's hand-played goblet drum.",
+   "tanit": "Keçi derisi kaplı kadeh davul; bas, açık ve tokat vuruşlarıyla üç ana ses verir."
+  },
+  {
+   "id": "konusan-davul",
+   "ad": "Konuşan davul",
+   "en": "Talking drum",
+   "aile": "davul",
+   "bolge": "afrika",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "NG",
+    "GH"
+   ],
+   "alt": "Gergisi sıkılarak perdesi değişen Batı Afrika davulu.",
+   "alt_en": "West Africa's drum whose pitch changes as you squeeze it.",
+   "tanit": "Kum saati biçimli davul koltuk altında tutulur; gergi ipleri sıkıldıkça perde yükselir ve konuşmanın tonlarını taklit eder."
+  },
+  {
+   "id": "udu",
+   "ad": "Udu",
+   "en": "Udu",
+   "aile": "davul",
+   "bolge": "afrika",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "NG"
+   ],
+   "alt": "Nijerya'nın kilden delikli testi davulu.",
+   "alt_en": "Nigeria's clay pot drum with a side hole.",
+   "tanit": "Kilden yapılmış testi; delik avuçla kapatılıp açılarak derin, sulu sesler çıkarılır."
+  },
+  {
+   "id": "bodhran",
+   "ad": "Bodhrán",
+   "en": "Bodhrán",
+   "aile": "davul",
+   "bolge": "avrupa",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "IE"
+   ],
+   "alt": "İrlanda'nın çift başlı tokmakla çalınan çerçeve davulu.",
+   "alt_en": "Ireland's frame drum played with a double-ended beater.",
+   "tanit": "İrlanda halk müziğinin davulu; sol el derinin arkasından basarak perdeyi değiştirir."
+  },
+  {
+   "id": "cajon",
+   "ad": "Cajón",
+   "en": "Cajón",
+   "aile": "davul",
+   "bolge": "latin",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [
+    "ucuz"
+   ],
+   "ulke": [
+    "PE"
+   ],
+   "alt": "Üstüne oturulup çalınan kutu davul; akustik gruplarda bateri yerine.",
+   "alt_en": "A box drum you sit on; the acoustic band's drum kit.",
+   "tanit": "Peru kökenli tahta kutu; ön yüzünün ortası bas, kenarı tiz ses verir. Flamenkoda da yaygındır."
+  },
+  {
+   "id": "bongo",
+   "ad": "Bongo",
+   "en": "Bongos",
+   "aile": "davul",
+   "bolge": "latin",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "CU"
+   ],
+   "alt": "Küba'nın birbirine bağlı iki küçük davulu.",
+   "alt_en": "Cuba's pair of small joined drums.",
+   "tanit": "Dizlerin arasında tutulur; parmaklarla hızlı ve parlak ritimler çalınır."
+  },
+  {
+   "id": "konga",
+   "ad": "Konga",
+   "en": "Conga",
+   "aile": "davul",
+   "bolge": "latin",
+   "sistem": "ritim",
+   "katman": "tanis",
+   "dinleme": "vurmali",
+   "etiket": [],
+   "ulke": [
+    "CU"
+   ],
+   "alt": "Küba'nın uzun, elle çalınan fıçı davulu.",
+   "alt_en": "Cuba's tall hand-played barrel drum.",
+   "tanit": "Salsa ve rumbanın davulu; açık, kapalı ve tokat vuruşlarıyla çalınır."
+  },
+  {
+   "id": "kalimba",
+   "ad": "Kalimba",
+   "en": "Kalimba",
+   "aile": "ezgili",
+   "bolge": "afrika",
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz",
+    "yukselen"
+   ],
+   "ulke": [],
+   "alt": "Başparmakla çalınan metal dilli küçük çalgı; ucuz, kolay, rahatlatıcı.",
+   "alt_en": "A small metal-tine instrument played with the thumbs; cheap, easy, calming.",
+   "tanit": "Afrika'nın mbirasından esinlenen modern çalgı; 17 dilli kalimba genelde Do majör akortludur, şarkılar sayıyla öğrenilir."
+  },
+  {
+   "id": "mbira",
+   "ad": "Mbira",
+   "en": "Mbira",
+   "aile": "ezgili",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "ZW"
+   ],
+   "alt": "Zimbabve Shona halkının kabak rezonatörlü metal dilli çalgısı.",
+   "alt_en": "The Shona metal-tine instrument of Zimbabwe, played inside a gourd.",
+   "tanit": "Kalimbanın atası; tören müziğinde dönen, iç içe geçen ezgiler çalar."
+  },
+  {
+   "id": "balafon",
+   "ad": "Balafon",
+   "en": "Balafon",
+   "aile": "ezgili",
+   "bolge": "afrika",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "ML",
+    "GN",
+    "BF"
+   ],
+   "alt": "Batı Afrika'nın kabak rezonatörlü tahta ksilofonu.",
+   "alt_en": "West Africa's wooden xylophone with gourd resonators.",
+   "tanit": "Tahta tuşların altında asılı su kabakları sesi büyütür; griot geleneğinin çalgılarından."
+  },
+  {
+   "id": "marimba",
+   "ad": "Marimba",
+   "en": "Marimba",
+   "aile": "ezgili",
+   "bolge": "latin",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "GT",
+    "MX"
+   ],
+   "alt": "Tahta tuşlu, borulu rezonatörlü büyük ksilofon.",
+   "alt_en": "A large wooden-bar xylophone with tube resonators.",
+   "tanit": "Guatemala'nın ulusal çalgısı; dört tokmakla akorlar da çalınabilir."
+  },
+  {
+   "id": "ksilofon",
+   "ad": "Ksilofon",
+   "en": "Xylophone",
+   "aile": "ezgili",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [],
+   "alt": "Tahta tuşlu, tokmakla çalınan vurmalı.",
+   "alt_en": "A wooden-bar percussion instrument played with mallets.",
+   "tanit": "Piyano düzenindeki tahta tuşlara sert tokmaklarla vurulur; parlak ve kısa sesler verir."
+  },
+  {
+   "id": "steelpan",
+   "ad": "Steelpan",
+   "en": "Steelpan",
+   "aile": "ezgili",
+   "bolge": "latin",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TT"
+   ],
+   "alt": "Trinidad'ın varilden dövülerek yapılmış çelik tavası.",
+   "alt_en": "Trinidad's steel drum hammered from an oil barrel.",
+   "tanit": "20. yüzyılda Trinidad ve Tobago'da petrol varillerinden yapıldı; her bölge ayrı bir nota verir."
+  },
+  {
+   "id": "handpan",
+   "ad": "Handpan",
+   "en": "Handpan",
+   "aile": "ezgili",
+   "bolge": "avrupa",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "yukselen"
+   ],
+   "ulke": [],
+   "alt": "Elle vurulan, meditatif sesli çelik çalgı.",
+   "alt_en": "A steel instrument played with the hands, with meditative tones.",
+   "tanit": "2000'de İsviçre'de yapılan Hang'den doğdu; her handpan belli bir diziye akortludur, yanlış nota çalmak zordur."
+  },
+  {
+   "id": "celik-dil-davulu",
+   "ad": "Çelik dil davulu",
+   "en": "Steel tongue drum",
+   "aile": "ezgili",
+   "bolge": "kuzey-amerika",
+   "sistem": "bati",
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [
+    "ucuz"
+   ],
+   "ulke": [],
+   "alt": "Kesilmiş çelik dilleri olan, ucuz ve kolay.",
+   "alt_en": "Cut steel tongues; cheap and easy.",
+   "tanit": "Handpanın ucuz akrabası; elle ya da tokmakla çalınır, genelde pentatonik akortlu olduğu için her nota uyumlu duyulur."
+  },
+  {
+   "id": "gamelan",
+   "ad": "Gamelan",
+   "en": "Gamelan",
+   "aile": "ezgili",
+   "bolge": "guneydogu-asya",
+   "sistem": "gamelan",
+   "katman": "tanis",
+   "dinleme": "cok",
+   "etiket": [],
+   "ulke": [
+    "ID"
+   ],
+   "alt": "Endonezya'nın gong ve metalofon topluluk orkestrası.",
+   "alt_en": "Indonesia's ensemble of gongs and metallophones.",
+   "tanit": "Bali ve Cava'nın topluluk müziği; slendro ve pelog dizileri batı akortundan farklıdır, çalgılar birlikte akortlanır."
+  },
+  {
+   "id": "angklung",
+   "ad": "Angklung",
+   "en": "Angklung",
+   "aile": "ezgili",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "ID"
+   ],
+   "alt": "Endonezya'nın sallanarak çalınan bambu çalgısı.",
+   "alt_en": "Indonesia's shaken bamboo instrument.",
+   "tanit": "Her angklung tek bir nota verir; topluluk hâlinde her kişi kendi notasını sallayarak ezgi kurulur."
+  },
+  {
+   "id": "kulintang",
+   "ad": "Kulintang",
+   "en": "Kulintang",
+   "aile": "ezgili",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "PH"
+   ],
+   "alt": "Filipinler'in sıralı küçük gonglardan oluşan çalgısı.",
+   "alt_en": "The Philippine row of small tuned gongs.",
+   "tanit": "Yatay dizilmiş küçük gonglar tokmakla çalınır; Mindanao'nun geleneksel müziği."
+  },
+  {
+   "id": "ranat",
+   "ad": "Ranat ek",
+   "en": "Ranat ek",
+   "aile": "ezgili",
+   "bolge": "guneydogu-asya",
+   "sistem": null,
+   "katman": "tanis",
+   "dinleme": "tek",
+   "etiket": [],
+   "ulke": [
+    "TH"
+   ],
+   "alt": "Tayland'ın kayık biçimli tahta ksilofonu.",
+   "alt_en": "Thailand's boat-shaped wooden xylophone.",
+   "tanit": "Tay klasik topluluğunun ezgi çalgısı; kayık biçimli gövdeye asılı tahta tuşlar."
+  },
+  {
+   "id": "san",
+   "ad": "Şan (ses)",
+   "en": "Voice (singing)",
+   "aile": "ses",
+   "bolge": null,
+   "sistem": "bati",
+   "katman": "baslangic",
+   "dinleme": "ses",
+   "etiket": [
+    "dunya"
+   ],
+   "ulke": [],
+   "alt": "Kendi sesin: nefes, perde ve şarkı söyleme.",
+   "alt_en": "Your own voice: breath, pitch and singing.",
+   "tanit": "İnsan sesi; doğru nefes, rahat gırtlak ve perde kontrolüyle her yaşta geliştirilebilir."
+  }
+ ]
+}

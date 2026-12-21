@@ -1,0 +1,122 @@
+// Gemini Live benzeri sahte model: Enstrüman aktarıcısını ağsız denemek için.
+// Uygulama olayına ("[Uygulama] ...") hoca "dinle" der; telefon raporuna ("(Telefon raporu) ...") rapor iyiyse
+// adimi_tamamla, değilse düzeltme cümlesiyle yanıt verir. Konuşmaya (mikrofon sesi) ornek_cal ile yanıt verir.
+import http from "node:http";
+import { WebSocketServer } from "ws";
+const PORT = 8790;
+const gunluk = [];
+const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
+
+function tonPcm(ms, hz = 220) {
+  const n = Math.round(24000 * ms / 1000), b = Buffer.alloc(n * 2);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(6000 * Math.sin(2 * Math.PI * hz * i / 24000) * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
+  return b;
+}
+const srv = http.createServer((req, res) => {
+  if (req.url.startsWith("/api/v1/key")) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
+  }
+  if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
+  res.writeHead(404); res.end();
+});
+const wss = new WebSocketServer({ noServer: true });
+srv.on("upgrade", (req, sock, head) => {
+  log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
+  if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
+  wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
+});
+let baglantiNo = 0;
+function baglanti(ws) {
+  let ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, sonMetin = "";
+  const no = ++baglantiNo;
+  const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
+  async function yanit(neden, cumle, araclar = []) {
+    if (yanitta) return;
+    yanitta = true; tur++;
+    const rid = "resp_" + tur;
+    log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","), JSON.stringify(cumle.slice(0, 70)));
+    gonder({ type: "response.created", response: { id: rid } });
+    const ses = tonPcm(1200, 200 + 40 * (tur % 5));
+    const kelimeler = cumle.match(/\S+\s*/g);
+    const parca = Math.ceil(ses.length / 4800);
+    for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
+      gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
+      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
+      if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
+      await new Promise((c) => setTimeout(c, 40));
+    }
+    for (const a of araclar) {
+      const cid = "call_" + (++aracSira);
+      gonder({ type: "response.output_item.added", item: { type: "function_call", name: a.ad, call_id: cid } });
+      gonder({ type: "response.function_call_arguments.done", name: a.ad, call_id: cid, arguments: JSON.stringify(a.arg) });
+    }
+    gonder({ type: "response.done", response: { id: rid, status: "completed", usage: { total_tokens: 700, input_tokens: 600, output_tokens: 100, input_token_details: { audio_tokens: 100, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
+    maliyet = +(maliyet + 0.002).toFixed(4);
+    gonder({ type: "openrouter.session.cost", cost: maliyet });
+    yanitta = false; sonCevap = Date.now();
+  }
+  function karar() {
+    const t = sonMetin;
+    if (t.startsWith("(Telefon raporu)")) {
+      const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf/.test(t);
+      return iyi
+        ? yanit("rapor-iyi", "Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
+        : yanit("rapor-hata", "Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
+    }
+    if (t.startsWith("[Uygulama]")) return yanit("uygulama", "Merhaba, ben yapay zekâ hocanım. Hazırsan Çal'a bas, seni dinliyorum.", [{ ad: "dinle", arg: { tempo: 60, tekrar: 1 } }]);
+    return yanit("istek", "Tamam, devam edelim.");
+  }
+  ws.on("message", (veri) => {
+    let x; try { x = JSON.parse(veri.toString()); } catch { return; }
+    if (x.type === "session.update") {
+      if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
+      ayarli = true;
+      const t = x.session.instructions || "";
+      const isaret = ["Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
+      log("session.update", "baglanti=" + no, "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
+      const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
+      if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));
+      return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 100);
+    }
+    if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
+    switch (x.type) {
+      case "response.create":
+        log("response.create", x.response ? "ek=" + JSON.stringify(x.response).slice(0, 80) : "");
+        karar();
+        break;
+      case "input_video_buffer.append":
+        kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
+        break;
+      case "conversation.item.create":
+        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
+        else {
+          const metin = (x.item.content || []).filter((c) => c.type === "input_text").map((c) => c.text).join(" ");
+          if (metin) sonMetin = metin;
+          log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","), JSON.stringify(metin.slice(0, 160)));
+        }
+        break;
+      case "input_audio_buffer.append": {
+        sesParca++;
+        const b = Buffer.from(x.audio, "base64");
+        let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
+        const rms = Math.sqrt(t / (b.length / 2));
+        if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
+        if (rms > 250 && !konusma && Date.now() - sonCevap > 3000 && !yanitta) {
+          konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
+          setTimeout(() => {
+            konusma = false;
+            gonder({ type: "input_audio_buffer.speech_stopped" });
+            sonMetin = "";
+            yanit("konusma", "Önce ben bir kez çalayım, sonra sen dene.", [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "metronom", arg: { acik: true, tempo: 60 } }]);
+          }, 800);
+        }
+        break;
+      }
+      default:
+        log("diger", x.type);
+    }
+  });
+  ws.on("close", (k, n) => log("kapandi", "baglanti=" + no, k, String(n)));
+}
+srv.listen(PORT, "127.0.0.1", () => log("sahte model hazır", PORT));

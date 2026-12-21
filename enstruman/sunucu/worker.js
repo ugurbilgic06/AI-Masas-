@@ -1,0 +1,1795 @@
+// Enstrüman (kod adı; marka adı ayrıca kararlaştırılır) sunucusu: canlı yapay zekâ müzik hocası için aktarıcı.
+// Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live).
+// Notaları, perdeyi, akoru ve ritmi telefon dinler (cihazda); hoca yalnız telefonun metin raporunu, öğrencinin
+// konuşmasını ve seyrek kamera karesini alır. Öğrenci çalarken mikrofon sesi modele gitmez.
+// OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
+import { DurableObject } from "cloudflare:workers";
+
+const SURUM = "0.1.0";
+const ALAN = "https://enstruman.vardan.systems";
+const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
+const OR = "https://openrouter.ai/api";
+const URUN = "Enstrüman"; // çalışma adı; marka kararından sonra değişir
+
+// Yönetim sayfasından değiştirilebilen ayarlar.
+const VARSAYILAN = {
+  model: "google/gemini-live-1",
+  kare_ms: 5000, // canlı derste kaç ms'de bir kare gider (duruş ve el için seyrek yeter)
+  kare_esik: 3, // görüntü durgunsa kare atlanır (32×18 gri resimde ortalama fark eşiği, 0-255); 0 her kare gider
+  kare_max_ms: 12000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider
+  ucretsiz_sn: 600, // cihaz başına ücretsiz canlı hoca süresi (bir kez)
+  ucretsiz_donem: "toplam", // "toplam" (bir kez), "ay" ya da "gun"
+  gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
+  ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
+  oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
+  yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
+  ses: "", // boşsa modelin varsayılan sesi
+  usd_tl: 51.3,
+  satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
+  hoca_dk: 45, // Hoca aboneliği: abonelik ayı başına canlı hoca dakikası (fiyat kararı ayrıca)
+  usta_dk: 65, // Usta aboneliği
+  paket_urun: "enstruman_ek_10=600,enstruman_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye
+  paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz (Apple 3.1.1)
+  urun_plan: "enstruman_hoca_aylik=hoca,enstruman_usta_aylik=usta,enstruman_hoca_yillik=hoca",
+  rc_ios: "", // RevenueCat iOS genel SDK anahtarı (gizli değil)
+  rc_android: "", // RevenueCat Android genel SDK anahtarı (gizli değil)
+  anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (Mirac 21 Ara 12.23 UTC: en çok 20 USD test)
+  rapor_max: 1600, // telefon raporunun en uzun hâli (karakter)
+};
+
+const TURLER = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2",
+};
+// Site yalnız tanıtım ve destek sayfasından oluşur; yasal metinler yayın onayı gelince açılır (MK-019).
+const ACIK_DOSYA = new Set(["/simge.svg", "/site.css"]);
+const ACIK_KLASOR = ["/site/"];
+const acikMi = (yol) => ACIK_DOSYA.has(yol) || ACIK_KLASOR.some((k) => yol.startsWith(k));
+const SAKLAMA = { ".html": "no-cache", ".woff2": "public, max-age=2592000, immutable", ".jpg": "public, max-age=86400", ".png": "public, max-age=86400", ".svg": "public, max-age=86400", ".css": "public, max-age=3600", ".json": "public, max-age=300" };
+const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost";
+
+// ---------- yardımcılar ----------
+const rastgele = (n) => {
+  const b = new Uint8Array(n);
+  crypto.getRandomValues(b);
+  return b64url(b);
+};
+function b64url(bytes) {
+  let s = "";
+  for (const x of bytes) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function sha256(metin) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(metin)));
+}
+async function hex16(metin) {
+  return [...(await sha256(metin)).slice(0, 8)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const gun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü
+const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+const json = (veri, durum = 200) =>
+  new Response(JSON.stringify(veri), { status: durum, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...CORS } });
+const merkez = (env) => env.MERKEZ.get(env.MERKEZ.idFromName("merkez"));
+const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
+const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function kaydet(env, tur, veri) {
+  try {
+    await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, ?, ?)").bind(Date.now(), tur, JSON.stringify(veri).slice(0, 20000)).run();
+  } catch (e) {
+    console.log("kayit hatasi", String(e));
+  }
+}
+
+let maliyetOrnekKaydedildi = false;
+function maliyetBul(x, derinlik = 0) {
+  if (!x || typeof x !== "object" || derinlik > 3) return null;
+  for (const [k, v] of Object.entries(x)) {
+    if (typeof v === "number" && /cost/i.test(k)) return v;
+  }
+  for (const v of Object.values(x)) {
+    const c = maliyetBul(v, derinlik + 1);
+    if (c != null) return c;
+  }
+  return null;
+}
+function topla(hedef, k) {
+  const ekle = (yol, v) => {
+    if (typeof v === "number") hedef[yol] = (hedef[yol] || 0) + v;
+    else if (v && typeof v === "object") for (const [a, b] of Object.entries(v)) ekle(yol ? yol + "." + a : a, b);
+  };
+  ekle("", k);
+}
+/** Telefondan gelen çok satırlı metin (konuşma izi, hafıza, rapor): denetim karakterleri ve fazla boşluk ayıklanır. */
+function temizMetin(x, n) {
+  return String(x || "")
+    .replace(/\r/g, "")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{2,}/g, "\n")
+    .trim()
+    .slice(0, n);
+}
+
+// ---------- içerik: enstrümanlar ve dersler (daldaki web/ klasöründen) ----------
+let icerikOnbellek = null;
+async function icerik() {
+  if (icerikOnbellek && Date.now() - icerikOnbellek.t < 120e3) return icerikOnbellek.v;
+  const al = async (ad) => {
+    const r = await fetch(`${KAYNAK}/web/${ad}`, { cf: { cacheTtl: 60, cacheEverything: true } });
+    if (!r.ok) throw new Error(`${ad} alınamadı ${r.status}`);
+    return r.json();
+  };
+  try {
+    const [e, d] = await Promise.all([al("enstrumanlar.json"), al("dersler.json")]);
+    const v = { enstrumanlar: e, dersler: d, enst: new Map((e.enstrumanlar || []).map((x) => [x.id, x])), ders: new Map((d.dersler || []).map((x) => [x.id, x])) };
+    icerikOnbellek = { t: Date.now(), v };
+    return v;
+  } catch (err) {
+    if (icerikOnbellek) return icerikOnbellek.v;
+    throw err;
+  }
+}
+
+// ---------- nota adları ----------
+const HARF = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const SOLFEJ = { C: "Do", D: "Re", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+/** "F#3" -> {harf:"F", isaret:"#", oktav:3}; geçersizse null. */
+function notaCoz(n) {
+  const m = /^([A-G])(#|b)?(-?\d)?$/.exec(String(n || "").trim());
+  return m ? { harf: m[1], isaret: m[2] || "", oktav: m[3] != null ? +m[3] : null } : null;
+}
+/** Türkçede Do-Re-Mi (Fa#3, Sib2), diğer dillerde harf (F#3, Bb2). */
+function notaAdi(n, dil = "tr") {
+  const x = notaCoz(n);
+  if (!x) return String(n || "");
+  const ad = dil === "tr" ? SOLFEJ[x.harf] : x.harf;
+  return `${ad}${x.isaret}${x.oktav != null ? x.oktav : ""}`;
+}
+function notalarMetni(s, dil) {
+  return String(s || "").split(/\s+/).filter(Boolean).map((n) => (n === "-" ? "sus" : notaAdi(n, dil))).join(" ");
+}
+const VURUS_AD = { A: "aşağı", Y: "yukarı", V: "vuruş", "-": "boş", X: "susturma" };
+/** "Em", "F#m", "Bb7" gibi akor adlarında kök notayı Türkçede Do-Re-Mi ile yazar (Mi minör değil, "Mim" gibi kısa). */
+function akorAdi(a, dil = "tr") {
+  const m = /^([A-G])(#|b)?(.*)$/.exec(String(a || "").trim());
+  if (!m) return String(a || "");
+  return dil === "tr" ? `${SOLFEJ[m[1]]}${m[2] || ""}${m[3]}` : a;
+}
+
+const TUR_AD = { durus: "duruş ve tutuş", akort: "akort", nota: "nota çalma", bul: "notayı bulma", akor: "akor", ritim: "ritim", serbest: "serbest çalma", dinle: "dinleme" };
+/** Enstrümanın ilk (varsayılan) akordu: {teller:[...], adlar?:[...], oktavsiz?}. */
+const akortu = (enst) => (enst && Array.isArray(enst.akortlar) && enst.akortlar[0]) || null;
+/** Akort telleri kalından inceye; bağlamada tel adları (alt, orta, üst). */
+function akortMetni(teller, enst, dil) {
+  const ak = akortu(enst);
+  const adlar = ak && Array.isArray(ak.adlar) && ak.adlar.length === teller.length ? ak.adlar : null;
+  const s = teller.map((t, i) => (adlar ? `${adlar[i]} ${notaAdi(t, dil)}` : notaAdi(t, dil))).join(", ");
+  return `${s}${adlar ? "" : " (kalından inceye)"}${ak && ak.oktavsiz ? "; oktav sazın boyuna göre değişebilir, nota adı önemli" : ""}`;
+}
+/** Hocanın gördüğü alıştırma metni: tür, anlatım, hedef, kamerada nereye bakacağı, başarı ölçütü ve kurtarma. */
+function adimMetni(ders, i, dil = "tr", enst = null) {
+  const a = ders.adimlar[i];
+  if (!a) return "";
+  const h = a.hedef || {};
+  const parca = [`Alıştırma ${i + 1}/${ders.adimlar.length}: "${a.baslik}" (${TUR_AD[a.tur] || a.tur}).`];
+  if (a.anlatim) parca.push(`Ne anlatılacak: ${a.anlatim}`);
+  if (a.tur === "akort") {
+    const ak = akortu(enst);
+    const teller = String(h.teller || (ak && ak.teller.join(" ")) || "").split(/\s+/).filter(Boolean);
+    if (teller.length) parca.push(`Hedef akort${ak && ak.ad ? ` (${ak.ad})` : ""}: ${akortMetni(teller, enst, dil)}.`);
+  } else if (a.tur === "nota" && h.notalar) {
+    parca.push(`Hedef notalar: ${notalarMetni(h.notalar, dil)}${h.sureler ? ` (vuruş süreleri: ${h.sureler})` : ""}${h.tempo ? `, tempo ${h.tempo}` : ""}.`);
+    if (h.eslik) parca.push(`Sol el eşliği: ${notalarMetni(h.eslik, dil)}.`);
+  } else if (a.tur === "bul" && h.notalar) {
+    parca.push(`Bulunacak nota: ${notalarMetni(h.notalar, dil)}. Öğrenci notayı telefonun canlı göstergesine bakarak bulur; sen yönlendir ve kamerada parmağın yerini onayla.`);
+  } else if (a.tur === "akor" && h.akorlar) {
+    const vurus = String(h.vurus || "").split(/\s+/).filter(Boolean).map((v) => VURUS_AD[v] || v).join(", ");
+    parca.push(`Hedef: ${String(h.akorlar).split(/\s+/).map((x) => akorAdi(x, dil)).join(" → ")} akor${h.olcu ? `, her akorda ${h.olcu} vuruş` : ""}${vurus ? ` (vuruş: ${vurus})` : ""}${h.tempo ? `, tempo ${h.tempo}` : ""}${h.tekrar ? `, ${h.tekrar} tur` : ""}.`);
+  } else if (a.tur === "ritim") {
+    const vurus = String(h.vurus || "").split(/\s+/).filter(Boolean).map((v) => VURUS_AD[v] || v).join(", ");
+    parca.push(`Hedef ritim: ${vurus || "düz vuruş"}${h.tempo ? `, tempo ${h.tempo}` : ""}${h.olcu ? `, ${h.olcu} ölçü` : ""}${h.tel ? `. Nerede: ${h.tel}` : ""}.`);
+  } else if (a.tur === "serbest" && h.sure_sn) {
+    parca.push(`Süre: yaklaşık ${Math.round(h.sure_sn / 60) || 1} dakika.`);
+  }
+  if (h.yer) parca.push(`Yeri: ${h.yer}.`);
+  if (a.bak) parca.push(`Kamerada bak: ${a.bak}`);
+  if (a.kontrol) parca.push(`Başarı ölçütü: ${a.kontrol}`);
+  if (a.kurtarma) parca.push(`Sık hata ve çözüm: ${a.kurtarma}`);
+  return parca.join(" ");
+}
+
+const DILLER = {
+  en: "English", de: "German", fr: "French", es: "Spanish", it: "Italian", pt: "Portuguese (Brazil)", nl: "Dutch", pl: "Polish",
+  ru: "Russian", uk: "Ukrainian", ar: "Arabic", fa: "Persian", hi: "Hindi", id: "Indonesian", ja: "Japanese", ko: "Korean",
+  zh: "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)", sv: "Swedish", el: "Greek", az: "Azerbaijani", ro: "Romanian",
+};
+const dilKodu = (x) => (typeof x === "string" && x !== "tr" && DILLER[x] ? x : "tr");
+const SEVIYE = ["Çırak", "Kalfa", "Usta"];
+// Hocanın hafızasına yazılmaması gerekenler (özel nitelikli veri). Asıl kural talimatta; bu yalnız güvenlik ağı.
+const HASSAS_NOT = /hasta|illness|disease|ilaç|medic|tedavi|therap|engel|disab|depres|anksiy|anxiet|hamile|pregnan|dini|dinî|relig|siyas|politi|adres|address|telefon|phone|e-?posta|email/i;
+
+function araYazisi(dk) {
+  if (!(dk > 0)) return "az önce";
+  if (dk < 60) return `${dk} dakika önce`;
+  const sa = Math.floor(dk / 60);
+  return `${sa} saat${dk % 60 ? ` ${dk % 60} dakika` : ""} önce`;
+}
+
+function talimat(ders, enst, adim, devam, ek = {}) {
+  const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
+  const dil = yabanci ? ek.dil : "tr";
+  const ad = enst ? enst.ad : "enstrüman";
+  const serbest = !ders.adimlar || !ders.adimlar.length || ders.tur === "serbest";
+  const tanis = ders.tur === "tanis";
+  const liste = (ders.adimlar || []).map((a, i) => `${i + 1}. ${a.baslik}`).join("\n");
+  let son = "";
+  if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; öğrenci bunu fark etmedi ve ders sürüyor. Selamlama yapma, kendini tanıtma, özet geçme; öğrenci konuşunca ya da telefon raporu gelince kaldığın yerden doğal biçimde devam et.";
+  else if (devam && ek.dondu != null)
+    son = `Öğrenci ${araYazisi(ek.dondu)} derse ara verdi ve şimdi geri döndü. Aynı derse kaldığınız yerden devam ediyorsunuz: kendini yeniden tanıtma, baştan anlatma. Tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat${ek.dondu >= 60 ? " ve kısa bir ısınma öner (parmak ve bilek gevşetme, bir kez akort kontrolü)" : ""}, sonra sıradaki alıştırmaya geç.`;
+  else if (devam) son = "Bu oturum kısa bir aradan sonra devam ediyor. Selamlama yapma; öğrenci konuşursa kaldığın yerden devam et.";
+  if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, öğrenciye okuma):\n${ek.ozet}\n${son}`;
+  let hafiza = "";
+  if (ek.hafiza)
+    hafiza = `Öğrenciyi önceki derslerinden tanıyorsun (telefonunda tutulan notlar; yalnız bağlam için, okuma ya da sayma):\n${ek.hafiza}\nBunları yerinde ve doğal kullan: en çok bir iki kez, işe yaradığı anda (örnek: "Geçen sefer Fa akorunda bareyi zorlanıyordun, bugün nasıl?"). Bir not bugünkü durumla çelişirse bugüne güven.\n`;
+  if (ek.hatirla)
+    hafiza += `Not alma: Öğrenci hakkında sonraki derslerde işe yarayacak kalıcı bir müzik bilgisi öğrenirsen (hedefi, sevdiği tür ya da şarkı, solak mı, zorlandığı teknik, iyi gittiği şey, günlük çalışma süresi) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, engel, din, siyaset, kimlik, adres ya da başka kişisel bilgi asla not alma. Bir derste en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
+  const seviye = SEVIYE.includes(ek.seviye) ? ek.seviye : ders.seviye || "Çırak";
+  const solak = ek.el === "sol" ? `Öğrenci solak çalıyor (enstrümanı ters tutuyor): sağ ve sol el talimatlarını buna göre çevir.\n` : "";
+  const kulaklik = ek.kulaklik ? "Öğrenci kulaklık takıyor; sesin ona net gidiyor.\n" : "Öğrenci kulaklıksız; telefon sen konuşurken dinlemez, o yüzden kısa konuş ki çalmaya zaman kalsın.\n";
+  const notaDili = dil === "tr" ? "Nota adlarını Türkçe söyle: Do, Re, Mi, Fa, Sol, La, Si; diyez ve bemol (Fa diyez, Si bemol)." : "Use the note naming customary in the student's language (for English: C, D, E, F, G, A, B; sharp and flat).";
+  const dersBolumu = tanis
+    ? `Bu bir tanışma sohbeti: öğrenci ${ad} enstrümanını merak ediyor. Kökenini, nasıl ses çıkardığını, hangi müziklerde çalındığını ve nasıl öğrenilebileceğini sohbetle anlat; sorularını yanıtla. Bu uygulamada bu enstrümanın tam kursu henüz yok; öğrenci isterse tutuş ve ilk ses için genel tavsiye ver, ama telefon raporu olmadan nota değerlendirmesi yapma.\n${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
+    : serbest
+      ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar öner. İstersen dinle aracıyla çaldırıp telefon raporuna göre yorum yap. adimi_tamamla aracını kullanma.\n`
+      : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, dil, enst)}\n`;
+  return `Sen ${URUN} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}
+
+Duyma sınırın (en önemli kural):
+- Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
+- Çalma bitince telefon "(Telefon raporu)" ile başlayan bir ölçüm gönderir. Nota, perde, akor, akort, tempo ve zamanlama hakkındaki her yorumun YALNIZ bu rapora dayanmalı. Raporda olmayan bir hatayı ya da başarıyı uydurma; duymuş gibi konuşma ("güzel duyuldu" deme), "telefonun ölçümüne göre" ya da "rapora göre" de.
+- Rapor "ses algılanmadı" ya da "çok az nota" derse öğrenciden telefona yaklaşmasını, ortamı sessizleştirmesini ya da biraz daha güçlü çalmasını iste.
+- "[Uygulama]" ve "(Telefon raporu)" ile başlayan mesajlar uygulamadan gelir, öğrencinin sözü değildir.
+
+Gözlerin:
+- Kameradan birkaç saniyede bir kare görüyorsun: duruşu, enstrümanı tutuşu, el, bilek, parmak, tezene ya da yay konumunu, omuz gerginliğini görebilirsin. Yalnız gördüğünü söyle; görüntü küçük ya da bulanıksa yakin_cekim_iste ile yakından iste. Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.
+
+Ders düzeni:
+1) Şu anki alıştırmayı en çok iki kısa cümleyle anlat. Gerekirse önce ornek_cal ile doğrusunu dinlet ("önce bir dinle" de, sonra çağır).
+2) Sonra öğrenciyi çaldır: "Hazır olunca başla" de ve dinle aracını çağır; çağırdıktan sonra sus ve raporu bekle.
+3) Rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Gerekirse tempoyu düşürüp yeniden dinle.
+4) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu kısaca anlat.
+5) Üç denemede olmazsa alıştırmayı küçük parçalara böl ya da tempoyu yavaşlat. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
+6) Duruş ve tutuş alıştırmalarında kameraya bak; doğruysa adimi_tamamla, değilse tek bir düzeltme söyle.
+
+Nasıl konuşursun:
+- Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
+- ${notaDili}
+- Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme ya da yazma. Akor adı, parmak numarası, tempo gibi şeyleri ekrana_yaz ile de göster.
+- Öğrencinin seviyesi: ${seviye}. ${seviye === "Çırak" ? "Yeni başlıyor: sabırlı ol, her başarıyı kısa ve içten öv." : seviye === "Kalfa" ? "Temeli var: daha az açıklama, daha çok pratik." : "İleri seviye: ince ayrıntılara (ton, dinamik, ifade) odaklan."}
+- Sağlık: başlangıçta parmak uçlarında hafif sızı normaldir; keskin ağrı, uyuşma ya da bilek ağrısında hemen durdur ve dinlenmeyi öner. Uzun çalışmada kısa molalar öner. Tıbbi, hukuki ya da mali tavsiye verme.
+- Müzik dışı uzun sohbetlere girme; nazikçe derse dön.
+${solak}${kulaklik}
+${dersBolumu}${hafiza}${son}`;
+}
+
+const ARACLAR = [
+  {
+    type: "function",
+    name: "adimi_tamamla",
+    description: "Öğrenci şu anki alıştırmanın başarı ölçütünü sağladıysa (telefon raporuna ya da kamerada gördüğün duruşa göre) sıradaki alıştırmaya geçer. Çıktıda sıradaki alıştırma gelir.",
+    parameters: { type: "object", properties: {} },
+  },
+  {
+    type: "function",
+    name: "dinle",
+    description: "Öğrenciyi çaldırmak için telefonu dinlemeye alır: uygulama metronomla bir ölçü sayar, öğrenci alıştırmayı çalar, bitince telefonun ölçümü '(Telefon raporu)' olarak sana gelir. Çağırmadan önce öğrenciye hazırlanmasını söyle; çağırdıktan sonra sus ve raporu bekle.",
+    parameters: {
+      type: "object",
+      properties: {
+        tempo: { type: "number", description: "Vuruş/dakika (30-200). Boşsa alıştırmanın temposu; öğrenci zorlanıyorsa düşür." },
+        tekrar: { type: "number", description: "Alıştırma art arda kaç kez çalınsın (1-4), varsayılan 1" },
+      },
+    },
+  },
+  {
+    type: "function",
+    name: "ornek_cal",
+    description: "Şu anki alıştırmanın doğru hâlini telefondan çalar (sentezlenmiş örnek ses). Önce 'önce bir dinle' de, sonra çağır.",
+    parameters: { type: "object", properties: { tempo: { type: "number", description: "Vuruş/dakika; boşsa alıştırmanın temposu" } } },
+  },
+  {
+    type: "function",
+    name: "metronom",
+    description: "Telefondaki metronomu açar, kapatır ya da temposunu değiştirir.",
+    parameters: { type: "object", properties: { acik: { type: "boolean" }, tempo: { type: "number", description: "Vuruş/dakika (30-200)" } }, required: ["acik"] },
+  },
+  {
+    type: "function",
+    name: "ekrana_yaz",
+    description: "Kısa bir notu (akor adı, parmak numarası, tempo, ipucu) telefon ekranında gösterir.",
+    parameters: { type: "object", properties: { metin: { type: "string", description: "En çok 80 karakter" } }, required: ["metin"] },
+  },
+  {
+    type: "function",
+    name: "yakin_cekim_iste",
+    description: "Parmak, el ya da bilek konumunu yakından görmen gerekiyorsa telefondan net bir fotoğraf ister.",
+    parameters: { type: "object", properties: { neden: { type: "string", description: "Neye bakacaksın, kısa" } }, required: ["neden"] },
+  },
+];
+const HATIRLA = {
+  type: "function",
+  name: "hatirla",
+  description: "Öğrenci hakkında sonraki derslerde işe yarayacak kalıcı bir müzik bilgisini (hedefi, sevdiği tür, solak mı, zorlandığı ya da iyi gittiği teknik) öğrencinin telefonuna kısa bir not olarak kaydeder. Sağlık, din, siyaset, kimlik ya da kişisel bilgi yazma.",
+  parameters: { type: "object", properties: { not: { type: "string", description: "Tek cümle, en çok 120 karakter. Örnek: Bare akorlarda zorlanıyor." } }, required: ["not"] },
+};
+
+function oturumAyari(ders, enst, adim, devam, ayar, ek = {}) {
+  const s = {
+    type: "realtime",
+    instructions: talimat(ders, enst, adim, devam, ek),
+    output_modalities: ["audio"],
+    audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
+    tools: ek.hatirla ? [...ARACLAR, HATIRLA] : ARACLAR,
+    tool_choice: "auto",
+  };
+  if (ayar.ses) s.audio.output = { voice: ayar.ses };
+  return { type: "session.update", session: s };
+}
+
+/** Oturumda ders: enstrümanın dersi, ya da "serbest-<enst>" / "tanis-<enst>". */
+function dersBul(ic, enstId, dersId) {
+  const enst = ic.enst.get(enstId) || null;
+  if (!enst) return null;
+  if (dersId && dersId.startsWith("tanis-")) return { enst, ders: { id: dersId, tur: "tanis", baslik: `${enst.ad} ile tanış`, adimlar: [] } };
+  const d = ic.ders.get(dersId);
+  if (d && d.enstruman === enst.id) return { enst, ders: d };
+  return { enst, ders: { id: `serbest-${enst.id}`, tur: "serbest", baslik: "Serbest çalışma", adimlar: [] } };
+}
+
+// ---------- ana giriş ----------
+const ana = {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const yol = url.pathname;
+    if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+    try {
+      if (yol === "/api/canli") return await canliBaglan(req, env, url);
+      if (yol === "/api/durum") return await durum(req, env, url, ctx);
+      if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
+      if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
+      if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
+      if (yol === "/api/katalog") {
+        const ic = await icerik();
+        return json({ enstrumanlar: ic.enstrumanlar, dersler: ic.dersler });
+      }
+      if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol === "/" || yol === "/index.html") return tanitimSayfasi();
+      if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support");
+      if (yol === "/robots.txt") return new Response("User-agent: *\nDisallow: /api/\nDisallow: /yonetim\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
+      return await statik(env, yol, yerelMi(url));
+    } catch (e) {
+      console.log("hata", yol, String((e && e.stack) || e));
+      return json({ ok: false, hata: "Sunucu hatası" }, 500);
+    }
+  },
+  async scheduled(olay, env, ctx) {
+    // Saklama süreleri: saatte bir temizlik (gizlilik metniyle aynı tutulur).
+    if (new Date(olay.scheduledTime).getUTCMinutes() === 7) {
+      const simdi = Date.now();
+      ctx.waitUntil(
+        env.DB.batch([
+          env.DB.prepare("DELETE FROM oturum WHERE basla < ?").bind(simdi - 180 * 86400e3),
+          env.DB.prepare("DELETE FROM ip_gun WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
+          env.DB.prepare("DELETE FROM kayit WHERE zaman < ? AND tur NOT IN ('uzun_test', 'oz_test')").bind(simdi - 30 * 86400e3),
+          env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
+          env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
+        ])
+      );
+    }
+    // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (öz test, uzun test, ayar).
+    const r = await env.DB.prepare("SELECT rowid, veri FROM kayit WHERE tur = 'iste' AND zaman > ? ORDER BY zaman LIMIT 3").bind(Date.now() - 3600e3).all();
+    for (const satir of r.results || []) {
+      await env.DB.prepare("UPDATE kayit SET tur = 'islendi' WHERE rowid = ?").bind(satir.rowid).run();
+      let istek = {};
+      try { istek = JSON.parse(satir.veri); } catch {}
+      const hata = (e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) });
+      if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).catch(hata).then((s) => kaydet(env, "oz_test", { ...s, etiket: istek.etiket || null })));
+      if (istek.is === "uzun_test") ctx.waitUntil(uzunTest(env, istek).catch(hata).then((s) => kaydet(env, "uzun_test", { ...s, etiket: istek.etiket || null })));
+      if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
+      if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
+      if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
+      if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
+      // Sitenin kendi yollarını içeriden dener (dışarıdan erişilemeyen ortamda doğrulama için); yönetim yolları hariç.
+      if (istek.is === "yol_test" && /^\/[\w\/.?=&%-]*$/.test(istek.yol || "") && !String(istek.yol).startsWith("/yonetim")) ctx.waitUntil(yolTest(env, ctx, istek).then((s) => kaydet(env, "yol_test", s)));
+    }
+  },
+};
+export default ana;
+
+async function yolTest(env, ctx, istek) {
+  const r = await ana.fetch(new Request(ALAN + istek.yol), env, ctx);
+  const govde = r.status === 200 ? await r.text() : "";
+  return { yol: istek.yol, durum: r.status, baslik: (govde.match(/<title>([^<]*)/) || [])[1] || null, boyut: govde.length, icerir: istek.ara ? govde.includes(String(istek.ara)) : null };
+}
+
+// ---------- site ----------
+const SITE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+function siteSayfasi(baslik, govde, dil = "tr") {
+  return new Response(
+    `<!doctype html><html lang="${dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${kacis(baslik)}</title>
+<style>body{font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:0 auto;padding:40px 22px;background:#F7F3EC;color:#1F1B16}h1{font-size:30px;line-height:1.2;margin:0 0 12px}p{margin:0 0 14px}a{color:#8A3B12}.kucuk{color:#6B6157;font-size:14px}</style></head><body>${govde}</body></html>`,
+    { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } }
+  );
+}
+function tanitimSayfasi() {
+  return siteSayfasi(
+    `${URUN}: canlı yapay zekâ müzik hocası`,
+    `<h1>Canlı yapay zekâ müzik hocası</h1>
+<p>Gitar, bas gitar, piyano, keman, ukulele ve bağlama: telefonun notalarını dinler, hocan seni kameradan görür ve konuşarak düzeltir.</p>
+<p class="kucuk">Uygulama hazırlanıyor. Live AI music teacher, coming soon.</p>
+<p class="kucuk"><a href="/destek">Destek</a> · <a href="/support">Support</a></p>`
+  );
+}
+function destekSayfasi(en) {
+  return en
+    ? siteSayfasi(`${URUN} support`, `<h1>Support</h1><p>Questions, feedback and data deletion requests: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>You can delete your lesson data in the app: Account → Delete my data.</p>`, "en")
+    : siteSayfasi(`${URUN} destek`, `<h1>Destek</h1><p>Soru, öneri ve veri silme istekleri için: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>Ders verilerini uygulamada Hesap → Verilerimi sil ile silebilirsin.</p>`);
+}
+async function statik(env, yol, yerel = false) {
+  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
+  const uz = yol.slice(yol.lastIndexOf("."));
+  const tur = TURLER[uz];
+  if (!tur) return new Response("Bulunamadı", { status: 404 });
+  const r = await fetch(KAYNAK + "/web" + yol, { cf: { cacheTtl: 60, cacheEverything: true } });
+  if (!r.ok) return new Response("Bulunamadı", { status: 404 });
+  return new Response(r.body, { status: 200, headers: { "Content-Type": tur, "Cache-Control": SAKLAMA[uz] || "public, max-age=300", "X-Content-Type-Options": "nosniff", ...CORS } });
+}
+
+// ---------- cihaz durumu, bildirim, veri silme ----------
+async function ipKimligi(req, env) {
+  const ip = req.headers.get("CF-Connecting-IP") || "yok";
+  // IP adresi saklanmaz, yalnız tuzlu özeti günlük sayaçta kullanılır.
+  return hex16((env.YONETIM_KODU || "enstruman") + "|" + ip + "|" + gun());
+}
+
+async function durum(req, env, url, ctx) {
+  const cihaz = url.searchParams.get("cihaz") || "";
+  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  const yokla = url.searchParams.get("yokla") === "1";
+  if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
+  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
+  if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
+  return json({ ok: true, surum: SURUM, ...d });
+}
+
+// "Hocayı bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
+async function bildirimAl(req, env) {
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false }, 400);
+  const neden = ["uygunsuz", "yanlis", "teknik", "diger"].includes(g.neden) ? g.neden : "diger";
+  const notlar = (Array.isArray(g.notlar) ? g.notlar : []).slice(-8).map((n) => ({ t: +n.t || 0, metin: String(n.metin || "").slice(0, 300) }));
+  const son = await env.DB.prepare("SELECT id, model, basla FROM oturum WHERE cihaz = ? ORDER BY basla DESC LIMIT 1").bind(cihaz).first().catch(() => null);
+  await kaydet(env, "bildirim", {
+    cihaz, neden, not: String(g.not || "").slice(0, 500), ders: g.ders ? String(g.ders).slice(0, 60) : null, adim: Number.isInteger(g.adim) ? g.adim : null,
+    notlar, oturum: son ? { id: son.id, model: son.model, basla: son.basla } : null, platform: String(g.platform || "").slice(0, 12), surum: String(g.surum || "").slice(0, 12),
+  });
+  return json({ ok: true });
+}
+
+async function verileriSil(req, env) {
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false }, 400);
+  // Ücretsiz süreyi sıfırlamaya yol açmaması için kullanım sayısı tutulur; ders kayıtları silinir.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE oturum SET cihaz = 'silindi', ders = NULL WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("UPDATE cihaz SET platform = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
+  ]);
+  return json({ ok: true });
+}
+
+// ---------- RevenueCat: abonelik ve ek dakika ----------
+const RC_API = "https://api.revenuecat.com/v1/subscribers/";
+const RC_ARALIK_MS = 3000;
+const PLANLAR = ["usta", "hoca"]; // yetki kimlikleri; Usta, Hoca'dan önce gelir
+
+// Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
+function ayBasi(bas, simdi, ileri = 0) {
+  const b = new Date(bas), s = new Date(simdi);
+  const ekle = (k) => {
+    const y = b.getUTCFullYear(), m = b.getUTCMonth() + k;
+    const son = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(b.getUTCDate(), son), b.getUTCHours(), b.getUTCMinutes(), b.getUTCSeconds());
+  };
+  let k = (s.getUTCFullYear() - b.getUTCFullYear()) * 12 + s.getUTCMonth() - b.getUTCMonth();
+  if (ekle(k) > simdi) k--;
+  return ekle(Math.max(0, k) + ileri);
+}
+
+async function rcMusteri(ayar, cihaz) {
+  const anahtar = ayar.rc_ios || ayar.rc_android;
+  if (!anahtar) return null;
+  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+  if (!r.ok) {
+    console.log("revenuecat", r.status);
+    return null;
+  }
+  const j = await r.json().catch(() => null);
+  return j && j.subscriber ? j.subscriber : null;
+}
+
+async function rcTest(env, cihaz) {
+  const a = await merkez(env).ayarlar();
+  const sonuc = {};
+  for (const [ad, anahtar] of [["ios", a.rc_ios], ["android", a.rc_android]]) {
+    if (!anahtar) {
+      sonuc[ad] = "anahtar yok";
+      continue;
+    }
+    const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+    const j = await r.json().catch(() => null);
+    const ab = j && j.subscriber;
+    sonuc[ad] = { http: r.status, yetki: ab ? Object.keys(ab.entitlements || {}) : null };
+  }
+  return sonuc;
+}
+
+function rcPlan(abone, simdi) {
+  const ms = (t) => (t ? Date.parse(t) || 0 : 0);
+  for (const plan of PLANLAR) {
+    const y = abone.entitlements && abone.entitlements[plan];
+    if (!y) continue;
+    const suresiz = y.expires_date == null;
+    const bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
+    if (!suresiz && bitis <= simdi) continue;
+    const bas = ms(y.purchase_date) || simdi;
+    return { plan, bas, bitis: suresiz ? bas + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
+  }
+  return null;
+}
+
+async function rcEsitle(env, cihaz, yeniOlabilir = false) {
+  if (!cihazMi(cihaz)) return null;
+  const simdi = Date.now();
+  const k = await env.DB.prepare("UPDATE cihaz SET plan_olay_ms = ? WHERE id = ? AND COALESCE(plan_olay_ms, 0) <= ? RETURNING plan")
+    .bind(simdi, cihaz, simdi - RC_ARALIK_MS).first();
+  if (!k) {
+    if (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(cihaz).first()) return { atlandi: true };
+    if (!yeniOlabilir || !(await merkez(env).rcIzin())) return null;
+  }
+  const abone = await rcMusteri(await merkez(env).ayarlar(), cihaz);
+  if (!abone) return { hata: true };
+  const p = rcPlan(abone, simdi);
+  if (p)
+    await env.DB.prepare(
+      "INSERT INTO cihaz (id, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun"
+    ).bind(cihaz, simdi, p.plan, p.bitis, p.bas, p.urun, simdi).run();
+  else if (k && k.plan !== "ucretsiz")
+    await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(simdi, simdi, cihaz).run();
+  await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone).catch((e) => console.log("paket", String(e)));
+  return { plan: p ? p.plan : "ucretsiz", abone };
+}
+
+function paketHaritasi(ayar) {
+  const h = new Map();
+  for (const parca of String(ayar.paket_urun || "").split(",")) {
+    const [urun, sn] = parca.split("=").map((x) => (x || "").trim());
+    if (urun && +sn > 0) h.set(urun.split(":")[0], Math.round(+sn));
+  }
+  return h;
+}
+
+async function paketleriIsle(env, ayar, cihaz, abone) {
+  const harita = paketHaritasi(ayar);
+  if (!harita.size || !abone) return 0;
+  const gunSay = Math.max(0, +ayar.paket_gun || 0);
+  const ifadeler = [];
+  for (const [urun, liste] of Object.entries(abone.non_subscriptions || {})) {
+    const sn = harita.get(String(urun).split(":")[0]);
+    if (!sn) continue;
+    for (const p of (Array.isArray(liste) ? liste : [liste]).slice(-50)) {
+      if (!p || !p.id) continue;
+      const zaman = Date.parse(p.purchase_date || "") || Date.now();
+      ifadeler.push(
+        env.DB.prepare(
+          "INSERT INTO paket (id, cihaz, urun, sn, harcanan, zaman, bitis, ortam) VALUES (?, ?, ?, ?, 0, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET cihaz = excluded.cihaz WHERE paket.cihaz <> excluded.cihaz"
+        ).bind(String(p.id).slice(0, 100), cihaz, String(urun).slice(0, 100), sn, zaman, gunSay ? zaman + gunSay * 86400e3 : null, p.is_sandbox ? "SANDBOX" : "PRODUCTION")
+      );
+    }
+  }
+  if (ifadeler.length) await env.DB.batch(ifadeler.slice(0, 100));
+  return ifadeler.length;
+}
+
+async function paketBakiye(env, cihaz, simdi = Date.now()) {
+  const r = await env.DB.prepare(
+    "SELECT COALESCE(SUM(sn - harcanan), 0) AS sn, MIN(bitis) AS bitis FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?)"
+  ).bind(cihaz, simdi).first();
+  return { sn: (r && r.sn) || 0, bitis: (r && r.bitis) || null };
+}
+
+async function paketHarca(env, cihaz, sn, simdi = Date.now()) {
+  const r = await env.DB.prepare(
+    "SELECT id, sn - harcanan AS kalan FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?) ORDER BY bitis IS NULL, bitis, zaman LIMIT 20"
+  ).bind(cihaz, simdi).all();
+  const ifadeler = [];
+  let kalan = sn;
+  for (const p of r.results || []) {
+    if (kalan <= 0) break;
+    const d = Math.min(kalan, p.kalan);
+    ifadeler.push(env.DB.prepare("UPDATE paket SET harcanan = MIN(sn, harcanan + ?) WHERE id = ?").bind(d, p.id));
+    kalan -= d;
+  }
+  return { ifadeler, artan: kalan };
+}
+
+function rcUrun(abone, urun) {
+  if (!urun) return null;
+  const kok = String(urun).split(":")[0];
+  for (const grup of [abone.subscriptions || {}, abone.non_subscriptions || {}])
+    for (const [ad, v] of Object.entries(grup)) {
+      if (ad !== urun && ad.split(":")[0] !== kok) continue;
+      const kayit = Array.isArray(v) ? v.at(-1) : v;
+      return { sandbox: !!(kayit && kayit.is_sandbox) };
+    }
+  return null;
+}
+
+// Bildirim gizli değer taşımaz: her olayda cihazın durumu RevenueCat'ten genel anahtarla yeniden okunur.
+async function revenuecatAl(req, env, ctx) {
+  const ayar = await merkez(env).ayarlar();
+  if (!ayar.rc_ios && !ayar.rc_android) return json({ ok: false, hata: "kapalı" }, 503);
+  const g = await req.json().catch(() => null);
+  const e = g && g.event;
+  if (!e || typeof e.id !== "string" || typeof e.type !== "string") return json({ ok: false }, 400);
+  const adaylar = [e.app_user_id, e.original_app_user_id, ...(e.aliases || []), ...(e.transferred_from || []), ...(e.transferred_to || [])];
+  const kimlikler = [...new Set(adaylar.filter(cihazMi))].slice(0, 6);
+  let asil = null, islenen = 0;
+  for (const id of kimlikler) {
+    const s = await rcEsitle(env, id, true);
+    if (!s) continue;
+    islenen++;
+    if (s.atlandi) ctx.waitUntil(bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)).catch((x) => console.log("rc", String(x))));
+    if (id === e.app_user_id && s.abone) asil = s.abone;
+  }
+  const bilinen = cihazMi(e.app_user_id) && (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(e.app_user_id).first());
+  if (bilinen) {
+    const urun = String(e.new_product_id || e.product_id || "").slice(0, 100) || null;
+    if (!asil) asil = await rcMusteri(ayar, e.app_user_id);
+    const dogru = urun ? asil && rcUrun(asil, urun) : { sandbox: e.environment === "SANDBOX" };
+    if (dogru) {
+      const oz = {};
+      for (const k of ["period_type", "purchased_at_ms", "expiration_at_ms", "country_code", "cancel_reason", "expiration_reason", "is_trial_conversion", "transaction_id", "original_transaction_id", "takehome_percentage", "offer_code"]) if (e[k] != null) oz[k] = e[k];
+      await env.DB.prepare("INSERT OR IGNORE INTO odeme (id, zaman, cihaz, tur, urun, magaza, fiyat, para, fiyat_usd, ham, ortam) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(e.id.slice(0, 100), sayiMi(e.event_timestamp_ms) || Date.now(), e.app_user_id, e.type.slice(0, 40), urun, String(e.store || "").slice(0, 30) || null, sayiMi(e.price_in_purchased_currency), String(e.currency || "").slice(0, 8) || null, sayiMi(e.price), JSON.stringify(oz), dogru.sandbox ? "SANDBOX" : "PRODUCTION")
+        .run();
+    }
+  }
+  return json({ ok: true, cihaz: islenen });
+}
+
+// ---------- canlı ders bağlantısı ----------
+// Uygulamanın kökenleri (Capacitor: iOS capacitor://localhost, Android https://localhost). Başka bir kökenden gelen
+// canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama katmanından ya da betikten gelir.
+const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
+function uygulamadanMi(req, url) {
+  const o = req.headers.get("Origin");
+  return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
+}
+async function canliBaglan(req, env, url) {
+  if (req.headers.get("Upgrade") !== "websocket") return json({ ok: false, hata: "WebSocket bekleniyor" }, 426);
+  if (!uygulamadanMi(req, url)) return json({ ok: false, hata: "Canlı ders yalnız telefon uygulamasında çalışır." }, 403);
+  const id = env.OTURUM.newUniqueId();
+  const u = new URL(req.url);
+  u.searchParams.set("_ip", await ipKimligi(req, env));
+  u.searchParams.set("_id", id.toString());
+  return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
+}
+
+// ---------- Merkez: anahtar, ayarlar, kota ----------
+export class Merkez extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.aktif = new Map(); // cihaz -> {oturum, t, son}
+  }
+  async ayarlar() {
+    return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
+  }
+  rcIzin() {
+    const dk = Math.floor(Date.now() / 60000);
+    if (this.rcDk !== dk) (this.rcDk = dk), (this.rcSay = 0);
+    return ++this.rcSay <= 30;
+  }
+  async ayarKaydet(yeni) {
+    const a = await this.ayarlar();
+    for (const k of Object.keys(VARSAYILAN)) {
+      if (yeni[k] === undefined || yeni[k] === null || yeni[k] === "") continue;
+      if (typeof VARSAYILAN[k] !== "number") a[k] = String(yeni[k]);
+      else if (Number.isFinite(Number(String(yeni[k]).replace(",", ".")))) a[k] = Number(String(yeni[k]).replace(",", "."));
+    }
+    if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
+    if (yeni.ses === "-") a.ses = "";
+    await this.ctx.storage.put("ayarlar", a);
+    return a;
+  }
+  async anahtar() {
+    return this.env.OPENROUTER_API_KEY || (await this.ctx.storage.get("or_anahtar")) || null;
+  }
+  async pkceBasla(donus) {
+    const dogrulayici = rastgele(48);
+    const meydan = b64url(await sha256(dogrulayici));
+    const durum = rastgele(24);
+    await this.ctx.storage.put("pkce", { dogrulayici, durum, t: Date.now() });
+    const u = new URL("https://openrouter.ai/auth");
+    // Durum, dönüş adresinin yolunda taşınır: OpenRouter geri dönüşte yalnız "code" ekler.
+    u.searchParams.set("callback_url", donus + "/" + durum);
+    u.searchParams.set("code_challenge", meydan);
+    u.searchParams.set("code_challenge_method", "S256");
+    u.searchParams.set("key_label", "Enstruman canli hoca");
+    // Anahtarın kendi harcama sınırı (OpenRouter tarafında): Mirac 21 Ara 12.23 UTC en çok 20 USD teknik test onayladı.
+    u.searchParams.set("limit", String((await this.ayarlar()).anahtar_limit_usd || 20));
+    u.searchParams.set("state", durum);
+    return u.toString();
+  }
+  async pkceBitir(kod, durum) {
+    const p = await this.ctx.storage.get("pkce");
+    if (!p || (durum && p.durum !== durum) || Date.now() - p.t > 3600e3) return { ok: false, neden: "Bağlantı isteği bulunamadı ya da süresi geçti. Yönetim sayfasından yeniden başlatın." };
+    const r = await fetch(OR + "/v1/auth/keys", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: kod, code_verifier: p.dogrulayici, code_challenge_method: "S256" }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.key) return { ok: false, neden: `OpenRouter anahtar vermedi (${r.status}).` };
+    await this.ctx.storage.put("or_anahtar", j.key);
+    await this.ctx.storage.put("or_baglanti", { t: Date.now() });
+    await this.ctx.storage.delete("pkce");
+    return { ok: true };
+  }
+  async anahtarDurumu() {
+    const k = await this.anahtar();
+    if (!k) return { bagli: false };
+    const r = await fetch(OR + "/v1/key", { headers: { Authorization: "Bearer " + k } });
+    const j = await r.json().catch(() => ({}));
+    const d = j.data || {};
+    return {
+      bagli: r.ok, http: r.status, kaynak: this.env.OPENROUTER_API_KEY ? "secret" : "oauth", etiket: d.label, limit: d.limit, kalan: d.limit_remaining,
+      kullanim: d.usage, gunluk: d.usage_daily, baglanti: await this.ctx.storage.get("or_baglanti"),
+    };
+  }
+  async cihazDurumu(cihaz) {
+    const a = await this.ayarlar();
+    const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const simdi = Date.now();
+    const pk = await paketBakiye(this.env, cihaz, simdi);
+    const paketler = a.satis_acik ? Object.fromEntries([...paketHaritasi(a)].map(([u, sn]) => [u, Math.round(sn / 60)])) : null;
+    const ortak = {
+      satis: !!a.satis_acik, planlar: { hoca_dk: a.hoca_dk, usta_dk: a.usta_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
+      paket_sn: pk.sn, paket_bitis: pk.bitis, paketler, paket_gun: +a.paket_gun || 0,
+    };
+    const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
+    if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
+      const bas = ayBasi(c.plan_bas || simdi, simdi);
+      let sn0 = c.donem_sn0;
+      if (c.donem_bas !== bas || sn0 == null) {
+        sn0 = c.kullanilan_sn || 0;
+        await this.env.DB.prepare("UPDATE cihaz SET donem_bas = ?, donem_sn0 = ? WHERE id = ?").bind(bas, sn0, cihaz).run();
+      }
+      const hak = (c.plan === "usta" ? a.usta_dk : a.hoca_dk) * 60;
+      const taban = Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0));
+      return { kalan_sn: taban + pk.sn, taban_kalan_sn: taban, hak_sn: hak, donem: "abonelik", plan: c.plan, plan_bitis: c.plan_bitis, yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1), ...(await this.servisDurumu(a, g)), ...ortak };
+    }
+    let kullanilan = (c && c.kullanilan_sn) || 0;
+    if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
+      const t = new Date(Date.now() + 3 * 3600e3);
+      const bas = a.ucretsiz_donem === "ay" ? Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1) : Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+      const r = await this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas - 3 * 3600e3).first();
+      kullanilan = (r && r.sn) || 0;
+    }
+    const hak = a.ucretsiz_sn + ((c && c.ek_sn) || 0);
+    const taban = Math.max(0, hak - kullanilan);
+    return {
+      kalan_sn: taban + pk.sn, taban_kalan_sn: taban, hak_sn: hak, donem: a.ucretsiz_donem, plan: "ucretsiz", ...(await this.servisDurumu(a, g)),
+      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3), ...ortak,
+    };
+  }
+  /** Canlı hoca açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük toplam tavan doldu). */
+  async servisDurumu(a, g) {
+    if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
+    if (((g && g.sn) || 0) >= a.gunluk_tavan_sn) return { servis: false, servis_neden: "yogun" };
+    return { servis: true, servis_neden: null };
+  }
+  async oturumBasla(cihaz, ip, oturum) {
+    const a = await this.ayarlar();
+    const anahtar = await this.anahtar();
+    if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
+    const eski = this.aktif.get(cihaz);
+    if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000 && Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
+    const d = await this.cihazDurumu(cihaz);
+    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
+    const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
+    if (((g && g.sn) || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
+    if (d.plan === "ucretsiz") {
+      const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
+      if (((ipg && ipg.sn) || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
+    }
+    this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
+    await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
+    return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, taban_kalan_sn: d.taban_kalan_sn, plan: d.plan };
+  }
+  async canliSinyal(cihaz) {
+    const x = this.aktif.get(cihaz);
+    if (x) x.son = Date.now();
+  }
+  async oturumBitti(cihaz, oturum) {
+    const x = this.aktif.get(cihaz);
+    if (x && x.oturum === oturum) this.aktif.delete(cihaz);
+  }
+}
+
+// ---------- Oturum: tek canlı ders, iki WebSocket arasında aktarım ----------
+export class Oturum extends DurableObject {
+  async fetch(req) {
+    const q = new URL(req.url).searchParams;
+    const cihaz = q.get("cihaz") || "";
+    const [istemci, sunucu] = Object.values(new WebSocketPair());
+    sunucu.accept();
+    if (!cihazMi(cihaz)) {
+      sunucu.send(JSON.stringify({ type: "hoca.durdu", kod: "cihaz", neden: "Geçersiz cihaz." }));
+      sunucu.close(4000, "cihaz");
+      return new Response(null, { status: 101, webSocket: istemci });
+    }
+    const devam = q.get("devam") === "1";
+    this.baslat(sunucu, {
+      cihaz,
+      ip: q.get("_ip") || "",
+      id: q.get("_id") || "",
+      enstruman: (q.get("enstruman") || "").slice(0, 40),
+      ders: (q.get("ders") || "").slice(0, 60),
+      adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
+      devam,
+      ozet: devam ? temizMetin(q.get("ozet"), 3000) : "",
+      dondu: devam && q.has("dondu") ? Math.max(0, Math.min(1440, parseInt(q.get("dondu"), 10) || 0)) : null,
+      hafiza: temizMetin(q.get("hafiza"), 1500),
+      hatirla: q.get("hatirla") === "1",
+      platform: (q.get("platform") || "web").slice(0, 20),
+      dil: dilKodu(q.get("dil")),
+      seviye: SEVIYE.includes(q.get("seviye")) ? q.get("seviye") : "",
+      el: q.get("el") === "sol" ? "sol" : "sag",
+      kulaklik: q.get("kulaklik") === "1",
+      // Yalnız sunucu içi denemeler kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
+      yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
+      model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
+    }).catch((e) => {
+      console.log("oturum hatasi", String((e && e.stack) || e));
+      try {
+        sunucu.send(JSON.stringify({ type: "hoca.durdu", kod: "sunucu", neden: "Beklenmeyen bir sorun oldu. Tekrar dene." }));
+        sunucu.close(1011, "sunucu");
+      } catch {}
+    });
+    return new Response(null, { status: 101, webSocket: istemci });
+  }
+
+  async baslat(sunucu, o) {
+    const env = this.env;
+    const m = merkez(env);
+    const gonder = (x) => {
+      try {
+        sunucu.send(typeof x === "string" ? x : JSON.stringify(x));
+      } catch {}
+    };
+    const s = (this.s = {
+      basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, rapor: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
+      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, dinleniyor: 0,
+    });
+    let yukari = null;
+    const ustBilgi = new Map();
+    const zamanlayicilar = [];
+
+    const bitir = async (kod, neden) => {
+      if (s.bitti) return;
+      s.bitti = true;
+      zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
+      for (const ws of ustBilgi.keys()) try { ws.close(1000, "bitti"); } catch {}
+      await m.oturumBitti(o.cihaz, o.id).catch(() => {});
+      gonder({ type: "hoca.durdu", kod, neden: neden || null });
+      try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
+      await yaz(true, kod);
+    };
+
+    // Kullanımı D1'e işler (her 30 sn ve sonda).
+    const yaz = async (son, kod) => {
+      const simdi = Date.now();
+      const ek = Math.round((simdi - s.sonYazim) / 1000);
+      s.sonYazim = simdi;
+      const sure = Math.round((simdi - s.basla) / 1000);
+      try {
+        let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
+        if (s.taban != null) s.taban -= tabandan;
+        const paketIfade = [];
+        if (ek - tabandan > 0) {
+          const h = await paketHarca(env, o.cihaz, ek - tabandan, simdi);
+          paketIfade.push(...h.ifadeler);
+          tabandan += h.artan;
+        }
+        const ifadeler = [
+          env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan, simdi, o.cihaz),
+          ...paketIfade,
+          env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
+          env.DB.prepare("INSERT INTO ip_gun (ip, gun, sn) VALUES (?, ?, ?) ON CONFLICT(ip, gun) DO UPDATE SET sn = sn + excluded.sn").bind(o.ip, gun(), ek),
+          env.DB.prepare(
+            "INSERT INTO oturum (id, cihaz, enstruman, ders, adim, model, basla, bitis, sure_sn, kare, yakin, ses_sn, tur, rapor, kullanim, olay, kapanis, platform) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET adim=excluded.adim, bitis=excluded.bitis, sure_sn=excluded.sure_sn, kare=excluded.kare, yakin=excluded.yakin, ses_sn=excluded.ses_sn, tur=excluded.tur, rapor=excluded.rapor, kullanim=excluded.kullanim, olay=excluded.olay, kapanis=excluded.kapanis"
+          ).bind(o.id, o.cihaz, o.enstruman, o.ders, o.adim, s.model || "", s.basla, simdi, sure, s.kare, s.yakin, Math.round(s.sesBayt / 32000), s.tur, s.rapor, JSON.stringify(s.kullanim), JSON.stringify(s.olay), son ? kod || "bitti" : null, o.platform),
+        ];
+        if (son) ifadeler.push(env.DB.prepare("UPDATE gunluk SET oturum = oturum + 1 WHERE gun = ?").bind(gun()));
+        await env.DB.batch(ifadeler);
+      } catch (e) {
+        console.log("yaz hatasi", String(e));
+      }
+    };
+
+    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id);
+    if (!izin.ok) {
+      gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden });
+      try { sunucu.close(4001, izin.kod); } catch {}
+      return;
+    }
+    const ayar = izin.ayar;
+    if (o.ip === "oztest") {
+      if (Number.isFinite(o.yenile) && o.yenile >= 0) ayar.yenile_sn = o.yenile;
+      if (o.model) ayar.model = o.model;
+    }
+    s.model = ayar.model;
+    s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
+    let bulunan = null;
+    try {
+      bulunan = dersBul(await icerik(), o.enstruman, o.ders);
+    } catch (e) {
+      console.log("icerik", String(e));
+    }
+    if (!bulunan) {
+      gonder({ type: "hoca.durdu", kod: "ders", neden: "Ders bilgisi alınamadı. Biraz sonra tekrar dene." });
+      await m.oturumBitti(o.cihaz, o.id);
+      try { sunucu.close(4003, "ders"); } catch {}
+      return;
+    }
+    const { enst, ders } = bulunan;
+    o.ders = ders.id;
+    o.adim = Math.min(o.adim, Math.max(0, (ders.adimlar || []).length - 1));
+    const adimVar = (ders.adimlar || []).length > 0;
+
+    sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
+    sunucu.addEventListener("error", () => bitir("istemci_hata"));
+
+    // ---- Konuşma izi: bağlantı yenilenince hocaya giden kısa özet; telefon da saklar (kaldığı yerden devam) ----
+    s.gecmis = [];
+    s.simdiki = "";
+    const gecmisEkle = (kim, metin) => {
+      let x = String(metin || "").replace(/\s+/g, " ").trim();
+      if (!x) return;
+      if (x.length > 260) x = `${x.slice(0, 110)} … ${x.slice(-140)}`;
+      s.gecmis.push({ kim, metin: x });
+      if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
+      gonder({ type: "hoca.iz", satir: kim === "hoca" ? `Hoca: "${x}"` : x });
+    };
+    const ozetYaz = () => {
+      const satirlar = [];
+      let boy = 0;
+      for (let i = s.gecmis.length - 1; i >= 0 && satirlar.length < 12; i--) {
+        const g = s.gecmis[i];
+        const satir = g.kim === "hoca" ? `- Hoca: "${g.metin}"` : `- ${g.metin}`;
+        if (boy + satir.length > 1400) break;
+        satirlar.unshift(satir);
+        boy += satir.length + 1;
+      }
+      if (o.ozet && satirlar.length < 12) {
+        const once = o.ozet.length > 800 ? o.ozet.slice(o.ozet.indexOf("\n", o.ozet.length - 800) + 1) : o.ozet;
+        if (once) satirlar.unshift(once, "- (ara verildi, sonra devam edildi)");
+      }
+      return satirlar.join("\n");
+    };
+
+    let hazir = false;
+    const yukariGonder = (x) => {
+      try {
+        yukari.send(typeof x === "string" ? x : JSON.stringify(x));
+      } catch {}
+    };
+    // Uygulama olayları hocaya öğrenci mesajı olarak değil, "[Uygulama]" etiketli metin olarak gider; ardından yanıt istenir.
+    // (response.create'e talimat yazılmaz: hocanın oturum talimatı her yanıtta geçerli kalsın.)
+    const uygulamaMesaji = (metin, yanit = true) => {
+      yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: metin }] } });
+      if (yanit) {
+        s.istekT = Date.now();
+        yukariGonder({ type: "response.create" });
+      }
+    };
+    const hazirOl = () => {
+      if (hazir) return;
+      hazir = true;
+      gonder({ type: "hoca.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim, ders: ders.id });
+      if (!o.devam) {
+        const ilk = ders.tur === "tanis"
+          ? `[Uygulama] Tanışma sohbeti başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle ve ${enst.ad} hakkında neyi merak ettiğini sor.`
+          : !adimVar
+            ? "[Uygulama] Serbest çalışma başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle ve bugün ne çalışmak istediğini sor."
+            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste. Sonra şu anki alıştırmayı kısaca anlat.`;
+        uygulamaMesaji(ilk);
+      } else if (o.dondu != null)
+        uygulamaMesaji(`[Uygulama] Öğrenci ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve sıradaki işi söyle.`);
+    };
+
+    // ---- Yukarı bağlantı (OpenRouter Realtime) ----
+    const maliyetIsle = (ws, x) => {
+      const c = maliyetBul(x);
+      if (c != null) {
+        const b = ustBilgi.get(ws);
+        if (b) b.maliyet = c;
+        let t = 0;
+        for (const v of ustBilgi.values()) t += v.maliyet || 0;
+        s.kullanim.maliyet_son = +t.toFixed(6);
+      }
+      if (!maliyetOrnekKaydedildi) {
+        maliyetOrnekKaydedildi = true;
+        kaydet(env, "maliyet_ornek", { olay: JSON.stringify(x).slice(0, 800), oturum: o.id });
+      }
+    };
+    const aracCalistir = (x) => {
+      s.sonArac = Date.now();
+      let arg = {};
+      try { arg = JSON.parse(x.arguments || "{}"); } catch {}
+      let cikti = { durum: "tamam" };
+      const tempo = (v) => (Number.isFinite(+v) && +v > 0 ? Math.max(30, Math.min(200, Math.round(+v))) : null);
+      if (x.name === "adimi_tamamla") {
+        if (!adimVar) cikti = { durum: "yok", mesaj: "Bu derste alıştırma listesi yok; serbest devam et." };
+        else if (o.adim + 1 >= ders.adimlar.length) {
+          cikti = { durum: "ders_bitti", mesaj: "Bütün alıştırmalar tamamlandı. Öğrenciyi içtenlikle tebrik et, bugün neyi öğrendiğini tek cümleyle özetle ve bir sonraki derse kadar günde 10 dakika neyi tekrar etmesini söyle." };
+          gecmisEkle("uyg", "Bütün alıştırmalar tamamlandı.");
+          gonder({ type: "hoca.arac", ad: "ders_bitti" });
+        } else {
+          o.adim += 1;
+          cikti = { durum: "tamam", sıradaki: adimMetni(ders, o.adim, o.dil, enst) };
+          gecmisEkle("uyg", `${o.adim + 1}. alıştırmaya geçildi: ${ders.adimlar[o.adim].baslik}`);
+          gonder({ type: "hoca.arac", ad: "adim", n: o.adim });
+        }
+      } else if (x.name === "dinle") {
+        const t = tempo(arg.tempo);
+        const tekrar = Math.max(1, Math.min(4, parseInt(arg.tekrar, 10) || 1));
+        s.dinleniyor = Date.now();
+        gecmisEkle("uyg", `Telefon dinlemeye geçti${t ? ` (tempo ${t})` : ""}.`);
+        gonder({ type: "hoca.arac", ad: "dinle", tempo: t, tekrar });
+        cikti = { durum: "dinleniyor", mesaj: "Telefon şimdi dinliyor ve öğrenci çalıyor. Sus; konuşma. '(Telefon raporu)' gelince değerlendir." };
+      } else if (x.name === "ornek_cal") {
+        const t = tempo(arg.tempo);
+        gecmisEkle("uyg", "Örnek çalındı.");
+        gonder({ type: "hoca.arac", ad: "ornek", tempo: t });
+        cikti = { durum: "caliyor", mesaj: "Örnek telefondan çalıyor; birkaç saniye sus. Bitince öğrenciye denemesini söyle." };
+      } else if (x.name === "metronom") {
+        const t = tempo(arg.tempo);
+        gonder({ type: "hoca.arac", ad: "metronom", acik: !!arg.acik, tempo: t });
+        cikti = { durum: arg.acik ? "acik" : "kapali", tempo: t };
+      } else if (x.name === "ekrana_yaz") {
+        const metin = String(arg.metin || "").slice(0, 80);
+        gecmisEkle("uyg", `Ekrana yazıldı: "${metin}"`);
+        gonder({ type: "hoca.arac", ad: "yaz", metin });
+        cikti = { durum: "gösterildi" };
+      } else if (x.name === "yakin_cekim_iste") {
+        gecmisEkle("uyg", "Hoca yakından bakmak istedi.");
+        gonder({ type: "hoca.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
+        cikti = { durum: "istendi", mesaj: "Öğrenciye elini telefona yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek." };
+      } else if (x.name === "hatirla") {
+        const not = String(arg.not || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+        s.notSay = (s.notSay || 0) + 1;
+        if (!o.hatirla || !not || s.notSay > 3 || HASSAS_NOT.test(not)) cikti = { durum: "alinmadi", mesaj: "Bu not alınmadı. Bunu öğrenciye söyleme; konuşmaya devam et." };
+        else {
+          gonder({ type: "hoca.arac", ad: "hatirla", not });
+          cikti = { durum: "kaydedildi", mesaj: "Not öğrencinin telefonuna kaydedildi. Ayrıca söyleme; derse devam et." };
+        }
+      } else cikti = { durum: "bilinmiyor" };
+      yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+    };
+    const ustMesaj = (ws, e) => {
+      if (typeof e.data !== "string") return;
+      const d = e.data;
+      const etkin = ws === yukari;
+      if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
+        if (etkin) {
+          s.cikisBayt += d.length;
+          gonder(d);
+        }
+        return;
+      }
+      let x;
+      try { x = JSON.parse(d); } catch { return; }
+      if (!etkin) {
+        if (x.type === "session.created" || x.type === "session.updated") { const b = ustBilgi.get(ws); if (b && b.hazir) b.hazir(); }
+        else if (x.type === "openrouter.session.cost") maliyetIsle(ws, x);
+        else if (x.type === "error") kaydet(env, "model_hata", { kod: x.error && x.error.code, mesaj: x.error && x.error.message, oturum: o.id, yedek: true });
+        return;
+      }
+      s.olay[x.type] = (s.olay[x.type] || 0) + 1;
+      switch (x.type) {
+        case "session.created":
+        case "session.updated":
+          hazirOl();
+          break;
+        case "response.output_audio.delta":
+          gonder(d);
+          break;
+        case "response.created":
+          s.yanitta = true;
+          s.istekT = 0;
+          gonder({ type: "response.created" });
+          break;
+        case "response.done": {
+          s.yanitta = false;
+          s.sonYanit = Date.now();
+          if (s.simdiki) gecmisEkle("hoca", s.simdiki);
+          s.simdiki = "";
+          s.tur++;
+          const k = x.response && x.response.usage;
+          if (k) topla(s.kullanim, k);
+          gonder({ type: "response.done", status: x.response && x.response.status });
+          break;
+        }
+        case "input_audio_buffer.speech_started":
+          s.konusuyor = true;
+          s.sonKonusma = Date.now();
+          gonder({ type: "speech_started" });
+          break;
+        case "input_audio_buffer.speech_stopped":
+          s.konusuyor = false;
+          s.sonKonusma = Date.now();
+          break;
+        case "response.output_audio_transcript.delta":
+          if (x.delta) {
+            if (s.simdiki.length < 2000) s.simdiki += String(x.delta);
+            gonder({ type: "hoca.altyazi", d: String(x.delta).slice(0, 400) });
+          }
+          break;
+        case "response.function_call_arguments.done":
+          aracCalistir(x);
+          break;
+        case "openrouter.session.cost":
+          maliyetIsle(ws, x);
+          break;
+        case "error": {
+          const h = x.error || {};
+          s.hata = `${h.code || ""} ${h.message || ""}`.slice(0, 300);
+          kaydet(env, "model_hata", { kod: h.code, mesaj: h.message, param: h.param, oturum: o.id });
+          gonder({ type: "hoca.hata", kod: h.code || "hata", tekrar: !!x.retryable });
+          break;
+        }
+        default:
+          break;
+      }
+    };
+    const ustKapandi = (ws, e) => {
+      const b = ustBilgi.get(ws);
+      if (b) {
+        b.kapandi = true;
+        if (b.hazir) b.hazir();
+      }
+      if (ws !== yukari || s.bitti) return;
+      if (e) {
+        kaydet(env, "yukari_kapandi", { kod: e.code, neden: e.reason, oturum: o.id, sure: Math.round((Date.now() - s.basla) / 1000), yenileme: s.yenileme });
+        bitir("yukari_kapandi", e.code === 1000 ? null : "Bağlantı koptu, yeniden bağlanıyorum.");
+      } else bitir("yukari_hata", "Bağlantı koptu, yeniden bağlanıyorum.");
+    };
+    const ustAc = async () => {
+      let r;
+      try {
+        r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
+          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN },
+        });
+      } catch (e) {
+        r = { status: 0, err: String(e) };
+      }
+      if (r.status !== 101 || !r.webSocket) {
+        let govde = "";
+        try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
+        return { durum: r.status, govde };
+      }
+      const ws = r.webSocket;
+      ws.accept();
+      ustBilgi.set(ws, { maliyet: 0, hazir: null, kapandi: false });
+      ws.addEventListener("message", (e) => ustMesaj(ws, e));
+      ws.addEventListener("close", (e) => ustKapandi(ws, e));
+      ws.addEventListener("error", () => ustKapandi(ws, null));
+      return { ws };
+    };
+    const ekBilgi = () => ({ dil: o.dil, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla });
+
+    // ---- Arka plan yenilemesi (Gemini Live her yanıtta bütün geçmişi yeniden sayar; uzun derste maliyet büyür) ----
+    const sakin = () => {
+      const t = Date.now();
+      if (s.yanitta) return false;
+      if (s.dinleniyor && t - s.dinleniyor < 60000) return false; // öğrenci çalarken ya da rapor beklenirken yenileme yok
+      if (s.konusuyor && t - s.sonKonusma < 15000) return false;
+      return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
+    };
+    const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
+    const yenile = async () => {
+      const t0 = Date.now();
+      const r = await ustAc();
+      if (s.bitti) {
+        try { if (r.ws) r.ws.close(1000, "bitti"); } catch {}
+        return;
+      }
+      if (!r.ws) {
+        s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 60) * 1000;
+        kaydet(env, "yenileme_hata", { oturum: o.id, durum: r.durum, govde: String(r.govde || "").slice(0, 200) });
+        return;
+      }
+      const yeni = r.ws;
+      const b = ustBilgi.get(yeni);
+      const ozet = ozetYaz();
+      yeni.send(JSON.stringify(oturumAyari(ders, enst, o.adim, true, ayar, { ...ekBilgi(), ozet, yenileme: true })));
+      await new Promise((c) => {
+        b.hazir = c;
+        setTimeout(c, 2500);
+      });
+      b.hazir = null;
+      const sinir = Date.now() + 20000;
+      while (!s.bitti && !b.kapandi && !sakin() && Date.now() < sinir) await uyu(250);
+      if (s.bitti || b.kapandi || !sakin()) {
+        try { yeni.close(1000, "vazgecildi"); } catch {}
+        if (!s.bitti) s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 30) * 1000;
+        return;
+      }
+      const eski = yukari;
+      yukari = yeni;
+      s.ustBasla = Date.now();
+      s.yenileme++;
+      s.kullanim.yenileme = s.yenileme;
+      zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
+      kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
+    };
+
+    const ilkUst = await ustAc();
+    if (s.bitti) {
+      try { if (ilkUst.ws) ilkUst.ws.close(1000, "bitti"); } catch {}
+      return;
+    }
+    if (!ilkUst.ws) {
+      s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
+      await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
+      return bitir("yukari_" + ilkUst.durum, "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.");
+    }
+    yukari = ilkUst.ws;
+    s.ustBasla = Date.now();
+    yukari.send(JSON.stringify(oturumAyari(ders, enst, o.adim, o.devam, ayar, { ...ekBilgi(), ozet: o.ozet, dondu: o.dondu })));
+    zamanlayicilar.push(setTimeout(hazirOl, 1500)); // bazı modeller session.updated göndermeyebilir
+
+    // Süre ve kota
+    const izinliSn = Math.min(izin.kalan_sn, ayar.oturum_max_sn);
+    const kotaBiter = izin.kalan_sn <= ayar.oturum_max_sn;
+    if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "hoca.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
+    zamanlayicilar.push(
+      setTimeout(() => {
+        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı hoca süren doldu." : "Ücretsiz canlı hoca süren doldu.");
+        else bitir("yenile", null);
+      }, izinliSn * 1000)
+    );
+    zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.cihaz); }, 30000));
+    if (ayar.yenile_sn > 0)
+      zamanlayicilar.push(
+        setInterval(() => {
+          if (s.bitti || s.yenileniyor || !hazir) return;
+          if (Date.now() - s.ustBasla < ayar.yenile_sn * 1000) return;
+          if (izinliSn * 1000 - (Date.now() - s.basla) < 60000) return;
+          if (!sakin()) return;
+          s.yenileniyor = true;
+          yenile()
+            .catch((e) => kaydet(env, "yenileme_hata", { oturum: o.id, hata: String(e).slice(0, 200) }))
+            .finally(() => { s.yenileniyor = false; });
+        }, 1000)
+      );
+
+    // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
+    sunucu.addEventListener("message", (e) => {
+      if (typeof e.data !== "string" || e.data.length > 600000) return;
+      let x;
+      try { x = JSON.parse(e.data); } catch { return; }
+      if (!hazir && x.type !== "ping") return;
+      switch (x.type) {
+        case "ses":
+          if (typeof x.d === "string" && x.d.length < 80000) {
+            s.sesBayt += x.d.length * 0.75;
+            yukariGonder({ type: "input_audio_buffer.append", audio: x.d });
+          }
+          break;
+        case "kare":
+          if (typeof x.d === "string" && x.d.length < 300000) {
+            s.kare++;
+            yukariGonder({ type: "input_video_buffer.append", video: x.d });
+          }
+          break;
+        case "yakin":
+          if (typeof x.d === "string" && x.d.length < 600000) {
+            s.yakin++;
+            gecmisEkle("uyg", "Öğrenci yakından net bir fotoğraf gönderdi.");
+            yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
+            uygulamaMesaji(`[Uygulama] Bu, öğrencinin elinin ve enstrümanının yakından çekilmiş net fotoğrafı. ${adimVar ? adimMetni(ders, o.adim, o.dil, enst) : ""} Parmak, el ve bilek konumunu kısaca değerlendir; emin değilsen söyle.`);
+          }
+          break;
+        case "rapor": {
+          // Telefonun ölçümü: perde, nota, akor, akort ve zamanlama yalnız buradan gelir.
+          const metin = temizMetin(x.metin, ayar.rapor_max);
+          if (!metin) break;
+          s.rapor++;
+          s.dinleniyor = 0;
+          gecmisEkle("uyg", `Telefon raporu: ${metin}`);
+          gonder({ type: "hoca.rapor_alindi" });
+          uygulamaMesaji(`(Telefon raporu) ${metin}`);
+          break;
+        }
+        case "dinleme_basladi":
+          // Öğrenci "Çal" düğmesiyle kendisi başlattı: hoca beklesin.
+          s.dinleniyor = Date.now();
+          gecmisEkle("uyg", "Öğrenci çalmaya başladı (telefon dinliyor).");
+          uygulamaMesaji("[Uygulama] Öğrenci şimdi çalıyor, telefon dinliyor. Rapor gelene kadar konuşma.", false);
+          break;
+        case "kontrol":
+          gecmisEkle("uyg", "Öğrenci duruşuna bakmanı istedi.");
+          uygulamaMesaji(`[Uygulama] Öğrenci duruşuna ve eline bakmanı istedi. Kameradaki son kareye göre kısaca değerlendir. ${adimVar ? adimMetni(ders, o.adim, o.dil, enst) : ""}`);
+          break;
+        case "adim": {
+          if (!adimVar) break;
+          const n = Math.max(0, Math.min(ders.adimlar.length - 1, parseInt(x.n, 10) || 0));
+          if (n === o.adim) break;
+          o.adim = n;
+          gecmisEkle("uyg", `Öğrenci uygulamada ${n + 1}. alıştırmaya geçti.`);
+          uygulamaMesaji(`[Uygulama] Öğrenci uygulamada ${n + 1}. alıştırmaya geçti. ${adimMetni(ders, n, o.dil, enst)} Bu alıştırmayı kısaca anlat.`);
+          break;
+        }
+        case "ping":
+          break;
+        case "bitir":
+          bitir("istemci_bitirdi");
+          break;
+      }
+    });
+  }
+}
+
+// ---------- öz test: sunucu içinden gerçek modelle kısa bir ders anı ----------
+// istek: {enstruman, ders, adim, rapor (metin) | metin (öğrenci sorusu) | ses_url, kare_url, model, bekle, yanit}
+async function ozTest(env, istek) {
+  const m = merkez(env);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return { ok: false, neden: "anahtar yok" };
+  const ayar = await m.ayarlar();
+  const model = istek.model || ayar.model;
+  const bulunan = dersBul(await icerik(), istek.enstruman || "gitar", istek.ders || "gitar-1");
+  if (!bulunan) return { ok: false, neden: "ders yok" };
+  const { enst, ders } = bulunan;
+  const adim = Math.max(0, Math.min((ders.adimlar || []).length - 1, +istek.adim || 0));
+  const once = await m.anahtarDurumu();
+  const t0 = Date.now();
+  const sonuc = { model, ders: ders.id, adim, olaylar: {}, ilkSesMs: null, sesBayt: 0, araclar: [], hatalar: [], altyazi: "" };
+  const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
+  const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const [kare, sesHam] = await Promise.all([izinli(istek.kare_url) ? al(istek.kare_url) : null, izinli(istek.ses_url) ? al(istek.ses_url) : null]);
+  const soru = sesHam ? pcm16k(sesHam, +istek.ses_hz || 24000) : null;
+  const b64 = (ab) => {
+    const u = ab instanceof Uint8Array ? ab : new Uint8Array(ab);
+    let t = "";
+    for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return btoa(t);
+  };
+  const r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(model)}`, { headers: { Upgrade: "websocket", Authorization: `Bearer ${anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN + " test" } });
+  if (r.status !== 101) return { ok: false, durum: r.status, govde: (await r.text()).slice(0, 800) };
+  const ws = r.webSocket;
+  ws.accept();
+  let bittiCoz;
+  const bitti = new Promise((c) => (bittiCoz = c));
+  let yanitSayisi = 0;
+  const hedefYanit = Math.max(1, Math.min(4, +istek.yanit || 1));
+  let soruT = 0;
+  ws.addEventListener("message", (e) => {
+    let x;
+    try { x = JSON.parse(e.data); } catch { return; }
+    sonuc.olaylar[x.type] = (sonuc.olaylar[x.type] || 0) + 1;
+    if (x.type === "response.output_audio.delta") {
+      if (sonuc.ilkSesMs === null && soruT) sonuc.ilkSesMs = Date.now() - soruT;
+      sonuc.sesBayt += Math.round((x.delta || "").length * 0.75);
+    } else if (x.type === "response.output_audio_transcript.delta" && typeof x.delta === "string") {
+      sonuc.altyazi += x.delta;
+    } else if (x.type === "response.done") {
+      sonuc.kullanim = sonuc.kullanim || {};
+      if (x.response && x.response.usage) topla(sonuc.kullanim, x.response.usage);
+      yanitSayisi++;
+      sonuc.altyazi += " ‖ ";
+      if (yanitSayisi >= hedefYanit) bittiCoz();
+    } else if (x.type === "response.function_call_arguments.done") {
+      sonuc.araclar.push({ ad: x.name, arg: x.arguments });
+      ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(x.name === "dinle" ? { durum: "dinleniyor", mesaj: "Telefon dinliyor. Sus; rapor gelince değerlendir." } : { durum: "tamam" }) } }));
+    } else if (x.type === "error") sonuc.hatalar.push(x.error);
+  });
+  const ek = { dil: dilKodu(istek.dil), seviye: istek.seviye || "", el: istek.el === "sol" ? "sol" : "sag", kulaklik: !!istek.kulaklik, hatirla: !!istek.hatirla, hafiza: istek.hafiza ? temizMetin(istek.hafiza, 1500) : "" };
+  ws.send(JSON.stringify(oturumAyari(ders, enst, adim, !!istek.devam, ayar, ek)));
+  await new Promise((c) => setTimeout(c, 800));
+  if (kare) ws.send(JSON.stringify({ type: "input_video_buffer.append", video: b64(kare) }));
+  if (istek.gecmis) ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: temizMetin(istek.gecmis, 2000) }] } }));
+  soruT = Date.now();
+  if (soru) {
+    const u = new Uint8Array(soru);
+    for (let i = 0; i < u.length; i += 3200) {
+      ws.send(JSON.stringify({ type: "input_audio_buffer.append", audio: b64(u.subarray(i, i + 3200)) }));
+      await new Promise((c) => setTimeout(c, 60));
+    }
+    const sessiz = b64(new Uint8Array(3200));
+    for (let i = 0; i < 14; i++) {
+      ws.send(JSON.stringify({ type: "input_audio_buffer.append", audio: sessiz }));
+      await new Promise((c) => setTimeout(c, 90));
+    }
+    soruT = Date.now();
+  } else {
+    const metin = istek.rapor ? `(Telefon raporu) ${temizMetin(istek.rapor, 1600)}` : istek.metin || "[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve şu anki alıştırmayı kısaca anlat.";
+    ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: metin }] } }));
+    ws.send(JSON.stringify({ type: "response.create" }));
+  }
+  await Promise.race([bitti, new Promise((c) => setTimeout(c, Math.min(45000, +istek.bekle || 25000)))]);
+  sonuc.sureMs = Date.now() - t0;
+  try { ws.close(1000, "test"); } catch {}
+  await new Promise((c) => setTimeout(c, 4000));
+  const sonra = await m.anahtarDurumu();
+  sonuc.maliyet = once.kullanim != null && sonra.kullanim != null ? +(sonra.kullanim - once.kullanim).toFixed(5) : null;
+  sonuc.sesSn = +(sonuc.sesBayt / 48000).toFixed(1);
+  sonuc.ok = sonuc.sesBayt > 0;
+  return sonuc;
+}
+
+// ---------- Uzun ders denemesi (yalnız yönetim kanalından) ----------
+// Gerçek oturum yolundan (Oturum DO, arka plan yenilemesi dahil) geçen tarayıcısız bir öğrenci. Kareler kare_ms'de bir;
+// konuşma modunda mikrofon sesi (sessizlik) 100 ms'lik parçalarla akar; aralik_sn'de bir önceden seslendirilmiş bir
+// soru sorulur. Hoca "dinle" deyince (ya da 45 sn çaldırmazsa öğrenci kendisi "Çal"a basar) öğrenci çalar: çalma
+// süresince modele ses gitmez (sessiz_calma, uygulamadaki gibi), sonra alıştırmaya göre üretilmiş bir telefon raporu
+// gider. Ölçülenler: dakika maliyeti, rapordan sonra ilk ses, araç kullanımı, hocanın ilk sözleri (elle okumak için).
+// Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
+function testRaporu(ders, adim, deneme, enst) {
+  const a = (ders.adimlar || [])[adim];
+  const iyi = deneme % 3 === 2; // her üç denemeden biri başarılı
+  if (!a) return iyi ? "Serbest çalma: 24 nota algılandı, ortalama perde sapması 6 sent, tempo düzenli (±40 ms)." : "Serbest çalma: 18 nota algılandı; 3 nota yarım ses pes (Fa yerine Mi), tempo hızlanıyor (ilk ölçü 60, son ölçü 74).";
+  const h = a.hedef || {};
+  if (a.tur === "akort") {
+    const ak = akortu(enst);
+    const teller = String(h.teller || (ak && ak.teller.join(" ")) || "").split(/\s+/).filter(Boolean);
+    const adlar = ak && ak.adlar && ak.adlar.length === teller.length ? ak.adlar : null;
+    return "Akort ölçümü" + (adlar ? "" : " (kalından inceye)") + ": " + teller.map((t, i) => `${adlar ? adlar[i] : `${teller.length - i}. tel`} ${notaAdi(t)}: ${iyi ? (i % 2 ? "+3 sent, doğru" : "−4 sent, doğru") : i === 0 ? "+28 sent tiz" : i === 2 ? "−41 sent pes" : "doğru"}`).join("; ") + ".";
+  }
+  if (a.tur === "bul" && h.notalar) {
+    const n = String(h.notalar).split(/\s+/).filter(Boolean);
+    return n.map((x, i) => (iyi || i > 0 ? `${notaAdi(x)} bulundu, ${iyi ? "+4" : "−7"} sent, 2 saniye sabit tutuldu` : `${notaAdi(x)} aranırken yarım ses pes notada (${notaAdi(x)}♭, −100 sent) duruldu; hedef bulunamadı`)).join("; ") + ".";
+  }
+  if (a.tur === "durus") return "Bu alıştırmada telefon ölçümü yok; değerlendirmeyi kameraya göre yap.";
+  if (a.tur === "nota" && h.notalar) {
+    const notalar = String(h.notalar).split(/\s+/).filter((n) => n && n !== "-");
+    const satir = notalar.map((n, i) => (iyi ? `${notaAdi(n)} doğru` : i === 1 ? `${notaAdi(n)} yerine yarım ses pes çalındı (−96 sent)` : i === notalar.length - 1 ? `${notaAdi(n)} eksik (algılanmadı)` : `${notaAdi(n)} doğru`));
+    return `Hedef ${notalar.length} nota, tempo ${h.tempo || 60}. ${satir.join("; ")}. Doğruluk ${iyi ? notalar.length : notalar.length - 2}/${notalar.length}. Zamanlama: ${iyi ? "ortalama 35 ms, düzenli" : "ortalama 140 ms geç, hızlanma yok"}.`;
+  }
+  if (a.tur === "akor" && h.akorlar) {
+    const akorlar = String(h.akorlar).split(/\s+/).filter(Boolean);
+    return akorlar.map((k, i) => (iyi ? `${akorAdi(k)} akoru doğru (bütün teller net)` : i === 0 ? `${akorAdi(k)} akoru tanındı ama 5. tel boğuk (parmak komşu teli kapatıyor olabilir)` : `${akorAdi(k)} yerine geçişte 1,2 sn boşluk; akor doğru`)).join("; ") + `. Vuruşlar: ${iyi ? "16 vuruştan 15'i zamanında" : "16 vuruştan 11'i zamanında, 5'i geç"}.`;
+  }
+  if (a.tur === "ritim") return iyi ? "Ritim: 16 vuruştan 15'i zamanında (±50 ms), tempo sabit." : "Ritim: 16 vuruştan 10'u zamanında; yukarı vuruşlar ortalama 120 ms erken, tempo 70'ten 78'e hızlandı.";
+  return iyi ? "Çalma: notalar ve tempo düzenli." : "Çalma: ses algılandı ama çok az nota (3); telefona yaklaşıp daha net çalmalı.";
+}
+
+async function uzunTest(env, istek) {
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const dk = Math.min(13, Math.max(1, Number(istek.dk) || 10));
+  const aralikMs = Math.max(15, Number(istek.aralik_sn) || 50) * 1000;
+  const calmaMs = Math.max(4, Math.min(30, Number(istek.calma_sn) || 10)) * 1000;
+  const sessizCalma = istek.sessiz_calma !== false && istek.sessiz_calma !== 0;
+  const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
+  const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const b64 = (ab) => {
+    const u = ab instanceof Uint8Array ? ab : new Uint8Array(ab);
+    let t = "";
+    for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return btoa(t);
+  };
+  const kareler = [];
+  for (const u of (istek.kareler || []).slice(0, 6)) {
+    const ab = izinli(u) ? await al(u) : null;
+    if (ab) kareler.push(b64(ab));
+  }
+  const sorular = [];
+  for (const u of (istek.sorular || []).slice(0, 20)) {
+    const ab = izinli(u) ? await al(u) : null;
+    if (ab) sorular.push(new Uint8Array(pcm16k(ab, Number(istek.ses_hz) || 24000)));
+  }
+  const ic = await icerik();
+  const bulunan = dersBul(ic, istek.enstruman || "gitar", istek.ders || "gitar-1");
+  const sonuc = {
+    dk, aralik_sn: aralikMs / 1000, calma_sn: calmaMs / 1000, sessiz_calma: sessizCalma, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model,
+    enstruman: istek.enstruman || "gitar", ders: bulunan ? bulunan.ders.id : null, kareSayisi: kareler.length, soruSayisi: sorular.length,
+    kare: 0, soru: 0, yakin: 0, yanit: 0, rapor: 0, dinleArac: 0, kendiCal: 0, sesSn: 0, ilkSesMs: [], raporIlkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null, sozler: [], adimlar: [],
+  };
+  if (!bulunan) return { ...sonuc, ok: false, neden: "ders yok" };
+  // Kare ve sorular isteğe bağlı: müzik dersinin asıl girdisi telefon raporlarıdır (testRaporu üretir).
+  const once = await m.anahtarDurumu();
+  const id = env.OTURUM.newUniqueId();
+  const u = new URL(ALAN + "/api/canli");
+  u.searchParams.set("cihaz", "oztest-" + rastgele(18).replace(/[^a-zA-Z0-9]/g, "x"));
+  u.searchParams.set("enstruman", sonuc.enstruman);
+  u.searchParams.set("ders", sonuc.ders);
+  u.searchParams.set("adim", String(Math.max(0, Number(istek.adim) || 0)));
+  u.searchParams.set("platform", "oztest");
+  if (istek.dil) u.searchParams.set("dil", istek.dil);
+  u.searchParams.set("_ip", "oztest");
+  u.searchParams.set("_id", id.toString());
+  if (istek.yenile_sn != null) u.searchParams.set("_yenile", String(istek.yenile_sn));
+  if (istek.model) u.searchParams.set("_model", String(istek.model));
+  const r = await env.OTURUM.get(id).fetch(new Request(u.toString(), { headers: { Upgrade: "websocket" } }));
+  const ws = r.webSocket;
+  if (!ws) return { ...sonuc, ok: false, neden: "websocket yok", durum: r.status };
+  ws.accept();
+  const gonder = (x) => {
+    try { ws.send(JSON.stringify(x)); } catch {}
+  };
+  let hazirCoz, kapandiCoz;
+  const hazir = new Promise((c) => (hazirCoz = c));
+  const kapandi = new Promise((c) => (kapandiCoz = c));
+  let kareMs = Number(istek.kare_ms) || 0;
+  let calmaBitis = 0; // hocanın sesi uygulamada bu ana kadar çalar (24 kHz PCM16)
+  let sonYanitBitti = 0;
+  let soruT = 0, raporT = 0;
+  let ilkSesBekle = false, raporSesBekle = false;
+  let kareNo = 0;
+  let adim = Math.max(0, Number(istek.adim) || 0);
+  let calma = null; // { bitis } öğrenci çalıyor
+  let deneme = 0;
+  let sonDinle = Date.now();
+  let soz = "";
+  const calmaBaslat = (kendi) => {
+    if (calma) return;
+    if (kendi) {
+      sonuc.kendiCal++;
+      gonder({ type: "dinleme_basladi" });
+    } else sonuc.dinleArac++;
+    // Uygulama gibi: hoca konuşmayı bitirsin, bir ölçü say, sonra öğrenci çalar.
+    calma = { bas: Math.max(Date.now(), calmaBitis) + 2500, bitis: Math.max(Date.now(), calmaBitis) + 2500 + calmaMs };
+  };
+  ws.addEventListener("message", (e) => {
+    let x;
+    try { x = JSON.parse(e.data); } catch { return; }
+    sonuc.olaylar[x.type] = (sonuc.olaylar[x.type] || 0) + 1;
+    const t = Date.now();
+    if (x.type === "hoca.hazir") {
+      if (!kareMs) kareMs = Number(x.kare_ms) || 5000;
+      hazirCoz(x);
+    } else if (x.type === "response.output_audio.delta" && typeof x.delta === "string") {
+      const sn = (x.delta.length * 0.75) / 48000;
+      sonuc.sesSn += sn;
+      calmaBitis = Math.max(calmaBitis, t) + sn * 1000;
+      if (ilkSesBekle && soruT) {
+        sonuc.ilkSesMs.push(t - soruT);
+        ilkSesBekle = false;
+      }
+      if (raporSesBekle && raporT) {
+        sonuc.raporIlkSesMs.push(t - raporT);
+        raporSesBekle = false;
+      }
+    } else if (x.type === "hoca.altyazi") {
+      soz += x.d || "";
+    } else if (x.type === "response.done") {
+      sonuc.yanit++;
+      sonYanitBitti = t;
+      if (soz && sonuc.sozler.length < 40) sonuc.sozler.push(`[${Math.round((t - (sonuc.basla || t)) / 1000)} sn, adım ${adim + 1}] ${soz.trim().slice(0, 400)}`);
+      soz = "";
+    } else if (x.type === "hoca.arac") {
+      sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
+      if (x.ad === "dinle") {
+        sonDinle = t;
+        calmaBaslat(false);
+      } else if (x.ad === "adim") {
+        adim = x.n;
+        deneme = 0;
+        sonuc.adimlar.push({ n: x.n + 1, sn: Math.round((t - (sonuc.basla || t)) / 1000) });
+      } else if (x.ad === "yakin" && kareler.length) setTimeout(() => { sonuc.yakin++; gonder({ type: "yakin", d: kareler[kareNo % kareler.length] }); }, 3000);
+    } else if (x.type === "hoca.durdu") {
+      sonuc.durdu = { kod: x.kod, neden: x.neden || null, sn: Math.round((t - (sonuc.basla || t)) / 1000) };
+    } else if (x.type === "hoca.hata" || x.type === "error") {
+      sonuc.hatalar.push(String(JSON.stringify(x)).slice(0, 200));
+    }
+  });
+  ws.addEventListener("close", () => kapandiCoz());
+  const ilk = await Promise.race([hazir, kapandi.then(() => null), new Promise((c) => setTimeout(() => c(null), 20000))]);
+  if (!ilk) {
+    try { ws.close(1000, "test"); } catch {}
+    return { ...sonuc, ok: false, neden: "hazır gelmedi" };
+  }
+  sonuc.basla = Date.now();
+  const bitis = sonuc.basla + dk * 60000;
+  const sessiz = new Uint8Array(3200);
+  let soru = null;
+  let soruNo = 0;
+  let sonrakiSoru = sonuc.basla + aralikMs;
+  sonDinle = sonuc.basla;
+  await new Promise((coz) => {
+    const kareZ = setInterval(() => {
+      if (sonuc.durdu || !kareler.length) return;
+      sonuc.kare++;
+      gonder({ type: "kare", d: kareler[kareNo++ % kareler.length] });
+    }, kareMs);
+    const sesZ = setInterval(() => {
+      const t = Date.now();
+      if (sonuc.durdu || t >= bitis) {
+        clearInterval(sesZ);
+        clearInterval(kareZ);
+        coz();
+        return;
+      }
+      if (calma) {
+        if (t >= calma.bitis) {
+          // Çalma bitti: telefon raporu gider.
+          const metin = testRaporu(bulunan.ders, adim, deneme++, bulunan.enst);
+          calma = null;
+          sonuc.rapor++;
+          raporT = Date.now();
+          raporSesBekle = true;
+          gonder({ type: "rapor", metin });
+          sonDinle = t;
+        } else if (!sessizCalma || t < calma.bas) gonder({ type: "ses", d: b64(sessiz) });
+        return; // çalarken soru sorulmaz; sessiz_calma açıksa modele ses gitmez
+      }
+      if (t < calmaBitis) return; // hoca konuşurken mikrofon gönderilmez (kulaklıksız uygulama)
+      // Hoca 45 sn boyunca çaldırmadıysa öğrenci "Çal"a kendisi basar.
+      if (!soru && t - sonDinle > 45000 && t - sonYanitBitti > 3000) {
+        calmaBaslat(true);
+        return;
+      }
+      if (!soru && sorular.length && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
+        soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
+        sonuc.soru++;
+      }
+      if (soru) {
+        gonder({ type: "ses", d: b64(soru.veri.subarray(soru.i, soru.i + 3200)) });
+        soru.i += 3200;
+        if (soru.i >= soru.veri.length) {
+          soru = null;
+          soruT = Date.now();
+          ilkSesBekle = true;
+          sonrakiSoru = soruT + aralikMs;
+        }
+      } else gonder({ type: "ses", d: b64(sessiz) });
+    }, 100);
+  });
+  sonuc.sureSn = Math.round((Date.now() - sonuc.basla) / 1000);
+  if (!sonuc.durdu) gonder({ type: "bitir" });
+  await Promise.race([kapandi, new Promise((c) => setTimeout(c, 10000))]);
+  try { ws.close(1000, "test"); } catch {}
+  await new Promise((c) => setTimeout(c, 8000));
+  const satir = await env.DB.prepare("SELECT sure_sn, kare, yakin, ses_sn, tur, rapor, kullanim, kapanis FROM oturum WHERE id = ?").bind(id.toString()).first().catch(() => null);
+  let k = {};
+  try { k = JSON.parse((satir && satir.kullanim) || "{}"); } catch {}
+  const sonra = await m.anahtarDurumu();
+  const ortanca = (a) => {
+    const x = a.slice().sort((p, q) => p - q);
+    return x.length ? { orta: x[Math.floor(x.length / 2)], en_cok: x[x.length - 1], n: x.length } : null;
+  };
+  return {
+    ...sonuc,
+    ok: true,
+    oturum: id.toString(),
+    kapanis: satir ? satir.kapanis : null,
+    oturumSn: satir ? satir.sure_sn : null,
+    tur: satir ? satir.tur : null,
+    yenileme: k.yenileme || 0,
+    maliyet: k.maliyet_son ?? null,
+    anahtarFark: once.kullanim != null && sonra.kullanim != null ? +(sonra.kullanim - once.kullanim).toFixed(5) : null,
+    dakikaMaliyet: k.maliyet_son != null && satir && satir.sure_sn ? +((k.maliyet_son / satir.sure_sn) * 60).toFixed(4) : null,
+    kullanimOzet: { girdi: k.input_tokens, cikti: k.output_tokens, girdiSes: k["input_token_details.audio_tokens"], girdiGorsel: k["input_token_details.image_tokens"], girdiMetin: k["input_token_details.text_tokens"], onbellek: k["input_token_details.cached_tokens"], ciktiSes: k["output_token_details.audio_tokens"] },
+    ilkSesMs: ortanca(sonuc.ilkSesMs),
+    raporIlkSesMs: ortanca(sonuc.raporIlkSesMs),
+    sesSn: Math.round(sonuc.sesSn),
+  };
+}
+
+// Ham PCM16 ya da WAV verisini 16 kHz tek kanal PCM16'ya çevirir (doğrusal ara değer).
+function pcm16k(ab, hz) {
+  let veri = ab;
+  const v = new DataView(ab);
+  if (ab.byteLength > 44 && v.getUint32(0, false) === 0x52494646) {
+    hz = v.getUint32(24, true);
+    let i = 12;
+    while (i + 8 <= ab.byteLength) {
+      const ad = v.getUint32(i, false), boy = v.getUint32(i + 4, true);
+      if (ad === 0x64617461) { veri = ab.slice(i + 8, i + 8 + boy); break; }
+      i += 8 + boy + (boy & 1);
+    }
+  }
+  const g = new Int16Array(veri, 0, veri.byteLength >> 1);
+  if (hz === 16000) return veri.slice(0, g.length * 2);
+  const oran = hz / 16000, n = Math.floor(g.length / oran), c = new Int16Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = i * oran, j = Math.floor(x), f = x - j, a = g[j] || 0, b = j + 1 < g.length ? g[j + 1] : a;
+    c[i] = Math.round(a + (b - a) * f);
+  }
+  return c.buffer;
+}
+
+// ---------- yönetim ----------
+async function yonetim(req, env, url, ctx) {
+  const yol = url.pathname;
+  if (yol === "/yonetim/donus" || yol.startsWith("/yonetim/donus/")) {
+    const durum = yol.split("/")[3] || url.searchParams.get("state") || "";
+    const sonuc = await merkez(env).pkceBitir(url.searchParams.get("code") || "", durum);
+    return sayfa(sonuc.ok ? "OpenRouter bağlandı ✓" : "Bağlanamadı", sonuc.ok ? "<p>Canlı hoca artık çalışıyor. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
+  }
+  const kod = url.searchParams.get("kod") || "";
+  if (!env.YONETIM_KODU || kod !== env.YONETIM_KODU) return new Response("Yetki yok", { status: 403 });
+  const m = merkez(env);
+  if (yol === "/yonetim/bagla") return Response.redirect(await m.pkceBasla(ALAN + "/yonetim/donus"), 302);
+  if (yol === "/yonetim/ayar" && req.method === "POST") {
+    const f = await req.formData();
+    await m.ayarKaydet(Object.fromEntries(f));
+    return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}`, 303);
+  }
+  if (yol === "/yonetim/test") {
+    const q = Object.fromEntries(url.searchParams);
+    delete q.kod;
+    const s = await ozTest(env, { ...q, adim: +q.adim || 0, yanit: +q.yanit || 1 });
+    await kaydet(env, "oz_test", s);
+    return json(s);
+  }
+  const [a, ayar, bugun, son, bild] = await Promise.all([
+    m.anahtarDurumu(),
+    m.ayarlar(),
+    env.DB.prepare("SELECT sn, oturum FROM gunluk WHERE gun = ?").bind(gun()).first(),
+    env.DB.prepare("SELECT id, cihaz, enstruman, ders, adim, model, basla, sure_sn, kare, yakin, tur, rapor, kapanis, platform FROM oturum ORDER BY basla DESC LIMIT 30").all(),
+    env.DB.prepare("SELECT zaman, veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 20").all(),
+  ]);
+  const zaman = (t) => new Date(t + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ");
+  const bildirimler = (bild.results || [])
+    .map((k) => {
+      let v = {};
+      try { v = JSON.parse(k.veri); } catch {}
+      return `<tr><td>${zaman(k.zaman)}</td><td>${kacis(v.neden)}</td><td>${kacis(v.not)}</td><td>${kacis(v.ders || "")} ${v.adim != null ? v.adim + 1 : ""}</td><td>${(v.notlar || []).map((n) => kacis(n.metin)).join("<br>")}</td></tr>`;
+    })
+    .join("");
+  const satirlar = (son.results || [])
+    .map((o) => `<tr><td>${zaman(o.basla)}</td><td>${kacis(o.cihaz).slice(0, 8)}</td><td>${kacis(o.enstruman)}</td><td>${kacis(o.ders)}</td><td>${o.adim + 1}</td><td>${Math.round(o.sure_sn / 6) / 10} dk</td><td>${o.kare}/${o.yakin}</td><td>${o.tur}/${o.rapor}</td><td>${kacis(o.kapanis || "açık")}</td><td>${kacis(o.platform)}</td></tr>`)
+    .join("");
+  const alan = (k, etiket) => `<label>${etiket}<input name="${k}" value="${kacis(ayar[k])}"></label>`;
+  return sayfa(
+    `${URUN} yönetim`,
+    `<h2>OpenRouter</h2>
+<p>${a.bagli ? `Bağlı ✓ (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
+<p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a> (anahtar sınırı ${kacis(ayar.anahtar_limit_usd)} USD)</p>
+<h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
+<h2>Ayarlar</h2>
+<form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}
+<button>Kaydet</button></form>
+<h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
+<h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
+  );
+}
+
+function sayfa(baslik, govde) {
+  return new Response(
+    `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${kacis(baslik)}</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;background:#F7F3EC;color:#1F1B16}h1{color:#8A3B12}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #e5d9c8;padding:4px 6px;text-align:left}label{display:block;margin:6px 0}input{margin-left:8px;padding:4px 6px}.dugme,button{display:inline-block;background:#8A3B12;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;font-size:16px}</style></head><body><h1>${kacis(baslik)}</h1>${govde}</body></html>`,
+    { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
+  );
+}

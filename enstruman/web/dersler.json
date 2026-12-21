@@ -1,0 +1,2251 @@
+{
+ "surum": 1,
+ "not": "Bağlama dersleri yalnız bozuk düzen; mağazadan önce bir bağlama öğretmeninin gözden geçirmesi gerekir.",
+ "sekiller": {
+  "gitar": {
+   "Em": {
+    "perde": "022000",
+    "parmak": "023000"
+   },
+   "Am": {
+    "perde": "x02210",
+    "parmak": "x02310"
+   },
+   "C": {
+    "perde": "x32010",
+    "parmak": "x32010"
+   },
+   "G": {
+    "perde": "320003",
+    "parmak": "210003"
+   },
+   "D": {
+    "perde": "xx0232",
+    "parmak": "xx0132"
+   }
+  },
+  "ukulele": {
+   "C": {
+    "perde": "0003",
+    "parmak": "0003"
+   },
+   "Am": {
+    "perde": "2000",
+    "parmak": "2000"
+   },
+   "F": {
+    "perde": "2010",
+    "parmak": "2010"
+   },
+   "G": {
+    "perde": "0232",
+    "parmak": "0132"
+   }
+  }
+ },
+ "piyano_akor": {
+  "C": "C3 E3 G3",
+  "G7": "B2 F3 G3",
+  "F": "C3 F3 A3"
+ },
+ "dersler": [
+  {
+   "id": "gitar-1",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Gitarla tanış: tutuş ve boş teller",
+   "en": "Meet the guitar: posture and open strings",
+   "alt": "Doğru oturuş, akort ve altı boş tel",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Oturuş ve tutuş",
+     "anlatim": "Sandalyenin önüne, sırtın dik otur. Gitarın belini sağ bacağına koy (klasik gitarda sol bacak da olur); gövde göğsüne yaslansın, sap hafif yukarı baksın. Sağ kolun gövdenin üstünden rahatça sarksın.",
+     "bak": "Sırt dik mi; gitar gövdeye yaslı mı; sap yere paralel ya da hafif yukarıda mı; omuzlar kalkık mı.",
+     "kontrol": "Kamerada sırt dik, gitar sabit, sap hafif yukarı; öğrenci elini çekince gitar kaymıyor.",
+     "kurtarma": "Gitar kayıyorsa sandalyeyi değiştir ya da ayağının altına bir kitap koy. Sap aşağı düşüyorsa gövdeyi biraz daha çapraz tut.",
+     "ipucu": "Sırt dik, gitar göğsüne yaslı, sap hafif yukarı."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sağ el: pena ya da başparmak",
+     "anlatim": "Penayı başparmakla işaret parmağının yan tarafı arasında tut; ucu yalnız 2-3 milimetre dışarıda kalsın. Pena yoksa başparmağınla çal. Hareket bilekten gelsin, bütün kol sallanmasın.",
+     "bak": "Penanın ucu kısa mı; bilek gevşek mi; hareket dirsekten değil bilekten mi geliyor.",
+     "kontrol": "Pena ucu kısa, bilek gevşek; pena telleri takılmadan geçiyor.",
+     "kurtarma": "Pena elden kayıyorsa biraz daha sıkı tut ama parmak uçların beyazlamasın. Tele takılıyorsa ucu daha az çıkar."
+    },
+    {
+     "tur": "akort",
+     "baslik": "Akort: standart akort",
+     "anlatim": "Telefon her teli dinler. Kalın telden başla: teli çal, ekrandaki ibre ortaya gelene kadar burguyu yavaşça çevir. Burguyu çevirirken teli çalmayı sürdür.",
+     "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
+     "kontrol": "Telefon raporunda altı telin hepsi ±10 sent içinde.",
+     "kurtarma": "İbre ters yöne gidiyorsa burguyu öbür yöne çevir. Tel çok gergin geliyorsa dur: büyük olasılıkla bir üst sese çıkmışsın, teli gevşetip yeniden yaklaş.",
+     "hedef": {}
+    },
+    {
+     "tur": "nota",
+     "baslik": "Altı boş tel",
+     "anlatim": "Kalın telden (6. tel) inceye doğru her teli metronomla bir kez çal: Mi, La, Re, Sol, Si, Mi. Telin adını içinden söylemek akılda kalmasını kolaylaştırır.",
+     "bak": "Pena tek teli mi geçiyor, komşu tele çarpıyor mu; sol el tellere değmiyor mu.",
+     "kontrol": "Raporda altı nota da doğru sırada; zamanlama ortalaması 100 ms'nin altında.",
+     "kurtarma": "Komşu tel de çınlıyorsa vuruşu küçült: pena teli geçip bir sonraki telin üstünde dursun.",
+     "ipucu": "Mi La Re Sol Si Mi",
+     "hedef": {
+      "notalar": "E2 A2 D3 G3 B3 E4",
+      "tempo": 60,
+      "yer": "Mi: 6. tel boş; La: 5. tel boş; Re: 4. tel boş; Sol: 3. tel boş; Si: 2. tel boş; Mi: 1. tel boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Metronomla düz vuruş",
+     "anlatim": "6. teli (kalın Mi) metronomla birlikte her vuruşta bir kez aşağı çal. Dört ölçü boyunca hızlanma ya da yavaşlama olmasın; ayağınla tempoyu tutmak işe yarar.",
+     "bak": "Ayağıyla ya da başıyla tempo tutuyor mu; vuruş bilekten mi.",
+     "kontrol": "Raporda 16 vuruşun en az 14'ü zamanında (±80 ms).",
+     "kurtarma": "Hızlanıyorsan metronomun sesini aç ve içinden 'bir, iki, üç, dört' say.",
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "6. tel (Mi) boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gitar-2",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İlk akor: Mi minör (Em)",
+   "en": "First chord: E minor (Em)",
+   "alt": "Sol el parmak uçları ve ilk akor",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol el: parmak uçları ve başparmak",
+     "anlatim": "Sol el başparmağın sapın arkasında, aşağı yukarı orta parmağının hizasında dursun. Teli parmak ucuyla, perde telinin hemen gerisinden bas; tırnakların kısa olsun. Avucun sapa yapışmasın.",
+     "bak": "Parmak uçları dik mi; avuç sapa yapışık mı; başparmak sapın üstünden taşıyor mu; bilek aşırı bükük mü.",
+     "kontrol": "Kamerada parmak uçları dik, başparmak sapın arkasında, bilek rahat.",
+     "kurtarma": "Parmak yatıyorsa bileği biraz öne it. Tel boğuk çıkıyorsa parmağı perde teline yaklaştır."
+    },
+    {
+     "tur": "nota",
+     "baslik": "Akorun iki notası tek tek",
+     "anlatim": "Orta parmağını 5. telin 2. perdesine, yüzük parmağını 4. telin 2. perdesine koy. Önce 5. teli, sonra 4. teli ayrı ayrı çal; ikisi de net çınlasın.",
+     "bak": "Orta parmak 5. telde, yüzük 4. telde mi; parmaklar perdenin gerisinde mi.",
+     "kontrol": "Raporda Si ve Mi doğru, net (boğuk ya da vızıltılı değil).",
+     "kurtarma": "Vızıltı varsa parmağı perde teline yaklaştırıp biraz daha bastır. Boğuksa parmak komşu tele değiyordur, parmağı dikleştir.",
+     "hedef": {
+      "notalar": "B2 E3",
+      "tempo": 60,
+      "yer": "Si: 5. tel 2. perde; Mi: 4. tel 2. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Em: dört aşağı vuruş",
+     "anlatim": "Parmakların yerindeyken altı telin hepsini yukarıdan aşağı tek hareketle çal. Her vuruşta bir kez aşağı; akor çınlamayı sürdürsün.",
+     "bak": "Altı teli birden geçiyor mu; parmaklar akor boyunca yerinde kalıyor mu.",
+     "kontrol": "Raporda Em tanındı ve altı tel de net; vuruşların en az %80'i zamanında.",
+     "kurtarma": "Bir tel boğuksa akoru tel tel çal, boğuk teli bul; o teli kapatan parmağı dikleştir.",
+     "hedef": {
+      "akorlar": "Em",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 5. tel 2. perde, yüzük parmak 4. tel 2. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Em: kaldır ve yeniden kur",
+     "anlatim": "Akoru bir ölçü çal, parmaklarını kaldır, sonra iki parmağı birden aynı anda yerine koy ve yeniden çal. Hedef: her ölçünün başında akor hazır olsun.",
+     "kontrol": "Raporda akor her ölçü başında yeniden kuruluyor; kurulma boşluğu 0,5 saniyenin altında, teller net.",
+     "kurtarma": "Parmaklar tek tek geliyorsa önce havada akor şeklini yap, sonra ikisini birden indir.",
+     "hedef": {
+      "akorlar": "Em",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 5. tel 2. perde, yüzük parmak 4. tel 2. perde"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Em ile kendi ritmin",
+     "anlatim": "Em akorunu bir dakika boyunca istediğin gibi çal: yavaş, hızlı, yumuşak, güçlü. Tek bir akorla bile müzik yapılabildiğini duy.",
+     "kontrol": "Öğrenci bir dakika durmadan çaldı; akor net.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "gitar-3",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "La minör (Am) ve ilk geçiş",
+   "en": "A minor (Am) and your first chord change",
+   "alt": "Üç parmaklı akor ve Em'den Am'ye geçiş",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "La minör (Am)",
+     "anlatim": "La minörde üç parmak çalışır. 5. telden başlayarak aşağı çal; en kalın 6. teli çalma.",
+     "bak": "6. teli çalıyor mu; işaret parmağı 1. tele değip susturuyor mu.",
+     "kontrol": "Raporda Am tanındı; 1. tel net çınlıyor, 6. tel çalınmamış ya da çok zayıf.",
+     "kurtarma": "1. tel susuyorsa işaret parmağının kemerini yükselt. 6. tel çalıyorsa vuruşa 5. telden başla.",
+     "hedef": {
+      "akorlar": "Am",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 4. tel 2. perde, yüzük parmak 3. tel 2. perde, işaret parmak 2. tel 1. perde; 6. tel çalınmaz"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Em → Am: dört vuruşta bir",
+     "anlatim": "Em'den Am'ye geçerken orta ve yüzük parmakları şeklini koruyup birer tel aşağı kayar, işaret parmağı eklenir. Dördüncü vuruşta yeni akora hazırlanmaya başla.",
+     "bak": "Geçişte parmaklar tek tek mi geliyor, şekil olarak mı; geçişte duraksama.",
+     "kontrol": "Raporda iki akor da doğru; geçiş boşluğu 1 saniyenin altında.",
+     "kurtarma": "Geçiş gecikiyorsa her ölçünün son vuruşunu boş bırak ve o anı geçişe ayır; ya da tempoyu 50'ye indir.",
+     "hedef": {
+      "akorlar": "Em Am",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Em → Am: iki vuruşta bir",
+     "anlatim": "Aynı geçişi bu kez iki vuruşta bir yap. Parmakları tellerden fazla kaldırma; az hareket hızlı geçiş demek.",
+     "kontrol": "Raporda geçişler zamanında (boşluk 0,5 saniyenin altında) ve akorlar net.",
+     "kurtarma": "Takılıyorsan önce dört vuruşa dön, iki temiz turdan sonra yeniden dene.",
+     "hedef": {
+      "akorlar": "Em Am",
+      "olcu": 2,
+      "vurus": "A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Em ve Am ile çal",
+     "anlatim": "İki akoru istediğin sırayla ve ritimle çal; metronoma uy. Hüzünlü bir hava çıktığını fark et: iki akor da minör.",
+     "kontrol": "Öğrenci iki akor arasında durmadan geçebildi.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "gitar-4",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Do (C) ve Sol (G) majör",
+   "en": "C and G major",
+   "alt": "İki majör akor ve ortak parmakla geçiş",
+   "dk": 14,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Do majör (C)",
+     "anlatim": "Do majör, La minörün akrabasıdır: işaret ve orta parmak aynı yerde kalır, yüzük parmağı 5. telin 3. perdesine gider. 5. telden başlayarak çal.",
+     "kontrol": "Raporda C tanındı; 1. ve 3. teller net.",
+     "kurtarma": "3. tel susuyorsa orta parmak ona yaslanıyordur, orta parmağı dikleştir.",
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "yüzük parmak 5. tel 3. perde, orta parmak 4. tel 2. perde, işaret parmak 2. tel 1. perde; 6. tel çalınmaz"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Sol majör (G)",
+     "anlatim": "Sol majörde altı telin hepsi çalınır. Parmaklar sapın iki ucuna yayılır; önce kalın teldeki orta parmağı yerleştir.",
+     "kontrol": "Raporda G tanındı; altı tel de net.",
+     "kurtarma": "5. tel boğuksa orta parmak ona değiyordur; orta parmağın ucunu dikleştir. 1. teldeki yüzük parmağı kayıyorsa bileği biraz öne al.",
+     "hedef": {
+      "akorlar": "G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 6. tel 3. perde, işaret parmak 5. tel 2. perde, yüzük parmak 1. tel 3. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Am → C geçişi",
+     "anlatim": "Bu geçişte yalnız yüzük parmağı hareket eder: 3. telden 5. telin 3. perdesine. Diğer iki parmak yerinden kalkmasın.",
+     "kontrol": "Raporda iki akor da doğru; geçiş boşluğu 0,5 saniyenin altında.",
+     "kurtarma": "İşaret ve orta parmak kalkıyorsa onları bilerek tellere bastırılmış bırak, yalnız yüzük parmağını oynat.",
+     "hedef": {
+      "akorlar": "Am C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C → G geçişi",
+     "anlatim": "C'den G'ye geçişte üç parmak birden yer değiştirir. Önce havada G şeklini kur, sonra hepsini birlikte indir.",
+     "kontrol": "Raporda C ve G doğru; geçiş boşluğu 1 saniyenin altında.",
+     "kurtarma": "Geçiş yavaşsa yalnız geçişi çalış: C, kaldır, G; on kez, tempo olmadan.",
+     "hedef": {
+      "akorlar": "C G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Dört akor: C G Am Em",
+     "anlatim": "Şimdi bildiğin dört akoru sırayla çal; her akorda bir ölçü.",
+     "kontrol": "Raporda dört akor da doğru; geçişlerin çoğu zamanında.",
+     "kurtarma": "Bir geçiş hep takılıyorsa o ikisini ayrıca çalış, sonra diziye dön.",
+     "hedef": {
+      "akorlar": "C G Am Em",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gitar-5",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Re majör (D) ve vuruş deseni",
+   "en": "D major and a strumming pattern",
+   "alt": "Dördüncü akor ve aşağı-yukarı vuruş",
+   "dk": 14,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Re majör (D)",
+     "anlatim": "Re majörde yalnız dört ince tel çalınır. Üç parmak küçük bir üçgen oluşturur.",
+     "kontrol": "Raporda D tanındı; 5. ve 6. teller çalınmamış.",
+     "kurtarma": "1. tel susuyorsa yüzük parmağı ona değiyordur; yüzük parmağını dikleştir. Kalın teller çalıyorsa vuruşa 4. telden başla.",
+     "hedef": {
+      "akorlar": "D",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "işaret parmak 3. tel 2. perde, yüzük parmak 2. tel 3. perde, orta parmak 1. tel 2. perde; 5, 6. tel çalınmaz"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı ve yukarı",
+     "anlatim": "Kol bir sarkaç gibi hep hareket etsin: vuruşta aşağı, aradaki 've'de yukarı. Yukarı vuruşta yalnız ince üç dört teli geçmen yeter.",
+     "bak": "Kol sürekli hareket ediyor mu; yukarı vuruşta bilek mi çalışıyor.",
+     "kontrol": "Raporda vuruşların en az %80'i zamanında, aşağı ve yukarı vuruşlar eşit aralıklı.",
+     "kurtarma": "Yukarı vuruşlar erken geliyorsa içinden 'bir ve iki ve' say; kol hiç durmasın.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "Em akoru"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "En çok kullanılan desen",
+     "anlatim": "Desen: aşağı, (boş), aşağı yukarı, (boş) yukarı, aşağı yukarı. Boş yerde de kol hareket eder ama telleri geçmez.",
+     "kontrol": "Raporda desenin vuruşlarının en az %80'i zamanında ve tempo sabit.",
+     "kurtarma": "Desen karışıyorsa önce yalnız aşağı vuruşları çal, sonra yukarıları ekle.",
+     "hedef": {
+      "vurus": "A - A Y - Y A Y",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "Em akoru"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "G D Em C desenle",
+     "anlatim": "Bu dört akorluk dizi sayısız popüler şarkının iskeletidir. Her akorda bir ölçü desen çal.",
+     "kontrol": "Raporda dört akor doğru; desen çoğunlukla korunuyor.",
+     "kurtarma": "Geçişte desen bozuluyorsa her ölçünün son yukarı vuruşunu boş tel olarak bırak ve o anda akoru değiştir.",
+     "hedef": {
+      "akorlar": "G D Em C",
+      "olcu": 4,
+      "vurus": "A - A Y - Y A Y",
+      "tempo": 70,
+      "tekrar": 2
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Dizi senin",
+     "anlatim": "G, D, Em ve C'yi istediğin sırayla ve desenle çal; bir sıralamayı seç ve iki dakika sürdür.",
+     "kontrol": "Öğrenci desenle birlikte akor değiştirebiliyor.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "gitar-6",
+   "enstruman": "gitar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "İlk ezgi: Neşeye Övgü",
+   "en": "First melody: Ode to Joy",
+   "alt": "Tek notayla ezgi çalmak",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ezginin beş notası",
+     "anlatim": "Ezginin beş notasını tanı: Do ve Re 2. telde; Mi, Fa ve Sol 1. telde. Her notayı yavaşça çal ve sesini dinle.",
+     "kontrol": "Raporda beş nota da doğru ve net.",
+     "kurtarma": "Nota yarım ses yanlışsa perdeyi say: 1. perde gövdeden en uzak perdedir (burguya en yakın).",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4",
+      "tempo": 60,
+      "yer": "Do: 2. tel 1. perde; Re: 2. tel 3. perde; Mi: 1. tel boş; Fa: 1. tel 1. perde; Sol: 1. tel 3. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk cümle",
+     "anlatim": "Ezgi Beethoven'ın 9. Senfonisi'nden (kamu malı). Metronomla yavaş çal; doğru nota hızdan önemli.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru, zamanlama düzenli.",
+     "kurtarma": "Bir yerde takılıyorsan o iki notayı beş kez tekrarla, sonra cümleye dön.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle",
+     "anlatim": "İkinci cümle birinciye çok benzer; yalnız sonu Do'da biter.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
+     "kurtarma": "Sonu karışıyorsa son dört notayı ayrıca çalış: Mi Re Do Do.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı, biraz daha hızlı",
+     "anlatim": "İki cümleyi arka arkaya, tempo 80'de çal.",
+     "kontrol": "Raporda 30 notanın en az 26'sı doğru, tempo sabit.",
+     "kurtarma": "Hızda hata artıyorsa 70'e in; iki temiz turdan sonra 80'e çık.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
+      "tempo": 80,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi ezgin",
+     "anlatim": "Bu beş notayla kendi kısa ezgini uydur ve çal. Ezginin Do'da bitmesi kulağa 'bitti' hissi verir.",
+     "kontrol": "Öğrenci kendi ezgisini çaldı.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-1",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bas gitarla tanış: tutuş ve boş teller",
+   "en": "Meet the bass: posture and open strings",
+   "alt": "Tutuş, iki parmakla çalma ve akort",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tutuş ve askı",
+     "anlatim": "Oturuyorsan basın belini sağ bacağına koy, sap hafif yukarı baksın. Ayaktaysan askıyı gövde belinin hizasında kalacak gibi ayarla. Sağ el başparmağın manyetiğin ya da en kalın telin üstünde dinlensin.",
+     "bak": "Sap yukarı mı; bas kayıyor mu; sağ başparmak bir yere dayalı mı.",
+     "kontrol": "Bas sabit, sap hafif yukarı, sağ başparmak dayalı.",
+     "kurtarma": "Bas öne düşüyorsa askıyı kısalt ya da oturarak çalış."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sağ el: iki parmakla çalma",
+     "anlatim": "İşaret ve orta parmaklarını sırayla kullan: işaret, orta, işaret, orta. Teli yukarı çekme; parmak teli geçip bir üstteki telin üstünde dursun.",
+     "bak": "Parmaklar sırayla mı çalışıyor; hep aynı parmakla mı çalıyor; teli yukarı mı çekiyor.",
+     "kontrol": "Kamerada işaret ve orta parmak sırayla çalışıyor, parmak bir sonraki tele dayanıyor.",
+     "kurtarma": "Hep aynı parmak çalıyorsa çok yavaş başla ve sesli say: 'bir' işaret, 'iki' orta."
+    },
+    {
+     "tur": "akort",
+     "baslik": "Akort: Mi La Re Sol",
+     "anlatim": "Telefon her teli dinler. Kalın telden başla: teli çal, ibre ortaya gelene kadar burguyu yavaşça çevir. Bas telleri kalın olduğundan ses biraz geç oturur; teli çaldıktan sonra bir saniye bekle.",
+     "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
+     "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
+     "kurtarma": "İbre kararsızsa teli daha yumuşak çal ve sapın ortasına yakın bir yerden çek.",
+     "hedef": {}
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört boş tel",
+     "anlatim": "Kalın telden inceye her teli metronomla bir kez çal: Mi, La, Re, Sol. Gitarın dört kalın teliyle aynı adlar, bir oktav pes.",
+     "kontrol": "Raporda dört nota doğru sırada ve zamanında.",
+     "kurtarma": "Çalmadığın teller de uğulduyorsa sol elinin parmaklarını hafifçe tellerin üstüne koyarak sustur.",
+     "hedef": {
+      "notalar": "E1 A1 D2 G2",
+      "tempo": 60,
+      "yer": "Mi: 4. tel boş; La: 3. tel boş; Re: 2. tel boş; Sol: 1. tel boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Mi telinde düz dörtlük",
+     "anlatim": "Kalın Mi telini metronomla her vuruşta bir kez çal; işaret ve orta parmak sırayla. Notalar birbirine eşit uzunlukta olsun.",
+     "kontrol": "Raporda 16 vuruşun en az 14'ü zamanında (±60 ms).",
+     "kurtarma": "Hızlanıyorsan metronomun sesini aç; her vuruşu metronomun tıkıyla aynı anda duymaya çalış.",
+     "hedef": {
+      "vurus": "V V V V",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "4. tel (Mi) boş, işaret ve orta parmak sırayla"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-2",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sol el: parmak başına bir perde",
+   "en": "Fretting hand: one finger per fret",
+   "alt": "Kromatik alıştırma ve sol el düzeni",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Bir parmak, bir perde",
+     "anlatim": "Sol elin dört parmağı yan yana dört perdeyi tutar: işaret 1., orta 2., yüzük 3., serçe 4. perde. Başparmak sapın arkasında, orta parmağın hizasında; parmak uçları perde telinin hemen gerisinde.",
+     "bak": "Dört parmak dört perdeye yayılabiliyor mu; başparmak sapın üstünden taşıyor mu; parmaklar dik mi.",
+     "kontrol": "Kamerada dört parmak dört ayrı perdenin üstünde, başparmak arkada.",
+     "kurtarma": "Serçe parmak uzanmıyorsa ilk haftalarda 5-8. perdeler arasında çalış: orada perdeler daha dar."
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi telinde kromatik",
+     "anlatim": "Mi telinde boş, sonra 1-2-3-4. perdeler: her perdede kendi parmağı. Bir sonraki parmağı koyunca öncekini kaldırma.",
+     "kontrol": "Raporda beş nota doğru ve eşit aralıklı.",
+     "kurtarma": "Vızıltı varsa parmak perde teline uzak; biraz ileri al.",
+     "hedef": {
+      "notalar": "E1 F1 F#1 G1 G#1",
+      "tempo": 60,
+      "yer": "Mi: 4. tel boş; Fa: 4. tel 1. perde; Fa#: 4. tel 2. perde; Sol: 4. tel 3. perde; Sol#: 4. tel 4. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La telinde kromatik",
+     "anlatim": "Aynı düzen La telinde.",
+     "kontrol": "Raporda beş nota doğru.",
+     "kurtarma": "Komşu Mi teli de uğulduyorsa sağ el başparmağını Mi telinin üstüne koy.",
+     "hedef": {
+      "notalar": "A1 A#1 B1 C2 C#2",
+      "tempo": 60,
+      "yer": "La: 3. tel boş; La#: 3. tel 1. perde; Si: 3. tel 2. perde; Do: 3. tel 3. perde; Do#: 3. tel 4. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört telde kromatik",
+     "anlatim": "Dört telde de boş, 1, 2, 3, 4: yirmi nota. Sağ elde işaret-orta sırasını bozma.",
+     "kontrol": "Raporda 20 notanın en az 17'si doğru ve tempo sabit.",
+     "kurtarma": "Tel değiştirirken gecikiyorsan yalnız geçiş anını çalış: 4. perde, sonraki telin boşu.",
+     "hedef": {
+      "notalar": "E1 F1 F#1 G1 G#1 A1 A#1 B1 C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2",
+      "tempo": 70
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-3",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kök notalarla şarkı iskeleti",
+   "en": "Root notes: the skeleton of a song",
+   "alt": "Dört akor dizisinin bas notaları",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Dört kök nota",
+     "anlatim": "Gitarın G, D, Em ve C akorlarının bas notaları: Sol, Re, Mi, Do. Önce yerlerini tek tek bul ve çal.",
+     "kontrol": "Raporda dört nota doğru.",
+     "kurtarma": "Do'yu bulamıyorsan: La telinde 3. perde, yüzük parmağı.",
+     "hedef": {
+      "notalar": "G1 D2 E1 C2",
+      "tempo": 60,
+      "yer": "Sol: 4. tel 3. perde; Re: 2. tel boş; Mi: 4. tel boş; Do: 3. tel 3. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ölçü başına bir nota",
+     "anlatim": "Her notayı bir ölçü (dört vuruş) boyunca çınlat; bir sonraki ölçünün başında yenisine geç.",
+     "kontrol": "Raporda dört nota doğru ve ölçü başlarında zamanında.",
+     "kurtarma": "Nota erken kesiliyorsa sol el parmağını ölçü bitene kadar kaldırma.",
+     "hedef": {
+      "notalar": "G1 D2 E1 C2",
+      "tempo": 70,
+      "sureler": "4 4 4 4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dörtlüklerle kök notalar",
+     "anlatim": "Şimdi her ölçüde aynı notayı dört kez çal. Grubun davulcusuyla birlikte yürüyen bas budur.",
+     "kontrol": "Raporda 16 notanın en az 14'ü doğru ve zamanında.",
+     "kurtarma": "Geçişte gecikiyorsan dördüncü vuruşta sol eli bir sonraki notaya hazırla.",
+     "hedef": {
+      "notalar": "G1 G1 G1 G1 D2 D2 D2 D2 E1 E1 E1 E1 C2 C2 C2 C2",
+      "tempo": 70
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sekizliklerle kök notalar",
+     "anlatim": "Her vuruşta iki nota: 'bir ve iki ve'. Rock baslarının temel kalıbı.",
+     "kontrol": "Raporda notaların en az %85'i doğru, sekizlikler eşit aralıklı.",
+     "kurtarma": "Sekizlikler düzensizse tempoyu 60'a indir.",
+     "hedef": {
+      "notalar": "G1 G1 G1 G1 G1 G1 G1 G1 D2 D2 D2 D2 D2 D2 D2 D2 E1 E1 E1 E1 E1 E1 E1 E1 C2 C2 C2 C2 C2 C2 C2 C2",
+      "tempo": 70,
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-4",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Kök ve beşli",
+   "en": "Root and fifth",
+   "alt": "En çok kullanılan bas kalıbı",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Beşli aralığı",
+     "anlatim": "Beşli, kök notanın bir tel incesinde iki perde ileridedir. La telinin boşu ile Re telinin 2. perdesini çal.",
+     "kontrol": "Raporda iki nota doğru.",
+     "kurtarma": "Beşli yanlış çıkıyorsa tel atlamış olabilirsin; kökün hemen yanındaki tel.",
+     "hedef": {
+      "notalar": "A1 E2",
+      "tempo": 60,
+      "yer": "La: 3. tel boş; Mi: 2. tel 2. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La ve Re'de kök-beşli",
+     "anlatim": "Kök, beşli, kök, beşli; sonra aynı kalıp Re'de.",
+     "kontrol": "Raporda sekiz notanın en az yedisi doğru.",
+     "kurtarma": "Re'deki beşli: Sol telinin 2. perdesi.",
+     "hedef": {
+      "notalar": "A1 E2 A1 E2 D2 A2 D2 A2",
+      "tempo": 70,
+      "yer": "Re: 2. tel boş; La: 1. tel 2. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol ve Do'da kök-beşli",
+     "anlatim": "Aynı kalıp perdeli köklerle: el şekli aynı kalır, sadece yer değişir.",
+     "kontrol": "Raporda sekiz notanın en az yedisi doğru.",
+     "kurtarma": "Kök ile beşlinin el şeklini koru: bir tel ince, iki perde ileri.",
+     "hedef": {
+      "notalar": "G1 D2 G1 D2 C2 G2 C2 G2",
+      "tempo": 70,
+      "yer": "Sol: 4. tel 3. perde; Re: 3. tel 5. perde; Do: 3. tel 3. perde; Sol: 2. tel 5. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört akorda kök-beşli",
+     "anlatim": "G, D, Em ve C akorlarının altında kök-beşli. Gitarcı bu diziyi çalarken sen bunu çalarsın.",
+     "kontrol": "Raporda 16 notanın en az 14'ü doğru, tempo sabit.",
+     "kurtarma": "Takılan geçişi ayrıca çalış, sonra diziye dön.",
+     "hedef": {
+      "notalar": "G1 D2 G1 D2 D2 A2 D2 A2 E1 B1 E1 B1 C2 G2 C2 G2",
+      "tempo": 70,
+      "yer": "Mi: 4. tel boş; Si: 3. tel 2. perde"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-5",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sekizlikler ve sabit tempo",
+   "en": "Eighth notes and steady time",
+   "alt": "Metronomla güçlü bir ritim duygusu",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Mi telinde sekizlik",
+     "anlatim": "Her vuruşta iki nota, işaret-orta sırayla. Notalar eşit uzunlukta ve eşit güçte olsun.",
+     "kontrol": "Raporda sekizliklerin en az %85'i zamanında (±50 ms).",
+     "kurtarma": "Bir parmak daha güçlü çalıyorsa yavaşla ve iki parmağın sesini eşitle.",
+     "hedef": {
+      "vurus": "V V V V V V V V",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "4. tel (Mi) boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tempo 90",
+     "anlatim": "Aynı alıştırma, tempo 90. Omuz ve bilek gevşek kalsın.",
+     "kontrol": "Raporda sekizliklerin en az %80'i zamanında.",
+     "kurtarma": "Kasılıyorsan 80'e in.",
+     "hedef": {
+      "vurus": "V V V V V V V V",
+      "tempo": 90,
+      "olcu": 4,
+      "tel": "4. tel (Mi) boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sekizlikle dört akor",
+     "anlatim": "La, Fa, Do, Sol: her birinde bir ölçü sekizlik. Sol eli bir sonraki notaya son sekizlikte hazırla.",
+     "kontrol": "Raporda notaların en az %85'i doğru ve zamanında.",
+     "kurtarma": "Fa: Mi telinin 1. perdesi, işaret parmağı.",
+     "hedef": {
+      "notalar": "A1 A1 A1 A1 A1 A1 A1 A1 F1 F1 F1 F1 F1 F1 F1 F1 C2 C2 C2 C2 C2 C2 C2 C2 G1 G1 G1 G1 G1 G1 G1 G1",
+      "tempo": 80,
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5",
+      "yer": "La: 3. tel boş; Fa: 4. tel 1. perde; Do: 3. tel 3. perde; Sol: 4. tel 3. perde"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi bas çizgin",
+     "anlatim": "Bildiğin kök notalarla metronom eşliğinde kendi bas çizgini çal; kök-beşli ve sekizlikleri karıştır.",
+     "kontrol": "Öğrenci tempoyu koruyarak kendi çizgisini çaldı.",
+     "hedef": {
+      "sure_sn": 90
+     }
+    }
+   ]
+  },
+  {
+   "id": "bas-gitar-6",
+   "enstruman": "bas-gitar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Do majör dizisi ve ilk yürüyüş",
+   "en": "C major scale and a first walking line",
+   "alt": "Dizi ve basit bas yürüyüşü",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do majör dizisi: çıkış",
+     "anlatim": "Do'dan Do'ya sekiz nota. Boş telleri kullan, el sapın başında kalsın.",
+     "kontrol": "Raporda sekiz nota doğru.",
+     "kurtarma": "Si'de serçe parmak zorlanıyorsa yüzük ve serçeyi birlikte bastır.",
+     "hedef": {
+      "notalar": "C2 D2 E2 F2 G2 A2 B2 C3",
+      "tempo": 60,
+      "yer": "Do: 3. tel 3. perde; Re: 2. tel boş; Mi: 2. tel 2. perde; Fa: 2. tel 3. perde; Sol: 1. tel boş; La: 1. tel 2. perde; Si: 1. tel 4. perde; Do: 1. tel 5. perde"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İniş",
+     "anlatim": "Aynı dizi yukarıdan aşağı.",
+     "kontrol": "Raporda sekiz nota doğru.",
+     "kurtarma": "İnişte notalar kısalıyorsa her notayı bir sonraki çalınana dek bastılı tut.",
+     "hedef": {
+      "notalar": "C3 B2 A2 G2 F2 E2 D2 C2",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk yürüyüş",
+     "anlatim": "Do, Fa, Sol ve yine Do akorlarının notaları üzerinde yürüyen bir çizgi: her ölçüde akorun notaları.",
+     "kontrol": "Raporda 16 notanın en az 14'ü doğru ve tempo sabit.",
+     "kurtarma": "Üçüncü ölçüde Sol Mi telinde (3. perde), Si La telinde (2. perde).",
+     "hedef": {
+      "notalar": "C2 E2 G2 E2 F2 A2 C3 A2 G1 B1 D2 B1 C2 C2 C2 C2",
+      "tempo": 70,
+      "yer": "Sol: 4. tel 3. perde; Si: 3. tel 2. perde"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-1",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Klavyeyle tanış: Do'yu bul",
+   "en": "Meet the keyboard: find C",
+   "alt": "Oturuş, el şekli, parmak numaraları ve beş nota",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Oturuş ve el şekli",
+     "anlatim": "Tabureyi dirseklerin tuşlarla aynı yükseklikte olacak gibi ayarla ve klavyenin ortasına otur. Elini dizinin üstüne koyup gevşet, sonra o yuvarlak şekille tuşlara taşı: parmaklar kavisli, bilek düz.",
+     "bak": "Omuzlar gevşek mi; bilek çok düşük ya da yüksek mi; parmaklar düz mü yatıyor.",
+     "kontrol": "Kamerada bilek tuşlarla aynı hizada, parmaklar kavisli.",
+     "kurtarma": "Bilek düşüyorsa tabureyi yükselt; parmaklar düzse eline küçük bir top tutar gibi şekil ver."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Parmak numaraları",
+     "anlatim": "Başparmak 1, işaret 2, orta 3, yüzük 4, serçe 5; iki elde de aynı. Hocan bir numara söyleyince o parmakla bir tuşa bas.",
+     "bak": "Söylenen parmağı doğru oynatıyor mu.",
+     "kontrol": "Öğrenci üç numarayı doğru parmakla bastı.",
+     "kurtarma": "Karışıyorsa parmak numaralarını elinin üstüne kalemle küçükçe yazabilirsin."
+    },
+    {
+     "tur": "bul",
+     "baslik": "Orta Do'yu bul",
+     "anlatim": "Siyah tuşlar ikili ve üçlü gruplar hâlindedir. İkili grubun hemen solundaki beyaz tuş Do'dur. Klavyenin ortasındaki Do'yu bul ve sağ elinin başparmağıyla çal.",
+     "kontrol": "Raporda orta Do (Do4) duyuldu.",
+     "kurtarma": "Telefon başka bir Do duyuyorsa bir oktav sağa ya da sola kay: klavyenin ortasına en yakın olanı seç.",
+     "hedef": {
+      "notalar": "C4",
+      "yer": "İki siyah tuşun hemen solundaki beyaz tuş, klavyenin ortasında"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç Do",
+     "anlatim": "Orta Do'nun bir aşağısındaki ve bir yukarısındaki Do'ları da bul; sırayla çal.",
+     "kontrol": "Raporda üç Do da doğru oktavda.",
+     "kurtarma": "Do'lar arasında yedi beyaz tuş vardır; sayarak git.",
+     "hedef": {
+      "notalar": "C3 C4 C5",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'dan Sol'e beş parmak",
+     "anlatim": "Sağ el: başparmak Do, işaret Re, orta Mi, yüzük Fa, serçe Sol. Her parmak kendi tuşunda; çık ve in.",
+     "kontrol": "Raporda dokuz notanın en az sekizi doğru ve eşit aralıklı.",
+     "kurtarma": "Yüzük parmağı zayıf kalıyorsa o notayı birkaç kez tek başına bas.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4 F4 E4 D4 C4",
+      "tempo": 60,
+      "yer": "Sağ el: 1 Do, 2 Re, 3 Mi, 4 Fa, 5 Sol"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-2",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İlk ezgi: Neşeye Övgü",
+   "en": "First melody: Ode to Joy",
+   "alt": "Sağ elle beş parmak pozisyonunda ezgi",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Isınma: Mi Fa Sol",
+     "anlatim": "Orta, yüzük ve serçe parmaklar: Mi Fa Sol, Sol Fa Mi.",
+     "kontrol": "Raporda altı nota doğru.",
+     "kurtarma": "Serçe parmak çökmesin; ucunda dur.",
+     "hedef": {
+      "notalar": "E4 F4 G4 G4 F4 E4",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk cümle",
+     "anlatim": "Ezgi Beethoven'ın 9. Senfonisi'nden (kamu malı). Eller Do pozisyonunda: başparmak Do'da.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru, zamanlama düzenli.",
+     "kurtarma": "Takıldığın yerdeki iki notayı beş kez tekrarla, sonra cümleye dön.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle",
+     "anlatim": "İkinci cümlenin sonu Do'da biter.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
+     "kurtarma": "Sonu karışıyorsa son dört notayı ayrıca çalış.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı",
+     "anlatim": "İki cümle arka arkaya, tempo 80.",
+     "kontrol": "Raporda 30 notanın en az 26'sı doğru, tempo sabit.",
+     "kurtarma": "Hata artıyorsa 70'e in.",
+     "hedef": {
+      "notalar": "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4",
+      "tempo": 80,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-3",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sol el: beş parmak",
+   "en": "Left hand: five-finger position",
+   "alt": "Sol el Do pozisyonu ve iki elin sırayla çalması",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol el Do pozisyonu",
+     "anlatim": "Orta Do'nun bir aşağısındaki Do'ya sol elinin serçe parmağını koy: serçe Do, yüzük Re, orta Mi, işaret Fa, başparmak Sol.",
+     "kontrol": "Raporda beş nota doğru ve doğru oktavda.",
+     "kurtarma": "Sol elde numaralar tersten gider: Do'yu 5 çalar.",
+     "hedef": {
+      "notalar": "C3 D3 E3 F3 G3",
+      "tempo": 60,
+      "yer": "Sol el: 5 Do, 4 Re, 3 Mi, 2 Fa, 1 Sol"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Geri dönüş",
+     "anlatim": "Başparmaktan serçeye doğru in.",
+     "kontrol": "Raporda beş nota doğru.",
+     "kurtarma": "Serçe parmak zayıfsa son notayı bilerek biraz daha güçlü bas.",
+     "hedef": {
+      "notalar": "G3 F3 E3 D3 C3",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol elle ezgi",
+     "anlatim": "Neşeye Övgü'nün ilk cümlesi, bu kez sol elle ve bir oktav pes.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
+     "kurtarma": "Önce yavaş, tempo 50.",
+     "hedef": {
+      "notalar": "E3 E3 F3 G3 G3 F3 E3 D3 C3 C3 D3 E3 E3 D3 D3",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki el sırayla",
+     "anlatim": "Sol el Do, Mi, Sol (5-3-1), sağ el Do, Mi, Sol (1-3-5) ve geri. Ses bir elden ötekine kesintisiz geçsin.",
+     "kontrol": "Raporda 11 notanın en az 10'u doğru ve eşit aralıklı.",
+     "kurtarma": "Eller arasında boşluk oluyorsa sağ eli önceden Do'nun üstünde hazır beklet.",
+     "hedef": {
+      "notalar": "C3 E3 G3 C4 E4 G4 E4 C4 G3 E3 C3",
+      "tempo": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-4",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İlk akorlar: Do, Sol7, Fa",
+   "en": "First chords: C, G7 and F",
+   "alt": "Sol elde üç temel akor",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Do akoru (sol el)",
+     "anlatim": "Üç parmağı aynı anda bas: serçe Do, orta Mi, başparmak Sol. Üç ses aynı anda ve eşit güçte çıksın.",
+     "kontrol": "Raporda C akoru; üç nota aynı anda (50 ms içinde).",
+     "kurtarma": "Bir nota geç geliyorsa parmakları tuşların üstüne önceden yerleştir ve birlikte bastır.",
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "V",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "Sol el: 5 Do, 3 Mi, 1 Sol (Do3 Mi3 Sol3)"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Sol7 akoru (sol el)",
+     "anlatim": "Do akorundan Sol7'ye: serçe parmak bir tuş aşağı Si'ye, işaret parmağı Fa'ya iner, başparmak Sol'de kalır.",
+     "kontrol": "Raporda Sol7 (Si, Fa, Sol) tanındı.",
+     "kurtarma": "Si'yi bulamıyorsan: Do'nun hemen solundaki beyaz tuş.",
+     "hedef": {
+      "akorlar": "G7",
+      "olcu": 4,
+      "vurus": "V",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "Sol el: 5 Si, 2 Fa, 1 Sol"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Fa akoru (sol el)",
+     "anlatim": "Do akorundan Fa'ya: serçe Do'da kalır, işaret Fa'ya, başparmak La'ya geçer.",
+     "kontrol": "Raporda Fa akoru (Do, Fa, La) tanındı.",
+     "kurtarma": "Başparmak La'ya uzanmakta zorlanıyorsa eli hafifçe sağa kaydır, serçe yine Do'da kalsın.",
+     "hedef": {
+      "akorlar": "F",
+      "olcu": 4,
+      "vurus": "V",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "Sol el: 5 Do, 2 Fa, 1 La"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Do → Sol7 → Do → Fa → Do",
+     "anlatim": "Beş akor, her birinde bir ölçü. Bu dizi binlerce şarkının eşliğidir.",
+     "kontrol": "Raporda beş akor doğru; geçişler zamanında.",
+     "kurtarma": "Geçişte el kalkıyorsa yalnız değişen parmakları oynat.",
+     "hedef": {
+      "akorlar": "C G7 C F C",
+      "olcu": 4,
+      "vurus": "V",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-5",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "İki el: Parla Parla Küçük Yıldız",
+   "en": "Hands together: Twinkle, Twinkle",
+   "alt": "Sağ elde ezgi, sol elde bas notaları",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ezginin ilk bölümü (sağ el)",
+     "anlatim": "Ezgi 18. yüzyıldan kalma bir Fransız halk şarkısı (kamu malı). La için serçe parmağını bir tuş sağa aç.",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "La'dan sonra el kaymasın: serçe yeniden Sol'e döner.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta bölüm (sağ el)",
+     "anlatim": "Orta bölüm iki kez aynı cümle: Sol Sol Fa Fa Mi Mi Re.",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "Re'de bitmesi doğru, ezgi orada nefes alıyor.",
+     "hedef": {
+      "notalar": "G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol el bas notaları",
+     "anlatim": "İlk bölümün altındaki bas: her iki vuruşta bir nota. Sol el ezgiyle aynı hızda ama yavaş adımlarla yürür.",
+     "kontrol": "Raporda sekiz notanın en az yedisi doğru.",
+     "kurtarma": "Fa ve Sol için el Do pozisyonunda kalır: işaret Fa, başparmak Sol.",
+     "hedef": {
+      "notalar": "C3 C3 F3 C3 F3 C3 G3 C3",
+      "tempo": 70,
+      "sureler": "2 2 2 2 2 2 2 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki el birlikte",
+     "anlatim": "Sağ elde ezgi, sol elde bas notaları aynı anda. Çok yavaş başla: önemli olan iki elin aynı anda basması.",
+     "kontrol": "Raporda ezgi notalarının en az %80'i doğru ve bas notaları ölçü başlarında.",
+     "kurtarma": "Eller karışıyorsa önce yalnız iki vuruşu çalış: ezginin ilk iki notası + bas Do.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+      "eslik": "C3 C3 F3 C3 F3 C3 G3 C3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piyano-6",
+   "enstruman": "piyano",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Ezginin tamamı ve ses gücü",
+   "en": "The whole melody and dynamics",
+   "alt": "Yumuşak ve güçlü çalmak",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ezginin tamamı (sağ el)",
+     "anlatim": "Üç bölüm arka arkaya: baştaki bölüm sonda tekrar gelir.",
+     "kontrol": "Raporda 42 notanın en az 37'si doğru, tempo sabit.",
+     "kurtarma": "Bölüm geçişlerinde durma; hata olsa da devam et.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yumuşak, sonra güçlü",
+     "anlatim": "İlk tur yumuşak (piyano), ikinci tur güçlü (forte). Güç parmaktan değil kolun ağırlığından gelsin; tuşa vurma, ağırlığını bırak.",
+     "kontrol": "Raporda ikinci turun ses düzeyi belirgin biçimde yüksek (en az 6 dB) ve notalar doğru.",
+     "kurtarma": "Güçlü çalarken sertleşiyorsan omzunu gevşet; ses kolun ağırlığından gelmeli.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki elle tamamı",
+     "anlatim": "Sol el her bölümde bas notalarıyla eşlik etsin.",
+     "kontrol": "Raporda ezginin en az %85'i doğru, bas notaları yerinde.",
+     "kurtarma": "Orta bölümün bası: Do Sol Do Sol / Do Sol Do Sol (iki vuruşta bir).",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+      "eslik": "C3 C3 F3 C3 F3 C3 G3 C3 C3 G3 C3 G3 C3 G3 C3 G3 C3 C3 F3 C3 F3 C3 G3 C3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-1",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kemanla tanış: tutuş ve yay",
+   "en": "Meet the violin: hold and bow",
+   "alt": "Kemanın ve yayın tutuşu, akort, ilk uzun ses",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kemanın tutuşu",
+     "anlatim": "Kemanı sol omzuna koy; çenen çenelikte, sol tarafta dursun. Kafanı fazla eğmeden kemanı çenenle hafifçe tutabilmelisin. Sol el bileği düz kalsın, sap avucunun içine yapışmasın.",
+     "bak": "Keman yere paralele yakın mı; omuz kalkık mı; kafa çok eğik mi; sol bilek bükülüp sapın altına yapışıyor mu.",
+     "kontrol": "Öğrenci kemanı birkaç saniye eli olmadan çeneyle tutabiliyor; sol bilek düz.",
+     "kurtarma": "Keman kayıyorsa omuzluk kullan ya da omuzluğun yüksekliğini ayarla; omzu kaldırarak tutma."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Yay tutuşu",
+     "anlatim": "Başparmak bükülü, kurbağanın (yayın tutma yeri) yanında; serçe parmak yuvarlak, sopanın üstünde. Diğer parmaklar sopanın üstüne gevşekçe kıvrılır. Yayı sıkma.",
+     "bak": "Başparmak bükük mü düz mü; serçe parmak sopanın üstünde dik mi; avuç sıkık mı.",
+     "kontrol": "Kamerada başparmak bükük, serçe parmak yuvarlak, el gevşek.",
+     "kurtarma": "Başparmak düzleşiyorsa ucunu kurbağanın köşesine yerleştir ve hafifçe bük."
+    },
+    {
+     "tur": "akort",
+     "baslik": "Akort: Sol Re La Mi",
+     "anlatim": "Önce La teliyle başla. Küçük ayarları kuyruktaki ince akort vidalarıyla yap; burguları yalnız çok bozuksa, içeri bastırarak ve yavaşça çevir.",
+     "bak": "Burgu mu ince akort vidası mı çeviriyor; teli fazla germe riski.",
+     "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
+     "kurtarma": "Teli fazla germe, kopabilir: ince sesten yukarı yaklaş. İnce akort vidası sonuna geldiyse yarıya geri al ve burguyla ayarla.",
+     "hedef": {}
+    },
+    {
+     "tur": "nota",
+     "baslik": "La telinde uzun yay",
+     "anlatim": "Yayı köprü ile klavyenin arasında, köprüye paralel çek. Dört vuruş aşağı yay, dört vuruş yukarı yay; ses baştan sona eşit kalsın.",
+     "bak": "Yay köprüye paralel mi; yay köprü ile klavye arasında mı; dirsek yay boyunca açılıyor mu.",
+     "kontrol": "Raporda La4 kesintisiz, perde sabit (±15 sent) ve ses düzeyi dengeli.",
+     "kurtarma": "Gıcırdıyorsa yay köprüye çok yakın ya da çok bastırıyorsun; hışırdıyorsa basınç az. Yay eğri gidiyorsa ayna karşısında çalış.",
+     "hedef": {
+      "notalar": "A4 A4 A4 A4",
+      "tempo": 60,
+      "sureler": "4 4 4 4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-2",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Dört boş tel ve tel geçişi",
+   "en": "Four open strings and string crossing",
+   "alt": "Kol yükseklikleri ve yay yönü",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Dört boş tel",
+     "anlatim": "Her tel için kol yüksekliği farklıdır: Sol telinde dirsek yüksek, Mi telinde alçak. Her teli dört vuruş çal.",
+     "bak": "Tel değiştirirken dirsek yüksekliği değişiyor mu.",
+     "kontrol": "Raporda dört nota doğru; yan teller çok az çınlıyor.",
+     "kurtarma": "İki tel birden çalıyorsa kol yüksekliğini biraz değiştir.",
+     "hedef": {
+      "notalar": "G3 D4 A4 E5",
+      "tempo": 60,
+      "sureler": "4 4 4 4"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı-yukarı yay",
+     "anlatim": "Her vuruşta yay yönü değişir: aşağı, yukarı. Yayın ortasını kullan, eşit uzunlukta.",
+     "kontrol": "Raporda vuruşların en az %85'i zamanında ve sesler eşit uzunlukta.",
+     "kurtarma": "Yukarı yay kısa kalıyorsa yayın ortasından başla ve iki yönde aynı uzunluğu kullan.",
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "La teli boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re ve La arasında geçiş",
+     "anlatim": "İki tel arasında yalnız dirseğin yüksekliği değişir; yay yönünü bozma.",
+     "kontrol": "Raporda sekiz notanın en az yedisi doğru ve temiz.",
+     "kurtarma": "Geçişte iki tel birden çalıyorsa geçişi yayın yön değiştirdiği ana denk getir.",
+     "hedef": {
+      "notalar": "D4 D4 A4 A4 D4 D4 A4 A4",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört telde gezinti",
+     "anlatim": "La, Mi, La, Re, Sol, Re, La: her telde iki yay.",
+     "kontrol": "Raporda notaların en az %85'i doğru.",
+     "kurtarma": "Sol teline inerken dirseği önceden yükselt.",
+     "hedef": {
+      "notalar": "A4 A4 E5 E5 A4 A4 D4 D4 G3 G3 D4 D4 A4 A4",
+      "tempo": 70
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-3",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İlk parmaklar: La telinde 1-2-3",
+   "en": "First fingers on the A string",
+   "alt": "Perdesiz klavyede notayı kulakla bulmak",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "bul",
+     "baslik": "Si: birinci parmak",
+     "anlatim": "Kemanda perde yok; parmağın yerini kulağın ve telefonun göstergesi bulur. İşaret parmağını La telinde eşiğe yakın koy, yayla çal ve ibre Si'nin ortasına gelene kadar parmağını kaydır.",
+     "kontrol": "Raporda Si4 ±15 sent içinde.",
+     "kurtarma": "Çok pesse parmağı köprüye doğru, çok tizse eşiğe doğru kaydır. Başta bulduğun yere küçük bir bant yapıştırmak yardımcı olur.",
+     "hedef": {
+      "notalar": "B4",
+      "yer": "La teli, 1. parmak (işaret)"
+     }
+    },
+    {
+     "tur": "bul",
+     "baslik": "Do diyez: ikinci parmak",
+     "anlatim": "İkinci parmağı birinciden bir parmak arası ileri koy. Bu dizide ikinci ve üçüncü parmak birbirine yapışık durur.",
+     "kontrol": "Raporda Do#5 ±15 sent içinde.",
+     "kurtarma": "Do natürel çıkıyorsa (pes) ikinci parmağı köprüye doğru it.",
+     "hedef": {
+      "notalar": "C#5",
+      "yer": "La teli, 2. parmak (orta)"
+     }
+    },
+    {
+     "tur": "bul",
+     "baslik": "Re: üçüncü parmak",
+     "anlatim": "Üçüncü parmak ikinciye yapışık, yarım ses yukarıda. Re, bir alttaki Re teliyle aynı nota: ikisini birlikte çalınca titreşim azalır.",
+     "kontrol": "Raporda Re5 ±15 sent içinde.",
+     "kurtarma": "Doğru yerde komşu Re teli de hafifçe titreşir; bunu dinle.",
+     "hedef": {
+      "notalar": "D5",
+      "yer": "La teli, 3. parmak (yüzük)"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La Si Do# Re ve geri",
+     "anlatim": "Dört notayı çıkıp in; her notada parmak yerini korusun.",
+     "kontrol": "Raporda notaların en az %80'i ±20 sent içinde.",
+     "kurtarma": "Bir nota sürekli pes ya da tizse yalnız o notayı telefonla yeniden bul.",
+     "hedef": {
+      "notalar": "A4 B4 C#5 D5 C#5 B4 A4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-4",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Re majör dizisi",
+   "en": "D major scale",
+   "alt": "İki telde aynı parmak düzeni",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Re telinde Re Mi Fa# Sol",
+     "anlatim": "La telindeki parmak düzeninin aynısı Re telinde: 2 ve 3 yapışık.",
+     "kontrol": "Raporda dört nota ±20 sent içinde.",
+     "kurtarma": "Fa# pes kalıyorsa ikinci parmağı üçüncüye yapıştır.",
+     "hedef": {
+      "notalar": "D4 E4 F#4 G4",
+      "tempo": 60,
+      "yer": "Re teli: boş, 1, 2, 3 (2 ve 3 yapışık)"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La telinde La Si Do# Re",
+     "anlatim": "Şimdi La telinde aynı düzen.",
+     "kontrol": "Raporda dört nota ±20 sent içinde.",
+     "kurtarma": "Geçen dersteki bandı kullan.",
+     "hedef": {
+      "notalar": "A4 B4 C#5 D5",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re majör dizisi",
+     "anlatim": "Sekiz nota çık, yedi nota in. Sol'den La'ya geçerken tel değişir.",
+     "kontrol": "Raporda 15 notanın en az 12'si ±20 sent içinde.",
+     "kurtarma": "Tel geçişinde parmak yerinden kayıyorsa geçişi ayrıca çalış: Sol, La, Sol, La.",
+     "hedef": {
+      "notalar": "D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Her notada iki yay",
+     "anlatim": "Her notayı aşağı ve yukarı yayla iki kez çal.",
+     "kontrol": "Raporda notaların en az %80'i doğru ve tempo sabit.",
+     "kurtarma": "İkinci yayda nota kayıyorsa parmağın basıncını koru.",
+     "hedef": {
+      "notalar": "D4 D4 E4 E4 F#4 F#4 G4 G4 A4 A4 B4 B4 C#5 C#5 D5 D5",
+      "tempo": 70
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-5",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "İlk ezgi: Parla Parla Küçük Yıldız",
+   "en": "First melody: Twinkle, Twinkle",
+   "alt": "La majörde ezgi",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "bul",
+     "baslik": "Mi telinde Fa diyez",
+     "anlatim": "Mi telinde birinci parmak: La telindeki Si'nin bir tel ötesindeki karşılığı.",
+     "kontrol": "Raporda Fa#5 ±15 sent içinde.",
+     "kurtarma": "Fa natürel çıkıyorsa parmağı köprüye doğru kaydır.",
+     "hedef": {
+      "notalar": "F#5",
+      "yer": "Mi teli, 1. parmak"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk bölüm",
+     "anlatim": "Ezgi 18. yüzyıldan kalma bir Fransız halk şarkısı (kamu malı). La telinden başla, Mi teline geç, sonra La teline dön.",
+     "kontrol": "Raporda 14 notanın en az 12'si ±20 sent içinde.",
+     "kurtarma": "Mi teline geçişte yay iki teli birden çalıyorsa dirseği önceden indir.",
+     "hedef": {
+      "notalar": "A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta bölüm",
+     "anlatim": "Aynı cümle iki kez; Mi telinin boşu ile La telindeki üç parmak arasında gidip gel.",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "Re'den Mi'ye her geçişte tel değişir; yayı tellerin arasında bekletme.",
+     "hedef": {
+      "notalar": "E5 E5 D5 D5 C#5 C#5 B4 E5 E5 D5 D5 C#5 C#5 B4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı",
+     "anlatim": "Üç bölüm arka arkaya.",
+     "kontrol": "Raporda notaların en az %85'i doğru, tempo sabit.",
+     "kurtarma": "Yorgunluk olursa omzu ve çeneyi bir an gevşet, sonra devam et.",
+     "hedef": {
+      "notalar": "A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4 E5 E5 D5 D5 C#5 C#5 B4 E5 E5 D5 D5 C#5 C#5 B4 A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4",
+      "tempo": 66,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "keman-6",
+   "enstruman": "keman",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Neşeye Övgü (Re majör)",
+   "en": "Ode to Joy in D major",
+   "alt": "İki telde ezgi ve temiz ses",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İlk cümle",
+     "anlatim": "Ezgi Beethoven'ın 9. Senfonisi'nden (kamu malı). Re telinde başlar, La teline uğrar.",
+     "kontrol": "Raporda 15 notanın en az 13'ü ±20 sent içinde.",
+     "kurtarma": "Sol'den La'ya geçişte üçüncü parmak kalkmadan yay La teline geçsin.",
+     "hedef": {
+      "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4 E4 E4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle",
+     "anlatim": "Sonu boş Re teline iner.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
+     "kurtarma": "Son Re'yi tam yay uzunluğuyla çınlat.",
+     "hedef": {
+      "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4 D4 D4",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı",
+     "anlatim": "İki cümle arka arkaya, tempo 72.",
+     "kontrol": "Raporda notaların en az %85'i doğru, perde sapması ortalama 15 sentin altında.",
+     "kurtarma": "Perde kayıyorsa tempoyu 60'a indir.",
+     "hedef": {
+      "notalar": "F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4 E4 E4 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4 D4 D4",
+      "tempo": 72,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2 1 1 1 1 1 1 1 1 1 1 1 1 1.5 0.5 2"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Temiz ses",
+     "anlatim": "Bildiğin bir ezgiyi seç ve yalnız güzel sese odaklanarak çal: yay köprüye paralel, ses eşit.",
+     "kontrol": "Öğrenci ezgiyi temiz ve dengeli sesle çaldı.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-1",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Ukuleleyle tanış: tutuş ve akort",
+   "en": "Meet the ukulele: hold and tuning",
+   "alt": "Tutuş, parmakla vuruş ve akort",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tutuş",
+     "anlatim": "Ukuleleyi göğsünün önünde, sağ ön kolunla gövdeye hafifçe bastırarak tut; sap hafif yukarı baksın. Sol el başparmağı sapın arkasında. Oturarak da ayakta da çalınır.",
+     "bak": "Ukulele sabit mi; sap hafif yukarı mı; sol el sapı sıkıyor mu.",
+     "kontrol": "Ukulele sağ kolla sabit, sol el serbestçe sapı tutuyor.",
+     "kurtarma": "Ukulele kayıyorsa sağ ön kolunla biraz daha bastır ya da askı kullan."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sağ el: işaret parmağıyla vuruş",
+     "anlatim": "Aşağı vuruşu işaret parmağının tırnak tarafıyla, yukarı vuruşu parmak ucunun etli kısmıyla yap. Teller, sapın gövdeyle birleştiği yerin üstünde çalınır.",
+     "bak": "Vuruş bilekten mi; parmak tellere takılıyor mu; nerede çalıyor.",
+     "kontrol": "Kamerada vuruş bilekten ve sap-gövde birleşiminin üstünde.",
+     "kurtarma": "Ses sertse tırnağı daha az, parmağın etli kısmını daha çok kullan."
+    },
+    {
+     "tur": "akort",
+     "baslik": "Akort: Sol Do Mi La",
+     "anlatim": "Ukulelenin en üstteki teli (Sol) en kalın değildir: bu tel inceltilmiştir ve buna tekrar giren akort denir. Telefon her teli dinler; üstten başla: Sol, Do, Mi, La.",
+     "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
+     "kontrol": "Telefon raporunda dört tel de ±10 sent içinde.",
+     "kurtarma": "Naylon teller yeni takıldıysa akort çabuk kaçar; birkaç gün her çalışmada yeniden akort et.",
+     "hedef": {}
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört boş tel",
+     "anlatim": "Üstten alta her teli metronomla bir kez çal: Sol, Do, Mi, La.",
+     "kontrol": "Raporda dört nota doğru sırada.",
+     "kurtarma": "Sol teli Do'dan daha tiz çıkar, bu doğru.",
+     "hedef": {
+      "notalar": "G4 C4 E4 A4",
+      "tempo": 60,
+      "yer": "Sol: 4. tel boş; Do: 3. tel boş; Mi: 2. tel boş; La: 1. tel boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boş tellerle düz vuruş",
+     "anlatim": "Dört teli birlikte her vuruşta bir kez aşağı çal. Dört ölçü boyunca tempo sabit kalsın.",
+     "kontrol": "Raporda 16 vuruşun en az 14'ü zamanında.",
+     "kurtarma": "Hızlanıyorsan metronomu aç ve içinden say.",
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "Dört boş tel birlikte"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-2",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İlk akor: Do (C)",
+   "en": "First chord: C",
+   "alt": "Tek parmakla ilk akor",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Do majör (C)",
+     "anlatim": "Tek parmak yeter: yüzük parmağını 1. telin 3. perdesine koy, dört teli birlikte çal.",
+     "kontrol": "Raporda C akoru; dört tel de net.",
+     "kurtarma": "1. tel boğuksa parmak ucunu dikleştir; 2. tel susuyorsa yüzük parmağı ona değiyordur.",
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "yüzük parmak 1. tel 3. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Do: kaldır ve yeniden koy",
+     "anlatim": "Bir ölçü çal, parmağı kaldır, yeniden koy ve çal. Parmak her seferinde aynı yere düşsün.",
+     "kontrol": "Raporda akor her ölçü başında net.",
+     "kurtarma": "Parmak yer bulamıyorsa önce perdeye bakarak koy, sonra bakmadan dene.",
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Do ile ritim oyunu",
+     "anlatim": "Do akorunu farklı ritimlerle çal: yavaş, hızlı, bazen yukarı vuruş ekleyerek.",
+     "kontrol": "Öğrenci bir dakika durmadan çaldı.",
+     "hedef": {
+      "sure_sn": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-3",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "La minör (Am) ve Fa (F)",
+   "en": "A minor and F",
+   "alt": "İki yeni akor ve ortak parmak",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "La minör (Am)",
+     "anlatim": "Orta parmağını 4. telin (Sol) 2. perdesine koy.",
+     "kontrol": "Raporda Am tanındı; dört tel net.",
+     "kurtarma": "Orta parmak 3. teli susturuyorsa parmağı dikleştir.",
+     "hedef": {
+      "akorlar": "Am",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 4. tel 2. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C → Am",
+     "anlatim": "Do'dan La minöre: yüzük parmağını kaldır, orta parmağı koy.",
+     "kontrol": "Raporda iki akor doğru, geçişler zamanında.",
+     "kurtarma": "Geçişte gecikiyorsan dördüncü vuruşta parmağı kaldırmaya başla.",
+     "hedef": {
+      "akorlar": "C Am",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Fa (F)",
+     "anlatim": "La minörden Fa'ya geçerken orta parmak yerinde kalır, işaret parmağı 2. telin 1. perdesine eklenir.",
+     "kontrol": "Raporda F tanındı; dört tel net.",
+     "kurtarma": "2. tel boğuksa işaret parmağını perde teline yaklaştır.",
+     "hedef": {
+      "akorlar": "F",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "orta parmak 4. tel 2. perde, işaret parmak 2. tel 1. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Am → F",
+     "anlatim": "Orta parmak hiç kalkmaz; yalnız işaret parmağı iner ve kalkar.",
+     "kontrol": "Raporda iki akor doğru.",
+     "kurtarma": "Orta parmağı bilerek bastılı tut.",
+     "hedef": {
+      "akorlar": "Am F",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C Am F",
+     "anlatim": "Üç akor, her birinde bir ölçü.",
+     "kontrol": "Raporda üç akor doğru, geçişler zamanında.",
+     "kurtarma": "Takılan geçişi ayrıca çalış.",
+     "hedef": {
+      "akorlar": "C Am F",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-4",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol (G) ve dört akor dizisi",
+   "en": "G and a four-chord progression",
+   "alt": "Dördüncü akor ve sayısız şarkının dizisi",
+   "dk": 14,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Sol majör (G)",
+     "anlatim": "Üç parmak küçük bir üçgen yapar. Önce işaret, sonra orta, sonra yüzük parmağını koy.",
+     "kontrol": "Raporda G tanındı; dört tel net.",
+     "kurtarma": "1. tel susuyorsa yüzük parmağı ona değiyordur.",
+     "hedef": {
+      "akorlar": "G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4,
+      "yer": "işaret parmak 3. tel 2. perde, yüzük parmak 2. tel 3. perde, orta parmak 1. tel 2. perde"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "F → G",
+     "anlatim": "Fa'dan Sol'e geçiş en zorlusudur: üç parmak birden yer değiştirir. Havada şekli kurup birlikte indir.",
+     "kontrol": "Raporda iki akor doğru, geçiş boşluğu 1 saniyenin altında.",
+     "kurtarma": "Yalnız geçişi tempo olmadan on kez çalış.",
+     "hedef": {
+      "akorlar": "F G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C → G",
+     "anlatim": "Do'dan Sol'e: yüzük parmağı 1. telden 2. tele kayar, iki parmak eklenir.",
+     "kontrol": "Raporda iki akor doğru.",
+     "kurtarma": "Önce yüzük parmağını yerleştir, sonra diğerlerini.",
+     "hedef": {
+      "akorlar": "C G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 4
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C Am F G",
+     "anlatim": "Bu dört akor dizisi sayısız şarkının eşliğidir. Her akorda bir ölçü.",
+     "kontrol": "Raporda dört akor doğru, geçişler çoğunlukla zamanında.",
+     "kurtarma": "Bir geçiş takılıyorsa o ölçünün son vuruşunu boş bırak.",
+     "hedef": {
+      "akorlar": "C Am F G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-5",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Vuruş deseni",
+   "en": "Strumming pattern",
+   "alt": "Aşağı-yukarı ve en çok kullanılan desen",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı ve yukarı",
+     "anlatim": "El bir sarkaç gibi hep hareket etsin: vuruşta aşağı, aradaki 've'de yukarı.",
+     "kontrol": "Raporda vuruşların en az %80'i zamanında.",
+     "kurtarma": "Yukarı vuruşlar güçsüzse parmağın etli kısmıyla biraz daha bastır.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "C akoru"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "En çok kullanılan desen",
+     "anlatim": "Desen: aşağı, (boş), aşağı yukarı, (boş) yukarı, aşağı yukarı. Boş yerde el hareket eder ama telleri geçmez.",
+     "kontrol": "Raporda desenin vuruşlarının en az %80'i zamanında.",
+     "kurtarma": "Önce sesli söyle: 'aşağı, aşağı-yukarı, yukarı-aşağı-yukarı'.",
+     "hedef": {
+      "vurus": "A - A Y - Y A Y",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "C akoru"
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "C G Am F desenle",
+     "anlatim": "Dört akor, her birinde bir ölçü desen.",
+     "kontrol": "Raporda dört akor doğru ve desen çoğunlukla korunuyor.",
+     "kurtarma": "Desen geçişte bozuluyorsa son yukarı vuruşu boş tellerle çal ve o anda akoru değiştir.",
+     "hedef": {
+      "akorlar": "C G Am F",
+      "olcu": 4,
+      "vurus": "A - A Y - Y A Y",
+      "tempo": 70,
+      "tekrar": 2
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Dizi ve desen senin",
+     "anlatim": "Bildiğin akorlarla kendi sıralamanı seç ve desenle iki dakika çal.",
+     "kontrol": "Öğrenci desenle akor değiştirebiliyor.",
+     "hedef": {
+      "sure_sn": 120
+     }
+    }
+   ]
+  },
+  {
+   "id": "ukulele-6",
+   "enstruman": "ukulele",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "İlk ezgi: Parla Parla Küçük Yıldız",
+   "en": "First melody: Twinkle, Twinkle",
+   "alt": "Tek notayla ezgi",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Altı nota",
+     "anlatim": "Ezginin notalarını tanı: Do ve Re 3. telde, Mi, Fa ve Sol 2. telde, La 1. telde.",
+     "kontrol": "Raporda altı nota da doğru.",
+     "kurtarma": "Sol'ü 4. telin boşuyla da çalabilirsin; aynı nota.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4 A4",
+      "tempo": 60,
+      "yer": "Do: 3. tel boş; Re: 3. tel 2. perde; Mi: 2. tel boş; Fa: 2. tel 1. perde; Sol: 2. tel 3. perde; La: 1. tel boş"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk bölüm",
+     "anlatim": "Ezgi 18. yüzyıldan kalma bir Fransız halk şarkısı (kamu malı).",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "La'dan Sol'e dönerken 2. telin 3. perdesini hatırla.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Orta bölüm",
+     "anlatim": "Aynı cümle iki kez; Re'de biter.",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "Sol Sol Fa Fa: parmak 3. perdeden 1. perdeye iner.",
+     "hedef": {
+      "notalar": "G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı",
+     "anlatim": "Üç bölüm arka arkaya, tempo 80.",
+     "kontrol": "Raporda notaların en az %85'i doğru, tempo sabit.",
+     "kurtarma": "Hata artıyorsa 70'e in.",
+     "hedef": {
+      "notalar": "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4",
+      "tempo": 80,
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2 1 1 1 1 1 1 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-1",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bağlamayla tanış: tutuş ve tezene",
+   "en": "Meet the bağlama: hold and plectrum",
+   "alt": "Oturuş, tezene, bozuk düzen akordu",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Oturuş ve tutuş",
+     "anlatim": "Sandalyede dik otur. Sazın gövdesini sağ bacağının üstüne koy, sağ ön kolunla gövdenin üstünden hafifçe tut. Sap yukarı doğru açılı dursun; sol el sapı sıkmadan tutsun, parmaklar perdelere rahat uzanabilsin.",
+     "bak": "Sırt dik mi; saz kayıyor mu; sap yukarı açılı mı; sol el sapı sıkıyor mu.",
+     "kontrol": "Saz sağ kolla sabit, sap açılı, sol el serbest.",
+     "kurtarma": "Saz kayıyorsa bacak bacak üstüne atabilir ya da dizine kaymaz bir bez koyabilirsin."
+    },
+    {
+     "tur": "durus",
+     "baslik": "Tezene tutuşu",
+     "anlatim": "Tezeneyi başparmak ile işaret parmağının arasında tut; ucu kısa kalsın. Tezene hareketi bilekten gelsin, kol gevşek kalsın.",
+     "bak": "Tezene ucu kısa mı; bilek gevşek mi; hareket kolun tamamından mı geliyor.",
+     "kontrol": "Kamerada tezene ucu kısa, hareket bilekten.",
+     "kurtarma": "Tezene elden kaçıyorsa biraz daha sıkı tut; tellere takılıyorsa ucu kısalt."
+    },
+    {
+     "tur": "akort",
+     "baslik": "Akort: bozuk düzen (La Re Sol)",
+     "anlatim": "Bu derslerde bozuk düzen (kara düzen) kullanıyoruz: alt teller La, orta teller Re, üst teller Sol. Bir gruptaki teller aynı nota olur (bam teli bir oktav pes). Telefon notayı dinler; sazının boyuna göre oktav değişebilir, önemli olan nota adı.",
+     "bak": "Hangi burguyu çevirdiği ve teli çalarken mi çevirdiği.",
+     "kontrol": "Telefon raporunda üç tel grubu da doğru notada (±10 sent).",
+     "kurtarma": "Burgu kayıyorsa içeri bastırarak çevir. Tel çok gergin geliyorsa dur: bir üst sese çıkmış olabilirsin.",
+     "hedef": {}
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç tel grubu",
+     "anlatim": "Alt teller, orta teller ve üst teller: La, Re, Sol. Her grubu tezeneyle bir kez aşağı çal.",
+     "kontrol": "Raporda üç nota doğru sırada.",
+     "kurtarma": "Yanlış grup çalıyorsa tezeneyle önce teli bul, sonra çal.",
+     "hedef": {
+      "notalar": "A3 D4 G3",
+      "tempo": 60,
+      "yer": "Alt teller La, orta teller Re, üst teller Sol"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Alt tellerde düz tezene",
+     "anlatim": "Alt telleri metronomla her vuruşta bir kez aşağı tezeneyle çal; dört ölçü boyunca tempo sabit.",
+     "kontrol": "Raporda 16 vuruşun en az 14'ü zamanında.",
+     "kurtarma": "Hızlanıyorsan ayağınla tempo tut.",
+     "hedef": {
+      "vurus": "A A A A",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "Alt teller (La) boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-2",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Aşağı-yukarı tezene",
+   "en": "Down-up plectrum strokes",
+   "alt": "Tezenenin iki yönü ve ilk desen",
+   "dk": 10,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Aşağı-yukarı",
+     "anlatim": "Tezene aşağı inerken de yukarı çıkarken de teli çalar; iki vuruş eşit güçte olsun.",
+     "kontrol": "Raporda vuruşların en az %85'i zamanında ve eşit aralıklı.",
+     "kurtarma": "Yukarı tezene zayıfsa bileği yukarı doğru da aynı genişlikte oynat.",
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "Alt teller boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sekizlik tezene",
+     "anlatim": "Her vuruşta iki tezene: aşağı, yukarı. El hiç durmasın.",
+     "kontrol": "Raporda vuruşların en az %80'i zamanında.",
+     "kurtarma": "Kasılıyorsan tempoyu 60'a indir.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "Alt teller boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bütün teller birlikte",
+     "anlatim": "Şimdi tezene üç tel grubunu birlikte geçsin. Sesin dolgunlaştığını duy.",
+     "kontrol": "Raporda vuruşların en az %85'i zamanında.",
+     "kurtarma": "Teller dengesiz çınlıyorsa tezeneyi tellere daha paralel tut.",
+     "hedef": {
+      "vurus": "A Y A Y",
+      "tempo": 60,
+      "olcu": 4,
+      "tel": "Bütün teller boş"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk tezene deseni",
+     "anlatim": "Aşağı, (bekle), aşağı-yukarı. Halk müziğinde sık duyulan bir hareket.",
+     "kontrol": "Raporda desenin en az %80'i zamanında.",
+     "kurtarma": "Bekleme yerinde el durmasın, tezene teli geçmeden havada insin.",
+     "hedef": {
+      "vurus": "A - A Y A - A Y",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "Alt teller boş"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-3",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Alt telde ilk notalar: La Si Do Re",
+   "en": "First notes on the lower strings",
+   "alt": "Telefonla nota bulma ve ilk ezgi",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "bul",
+     "baslik": "Si'yi bul",
+     "anlatim": "Bağlamada perdeler sık ve koma sesleri vardır; bu derslerde perde numarası yerine telefonun gösterdiği nota adıyla ilerliyoruz. Alt teli bas ve tezeneyle çal; parmağını perde perde ilerlet. Ekranda Si görününce dur: Si'nin perdesi orası.",
+     "kontrol": "Raporda Si ±20 sent içinde.",
+     "kurtarma": "Si bemol (Si♭) görünüyorsa bir perde daha ilerle. Aradaki koma perdesinde ibre Si'nin biraz altında kalır; bir sonraki perdeyi dene.",
+     "hedef": {
+      "notalar": "B3",
+      "yer": "Alt teller; sapın başından gövdeye doğru"
+     }
+    },
+    {
+     "tur": "bul",
+     "baslik": "Do ve Re'yi bul",
+     "anlatim": "Aynı yolla Si'den sonra Do'yu, sonra Re'yi bul. Bulduğun perdeleri akılda tut.",
+     "kontrol": "Raporda Do ve Re ±20 sent içinde.",
+     "kurtarma": "Re'yi doğrulamak için orta teli boş çal: o da Re.",
+     "hedef": {
+      "notalar": "C4 D4",
+      "yer": "Alt teller"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "La Si Do Re ve geri",
+     "anlatim": "Bulduğun notaları sırayla çal; her notada bir aşağı tezene.",
+     "kontrol": "Raporda yedi notanın en az altısı doğru.",
+     "kurtarma": "Bir nota sürekli kayıyorsa yalnız o notayı yeniden bul.",
+     "hedef": {
+      "notalar": "A3 B3 C4 D4 C4 B3 A3",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Isınma ezgisi",
+     "anlatim": "Bu uygulama için yazılmış kısa bir ezgi; dört notanın içinde gezinir.",
+     "kontrol": "Raporda 14 notanın en az 12'si doğru.",
+     "kurtarma": "Önce tempo 50'de çal.",
+     "hedef": {
+      "notalar": "A3 A3 B3 C4 D4 C4 B3 A3 B3 C4 D4 C4 B3 A3",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 2 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-4",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Orta tel ve iki telde dizi",
+   "en": "The middle strings and a scale on two strings",
+   "alt": "Re telinde notalar ve teller arası geçiş",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "bul",
+     "baslik": "Orta telde Mi ve Fa",
+     "anlatim": "Orta teller boşken Re'dir. Aynı yolla Mi'yi, sonra Fa'yı bul.",
+     "kontrol": "Raporda Mi ve Fa ±20 sent içinde.",
+     "kurtarma": "Fa ile Fa diyez arasında kaldıysan ibrenin ortasını bekle.",
+     "hedef": {
+      "notalar": "E4 F4",
+      "yer": "Orta teller"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Re Mi Fa Sol",
+     "anlatim": "Orta telde dört nota çık ve in. Sol'ü de aynı telde bul.",
+     "kontrol": "Raporda yedi notanın en az altısı doğru.",
+     "kurtarma": "Sol'ü doğrulamak için üst telleri boş çal: o da Sol (oktav farklı olabilir).",
+     "hedef": {
+      "notalar": "D4 E4 F4 G4 F4 E4 D4",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki telde dizi",
+     "anlatim": "Alt telde La'dan Do'ya, sonra orta tele geçip Re'den Sol'e; ve geri.",
+     "kontrol": "Raporda 13 notanın en az 11'i doğru.",
+     "kurtarma": "Tel geçişinde boşluk oluyorsa Re'yi boş orta telden çal; parmak hazırlanmak için zaman kazanır.",
+     "hedef": {
+      "notalar": "A3 B3 C4 D4 E4 F4 G4 F4 E4 D4 C4 B3 A3",
+      "tempo": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-5",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Notalarda tezene",
+   "en": "Plectrum patterns on melody notes",
+   "alt": "Her notaya aşağı-yukarı tezene",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Her notada iki tezene",
+     "anlatim": "Her notayı aşağı-yukarı iki tezeneyle çal; parmak iki tezene boyunca yerinde.",
+     "kontrol": "Raporda notaların en az %85'i doğru ve sekizlikler eşit.",
+     "kurtarma": "Yukarı tezenede nota kayboluyorsa parmağın basıncını koru.",
+     "hedef": {
+      "notalar": "A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
+      "tempo": 70,
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Isınma ezgisi, çift tezene",
+     "anlatim": "Geçen dersin ezgisi, her notada aşağı-yukarı.",
+     "kontrol": "Raporda notaların en az %85'i doğru.",
+     "kurtarma": "Önce tempo 60.",
+     "hedef": {
+      "notalar": "A3 A3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3 B3 B3 C4 C4 D4 D4 C4 C4 B3 B3 A3 A3",
+      "tempo": 70,
+      "sureler": "0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5"
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Desenli tezene",
+     "anlatim": "Alt tellerde öğrendiğin deseni bu kez La ve Re notalarında dene: bir ölçü La, bir ölçü Re.",
+     "kontrol": "Raporda desenin en az %80'i zamanında.",
+     "kurtarma": "Nota değişince desen bozuluyorsa değişikliği ölçü başına sakla.",
+     "hedef": {
+      "vurus": "A - A Y A - A Y",
+      "tempo": 70,
+      "olcu": 4,
+      "tel": "Alt teller La, sonra orta teller Re"
+     }
+    }
+   ]
+  },
+  {
+   "id": "baglama-6",
+   "enstruman": "baglama",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Çırak ezgisi: tezene ve notalar birlikte",
+   "en": "Apprentice tune: notes and strokes together",
+   "alt": "Sekiz ölçülük ezgi",
+   "dk": 12,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Ezginin ilk yarısı",
+     "anlatim": "Bu uygulama için yazılmış sekiz ölçülük bir ezginin ilk dört ölçüsü.",
+     "kontrol": "Raporda 15 notanın en az 13'ü doğru.",
+     "kurtarma": "Mi orta telde; Re'den Mi'ye geçerken orta tele geç.",
+     "hedef": {
+      "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ezginin ikinci yarısı",
+     "anlatim": "Son dört ölçü La'ya iner.",
+     "kontrol": "Raporda 13 notanın en az 11'i doğru.",
+     "kurtarma": "Son La'yı uzun çınlat.",
+     "hedef": {
+      "notalar": "D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
+      "tempo": 60,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 4"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Tamamı",
+     "anlatim": "Sekiz ölçü arka arkaya, tempo 70.",
+     "kontrol": "Raporda notaların en az %85'i doğru, tempo sabit.",
+     "kurtarma": "Ortada takılıyorsan iki yarıyı ayrı ayrı bir kez daha çal.",
+     "hedef": {
+      "notalar": "A3 B3 C4 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 D4 C4 B3 C4 D4 E4 D4 C4 B3 C4 B3 A3 A3",
+      "tempo": 70,
+      "sureler": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 4"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi havan",
+     "anlatim": "Bildiğin notalarla ve tezene deseniyle kendi kısa havanı çal.",
+     "kontrol": "Öğrenci kendi havasını çaldı.",
+     "hedef": {
+      "sure_sn": 90
+     }
+    }
+   ]
+  }
+ ]
+}
