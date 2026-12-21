@@ -1,0 +1,1879 @@
+{
+ "dil": "de",
+ "surum": 1,
+ "secenek": {
+  "aile:telli": {
+   "ad": "Zupfinstrumente",
+   "kisa": "Zupf",
+   "acik": "Saiten zum Zupfen oder Schlagen: von der Gitarre bis zur Bağlama."
+  },
+  "aile:yayli": {
+   "ad": "Streichinstrumente",
+   "kisa": "Streich",
+   "acik": "Saiten, die mit dem Bogen gespielt werden: von der Geige bis zur Erhu."
+  },
+  "aile:klavyeli": {
+   "ad": "Tasteninstrumente",
+   "kisa": "Tasten",
+   "acik": "Mit Tasten gespielt: Klavier, Orgel und Cembalo."
+  },
+  "aile:kamisli": {
+   "ad": "Mundharmonika und Akkordeon",
+   "kisa": "Durchschlagzunge",
+   "acik": "Zungen, die durch Atem oder Balg schwingen: Mundharmonika und Akkordeon."
+  },
+  "aile:tahta": {
+   "ad": "Flöten und Holzbläser",
+   "kisa": "Blas",
+   "acik": "Der Gesang des Atems: Querflöte, Ney, Klarinette und Saxophon."
+  },
+  "aile:bakir": {
+   "ad": "Blechblasinstrumente",
+   "kisa": "Blech",
+   "acik": "Strahlende Klänge durch Lippenvibration: Trompete, Posaune und Tuba."
+  },
+  "aile:davul": {
+   "ad": "Trommeln und Percussion",
+   "kisa": "Schlagzeug",
+   "acik": "Rhythmus mit Hand oder Schlägel: von der Darbuka bis zum Schlagzeug."
+  },
+  "aile:ezgili": {
+   "ad": "Melodische Percussion",
+   "kisa": "Melodisch",
+   "acik": "Schlaginstrumente für Melodien: Kalimba, Handpan und Marimba."
+  },
+  "aile:ses": {
+   "ad": "Stimme und Gesang",
+   "kisa": "Stimme",
+   "acik": "Deine eigene Stimme: Atem, Tonhöhe und Gesang."
+  },
+  "bolge:anadolu": {
+   "ad": "Anatolien und Kaukasus",
+   "kisa": "Anatolien",
+   "acik": "Heimat von Bağlama, Ney und Darbuka; Makams und Volkslieder."
+  },
+  "bolge:arap": {
+   "ad": "Arabische Welt und Nordafrika",
+   "kisa": "Arabische Welt",
+   "acik": "Die Welt von Oud und Kanun; Makams mit Vierteltönen."
+  },
+  "bolge:iran": {
+   "ad": "Iran und Zentralasien",
+   "kisa": "Iran & Zentralasien",
+   "acik": "Tar, Setar, Santur und die zweisaitigen Lauten der Steppe."
+  },
+  "bolge:guney-asya": {
+   "ad": "Südasien",
+   "kisa": "Südasien",
+   "acik": "Sitar, Tabla und Bansuri; die feine Welt der Ragas."
+  },
+  "bolge:cin": {
+   "ad": "China",
+   "kisa": "China",
+   "acik": "Guzheng, Erhu und Pipa; Jahrtausende pentatonischer Melodien."
+  },
+  "bolge:japonya-kore": {
+   "ad": "Japan und Korea",
+   "kisa": "Japan & Korea",
+   "acik": "Die schlichte Kraft von Koto, Shamisen, Shakuhachi und Taiko."
+  },
+  "bolge:guneydogu-asya": {
+   "ad": "Südostasien",
+   "kisa": "Südostasien",
+   "acik": "Gamelan-Gongs, Bambus-Angklung und die einsaitige Đàn bầu."
+  },
+  "bolge:avrupa": {
+   "ad": "Europa",
+   "kisa": "Europa",
+   "acik": "Von Gitarre, Klavier und Geige bis zur Handpan; die weltweit meistgespielten Instrumente."
+  },
+  "bolge:latin": {
+   "ad": "Lateinamerika und Karibik",
+   "kisa": "Lateinamerika",
+   "acik": "Charango, Cajón, Conga und Steelpan; der Klang von Rhythmus und Lebensfreude."
+  },
+  "bolge:afrika": {
+   "ad": "Afrika",
+   "kisa": "Afrika",
+   "acik": "Kora, Djembe, Kalimba und Balafon; die ersten Rhythmen der Musik."
+  },
+  "bolge:kuzey-amerika": {
+   "ad": "Nordamerika und Ozeanien",
+   "kisa": "Nordamerika",
+   "acik": "E-Bass, Ukulele, Banjo, Schlagzeug und Australiens Didgeridoo."
+  },
+  "sistem:bati": {
+   "ad": "Westlich (12-stufig)"
+  },
+  "sistem:makam": {
+   "ad": "Makam (Mikrotöne)"
+  },
+  "sistem:raga": {
+   "ad": "Raga (Indisch)"
+  },
+  "sistem:pentatonik": {
+   "ad": "Ostasiatische Pentatonik"
+  },
+  "sistem:gamelan": {
+   "ad": "Gamelan"
+  },
+  "sistem:ritim": {
+   "ad": "Rhythmus"
+  },
+  "hedef:eslik": {
+   "ad": "Lieder begleiten",
+   "acik": "Begleite Gesang mit Akkorden."
+  },
+  "hedef:grup": {
+   "ad": "Band und Bühne",
+   "acik": "Spiele in einer Band und geh auf die Bühne."
+  },
+  "hedef:klasik": {
+   "ad": "Klassische Musik",
+   "acik": "Spiele Stücke nach Noten und mit Feingefühl."
+  },
+  "hedef:halk": {
+   "ad": "Volksmusik und Tradition",
+   "acik": "Volkslieder und traditionelle Melodien aus aller Welt."
+  },
+  "hedef:caz": {
+   "ad": "Jazz und Improvisation",
+   "acik": "Improvisiere und finde deine eigenen Phrasen."
+  },
+  "hedef:rahat": {
+   "ad": "Zum Entspannen",
+   "acik": "Beruhigende, meditative Klänge."
+  },
+  "hedef:ritim": {
+   "ad": "Rhythmus halten",
+   "acik": "Halte den Takt mit Trommeln und Percussion."
+  },
+  "katman:tam": {
+   "ad": "Kompletter Kurs"
+  },
+  "katman:baslangic": {
+   "ad": "Einsteigerkurs (bald)"
+  },
+  "katman:tanis": {
+   "ad": "Mit dem Lehrer kennenlernen"
+  }
+ },
+ "enstruman": {
+  "gitar": {
+   "ad": "Gitarre",
+   "alt": "Die gemeinsame Sprache von Pop, Rock, Klassik und Flamenco; sechs Saiten.",
+   "tanit": "Sechssaitiges Instrument aus Spanien und das weltweit meistgelernte Instrument. Es gibt sie als Akustik-, Konzert- (Nylonsaiten) und E-Gitarre."
+  },
+  "bas-gitar": {
+   "ad": "E-Bass",
+   "alt": "Das Fundament für Rhythmus und Harmonie in der Band; vier dicke Saiten.",
+   "tanit": "Der in den 1950er-Jahren in den USA populär gewordene E-Bass wird mit den Fingern oder dem Plektrum gespielt und bildet zusammen mit dem Schlagzeug das Fundament der Band."
+  },
+  "ukulele": {
+   "ad": "Ukulele",
+   "alt": "Hawaiis kleine viersaitige Gitarre; der einfachste Einstieg für erste Akkorde.",
+   "tanit": "Entstand im 19. Jahrhundert auf Hawaii aus kleinen Gitarren portugiesischer Einwanderer. Leicht, günstig und mit Nylonsaiten – schon mit wenigen Akkorden kannst du Lieder spielen."
+  },
+  "baglama": {
+   "ad": "Bağlama (Saz)",
+   "alt": "Anatoliens Langhalslaute; das Herz türkischer Volksmusik mit Mikroton-Bünden.",
+   "tanit": "Das zentrale Instrument der türkischen Volksmusik; es gibt sie mit langem oder kurzem Hals und in Stimmungen wie der Bozuk-Stimmung (der Standardstimmung der Bağlama) oder der Bağlama-Stimmung. Die Bünde ermöglichen Mikrotöne; gespielt wird mit dem Plektrum oder den Fingern (Şelpe)."
+  },
+  "ud": {
+   "ad": "Oud",
+   "alt": "Bundlos und birnenförmig; die zentrale Laute der türkischen und arabischen Makam-Musik.",
+   "tanit": "Bundlose Kurzhalslaute und das wichtigste Instrument für Makams in der türkischen, arabischen und persischen Musik. Sie wird mit einem Plektrum gespielt; da sie keine Bünde hat, werden Mikrotöne direkt mit den Fingern gegriffen."
+  },
+  "kanun": {
+   "ad": "Kanun",
+   "alt": "Auf dem Schoß gespielte Zither, deren kleine Hebel Mikrotöne ermöglichen.",
+   "tanit": "Trapezförmiges Instrument mit über 70 Saiten in Dreierchören; gespielt wird mit Fingerhüten, während kleine Hebel die Tonhöhe mikrotonal verändern."
+  },
+  "tanbur": {
+   "ad": "Tanbur",
+   "alt": "Langer Hals, feine Bünde; die feine Stimme der klassischen türkischen Musik.",
+   "tanit": "Laute mit sehr langem Hals, rundem Korpus und eng gesetzten Bünden; eines der besten Instrumente für die feinen Nuancen der Makams in der klassischen türkischen Musik."
+  },
+  "cura": {
+   "ad": "Cura",
+   "alt": "Das kleinste Mitglied der Bağlama-Familie; hoch und strahlend im Klang.",
+   "tanit": "Die kleinste und höchste Laute der Bağlama-Familie; sie verleiht Volksliedern eine helle, leuchtende Klangfarbe."
+  },
+  "tar": {
+   "ad": "Tar",
+   "alt": "Die Langhalslaute mit Doppelkorpus und Felldecke aus dem Kaukasus und dem Iran.",
+   "tanit": "Langhalslaute mit achtförmigem Doppelkorpus und dünner Felldecke; das Hauptinstrument des aserbaidschanischen Mugham und der iranischen Dastgah-Musik."
+  },
+  "setar": {
+   "ad": "Setar",
+   "alt": "Irans schlanke Langhalslaute, die mit dem Fingernagel gespielt wird.",
+   "tanit": "Ihr Name bedeutet „drei Saiten“, heute hat sie jedoch vier; sie wird mit dem Nagel des Zeigefingers gespielt und hat einen leisen, nach innen gekehrten Klang."
+  },
+  "dutar": {
+   "ad": "Dutar",
+   "alt": "Die zweisaitige Langhalslaute Zentralasiens.",
+   "tanit": "Zweisaitige Laute, die in der turkmenischen, usbekischen und tadschikischen Musik verbreitet ist; die Bünde sind aus Darm oder Nylon gebunden."
+  },
+  "dombra": {
+   "ad": "Dombra",
+   "alt": "Die zweisaitige Volkslaute der kasachischen Steppe.",
+   "tanit": "Das Nationalinstrument Kasachstans; zweisaitig, meist mit Bünden und birnenförmigem Korpus. Bekannt für schnelle Instrumentalstücke namens Kyuy."
+  },
+  "komuz": {
+   "ad": "Komuz",
+   "alt": "Die dreisaitige, bundlose Volkslaute der Kirgisen.",
+   "tanit": "Das Nationalinstrument Kirgisistans; dreisaitig, bundlos und aus einem Stück Holz geschnitzt, gespielt mit ausdrucksvollen Bewegungen der rechten Hand."
+  },
+  "rubab": {
+   "ad": "Rubab",
+   "alt": "Afghanistans tiefbauchige Laute mit Resonanzsaiten.",
+   "tanit": "Das Nationalinstrument Afghanistans; tiefer Korpus mit Felldecke, kurzer Hals und mitschwingende Resonanzsaiten."
+  },
+  "santur": {
+   "ad": "Santur",
+   "alt": "Trapezförmiges Hackbrett, das mit leichten Schlägeln gespielt wird.",
+   "tanit": "Vielsaitiges Instrument der iranischen Musik, das mit leichten Holzschlägeln angeschlagen wird."
+  },
+  "gimbri": {
+   "ad": "Guembri",
+   "alt": "Die fellbespannte dreisaitige Basslaute der marokkanischen Gnawa-Musik.",
+   "tanit": "Tiefe dreisaitige Laute aus der marokkanischen Gnawa-Tradition; sie wird sowohl melodisch als auch perkussiv gespielt."
+  },
+  "sitar": {
+   "ad": "Sitar",
+   "alt": "Nordindiens Laute mit Kürbiskorpus und Resonanzsaiten.",
+   "tanit": "Symbol der nordindischen klassischen Musik; bewegliche Bünde ermöglichen gleitende Töne (Meend) durch Ziehen der Saite, während Resonanzsaiten einen schimmernden Klangteppich erzeugen."
+  },
+  "sarod": {
+   "ad": "Sarod",
+   "alt": "Bundlose indische Laute mit Metallgriffbrett, bekannt für gleitende Töne.",
+   "tanit": "Bundlose Laute mit metallbeschlagenem Griffbrett; ideal für die gleitenden Töne der Ragas in der nordindischen Musik."
+  },
+  "veena": {
+   "ad": "Veena",
+   "alt": "Die große Laute mit Bünden aus der südindischen (karnatischen) Musik.",
+   "tanit": "Saraswati Veena: eines der ältesten Instrumente der karnatischen Musik, mit großem Korpus, langem Griffbrett mit Bünden und Bordunsaiten."
+  },
+  "tanpura": {
+   "ad": "Tanpura",
+   "alt": "Liefert in der indischen Musik den durchgehenden Bordunton, spielt aber keine Melodie.",
+   "tanit": "Viersaitiges Langhalsinstrument; durch das gleichmäßige Zupfen der Saiten entsteht ein durchgehender Bordunton (Drone) für Gesang und Soloinstrumente."
+  },
+  "guzheng": {
+   "ad": "Guzheng",
+   "alt": "Chinas 21-saitige Zither mit beweglichen Stegen.",
+   "tanit": "Eines der beliebtesten traditionellen Instrumente Chinas; die rechte Hand zupft die Saiten, die linke drückt hinter dem Steg, um den Ton zu biegen. Pentatonisch gestimmt."
+  },
+  "pipa": {
+   "ad": "Pipa",
+   "alt": "Chinas birnenförmige viersaitige Laute, berühmt für ihr schnelles Tremolo.",
+   "tanit": "Aufrecht gehaltene viersaitige Laute; bekannt für ihr schnelles Fünf-Finger-Tremolo und virtuose Stücke, die ganze Schlachtszenen malen."
+  },
+  "guqin": {
+   "ad": "Guqin",
+   "alt": "Chinas Jahrtausende alte siebensaitige Zither ohne Bünde.",
+   "tanit": "Eines der ältesten Saiteninstrumente Chinas; das ruhige, kontemplative Instrument der Gelehrten und Dichter. Bundlos, gespielt mit Flageoletts und Gleittönen."
+  },
+  "yangqin": {
+   "ad": "Yangqin",
+   "alt": "Chinas Hackbrett, gespielt mit Bambusschlägeln.",
+   "tanit": "Die chinesische Verwandte der Santur; mit Bambusschlägeln angeschlagen, spielt sie Melodie und Harmonie zugleich."
+  },
+  "shamisen": {
+   "ad": "Shamisen",
+   "alt": "Japans dreisaitige Laute mit Felldecke, gespielt mit großem Plektrum.",
+   "tanit": "Bekannt vom Kabuki-Theater bis zur Volksmusik; mit dem großen Bachi-Plektrum werden sowohl die Saiten gezupft als auch die Felldecke angeschlagen."
+  },
+  "koto": {
+   "ad": "Koto",
+   "alt": "Japans 13-saitige Zither mit beweglichen Stegen.",
+   "tanit": "Lange, liegend gespielte Zither; sie wird mit Fingerplektren gezupft und durch Verschieben der Stege gestimmt."
+  },
+  "biwa": {
+   "ad": "Biwa",
+   "alt": "Die birnenförmige Laute der japanischen Geschichtenerzähler.",
+   "tanit": "Laute mit hohen Bünden und großem Plektrum; wandernde Erzähler begleiteten damit einst ihre Epen."
+  },
+  "gayageum": {
+   "ad": "Gayageum",
+   "alt": "Koreas 12-saitige Zither, mit den Fingern gezupft.",
+   "tanit": "Koreas bekanntestes traditionelles Instrument; Seidensaiten werden mit den Fingern gezupft, während die linke Hand hinter dem Steg Vibrato und Gleittöne formt."
+  },
+  "dan-bau": {
+   "ad": "Đàn bầu",
+   "alt": "Vietnams einsaitige Zither mit klagenden, gleitenden Tönen.",
+   "tanit": "Einsaitiges Instrument; durch Biegen des flexiblen Hebels ändert sich die Tonhöhe, Melodien entstehen über Flageoletts."
+  },
+  "sasando": {
+   "ad": "Sasando",
+   "alt": "Indonesiens Röhrenzither in einem Resonator aus Palmblättern.",
+   "tanit": "Instrument der Insel Rote; die Saiten rund um ein Bambusrohr klingen im Inneren eines fächerförmigen Palmblatts."
+  },
+  "arp": {
+   "ad": "Harfe",
+   "alt": "Aufrecht stehendes, vielsaitiges Instrument, mit den Fingern gezupft.",
+   "tanit": "Eines der ältesten Instrumente der Welt; die Konzertharfe hat 47 Saiten und sieben Pedale, die keltische Harfe ist kleiner."
+  },
+  "mandolin": {
+   "ad": "Mandoline",
+   "alt": "Kleine Laute mit vier Doppelsaiten; von italienischer Volksmusik bis Bluegrass.",
+   "tanit": "Kleine Laute mit vier Doppelsaiten in gleicher Stimmung wie die Geige; gespielt mit Plektrum und schnellem Tremolo."
+  },
+  "buzuki": {
+   "ad": "Bouzouki",
+   "alt": "Griechenlands Langhalslaute mit Metallsaiten.",
+   "tanit": "Das Instrument des Rembetiko und der griechischen Volksmusik; mit dem Plektrum hell und schnell gespielt."
+  },
+  "balalayka": {
+   "ad": "Balalaika",
+   "alt": "Russlands dreisaitige Volkslaute mit dreieckigem Korpus.",
+   "tanit": "Russische Volkslaute, unverkennbar durch ihren dreieckigen Korpus; gespielt mit schnellem Fingertremolo und Akkorden."
+  },
+  "kantele": {
+   "ad": "Kantele",
+   "alt": "Finnlands nationale Schoßzither.",
+   "tanit": "Das Nationalinstrument aus dem finnischen Epos Kalevala; sie liegt auf dem Schoß und wird mit den Fingern gezupft."
+  },
+  "cimbalom": {
+   "ad": "Cimbalom",
+   "alt": "Ungarns großes Hackbrett mit Pedalen.",
+   "tanit": "Großes Hackbrett der ungarischen und Roma-Musik; gespielt mit baumwollumwickelten Schlägeln."
+  },
+  "charango": {
+   "ad": "Charango",
+   "alt": "Die kleine zehnsaitige Laute der Anden.",
+   "tanit": "Kleines Instrument aus Bolivien und Peru; fünf Doppelsaiten werden in hellen, schnellen Akkorden geschlagen."
+  },
+  "cuatro": {
+   "ad": "Cuatro",
+   "alt": "Venezuelas kleine viersaitige Gitarre.",
+   "tanit": "Rhythmusinstrument der venezolanischen Musik; ähnlich wie eine Ukulele, aber anders gestimmt."
+  },
+  "cavaquinho": {
+   "ad": "Cavaquinho",
+   "alt": "Brasiliens kleine viersaitige Gitarre für Samba und Choro.",
+   "tanit": "Kleine Gitarre portugiesischen Ursprungs; in Brasilien spielt sie die Samba-Akkorde und Choro-Melodien."
+  },
+  "tres": {
+   "ad": "Tres",
+   "alt": "Kubas Gitarre mit drei Doppelsaiten; die Stimme des Son.",
+   "tanit": "Das unverwechselbare Instrument des kubanischen Son; drei Doppelsaiten sorgen für helle, rhythmische Melodien."
+  },
+  "berimbau": {
+   "ad": "Berimbau",
+   "alt": "Brasiliens einsaitiger Musikbogen; gibt der Capoeira den Rhythmus.",
+   "tanit": "Einsaitiger Bogen mit Kürbisresonator; die Saite wird mit einem Stöckchen angeschlagen, ein Stein verändert die Tonhöhe."
+  },
+  "kora": {
+   "ad": "Kora",
+   "alt": "Die 21-saitige Stegharfe der westafrikanischen Griots.",
+   "tanit": "Instrument der Erzähler und Musiker (Griots) in Mali, Senegal und Gambia; gespielt mit Daumen und Zeigefingern beider Hände."
+  },
+  "ngoni": {
+   "ad": "Ngoni",
+   "alt": "Westafrikas fellbespannte, bootsförmige Laute.",
+   "tanit": "Laute malischer Musiker; gilt als einer der afrikanischen Verwandten des Blues."
+  },
+  "krar": {
+   "ad": "Krar",
+   "alt": "Äthiopiens fünf- oder sechssaitige Leier.",
+   "tanit": "Leierförmiges Instrument aus Äthiopien und Eritrea; wird zur Gesangsbegleitung gezupft oder mit dem Plektrum gespielt."
+  },
+  "banjo": {
+   "ad": "Banjo",
+   "alt": "Mit Felldecke und hellem Klang; die Stimme von Bluegrass und Folk.",
+   "tanit": "Entwickelte sich in den USA aus afrikanischen Vorläufern; das fünfsaitige Banjo wird mit Fingerpicks in schnellen Roll-Mustern gespielt."
+  },
+  "keman": {
+   "ad": "Geige",
+   "alt": "Das höchste Streichinstrument; von Klassik bis Folk, von türkischer Musik bis Jazz.",
+   "tanit": "Erhielt im 17. Jahrhundert in Italien ihre heutige Form; bundlos, sodass die Töne nach Gehör und Griffgefühl gefunden werden. Auch in der türkischen Musik sehr verbreitet."
+  },
+  "viyola": {
+   "ad": "Bratsche",
+   "alt": "Etwas größer als die Geige, mit wärmerem und dunklerem Klang.",
+   "tanit": "Wird genauso gehalten wie die Geige, ist aber eine Quinte tiefer gestimmt und wird im Altschlüssel gelesen."
+  },
+  "cello": {
+   "ad": "Cello",
+   "alt": "Zwischen den Knien gespielt; das Streichinstrument, das der menschlichen Stimme am nächsten kommt.",
+   "tanit": "Wird im Sitzen gespielt und ruht auf einem Stachel am Boden; sein weiter Tonumfang erinnert an die menschliche Stimme."
+  },
+  "kontrbas": {
+   "ad": "Kontrabass",
+   "alt": "Das tiefste Streichinstrument in Orchester und Jazz.",
+   "tanit": "Wird im Stehen oder auf einem hohen Hocker gespielt; im Jazz meist gezupft (Pizzicato), im Orchester mit dem Bogen gestrichen."
+  },
+  "kemence": {
+   "ad": "Schwarzmeer-Kemençe",
+   "alt": "Die aufrechte dreisaitige Fiedel der Schwarzmeerküste; für Horon-Melodien.",
+   "tanit": "Schmales, langes Streichinstrument mit drei Saiten; oft werden zwei Saiten gleichzeitig gestrichen, bekannt für schnelle Horon-Tänze."
+  },
+  "klasik-kemence": {
+   "ad": "Klassische Kemençe",
+   "alt": "Birnenförmig mit drei Saiten; das feine Streichinstrument der klassischen türkischen Musik.",
+   "tanit": "Armudi Kemençe: wird bundlos gespielt, indem die Fingernägel seitlich an die Saite tippen, und bringt die feinen Töne der Makams hervor."
+  },
+  "kabak-kemane": {
+   "ad": "Kabak Kemane",
+   "alt": "Anatolische Volksfiedel mit Kürbiskorpus.",
+   "tanit": "Volksstreichinstrument mit Korpus aus Flaschenkürbis, das aufrecht auf dem Knie gespielt wird; bekannt für Melodien der Turkmenen und Yörücken."
+  },
+  "kamancheh": {
+   "ad": "Kamantsche",
+   "alt": "Die aufrechte Stachelfiedel aus dem Iran und dem Kaukasus.",
+   "tanit": "Kleiner, runder Korpus mit Felldecke auf einem Metallstachel; beim Spielen wird das Instrument gedreht, um die Saite zu wechseln."
+  },
+  "rebap": {
+   "ad": "Rebab",
+   "alt": "Ein altes Streichinstrument der arabischen Welt.",
+   "tanit": "Gilt als Vorfahr vieler Streichinstrumente; die einsaitige Rebab begleitet die Poesie der Beduinen."
+  },
+  "sarangi": {
+   "ad": "Sarangi",
+   "alt": "Nordindiens Streichinstrument, das die menschliche Stimme nachahmt.",
+   "tanit": "Wird gespielt, indem die Fingerkuppen am Nagelansatz seitlich an die Saite drücken; mit Dutzenden Resonanzsaiten begleitet sie den Gesang."
+  },
+  "erhu": {
+   "ad": "Erhu",
+   "alt": "Chinas zweisaitige Fiedel, bei der der Bogen zwischen den Saiten liegt.",
+   "tanit": "Zweisaitiges Streichinstrument mit kleinem, mit Pythonhaut bespanntem Korpus; der Bogen läuft zwischen den beiden Saiten und erzeugt einen gesanglichen Klang."
+  },
+  "haegeum": {
+   "ad": "Haegeum",
+   "alt": "Koreas zweisaitige aufrechte Fiedel.",
+   "tanit": "Zweisaitiges Streichinstrument, verwandt mit der Erhu; die Saiten werden frei in der Luft gegriffen, nicht auf einem Griffbrett."
+  },
+  "masenqo": {
+   "ad": "Masenqo",
+   "alt": "Äthiopiens einsaitige Fiedel mit rautenförmigem Korpus.",
+   "tanit": "Die einsaitige Fiedel der äthiopischen Azmari-Sänger; sie begleitet und kommentiert den Gesang."
+  },
+  "piyano": {
+   "ad": "Klavier",
+   "alt": "88 Tasten; Melodie und Harmonie zugleich, die gemeinsame Sprache aller Musik.",
+   "tanit": "Im 18. Jahrhundert in Italien erfunden; beim Drücken einer Taste schlägt ein Filzhammer gegen die Saite. Digitalpianos und Keyboards nutzen dieselbe Tastatur."
+  },
+  "org": {
+   "ad": "Orgel",
+   "alt": "Tasteninstrument mit Pfeifen oder Elektronik und Fußpedalen.",
+   "tanit": "Die Kirchenorgel erzeugt Klänge durch Luft in Pfeifen, die elektronische Orgel über Schaltkreise; mit den Fußpedalen wird der Bass gespielt."
+  },
+  "klavsen": {
+   "ad": "Cembalo",
+   "alt": "Das Tasteninstrument des Barock, bei dem die Saiten gezupft werden.",
+   "tanit": "Das Tasteninstrument vor dem Klavier; beim Drücken einer Taste zupft ein Kiel die Saite, die Lautstärke bleibt gleich."
+  },
+  "akordeon": {
+   "ad": "Akkordeon",
+   "alt": "Durchschlagzungen-Instrument mit Balg; für Tango, Musette und Volksmusik.",
+   "tanit": "Rechts Tasten oder Knöpfe, links Bass- und Akkordknöpfe; beim Öffnen und Schließen des Balgs schwingen die Metallzungen."
+  },
+  "armonyum": {
+   "ad": "Harmonium",
+   "alt": "Kleines Tasteninstrument mit Handbalg; weit verbreitet in Indien und Pakistan.",
+   "tanit": "Durchschlagzungen-Instrument, bei dem eine Hand den Balg pumpt und die andere spielt; begleitet Gesänge und Qawwali-Musik."
+  },
+  "bandoneon": {
+   "ad": "Bandoneon",
+   "alt": "Knöpfe und Balg; die Seele des argentinischen Tangos.",
+   "tanit": "In Deutschland erfunden, wurde es in Buenos Aires zur Stimme des Tangos; derselbe Knopf klingt beim Öffnen und Schließen des Balgs unterschiedlich."
+  },
+  "mizika": {
+   "ad": "Mundharmonika",
+   "alt": "Passt in jede Tasche; die Stimme von Blues und Folk.",
+   "tanit": "Metallzungen, die beim Blasen und Ziehen verschiedene Töne erzeugen; die diatonische 10-Loch-Mundharmonika ist im Blues und Folk am beliebtesten."
+  },
+  "hulusi": {
+   "ad": "Hulusi",
+   "alt": "Chinas Kürbisflöte mit Durchschlagzungen; weich im Klang und leicht zu lernen.",
+   "tanit": "Instrument aus Yunnan; in den Bambuspfeifen am Kürbiskorpus schwingen Metallzungen und erzeugen einen weichen, fließenden Klang."
+  },
+  "khaen": {
+   "ad": "Khaen",
+   "alt": "Die Bambus-Mundorgel aus Laos und Thailand.",
+   "tanit": "Zwei Reihen Bambuspfeifen mit jeweils einer Metallzunge; beim Blasen und Ziehen lassen sich ganze Akkorde spielen."
+  },
+  "flut": {
+   "ad": "Querflöte",
+   "alt": "Seitlich gehalten, ohne Rohrblatt; die strahlende Stimme des Orchesters.",
+   "tanit": "Obwohl aus Metall gefertigt, gehört sie zu den Holzblasinstrumenten; der Ton entsteht durch Anblasen über das Mundloch."
+  },
+  "blok-flut": {
+   "ad": "Blockflöte",
+   "alt": "Gerade gehalten, leicht anzuspielen; günstig und leicht.",
+   "tanit": "Das Mundstück formt den Ton ganz von selbst; neben der Schule ist sie auch ein ernstzunehmendes Instrument der Renaissance- und Barockmusik."
+  },
+  "klarnet": {
+   "ad": "Klarinette",
+   "alt": "Einfaches Rohrblatt; der Klang von Klassik, Jazz und Roma-Musik.",
+   "tanit": "Holzblasinstrument mit einfachem Rohrblatt und zylindrischem Rohr; in der Türkei ist die G-Klarinette der Star der Roma- und Fasıl-Musik."
+  },
+  "saksafon": {
+   "ad": "Saxophon",
+   "alt": "Metallkorpus, aber einfaches Rohrblatt; das Symbol des Jazz.",
+   "tanit": "In den 1840er-Jahren vom Belgier Adolphe Sax erfunden; Alt- und Tenorsaxophon sind am weitesten verbreitet."
+  },
+  "obua": {
+   "ad": "Oboe",
+   "alt": "Doppelrohrblatt mit gesanglichem Klang.",
+   "tanit": "Das Instrument, das im Orchester den Stimmton A vorgibt; das Doppelrohrblatt bauen sich Oboisten meist selbst."
+  },
+  "fagot": {
+   "ad": "Fagott",
+   "alt": "Das tiefe Doppelrohrblatt-Instrument des Orchesters.",
+   "tanit": "Sein langes Rohr ist zweifach geknickt; es kann sowohl humorvoll als auch tief melancholisch klingen."
+  },
+  "ney": {
+   "ad": "Ney",
+   "alt": "Aus Schilfrohr gefertigt; die Längsflöte der Mevlevi- und klassischen türkischen Musik.",
+   "tanit": "Aus Schilfrohr gefertigte, über das offene Ende angeblasene Flöte; der erste Ton braucht Geduld, doch mit feiner Atemkontrolle bringt sie Makams zum Singen."
+  },
+  "kaval": {
+   "ad": "Kaval",
+   "alt": "Die lange, beidseitig offene Hirtenflöte.",
+   "tanit": "Lange Längsflöte aus Anatolien und dem Balkan; mit Zirkularatmung entstehen endlose Melodien."
+  },
+  "zurna": {
+   "ad": "Zurna",
+   "alt": "Doppelrohrblatt; zusammen mit der Davul die kräftige Stimme von Hochzeiten.",
+   "tanit": "Konisches Doppelrohrblatt-Instrument; wird im Freien zusammen mit der großen Trommel und mit Zirkularatmung gespielt."
+  },
+  "tulum": {
+   "ad": "Tulum",
+   "alt": "Der Dudelsack mit Ziegenledersack von der Schwarzmeerküste.",
+   "tanit": "Bordunloser Dudelsack der östlichen Schwarzmeerregion; zwei parallele Pfeifen klingen durchgehend durch die Luft aus dem Sack."
+  },
+  "duduk": {
+   "ad": "Duduk",
+   "alt": "Aus Aprikosenholz mit breitem Doppelrohrblatt; die melancholische Stimme des Kaukasus.",
+   "tanit": "Kurze Flöte mit großem Doppelrohrblatt; eine zweite Duduk hält oft einen durchgehenden Bordunton. Die armenische Duduk gehört zum UNESCO-Kulturerbe."
+  },
+  "mizmar": {
+   "ad": "Mizmar",
+   "alt": "Das zurnaähnliche Doppelrohrblatt-Instrument der arabischen Welt.",
+   "tanit": "Lautstarkes Doppelrohrblatt-Instrument, das in der ägyptischen Volksmusik und auf Hochzeiten gespielt wird."
+  },
+  "bansuri": {
+   "ad": "Bansuri",
+   "alt": "Nordindiens Bambus-Querflöte.",
+   "tanit": "Bekannt als die Flöte Krishnas; mit gleitenden Tönen und Verzierungen werden darauf Ragas gespielt."
+  },
+  "shehnai": {
+   "ad": "Shehnai",
+   "alt": "Indiens Doppelrohrblatt-Instrument für Hochzeiten und Zeremonien.",
+   "tanit": "Verwandte der Zurna; in Nordindien gilt ihr Klang als glückverheißend und begleitet Feste und Zeremonien."
+  },
+  "dizi": {
+   "ad": "Dizi",
+   "alt": "Chinas Bambus-Querflöte mit schwingender Membran.",
+   "tanit": "Eines der Löcher ist mit einer hauchdünnen Membran bedeckt, die dem Klang eine helle, leicht schnarrende Farbe verleiht."
+  },
+  "suona": {
+   "ad": "Suona",
+   "alt": "Chinas lautstarkes Doppelrohrblatt-Instrument.",
+   "tanit": "Die chinesische Verwandte der Zurna; wird im Freien bei Hochzeiten und Trauerfeiern gespielt."
+  },
+  "shakuhachi": {
+   "ad": "Shakuhachi",
+   "alt": "Japans über das Ende angeblasene Bambusflöte.",
+   "tanit": "Meditationsinstrument der Zen-Mönche; mit fünf Grifflöchern und feinen Kopfbewegungen werden Zwischentöne geformt."
+  },
+  "daegeum": {
+   "ad": "Daegeum",
+   "alt": "Koreas große Bambus-Querflöte mit Membranloch.",
+   "tanit": "Große Querflöte der koreanischen Hof- und Volksmusik; die Membran verleiht dem Ton eine lebendige Vibration."
+  },
+  "gayda": {
+   "ad": "Dudelsack",
+   "alt": "Schottlands Sackpfeife mit Bordunpfeifen.",
+   "tanit": "Die Luft im Sack lässt die Melodiepfeife und drei Bordunpfeifen durchgehend erklingen; gespielt wird mit einem Umfang von neun Tönen."
+  },
+  "tin-whistle": {
+   "ad": "Tin Whistle",
+   "alt": "Irlands günstige kleine Metallflöte mit sechs Löchern.",
+   "tanit": "Passt in die Hosentasche und gehört zur irischen Volksmusik; genauso leicht anzuspielen wie eine Blockflöte."
+  },
+  "quena": {
+   "ad": "Quena",
+   "alt": "Die gekerbte Rohrflöte der Anden.",
+   "tanit": "Längsflöte mit eingekerbtem Mundstück; sie spielt die wehmütigen Melodien der Andenmusik."
+  },
+  "zampona": {
+   "ad": "Panflöte (Zampoña)",
+   "alt": "Die mehrreihige Panflöte der Anden.",
+   "tanit": "Verschieden lange Rohre sind nebeneinander gebunden; zwei Reihen werden oft auch im Wechsel von zwei Spielern gespielt."
+  },
+  "okarina": {
+   "ad": "Okarina",
+   "alt": "Kleine Gefäßflöte aus Ton oder Kunststoff; günstig und leicht.",
+   "tanit": "Erhielt im 19. Jahrhundert in Italien ihre heutige Form; mit den Grifflöchern spielt sie etwa eine Oktave und ist leicht zu lernen."
+  },
+  "didgeridoo": {
+   "ad": "Didgeridoo",
+   "alt": "Das lange Bordunrohr der australischen Aborigines, gespielt mit Zirkularatmung.",
+   "tanit": "Wird aus von Termiten ausgehöhlten Eukalyptusästen gefertigt; Lippenvibration erzeugt einen durchgehenden Bordun und rhythmische Klänge."
+  },
+  "yerli-flutu": {
+   "ad": "Indianerflöte",
+   "alt": "Zweikammer-Holzflöte, die besonders leicht anspricht.",
+   "tanit": "Die Luft strömt über eine Vorkammer und einen Block in die Klangkammer; pentatonisch gestimmt und sehr leicht anzuspielen."
+  },
+  "trompet": {
+   "ad": "Trompete",
+   "alt": "Drei Ventile, strahlend und kraftvoll; von Jazz bis Blaskapelle.",
+   "tanit": "Der Ton entsteht durch Lippenvibration im Mundstück; die Ventile verändern die Rohrlänge."
+  },
+  "trombon": {
+   "ad": "Posaune",
+   "alt": "Blechblasinstrument mit Zug; bekannt für Glissandi und Jazz-Bigbands.",
+   "tanit": "Ohne Ventile; durch Vor- und Zurückschieben des Zugs ändert sich die Tonhöhe."
+  },
+  "korno": {
+   "ad": "Waldhorn",
+   "alt": "Gewundenes Orchester-Blechblasinstrument mit warmem, weichem Klang.",
+   "tanit": "Rund vier Meter gewundenes Rohr; die rechte Hand ruht im Schalltrichter und formt den Klang."
+  },
+  "tuba": {
+   "ad": "Tuba",
+   "alt": "Das tiefste Blechblasinstrument.",
+   "tanit": "Das Bassinstrument in Blaskapelle und Orchester; großes Mundstück und weites Rohr sorgen für tiefe, tragende Klänge."
+  },
+  "bateri": {
+   "ad": "Schlagzeug",
+   "alt": "Der Rhythmusmotor von Pop, Rock und Jazz.",
+   "tanit": "Entstand Anfang des 20. Jahrhunderts in den USA als Set für eine einzelne Person: Bassdrum, Snare, Toms und Becken."
+  },
+  "darbuka": {
+   "ad": "Darbuka",
+   "alt": "Einfeldige Bechertrommel; Rhythmen des Nahen Ostens aus Düm und Tek.",
+   "tanit": "Mit tiefen „Düm“-Schlägen in der Mitte und hellen „Tek“-Schlägen am Rand werden Rhythmen wie Çiftetelli oder Maqsum gespielt."
+  },
+  "davul": {
+   "ad": "Davul",
+   "alt": "Anatoliens große Trommel, gespielt mit Schlägel und dünnem Stock.",
+   "tanit": "Zweifellige große Trommel; eine Seite wird mit einem dicken Schlägel, die andere mit einem dünnen Stock geschlagen – meist im Duo mit der Zurna."
+  },
+  "bendir": {
+   "ad": "Bendir",
+   "alt": "Rahmentrommel; der Sufi-Rhythmus Anatoliens und Nordafrikas.",
+   "tanit": "Große Rahmentrommel; bei der nordafrikanischen Bauform sorgen Schnarrsaiten unter dem Fell für einen sirrenden Klang."
+  },
+  "kudum": {
+   "ad": "Kudüm",
+   "alt": "Das kleine Kesselpauken-Paar der Mevlevi-Musik.",
+   "tanit": "Zwei kleine Trommeln mit Kupferkessel; sie halten in der klassischen türkischen Musik das rhythmische Muster (Usul)."
+  },
+  "def": {
+   "ad": "Def (Tamburin)",
+   "alt": "Rahmentrommel mit Schellen.",
+   "tanit": "Rahmentrommel mit kleinen Metallschellen im Rahmen; gibt in Volks- und Kunstmusik den Takt vor."
+  },
+  "riq": {
+   "ad": "Riq",
+   "alt": "Die kleine Rahmentrommel mit Schellen aus der klassischen arabischen Musik.",
+   "tanit": "Kleine Rahmentrommel mit Fischhaut; wird mit feinen Fingerschlägen und akzentuierten Schellenklängen gespielt."
+  },
+  "daf": {
+   "ad": "Daf",
+   "alt": "Die große Rahmentrommel mit Metallringen aus der iranischen und kurdischen Musik.",
+   "tanit": "Große Rahmentrommel mit Metallringen an der Innenseite; kraftvoll und rhythmisch gespielt."
+  },
+  "tombak": {
+   "ad": "Tombak",
+   "alt": "Irans aus Holz geschnitzte Bechertrommel.",
+   "tanit": "Auch Zarb genannt; mit Fingern und Handflächen werden sehr vielfältige und schnelle Schlagmuster gespielt."
+  },
+  "tabla": {
+   "ad": "Tabla",
+   "alt": "Nordindiens gestimmtes Handtrommel-Paar.",
+   "tanit": "Die kleinere rechte Trommel ist gestimmt, auf der größeren linken wird der Ton mit dem Handballen gebogen; Schläge werden über Silben (Bol) gelernt."
+  },
+  "mridangam": {
+   "ad": "Mridangam",
+   "alt": "Südindiens zweifellige Fasstrommel.",
+   "tanit": "Die Haupttrommel der karnatischen Musik; ihre beiden Felle liefern tiefe Bässe und gestimmte hohe Töne."
+  },
+  "dholak": {
+   "ad": "Dholak",
+   "alt": "Die zweifellige Volkstrommel Indiens und Pakistans.",
+   "tanit": "Die Trommel für Hochzeiten und Volkslieder; wird mit beiden Händen gespielt."
+  },
+  "taiko": {
+   "ad": "Taiko",
+   "alt": "Japans kraftvolle große Trommeln, gespielt mit Stöcken.",
+   "tanit": "Große Trommeln, die mit kräftigen Holzstöcken geschlagen werden – oft in der Gruppe und mit Choreografie."
+  },
+  "janggu": {
+   "ad": "Janggu",
+   "alt": "Koreas sanduhrförmige zweifellige Trommel.",
+   "tanit": "Ihre beiden Seiten klingen unterschiedlich; eine wird mit einem Bambusstock, die andere mit der Hand oder einem Schlägel gespielt."
+  },
+  "djembe": {
+   "ad": "Djembe",
+   "alt": "Westafrikas mit den Händen gespielte Bechertrommel.",
+   "tanit": "Bechertrommel mit Ziegenfell; liefert mit Bass, Open und Slap drei Grundklänge."
+  },
+  "konusan-davul": {
+   "ad": "Talking Drum",
+   "alt": "Westafrikanische Trommel, deren Tonhöhe sich durch Zusammendrücken ändert.",
+   "tanit": "Die sanduhrförmige Trommel klemmt unter dem Arm; drückt man die Spannschnüre zusammen, steigt der Ton und ahmt Sprachmelodien nach."
+  },
+  "udu": {
+   "ad": "Udu",
+   "alt": "Nigerias Tontopf-Trommel mit seitlichem Loch.",
+   "tanit": "Ein Gefäß aus Ton; durch Öffnen und Schließen des Lochs mit der Handfläche entstehen tiefe, gluckernde Klänge."
+  },
+  "bodhran": {
+   "ad": "Bodhrán",
+   "alt": "Irlands Rahmentrommel, gespielt mit doppelköpfigem Schlägel.",
+   "tanit": "Die Trommel der irischen Volksmusik; die linke Hand drückt von hinten gegen das Fell und verändert so die Tonhöhe."
+  },
+  "cajon": {
+   "ad": "Cajón",
+   "alt": "Kistentrommel zum Draufsitzen; das Schlagzeug für Akustikbands.",
+   "tanit": "Holzkiste aus Peru; die Mitte der Vorderseite klingt tief wie ein Bass, die Kante hell wie eine Snare. Auch im Flamenco sehr beliebt."
+  },
+  "bongo": {
+   "ad": "Bongos",
+   "alt": "Kubas Paar kleiner, verbundener Handtrommeln.",
+   "tanit": "Werden zwischen den Knien gehalten und mit den Fingern in schnellen, hellen Rhythmen gespielt."
+  },
+  "konga": {
+   "ad": "Conga",
+   "alt": "Kubas hohe, mit den Händen gespielte Fasstrommel.",
+   "tanit": "Die Trommel von Salsa und Rumba; gespielt mit offenen, gedämpften und Slap-Schlägen."
+  },
+  "kalimba": {
+   "ad": "Kalimba",
+   "alt": "Kleines Instrument mit Metallzungen für die Daumen; günstig, leicht, beruhigend.",
+   "tanit": "Modernes Instrument nach dem Vorbild der afrikanischen Mbira; eine 17-zungige Kalimba ist meist in C-Dur gestimmt, Lieder lassen sich nach Zahlen lernen."
+  },
+  "mbira": {
+   "ad": "Mbira",
+   "alt": "Das Metallzungen-Instrument der Shona in Simbabwe mit Kürbisresonator.",
+   "tanit": "Die Vorfahrin der Kalimba; spielt in der Zeremonialmusik ineinander greifende, kreisende Melodien."
+  },
+  "balafon": {
+   "ad": "Balafon",
+   "alt": "Westafrikas Holzxylophon mit Kürbisresonatoren.",
+   "tanit": "Unter den Holzplatten hängen ausgehöhlte Kürbisse, die den Klang verstärken; ein Instrument der Griot-Tradition."
+  },
+  "marimba": {
+   "ad": "Marimba",
+   "alt": "Großes Holzxylophon mit Klangröhren.",
+   "tanit": "Das Nationalinstrument Guatemalas; mit vier Schlägeln lassen sich auch Akkorde spielen."
+  },
+  "ksilofon": {
+   "ad": "Xylophon",
+   "alt": "Schlaginstrument mit Holzplatten, gespielt mit Schlägeln.",
+   "tanit": "Holzplatten in Klavieranordnung werden mit harten Schlägeln angeschlagen und erzeugen helle, kurze Töne."
+  },
+  "steelpan": {
+   "ad": "Steelpan",
+   "alt": "Trinidads aus einem Ölfass gehämmerte Stahltrommel.",
+   "tanit": "Entstand im 20. Jahrhundert auf Trinidad und Tobago aus Ölfässern; jedes eingehämmerte Feld ergibt einen eigenen Ton."
+  },
+  "handpan": {
+   "ad": "Handpan",
+   "alt": "Mit den Händen gespieltes Stahlinstrument mit meditativem Klang.",
+   "tanit": "Entstand aus dem Jahr 2000 in der Schweiz entwickelten Hang; jede Handpan ist auf eine feste Tonleiter gestimmt, falsche Töne sind kaum möglich."
+  },
+  "celik-dil-davulu": {
+   "ad": "Zungentrommel (Steel Tongue Drum)",
+   "alt": "Mit eingeschnittenen Stahlzungen; günstig und leicht.",
+   "tanit": "Die günstige Verwandte der Handpan; mit Händen oder Schlägeln gespielt und meist pentatonisch gestimmt, sodass jeder Ton harmonisch klingt."
+  },
+  "gamelan": {
+   "ad": "Gamelan",
+   "alt": "Indonesiens Orchester aus Gongs und Metallophonen.",
+   "tanit": "Ensemble-Musik aus Bali und Java; die Stimmungen Slendro und Pelog unterscheiden sich von der westlichen Stimmung, alle Instrumente werden aufeinander abgestimmt."
+  },
+  "angklung": {
+   "ad": "Angklung",
+   "alt": "Indonesiens geschütteltes Bambusinstrument.",
+   "tanit": "Jedes Angklung erzeugt genau einen Ton; in der Gruppe schüttelt jede Person ihren Ton, und gemeinsam entsteht die Melodie."
+  },
+  "kulintang": {
+   "ad": "Kulintang",
+   "alt": "Die philippinische Reihe kleiner gestimmter Gongs.",
+   "tanit": "Waagerecht angeordnete kleine Gongs, gespielt mit Schlägeln; traditionelle Musik aus Mindanao."
+  },
+  "ranat": {
+   "ad": "Ranat ek",
+   "alt": "Thailands bootsförmiges Holzxylophon.",
+   "tanit": "Melodieinstrument klassischer thailändischer Ensembles mit Holzplatten über einem bootsförmigen Resonanzkörper."
+  },
+  "san": {
+   "ad": "Gesang (Stimme)",
+   "alt": "Deine eigene Stimme: Atem, Tonhöhe und Singen.",
+   "tanit": "Die menschliche Stimme lässt sich mit richtiger Atmung, lockerem Kehlkopf und Tonhöhenkontrolle in jedem Alter entwickeln."
+  }
+ },
+ "akort": {
+  "gitar/standart": {
+   "ad": "Standard"
+  },
+  "gitar/drop-d": {
+   "ad": "Drop D"
+  },
+  "bas-gitar/standart": {
+   "ad": "Standard (4-saitig)"
+  },
+  "ukulele/standart": {
+   "ad": "Standard (G-C-E-A)"
+  },
+  "baglama/bozuk": {
+   "ad": "Bozuk-Stimmung (Kara Düzen)",
+   "not": "Je nach Größe der Bağlama kann die tatsächliche Tonhöhe abweichen; das Stimmgerät prüft den Ton, nicht die Oktave.",
+   "adlar": [
+    "Untere Saite",
+    "Mittlere Saite",
+    "Obere Saite"
+   ]
+  },
+  "mandolin/standart": {
+   "ad": "Standard"
+  },
+  "banjo/acik-sol": {
+   "ad": "Open G (5-saitig)"
+  },
+  "keman/standart": {
+   "ad": "Standard"
+  },
+  "viyola/standart": {
+   "ad": "Standard"
+  },
+  "cello/standart": {
+   "ad": "Standard"
+  },
+  "kontrbas/standart": {
+   "ad": "Standard"
+  }
+ },
+ "ders": {
+  "gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Sitzen und Halten",
+     "anlatim": "Setz dich mit geradem Rücken vorne auf den Stuhl. Leg die Taille der Gitarre auf dein rechtes Bein (bei der Konzertgitarre geht auch das linke Bein); der Korpus lehnt an deiner Brust, der Hals zeigt leicht nach oben. Dein rechter Arm hängt locker über dem Korpus.",
+     "bak": "Ist der Rücken gerade; liegt die Gitarre am Körper an; zeigt der Hals waagerecht oder leicht nach oben; sind die Schultern hochgezogen?",
+     "kurtarma": "Wenn die Gitarre rutscht, wechsle den Stuhl oder leg ein Buch unter deinen Fuß. Wenn der Hals nach unten sinkt, halte den Korpus etwas schräger.",
+     "ipucu": "Rücken gerade, Gitarre an der Brust, Hals leicht nach oben."
+    },
+    {
+     "baslik": "Rechte Hand: Plektrum oder Daumen",
+     "anlatim": "Halte das Plektrum zwischen Daumen und der Seite deines Zeigefingers; die Spitze schaut nur 2–3 Millimeter heraus. Kein Plektrum da? Spiel mit dem Daumen. Die Bewegung kommt aus dem Handgelenk, nicht aus dem ganzen Arm.",
+     "bak": "Ist die Plektrumspitze kurz; ist das Handgelenk locker; kommt die Bewegung aus dem Handgelenk statt aus dem Ellbogen?",
+     "kurtarma": "Wenn das Plektrum wegrutscht, halte es etwas fester, aber nicht so fest, dass deine Fingerspitzen weiß werden. Wenn es an der Saite hängen bleibt, lass weniger Spitze herausschauen."
+    },
+    {
+     "baslik": "Stimmung: Standardstimmung",
+     "anlatim": "Dein Handy hört jeder Saite zu. Fang bei der dicksten Saite an: Spiel die Saite an und dreh langsam am Wirbel, bis der Zeiger in der Mitte ist. Spiel die Saite weiter an, während du drehst.",
+     "bak": "Welcher Wirbel gedreht wird und ob die Saite beim Drehen weiter angespielt wird.",
+     "kurtarma": "Wenn der Zeiger in die falsche Richtung wandert, dreh den Wirbel andersherum. Wenn sich die Saite sehr straff anfühlt, stopp: Wahrscheinlich bist du schon einen Ton zu hoch – lockere die Saite und nähere dich neu an."
+    },
+    {
+     "baslik": "Die sechs Leersaiten",
+     "anlatim": "Spiel jede Saite von der dicksten (6. Saite) bis zur dünnsten einmal mit dem Metronom an: E, A, D, G, H, E. Wenn du dir die Namen der Saiten im Kopf vorsagst, merkst du sie dir leichter.",
+     "bak": "Trifft das Plektrum nur eine Saite oder auch die Nachbarsaite; berührt die linke Hand keine Saiten?",
+     "kurtarma": "Wenn die Nachbarsaite mitklingt, mach die Bewegung kleiner: Das Plektrum streicht über die Saite und stoppt auf der nächsten.",
+     "ipucu": "E A D G H E",
+     "yer": "E: 6. Saite leer; A: 5. Saite leer; D: 4. Saite leer; G: 3. Saite leer; H: 2. Saite leer; E: 1. Saite leer"
+    },
+    {
+     "baslik": "Gleichmäßige Abschläge mit dem Metronom",
+     "anlatim": "Spiel die 6. Saite (tiefes E) bei jedem Klick des Metronoms einmal nach unten an. Werde über vier Takte weder schneller noch langsamer; mit dem Fuß mitzutippen hilft dir beim Takt.",
+     "bak": "Wird mit dem Fuß oder Kopf der Takt gehalten; kommt der Anschlag aus dem Handgelenk?",
+     "kurtarma": "Wenn du schneller wirst, dreh das Metronom lauter und zähle im Kopf „eins, zwei, drei, vier“."
+    }
+   ],
+   "baslik": "Gitarre kennenlernen: Haltung und Leersaiten",
+   "alt": "Gute Sitzhaltung, Stimmung und die sechs Leersaiten"
+  },
+  "gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Linke Hand: Fingerspitzen und Daumen",
+     "anlatim": "Dein linker Daumen liegt hinter dem Hals, ungefähr auf Höhe des Mittelfingers. Drück die Saite mit der Fingerspitze direkt hinter dem Bundstäbchen herunter; deine Fingernägel sollten kurz sein. Deine Handfläche klebt nicht am Hals.",
+     "bak": "Stehen die Fingerspitzen senkrecht; klebt die Handfläche am Hals; schaut der Daumen oben über den Hals; ist das Handgelenk zu stark abgeknickt?",
+     "kurtarma": "Wenn die Finger flach liegen, schieb das Handgelenk etwas nach vorne. Wenn eine Saite dumpf klingt, rücke mit dem Finger näher ans Bundstäbchen."
+    },
+    {
+     "baslik": "Die beiden Töne des Akkords einzeln",
+     "anlatim": "Setz deinen Mittelfinger auf die 5. Saite, 2. Bund, und deinen Ringfinger auf die 4. Saite, 2. Bund. Spiel zuerst die 5. Saite, dann die 4. Saite einzeln an; beide sollen klar klingen.",
+     "bak": "Liegt der Mittelfinger auf der 5. Saite und der Ringfinger auf der 4. Saite; sitzen die Finger kurz hinter den Bünden?",
+     "kurtarma": "Wenn es schnarrt, rücke den Finger näher ans Bundstäbchen und drück etwas fester. Wenn es dumpf klingt, berührt ein Finger die Nachbarsaite – stell ihn steiler auf.",
+     "yer": "H: 5. Saite 2. Bund; E: 4. Saite 2. Bund"
+    },
+    {
+     "baslik": "Em: vier Abschläge",
+     "anlatim": "Lass deine Finger liegen und schlage alle sechs Saiten in einer Bewegung von oben nach unten an. Ein Abschlag pro Klick; lass den Akkord weiterklingen.",
+     "bak": "Geht der Schlag über alle sechs Saiten; bleiben die Finger während des Akkords an ihrem Platz?",
+     "kurtarma": "Wenn eine Saite dumpf klingt, spiel den Akkord Saite für Saite an, um sie zu finden, und stell den Finger steiler, der sie berührt.",
+     "yer": "Mittelfinger 5. Saite 2. Bund, Ringfinger 4. Saite 2. Bund"
+    },
+    {
+     "baslik": "Em: abheben und neu greifen",
+     "anlatim": "Spiel den Akkord einen Takt lang, heb deine Finger ab, setz dann beide Finger gleichzeitig wieder auf und spiel weiter. Ziel: Am Anfang jedes Takts steht der Akkord bereit.",
+     "kurtarma": "Wenn die Finger nacheinander landen, forme den Akkord zuerst in der Luft und setz dann beide zusammen auf.",
+     "yer": "Mittelfinger 5. Saite 2. Bund, Ringfinger 4. Saite 2. Bund"
+    },
+    {
+     "baslik": "Dein eigener Rhythmus mit Em",
+     "anlatim": "Spiel den Em-Akkord eine Minute lang so, wie du möchtest: langsam, schnell, sanft, kräftig. Hör, wie schon ein einziger Akkord Musik macht."
+    }
+   ],
+   "baslik": "Erster Akkord: E-Moll (Em)",
+   "alt": "Fingerspitzen der linken Hand und dein erster Akkord"
+  },
+  "gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "A-Moll (Am)",
+     "anlatim": "Bei A-Moll arbeiten drei Finger. Schlage ab der 5. Saite nach unten an; spiel die dicke 6. Saite nicht mit.",
+     "bak": "Wird die 6. Saite mitgespielt; berührt der Zeigefinger die 1. Saite und dämpft sie?",
+     "kurtarma": "Wenn die 1. Saite stumm bleibt, wölbe deinen Zeigefinger stärker. Wenn die 6. Saite mitklingt, beginne den Schlag ab der 5. Saite.",
+     "yer": "Mittelfinger 4. Saite 2. Bund, Ringfinger 3. Saite 2. Bund, Zeigefinger 2. Saite 1. Bund; 6. Saite wird nicht gespielt"
+    },
+    {
+     "baslik": "Em → Am: alle vier Schläge",
+     "anlatim": "Beim Wechsel von Em zu Am behalten Mittel- und Ringfinger ihre Form und rutschen jeweils eine Saite nach unten, der Zeigefinger kommt dazu. Bereite dich schon auf dem vierten Schlag auf den neuen Akkord vor.",
+     "bak": "Kommen die Finger einzeln oder als fertige Form an; entsteht beim Wechsel eine Pause?",
+     "kurtarma": "Wenn der Wechsel zu spät kommt, lass den letzten Schlag jedes Takts frei und nutze diesen Moment zum Wechseln – oder senke das Tempo auf 50."
+    },
+    {
+     "baslik": "Em → Am: alle zwei Schläge",
+     "anlatim": "Mach denselben Wechsel jetzt alle zwei Schläge. Heb die Finger nicht zu weit von den Saiten ab; weniger Bewegung bedeutet einen schnelleren Wechsel.",
+     "kurtarma": "Wenn du ins Stocken kommst, geh zurück zu vier Schlägen und versuch es nach zwei sauberen Durchgängen erneut."
+    },
+    {
+     "baslik": "Mit Em und Am spielen",
+     "anlatim": "Spiel die beiden Akkorde in beliebiger Reihenfolge und mit deinem eigenen Rhythmus; bleib beim Metronom. Merkst du die traurige Stimmung? Beide Akkorde sind Moll-Akkorde."
+    }
+   ],
+   "baslik": "A-Moll (Am) und dein erster Akkordwechsel",
+   "alt": "Ein Drei-Finger-Akkord und der Wechsel von Em zu Am"
+  },
+  "gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "C-Dur (C)",
+     "anlatim": "C-Dur ist eng mit A-Moll verwandt: Zeige- und Mittelfinger bleiben an ihrem Platz, nur der Ringfinger wandert auf die 5. Saite, 3. Bund. Schlage ab der 5. Saite an.",
+     "kurtarma": "Wenn die 3. Saite stumm bleibt, lehnt der Mittelfinger daran – stell den Mittelfinger steiler auf.",
+     "yer": "Ringfinger 5. Saite 3. Bund, Mittelfinger 4. Saite 2. Bund, Zeigefinger 2. Saite 1. Bund; 6. Saite wird nicht gespielt"
+    },
+    {
+     "baslik": "G-Dur (G)",
+     "anlatim": "Bei G-Dur werden alle sechs Saiten gespielt. Die Finger spreizen sich zu beiden Rändern des Halses; setz zuerst den Mittelfinger auf die dicke Saite.",
+     "kurtarma": "Wenn die 5. Saite dumpf klingt, berührt der Mittelfinger sie – stell seine Spitze steiler auf. Wenn der Ringfinger auf der 1. Saite wegrutscht, bring dein Handgelenk etwas nach vorne.",
+     "yer": "Mittelfinger 6. Saite 3. Bund, Zeigefinger 5. Saite 2. Bund, Ringfinger 1. Saite 3. Bund"
+    },
+    {
+     "baslik": "Wechsel Am → C",
+     "anlatim": "Bei diesem Wechsel bewegt sich nur der Ringfinger: von der 3. Saite auf die 5. Saite, 3. Bund. Die anderen beiden Finger bleiben liegen.",
+     "kurtarma": "Wenn sich Zeige- und Mittelfinger mit anheben, lass sie bewusst auf den Saiten gedrückt und bewege nur den Ringfinger."
+    },
+    {
+     "baslik": "Wechsel C → G",
+     "anlatim": "Von C zu G wechseln alle drei Finger gleichzeitig ihren Platz. Forme zuerst in der Luft das G und setz dann alle Finger zusammen auf.",
+     "kurtarma": "Wenn der Wechsel langsam ist, übe nur den Wechsel: C, abheben, G – zehnmal, ganz ohne Tempo."
+    },
+    {
+     "baslik": "Vier Akkorde: C G Am Em",
+     "anlatim": "Spiel jetzt die vier Akkorde, die du kennst, der Reihe nach; einen Takt pro Akkord.",
+     "kurtarma": "Wenn ein Wechsel immer hakt, übe diese beiden Akkorde einzeln und kehr dann zur Folge zurück."
+    }
+   ],
+   "baslik": "C-Dur (C) und G-Dur (G)",
+   "alt": "Zwei Dur-Akkorde und Wechseln mit gemeinsamem Finger"
+  },
+  "gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "D-Dur (D)",
+     "anlatim": "Bei D-Dur werden nur die vier dünnen Saiten gespielt. Die drei Finger bilden ein kleines Dreieck.",
+     "kurtarma": "Wenn die 1. Saite stumm bleibt, berührt der Ringfinger sie – stell den Ringfinger steiler auf. Wenn die dicken Saiten mitklingen, beginne den Schlag ab der 4. Saite.",
+     "yer": "Zeigefinger 3. Saite 2. Bund, Ringfinger 2. Saite 3. Bund, Mittelfinger 1. Saite 2. Bund; 5. und 6. Saite werden nicht gespielt"
+    },
+    {
+     "baslik": "Ab und auf",
+     "anlatim": "Dein Arm bewegt sich durchgehend wie ein Pendel: auf dem Schlag nach unten, auf dem „und“ dazwischen nach oben. Beim Aufschlag reicht es, die drei oder vier dünnen Saiten zu treffen.",
+     "bak": "Bleibt der Arm ständig in Bewegung; kommt der Aufschlag aus dem Handgelenk?",
+     "kurtarma": "Wenn die Aufschläge zu früh kommen, zähle im Kopf „eins und zwei und“; der Arm hält nie an."
+    },
+    {
+     "baslik": "Das häufigste Schlagmuster",
+     "anlatim": "Muster: ab, (leer), ab auf, (leer) auf, ab auf. Auch beim leeren Schlag bewegt sich der Arm weiter, berührt aber die Saiten nicht.",
+     "kurtarma": "Wenn das Muster durcheinandergerät, spiel zuerst nur die Abschläge und füge dann die Aufschläge hinzu."
+    },
+    {
+     "baslik": "G D Em C mit dem Muster",
+     "anlatim": "Diese Folge aus vier Akkorden ist das Gerüst zahlloser Popsongs. Spiel das Muster jeweils einen Takt lang pro Akkord.",
+     "kurtarma": "Wenn das Muster beim Wechsel abreißt, spiel den letzten Aufschlag jedes Takts auf den Leersaiten und wechsle genau in diesem Moment den Akkord."
+    },
+    {
+     "baslik": "Deine eigene Akkordfolge",
+     "anlatim": "Spiel G, D, Em und C in beliebiger Reihenfolge und mit deinem Lieblingsmuster; such dir eine Reihenfolge aus und halte sie zwei Minuten durch."
+    }
+   ],
+   "baslik": "D-Dur (D) und ein Schlagmuster",
+   "alt": "Ein vierter Akkord und Ab- und Aufschläge"
+  },
+  "gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "Die fünf Töne der Melodie",
+     "anlatim": "Lern die fünf Töne der Melodie kennen: C und D auf der 2. Saite; E, F und G auf der 1. Saite. Spiel jeden Ton langsam an und hör genau hin.",
+     "kurtarma": "Wenn ein Ton einen Halbton danebenliegt, zähle die Bünde ab: Der 1. Bund ist am weitesten vom Korpus entfernt (am nächsten bei den Wirbeln).",
+     "yer": "C: 2. Saite 1. Bund; D: 2. Saite 3. Bund; E: 1. Saite leer; F: 1. Saite 1. Bund; G: 1. Saite 3. Bund"
+    },
+    {
+     "baslik": "Erste Phrase",
+     "anlatim": "Die Melodie stammt aus Beethovens 9. Sinfonie (gemeinfrei). Spiel langsam mit dem Metronom; der richtige Ton ist wichtiger als Tempo.",
+     "kurtarma": "Wenn du an einer Stelle hängen bleibst, wiederhole diese beiden Töne fünfmal und kehr dann zur Phrase zurück."
+    },
+    {
+     "baslik": "Zweite Phrase",
+     "anlatim": "Die zweite Phrase ist der ersten sehr ähnlich; nur ihr Ende landet auf C.",
+     "kurtarma": "Wenn das Ende durcheinandergerät, übe die letzten vier Töne einzeln: E D C C."
+    },
+    {
+     "baslik": "Alles zusammen, etwas schneller",
+     "anlatim": "Spiel beide Phrasen direkt hintereinander bei Tempo 80.",
+     "kurtarma": "Wenn sich bei höherem Tempo Fehler häufen, geh auf 70 zurück; nach zwei sauberen Durchgängen wieder auf 80."
+    },
+    {
+     "baslik": "Deine eigene Melodie",
+     "anlatim": "Erfinde mit diesen fünf Tönen deine eigene kurze Melodie und spiel sie. Wenn sie auf C endet, klingt sie für das Ohr richtig „fertig“."
+    }
+   ],
+   "baslik": "Erste Melodie: Ode an die Freude",
+   "alt": "Eine Melodie Ton für Ton spielen"
+  },
+  "bas-gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Haltung und Gurt",
+     "anlatim": "Wenn du sitzt, leg die Taille des Basses auf dein rechtes Bein, der Hals zeigt leicht nach oben. Wenn du stehst, stell den Gurt so ein, dass der Korpus auf Höhe deiner Taille bleibt. Dein rechter Daumen ruht auf dem Tonabnehmer oder auf der dicksten Saite.",
+     "bak": "Zeigt der Hals nach oben; rutscht der Bass; liegt der rechte Daumen irgendwo auf?",
+     "kurtarma": "Wenn der Bass nach vorne kippt, kürze den Gurt oder übe im Sitzen."
+    },
+    {
+     "baslik": "Rechte Hand: Zweifinger-Spiel",
+     "anlatim": "Wechsle Zeige- und Mittelfinger ab: Zeige, Mittel, Zeige, Mittel. Zieh die Saite nicht nach oben; der Finger streicht über die Saite und bleibt auf der nächstdickeren Saite liegen.",
+     "bak": "Wechseln sich die Finger ab; wird immer derselbe Finger benutzt; wird die Saite nach oben gezogen?",
+     "kurtarma": "Wenn du immer denselben Finger nimmst, fang ganz langsam an und zähle laut: „eins“ Zeige, „zwei“ Mittel."
+    },
+    {
+     "baslik": "Stimmung: E A D G",
+     "anlatim": "Dein Handy hört jeder Saite zu. Fang bei der dicksten Saite an: Spiel sie an und dreh langsam am Wirbel, bis der Zeiger in der Mitte ist. Basssaiten sind dick, deshalb schwingt der Ton etwas verzögert ein; warte nach dem Anschlag eine Sekunde.",
+     "bak": "Welcher Wirbel gedreht wird und ob die Saite beim Drehen weiter angespielt wird.",
+     "kurtarma": "Wenn der Zeiger unruhig springt, spiel die Saite sanfter an und zupfe sie nahe der Halsmitte."
+    },
+    {
+     "baslik": "Die vier Leersaiten",
+     "anlatim": "Spiel jede Saite von der dicksten bis zur dünnsten einmal mit dem Metronom an: E, A, D, G. Dieselben Namen wie die vier dicken Saiten der Gitarre, nur eine Oktave tiefer.",
+     "kurtarma": "Wenn Saiten mitbrummen, die du gar nicht spielst, dämpfe sie, indem du die Finger der linken Hand leicht auflegst.",
+     "yer": "E: 4. Saite leer; A: 3. Saite leer; D: 2. Saite leer; G: 1. Saite leer"
+    },
+    {
+     "baslik": "Gleichmäßige Viertel auf der E-Saite",
+     "anlatim": "Spiel die dicke E-Saite bei jedem Klick des Metronoms einmal an, abwechselnd mit Zeige- und Mittelfinger. Alle Töne sollen gleich lang sein.",
+     "kurtarma": "Wenn du schneller wirst, dreh das Metronom lauter und versuche, jeden Ton genau mit dem Klick zu hören."
+    }
+   ],
+   "baslik": "E-Bass kennenlernen: Haltung und Leersaiten",
+   "alt": "Haltung, Zweifinger-Spiel und Stimmung"
+  },
+  "bas-gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Ein Finger, ein Bund",
+     "anlatim": "Die vier Finger der linken Hand decken vier benachbarte Bünde ab: Zeigefinger 1., Mittelfinger 2., Ringfinger 3., kleiner Finger 4. Bund. Der Daumen liegt hinter dem Hals auf Höhe des Mittelfingers; die Fingerspitzen sitzen direkt hinter dem Bundstäbchen.",
+     "bak": "Können sich die vier Finger auf vier Bünde verteilen; schaut der Daumen über den Hals; stehen die Finger senkrecht?",
+     "kurtarma": "Wenn dein kleiner Finger noch nicht so weit reicht, übe in den ersten Wochen zwischen dem 5. und 8. Bund: Dort sind die Bünde schmaler."
+    },
+    {
+     "baslik": "Chromatisch auf der E-Saite",
+     "anlatim": "Spiel auf der E-Saite leer, dann die Bünde 1-2-3-4: jeder Bund mit seinem eigenen Finger. Heb den vorherigen Finger nicht ab, wenn du den nächsten aufsetzt.",
+     "kurtarma": "Wenn es schnarrt, ist der Finger zu weit vom Bundstäbchen entfernt; rücke ihn etwas nach vorne.",
+     "yer": "E: 4. Saite leer; F: 4. Saite 1. Bund; F#: 4. Saite 2. Bund; G: 4. Saite 3. Bund; G#: 4. Saite 4. Bund"
+    },
+    {
+     "baslik": "Chromatisch auf der A-Saite",
+     "anlatim": "Dasselbe Muster auf der A-Saite.",
+     "kurtarma": "Wenn die benachbarte E-Saite mitbrummt, leg deinen rechten Daumen auf der E-Saite ab.",
+     "yer": "A: 3. Saite leer; A#: 3. Saite 1. Bund; H: 3. Saite 2. Bund; C: 3. Saite 3. Bund; C#: 3. Saite 4. Bund"
+    },
+    {
+     "baslik": "Chromatisch auf allen vier Saiten",
+     "anlatim": "Auf allen vier Saiten: leer, 1, 2, 3, 4 – zwanzig Töne. Behalte in der rechten Hand den Wechsel Zeige-Mittel bei.",
+     "kurtarma": "Wenn du beim Saitenwechsel zu spät kommst, übe nur den Übergang: 4. Bund, dann die nächste Saite leer."
+    }
+   ],
+   "baslik": "Greifhand: ein Finger pro Bund",
+   "alt": "Chromatische Übung und Aufteilung der linken Hand"
+  },
+  "bas-gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "Vier Grundtöne",
+     "anlatim": "Die Basstöne der Gitarrenakkorde G, D, Em und C sind: G, D, E, C. Finde sie zuerst einzeln und spiel sie an.",
+     "kurtarma": "Findest du das C nicht? A-Saite, 3. Bund, Ringfinger.",
+     "yer": "G: 4. Saite 3. Bund; D: 2. Saite leer; E: 4. Saite leer; C: 3. Saite 3. Bund"
+    },
+    {
+     "baslik": "Ein Ton pro Takt",
+     "anlatim": "Lass jeden Ton einen ganzen Takt (vier Schläge) lang klingen; geh am Anfang des nächsten Takts zum nächsten Ton.",
+     "kurtarma": "Wenn ein Ton zu früh abbricht, lass den Finger der linken Hand liegen, bis der Takt zu Ende ist."
+    },
+    {
+     "baslik": "Grundtöne in Vierteln",
+     "anlatim": "Spiel jetzt in jedem Takt denselben Ton viermal. Das ist der Bass, der zusammen mit dem Schlagzeuger der Band vorwärtsläuft.",
+     "kurtarma": "Wenn du beim Wechsel zu spät kommst, bereite die linke Hand schon auf dem vierten Schlag auf den nächsten Ton vor."
+    },
+    {
+     "baslik": "Grundtöne in Achteln",
+     "anlatim": "Zwei Töne pro Schlag: „eins und zwei und“. Das Grundmuster für Rock-Bass.",
+     "kurtarma": "Wenn die Achtel unregelmäßig sind, senke das Tempo auf 60."
+    }
+   ],
+   "baslik": "Grundtöne: das Gerüst eines Songs",
+   "alt": "Die Basstöne der Vier-Akkord-Folge"
+  },
+  "bas-gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "Das Intervall der Quinte",
+     "anlatim": "Die Quinte liegt eine Saite dünner und zwei Bünde höher als der Grundton. Spiel die leere A-Saite und den 2. Bund auf der D-Saite.",
+     "kurtarma": "Wenn die Quinte falsch klingt, hast du vielleicht eine Saite übersprungen; sie liegt auf der Saite direkt neben dem Grundton.",
+     "yer": "A: 3. Saite leer; E: 2. Saite 2. Bund"
+    },
+    {
+     "baslik": "Grundton-Quinte auf A und D",
+     "anlatim": "Grundton, Quinte, Grundton, Quinte; dann dasselbe Muster auf D.",
+     "kurtarma": "Die Quinte von D: G-Saite, 2. Bund.",
+     "yer": "D: 2. Saite leer; A: 1. Saite 2. Bund"
+    },
+    {
+     "baslik": "Grundton-Quinte auf G und C",
+     "anlatim": "Dasselbe Muster mit gegriffenen Grundtönen: Die Handform bleibt gleich, nur die Position wandert.",
+     "kurtarma": "Behalte die Handform für Grundton und Quinte bei: eine Saite dünner, zwei Bünde höher.",
+     "yer": "G: 4. Saite 3. Bund; D: 3. Saite 5. Bund; C: 3. Saite 3. Bund; G: 2. Saite 5. Bund"
+    },
+    {
+     "baslik": "Grundton-Quinte unter vier Akkorden",
+     "anlatim": "Grundton-Quinte unter den Akkorden G, D, Em und C. Genau das spielst du, während die Gitarre diese Akkordfolge spielt.",
+     "kurtarma": "Übe den Wechsel, der hakt, einzeln und kehr dann zur Folge zurück.",
+     "yer": "E: 4. Saite leer; H: 3. Saite 2. Bund"
+    }
+   ],
+   "baslik": "Grundton und Quinte",
+   "alt": "Das häufigste Bassmuster"
+  },
+  "bas-gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "Achtel auf der E-Saite",
+     "anlatim": "Zwei Töne pro Schlag, abwechselnd Zeige- und Mittelfinger. Die Töne sollen gleich lang und gleich laut sein.",
+     "kurtarma": "Wenn ein Finger lauter spielt, werde langsamer und gleiche beide Finger einander an."
+    },
+    {
+     "baslik": "Tempo 90",
+     "anlatim": "Dieselbe Übung bei Tempo 90. Schulter und Handgelenk bleiben locker.",
+     "kurtarma": "Wenn du verkrampfst, geh zurück auf 80."
+    },
+    {
+     "baslik": "Vier Akkorde in Achteln",
+     "anlatim": "A, F, C, G: jeweils ein Takt Achtel. Bereite die linke Hand auf der letzten Achtel auf den nächsten Ton vor.",
+     "kurtarma": "F: E-Saite, 1. Bund, Zeigefinger.",
+     "yer": "A: 3. Saite leer; F: 4. Saite 1. Bund; C: 3. Saite 3. Bund; G: 4. Saite 3. Bund"
+    },
+    {
+     "baslik": "Deine eigene Basslinie",
+     "anlatim": "Spiel mit dem Metronom deine eigene Basslinie aus den Grundtönen, die du kennst; mische Grundton-Quinte und Achtel."
+    }
+   ],
+   "baslik": "Achtelnoten und stabiles Tempo",
+   "alt": "Ein starkes Rhythmusgefühl mit dem Metronom"
+  },
+  "bas-gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "C-Dur-Tonleiter: aufwärts",
+     "anlatim": "Acht Töne von C bis C. Nutze die Leersaiten und bleib mit der Hand am oberen Ende des Halses.",
+     "kurtarma": "Wenn der kleine Finger beim H Schwierigkeiten hat, drück mit Ringfinger und kleinem Finger zusammen.",
+     "yer": "C: 3. Saite 3. Bund; D: 2. Saite leer; E: 2. Saite 2. Bund; F: 2. Saite 3. Bund; G: 1. Saite leer; A: 1. Saite 2. Bund; H: 1. Saite 4. Bund; C: 1. Saite 5. Bund"
+    },
+    {
+     "baslik": "Abwärts",
+     "anlatim": "Dieselbe Tonleiter von oben nach unten.",
+     "kurtarma": "Wenn die Töne abwärts kürzer werden, halte jeden Ton gedrückt, bis der nächste erklingt."
+    },
+    {
+     "baslik": "Erste Walking-Linie",
+     "anlatim": "Eine Linie, die über die Töne der Akkorde C, F, G und wieder C wandert: in jedem Takt die Töne des jeweiligen Akkords.",
+     "kurtarma": "Im dritten Takt liegt das G auf der E-Saite (3. Bund) und das H auf der A-Saite (2. Bund).",
+     "yer": "G: 4. Saite 3. Bund; H: 3. Saite 2. Bund"
+    }
+   ],
+   "baslik": "C-Dur-Tonleiter und deine erste Walking-Bass-Linie",
+   "alt": "Eine Tonleiter und ein einfacher Walking Bass"
+  },
+  "piyano-1": {
+   "adimlar": [
+    {
+     "baslik": "Sitzhaltung und Handform",
+     "anlatim": "Stell den Hocker so ein, dass deine Ellenbogen auf Höhe der Tasten sind, und setz dich mittig vor die Klaviatur. Leg deine Hand entspannt auf dein Knie und bring sie in genau dieser runden Form zu den Tasten: Finger gewölbt, Handgelenk gerade.",
+     "bak": "Sind die Schultern locker; ist das Handgelenk zu tief oder zu hoch; liegen die Finger flach?",
+     "kurtarma": "Wenn das Handgelenk absinkt, stell den Hocker höher; wenn die Finger flach sind, forme die Hand so, als würdest du einen kleinen Ball halten."
+    },
+    {
+     "baslik": "Fingernummern",
+     "anlatim": "Daumen 1, Zeigefinger 2, Mittelfinger 3, Ringfinger 4, kleiner Finger 5 – bei beiden Händen gleich. Wenn dein Lehrer eine Nummer nennt, drück mit diesem Finger eine Taste.",
+     "bak": "Bewegt sich der genannte Finger richtig?",
+     "kurtarma": "Wenn du durcheinanderkommst, kannst du dir die Fingernummern klein mit einem Stift auf den Handrücken schreiben."
+    },
+    {
+     "baslik": "Finde das mittlere C",
+     "anlatim": "Die schwarzen Tasten sind in Zweier- und Dreiergruppen angeordnet. Die weiße Taste direkt links neben einer Zweiergruppe ist das C. Finde das C in der Mitte der Klaviatur und spiel es mit dem rechten Daumen.",
+     "kurtarma": "Wenn dein Handy ein anderes C hört, rutsch eine Oktave nach rechts oder links: Nimm das, das der Mitte der Klaviatur am nächsten liegt.",
+     "yer": "Die weiße Taste direkt links neben den zwei schwarzen Tasten, in der Mitte der Klaviatur"
+    },
+    {
+     "baslik": "Drei Cs",
+     "anlatim": "Finde auch das C eine Oktave unter dem mittleren C und das eine Oktave darüber; spiel sie nacheinander.",
+     "kurtarma": "Zwischen den Cs liegen sieben weiße Tasten; zähl dich einfach entlang."
+    },
+    {
+     "baslik": "Fünf Finger von C bis G",
+     "anlatim": "Rechte Hand: Daumen C, Zeigefinger D, Mittelfinger E, Ringfinger F, kleiner Finger G. Jeder Finger auf seiner eigenen Taste; spiel hoch und wieder runter.",
+     "kurtarma": "Wenn der Ringfinger schwach bleibt, drück diesen Ton ein paar Mal allein.",
+     "yer": "Rechte Hand: 1 C, 2 D, 3 E, 4 F, 5 G"
+    }
+   ],
+   "baslik": "Klaviatur kennenlernen: Finde das C",
+   "alt": "Sitzhaltung, Handform, Fingernummern und fünf Töne"
+  },
+  "piyano-2": {
+   "adimlar": [
+    {
+     "baslik": "Aufwärmen: E F G",
+     "anlatim": "Mittel-, Ring- und kleiner Finger: E F G, G F E.",
+     "kurtarma": "Lass den kleinen Finger nicht einknicken; bleib auf der Fingerkuppe."
+    },
+    {
+     "baslik": "Erste Phrase",
+     "anlatim": "Die Melodie stammt aus Beethovens 9. Sinfonie (gemeinfrei). Hände in C-Position: Daumen auf C.",
+     "kurtarma": "Wiederhole die zwei Töne, an denen du hängst, fünfmal und kehr dann zur Phrase zurück."
+    },
+    {
+     "baslik": "Zweite Phrase",
+     "anlatim": "Die zweite Phrase endet auf C.",
+     "kurtarma": "Wenn du am Ende durcheinanderkommst, üb die letzten vier Töne separat."
+    },
+    {
+     "baslik": "Alles zusammen",
+     "anlatim": "Beide Phrasen direkt hintereinander, Tempo 80.",
+     "kurtarma": "Wenn sich die Fehler häufen, geh runter auf 70."
+    }
+   ],
+   "baslik": "Erste Melodie: Ode an die Freude",
+   "alt": "Melodie mit der rechten Hand in Fünffingerposition"
+  },
+  "piyano-3": {
+   "adimlar": [
+    {
+     "baslik": "C-Position der linken Hand",
+     "anlatim": "Leg den kleinen Finger der linken Hand auf das C eine Oktave unter dem mittleren C: kleiner Finger C, Ringfinger D, Mittelfinger E, Zeigefinger F, Daumen G.",
+     "kurtarma": "Bei der linken Hand laufen die Nummern andersherum: Finger 5 spielt das C.",
+     "yer": "Linke Hand: 5 C, 4 D, 3 E, 2 F, 1 G"
+    },
+    {
+     "baslik": "Wieder zurück",
+     "anlatim": "Spiel vom Daumen abwärts bis zum kleinen Finger.",
+     "kurtarma": "Wenn der kleine Finger schwach ist, drück den letzten Ton bewusst etwas kräftiger."
+    },
+    {
+     "baslik": "Melodie mit der linken Hand",
+     "anlatim": "Die erste Phrase der Ode an die Freude, diesmal mit der linken Hand und eine Oktave tiefer.",
+     "kurtarma": "Erst langsam, Tempo 50."
+    },
+    {
+     "baslik": "Beide Hände im Wechsel",
+     "anlatim": "Linke Hand C, E, G (5-3-1), rechte Hand C, E, G (1-3-5) und zurück. Der Klang soll nahtlos von einer Hand zur anderen übergehen.",
+     "kurtarma": "Wenn zwischen den Händen eine Lücke entsteht, halte die rechte Hand schon vorher über dem C bereit."
+    }
+   ],
+   "baslik": "Linke Hand: Fünffingerposition",
+   "alt": "C-Position der linken Hand und abwechselndes Spiel mit beiden Händen"
+  },
+  "piyano-4": {
+   "adimlar": [
+    {
+     "baslik": "C-Akkord (linke Hand)",
+     "anlatim": "Drück drei Finger gleichzeitig: kleiner Finger C, Mittelfinger E, Daumen G. Alle drei Töne sollen gleichzeitig und gleich stark klingen.",
+     "kurtarma": "Wenn ein Ton zu spät kommt, leg die Finger vorher auf die Tasten und drück sie gemeinsam herunter.",
+     "yer": "Linke Hand: 5 C, 3 E, 1 G (C3 E3 G3)"
+    },
+    {
+     "baslik": "G7-Akkord (linke Hand)",
+     "anlatim": "Vom C-Akkord zu G7: Der kleine Finger geht eine Taste tiefer aufs H, der Zeigefinger geht aufs F, der Daumen bleibt auf G.",
+     "kurtarma": "Du findest das H nicht? Es ist die weiße Taste direkt links neben dem C.",
+     "yer": "Linke Hand: 5 H, 2 F, 1 G"
+    },
+    {
+     "baslik": "F-Akkord (linke Hand)",
+     "anlatim": "Vom C-Akkord zu F: Der kleine Finger bleibt auf C, der Zeigefinger geht auf F und der Daumen auf A.",
+     "kurtarma": "Wenn der Daumen das A schwer erreicht, verschieb die Hand leicht nach rechts; der kleine Finger bleibt trotzdem auf C.",
+     "yer": "Linke Hand: 5 C, 2 F, 1 A"
+    },
+    {
+     "baslik": "C → G7 → C → F → C",
+     "anlatim": "Fünf Akkorde, je einen Takt lang. Diese Folge begleitet tausende Lieder.",
+     "kurtarma": "Wenn sich deine Hand beim Wechsel abhebt, beweg nur die Finger, die sich ändern."
+    }
+   ],
+   "baslik": "Erste Akkorde: C, G7, F",
+   "alt": "Drei Grundakkorde in der linken Hand"
+  },
+  "piyano-5": {
+   "adimlar": [
+    {
+     "baslik": "Erster Teil der Melodie (rechte Hand)",
+     "anlatim": "Die Melodie ist ein französisches Volkslied aus dem 18. Jahrhundert (gemeinfrei). Für das A spreizt du den kleinen Finger eine Taste nach rechts.",
+     "kurtarma": "Lass die Hand nach dem A nicht verrutschen: Der kleine Finger kehrt wieder aufs G zurück."
+    },
+    {
+     "baslik": "Mittelteil (rechte Hand)",
+     "anlatim": "Im Mittelteil kommt zweimal dieselbe Phrase: G G F F E E D.",
+     "kurtarma": "Dass sie auf D endet, ist richtig – dort holt die Melodie Luft."
+    },
+    {
+     "baslik": "Basstöne der linken Hand",
+     "anlatim": "Der Bass unter dem ersten Teil: ein Ton alle zwei Schläge. Die linke Hand geht im gleichen Tempo wie die Melodie, aber in ruhigen Schritten.",
+     "kurtarma": "Für F und G bleibt die Hand in der C-Position: Zeigefinger F, Daumen G."
+    },
+    {
+     "baslik": "Beide Hände zusammen",
+     "anlatim": "Melodie in der rechten Hand, Basstöne in der linken – gleichzeitig. Fang ganz langsam an: Wichtig ist, dass beide Hände gleichzeitig drücken.",
+     "kurtarma": "Wenn die Hände durcheinanderkommen, üb zuerst nur zwei Schläge: die ersten beiden Töne der Melodie plus den Basston C."
+    }
+   ],
+   "baslik": "Beide Hände: Funkel, funkel, kleiner Stern",
+   "alt": "Melodie in der rechten Hand, Basstöne in der linken"
+  },
+  "piyano-6": {
+   "adimlar": [
+    {
+     "baslik": "Die ganze Melodie (rechte Hand)",
+     "anlatim": "Alle drei Teile hintereinander: Der erste Teil kommt am Ende wieder.",
+     "kurtarma": "Halt an den Übergängen nicht an; spiel auch bei einem Fehler einfach weiter."
+    },
+    {
+     "baslik": "Erst leise, dann kräftig",
+     "anlatim": "Erste Runde leise (piano), zweite Runde kräftig (forte). Die Kraft kommt aus dem Gewicht deines Arms, nicht aus den Fingern; schlag nicht auf die Taste, sondern lass dein Gewicht fallen.",
+     "kurtarma": "Wenn du beim kräftigen Spielen verkrampfst, entspann die Schulter; der Klang soll aus dem Armgewicht kommen."
+    },
+    {
+     "baslik": "Alles mit beiden Händen",
+     "anlatim": "Die linke Hand begleitet jeden Teil mit den Basstönen.",
+     "kurtarma": "Der Bass im Mittelteil: C G C G / C G C G (alle zwei Schläge ein Ton)."
+    }
+   ],
+   "baslik": "Die ganze Melodie und Lautstärke",
+   "alt": "Leise und kräftig spielen"
+  },
+  "keman-1": {
+   "adimlar": [
+    {
+     "baslik": "Geigenhaltung",
+     "anlatim": "Leg die Geige auf deine linke Schulter; dein Kinn liegt links auf dem Kinnhalter. Du solltest die Geige leicht mit dem Kinn halten können, ohne den Kopf stark zu neigen. Lass das linke Handgelenk gerade, der Hals darf nicht in der Handfläche kleben.",
+     "bak": "Ist die Geige fast waagerecht; ist die Schulter hochgezogen; ist der Kopf zu stark geneigt; knickt das linke Handgelenk ein und klebt unter dem Hals?",
+     "kurtarma": "Wenn die Geige rutscht, nutz eine Schulterstütze oder stell ihre Höhe ein; halt sie nicht durch Hochziehen der Schulter."
+    },
+    {
+     "baslik": "Bogenhaltung",
+     "anlatim": "Der Daumen ist gebeugt, neben dem Frosch (der Griffstelle des Bogens); der kleine Finger steht rund oben auf der Stange. Die anderen Finger legen sich locker über die Stange. Drück den Bogen nicht fest zu.",
+     "bak": "Ist der Daumen gebeugt oder gerade; steht der kleine Finger aufrecht auf der Stange; verkrampft die Hand?",
+     "kurtarma": "Wenn sich dein Daumen streckt, setz seine Spitze an die Ecke des Froschs und beug ihn leicht."
+    },
+    {
+     "baslik": "Stimmung: G D A E",
+     "anlatim": "Fang mit der A-Saite an. Kleine Korrekturen machst du mit den Feinstimmern am Saitenhalter; die Wirbel drehst du nur, wenn die Saite stark verstimmt ist – dabei leicht hineindrücken und langsam drehen.",
+     "bak": "Wird der Wirbel oder der Feinstimmer gedreht; Gefahr, die Saite zu überspannen.",
+     "kurtarma": "Überspann die Saite nicht, sie kann reißen: Nähere dich dem Ton von unten. Wenn der Feinstimmer am Anschlag ist, dreh ihn halb zurück und stimm mit dem Wirbel nach."
+    },
+    {
+     "baslik": "Langer Bogen auf der A-Saite",
+     "anlatim": "Zieh den Bogen zwischen Steg und Griffbrett, parallel zum Steg. Vier Schläge Abstrich, vier Schläge Aufstrich; der Klang soll von Anfang bis Ende gleichmäßig bleiben.",
+     "bak": "Läuft der Bogen parallel zum Steg; liegt er zwischen Steg und Griffbrett; öffnet sich der Ellenbogen beim Streichen?",
+     "kurtarma": "Wenn es quietscht, ist der Bogen zu nah am Steg oder du drückst zu fest; wenn es rauscht, ist zu wenig Druck drauf. Wenn der Bogen schief läuft, üb vor dem Spiegel."
+    }
+   ],
+   "baslik": "Geige kennenlernen: Haltung und Bogen",
+   "alt": "Geige und Bogen halten, Stimmung, erster langer Ton"
+  },
+  "keman-2": {
+   "adimlar": [
+    {
+     "baslik": "Die vier leeren Saiten",
+     "anlatim": "Jede Saite braucht eine andere Armhöhe: Auf der G-Saite ist der Ellenbogen hoch, auf der E-Saite tief. Spiel jede Saite vier Schläge lang.",
+     "bak": "Ändert sich die Ellenbogenhöhe beim Saitenwechsel?",
+     "kurtarma": "Wenn zwei Saiten gleichzeitig klingen, verändere deine Armhöhe ein wenig."
+    },
+    {
+     "baslik": "Ab- und Aufstrich",
+     "anlatim": "Auf jedem Schlag wechselt die Bogenrichtung: ab, auf. Nutz die Mitte des Bogens, mit gleicher Länge.",
+     "kurtarma": "Wenn der Aufstrich zu kurz gerät, starte in der Bogenmitte und nutz in beide Richtungen dieselbe Länge."
+    },
+    {
+     "baslik": "Wechsel zwischen D und A",
+     "anlatim": "Zwischen den beiden Saiten ändert sich nur die Höhe des Ellenbogens; lass die Bogenrichtung stabil.",
+     "kurtarma": "Wenn beim Wechsel zwei Saiten gleichzeitig klingen, leg den Wechsel genau auf den Moment, in dem der Bogen die Richtung ändert."
+    },
+    {
+     "baslik": "Reise über alle vier Saiten",
+     "anlatim": "A, E, A, D, G, D, A: zwei Bogenstriche pro Saite.",
+     "kurtarma": "Heb den Ellenbogen schon rechtzeitig an, wenn du zur G-Saite wechselst."
+    }
+   ],
+   "baslik": "Vier leere Saiten und Saitenwechsel",
+   "alt": "Armhöhen und Bogenrichtung"
+  },
+  "keman-3": {
+   "adimlar": [
+    {
+     "baslik": "H: erster Finger",
+     "anlatim": "Die Geige hat keine Bünde; dein Gehör und die Anzeige auf dem Handy finden die richtige Stelle. Setz den Zeigefinger auf der A-Saite nah am Sattel auf, streich mit dem Bogen und schieb den Finger, bis der Zeiger in der Mitte beim H steht.",
+     "kurtarma": "Wenn es zu tief ist, schieb den Finger Richtung Steg; wenn es zu hoch ist, Richtung Sattel. Am Anfang hilft ein kleines Stück Klebeband an der gefundenen Stelle.",
+     "yer": "A-Saite, 1. Finger (Zeigefinger)"
+    },
+    {
+     "baslik": "Cis: zweiter Finger",
+     "anlatim": "Setz den zweiten Finger eine Fingerbreite vor den ersten. In dieser Tonleiter liegen der zweite und dritte Finger dicht aneinander.",
+     "kurtarma": "Wenn ein C (zu tief) herauskommt, schieb den zweiten Finger Richtung Steg.",
+     "yer": "A-Saite, 2. Finger (Mittelfinger)"
+    },
+    {
+     "baslik": "D: dritter Finger",
+     "anlatim": "Der dritte Finger liegt direkt am zweiten, einen Halbton höher. Dieses D ist derselbe Ton wie die leere D-Saite darunter: Wenn du beide zusammen spielst, verschwindet das Schweben.",
+     "kurtarma": "An der richtigen Stelle schwingt die benachbarte D-Saite leicht mit; hör genau hin.",
+     "yer": "A-Saite, 3. Finger (Ringfinger)"
+    },
+    {
+     "baslik": "A H C# D und zurück",
+     "anlatim": "Spiel die vier Töne hoch und runter; jeder Finger behält seinen Platz.",
+     "kurtarma": "Wenn ein Ton immer zu tief oder zu hoch ist, finde genau diesen Ton nochmal mit dem Handy."
+    }
+   ],
+   "baslik": "Erste Finger: 1-2-3 auf der A-Saite",
+   "alt": "Töne nach Gehör auf dem bundlosen Griffbrett finden"
+  },
+  "keman-4": {
+   "adimlar": [
+    {
+     "baslik": "D E F# G auf der D-Saite",
+     "anlatim": "Dasselbe Fingermuster wie auf der A-Saite, jetzt auf der D-Saite: 2 und 3 liegen dicht aneinander.",
+     "kurtarma": "Wenn das F# zu tief bleibt, drück den zweiten Finger dicht an den dritten.",
+     "yer": "D-Saite: leer, 1, 2, 3 (2 und 3 dicht aneinander)"
+    },
+    {
+     "baslik": "A H C# D auf der A-Saite",
+     "anlatim": "Jetzt dasselbe Muster auf der A-Saite.",
+     "kurtarma": "Nutz das Klebeband aus der letzten Lektion."
+    },
+    {
+     "baslik": "D-Dur-Tonleiter",
+     "anlatim": "Acht Töne hoch, sieben runter. Zwischen G und A wechselst du die Saite.",
+     "kurtarma": "Wenn beim Saitenwechsel dein Finger verrutscht, üb den Wechsel separat: G, A, G, A."
+    },
+    {
+     "baslik": "Zwei Bogenstriche pro Ton",
+     "anlatim": "Spiel jeden Ton zweimal, mit Ab- und Aufstrich.",
+     "kurtarma": "Wenn der Ton beim zweiten Strich wegrutscht, halte den Fingerdruck konstant."
+    }
+   ],
+   "baslik": "D-Dur-Tonleiter",
+   "alt": "Dasselbe Fingermuster auf zwei Saiten"
+  },
+  "keman-5": {
+   "adimlar": [
+    {
+     "baslik": "Fis auf der E-Saite",
+     "anlatim": "Erster Finger auf der E-Saite: das Gegenstück zum H auf der A-Saite, eine Saite weiter.",
+     "kurtarma": "Wenn ein F herauskommt, schieb den Finger Richtung Steg.",
+     "yer": "E-Saite, 1. Finger"
+    },
+    {
+     "baslik": "Erster Teil",
+     "anlatim": "Die Melodie ist ein französisches Volkslied aus dem 18. Jahrhundert (gemeinfrei). Starte auf der A-Saite, wechsle zur E-Saite und kehr dann zur A-Saite zurück.",
+     "kurtarma": "Wenn der Bogen beim Wechsel zur E-Saite zwei Saiten gleichzeitig trifft, senk den Ellenbogen schon vorher ab."
+    },
+    {
+     "baslik": "Mittelteil",
+     "anlatim": "Dieselbe Phrase zweimal; wechsle zwischen der leeren E-Saite und den drei Fingern auf der A-Saite hin und her.",
+     "kurtarma": "Bei jedem Wechsel von D zu E ändert sich die Saite; lass den Bogen nicht dazwischen hängen."
+    },
+    {
+     "baslik": "Alles zusammen",
+     "anlatim": "Alle drei Teile direkt hintereinander.",
+     "kurtarma": "Wenn du müde wirst, entspann Schulter und Kinn kurz und mach dann weiter."
+    }
+   ],
+   "baslik": "Erste Melodie: Funkel, funkel, kleiner Stern",
+   "alt": "Melodie in A-Dur"
+  },
+  "keman-6": {
+   "adimlar": [
+    {
+     "baslik": "Erste Phrase",
+     "anlatim": "Die Melodie stammt aus Beethovens 9. Sinfonie (gemeinfrei). Sie beginnt auf der D-Saite und macht einen Abstecher zur A-Saite.",
+     "kurtarma": "Lass beim Wechsel von G zu A den Bogen auf die A-Saite wechseln, bevor der dritte Finger abhebt."
+    },
+    {
+     "baslik": "Zweite Phrase",
+     "anlatim": "Am Ende geht es hinunter zur leeren D-Saite.",
+     "kurtarma": "Lass das letzte D mit voller Bogenlänge ausklingen."
+    },
+    {
+     "baslik": "Alles zusammen",
+     "anlatim": "Beide Phrasen direkt hintereinander, Tempo 72.",
+     "kurtarma": "Wenn die Töne unsauber werden, geh mit dem Tempo runter auf 60."
+    },
+    {
+     "baslik": "Sauberer Klang",
+     "anlatim": "Such dir eine Melodie aus, die du kennst, und spiel sie mit vollem Fokus auf einen schönen Klang: Bogen parallel zum Steg, gleichmäßiger Ton."
+    }
+   ],
+   "baslik": "Ode an die Freude (D-Dur)",
+   "alt": "Melodie auf zwei Saiten und sauberer Klang"
+  },
+  "ukulele-1": {
+   "adimlar": [
+    {
+     "baslik": "Haltung",
+     "anlatim": "Halte die Ukulele vor deiner Brust und drücke sie mit dem rechten Unterarm leicht an deinen Körper; der Hals zeigt leicht nach oben. Der linke Daumen liegt hinter dem Hals. Du kannst im Sitzen oder im Stehen spielen.",
+     "bak": "Liegt die Ukulele stabil; zeigt der Hals leicht nach oben; drückt die linke Hand den Hals zu fest?",
+     "kurtarma": "Wenn die Ukulele wegrutscht, drücke mit dem rechten Unterarm etwas fester oder nutze einen Gurt."
+    },
+    {
+     "baslik": "Rechte Hand: Schlagen mit dem Zeigefinger",
+     "anlatim": "Schlage nach unten mit der Nagelseite deines Zeigefingers und nach oben mit der fleischigen Fingerkuppe. Geschlagen wird dort, wo der Hals in den Korpus übergeht.",
+     "bak": "Kommt der Schlag aus dem Handgelenk; bleibt der Finger an den Saiten hängen; wo wird geschlagen?",
+     "kurtarma": "Wenn der Klang zu hart ist, nutze weniger Nagel und mehr von der fleischigen Fingerkuppe."
+    },
+    {
+     "baslik": "Stimmung: G C E A",
+     "anlatim": "Die oberste Saite der Ukulele (G) ist nicht die dickste: Sie ist hoch gestimmt – das nennt man rückläufige Stimmung. Dein Handy hört jede Saite; beginne oben: G, C, E, A.",
+     "bak": "Welcher Wirbel gedreht wird und ob die Saite beim Drehen weitergespielt wird.",
+     "kurtarma": "Neue Nylonsaiten verstimmen sich schnell; stimme sie ein paar Tage lang bei jeder Übung neu."
+    },
+    {
+     "baslik": "Die vier leeren Saiten",
+     "anlatim": "Spiele jede Saite einmal von oben nach unten mit dem Metronom: G, C, E, A.",
+     "kurtarma": "Die G-Saite klingt höher als C – das ist richtig.",
+     "yer": "G: 4. Saite leer; C: 3. Saite leer; E: 2. Saite leer; A: 1. Saite leer"
+    },
+    {
+     "baslik": "Gleichmäßiges Schlagen auf leeren Saiten",
+     "anlatim": "Schlage alle vier Saiten auf jedem Schlag einmal nach unten. Halte das Tempo vier Takte lang stabil.",
+     "kurtarma": "Wenn du schneller wirst, schalte das Metronom ein und zähle innerlich mit."
+    }
+   ],
+   "baslik": "Ukulele kennenlernen: Haltung und Stimmung",
+   "alt": "Haltung, Schlagen mit dem Finger und Stimmung"
+  },
+  "ukulele-2": {
+   "adimlar": [
+    {
+     "baslik": "C-Dur (C)",
+     "anlatim": "Ein Finger reicht: Setze deinen Ringfinger auf die 1. Saite im 3. Bund und schlage alle vier Saiten zusammen an.",
+     "kurtarma": "Wenn die 1. Saite dumpf klingt, stelle die Fingerkuppe steiler auf; wenn die 2. Saite stumm bleibt, berührt dein Ringfinger sie.",
+     "yer": "Ringfinger 1. Saite 3. Bund"
+    },
+    {
+     "baslik": "C: Abheben und neu aufsetzen",
+     "anlatim": "Spiele einen Takt, hebe den Finger ab, setze ihn wieder auf und spiele weiter. Der Finger sollte jedes Mal an derselben Stelle landen.",
+     "kurtarma": "Wenn der Finger seinen Platz nicht findet, schau beim Aufsetzen zuerst auf den Bund und probiere es dann ohne hinzusehen."
+    },
+    {
+     "baslik": "Rhythmusspiel mit C",
+     "anlatim": "Spiele den C-Akkord in verschiedenen Rhythmen: langsam, schnell und manchmal mit einem Aufschlag dazwischen."
+    }
+   ],
+   "baslik": "Erster Akkord: C",
+   "alt": "Dein erster Akkord mit einem Finger"
+  },
+  "ukulele-3": {
+   "adimlar": [
+    {
+     "baslik": "A-Moll (Am)",
+     "anlatim": "Setze deinen Mittelfinger auf die 4. Saite (G) im 2. Bund.",
+     "kurtarma": "Wenn dein Mittelfinger die 3. Saite abdämpft, stelle den Finger steiler auf.",
+     "yer": "Mittelfinger 4. Saite 2. Bund"
+    },
+    {
+     "baslik": "C → Am",
+     "anlatim": "Von C zu A-Moll: Hebe den Ringfinger ab und setze den Mittelfinger auf.",
+     "kurtarma": "Wenn du beim Wechsel zu spät bist, beginne schon auf dem vierten Schlag, den Finger abzuheben."
+    },
+    {
+     "baslik": "F-Dur (F)",
+     "anlatim": "Beim Wechsel von A-Moll zu F bleibt der Mittelfinger liegen, und der Zeigefinger kommt auf der 2. Saite im 1. Bund dazu.",
+     "kurtarma": "Wenn die 2. Saite dumpf klingt, schiebe den Zeigefinger näher an das Bundstäbchen.",
+     "yer": "Mittelfinger 4. Saite 2. Bund, Zeigefinger 2. Saite 1. Bund"
+    },
+    {
+     "baslik": "Am → F",
+     "anlatim": "Der Mittelfinger hebt gar nicht ab; nur der Zeigefinger geht runter und wieder hoch.",
+     "kurtarma": "Halte den Mittelfinger bewusst gedrückt."
+    },
+    {
+     "baslik": "C Am F",
+     "anlatim": "Drei Akkorde, jeweils einen Takt lang.",
+     "kurtarma": "Übe den Wechsel, bei dem du stolperst, einzeln."
+    }
+   ],
+   "baslik": "A-Moll (Am) und F",
+   "alt": "Zwei neue Akkorde und ein gemeinsamer Finger"
+  },
+  "ukulele-4": {
+   "adimlar": [
+    {
+     "baslik": "G-Dur (G)",
+     "anlatim": "Drei Finger bilden ein kleines Dreieck. Setze zuerst den Zeigefinger, dann den Mittelfinger und dann den Ringfinger auf.",
+     "kurtarma": "Wenn die 1. Saite stumm bleibt, berührt dein Ringfinger sie.",
+     "yer": "Zeigefinger 3. Saite 2. Bund, Ringfinger 2. Saite 3. Bund, Mittelfinger 1. Saite 2. Bund"
+    },
+    {
+     "baslik": "F → G",
+     "anlatim": "Der Wechsel von F zu G ist der schwerste: Alle drei Finger wechseln gleichzeitig den Platz. Forme den Griff schon in der Luft und setze die Finger gemeinsam auf.",
+     "kurtarma": "Übe nur den Wechsel zehnmal ohne Tempo."
+    },
+    {
+     "baslik": "C → G",
+     "anlatim": "Von C zu G: Der Ringfinger rutscht von der 1. auf die 2. Saite, und zwei Finger kommen dazu.",
+     "kurtarma": "Setze zuerst den Ringfinger auf, dann die anderen."
+    },
+    {
+     "baslik": "C Am F G",
+     "anlatim": "Diese Vier-Akkord-Folge begleitet unzählige Songs. Ein Takt pro Akkord.",
+     "kurtarma": "Wenn ein Wechsel hakt, lass den letzten Schlag dieses Taktes frei."
+    }
+   ],
+   "baslik": "G und eine Vier-Akkord-Folge",
+   "alt": "Der vierte Akkord und die Folge hinter unzähligen Songs"
+  },
+  "ukulele-5": {
+   "adimlar": [
+    {
+     "baslik": "Ab und auf",
+     "anlatim": "Deine Hand bewegt sich immer wie ein Pendel: auf dem Schlag nach unten, auf dem 'und' dazwischen nach oben.",
+     "kurtarma": "Wenn die Aufschläge zu schwach sind, drücke mit der fleischigen Fingerkuppe etwas fester."
+    },
+    {
+     "baslik": "Das häufigste Muster",
+     "anlatim": "Muster: ab, (leer), ab auf, (leer) auf, ab auf. Beim Leerschlag bewegt sich die Hand weiter, berührt die Saiten aber nicht.",
+     "kurtarma": "Sprich es zuerst laut mit: 'ab, ab-auf, auf-ab-auf'."
+    },
+    {
+     "baslik": "C G Am F mit dem Muster",
+     "anlatim": "Vier Akkorde, jeweils einen Takt lang mit dem Muster.",
+     "kurtarma": "Wenn das Muster beim Wechsel auseinanderfällt, spiele den letzten Aufschlag auf leeren Saiten und wechsle genau in diesem Moment den Akkord."
+    },
+    {
+     "baslik": "Deine eigene Folge und dein Muster",
+     "anlatim": "Stelle die Akkorde, die du kennst, in deiner eigenen Reihenfolge zusammen und spiele sie zwei Minuten lang mit dem Muster."
+    }
+   ],
+   "baslik": "Schlagmuster",
+   "alt": "Ab- und Aufschlag und das meistgenutzte Muster"
+  },
+  "ukulele-6": {
+   "adimlar": [
+    {
+     "baslik": "Sechs Töne",
+     "anlatim": "Lerne die Töne der Melodie kennen: C und D auf der 3. Saite, E, F und G auf der 2. Saite, A auf der 1. Saite.",
+     "kurtarma": "Du kannst G auch auf der leeren 4. Saite spielen – es ist derselbe Ton.",
+     "yer": "C: 3. Saite leer; D: 3. Saite 2. Bund; E: 2. Saite leer; F: 2. Saite 1. Bund; G: 2. Saite 3. Bund; A: 1. Saite leer"
+    },
+    {
+     "baslik": "Erster Teil",
+     "anlatim": "Die Melodie ist ein französisches Volkslied aus dem 18. Jahrhundert (gemeinfrei).",
+     "kurtarma": "Wenn du von A zurück zu G gehst, denk an die 2. Saite im 3. Bund."
+    },
+    {
+     "baslik": "Mittelteil",
+     "anlatim": "Dieselbe Phrase zweimal; sie endet auf D.",
+     "kurtarma": "G G F F: Der Finger wandert vom 3. Bund in den 1. Bund."
+    },
+    {
+     "baslik": "Das ganze Stück",
+     "anlatim": "Alle drei Teile hintereinander im Tempo 80.",
+     "kurtarma": "Wenn sich Fehler häufen, geh auf 70 herunter."
+    }
+   ],
+   "baslik": "Erste Melodie: Funkel, funkel, kleiner Stern",
+   "alt": "Eine Melodie, Ton für Ton"
+  },
+  "baglama-1": {
+   "adimlar": [
+    {
+     "baslik": "Sitzen und Halten",
+     "anlatim": "Sitze aufrecht auf einem Stuhl. Lege den Korpus der Bağlama auf deinen rechten Oberschenkel und halte ihn von oben leicht mit dem rechten Unterarm. Der Hals zeigt leicht schräg nach oben; die linke Hand hält den Hals ohne zu drücken, sodass die Finger die Bünde bequem erreichen.",
+     "bak": "Ist der Rücken gerade; rutscht die Bağlama weg; zeigt der Hals nach oben; drückt die linke Hand den Hals zu fest?",
+     "kurtarma": "Wenn die Bağlama wegrutscht, kannst du die Beine übereinanderschlagen oder ein rutschfestes Tuch aufs Knie legen."
+    },
+    {
+     "baslik": "Plektrum halten",
+     "anlatim": "Halte das Plektrum zwischen Daumen und Zeigefinger, sodass nur eine kurze Spitze herausschaut. Die Bewegung kommt aus dem Handgelenk, der Arm bleibt locker.",
+     "bak": "Ist die Plektrumspitze kurz; ist das Handgelenk locker; kommt die Bewegung aus dem ganzen Arm?",
+     "kurtarma": "Wenn dir das Plektrum aus der Hand rutscht, halte es etwas fester; wenn es an den Saiten hängen bleibt, verkürze die Spitze."
+    },
+    {
+     "baslik": "Stimmung: bozuk (A D G)",
+     "anlatim": "In diesen Lektionen nutzen wir die Standard-Stimmung der Bağlama, bozuk (auch kara düzen genannt): untere Saiten A, mittlere Saiten D, obere Saiten G. Die Saiten einer Gruppe klingen auf demselben Ton (die Bam-Saite eine Oktave tiefer). Dein Handy hört den Ton; je nach Größe deiner Bağlama kann sich die Oktave unterscheiden – wichtig ist der Tonname.",
+     "bak": "Welcher Wirbel gedreht wird und ob die Saite beim Drehen weitergespielt wird.",
+     "kurtarma": "Wenn ein Wirbel rutscht, drücke ihn beim Drehen hinein. Wenn sich eine Saite sehr straff anfühlt, stopp: Du hast sie vielleicht zu hoch gestimmt."
+    },
+    {
+     "baslik": "Drei Saitengruppen",
+     "anlatim": "Untere, mittlere und obere Saiten: A, D, G. Spiele jede Gruppe einmal mit einem Abschlag des Plektrums.",
+     "kurtarma": "Wenn die falsche Gruppe klingt, suche die Saite zuerst mit dem Plektrum und schlage dann an.",
+     "yer": "Untere Saiten A, mittlere Saiten D, obere Saiten G"
+    },
+    {
+     "baslik": "Gleichmäßige Schläge auf den unteren Saiten",
+     "anlatim": "Spiele die unteren Saiten mit dem Metronom auf jedem Schlag einmal nach unten; halte das Tempo vier Takte lang stabil.",
+     "kurtarma": "Wenn du schneller wirst, tippe den Takt mit dem Fuß mit."
+    }
+   ],
+   "baslik": "Bağlama (Saz) kennenlernen: Haltung und Plektrum",
+   "alt": "Sitzhaltung, Plektrum und bozuk-Stimmung"
+  },
+  "baglama-2": {
+   "adimlar": [
+    {
+     "baslik": "Ab und auf",
+     "anlatim": "Das Plektrum schlägt die Saite sowohl nach unten als auch nach oben an; beide Schläge sollten gleich kräftig sein.",
+     "kurtarma": "Wenn der Aufschlag schwach ist, bewege das Handgelenk nach oben genauso weit wie nach unten."
+    },
+    {
+     "baslik": "Achtelschläge",
+     "anlatim": "Zwei Schläge pro Taktzeit: ab, auf. Lass die Hand nicht anhalten.",
+     "kurtarma": "Wenn du verkrampfst, senke das Tempo auf 60."
+    },
+    {
+     "baslik": "Alle Saiten zusammen",
+     "anlatim": "Lass das Plektrum jetzt über alle drei Saitengruppen zusammen streichen. Hör, wie der Klang voller wird.",
+     "kurtarma": "Wenn die Saiten ungleichmäßig klingen, halte das Plektrum paralleler zu den Saiten."
+    },
+    {
+     "baslik": "Dein erstes Plektrummuster",
+     "anlatim": "Ab, (warten), ab-auf. Eine Bewegung, die du in der Volksmusik oft hörst.",
+     "kurtarma": "Halte die Hand beim Warten nicht an; lass das Plektrum in der Luft nach unten gehen, ohne die Saiten zu berühren."
+    }
+   ],
+   "baslik": "Ab- und Aufschlag mit dem Plektrum",
+   "alt": "Beide Richtungen des Plektrums und ein erstes Muster"
+  },
+  "baglama-3": {
+   "adimlar": [
+    {
+     "baslik": "Finde H",
+     "anlatim": "Die Bağlama hat eng gesetzte Bünde, auch für Mikrotöne (Koma). Deshalb richten wir uns in diesen Lektionen nach dem Tonnamen auf deinem Handy statt nach Bundnummern. Drücke die untere Saite und spiele sie mit dem Plektrum, während dein Finger Bund für Bund weiterwandert. Stopp, wenn H auf dem Bildschirm erscheint: Dort ist der Bund für H.",
+     "kurtarma": "Wenn B (B♭) angezeigt wird, wandere einen Bund weiter. Auf dem Mikroton-Bund dazwischen bleibt der Zeiger knapp unter H; probiere den nächsten Bund.",
+     "yer": "Untere Saiten; vom Halsanfang Richtung Korpus"
+    },
+    {
+     "baslik": "Finde C und D",
+     "anlatim": "Finde auf die gleiche Weise nach H zuerst C, dann D. Merke dir die Bünde, die du findest.",
+     "kurtarma": "Um D zu prüfen, spiele die leeren mittleren Saiten: Das ist auch D.",
+     "yer": "Untere Saiten"
+    },
+    {
+     "baslik": "A H C D und zurück",
+     "anlatim": "Spiele die gefundenen Töne der Reihe nach; ein Abschlag pro Ton.",
+     "kurtarma": "Wenn ein Ton immer wieder abweicht, suche nur diesen Ton noch einmal."
+    },
+    {
+     "baslik": "Aufwärmmelodie",
+     "anlatim": "Eine kurze Melodie, die für diese App geschrieben wurde; sie bewegt sich innerhalb von vier Tönen.",
+     "kurtarma": "Spiele sie zuerst im Tempo 50."
+    }
+   ],
+   "baslik": "Erste Töne auf den unteren Saiten: A H C D",
+   "alt": "Töne mit dem Handy finden und eine erste Melodie"
+  },
+  "baglama-4": {
+   "adimlar": [
+    {
+     "baslik": "E und F auf den mittleren Saiten",
+     "anlatim": "Die mittleren Saiten sind leer ein D. Finde auf die gleiche Weise E und dann F.",
+     "kurtarma": "Wenn du zwischen F und Fis liegst, warte, bis sich der Zeiger in der Mitte einpendelt.",
+     "yer": "Mittlere Saiten"
+    },
+    {
+     "baslik": "D E F G",
+     "anlatim": "Gehe auf den mittleren Saiten vier Töne hinauf und hinunter. Finde auch G auf denselben Saiten.",
+     "kurtarma": "Um G zu prüfen, spiele die leeren oberen Saiten: Das ist auch G (die Oktave kann anders sein)."
+    },
+    {
+     "baslik": "Eine Tonleiter über zwei Saiten",
+     "anlatim": "Auf den unteren Saiten von A bis C, dann hinüber zu den mittleren Saiten von D bis G – und zurück.",
+     "kurtarma": "Wenn beim Saitenwechsel eine Lücke entsteht, spiele D auf den leeren mittleren Saiten; so hat dein Finger Zeit, sich vorzubereiten."
+    }
+   ],
+   "baslik": "Mittlere Saiten und eine Tonleiter auf zwei Saiten",
+   "alt": "Töne auf den D-Saiten und der Wechsel zwischen Saiten"
+  },
+  "baglama-5": {
+   "adimlar": [
+    {
+     "baslik": "Zwei Schläge pro Ton",
+     "anlatim": "Spiele jeden Ton mit zwei Schlägen, ab und auf; der Finger bleibt für beide Schläge liegen.",
+     "kurtarma": "Wenn der Ton beim Aufschlag verschwindet, halte den Fingerdruck konstant."
+    },
+    {
+     "baslik": "Aufwärmmelodie mit Doppelschlägen",
+     "anlatim": "Die Melodie aus der letzten Lektion, mit Ab- und Aufschlag auf jedem Ton.",
+     "kurtarma": "Zuerst im Tempo 60."
+    },
+    {
+     "baslik": "Gemusterte Schläge",
+     "anlatim": "Probiere das Muster, das du auf den unteren Saiten gelernt hast, diesmal auf den Tönen A und D: ein Takt A, ein Takt D.",
+     "kurtarma": "Wenn das Muster beim Tonwechsel auseinanderfällt, lege den Wechsel genau auf den Taktanfang."
+    }
+   ],
+   "baslik": "Plektrummuster auf Melodietönen",
+   "alt": "Ab- und Aufschlag auf jedem Ton"
+  },
+  "baglama-6": {
+   "adimlar": [
+    {
+     "baslik": "Erste Hälfte der Melodie",
+     "anlatim": "Die ersten vier Takte einer achttaktigen Melodie, die für diese App geschrieben wurde.",
+     "kurtarma": "E liegt auf den mittleren Saiten; wechsle beim Übergang von D zu E auf die mittleren Saiten."
+    },
+    {
+     "baslik": "Zweite Hälfte der Melodie",
+     "anlatim": "Die letzten vier Takte führen hinunter zum A.",
+     "kurtarma": "Lass das letzte A lang ausklingen."
+    },
+    {
+     "baslik": "Das ganze Stück",
+     "anlatim": "Alle acht Takte hintereinander im Tempo 70.",
+     "kurtarma": "Wenn du in der Mitte hängen bleibst, spiele beide Hälften noch einmal getrennt."
+    },
+    {
+     "baslik": "Deine eigene Melodie",
+     "anlatim": "Spiele mit den Tönen, die du kennst, und dem Plektrummuster deine eigene kurze Melodie."
+    }
+   ],
+   "baslik": "Lehrling-Stück: Töne und Schläge zusammen",
+   "alt": "Eine Melodie über acht Takte"
+  }
+ }
+}

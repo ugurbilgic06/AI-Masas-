@@ -1,0 +1,1879 @@
+{
+ "dil": "fr",
+ "surum": 1,
+ "secenek": {
+  "aile:telli": {
+   "ad": "Cordes pincées",
+   "kisa": "Cordes pincées",
+   "acik": "Des cordes à pincer ou à gratter : de la guitare au bağlama."
+  },
+  "aile:yayli": {
+   "ad": "Cordes frottées",
+   "kisa": "Cordes frottées",
+   "acik": "Des cordes jouées à l'archet : du violon à l'erhu."
+  },
+  "aile:klavyeli": {
+   "ad": "Claviers",
+   "kisa": "Claviers",
+   "acik": "Joués avec des touches : piano, orgue et clavecin."
+  },
+  "aile:kamisli": {
+   "ad": "Harmonica et accordéon",
+   "kisa": "Anches libres",
+   "acik": "Des anches mises en vibration par le souffle ou un soufflet : harmonica et accordéon."
+  },
+  "aile:tahta": {
+   "ad": "Flûtes et bois",
+   "kisa": "Vents",
+   "acik": "Le chant du souffle : flûte, ney, clarinette et saxophone."
+  },
+  "aile:bakir": {
+   "ad": "Cuivres",
+   "kisa": "Cuivres",
+   "acik": "Des sons brillants produits par les lèvres : trompette, trombone et tuba."
+  },
+  "aile:davul": {
+   "ad": "Tambours et percussions",
+   "kisa": "Percussions",
+   "acik": "Le rythme à la main ou aux baguettes : de la derbouka à la batterie."
+  },
+  "aile:ezgili": {
+   "ad": "Percussions mélodiques",
+   "kisa": "Percussions mélodiques",
+   "acik": "Des percussions qui jouent des mélodies : kalimba, handpan et marimba."
+  },
+  "aile:ses": {
+   "ad": "Voix et chant",
+   "kisa": "Voix",
+   "acik": "Ta propre voix : souffle, justesse et chant."
+  },
+  "bolge:anadolu": {
+   "ad": "Anatolie et Caucase",
+   "kisa": "Anatolie",
+   "acik": "Terres du saz, du ney et de la derbouka ; maqâms et chants populaires."
+  },
+  "bolge:arap": {
+   "ad": "Monde arabe et Afrique du Nord",
+   "kisa": "Monde arabe",
+   "acik": "L'univers de l'oud et du qanûn ; les maqâms aux quarts de ton."
+  },
+  "bolge:iran": {
+   "ad": "Iran et Asie centrale",
+   "kisa": "Iran et Asie centrale",
+   "acik": "Târ, setâr, santour et luths à deux cordes des steppes."
+  },
+  "bolge:guney-asya": {
+   "ad": "Asie du Sud",
+   "kisa": "Asie du Sud",
+   "acik": "Sitar, tabla et bansuri ; le monde subtil des râgas."
+  },
+  "bolge:cin": {
+   "ad": "Chine",
+   "kisa": "Chine",
+   "acik": "Guzheng, erhu et pipa ; des millénaires de mélodies à cinq notes."
+  },
+  "bolge:japonya-kore": {
+   "ad": "Japon et Corée",
+   "kisa": "Japon et Corée",
+   "acik": "La force sobre du koto, du shamisen, du shakuhachi et du taiko."
+  },
+  "bolge:guneydogu-asya": {
+   "ad": "Asie du Sud-Est",
+   "kisa": "Asie du Sud-Est",
+   "acik": "Gongs du gamelan, angklung en bambou et đàn bầu à une corde."
+  },
+  "bolge:avrupa": {
+   "ad": "Europe",
+   "kisa": "Europe",
+   "acik": "De la guitare, du piano et du violon au handpan ; les instruments les plus joués au monde."
+  },
+  "bolge:latin": {
+   "ad": "Amérique latine et Caraïbes",
+   "kisa": "Amérique latine",
+   "acik": "Charango, cajón, conga et steelpan ; le son du rythme et de la joie."
+  },
+  "bolge:afrika": {
+   "ad": "Afrique",
+   "kisa": "Afrique",
+   "acik": "Kora, djembé, kalimba et balafon ; les premiers rythmes de la musique."
+  },
+  "bolge:kuzey-amerika": {
+   "ad": "Amérique du Nord et Océanie",
+   "kisa": "Amérique du Nord",
+   "acik": "Basse, ukulélé, banjo, batterie et le didgeridoo d'Australie."
+  },
+  "sistem:bati": {
+   "ad": "Occidental (12 demi-tons)"
+  },
+  "sistem:makam": {
+   "ad": "Maqâm (micro-intervalles)"
+  },
+  "sistem:raga": {
+   "ad": "Râga (Inde)"
+  },
+  "sistem:pentatonik": {
+   "ad": "Pentatonique d'Asie de l'Est"
+  },
+  "sistem:gamelan": {
+   "ad": "Gamelan"
+  },
+  "sistem:ritim": {
+   "ad": "Rythme"
+  },
+  "hedef:eslik": {
+   "ad": "Accompagner des chansons",
+   "acik": "Gratte des accords pour accompagner ta voix ou celle de tes amis."
+  },
+  "hedef:grup": {
+   "ad": "Groupe et scène",
+   "acik": "Joue dans un groupe et monte sur scène."
+  },
+  "hedef:klasik": {
+   "ad": "Musique classique",
+   "acik": "Joue des œuvres sur partition, avec finesse."
+  },
+  "hedef:halk": {
+   "ad": "Folk et tradition",
+   "acik": "Chants populaires et mélodies traditionnelles du monde."
+  },
+  "hedef:caz": {
+   "ad": "Jazz et improvisation",
+   "acik": "Improvise et crée tes propres phrases musicales."
+  },
+  "hedef:rahat": {
+   "ad": "Pour se détendre",
+   "acik": "Des sons apaisants et méditatifs."
+  },
+  "hedef:ritim": {
+   "ad": "Garder le rythme",
+   "acik": "Tiens la pulsation avec les tambours et percussions."
+  },
+  "katman:tam": {
+   "ad": "Cours complet"
+  },
+  "katman:baslangic": {
+   "ad": "Cours de démarrage (bientôt)"
+  },
+  "katman:tanis": {
+   "ad": "Découvre-le avec le prof"
+  }
+ },
+ "enstruman": {
+  "gitar": {
+   "ad": "Guitare",
+   "alt": "Le langage commun de la pop, du rock, du classique et du flamenco ; six cordes.",
+   "tanit": "Instrument à six cordes originaire d'Espagne, le plus appris au monde. Elle se décline en versions acoustique, classique (cordes en nylon) et électrique."
+  },
+  "bas-gitar": {
+   "ad": "Basse",
+   "alt": "Le socle rythmique et harmonique du groupe ; quatre grosses cordes.",
+   "tanit": "Popularisée aux États-Unis dans les années 1950, la basse électrique se joue aux doigts ou au médiator et forme avec la batterie la base d'un groupe."
+  },
+  "ukulele": {
+   "ad": "Ukulélé",
+   "alt": "La petite guitare hawaïenne à quatre cordes ; le début le plus simple pour tes premiers accords.",
+   "tanit": "Né à Hawaï au XIXe siècle à partir d'une petite guitare apportée par des immigrants portugais. Léger, abordable et doté de cordes en nylon, il permet de jouer des chansons avec quelques accords."
+  },
+  "baglama": {
+   "ad": "Bağlama (saz)",
+   "alt": "Le luth à long manche d'Anatolie ; le cœur du folk turc, avec ses cases microtonales.",
+   "tanit": "Instrument emblématique de la musique populaire turque, existant à manche long ou court, avec des accordages comme l'accordage bozuk (l'accordage standard du bağlama) ou le bağlama düzeni. Ses cases donnent des micro-intervalles ; il se joue au médiator ou aux doigts (şelpe)."
+  },
+  "ud": {
+   "ad": "Oud",
+   "alt": "Sans cases, en forme de poire ; le luth essentiel de la musique maqâm turque et arabe.",
+   "tanit": "Luth à manche court sans cases, pilier du jeu en maqâm dans les musiques turque, arabe et persane. Il se joue au médiator et permet de trouver les micro-intervalles directement aux doigts."
+  },
+  "kanun": {
+   "ad": "Qanûn",
+   "alt": "Cithare jouée sur les genoux, dont les petits leviers produisent des micro-intervalles.",
+   "tanit": "Instrument trapézoïdal comptant plus de 70 cordes groupées par trois ; il se joue avec des onglets fixés aux doigts, tandis que des leviers modifient la hauteur par micro-intervalles."
+  },
+  "tanbur": {
+   "ad": "Tanbur",
+   "alt": "Manche long, cases fines ; la voix raffinée de la musique classique turque.",
+   "tanit": "Luth à très long manche, caisse ronde et cases rapprochées ; l'un des instruments les plus aptes à révéler toutes les subtilités des maqâms classiques turcs."
+  },
+  "cura": {
+   "ad": "Cura",
+   "alt": "Le plus petit membre de la famille du bağlama ; un son aigu et brillant.",
+   "tanit": "Le plus petit et le plus aigu des instruments de la famille du bağlama ; il apporte une couleur lumineuse aux chants populaires."
+  },
+  "tar": {
+   "ad": "Târ",
+   "alt": "Le luth à long manche, double caisse et table en peau du Caucase et d'Iran.",
+   "tanit": "Luth à long manche dont la double caisse en forme de huit est recouverte d'une fine peau ; instrument majeur du mugham azerbaïdjanais et du dastgâh iranien."
+  },
+  "setar": {
+   "ad": "Setâr",
+   "alt": "Le fin luth iranien à long manche, joué à l'ongle.",
+   "tanit": "Son nom signifie « trois cordes », mais il en compte aujourd'hui quatre ; joué avec l'ongle de l'index, il offre un son doux et intimiste."
+  },
+  "dutar": {
+   "ad": "Dutar",
+   "alt": "Le luth à long manche et deux cordes d'Asie centrale.",
+   "tanit": "Luth à deux cordes très répandu dans les musiques turkmène, ouzbèke et tadjike ; ses cases sont nouées en boyau ou en nylon."
+  },
+  "dombra": {
+   "ad": "Dombra",
+   "alt": "Le luth populaire à deux cordes des steppes kazakhes.",
+   "tanit": "Instrument national du Kazakhstan : deux cordes, généralement fretté, en forme de poire. Célèbre pour les kyuy, pièces instrumentales rapides."
+  },
+  "komuz": {
+   "ad": "Komuz",
+   "alt": "Le luth populaire kirghize à trois cordes, sans cases.",
+   "tanit": "Instrument national du Kirghizistan, taillé dans un seul bloc de bois, à trois cordes et sans cases ; il se distingue par le jeu spectaculaire de la main droite."
+  },
+  "rubab": {
+   "ad": "Rubab",
+   "alt": "Le luth afghan à caisse profonde et cordes sympathiques.",
+   "tanit": "Instrument national de l'Afghanistan : caisse profonde recouverte de peau, manche court et cordes sympathiques qui résonnent en accompagnement."
+  },
+  "santur": {
+   "ad": "Santour",
+   "alt": "Cithare trapézoïdale sur table jouée avec de légers marteaux.",
+   "tanit": "Instrument à nombreuses cordes de la musique iranienne, frappé avec de légers marteaux en bois."
+  },
+  "gimbri": {
+   "ad": "Guembri",
+   "alt": "Le luth basse à trois cordes et table en peau de la musique gnawa marocaine.",
+   "tanit": "Instrument grave à trois cordes de la tradition gnawa du Maroc ; il se joue à la fois de manière mélodique et percussive."
+  },
+  "sitar": {
+   "ad": "Sitar",
+   "alt": "Le luth à caisse en calebasse et cordes sympathiques d'Inde du Nord.",
+   "tanit": "Symbole de la musique classique d'Inde du Nord ; ses cases courbes permettent de tirer la corde pour glisser les notes (meend), tandis que les cordes sympathiques créent un halo sonore."
+  },
+  "sarod": {
+   "ad": "Sarod",
+   "alt": "Luth indien sans cases à touche métallique, connu pour ses glissandos.",
+   "tanit": "Luth sans cases doté d'une touche en métal, idéal pour jouer les notes glissées des râgas de la musique hindoustanie."
+  },
+  "veena": {
+   "ad": "Vînâ",
+   "alt": "Le grand luth fretté de la musique d'Inde du Sud (carnatique).",
+   "tanit": "La Saraswati vînâ est l'un des plus anciens instruments de la musique carnatique : grande caisse, long manche fretté et cordes de bourdon."
+  },
+  "tanpura": {
+   "ad": "Tanpura",
+   "alt": "Fournit le bourdon continu de la musique indienne, sans jouer la mélodie.",
+   "tanit": "Instrument à long manche et quatre cordes pincées l'une après l'autre pour offrir aux chanteurs et musiciens un bourdon continu."
+  },
+  "guzheng": {
+   "ad": "Guzheng",
+   "alt": "La cithare chinoise à 21 cordes et chevalets mobiles.",
+   "tanit": "L'un des instruments traditionnels les plus populaires de Chine ; la main droite pince les cordes, la main gauche appuie de l'autre côté du chevalet pour infléchir la note. Accordage pentatonique."
+  },
+  "pipa": {
+   "ad": "Pipa",
+   "alt": "Le luth chinois à quatre cordes en forme de poire, célèbre pour son trémolo rapide.",
+   "tanit": "Luth à quatre cordes tenu verticalement, reconnu pour son trémolo rapide à cinq doigts et ses pièces virtuoses évoquant des batailles."
+  },
+  "guqin": {
+   "ad": "Guqin",
+   "alt": "La cithare chinoise millénaire à sept cordes, sans cases.",
+   "tanit": "L'un des plus anciens instruments à cordes de Chine, compagnon paisible et contemplatif des lettrés et poètes. Sans cases, il se joue avec des harmoniques et des glissés."
+  },
+  "yangqin": {
+   "ad": "Yangqin",
+   "alt": "La cithare chinoise frappée aux baguettes.",
+   "tanit": "Cousin chinois du santour ; frappé avec des baguettes en bambou, il joue aussi bien la mélodie que l'harmonie."
+  },
+  "shamisen": {
+   "ad": "Shamisen",
+   "alt": "Le luth japonais à trois cordes, table en peau et grand médiator.",
+   "tanit": "Instrument incontournable du Japon, du théâtre kabuki au folk ; son grand médiator (bachi) pince la corde tout en frappant la peau."
+  },
+  "koto": {
+   "ad": "Koto",
+   "alt": "La cithare japonaise à 13 cordes et chevalets mobiles.",
+   "tanit": "Longue cithare posée au sol ; on la joue avec des onglets fixés au bout des doigts et on l'accorde en déplaçant les chevalets."
+  },
+  "biwa": {
+   "ad": "Biwa",
+   "alt": "Le luth en forme de poire des conteurs japonais.",
+   "tanit": "Luth à hautes cases joué avec un grand médiator ; autrefois, les conteurs itinérants s'en accompagnaient pour chanter des épopées."
+  },
+  "gayageum": {
+   "ad": "Gayageum",
+   "alt": "La cithare coréenne à 12 cordes, pincée aux doigts.",
+   "tanit": "L'instrument traditionnel le plus connu de Corée ; ses cordes de soie sont pincées aux doigts, tandis que la main gauche appuie de l'autre côté du chevalet pour créer vibratos et glissés."
+  },
+  "dan-bau": {
+   "ad": "Đàn bầu",
+   "alt": "La cithare vietnamienne à une seule corde, aux sons glissés et plaintifs.",
+   "tanit": "Instrument monocorde : on plie une tige souple pour modifier la hauteur, et les mélodies se jouent en harmoniques."
+  },
+  "sasando": {
+   "ad": "Sasando",
+   "alt": "La cithare tubulaire d'Indonésie au résonateur en feuille de palmier.",
+   "tanit": "Instrument de l'île de Rote ; les cordes tendues autour d'un tube de bambou résonnent à l'intérieur d'une feuille de palmier déployée en éventail."
+  },
+  "arp": {
+   "ad": "Harpe",
+   "alt": "Grand instrument vertical aux nombreuses cordes pincées aux doigts.",
+   "tanit": "L'un des plus anciens instruments du monde ; la harpe de concert compte 47 cordes et sept pédales, la harpe celtique est plus compacte."
+  },
+  "mandolin": {
+   "ad": "Mandoline",
+   "alt": "Petit luth à quatre paires de cordes ; du folk italien au bluegrass.",
+   "tanit": "Petit luth à quatre chœurs doubles accordé comme le violon ; il se joue au médiator, souvent en trémolo rapide."
+  },
+  "buzuki": {
+   "ad": "Bouzouki",
+   "alt": "Le luth grec à long manche et cordes métalliques.",
+   "tanit": "Instrument phare du rebetiko et de la musique populaire grecque ; joué au médiator avec un son brillant et véloce."
+  },
+  "balalayka": {
+   "ad": "Balalaïka",
+   "alt": "Le luth populaire russe à caisse triangulaire et trois cordes.",
+   "tanit": "Reconnaissable à sa caisse triangulaire, ce luth populaire russe se joue aux doigts avec des trémolos rapides et des accords."
+  },
+  "kantele": {
+   "ad": "Kantele",
+   "alt": "La cithare nationale de Finlande, jouée sur les genoux.",
+   "tanit": "Instrument national évoqué dans l'épopée finlandaise du Kalevala ; posé sur les genoux, il se pince aux doigts."
+  },
+  "cimbalom": {
+   "ad": "Cymbalum",
+   "alt": "La grande cithare frappée de Hongrie.",
+   "tanit": "Grand instrument à cordes et pédale des musiques hongroise et tzigane, joué avec des marteaux entourés de coton."
+  },
+  "charango": {
+   "ad": "Charango",
+   "alt": "Le petit luth à dix cordes des Andes.",
+   "tanit": "Petit instrument de Bolivie et du Pérou ; ses cinq paires de cordes se jouent en accords brillants et rapides."
+  },
+  "cuatro": {
+   "ad": "Cuatro",
+   "alt": "La petite guitare à quatre cordes du Venezuela.",
+   "tanit": "Instrument rythmique de la musique vénézuélienne ; il ressemble au ukulélé mais possède un accordage différent."
+  },
+  "cavaquinho": {
+   "ad": "Cavaquinho",
+   "alt": "La petite guitare à quatre cordes de la samba et du choro brésiliens.",
+   "tanit": "Petite guitare d'origine portugaise qui joue au Brésil les accords rythmiques de la samba et les mélodies du choro."
+  },
+  "tres": {
+   "ad": "Tres",
+   "alt": "La guitare cubaine à trois paires de cordes ; la voix du son.",
+   "tanit": "Instrument emblématique du son cubain ; ses trois paires de cordes produisent des mélodies brillantes et rythmées."
+  },
+  "berimbau": {
+   "ad": "Berimbau",
+   "alt": "L'arc musical brésilien à une corde qui donne le rythme de la capoeira.",
+   "tanit": "Arc monocorde muni d'une calebasse de résonance ; on frappe la corde avec une baguette et on modifie la hauteur avec une pierre."
+  },
+  "kora": {
+   "ad": "Kora",
+   "alt": "La harpe-luth à 21 cordes et caisse en calebasse des griots d'Afrique de l'Ouest.",
+   "tanit": "Instrument des musiciens conteurs (griots) du Mali, du Sénégal et de Gambie ; elle se joue avec les pouces et les index des deux mains."
+  },
+  "ngoni": {
+   "ad": "N'goni",
+   "alt": "Le luth d'Afrique de l'Ouest à caisse en forme de barque recouverte de peau.",
+   "tanit": "Instrument des musiciens maliens, souvent considéré comme l'un des cousins africains du blues."
+  },
+  "krar": {
+   "ad": "Krar",
+   "alt": "La lyre éthiopienne à cinq ou six cordes.",
+   "tanit": "Instrument en forme de lyre d'Éthiopie et d'Érythrée, pincé aux doigts ou au médiator pour accompagner les chants."
+  },
+  "banjo": {
+   "ad": "Banjo",
+   "alt": "Table en peau et son brillant ; la voix du bluegrass et du folk.",
+   "tanit": "Développé aux États-Unis à partir d'instruments d'origine africaine ; le banjo à cinq cordes se joue avec des onglets en motifs rapides (« rolls »)."
+  },
+  "keman": {
+   "ad": "Violon",
+   "alt": "Le plus aigu des instruments à cordes frottées ; du classique au folk, de la musique turque au jazz.",
+   "tanit": "Il a pris sa forme actuelle en Italie au XVIIe siècle ; sans cases, les notes se trouvent à l'oreille et par le placement des doigts. Il est aussi très présent en musique turque."
+  },
+  "viyola": {
+   "ad": "Alto",
+   "alt": "Un peu plus grand que le violon, avec une voix plus chaude et plus sombre.",
+   "tanit": "Il se tient comme le violon mais est accordé une quinte plus bas ; il se lit en clé d'ut 3."
+  },
+  "cello": {
+   "ad": "Violoncelle",
+   "alt": "Joué entre les genoux ; la corde frottée la plus proche de la voix humaine.",
+   "tanit": "Joué assis, posé au sol grâce à sa pique métallique ; sa large tessiture rappelle la voix humaine."
+  },
+  "kontrbas": {
+   "ad": "Contrebasse",
+   "alt": "La plus grave des cordes frottées de l'orchestre et du jazz.",
+   "tanit": "Jouée debout ou sur un tabouret haut ; en jazz, on la pince aux doigts (pizzicato), et à l'orchestre on la joue à l'archet."
+  },
+  "kemence": {
+   "ad": "Kemençe de la mer Noire",
+   "alt": "La vièle verticale à trois cordes de la mer Noire ; les airs de horon.",
+   "tanit": "Vièle étroite et allongée à trois cordes ; elles sont souvent jouées deux par deux, célèbres pour les danses rapides du horon."
+  },
+  "klasik-kemence": {
+   "ad": "Kemençe classique",
+   "alt": "En forme de poire, à trois cordes ; la vièle raffinée de la musique classique turque.",
+   "tanit": "Kemençe piriforme : on touche la corde sur le côté avec les ongles, sans cases, pour restituer les fines nuances des maqâms."
+  },
+  "kabak-kemane": {
+   "ad": "Kabak kemane",
+   "alt": "Vièle populaire d'Anatolie à caisse en calebasse.",
+   "tanit": "Vièle populaire tenue verticalement sur le genou, avec une caisse en calebasse ; connue pour les mélodies turkmènes et yörük."
+  },
+  "kamancheh": {
+   "ad": "Kamânche",
+   "alt": "La vièle sur pique à long manche d'Iran et du Caucase.",
+   "tanit": "Petite caisse ronde recouverte de peau et tenue verticalement sur une pique ; on fait pivoter l'instrument en jouant pour changer de corde."
+  },
+  "rebap": {
+   "ad": "Rebab",
+   "alt": "Ancien instrument à archet du monde arabe.",
+   "tanit": "Considéré comme l'ancêtre de nombreux instruments à archet ; le rebab à une corde accompagne la poésie bédouine."
+  },
+  "sarangi": {
+   "ad": "Sarangi",
+   "alt": "L'instrument à archet d'Inde du Nord qui imite la voix humaine.",
+   "tanit": "Joué en touchant le côté des cordes avec la base des ongles ; ses dizaines de cordes sympathiques accompagnent le chant."
+  },
+  "erhu": {
+   "ad": "Erhu",
+   "alt": "La vièle chinoise à deux cordes dont l'archet passe entre les cordes.",
+   "tanit": "Petite caisse recouverte de peau de python et deux cordes traversées par l'archet ; son timbre évoque une voix qui chante."
+  },
+  "haegeum": {
+   "ad": "Haegeum",
+   "alt": "La vièle verticale coréenne à deux cordes.",
+   "tanit": "Vièle à deux cordes proche de l'erhu ; on presse les cordes dans le vide, sans touche."
+  },
+  "masenqo": {
+   "ad": "Masenqo",
+   "alt": "La vièle éthiopienne à une corde et caisse en losange.",
+   "tanit": "Vièle monocorde des chanteurs azmari d'Éthiopie ; elle accompagne et répond au chant."
+  },
+  "piyano": {
+   "ad": "Piano",
+   "alt": "88 touches ; mélodie et harmonie réunies, le langage universel de la musique.",
+   "tanit": "Inventé en Italie au XVIIIe siècle : en appuyant sur une touche, un marteau feutré frappe une corde. Les pianos numériques et claviers utilisent la même disposition."
+  },
+  "org": {
+   "ad": "Orgue",
+   "alt": "Clavier à tuyaux ou électronique doté d'un pédalier.",
+   "tanit": "L'orgue d'église produit le son en envoyant de l'air dans des tuyaux, l'orgue électronique via des circuits ; le pédalier permet de jouer les basses aux pieds."
+  },
+  "klavsen": {
+   "ad": "Clavecin",
+   "alt": "Le clavier baroque dont les cordes sont pincées.",
+   "tanit": "Clavier antérieur au piano : chaque touche actionne un plectre qui pince la corde, sans variation de volume."
+  },
+  "akordeon": {
+   "ad": "Accordéon",
+   "alt": "Anches libres alimentées par un soufflet ; tango, musette et folk.",
+   "tanit": "Clavier ou boutons à la main droite, basses et accords à la main gauche ; l'ouverture et la fermeture du soufflet font vibrer les anches."
+  },
+  "armonyum": {
+   "ad": "Harmonium",
+   "alt": "Petit clavier à soufflet manuel, très répandu en Inde et au Pakistan.",
+   "tanit": "Clavier à anches libres joué d'une main pendant que l'autre actionne le soufflet ; souvent utilisé pour les chants dévotionnels et le qawwali."
+  },
+  "bandoneon": {
+   "ad": "Bandonéon",
+   "alt": "Boutons et soufflet ; l'âme du tango argentin.",
+   "tanit": "Fabriqué en Allemagne, devenu la voix du tango à Buenos Aires ; un même bouton produit une note différente selon qu'on ouvre ou ferme le soufflet."
+  },
+  "mizika": {
+   "ad": "Harmonica",
+   "alt": "Instrument à anches libres de poche ; le son du blues et du folk.",
+   "tanit": "Des anches qui donnent des notes différentes en soufflant et en aspirant ; l'harmonica diatonique à 10 trous est le plus courant en blues et en folk."
+  },
+  "hulusi": {
+   "ad": "Hulusi",
+   "alt": "Flûte chinoise à anches libres et calebasse ; douce et facile.",
+   "tanit": "Instrument du Yunnan : des tuyaux de bambou insérés dans une calebasse renferment des anches libres, pour un son doux et continu."
+  },
+  "khaen": {
+   "ad": "Khène",
+   "alt": "L'orgue à bouche en bambou du Laos et de Thaïlande.",
+   "tanit": "Deux rangées de tuyaux en bambou renfermant chacune une anche libre métallique ; il permet de jouer des accords en soufflant comme en aspirant."
+  },
+  "flut": {
+   "ad": "Flûte traversière",
+   "alt": "Tenue de côté, sans anche ; la voix brillante de l'orchestre.",
+   "tanit": "Bien que fabriquée en métal, elle appartient à la famille des bois ; on souffle sur le biseau d'une embouchure latérale."
+  },
+  "blok-flut": {
+   "ad": "Flûte à bec",
+   "alt": "Tenue droite, facile à faire sonner ; abordable et légère.",
+   "tanit": "Son bec forme le son tout seul ; c'est aussi un véritable instrument des répertoires Renaissance et baroque."
+  },
+  "klarnet": {
+   "ad": "Clarinette",
+   "alt": "Anche simple ; le son du classique, du jazz et de la musique tzigane.",
+   "tanit": "Instrument à vent cylindrique à anche simple ; en Turquie, la clarinette en Sol est la star des musiques tzigane et fasıl."
+  },
+  "saksafon": {
+   "ad": "Saxophone",
+   "alt": "Corps en métal mais anche simple ; l'icône du jazz.",
+   "tanit": "Inventé dans les années 1840 par le Belge Adolphe Sax ; l'alto et le ténor sont les plus répandus."
+  },
+  "obua": {
+   "ad": "Hautbois",
+   "alt": "Anche double, à la voix chantante.",
+   "tanit": "C'est l'instrument qui donne le La pour accorder l'orchestre ; le musicien fabrique souvent lui-même son anche double."
+  },
+  "fagot": {
+   "ad": "Basson",
+   "alt": "L'anche double grave de l'orchestre.",
+   "tanit": "Instrument à anche double au long tuyau replié en deux, capable d'accents aussi bien malicieux que mélancoliques."
+  },
+  "ney": {
+   "ad": "Ney",
+   "alt": "En roseau ; la flûte de la musique mevlevie et classique turque.",
+   "tanit": "Flûte en roseau jouée en soufflant par l'extrémité ; produire un son demande de la patience, et les subtilités du souffle donnent vie aux maqâms."
+  },
+  "kaval": {
+   "ad": "Kaval",
+   "alt": "La longue flûte ouverte des bergers.",
+   "tanit": "Longue flûte à embouchure terminale d'Anatolie et des Balkans ; la respiration circulaire permet de jouer de longues mélodies."
+  },
+  "zurna": {
+   "ad": "Zurna",
+   "alt": "Anche double ; la voix puissante des mariages, avec le tambour.",
+   "tanit": "Instrument conique à anche double, joué en plein air avec le davul en utilisant la respiration circulaire."
+  },
+  "tulum": {
+   "ad": "Tulum",
+   "alt": "La cornemuse en peau de chèvre de la mer Noire.",
+   "tanit": "Cornemuse sans bourdon de l'est de la mer Noire ; ses deux tuyaux parallèles sonnent en continu grâce à l'air de la poche."
+  },
+  "duduk": {
+   "ad": "Duduk",
+   "alt": "Bois d'abricotier et large anche double ; la voix mélancolique du Caucase.",
+   "tanit": "Courte flûte à grande anche double ; un second duduk tient souvent un bourdon continu. Le duduk arménien est inscrit au patrimoine de l'UNESCO."
+  },
+  "mizmar": {
+   "ad": "Mizmar",
+   "alt": "L'instrument à anche double du monde arabe, proche de la zurna.",
+   "tanit": "Instrument à anche double au son puissant, joué dans les mariages et la musique populaire d'Égypte."
+  },
+  "bansuri": {
+   "ad": "Bansuri",
+   "alt": "La flûte traversière en bambou d'Inde du Nord.",
+   "tanit": "Connue comme la flûte de Krishna, elle permet de jouer les râgas avec des glissandos et des ornements."
+  },
+  "shehnai": {
+   "ad": "Shehnai",
+   "alt": "L'instrument à anche double des mariages et cérémonies en Inde.",
+   "tanit": "Cousin indien de la zurna ; en Inde du Nord, son son réputé porte-bonheur accompagne les cérémonies."
+  },
+  "dizi": {
+   "ad": "Dizi",
+   "alt": "La flûte traversière chinoise en bambou à membrane vibrante.",
+   "tanit": "Un trou recouvert d'une fine membrane donne au son une couleur brillante et légèrement bourdonnante."
+  },
+  "suona": {
+   "ad": "Suona",
+   "alt": "L'instrument à anche double puissant de Chine.",
+   "tanit": "Cousin chinois de la zurna, joué en plein air lors des mariages et funérailles."
+  },
+  "shakuhachi": {
+   "ad": "Shakuhachi",
+   "alt": "La flûte japonaise en bambou à embouchure terminale.",
+   "tanit": "Instrument de méditation des moines zen ; ses cinq trous et les mouvements de la tête permettent d'obtenir des nuances très fines."
+  },
+  "daegeum": {
+   "ad": "Daegeum",
+   "alt": "La grande flûte coréenne en bambou à membrane vibrante.",
+   "tanit": "Grande flûte traversière des musiques de cour et populaires de Corée ; sa membrane vibrante ajoute une résonance vive."
+  },
+  "gayda": {
+   "ad": "Cornemuse écossaise",
+   "alt": "La cornemuse d'Écosse avec ses tuyaux de bourdon.",
+   "tanit": "L'air de la poche alimente en continu le chalumeau mélodique et trois bourdons, sur une échelle de neuf notes."
+  },
+  "tin-whistle": {
+   "ad": "Tin whistle",
+   "alt": "Le petit flageolet irlandais en métal à six trous, très abordable.",
+   "tanit": "Flûte de poche de la musique populaire irlandaise, aussi facile à faire sonner qu'une flûte à bec."
+  },
+  "quena": {
+   "ad": "Quena",
+   "alt": "La flûte en roseau à embouchure terminale des Andes.",
+   "tanit": "Flûte droite à encoche qui fait résonner les mélodies mélancoliques des Andes."
+  },
+  "zampona": {
+   "ad": "Zampoña (flûte de Pan)",
+   "alt": "La flûte de Pan des Andes aux tuyaux alignés.",
+   "tanit": "Tuyaux de roseau de longueurs variées liés ensemble ; deux rangées peuvent même se partager entre deux musiciens."
+  },
+  "okarina": {
+   "ad": "Ocarina",
+   "alt": "Petite flûte globulaire en argile ou en plastique ; abordable et facile.",
+   "tanit": "Il a pris sa forme actuelle en Italie au XIXe siècle ; ses trous offrent environ une octave et il s'apprend facilement."
+  },
+  "didgeridoo": {
+   "ad": "Didgeridoo",
+   "alt": "Le long tuyau des Aborigènes d'Australie, joué en respiration circulaire.",
+   "tanit": "Façonné dans une branche d'eucalyptus creusée par les termites ; la vibration des lèvres produit un bourdon continu et des rythmes."
+  },
+  "yerli-flutu": {
+   "ad": "Flûte amérindienne",
+   "alt": "Flûte en bois à double chambre, facile à faire sonner.",
+   "tanit": "L'air passe d'abord dans une chambre puis sous un bloc vers la chambre sonore ; accordée en pentatonique, elle sonne très facilement."
+  },
+  "trompet": {
+   "ad": "Trompette",
+   "alt": "Trois pistons, brillante et puissante ; du jazz à la fanfare.",
+   "tanit": "Le son naît de la vibration des lèvres dans l'embouchure, et les pistons modifient la longueur du tube."
+  },
+  "trombon": {
+   "ad": "Trombone",
+   "alt": "Le cuivre à coulisse ; glissandos et big bands de jazz.",
+   "tanit": "Sans pistons : on déplace la coulisse d'avant en arrière pour changer la hauteur."
+  },
+  "korno": {
+   "ad": "Cor d'harmonie",
+   "alt": "Le cuivre enroulé de l'orchestre, au son doux et chaleureux.",
+   "tanit": "Environ quatre mètres de tube enroulé ; la main droite placée dans le pavillon façonne le timbre."
+  },
+  "tuba": {
+   "ad": "Tuba",
+   "alt": "Le plus grave des cuivres.",
+   "tanit": "Instrument basse des fanfares et des orchestres ; sa grande embouchure et son large tube produisent des sons profonds."
+  },
+  "bateri": {
+   "ad": "Batterie",
+   "alt": "Ensemble de tambours et cymbales ; le moteur rythmique de la pop, du rock et du jazz.",
+   "tanit": "Née aux États-Unis au début du XXe siècle pour qu'un seul musicien joue tout l'ensemble : grosse caisse, caisse claire, toms et cymbales."
+  },
+  "darbuka": {
+   "ad": "Derbouka",
+   "alt": "Tambour en gobelet ; les rythmes du Moyen-Orient en « doum » et « tek ».",
+   "tanit": "Les frappes « doum » (grave au centre) et « tek » (aigu sur le bord) construisent des rythmes comme le roman havası, le çiftetelli ou le maqsoum."
+  },
+  "davul": {
+   "ad": "Davul",
+   "alt": "Le grand tambour d'Anatolie, joué avec une mailloche et une fine baguette.",
+   "tanit": "Grand tambour à deux peaux : on frappe une face avec une grosse mailloche et l'autre avec une baguette fine, souvent en duo avec la zurna."
+  },
+  "bendir": {
+   "ad": "Bendir",
+   "alt": "Tambour sur cadre ; le rythme soufi d'Anatolie et d'Afrique du Nord.",
+   "tanit": "Grand tambour sur cadre ; dans la version nord-africaine, des timbres tendus sous la peau ajoutent un léger grésillement."
+  },
+  "kudum": {
+   "ad": "Kudüm",
+   "alt": "La paire de petites timbales de la musique mevlevie.",
+   "tanit": "Deux petites timbales en cuivre qui tiennent le cycle rythmique (usul) dans la musique classique turque."
+  },
+  "def": {
+   "ad": "Def (tambourin)",
+   "alt": "Tambour sur cadre muni de cymbalettes.",
+   "tanit": "Tambour sur cadre garni de petites cymbalettes, utilisé pour marquer le rythme dans les musiques populaires et savantes."
+  },
+  "riq": {
+   "ad": "Riqq",
+   "alt": "Le petit tambourin à cymbalettes de la musique classique arabe.",
+   "tanit": "Petit tambour sur cadre à peau de poisson, joué avec des frappes digitales subtiles et le scintillement des cymbalettes."
+  },
+  "daf": {
+   "ad": "Daf",
+   "alt": "Le grand tambour sur cadre à anneaux des musiques iranienne et kurde.",
+   "tanit": "Grand tambour sur cadre garni d'anneaux métalliques à l'intérieur, joué avec des frappes puissantes et rythmées."
+  },
+  "tombak": {
+   "ad": "Tombak",
+   "alt": "Le tambour en gobelet en bois d'Iran.",
+   "tanit": "Également appelé zarb ; les doigts et la paume y déploient une grande variété de frappes rapides."
+  },
+  "tabla": {
+   "ad": "Tabla",
+   "alt": "La paire de tambours accordés d'Inde du Nord.",
+   "tanit": "Le petit tambour droit est accordé, tandis que la paume module la hauteur sur le grand tambour gauche ; les frappes s'apprennent par syllabes (bol)."
+  },
+  "mridangam": {
+   "ad": "Mridangam",
+   "alt": "Le tambour tonneau à deux peaux d'Inde du Sud.",
+   "tanit": "Tambour principal de la musique carnatique ; ses deux faces donnent à la fois des sons graves et des aigus accordés."
+  },
+  "dholak": {
+   "ad": "Dholak",
+   "alt": "Le tambour populaire à deux peaux d'Inde et du Pakistan.",
+   "tanit": "Tambour des mariages et chants populaires, joué des deux mains."
+  },
+  "taiko": {
+   "ad": "Taiko",
+   "alt": "Les grands tambours puissants du Japon, joués aux baguettes.",
+   "tanit": "Grands tambours frappés avec de lourdes baguettes, souvent joués en ensemble avec une chorégraphie."
+  },
+  "janggu": {
+   "ad": "Janggu",
+   "alt": "Le tambour coréen à deux peaux en forme de sablier.",
+   "tanit": "Ses deux faces offrent des timbres différents : l'une se joue avec une fine baguette en bambou, l'autre à la main ou au maillet."
+  },
+  "djembe": {
+   "ad": "Djembé",
+   "alt": "Le tambour en gobelet d'Afrique de l'Ouest, joué à mains nues.",
+   "tanit": "Tambour en gobelet recouvert de peau de chèvre, offrant trois sons principaux : basse, tonique et claqué."
+  },
+  "konusan-davul": {
+   "ad": "Tambour parlant",
+   "alt": "Tambour d'Afrique de l'Ouest dont la hauteur varie en le pressant.",
+   "tanit": "Tambour en sablier tenu sous le bras : en serrant les cordes de tension, la hauteur monte et imite les intonations de la parole."
+  },
+  "udu": {
+   "ad": "Udu",
+   "alt": "Le tambour-cruche en argile percé du Nigeria.",
+   "tanit": "Cruche en argile dont on ouvre et ferme le trou latéral avec la paume pour produire des sons profonds et liquides."
+  },
+  "bodhran": {
+   "ad": "Bodhrán",
+   "alt": "Le tambour sur cadre irlandais, joué avec une mailloche double.",
+   "tanit": "Tambour de la musique populaire irlandaise ; la main gauche presse l'arrière de la peau pour moduler la hauteur."
+  },
+  "cajon": {
+   "ad": "Cajón",
+   "alt": "Caisse de percussion sur laquelle on s'assoit ; la batterie des groupes acoustiques.",
+   "tanit": "Caisse en bois originaire du Pérou : le centre de la façade donne les graves, le bord les aigus. Très présent aussi dans le flamenco."
+  },
+  "bongo": {
+   "ad": "Bongo",
+   "alt": "La paire de petits tambours reliés de Cuba.",
+   "tanit": "Tenu entre les genoux, il se joue aux doigts pour des rythmes rapides et brillants."
+  },
+  "konga": {
+   "ad": "Conga",
+   "alt": "Le grand tambour tonneau cubain, joué à mains nues.",
+   "tanit": "Tambour de la salsa et de la rumba, joué avec des frappes ouvertes, étouffées et claquées."
+  },
+  "kalimba": {
+   "ad": "Kalimba",
+   "alt": "Petit instrument à lames métalliques joué aux pouces ; abordable, facile et apaisant.",
+   "tanit": "Instrument moderne inspiré de la mbira africaine ; la kalimba à 17 lames est généralement accordée en Do majeur, et les morceaux s'apprennent facilement par chiffres."
+  },
+  "mbira": {
+   "ad": "Mbira",
+   "alt": "L'instrument à lames métalliques des Shona du Zimbabwe, joué dans une calebasse.",
+   "tanit": "Ancêtre de la kalimba, elle tisse des mélodies cycliques et entrelacées lors des musiques cérémonielles."
+  },
+  "balafon": {
+   "ad": "Balafon",
+   "alt": "Le xylophone en bois à résonateurs en calebasse d'Afrique de l'Ouest.",
+   "tanit": "Des calebasses suspendues sous les lames en bois amplifient le son ; instrument emblématique de la tradition griot."
+  },
+  "marimba": {
+   "ad": "Marimba",
+   "alt": "Grand xylophone à lames en bois et résonateurs tubulaires.",
+   "tanit": "Instrument national du Guatemala ; on peut même y jouer des accords avec quatre baguettes."
+  },
+  "ksilofon": {
+   "ad": "Xylophone",
+   "alt": "Percussion à lames en bois jouée aux baguettes.",
+   "tanit": "Des lames en bois disposées comme un clavier de piano, frappées avec des baguettes dures pour des sons brillants et brefs."
+  },
+  "steelpan": {
+   "ad": "Steelpan",
+   "alt": "Le tambour d'acier de Trinité, martelé dans un bidon de pétrole.",
+   "tanit": "Créé au XXe siècle à Trinité-et-Tobago à partir de fûts métalliques ; chaque zone martelée produit une note distincte."
+  },
+  "handpan": {
+   "ad": "Handpan",
+   "alt": "Instrument en acier joué aux mains, aux sonorités méditatives.",
+   "tanit": "Né du Hang créé en Suisse en 2000 ; chaque handpan est accordé dans une gamme précise, ce qui rend presque impossible de jouer une fausse note."
+  },
+  "celik-dil-davulu": {
+   "ad": "Tongue drum",
+   "alt": "Languettes découpées dans l'acier ; abordable et facile.",
+   "tanit": "Cousin abordable du handpan ; joué aux mains ou aux mailloches, il est souvent accordé en pentatonique pour que chaque note sonne juste."
+  },
+  "gamelan": {
+   "ad": "Gamelan",
+   "alt": "L'orchestre indonésien de gongs et métallophones.",
+   "tanit": "Musique d'ensemble de Bali et Java ; ses gammes slendro et pelog diffèrent de l'accordage occidental, et les instruments sont accordés ensemble."
+  },
+  "angklung": {
+   "ad": "Angklung",
+   "alt": "L'instrument indonésien en bambou qu'on secoue.",
+   "tanit": "Chaque angklung ne produit qu'une seule note ; en groupe, chacun secoue sa note pour former la mélodie."
+  },
+  "kulintang": {
+   "ad": "Kulintang",
+   "alt": "La rangée de petits gongs accordés des Philippines.",
+   "tanit": "Petits gongs disposés à l'horizontale et frappés avec des baguettes ; musique traditionnelle de Mindanao."
+  },
+  "ranat": {
+   "ad": "Ranat ek",
+   "alt": "Le xylophone en bois en forme de barque de Thaïlande.",
+   "tanit": "Instrument mélodique des ensembles classiques thaïlandais, aux lames en bois suspendues au-dessus d'une caisse en forme de barque."
+  },
+  "san": {
+   "ad": "Chant (voix)",
+   "alt": "Ta propre voix : souffle, justesse et chant.",
+   "tanit": "La voix humaine se développe à tout âge grâce à une bonne respiration, un larynx détendu et le contrôle de la justesse."
+  }
+ },
+ "akort": {
+  "gitar/standart": {
+   "ad": "Standard"
+  },
+  "gitar/drop-d": {
+   "ad": "Drop Ré"
+  },
+  "bas-gitar/standart": {
+   "ad": "Standard (4 cordes)"
+  },
+  "ukulele/standart": {
+   "ad": "Standard (Sol-Do-Mi-La)"
+  },
+  "baglama/bozuk": {
+   "ad": "Accordage bozuk (accordage standard du bağlama)",
+   "not": "La hauteur réelle peut varier selon la taille du saz ; l'accordeur vérifie la note, pas l'octave.",
+   "adlar": [
+    "Corde du bas",
+    "Corde du milieu",
+    "Corde du haut"
+   ]
+  },
+  "mandolin/standart": {
+   "ad": "Standard"
+  },
+  "banjo/acik-sol": {
+   "ad": "Sol ouvert (5 cordes)"
+  },
+  "keman/standart": {
+   "ad": "Standard"
+  },
+  "viyola/standart": {
+   "ad": "Standard"
+  },
+  "cello/standart": {
+   "ad": "Standard"
+  },
+  "kontrbas/standart": {
+   "ad": "Standard"
+  }
+ },
+ "ders": {
+  "gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Posture et tenue",
+     "anlatim": "Assieds-toi au bord de la chaise, le dos droit. Pose le creux de la guitare sur ta jambe droite (sur une guitare classique, la jambe gauche convient aussi) ; la caisse repose contre ta poitrine et le manche pointe légèrement vers le haut. Laisse ton bras droit pendre naturellement par-dessus la caisse.",
+     "bak": "Le dos est-il droit ; la guitare repose-t-elle contre le corps ; le manche est-il horizontal ou légèrement relevé ; les épaules sont-elles haussées ?",
+     "kurtarma": "Si la guitare glisse, change de chaise ou mets un livre sous ton pied. Si le manche penche vers le bas, tiens la caisse un peu plus en diagonale.",
+     "ipucu": "Dos droit, guitare contre la poitrine, manche légèrement vers le haut."
+    },
+    {
+     "baslik": "Main droite : médiator ou pouce",
+     "anlatim": "Tiens le médiator entre le pouce et le côté de l'index, en ne laissant dépasser que 2 à 3 millimètres de la pointe. Pas de médiator ? Joue avec ton pouce. Le mouvement vient du poignet, pas de tout le bras.",
+     "bak": "La pointe du médiator est-elle courte ; le poignet est-il détendu ; le mouvement vient-il du poignet plutôt que du coude ?",
+     "kurtarma": "Si le médiator glisse, tiens-le un peu plus fermement, mais pas au point que le bout de tes doigts blanchisse. S'il accroche la corde, laisse dépasser moins de pointe."
+    },
+    {
+     "baslik": "Accordage : accordage standard",
+     "anlatim": "Ton téléphone écoute chaque corde. Commence par la corde la plus grave : joue-la et tourne doucement la mécanique jusqu'à ce que l'aiguille à l'écran arrive au milieu. Continue de jouer la corde pendant que tu tournes.",
+     "bak": "Quelle mécanique est tournée, et si la corde est jouée pendant qu'on tourne.",
+     "kurtarma": "Si l'aiguille part dans le mauvais sens, tourne la mécanique dans l'autre sens. Si la corde te semble très tendue, arrête-toi : tu es probablement monté à la note suivante ; détends la corde et recommence."
+    },
+    {
+     "baslik": "Les six cordes à vide",
+     "anlatim": "De la corde la plus grave (6e corde) à la plus aiguë, joue chaque corde une fois avec le métronome : Mi, La, Ré, Sol, Si, Mi. Dire le nom de chaque corde dans ta tête t'aide à le retenir.",
+     "bak": "Le médiator ne touche-t-il qu'une seule corde ou accroche-t-il la voisine ; la main gauche est-elle bien éloignée des cordes ?",
+     "kurtarma": "Si la corde voisine résonne aussi, réduis l'amplitude du geste : le médiator passe la corde et s'arrête sur la suivante.",
+     "ipucu": "Mi La Ré Sol Si Mi",
+     "yer": "Mi : 6e corde à vide ; La : 5e corde à vide ; Ré : 4e corde à vide ; Sol : 3e corde à vide ; Si : 2e corde à vide ; Mi : 1re corde à vide"
+    },
+    {
+     "baslik": "Coups réguliers avec le métronome",
+     "anlatim": "Joue la 6e corde (Mi grave) une fois vers le bas sur chaque clic du métronome. N'accélère pas et ne ralentis pas pendant quatre mesures ; battre le tempo du pied aide beaucoup.",
+     "bak": "Le tempo est-il suivi du pied ou de la tête ; le coup vient-il du poignet ?",
+     "kurtarma": "Si tu accélères, monte le volume du métronome et compte « un, deux, trois, quatre » dans ta tête."
+    }
+   ],
+   "baslik": "Découvre la guitare : posture et cordes à vide",
+   "alt": "Bonne posture, accordage et les six cordes à vide"
+  },
+  "gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Main gauche : bout des doigts et pouce",
+     "anlatim": "Place le pouce gauche derrière le manche, à peu près face au majeur. Appuie sur la corde avec le bout du doigt, juste derrière la frette ; garde les ongles courts. Ta paume ne doit pas coller au manche.",
+     "bak": "Le bout des doigts est-il bien vertical ; la paume colle-t-elle au manche ; le pouce dépasse-t-il au-dessus du manche ; le poignet est-il trop cassé ?",
+     "kurtarma": "Si tes doigts s'aplatissent, avance légèrement le poignet. Si une corde sonne étouffée, rapproche le doigt de la frette."
+    },
+    {
+     "baslik": "Les deux notes de l'accord une par une",
+     "anlatim": "Pose ton majeur sur la 5e corde, 2e case, et ton annulaire sur la 4e corde, 2e case. Joue d'abord la 5e corde, puis la 4e séparément ; les deux doivent sonner clairement.",
+     "bak": "Le majeur est-il sur la 5e corde et l'annulaire sur la 4e ; les doigts sont-ils juste derrière les frettes ?",
+     "kurtarma": "Si ça frise, rapproche le doigt de la frette et appuie un peu plus fort. Si c'est étouffé, un doigt touche la corde voisine ; redresse-le.",
+     "yer": "Si : 5e corde 2e case ; Mi : 4e corde 2e case"
+    },
+    {
+     "baslik": "Em : quatre coups vers le bas",
+     "anlatim": "Tes doigts en place, gratte les six cordes de haut en bas d'un seul geste. Un coup vers le bas sur chaque clic ; laisse l'accord résonner.",
+     "bak": "Le geste traverse-t-il bien les six cordes ; les doigts restent-ils en place pendant l'accord ?",
+     "kurtarma": "Si une corde est étouffée, joue l'accord corde par corde pour la repérer, puis redresse le doigt qui la touche.",
+     "yer": "majeur 5e corde 2e case, annulaire 4e corde 2e case"
+    },
+    {
+     "baslik": "Em : lever et replacer",
+     "anlatim": "Joue l'accord pendant une mesure, lève les doigts, puis repose les deux doigts en même temps et rejoue. Objectif : que l'accord soit prêt au début de chaque mesure.",
+     "kurtarma": "Si tes doigts arrivent l'un après l'autre, forme d'abord l'accord en l'air, puis pose les deux ensemble.",
+     "yer": "majeur 5e corde 2e case, annulaire 4e corde 2e case"
+    },
+    {
+     "baslik": "Ton propre rythme avec Em",
+     "anlatim": "Joue l'accord Em comme tu veux pendant une minute : lentement, vite, doucement, fort. Écoute comment un seul accord suffit déjà à faire de la musique."
+    }
+   ],
+   "baslik": "Premier accord : Mi mineur (Em)",
+   "alt": "Le bout des doigts de la main gauche et ton premier accord"
+  },
+  "gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "La mineur (Am)",
+     "anlatim": "La mineur utilise trois doigts. Gratte à partir de la 5e corde vers le bas ; ne joue pas la 6e corde, la plus grave.",
+     "bak": "La 6e corde est-elle jouée ; l'index touche-t-il la 1re corde en l'étouffant ?",
+     "kurtarma": "Si la 1re corde est étouffée, arrondis davantage ton index. Si la 6e corde sonne, commence ton coup de médiator sur la 5e corde.",
+     "yer": "majeur 4e corde 2e case, annulaire 3e corde 2e case, index 2e corde 1re case ; 6e corde non jouée"
+    },
+    {
+     "baslik": "Em → Am : tous les quatre temps",
+     "anlatim": "En passant de Em à Am, le majeur et l'annulaire gardent leur forme et glissent d'une corde vers le bas, puis l'index s'ajoute. Commence à préparer le nouvel accord sur le quatrième temps.",
+     "bak": "Les doigts arrivent-ils un par un ou en bloc ; y a-t-il un arrêt au changement ?",
+     "kurtarma": "Si le changement est en retard, laisse le dernier temps de chaque mesure vide pour changer tranquillement ; ou baisse le tempo à 50."
+    },
+    {
+     "baslik": "Em → Am : tous les deux temps",
+     "anlatim": "Refais le même passage, cette fois tous les deux temps. Ne lève pas tes doigts trop loin des cordes ; moins de mouvement veut dire un changement plus rapide.",
+     "kurtarma": "Si tu bloques, reviens à quatre temps et réessaie après deux tours propres."
+    },
+    {
+     "baslik": "Joue avec Em et Am",
+     "anlatim": "Joue les deux accords dans l'ordre et le rythme que tu veux ; reste avec le métronome. Remarque l'ambiance mélancolique : les deux accords sont mineurs."
+    }
+   ],
+   "baslik": "La mineur (Am) et premier enchaînement",
+   "alt": "Un accord à trois doigts et le passage de Em à Am"
+  },
+  "gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "Do majeur (C)",
+     "anlatim": "Do majeur est un proche parent de La mineur : l'index et le majeur restent à leur place, seul l'annulaire va sur la 5e corde, 3e case. Gratte à partir de la 5e corde.",
+     "kurtarma": "Si la 3e corde est étouffée, le majeur s'appuie dessus ; redresse le majeur.",
+     "yer": "annulaire 5e corde 3e case, majeur 4e corde 2e case, index 2e corde 1re case ; 6e corde non jouée"
+    },
+    {
+     "baslik": "Sol majeur (G)",
+     "anlatim": "En Sol majeur, on joue les six cordes. Les doigts s'écartent vers les deux bords du manche ; place d'abord le majeur sur la corde grave.",
+     "kurtarma": "Si la 5e corde est étouffée, le majeur la touche ; redresse le bout du majeur. Si l'annulaire glisse sur la 1re corde, avance légèrement le poignet.",
+     "yer": "majeur 6e corde 3e case, index 5e corde 2e case, annulaire 1re corde 3e case"
+    },
+    {
+     "baslik": "Passage Am → C",
+     "anlatim": "Dans ce passage, seul l'annulaire bouge : de la 3e corde à la 5e corde, 3e case. Les deux autres doigts ne doivent pas se lever.",
+     "kurtarma": "Si l'index et le majeur se lèvent, garde-les volontairement appuyés sur les cordes et ne bouge que l'annulaire."
+    },
+    {
+     "baslik": "Passage C → G",
+     "anlatim": "De C à G, les trois doigts changent de place en même temps. Forme d'abord le G en l'air, puis pose tous les doigts ensemble.",
+     "kurtarma": "Si le changement est lent, travaille uniquement le passage : C, lève, G ; dix fois, sans tempo."
+    },
+    {
+     "baslik": "Quatre accords : C G Am Em",
+     "anlatim": "Joue maintenant les quatre accords que tu connais dans l'ordre ; une mesure par accord.",
+     "kurtarma": "Si un passage coince toujours, travaille ces deux accords séparément, puis reviens à la suite."
+    }
+   ],
+   "baslik": "Do (C) et Sol (G) majeur",
+   "alt": "Deux accords majeurs et un changement avec doigt pivot"
+  },
+  "gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "Ré majeur (D)",
+     "anlatim": "En Ré majeur, on ne joue que les quatre cordes aiguës. Les trois doigts forment un petit triangle.",
+     "kurtarma": "Si la 1re corde est étouffée, l'annulaire la touche ; redresse l'annulaire. Si les cordes graves sonnent, commence à gratter à partir de la 4e corde.",
+     "yer": "index 3e corde 2e case, annulaire 2e corde 3e case, majeur 1re corde 2e case ; 5e et 6e cordes non jouées"
+    },
+    {
+     "baslik": "Bas et haut",
+     "anlatim": "Garde le bras en mouvement comme un pendule : vers le bas sur le temps, vers le haut sur le « et » entre les temps. Sur le coup vers le haut, il suffit de passer les trois ou quatre cordes aiguës.",
+     "bak": "Le bras reste-t-il en mouvement continu ; est-ce bien le poignet qui fait le coup vers le haut ?",
+     "kurtarma": "Si les coups vers le haut arrivent trop tôt, compte « un et deux et » dans ta tête ; ne laisse jamais le bras s'arrêter."
+    },
+    {
+     "baslik": "Le motif le plus utilisé",
+     "anlatim": "Motif : bas, (vide), bas haut, (vide) haut, bas haut. Sur un vide, le bras continue de bouger mais ne touche pas les cordes.",
+     "kurtarma": "Si le motif se mélange, joue d'abord uniquement les coups vers le bas, puis ajoute ceux vers le haut."
+    },
+    {
+     "baslik": "G D Em C avec le motif",
+     "anlatim": "Cette suite de quatre accords est la base d'innombrables chansons pop. Joue le motif pendant une mesure sur chaque accord.",
+     "kurtarma": "Si le motif se casse au changement, joue le dernier coup vers le haut de chaque mesure sur les cordes à vide et change d'accord à ce moment-là."
+    },
+    {
+     "baslik": "Ta propre suite",
+     "anlatim": "Joue G, D, Em et C dans l'ordre et avec le motif que tu veux ; choisis un ordre et tiens-le pendant deux minutes."
+    }
+   ],
+   "baslik": "Ré majeur (D) et motif rythmique",
+   "alt": "Un quatrième accord et le grattage bas-haut"
+  },
+  "gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "Les cinq notes de la mélodie",
+     "anlatim": "Découvre les cinq notes de la mélodie : Do et Ré sur la 2e corde ; Mi, Fa et Sol sur la 1re corde. Joue chaque note lentement et écoute son son.",
+     "kurtarma": "Si une note est fausse d'un demi-ton, compte les cases : la 1re case est la plus éloignée de la caisse (la plus proche des mécaniques).",
+     "yer": "Do : 2e corde 1re case ; Ré : 2e corde 3e case ; Mi : 1re corde à vide ; Fa : 1re corde 1re case ; Sol : 1re corde 3e case"
+    },
+    {
+     "baslik": "Première phrase",
+     "anlatim": "La mélodie vient de la 9e Symphonie de Beethoven (domaine public). Joue lentement avec le métronome ; la bonne note compte plus que la vitesse.",
+     "kurtarma": "Si tu bloques à un endroit, répète ces deux notes cinq fois, puis reviens à la phrase."
+    },
+    {
+     "baslik": "Deuxième phrase",
+     "anlatim": "La deuxième phrase ressemble beaucoup à la première ; seule sa fin se pose sur Do.",
+     "kurtarma": "Si la fin se mélange, travaille les quatre dernières notes à part : Mi Ré Do Do."
+    },
+    {
+     "baslik": "En entier, un peu plus vite",
+     "anlatim": "Enchaîne les deux phrases l'une après l'autre à tempo 80.",
+     "kurtarma": "Si les erreurs augmentent avec la vitesse, redescends à 70 ; après deux tours propres, remonte à 80."
+    },
+    {
+     "baslik": "Ta propre mélodie",
+     "anlatim": "Invente ta propre petite mélodie avec ces cinq notes et joue-la. Finir sur Do donne une sensation de conclusion."
+    }
+   ],
+   "baslik": "Première mélodie : Hymne à la joie",
+   "alt": "Jouer une mélodie note par note"
+  },
+  "bas-gitar-1": {
+   "adimlar": [
+    {
+     "baslik": "Tenue et sangle",
+     "anlatim": "Si tu es assis, pose le creux de la basse sur ta jambe droite, le manche légèrement vers le haut. Si tu es debout, règle la sangle pour que la caisse reste au niveau de ta taille. Repose ton pouce droit sur le micro ou sur la corde la plus grave.",
+     "bak": "Le manche est-il relevé ; la basse glisse-t-elle ; le pouce droit repose-t-il sur un appui ?",
+     "kurtarma": "Si la basse bascule vers l'avant, raccourcis la sangle ou travaille assis."
+    },
+    {
+     "baslik": "Main droite : jeu à deux doigts",
+     "anlatim": "Alterne l'index et le majeur : index, majeur, index, majeur. Ne tire pas la corde vers le haut ; le doigt traverse la corde et vient se poser sur la corde juste au-dessus.",
+     "bak": "Les doigts alternent-ils ; utilise-t-on toujours le même doigt ; tire-t-on la corde vers le haut ?",
+     "kurtarma": "Si tu joues toujours avec le même doigt, commence très lentement et compte à voix haute : « un » index, « deux » majeur."
+    },
+    {
+     "baslik": "Accordage : Mi La Ré Sol",
+     "anlatim": "Ton téléphone écoute chaque corde. Commence par la corde la plus grave : joue-la et tourne doucement la mécanique jusqu'à ce que l'aiguille arrive au milieu. Comme les cordes de basse sont épaisses, la hauteur met un peu de temps à se stabiliser ; attends une seconde après avoir joué.",
+     "bak": "Quelle mécanique est tournée, et si la corde est jouée pendant qu'on tourne.",
+     "kurtarma": "Si l'aiguille est instable, joue la corde plus doucement et pince-la près du milieu du manche."
+    },
+    {
+     "baslik": "Les quatre cordes à vide",
+     "anlatim": "De la corde la plus grave à la plus aiguë, joue chaque corde une fois avec le métronome : Mi, La, Ré, Sol. Ce sont les mêmes noms que les quatre cordes graves de la guitare, une octave plus bas.",
+     "kurtarma": "Si les cordes que tu ne joues pas résonnent aussi, étouffe-les en posant légèrement les doigts de ta main gauche dessus.",
+     "yer": "Mi : 4e corde à vide ; La : 3e corde à vide ; Ré : 2e corde à vide ; Sol : 1re corde à vide"
+    },
+    {
+     "baslik": "Noires régulières sur la corde de Mi",
+     "anlatim": "Joue la grosse corde de Mi une fois sur chaque clic du métronome, en alternant index et majeur. Fais des notes toutes de la même durée.",
+     "kurtarma": "Si tu accélères, monte le volume du métronome et essaie d'entendre chaque note exactement en même temps que le clic."
+    }
+   ],
+   "baslik": "Découvre la basse : posture et cordes à vide",
+   "alt": "Tenue, jeu à deux doigts et accordage"
+  },
+  "bas-gitar-2": {
+   "adimlar": [
+    {
+     "baslik": "Un doigt, une case",
+     "anlatim": "Les quatre doigts de la main gauche couvrent quatre cases voisines : index 1re case, majeur 2e, annulaire 3e, auriculaire 4e. Le pouce est derrière le manche, face au majeur ; le bout des doigts juste derrière la frette.",
+     "bak": "Les quatre doigts arrivent-ils à couvrir quatre cases ; le pouce dépasse-t-il au-dessus du manche ; les doigts sont-ils bien verticaux ?",
+     "kurtarma": "Si ton auriculaire n'arrive pas à atteindre la case, travaille entre les cases 5 et 8 les premières semaines : elles sont plus étroites."
+    },
+    {
+     "baslik": "Chromatique sur la corde de Mi",
+     "anlatim": "Sur la corde de Mi, joue à vide, puis les cases 1-2-3-4 : chaque case avec son doigt. Ne lève pas le doigt précédent quand tu poses le suivant.",
+     "kurtarma": "Si ça frise, ton doigt est trop loin de la frette ; avance-le un peu.",
+     "yer": "Mi : 4e corde à vide ; Fa : 4e corde 1re case ; Fa# : 4e corde 2e case ; Sol : 4e corde 3e case ; Sol# : 4e corde 4e case"
+    },
+    {
+     "baslik": "Chromatique sur la corde de La",
+     "anlatim": "Le même schéma sur la corde de La.",
+     "kurtarma": "Si la corde de Mi voisine résonne aussi, repose ton pouce droit sur la corde de Mi.",
+     "yer": "La : 3e corde à vide ; La# : 3e corde 1re case ; Si : 3e corde 2e case ; Do : 3e corde 3e case ; Do# : 3e corde 4e case"
+    },
+    {
+     "baslik": "Chromatique sur les quatre cordes",
+     "anlatim": "Sur les quatre cordes : à vide, 1, 2, 3, 4 ; vingt notes. Garde bien l'alternance index-majeur à la main droite.",
+     "kurtarma": "Si tu es en retard au changement de corde, travaille uniquement le passage : 4e case, puis la corde suivante à vide."
+    }
+   ],
+   "baslik": "Main gauche : un doigt par case",
+   "alt": "Exercice chromatique et placement de la main gauche"
+  },
+  "bas-gitar-3": {
+   "adimlar": [
+    {
+     "baslik": "Quatre fondamentales",
+     "anlatim": "Les notes de basse des accords de guitare G, D, Em et C : Sol, Ré, Mi, Do. Trouve d'abord chacune d'elles et joue-la.",
+     "kurtarma": "Tu ne trouves pas le Do ? Corde de La, 3e case, annulaire.",
+     "yer": "Sol : 4e corde 3e case ; Ré : 2e corde à vide ; Mi : 4e corde à vide ; Do : 3e corde 3e case"
+    },
+    {
+     "baslik": "Une note par mesure",
+     "anlatim": "Laisse chaque note résonner pendant toute une mesure (quatre temps) ; passe à la suivante au début de la mesure d'après.",
+     "kurtarma": "Si la note s'arrête trop tôt, garde ton doigt de la main gauche appuyé jusqu'à la fin de la mesure."
+    },
+    {
+     "baslik": "Fondamentales en noires",
+     "anlatim": "Joue maintenant la même note quatre fois par mesure. C'est cette basse régulière qui avance main dans la main avec le batteur.",
+     "kurtarma": "Si tu es en retard au changement, prépare ta main gauche pour la note suivante sur le quatrième temps."
+    },
+    {
+     "baslik": "Fondamentales en croches",
+     "anlatim": "Deux notes par temps : « un et deux et ». Le motif de base de la basse rock.",
+     "kurtarma": "Si les croches sont irrégulières, baisse le tempo à 60."
+    }
+   ],
+   "baslik": "Les fondamentales : la charpente d'une chanson",
+   "alt": "Les notes de basse de la suite à quatre accords"
+  },
+  "bas-gitar-4": {
+   "adimlar": [
+    {
+     "baslik": "La quinte",
+     "anlatim": "La quinte se trouve une corde plus aiguë et deux cases plus loin que la fondamentale. Joue la corde de La à vide et la 2e case de la corde de Ré.",
+     "kurtarma": "Si la quinte sonne faux, tu as peut-être sauté une corde ; c'est la corde juste à côté de la fondamentale.",
+     "yer": "La : 3e corde à vide ; Mi : 2e corde 2e case"
+    },
+    {
+     "baslik": "Fondamentale-quinte sur La et Ré",
+     "anlatim": "Fondamentale, quinte, fondamentale, quinte ; puis le même motif sur Ré.",
+     "kurtarma": "La quinte de Ré : corde de Sol, 2e case.",
+     "yer": "Ré : 2e corde à vide ; La : 1re corde 2e case"
+    },
+    {
+     "baslik": "Fondamentale-quinte sur Sol et Do",
+     "anlatim": "Le même motif avec des fondamentales frettées : la forme de la main reste identique, seule la position se déplace.",
+     "kurtarma": "Garde la forme de main fondamentale-quinte : une corde plus aiguë, deux cases plus loin.",
+     "yer": "Sol : 4e corde 3e case ; Ré : 3e corde 5e case ; Do : 3e corde 3e case ; Sol : 2e corde 5e case"
+    },
+    {
+     "baslik": "Fondamentale-quinte sur quatre accords",
+     "anlatim": "Fondamentale-quinte sous les accords G, D, Em et C. C'est ce que tu joues pendant que le guitariste joue cette suite.",
+     "kurtarma": "Travaille le changement qui coince séparément, puis reviens à la suite.",
+     "yer": "Mi : 4e corde à vide ; Si : 3e corde 2e case"
+    }
+   ],
+   "baslik": "Fondamentale et quinte",
+   "alt": "Le motif de basse le plus utilisé"
+  },
+  "bas-gitar-5": {
+   "adimlar": [
+    {
+     "baslik": "Croches sur la corde de Mi",
+     "anlatim": "Deux notes par temps, en alternant index et majeur. Fais des notes égales en durée et en intensité.",
+     "kurtarma": "Si un doigt joue plus fort, ralentis et égalise le volume des deux doigts."
+    },
+    {
+     "baslik": "Tempo 90",
+     "anlatim": "Le même exercice à tempo 90. Garde l'épaule et le poignet détendus.",
+     "kurtarma": "Si tu te crispes, redescends à 80."
+    },
+    {
+     "baslik": "Quatre accords en croches",
+     "anlatim": "La, Fa, Do, Sol : une mesure de croches sur chacun. Prépare ta main gauche pour la note suivante sur la dernière croche.",
+     "kurtarma": "Fa : corde de Mi, 1re case, index.",
+     "yer": "La : 3e corde à vide ; Fa : 4e corde 1re case ; Do : 3e corde 3e case ; Sol : 4e corde 3e case"
+    },
+    {
+     "baslik": "Ta propre ligne de basse",
+     "anlatim": "Joue ta propre ligne de basse avec le métronome en utilisant les fondamentales que tu connais ; mélange fondamentale-quinte et croches."
+    }
+   ],
+   "baslik": "Croches et tempo solide",
+   "alt": "Un sens du rythme solide avec le métronome"
+  },
+  "bas-gitar-6": {
+   "adimlar": [
+    {
+     "baslik": "Gamme de Do majeur : montée",
+     "anlatim": "Huit notes de Do à Do. Utilise les cordes à vide et garde ta main près du haut du manche.",
+     "kurtarma": "Si ton auriculaire peine sur le Si, appuie avec l'annulaire et l'auriculaire ensemble.",
+     "yer": "Do : 3e corde 3e case ; Ré : 2e corde à vide ; Mi : 2e corde 2e case ; Fa : 2e corde 3e case ; Sol : 1re corde à vide ; La : 1re corde 2e case ; Si : 1re corde 4e case ; Do : 1re corde 5e case"
+    },
+    {
+     "baslik": "Descente",
+     "anlatim": "La même gamme de haut en bas.",
+     "kurtarma": "Si les notes raccourcissent à la descente, garde chaque note appuyée jusqu'à ce que la suivante soit jouée."
+    },
+    {
+     "baslik": "Première ligne en marche",
+     "anlatim": "Une ligne qui marche sur les notes des accords de Do, Fa, Sol et encore Do : dans chaque mesure, les notes de l'accord.",
+     "kurtarma": "Dans la troisième mesure, Sol est sur la corde de Mi (3e case) et Si sur la corde de La (2e case).",
+     "yer": "Sol : 4e corde 3e case ; Si : 3e corde 2e case"
+    }
+   ],
+   "baslik": "Gamme de Do majeur et première ligne en marche",
+   "alt": "Une gamme et une ligne de basse simple"
+  },
+  "piyano-1": {
+   "adimlar": [
+    {
+     "baslik": "Posture et forme de la main",
+     "anlatim": "Règle le tabouret pour que tes coudes soient à la hauteur des touches et assieds-toi au milieu du clavier. Pose ta main sur ton genou pour la détendre, puis garde cette forme arrondie sur les touches : doigts courbés, poignet droit.",
+     "bak": "Les épaules sont-elles détendues ; le poignet est-il trop bas ou trop haut ; les doigts sont-ils posés à plat ?",
+     "kurtarma": "Si ton poignet tombe, remonte le tabouret ; si tes doigts sont à plat, forme ta main comme si tu tenais une petite balle."
+    },
+    {
+     "baslik": "Les numéros des doigts",
+     "anlatim": "Pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5 ; c'est pareil pour les deux mains. Quand ton prof annonce un numéro, appuie sur une touche avec ce doigt.",
+     "bak": "Bouge-t-il le bon doigt annoncé ?",
+     "kurtarma": "Si tu les confonds, tu peux écrire les numéros en petit sur le dos de ta main au stylo."
+    },
+    {
+     "baslik": "Trouve le Do central",
+     "anlatim": "Les touches noires sont regroupées par deux et par trois. La touche blanche juste à gauche d'un groupe de deux est un Do. Trouve le Do au milieu du clavier et joue-le avec le pouce de la main droite.",
+     "kurtarma": "Si le téléphone entend un autre Do, décale-toi d'une octave à droite ou à gauche : choisis celui qui est le plus proche du milieu du clavier.",
+     "yer": "La touche blanche juste à gauche des deux touches noires, au milieu du clavier"
+    },
+    {
+     "baslik": "Trois Do",
+     "anlatim": "Trouve aussi le Do une octave en dessous du Do central et celui une octave au-dessus ; joue-les tour à tour.",
+     "kurtarma": "Il y a sept touches blanches entre deux Do ; compte-les pour te repérer."
+    },
+    {
+     "baslik": "Cinq doigts de Do à Sol",
+     "anlatim": "Main droite : pouce Do, index Ré, majeur Mi, annulaire Fa, auriculaire Sol. Chaque doigt sur sa touche ; monte et descends.",
+     "kurtarma": "Si ton annulaire manque de force, appuie plusieurs fois sur cette note toute seule.",
+     "yer": "Main droite : 1 Do, 2 Ré, 3 Mi, 4 Fa, 5 Sol"
+    }
+   ],
+   "baslik": "Découvre le clavier : trouve le Do",
+   "alt": "Posture, forme de la main, numéros des doigts et cinq notes"
+  },
+  "piyano-2": {
+   "adimlar": [
+    {
+     "baslik": "Échauffement : Mi Fa Sol",
+     "anlatim": "Majeur, annulaire et auriculaire : Mi Fa Sol, Sol Fa Mi.",
+     "kurtarma": "Ne laisse pas ton auriculaire s'affaisser ; reste sur le bout du doigt."
+    },
+    {
+     "baslik": "Première phrase",
+     "anlatim": "La mélodie vient de la 9e Symphonie de Beethoven (domaine public). Mains en position de Do : le pouce sur le Do.",
+     "kurtarma": "Répète cinq fois les deux notes où tu bloques, puis reprends la phrase."
+    },
+    {
+     "baslik": "Deuxième phrase",
+     "anlatim": "La deuxième phrase se termine sur un Do.",
+     "kurtarma": "Si tu te mélanges à la fin, travaille les quatre dernières notes séparément."
+    },
+    {
+     "baslik": "En entier",
+     "anlatim": "Les deux phrases à la suite, tempo 80.",
+     "kurtarma": "Si tu fais trop d'erreurs, descends à 70."
+    }
+   ],
+   "baslik": "Première mélodie : Hymne à la joie",
+   "alt": "Une mélodie à la main droite en position de cinq doigts"
+  },
+  "piyano-3": {
+   "adimlar": [
+    {
+     "baslik": "Position de Do à la main gauche",
+     "anlatim": "Pose l'auriculaire gauche sur le Do une octave sous le Do central : auriculaire Do, annulaire Ré, majeur Mi, index Fa, pouce Sol.",
+     "kurtarma": "À la main gauche, les numéros vont dans l'autre sens : c'est le doigt 5 qui joue le Do.",
+     "yer": "Main gauche : 5 Do, 4 Ré, 3 Mi, 2 Fa, 1 Sol"
+    },
+    {
+     "baslik": "Le retour",
+     "anlatim": "Descends du pouce jusqu'à l'auriculaire.",
+     "kurtarma": "Si ton auriculaire est faible, appuie volontairement un peu plus fort sur la dernière note."
+    },
+    {
+     "baslik": "Mélodie à la main gauche",
+     "anlatim": "La première phrase de l'Hymne à la joie, cette fois à la main gauche et une octave plus bas.",
+     "kurtarma": "Doucement d'abord, tempo 50."
+    },
+    {
+     "baslik": "Les deux mains à tour de rôle",
+     "anlatim": "Main gauche Do, Mi, Sol (5-3-1), main droite Do, Mi, Sol (1-3-5) et retour. Le son passe d'une main à l'autre sans coupure.",
+     "kurtarma": "S'il y a un vide entre les mains, garde la main droite prête au-dessus du Do à l'avance."
+    }
+   ],
+   "baslik": "Main gauche : position de cinq doigts",
+   "alt": "Position de Do à la main gauche et jeu en alternance"
+  },
+  "piyano-4": {
+   "adimlar": [
+    {
+     "baslik": "Accord de Do (main gauche)",
+     "anlatim": "Appuie sur trois doigts en même temps : auriculaire Do, majeur Mi, pouce Sol. Les trois notes doivent sonner ensemble avec la même force.",
+     "kurtarma": "Si une note arrive en retard, place tes doigts sur les touches à l'avance et appuie ensemble.",
+     "yer": "Main gauche : 5 Do, 3 Mi, 1 Sol (Do3 Mi3 Sol3)"
+    },
+    {
+     "baslik": "Accord de Sol7 (main gauche)",
+     "anlatim": "De l'accord de Do à Sol7 : l'auriculaire descend d'une touche sur le Si, l'index va sur le Fa, le pouce reste sur le Sol.",
+     "kurtarma": "Tu ne trouves pas le Si ? C'est la touche blanche juste à gauche du Do.",
+     "yer": "Main gauche : 5 Si, 2 Fa, 1 Sol"
+    },
+    {
+     "baslik": "Accord de Fa (main gauche)",
+     "anlatim": "De l'accord de Do à Fa : l'auriculaire reste sur le Do, l'index passe sur le Fa et le pouce sur le La.",
+     "kurtarma": "Si ton pouce a du mal à atteindre le La, décale légèrement la main vers la droite en gardant l'auriculaire sur le Do.",
+     "yer": "Main gauche : 5 Do, 2 Fa, 1 La"
+    },
+    {
+     "baslik": "Do → Sol7 → Do → Fa → Do",
+     "anlatim": "Cinq accords, une mesure chacun. Cette suite accompagne des milliers de chansons.",
+     "kurtarma": "Si ta main se lève au changement, ne bouge que les doigts qui changent."
+    }
+   ],
+   "baslik": "Premiers accords : Do, Sol7, Fa",
+   "alt": "Trois accords de base à la main gauche"
+  },
+  "piyano-5": {
+   "adimlar": [
+    {
+     "baslik": "Première partie de la mélodie (main droite)",
+     "anlatim": "Cette mélodie est une chanson populaire française du XVIIIe siècle (domaine public). Pour le La, écarte ton auriculaire d'une touche vers la droite.",
+     "kurtarma": "Ne laisse pas ta main glisser après le La : l'auriculaire revient sur le Sol."
+    },
+    {
+     "baslik": "Partie centrale (main droite)",
+     "anlatim": "La partie centrale répète deux fois la même phrase : Sol Sol Fa Fa Mi Mi Ré.",
+     "kurtarma": "Finir sur le Ré est normal, la mélodie y reprend son souffle."
+    },
+    {
+     "baslik": "Notes de basse à la main gauche",
+     "anlatim": "La basse sous la première partie : une note tous les deux temps. La main gauche suit le tempo de la mélodie, mais à pas lents.",
+     "kurtarma": "Pour le Fa et le Sol, la main reste en position de Do : index Fa, pouce Sol."
+    },
+    {
+     "baslik": "Les deux mains ensemble",
+     "anlatim": "Mélodie à la main droite et notes de basse à la main gauche en même temps. Commence très lentement : l'important est que les deux mains appuient ensemble.",
+     "kurtarma": "Si tes mains s'emmêlent, travaille d'abord deux temps seulement : les deux premières notes de la mélodie + le Do de basse."
+    }
+   ],
+   "baslik": "Deux mains : Ah ! vous dirai-je, maman",
+   "alt": "Mélodie à la main droite, notes de basse à la main gauche"
+  },
+  "piyano-6": {
+   "adimlar": [
+    {
+     "baslik": "La mélodie en entier (main droite)",
+     "anlatim": "Les trois parties à la suite : la première partie revient à la fin.",
+     "kurtarma": "Ne t'arrête pas entre les parties ; continue même si tu fais une erreur."
+    },
+    {
+     "baslik": "Doux, puis fort",
+     "anlatim": "Premier tour doux (piano), deuxième tour fort (forte). La force vient du poids du bras, pas des doigts ; ne frappe pas la touche, laisse tomber ton poids.",
+     "kurtarma": "Si tu te crispes en jouant fort, détends ton épaule ; le son doit venir du poids du bras."
+    },
+    {
+     "baslik": "En entier à deux mains",
+     "anlatim": "Laisse la main gauche accompagner chaque partie avec les notes de basse.",
+     "kurtarma": "Basse de la partie centrale : Do Sol Do Sol / Do Sol Do Sol (une note tous les deux temps)."
+    }
+   ],
+   "baslik": "La mélodie en entier et les nuances",
+   "alt": "Jouer doux et jouer fort"
+  },
+  "keman-1": {
+   "adimlar": [
+    {
+     "baslik": "Tenir le violon",
+     "anlatim": "Pose le violon sur ton épaule gauche, la mâchoire sur la mentonnière, côté gauche. Tu dois pouvoir tenir le violon légèrement avec ta mâchoire sans trop pencher la tête. Garde le poignet gauche droit, sans coller le manche dans ta paume.",
+     "bak": "Le violon est-il presque parallèle au sol ; l'épaule est-elle levée ; la tête est-elle trop penchée ; le poignet gauche se plie-t-il sous le manche ?",
+     "kurtarma": "Si le violon glisse, utilise une épaulière ou règle sa hauteur ; ne le tiens pas en haussant l'épaule."
+    },
+    {
+     "baslik": "Tenir l'archet",
+     "anlatim": "Pouce plié, près de la hausse (là où l'on tient l'archet) ; auriculaire arrondi, posé sur la baguette. Les autres doigts s'enroulent souplement autour de la baguette. Ne serre pas l'archet.",
+     "bak": "Le pouce est-il plié ou droit ; l'auriculaire est-il dressé sur la baguette ; la main serre-t-elle ?",
+     "kurtarma": "Si ton pouce se tend, place son bout dans le coin de la hausse et plie-le légèrement."
+    },
+    {
+     "baslik": "Accordage : Sol Ré La Mi",
+     "anlatim": "Commence par la corde de La. Fais les petits réglages avec les tendeurs sur le cordier ; n'utilise les chevilles que si la corde est très fausse, en les enfonçant et en tournant doucement.",
+     "bak": "Tourne-t-il une cheville ou un tendeur ; risque de trop tendre la corde.",
+     "kurtarma": "Ne tends pas trop la corde, elle pourrait casser : monte vers la note en partant de plus bas. Si le tendeur arrive en bout de course, reviens à mi-course et règle avec la cheville."
+    },
+    {
+     "baslik": "Longs coups d'archet sur la corde de La",
+     "anlatim": "Tire l'archet entre le chevalet et la touche, parallèle au chevalet. Quatre temps en tirant, quatre temps en poussant ; garde un son égal du début à la fin.",
+     "bak": "L'archet est-il parallèle au chevalet ; est-il entre le chevalet et la touche ; le coude s'ouvre-t-il le long du coup d'archet ?",
+     "kurtarma": "Si ça grince, l'archet est trop près du chevalet ou tu appuies trop ; si le son est soufflé, il manque de pression. Si l'archet part de travers, travaille devant un miroir."
+    }
+   ],
+   "baslik": "Découvre le violon : tenue et archet",
+   "alt": "Tenue du violon et de l'archet, accordage, première note longue"
+  },
+  "keman-2": {
+   "adimlar": [
+    {
+     "baslik": "Les quatre cordes à vide",
+     "anlatim": "Chaque corde demande une hauteur de bras différente : coude haut sur la corde de Sol, bas sur la corde de Mi. Joue chaque corde pendant quatre temps.",
+     "bak": "La hauteur du coude change-t-elle lors du changement de corde ?",
+     "kurtarma": "Si deux cordes sonnent en même temps, ajuste légèrement la hauteur de ton bras."
+    },
+    {
+     "baslik": "Tirer-pousser",
+     "anlatim": "L'archet change de sens à chaque temps : tirer, pousser. Utilise le milieu de l'archet, avec la même longueur.",
+     "kurtarma": "Si le poussé est trop court, pars du milieu de l'archet et utilise la même longueur dans les deux sens."
+    },
+    {
+     "baslik": "Passer entre Ré et La",
+     "anlatim": "Entre les deux cordes, seule la hauteur du coude change ; garde le mouvement de l'archet régulier.",
+     "kurtarma": "Si deux cordes sonnent au passage, fais le changement au moment où l'archet change de sens."
+    },
+    {
+     "baslik": "Balade sur les quatre cordes",
+     "anlatim": "La, Mi, La, Ré, Sol, Ré, La : deux coups d'archet sur chaque corde.",
+     "kurtarma": "Lève ton coude à l'avance quand tu descends vers la corde de Sol."
+    }
+   ],
+   "baslik": "Quatre cordes à vide et changements de corde",
+   "alt": "Hauteurs de bras et sens de l'archet"
+  },
+  "keman-3": {
+   "adimlar": [
+    {
+     "baslik": "Si : premier doigt",
+     "anlatim": "Le violon n'a pas de cases ; ton oreille et l'aiguille du téléphone te guident. Pose ton index sur la corde de La près du sillet, joue à l'archet et fais glisser ton doigt jusqu'à ce que l'aiguille soit au milieu du Si.",
+     "kurtarma": "Si c'est trop bas, glisse ton doigt vers le chevalet ; si c'est trop haut, vers le sillet. Au début, coller un petit bout de ruban adhésif à l'endroit trouvé aide beaucoup.",
+     "yer": "Corde de La, 1er doigt (index)"
+    },
+    {
+     "baslik": "Do dièse : deuxième doigt",
+     "anlatim": "Pose le deuxième doigt à un écart de doigt devant le premier. Dans cette gamme, le deuxième et le troisième doigt restent collés.",
+     "kurtarma": "Si tu obtiens un Do bécarre (trop bas), pousse le deuxième doigt vers le chevalet.",
+     "yer": "Corde de La, 2e doigt (majeur)"
+    },
+    {
+     "baslik": "Ré : troisième doigt",
+     "anlatim": "Le troisième doigt est collé au deuxième, un demi-ton plus haut. Ce Ré est la même note que la corde de Ré à vide juste en dessous : en les jouant ensemble, le battement s'efface.",
+     "kurtarma": "Au bon endroit, la corde de Ré voisine vibre aussi légèrement ; écoute-la.",
+     "yer": "Corde de La, 3e doigt (annulaire)"
+    },
+    {
+     "baslik": "La Si Do# Ré et retour",
+     "anlatim": "Monte et descends les quatre notes ; garde chaque doigt bien en place.",
+     "kurtarma": "Si une note est toujours trop basse ou trop haute, retrouve-la seule avec le téléphone."
+    }
+   ],
+   "baslik": "Premiers doigts : 1-2-3 sur la corde de La",
+   "alt": "Trouver les notes à l'oreille sur une touche sans cases"
+  },
+  "keman-4": {
+   "adimlar": [
+    {
+     "baslik": "Ré Mi Fa# Sol sur la corde de Ré",
+     "anlatim": "Le même schéma de doigts que sur la corde de La, maintenant sur la corde de Ré : 2 et 3 collés.",
+     "kurtarma": "Si le Fa# reste trop bas, colle le deuxième doigt contre le troisième.",
+     "yer": "Corde de Ré : à vide, 1, 2, 3 (2 et 3 collés)"
+    },
+    {
+     "baslik": "La Si Do# Ré sur la corde de La",
+     "anlatim": "Maintenant le même schéma sur la corde de La.",
+     "kurtarma": "Utilise le repère de la leçon précédente."
+    },
+    {
+     "baslik": "Gamme de Ré majeur",
+     "anlatim": "Huit notes en montant, sept en descendant. Tu changes de corde entre Sol et La.",
+     "kurtarma": "Si ton doigt glisse au changement de corde, travaille ce passage seul : Sol, La, Sol, La."
+    },
+    {
+     "baslik": "Deux coups d'archet par note",
+     "anlatim": "Joue chaque note deux fois, en tirant puis en poussant.",
+     "kurtarma": "Si la note dérive au deuxième coup d'archet, garde une pression de doigt stable."
+    }
+   ],
+   "baslik": "Gamme de Ré majeur",
+   "alt": "Le même schéma de doigts sur deux cordes"
+  },
+  "keman-5": {
+   "adimlar": [
+    {
+     "baslik": "Fa dièse sur la corde de Mi",
+     "anlatim": "Premier doigt sur la corde de Mi : l'équivalent du Si sur la corde de La, une corde plus loin.",
+     "kurtarma": "Si tu obtiens un Fa bécarre, glisse ton doigt vers le chevalet.",
+     "yer": "Corde de Mi, 1er doigt"
+    },
+    {
+     "baslik": "Première partie",
+     "anlatim": "Cette mélodie est une chanson populaire française du XVIIIe siècle (domaine public). Commence sur la corde de La, passe sur la corde de Mi, puis reviens sur la corde de La.",
+     "kurtarma": "Si l'archet touche deux cordes en passant sur la corde de Mi, baisse ton coude à l'avance."
+    },
+    {
+     "baslik": "Partie centrale",
+     "anlatim": "La même phrase deux fois ; fais des allers-retours entre la corde de Mi à vide et les trois doigts sur la corde de La.",
+     "kurtarma": "Chaque passage de Ré à Mi change de corde ; ne laisse pas l'archet traîner entre les deux."
+    },
+    {
+     "baslik": "En entier",
+     "anlatim": "Les trois parties à la suite.",
+     "kurtarma": "Si tu fatigues, détends l'épaule et la mâchoire un instant, puis continue."
+    }
+   ],
+   "baslik": "Première mélodie : Ah ! vous dirai-je, maman",
+   "alt": "Une mélodie en La majeur"
+  },
+  "keman-6": {
+   "adimlar": [
+    {
+     "baslik": "Première phrase",
+     "anlatim": "La mélodie vient de la 9e Symphonie de Beethoven (domaine public). Elle commence sur la corde de Ré et passe par la corde de La.",
+     "kurtarma": "En passant de Sol à La, fais passer l'archet sur la corde de La avant de lever le troisième doigt."
+    },
+    {
+     "baslik": "Deuxième phrase",
+     "anlatim": "La fin redescend sur la corde de Ré à vide.",
+     "kurtarma": "Fais résonner le dernier Ré sur toute la longueur de l'archet."
+    },
+    {
+     "baslik": "En entier",
+     "anlatim": "Les deux phrases à la suite, tempo 72.",
+     "kurtarma": "Si la justesse dérive, descends le tempo à 60."
+    },
+    {
+     "baslik": "Un son propre",
+     "anlatim": "Choisis une mélodie que tu connais et joue-la en te concentrant uniquement sur un beau son : archet parallèle au chevalet, son égal."
+    }
+   ],
+   "baslik": "Hymne à la joie (Ré majeur)",
+   "alt": "Une mélodie sur deux cordes et un son propre"
+  },
+  "ukulele-1": {
+   "adimlar": [
+    {
+     "baslik": "La tenue",
+     "anlatim": "Tiens le ukulélé devant ta poitrine en le pressant légèrement contre ton corps avec ton avant-bras droit ; le manche pointe légèrement vers le haut. Le pouce gauche se place derrière le manche. Tu peux jouer assis ou debout.",
+     "bak": "Le ukulélé est-il stable ; le manche pointe-t-il légèrement vers le haut ; la main gauche serre-t-elle le manche ?",
+     "kurtarma": "Si le ukulélé glisse, appuie un peu plus avec ton avant-bras droit ou utilise une sangle."
+    },
+    {
+     "baslik": "Main droite : gratter avec l'index",
+     "anlatim": "Gratte vers le bas avec le côté de l'ongle de ton index, et vers le haut avec la pulpe du bout du doigt. Gratte les cordes à l'endroit où le manche rejoint la caisse.",
+     "bak": "Le mouvement vient-il du poignet ; le doigt accroche-t-il les cordes ; à quel endroit grattes-tu ?",
+     "kurtarma": "Si le son est trop dur, utilise moins l'ongle et davantage la partie charnue du doigt."
+    },
+    {
+     "baslik": "Accordage : Sol Do Mi La",
+     "anlatim": "La corde la plus haute du ukulélé (Sol) n'est pas la plus épaisse : elle est accordée plus aiguë, c'est ce qu'on appelle un accordage rentrant. Le téléphone écoute chaque corde ; commence par le haut : Sol, Do, Mi, La.",
+     "bak": "Quelle mécanique est tournée, et la corde continue-t-elle d'être jouée pendant qu'on la tourne ?",
+     "kurtarma": "Les cordes en nylon neuves se désaccordent vite ; réaccorde à chaque séance pendant quelques jours."
+    },
+    {
+     "baslik": "Les quatre cordes à vide",
+     "anlatim": "Joue chaque corde une fois de haut en bas avec le métronome : Sol, Do, Mi, La.",
+     "kurtarma": "La corde de Sol sonne plus aiguë que celle de Do ; c'est tout à fait normal.",
+     "yer": "Sol : corde 4 à vide ; Do : corde 3 à vide ; Mi : corde 2 à vide ; La : corde 1 à vide"
+    },
+    {
+     "baslik": "Grattage régulier sur les cordes à vide",
+     "anlatim": "Gratte les quatre cordes ensemble vers le bas une fois sur chaque temps. Garde un tempo régulier pendant quatre mesures.",
+     "kurtarma": "Si tu accélères, active le métronome et compte dans ta tête."
+    }
+   ],
+   "baslik": "Découvre le ukulélé : tenue et accordage",
+   "alt": "Tenue, grattage au doigt et accordage"
+  },
+  "ukulele-2": {
+   "adimlar": [
+    {
+     "baslik": "Do majeur (C)",
+     "anlatim": "Un seul doigt suffit : place ton annulaire sur la corde 1, case 3, et gratte les quatre cordes ensemble.",
+     "kurtarma": "Si la corde 1 sonne étouffée, redresse davantage le bout du doigt ; si la corde 2 est muette, ton annulaire la touche.",
+     "yer": "annulaire corde 1 case 3"
+    },
+    {
+     "baslik": "Do : lève et replace le doigt",
+     "anlatim": "Joue une mesure, lève le doigt, replace-le et rejoue. Le doigt doit retomber au même endroit à chaque fois.",
+     "kurtarma": "Si ton doigt ne trouve pas sa place, regarde la case en le posant d'abord, puis essaie sans regarder."
+    },
+    {
+     "baslik": "Jeu de rythme avec Do",
+     "anlatim": "Joue l'accord de Do avec différents rythmes : lent, rapide, en ajoutant parfois un coup vers le haut."
+    }
+   ],
+   "baslik": "Premier accord : Do (C)",
+   "alt": "Ton premier accord avec un seul doigt"
+  },
+  "ukulele-3": {
+   "adimlar": [
+    {
+     "baslik": "La mineur (Am)",
+     "anlatim": "Place ton majeur sur la corde 4 (Sol), case 2.",
+     "kurtarma": "Si ton majeur étouffe la corde 3, redresse davantage le doigt.",
+     "yer": "majeur corde 4 case 2"
+    },
+    {
+     "baslik": "C → Am",
+     "anlatim": "De Do à La mineur : lève l'annulaire, pose le majeur.",
+     "kurtarma": "Si tu es en retard sur le changement, commence à lever le doigt sur le quatrième temps."
+    },
+    {
+     "baslik": "Fa (F)",
+     "anlatim": "Pour passer de La mineur à Fa, le majeur reste en place et l'index s'ajoute sur la corde 2, case 1.",
+     "kurtarma": "Si la corde 2 sonne étouffée, rapproche ton index de la frette métallique.",
+     "yer": "majeur corde 4 case 2, index corde 2 case 1"
+    },
+    {
+     "baslik": "Am → F",
+     "anlatim": "Le majeur ne se lève jamais ; seul l'index descend et se relève.",
+     "kurtarma": "Garde volontairement le majeur appuyé."
+    },
+    {
+     "baslik": "C Am F",
+     "anlatim": "Trois accords, une mesure chacun.",
+     "kurtarma": "Travaille séparément le changement qui te pose problème."
+    }
+   ],
+   "baslik": "La mineur (Am) et Fa (F)",
+   "alt": "Deux nouveaux accords et un doigt commun"
+  },
+  "ukulele-4": {
+   "adimlar": [
+    {
+     "baslik": "Sol majeur (G)",
+     "anlatim": "Trois doigts forment un petit triangle. Pose d'abord l'index, puis le majeur, puis l'annulaire.",
+     "kurtarma": "Si la corde 1 est muette, ton annulaire la touche.",
+     "yer": "index corde 3 case 2, annulaire corde 2 case 3, majeur corde 1 case 2"
+    },
+    {
+     "baslik": "F → G",
+     "anlatim": "Passer de Fa à Sol est le changement le plus difficile : trois doigts bougent en même temps. Forme la position en l'air et pose les doigts ensemble.",
+     "kurtarma": "Travaille uniquement ce changement dix fois, sans tempo."
+    },
+    {
+     "baslik": "C → G",
+     "anlatim": "De Do à Sol : l'annulaire glisse de la corde 1 à la corde 2 et deux doigts s'ajoutent.",
+     "kurtarma": "Place d'abord l'annulaire, puis les autres doigts."
+    },
+    {
+     "baslik": "C Am F G",
+     "anlatim": "Cette suite de quatre accords accompagne d'innombrables chansons. Une mesure par accord.",
+     "kurtarma": "Si un changement coince, laisse le dernier temps de cette mesure vide."
+    }
+   ],
+   "baslik": "Sol (G) et une suite de quatre accords",
+   "alt": "Un quatrième accord et la suite derrière d'innombrables chansons"
+  },
+  "ukulele-5": {
+   "adimlar": [
+    {
+     "baslik": "Bas et haut",
+     "anlatim": "Garde ta main en mouvement comme un pendule : vers le bas sur le temps, vers le haut sur le « et » entre les temps.",
+     "kurtarma": "Si les coups vers le haut sont trop faibles, appuie un peu plus avec la pulpe du doigt."
+    },
+    {
+     "baslik": "Le motif le plus courant",
+     "anlatim": "Motif : bas, (vide), bas haut, (vide) haut, bas haut. Sur un vide, la main continue de bouger mais ne touche pas les cordes.",
+     "kurtarma": "Dis-le d'abord à voix haute : « bas, bas-haut, haut-bas-haut »."
+    },
+    {
+     "baslik": "C G Am F avec le motif",
+     "anlatim": "Quatre accords, une mesure du motif sur chacun.",
+     "kurtarma": "Si le motif se casse au changement, joue le dernier coup vers le haut sur les cordes à vide et change d'accord à ce moment-là."
+    },
+    {
+     "baslik": "Ta propre suite et ton motif",
+     "anlatim": "Choisis ton propre ordre avec les accords que tu connais et joue-les avec le motif pendant deux minutes."
+    }
+   ],
+   "baslik": "Motif de grattage",
+   "alt": "Bas-haut et le motif le plus utilisé"
+  },
+  "ukulele-6": {
+   "adimlar": [
+    {
+     "baslik": "Six notes",
+     "anlatim": "Découvre les notes de la mélodie : Do et Ré sur la corde 3, Mi, Fa et Sol sur la corde 2, La sur la corde 1.",
+     "kurtarma": "Tu peux aussi jouer Sol sur la corde 4 à vide ; c'est la même note.",
+     "yer": "Do : corde 3 à vide ; Ré : corde 3 case 2 ; Mi : corde 2 à vide ; Fa : corde 2 case 1 ; Sol : corde 2 case 3 ; La : corde 1 à vide"
+    },
+    {
+     "baslik": "Première partie",
+     "anlatim": "Cette mélodie est une chanson populaire française du XVIIIe siècle (domaine public).",
+     "kurtarma": "En revenant de La à Sol, souviens-toi de la corde 2, case 3."
+    },
+    {
+     "baslik": "Partie centrale",
+     "anlatim": "La même phrase deux fois ; elle se termine sur Ré.",
+     "kurtarma": "Sol Sol Fa Fa : le doigt descend de la case 3 à la case 1."
+    },
+    {
+     "baslik": "En entier",
+     "anlatim": "Les trois parties à la suite, tempo 80.",
+     "kurtarma": "Si les erreurs s'accumulent, redescends à 70."
+    }
+   ],
+   "baslik": "Première mélodie : Brille, brille, petite étoile",
+   "alt": "Une mélodie, une note à la fois"
+  },
+  "baglama-1": {
+   "adimlar": [
+    {
+     "baslik": "Posture et tenue",
+     "anlatim": "Assieds-toi droit sur une chaise. Pose la caisse du bağlama sur ta jambe droite et maintiens-la légèrement par le haut avec ton avant-bras droit. Garde le manche incliné vers le haut ; la main gauche tient le manche sans le serrer pour que les doigts atteignent facilement les cases.",
+     "bak": "Le dos est-il droit ; l'instrument glisse-t-il ; le manche est-il incliné vers le haut ; la main gauche serre-t-elle le manche ?",
+     "kurtarma": "Si le bağlama glisse, tu peux croiser les jambes ou poser un tissu antidérapant sur ton genou."
+    },
+    {
+     "baslik": "Tenue du médiator",
+     "anlatim": "Tiens le médiator entre ton pouce et ton index en ne laissant dépasser qu'une courte pointe. Le mouvement vient du poignet, le bras reste détendu.",
+     "bak": "La pointe du médiator est-elle courte ; le poignet est-il souple ; le mouvement vient-il de tout le bras ?",
+     "kurtarma": "Si le médiator t'échappe des mains, serre-le un peu plus ; s'il accroche les cordes, raccourcis la pointe."
+    },
+    {
+     "baslik": "Accordage : bozuk (La Ré Sol)",
+     "anlatim": "Dans ces leçons, nous utilisons l'accordage bozuk (l'accordage standard du bağlama, aussi appelé kara düzen) : cordes du bas La, cordes du milieu Ré, cordes du haut Sol. Les cordes d'un même groupe jouent la même note (la corde grave « bam » une octave plus bas). Le téléphone écoute la note ; l'octave peut varier selon la taille de ton instrument, l'important est le nom de la note.",
+     "bak": "Quelle cheville est tournée, et la corde continue-t-elle d'être jouée pendant qu'on la tourne ?",
+     "kurtarma": "Si une cheville glisse, enfonce-la en la tournant. Si une corde semble très tendue, arrête-toi : tu es peut-être monté trop haut."
+    },
+    {
+     "baslik": "Les trois groupes de cordes",
+     "anlatim": "Cordes du bas, cordes du milieu et cordes du haut : La, Ré, Sol. Joue chaque groupe une fois vers le bas avec le médiator.",
+     "kurtarma": "Si c'est le mauvais groupe qui sonne, repère d'abord la corde avec le médiator, puis joue.",
+     "yer": "Cordes du bas La, cordes du milieu Ré, cordes du haut Sol"
+    },
+    {
+     "baslik": "Coups réguliers sur les cordes du bas",
+     "anlatim": "Joue les cordes du bas avec un coup de médiator vers le bas sur chaque temps du métronome ; garde un tempo régulier pendant quatre mesures.",
+     "kurtarma": "Si tu accélères, marque le tempo avec ton pied."
+    }
+   ],
+   "baslik": "Découvre le bağlama (saz) : tenue et médiator",
+   "alt": "Posture, médiator et accordage bozuk"
+  },
+  "baglama-2": {
+   "adimlar": [
+    {
+     "baslik": "Bas-haut",
+     "anlatim": "Le médiator joue la corde aussi bien en descendant qu'en remontant ; les deux coups doivent avoir la même force.",
+     "kurtarma": "Si le coup vers le haut est faible, fais bouger ton poignet autant vers le haut que vers le bas."
+    },
+    {
+     "baslik": "Coups en croches",
+     "anlatim": "Deux coups par temps : bas, haut. Ne laisse pas ta main s'arrêter.",
+     "kurtarma": "Si tu te crispes, baisse le tempo à 60."
+    },
+    {
+     "baslik": "Toutes les cordes ensemble",
+     "anlatim": "Maintenant, laisse le médiator traverser les trois groupes de cordes ensemble. Écoute le son devenir plus plein.",
+     "kurtarma": "Si les cordes sonnent de manière inégale, tiens le médiator plus parallèle aux cordes."
+    },
+    {
+     "baslik": "Ton premier motif au médiator",
+     "anlatim": "Bas, (attends), bas-haut. Un mouvement qu'on entend souvent dans la musique traditionnelle.",
+     "kurtarma": "N'arrête pas ta main pendant l'attente ; laisse le médiator descendre dans le vide sans toucher les cordes."
+    }
+   ],
+   "baslik": "Coups de médiator bas-haut",
+   "alt": "Les deux sens du médiator et un premier motif"
+  },
+  "baglama-3": {
+   "adimlar": [
+    {
+     "baslik": "Trouve le Si",
+     "anlatim": "Le bağlama a des cases rapprochées, dont des cases microtonales (koma) ; dans ces leçons, on avance donc avec le nom de la note affiché par le téléphone plutôt qu'avec les numéros de cases. Appuie sur les cordes du bas et joue au médiator en avançant ton doigt case par case. Arrête-toi quand Si s'affiche à l'écran : c'est la case du Si.",
+     "kurtarma": "Si Si bémol (Si♭) s'affiche, avance encore d'une case. Sur la case microtonale intermédiaire, l'aiguille reste légèrement sous le Si ; essaie la case suivante.",
+     "yer": "Cordes du bas ; de la tête du manche vers la caisse"
+    },
+    {
+     "baslik": "Trouve le Do et le Ré",
+     "anlatim": "De la même manière, trouve le Do après le Si, puis le Ré. Retiens bien les cases que tu trouves.",
+     "kurtarma": "Pour vérifier le Ré, joue les cordes du milieu à vide : elles donnent aussi un Ré.",
+     "yer": "Cordes du bas"
+    },
+    {
+     "baslik": "La Si Do Ré et retour",
+     "anlatim": "Joue dans l'ordre les notes que tu as trouvées ; un coup de médiator vers le bas par note.",
+     "kurtarma": "Si une note dévie sans cesse, retrouve uniquement cette note."
+    },
+    {
+     "baslik": "Mélodie d'échauffement",
+     "anlatim": "Une courte mélodie écrite pour cette application ; elle se promène entre ces quatre notes.",
+     "kurtarma": "Joue-la d'abord au tempo 50."
+    }
+   ],
+   "baslik": "Premières notes sur les cordes du bas : La Si Do Ré",
+   "alt": "Trouver les notes avec le téléphone et une première mélodie"
+  },
+  "baglama-4": {
+   "adimlar": [
+    {
+     "baslik": "Mi et Fa sur les cordes du milieu",
+     "anlatim": "Les cordes du milieu à vide donnent un Ré. De la même façon, trouve le Mi, puis le Fa.",
+     "kurtarma": "Si tu hésites entre Fa et Fa dièse, attends que l'aiguille se stabilise au centre.",
+     "yer": "Cordes du milieu"
+    },
+    {
+     "baslik": "Ré Mi Fa Sol",
+     "anlatim": "Monte et descends quatre notes sur les cordes du milieu. Trouve aussi le Sol sur ces mêmes cordes.",
+     "kurtarma": "Pour vérifier le Sol, joue les cordes du haut à vide : elles donnent aussi un Sol (l'octave peut différer)."
+    },
+    {
+     "baslik": "Une gamme sur deux cordes",
+     "anlatim": "De La à Do sur les cordes du bas, puis passe sur les cordes du milieu de Ré à Sol ; et retour.",
+     "kurtarma": "S'il y a un vide au changement de cordes, joue le Ré sur les cordes du milieu à vide ; cela laisse le temps à ton doigt de se préparer."
+    }
+   ],
+   "baslik": "Les cordes du milieu et une gamme sur deux cordes",
+   "alt": "Notes sur les cordes de Ré et passage entre les cordes"
+  },
+  "baglama-5": {
+   "adimlar": [
+    {
+     "baslik": "Deux coups par note",
+     "anlatim": "Joue chaque note avec deux coups de médiator, bas et haut ; le doigt reste en place pendant les deux coups.",
+     "kurtarma": "Si la note s'efface sur le coup vers le haut, maintiens la pression de ton doigt."
+    },
+    {
+     "baslik": "Mélodie d'échauffement, doubles coups",
+     "anlatim": "La mélodie de la leçon précédente, avec un coup bas-haut sur chaque note.",
+     "kurtarma": "Tempo 60 d'abord."
+    },
+    {
+     "baslik": "Coups en motif",
+     "anlatim": "Essaie le motif appris sur les cordes du bas, cette fois sur les notes La et Ré : une mesure de La, une mesure de Ré.",
+     "kurtarma": "Si le motif se casse quand la note change, garde le changement pour le début de la mesure."
+    }
+   ],
+   "baslik": "Motifs au médiator sur les notes",
+   "alt": "Coups bas-haut sur chaque note"
+  },
+  "baglama-6": {
+   "adimlar": [
+    {
+     "baslik": "Première moitié de la mélodie",
+     "anlatim": "Les quatre premières mesures d'une mélodie de huit mesures écrite pour cette application.",
+     "kurtarma": "Le Mi est sur les cordes du milieu ; passe dessus en allant de Ré à Mi."
+    },
+    {
+     "baslik": "Deuxième moitié de la mélodie",
+     "anlatim": "Les quatre dernières mesures redescendent vers le La.",
+     "kurtarma": "Laisse résonner longtemps le dernier La."
+    },
+    {
+     "baslik": "En entier",
+     "anlatim": "Les huit mesures à la suite, tempo 70.",
+     "kurtarma": "Si tu bloques au milieu, rejoue chaque moitié séparément une fois de plus."
+    },
+    {
+     "baslik": "Ton propre air",
+     "anlatim": "Joue ton propre petit air avec les notes que tu connais et le motif au médiator."
+    }
+   ],
+   "baslik": "Air d'Apprenti : médiator et notes ensemble",
+   "alt": "Une mélodie de huit mesures"
+  }
+ }
+}
