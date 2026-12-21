@@ -16,7 +16,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sofrato/tasarim/gorsel
+          git add sofrato/tasarim/gorsel sofrato/web/tarifler/adim 2>/dev/null || git add sofrato/tasarim/gorsel
           git commit -q -m "Sofrato tasarım görselleri" || exit 0
           git pull -q --rebase origin claude/project-thread-mihzwy
           git push -q origin HEAD:claude/project-thread-mihzwy
