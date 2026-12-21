@@ -1,7 +1,8 @@
 // Müzik Hocam mağaza ekranları: yerel deneme düzeninden (önce enstruman/deneme/baslat.sh) 3x ekran görüntüleri.
 // Kamera bir çizimle beslenir (gerçek kişi yok; görselde "temsilîdir" notu var). Mikrofon üretilmiş tonla beslenir:
 // akort ekranı La2'yi biraz pes duyar, "Orta Do'yu bul" Do4'ü duyar; canlı derste mikrofon sessizdir, böylece sahte
-// model telefon raporuna göre düzeltme yapar. Ekran 390×790 nokta: gorsel.mjs üstüne 54 noktalık durum çubuğu ekler.
+// model telefon raporuna göre düzeltme yapar. Ekran iPhone gibi 390×844 nokta; üstte 54, altta 34 noktalık güvenli alan
+// (uygulamanın --ust/--alt değişkenleri) açılır, gorsel.mjs durum çubuğunu ve ev çizgisini bu alanlara çizer.
 // Çalıştırma: NODE_PATH=$(npm root -g) node enstruman/magaza/ekran.mjs [--dil=en]  → /tmp/enstruman-magaza/<dil>/*.png
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
@@ -117,11 +118,12 @@ for (const e of EKRANLAR) {
     args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${SES[e.ses]}`,
       `--use-file-for-fake-video-capture=${kamera}`, "--autoplay-policy=no-user-gesture-required"],
   });
-  const ctx = await tarayici.newContext({ viewport: { width: 390, height: 790 }, deviceScaleFactor: 3, locale: DIL === "en" ? "en-US" : "tr-TR", permissions: ["microphone", "camera"] });
+  const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: DIL === "en" ? "en-US" : "tr-TR", permissions: ["microphone", "camera"] });
   await ctx.addInitScript((k) => { if (!localStorage.getItem("enstruman")) localStorage.setItem("enstruman", JSON.stringify(k)); }, durum(DIL, e.ad, e.kayit));
   const p = await ctx.newPage();
   p.on("pageerror", (h) => console.log("HATA", e.ad, h.message));
   await p.goto(ADRES, { waitUntil: "networkidle" });
+  await p.addStyleTag({ content: ":root { --ust: 54px !important; --alt: 34px !important; }" });
   await p.waitForFunction(() => window.__enstruman?.ui?.durum, null, { timeout: 15000 }).catch(() => console.log("uyarı: dakika durumu gelmedi"));
   await p.evaluate((g) => window.__enstruman.ui.git(g), e.git);
   await p.waitForTimeout(600);
@@ -135,13 +137,12 @@ for (const e of EKRANLAR) {
   }
   if (e.bul) {
     // Gösterge alttaki sabit düğmelerin üstünde kalsın; nota duyulup "Buldun, biraz tut" görünür görünmez çekilir.
-    const kaydir = () => p.evaluate(() => {
-      const ek = document.querySelector(".ekran"), g = document.querySelector(".bul .kutu"), ey = document.querySelector(".eylem");
-      if (ek && g && ey) ek.scrollBy(0, Math.max(0, g.getBoundingClientRect().bottom - ey.getBoundingClientRect().top + 20));
+    // Ekran "Bul · Do4" satırı durum çubuğunun hemen altına gelecek kadar kaydırılır (klavye ve gösterge tam görünür).
+    await p.evaluate(() => {
+      const ek = document.querySelector(".ekran"), h = document.querySelector(".bul .hedef-satir");
+      if (ek && h) ek.scrollBy(0, h.getBoundingClientRect().top - 54 - 18);
     });
-    await kaydir();
     await p.waitForSelector(".gosterge.tamam", { timeout: 20000 });
-    await kaydir();
   }
   if (e.test) for (const n of e.test) { await p.click(`.yanit >> nth=${n}`); await p.waitForTimeout(420); }
   if (e.bekle) await p.waitForTimeout(e.bekle);

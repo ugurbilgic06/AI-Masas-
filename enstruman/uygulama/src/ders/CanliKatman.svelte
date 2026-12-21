@@ -89,7 +89,7 @@
   .sahne {
     position: sticky;
     z-index: 20;
-    top: 0;
+    top: var(--ust);
     margin: 0 calc(-1 * var(--kenar));
     padding: 10px var(--kenar) 14px;
     border-radius: 0 0 26px 26px;

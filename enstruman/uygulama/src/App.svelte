@@ -59,11 +59,26 @@
   <AltMenu />
 {/if}
 
+{#if ui.ekran.ad !== "karsilama"}
+  <div class="durum-zemini" aria-hidden="true"></div>
+{/if}
+
 {#if ui.bildirim}
   <div class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</div>
 {/if}
 
 <style>
+  /* iPhone'da durum çubuğunun altı (çentik, saat): kaydırılan içerik saatin altından geçmesin. Android ve web'de --ust 0.
+     Karşılama ekranının görseli bilerek durum çubuğunun altına uzanır. */
+  .durum-zemini {
+    position: fixed;
+    z-index: 30;
+    inset: 0 0 auto 0;
+    height: var(--ust);
+    background: var(--kagit);
+    pointer-events: none;
+  }
+
   .bildirim {
     position: fixed;
     z-index: 80;

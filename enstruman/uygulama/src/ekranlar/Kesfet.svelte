@@ -248,8 +248,10 @@
 
   .tumu {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: 4px;
+    white-space: nowrap;
     min-height: 44px;
     color: var(--vurgu-yazi);
     font-size: 14px;
