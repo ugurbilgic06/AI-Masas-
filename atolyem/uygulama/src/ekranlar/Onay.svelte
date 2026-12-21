@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INGILIZCE, MARKA, t } from "../cekirdek/dil";
+  import { DIL, dilSec, INGILIZCE, MARKA, t } from "../cekirdek/dil";
   // İlk açılış: önce ne olduğu (tek ekran), sonra veri ve rıza (1.0 ile aynı metinler).
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -25,6 +25,11 @@
     <div class="foto">
       <img src={serbestFoto} alt="" draggable="false" />
       <span class="etk mono">{t("CANLI DERS · TÜRKÇE")}</span>
+      <!-- Dil ilk ekranda seçilir (Mirac 21 Ara 2026: ülkede başka dil konuşanlar da var). Seçim saklanır, uygulama yeniden yüklenir. -->
+      <div class="dil segment" role="radiogroup" aria-label="Dil · Language">
+        <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ secili: DIL === "tr" }} onclick={() => dilSec("tr")}>Türkçe</button>
+        <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ secili: DIL === "en" }} onclick={() => dilSec("en")}>English</button>
+      </div>
     </div>
     <section class="bas">
       <span class="marka">{MARKA}</span>
@@ -111,6 +116,19 @@
 
   .bas {
     padding: 20px var(--kenar) 18px;
+  }
+
+  .dil {
+    position: absolute;
+    top: calc(var(--ust) + 12px);
+    right: var(--kenar);
+    background: var(--kagit);
+  }
+
+  .dil button {
+    min-height: 40px;
+    padding: 0 11px;
+    font-size: 14px;
   }
 
   .marka {
