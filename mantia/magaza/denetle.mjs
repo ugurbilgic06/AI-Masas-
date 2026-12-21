@@ -37,6 +37,7 @@ for (const [dil, d] of Object.entries(y.diller)) {
   const alanlar = [["ad", 30], ["alt_baslik", 30], ["tanitim_metni", 170], ["anahtar_sozcukler", 100], ["aciklama", 4000], ["yenilikler", 4000], ["play_baslik", 30], ["play_kisa", 80], ["grup_adi", 30]];
   const sorun = [];
   for (const [alan, sinir] of alanlar) {
+    if (d.play === null && alan.startsWith("play_")) continue; // yalnız App Store sayfası (en-GB)
     const n = [...(d[alan] ?? "")].length;
     if (!n) sorun.push(`${alan} yok`);
     else if (n > sinir) sorun.push(`${alan} ${n}/${sinir}`);
