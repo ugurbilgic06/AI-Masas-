@@ -795,8 +795,8 @@ const EN_DESEN = {
   foto: (n) => `${n} ${n === 1 ? "photo" : "photos"} of the pattern:`,
 };
 
-// İngilizce tanıtım bağlantısı (/i/<kod>?dil=en): mağazaya yönlenmeyen ziyaret Willow sitesine gider.
-const WILLOW_SITE = "https://willow.vardan.systems/";
+// İngilizce tanıtım bağlantısı (/i/<kod>?dil=en): mağazaya yönlenmeyen ziyaret My Workshop sitesine (myworkshop.si) gider.
+const WILLOW_SITE = "https://myworkshop.si/";
 
 // ---------- ana giriş ----------
 const ana = {
@@ -912,7 +912,7 @@ async function baglanti(req, env, ctx, ham, say = true) {
     );
   const ayar = await merkez(env).ayarlar();
   // İngilizce uygulamadan paylaşılan bağlantı (?dil=en): App Store bağlantısı ülke sabitlemeden açılır; mağazaya
-  // yönlenmeyen ziyaret (bilgisayar, önizleme botu, mağaza kapalıyken) İngilizce Willow sitesine gider.
+  // yönlenmeyen ziyaret (bilgisayar, önizleme botu, mağaza kapalıyken) İngilizce My Workshop sitesine gider.
   const en = (new URL(req.url).searchParams.get("dil") || "").startsWith("en");
   const ios = en && +ayar.magaza_ios && !ayar.apple_pt ? `https://apps.apple.com/app/id${IOS_ID}` : magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
