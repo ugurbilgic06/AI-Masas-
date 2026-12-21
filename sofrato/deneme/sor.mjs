@@ -88,7 +88,7 @@ await bekle(600);
 
 console.log("Ana sayfa");
 kontrol("şef kartında Şefe sor düğmesi", (await sefeSor.count()) === 1);
-kontrol("kendi yemeğini pişirme yolu duruyor", (await page.getByRole("button", { name: /Kendi yemeğin/ }).count()) === 1);
+kontrol("kendi yemeğini pişirme yolu duruyor", (await page.getByRole("button", { name: /Kendi yemeğimi pişireceğim/ }).count()) === 1);
 await cek("ana-sayfa-sef");
 
 console.log("Sohbet ve öneriler");

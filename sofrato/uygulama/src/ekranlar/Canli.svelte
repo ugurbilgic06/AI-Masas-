@@ -178,7 +178,7 @@
           transition:fade={{ duration: gecis }}
         >
           <span class="altyazi-etiket">{sef.ad}</span>
-          <span>{d.altyazi}</span>
+          <span dir="auto">{d.altyazi}</span>
         </div>
       {/if}
     </div>

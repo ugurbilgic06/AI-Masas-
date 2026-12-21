@@ -110,10 +110,6 @@
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
-   "k": "Akşama ne pişirelim?",
-   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
-  },
-  {
    "k": "Alerjenler",
    "n": "ekran: ekranlar/Tarif.svelte"
   },
@@ -350,6 +346,10 @@
    "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
+   "k": "Bu akşam ne pişirelim?",
+   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
+  },
+  {
    "k": "Bu aramaya uyan tarif yok.",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
@@ -578,6 +578,10 @@
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
+   "k": "Canın ne çekiyor söyle, birlikte seçelim.",
+   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
+  },
+  {
    "k": "Davet ettiğin kişinin kodunu kullanamazsın.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -732,6 +736,10 @@
   {
    "k": "Dolabında ne var?",
    "n": "ekran: ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "Dolabında {0} malzeme var, ona göre önereyim.",
+   "n": "{0} = dolapSayisi · ekran: tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
    "k": "Dolabındaki malzemeler",
@@ -1207,7 +1215,7 @@
   },
   {
    "k": "Kapat",
-   "n": "ekran: tasarim/bilesenler/AdimFotosu.svelte, tasarim/bilesenler/Yaprak.svelte"
+   "n": "ekran: ekranlar/Sor.svelte, tasarim/bilesenler/AdimFotosu.svelte, tasarim/bilesenler/Yaprak.svelte"
   },
   {
    "k": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
@@ -1258,7 +1266,7 @@
    "n": "ekran: icerik/defter.ts"
   },
   {
-   "k": "Kendi yemeğin",
+   "k": "Kendi yemeğimi pişireceğim",
    "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
@@ -1438,16 +1446,12 @@
    "n": "ekran: icerik/malzemeler.ts"
   },
   {
-   "k": "Mikrofon açık",
-   "n": "ekran: ekranlar/Sor.svelte"
-  },
-  {
    "k": "Mikrofon izni olmadan şefle konuşulamaz. Telefonun ayarlarından Sofrato'ya mikrofon izni verip tekrar dene.",
    "n": "ekran: ders/sohbet.svelte.ts"
   },
   {
    "k": "Mikrofon kapalı",
-   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte"
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Mikrofon ses düzeyi",
@@ -1455,11 +1459,11 @@
   },
   {
    "k": "Mikrofonu aç",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Mikrofonu kapat",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte"
   },
   {
    "k": "Mikrofonun kapalı",
@@ -1498,24 +1502,12 @@
    "n": "ekran: ekranlar/DersSonu.svelte, paneller/DefterKaydiPaneli.svelte"
   },
   {
-   "k": "Ne canın çektiğini söyle, birlikte seçelim.",
-   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
-  },
-  {
-   "k": "Ne canın çektiğini söyle, birlikte seçelim. Dolabındaki {0} malzemeye de bakarım.",
-   "n": "{0} = dolapSayisi · ekran: tasarim/bilesenler/SefSahnesi.svelte"
-  },
-  {
    "k": "Ne canın çektiğini söyle. Örneğin: hafif bir akşam yemeği, elimde tavuk ve pirinç var ya da tatlı bir şey.",
    "n": "ekran: ekranlar/Sor.svelte"
   },
   {
    "k": "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Ne pişirdiğini söyle, şef yanında olsun.",
-   "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
    "k": "Neşeli genç şef",
@@ -2463,7 +2455,7 @@
   },
   {
    "k": "{0} dk",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk | {0} = tarif.sure_dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/DersSonu.svelte"
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/DersSonu.svelte"
   },
   {
    "k": "{0} dk bekleme",
@@ -2607,7 +2599,7 @@
   },
   {
    "k": "{0} tarifini yazıyorum",
-   "n": "{0} = sohbet.yaziyor · ekran: ekranlar/Sor.svelte"
+   "n": "{0} = yaziyor · ekran: ekranlar/Sor.svelte"
   },
   {
    "k": "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
