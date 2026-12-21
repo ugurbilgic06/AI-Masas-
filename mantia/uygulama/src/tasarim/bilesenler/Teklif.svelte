@@ -148,7 +148,7 @@
     <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Restore purchases")}</button>
   </div>
 
-  <p class="yasal">{magaza.yasalMetin()}</p>
+  <p class="yasal">{magaza.yasalMetin(dakikaMi)}</p>
   <div class="yasal baglar">
     <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Terms")}</button>
     <span aria-hidden="true">·</span>

@@ -65,7 +65,7 @@ if (listede("teklif")) {
       const liste = [paket("mantia_plus_aylik", "MONTHLY", "$6.99"), paket("mantia_plus_yillik", "ANNUAL", "$44.99", "$3.75"), paket("mantia_pro_aylik", "MONTHLY", "$14.99"), paket("mantia_pro_yillik", "ANNUAL", "$89.99", "$7.50")];
       const Purchases = {
         configure: async () => {},
-        getOfferings: async () => ({ current: { availablePackages: liste }, all: {} }),
+        getOfferings: async () => ({ current: { availablePackages: liste }, all: { dakika: { availablePackages: [paket("mantia_dk_15", "CUSTOM", "$3.99"), paket("mantia_dk_45", "CUSTOM", "$9.99")] } } }),
         purchasePackage: async () => { throw { userCancelled: true }; },
         restorePurchases: async () => ({}),
         getCustomerInfo: async () => ({}),
@@ -89,7 +89,11 @@ if (listede("teklif")) {
     await s4.evaluate(() => document.querySelector(".satin-al")?.parentElement?.lastElementChild?.scrollIntoView({ block: "end" }));
     await s4.waitForTimeout(400);
     await s4.screenshot({ path: `${CIKTI}/teklif-3.png` });
-    console.log("ok teklif-1, teklif-2, teklif-3");
+    // 4: dakika paketi paneli (tek seferlik alım; mağaza inceleme görseli).
+    await s4.evaluate(() => { window.__mantia.ui.panel = "dakika"; });
+    await s4.waitForTimeout(1200);
+    await s4.screenshot({ path: `${CIKTI}/teklif-dakika.png` });
+    console.log("ok teklif-1, teklif-2, teklif-3, teklif-dakika");
     await s4.close();
   } finally {
     await ayarla({ satis_acik: "0" });
