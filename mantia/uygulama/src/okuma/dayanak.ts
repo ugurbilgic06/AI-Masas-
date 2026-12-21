@@ -22,6 +22,17 @@ export type YorumBolumu = {
   sol?: boolean;
 };
 
+/** Yazılı yorum için sıra: önce asıl yorum, arkasından okuma sırasında sorulan konular (soruldukları sırayla). */
+export function konularaBol(bolumler: YorumBolumu[]): { konu: string | null; bolumler: YorumBolumu[] }[] {
+  const gruplar = new Map<string | null, YorumBolumu[]>([[null, []]]);
+  for (const b of bolumler) {
+    const g = gruplar.get(b.konu ?? null);
+    if (g) g.push(b);
+    else gruplar.set(b.konu ?? null, [b]);
+  }
+  return [...gruplar].map(([konu, x]) => ({ konu, bolumler: x })).filter((g) => g.bolumler.length);
+}
+
 export type HaritaNoktasi = Cisim | "asc" | "mc";
 
 const NOKTA: [RegExp, HaritaNoktasi][] = [

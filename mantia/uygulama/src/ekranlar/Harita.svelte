@@ -1,10 +1,10 @@
 <script lang="ts">
-  // Harita: kişinin doğum haritası dört bölümde. Batı (çark, büyük üçlü, gezegenler, açılar, element dengesi),
+  // Harita: kişinin doğum haritası dört bölümde. Batı (çark, yazılı portre, büyük üçlü, gezegenler, açılar, element dengesi),
   // Vedik (Ay burcu, nakşatra, lagna, daşalar), Çin (yıl burcu, BaZi dört sütun, gün ustası, element dengesi,
   // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
   import { t, yerel } from "../dil/dil";
-  import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { saatDakika } from "../cekirdek/yardimci";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
   import { CISIM_SEMBOL, CISIMLER, ELEMENT, GEZEGENLER, ISARET_SEMBOL, NITELIK, dereceDakika, isaretBul, type Cisim, type Element, type Isaret, type Nitelik } from "../gok/temel";
@@ -20,6 +20,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import HaritaCarki from "../tasarim/bilesenler/HaritaCarki.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import Portre from "../tasarim/bilesenler/Portre.svelte";
   import { haritaPaylasimi } from "../paylasim/icerik";
 
   type Bolum = "bati" | "vedik" | "cin" | "diger";
@@ -142,6 +143,8 @@
             <p class="kucuk-not orta">{t("Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.")}</p>
           {/if}
         </section>
+
+        {#if !ucretliKapali()}<Portre />{/if}
 
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Your Big Three")}</h2></div>

@@ -8,6 +8,8 @@ export type KartIcerigi = {
   ust: string;
   /** Büyük başlık (kartlar, altıgram, burç, kişiler...). */
   baslik: string;
+  /** Başlığın yerine büyük ve italik yazılan söz (rehberin kapanış sözü, portrenin imza cümlesi). */
+  soz?: string;
   /** Başlığın altında italik satır (kişinin sorusu, uyum özeti...). */
   alt?: string;
   /** Gövde metni (rehberin özeti, günün yorumu). */
@@ -99,7 +101,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const yazi = renk("--gok-yazi", "#fbf4e5");
   const ikincil = renk("--gok-ikincil", "#cbd0e0");
   const soluk = renk("--gok-soluk", "#b1b9d0");
-  const tumu = [k.ust, k.baslik, k.alt ?? "", k.metin ?? "", ...(k.etiketler ?? []), "Mantia mantia.vardan.systems"].join(" ");
+  const tumu = [k.ust, k.baslik, k.soz ?? "", k.alt ?? "", k.metin ?? "", ...(k.etiketler ?? []), "Mantia mantia.vardan.systems"].join(" ");
   try {
     await Promise.all([
       document.fonts.load(`460 72px ${baslikF}`, "Mantia"),
@@ -184,15 +186,18 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   x.textAlign = "center";
   const ORTA = G / 2;
   const ustYazi = k.ust.toLocaleUpperCase();
-  let baslikBoyu = 100;
+  // Söz başlıktan uzundur: daha küçük, italik ve en çok altı satır.
+  const baslikYazi = k.soz?.trim() || k.baslik;
+  const [boylar, enCok, bicim, sikilik] = k.soz?.trim() ? ([[84, 74, 64, 56], 6, "italic 450", 1.28] as const) : ([[100, 86, 72], 3, "600", 1.12] as const);
+  let baslikBoyu: number = boylar[0];
   let baslikSatir: string[] = [];
-  for (const boy of [100, 86, 72]) {
+  for (const boy of boylar) {
     baslikBoyu = boy;
-    x.font = `600 ${boy}px ${baslikF}`;
-    baslikSatir = satirla(x, k.baslik, GENIS);
-    if (baslikSatir.length <= 3) break;
+    x.font = `${bicim} ${boy}px ${baslikF}`;
+    baslikSatir = satirla(x, baslikYazi, GENIS);
+    if (baslikSatir.length <= enCok) break;
   }
-  baslikSatir = kirp(x, baslikSatir, 3, GENIS);
+  baslikSatir = kirp(x, baslikSatir, enCok, GENIS);
   x.font = `italic 400 48px ${baslikF}`;
   const altSatir = k.alt ? kirp(x, satirla(x, k.alt, GENIS - 40), 3, GENIS - 40) : [];
 
@@ -209,7 +214,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
 
   const ALT_SINIR = 1640 - (etiketSirasi.length ? etiketSirasi.length * 78 + 30 : 0);
   const UST_SINIR = 300;
-  const baslikSatirAraligi = Math.round(baslikBoyu * 1.12);
+  const baslikSatirAraligi = Math.round(baslikBoyu * sikilik);
   x.font = `400 42px ${govdeF}`;
   const METIN_ARALIK = 64;
   const tumMetin = k.metin ? satirla(x, k.metin, GENIS) : [];
@@ -282,7 +287,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
 
   // Başlık.
   x.fillStyle = yazi;
-  x.font = `600 ${baslikBoyu}px ${baslikF}`;
+  x.font = `${bicim} ${baslikBoyu}px ${baslikF}`;
   for (const s of baslikSatir) {
     y += baslikSatirAraligi;
     x.fillText(s, ORTA, y - Math.round(baslikBoyu * 0.22));

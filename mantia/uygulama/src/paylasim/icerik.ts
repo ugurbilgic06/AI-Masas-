@@ -3,6 +3,7 @@
 // okumanın kendisi paylaşılır, kişinin özel sorusu değil.
 
 import { t, yerel } from "../dil/dil";
+import type { YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
 import { kartAdi } from "../okuma/tarot";
 import { hikayeKarti, type KartIcerigi } from "./kart";
@@ -25,12 +26,31 @@ export type OkumaOzu = {
   kartlar?: { kart: string; ters: boolean }[];
   cizgiler?: number[];
   semboller?: { ad: string }[];
+  /** Rehberin bölüm bölüm anlattığı yorum (el, harita, sayılar): kapanış sözü kartın başına geçer. */
+  bolumler?: YorumBolumu[];
   /** Okumanın son karesi (data: adresi); yalnız kameralı okumalarda. */
   foto?: string | null;
 };
 
-/** Okuma kartı: kartlar, altıgram ya da sembollerin adı başlıkta, rehberin özeti gövdede. */
+/**
+ * Okuma kartı: kartlar, altıgram ya da sembollerin adı başlıkta, rehberin özeti gövdede. Bölüm bölüm anlatılan yorumda
+ * başlığın yerinde rehberin kapanış sözü, etiketlerde bölümlerin başlıkları durur (kişinin okuma sırasında sordukları girmez).
+ */
 export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
+  const asil = (o.bolumler ?? []).filter((b) => !b.konu);
+  const soz = asil.filter((b) => b.tip === "son").at(-1)?.metin;
+  if (asil.length)
+    return hazirla(
+      {
+        ust: t("{0} · {1}", o.turAd, gunAy(o.zaman)),
+        baslik: o.turAd,
+        soz,
+        metin: (o.ozet ?? (soz ? "" : asil[0].metin)).trim() || undefined,
+        etiketler: asil.flatMap((b) => (b.tip === "parca" && b.baslik ? [b.baslik] : [])).slice(-5),
+      },
+      o.tur,
+      `${soz ? t("{0}: {1}", o.turAd, soz) : o.turAd}\n${t("Read live with my AI guide on Mantia.")}`,
+    );
   const ag = o.cizgiler?.length === 6 ? altigram(o.cizgiler as Cizgi[]) : null;
   const kartlar = (o.kartlar ?? []).map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : ""));
   const semboller = (o.semboller ?? []).map((s) => s.ad.trim()).filter(Boolean);
@@ -104,5 +124,20 @@ export function haritaPaylasimi(o: { gunes: string; ay: string; yukselen: string
     },
     "chart",
     `${uclu.join(" · ")}\n${t("My birth chart on Mantia.")}`,
+  );
+}
+
+/** Yazılı portrenin kartı: kişinin kendi ağzından imza cümlesi, altında portrenin başlığı; büyük üçlü etiketlerde. */
+export function portrePaylasimi(o: { baslik: string; imza: string; gunes: string; ay: string; yukselen: string | null }): Promise<Paylasim> {
+  return hazirla(
+    {
+      ust: t("My birth chart"),
+      baslik: o.baslik,
+      soz: o.imza,
+      alt: o.baslik,
+      etiketler: [t("{0} Sun", o.gunes), t("{0} Moon", o.ay), ...(o.yukselen ? [t("{0} Rising", o.yukselen)] : [])],
+    },
+    "portrait",
+    `${o.imza}\n${t("My birth chart on Mantia.")}`,
   );
 }

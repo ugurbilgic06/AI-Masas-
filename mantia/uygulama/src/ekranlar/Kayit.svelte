@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti, kartlar, altıgram, semboller ve kişinin notu.
+  // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti ve yorumunun yazısı, kartlar, altıgram, semboller ve
+  // kişinin notu.
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
   import { t, yerel } from "../dil/dil";
   import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
@@ -11,6 +12,7 @@
   import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
   import { okumaPaylasimi } from "../paylasim/icerik";
 
   const k = $derived(defter().find((x) => x.id === ui.kayitId) ?? null);
@@ -53,7 +55,7 @@
   }
 
   // Paylaşım kartı: okumanın özü (kartlar, altıgram, semboller, özet, son kare). Kişinin kendi notları paylaşılmaz.
-  const paylasilir = $derived(!!k && k.tur !== "not" && !!(k.ozet || k.kartlar?.length || k.semboller?.length || ag));
+  const paylasilir = $derived(!!k && k.tur !== "not" && !!(k.ozet || k.kartlar?.length || k.semboller?.length || k.bolumler?.length || ag));
   function kartHazirla() {
     if (!k) return Promise.resolve(null);
     return okumaPaylasimi({
@@ -64,6 +66,7 @@
       kartlar: k.kartlar,
       cizgiler: k.cizgiler,
       semboller: k.semboller,
+      bolumler: k.bolumler,
       foto,
     });
   }
@@ -114,7 +117,12 @@
         </section>
       {/if}
 
-      {#if k.semboller?.length}
+      {#if k.bolumler?.length}
+        <section class="bolum kucuk-bolum okunan">
+          <h2 class="etiket-baslik">{t("Your reading")}</h2>
+          <YorumMetni tur={k.tur} bolumler={k.bolumler} />
+        </section>
+      {:else if k.semboller?.length}
         <section class="bolum kucuk-bolum">
           <h2 class="etiket-baslik">{t("Symbols")}</h2>
           <ul class="satirlar yuzey">
@@ -199,6 +207,10 @@
   font-weight: 720;
   letter-spacing: 0.105em;
   text-transform: uppercase;
+}
+
+.okunan :global(.yorum-metni) {
+  margin-top: 0;
 }
 
 .niyet {

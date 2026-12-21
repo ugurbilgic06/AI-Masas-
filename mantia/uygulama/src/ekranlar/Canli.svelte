@@ -334,7 +334,7 @@
             <Simge ad="yakin" boyut={24} kalinlik={1.9} />
             <span>{t("Closer look")}</span>
           </button>
-        {:else}
+        {:else if !d.ozet}
           <button class="kumanda-dugme" disabled={d.hal === "bitti"} onclick={() => d.kameraAc()}>
             <Simge ad="kamera" boyut={24} kalinlik={1.9} />
             <span>{t("Show something")}</span>
@@ -451,7 +451,9 @@ video.gizli {
   content: none;
 }
 
+/* Yıldızlar çizimin altında kalır. */
 .cizim {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 0;

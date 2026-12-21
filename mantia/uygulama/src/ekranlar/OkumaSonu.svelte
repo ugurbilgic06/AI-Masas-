@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Okuma sonu: rehberin özeti, bulunan semboller, kartlar ya da altıgram; deftere not; süre bittiyse plan teklifi.
+  // Okuma sonu: rehberin özeti ve anlattığı yorumun yazısı, bulunan semboller, kartlar ya da altıgram; deftere not; süre
+  // bittiyse plan teklifi.
   import { t } from "../dil/dil";
   import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
   import { saatDakika, tarihYaz } from "../cekirdek/yardimci";
@@ -13,6 +14,7 @@
   import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
 
   const s = okuma.sonuc as Sonuc;
   const tur = ui.tur;
@@ -64,8 +66,8 @@
     notKaydedildi = true;
   }
 
-  // Paylaşım: rehberin özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın son karesi.
-  const paylasilir = !engel && !!(s.ozet || s.sonNot || s.kartlar.length || s.semboller.length || ag);
+  // Paylaşım: rehberin kapanış sözü ve özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın son karesi.
+  const paylasilir = !engel && !!(s.ozet || s.sonNot || s.kartlar.length || s.semboller.length || s.bolumler.length || ag);
   const bitisAni = Date.now();
   const kartHazirla = () =>
     okumaPaylasimi({
@@ -76,6 +78,7 @@
       kartlar: s.kartlar,
       cizgiler: s.cizgiler,
       semboller: s.semboller,
+      bolumler: s.bolumler,
       foto: tur?.kamera ? s.kare : null,
     });
 </script>
@@ -127,9 +130,11 @@
       </figure>
     {/if}
 
-    {#if s.semboller.length}
+    {#if s.bolumler.length && tur}
+      <YorumMetni tur={tur.id} bolumler={s.bolumler} kisa />
+    {:else if s.semboller.length}
       <section class="bolum">
-        <h2 class="h3">{tur?.id === "cay" ? t("In your leaves") : t("In your cup")}</h2>
+        <h2 class="h3">{tur?.id === "cay" ? t("In your leaves") : tur?.id === "el" ? t("In your palm") : t("In your cup")}</h2>
         <ul class="semboller">
           {#each s.semboller as x, i (i)}
             <li>

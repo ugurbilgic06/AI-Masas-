@@ -84,6 +84,8 @@
     inset 0 1px 0 rgb(255 255 255 / 40%);
   --alt-golge: 0 -4px 18px rgb(65 46 22 / 5%);
   --secim-golge: 0 2px 5px rgb(68 48 25 / 9%);
+  /* Kısaltılmış yazının sonu: maske, iki görünümde aynı. */
+  --solma: linear-gradient(180deg, #000 55%, transparent 100%);
 
   /* Gökyüzü ve kamera: iki temada da karanlık, aynı renk uzayı. */
   --gok: #0b1020;

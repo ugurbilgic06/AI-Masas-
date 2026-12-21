@@ -105,6 +105,8 @@ const ZAMAN_UYANDIR_MS = 600;
 /** Telefonda çalışan zamanlayıcı. bitis: bitiş anı (ms), sn: toplam süre. */
 export type Zamanlayici = { id: number; etiket: string; bitis: number; sn: number; bekle: boolean };
 const ALTYAZI_UZUNLUK = 170;
+/** Rehber yorumunu anlatırken altyazı kısa durur: avucun fotoğrafı, çark ve sayılar görünsün. */
+const ALTYAZI_KISA = 105;
 /** Haritanın, günün göğünün ve yılın özeti sunucuya en çok bu kadar harfle gider (sunucunun sınırıyla aynı). */
 const BAGLAM_BOYU = 3400;
 /** Bir okumada saklanan yorum bölümü (devamlarla birlikte). */
@@ -749,7 +751,7 @@ export class Okuma {
       this.yeniYanit = false;
     }
     this.tamAltyazi += d;
-    this.altyazi = altyaziKirp(this.tamAltyazi);
+    this.altyazi = altyaziKirp(this.tamAltyazi, this.yorumHali ? ALTYAZI_KISA : ALTYAZI_UZUNLUK);
   }
 
   private altyaziSil(ms: number) {
