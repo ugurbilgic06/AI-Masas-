@@ -40,6 +40,13 @@ const sahte = http.createServer((req, res) => {
     res.end(JSON.stringify(KAYIT.slice(-400)));
     return;
   }
+  // /kayit?bas=N: N'inci satırdan sonrası ve toplam (hafıza denemesi her bağlantının satırlarını ayırır)
+  const kb = req.url.match(/^\/kayit\?bas=(\d+)/);
+  if (kb) {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ n: KAYIT.length, satirlar: KAYIT.slice(+kb[1]) }));
+    return;
+  }
   res.writeHead(404);
   res.end();
 });
@@ -57,6 +64,7 @@ function oturum(ws) {
   let sessizZ = null;
   let yanitta = false;
   let n = 0;
+  let sonArac = false; // son öğe araç çıktısıysa (ör. "beni unut"), sıradaki yanıt araçsız bir onay olur
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   gonder({ type: "session.created", session: { id: "sahte" } });
   gonder({ type: "openrouter.session.started" });
@@ -90,17 +98,37 @@ function oturum(ws) {
     try { x = JSON.parse(veri.toString()); } catch { return; }
     say[x.type] = (say[x.type] || 0) + 1;
     if (x.type === "session.update") {
-      log("session.update", { talimat_uzunluk: (x.session.instructions || "").length, araclar: (x.session.tools || []).map((t) => t.name), bas: (x.session.instructions || "").slice(0, 60) });
+      const ins = x.session.instructions || "";
+      const hi = ins.search(/\n(Hafıza|Memory) \(/);
+      log("session.update", {
+        talimat_uzunluk: ins.length,
+        araclar: (x.session.tools || []).map((t) => t.name),
+        bas: ins.slice(0, 60),
+        hafiza: hi >= 0,
+        yarim: /Yarım kalan prova:|Interrupted practice:/.test(ins),
+        son_karne: /Son karne:|Last report card:/.test(ins),
+        hedef: /Kullanıcının söylediği hedef|Goal the user mentioned/.test(ins),
+        hafiza_metin: hi >= 0 ? ins.slice(hi + 1, hi + 1 + 900) : "",
+      });
       gonder({ type: "session.updated", session: {} });
     } else if (x.type === "conversation.item.create") {
       const c = x.item && x.item.content && x.item.content[0];
       if (c && c.type === "input_text") {
         sonMetin = c.text;
-        log("metin", c.text.slice(0, 90));
-      } else if (x.item && x.item.type === "function_call_output") log("arac_cikti", x.item.output);
+        sonArac = false;
+        log("metin", c.text.slice(0, 200));
+      } else if (x.item && x.item.type === "function_call_output") {
+        sonArac = true;
+        log("arac_cikti", x.item.output);
+      }
     } else if (x.type === "response.create") {
       const m = sonMetin;
-      if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt." } });
+      if (sonArac) {
+        sonArac = false;
+        yanit("Tamam, bu telefondaki hafızamı sildim.");
+      } else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
+      else if (/beni yine hatırla|remember me again/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: true } });
+      else if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt.", hedef: "Ocak başında iş görüşmesi" } });
       else if (/Nasıl görünüyorum|How do I look/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
       else if (/sessiz|quiet/i.test(m)) yanit("Hazır olduğunda devam edebilirsin.");
       else yanit("Merhaba! Telefonu göz hizasına koy ve biraz geri dur. İlk soru: bize kendinden bahseder misin?");

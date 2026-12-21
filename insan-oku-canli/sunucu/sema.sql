@@ -1,4 +1,5 @@
--- İnsan Oku canlı hoca D1 şeması. Görüntü, ses ya da konuşma metni saklanmaz.
+-- İnsan Oku canlı hoca D1 şeması. Görüntü, ses ya da kullanıcının sözleri saklanmaz.
+-- Koçun hafızası (0.3.0): karne, söylenen hedef ve yarım provada koçun son sözleri 'hafiza' tablosunda.
 CREATE TABLE IF NOT EXISTS kayit (zaman INTEGER NOT NULL, tur TEXT NOT NULL, veri TEXT);
 CREATE INDEX IF NOT EXISTS kayit_tur_zaman ON kayit (tur, zaman);
 CREATE TABLE IF NOT EXISTS oturum (
@@ -38,3 +39,11 @@ CREATE TABLE IF NOT EXISTS ek_paket (rc_id TEXT PRIMARY KEY, uye TEXT, urun TEXT
 CREATE INDEX IF NOT EXISTS ek_paket_uye ON ek_paket (uye);
 -- Günlük kullanım, havuza göre (ucretsiz, pro_aylik, pro_yillik, ultra_aylik, ultra_yillik, ek)
 CREATE TABLE IF NOT EXISTS gunluk_havuz (gun TEXT NOT NULL, havuz TEXT NOT NULL, sn INTEGER DEFAULT 0, PRIMARY KEY (gun, havuz));
+-- 0.3.0: Koçun hafızası (Mirac 21 Ara 2026 kartı). Bir satır bir prova. kim: hex16("hafiza|" + cihaz kimliği).
+-- karne: JSON {ozet, iyi[], gelistir[], alistirma}, 180 gün; en çok son 10 prova. hedef: kullanıcının söylediği çalışma hedefi.
+-- iz: yarım kalan provada koçun son sözleri ve ekran notları (JSON [{m, e?}]), iz_bitis'te (30 dk) silinir. parca: son bağlantının başı.
+CREATE TABLE IF NOT EXISTS hafiza (kim TEXT NOT NULL, zaman INTEGER NOT NULL, son INTEGER, parca INTEGER, dil TEXT, senaryo TEXT, sure_sn INTEGER DEFAULT 0, karne TEXT, hedef TEXT, iz TEXT, iz_bitis INTEGER, PRIMARY KEY (kim, zaman));
+CREATE INDEX IF NOT EXISTS hafiza_zaman ON hafiza (zaman);
+CREATE INDEX IF NOT EXISTS hafiza_iz_bitis ON hafiza (iz_bitis);
+-- "Beni unut" diyen telefonlar: hafıza tutulmaz (400 gün).
+CREATE TABLE IF NOT EXISTS hafiza_kapali (kim TEXT PRIMARY KEY, zaman INTEGER);

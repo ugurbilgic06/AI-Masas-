@@ -19,7 +19,7 @@ yarın 1-2 kişiyle denerim" dedi. Mağazaya gönderim ve satış açma ayrıca 
   - `Oturum` (Durable Object): tek prova; telefon WebSocket'i ile OpenRouter Realtime arasında aktarım.
   - `Deneme` (Durable Object): sunucu içinden gerçek modelle uçtan uca öz deneme (alarm ile).
   - Cron her dakika: D1 `kayit` tablosundaki `tur='iste'` işlerini yürütür (aşağıda).
-- `sunucu/sema.sql`: D1 şeması (`insanoku-canli-db`). Görüntü, ses ya da konuşma metni saklanmaz.
+- `sunucu/sema.sql`: D1 şeması (`insanoku-canli-db`). Görüntü, ses ya da kullanıcının sözleri saklanmaz; koçun hafızası `hafiza` tablosunda.
 - `web/`: deneme sayfası (aynı kod uygulamanın web katmanına girecek). Worker bu dosyaları depodan,
   ayarlardaki `web_surum` commit'inden okur (boşsa dal).
 - `deneme/`: yerel deneme (wrangler dev + sahte OpenRouter + sahte RevenueCat).
@@ -54,6 +54,30 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   inceleme süresince `NZ` bırakılıp onaydan sonra `NZ,US`'ye dönülmesi Mirac'a sorulur.
 - D1: `hesap`, `donem`, `ek_paket`, `gunluk_havuz`; `oturum.hesap` (hesabın kısa özeti). Canlı veritabanına
   `sunucu/goc-uygulama.sql` bir kez uygulanır.
+
+## Koçun hafızası ve kaldığı yerden devam (sunucu 0.3.0)
+
+Mirac 21 Ara 2026 11.49 Amsterdam kartta "Evet, sunucuda kur" seçti (Gemini Live kullanan her uygulamada
+kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: hepsi sunucuda.
+
+- D1 `hafiza` (bir satır bir prova; anahtar `kim` = `hex16("hafiza|" + cihaz)`): `karne` (özet, iyi, geliştir,
+  alıştırma), `hedef` (kullanıcı söylediyse, karne aracının isteğe bağlı alanı), `iz` (yarım provada koçun son
+  6 sözü ve ekran notları, 30 dk), `sure_sn`, `parca` (son bağlantının başı). Karne 180 gün, en çok son 10 prova.
+  `hafiza_kapali`: "beni unut" diyen telefonlar (400 gün). Canlı veritabanına `sunucu/goc-hafiza.sql` bir kez uygulanır.
+- Prova başında talimatın sonuna "Hafıza" bölümü eklenir (son karne, önceki iki karnenin geliştirilecekleri, hedef).
+  Açılış `KOMUT.ilkHafiza` ile geçen seferi tek cümleyle hatırlatır.
+- Yarım kalan prova: karnesiz biten ya da kopan provanın izi 30 dk durur. Yeniden bağlanma (`devam=1`) ve 30 dk içinde
+  aynı senaryoyla yeni prova bu izi alır; ikincisinde açılış `KOMUT.donus` ("kaldığınız yeri hatırlat, oradan sür").
+  Dönülen prova aynı kaydı sürdürür (tek kayıt). Başka senaryo izi kullanmaz.
+- "Beni unut": `hafiza` aracı (`hatirla=false`) bu telefonun hafızasını siler ve kaydı kapatır; `hatirla=true` açar.
+  Araç çıktısından sonra sunucu `response.create` gönderir (koç sonucu söyler).
+- Hafıza okunamazsa ya da tablo yoksa koç hafızasız çalışır; hafıza yazımı dakika yazımından ayrı yığındadır.
+- `/api/hafiza?cihaz=..` (GET: karneli provalar) ve `POST /api/hafiza {cihaz, islem: sil|kapat|ac}`: 1.2.1'deki
+  "Gelişimin" ekranı ve "Hafızamı sil" düğmesi için.
+- Temizlik: her dakika süresi geçen iz silinir; saatte bir (dakika 11) 180 günü geçen karne, izi bitmiş karnesiz
+  kayıt ve 400 günü geçen "beni unut" işareti.
+- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (38 kontrol).
+- Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi; insanoku.com gizlilik sayfasına kısa cümle.
 
 ## Uygulama sayfası ve köprü (web 0.2.1, 0.2.2 eklemeleri)
 
