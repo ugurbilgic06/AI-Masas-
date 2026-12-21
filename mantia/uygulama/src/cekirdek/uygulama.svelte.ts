@@ -2,13 +2,13 @@
 // Ekranlar buradaki durumu okur ve eylemleri çağırır.
 
 import { MediaQuery } from "svelte/reactivity";
-import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
+import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
 import { durumGetir, gunlukGetir, ilkDurum, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
 import { bekle, rastgeleId } from "./yardimci";
-import { Okuma, type Kart, type Sonuc } from "../okuma/motor.svelte";
+import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
 import type { Cizgi } from "../okuma/iching";
 import { haritaOzeti, kisiHesapla, type KisiHaritasi } from "../gok/kisi";
@@ -46,6 +46,9 @@ export const okuma = $state({
   sonuc: null as Sonuc | null,
   /** Bu okumanın deftere yazılan kaydı. */
   defterId: null as string | null,
+  /** Son okumanın kimliği (devam kaydı bununla eşleşir) ve rehberi. */
+  kimlik: null as string | null,
+  rehberId: null as string | null,
 });
 
 /** "Bildir" için rehberin son ekran notları (yalnız bellekte). */
@@ -81,9 +84,9 @@ export function servisMesaji(): string | null {
 // ---------- görünüm ----------
 const sistemKoyu = new MediaQuery("(prefers-color-scheme: dark)", true);
 
-/** Koyu (gece) görünüm mü: varsayılan koyu; "sistem"de telefonun ayarı izlenir. */
+/** Koyu (gece) görünüm mü: varsayılan "sistem", telefonun gündüz/gece ayarı izlenir (Uğur 21 Ara: hep gece açılmasın). */
 export function geceMi(): boolean {
-  const g = kayit.ayar.gorunum ?? "koyu";
+  const g = kayit.ayar.gorunum ?? "sistem";
   return g === "koyu" || (g === "sistem" && sistemKoyu.current);
 }
 
@@ -230,19 +233,26 @@ function okumaBaglami(): string {
   return parcalar.filter(Boolean).join("\n");
 }
 
-export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: Kart[]; atilan?: Cizgi[] };
+export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: Kart[]; atilan?: Cizgi[]; devam?: DevamKaydi };
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   if (okuma.etkin) return;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
     okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [] };
+    // Devam denemesiyse dakika alınınca aynı okuma sürdürülebilsin.
+    okuma.kimlik = s.devam?.kimlik ?? null;
+    okuma.rehberId = s.devam?.rehber ?? null;
     ui.tur = tur;
     return git("son");
   }
   kayit.son_tur = tur.id;
   kaydet();
-  const o = new Okuma(tur, {
+  // Devam eden okuma önceki kimliğini ve defter kaydını taşır.
+  const d = s.devam;
+  const kimlik = d?.kimlik ?? rastgeleId();
+  let defterId = d?.defterId;
+  const o: Okuma = new Okuma(tur, {
     cihaz: kayit.cihaz,
     ayar: kayit.ayar,
     kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 180,
@@ -251,8 +261,42 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     acilim: s.acilim,
     cekilen: s.cekilen,
     atilan: s.atilan,
+    rehber: d?.rehber,
+    devam: d
+      ? {
+          iz: d.iz,
+          semboller: d.semboller as Sembol[],
+          kartlar: d.kartlar as Kart[],
+          cizgiler: d.cizgiler as Cizgi[],
+          ozet: d.ozet,
+          zaman: d.zaman,
+          dk: d.dk,
+          araDk: (Date.now() - d.t) / 60000,
+        }
+      : undefined,
+    devamYaz: (x) => {
+      kayit.devam = {
+        kimlik,
+        tur: tur.id,
+        rehber: o.rehberId,
+        niyet: s.niyet,
+        ...(s.acilim ? { acilim: s.acilim } : {}),
+        ...(s.cekilen?.length ? { cekilen: s.cekilen } : {}),
+        ...(s.atilan?.length ? { atilan: s.atilan } : {}),
+        ...x,
+        ...(defterId ? { defterId } : {}),
+        t: Date.now(),
+      };
+      kaydet();
+    },
     kaydet,
-    bitti: okumaBitti,
+    bitti: (sonuc) => {
+      defterId = okumaBitti(sonuc, defterId);
+      if (kayit.devam?.kimlik === kimlik && defterId) {
+        kayit.devam.defterId = defterId;
+        kaydet();
+      }
+    },
     notEkle: (metin) => {
       sonNotlar.push({ t: Date.now(), metin });
       if (sonNotlar.length > 10) sonNotlar.shift();
@@ -261,26 +305,78 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   o.sesiAc();
   okuma.sonuc = null;
   okuma.defterId = null;
+  okuma.kimlik = kimlik;
+  okuma.rehberId = o.rehberId;
   okuma.etkin = o;
   ui.tur = tur;
   git("okuma");
 }
 
-function okumaBitti(s: Sonuc) {
+/** Okuma bitti: deftere yazılır (devam eden okumada önceki kayıt güncellenir). Defter kaydının kimliğini döndürür. */
+function okumaBitti(s: Sonuc, oncekiKayit?: string): string | undefined {
   const tur = okuma.etkin?.tur ?? ui.tur;
   const o = okuma.etkin;
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
-  okuma.defterId = tur && (s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.sureDk >= 2) ? defterEkle(tur.id, s) : null;
+  const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.sureDk >= 2);
+  if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
+  else okuma.defterId = tur && icerik ? defterEkle(tur.id, s) : null;
   okuma.sonuc = s;
   git("son");
   window.setTimeout(() => void durumYenile(), 1500);
+  return okuma.defterId ?? oncekiKayit;
+}
+
+// ---------- kaldığın yerden devam ----------
+/** Yarıda kalan okuma bu kadar süre sürdürülebilir. */
+export const DEVAM_MS = 30 * 60_000;
+
+/** Sürdürülebilecek yarım okuma (okuma sürerken ya da süresi geçtiyse yok). */
+export function devamKaydi(): DevamKaydi | null {
+  const d = kayit.devam;
+  if (!d || okuma.etkin) return null;
+  return Date.now() - d.t <= DEVAM_MS ? d : null;
+}
+
+/** Kaldığın yerden devam: dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
+export function okumayaDevam() {
+  const d = devamKaydi();
+  if (!d) {
+    devamiBirak();
+    bildir(t("That reading can't be continued anymore. Start a new one anytime."), 4500);
+    return;
+  }
+  okumaBaslat(turBul(d.tur), { niyet: d.niyet, acilim: d.acilim, cekilen: d.cekilen as Kart[] | undefined, atilan: d.atilan as Cizgi[] | undefined, devam: d });
+}
+
+/** Yarım okumanın kaydını siler (kullanıcı vazgeçti ya da süresi geçti). */
+export function devamiBirak() {
+  if (!kayit.devam) return;
+  delete kayit.devam;
+  kaydet();
 }
 
 // ---------- defter ----------
 export const defter = (): DefterKaydi[] => kayit.defter ?? [];
 const EN_COK_KAYIT = 300;
+
+/** Devam eden okumanın defter kaydı: bulunanlar ve süre yenilenir, yeni özet ve fotoğraf eskisinin yerine geçer. */
+function defterGuncelle(id: string, s: Sonuc): string {
+  const k = defter().find((x) => x.id === id);
+  if (!k) return id;
+  k.dk = Math.max(k.dk ?? 0, s.sureDk);
+  if (s.ozet) k.ozet = s.ozet;
+  if (s.semboller.length) k.semboller = s.semboller;
+  if (s.kartlar.length) k.kartlar = s.kartlar;
+  if (s.cizgiler.length) k.cizgiler = s.cizgiler;
+  if (s.kare) {
+    kareYaz(k.id, s.kare);
+    k.foto = true;
+  }
+  kaydet();
+  return id;
+}
 
 export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string): string {
   const k: DefterKaydi = {
@@ -384,6 +480,8 @@ export async function baslat() {
     if (ek.ekran === "bugun") git("bugun");
   });
   document.addEventListener("visibilitychange", () => okuma.etkin?.gorunurluk(document.hidden));
+  // Süresi geçen yarım okuma kaydı silinir.
+  if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
   if (kayit.onay && !profilVar()) ui.ekran = "kurulum";
   await durumYenile();
   ui.yuklendi = true;

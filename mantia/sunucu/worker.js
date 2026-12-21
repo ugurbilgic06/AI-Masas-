@@ -276,6 +276,8 @@ function talimat(o, devam, ek = {}) {
   const dil = o.dil !== "en" && DILLER[o.dil] ? DILLER[o.dil] : "";
   let son = "";
   if (devam && ek.uyandi) son = `The person put you on hold for the "${ek.uyandi}" timer and it has just ended. Don't greet them: say in one sentence that it's time and carry on (for example, ask them to show the cup).`;
+  else if (devam && Number.isFinite(ek.dondu))
+    son = `The person stepped away from this reading ${ek.dondu < 1 ? "a moment" : ek.dondu === 1 ? "a minute" : `${ek.dondu} minutes`} ago and has come back to continue it. Don't introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you were, and carry on.`;
   else if (devam && ek.yenileme) son = "The connection was refreshed in the background; the person didn't notice and the reading continues. Don't greet, introduce yourself or summarize; carry on naturally when they speak.";
   else if (devam) son = "This session continues after a short pause or a reconnection. Don't greet them; carry on from where you were when they speak.";
   if (devam && o.bitti) son += " You already saved this reading with finish_reading; answer follow-up questions briefly and only call finish_reading again if the reading changed a lot.";
@@ -1387,6 +1389,9 @@ export class Oturum extends DurableObject {
       heksagram: /^Hexagram \d{1,2} /.test(heksagram) ? heksagram : "",
       cizgiler,
       semboller: tekSatir(q.get("semboller"), 400),
+      // Yeniden bağlanan ya da kaldığı yerden devam eden okumanın kısa izi (rehberin sözleri ve olaylar; telefondan gelir, saklanmaz).
+      ozet: q.get("devam") === "1" ? kes(q.get("ozet"), 2000) : "",
+      dondu: q.get("devam") === "1" && /^\d{1,3}$/.test(q.get("dondu") || "") ? Math.min(60, Number(q.get("dondu"))) : null,
       bitti: q.get("bitti") === "1",
       uyandi: temizEtiket(q.get("uyandi"), 40),
       zaman: temizEtiket(q.get("zaman"), 200),
@@ -1496,16 +1501,24 @@ export class Oturum extends DurableObject {
       s.gecmis.push({ kim, metin: t.slice(0, 260) });
       if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
     };
-    /** En yeni en çok 12 satır, ~1400 karakter: rehberin sözleri tırnak içinde, uygulama olayları düz. */
+    /** En yeni en çok 12 satır, ~1400 karakter: rehberin sözleri tırnak içinde, uygulama olayları düz. Bağlanırken
+     * telefondan gelen iz (önceki bağlantılar) varsa sonundan en çok ~700 karakteri başa eklenir. */
     const ozetYaz = () => {
       const satirlar = [];
       let boy = 0;
+      const onceki = o.ozet ? o.ozet.split("\n").filter(Boolean) : [];
       for (let i = s.gecmis.length - 1; i >= 0 && satirlar.length < 12; i--) {
         const g = s.gecmis[i];
         const satir = g.kim === "rehber" ? `- Guide: "${g.metin}"` : `- ${g.metin}`;
         if (boy + satir.length > 1400) break;
         satirlar.unshift(satir);
         boy += satir.length + 1;
+      }
+      let ek = 0;
+      for (let i = onceki.length - 1; i >= 0 && satirlar.length < 18; i--) {
+        if (ek + onceki[i].length > 700) break;
+        satirlar.unshift(onceki[i]);
+        ek += onceki[i].length + 1;
       }
       return satirlar.join("\n");
     };
@@ -1546,6 +1559,7 @@ export class Oturum extends DurableObject {
         const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : T.ilk;
         yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
       } else if (o.uyandi) yanitIste(`The "${o.uyandi}" timer has ended. Tell the person in one sentence and carry on with the reading.`);
+      else if (o.dondu != null) yanitIste("The person has come back to continue this reading. Welcome them back in one short sentence without introducing yourself, recall in a few words where you left off, and carry on.");
     };
 
     // Bir oturumda sırayla birden çok yukarı bağlantı olabilir (arka plan yenilemesi). Yalnız etkin olan (yukari)
@@ -1813,7 +1827,7 @@ export class Oturum extends DurableObject {
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    yukari.send(JSON.stringify(oturumAyari(o, o.devam, ayar, { uyandi: o.uyandi, zaman: o.zaman })));
+    yukari.send(JSON.stringify(oturumAyari(o, o.devam, ayar, { uyandi: o.uyandi, zaman: o.zaman, ozet: o.ozet, dondu: o.dondu })));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
 

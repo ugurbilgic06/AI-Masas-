@@ -103,6 +103,8 @@
         </div>
         <button class="cip" onclick={() => panelAc("rehberSec")}>{t("Change")}</button>
       </section>
+
+      <p class="dil-ipucu"><Simge ad="dunya" boyut={18} />{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
     </div>
   </div>
 
@@ -146,6 +148,21 @@
 
 .bosluk {
   flex: 0 0 44px;
+}
+
+.dil-ipucu {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dil-ipucu > :global(svg) {
+  flex: 0 0 auto;
+  margin-top: 0.1875rem;
 }
 
 .giris {

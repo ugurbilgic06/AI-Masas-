@@ -730,6 +730,18 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Continue where you left off",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Continue with {0}",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Continue your reading",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
    "k": "Corn",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -864,6 +876,10 @@
   {
    "k": "Direct, decisive and loyal.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Dismiss",
+   "n": "ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "Dispersion",
@@ -2854,6 +2870,10 @@
    "n": "ekran: okuma/turler.ts"
   },
   {
+   "k": "Talk in any language you like. {0} answers in yours.",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "Talk it through with {0}",
    "n": "{0} = rehber.ad · ekran: ekranlar/Harita.svelte"
   },
@@ -2928,6 +2948,10 @@
   {
    "k": "That date is in the future.",
    "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "That reading can't be continued anymore. Start a new one anytime.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "That's all the personal readings for today. Come back tomorrow.",
@@ -3574,6 +3598,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "Welcome back",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Western",
    "n": "ekran: ekranlar/Harita.svelte"
   },
@@ -3738,7 +3766,11 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "You left the app, so I ended the reading. Start again whenever you're ready.",
+   "k": "You left the app, so I paused your guide and your minutes. Tap Continue to pick up where you left off.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "You were away, so I saved your reading and stopped your minutes. You can pick up where you left off for the next 30 minutes.",
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
@@ -4202,6 +4234,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "just now",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
    "k": "learning, business and communication",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -4462,6 +4498,10 @@
    "n": "{0} = plusDk | {0} = proDk · ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "{0} min ago",
+   "n": "{0} = dk · ekran: ekranlar/Oku.svelte"
+  },
+  {
    "k": "{0} min left",
    "n": "{0} = kalanDakika · ekran: ekranlar/Canli.svelte"
   },
@@ -4502,6 +4542,10 @@
    "n": "{0} = okumaSayisi · ekran: ekranlar/Defter.svelte"
   },
   {
+   "k": "{0} remembers where you were. Your minutes only run while {0} is with you.",
+   "n": "{0} = rehber.ad · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
    "k": "{0} retrograde",
    "n": "{0} = t(bas(c)) · ekran: ekranlar/Oku.svelte"
   },
@@ -4535,7 +4579,7 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/OkumaSonu.svelte"
+   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "{0} · {1} min",

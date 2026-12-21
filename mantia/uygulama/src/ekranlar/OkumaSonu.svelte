@@ -1,7 +1,7 @@
 <script lang="ts">
   // Okuma sonu: rehberin özeti, bulunan semboller, kartlar ya da altıgram; deftere not; süre bittiyse plan teklifi.
   import { t } from "../dil/dil";
-  import { aboneMi, defter, durum, git, hazirlikAc, kayitNotu, metniPaylas, okuma, panelAc, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, metniPaylas, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
   import { saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import type { Sonuc } from "../okuma/motor.svelte";
   import { rehberBul } from "../okuma/rehberler";
@@ -15,7 +15,7 @@
 
   const s = okuma.sonuc as Sonuc;
   const tur = ui.tur;
-  const rehber = rehberBul(kayit.ayar.rehber);
+  const rehber = rehberBul(okuma.rehberId ?? kayit.ayar.rehber);
   const saatYazi = saatDakika(new Date());
   const kota = s.kod === "kota";
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "bolge", "yas"];
@@ -24,6 +24,14 @@
   const ek = $derived(kota && aboneMi() && satisMumkun());
   const ag = s.cizgiler.length === 6 ? altigram(s.cizgiler) : null;
   const kayitVar = !!okuma.defterId && defter().some((k) => k.id === okuma.defterId);
+  // Kaldığın yerden devam: bu okumanın kaydı 30 dk içindeyse (izin, bölge ya da günlük sınır engeli yoksa, dakika varsa).
+  const DEVAMSIZ = ["izin", "yas", "bolge", "anahtar_yok", "gunluk_tavan", "ip_tavan"];
+  const devam = $derived.by(() => {
+    const d = devamKaydi();
+    if (!d || d.kimlik !== okuma.kimlik || DEVAMSIZ.includes(s.kod) || ucretliKapali()) return false;
+    return durum.kalan_sn == null || durum.kalan_sn >= 15;
+  });
+  const yeniden = s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan";
 
   const baslik = (() => {
     if (kota) return aboneMi() ? t("This month's live minutes are used up.") : t("Your free minutes are used up.");
@@ -154,10 +162,13 @@
     {/if}
 
     <div class="eylemler">
-      {#if (s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan") && tur}
+      {#if devam}
+        <button class="dugme" onclick={okumayaDevam}><Simge ad="devam" boyut={22} />{t("Continue where you left off")}</button>
+        <p class="devam-notu">{t("{0} remembers where you were. Your minutes only run while {0} is with you.", rehber.ad)}</p>
+      {:else if yeniden && tur}
         <button class="dugme" onclick={() => hazirlikAc(tur.id)}>{t("Try again")}</button>
       {/if}
-      <button class={["dugme", { ikincil: s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan" }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
+      <button class={["dugme", { ikincil: devam || yeniden }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
       <button class="bag bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={16} />{t("Report a problem with this reading")}</button>
     </div>
 
@@ -357,5 +368,13 @@
   justify-self: center;
   color: var(--ikincil);
   font-size: 1rem;
+}
+
+.devam-notu {
+  margin-top: -0.25rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
 }
 </style>

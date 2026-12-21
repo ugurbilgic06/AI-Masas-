@@ -35,12 +35,44 @@ export type Ayar = {
   kamera: "user" | "environment";
   kulaklik: boolean;
   dil?: string;
-  /** Görünüm: sistem, açık (parşömen) ya da koyu (gece; varsayılan). */
+  /** Görünüm: sistem (varsayılan, telefonun ayarı), açık (parşömen) ya da koyu (gece). */
   gorunum?: "sistem" | "acik" | "koyu";
   rehber?: string;
   evSistemi?: "placidus" | "whole";
   /** BaZi'de yerel gerçek güneş saati (geleneksel). Varsayılan açık. */
   gunesSaati?: boolean;
+};
+
+/**
+ * Yarıda kalan okuma (Uğur 21 Ara): 30 dk içinde "kaldığın yerden devam" için yalnız bu telefonda durur.
+ * Rehberin söyledikleri ve bulunanlar kısa bir iz olarak tutulur; devam edilince rehbere gider.
+ */
+export type DevamKaydi = {
+  /** Okumanın kimliği: devam eden okuma aynı kimliği taşır. */
+  kimlik: string;
+  tur: OkumaTuru;
+  rehber: string;
+  niyet: string;
+  acilim?: "tek" | "uclu";
+  cekilen?: { kart: string; ters: boolean; pozisyon?: string }[];
+  atilan?: number[];
+  semboller: { ad: string; anlam?: string }[];
+  kartlar: { kart: string; ters: boolean; pozisyon?: string }[];
+  cizgiler: number[];
+  /** Rehberin okuma sonu özeti (kaydettiyse). */
+  ozet: string | null;
+  /** Konuşma izi: rehberin sözleri ve uygulama olayları, en yeni sonda. */
+  iz: string[];
+  /** Çalışan zamanlayıcılar (bildirim kimliği, etiket, bitiş anı ms). */
+  zaman: { id: number; etiket: string; bitis: number }[];
+  /** Okumanın şimdiye dek süresi (dk). */
+  dk: number;
+  /** Bu okumanın defter kaydı: devamında yenisi açılmaz, bu güncellenir. */
+  defterId?: string;
+  /** Son etkinlik anı (ms): devam penceresi buradan sayılır. */
+  t: number;
+  /** Okuma bitti mi (false: okuma sürerken uygulama kapandı). */
+  bitti: boolean;
 };
 
 export type Kayit = {
@@ -57,6 +89,8 @@ export type Kayit = {
   davet_odul?: number;
   /** Son yapılan okuma türü (Oku ekranında öne çıkar). */
   son_tur?: OkumaTuru;
+  /** Yarıda kalan okuma: 30 dk içinde kaldığı yerden sürdürülebilir. */
+  devam?: DevamKaydi;
 };
 
 const ANAHTAR = "mantia";

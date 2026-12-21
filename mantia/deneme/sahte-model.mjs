@@ -132,6 +132,7 @@ function baglanti(ws) {
       const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
       log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t));
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
+      if (/stepped away from this reading/i.test(t)) log("donus-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir", "sure=" + ((t.match(/stepped away from this reading ([\w ]+?) ago/) || [])[1] || "?"), "sembol=" + /Symbol saved: Bird/.test(t));
       log("session.update", "araclar=" + (x.session.tools || []).map((a) => a.name).join(","), "talimat=" + t.length + "kr", "ses=" + (x.session.audio?.output?.voice || "-"), "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }

@@ -21,7 +21,7 @@
   const kalanDk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? durum.hak_sn ?? 0) / 60)));
   const dilAdi = $derived(DILLER.find((d) => d.kod === dil())?.ad ?? "English");
   const cokDil = dilSecenekleri().length > 1;
-  const gorunum = $derived(kayit.ayar.gorunum ?? "koyu");
+  const gorunum = $derived(kayit.ayar.gorunum ?? "sistem");
 
   let silOnay = $state(false);
   let siliniyor = $state(false);
@@ -136,9 +136,9 @@
           <span class="glif" aria-hidden="true"><Simge ad="ay" boyut={16} /></span>
           <span class="dolgu">{t("Appearance")}</span>
           <div class="segment" role="radiogroup" aria-label={t("Appearance")}>
-            <button role="radio" aria-checked={gorunum === "koyu"} class={{ sec: gorunum === "koyu" }} onclick={() => gorunumSec("koyu")}>{t("Night")}</button>
-            <button role="radio" aria-checked={gorunum === "acik"} class={{ sec: gorunum === "acik" }} onclick={() => gorunumSec("acik")}>{t("Day")}</button>
             <button role="radio" aria-checked={gorunum === "sistem"} class={{ sec: gorunum === "sistem" }} onclick={() => gorunumSec("sistem")}>{t("Auto")}</button>
+            <button role="radio" aria-checked={gorunum === "acik"} class={{ sec: gorunum === "acik" }} onclick={() => gorunumSec("acik")}>{t("Day")}</button>
+            <button role="radio" aria-checked={gorunum === "koyu"} class={{ sec: gorunum === "koyu" }} onclick={() => gorunumSec("koyu")}>{t("Night")}</button>
           </div>
         </div>
         <div class="satir ic">

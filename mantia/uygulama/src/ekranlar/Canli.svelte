@@ -6,9 +6,7 @@
   import { prefersReducedMotion } from "svelte/motion";
   import { fade, fly } from "svelte/transition";
   import type { Okuma } from "../okuma/motor.svelte";
-  import { kayit } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
-  import { rehberBul } from "../okuma/rehberler";
   import { altigramSimgesi } from "../okuma/iching";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -20,8 +18,8 @@
 
   let { d }: { d: Okuma } = $props();
 
-  // Bu okumanın rehberi: okuma boyunca değişmez.
-  const rehber = rehberBul(kayit.ayar.rehber);
+  // Bu okumanın rehberi: okuma boyunca değişmez (devam eden okumada öncekiyle aynı).
+  const rehber = $derived(d.rehber);
   const tur = $derived(d.tur);
 
   let video: HTMLVideoElement;
@@ -172,7 +170,7 @@
   <section class={["sayfa", { hazirlik: !d.basladi, bekliyor: d.basladi && d.hal === "bekliyor" }]} aria-label={t("Live reading")}>
     {#if !d.basladi}
       <div class="sayfa-icerik">
-        <h1 class="h2">{t("Get ready")}</h1>
+        <h1 class="h2">{d.devamMi ? t("Welcome back") : t("Get ready")}</h1>
         <ul class="kontroller">
           {#if d.kameraAcik}
             <li>
@@ -210,7 +208,7 @@
             {t("{0} is joining…", rehber.ad)}
           {:else}
             <RehberYuzu {rehber} boyut={32} />
-            {t("Call {0}", rehber.ad)}
+            {d.devamMi ? t("Continue with {0}", rehber.ad) : t("Call {0}", rehber.ad)}
           {/if}
         </button>
         <p class="sure-notu">
@@ -228,7 +226,11 @@
         {:else}
           <div class="mola-simge"><Simge ad="dur" boyut={27} /></div>
           <h1 class="h1">{t("Paused")}</h1>
-          <p>{t("You've been quiet for a while, so I paused your guide. Speak or tap Continue to pick up where you left off.")}</p>
+          {#if d.molaNedeni === "arka_plan"}
+            <p>{t("You left the app, so I paused your guide and your minutes. Tap Continue to pick up where you left off.")}</p>
+          {:else}
+            <p>{t("You've been quiet for a while, so I paused your guide. Speak or tap Continue to pick up where you left off.")}</p>
+          {/if}
         {/if}
       </div>
 

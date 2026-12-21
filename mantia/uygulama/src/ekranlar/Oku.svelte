@@ -1,9 +1,9 @@
 <script lang="ts">
   // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
   import { t } from "../dil/dil";
-  import { aboneMi, durum, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, planAdi, profilVar, servisMesaji, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, devamiBirak, devamKaydi, durum, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
-  import { TURLER } from "../okuma/turler";
+  import { TURLER, turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
   import { CISIM_SEMBOL } from "../gok/temel";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -20,6 +20,13 @@
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
   const mesaj = $derived(servisMesaji());
   const gece = $derived(geceMi());
+  // Yarıda kalan okuma (30 dk içinde): kaldığı yerden sürdürülebilir.
+  const devam = $derived.by(() => {
+    const d = devamKaydi();
+    if (!d || (mesaj && (ucretliKapali() || !durum.servis))) return null;
+    const dk = Math.max(0, Math.floor((simdi.getTime() - d.t) / 60000));
+    return { tur: turBul(d.tur), once: dk < 1 ? t("just now") : t("{0} min ago", dk) };
+  });
   // Harita sohbeti profil varsa en üstte, yoksa en altta.
   const sirali = $derived(profilVar() ? [TURLER[4], ...TURLER.slice(0, 4)] : TURLER);
 </script>
@@ -58,6 +65,21 @@
       </span>
       <Simge ad="sag" boyut={20} />
     </button>
+
+    {#if devam}
+      {const renk = $derived(vurguRenkleri(devam.tur.renk, gece))}
+      <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
+        <button class="devam-dugme" onclick={okumayaDevam}>
+          <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={devam.tur.simge} boyut={22} /></span>
+          <span class="dolgu">
+            <b>{t("Continue your reading")}</b>
+            <small>{t("{0} · {1}", devam.tur.ad(), devam.once)}</small>
+          </span>
+          <Simge ad="devam" boyut={22} />
+        </button>
+        <button class="ikon-dugme kapat" onclick={devamiBirak} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+      </div>
+    {/if}
 
     {#if !profilVar()}
       <button class="profil-cagri yuzey" onclick={() => git("kurulum")}>
@@ -231,6 +253,45 @@
 
 .profil-cagri b {
   font-size: 1.0625rem;
+}
+
+.devam {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+  padding: 0.375rem 0.375rem 0.375rem 0;
+  border-color: color-mix(in srgb, var(--tur-yazi) 40%, var(--cizgi));
+}
+
+.devam-dugme {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.625rem 0.5rem 0.625rem 1rem;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.devam-dugme > :global(svg:last-child) {
+  color: var(--tur-yazi);
+}
+
+.devam b {
+  font-size: 1.0625rem;
+}
+
+.tur-simge.kucuk {
+  flex: 0 0 2.75rem;
+  height: 3rem;
+}
+
+.devam .kapat {
+  flex: 0 0 auto;
+  color: var(--ikincil);
 }
 
 .servis {

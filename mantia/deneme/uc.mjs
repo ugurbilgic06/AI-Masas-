@@ -1,4 +1,4 @@
-// Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, arka plana geçiş, ücretsiz süre
+// Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
 // bitişi, Android geri tuşu. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
@@ -191,27 +191,65 @@ try {
     await ctx.close();
   }
 
-  // 3) Arka plana geçiş: kısa süre sorun değil, 45 sn'den uzun kalınca okuma biter
+  // 3) Arka plana geçiş (Uğur 21 Ara): rehber hemen bekler (dakikalar durur), kısa sürede dönülünce Continue ile sürer;
+  // 45 sn'den uzun kalınca okuma kaydedilip biter ve 30 dk boyunca "Continue where you left off" ile kaldığı yerden sürer.
   if (calis("arka")) {
     const { ctx, page } = await sayfa(t, true);
     try {
       await okumayaGir(page);
       await rehberiCagir(page);
-      await bekle(2000);
+      await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
+      await bekle(4000);
       await gizle(page, true);
-      await bekle(5000);
+      await bekle(1500);
+      const h1 = await hal(page);
+      not("arka plana geçince rehber hemen bekler (dakikalar durur)", h1 === "bekliyor", `hâl: ${h1}`);
+      await bekle(3500);
       await gizle(page, false);
-      await bekle(46000);
-      const h = await hal(page);
-      not("kısa süre arka planda kalınca okuma sürüyor", h === "canli" || h === "bekliyor", `hâl: ${h}`);
+      await page.getByText("You left the app, so I paused your guide").waitFor({ timeout: 5000 });
+      await ekran(page, "5a-arka-mola");
+      await page.getByRole("button", { name: "Continue", exact: true }).click();
+      await canliBekle(page, 20000);
+      not("kısa sürede dönünce Continue ile sürüyor", (await hal(page)) === "canli");
+      await bekle(3000);
       await gizle(page, true);
       const t0 = Date.now();
       await page.getByText("The reading ended while you were away.").waitFor({ timeout: 55000 });
-      not("45 sn arka planda kalınca okuma biter", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
+      not("45 sn arka planda kalınca okuma kaydedilip biter", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
       await gizle(page, false);
-      await ekran(page, "5-arka-plan");
+      const devamDugme = page.getByRole("button", { name: "Continue where you left off" });
+      not("bitiş ekranında \"Continue where you left off\"", await devamDugme.isVisible());
+      const kayit = await page.evaluate(() => {
+        const d = JSON.parse(localStorage.getItem("mantia") || "{}").devam;
+        return d ? { iz: d.iz.length, bitti: d.bitti, tur: d.tur, rehber: d.rehber } : null;
+      });
+      not("devam kaydı telefonda (iz, bitti, tür, rehber)", !!kayit && kayit.iz > 0 && kayit.bitti === true && kayit.tur === "kahve" && kayit.rehber === "selene", JSON.stringify(kayit));
+      await ekran(page, "5b-arka-bitis");
+      await page.locator(".eylemler").getByRole("button", { name: "Back to readings" }).click();
+      await page.getByText("Continue your reading").waitFor({ timeout: 5000 });
+      not("Oku'da devam kartı", true);
+      await ekran(page, "5c-oku-devam");
+      await page.getByRole("button", { name: /Continue your reading/ }).click();
+      await page.getByText("Welcome back").waitFor({ timeout: 15000 });
+      const d = page.getByRole("button", { name: "Continue with Selene" });
+      await d.waitFor({ timeout: 20000 });
+      await bekle(1200);
+      await ekran(page, "5d-tekrar-hos-geldin");
+      await d.click();
+      await canliBekle(page, 20000);
+      await bekle(1500);
+      const gunluk = (await (await fetch(`${MODEL}/gunluk`)).text()).split("\n");
+      const donus = gunluk.filter((x) => x.includes("donus-notu")).at(-1) || "";
+      const selam = gunluk.filter((x) => x.includes("response.create")).at(-1) || "";
+      not("devam: rehber izi bilerek, selamlamadan döner", /ozet=[1-9]\d*satir/.test(donus) && /come back to continue/.test(selam), `${donus.slice(-80)} | ${selam.slice(-90)}`);
+      await bekle(2500);
+      await page.getByRole("button", { name: "End reading" }).first().click();
+      await page.waitForFunction(() => window.__mantia?.ui?.ekran === "son", null, { timeout: 10000 });
+      const defter = await page.evaluate(() => (JSON.parse(localStorage.getItem("mantia") || "{}").defter || []).filter((k) => k.tur === "kahve").length);
+      not("devam eden okuma defterde tek kayıt", defter <= 1, `${defter} kahve kaydı`);
+      await ekran(page, "5e-devam-bitis");
     } catch (e) {
-      not("arka plan akışı", false, e.message.split("\n")[0]);
+      not("arka plan ve devam akışı", false, e.message.split("\n")[0]);
       await ekran(page, "5-hata");
     }
     await ctx.close();

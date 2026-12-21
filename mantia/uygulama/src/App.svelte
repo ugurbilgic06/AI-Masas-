@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Kök: açık ekranı, alt menüyü, paneli ve kısa bildirimi çizer. Gece (koyu) görünüm varsayılandır.
+  // Kök: açık ekranı, alt menüyü, paneli ve kısa bildirimi çizer. Görünüm varsayılan olarak telefonun gündüz/gece ayarını izler.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import { t } from "./dil/dil";

@@ -5,7 +5,9 @@
 //                                   └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
-// Bekliyor hâlinde bağlantı kapalıdır: süre ve model maliyeti işlemez, kamera ve mikrofon açık kalır.
+// Bekliyor hâlinde bağlantı kapalıdır: süre ve model maliyeti işlemez, kamera ve mikrofon açık kalır. Uygulamadan
+// çıkınca da rehber hemen bekler; 45 sn içinde dönülmezse okuma biter ve 30 dk boyunca kaldığı yerden sürdürülebilir
+// (konuşma izi, bulunanlar ve zamanlayıcılar telefonda durur, devam eden rehbere gider).
 // Rehber araçlarla ekrana yazar, yakından bakmak ister, zamanlayıcı kurar (kahvenin soğuması), bulduğu
 // sembolleri, kartları ve I Ching çizgilerini kaydeder, okuma bitince özet yazar. Ekranlar yalnız buradaki
 // durumu okur ve yöntemleri çağırır.
@@ -43,6 +45,21 @@ export type Sonuc = {
   cizgiler: Cizgi[];
 };
 
+/** Devam kaydının okumadan gelen kısmı (uygulama türü, rehberi, niyeti ve zamanı ekler). */
+export type DevamAnlik = {
+  iz: string[];
+  semboller: Sembol[];
+  kartlar: Kart[];
+  cizgiler: Cizgi[];
+  ozet: string | null;
+  zaman: { id: number; etiket: string; bitis: number }[];
+  dk: number;
+  bitti: boolean;
+};
+
+/** Kaldığın yerden devam: önceki okumanın izi, bulunanları, zamanlayıcıları ve süresi. araDk: aradan geçen süre. */
+export type DevamTohumu = Omit<DevamAnlik, "bitti"> & { araDk: number };
+
 export type OkumaBaglami = {
   cihaz: string;
   ayar: Ayar;
@@ -56,6 +73,12 @@ export type OkumaBaglami = {
   /** Uygulamanın çektiği kartlar ya da attığı paralar (kullanıcının destesi/parası yoksa). */
   cekilen?: Kart[];
   atilan?: Cizgi[];
+  /** Okumanın rehberi (devamda öncekiyle aynı kalır); yoksa ayardaki rehber. */
+  rehber?: string;
+  /** Kaldığın yerden devam ediliyorsa önceki okumadan gelenler. */
+  devam?: DevamTohumu;
+  /** Devam kaydını telefona yazar: rehber katılınca, okuma sürerken ara ara, arka plana geçince ve bitince. */
+  devamYaz?(x: DevamAnlik): void;
   kaydet(): void;
   bitti(s: Sonuc): void;
   notEkle(metin: string): void;
@@ -72,6 +95,11 @@ const ZAMAN_UYANDIR_MS = 600;
 /** Telefonda çalışan zamanlayıcı. bitis: bitiş anı (ms), sn: toplam süre. */
 export type Zamanlayici = { id: number; etiket: string; bitis: number; sn: number; bekle: boolean };
 const ALTYAZI_UZUNLUK = 170;
+/** Konuşma izinde en çok bu kadar satır durur; sunucuya giden özet adres boyuyla da sınırlıdır. */
+const IZ_EN_COK = 24;
+const IZ_ADRES_BOYU = 3600;
+/** Okuma sürerken devam kaydı en sık bu aralıkla yazılır. */
+const DEVAM_YAZ_MS = 8000;
 
 /** Uzun metnin sonunu cümle ya da kelime başından keser: "…the bird near the rim means news." */
 export function altyaziKirp(metin: string, n = ALTYAZI_UZUNLUK): string {
@@ -110,6 +138,10 @@ type Olay = {
 
 export class Okuma {
   readonly tur: TurBilgisi;
+  /** Bu okumanın rehberi (okuma boyunca değişmez). */
+  readonly rehberId: string;
+  /** Kaldığın yerden devam eden okuma mı. */
+  readonly devamMi: boolean;
   readonly kamera = new Kamera();
   private readonly b: OkumaBaglami;
 
@@ -142,8 +174,17 @@ export class Okuma {
   cizgiler = $state<Cizgi[]>([]);
   altigram = $state<Altigram | null>(null);
   ozet = $state<string | null>(null);
+  /** Mola nedeni (zamanlayıcı beklemesi değilse): sessizlik ya da uygulamadan çıkma. */
+  molaNedeni = $state<"sessiz" | "arka_plan" | null>(null);
 
   private ses: Ses | null = null;
+  /** Konuşma izi: rehberin sözleri ve uygulama olayları (en yeni sonda). Yeniden bağlanan ya da devam eden
+   * rehber nerede kalındığını buradan bilir. Kullanıcının sesi yazıya dökülmez. */
+  private iz: string[] = [];
+  private oncekiDk = 0;
+  /** Devamın ilk bağlantısında rehbere aradan geçen dakika söylenir (selamlamadan "tekrar hoş geldin"). */
+  private donusDk: number | null = null;
+  private devamZ = 0;
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
@@ -185,6 +226,8 @@ export class Okuma {
   constructor(tur: TurBilgisi, b: OkumaBaglami) {
     this.tur = tur;
     this.b = b;
+    this.rehberId = b.rehber ?? rehberBul(b.ayar.rehber).id;
+    this.devamMi = !!b.devam;
     this.kalan = this.kalanBaz = b.kalanSn;
     this.kameraAcik = tur.kamera;
     if (b.cekilen?.length) this.kartlar = b.cekilen.map((k, i) => ({ ...k, pozisyon: k.pozisyon ?? (b.acilim === "uclu" ? ["past", "present", "future"][i] : "guidance") }));
@@ -192,6 +235,31 @@ export class Okuma {
       this.cizgiler = b.atilan.slice();
       this.altigram = altigram(this.cizgiler);
     }
+    const d = b.devam;
+    if (d) {
+      this.iz = d.iz.slice(-IZ_EN_COK);
+      this.semboller = d.semboller.slice(0, 12);
+      if (d.kartlar.length) this.kartlar = d.kartlar.slice(0, 10);
+      if (d.cizgiler.length) {
+        this.cizgiler = d.cizgiler.slice(0, 6);
+        if (this.cizgiler.length === 6) this.altigram = altigram(this.cizgiler);
+      }
+      this.ozet = d.ozet;
+      this.oncekiDk = Math.max(0, d.dk);
+      this.donusDk = Math.max(0, Math.round(d.araDk));
+      // Süresi dolmamış zamanlayıcılar aynı bildirim kimliğiyle sürer (silinirse telefonun bildirimi de silinir).
+      const simdi = Date.now();
+      this.zamanlayicilar = d.zaman
+        .filter((z) => z.bitis > simdi + 3000)
+        .slice(0, 3)
+        .map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis, sn: Math.round((z.bitis - simdi) / 1000), bekle: false }));
+      this.zamanNo = Math.max(0, ...d.zaman.map((z) => z.id));
+    }
+  }
+
+  /** Bu okumanın rehberi. */
+  get rehber() {
+    return rehberBul(this.rehberId);
   }
 
   get kulaklik() {
@@ -247,11 +315,12 @@ export class Okuma {
     this.ses?.uyandir();
     titres("hafif");
     this.deneme = 0;
-    this.baglan(false);
+    this.baglan(this.devamMi);
   }
 
   devamEt() {
-    if (this.hal !== "bekliyor") return;
+    // Arka plandayken bağlanılmaz (dakikalar işlemesin); uygulama öne gelince sürer.
+    if (this.hal !== "bekliyor" || document.hidden) return;
     this.ses?.uyandir();
     this.bekleme = null;
     this.sonKonusma = Date.now();
@@ -271,7 +340,7 @@ export class Okuma {
       platform: PLATFORM,
       surum: SURUM,
       dil: dil(),
-      rehber: rehberBul(this.b.ayar.rehber).id,
+      rehber: this.rehberId,
     });
     if (this.b.niyet.trim()) q.set("niyet", this.b.niyet.trim().slice(0, 240));
     if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, 2400));
@@ -286,6 +355,12 @@ export class Okuma {
     if (this.ozet) q.set("bitti", "1");
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;
+    // Yeniden bağlanan ya da devam eden rehber konuşmanın nerede kaldığını bilsin (kısa iz, yalnız rehberin sözleri ve olaylar).
+    if (devam) {
+      const iz = this.izOzeti();
+      if (iz) q.set("ozet", iz);
+      if (this.donusDk != null) q.set("dondu", String(this.donusDk));
+    }
     // Yeniden bağlanan rehber çalışan zamanlayıcıları bilsin: "etiket|kalan_sn;…" (en çok 3).
     const zaman = this.zamanlayicilar
       .slice(0, 3)
@@ -342,10 +417,15 @@ export class Okuma {
         this.kalanT = Date.now();
         this.baslaT ||= Date.now();
         this.basladi = true;
+        this.donusDk = null;
         this.sonKonusma = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
         this.kareDongusu();
+        // Rehber katıldı: bu okuma artık sürdürülebilir (önceki yarım okumanın kaydının yerine geçer).
+        this.devamYazSimdi(false);
+        // Bağlantı arka plandayken kurulduysa rehber hemen bekler (dakikalar işlemesin).
+        if (document.hidden) this.beklemeyeAl(null, "arka_plan");
         break;
       case "response.created":
         this.yanitVar = true;
@@ -356,6 +436,9 @@ export class Okuma {
       case "response.done":
         this.yanitVar = false;
         this.susturuldu = false;
+        // Yanıtın tam yazısı ize girer; sonraki yanıt yeni yazıyla başlar.
+        if (!this.yeniYanit && this.tamAltyazi) this.rehberSozu(this.tamAltyazi);
+        this.yeniYanit = true;
         if (!this.ses?.caliyor) this.konusmaBitti(300);
         this.altyaziSil(9000);
         break;
@@ -415,6 +498,10 @@ export class Okuma {
       return;
     }
     if (this.hal === "bekliyor") {
+      if (document.hidden) {
+        this.devamSes = 0;
+        return;
+      }
       // Eller meşgulken sesle geri dönülür: 0,3 sn net konuşma yeter.
       const net = rms > Math.max(0.03, this.taban * 4);
       this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
@@ -472,6 +559,7 @@ export class Okuma {
     if (goster) this.notCiz(goster);
     if (foto) {
       this.gonder({ type: "yakin", d: foto });
+      this.izEkle("- The person sent a sharp close-up photo.");
       // Rehber net fotoğrafı az önce gördü: sıradaki olağan kare yeniden hareket ya da süre bekler.
       this.sonIz = this.kareEsik > 0 ? this.kamera.iz() : null;
       this.sonKareT = Date.now();
@@ -479,14 +567,18 @@ export class Okuma {
   }
 
   private arac(x: Olay) {
-    if (x.ad === "yaz") this.notGoster(x.metin || "");
-    else if (x.ad === "yakin") void this.yakindanBak();
+    if (x.ad === "yaz") {
+      this.notGoster(x.metin || "");
+      if (x.metin) this.izEkle(`- Shown on screen: "${x.metin.slice(0, 120)}"`);
+    } else if (x.ad === "yakin") void this.yakindanBak();
     else if (x.ad === "zamanlayici" && typeof x.sn === "number" && x.sn > 0) this.zamanlayiciKur(x.sn / 60, x.etiket || "", !!x.bekle, true);
     else if (x.ad === "sembol" && x.metin) this.sembolEkle(x.metin, x.anlam);
     else if (x.ad === "kart" && x.kart) this.kartEkle(x.kart, !!x.ters, x.pozisyon);
     else if (x.ad === "cizgi" && typeof x.deger === "number") this.cizgiEkle(x.deger);
     else if (x.ad === "bitti") {
       this.ozet = (x.metin || "").slice(0, 1200) || this.ozet;
+      this.izEkle("- The reading was saved to the journal.");
+      this.devamYazSimdi(false);
       titres("basari");
       this.notGoster(t("Your reading is saved. Ask anything else, or tap Finish."));
     }
@@ -496,6 +588,7 @@ export class Okuma {
     const a = ad.trim().slice(0, 40);
     if (!a || this.semboller.some((s) => s.ad.toLowerCase() === a.toLowerCase())) return;
     this.semboller = [...this.semboller, { ad: a, ...(anlam ? { anlam: anlam.slice(0, 160) } : {}) }].slice(-12);
+    this.izEkle(`- Symbol saved: ${a}${anlam ? ` (${anlam.slice(0, 100)})` : ""}.`);
     titres("hafif");
   }
 
@@ -503,6 +596,7 @@ export class Okuma {
     if (!DESTE.includes(kart)) return;
     const diger = this.kartlar.filter((k) => k.kart !== kart);
     this.kartlar = [...diger, { kart, ters, ...(pozisyon ? { pozisyon: pozisyon.slice(0, 30) } : {}) }].slice(-10);
+    this.izEkle(`- Card saved: ${kart}${ters ? " (reversed)" : ""}${pozisyon ? ` in the ${pozisyon.slice(0, 30)} position` : ""}.`);
     titres("hafif");
     this.notGoster(`${kartAdi(kart)}${ters ? ` (${t("reversed")})` : ""}`);
   }
@@ -510,11 +604,13 @@ export class Okuma {
   private cizgiEkle(deger: number) {
     if (![6, 7, 8, 9].includes(deger) || this.cizgiler.length >= 6) return;
     this.cizgiler = [...this.cizgiler, deger as Cizgi];
+    this.izEkle(`- Line ${this.cizgiler.length} saved: ${deger}.`);
     titres("hafif");
     if (this.cizgiler.length === 6) {
       this.altigram = altigram(this.cizgiler);
       // Rehber altıgramı uydurmasın: numarası ve değişen çizgiler buradan gider.
       this.gonder({ type: "heksagram", metin: altigramOzeti(this.altigram) });
+      this.izEkle(`- The app built the hexagram: ${altigramOzeti(this.altigram)}.`);
       titres("basari");
     }
   }
@@ -525,6 +621,7 @@ export class Okuma {
     this.cizgiler = this.cizgiler.slice(0, -1);
     this.altigram = null;
     this.gonder({ type: "cizgi_sil", n: this.cizgiler.length });
+    this.izEkle(`- The person removed the last line; ${this.cizgiler.length} saved now.`);
   }
 
   private notGoster(metin: string) {
@@ -587,6 +684,7 @@ export class Okuma {
     titres("hafif");
     void zamanBildirimiKur(z.id, new Date(z.bitis), t("Time's up"), `${e} · ${this.tur.ad()}`);
     if (!rehberden) this.gonder({ type: "zaman_kur", sn, etiket: e, bekle });
+    this.izEkle(`- Timer "${e}" set for ${Math.round(sn / 60) || 1} min${bekle ? "; the guide waits until it ends" : ""}.`);
     if (!bekle) return;
     if (rehberden) this.bekletilecek = { z, t: Date.now() };
     else this.zamanlaBekle(z);
@@ -626,6 +724,7 @@ export class Okuma {
       if (this.bekletilecek?.z.id === z.id) this.bekletilecek = null;
       this.notGoster(t("Time's up: {0}", z.etiket));
       if (this.hal === "canli") this.gonder({ type: "zaman", etiket: z.etiket });
+      this.izEkle(`- The "${z.etiket}" timer ended.`);
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);
     if (this.hal === "bekliyor" && beklenen) {
@@ -652,9 +751,10 @@ export class Okuma {
    * Rehber bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
    * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik molasıdır.
    */
-  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null) {
+  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, neden: "sessiz" | "arka_plan" = "sessiz") {
     if (this.hal !== "canli") return;
     this.bekleme = bekleme;
+    this.molaNedeni = bekleme ? null : neden;
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;
@@ -709,8 +809,20 @@ export class Okuma {
   gorunurluk(gizli: boolean) {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("You left the app, so I ended the reading. Start again whenever you're ready."), "arka_plan"), ARKA_PLAN_MS);
-    else void this.uyanik.iste();
+    if (gizli) {
+      // Rehber hemen bekler: bağlantı kapanır, dakikalar durur. 45 sn içinde dönülmezse kamera ve mikrofon da
+      // kapanır, okuma kaydedilir ve 30 dk boyunca kaldığı yerden sürdürülebilir.
+      if (this.hal === "canli") this.beklemeyeAl(null, "arka_plan");
+      this.devamYazSimdi(false);
+      this.gizliZ = window.setTimeout(
+        () => this.bitir(t("You were away, so I saved your reading and stopped your minutes. You can pick up where you left off for the next 30 minutes."), "arka_plan"),
+        ARKA_PLAN_MS,
+      );
+    } else {
+      void this.uyanik.iste();
+      // Arka plandayken biten zamanlayıcının rehberi şimdi gelir.
+      if (this.hal === "bekliyor" && this.uyandiran) this.devamEt();
+    }
   }
 
   bitir(neden: string | null, kod: string) {
@@ -719,6 +831,10 @@ export class Okuma {
     const kare = this.baslaT && this.kamera.videoVar ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
     [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
+    // Konuşurken bitirildiyse yarım yanıt da ize girer.
+    if (!this.yeniYanit && this.tamAltyazi) this.rehberSozu(this.tamAltyazi);
+    this.yeniYanit = true;
+    this.devamYazSimdi(true);
     // Zamanlayıcı bildirimleri silinmez: okuma bitse de süre dolunca telefon haber verir.
     this.bekleme = null;
     this.kapatKanal(true);
@@ -730,13 +846,74 @@ export class Okuma {
     this.b.bitti({
       kod,
       neden,
-      sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
+      sureDk: this.baslaT ? Math.max(1, Math.round(this.toplamDk())) : 0,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
       ozet: this.ozet,
       semboller: $state.snapshot(this.semboller) as Sembol[],
       kartlar: $state.snapshot(this.kartlar) as Kart[],
       cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
+    });
+  }
+
+  // ---------- konuşma izi ve devam kaydı ----------
+
+  /** Okumanın toplam süresi (dk): devamda öncekiyle birlikte. */
+  private toplamDk() {
+    return this.oncekiDk + (this.baslaT ? (Date.now() - this.baslaT) / 60000 : 0);
+  }
+
+  private izEkle(satir: string) {
+    const s = satir.replace(/\s+/g, " ").trim();
+    if (!s) return;
+    this.iz.push(s);
+    if (this.iz.length > IZ_EN_COK) this.iz.splice(0, this.iz.length - IZ_EN_COK);
+    this.devamYazGec();
+  }
+
+  /** Rehberin bir yanıtı: uzunsa başı ve sonu kalır. */
+  private rehberSozu(metin: string) {
+    const m = metin.replace(/\s+/g, " ").trim();
+    if (!m) return;
+    const kisa = m.length > 260 ? `${m.slice(0, 110).trimEnd()} … ${m.slice(-140).trimStart()}` : m;
+    this.izEkle(`- Guide: "${kisa}"`);
+  }
+
+  /** Sunucuya giden iz: en yeni en çok 14 satır; adreste (URL kodlu) 3600 baytı geçmez. */
+  izOzeti(): string {
+    const satirlar: string[] = [];
+    let boy = 0;
+    for (let i = this.iz.length - 1; i >= 0 && satirlar.length < 14; i--) {
+      const n = encodeURIComponent(this.iz[i]).length + 3;
+      if (boy + n > IZ_ADRES_BOYU) break;
+      satirlar.unshift(this.iz[i]);
+      boy += n;
+    }
+    return satirlar.join("\n");
+  }
+
+  private devamYazGec() {
+    if (!this.b.devamYaz || this.devamZ || this.bitirildi) return;
+    this.devamZ = window.setTimeout(() => {
+      this.devamZ = 0;
+      if (!this.bitirildi) this.devamYazSimdi(false);
+    }, DEVAM_YAZ_MS);
+  }
+
+  /** Rehber hiç katılmadıysa yazılmaz: sürdürülecek bir şey yoktur (varsa önceki yarım okumanın kaydı kalır). */
+  private devamYazSimdi(bitti: boolean) {
+    clearTimeout(this.devamZ);
+    this.devamZ = 0;
+    if (!this.b.devamYaz || !this.baslaT) return;
+    this.b.devamYaz({
+      iz: this.iz.slice(),
+      semboller: $state.snapshot(this.semboller) as Sembol[],
+      kartlar: $state.snapshot(this.kartlar) as Kart[],
+      cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
+      ozet: this.ozet,
+      zaman: this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
+      dk: Math.round(this.toplamDk() * 10) / 10,
+      bitti,
     });
   }
 }

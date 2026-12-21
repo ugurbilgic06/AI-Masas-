@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#101421">
 <meta name="format-detection" content="telephone=no">
 <title>Mantia</title>
+<script>
+  // Görünüm ilk boyamadan önce: kayıtlı seçim, yoksa telefonun gündüz/gece ayarı (açık modda koyu ekran yanıp sönmesin).
+  try {
+    var g = (JSON.parse(localStorage.getItem("mantia") || "{}").ayar || {}).gorunum || "sistem";
+    var k = g === "koyu" || (g === "sistem" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.gorunum = k ? "koyu" : "acik";
+  } catch (e) {}
+</script>
 </head>
 <body>
 <div id="uygulama"></div>

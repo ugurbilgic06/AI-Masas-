@@ -232,6 +232,26 @@ try {
   kontrol("çizgi kaydı (7)", cizgi?.deger === 7, JSON.stringify(ich.arac));
   await ich.kapat();
 
+  console.log("Kaldığın yerden devam (Uğur 21 Ara)");
+  const dv = await canli({
+    cihaz: `deneme-devam-${kok}`, tur: "kahve", rehber: "selene", devam: "1", dondu: "7", semboller: "Bird near the rim",
+    ozet: '- Guide: "I can see a bird near the rim, that often points to news."\n- Symbol saved: Bird near the rim (News is on its way).\n- Guide: "Now turn the cup slowly toward the handle."',
+  });
+  kontrol("devam açıldı", !!(await dv.bekleHazir()));
+  kontrol("rehber geri dönene önce konuşur", await dv.bekleYanit(1));
+  const dvGunluk = await modelGunlugu();
+  const donus = dvGunluk.filter((x) => x.includes("donus-notu")).at(-1) || "";
+  kontrol("talimat: 7 dk sonra dönüş, iz (2 rehber satırı, sembol)", /ozet=2satir/.test(donus) && /sure=7 minutes/.test(donus) && /sembol=true/.test(donus), donus);
+  const dvSelam = dvGunluk.filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("selam yok: tekrar hoş geldin, kaldığı yer", /come back to continue/.test(dvSelam) && !/introduce yourself as/.test(dvSelam), dvSelam);
+  await dv.kapat();
+  const dz = await canli({ cihaz: `deneme-devamsiz-${kok}`, tur: "kahve", ozet: '- Guide: "x"', dondu: "5" });
+  await dz.bekleHazir();
+  await dz.bekleYanit(1);
+  const dzSelam = (await modelGunlugu()).filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("devam yokken iz ve dönüş yok sayılır (olağan selam)", /introduce yourself as/.test(dzSelam), dzSelam);
+  await dz.kapat();
+
   console.log("Bölge kapısı ve oturum kuralları");
   const bk = await canli({ cihaz: `deneme-bolge-${kok}`, tur: "kahve", _ulke: "TR" });
   await bk.bekleHazir(4000);
