@@ -87,16 +87,26 @@ export type Kayit = {
 const ANAHTAR = "sofrato";
 const TARIF_ONBELLEK = "sofrato-tarifler";
 const KARE = "sofrato-kare:";
+const ACILIS = "sofrato-acilis";
+
+/** Kimliksiz açılış sayacının telefondaki izi: son bildirilen Türkiye günü ve ilk açılışın henüz bildirilmediği.
+ *  Cihaz kimliği içermez; "Verilerimi sil" dokunmaz (yalnız aynı gün iki kez sayılmasın diye). */
+export type AcilisKaydi = { gun?: string; ilk?: boolean };
 
 const ilkAyar = (): Ayar => ({ kamera: "user", kulaklik: false });
 
 export function kayitYukle(): Kayit {
   let d: Partial<Kayit> = {};
+  let ham: string | null = null;
   try {
-    d = JSON.parse(localStorage.getItem(ANAHTAR) || "{}");
+    ham = localStorage.getItem(ANAHTAR);
+    d = JSON.parse(ham || "{}");
   } catch {
     d = {};
   }
+  // Telefonda hiç kayıt yoksa uygulama ilk kez açılıyor: açılış sayacı bunu bir kez "yeni" bildirir. Sayaçtan önceki
+  // bir sürümden güncelleyenin kaydı vardır, yeni sayılmaz.
+  if (ham === null && !acilisKaydiVar()) acilisYaz({ ilk: true });
   const k: Kayit = {
     ...d,
     cihaz: d.cihaz || rastgeleId(),
@@ -112,6 +122,31 @@ export function kayitYaz(k: Kayit) {
     localStorage.setItem(ANAHTAR, JSON.stringify(k));
   } catch {
     // Depo doluysa ilerleme bu oturumda bellekte kalır.
+  }
+}
+
+function acilisKaydiVar(): boolean {
+  try {
+    return localStorage.getItem(ACILIS) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function acilisOku(): AcilisKaydi {
+  try {
+    const a = JSON.parse(localStorage.getItem(ACILIS) || "{}") as AcilisKaydi | null;
+    return { gun: typeof a?.gun === "string" ? a.gun : undefined, ilk: a?.ilk === true };
+  } catch {
+    return {};
+  }
+}
+
+export function acilisYaz(a: AcilisKaydi) {
+  try {
+    localStorage.setItem(ACILIS, JSON.stringify(a));
+  } catch {
+    // Depo yoksa sayaç bu açılışı yeniden dener; kimlik olmadığından fazladan sayım yalnız o günü etkiler.
   }
 }
 

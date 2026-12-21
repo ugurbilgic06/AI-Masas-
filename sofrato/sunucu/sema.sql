@@ -24,3 +24,5 @@ CREATE TABLE IF NOT EXISTS ceviri_is (id TEXT PRIMARY KEY, tur TEXT, diller TEXT
 CREATE TABLE IF NOT EXISTS ceviri_parca (anahtar TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
 CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
 CREATE TABLE IF NOT EXISTS sepet (anahtar TEXT PRIMARY KEY, url TEXT NOT NULL, zaman INTEGER NOT NULL);
+-- Kimliksiz günlük açılış sayacı (Vardan paneli: aktif ve yeni): yalnız gün ve platform başına toplam; kimlik yok. 400 gün tutulur.
+CREATE TABLE IF NOT EXISTS acilis (gun TEXT NOT NULL, platform TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform));

@@ -45,6 +45,7 @@
 <li><b>Cook what you see and your own recipe</b> (if you use them): the extracted recipe, its source and the time it was read, linked to your device ID, so you can cook it with the chef and to count your recipe readings. Whether a reading succeeded, the type of source (for example TikTok or a recipe site), the number of steps and its cost are recorded separately, like session records. Your link, pasted text and photos are not part of these records.</li>
 <li><b>The chef's suggestions</b> (if you use them): the recipe prepared from a suggestion and when it was prepared, linked to your device ID. Whether the request succeeded, the number of ingredients and its cost are recorded separately; your ingredients are not. Device and network counters are used to count daily suggestions.</li>
 <li><b>Session records</b>: start time and duration of a cooking session, the recipe and step you chose, the number of frames sent, the AI model and usage, and the platform (Android or iOS). Video and audio are not part of these records.</li>
+<li><b>Daily app opens</b>: so we can see how many people use Sofrato, the app tells our server at most once a day (Turkey time) that it was opened, its platform (Android or iOS) and whether this is its first open on that phone. This request carries no device ID or any other identifier; the server keeps only daily totals per platform, from which no one can be identified. To keep the counter from being inflated, requests from the same network are limited using the daily IP digest described below.</li>
 <li><b>Abuse prevention</b>: so that unlimited free time cannot be taken from the same network, an irreversible daily digest of your IP address is made with a secret key and used in a daily counter. The IP address itself is not stored.</li>
 <li><b>Server logs</b>: requests pass through Cloudflare's infrastructure; technical logs are kept for up to 30 days.</li>
 </ul>
@@ -53,6 +54,7 @@
 <ul>
 <li>Providing the live chef, keeping your free and paid minutes (including invite rewards) and your progress: performance of a contract (Turkish KVKK art. 5/2-c; GDPR art. 6(1)(b)).</li>
 <li>Preventing abuse, keeping the service secure and monitoring cost: legitimate interests (KVKK art. 5/2-f; GDPR art. 6(1)(f)).</li>
+<li>Seeing how many people open the app each day (totals without identifiers): legitimate interests (KVKK art. 5/2-f; GDPR art. 6(1)(f)).</li>
 <li>Sending your video and audio to the AI services abroad: the explicit consent you give before entering the live chef screen (KVKK art. 9; GDPR art. 6(1)(a) and art. 49(1)(a) for transfers). Without it the live chef does not start; you can withdraw consent at any time with "Delete my data" in the app.</li>
 <li>Sending the links, text and photos you share with "Cook what you see" and "Photograph your fridge" to the AI services abroad: a separate explicit consent before first use. Without it these features do not work; cooking with the chef is not affected.</li>
 </ul>
@@ -69,6 +71,7 @@
 <li>Device ID and total minutes used: 365 days after last use.</li>
 <li>Daily network and trial counters (including recipe reading attempts): at most 2 days.</li>
 <li>Invite code and invite record: 365 days.</li>
+<li>Daily app-open totals (no identifiers): 400 days.</li>
 </ul>
 
 <h2>Recipients</h2>

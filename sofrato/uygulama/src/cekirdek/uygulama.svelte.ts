@@ -4,6 +4,7 @@
 import { MediaQuery } from "svelte/reactivity";
 import { kareAl, kareSil, kareYaz, katalogOnbellek, katalogOnbellekYaz, kayitYaz, kayitYukle, yereliSil, type HafizaNotu, type Ilerleme, type Kayit } from "./depo";
 import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, gorOkut, ilkDurum, katalogGetir, sunucudaSil, type Davet, type DesenSonucu, type Durum } from "./api";
+import { acilisBildir } from "./acilis";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
@@ -370,7 +371,12 @@ export async function baslat() {
     if (p) git("tarif", p);
     else if (ek.ekran === "dolap" || ek.ekran === "plan") git(ek.ekran, null);
   });
-  document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  document.addEventListener("visibilitychange", () => {
+    ders.etkin?.gorunurluk(document.hidden);
+    // Gece açık kalıp ertesi gün dönülen uygulama da o günün açılışı sayılır (günde en çok bir kez).
+    if (!document.hidden) void acilisBildir();
+  });
+  void acilisBildir();
   const [k] = await Promise.all([katalogGetir(dil()), durumYenile(), davetYenile()]);
   if (k) {
     if (!k.raflar.length) k.raflar = icerik.raflar;

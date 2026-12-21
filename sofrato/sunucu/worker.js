@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.14.2";
+const SURUM = "0.15.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -220,8 +220,33 @@ async function katalog(env, dil) {
 // Panel sunucusu 15 dakikada bir GET /api/panel-ozet okur; yalnız onun IPv4 adresine yanıt verilir, başkasına 404.
 // Yalnız sayı döner: cihaz kimliği, IP, tarif ya da konuşma metni yok. Sayılar gizlilik metnindeki kayıtlardan çıkar:
 // pişirme kayıtları (oturum, 180 gün) ve istek kayıtları (kayit, 30 gün; daha eski günlerde o bölümler null).
-// Uygulamanın açılışı sunucuya yazılmadığından aktif ve yeni cihaz ölçülmez (null); hesap olmadığından kayit alanı yok.
-// Ekip denemeleri ayrılamadığı için ekip_dahil: true. Gün Türkiye günüdür, en çok son 35 gün, eskiden yeniye.
+// aktif ve yeni, kimliksiz açılış sayacından (acilis tablosu) gelir: bir platformun ilk sayımından önceki günler ölçülmemiştir
+// (null). Hesap olmadığından kayit alanı yok. Ekip denemeleri ayrılamadığı için ekip_dahil: true. Gün Türkiye günüdür,
+// en çok son 35 gün, eskiden yeniye.
+// ---------- kimliksiz günlük açılış sayacı ----------
+// Uygulama (21 Ara 2026'dan sonraki yapılar) Türkiye gününe göre günde en çok bir kez {p: platform, ilk} gönderir. İstekte cihaz kimliği
+// yoktur; yalnız gün ve platform başına toplam tutulur (400 gün, gizlilik metni "Günlük açılış sayısı"). Sayaç
+// şişirilmesin diye aynı ağdan günde en çok ACILIS_AG_GUNLUK istek sayılır (IP'nin günlük özeti, desen_sayac'ta 2 gün).
+const ACILIS_PLATFORM = ["ios", "android", "web"];
+const ACILIS_AG_GUNLUK = 300;
+
+async function acilisSay(req, env, url) {
+  const g = await req.json().catch(() => ({}));
+  const p = ACILIS_PLATFORM.includes(g?.p) ? g.p : null;
+  if (!p) return json({ ok: false, hata: "platform" }, 400);
+  const ilk = g.ilk === true ? 1 : 0;
+  const gn = gun();
+  // Yerel denemede ?_ip= başka bir ağı taklit eder (tavan, aynı makineden denenebilsin); yayında yok sayılır.
+  const yerelAg = yerelMi(url) && url.searchParams.get("_ip");
+  const ag = await env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n")
+    .bind("acilis:" + (yerelAg ? "yerel-" + yerelAg.slice(0, 40) : await ipKimligi(req, env)), gn).first();
+  // Tavanı aşan istek sayılmaz ama uygulama yeniden denemesin diye yine ok döner.
+  if ((ag?.n || 0) > ACILIS_AG_GUNLUK) return json({ ok: true });
+  await env.DB.prepare("INSERT INTO acilis (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
+    .bind(gn, p, ilk).run();
+  return json({ ok: true });
+}
+
 const PANEL_IP = "178.105.28.169";
 const PANEL_GUN = 35;
 const PANEL_ADLAR = {
@@ -247,7 +272,7 @@ async function panelOzeti(env) {
   const pencere = gunBasi(gun(simdi - (PANEL_GUN - 1) * 86400e3));
   const okul = (await tarifler(env).catch(() => [])).filter((t) => t.raf === "okul" || (t.raflar || []).includes("okul")).map((t) => t.id);
   const bolum = `CASE WHEN tarif = '${SOR}' THEN 'sefe_sor' WHEN tarif = '${SOFRA}' THEN 'sofra_kur' WHEN tarif = '${ACIL}' THEN 'acil_sef' WHEN tarif = 'serbest' THEN 'serbest_pisirme' WHEN tarif IN (SELECT value FROM json_each(?)) THEN 'sef_okulu' ELSE 'tarifle_pisirme' END`;
-  const [ilk, toplam, canli, istek] = await env.DB.batch([
+  const [ilk, toplam, canli, istek, acilis, acilisBas] = await env.DB.batch([
     env.DB.prepare("SELECT MIN(basla) AS m FROM oturum"),
     env.DB.prepare(`SELECT ${trGun("basla")} AS g, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, SUM(COALESCE(sure_sn, 0)) AS sn FROM oturum WHERE basla >= ? GROUP BY g`).bind(pencere),
     env.DB.prepare(`SELECT ${trGun("basla")} AS g, ${bolum} AS b, COUNT(DISTINCT cihaz) AS kisi, COUNT(*) AS adet, SUM(COALESCE(sure_sn, 0)) AS sn FROM oturum WHERE basla >= ? GROUP BY g, b`).bind(JSON.stringify(okul), pencere),
@@ -258,12 +283,30 @@ async function panelOzeti(env) {
        SELECT ${trGun("zaman")} AS g, CASE WHEN tur = 'gor' THEN 'gordugunu_pisir' WHEN tur = 'desen' THEN 'kendi_tarifin' WHEN alt = 'foto' THEN 'dolap_foto' ELSE 'sef_onersin' END AS b,
          COUNT(DISTINCT c) AS kisi, COUNT(*) AS adet FROM k WHERE ok = 1 AND (tur IN ('gor', 'desen') OR alt IN ('oneri', 'foto')) GROUP BY g, b`
     ).bind(pencere),
+    env.DB.prepare("SELECT gun, platform, aktif, yeni FROM acilis WHERE gun >= ?").bind(gun(pencere)),
+    env.DB.prepare("SELECT platform, MIN(gun) AS g FROM acilis GROUP BY platform"),
   ]);
   const harita = (r, anahtar) => new Map((r.results || []).map((x) => [anahtar(x), x]));
   const top = harita(toplam, (x) => x.g);
   const cb = harita(canli, (x) => `${x.g}|${x.b}`);
   const ib = harita(istek, (x) => `${x.g}|${x.b}`);
   const canliSayi = (x) => ({ kisi: x?.kisi ?? 0, adet: x?.adet ?? 0, dakika: Math.round(((x?.sn ?? 0) / 60) * 10) / 10 });
+  const ac = harita(acilis, (x) => `${x.gun}|${x.platform}`);
+  const acBas = Object.fromEntries((acilisBas.results || []).map((x) => [x.platform, x.g]));
+  // Platform sayılmaya başladığı günden sonra sayı (0 ölçülmüş sıfır), öncesinde null; hiçbir platform ölçülmediyse null.
+  // ios ve android hep yazılır, web yalnız sayıldıysa.
+  const acilisSayi = (g, alan) => {
+    const o = {};
+    let olculdu = false;
+    for (const p of ACILIS_PLATFORM) {
+      const bas = acBas[p];
+      if (bas && g >= bas) {
+        o[p] = ac.get(`${g}|${p}`)?.[alan] ?? 0;
+        olculdu = true;
+      } else if (p !== "web") o[p] = null;
+    }
+    return olculdu ? o : null;
+  };
   const olcumBas = ilk.results?.[0]?.m ? gun(ilk.results[0].m) : gun(simdi);
   const gunler = [];
   for (let t = Math.max(pencere, gunBasi(olcumBas)); t <= simdi; t += 86400e3) {
@@ -273,7 +316,7 @@ async function panelOzeti(env) {
     // İstek kayıtları 30 gün tutulur: günün başı bu sınırdan eskiyse o gün eksik olabilir, ölçülmemiş sayılır.
     const tam = t >= simdi - 30 * 86400e3;
     for (const b of PANEL_ISTEK) kullanim[b] = tam ? { kisi: ib.get(`${g}|${b}`)?.kisi ?? 0, adet: ib.get(`${g}|${b}`)?.adet ?? 0 } : null;
-    gunler.push({ gun: g, aktif: null, yeni: null, kullanim });
+    gunler.push({ gun: g, aktif: acilisSayi(g, "aktif"), yeni: acilisSayi(g, "yeni"), kullanim });
   }
   return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, gunler, adlar: PANEL_ADLAR };
 }
@@ -758,6 +801,7 @@ const ana = {
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol === "/api/acilis" && req.method === "POST") return await acilisSay(req, env, url);
       // Vardan paneli: yalnız panel sunucusunun IPv4 adresi (yerel denemede localhost) okur; başkasına sayfa yokmuş gibi 404.
       if (yol === "/api/panel-ozet") return req.headers.get("CF-Connecting-IP") === PANEL_IP || yerelMi(url) ? json(await panelOzeti(env)) : new Response("Bulunamadı", { status: 404 });
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
@@ -784,6 +828,7 @@ const ana = {
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ?").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM tiklama WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
+          env.DB.prepare("DELETE FROM acilis WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
           env.DB.prepare("DELETE FROM davet WHERE zaman < ?").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM davet_kod WHERE zaman < ? AND cihaz NOT IN (SELECT id FROM cihaz)").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM desen WHERE zaman < ?").bind(simdi - 365 * 86400e3),
