@@ -107,7 +107,7 @@ Your teacher
 
 Private by design
 • No account needed
-• Video, sound and photos are used live and are never recorded or stored
+• Video, sound and photos are used live and are never recorded or stored by us
 • Fuse bead patterns are made on your phone
 • Delete your data from Settings at any time
 

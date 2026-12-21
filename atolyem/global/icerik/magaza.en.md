@@ -50,7 +50,7 @@ Take a photo of a pattern from a book, a magazine or a screen. Your teacher turn
 
 Private by design
 • No account needed
-• Video and sound are used live for your lesson and are never recorded or stored
+• Video and sound are used live for your lesson and are never recorded or stored by us
 • Delete your data from Settings at any time
 
 Your first 10 minutes of live lessons are free.
