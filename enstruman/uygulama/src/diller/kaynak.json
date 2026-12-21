@@ -2,12 +2,84 @@
  "aciklama": "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).",
  "metinler": [
   {
-   "k": "13 yaşından büyüğüm, devam et",
+   "k": "%{0} tasarruf",
+   "n": "{0} = kazanc · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "18 yaşından büyüğüm, kabul ediyorum",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Aile",
+   "k": "6 soru, 1 dakika",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "6 soru, 1 dakika. Hedefine, bütçene ve evine göre öneri.",
    "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "A'dan Z'ye tüm enstrümanlar",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Abonelik",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Abonelik istemiyorsan dakika al; süresi dolmaz.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Abonelik istemiyorsan tek seferlik dakika al; süresi dolmaz.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Abonelik planları",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Aboneliği yönet ya da iptal et",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Aboneliğin bulundu, açılıyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Aboneliğin bulundu, birkaç dakika içinde açılacak.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Aboneliğin geri yüklendi.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Adım {0}/{1}",
+   "n": "{0} = Math.min(yapilan + 1, siradaki.adimlar.l; {1} = siradaki.adimlar.length · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Aile",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Aile, bölge, bütçe ve zorluğa göre süz",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Ailelerine göre",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Aklındaki müziğe en yakın olanı seç.",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Akor geçişlerinde gecikme",
@@ -24,6 +96,10 @@
   {
    "k": "Akorlar yerinde",
    "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Akorlarla, şarkı söylerken",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Akort",
@@ -46,11 +122,7 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Alıştırma kayıtların telefonunda kalır. Hesap açmak gerekmez.",
-   "n": "ekran: ekranlar/Karsilama.svelte"
-  },
-  {
-   "k": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; sunucumuzda saklanmaz.",
+   "k": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
@@ -66,44 +138,104 @@
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
   },
   {
-   "k": "Ara verildi",
-   "n": "ekran: ders/CanliKatman.svelte"
+   "k": "Anadolu ve Kafkasya",
+   "n": "ekran: icerik/test.ts"
   },
   {
-   "k": "Ara: saz, flüt, Japonya...",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "Apartmanda komşuyu rahatsız etmeden çalışılanlar.",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Apartmanda, sessiz olmalı",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Apple Kimliği",
+   "n": "ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Ara verildi",
+   "n": "ekran: ders/CanliKatman.svelte"
   },
   {
    "k": "Aramayı temizle",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
+   "k": "Arap dünyası, İran ve Orta Asya",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Araçlar",
    "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Calis.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Avrupa ve Kuzey Amerika",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Ayarlar",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
-   "k": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
-   "n": "ekran: ders/canli.svelte.ts"
+   "k": "Aylık süren bitince ek dakikayla devam edersin.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "Başka bir enstrüman: dünyanın {0} enstrümanına bak",
-   "n": "{0} = ui.katalog.enstrumanlar.length · ekran: ekranlar/Karsilama.svelte"
+   "k": "Az: 100 doların altı",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Açık",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "A–Z",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Bana uygun olanı bul",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
+   "n": "ekran: ders/canli.svelte.ts"
   },
   {
    "k": "Başla",
    "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
+   "k": "Başlaması",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Başlangıç için iyi bir çalgı yeter.",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Başlangıç · yakında",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Başlangıç çalgısı yaklaşık 100 doların altında olanlar.",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
    "k": "Başlat",
    "n": "ekran: ekranlar/Araclar.svelte"
   },
   {
+   "k": "Baştan sona dersleri olanlar: telefon dinler, canlı hoca düzeltir.",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
    "k": "Beklenmeyen bir sorun oldu. Tekrar dene.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bir bölge seç ya da hepsine açık ol.",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Bir daha deneyelim",
@@ -112,6 +244,10 @@
   {
    "k": "Bir dahaki sefere",
    "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Bir enstrüman seç",
+   "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "Bir sorun oldu. Tekrar dene.",
@@ -146,12 +282,16 @@
    "n": "ekran: ekranlar/Calis.svelte"
   },
   {
+   "k": "Bu altısının dersleri hazır: telefon dinler, canlı hoca düzeltir.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
    "k": "Bu alıştırmayı geç",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Bu aramayla enstrüman bulunamadı.",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "Bu ay kalan canlı ders süren.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Bu ayki canlı hoca süren doldu.",
@@ -178,8 +318,28 @@
    "n": "ekran: ekranlar/Enstruman.svelte"
   },
   {
+   "k": "Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.",
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Bu notayı geç",
    "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Bu soruyu geç",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Bu süzgeçlere uyan enstrüman yok.",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Bugün {0}/{1} dk",
+   "n": "{0} = bugunDk; {1} = hedefDk · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Bugünkü hedef",
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "Bul",
@@ -190,6 +350,10 @@
    "n": "{0} = i + 1; {1} = hedefler.length · ekran: ders/BulPaneli.svelte"
   },
   {
+   "k": "Bulamadık. Başka bir ad ya da ülke dene: saz, flüt, Japonya...",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
    "k": "Buldun!",
    "n": "ekran: ekranlar/Ders.svelte"
   },
@@ -198,19 +362,31 @@
    "n": "ekran: ders/BulPaneli.svelte"
   },
   {
+   "k": "Bununla başla",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
    "k": "Bölge",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Bütçe",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Bütün enstrümanlar",
+   "n": "ekran: icerik/kesif.ts"
   },
   {
    "k": "Canlı hoca",
-   "n": "ekran: ders/CanliKatman.svelte, ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
+   "n": "ekran: ders/CanliKatman.svelte, ekranlar/Abonelik.svelte, ekranlar/Calis.svelte"
   },
   {
-   "k": "Canlı hoca anlatır, sorularını yanıtlar.",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "Canlı hoca 18 yaş ve üstü içindir. Telefonun dinlediği alıştırmalar, akort ve metronom açık.",
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera görüntün hocaya gider; sunucumuzda saklanmaz. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
+   "k": "Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera karelerin hocaya gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
@@ -222,16 +398,20 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "Canlı hoca hakkın: {0}",
-   "n": "{0} = dk(kalanHoca) · ekran: ekranlar/Calis.svelte"
-  },
-  {
    "k": "Canlı hoca hazır",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
    "k": "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Canlı hoca için mağazanın yaş doğrulaması gerekiyor. Yaşını App Store ya da Google Play'de paylaşınca yeniden dene.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hoca kaldığın yerden sürdürür",
+   "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "Canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.",
@@ -247,15 +427,31 @@
   },
   {
    "k": "Canlı hocayla çal",
-   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Ders.svelte"
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Canlı hocayı bitir",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
-   "k": "Canlı hocayı kullanmak için 13 yaşından büyük olmalısın.",
+   "k": "Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.",
    "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Caz ve doğaçlama",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Dakika al",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Dakika bilgisi alınamadı",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Davul ve vurmalılar",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Ders bilgisi alınamadı. Biraz sonra tekrar dene.",
@@ -268,6 +464,14 @@
   {
    "k": "Ders bitti.",
    "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Ders durumu",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Ders yolu",
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "Ders {0} · {1} · {2} dk",
@@ -287,15 +491,19 @@
   },
   {
    "k": "Dersler",
-   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Dersleri hazır",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Dersleri hazır: telefon dinler, canlı hoca düzeltir.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
    "k": "Dersleri yakında",
-   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Kesfet.svelte"
-  },
-  {
-   "k": "Derslerle öğren",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "Destek",
@@ -346,16 +554,56 @@
    "n": "ekran: ekranlar/Enstruman.svelte"
   },
   {
-   "k": "Dünyanın enstrümanlarıyla tanış",
+   "k": "Dünyada şu sıralar en çok merak edilenler",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
-   "k": "Dünyanın {0} enstrümanı",
-   "n": "{0} = k.enstrumanlar.length · ekran: ekranlar/Kesfet.svelte"
+   "k": "Dünyada şu sıralar en çok merak edilenler.",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Dünyanın {0} enstrümanı, A'dan Z'ye.",
+   "n": "{0} = k.enstrumanlar.length · ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Dünyanın {0} enstrümanına bak",
+   "n": "{0} = ui.katalog.enstrumanlar.length · ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Dünyayı dolaş",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Ek dakika",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Ek dakika al",
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Ek dakika paketleri",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ek dakika tek seferlik alımdır; ödeme {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "n": "{0} = hesap() · ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Ekle",
    "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Ellerinle ne yapmayı seversin?",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "En çok dakika",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Enstrüman",
@@ -363,7 +611,7 @@
   },
   {
    "k": "Enstrüman ara",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "Enstrümana bak",
@@ -382,32 +630,80 @@
    "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
   },
   {
+   "k": "Eserler, nota, incelik",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Etkin süzgeçler",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
    "k": "Evet, hepsini sil",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Fark etmez",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Fark etmez, sürpriz olsun",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Geri",
-   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Geri yükleme yapılamadı. Biraz sonra tekrar dene.",
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Geri yükleniyor…",
+   "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "Geçersiz cihaz.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Gizlilik",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Gizlilik politikası",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Gizlilik ve destek",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Grup ve sahne",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Görünüm",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Görünüm ve dil",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Günaydın",
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "Güzel çalıştın",
    "n": "ekran: muzik/degerlendir.ts"
   },
   {
-   "k": "Hak bilgisi alınamadı",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "k": "Halk ve gelenek",
+   "n": "ekran: icerik/test.ts"
   },
   {
-   "k": "Hangi enstrümanı çalmak istiyorsun?",
-   "n": "ekran: ekranlar/Karsilama.svelte"
+   "k": "Hangi dünyanın sesi seni çekiyor?",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Hazırlık",
@@ -418,12 +714,52 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Hedef",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Hedefine göre",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Hemen bir şey çalabileyim",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Henüz ölçülmedi. İlk çalışta sayım tıklarından ölçülür.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Her ay {0} dk canlı ders",
+   "n": "{0} = b.dkAy · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Her ay {0} dk canlı ders · aylık {1}",
+   "n": "{0} = b.dkAy; {1} = p.product.pricePerMonthString · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Her enstrümanı canlı hocanla öğren.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Her notanı, akorunu ve ritmini ölçer; hoca bu ölçümle düzeltir.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Hesap",
    "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Hesap açmak gerekmez. İlerlemen telefonunda kalır.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Hindistan ve Uzak Doğu",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Hoca",
+   "n": "ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Hoca bağlanıyor…",
@@ -446,6 +782,10 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
+   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Hoca konuşurken de seni duyar. Metronom tıkları mikrofona karışmaz.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -462,6 +802,14 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Hoca, yıllık",
+   "n": "ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Hocanla her ay çal.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Hocanın hafızası",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -470,12 +818,36 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Hocayla baştan sona",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Hocayla baştan sona ders",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Hocayla çal",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
    "k": "Hocayı çağır",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
    "k": "Hızlandır",
    "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Hızlı seçim",
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Kaldığın yerden",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Kaldığın yerden devam",
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "Kamera açılamadı. Hoca seni göremeyecek ama dinleyip yönlendirebilir.",
@@ -494,19 +866,55 @@
    "n": "ekran: tasarim/bilesenler/Panel.svelte"
   },
   {
+   "k": "Kendi cümlelerini kur",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Kendine bak:",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Keşfet",
-   "n": "ekran: ekranlar/Kesfet.svelte, tasarim/bilesenler/AltMenu.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Klasik müzik",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Kolay başlangıç",
+   "n": "ekran: icerik/kesif.ts, icerik/test.ts"
+  },
+  {
+   "k": "Kolaydan",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Komşular ve yol da önemli.",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Konuş, sor ya da çal. Hoca seni dinliyor.",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
+   "k": "Koyu",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
    "k": "Kulaklık takıyorum",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Kullanım koşulları",
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Latin Amerika ve Afrika",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Mağazaya ulaşılamadı. Biraz sonra tekrar dene.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
@@ -534,8 +942,40 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
+   "k": "Müzik Hocam",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Müzik sistemi",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
    "k": "Nasıl duyulmalı?",
    "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Nasıl ilerlemek istersin?",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Ne çalmak istediğinden başla",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Ne çalmak istersin?",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Ne çalmak istiyorsun?",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Neden uygun",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Nerede çalışacaksın?",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Nerede:",
@@ -566,28 +1006,104 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Orta",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Orta bütçe",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Orta: birkaç yüz dolar",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Paket seç",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Paketler yükleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Plan seç",
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Planlar",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Planlar yükleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Pop, rock, sahne",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Puan {0}/100",
    "n": "{0} = sonuc.puan · ekran: tasarim/bilesenler/SonucKarti.svelte"
+  },
+  {
+   "k": "Rahatlamak için",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Ritim",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Ritim tutmak",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Ritim yerinde",
    "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Sabır ister",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Sabırla ustalaşırım",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Sakin, meditatif sesler",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Sana en uygun üç enstrüman",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Sana uygun enstrüman",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Sana uygun enstrümanı bul",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Satın alma tamamlanamadı. Biraz sonra tekrar dene.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Satın alımları geri yükle",
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Sağ",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
-   "k": "Sen çal, telefon dinlesin. Notalarını ve ritmini ölçer, canlı hoca nerede takıldığını söyler.",
-   "n": "ekran: ekranlar/Karsilama.svelte"
-  },
-  {
    "k": "Sen çal, telefon dinliyor",
    "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Sen çal, telefon her notanı dinlesin. Hocan sesle anlatsın, nerede takıldığını söylesin.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "Serbest çal",
@@ -600,6 +1116,14 @@
   {
    "k": "Ses gecikmesi",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sesle anlatır, duruşuna ve ellerine bakar, nerede takıldığını söyler.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Sessiz çalışma",
+   "n": "ekran: ekranlar/Koleksiyon.svelte, icerik/kesif.ts, icerik/test.ts"
   },
   {
    "k": "Siliniyor…",
@@ -626,6 +1150,10 @@
    "n": "{0} = dersBasligi(sonraki) · ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Soru {0}/{1}",
+   "n": "{0} = sira + 1; {1} = liste.length · ekran: ekranlar/Test.svelte"
+  },
+  {
    "k": "Sözünü kes",
    "n": "ekran: ders/CanliKatman.svelte"
   },
@@ -638,28 +1166,84 @@
    "n": "{0} = SURUM · ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Süz",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "Süzgeçleri temizle",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
    "k": "Sıfırla",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sıradaki ders",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Sırala",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "Takılırsan",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Tam okul",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Tam okul · {0} ders",
+   "n": "{0} = n · ekran: icerik/kesif.ts"
+  },
+  {
    "k": "Tamam, bu tel akortlu",
    "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Tanış",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Taşınır",
+   "n": "ekran: ekranlar/Koleksiyon.svelte, icerik/test.ts"
+  },
+  {
+   "k": "Tek seferlik, süresi dolmaz",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Tek seferlik, süresi dolmaz · dakikası {0}",
+   "n": "{0} = birim · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Tek seferlik, süresi dolmaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Tekrar dene",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Tekrar çal",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Telefon dinler, canlı hoca düzeltir.",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "Telefon dinler",
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/EnstrumanKarti.svelte"
   },
   {
    "k": "Telefon dinler, ibre gösterir",
    "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Telefon dinler, ücretsiz akort ve metronom",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Telefon dinlesin, hoca düzeltsin",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Telefon hangi teli çaldığını kendisi bulur. Bir tele dokunursan yalnız onu dinler.",
@@ -686,6 +1270,18 @@
    "n": "ekran: ders/AkortPaneli.svelte"
   },
   {
+   "k": "Tellere dokunmak",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Telli, yaylı, nefesli, vurmalı...",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Temizle",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
    "k": "Tempo",
    "n": "ekran: ekranlar/Araclar.svelte"
   },
@@ -710,12 +1306,32 @@
    "n": "ekran: muzik/degerlendir.ts"
   },
   {
-   "k": "Tüm aileler",
+   "k": "Testi yeniden yap",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Tuşlara basmak",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Tüm enstrümanlara bak",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Tümü",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
-   "k": "Tüm dünya",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "Türküler, dünyanın ezgileri",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Ud, sitar, kalimba, handpan...",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Usta",
+   "n": "ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
@@ -726,8 +1342,16 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
+   "k": "Uygun bütçe",
+   "n": "ekran: icerik/kesif.ts, icerik/test.ts"
+  },
+  {
    "k": "Uygun fiyatlı",
    "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Uyum %{0}",
+   "n": "{0} = uyumYuzdesi(o.puan) · ekran: ekranlar/Test.svelte"
   },
   {
    "k": "Vazgeç",
@@ -742,6 +1366,18 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Vurmak",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Ya da plan seç",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Ya da tek seferlik ek dakika",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Yaklaştın",
    "n": "ekran: muzik/degerlendir.ts"
   },
@@ -750,8 +1386,20 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
+   "k": "Yanımda taşımak istiyorum",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Yanıtlarına göre sıraladık. Hepsinde akort ve canlı hoca var.",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
    "k": "Yavaşlat",
    "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Yay çekmek",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Yukarı vuruşlar erken",
@@ -762,8 +1410,32 @@
    "n": "ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "Yönet",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Yüksek bütçe",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Yükselen",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "Yükselenler",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
    "k": "Zamanlama: ortalama {0} ms sapma",
    "n": "{0} = ms(z.ortMutlak) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Zorluk beni korkutmaz",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "ay",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "aşağı",
@@ -779,7 +1451,7 @@
   },
   {
    "k": "dk",
-   "n": "ekran: ekranlar/Calis.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Calis.svelte"
   },
   {
    "k": "doğru",
@@ -796,6 +1468,18 @@
   {
    "k": "dün",
    "n": "ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "ek dakika, süresi dolmaz.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "ek dakikan var, süresi dolmaz.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "kaldı · ücretsiz",
+   "n": "ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "pes",
@@ -834,6 +1518,14 @@
    "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
   },
   {
+   "k": "yıl",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} aboneliği",
+   "n": "{0} = planAdi(d.plan) | {0} = magaza.planAdi(ui.durum.plan) · ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
+  },
+  {
    "k": "{0} akorunda {1} zayıf",
    "n": "{0} = z2.akor; {1} = z2.tel · ekran: muzik/degerlendir.ts"
   },
@@ -850,12 +1542,28 @@
    "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "{0} bölgenin çalgıları",
+   "n": "{0} = k.bolgeler.length · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "{0} dakika",
+   "n": "{0} = dk · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} dakika al",
+   "n": "{0} = ekDk(secilen) · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "{0} ders",
-   "n": "{0} = dersler.length · ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+   "n": "{0} = dersler.length · ekran: ekranlar/Enstruman.svelte"
   },
   {
    "k": "{0} dk",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = dakika | {0} = d.dk · ekran: cekirdek/yardimci.ts, ders/CanliKatman.svelte, ekranlar/Calis.svelte"
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = dakika | {0} = planDk | {0} = kalanDk | {0} = d.dk · ekran: cekirdek/yardimci.ts, ders/CanliKatman.svelte, ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "{0} dk ek dakika",
+   "n": "{0} = ekDk · ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "{0} dk · {1} alıştırma",
@@ -863,27 +1571,51 @@
   },
   {
    "k": "{0} enstrüman",
-   "n": "{0} = sonuc.length · ekran: ekranlar/Kesfet.svelte"
+   "n": "{0} = bolgeSayisi(k, b.id) | {0} = hedefSayisi(k, h.id) | {0} = liste.length · ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "{0} enstrüman içinde ara",
+   "n": "{0} = k.enstrumanlar.length | {0} = kat.enstrumanlar.length · ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
+  },
+  {
+   "k": "{0} enstrüman · {1} bölge · {2} aile",
+   "n": "{0} = k.enstrumanlar.length; {1} = k.bolgeler.length; {2} = k.aileler.length · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "{0} enstrümanı göster",
+   "n": "{0} = liste.length · ekran: ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "{0} fazladan vuruş",
    "n": "{0} = e.fazla · ekran: muzik/degerlendir.ts"
   },
   {
-   "k": "{0} gün seri, bugün {1}",
-   "n": "{0} = ui.seri; {1} = dk(ui.bugun) · ekran: ekranlar/Calis.svelte"
+   "k": "{0} gün seri",
+   "n": "{0} = ui.seri · ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "{0} gün önce",
    "n": "{0} = fark · ekran: cekirdek/yardimci.ts"
   },
   {
-   "k": "{0} hakkın var",
-   "n": "{0} = dk(ui.durum.kalan_sn) · ekran: ekranlar/Hesap.svelte"
+   "k": "{0} günü yenilenir.",
+   "n": "{0} = tarihYaz(d.yenilenme) · ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "{0} ile başla",
+   "n": "{0} = enstrumanAdi(ui.enstruman(secili)!) · ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "{0} ile devam et",
+   "n": "{0} = magaza.planAdi(bilgi(secilen).plan, bilg · ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "{0} ile tanış",
    "n": "{0} = enstrumanAdi(e) · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "{0} kaldı",
+   "n": "{0} = dk(ui.durum.kalan_sn) · ekran: ekranlar/Hesap.svelte"
   },
   {
    "k": "{0} ms. Telefon her çalışta sayım tıklarından kendisi ölçer.",
@@ -904,6 +1636,14 @@
   {
    "k": "{0} seçili. Otomatik bulma için tekrar dokun.",
    "n": "{0} = telAdi(elle) · ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "{0} sonuç",
+   "n": "{0} = sonuc.length · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "{0} süzgecini kaldır",
+   "n": "{0} = c.etiket · ekran: ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "{0} uzun notada perde oynadı",
@@ -930,8 +1670,16 @@
    "n": "{0} = a; {1} = d.replace(\"#\", \"♯\") · ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "{0} · bu ay kaldı",
+   "n": "{0} = planAdi(ui.durum.plan) · ekran: ekranlar/Calis.svelte"
+  },
+  {
    "k": "{0} ölçüde ses duyulmadı",
    "n": "{0} = sessiz · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} ülkenin {1} enstrümanı",
+   "n": "{0} = ulkeSayisi; {1} = ui.katalog.enstrumanlar.length · ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "{0}. alıştırma: {1}",
@@ -962,8 +1710,8 @@
    "n": "{0} = yapilan; {1} = siradaki.adimlar.length | {0} = n; {1} = d.adimlar.length · ekran: ekranlar/Calis.svelte"
   },
   {
-   "k": "{0}/{1} alıştırma bitti",
-   "n": "{0} = yapilan; {1} = siradaki.adimlar.length · ekran: ekranlar/Calis.svelte"
+   "k": "{0}/{1} ders bitti",
+   "n": "{0} = bitenDers; {1} = dersler.length · ekran: ekranlar/Calis.svelte"
   },
   {
    "k": "{0}/{1} nota doğru",
@@ -982,12 +1730,20 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Çalarken en çok hoşuna gidecek hareket.",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
    "k": "Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
    "k": "Çaldığın el",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Çalgıya ne kadar ayırabilirsin?",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "Çalınacak notalar",
@@ -999,11 +1755,15 @@
   },
   {
    "k": "Çalış",
-   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
    "k": "Çalış ekranına dön",
    "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Çalışma yeri",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "Çok iyi",
@@ -1018,6 +1778,26 @@
    "n": "ekran: ders/AkortPaneli.svelte"
   },
   {
+   "k": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan aylık dakikalar sonraki aya geçmez.",
+   "n": "{0} = hesap(); {1} = ayarlar() · ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Ödemen alındı, aboneliğin açılıyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen alındı, dakikaların ekleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen alındı. Aboneliğin birkaç dakika içinde açılacak.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen alındı. Dakikaların birkaç dakika içinde görünecek.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Ölçü",
    "n": "ekran: ekranlar/Araclar.svelte"
   },
@@ -1030,6 +1810,14 @@
    "n": "ekran: ekranlar/Calis.svelte"
   },
   {
+   "k": "Önce tanı",
+   "n": "ekran: ekranlar/Test.svelte"
+  },
+  {
+   "k": "Önerilen",
+   "n": "ekran: ekranlar/Koleksiyon.svelte"
+  },
+  {
    "k": "Örneği dinle",
    "n": "ekran: ekranlar/Ders.svelte"
   },
@@ -1038,12 +1826,28 @@
    "n": "ekran: ekranlar/Enstruman.svelte"
   },
   {
+   "k": "Ücretsiz",
+   "n": "ekran: cekirdek/magaza.ts"
+  },
+  {
    "k": "Ücretsiz canlı hoca süren doldu.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "Ücretsiz deneme süresi. Abonelik yakında.",
+   "k": "Ücretsiz kalanlar: akort, metronom, telefonun dinlediği dersler ve bir kez 10 dakika canlı hoca.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Ücretsiz plan",
    "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Üflemek",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "İkisi de güzel; dürüst ol.",
+   "n": "ekran: icerik/test.ts"
   },
   {
    "k": "İlerlemen, hocanın notları ve ayarların bu telefondan, canlı hoca kullanım kayıtların sunucudan silinir. Bu geri alınamaz.",
@@ -1054,8 +1858,36 @@
    "n": "ekran: ekranlar/Enstruman.svelte"
   },
   {
-   "k": "Şimdilik hocayla tanış ve akort et.",
-   "n": "ekran: ekranlar/Kesfet.svelte"
+   "k": "İlk gün bile hoş bir ses çıkaranlar.",
+   "n": "ekran: icerik/kesif.ts"
+  },
+  {
+   "k": "İlk hafta bir şarkı",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "İyi akşamlar",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "İyi geceler",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "İyi günler",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Şarkı söylemek",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Şarkılara eşlik",
+   "n": "ekran: icerik/test.ts"
+  },
+  {
+   "k": "Şimdilik değil",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   }
  ]
 }
