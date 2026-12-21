@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.4";
+const SURUM = "0.13.5";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -950,6 +950,95 @@ const EN_DESEN = {
 // İngilizce tanıtım bağlantısı (/i/<kod>?dil=en): mağazaya yönlenmeyen ziyaret Willow sitesine gider.
 const WILLOW_SITE = "https://willow.vardan.systems/";
 
+// ---------- Vardan paneli kullanım özeti ----------
+// Vardan paneli (Hetzner, 178.105.28.169) 15 dakikada bir okur; başka adrese 404, anahtar yok. Yalnız sayı döner:
+// cihaz kimliği, IP, proje adı ya da metin yok. Sayılar ders kayıtlarından (oturum) ve desen kayıtlarından türetilir;
+// gizlilik metnindeki "Ders kayıtları" ve "maliyetin ve gelirin izlenmesi" kapsamındadır, yeni bir kayıt tutulmaz.
+// aktif: /api/durum'u uygulamadan çağıran tekil cihaz (Merkez.acilisSay; günlük tuzlu özet, gün bitince silinir), ölçüm
+// başlamadan önceki günler null. yeni null: cihaz günler arasında hatırlanmaz. Ölçüm cihazları (olcum-) sayılmaz;
+// ekibin kendi telefonları ayrılamaz (ekip_dahil). "Verilerimi sil" diyenlerin dersleri cihaz = 'silindi' ile
+// sayılmaya devam eder (o gün tek kişi sayılır, proje bilinmez).
+const PANEL_IP = "178.105.28.169";
+const PANEL_GUN = 35;
+
+async function panelOzeti(req, env) {
+  if (req.method !== "GET" || req.headers.get("cf-connecting-ip") !== PANEL_IP) return new Response("Bulunamadı", { status: 404 });
+  await merkez(env).acilisTemizle().catch(() => {});
+  return json(await panelOzetVerisi(env));
+}
+
+async function panelOzetVerisi(env, simdi = Date.now()) {
+  const gunler = [];
+  for (let i = PANEL_GUN - 1; i >= 0; i--) gunler.push(gun(simdi - i * 86400e3));
+  const basMs = Date.parse(gunler[0] + "T00:00:00Z") - 3 * 3600e3; // Türkiye gece yarısı
+  const TRG = (k) => `strftime('%Y-%m-%d', ${k} / 1000 + 10800, 'unixepoch')`;
+  const q = (sql, ...p) => env.DB.prepare(sql).bind(...p).all().then((r) => r.results || []);
+  const [dersler, ilkler, ilkKayit, desenler, acilis, acilisBas] = await Promise.all([
+    q(`SELECT ${TRG("basla")} AS g, proje, cihaz, COUNT(*) AS adet, COALESCE(SUM(sure_sn), 0) AS sn FROM oturum
+      WHERE basla >= ? AND cihaz NOT LIKE 'olcum-%' GROUP BY g, proje, cihaz`, basMs),
+    q(`SELECT cihaz, MIN(basla) AS t FROM oturum WHERE cihaz NOT LIKE 'olcum-%' AND cihaz != 'silindi' GROUP BY cihaz HAVING t >= ?`, basMs),
+    q(`SELECT MIN(basla) AS t FROM oturum WHERE cihaz NOT LIKE 'olcum-%'`),
+    q(`SELECT ${TRG("zaman")} AS g, CASE WHEN length(id) = 18 AND substr(id, 1, 2) = 'px' THEN 'boncuk_deseni'
+        WHEN length(id) = 18 AND substr(id, 1, 2) = 'kp' THEN 'kalip' ELSE 'foto_okuma' END AS b, cihaz, COUNT(*) AS adet
+      FROM desen WHERE zaman >= ? AND cihaz NOT LIKE 'olcum-%' GROUP BY g, b, cihaz`, basMs),
+    q(`SELECT gun, platform, aktif FROM panel_gun WHERE gun >= ?`, gunler[0]).catch(() => []),
+    q(`SELECT MIN(gun) AS g FROM panel_gun`).catch(() => []),
+  ]);
+  // Proje → atölye: kimlikler atölyeler arasında tektir; "serbest" (serbest ders) ilk sahibine, örgüye yazılır.
+  const ats = (await atolyeler(env).catch(() => [])).filter((a) => /^[a-z0-9_]{2,24}$/.test(a.id || ""));
+  const harita = new Map();
+  for (const at of ats) {
+    const liste = await (at.id === "orgu" ? projeler(env) : at.projeler ? katalogGetir(at.projeler) : []).catch(() => []);
+    for (const p of liste) if (p && typeof p.id === "string" && !harita.has(p.id)) harita.set(p.id, at.id);
+  }
+  const adlar = { canli_ders: "Canlı ders", ilk_ders: "İlk canlı ders" };
+  for (const at of ats) adlar["ders_" + at.id] = `${at.ad || at.id} dersi`.slice(0, 30);
+  Object.assign(adlar, { ders_kendi: "Kendi tarifinle ders", foto_okuma: "Fotoğraftan tarif ve desen", boncuk_deseni: "Ütü boncuğu deseni" });
+  const bolumler = Object.keys(adlar).slice(0, 12);
+  const dakikali = (b) => b === "canli_ders" || b === "ilk_ders" || b.startsWith("ders_");
+
+  const toplam = new Map(gunler.map((g) => [g, new Map()]));
+  const ekle = (g, b, cihaz, adet, sn) => {
+    const m = toplam.get(g);
+    if (!m || !bolumler.includes(b)) return;
+    let t = m.get(b);
+    if (!t) m.set(b, (t = { kisi: new Set(), adet: 0, sn: 0 }));
+    t.kisi.add(cihaz || "?");
+    t.adet += +adet || 0;
+    t.sn += +sn || 0;
+  };
+  const ilkGun = new Map(ilkler.map((r) => [r.cihaz, gun(r.t)]));
+  for (const r of dersler) {
+    ekle(r.g, "canli_ders", r.cihaz, r.adet, r.sn);
+    if (ilkGun.get(r.cihaz) === r.g) ekle(r.g, "ilk_ders", r.cihaz, r.adet, r.sn);
+    const p = r.proje || "";
+    if (p.startsWith("desen-")) ekle(r.g, "ders_kendi", r.cihaz, r.adet, r.sn);
+    else if (harita.has(p)) ekle(r.g, "ders_" + harita.get(p), r.cihaz, r.adet, r.sn);
+  }
+  for (const r of desenler) ekle(r.g, r.b, r.cihaz, r.adet, 0);
+
+  const aktifBas = acilisBas[0]?.g || null; // açılış sayımı bu günden beri (ilk günü yarımdır)
+  const olcumBas = [ilkKayit[0]?.t ? gun(ilkKayit[0].t) : null, aktifBas].filter(Boolean).sort()[0] || gun(simdi);
+  const aktifSay = (g, pf) => acilis.find((r) => r.gun === g && r.platform === pf)?.aktif || 0;
+  return {
+    v: 2,
+    olcum_ts: Math.floor(simdi / 1000),
+    olcum_bas: olcumBas,
+    ekip_dahil: true,
+    gunler: gunler.map((g) => {
+      const m = toplam.get(g);
+      const kullanim = {};
+      for (const b of bolumler) {
+        const t = m.get(b);
+        kullanim[b] = g < olcumBas ? null : { kisi: t ? t.kisi.size : 0, adet: t ? t.adet : 0, dakika: dakikali(b) ? Math.round((t ? t.sn : 0) / 6) / 10 : null };
+      }
+      const aktif = aktifBas && g >= aktifBas ? { ios: aktifSay(g, "ios"), android: aktifSay(g, "android") } : null;
+      return { gun: g, aktif, yeni: null, kullanim };
+    }),
+    adlar: Object.fromEntries(bolumler.map((b) => [b, adlar[b]])),
+  };
+}
+
 // ---------- ana giriş ----------
 const ana = {
   async fetch(req, env, ctx) {
@@ -959,6 +1048,7 @@ const ana = {
     try {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
+      if (yol === "/api/panel-ozet") return await panelOzeti(req, env);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
       if (yol === "/api/desen" && req.method === "POST") return await desenIstek(req, env, ctx, url);
@@ -999,6 +1089,7 @@ const ana = {
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
         ])
       );
+      ctx.waitUntil(env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
     }
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
     const r = await env.DB.prepare("SELECT rowid, veri FROM kayit WHERE tur = 'iste' AND zaman > ? ORDER BY zaman LIMIT 3").bind(Date.now() - 3600e3).all();
@@ -1262,6 +1353,9 @@ async function ipKimligi(req, env) {
 async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  // Vardan paneli: uygulamanın açılışı o gün için tekil sayılır (yalnız sayı kalır, bkz. Merkez.acilisSay).
+  const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
+  if (pf) ctx.waitUntil(merkez(env).acilisSay(cihaz, pf).catch((e) => console.log("acilis", String(e))));
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
@@ -2106,6 +2200,7 @@ async function revenuecatAl(req, env, ctx) {
 // Origin gönderir; başka bir kökenden gelen canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama
 // katmanından ya da betikten gelir; kota ve ağ sınırları onları da sınırlar.
 const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
+const KOKEN_PLATFORM = { "capacitor://localhost": "ios", "ionic://localhost": "ios", "https://localhost": "android", "http://localhost": "android" };
 function uygulamadanMi(req, url) {
   const o = req.headers.get("Origin");
   return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
@@ -2130,6 +2225,37 @@ export class Merkez extends DurableObject {
   }
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
+  }
+  // Vardan paneli: o gün uygulamayı açan tekil cihaz, platform başına. Cihaz kimliği o güne özel rastgele bir tuzla
+  // geri çevrilemez biçimde özetlenir; gün değişince o günün özetleri ve tuzu silinir. D1 panel_gun yalnız sayıyı tutar.
+  async acilisSay(cihaz, platform) {
+    const a = await this.acilisGunu();
+    if (!a.anahtar) a.anahtar = await crypto.subtle.importKey("raw", new TextEncoder().encode(a.tuz), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const imza = new Uint8Array(await crypto.subtle.sign("HMAC", a.anahtar, new TextEncoder().encode(cihaz)));
+    const ozet = [...imza.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (a.gun !== gun() || a.gorulen.has(ozet)) return;
+    a.gorulen.add(ozet);
+    const k = `acilis:${a.gun}:${ozet}`;
+    if (await this.ctx.storage.get(k)) return;
+    await this.ctx.storage.put(k, 1);
+    await this.env.DB.prepare("INSERT INTO panel_gun (gun, platform, aktif) VALUES (?, ?, 1) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1").bind(a.gun, platform).run();
+  }
+  async acilisGunu() {
+    const g = gun();
+    if (this.acilis && this.acilis.gun === g) return this.acilis;
+    let t = await this.ctx.storage.get("acilis_tuz");
+    if (!t || t.gun !== g) {
+      const eski = [...(await this.ctx.storage.list({ prefix: "acilis:" })).keys()].filter((k) => !k.startsWith(`acilis:${g}:`));
+      for (let i = 0; i < eski.length; i += 128) await this.ctx.storage.delete(eski.slice(i, i + 128));
+      t = { gun: g, tuz: rastgele(32) };
+      await this.ctx.storage.put("acilis_tuz", t);
+    }
+    this.acilis = { gun: g, tuz: t.tuz, anahtar: null, gorulen: new Set() };
+    return this.acilis;
+  }
+  /** Panel okurken çağrılır: gün değiştiyse eski özetler ve tuz, açılış olmasa da silinir. */
+  async acilisTemizle() {
+    await this.acilisGunu();
   }
   // Satırı olmayan cihaz için RevenueCat sorgusu: dakikada en çok 30 (uydurma kimliklerle RevenueCat'e yük bindirilmesin).
   rcIzin() {
