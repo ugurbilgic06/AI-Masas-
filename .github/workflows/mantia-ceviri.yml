@@ -1,0 +1,47 @@
+name: Mantia çevirileri
+# Sunucunun kurduğu arayüz çevirilerini (mantia.vardan.systems/ceviri/liste) indirip dala yazar.
+# Tetik: mantia/uygulama/src/diller/getir.txt değişince ya da elle. Yazılan sözlükler uygulama derlemesini ayrıca
+# tetiklemez (bot commit'i başka iş akışını başlatmaz): APK için "Mantia · uygulama derlemesi (dal)" elle çalıştırılır.
+on:
+  push:
+    branches: [claude/project-thread-xc7599]
+    paths: ['mantia/uygulama/src/diller/getir.txt', '.github/workflows/mantia-ceviri.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mantia-ceviri
+jobs:
+  getir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-xc7599
+      - name: Dosyaları indir
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.parse, pathlib
+          ALAN = "https://mantia.vardan.systems"
+          izin = re.compile(r"^uygulama/src/diller/[A-Za-z-]{2,8}\.json$")
+          al = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "mantia-ceviri"}), timeout=60).read()
+          liste = json.loads(al(ALAN + "/ceviri/liste"))["dosyalar"]
+          n = 0
+          for d in liste:
+              yol = d["yol"]
+              if not izin.match(yol) or yol.endswith("/kaynak.json"):
+                  print("atlandı", yol); continue
+              veri = al(ALAN + "/ceviri/dosya?yol=" + urllib.parse.quote(yol))
+              json.loads(veri)  # bozuk dosya yazılmaz
+              hedef = pathlib.Path("mantia") / yol
+              hedef.parent.mkdir(parents=True, exist_ok=True)
+              hedef.write_bytes(veri.rstrip(b"\n") + b"\n")
+              n += 1
+          print(n, "dosya yazıldı")
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mantia/uygulama/src/diller
+          git commit -q -m "Mantia çevirileri" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin claude/project-thread-xc7599 && git push -q origin HEAD:claude/project-thread-xc7599 && break; sleep 5; done
