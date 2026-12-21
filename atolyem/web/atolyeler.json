@@ -1,6 +1,6 @@
 {
-  "surum": 1,
-  "not": "1.2 atölyeleri. Örgü hep açıktır ve kataloğu web/projeler.json'dır. Başka atölye kapalı başlar; durum ve iç deneme kodları sunucu ayarlarındadır (atolye_durum, atolye_deneme), bu dosyada değil. Raf türleri: devam, kendi, kalip (uygulamada çizilir), kategoriler, liste (projeler ya da kosul), tek (proje). bayrak: raf yalnız o sunucu ayarı açıkken görünür.",
+  "surum": 2,
+  "not": "2.0 atölyeleri. Örgü hep açıktır ve kataloğu web/projeler.json'dır. Başka atölyenin durumu bu dosyadadır, sunucu ayarı (atolye_durum) onu ezer; iç deneme kodları ayardadır (atolye_deneme). Raf türleri: devam, kendi, kalip (uygulamada çizilir), kategoriler, liste (projeler ya da kosul), tek (proje). bayrak: raf yalnız o sunucu ayarı açıkken görünür. kategorilerdeki ne, atölyeler arası 'Ne yapmak istiyorsun' listesine (üstteki ne) bağlar. projeler_en ve hoca_en İngilizce derstir (2.0 sunucusu); İngilizce katalog İngiliz yazımıyla yazılır, en-US için sunucu ABD yazımına çevirir. yakinda: Atölyeler ekranında yakında gelenler.",
   "atolyeler": [
     {
       "id": "orgu",
@@ -10,31 +10,487 @@
       "kisa_en": "Yarn",
       "renk": "#D9734E",
       "kategoriler": [
-        { "id": "giyim", "ad": "Giyim", "ad_en": "Clothing" },
-        { "id": "aksesuar", "ad": "Aksesuar", "ad_en": "Accessories" },
-        { "id": "amigurumi", "ad": "Amigurumi", "ad_en": "Amigurumi" },
-        { "id": "ev", "ad": "Ev ve dekor", "ad_en": "Home" },
-        { "id": "bebek", "ad": "Bebek ve çocuk", "ad_en": "Baby and kids" },
-        { "id": "ozel-gun", "ad": "Özel gün", "ad_en": "Special days" },
-        { "id": "temel", "ad": "Temel teknikler", "ad_en": "Basics" }
+        {
+          "id": "giyim",
+          "ad": "Giyim",
+          "ad_en": "Clothing",
+          "ne": [
+            "giyim"
+          ]
+        },
+        {
+          "id": "aksesuar",
+          "ad": "Aksesuar",
+          "ad_en": "Accessories",
+          "ne": [
+            "aksesuar"
+          ]
+        },
+        {
+          "id": "amigurumi",
+          "ad": "Amigurumi",
+          "ad_en": "Amigurumi",
+          "ne": [
+            "oyuncak"
+          ]
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "bebek",
+          "ad": "Bebek ve çocuk",
+          "ad_en": "Baby and kids",
+          "ne": [
+            "bebek"
+          ]
+        },
+        {
+          "id": "ozel-gun",
+          "ad": "Özel gün",
+          "ad_en": "Special days",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "temel",
+          "ad": "Temel teknikler",
+          "ad_en": "Basics",
+          "ne": []
+        }
       ],
       "raflar": [
-        { "tur": "devam" },
-        { "tur": "kategoriler" },
-        { "tur": "liste", "id": "viral", "baslik": "Şu an viral", "baslik_en": "Trending now", "kosul": { "etiket": ["viral"] } },
-        { "tur": "tek", "id": "haftanin", "baslik": "Haftanın projesi", "baslik_en": "Project of the week", "proje": "tig-yilbasi-yildizi" },
-        { "tur": "liste", "id": "yeni", "baslik": "Yeni eklenenler", "baslik_en": "New in", "kosul": { "yeni": true }, "en_cok": 10 },
-        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "baslik_en": "For beginners", "kosul": { "seviye": ["Başlangıç"] }, "en_cok": 8 },
-        { "tur": "liste", "id": "aksam", "baslik": "Bir akşamda biter", "baslik_en": "Done in an evening", "alt": "45 dakika ya da daha kısa", "alt_en": "45 minutes or less", "kosul": { "sure_dk_en_cok": 45 }, "en_cok": 8 },
-        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "baslik_en": "All projects", "kosul": {} },
-        { "tur": "kendi" }
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "tek",
+          "id": "haftanin",
+          "baslik": "Haftanın projesi",
+          "baslik_en": "Project of the week",
+          "proje": "tig-yilbasi-yildizi"
+        },
+        {
+          "tur": "liste",
+          "id": "yeni",
+          "baslik": "Yeni eklenenler",
+          "baslik_en": "New in",
+          "kosul": {
+            "yeni": true
+          },
+          "en_cok": 10
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "aksam",
+          "baslik": "Bir akşamda biter",
+          "baslik_en": "Done in an evening",
+          "alt": "45 dakika ya da daha kısa",
+          "alt_en": "45 minutes or less",
+          "kosul": {
+            "sure_dk_en_cok": 45
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ],
+      "aciklama": "Tığ, şiş, amigurumi",
+      "aciklama_en": "Crochet, knitting, amigurumi",
+      "foto_dugme": "Fotoğraftan örgü ya da tığ işi çıkar",
+      "foto_dugme_en": "Make a knit or crochet piece from a photo"
+    },
+    {
+      "id": "nakis",
+      "ad": "Nakış",
+      "kisa": "Nakış",
+      "ad_en": "Embroidery",
+      "kisa_en": "Embroidery",
+      "aciklama": "El nakışı, sashiko, punch needle",
+      "aciklama_en": "Hand embroidery, sashiko, punch needle",
+      "foto_dugme": "Fotoğraftan nakış deseni çıkar",
+      "foto_dugme_en": "Make an embroidery design from a photo",
+      "renk": "#A7BA9F",
+      "durum": "acik",
+      "projeler": "web/atolyeler/nakis.json",
+      "projeler_en": "web/atolyeler/nakis.en.json",
+      "hoca": {
+        "rol": "el nakışı, sashiko ve görünür onarım ile punch needle",
+        "usta_dili": "kasnak, mulina, tel ayırma, nakış iğnesi, desen aktarma, sap işi, papatya işi, Fransız düğümü, saten işi, bölmeli dikiş, koşu dikişi, sashiko, yama, punch needle, punch kumaşı, ilmek, sıra arası, ön yüz, arka yüz, gerginlik, büzgü dikişi",
+        "sayim": "Dikiş boyunu, aralıkları ya da ilmek yüksekliğini görmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Ölçüden emin olmadığını açıkça söyle; gerekirse cetvelle ölçmesini iste. Arka yüzü ya da punch needle'da ön yüzü görmen gerekirse kasnağı çevirmesini iste.",
+        "ornek": "Sap işi 4-5 mm · 3 tel mulina",
+        "guvenlik": "İğne, toplu iğne ve makas kullanılırken dikkatli olmasını hatırlat; toplu iğneler giysiden çıkarılmadan giysi giyilmez. Punch needle'ın ucu sivridir, kullanılmadığında kapağı takılır. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "hand embroidery, sashiko and visible mending, and punch needle",
+        "usta_dili": "hoop, embroidery floss, separating strands, embroidery needle, transferring a design, stem stitch, lazy daisy, French knot, satin stitch, split stitch, running stitch, sashiko, patch, punch needle, monk's cloth, loop, row spacing, front, back, tension, gathering stitch",
+        "sayim": "If you need to see stitch length, spacing or loop height and you're not sure, call the yakin_cekim_iste tool. Say plainly when you're not sure of a measurement; if needed, ask the user to measure with a ruler. If you need to see the back, or the front in punch needle, ask them to turn the hoop over.",
+        "ornek": "Stem stitch 4-5 mm · 3 strands",
+        "guvenlik": "Remind the user to take care with needles, pins and scissors; pins come out of a garment before it is worn. A punch needle's tip is sharp; its cap goes on when it isn't in use. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "el-nakisi",
+          "ad": "El nakışı",
+          "ad_en": "Hand embroidery",
+          "ne": [
+            "ev",
+            "hediye"
+          ]
+        },
+        {
+          "id": "sashiko",
+          "ad": "Sashiko ve onarım",
+          "ad_en": "Sashiko and mending",
+          "ne": [
+            "onarim",
+            "giyim"
+          ]
+        },
+        {
+          "id": "punch",
+          "ad": "Punch needle",
+          "ad_en": "Punch needle",
+          "ne": [
+            "ev"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "boncuk",
+      "ad": "Boncuk ve takı",
+      "kisa": "Boncuk",
+      "ad_en": "Beads and jewellery",
+      "kisa_en": "Beads",
+      "aciklama": "Boncuk dizme, ütü boncuğu, düğüm bileklik",
+      "aciklama_en": "Bead stringing, fuse beads, knotted bracelets",
+      "foto_dugme": "Fotoğraftan boncuk deseni çıkar",
+      "foto_dugme_en": "Make a bead design from a photo",
+      "renk": "#CDB8E5",
+      "durum": "acik",
+      "projeler": "web/atolyeler/boncuk.json",
+      "projeler_en": "web/atolyeler/boncuk.en.json",
+      "hoca": {
+        "rol": "boncuk dizme, takı yapımı, ütü boncuğu ve düğümle örülen bileklikler",
+        "usta_dili": "tohum boncuk, akrilik boncuk, inci, ara boncuk, harf boncuk, misina, esnek ip, kaplamalı tel, kıskaç boncuk, ara halka, istakoz kilit, uç kapağı, pense, keski, cerrah düğümü, papatya zinciri, yaprak boncuğu, göbek, ütü boncuğu, pano, ütü kâğıdı, kumihimo diski, ileri düğüm, çalışan iplik, püskül",
+        "sayim": "Boncuk sırasını, renk düzenini ya da panodaki deseni kontrol etmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır. Sayıdan emin olmadığını açıkça söyle; gerekirse sırayı yüksek sesle saymasını iste. Ütü boncuğunda panoyu desenle sıra sıra karşılaştır.",
+        "ornek": "Papatya: 6 beyaz + 1 sarı · 5 ara boncuk",
+        "guvenlik": "Pense, keski ve makas kullanılırken dikkatli olmasını hatırlat. Küçük boncuklar çocuklar ve evcil hayvanlar için yutma tehlikesidir, ortada bırakılmaz. Ütü boncuğunda ütü buharsız ve orta ısıda, ütü kâğıdının üstünden kullanılır, panoya doğrudan değmez ve sıcak ütü çocuklardan uzak tutulur. Yapıştırıcı havalandırılan yerde kullanılır. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "bead stringing, jewellery making, fuse beads and knotted bracelets",
+        "usta_dili": "seed bead, acrylic bead, pearl, spacer bead, letter bead, beading thread, stretch cord, beading wire, crimp bead, jump ring, lobster clasp, end cap, pliers, side cutters, surgeon's knot, daisy chain, petal bead, centre bead, fuse beads, pegboard, ironing paper, kumihimo disk, forward knot, working thread, tassel",
+        "sayim": "If you need to check the bead order, the colour pattern or the design on the pegboard and you're not sure, call the yakin_cekim_iste tool. Say plainly when you're not sure of a count; if needed, ask the user to count the order out loud. For fuse beads, compare the pegboard with the pattern row by row.",
+        "ornek": "Daisy: 6 white + 1 yellow · 5 spacers",
+        "guvenlik": "Remind the user to take care with pliers, cutters and scissors. Small beads are a choking hazard for children and pets and aren't left lying around. For fuse beads the iron is on medium with no steam, goes over ironing paper, never touches the pegboard directly, and a hot iron stays out of children's reach. Glue is used in a ventilated room. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "canta-susu",
+          "ad": "Çanta ve telefon süsü",
+          "ad_en": "Bag and phone charms",
+          "ne": [
+            "aksesuar"
+          ]
+        },
+        {
+          "id": "bileklik",
+          "ad": "Bileklik",
+          "ad_en": "Bracelets",
+          "ne": [
+            "taki"
+          ]
+        },
+        {
+          "id": "utu-boncugu",
+          "ad": "Ütü boncuğu",
+          "ad_en": "Fuse beads",
+          "ne": [
+            "hediye",
+            "ev"
+          ]
+        },
+        {
+          "id": "dugum",
+          "ad": "Düğüm ve örgü",
+          "ad_en": "Knots and braids",
+          "ne": [
+            "taki",
+            "aksesuar"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "kil",
+      "ad": "Kil",
+      "kisa": "Kil",
+      "ad_en": "Clay",
+      "kisa_en": "Clay",
+      "aciklama": "Fırın istemeyen kil, polimer kil",
+      "aciklama_en": "Air-dry clay, polymer clay",
+      "foto_dugme": "Fotoğraftan kil işi çıkar",
+      "foto_dugme_en": "Make a clay piece from a photo",
+      "renk": "#DD946F",
+      "durum": "acik",
+      "projeler": "web/atolyeler/kil.json",
+      "projeler_en": "web/atolyeler/kil.en.json",
+      "hoca": {
+        "rol": "fırın istemeyen kil ve polimer kille şekillendirme, takı ve küçük ev eşyası yapımı",
+        "usta_dili": "fırın istemeyen kil, polimer kil, yoğurma, koşullandırma, top, rulo, plaka, çıta, merdane, şablon, çimdik kase, çizip ıslatma, birleştirme, pim, düzeltme, sünger, kuruma, çatlak, pişirme sıcaklığı, cila, zımpara, ara halka, küpe kancası",
+        "sayim": "Kalınlığı, oranları ya da simetriyi kontrol etmen gerekiyorsa ve emin değilsen yakin_cekim_iste aracını çağır; gerekirse parçayı yandan göstermesini ya da cetvelle ölçmesini iste. Ölçüden emin olmadığını açıkça söyle. Kuruma ve pişirme sürelerini ekrana yaz.",
+        "ornek": "Plaka 5 mm · 24-48 saat kuruma",
+        "guvenlik": "Polimer kil yalnız paketindeki sıcaklıkta pişirilir: sıcaklık aşılmaz, mutfak havalandırılır, tepsi ve aletler sonra yıkanır, fırın eldiveni kullanılır. Fırın istemeyen kil yiyecekle temas eden ya da ıslak kalan eşyada kullanılmaz. Mumluk yalnız metal kaplı tealight ile kullanılır, yanan mum yalnız bırakılmaz. Bıçak ve iğne kullanılırken dikkatli olmasını hatırlat. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "shaping air-dry clay and polymer clay, making jewellery and small homeware",
+        "usta_dili": "air-dry clay, polymer clay, kneading, conditioning, ball, snake, slab, guide slats, rolling pin, template, pinch pot, score and slip, joining, pin, smoothing, sponge, drying, crack, baking temperature, varnish, sanding, jump ring, earring hook",
+        "sayim": "If you need to check thickness, proportions or symmetry and you're not sure, call the yakin_cekim_iste tool; if needed, ask the user to show the piece from the side or measure it with a ruler. Say plainly when you're not sure of a measurement. Write drying and baking times on screen.",
+        "ornek": "Slab 5 mm · dry 24-48 h",
+        "guvenlik": "Polymer clay is only baked at the temperature on its packet: never higher, the kitchen is aired, the tray and tools are washed afterwards and an oven glove is used. Air-dry clay isn't used for anything that touches food or stays wet. The candle holder is only used with a tealight in its metal cup, and a burning candle is never left alone. Remind the user to take care with knives and needles. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "firinsiz",
+          "ad": "Fırın istemeyen kil",
+          "ad_en": "Air-dry clay",
+          "ne": []
+        },
+        {
+          "id": "polimer",
+          "ad": "Polimer kil",
+          "ad_en": "Polymer clay",
+          "ne": []
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "figur",
+          "ad": "Figür",
+          "ad_en": "Figures",
+          "ne": [
+            "oyuncak"
+          ]
+        },
+        {
+          "id": "taki",
+          "ad": "Takı ve anahtarlık",
+          "ad_en": "Jewellery and keyrings",
+          "ne": [
+            "taki",
+            "aksesuar"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
       ]
     },
     {
       "id": "dikis",
-      "ad": "Dikiş ve nakış",
+      "ad": "Dikiş ve terzilik",
       "kisa": "Dikiş",
-      "ad_en": "Sewing and embroidery",
+      "ad_en": "Sewing and tailoring",
       "kisa_en": "Sewing",
       "renk": "#4E7FA8",
       "durum": "kapali",
@@ -47,20 +503,149 @@
         "guvenlik": "İğne, toplu iğne, makas, ütü ve dikiş makinesi kullanılırken dikkatli olmasını hatırlat: makinede parmaklar iğneden uzak durur, iplik geçirirken, iğne ya da masura değiştirirken makine kapatılır, konuşurken ayak pedaldan çekilir, ütü kullanılmadığında dik bırakılır. Tehlikeli bir şey görürsen önce durdur."
       },
       "kategoriler": [
-        { "id": "onarim", "ad": "Onarım ve tadilat", "ad_en": "Mending and alterations" },
-        { "id": "el-dikisi", "ad": "El dikişi", "ad_en": "Hand sewing" },
-        { "id": "nakis", "ad": "Nakış", "ad_en": "Embroidery" },
-        { "id": "makine", "ad": "Makinede dikiş", "ad_en": "Machine sewing" },
-        { "id": "ev-tekstili", "ad": "Ev tekstili", "ad_en": "Home textiles" },
-        { "id": "hediye", "ad": "Hediye", "ad_en": "Gifts" }
+        {
+          "id": "onarim",
+          "ad": "Onarım ve tadilat",
+          "ad_en": "Mending and alterations",
+          "ne": [
+            "onarim"
+          ]
+        },
+        {
+          "id": "el-dikisi",
+          "ad": "El dikişi",
+          "ad_en": "Hand sewing",
+          "ne": []
+        },
+        {
+          "id": "nakis",
+          "ad": "Nakış",
+          "ad_en": "Embroidery",
+          "ne": []
+        },
+        {
+          "id": "makine",
+          "ad": "Makinede dikiş",
+          "ad_en": "Machine sewing",
+          "ne": []
+        },
+        {
+          "id": "ev-tekstili",
+          "ad": "Ev tekstili",
+          "ad_en": "Home textiles",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        }
       ],
       "raflar": [
-        { "tur": "devam" },
-        { "tur": "kategoriler" },
-        { "tur": "liste", "id": "yeni-baslayan", "baslik": "Yeni başlayanlara", "baslik_en": "For beginners", "kosul": { "seviye": ["Başlangıç"] } },
-        { "tur": "liste", "id": "tum", "baslik": "Bütün projeler", "baslik_en": "All projects", "kosul": {} },
-        { "tur": "kendi" }
-      ]
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ],
+      "aciklama": "El dikişi, onarım, makinede dikiş, kalıp",
+      "aciklama_en": "Hand sewing, mending, machine sewing, patterns"
+    }
+  ],
+  "ne": [
+    {
+      "id": "giyim",
+      "ad": "Giyim",
+      "ad_en": "Clothing"
+    },
+    {
+      "id": "aksesuar",
+      "ad": "Aksesuar",
+      "ad_en": "Accessories"
+    },
+    {
+      "id": "taki",
+      "ad": "Takı",
+      "ad_en": "Jewellery"
+    },
+    {
+      "id": "ev",
+      "ad": "Ev ve dekor",
+      "ad_en": "Home and decor"
+    },
+    {
+      "id": "oyuncak",
+      "ad": "Oyuncak ve figür",
+      "ad_en": "Toys and figures"
+    },
+    {
+      "id": "hediye",
+      "ad": "Hediye ve özel gün",
+      "ad_en": "Gifts and occasions"
+    },
+    {
+      "id": "bebek",
+      "ad": "Bebek ve çocuk",
+      "ad_en": "Baby and kids"
+    },
+    {
+      "id": "onarim",
+      "ad": "Onarım",
+      "ad_en": "Mending"
+    }
+  ],
+  "yakinda": [
+    {
+      "ad": "Dikiş ve terzilik",
+      "ad_en": "Sewing and tailoring",
+      "renk": "#4E7FA8"
+    },
+    {
+      "ad": "Kâğıt",
+      "ad_en": "Paper",
+      "renk": "#C9B37E"
+    },
+    {
+      "ad": "Boya",
+      "ad_en": "Painting",
+      "renk": "#6F8FB8"
+    },
+    {
+      "ad": "Mum ve sabun",
+      "ad_en": "Candles and soap",
+      "renk": "#D8B26E"
+    },
+    {
+      "ad": "Deri",
+      "ad_en": "Leather",
+      "renk": "#8C5A3C"
     }
   ]
 }
