@@ -93,6 +93,23 @@ const GOR = {
   ],
   guvenlik: ["Fırın tepsisi çok sıcak olur."], alerjen: ["süt", "gluten"], diyet: ["vejetaryen"], belirsiz: ["Makarna miktarı videoda söylenmiyor; 250 gram verdim."],
 };
+// Yemek fotoğrafı kipinde (yazı "Yemeğin fotoğrafı:" ile başlar) fotoğraftaki menemene uyan tarif.
+const GOR_YEMEK = {
+  ...GOR, baslik: "Menemen", alt: "Fotoğraftaki yemekten, 2 kişilik", raf: "ev", seviye: "Çırak", sure_dk: 20, aktif_dk: 15,
+  malzemeler: [
+    { ad: "yumurta", miktar: 4, birim: "adet", not: "", yan: false },
+    { ad: "domates", miktar: 3, birim: "adet", not: "rendelenmiş", yan: false },
+    { ad: "sivri biber", miktar: 2, birim: "adet", not: "doğranmış", yan: false },
+    { ad: "tereyağı", miktar: 1, birim: "yemek kaşığı", not: "", yan: false },
+    { ad: "pul biber", miktar: 0, birim: "", not: "isteğe göre", yan: true },
+  ],
+  adimlar: [
+    { baslik: "Biberleri sotele", anlatim: "Tereyağında biberleri yumuşayana dek çevir.", kontrol: "Biberler yumuşadı mı?", hedef: "yumuşak biber", bekle_dk: 0 },
+    { baslik: "Domatesi pişir", anlatim: "Domatesi ekle, suyunu çekene dek pişir.", kontrol: "Sos koyulaştı mı?", hedef: "koyu sos", bekle_dk: 0 },
+    { baslik: "Yumurtaları kır", anlatim: "Yumurtaları kır, kısık ateşte hafifçe karıştır.", kontrol: "Yumurta sulu mu?", hedef: "akışkan", bekle_dk: 0 },
+  ],
+  guvenlik: ["Tava sapı sıcak olur."], alerjen: ["yumurta", "süt"], diyet: ["vejetaryen"], belirsiz: ["Fotoğrafta soğan görünmüyor; soğansız yazdım."],
+};
 const DOLAP_FOTO = { malzemeler: [{ ad: "yumurta", emin: true }, { ad: "domates", emin: true }, { ad: "kaşar peyniri", emin: true }, { ad: "yoğurt", emin: true }, { ad: "maydanoz", emin: false }], neden: "" };
 
 function desenOku(req, res) {
@@ -109,7 +126,7 @@ function desenOku(req, res) {
     const yazi = (Array.isArray(parcalar) ? parcalar : [{ text: String(parcalar || "") }]).map((c) => c.text || "").join(" ");
     if (sema === "tarif") log("gor", "model=" + x.model, "video=" + (Array.isArray(parcalar) ? parcalar.some((c) => c.type === "video_url") : false), "resim=" + resimler.length, JSON.stringify(yazi.slice(0, 120)));
     if (sema === "dolap_foto") log("dolap-foto", "resim=" + resimler.length);
-    const icerik = sema === "tarif" ? (/TARIFYOK/.test(yazi) || (resimler.length && Math.max(...resimler) < 30000) ? { ...GOR, tarif_var: false, neden: "Burada bir tarif bulamadım.", adimlar: [], malzemeler: [], belirsiz: [] } : GOR) : sema === "dolap_foto" ? (resimler.length && Math.max(...resimler) < 30000 ? { malzemeler: [], neden: "Fotoğrafta yiyecek göremedim." } : DOLAP_FOTO) : sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    const icerik = sema === "tarif" ? (/TARIFYOK/.test(yazi) || (resimler.length && Math.max(...resimler) < 30000) ? { ...GOR, tarif_var: false, neden: "Burada bir tarif bulamadım.", adimlar: [], malzemeler: [], belirsiz: [] } : /^\s*Yemeğin fotoğrafı:/.test(yazi) ? GOR_YEMEK : GOR) : sema === "dolap_foto" ? (resimler.length && Math.max(...resimler) < 30000 ? { malzemeler: [], neden: "Fotoğrafta yiyecek göremedim." } : DOLAP_FOTO) : sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
     if (sema?.startsWith("dolap")) log("dolap-istek", (x.messages || [])[1]?.content || "");
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });

@@ -123,7 +123,7 @@ await secici.setFiles(FOTO);
 await page.waitForSelector(".foto img");
 kontrol("Rıza bir kez verildiği için yeniden sorulmadı", (await page.locator(".alt-alan .kutu").count()) === 0);
 kontrol("Yemeğin adı kutusu", await page.locator("#gor-not").isVisible());
-await page.fill("#gor-not", "Bir kafede yediğim makarna");
+await page.fill("#gor-not", "Kahvaltıda yediğim menemen");
 await cek("yemek-foto");
 await page.locator(".alt-alan .dugme").first().click();
 await page.waitForSelector(".not.bilgi", { timeout: 20000 });
