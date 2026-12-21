@@ -1,7 +1,7 @@
 // Kalıbın gerçek ölçüde basılacak sayfaları: kapak (deneme karesi, parça listesi, birleştirme) ve her parçanın
 // A4 ya da Letter karoları. Plan saf hesaptır (denenebilir); çizim tarayıcıda tuvalle yapılır, PDF'e JPEG olarak girer.
 
-import { t } from "../cekirdek/dil";
+import { t, tn } from "../cekirdek/dil";
 import { pdfYap, type PdfSayfa } from "../cekirdek/pdf";
 import { kalipTanimi, olcuYaz, yol, type Birim, type Kalip, type Nokta, type Parca } from "./kalip";
 
@@ -77,7 +77,7 @@ export function etiketSatirlari(k: Kalip, p: Parca, birim: Birim, yerel: string)
   const olcu = kalipTanimi(k.tur).olculer.map((o) => `${o.ad} ${olcuYaz(k.olculer[o.id], birim, yerel)}`);
   const satirlar: Omit<EtiketSatiri, "dy">[] = [
     { metin: p.ad, boyut: 0.85, kalin: true },
-    { metin: p.kat ? `${p.adet} ${t("adet kes, kumaş katına")}` : `${p.adet} ${t("adet kes")}`, boyut: 0.45 },
+    { metin: p.kat ? tn(p.adet, "{n} adet kes, kumaş katına") : tn(p.adet, "{n} adet kes"), boyut: 0.45 },
     { metin: k.ad, boyut: 0.38, ikincil: true },
   ];
   for (let i = 0; i < olcu.length; i += 2) satirlar.push({ metin: olcu.slice(i, i + 2).join(" · "), boyut: 0.33, ikincil: true });
@@ -301,6 +301,20 @@ function yerlestir(k: Kalip, p: Parca, karolar: Karo[], xs: number[], ys: number
   return { etiket, etiketKutusu, katY, boyYazi, boyYan, centik, cizgiX };
 }
 
+/** Önizleme düzeni: parçalar aynı ölçekte yan yana (cm). Ekrandaki çizim ve projenin kapak resmi bunu kullanır. */
+export type OnizlemeParcasi = { parca: Parca; x: number; y: number };
+export function onizlemeDuzeni(k: Kalip, bosluk = 6): { parcalar: OnizlemeParcasi[]; en: number; boy: number } {
+  let x = 0;
+  let boy = 0;
+  const parcalar = k.parcalar.map((p) => {
+    const o = { parca: p, x: x - p.kutu.x0, y: -p.kutu.y0 };
+    x += p.kutu.x1 - p.kutu.x0 + bosluk;
+    boy = Math.max(boy, p.kutu.y1 - p.kutu.y0);
+    return o;
+  });
+  return { parcalar, en: Math.max(1, x - bosluk), boy: Math.max(1, boy) };
+}
+
 // ---------- Çizim (tarayıcı) ----------
 
 const DPI = 150;
@@ -499,7 +513,7 @@ function kapakCiz(k: Kalip, plan: SayfaPlani, birim: Birim, yerel: string, marka
   y += 0.7;
   for (const p of k.parcalar) {
     const kar = plan.karolar.filter((r) => r.parca === p.id);
-    let s = `${p.ad}: ${p.adet} ${p.kat ? t("adet kes, kumaş katına") : t("adet kes")}. `;
+    let s = `${p.ad}: ${p.kat ? tn(p.adet, "{n} adet kes, kumaş katına") : tn(p.adet, "{n} adet kes")}. `;
     if (p.dikdortgen) s += `${t("Kâğıt gerekmez, kumaşa dikdörtgen çiz:")} ${olcuYaz(p.dikdortgen.en, birim, yerel)} × ${olcuYaz(p.dikdortgen.boy, birim, yerel)}.`;
     else if (kar.length) {
       const satirlar: string[] = [];
@@ -510,7 +524,7 @@ function kapakCiz(k: Kalip, plan: SayfaPlani, birim: Birim, yerel: string, marka
             .map((q) => q.kod)
             .join(" "),
         );
-      s += `${kar.length} ${t("sayfa")}${kar[0].yatay ? ` (${t("yatay")})` : ""}: ${satirlar.join(" / ")}.`;
+      s += `${tn(kar.length, "{n} sayfa")}${kar[0].yatay ? ` (${t("yatay")})` : ""}: ${satirlar.join(" / ")}.`;
     }
     y = paragraf(x, s, sol, y, gen, 0.38);
   }
@@ -520,7 +534,7 @@ function kapakCiz(k: Kalip, plan: SayfaPlani, birim: Birim, yerel: string, marka
   yazi(x, t("Malzeme"), sol, y + 0.5, 0.5, { kalin: true });
   y += 0.7;
   for (const o of k.ozet) y = paragraf(x, `${o.ad}: ${olcuYaz(o.cm, birim, yerel)}${o.adet ? ` × ${o.adet}` : ""}`, sol, y, gen, 0.38);
-  y = paragraf(x, `${t("Kumaş")}: ${olcuYaz(k.kumas.boy, birim, yerel)} (${olcuYaz(k.kumas.en, birim, yerel)} ${t("enli")}). ${kalipTanimi(k.tur).kumas}.`, sol, y, gen, 0.38);
+  y = paragraf(x, `${t("Kumaş")}: ${olcuYaz(k.kumas.boy, birim, yerel)} (${t("{en} enli", { en: olcuYaz(k.kumas.en, birim, yerel) })}). ${kalipTanimi(k.tur).kumas}.`, sol, y, gen, 0.38);
 
   // Birleştirme
   y += 0.3;
@@ -620,6 +634,40 @@ function karoCiz(k: Kalip, karo: Karo, plan: SayfaPlani, sira: number, toplam: n
   x.restore();
   yazi(x, birim === "in" ? "1 in" : "2 cm", KENAR + cubuk + 0.2, boy - KENAR / 2 + 0.1, 0.28, { renk: IKINCIL });
   return tv;
+}
+
+/** Kalıp projesinin kapak resmi (kare JPEG, data adresi): parçalar kâğıt zeminde, kesim ve dikiş çizgileriyle. */
+export function kalipKapak(k: Kalip, boyut = 480): string | null {
+  try {
+    const c = document.createElement("canvas");
+    c.width = c.height = boyut;
+    const x = c.getContext("2d")!;
+    x.fillStyle = "#FBFAF4";
+    x.fillRect(0, 0, boyut, boyut);
+    const d = onizlemeDuzeni(k);
+    const kenar = boyut * 0.1;
+    const o = Math.min((boyut - 2 * kenar) / d.en, (boyut - 2 * kenar) / d.boy);
+    const ox = (boyut - d.en * o) / 2;
+    const oy = (boyut - d.boy * o) / 2;
+    for (const q of d.parcalar) {
+      x.setTransform(o, 0, 0, o, ox + q.x * o, oy + q.y * o);
+      x.lineJoin = "round";
+      x.fillStyle = "#FFFFFF";
+      x.fill(new Path2D(yol(q.parca.kesimNoktalar)));
+      x.strokeStyle = MUREKKEP;
+      x.lineWidth = 2.2 / o;
+      x.setLineDash([]);
+      x.stroke(new Path2D(yol(q.parca.kesimNoktalar)));
+      x.strokeStyle = MARKA;
+      x.lineWidth = 1.4 / o;
+      x.setLineDash([6 / o, 4 / o]);
+      x.stroke(new Path2D(yol(q.parca.dikisNoktalar)));
+    }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    return c.toDataURL("image/jpeg", 0.85);
+  } catch {
+    return null;
+  }
 }
 
 /** Kalıbın PDF'i: kapak + karolar. Yazı tipi yüklenmeden çizilmez. */

@@ -162,7 +162,7 @@ describe("etiketSatirlari", () => {
     const p = k.parcalar.find((q) => q.id === "on")!;
     const s = etiketSatirlari(k, p, "cm", "tr-TR");
     expect(s[0].metin).toBe(p.ad);
-    expect(s[1].metin).toContain("kumaş katına");
+    expect(s[1].metin).toBe("1 adet kes, kumaş katına");
     const olcuSatirlari = s.filter((q) => q.metin.includes(" · "));
     expect(olcuSatirlari).toHaveLength(2);
     expect(olcuSatirlari[0].metin.split(" · ")).toHaveLength(2);

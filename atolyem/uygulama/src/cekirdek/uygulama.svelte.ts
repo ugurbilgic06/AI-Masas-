@@ -4,14 +4,15 @@
 import { tick } from "svelte";
 import { ICERIK_DILI, INGILIZCE, MARKA, seviyeAdi, t, tn } from "./dil";
 import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
+import { akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, kalipKaydet, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
+import type { KalipOzeti } from "../icerik/kalip";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
-import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje } from "../icerik/tipler";
+import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje, type ProjeKalibi } from "../icerik/tipler";
 import { vitrinCoz, type AtolyeDosyasi, type AtolyeOzet, type AtolyeTanimi, type NeOzet, type Vitrin } from "../icerik/vitrin";
 import yedekTr from "../../../web/projeler.json";
 import atolyeTanimlari from "../../../web/atolyeler.json";
@@ -26,7 +27,7 @@ import kilEn from "../../../web/atolyeler/kil.en.json";
 import akisDosyasi from "../../../web/akis.json";
 
 /** 2.0: dört sekme (kesfet, atolyeler, fotograf, projelerim); masa = bir atölyenin sayfası. */
-export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen";
+export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen" | "kalip";
 export type Sekme = "kesfet" | "atolyeler" | "fotograf" | "projelerim";
 /** Katalog ekranında ne listelenir: atölyenin bütün projeleri, bir kategorisi, bir rafı ya da atölyeler arası bir "ne". */
 export type KatalogSecimi = { tur: "tum" } | { tur: "kategori"; id: string } | { tur: "raf"; id: string } | { tur: "ne"; id: string };
@@ -55,6 +56,8 @@ export const ui = $state({
   atolye: "orgu",
   /** Fotoğraftan yap ekranında seçili atölye (null: otomatik). */
   fotoAtolye: null as string | null,
+  /** 2.1 Ölçüden kalıp ekranında açılacak kalıp; kendi kalıp projesinden açılınca ölçüleri de gelir. */
+  kalip: null as ProjeKalibi | null,
 });
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, proje: null as Proje | null });
 /** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
@@ -245,6 +248,12 @@ export function katalogAc(secim: KatalogSecimi, atolye = ui.atolye) {
   git("katalog", null);
   ui.atolye = atolye;
   ui.katalog = secim;
+}
+
+/** 2.1 Ölçüden kalıp: türü (ve kendi kalıp projesinden açılınca ölçüleri) seçili gelir; tür yoksa ekran seçtirir. */
+export function kalipAc(kalip: ProjeKalibi | null = null) {
+  git("kalip", null);
+  ui.kalip = kalip;
 }
 
 /** Fotoğraftan yap: atölye sayfasından açılınca o atölye seçili gelir. */
@@ -517,6 +526,24 @@ export async function pikselProjesi(px: Piksel, baslik: string, kapak: string | 
   const p: Proje = { ...r.proje, desen: true };
   desenEkle(p, kapak);
   return { ok: true, proje: p };
+}
+
+/** 2.1 Ölçüden kalıp: kalıbı kaydeder (sunucu ölçülerle dikiş adımlarını yazar); ders bu projeyle açılır. Aynı ölçülerle
+ *  daha önce kaydedilmiş kalıp projesi varsa yenisi açılmaz, o kullanılır. */
+export async function kalipProjesi(ozet: KalipOzeti, kapak: string | null): Promise<{ ok: true; proje: Proje } | { ok: false; neden: string }> {
+  const ayni = desenler().find((p) => p.kaynak === "kalip" && p.kalip?.tur === ozet.tur && JSON.stringify(p.kalip?.olculer) === JSON.stringify(ozet.olculer) && p.kalip?.birim === ozet.birim);
+  if (ayni) return { ok: true, proje: ayni };
+  const r = await kalipKaydet(kayit.cihaz, ozet);
+  if (!r.ok || !r.proje) return { ok: false, neden: r.neden ?? t("Kalıp kaydedilemedi. Bir daha dener misin?") };
+  const p: Proje = { ...r.proje, desen: true };
+  desenEkle(p, kapak);
+  return { ok: true, proje: p };
+}
+
+/** Son girilen kalıp ölçülerini, birimi ve kâğıdı bu telefonda hatırlar. */
+export function kalipHatirla(tur: string, olculer: Record<string, number>, birim: "cm" | "in", kagit: "A4" | "Letter") {
+  kayit.kalip = { olculer: { ...(kayit.kalip?.olculer ?? {}), [tur]: olculer }, birim, kagit };
+  kaydet();
 }
 
 /** Deseni telefondan ve sunucudan siler; ilerlemesi de gider. */

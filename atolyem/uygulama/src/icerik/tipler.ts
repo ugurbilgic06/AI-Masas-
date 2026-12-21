@@ -34,8 +34,12 @@ export type Proje = {
   dal?: string;
   /** 2.0: projenin atölyesi (nakis, boncuk, kil...). Örgü projelerinde yoktur. Ders bu atölyenin hocasıyla açılır. */
   atolye?: string;
-  /** 2.0: desen projesinin kaynağı: foto = Fotoğraftan yap, piksel = ütü boncuğu deseni; yoksa yazılı desen. */
-  kaynak?: "foto" | "piksel";
+  /** 2.0: desen projesinin kaynağı: foto = Fotoğraftan yap, piksel = ütü boncuğu deseni, kalip = 2.1 ölçüden kalıp;
+   *  yoksa yazılı desen. */
+  kaynak?: "foto" | "piksel" | "kalip";
+  /** 2.1: ölçüden kalıp. Katalog projesinde yalnız tür (Kalıp ekranını açar); kullanıcının kalıp projesinde ölçüler,
+   *  birim ve kâğıt da durur ki PDF yeniden çıkarılabilsin. */
+  kalip?: ProjeKalibi;
   /** 2.0: Fotoğraftan yap'ta modelin tanıdığı teknik (ör. "tığ, yarım çubuk"). */
   teknik?: string;
   /** 2.0: ütü boncuğu deseni. Fotoğraftan çıkan: g × y kare, renkler palet kimlikleri, satırlarda harf = renk sırası,
@@ -44,6 +48,8 @@ export type Proje = {
   /** 2.0: projenin ilham aldığı yer (ör. "Seul"). */
   bolge?: string;
 };
+
+export type ProjeKalibi = { tur: "kese" | "etek" | "tisort"; olculer?: Record<string, number>; birim?: "cm" | "in"; kagit?: "A4" | "Letter" };
 
 export type Piksel = { g: number; y: number; renkler: string[]; satirlar: string[] };
 export type KatalogPiksel = { palet: Record<string, { ad: string; renk: string }>; satirlar: string[] };

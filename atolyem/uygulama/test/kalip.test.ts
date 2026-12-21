@@ -128,7 +128,13 @@ describe("ölçüden kalıp", () => {
 
   it("inç ve santim yazımı", () => {
     expect(olcuYaz(67.5, "cm", "tr-TR")).toBe("67,5 cm");
-    expect(olcuYaz(2.54 * 26.3, "in", "en-US")).toBe("26.25 in");
+    expect(olcuYaz(2.54 * 26.3, "in", "en-US")).toBe("26¼ in");
+    // Dikiş payları ABD kalıplarındaki kesirlerle: 1 cm ⅜ in, 1,5 cm ⅝ in, 2,5 cm 1 in, 3 cm 1⅛ in.
+    expect(olcuYaz(1, "in", "en-US")).toBe("⅜ in");
+    expect(olcuYaz(1.5, "in", "en-US")).toBe("⅝ in");
+    expect(olcuYaz(2.5, "in", "en-US")).toBe("1 in");
+    expect(olcuYaz(3, "in", "en-US")).toBe("1⅛ in");
+    expect(olcuYaz(2.54 * 30, "in", "en-US")).toBe("30 in");
     expect(cme(cmden(96, "in"), "in")).toBeCloseTo(96, 9);
   });
 });

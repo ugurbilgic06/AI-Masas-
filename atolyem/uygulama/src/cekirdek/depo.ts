@@ -25,6 +25,8 @@ export type Kayit = {
   desenler?: Proje[];
   /** 2.0: Keşfet'te ya da projede "Kaydet"e basılan projeler (en yenisi başta). */
   kaydedilen?: string[];
+  /** 2.1 Ölçüden kalıp: son girilen ölçüler (türe göre, cm), birim ve kâğıt. Yalnız bu telefonda durur. */
+  kalip?: { olculer: Record<string, Record<string, number>>; birim?: "cm" | "in"; kagit?: "A4" | "Letter" };
 };
 
 const ANAHTAR = "atolyem";

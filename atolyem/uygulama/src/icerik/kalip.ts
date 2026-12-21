@@ -60,6 +60,8 @@ export type Kalip = {
   kumas: { boy: number; en: number };
   /** Sınıra çekilen ya da düzeltilen ölçüler için uyarılar. */
   uyarilar: string[];
+  /** Dikiş adımlarına giren sayılar (santimetre; dilden bağımsız anahtarlar). Sunucu adımları bunlarla yazar. */
+  degerler: Record<string, number>;
 };
 
 // ---------- Tanımlar ----------
@@ -317,6 +319,7 @@ function kese(o: Record<string, number>, uyar: string[]): Kalip {
     ],
     kumas: { boy: yuvarla(boy + TUNEL + KIVIR + PAY + 5, 5), en: 110 },
     uyarilar: uyar,
+    degerler: { kesim_en: en + 2 * PAY, kesim_boy: boy + TUNEL + KIVIR + PAY, ip, tunel: TUNEL, kivir: KIVIR, pay: PAY, kumas_boy: yuvarla(boy + TUNEL + KIVIR + PAY + 5, 5), kumas_en: 110 },
   };
 }
 
@@ -392,6 +395,7 @@ function etek(o: Record<string, number>, uyar: string[]): Kalip {
     ],
     kumas: { boy: yuvarla(2 * parcaBoy + 10, 5), en: 140 },
     uyarilar: uyar,
+    degerler: { lastik, lastik_en: LASTIK_ENI, yan_pay: YAN, tunel: TUNEL, kivir: 1, uc_pay: UC, kumas_boy: yuvarla(2 * parcaBoy + 10, 5), kumas_en: 140 },
   };
 }
 
@@ -557,6 +561,7 @@ function tisort(o: Record<string, number>, uyar: string[]): Kalip {
     ],
     kumas: { boy: yuvarla(kumasBoy, 5), en: 150 },
     uyarilar: uyar,
+    degerler: { pay: PAY, uc_pay: UC, bant_en: bant.en, bant_boy: bant.boy, kumas_boy: yuvarla(kumasBoy, 5), kumas_en: 150 },
   };
 }
 
@@ -595,14 +600,27 @@ export function varsayilanOlculer(tur: KalipTuru): Record<string, number> {
 export type Birim = "cm" | "in";
 export const INC = 2.54;
 
-/** Ölçüyü seçilen birimde yazar: santim 0,5'e, inç 1/4'e yuvarlanır. */
+const KESIR = ["", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"];
+
+/** Ölçüyü seçilen birimde yazar: santim 0,5'e yuvarlanır; inç ABD kalıplarındaki gibi kesirle, 4 inçten kısası
+ *  1/8'e (1 cm = ⅜ in, 1,5 cm = ⅝ in), uzunu 1/4'e. Sunucudaki kalipOlcu ile aynı. */
 export function olcuYaz(cm: number, birim: Birim, yerel = "tr-TR"): string {
   if (birim === "in") {
-    const inc = Math.round((cm / INC) * 4) / 4;
-    return `${inc.toLocaleString(yerel, { maximumFractionDigits: 2 })} in`;
+    const inc = cm / INC;
+    const adim = inc < 4 ? 8 : 4;
+    const sekizde = Math.round(inc * adim) * (8 / adim);
+    const tam = Math.floor(sekizde / 8);
+    const kes = sekizde % 8;
+    return `${tam || !kes ? tam : ""}${KESIR[kes]} in`;
   }
   return `${(Math.round(cm * 2) / 2).toLocaleString(yerel, { maximumFractionDigits: 1 })} cm`;
 }
+
+/** Sunucuya giden kalıp özeti: ölçüler (cm), adımlara giren sayılar, birim ve kâğıt. Kalıp çizimi telefonda kalır. */
+export function kalipOzeti(k: Kalip, birim: Birim, kagit: "A4" | "Letter") {
+  return { tur: k.tur, olculer: { ...k.olculer }, degerler: { ...k.degerler }, birim, kagit };
+}
+export type KalipOzeti = ReturnType<typeof kalipOzeti>;
 
 export const cmden = (cm: number, birim: Birim) => (birim === "in" ? cm / INC : cm);
 export const cme = (v: number, birim: Birim) => (birim === "in" ? v * INC : v);

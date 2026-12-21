@@ -2,6 +2,7 @@
 // Biçim 1.0 ile aynıdır; sunucu iki sürümü birlikte karşılar.
 
 import { ICERIK_DILI, INGILIZCE, t } from "./dil";
+import type { KalipOzeti } from "../icerik/kalip";
 import { API, PLATFORM, SURUM } from "./ortam";
 import type { Piksel, Proje } from "../icerik/tipler";
 import { vitrinOku, type Vitrin } from "../icerik/vitrin";
@@ -59,8 +60,8 @@ export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | 
 }
 
 /** Uygulamanın tanıdığı katalog sürümü: sunucu 0.12.0 "katalog": 2 alanlı (1.2) projeleri yalnız k=2 gönderen
- *  uygulamaya verir; 1.0 ve 1.1 k göndermez ve ilk kataloğu alır. */
-const KATALOG = 2;
+ *  uygulamaya verir; 1.0 ve 1.1 k göndermez ve ilk kataloğu alır. 2.1: kalıp projeleri "katalog": 3 (Kalıp ekranı ister). */
+const KATALOG = 3;
 
 export async function projelerGetir(atolye = "orgu"): Promise<Proje[] | null> {
   try {
@@ -77,7 +78,7 @@ export async function projelerGetir(atolye = "orgu"): Promise<Proje[] | null> {
 /** Ana sayfa vitrini (sunucu 0.10.0+): kategoriler ve raflar; İngilizcede adlar İngilizce gelir. */
 export async function vitrinGetir(atolye = "orgu"): Promise<Vitrin | null> {
   try {
-    const r = await fetch(`${API}/api/vitrin?atolye=${encodeURIComponent(atolye)}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/vitrin?atolye=${encodeURIComponent(atolye)}&k=${KATALOG}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
     if (!r.ok) return null;
     return vitrinOku(await r.json());
   } catch {
@@ -194,6 +195,21 @@ export async function fotoOkut(cihaz: string, gorsel: string, atolye: string | n
 }
 
 /** Ütü boncuğu deseni: desen telefonda çıkarılır, sunucu adımları yazıp ders için saklar (model yok). */
+/** 2.1 Ölçüden kalıp: kalıp telefonda çizilir; sunucu ölçülerle dikiş adımlarını yazar ve projeyi kaydeder (model yok). */
+export async function kalipKaydet(cihaz: string, kalip: KalipOzeti): Promise<DesenSonucu> {
+  try {
+    const r = await fetch(`${API}/api/desen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, tur: "kalip", kalip, ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Kalıp kaydedilemedi. Bir daha dener misin?") };
+  } catch {
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
+  }
+}
+
 export async function pikselKaydet(cihaz: string, piksel: Piksel, baslik: string): Promise<DesenSonucu> {
   try {
     const r = await fetch(`${API}/api/desen`, {

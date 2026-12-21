@@ -16,6 +16,7 @@
     desenler,
     fotografAc,
     geri,
+    kalipAc,
     git,
     icerik,
     ilerlemeOku,
@@ -86,6 +87,14 @@
       <span>{at?.foto_dugme ?? t("Fotoğrafını çek, hocayla yap")}</span>
       <Simge ad="disari" boyut={18} />
     </button>
+    {#if id === "dikis"}
+      <!-- 2.1: dikiş atölyesinde ölçüden kalıp -->
+      <button class="foto-dugme kalip-dugme" onclick={() => kalipAc()}>
+        <Simge ad="kalip" boyut={22} />
+        <span>{t("Ölçünle kalıp çıkar")}<small>{t("Kese, etek, tişört: A4 ya da Letter sayfalara")}</small></span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    {/if}
   </section>
 
   {#if yarimlar.length}
@@ -234,6 +243,26 @@
 
   .foto-dugme:active {
     transform: scale(0.985);
+  }
+
+  .kalip-dugme {
+    margin-top: 10px;
+    background: var(--beyaz);
+    box-shadow: inset 0 0 0 1.25px var(--murekkep);
+  }
+
+  .kalip-dugme :global(svg:first-child) {
+    color: var(--murekkep);
+  }
+
+  .kalip-dugme small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ikincil);
+    font-size: 13.5px;
+    font-weight: 450;
+    font-stretch: 100%;
+    line-height: 1.35;
   }
 
   .bolum {
