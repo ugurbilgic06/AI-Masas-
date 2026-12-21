@@ -11,6 +11,7 @@ import { EN_COK_GUNLUK, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizl
 import { alisverisListesi, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
 import { malzemeAdi, malzemeKalemi } from "../icerik/malzemeler";
 import { sadelestir } from "../icerik/kesfet";
+import { aramaAdi } from "../icerik/market";
 import type { Tarif } from "../icerik/tipler";
 import { t, yerel } from "../dil/dil";
 
@@ -122,6 +123,9 @@ export function liste(): ListeSatiri[] {
     yan: false,
     alindi: alinan.has(k.anahtar),
     elle: true,
+    ara: aramaAdi(k.ad),
+    ara_tr: aramaAdi(k.ad),
+    olculer: [],
   }));
   return [...tarifli, ...elle];
 }
@@ -155,6 +159,27 @@ export function elleEkle(yazi: string): boolean {
   a.elle = [...a.elle, { anahtar, ad } satisfies ElleKalem].slice(-60);
   kaydet();
   return true;
+}
+
+/** Birden çok kalemi sessizce ekler (listede olanlar atlanır); eklenen sayısını döndürür. */
+export function elleEkleToplu(yazilar: string[]): number {
+  const a = alisveris();
+  const var_ = new Set([...a.elle.map((k) => k.anahtar), ...liste().filter((k) => !k.elle).map((k) => k.anahtar)]);
+  let n = 0;
+  for (const yazi of yazilar) {
+    const ad = yazi.replace(/\s+/g, " ").trim().slice(0, 40);
+    if (!ad) continue;
+    const anahtar = "elle:" + sadelestir(ad);
+    if (var_.has(anahtar) || var_.has(malzemeKalemi(ad)?.anahtar ?? sadelestir(ad))) continue;
+    var_.add(anahtar);
+    a.elle = [...a.elle, { anahtar, ad } satisfies ElleKalem];
+    n++;
+  }
+  if (n) {
+    a.elle = a.elle.slice(-60);
+    kaydet();
+  }
+  return n;
 }
 
 export function elleSil(anahtar: string) {

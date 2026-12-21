@@ -26,7 +26,7 @@ import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
 export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra" | "okul";
-export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
+export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | "market" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
 export type Sekme = (typeof SEKMELER)[number];

@@ -76,6 +76,8 @@ export type Kayit = {
   plan_bildirim?: { acik: boolean; dk: number };
   /** Sofra kur: misafir sofrası için seçilen yemekler, servis, kişi ve alışveriş işaretleri. */
   sofra?: SofraKaydi;
+  /** Alışverişte son seçilen market (icerik/market.ts kimliği). */
+  market?: string;
   /** Favori tarifler (kimlik; en son eklenen başta). Yalnız bu telefonda durur. */
   favoriler?: string[];
   /** Şefin aldığı notlar (en yenisi başta, en çok 20). Yalnız bu telefonda durur; şefle konuşurken bağlam olarak gider. */

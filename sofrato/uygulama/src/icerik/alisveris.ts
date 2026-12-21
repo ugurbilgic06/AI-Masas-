@@ -5,6 +5,7 @@ import { GRUP_ADLARI, malzemeGoster, malzemeKalemi, tarifEslestir, type Grup } f
 import { sadelestir } from "./kesfet";
 import { miktarYaz, yuvarla } from "./olcu";
 import { malzemeOku, type Tarif } from "./tipler";
+import { aramaAdi } from "./market";
 
 export type Reyon = Grup | "diger";
 
@@ -19,12 +20,17 @@ export type AlisverisKalemi = {
   reyon: Reyon;
   /** Süs ve tat malzemesi (limon dilimi, maydanoz): ana malzemelerden sonra gelir. */
   yan: boolean;
+  /** Markette aranacak kısa ad: ekrandaki dilde ve Türkçe (Türk marketleri için). */
+  ara: string;
+  ara_tr: string;
+  /** Birim başına toplam (tarifin kendi birimleriyle; Instacart sepeti için). */
+  olculer: { birim: string; miktar: number }[];
 };
 
 export const REYON_SIRASI: Reyon[] = ["sebze", "yesil", "et", "sut", "kiler", "tatli", "temel", "diger"];
 export const reyonAdi = (r: Reyon): string => (r === "diger" ? t("Diğer") : GRUP_ADLARI[r]);
 
-type Toplam = { ad: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; kalemAdi: string | null };
+type Toplam = { ad: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; kalemAdi: string | null; ara: string; ara_tr: string };
 
 /** girdi: planlanan tarifler ve porsiyon oranı (r = istenen kişi / tarifin kişi sayısı). */
 export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: string[], temel: boolean): AlisverisKalemi[] {
@@ -42,7 +48,7 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       if (!anahtar) continue;
       let x = toplam.get(anahtar);
       if (!x) {
-        x = { ad: mz.ad, reyon: kalem?.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), kalemAdi: kalem?.ad ?? null };
+        x = { ad: mz.ad, reyon: kalem?.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), kalemAdi: kalem?.ad ?? null, ara: aramaAdi(mz.ad), ara_tr: aramaAdi(mz.ad_tr ?? mz.ad) };
         toplam.set(anahtar, x);
       } else if (x.ad !== mz.ad && x.kalemAdi) {
         // Farklı yazılışlar (olgun domates, domates) tek kalemde: sözlükteki ad görünür.
@@ -69,6 +75,9 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       tarifler: [...x.tarifler],
       reyon: x.reyon,
       yan: x.yan,
+      ara: x.ara,
+      ara_tr: x.ara_tr,
+      olculer: [...x.birimler.entries()].map(([birim, v]) => ({ birim, miktar: yuvarla(v, birim) })),
     }))
     .sort((a, b) => sira(a.reyon) - sira(b.reyon) || Number(a.yan) - Number(b.yan) || a.ad.localeCompare(b.ad));
 }

@@ -138,6 +138,10 @@
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
+   "k": "Alışveriş listeme ekle",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "Alışveriş listesi",
    "n": "ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
@@ -148,6 +152,10 @@
   {
    "k": "Ana yemekler",
    "n": "ekran: paneller/TarifSecPaneli.svelte"
+  },
+  {
+   "k": "Ara",
+   "n": "ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Ara verdin",
@@ -192,6 +200,10 @@
   {
    "k": "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.",
    "n": "ekran: icerik/sefler.ts"
+  },
+  {
+   "k": "Açtıklarımı alındı say ({0})",
+   "n": "{0} = acilanSayisi · ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Açık",
@@ -454,6 +466,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bu malzemeler zaten listende.",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -480,6 +496,10 @@
   {
    "k": "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.",
    "n": "ekran: cekirdek/sohbet.svelte.ts"
+  },
+  {
+   "k": "Bu tarifin malzemeleri dolabında var.",
+   "n": "ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Bu tarifte {0} adım kaldı.",
@@ -526,6 +546,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.",
+   "n": "ekran: cekirdek/market.svelte.ts"
+  },
+  {
    "k": "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.",
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
@@ -546,6 +570,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
    "n": "ekran: ekranlar/Hesap.svelte, ekranlar/Onay.svelte"
   },
@@ -564,6 +592,10 @@
   {
    "k": "Bütün dersleri bitirdin.",
    "n": "ekran: ekranlar/Okul.svelte"
+  },
+  {
+   "k": "Bütün listeyi {0} ile aç",
+   "n": "{0} = market.ad · ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Bütün tarifler",
@@ -880,6 +912,10 @@
   {
    "k": "Eksik: {0}",
    "n": "{0} = e.eksik.join(\", \") · ekran: ekranlar/Dolap.svelte, paneller/TarifSecPaneli.svelte"
+  },
+  {
+   "k": "Eksikleri al ({0})",
+   "n": "{0} = eksik · ekran: ekranlar/Tarif.svelte"
   },
   {
    "k": "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.",
@@ -1486,8 +1522,12 @@
    "n": "ekran: cekirdek/plan.svelte.ts, cekirdek/sofra.svelte.ts"
   },
   {
+   "k": "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.",
+   "n": "ekran: cekirdek/market.svelte.ts"
+  },
+  {
    "k": "Listede alınacak bir şey kalmadı.",
-   "n": "ekran: cekirdek/plan.svelte.ts, cekirdek/sofra.svelte.ts"
+   "n": "ekran: cekirdek/plan.svelte.ts, cekirdek/sofra.svelte.ts, paneller/MarketPaneli.svelte"
   },
   {
    "k": "Listeden sil: {0}",
@@ -1536,6 +1576,18 @@
   {
    "k": "Malzemeleri tezgâha diz, hazır olanı işaretle.",
    "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+   "n": "{0} = market.ad · ekran: paneller/MarketPaneli.svelte"
+  },
+  {
+   "k": "Market",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
+   "k": "Markette al",
+   "n": "ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Menü",
@@ -1926,6 +1978,10 @@
    "n": "ekran: paneller/DefterKaydiPaneli.svelte"
   },
   {
+   "k": "Sipariş ve ödeme marketin kendi sayfasında yapılır.",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "Sistem",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1943,7 +1999,7 @@
   },
   {
    "k": "Sofrato alışveriş listesi",
-   "n": "ekran: cekirdek/plan.svelte.ts"
+   "n": "ekran: cekirdek/plan.svelte.ts, paneller/MarketPaneli.svelte"
   },
   {
    "k": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
@@ -2406,6 +2462,10 @@
    "n": "{0} = davetDk() · ekran: ekranlar/DersSonu.svelte"
   },
   {
+   "k": "Ya da malzemeleri tek tek ara:",
+   "n": "ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "Yakında",
    "n": "ekran: ekranlar/Kesfet.svelte"
   },
@@ -2532,6 +2592,10 @@
   {
    "k": "Yeniden öner",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Yine aç",
+   "n": "ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "Yirmi beş tabak",
@@ -2662,6 +2726,10 @@
    "n": "{0} = toplam; {1} = tamam.length · ekran: tasarim/bilesenler/Ilerleme.svelte"
   },
   {
+   "k": "{0} aramasında aç: {1}",
+   "n": "{0} = market.ad; {1} = k.ad · ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
    "n": "{0} = davet.bekleyen · ekran: paneller/DavetPaneli.svelte"
   },
@@ -2754,12 +2822,24 @@
    "n": "{0} = p.baslik · ekran: paneller/GunSecPaneli.svelte"
   },
   {
+   "k": "{0} ile al",
+   "n": "{0} = market.ad · ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
+  },
+  {
    "k": "{0} ile devam et",
    "n": "{0} = bilgi(secilen).ad · ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "{0} için eksikler",
+   "n": "{0} = tarif.baslik · ekran: paneller/MarketPaneli.svelte"
+  },
+  {
    "k": "{0} kalem",
    "n": "{0} = kalanSayisi | {0} = liste.length · ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "{0} kalem alındı olarak işaretlendi.",
+   "n": "{0} = n · ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "{0} kg",
@@ -2792,6 +2872,10 @@
   {
    "k": "{0} malzeme",
    "n": "{0} = elde.length | {0} = n · ekran: ekranlar/Dolap.svelte, ekranlar/Mutfak.svelte"
+  },
+  {
+   "k": "{0} malzeme alışveriş listene eklendi.",
+   "n": "{0} = n · ekran: paneller/MarketPaneli.svelte"
   },
   {
    "k": "{0} malzeme dolabına eklendi.",

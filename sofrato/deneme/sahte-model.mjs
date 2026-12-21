@@ -18,6 +18,7 @@ function tonPcm(ms, hz = 220) {
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(6000 * Math.sin(2 * Math.PI * hz * i / 24000) * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
   return b;
 }
+let instacartSayac = 0;
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -37,6 +38,26 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu }));
   }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
+  // Instacart Developer Platform taklidi: "Bearer gecersiz..." 401; başka anahtar sayfa adresi döndürür, satırlar günlüğe.
+  if (req.url === "/idp/v1/products/products_link" && req.method === "POST") {
+    let g = "";
+    req.on("data", (c) => (g += c));
+    req.on("end", () => {
+      const yetki = req.headers.authorization || "";
+      let j = {};
+      try { j = JSON.parse(g); } catch {}
+      if (!/^Bearer \S{20,}/.test(yetki) || yetki.startsWith("Bearer gecersiz")) {
+        log("instacart", "401");
+        res.writeHead(401, { "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ error: { message: "Unauthorized", code: 1001 } }));
+      }
+      instacartSayac++;
+      log("instacart", JSON.stringify({ title: j.title, link_type: j.link_type, satir: (j.line_items || []).map((x) => [x.name, ...(x.line_item_measurements || []).map((o) => o.quantity + " " + o.unit)].join(" ")) }));
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ products_link_url: `https://customers.dev.instacart.tools/store/shopping_lists/${1000 + instacartSayac}?aff_id=sahte&affiliate_platform=idp_partner` }));
+    });
+    return;
+  }
   res.writeHead(404); res.end();
 });
 // Sohbet tamamlama: kendi tarifin (fotoğraftan tarif; küçük resimde "tarif yok") ve dolap (öneri, öneriden tarif).

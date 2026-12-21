@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.12.0";
+const SURUM = "0.13.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -681,6 +681,7 @@ const ana = {
       if (yol === "/api/dolap/tarif" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "tarif");
       if (yol === "/api/dolap/foto" && req.method === "POST") return await dolapFotoIstek(req, env, ctx, url);
       if (yol === "/api/gor" && req.method === "POST") return await gorIstek(req, env, ctx, url);
+      if (yol === "/api/sepet" && req.method === "POST") return await sepetIstek(req, env, url);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
@@ -1021,7 +1022,8 @@ async function durum(req, env, url, ctx) {
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   const ayar = await merkez(env).ayarlar();
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
-  return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik } });
+  const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
+  return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
 }
 
 // "Şefi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -2466,6 +2468,15 @@ export class Merkez extends DurableObject {
   }
   async anahtar() {
     return this.env.OPENROUTER_API_KEY || (await this.ctx.storage.get("or_anahtar")) || null;
+  }
+  // Instacart Developer Platform anahtarı: yönetim sayfasından girilir, yalnız depoda durur, hiçbir yerde gösterilmez.
+  async instacart() {
+    const x = await this.ctx.storage.get("instacart");
+    return x?.anahtar ? x : null;
+  }
+  async instacartYaz(anahtar, ortam) {
+    if (!anahtar) return void (await this.ctx.storage.delete("instacart"));
+    await this.ctx.storage.put("instacart", { anahtar, ortam: ortam === "gelistirme" ? "gelistirme" : "uretim", zaman: Date.now() });
   }
   async pkceBasla(donus) {
     const dogrulayici = rastgele(48);
@@ -4025,6 +4036,125 @@ async function ceviriUclari(env, yol, url) {
   return null;
 }
 
+// ---------- tek dokunuşla alışveriş ----------
+// Instacart Developer Platform (docs.instacart.com/developer_platform_api): alışveriş listesi tek sayfada açılır
+// (POST /idp/v1/products/products_link). Aynı liste için bağlantı 25 gün saklanır: Instacart, liste değişmedikçe
+// yeniden üretmemeyi önerir. Diğer marketler uygulamada malzeme malzeme aranır, sunucuya gelmez.
+const INSTACART_HOST = { uretim: "https://connect.instacart.com", gelistirme: "https://connect.dev.instacart.tools" };
+const INSTACART_BIRIMLER = new Set(["gram", "kilogram", "milliliter", "liter", "each", "bunch", "cup", "tablespoon", "teaspoon"]);
+const SEPET_CIHAZ_GUNLUK = 30;
+const SEPET_TOPLAM_GUNLUK = 3000;
+const SEPET_SAKLA_MS = 25 * 864e5;
+
+/** Uygulamadan gelen kalemleri Instacart satırlarına çevirir (bilinmeyen birim atlanır, aynı ad bir kez). */
+function instacartSatirlari(kalemler) {
+  const gorulen = new Set();
+  const satirlar = [];
+  for (const k of (Array.isArray(kalemler) ? kalemler : []).slice(0, 60)) {
+    const ad = String(k?.ad ?? "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const anahtar = ad.toLocaleLowerCase("en");
+    if (!ad || gorulen.has(anahtar)) continue;
+    gorulen.add(anahtar);
+    const olculer = (Array.isArray(k?.olculer) ? k.olculer : [])
+      .filter((o) => INSTACART_BIRIMLER.has(o?.birim) && Number(o?.miktar) > 0 && Number(o?.miktar) < 1e5)
+      .slice(0, 3)
+      .map((o) => ({ quantity: Math.round(Number(o.miktar) * 100) / 100, unit: o.birim }));
+    satirlar.push({ name: ad, display_text: ad, ...(olculer.length ? { line_item_measurements: olculer } : {}) });
+  }
+  return satirlar;
+}
+
+async function instacartBaglanti(ic, baslik, satirlar) {
+  const govde = { title: baslik, link_type: "shopping_list", expires_in: 30, line_items: satirlar, landing_page_configuration: { partner_linkback_url: ALAN } };
+  const r = await fetch(INSTACART_HOST[ic.ortam] + "/idp/v1/products/products_link", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + ic.anahtar, Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(govde),
+  });
+  const j = await r.json().catch(() => ({}));
+  const url = typeof j?.products_link_url === "string" && /^https:\/\//.test(j.products_link_url) ? j.products_link_url : null;
+  return { ok: r.ok && !!url, url, durum: r.status, hata: r.ok ? null : JSON.stringify(j).slice(0, 300) };
+}
+
+async function sepetIstek(req, env, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken" }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz" }, 400);
+  if (g.market !== "instacart") return json({ ok: false, kod: "market" }, 400);
+  const baslik = String(g.baslik || "").replace(/\s+/g, " ").trim().slice(0, 80) || "Sofrato";
+  const satirlar = instacartSatirlari(g.kalemler);
+  if (!satirlar.length) return json({ ok: false, kod: "bos" }, 400);
+  const ic = await merkez(env).instacart();
+  if (!ic) return json({ ok: false, kod: "kapali" }, 503);
+  const anahtar = await hex16(ic.ortam + "|" + baslik + "|" + JSON.stringify(satirlar));
+  const saklanan = await env.DB.prepare("SELECT url, zaman FROM sepet WHERE anahtar = ?").bind(anahtar).first();
+  if (saklanan && Date.now() - saklanan.zaman < SEPET_SAKLA_MS) return json({ ok: true, url: saklanan.url });
+  const gn = gun();
+  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
+  const [toplamN, cihazN] = (await env.DB.batch([artir("sepet"), artir("sepet:" + cihaz)])).map((x) => x.results?.[0]?.n || 0);
+  if (cihazN > SEPET_CIHAZ_GUNLUK || toplamN > SEPET_TOPLAM_GUNLUK) return json({ ok: false, kod: "tavan" }, 429);
+  let b;
+  try {
+    b = await instacartBaglanti(ic, baslik, satirlar);
+  } catch (e) {
+    console.log("instacart", String(e));
+    return json({ ok: false, kod: "instacart" }, 502);
+  }
+  if (!b.ok) {
+    console.log("instacart", b.durum, b.hata);
+    return json({ ok: false, kod: "instacart" }, 502);
+  }
+  await env.DB.prepare("INSERT INTO sepet (anahtar, url, zaman) VALUES (?, ?, ?) ON CONFLICT(anahtar) DO UPDATE SET url = excluded.url, zaman = excluded.zaman")
+    .bind(anahtar, b.url, Date.now())
+    .run();
+  return json({ ok: true, url: b.url });
+}
+
+// Yönetim: Instacart anahtarı burada girilir (parola kutusu; kayıtlı anahtarın yalnız son 4 hanesi görünür).
+// Kaydedince örnek bir listeyle denenir, sonuç sayfada yazar.
+async function instacartYonetim(req, env, m, kod) {
+  const adres = `/yonetim/instacart?kod=${encodeURIComponent(kod)}`;
+  let sonuc = "";
+  if (req.method === "POST") {
+    const f = Object.fromEntries(await req.formData());
+    if (f.sil === "1") {
+      await m.instacartYaz(null);
+      sonuc = "<p>Anahtar silindi. Uygulama ABD ve Kanada'da malzemeleri tek tek aratır.</p>";
+    } else {
+      const anahtar = String(f.anahtar || "").trim();
+      if (!/^[A-Za-z0-9._\-]{20,300}$/.test(anahtar)) sonuc = "<p>Anahtar okunamadı: Instacart panelindeki anahtarı boşluksuz yapıştırın.</p>";
+      else {
+        const ic = { anahtar, ortam: f.ortam === "gelistirme" ? "gelistirme" : "uretim" };
+        const b = await instacartBaglanti(ic, "Sofrato deneme", [
+          { name: "tomatoes", display_text: "Tomatoes", line_item_measurements: [{ quantity: 3, unit: "each" }] },
+          { name: "yellow onion", display_text: "Yellow onion", line_item_measurements: [{ quantity: 1, unit: "each" }] },
+        ]).catch((e) => ({ ok: false, durum: 0, hata: String(e) }));
+        if (b.ok) {
+          await m.instacartYaz(anahtar, ic.ortam);
+          sonuc = `<p>Kaydedildi ve denendi ✓ Örnek liste: <a href="${kacis(b.url)}" target="_blank" rel="noopener">Instacart'ta aç</a></p>`;
+        } else sonuc = `<p>Instacart anahtarı kabul etmedi (HTTP ${kacis(b.durum)}). Kaydedilmedi. Ortam seçimini ve anahtarı kontrol edin.</p>`;
+      }
+    }
+  }
+  const ic = await m.instacart();
+  const tarih = ic ? new Date(ic.zaman).toISOString().slice(0, 10) : "";
+  return sayfa(
+    "Sofrato · Instacart",
+    `<h2>Instacart</h2>
+${sonuc}
+<p>${ic ? `Kayıtlı ✓ (${ic.ortam === "gelistirme" ? "geliştirme" : "üretim"}, son 4 hane …${kacis(ic.anahtar.slice(-4))}, ${tarih})` : "Kayıtlı anahtar yok: uygulama ABD ve Kanada'da malzemeleri Instacart aramasında tek tek açar."}</p>
+<form method="post" action="${adres}" autocomplete="off">
+<label>Ortam <select name="ortam"><option value="uretim">Üretim (connect.instacart.com)</option><option value="gelistirme">Geliştirme (connect.dev.instacart.tools)</option></select></label>
+<label>API anahtarı <input name="anahtar" type="password" autocomplete="off" spellcheck="false"></label>
+<button class="dugme">Kaydet ve dene</button>
+</form>
+${ic ? `<form method="post" action="${adres}"><input type="hidden" name="sil" value="1"><button>Anahtarı sil</button></form>` : ""}
+<p>Anahtar Instacart Developer Dashboard'da (dashboard.instacart.com, API Keys) oluşturulur. Bu sayfa anahtarı yalnız sunucuda saklar.</p>
+<p><a href="/yonetim?kod=${encodeURIComponent(kod)}">Yönetime dön</a></p>`,
+  );
+}
+
 // ---------- yönetim ----------
 async function yonetim(req, env, url, ctx) {
   const yol = url.pathname;
@@ -4055,6 +4185,7 @@ async function yonetim(req, env, url, ctx) {
     }
     return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}#monitor`, 303);
   }
+  if (yol === "/yonetim/instacart") return await instacartYonetim(req, env, m, kod);
   if (yol === "/yonetim/monitor.json") return json(await monitorVerisi(env, await m.ayarlar()));
   if (yol === "/yonetim/test") {
     const q = Object.fromEntries(url.searchParams);
@@ -4089,6 +4220,7 @@ async function yonetim(req, env, url, ctx) {
     `<h2>OpenRouter</h2>
 <p>${a.bagli ? `Bağlı ✓ (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
 <p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a></p>
+<h2>Instacart</h2><p>ABD ve Kanada'da alışveriş listesini tek sayfada açar. <a href="/yonetim/instacart?kod=${encodeURIComponent(kod)}">Anahtar ve deneme</a></p>
 <h2>Bugün</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı ders, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>

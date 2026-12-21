@@ -25,6 +25,7 @@
   import { kareAl } from "../cekirdek/depo";
   import { desenMi, etiketAdi } from "../icerik/tipler";
   import { dersSirasi } from "../icerik/okul";
+  import { eksikSayisi, marketAc } from "../cekirdek/market.svelte";
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
   import {
@@ -56,6 +57,8 @@
   let kisi = $derived(kisiOku(p));
   // Favori yalnız katalog tariflerinde (kendi tariflerin "Tariflerim"de durur).
   let favoriOlabilir = $derived(p.id !== "serbest" && !desenMi(p));
+  // Dolapta olmayan ana malzemeler: "Eksikleri al" marketi ya da alışveriş listesini açar.
+  let eksik = $derived(p.id === "serbest" || !p.malzemeler?.length ? 0 : eksikSayisi(p));
   let favori = $derived(favoriMi(p.id));
   let olcek = $derived(oran(p, kisi));
   let ilerleme = $derived(ilerlemeOku(p.id));
@@ -243,6 +246,13 @@
               </li>
             {/each}
           </ul>
+
+          {#if eksik > 0}
+            <button class="eksik-al" onclick={() => marketAc("tarif", p)}>
+              <Simge ad="sepet" boyut={19} />
+              <span>{t("Eksikleri al ({0})", eksik)}</span>
+            </button>
+          {/if}
         </section>
       {/if}
 
@@ -594,6 +604,21 @@
     font-weight: 680;
     text-align: center;
     white-space: nowrap;
+  }
+
+  .eksik-al {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-block-start: 14px;
+    padding: 0 16px;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    background: var(--beyaz);
+    color: var(--vurgu-yazi);
+    font-size: 15px;
+    font-weight: 700;
   }
 
   .malzeme-listesi {

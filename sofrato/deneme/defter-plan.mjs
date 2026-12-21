@@ -153,7 +153,7 @@ console.log("Tarif: menüye ekle ve pişirdim");
 await s((id) => { const x = window.__sofrato; x.git("tarif", x.tarifBul(id)); }, "menemen");
 await bekle(500);
 const hizli = page.locator(".hizli");
-kontrol("tarifte hızlı düğmeler var", (await hizli.getByRole("button").count()) === 2);
+kontrol("tarifte hızlı düğmeler var (favori, menüye ekle, pişirdim)", (await hizli.getByRole("button").count()) === 3);
 await hizli.getByRole("button", { name: "Menüye ekle" }).click();
 await page.locator(".yaprak").waitFor();
 await bekle(300);
@@ -187,7 +187,8 @@ await cek("hesap-defter-karti");
 await kart.click();
 await bekle(500);
 kontrol("defter ekranı: unvan Çırak", (await page.locator(".ekran.defter h1").textContent()) === "Çırak");
-kontrol("rozet sayacı 1/14", (await page.locator(".ekran.defter .bolum-basi .etiket").first().textContent())?.trim() === "1/14");
+// Rozetler: 14 + Şef okulu'nun ilk ders ve mezun rozetleri.
+kontrol("rozet sayacı 1/16", (await page.locator(".ekran.defter .bolum-basi .etiket").first().textContent())?.trim() === "1/16");
 kontrol("kayıtta not ve 4 yıldız", (await page.locator(".kayitlar .kayit .not").first().textContent())?.includes("Biberi"));
 await cek("defter");
 await goster(".kayitlar", 160);

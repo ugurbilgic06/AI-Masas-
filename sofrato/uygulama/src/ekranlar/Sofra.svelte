@@ -7,6 +7,7 @@
   import { geri, git, kaydirmaYeri } from "../cekirdek/uygulama.svelte";
   import { saatDakika } from "../cekirdek/yardimci";
   import { REYON_SIRASI, reyonAdi } from "../icerik/alisveris";
+  import { marketAc, seciliMarket } from "../cekirdek/market.svelte";
   import {
     SOFRA_EN_AZ,
     SOFRA_EN_COK,
@@ -67,6 +68,8 @@
   const zamanUygun = $derived(yetisir());
 
   const liste = $derived(sofraListesi());
+  const market = $derived(seciliMarket());
+  const alinacak = $derived(liste.filter((k) => !k.alindi).length);
   const reyonlar = $derived(
     REYON_SIRASI.map((reyon) => ({ reyon, kalemler: liste.filter((kalem) => kalem.reyon === reyon) })).filter((grup) => grup.kalemler.length > 0),
   );
@@ -353,6 +356,12 @@
           </div>
         {/if}
 
+        {#if market && alinacak > 0}
+          <button type="button" class="dugme market-al" onclick={() => marketAc("sofra")}>
+            <Simge ad="sepet" boyut={21} kalinlik={1.8} />
+            <span>{t("{0} ile al", market.ad)}</span>
+          </button>
+        {/if}
         <button type="button" class="dugme ikincil paylas" disabled={paylasiliyor || liste.length === 0} aria-busy={paylasiliyor} onclick={paylas}>
           <Simge ad="paylas" boyut={21} kalinlik={1.8} />
           <span>{t("Listeyi paylaş")}</span>
@@ -1073,8 +1082,13 @@
     color: var(--basari);
   }
 
-  .paylas {
+  .paylas,
+  .market-al {
     margin-block-start: 14px;
+  }
+
+  .market-al + .paylas {
+    margin-block-start: 10px;
   }
 
   .sofra-alt {

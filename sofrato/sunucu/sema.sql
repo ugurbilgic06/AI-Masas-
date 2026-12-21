@@ -23,3 +23,4 @@ CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);
 CREATE TABLE IF NOT EXISTS ceviri_is (id TEXT PRIMARY KEY, tur TEXT, diller TEXT, durum TEXT, zaman INTEGER, bitis INTEGER, maliyet REAL, istek INTEGER, sayac TEXT);
 CREATE TABLE IF NOT EXISTS ceviri_parca (anahtar TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
 CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
+CREATE TABLE IF NOT EXISTS sepet (anahtar TEXT PRIMARY KEY, url TEXT NOT NULL, zaman INTEGER NOT NULL);

@@ -190,7 +190,7 @@ export function sureYazi(dk: number): string {
 }
 
 // ---------- alışveriş ----------
-export type SofraListeSatiri = { anahtar: string; ad: string; miktar: string; tarifler: string[]; reyon: Reyon; alindi: boolean };
+export type SofraListeSatiri = { anahtar: string; ad: string; miktar: string; tarifler: string[]; reyon: Reyon; alindi: boolean; ara: string; ara_tr: string; olculer: { birim: string; miktar: number }[] };
 
 function sofraListesiHam() {
   const n = kisi();
@@ -203,7 +203,7 @@ function sofraListesiHam() {
 
 export function sofraListesi(): SofraListeSatiri[] {
   const alinan = new Set(kayit.sofra?.alinan ?? []);
-  return sofraListesiHam().map((k) => ({ anahtar: k.anahtar, ad: k.ad, miktar: k.miktar, tarifler: k.tarifler, reyon: k.reyon, alindi: alinan.has(k.anahtar) }));
+  return sofraListesiHam().map((k) => ({ anahtar: k.anahtar, ad: k.ad, miktar: k.miktar, tarifler: k.tarifler, reyon: k.reyon, alindi: alinan.has(k.anahtar), ara: k.ara, ara_tr: k.ara_tr, olculer: k.olculer }));
 }
 
 export function sofraIsaretle(anahtar: string) {

@@ -22,6 +22,8 @@ export type Durum = {
   desen?: DesenHakki;
   /** Dolap: şefin önerileri açık mı (kapalıyken katalog eşleştirmesi yine çalışır). */
   dolap?: { acik: boolean };
+  /** Bütün listeyi tek sayfada açabilen marketler (sunucuda anahtarı kayıtlı olanlar, ör. "instacart"). */
+  sepet?: string[];
 };
 
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
@@ -226,5 +228,21 @@ export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Prom
     return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
     clearTimeout(z);
+  }
+}
+
+/** Tek dokunuşla alışveriş: listeyi marketin tek sayfasında açar (şimdilik Instacart). url yoksa kod nedenini söyler. */
+export type SepetSonucu = { ok: boolean; url?: string; kod?: string };
+export async function sepetIste(govde: { cihaz: string; market: string; baslik: string; kalemler: { ad: string; olculer: { birim: string; miktar: number }[] }[] }): Promise<SepetSonucu> {
+  try {
+    const r = await fetch(`${API}/api/sepet`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...govde, platform: PLATFORM, surum: SURUM }),
+    });
+    const j = (await r.json().catch(() => ({}))) as SepetSonucu;
+    return j.ok && typeof j.url === "string" && /^https:\/\//.test(j.url) ? j : { ok: false, kod: j.kod || "ag" };
+  } catch {
+    return { ok: false, kod: "ag" };
   }
 }

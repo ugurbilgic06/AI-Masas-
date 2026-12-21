@@ -33,6 +33,7 @@
   import { gunAnahtari } from "../icerik/defter";
   import { EN_COK_GUNLUK } from "../icerik/plan";
   import { REYON_SIRASI, reyonAdi } from "../icerik/alisveris";
+  import { marketAc, seciliMarket } from "../cekirdek/market.svelte";
 
   const gunBicim = $derived(new Intl.DateTimeFormat(yerel(), { weekday: "long" }));
   const tarihBicim = $derived(new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" }));
@@ -54,6 +55,7 @@
   const kalanSayisi = $derived(satirlar.filter((k) => !k.alindi).length);
   const alinanSayisi = $derived(satirlar.filter((k) => k.alindi).length);
   const listeTarifSayisi = $derived(listeTarifleri().length);
+  const market = $derived(seciliMarket());
 
   let temizleOnay = $state(false);
   let elleYazi = $state("");
@@ -231,7 +233,10 @@
 
         {#if satirlar.length}
           <div class="liste-eylemleri">
-            <button class="dugme" onclick={listeyiPaylas} disabled={kalanSayisi === 0}><Simge ad="paylas" boyut={20} />{t("Listeyi paylaş")}</button>
+            {#if market && kalanSayisi > 0}
+              <button class="dugme" onclick={() => marketAc("plan")}><Simge ad="sepet" boyut={20} />{t("{0} ile al", market.ad)}</button>
+            {/if}
+            <button class={["dugme", { ikincil: !!market && kalanSayisi > 0 }]} onclick={listeyiPaylas} disabled={kalanSayisi === 0}><Simge ad="paylas" boyut={20} />{t("Listeyi paylaş")}</button>
             {#if alinanSayisi > 0}
               <button class="dugme ikincil" onclick={alinanlariDolabaKoy}><Simge ad="dolap" boyut={20} />{t("Alınanları dolaba koy ({0})", alinanSayisi)}</button>
             {/if}
