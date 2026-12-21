@@ -33,9 +33,11 @@
  "Alınacak:": "To buy:",
  "Alınanları dolaba koy ({0})": "Add bought items to fridge ({0})",
  "Alışveriş": "Shopping",
+ "Alışveriş listeme ekle": "Add to my shopping list",
  "Alışveriş listesi": "Grocery list",
  "Ana menü": "Main menu",
  "Ana yemekler": "Mains",
+ "Ara": "Search",
  "Ara verdin": "You took a break",
  "Aramayı temizle": "Clear search",
  "Arka": "Back",
@@ -47,6 +49,7 @@
  "Aydınlatma metnini": "the privacy notice",
  "Aylık {0}": "{0}/month",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "Speaks concisely. Explains why a technique is needed in a single sentence.",
+ "Açtıklarımı alındı say ({0})": "Mark opened as bought ({0})",
  "Açık": "Light",
  "Açıklamayı da yapıştır": "Paste the caption too",
  "Açıklamayı ya da tarifi buraya yapıştır": "Paste the caption or recipe here",
@@ -112,6 +115,7 @@
  "Bu hafta": "This week",
  "Bu kayıt artık yok.": "This entry is no longer here.",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "Code not found. Please check the characters.",
+ "Bu malzemeler zaten listende.": "These ingredients are already on your list.",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "Couldn't come up with a suggestion using these ingredients. Could you add a few more?",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "No active Sofrato subscription found on this store account.",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "Won't be ready in time. Push back serving time or remove a dish.",
@@ -119,6 +123,7 @@
  "Bu tarif {0} değil.": "This recipe is not {0}.",
  "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.": "You have about {0} minutes left to finish this recipe.",
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "Couldn't find this recipe. You can pick one of the suggestions.",
+ "Bu tarifin malzemeleri dolabında var.": "You already have the ingredients for this recipe.",
  "Bu tarifte {0} adım kaldı.": {
   "one": "{0} step left in this recipe.",
   "other": "{0} steps left in this recipe."
@@ -136,16 +141,19 @@
   "other": "You can scan {0} more recipes today."
  },
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "Too many attempts today. Try again tomorrow.",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "You've opened a lot of lists today. You can search for ingredients one by one.",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "Your free live chef time for today is up. It will renew tomorrow.",
  "Bugünlük tarif okuma hakkın doldu.": "You've reached your recipe scan limit for today.",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "You've reached your recipe scan limit for today. You can scan again tomorrow.",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "You've reached your daily limit for the chef. You can type to add ingredients.",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "You've reached your chef suggestions limit for today. You can ask again tomorrow.",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "Grocery integration isn't available in your country yet. You can add ingredients to your shopping list and share it.",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "Recipes containing these won't be featured; the chef will warn you and suggest substitutes.",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "I couldn't find a recipe to cook here. Could you try another link?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "Snap your fridge or pantry, and the chef will list the ingredients.",
  "Bölüm": "Category",
  "Bütün dersleri bitirdin.": "You've finished all lessons.",
+ "Bütün listeyi {0} ile aç": "Open full list with {0}",
  "Bütün tarifler": "All recipes",
  "Bıçak işleri": "Knife skills",
  "Canlı kamera önizlemesi": "Live camera preview",
@@ -234,6 +242,7 @@
  "Ekle": "Add",
  "Eklenen malzemeler": "Added ingredients",
  "Eksik: {0}": "Missing: {0}",
+ "Eksikleri al ({0})": "Buy missing ingredients ({0})",
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "Add what you have on hand, and let's find what you can cook. If you'd like, the chef can suggest ideas too.",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "Type what you have, and let the chef tell you what to cook.",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "Ask Fridge what you can cook with what you have",
@@ -391,6 +400,7 @@
  "Kıvamı yakından kontrol eder": "Checks consistency closely",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "Watches texture, color, and browning; sets a timer while waiting.",
  "Liste kopyalandı.": "List copied.",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "Couldn't open the list right now. You can search for ingredients one by one.",
  "Listede alınacak bir şey kalmadı.": "Nothing left to buy on the list.",
  "Listeden sil: {0}": "Remove from list: {0}",
  "Listeye ekle": "Add to list",
@@ -404,6 +414,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "If ingredients are ready, your chef is waiting.",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "Ingredients and steps ready in a few seconds.",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "Line up the ingredients on the counter, check off what's ready.",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "Tap an ingredient to search on {0}. Add it to your cart and come back; the next one will be ready.",
+ "Market": "Grocery",
+ "Markette al": "Shop grocery",
  "Menü": "Menu",
  "Menüde: {0}": "On the menu: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "You have everything in your fridge for the menu. Enjoy!",
@@ -510,6 +523,7 @@
  "Seviyem": "My level",
  "Sil?": "Delete?",
  "Silinecek. Emin misin? Tekrar dokun": "Will be deleted. Are you sure? Tap again",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "Ordering and payment take place on the store's own site.",
  "Sistem": "System",
  "Sofra": "Feast",
  "Sofra kur": "Plan a feast",
@@ -636,6 +650,7 @@
  "Verilerimi sil": "Delete my data",
  "Videoyu aç": "Open video",
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": "Or invite a friend: {0} min for both of you",
+ "Ya da malzemeleri tek tek ara:": "Or search for ingredients one by one:",
  "Yakında": "Coming soon",
  "Yakından bak": "Look closely",
  "Yanlış ya da tehlikeli bilgi": "Inaccurate or dangerous information",
@@ -668,6 +683,7 @@
  "Yeniden pişir": "Cook again",
  "Yeniden sor": "Ask again",
  "Yeniden öner": "Suggest again",
+ "Yine aç": "Open again",
  "Yirmi beş tabak": "Twenty-five plates",
  "Yirmi beş yemek pişir.": "Cook twenty-five meals.",
  "Zaman çizelgesi": "Timeline",
@@ -712,6 +728,7 @@
   "other": "You advanced {0} steps."
  },
  "{0} adımın {1} tanesi bitti": "{1} of {0} steps completed",
+ "{0} aramasında aç: {1}": "Search {1} on {0}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "one": "{0} friend entered your code; your time will be added once they start cooking with the chef.",
   "other": "{0} friends entered your code; your time will be added once they start cooking with the chef."
@@ -759,10 +776,16 @@
  },
  "{0} günü yenilenir.": "Renews on {0}.",
  "{0} hangi akşam pişsin?": "Which evening should {0} be cooked?",
+ "{0} ile al": "Buy with {0}",
  "{0} ile devam et": "Continue with {0}",
+ "{0} için eksikler": "Missing items for {0}",
  "{0} kalem": {
   "one": "{0} item",
   "other": "{0} items"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "one": "{0} item marked as bought.",
+  "other": "{0} items marked as bought."
  },
  "{0} kg": "{0} kg",
  "{0} kişi": {
@@ -783,6 +806,10 @@
  "{0} malzeme": {
   "one": "{0} ingredient",
   "other": "{0} ingredients"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "one": "{0} ingredient added to your shopping list.",
+  "other": "{0} ingredients added to your shopping list."
  },
  "{0} malzeme dolabına eklendi.": {
   "one": "{0} ingredient added to your fridge.",

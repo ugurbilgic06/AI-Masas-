@@ -33,9 +33,11 @@
  "Alınacak:": "ต้องซื้อ:",
  "Alınanları dolaba koy ({0})": "เก็บของที่ซื้อแล้วเข้าตู้เย็น ({0})",
  "Alışveriş": "ซื้อของ",
+ "Alışveriş listeme ekle": "เพิ่มในรายการซื้อของ",
  "Alışveriş listesi": "รายการซื้อของ",
  "Ana menü": "เมนูหลัก",
  "Ana yemekler": "อาหารจานหลัก",
+ "Ara": "ค้นหา",
  "Ara verdin": "พักอยู่",
  "Aramayı temizle": "ล้างการค้นหา",
  "Arka": "กล้องหลัง",
@@ -47,6 +49,7 @@
  "Aydınlatma metnini": "ประกาศความเป็นส่วนตัว",
  "Aylık {0}": "{0} ต่อเดือน",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "พูดกระชับได้ใจความ เมื่อแนะนำเทคนิคจะบอกเหตุผลสั้นๆ ในประโยคเดียว",
+ "Açtıklarımı alındı say ({0})": "ทำเครื่องหมายรายการที่เปิดว่าซื้อแล้ว ({0})",
  "Açık": "สว่าง",
  "Açıklamayı da yapıştır": "วางคำอธิบายด้วย",
  "Açıklamayı ya da tarifi buraya yapıştır": "วางคำอธิบายหรือสูตรอาหารที่นี่",
@@ -112,6 +115,7 @@
  "Bu hafta": "สัปดาห์นี้",
  "Bu kayıt artık yok.": "ไม่มีบันทึกนี้แล้ว",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "ไม่พบรหัสนี้ โปรดตรวจสอบตัวอักษรอีกครั้ง",
+ "Bu malzemeler zaten listende.": "วัตถุดิบเหล่านี้อยู่ในรายการของคุณแล้ว",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "ไม่สามารถแนะนำเมนูจากวัตถุดิบเหล่านี้ได้ ช่วยเพิ่มวัตถุดิบอีกสักสองสามอย่างได้ไหม?",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "ไม่พบการสมัครสมาชิก Sofrato ที่ใช้งานได้ในบัญชีร้านค้านี้",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "เสร็จไม่ทันเวลานี้ เลื่อนเวลาเสิร์ฟออกไปหรือลดเมนูลงหนึ่งอย่าง",
@@ -119,6 +123,7 @@
  "Bu tarif {0} değil.": "สูตรนี้ไม่ใช่ {0}",
  "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.": "เหลือเวลาอีกประมาณ {0} นาทีจะทำสูตรนี้เสร็จ",
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "ไม่พบสูตรนี้ คุณสามารถเลือกจากเมนูแนะนำได้นะ",
+ "Bu tarifin malzemeleri dolabında var.": "มีวัตถุดิบสำหรับสูตรนี้ในตู้เย็นของคุณแล้ว",
  "Bu tarifte {0} adım kaldı.": "เหลืออีก {0} ขั้นตอนในสูตรนี้",
  "Bu tarifte {0} var; kaçındıkların arasında.": "สูตรนี้มี {0} ซึ่งอยู่ในสิ่งที่คุณหลีกเลี่ยง",
  "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?": "วิดีโอนี้ยาวเกินไป ลองใช้วิดีโอสูตรอาหารที่สั้นกว่านี้ไหม?",
@@ -130,16 +135,19 @@
  "Bugün plan boş": "วันนี้ยังไม่มีแผน",
  "Bugün {0} tarif daha okutabilirsin.": "วันนี้คุณสามารถสแกนสูตรอาหารได้อีก {0} สูตร",
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "วันนี้คุณลองหลายครั้งเกินไปแล้ว โปรดลองใหม่พรุ่งนี้",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "วันนี้คุณเปิดรายการบ่อยเกินไป ลองค้นหาวัตถุดิบทีละรายการดูนะ",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "เวลาคุยสดกับเชฟฟรีของวันนี้หมดแล้ว จะรีเซ็ตใหม่ในวันพรุ่งนี้",
  "Bugünlük tarif okuma hakkın doldu.": "โควตาสแกนสูตรอาหารสำหรับวันนี้หมดแล้ว",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "โควตาสแกนสูตรอาหารสำหรับวันนี้หมดแล้ว คุณสามารถสแกนใหม่ได้ในวันพรุ่งนี้",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "สิทธิ์คุยกับเชฟสำหรับวันนี้หมดแล้ว คุณสามารถพิมพ์เพิ่มวัตถุดิบเองได้เลย",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "โควตาขอคำแนะนำจากเชฟสำหรับวันนี้หมดแล้ว พรุ่งนี้ค่อยถามใหม่นะ",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "ยังไม่มีบริการเชื่อมต่อกับซูเปอร์มาร์เก็ตในประเทศของคุณ คุณสามารถเพิ่มวัตถุดิบลงในรายการซื้อของและแชร์ได้",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "สูตรที่มีสิ่งเหล่านี้จะไม่แสดงในหน้าหลัก เชฟจะเตือนและแนะนำสิ่งทดแทนให้",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "ไม่พบสูตรอาหารที่ปรุงได้ที่นี่ ลองใช้ลิงก์อื่นดูไหม?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "ถ่ายรูปตู้เย็นหรือตู้กับข้าว แล้วเชฟจะจดวัตถุดิบให้",
  "Bölüm": "หมวดหมู่",
  "Bütün dersleri bitirdin.": "คุณเรียนจบครบทุกบทเรียนแล้ว",
+ "Bütün listeyi {0} ile aç": "เปิดรายการทั้งหมดด้วย {0}",
  "Bütün tarifler": "สูตรอาหารทั้งหมด",
  "Bıçak işleri": "ทักษะการใช้มีด",
  "Canlı kamera önizlemesi": "ตัวอย่างกล้องสด",
@@ -221,6 +229,7 @@
  "Ekle": "เพิ่ม",
  "Eklenen malzemeler": "วัตถุดิบที่เพิ่มแล้ว",
  "Eksik: {0}": "ขาด: {0}",
+ "Eksikleri al ({0})": "ซื้อของที่ขาด ({0})",
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "ใส่วัตถุดิบที่มี แล้วมาดูกันว่าทำอะไรได้บ้าง หรือจะให้เชฟช่วยแนะนำก็ได้",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "พิมพ์สิ่งที่มี แล้วให้เชฟบอกว่าทำเมนูอะไรดี",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "ถามตู้เย็นว่าวัตถุดิบที่มีทำอะไรทานได้บ้าง",
@@ -374,6 +383,7 @@
  "Kıvamı yakından kontrol eder": "คอยตรวจเช็กความเข้มข้นอย่างใกล้ชิด",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "ดูความข้น สีสัน ความเกรียม และช่วยตั้งเวลาเมื่อต้องรอ",
  "Liste kopyalandı.": "คัดลอกรายการแล้ว",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "ไม่สามารถเปิดรายการได้ในขณะนี้ ลองค้นหาวัตถุดิบทีละรายการดูนะ",
  "Listede alınacak bir şey kalmadı.": "ไม่มีของที่ต้องซื้อเหลือในรายการแล้ว",
  "Listeden sil: {0}": "ลบออกจากรายการ: {0}",
  "Listeye ekle": "เพิ่มลงในรายการ",
@@ -387,6 +397,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "ถ้าวัตถุดิบพร้อมแล้ว เชฟกำลังรอคุณอยู่",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "วัตถุดิบและวิธีทำจะพร้อมในไม่กี่วินาที",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "วางวัตถุดิบบนโต๊ะ แล้วติ๊กเลือกอันที่พร้อม",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "แตะที่วัตถุดิบเพื่อค้นหาใน {0} เพิ่มลงตะกร้าแล้วกลับมาที่นี่ รายการถัดไปจะพร้อมทันที",
+ "Market": "ซูเปอร์มาร์เก็ต",
+ "Markette al": "ซื้อที่ซูเปอร์มาร์เก็ต",
  "Menü": "เมนู",
  "Menüde: {0}": "ในเมนู: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "วัตถุดิบสำหรับเมนูนี้มีครบในตู้เย็นแล้ว ขอให้อร่อยนะ!",
@@ -490,6 +503,7 @@
  "Seviyem": "ระดับของฉัน",
  "Sil?": "ลบหรือไม่?",
  "Silinecek. Emin misin? Tekrar dokun": "จะถูกลบออก แน่ใจไหม? แตะอีกครั้ง",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "การสั่งซื้อและชำระเงินจะดำเนินการบนหน้าเว็บของซูเปอร์มาร์เก็ต",
  "Sistem": "ตามระบบ",
  "Sofra": "โต๊ะอาหาร",
  "Sofra kur": "จัดโต๊ะอาหาร",
@@ -614,6 +628,7 @@
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": {
   "other": "หรือชวนเพื่อน: รับเวลาเพิ่มคนละ {0} นาที"
  },
+ "Ya da malzemeleri tek tek ara:": "หรือค้นหาวัตถุดิบทีละรายการ:",
  "Yakında": "เร็วๆ นี้",
  "Yakından bak": "ดูใกล้ๆ",
  "Yanlış ya da tehlikeli bilgi": "ข้อมูลที่ไม่ถูกต้องหรือเป็นอันตราย",
@@ -646,6 +661,7 @@
  "Yeniden pişir": "ทำอาหารอีกครั้ง",
  "Yeniden sor": "ถามอีกครั้ง",
  "Yeniden öner": "แนะนำอีกครั้ง",
+ "Yine aç": "เปิดอีกครั้ง",
  "Yirmi beş tabak": "25 จาน",
  "Yirmi beş yemek pişir.": "ทำอาหาร 25 เมนู",
  "Zaman çizelgesi": "ไทม์ไลน์",
@@ -684,6 +700,7 @@
   "other": "ทำเสร็จไป {0} ขั้นตอนแล้ว"
  },
  "{0} adımın {1} tanesi bitti": "เสร็จ {1} จาก {0} ขั้นตอน",
+ "{0} aramasında aç: {1}": "ค้นหา {1} ใน {0}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "other": "เพื่อน {0} คนใส่รหัสของคุณแล้ว เวลาจะเพิ่มให้เมื่อเพื่อนเริ่มทำอาหารกับเชฟ"
  },
@@ -735,9 +752,14 @@
  },
  "{0} günü yenilenir.": "ต่ออายุวันที่ {0}",
  "{0} hangi akşam pişsin?": "จะทำ {0} ในมื้อเย็นของวันไหน?",
+ "{0} ile al": "ซื้อด้วย {0}",
  "{0} ile devam et": "ทำต่อด้วย {0}",
+ "{0} için eksikler": "ของที่ยังขาดสำหรับ {0}",
  "{0} kalem": {
   "other": "{0} รายการ"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "other": "ทำเครื่องหมายว่าซื้อแล้ว {0} รายการ"
  },
  "{0} kg": {
   "other": "{0} กก."
@@ -756,6 +778,9 @@
  },
  "{0} malzeme": {
   "other": "{0} วัตถุดิบ"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "other": "เพิ่มวัตถุดิบ {0} อย่างลงในรายการซื้อของแล้ว"
  },
  "{0} malzeme dolabına eklendi.": {
   "other": "เพิ่มวัตถุดิบ {0} อย่างลงในตู้เย็นแล้ว"

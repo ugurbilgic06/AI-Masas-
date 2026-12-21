@@ -33,9 +33,11 @@
  "Alınacak:": "Einkaufsliste:",
  "Alınanları dolaba koy ({0})": "Gekauftes in den Kühlschrank ({0})",
  "Alışveriş": "Einkauf",
+ "Alışveriş listeme ekle": "Zu meiner Einkaufsliste hinzufügen",
  "Alışveriş listesi": "Einkaufsliste",
  "Ana menü": "Hauptmenü",
  "Ana yemekler": "Hauptgerichte",
+ "Ara": "Suchen",
  "Ara verdin": "Pausiert",
  "Aramayı temizle": "Suche löschen",
  "Arka": "Rückseite",
@@ -53,6 +55,7 @@
  "Aydınlatma metnini": "Datenschutzhinweise",
  "Aylık {0}": "Monatlich {0}",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "Spricht kurz und bündig. Erklärt den Grund für eine Technik in einem Satz.",
+ "Açtıklarımı alındı say ({0})": "Geöffnete als erledigt markieren ({0})",
  "Açık": "Hell",
  "Açıklamayı da yapıştır": "Beschreibung ebenfalls einfügen",
  "Açıklamayı ya da tarifi buraya yapıştır": "Füge die Beschreibung oder das Rezept hier ein",
@@ -121,6 +124,7 @@
  "Bu hafta": "Diese Woche",
  "Bu kayıt artık yok.": "Dieser Eintrag existiert nicht mehr.",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "Code nicht gefunden. Bitte überprüfe die Eingabe.",
+ "Bu malzemeler zaten listende.": "Diese Zutaten stehen bereits auf deiner Liste.",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "Mit diesen Zutaten konnte kein Vorschlag erstellt werden. Bitte füge noch ein paar Zutaten hinzu.",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "Für dieses Store-Konto wurde kein aktives Sofrato-Abo gefunden.",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "Schafft es nicht bis dahin. Verschiebe die Servierzeit oder entferne ein Gericht.",
@@ -131,6 +135,7 @@
   "other": "Noch ca. {0} Minuten bis zur Fertigstellung."
  },
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "Dieses Rezept habe ich nicht gefunden. Wähle gern einen der Vorschläge.",
+ "Bu tarifin malzemeleri dolabında var.": "Die Zutaten für dieses Rezept hast du im Kühlschrank.",
  "Bu tarifte {0} adım kaldı.": {
   "one": "Noch {0} Schritt in diesem Rezept.",
   "other": "Noch {0} Schritte in diesem Rezept."
@@ -148,16 +153,19 @@
   "other": "Du kannst heute noch {0} Rezepte scannen."
  },
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "Zu viele Versuche heute. Bitte versuche es morgen erneut.",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "Du hast heute viele Listen geöffnet. Du kannst Zutaten einzeln suchen.",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "Deine kostenlose Live-Chef-Zeit für heute ist abgelaufen. Morgen geht es weiter.",
  "Bugünlük tarif okuma hakkın doldu.": "Dein tägliches Limit für das Scannen von Rezepten ist erreicht.",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "Dein Tageslimit für das Scannen von Rezepten ist erreicht. Morgen kannst du wieder scannen.",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "Dein Chef-Guthaben für heute ist aufgebraucht. Du kannst Zutaten manuell eintippen.",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "Dein Tageslimit für Chef-Vorschläge ist erreicht. Morgen kannst du wieder fragen.",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "Für dein Land gibt es noch keine Supermarkt-Anbindung. Du kannst Zutaten auf deine Einkaufsliste setzen und teilen.",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "Rezepte mit diesen Zutaten werden ausgeblendet; der Chef warnt dich und schlägt Alternativen vor.",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "Hier konnte ich kein kochbares Rezept finden. Probierst du einen anderen Link?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "Fotografiere Kühlschrank oder Vorratsschrank, der Chef erfasst die Zutaten.",
  "Bölüm": "Abschnitt",
  "Bütün dersleri bitirdin.": "Du hast alle Lektionen abgeschlossen.",
+ "Bütün listeyi {0} ile aç": "Ganze Liste mit {0} öffnen",
  "Bütün tarifler": "Alle Rezepte",
  "Bıçak işleri": "Messertechniken",
  "Canlı kamera önizlemesi": "Live-Kameravorschau",
@@ -255,6 +263,7 @@
  "Ekle": "Hinzufügen",
  "Eklenen malzemeler": "Hinzugefügte Zutaten",
  "Eksik: {0}": "Fehlt: {0}",
+ "Eksikleri al ({0})": "Fehlendes kaufen ({0})",
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "Füge deine Zutaten hinzu und wir finden passende Gerichte. Der Chef kann dir auch Tipps geben.",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "Trage deine Zutaten ein und der Chef sagt dir, was du kochen kannst.",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "Frag deinen Kühlschrank, was du daraus kochen kannst",
@@ -415,6 +424,7 @@
  "Kıvamı yakından kontrol eder": "Prüft die Konsistenz ganz genau",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "Erkennt Konsistenz, Farbe und Bräunung; stellt während Wartezeiten einen Timer ein.",
  "Liste kopyalandı.": "Liste kopiert.",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "Die Liste konnte gerade nicht geöffnet werden. Du kannst Zutaten einzeln suchen.",
  "Listede alınacak bir şey kalmadı.": "Alles von der Liste besorgt.",
  "Listeden sil: {0}": "Von der Liste löschen: {0}",
  "Listeye ekle": "Zur Liste hinzufügen",
@@ -428,6 +438,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "Wenn die Zutaten bereitstehen, wartet dein Chef auf dich.",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "Zutaten und Schritte sind in wenigen Sekunden bereit.",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "Zutaten bereitstellen und abhaken, was fertig ist.",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "Tippe auf eine Zutat, um die Suche bei {0} zu öffnen. Lege sie in den Warenkorb und kehre zurück; die nächste wartet schon.",
+ "Market": "Supermarkt",
+ "Markette al": "Im Supermarkt kaufen",
  "Menü": "Menü",
  "Menüde: {0}": "Auf dem Menü: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "Alles für dein Menü ist im Kühlschrank. Guten Appetit!",
@@ -534,6 +547,7 @@
  "Seviyem": "Meine Stufe",
  "Sil?": "Löschen?",
  "Silinecek. Emin misin? Tekrar dokun": "Wird gelöscht. Sicher? Erneut tippen",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "Bestellung und Bezahlung erfolgen direkt auf der Seite des Supermarkts.",
  "Sistem": "System",
  "Sofra": "Tafel",
  "Sofra kur": "Tafel planen",
@@ -660,6 +674,7 @@
  "Verilerimi sil": "Meine Daten löschen",
  "Videoyu aç": "Video öffnen",
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": "Oder lade Freunde ein: je {0} Min. für euch",
+ "Ya da malzemeleri tek tek ara:": "Oder Zutaten einzeln suchen:",
  "Yakında": "Demnächst",
  "Yakından bak": "Aus der Nähe ansehen",
  "Yanlış ya da tehlikeli bilgi": "Falsche oder gefährliche Information",
@@ -692,6 +707,7 @@
  "Yeniden pişir": "Nochmal kochen",
  "Yeniden sor": "Erneut fragen",
  "Yeniden öner": "Erneut vorschlagen",
+ "Yine aç": "Erneut öffnen",
  "Yirmi beş tabak": "25 Gerichte",
  "Yirmi beş yemek pişir.": "Koche 25 Gerichte.",
  "Zaman çizelgesi": "Zeitplan",
@@ -736,6 +752,7 @@
   "other": "Du hast {0} Schritte geschafft."
  },
  "{0} adımın {1} tanesi bitti": "{1} von {0} Schritten geschafft",
+ "{0} aramasında aç: {1}": "In {0}-Suche öffnen: {1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "one": "{0} Freund hat deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald ihr mit dem Chef kocht.",
   "other": "{0} Freunde haben deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald ihr mit dem Chef kocht."
@@ -783,10 +800,16 @@
  },
  "{0} günü yenilenir.": "Wird am {0} erneuert.",
  "{0} hangi akşam pişsin?": "An welchem Abend soll es {0} geben?",
+ "{0} ile al": "Mit {0} kaufen",
  "{0} ile devam et": "Weiter mit {0}",
+ "{0} için eksikler": "Fehlendes für {0}",
  "{0} kalem": {
   "one": "{0} Artikel",
   "other": "{0} Artikel"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "one": "{0} Artikel als gekauft markiert.",
+  "other": "{0} Artikel als gekauft markiert."
  },
  "{0} kg": "{0} kg",
  "{0} kişi": {
@@ -804,6 +827,10 @@
  "{0} malzeme": {
   "one": "{0} Zutat",
   "other": "{0} Zutaten"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "one": "{0} Zutat zu deiner Einkaufsliste hinzugefügt.",
+  "other": "{0} Zutaten zu deiner Einkaufsliste hinzugefügt."
  },
  "{0} malzeme dolabına eklendi.": {
   "one": "{0} Zutat in deinen Kühlschrank gelegt.",

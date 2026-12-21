@@ -33,9 +33,11 @@
  "Alınacak:": "待买：",
  "Alınanları dolaba koy ({0})": "将采购的食材放入冰箱（{0}）",
  "Alışveriş": "采购",
+ "Alışveriş listeme ekle": "添加到我的购物清单",
  "Alışveriş listesi": "购物清单",
  "Ana menü": "主菜单",
  "Ana yemekler": "主菜",
+ "Ara": "搜索",
  "Ara verdin": "你暂停了烹饪",
  "Aramayı temizle": "清除搜索",
  "Arka": "后置",
@@ -47,6 +49,9 @@
  "Aydınlatma metnini": "知情同意书",
  "Aylık {0}": "每月 {0}",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "言简意赅。需要某种技巧时，一句话说清缘由。",
+ "Açtıklarımı alındı say ({0})": {
+  "other": "将已打开的标记为已购 ({0})"
+ },
  "Açık": "浅色",
  "Açıklamayı da yapıştır": "同时也粘贴说明",
  "Açıklamayı ya da tarifi buraya yapıştır": "在此粘贴说明或食谱",
@@ -112,6 +117,7 @@
  "Bu hafta": "本周",
  "Bu kayıt artık yok.": "该记录已不存在。",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "未找到此邀请码。请检查字母是否正确？",
+ "Bu malzemeler zaten listende.": "这些食材已在你的清单中。",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "用这些食材暂时想不出建议。能再加几种食材吗？",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "在此应用商店账号下未找到有效的 Sofrato 订阅。",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "赶不上这个时间了。请推迟上菜时间，或者减少一道菜。",
@@ -119,6 +125,7 @@
  "Bu tarif {0} değil.": "该食谱不符合{0}。",
  "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.": "距离做完这道菜大约还剩 {0} 分钟。",
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "没找到这道菜谱。你可以从推荐中选一个。",
+ "Bu tarifin malzemeleri dolabında var.": "这道食谱的食材你的冰箱里都有。",
  "Bu tarifte {0} adım kaldı.": "该食谱还剩 {0} 步。",
  "Bu tarifte {0} var; kaçındıkların arasında.": "该食谱含有你的忌口食材：{0}。",
  "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?": "这段视频太长了。可以试试更短的食谱视频吗？",
@@ -130,16 +137,19 @@
  "Bugün plan boş": "今天没有计划",
  "Bugün {0} tarif daha okutabilirsin.": "今天还可扫描 {0} 份食谱。",
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "你今天尝试次数过多，请明天再试。",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "你今天打开了太多清单。可以单独搜索每种食材。",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "今天的免费实时主厨时长已用完，明天重置。",
  "Bugünlük tarif okuma hakkın doldu.": "今天的食谱扫描次数已用完。",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "今日的食谱扫描额度已用尽，明天可再次扫描。",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "今天与主厨互动的次数已用完。你可以手动输入食材。",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "今日向主厨咨询的额度已用尽，明天可以再来问哦。",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "暂不支持你所在地区的超市对接。你可以将食材加入购物清单并分享。",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "含有这些食材的食谱不会出现在推荐中；主厨会给出提示并建议替代品。",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "在这里没找到可制作的食谱。可以试试其他链接吗？",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "拍下冰箱或储藏室，让主厨为你整理食材。",
  "Bölüm": "分类",
  "Bütün dersleri bitirdin.": "你已完成所有课程。",
+ "Bütün listeyi {0} ile aç": "在{0}中打开完整清单",
  "Bütün tarifler": "全部食谱",
  "Bıçak işleri": "刀工技巧",
  "Canlı kamera önizlemesi": "实时相机预览",
@@ -223,6 +233,9 @@
  "Ekle": "添加",
  "Eklenen malzemeler": "已添加食材",
  "Eksik: {0}": "缺少：{0}",
+ "Eksikleri al ({0})": {
+  "other": "购买缺少食材 ({0})"
+ },
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "添加现有食材，一起看看能做什么菜。也可以让主厨为你推荐。",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "输入现有食材，让主厨告诉你做什么。",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "问问“冰箱”，现有食材能做什么",
@@ -376,6 +389,7 @@
  "Kıvamı yakından kontrol eder": "近距离确认食材状态",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "观察状态、色泽和焦黄程度；等待时设置计时器。",
  "Liste kopyalandı.": "清单已复制。",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "目前无法打开清单。你可以逐个搜索食材。",
  "Listede alınacak bir şey kalmadı.": "清单中没有待购物品了。",
  "Listeden sil: {0}": "从清单中删除：{0}",
  "Listeye ekle": "加入清单",
@@ -389,6 +403,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "食材准备就绪后，主厨便随时待命。",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "食材和步骤几秒就好。",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "将食材摆上料理台，勾选已备好的项。",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "轻点食材即可在{0}中搜索。加入购物车后返回这里，下一个就准备好了。",
+ "Market": "超市",
+ "Markette al": "去超市购买",
  "Menü": "菜单",
  "Menüde: {0}": "菜单安排：{0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "菜单所需食材均已备齐。祝好胃口！",
@@ -492,6 +509,7 @@
  "Seviyem": "我的水平",
  "Sil?": "删除？",
  "Silinecek. Emin misin? Tekrar dokun": "即将删除。确定吗？再次点击以确认",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "下单与付款将在超市页面进行。",
  "Sistem": "跟随系统",
  "Sofra": "宴席",
  "Sofra kur": "准备宴席",
@@ -616,6 +634,7 @@
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": {
   "other": "或邀请好友：双方各得 {0} 分钟"
  },
+ "Ya da malzemeleri tek tek ara:": "或单独搜索每种食材：",
  "Yakında": "即将推出",
  "Yakından bak": "仔细看看",
  "Yanlış ya da tehlikeli bilgi": "错误或危险信息",
@@ -648,6 +667,7 @@
  "Yeniden pişir": "再做一次",
  "Yeniden sor": "重新提问",
  "Yeniden öner": "重新推荐",
+ "Yine aç": "重新打开",
  "Yirmi beş tabak": "二十五道菜",
  "Yirmi beş yemek pişir.": "烹饪 25 道菜肴。",
  "Zaman çizelgesi": "时间线",
@@ -692,6 +712,7 @@
  "{0} adımın {1} tanesi bitti": {
   "other": "共{0}步，已完成{1}步"
  },
+ "{0} aramasında aç: {1}": "在{0}中搜索：{1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "other": "{0}位好友已输入你的代码；他们开始与主厨烹饪后，你的时长就会到账。"
  },
@@ -741,9 +762,14 @@
  },
  "{0} günü yenilenir.": "将于{0}续订。",
  "{0} hangi akşam pişsin?": "安排在哪个晚上烹饪{0}？",
+ "{0} ile al": "在{0}购买",
  "{0} ile devam et": "继续使用{0}",
+ "{0} için eksikler": "{0}缺少的食材",
  "{0} kalem": {
   "other": "{0} 项"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "other": "已将 {0} 项标记为已购。"
  },
  "{0} kg": "{0} kg",
  "{0} kişi": "{0} 人",
@@ -758,6 +784,9 @@
  },
  "{0} malzeme": {
   "other": "{0}种食材"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "other": "已将 {0} 种食材添加到你的购物清单。"
  },
  "{0} malzeme dolabına eklendi.": {
   "other": "已将 {0} 种食材加入冰箱。"

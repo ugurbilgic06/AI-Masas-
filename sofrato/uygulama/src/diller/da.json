@@ -33,9 +33,11 @@
  "Alınacak:": "Skal købes:",
  "Alınanları dolaba koy ({0})": "Læg købte varer i køleskabet ({0})",
  "Alışveriş": "Indkøb",
+ "Alışveriş listeme ekle": "Føj til indkøbsliste",
  "Alışveriş listesi": "Indkøbsliste",
  "Ana menü": "Hovedmenu",
  "Ana yemekler": "Hovedretter",
+ "Ara": "Søg",
  "Ara verdin": "Du tog en pause",
  "Aramayı temizle": "Ryd søgning",
  "Arka": "Bagside",
@@ -56,6 +58,7 @@
  "Aydınlatma metnini": "Oplysningsteksten om privatliv",
  "Aylık {0}": "{0}/måned",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "Taler kort og præcist. Forklarer hvorfor med én enkelt sætning, når du beder om en teknik.",
+ "Açtıklarımı alındı say ({0})": "Marker åbnede som købt ({0})",
  "Açık": "Lys",
  "Açıklamayı da yapıştır": "Indsæt også beskrivelsen",
  "Açıklamayı ya da tarifi buraya yapıştır": "Indsæt beskrivelsen eller opskriften her",
@@ -124,6 +127,7 @@
  "Bu hafta": "Denne uge",
  "Bu kayıt artık yok.": "Denne post findes ikke længere.",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "Koden blev ikke fundet. Vil du tjekke bogstaverne igen?",
+ "Bu malzemeler zaten listende.": "Disse ingredienser er allerede på din liste.",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "Kunne ikke finde på forslag med disse ingredienser. Vil du tilføje et par stykker mere?",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "Der blev ikke fundet et aktivt Sofrato-abonnement på denne butikskonto.",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "Nås ikke til dette tidspunkt. Udskyd serveringstiden, eller fjern en ret.",
@@ -134,6 +138,7 @@
   "other": "Der er cirka {0} minutter tilbage, før opskriften er færdig."
  },
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "Jeg kunne ikke finde denne opskrift. Du kan vælge et af forslagene.",
+ "Bu tarifin malzemeleri dolabında var.": "Du har ingredienserne til denne opskrift i dit køleskab.",
  "Bu tarifte {0} adım kaldı.": {
   "one": "Der er {0} trin tilbage i denne opskrift.",
   "other": "Der er {0} trin tilbage i denne opskrift."
@@ -151,16 +156,19 @@
   "other": "Du kan scanne {0} opskrifter mere i dag."
  },
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "Du har lavet for mange forsøg i dag. Prøv igen i morgen.",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "Du har åbnet mange lister i dag. Du kan søge efter ingredienserne én ad gangen.",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "Din gratis tid med live-kok for i dag er opbrugt. Den fornys i morgen.",
  "Bugünlük tarif okuma hakkın doldu.": "Din daglige kvote for opskriftskanning er opbrugt.",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "Din daglige kvote for opskriftskanning er opbrugt. Du kan scanne igen i morgen.",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "Du har brugt dine kokke-handlinger for i dag. Du kan tilføje ingredienserne manuelt.",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "Din kvote for kokkeforslag i dag er opbrugt. Du kan spørge igen i morgen.",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "Der er endnu ingen supermarkedsintegration for dit land. Du kan tilføje ingredienserne til din indkøbsliste og dele den.",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "Opskrifter med disse vises ikke; kokken advarer og foreslår alternativer.",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "Jeg kunne ikke finde en opskrift her. Vil du prøve et andet link?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "Tag et billede af køleskabet eller spisekammeret, så finder kokken ingredienserne frem.",
  "Bölüm": "Kategori",
  "Bütün dersleri bitirdin.": "Du har gennemført alle lektioner.",
+ "Bütün listeyi {0} ile aç": "Åbn hele listen med {0}",
  "Bütün tarifler": "Alle opskrifter",
  "Bıçak işleri": "Knivteknik",
  "Canlı kamera önizlemesi": "Live-kameravisning",
@@ -252,6 +260,7 @@
  "Ekle": "Tilføj",
  "Eklenen malzemeler": "Tilføjede ingredienser",
  "Eksik: {0}": "Mangler: {0}",
+ "Eksikleri al ({0})": "Køb det, der mangler ({0})",
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "Tilføj det, du har, så finder vi ud af, hvad du kan lave. Kokken kan også give forslag.",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "Skriv hvad du har, så fortæller kokken dig, hvad du kan lave.",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "Spørg Køleskab, hvad du kan lave med det, du har",
@@ -409,6 +418,7 @@
  "Kıvamı yakından kontrol eder": "Tjekker konsistensen tæt på",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "Holder øje med konsistens, farve og bruning – og sætter en timer, mens du venter.",
  "Liste kopyalandı.": "Listen er kopieret.",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "Listen kunne ikke åbnes lige nu. Du kan søge efter ingredienserne én ad gangen.",
  "Listede alınacak bir şey kalmadı.": "Der mangler ikke mere på listen.",
  "Listeden sil: {0}": "Slet fra listen: {0}",
  "Listeye ekle": "Tilføj til listen",
@@ -422,6 +432,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "Hvis ingredienserne er klar, venter kokken på dig.",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "Ingredienser og trin er klar om få sekunder.",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "Find ingredienserne frem, og afkryds det, der er klar.",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "Tryk på ingrediensen for at åbne en søgning på {0}. Læg den i kurven, og vend tilbage her – så er den næste klar.",
+ "Market": "Indkøb",
+ "Markette al": "Køb i supermarked",
  "Menü": "Menu",
  "Menüde: {0}": "På menuen: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "Du har alt i køleskabet til retterne på menuen. Velbekomme!",
@@ -528,6 +541,7 @@
  "Seviyem": "Mit niveau",
  "Sil?": "Slet?",
  "Silinecek. Emin misin? Tekrar dokun": "Slettes. Er du sikker? Tryk igen",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "Bestilling og betaling sker på supermarkedets egen hjemmeside.",
  "Sistem": "System",
  "Sofra": "Middag",
  "Sofra kur": "Dæk bord",
@@ -654,6 +668,7 @@
  "Verilerimi sil": "Slet mine data",
  "Videoyu aç": "Åbn video",
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": "Eller inviter en ven: {0} min til jer hver",
+ "Ya da malzemeleri tek tek ara:": "Eller søg efter ingredienserne én ad gangen:",
  "Yakında": "Snart",
  "Yakından bak": "Se tættere på",
  "Yanlış ya da tehlikeli bilgi": "Forkert eller farlig information",
@@ -686,6 +701,7 @@
  "Yeniden pişir": "Lav igen",
  "Yeniden sor": "Spørg igen",
  "Yeniden öner": "Foreslå igen",
+ "Yine aç": "Åbn igen",
  "Yirmi beş tabak": "Femogtyve retter",
  "Yirmi beş yemek pişir.": "Lav femogtyve retter mad.",
  "Zaman çizelgesi": "Tidslinje",
@@ -730,6 +746,7 @@
   "other": "Du nåede {0} trin videre."
  },
  "{0} adımın {1} tanesi bitti": "{1} af {0} trin fuldført",
+ "{0} aramasında aç: {1}": "Åbn i {0}-søgning: {1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "one": "{0} ven har indtastet din kode; din tid tilføjes, når vedkommende begynder at lave mad med kokken.",
   "other": "{0} venner har indtastet din kode; din tid tilføjes, når de begynder at lave mad med kokken."
@@ -777,10 +794,16 @@
  },
  "{0} günü yenilenir.": "Fornyes den {0}.",
  "{0} hangi akşam pişsin?": "Hvilken aften skal {0} laves?",
+ "{0} ile al": "Køb med {0}",
  "{0} ile devam et": "Fortsæt med {0}",
+ "{0} için eksikler": "Mangler til {0}",
  "{0} kalem": {
   "one": "{0} vare",
   "other": "{0} varer"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "one": "{0} vare markeret som købt.",
+  "other": "{0} varer markeret som købt."
  },
  "{0} kg": "{0} kg",
  "{0} kişi": {
@@ -801,6 +824,10 @@
  "{0} malzeme": {
   "one": "{0} ingrediens",
   "other": "{0} ingredienser"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "one": "{0} ingrediens føjet til din indkøbsliste.",
+  "other": "{0} ingredienser føjet til din indkøbsliste."
  },
  "{0} malzeme dolabına eklendi.": {
   "one": "{0} ingrediens tilføjet til dit køleskab.",

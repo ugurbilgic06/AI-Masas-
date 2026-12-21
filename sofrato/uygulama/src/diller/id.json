@@ -33,9 +33,11 @@
  "Alınacak:": "Perlu dibeli:",
  "Alınanları dolaba koy ({0})": "Simpan belanjaan ke kulkas ({0})",
  "Alışveriş": "Belanja",
+ "Alışveriş listeme ekle": "Alışveriş listeme ekle",
  "Alışveriş listesi": "Daftar belanja",
  "Ana menü": "Menu utama",
  "Ana yemekler": "Hidangan utama",
+ "Ara": "Cari",
  "Ara verdin": "Istirahat sejenak",
  "Aramayı temizle": "Hapus pencarian",
  "Arka": "Belakang",
@@ -47,6 +49,9 @@
  "Aydınlatma metnini": "Pemberitahuan privasi",
  "Aylık {0}": "{0} per bulan",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "Bicara singkat dan padat. Menjelaskan alasan teknik tertentu dalam satu kalimat.",
+ "Açtıklarımı alındı say ({0})": {
+  "other": "Tandai yang dibuka sudah dibeli ({0})"
+ },
  "Açık": "Terang",
  "Açıklamayı da yapıştır": "Tempelkan juga deskripsinya",
  "Açıklamayı ya da tarifi buraya yapıştır": "Tempelkan deskripsi atau resep di sini",
@@ -112,6 +117,7 @@
  "Bu hafta": "Minggu ini",
  "Bu kayıt artık yok.": "Catatan ini sudah tidak ada.",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "Kode ini tidak ditemukan. Bisakah periksa kembali hurufnya?",
+ "Bu malzemeler zaten listende.": "Bu malzemeler zaten listende.",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "Tidak dapat menemukan saran dari bahan-bahan ini. Bisakah tambahkan beberapa bahan lagi?",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "Tidak ditemukan langganan Sofrato yang aktif di akun toko ini.",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "Tidak akan keburu untuk jam ini. Mundurkan waktu penyajian atau kurangi satu hidangan.",
@@ -119,6 +125,7 @@
  "Bu tarif {0} değil.": "Resep ini bukan {0}.",
  "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.": "Tersisa sekitar {0} menit untuk menyelesaikan resep ini.",
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "Resep ini tidak ditemukan. Kamu bisa pilih salah satu saran yang ada.",
+ "Bu tarifin malzemeleri dolabında var.": "Bu tarifin malzemeleri dolabında var.",
  "Bu tarifte {0} adım kaldı.": "Tersisa {0} langkah di resep ini.",
  "Bu tarifte {0} var; kaçındıkların arasında.": "Resep ini mengandung {0}; termasuk yang kamu hindari.",
  "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?": "Video ini terlalu panjang. Coba video resep yang lebih singkat?",
@@ -130,16 +137,19 @@
  "Bugün plan boş": "Belum ada rencana hari ini",
  "Bugün {0} tarif daha okutabilirsin.": "Hari ini kamu bisa memindai {0} resep lagi.",
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "Kamu sudah mencoba terlalu sering hari ini. Coba lagi besok.",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "Waktu koki langsung gratismu hari ini sudah habis. Akan diperbarui besok.",
  "Bugünlük tarif okuma hakkın doldu.": "Batas membaca resep untuk hari ini telah habis.",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "Batas membaca resep untuk hari ini telah habis. Kamu bisa memindai lagi besok.",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "Batas interaksi dengan şef untuk hari ini sudah habis. Kamu bisa menambahkan bahan secara manual.",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "Batas saran koki untuk hari ini telah habis. Kamu bisa bertanya lagi besok.",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "Resep yang mengandung bahan ini tidak akan ditampilkan; koki akan mengingatkan dan menyarankan pengganti.",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "Tidak ada resep yang bisa dimasak di sini. Coba tautan lain?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "Foto isi kulkas atau dapurmu, biar şef yang mencatat bahannya.",
  "Bölüm": "Kategori",
  "Bütün dersleri bitirdin.": "Kamu telah menyelesaikan semua pelajaran.",
+ "Bütün listeyi {0} ile aç": "Buka semua daftar di {0}",
  "Bütün tarifler": "Semua resep",
  "Bıçak işleri": "Keterampilan pisau",
  "Canlı kamera önizlemesi": "Pratinjau kamera langsung",
@@ -227,6 +237,9 @@
  "Ekle": "Tambah",
  "Eklenen malzemeler": "Bahan yang ditambahkan",
  "Eksik: {0}": "Kurang: {0}",
+ "Eksikleri al ({0})": {
+  "other": "Beli yang kurang ({0})"
+ },
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "Tambahkan bahan yang ada, mari kita temukan apa yang bisa kamu masak. Jika mau, şef juga bisa memberi saran.",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "Tulis bahan yang kamu punya, biarkan şef memberi tahu apa yang bisa dimasak.",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "Tanya ke Kulkas apa yang bisa dimasak dari bahan yang ada",
@@ -382,6 +395,7 @@
  "Kıvamı yakından kontrol eder": "Memeriksa konsistensi dari dekat",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "Melihat konsistensi, warna, dan tingkat kematangan; menyetel pengatur waktu saat menunggu.",
  "Liste kopyalandı.": "Daftar disalin.",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.",
  "Listede alınacak bir şey kalmadı.": "Tidak ada lagi belanjaan di daftar.",
  "Listeden sil: {0}": "Hapus dari daftar: {0}",
  "Listeye ekle": "Tambah ke daftar",
@@ -395,6 +409,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "Jika bahan sudah siap, kokimu sudah menunggu.",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "Bahan dan langkah-langkah siap dalam beberapa detik.",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "Tata bahan di meja, tandai yang sudah siap.",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+ "Market": "Market",
+ "Markette al": "Beli di supermarket",
  "Menü": "Menu",
  "Menüde: {0}": "Di menu: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "Semua bahan untuk hidangan di menu sudah ada di kulkas. Selamat menikmati!",
@@ -496,6 +513,7 @@
  "Seviyem": "Tingkatanku",
  "Sil?": "Hapus?",
  "Silinecek. Emin misin? Tekrar dokun": "Akan dihapus. Yakin? Ketuk lagi",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "Sipariş ve ödeme marketin kendi sayfasında yapılır.",
  "Sistem": "Sistem",
  "Sofra": "Meja makan",
  "Sofra kur": "Siapkan jamuan",
@@ -620,6 +638,7 @@
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": {
   "other": "Atau undang teman: masing-masing dapat {0} mnt"
  },
+ "Ya da malzemeleri tek tek ara:": "Atau cari bahan satu per satu:",
  "Yakında": "Segera hadir",
  "Yakından bak": "Lihat lebih dekat",
  "Yanlış ya da tehlikeli bilgi": "Informasi salah atau berbahaya",
@@ -652,6 +671,7 @@
  "Yeniden pişir": "Masak lagi",
  "Yeniden sor": "Tanya lagi",
  "Yeniden öner": "Sarankan lagi",
+ "Yine aç": "Buka lagi",
  "Yirmi beş tabak": "Dua puluh lima hidangan",
  "Yirmi beş yemek pişir.": "Masak 25 hidangan.",
  "Zaman çizelgesi": "Lini masa",
@@ -684,6 +704,7 @@
  "{0} adım": "{0} langkah",
  "{0} adım ilerledin.": "Kamu maju {0} langkah.",
  "{0} adımın {1} tanesi bitti": "{1} dari {0} langkah selesai",
+ "{0} aramasında aç: {1}": "Buka pencarian {0}: {1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": "{0} teman memasukkan kodemu; waktumu akan ditambahkan saat mereka mulai memasak bersama şef.",
  "{0} avuç": "{0} genggam",
  "{0} açılıyor": "Membuka {0}",
@@ -707,9 +728,14 @@
  "{0} gün önce": "{0} hari lalu",
  "{0} günü yenilenir.": "Diperpanjang pada {0}.",
  "{0} hangi akşam pişsin?": "{0} dimasak malam apa?",
+ "{0} ile al": "Beli lewat {0}",
  "{0} ile devam et": "Lanjutkan dengan {0}",
+ "{0} için eksikler": "Bahan yang kurang untuk {0}",
  "{0} kalem": {
   "other": "{0} item"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "other": "{0} item ditandai sudah dibeli."
  },
  "{0} kg": "{0} kg",
  "{0} kişi": "{0} orang",
@@ -719,6 +745,9 @@
  "{0} l": "{0} l",
  "{0} libre (lb)": "{0} pon (lb)",
  "{0} malzeme": "{0} bahan",
+ "{0} malzeme alışveriş listene eklendi.": {
+  "other": "{0} bahan ditambahkan ke daftar belanja."
+ },
  "{0} malzeme dolabına eklendi.": {
   "other": "{0} bahan ditambahkan ke kulkas."
  },

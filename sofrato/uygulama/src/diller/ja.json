@@ -33,9 +33,11 @@
  "Alınacak:": "必要な食材:",
  "Alınanları dolaba koy ({0})": "買ったものを冷蔵庫に移す ({0})",
  "Alışveriş": "お買い物",
+ "Alışveriş listeme ekle": "買い物リストに追加",
  "Alışveriş listesi": "買い物リスト",
  "Ana menü": "メインメニュー",
  "Ana yemekler": "メイン料理",
+ "Ara": "検索",
  "Ara verdin": "一時停止中",
  "Aramayı temizle": "検索をクリア",
  "Arka": "背面",
@@ -47,6 +49,9 @@
  "Aydınlatma metnini": "プライバシー通知",
  "Aylık {0}": "月額{0}",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "簡潔で的確。調理法を提案する時も、理由を一言で伝えます。",
+ "Açtıklarımı alındı say ({0})": {
+  "other": "開いたものを購入済みにする ({0})"
+ },
  "Açık": "ライト",
  "Açıklamayı da yapıştır": "説明文も貼り付け",
  "Açıklamayı ya da tarifi buraya yapıştır": "説明文またはレシピをここに貼り付け",
@@ -112,6 +117,7 @@
  "Bu hafta": "今週",
  "Bu kayıt artık yok.": "この記録は削除されました。",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "コードが見つかりませんでした。入力内容を確認してください。",
+ "Bu malzemeler zaten listende.": "これらの材料はすでにリストにあります。",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "これらの食材からはレシピを提案できませんでした。食材をもう少し追加してみますか？",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "このストアアカウントには有効なSofratoのサブスクリプションが見つかりませんでした。",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "この時間には間に合いません。開始時間を遅らせるか、料理を1品減らしてください。",
@@ -119,6 +125,7 @@
  "Bu tarif {0} değil.": "このレシピは{0}向けではありません。",
  "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.": "このレシピの完成まであと約{0}分です。",
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "このレシピは見つかりませんでした。おすすめから選んでみてください。",
+ "Bu tarifin malzemeleri dolabında var.": "このレシピの材料は冷蔵庫にそろっています。",
  "Bu tarifte {0} adım kaldı.": {
   "other": "このレシピは残り{0}ステップです。"
  },
@@ -134,16 +141,19 @@
   "other": "今日はあと{0}件のレシピを読み取れます。"
  },
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "本日の試行回数の上限に達しました。また明日お試しください。",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "今日はリストを多く開きすぎました。材料を1つずつ検索できます。",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "本日の無料ライブシェフ時間を使い切りました。明日リセットされます。",
  "Bugünlük tarif okuma hakkın doldu.": "本日のレシピ読み取り上限に達しました。",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "本日のレシピ読み取り上限に達しました。明日またスキャンできます。",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "今日のシェフ利用上限に達しました。食材は手動で入力して追加できます。",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "本日のシェフ提案の上限に達しました。明日またお尋ねください。",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "お住まいの国ではまだネットスーパー連携をご利用いただけません。材料を買い物リストに追加して共有できます。",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "これらを含むレシピは表示されません。シェフが注意を促し、代替品を提案します。",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "作れるレシピが見つかりませんでした。別のリンクを試してみてください。",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "冷蔵庫やパントリーの写真を撮ると、シェフが食材をリストアップします。",
  "Bölüm": "カテゴリー",
  "Bütün dersleri bitirdin.": "すべてのレッスンを修了しました。",
+ "Bütün listeyi {0} ile aç": "すべてのリストを{0}で開く",
  "Bütün tarifler": "すべてのレシピ",
  "Bıçak işleri": "包丁の使い方",
  "Canlı kamera önizlemesi": "カメラのライブプレビュー",
@@ -227,6 +237,9 @@
  "Ekle": "追加",
  "Eklenen malzemeler": "追加された食材",
  "Eksik: {0}": "不足: {0}",
+ "Eksikleri al ({0})": {
+  "other": "不足分を購入 ({0})"
+ },
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "手持ちの食材を追加して、作れる料理を一緒に見つけましょう。シェフに提案してもらうこともできます。",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "手元にある食材を入力すると、シェフがおすすめの料理を教えてくれます。",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "手持ちの食材で作れる料理を「冷蔵庫」に尋ねる",
@@ -380,6 +393,7 @@
  "Kıvamı yakından kontrol eder": "仕上がり状態をしっかりチェック",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "とろみや焼き色を見守り、待ち時間にはタイマーをセットします。",
  "Liste kopyalandı.": "リストをコピーしました。",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "リストを現在開けませんでした。材料を1つずつ検索できます。",
  "Listede alınacak bir şey kalmadı.": "リストの品物はすべて揃いました。",
  "Listeden sil: {0}": "リストから削除: {0}",
  "Listeye ekle": "リストに追加",
@@ -393,6 +407,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "材料が揃ったら、シェフが待っています。",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "材料と手順は数秒で用意できます。",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "材料を並べて、準備できたものにチェックを入れましょう。",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "材料をタップすると{0}の検索画面が開きます。カゴに追加して戻ると、次の材料が準備されます。",
+ "Market": "ネットスーパー",
+ "Markette al": "ネットスーパーで購入",
  "Menü": "献立",
  "Menüde: {0}": "献立: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "献立に必要な食材はすべて冷蔵庫に揃っています。召し上がれ！",
@@ -496,6 +513,7 @@
  "Seviyem": "自分のレベル",
  "Sil?": "削除しますか？",
  "Silinecek. Emin misin? Tekrar dokun": "削除されます。よろしいですか？もう一度タップしてください",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "注文とお支払いは各スーパーのサイト上で行われます。",
  "Sistem": "システム",
  "Sofra": "食卓プラン",
  "Sofra kur": "食卓を準備",
@@ -620,6 +638,7 @@
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": {
   "other": "または友達を招待: 2人とも{0}分獲得"
  },
+ "Ya da malzemeleri tek tek ara:": "または材料を1つずつ検索:",
  "Yakında": "公開予定",
  "Yakından bak": "近くで見る",
  "Yanlış ya da tehlikeli bilgi": "誤った情報または危険な内容",
@@ -652,6 +671,7 @@
  "Yeniden pişir": "もう一度作る",
  "Yeniden sor": "もう一度聞く",
  "Yeniden öner": "別の提案を見る",
+ "Yine aç": "もう一度開く",
  "Yirmi beş tabak": "25皿達成",
  "Yirmi beş yemek pişir.": "料理を25品作ろう。",
  "Zaman çizelgesi": "タイムライン",
@@ -692,6 +712,7 @@
   "other": "{0}ステップ進みました。"
  },
  "{0} adımın {1} tanesi bitti": "{0}ステップ中{1}完了",
+ "{0} aramasında aç: {1}": "{0}の検索で開く: {1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "other": "{0}人の友達がコードを入力しました。シェフと料理を始めると時間が付与されます。"
  },
@@ -731,9 +752,14 @@
  "{0} gün önce": "{0}日前",
  "{0} günü yenilenir.": "{0}に更新されます。",
  "{0} hangi akşam pişsin?": "{0}はどの日の夕食に作りますか？",
+ "{0} ile al": "{0}で購入",
  "{0} ile devam et": "{0}で続ける",
+ "{0} için eksikler": "{0}の不足分",
  "{0} kalem": {
   "other": "{0}品"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "other": "{0}項目を購入済みにしました。"
  },
  "{0} kg": "{0}kg",
  "{0} kişi": {
@@ -746,6 +772,9 @@
  "{0} libre (lb)": "{0}ポンド (lb)",
  "{0} malzeme": {
   "other": "材料{0}品"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "other": "{0}個の材料を買い物リストに追加しました。"
  },
  "{0} malzeme dolabına eklendi.": {
   "other": "{0}個の材料を冷蔵庫に追加しました。"

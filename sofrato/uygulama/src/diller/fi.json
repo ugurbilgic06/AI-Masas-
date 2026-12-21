@@ -33,9 +33,11 @@
  "Alınacak:": "Ostoslistalle:",
  "Alınanları dolaba koy ({0})": "Siirrä ostetut kaappiin ({0})",
  "Alışveriş": "Ostokset",
+ "Alışveriş listeme ekle": "Lisää ostoslistalleni",
  "Alışveriş listesi": "Ostoslista",
  "Ana menü": "Päävalikko",
  "Ana yemekler": "Pääruoat",
+ "Ara": "Hae",
  "Ara verdin": "Pidit tauon",
  "Aramayı temizle": "Tyhjennä haku",
  "Arka": "Taka",
@@ -47,6 +49,7 @@
  "Aydınlatma metnini": "Tietosuojaselosteen",
  "Aylık {0}": "{0} / kk",
  "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.": "Puhuu ytimekkäästi. Kun hän ehdottaa tekniikkaa, hän perustelee sen yhdellä lauseella.",
+ "Açtıklarımı alındı say ({0})": "Merkitse avatut ostetuiksi ({0})",
  "Açık": "Vaalea",
  "Açıklamayı da yapıştır": "Liitä myös kuvaus",
  "Açıklamayı ya da tarifi buraya yapıştır": "Liitä kuvaus tai resepti tähän",
@@ -112,6 +115,7 @@
  "Bu hafta": "Tällä viikolla",
  "Bu kayıt artık yok.": "Tätä merkintää ei enää ole.",
  "Bu kod bulunamadı. Harfleri kontrol eder misin?": "Koodia ei löytynyt. Tarkistaisitko kirjaimet?",
+ "Bu malzemeler zaten listende.": "Nämä ainekset ovat jo listallasi.",
  "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?": "En keksinyt ehdotusta näistä aineksista. Lisäisitkö vielä jotain?",
  "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.": "Tältä sovelluskauppatililtä ei löytynyt aktiivista Sofrato-tilausta.",
  "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.": "Ei ehdi tähän aikaan. Siirrä tarjoiluaikaa myöhemmäksi tai poista yksi ruoka.",
@@ -122,6 +126,7 @@
   "other": "Reseptin valmistumiseen on noin {0} minuuttia."
  },
  "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.": "En löytänyt tätä reseptiä. Voit valita jonkin ehdotuksista.",
+ "Bu tarifin malzemeleri dolabında var.": "Tämän reseptin ainekset löytyvät jo kaapistasi.",
  "Bu tarifte {0} adım kaldı.": {
   "one": "Tässä reseptissä on jäljellä {0} vaihe.",
   "other": "Tässä reseptissä on jäljellä {0} vaihetta."
@@ -139,16 +144,19 @@
   "other": "Voit lukea tänään vielä {0} reseptiä."
  },
  "Bugün çok deneme yaptın. Yarın tekrar dene.": "Liikaa kokeiluja tälle päivälle. Yritä huomenna uudelleen.",
+ "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.": "Olet avannut tänään liian monta listaa. Voit hakea aineksia yksitellen.",
  "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.": "Tämän päivän maksuton live-kokkiaikasi on loppu. Se uusiutuu huomenna.",
  "Bugünlük tarif okuma hakkın doldu.": "Tämän päivän reseptien lukukertasi ovat täynnä.",
  "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.": "Tämän päivän reseptien lukukertasi ovat täynnä. Voit lukea niitä taas huomenna.",
  "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.": "Päivittäiset şef-kyselysi tulivat täyteen. Voit lisätä ainekset kirjoittamalla.",
  "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.": "Tämän päivän kokkiehdotuksesi ovat täynnä. Voit kysyä taas huomenna.",
+ "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.": "Kauppaintegraatio ei ole vielä saatavilla maassasi. Voit lisätä ainekset ostoslistallesi ja jakaa sen.",
  "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.": "Näitä sisältäviä reseptejä ei suositella; kokki varoittaa ja ehdottaa korvaavia vaihtoehtoja.",
  "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?": "Täältä ei löytynyt valmistettavaa reseptiä. Kokeilisitko toista linkkiä?",
  "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.": "Ota kuva jääkaapista tai ruokakomerosta, niin şef kirjaa ainekset ylös.",
  "Bölüm": "Osa",
  "Bütün dersleri bitirdin.": "Olet suorittanut kaikki oppitunnit.",
+ "Bütün listeyi {0} ile aç": "Avaa koko lista sovelluksessa {0}",
  "Bütün tarifler": "Kaikki reseptit",
  "Bıçak işleri": "Veitsitekniikat",
  "Canlı kamera önizlemesi": "Kameran esikatselu",
@@ -237,6 +245,7 @@
  "Ekle": "Lisää",
  "Eklenen malzemeler": "Lisätyt ainekset",
  "Eksik: {0}": "Puuttuu: {0}",
+ "Eksikleri al ({0})": "Osta puuttuvat ({0})",
  "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.": "Lisää aineksesi, niin katsotaan mitä voit kokata. Halutessasi kokki voi ehdottaa.",
  "Elindekileri yaz, şef ne pişireceğini söylesin.": "Kirjoita aineksesi, kokki kertoo mitä valmistaa.",
  "Elindekilerle ne pişirebileceğini Dolap'a sor": "Kysy Kaapilta, mitä aineksistasi voi kokata",
@@ -394,6 +403,7 @@
  "Kıvamı yakından kontrol eder": "Tarkistaa koostumuksen läheltä",
  "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.": "Näkee koostumuksen, värin ja paistopinnan; asettaa ajastimen odotuksen ajaksi.",
  "Liste kopyalandı.": "Lista kopioitu.",
+ "Liste şu an açılamadı. Malzemeleri tek tek arayabilirsin.": "Listaa ei voitu avata juuri nyt. Voit hakea aineksia yksitellen.",
  "Listede alınacak bir şey kalmadı.": "Listalla ei ole enää ostettavaa.",
  "Listeden sil: {0}": "Poista listalta: {0}",
  "Listeye ekle": "Lisää listalle",
@@ -407,6 +417,9 @@
  "Malzemeler hazırsa şefin seni bekliyor.": "Jos ainekset ovat valmiina, kokkisi odottaa sinua.",
  "Malzemeler ve adımlar birkaç saniyede hazır.": "Ainekset ja ohjeet ovat valmiina hetkessä.",
  "Malzemeleri tezgâha diz, hazır olanı işaretle.": "Ota ainekset esille ja merkitse valmiit.",
+ "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.": "Napauta ainesta avataksesi sen {0}-haussa. Lisää ostoskoriin ja palaa tänne; seuraava on valmiina.",
+ "Market": "Kauppa",
+ "Markette al": "Osta kaupasta",
  "Menü": "Menu",
  "Menüde: {0}": "Menussa: {0}",
  "Menüdeki yemekler için her şey dolabında. Afiyet olsun!": "Kaikki menun ruokiin tarvittava löytyy kaapistasi. Hyvää ruokahalua!",
@@ -513,6 +526,7 @@
  "Seviyem": "Oma tasoni",
  "Sil?": "Poistetaanko?",
  "Silinecek. Emin misin? Tekrar dokun": "Poistetaan. Oletko varma? Napauta uudelleen",
+ "Sipariş ve ödeme marketin kendi sayfasında yapılır.": "Tilaus ja maksu tehdään kaupan omilla sivuilla.",
  "Sistem": "Järjestelmä",
  "Sofra": "Ateria",
  "Sofra kur": "Kokoa ateria",
@@ -639,6 +653,7 @@
  "Verilerimi sil": "Poista tietoni",
  "Videoyu aç": "Avaa video",
  "Ya da arkadaşını davet et: ikinize {0}'ar dk": "Tai kutsu ystävä: teille molemmille {0} min",
+ "Ya da malzemeleri tek tek ara:": "Tai hae aineksia yksitellen:",
  "Yakında": "Tulossa pian",
  "Yakından bak": "Katso tarkemmin",
  "Yanlış ya da tehlikeli bilgi": "Väärää tai vaarallista tietoa",
@@ -671,6 +686,7 @@
  "Yeniden pişir": "Kokkaa uudelleen",
  "Yeniden sor": "Kysy uudelleen",
  "Yeniden öner": "Ehdota uudelleen",
+ "Yine aç": "Avaa uudelleen",
  "Yirmi beş tabak": "25 annosta",
  "Yirmi beş yemek pişir.": "Valmista 25 ruokaa.",
  "Zaman çizelgesi": "Aikajana",
@@ -712,6 +728,7 @@
  },
  "{0} adım ilerledin.": "Etenit {0} vaiheen.",
  "{0} adımın {1} tanesi bitti": "{1} / {0} vaiheesta suoritettu",
+ "{0} aramasında aç: {1}": "Avaa {0}-haussa: {1}",
  "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.": {
   "one": "{0} kaveri syötti koodisi; aika lisätään, kun he aloittavat kokkauksen kokin kanssa.",
   "other": "{0} kaveria syötti koodisi; aika lisätään, kun he aloittavat kokkauksen kokin kanssa."
@@ -759,10 +776,16 @@
  },
  "{0} günü yenilenir.": "Uusiutuu {0}.",
  "{0} hangi akşam pişsin?": "Minä iltana valmistetaan {0}?",
+ "{0} ile al": "Osta palvelusta {0}",
  "{0} ile devam et": "Jatka valinnalla {0}",
+ "{0} için eksikler": "Puuttuvat ainekset reseptiin {0}",
  "{0} kalem": {
   "one": "{0} tuote",
   "other": "{0} tuotetta"
+ },
+ "{0} kalem alındı olarak işaretlendi.": {
+  "one": "{0} tuote merkitty ostetuksi.",
+  "other": "{0} tuotetta merkitty ostetuksi."
  },
  "{0} kg": "{0} kg",
  "{0} kişi": {
@@ -780,6 +803,10 @@
  "{0} malzeme": {
   "one": "{0} ainesosa",
   "other": "{0} ainesosaa"
+ },
+ "{0} malzeme alışveriş listene eklendi.": {
+  "one": "{0} aines lisätty ostoslistallesi.",
+  "other": "{0} ainesta lisätty ostoslistallesi."
  },
  "{0} malzeme dolabına eklendi.": {
   "one": "{0} ainesosa lisätty kaappiisi.",
