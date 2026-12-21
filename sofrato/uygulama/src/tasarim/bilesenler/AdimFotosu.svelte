@@ -82,6 +82,7 @@
 
     {#if foto.acik}
       <dialog
+        data-foto-pencere
         {@attach goster}
         aria-label={metin}
         onclose={() => (foto.acik = false)}

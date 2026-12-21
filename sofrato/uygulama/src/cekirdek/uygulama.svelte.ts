@@ -190,6 +190,9 @@ export function sefSec(id: string) {
 
 /** Android geri tuşu ve ekranlardaki geri düğmesi. */
 export function geri() {
+  // Açık tam ekran fotoğraf önce kapanır; geri tuşu canlı pişirmeyi bitirmesin.
+  const pencere = typeof document === "undefined" ? null : document.querySelector<HTMLDialogElement>("dialog[data-foto-pencere][open]");
+  if (pencere) return pencere.close();
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
