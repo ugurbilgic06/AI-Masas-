@@ -176,7 +176,7 @@ const basTutus = () => {
 
 const baglamaTutus = () => {
   const s = sahne({ cal: saz(), x: 80, y: 172, aci: -27, olcek: 1, el: 150, h: 4, omuz: [186, 99], dirsek: [218, 148] });
-  return oturan(154, "kivircik", { bak: 3, egim: 4 }) + s.svg + sagKol("122 99", "88 130", "114 148", "127 151", ["137 158", "140 152", "139 146"]) + DIK + kesik("M286 104A70 70 0 0 0 268 70") + ok(264, 66, -130);
+  return oturan(154, "kivircik", { bak: 3, egim: 4 }) + s.svg + sagKol("122 99", "88 130", "114 148", "127 151", ["137 158", "140 152", "139 146"]) + DIK + kesik("M304 112A84 84 0 0 0 289 70") + ok(286, 64, -118);
 };
 
 /** Yarım boy (ukulele, keman): gövde aşağıda resmin dışına taşar. */
