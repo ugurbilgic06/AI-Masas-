@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.0";
+const SURUM = "0.6.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -2842,20 +2842,40 @@ async function ceviriTekrar(env, istek) {
   const kaynak = await ceviriKaynak(tur);
   const parcalar = ceviriParcalari(tur, kaynak);
   const sira = Array.isArray(istek.parcalar) ? istek.parcalar : [istek.parca];
+  // Uzun tarifli parçalarda yanıt sınıra takılıp kesilebiliyor; "tek" ile parçadaki her tarif ayrı istekle gider.
+  const isler = [];
+  for (const i of sira) {
+    const parca = parcalar[i];
+    if (!parca) continue;
+    if (istek.tek && tur === "tarif") {
+      const gruplar = {};
+      for (const [k, v] of Object.entries(parca.metinler || {})) (gruplar[k.split("|")[0]] ??= {})[k] = v;
+      for (const m of Object.values(gruplar)) isler.push({ i, parca: { metinler: m } });
+    } else isler.push({ i, parca });
+  }
   const sonuc = [];
+  const gelen = new Map();
   await Promise.all(
-    sira.map(async (i) => {
-      const r = await fetch(`${OR}/v1/chat/completions`, {
-        method: "POST",
-        headers: orBaslik(anahtar),
-        body: JSON.stringify({ model: istek.model || CEVIRI_MODEL, ...ceviriGovde(tur, dil, parcalar[i]) }),
-      });
+    isler.map(async ({ i, parca }) => {
+      const govde = { model: istek.model || CEVIRI_MODEL, ...ceviriGovde(tur, dil, parca) };
+      if (istek.max_tokens) govde.max_tokens = Math.min(32000, Number(istek.max_tokens) || govde.max_tokens);
+      const r = await fetch(`${OR}/v1/chat/completions`, { method: "POST", headers: orBaslik(anahtar), body: JSON.stringify(govde) });
       const j = await r.json().catch(() => ({}));
       const icerik = jsonAyikla(yanitMetni(j));
-      if (icerik) await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(`${tur}|${dil}|${i}`, JSON.stringify(icerik), Date.now()).run();
-      sonuc.push({ parca: i, ok: !!icerik, maliyet: j.usage?.cost ?? null });
+      if (icerik && typeof icerik === "object") gelen.set(i, Object.assign(gelen.get(i) || {}, icerik));
+      sonuc.push({ parca: i, ok: !!icerik, bitis: j.choices?.[0]?.finish_reason ?? null, maliyet: j.usage?.cost ?? null });
     })
   );
+  // Önceki parçadaki çeviriler korunur, yeni gelenler üstüne yazılır.
+  for (const [i, icerik] of gelen) {
+    const anahtarAdi = `${tur}|${dil}|${i}`;
+    const eski = await env.DB.prepare("SELECT veri FROM ceviri_parca WHERE anahtar = ?").bind(anahtarAdi).first();
+    let onceki = {};
+    try {
+      onceki = eski ? JSON.parse(eski.veri) || {} : {};
+    } catch {}
+    await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(anahtarAdi, JSON.stringify({ ...onceki, ...icerik }), Date.now()).run();
+  }
   const kur = await ceviriKur(env, tur, [dil]);
   return { ok: true, tur, dil, sonuc, eksik: kur.eksik.slice(0, 40) };
 }
