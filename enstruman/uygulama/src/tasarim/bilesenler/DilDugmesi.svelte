@@ -32,7 +32,7 @@
         </li>
       {/each}
     </ul>
-    <p class="kucuk soluk-yazi not">{t("Dersler şimdilik Türkçe ve İngilizce. Yeni diller geliyor.")}</p>
+    <p class="kucuk soluk-yazi not">{t("Ders metinlerinin İngilizcesi hazırlanıyor; canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.")}</p>
   </Panel>
 {/if}
 

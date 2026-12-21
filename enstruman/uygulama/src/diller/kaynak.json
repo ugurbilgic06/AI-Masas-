@@ -1,0 +1,1061 @@
+{
+ "aciklama": "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).",
+ "metinler": [
+  {
+   "k": "13 yaşından büyüğüm, devam et",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Aile",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Akor geçişlerinde gecikme",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Akor sırası",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Akorlar",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Akorlar yerinde",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Akort",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Akort düzeni",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Akort et",
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Akort tamam",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Akort ölçüldü",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Alıştırma kayıtların telefonunda kalır. Hesap açmak gerekmez.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; sunucumuzda saklanmaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Alıştırma {0}/{1} · {2}",
+   "n": "{0} = no + 1; {1} = adimlar.length; {2} = TUR_ADI[adim.tur] ?? \"\" · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Alıştırmalar",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Ana menü",
+   "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Ara verildi",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Ara: saz, flüt, Japonya...",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Aramayı temizle",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Araçlar",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Calis.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Ayarlar",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Başka bir enstrüman: dünyanın {0} enstrümanına bak",
+   "n": "{0} = ui.katalog.enstrumanlar.length · ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Başla",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Başlat",
+   "n": "ekran: ekranlar/Araclar.svelte"
+  },
+  {
+   "k": "Beklenmeyen bir sorun oldu. Tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bir daha deneyelim",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Bir dahaki sefere",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Bir sorun oldu. Tekrar dene.",
+   "n": "ekran: ders/alistirma.svelte.ts"
+  },
+  {
+   "k": "Bir süredir sessizdin; süren işlemiyor. Konuşunca ya da Devam'a basınca hoca döner.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Bir teli çal",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Biraz daha çal",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Biraz pes: teli azıcık sık",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Biraz tiz: teli azıcık gevşet",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Bitir",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Bitti",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Bu alıştırmayı geç",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Bu aramayla enstrüman bulunamadı.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Bu ayki canlı hoca süren doldu.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu cihazda açık bir canlı ders var.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Bu enstrümanla tanış",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Bu enstrümanla çalış",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Bu enstrümanın başlangıç dersleri hazırlanıyor. Şimdilik canlı hocayla tanışabilir, sorularını sorabilirsin.",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Bu notayı geç",
+   "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Bul",
+   "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Bul: {0}/{1}",
+   "n": "{0} = i + 1; {1} = hedefler.length · ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Buldun!",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Buldun, biraz tut",
+   "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Bölge",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Canlı hoca",
+   "n": "ekran: ders/CanliKatman.svelte, ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Canlı hoca anlatır, sorularını yanıtlar.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera görüntün hocaya gider; sunucumuzda saklanmaz. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hoca bu enstrümanın tarihini, sesini ve nasıl çalındığını anlatır; sorularını yanıtlar.",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Canlı hoca bugün çok yoğun. Yarın tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Canlı hoca hakkın: {0}",
+   "n": "{0} = dk(kalanHoca) · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Canlı hoca hazır",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Canlı hoca sürenin son 30 saniyesi.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Canlı hocayla tanış",
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Canlı hocayla çal",
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Canlı hocayı bitir",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Canlı hocayı kullanmak için 13 yaşından büyük olmalısın.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Ders bilgisi alınamadı. Biraz sonra tekrar dene.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Ders bitti!",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Ders bitti.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Ders metinlerinin İngilizcesi hazırlanıyor; canlı hoca seçtiğin dilde konuşur. Yeni diller geliyor.",
+   "n": "ekran: tasarim/bilesenler/DilDugmesi.svelte"
+  },
+  {
+   "k": "Ders {0} · {1} · {2} dk",
+   "n": "{0} = siradaki.sira; {1} = t(siradaki.seviye); {2} = siradaki.dk · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Derse başla",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Dersi baştan al",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Dersi bitir",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Dersler",
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Dersleri yakında",
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Derslerle öğren",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Destek",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Devam",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Devam et",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Değerlendirilemedi",
+   "n": "ekran: ders/alistirma.svelte.ts"
+  },
+  {
+   "k": "Dil",
+   "n": "ekran: tasarim/bilesenler/DilDugmesi.svelte"
+  },
+  {
+   "k": "Dil: {0}. Değiştir",
+   "n": "{0} = ad · ekran: tasarim/bilesenler/DilDugmesi.svelte"
+  },
+  {
+   "k": "Dinlediklerim değerlendiriliyor…",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Dokunarak ayarla",
+   "n": "ekran: ekranlar/Araclar.svelte"
+  },
+  {
+   "k": "Durdur",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Duruşuma bak",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Duyulan: {0}",
+   "n": "{0} = notaAdi(Math.round(dinleme.midi), ui.adl · ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Dünyada yaygın",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Dünyanın enstrümanlarıyla tanış",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Dünyanın {0} enstrümanı",
+   "n": "{0} = k.enstrumanlar.length · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Ekle",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Enstrüman",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Enstrüman ara",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Enstrümana bak",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Enstrümanları keşfet",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Enstrümanını seç",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Es",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "Evet, hepsini sil",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Geri",
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Geçersiz cihaz.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Gizlilik ve destek",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Güzel çalıştın",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Hak bilgisi alınamadı",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Hangi enstrümanı çalmak istiyorsun?",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Hazırlık",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Hazırım",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Henüz ölçülmedi. İlk çalışta sayım tıklarından ölçülür.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Hesap",
+   "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Hoca bağlanıyor…",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca beklemede",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca bir an takıldı. Bir şey söyle ya da tekrar çal.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Hoca dinliyor",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca düşünüyor",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca konuşurken de seni duyar. Metronom tıkları mikrofona karışmaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Hoca konuşuyor",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca not aldı: {0}",
+   "n": "{0} = hoca.hatirlandi · ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hoca seni hatırlasın diye kısa notlar alır. Notlar yalnız bu telefonda durur.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Hocanın hafızası",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Hocaya sor: nasıl çalınır, sesi nasıl çıkar, hangi müziklerde duyulur, başlamak için ne gerekir?",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Hocayı çağır",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Hızlandır",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Kamera açılamadı. Hoca seni göremeyecek ama dinleyip yönlendirebilir.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Kamera değiştirilemedi.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Kamerayı çevir",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Kapat",
+   "n": "ekran: tasarim/bilesenler/Panel.svelte"
+  },
+  {
+   "k": "Kendine bak:",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Keşfet",
+   "n": "ekran: ekranlar/Kesfet.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Konuş, sor ya da çal. Hoca seni dinliyor.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Kulaklık takıyorum",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Metronom",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Calis.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Metronom sesi",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Mikrofon izni gerekiyor",
+   "n": "ekran: ders/AkortPaneli.svelte, ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Mikrofon izni olmadan canlı hoca başlamaz. Telefonun ayarlarından izin verip tekrar dene.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Mikrofonu aç",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Mikrofonu kapat",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Nasıl duyulmalı?",
+   "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Nerede:",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Neye bakacaksın, kısa",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Nota adları",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Notalar",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Notayı bul",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Notayı çal ve tut",
+   "n": "ekran: ders/BulPaneli.svelte"
+  },
+  {
+   "k": "Notu sil",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Puan {0}/100",
+   "n": "{0} = sonuc.puan · ekran: tasarim/bilesenler/SonucKarti.svelte"
+  },
+  {
+   "k": "Ritim",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Ritim yerinde",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Sağ",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sen çal, telefon dinlesin. Notalarını ve ritmini ölçer, canlı hoca nerede takıldığını söyler.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
+   "k": "Sen çal, telefon dinliyor",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Serbest çal",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Ses duyulmadı",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Ses gecikmesi",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Siliniyor…",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sol",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sol el eşliği: {0}",
+   "n": "{0} = notaListesi(h.eslik).map((m) => (m == nu · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Solaksan akor şekilleri aynalanır.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sonraki",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Sonraki ders: {0}",
+   "n": "{0} = dersBasligi(sonraki) · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Sözünü kes",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Sürenin %{0}'inde çaldın",
+   "n": "{0} = yuz(aktifOran) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Sürüm {0}",
+   "n": "{0} = SURUM · ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Sıfırla",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Takılırsan",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Tamam, bu tel akortlu",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Tekrar çal",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Telefon dinler, canlı hoca düzeltir.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Telefon dinler, ibre gösterir",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Telefon hangi teli çaldığını kendisi bulur. Bir tele dokunursan yalnız onu dinler.",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Telefon neredeyse hiç ses duymadı. Telefonu enstrümana yaklaştır ve tekrar dene.",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Telefonun seni duyabilmesi için mikrofon izni gerekiyor. Telefonun ayarlarından izin verip tekrar dene.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Telin sesini dinle",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Tempo",
+   "n": "ekran: ekranlar/Araclar.svelte"
+  },
+  {
+   "k": "Tempo değişken",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Tempo düzenli",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Tempo hızlandı",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Tempo tut, dokunarak ayarla",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Tempo yavaşladı",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Tüm aileler",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Tüm dünya",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
+   "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Uygun fiyatlı",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Vazgeç",
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Verilerimi sil",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Verilerin silindi.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Yaklaştın",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Yakından göster",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Yavaşlat",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Yukarı vuruşlar erken",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Yukarı vuruşlar geç",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Zamanlama: ortalama {0} ms sapma",
+   "n": "{0} = ms(z.ortMutlak) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "aşağı",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "boş",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "bugün {0}",
+   "n": "{0} = saatDakika(d) · ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "dk",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "doğru",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "doğru, başka oktav",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "duyulmadı",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "dün",
+   "n": "ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "pes",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "saniye",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "susturarak",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "tiz",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "ve",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "vurgulu aşağı",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "vuruş/dk",
+   "n": "ekran: ekranlar/Araclar.svelte, ekranlar/Ders.svelte"
+  },
+  {
+   "k": "yanlış",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "yukarı",
+   "n": "ekran: tasarim/bilesenler/RitimDeseni.svelte"
+  },
+  {
+   "k": "{0} akorunda {1} zayıf",
+   "n": "{0} = z2.akor; {1} = z2.tel · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} akorunda {1}. tel zayıf ya da boğuk",
+   "n": "{0} = z2.akor; {1} = z2.tel · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} alıştırma",
+   "n": "{0} = siradaki.adimlar.length · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "{0} beklenenden kısa sürdü",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} ders",
+   "n": "{0} = dersler.length · ekran: ekranlar/Calis.svelte, ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "{0} dk",
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = dakika | {0} = d.dk · ekran: cekirdek/yardimci.ts, ders/CanliKatman.svelte, ekranlar/Calis.svelte"
+  },
+  {
+   "k": "{0} dk · {1} alıştırma",
+   "n": "{0} = d.dk; {1} = d.adimlar.length · ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "{0} enstrüman",
+   "n": "{0} = sonuc.length · ekran: ekranlar/Kesfet.svelte"
+  },
+  {
+   "k": "{0} fazladan vuruş",
+   "n": "{0} = e.fazla · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} gün seri, bugün {1}",
+   "n": "{0} = ui.seri; {1} = dk(ui.bugun) · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "{0} gün önce",
+   "n": "{0} = fark · ekran: cekirdek/yardimci.ts"
+  },
+  {
+   "k": "{0} hakkın var",
+   "n": "{0} = dk(ui.durum.kalan_sn) · ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "{0} ile tanış",
+   "n": "{0} = enstrumanAdi(e) · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "{0} ms. Telefon her çalışta sayım tıklarından kendisi ölçer.",
+   "n": "{0} = Math.round(ayar.gecikme * 1000) · ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "{0} nota duyulmadı",
+   "n": "{0} = eksik · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} nota hafif {1}",
+   "n": "{0} = kaymis.length; {1} = ortSent > 0 ? t(\"tiz\") : t(\"pes\") · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} notada oktav farklı",
+   "n": "{0} = oktavSay · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} seçili. Otomatik bulma için tekrar dokun.",
+   "n": "{0} = telAdi(elle) · ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "{0} uzun notada perde oynadı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} uzun notada ses düzeyi dalgalandı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} vuruş duyulmadı",
+   "n": "{0} = eksik · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} vuruş, {1} farklı nota",
+   "n": "{0} = vur.length; {1} = notalarSet.length · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} yerine {1} duyuldu",
+   "n": "{0} = notaAd(beklenen[y.bi].midi as number); {1} = notaAd(y.p.midi) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} yerine {1} gibi duyuldu",
+   "n": "{0} = a; {1} = d.replace(\"#\", \"♯\") · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0} ölçüde ses duyulmadı",
+   "n": "{0} = sessiz · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0}. alıştırma: {1}",
+   "n": "{0} = i + 1; {1} = a.baslik · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "{0}. tel",
+   "n": "{0} = teller.length - i · ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "{0}. tel boş",
+   "n": "{0} = tel · ekran: tasarim/bilesenler/AkorSekli.svelte"
+  },
+  {
+   "k": "{0}. tel {1}. perde, {2}. parmak",
+   "n": "{0} = tel; {1} = c; {2} = parmaklar[i] · ekran: tasarim/bilesenler/AkorSekli.svelte"
+  },
+  {
+   "k": "{0}. tel çalınmaz",
+   "n": "{0} = tel · ekran: tasarim/bilesenler/AkorSekli.svelte"
+  },
+  {
+   "k": "{0}/{1} akor tanındı",
+   "n": "{0} = dogruSay; {1} = n · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0}/{1} alıştırma",
+   "n": "{0} = yapilan; {1} = siradaki.adimlar.length | {0} = n; {1} = d.adimlar.length · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "{0}/{1} alıştırma bitti",
+   "n": "{0} = yapilan; {1} = siradaki.adimlar.length · ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "{0}/{1} nota doğru",
+   "n": "{0} = dogruSay; {1} = n · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0}/{1} vuruş zamanında",
+   "n": "{0} = zamaninda; {1} = n | {0} = zamaninda; {1} = p.vuruslar.length · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "{0}: {1}/{2} alıştırma tamam.",
+   "n": "{0} = dersBasligi(ders); {1} = il.tamam.length; {2} = adimlar.length · ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Çal",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.",
+   "n": "ekran: ders/CanliKatman.svelte"
+  },
+  {
+   "k": "Çaldığın el",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Çalınacak notalar",
+   "n": "ekran: tasarim/bilesenler/NotaDizisi.svelte"
+  },
+  {
+   "k": "Çalındığı yerler: {0}",
+   "n": "{0} = ulkeler(e.ulke) · ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Çalış",
+   "n": "ekran: ekranlar/Calis.svelte, ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Çalış ekranına dön",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Çok iyi",
+   "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Çok pes: teli sık",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Çok tiz: teli gevşet",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Ölçü",
+   "n": "ekran: ekranlar/Araclar.svelte"
+  },
+  {
+   "k": "Ölçümü bitir",
+   "n": "ekran: ders/AkortPaneli.svelte"
+  },
+  {
+   "k": "Önce bir enstrüman seç.",
+   "n": "ekran: ekranlar/Calis.svelte"
+  },
+  {
+   "k": "Örneği dinle",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Öğrenmeye başla",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Ücretsiz canlı hoca süren doldu.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Ücretsiz deneme süresi. Abonelik yakında.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "İlerlemen, hocanın notları ve ayarların bu telefondan, canlı hoca kullanım kayıtların sunucudan silinir. Bu geri alınamaz.",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "İlgisi artıyor",
+   "n": "ekran: ekranlar/Enstruman.svelte"
+  },
+  {
+   "k": "Şimdilik hocayla tanış ve akort et.",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  }
+ ]
+}
