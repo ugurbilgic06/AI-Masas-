@@ -98,7 +98,7 @@ async function modelGunlugu() {
   await turkceYok(page, "masa (devam)");
   await cek(page, "masa-devam");
 
-  await page.getByRole("button", { name: "See the pattern" }).click();
+  await page.locator("section.devam .devam-foto").click();
   await page.getByText("Materials").waitFor();
   const proje = await page.evaluate(() => document.body.innerText);
   sonuc("proje ABD terimleriyle", /single crochet|\bsc\b/i.test(proje) && !/half treble|\bhtr\b/.test(proje));
@@ -145,7 +145,7 @@ async function modelGunlugu() {
   await page.getByText(/Lesson ended/).first().waitFor();
   await turkceYok(page, "ders sonu");
   await cek(page, "ders-sonu");
-  await page.getByRole("button", { name: "Back to my table" }).first().click();
+  await page.getByRole("button", { name: "Back to home" }).first().click();
   await page.getByRole("button", { name: "Account and settings" }).click();
   await page.getByRole("dialog").waitFor();
   await bekle(400);
@@ -168,7 +168,7 @@ async function modelGunlugu() {
   await page.getByRole("radio", { name: "UK" }).click();
   await page.getByRole("button", { name: "Account and settings" }).waitFor({ timeout: 15000 });
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.getByRole("button", { name: "See the pattern" }).click();
+  await page.locator("section.devam .devam-foto").click();
   await page.getByText("Materials").waitFor();
   const projeUk = await page.evaluate(() => document.body.innerText);
   sonuc("UK seçilince proje İngiltere terimleriyle", /treble|\bdc\b|double crochet/i.test(projeUk) && !/single crochet/i.test(projeUk));

@@ -75,6 +75,12 @@ async function cek(ad) {
 }
 const galeri = () => page.locator("input[type=file][multiple]");
 const yazi = (s) => page.getByText(s, { exact: false }).first();
+// 2.0: "Kendi işin" ve "Desenini getir" örgü atölyesinin sayfasında (Atölyeler > Örgü ve tığ).
+async function orgu() {
+  await page.locator("nav.sekmeler button").nth(1).click();
+  await page.locator("button.at").first().click();
+  await page.locator("h1", { hasText: "Örgü" }).waitFor();
+}
 
 await page.goto(ADRES);
 await page.getByRole("button", { name: "Başlayalım" }).click();
@@ -86,6 +92,7 @@ const cihaz = await page.evaluate(() => JSON.parse(localStorage.getItem("atolyem
 let desenId = "";
 
 await dene("masada-giris", async () => {
+  await orgu();
   await page.getByRole("heading", { name: "Kendi işin" }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: /Desenini getir/ }).waitFor();
   await cek("1-masa");
@@ -168,7 +175,8 @@ await dene("desenle-ders", async () => {
   await page.getByRole("button", { name: "Dersi bitir" }).click();
   await page.getByText(/Ders bitti/i).first().waitFor();
   await cek("8-ders-sonu");
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
+  await orgu();
   await page.getByRole("heading", { name: "Kendi işin" }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: /Deneme atkısı/ }).waitFor();
   await cek("9-masa-kendi-isin");
@@ -183,12 +191,13 @@ await dene("deneme-hakki-bitti", async () => {
   const r = await fetch(`${SUNUCU}/api/desen`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, gorseller: ["data:image/jpeg;base64,/9j/4AAQ"] }) });
   const j = await r.json();
   if (r.status !== 402 || j.kod !== "hak") throw new Error("sunucu hakkı denetlemiyor: " + r.status + " " + j.kod);
-  await page.getByRole("button", { name: "Masaya dön" }).click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).click();
 });
 
 await dene("gunluk-tavanli-plan", async () => {
   await ayar({ desen_plan: "hepsi" });
   await page.reload();
+  await orgu();
   await page.getByRole("button", { name: /Desenini getir/ }).click();
   await yazi("Bugün 4 desen daha okutabilirsin.").waitFor();
   await cek("11-gunluk-tavan");
@@ -272,6 +281,7 @@ await dene("ayar-kapaliyken-gizli", async () => {
   await ayar({ desen_acik: "0" });
   await page.reload();
   await page.getByText(/Derse devam et|İLK DERS İÇİN|Projeler/).first().waitFor();
+  await orgu();
   await bekle(800);
   if (await page.getByRole("button", { name: /Desenini getir/ }).count()) throw new Error("ayar kapalıyken giriş görünüyor");
   const r = await fetch(`${SUNUCU}/api/desen`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, gorseller: ["data:image/jpeg;base64,/9j/4AAQ"] }) });

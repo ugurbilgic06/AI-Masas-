@@ -24,7 +24,7 @@ const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
 let sonKoyu: boolean | null = null;
 /** Canlı derste üst çubuk kamerayla aynı (siyah), diğer ekranlarda kâğıt rengi. */
-export function durumCubugu(koyu: boolean, zemin = "#F6F6F3") {
+export function durumCubugu(koyu: boolean, zemin = "#FBFAF4") {
   const renk = koyu ? "#000000" : zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");

@@ -100,9 +100,15 @@ await page.evaluate((kare) => {
 }, kareVeri);
 await page.reload();
 await page.getByRole("button", { name: /Derse devam et/ }).waitFor();
+// 2.0: biten projeler Projelerim > Biten'de.
+async function bitenden() {
+  await page.locator("nav.sekmeler button").nth(3).click();
+  await page.getByRole("tab", { name: "Biten" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).click();
+}
 
 await dene("bitmis-proje-karti", async () => {
-  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).click();
+  await bitenden();
   await page.getByRole("button", { name: "Yeniden yap" }).waitFor();
   await page.getByRole("button", { name: "İşini paylaş" }).click();
   await page.getByRole("dialog", { name: "İşini paylaş" }).waitFor();
@@ -131,6 +137,7 @@ await dene("ders-sonu-ilerleme-karti", async () => {
   await page.getByRole("dialog").getByRole("button", { name: "Kapat", exact: true }).click();
   await bekle(400);
   await page.getByRole("button", { name: "Geri" }).click();
+  await page.locator("nav.sekmeler button").nth(0).click(); // 2.0: kaldığın yer Keşfet'te
   await page.getByRole("button", { name: /Derse devam et/ }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).click();
   await page.locator(".kontroller").waitFor({ timeout: 15000 });
@@ -151,8 +158,8 @@ await dene("fotografsiz-proje", async () => {
   await page.evaluate(() => {
     localStorage.removeItem("atolyem-kare:tig-ilk-adim");
   });
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
-  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
+  await bitenden();
   await page.getByRole("button", { name: "İşini paylaş" }).click();
   await page.getByRole("button", { name: "Fotoğraf çek" }).waitFor();
   await cek("5-panel-fotografsiz");

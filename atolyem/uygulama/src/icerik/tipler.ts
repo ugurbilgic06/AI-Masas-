@@ -32,7 +32,24 @@ export type Proje = {
   desen?: boolean;
   /** Desen projelerinde dal: tig, sis, amigurumi ya da diger (katalogda kimliğin başından anlaşılır). */
   dal?: string;
+  /** 2.0: projenin atölyesi (nakis, boncuk, kil...). Örgü projelerinde yoktur. Ders bu atölyenin hocasıyla açılır. */
+  atolye?: string;
+  /** 2.0: desen projesinin kaynağı: foto = Fotoğraftan yap, piksel = ütü boncuğu deseni; yoksa yazılı desen. */
+  kaynak?: "foto" | "piksel";
+  /** 2.0: Fotoğraftan yap'ta modelin tanıdığı teknik (ör. "tığ, yarım çubuk"). */
+  teknik?: string;
+  /** 2.0: ütü boncuğu deseni. Fotoğraftan çıkan: g × y kare, renkler palet kimlikleri, satırlarda harf = renk sırası,
+   *  nokta = boş. Katalogdaki: palet harf = { ad, renk }, satırlar o harflerle. */
+  piksel?: Piksel | KatalogPiksel;
+  /** 2.0: projenin ilham aldığı yer (ör. "Seul"). */
+  bolge?: string;
 };
+
+export type Piksel = { g: number; y: number; renkler: string[]; satirlar: string[] };
+export type KatalogPiksel = { palet: Record<string, { ad: string; renk: string }>; satirlar: string[] };
+
+/** Projenin atölyesi; örgü projelerinde alan yoktur. */
+export const atolyesi = (p: Pick<Proje, "atolye">) => p.atolye || "orgu";
 
 export const SERBEST = "serbest";
 

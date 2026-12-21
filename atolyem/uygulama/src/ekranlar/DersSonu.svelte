@@ -4,7 +4,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -100,7 +100,7 @@
 
 <div class="ekran son">
   <header class="ust-cubuk">
-    <button class="ikon-dugme kapat" onclick={() => git("masa")} aria-label={t("Masaya dön")}><Simge ad="kapat" /></button>
+    <button class="ikon-dugme kapat" onclick={() => anaSayfa()} aria-label={t("Ana sayfaya dön")}><Simge ad="kapat" /></button>
     <span class="sag">
       <span class="etiket">{t("Ders bitti · {saat}", { saat: saatYazi })}</span>
       {#if paylasilir && p}
@@ -155,7 +155,7 @@
             ? tn(kalanDk(p), "Bu projeyi bitirmene yaklaşık {n} dakika kaldı.")
             : tn(Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length), "Bu projede {n} adım kaldı.")}
         aciklama={t("Abonelikle her ay canlı ders süren olur.")}
-        vazgec={() => git("masa")}
+        vazgec={() => anaSayfa()}
       />
       {#if davetEt}
         <button class="dugme ince davet" onclick={() => panelAc("davet")}>{t("Ya da arkadaşını davet et: ikinize {n}'ar dk", { n: davetDk() })}</button>
@@ -172,21 +172,21 @@
     </div>
   {:else if ekTeklif && p}
     <div class="teklif-yer">
-      <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => git("masa")} tamam={() => (ekAlindi = true)} />
+      <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => anaSayfa()} tamam={() => (ekAlindi = true)} />
     </div>
   {:else}
     <div class="alt-alan">
       {#if s.projeBitti && p}
         <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>{t("İşini paylaş")}<Simge ad="paylas" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>{t("Yeni proje seç")}</button>
+        <button class="dugme ince" onclick={() => anaSayfa()}>{t("Yeni proje seç")}</button>
       {:else if !engelVar && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
+        <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {:else if davetEt}
         <button class="dugme" onclick={() => panelAc("davet")}>{t("Arkadaşını davet et")}<Simge ad="paylas" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
+        <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {:else}
-        <button class="dugme orta" onclick={() => git("masa")}>{t("Masaya dön")}</button>
+        <button class="dugme orta" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {/if}
       {#if s.sureDk > 0}
         <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>{t("Hocanın bir yanıtını bildir")}</button>

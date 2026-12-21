@@ -1,18 +1,22 @@
-/* Desen defteri — kâğıt, mürekkep ve ip.
+/* Atölye defteri (2.0, yön A) — kâğıt, mürekkep ve tek vurgu olarak kök boya kırmızısı.
    Renkler yalnızca burada tanımlanır. */
 
 :root {
-  --kagit: #f8f8f5;
+  --kagit: #fbfaf4;
   --beyaz: #ffffff;
-  --murekkep: #171714;
-  --ikincil: #595952;
-  --cizgi: #d8d8d0;
-  --soluk: #b9b9b0;
-  --cizgi-guclu: #85857c;
-  --alan: #efefe9;
-  --pasif: #e3e3dc;
+  --murekkep: #1c1c19;
+  --ikincil: #595a52;
+  --cizgi: #cecec5;
+  --soluk: #b4b4aa;
+  --cizgi-guclu: #888980;
+  --alan: #ecebe5;
+  --pasif: #e5e4dc;
   --saydam: rgba(0, 0, 0, 0);
-  --dokunus: rgba(23, 23, 20, 0.055);
+  --dokunus: rgba(28, 28, 25, 0.055);
+
+  /* Markanın tek vurgusu: Fotoğraftan yap sekmesi ve "Bunu birlikte yapabiliriz" işareti. */
+  --marka: #b6322d;
+  --marka-zemin: #f6e3df;
 
   --kamera: #1b1a18;
   --uyari: #795000;
@@ -425,6 +429,96 @@ button.satir:active {
 
 .bag:disabled {
   color: var(--ikincil);
+}
+
+/* 2.0 ortak: sekmeli ekranlar, bölüm başlıkları, yatay kart şeridi */
+
+.sekmeli {
+  padding-bottom: calc(92px + var(--alt));
+}
+
+.bolum-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--murekkep);
+}
+
+.bolum-bas .h3 {
+  font-size: 21px;
+  font-weight: 740;
+  font-stretch: 81%;
+  letter-spacing: -0.016em;
+}
+
+.bolum-bas > span {
+  flex: none;
+  color: var(--ikincil);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.serit {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(136px, 38.5vw, 176px);
+  gap: 14px;
+  padding: 14px var(--kenar) 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--kenar);
+  scrollbar-width: none;
+}
+
+.serit::-webkit-scrollbar {
+  display: none;
+}
+
+/* Atölye rengi kutucuğu (çip ve satırlarda) */
+.renk-kare {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--kare, var(--cizgi-guclu));
+}
+
+/* Segmentli seçim (Projelerim, Fotoğraftan yap atölye seçimi) */
+.segment {
+  display: flex;
+  gap: 0;
+  padding: 3px;
+  border-radius: var(--dugme-kose);
+  box-shadow: inset 0 0 0 1.25px var(--cizgi-guclu);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segment::-webkit-scrollbar {
+  display: none;
+}
+
+.segment button {
+  flex: 1 0 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--murekkep);
+  font-size: 14.5px;
+  font-weight: 600;
+  font-stretch: 94%;
+  white-space: nowrap;
+}
+
+.segment button.secili {
+  background: var(--murekkep);
+  color: var(--beyaz);
 }
 
 @media (hover: hover) {

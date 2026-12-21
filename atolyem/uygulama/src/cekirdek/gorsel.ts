@@ -5,7 +5,7 @@ import { olcek } from "./yardimci";
 
 type Acik = { kaynak: CanvasImageSource; g: number; y: number; kapat: () => void };
 
-async function ac(f: Blob): Promise<Acik> {
+export async function gorselAc(f: Blob): Promise<Acik> {
   // Telefonun döndürme bilgisi (EXIF) iki yolda da uygulanır.
   if (typeof createImageBitmap === "function") {
     try {
@@ -29,7 +29,7 @@ async function ac(f: Blob): Promise<Acik> {
 
 /** Fotoğrafı en uzun kenarı `enUzun` piksel olacak şekilde JPEG veri adresine çevirir. */
 export async function jpegHazirla(f: Blob, enUzun: number, kalite = 0.85): Promise<string> {
-  const r = await ac(f);
+  const r = await gorselAc(f);
   try {
     const [g, y] = olcek(r.g, r.y, enUzun);
     if (!g || !y) throw new Error("bos resim");

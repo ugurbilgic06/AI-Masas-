@@ -5,6 +5,7 @@ import { ICERIK_DILI } from "./dil";
 import { rastgeleId } from "./yardimci";
 import type { Proje } from "../icerik/tipler";
 import { vitrinOku, type Vitrin } from "../icerik/vitrin";
+import type { AkisKarti } from "./api";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
 export type Ayar = { kamera: "user" | "environment"; kulaklik: boolean };
@@ -22,6 +23,8 @@ export type Kayit = {
   hatirlatma?: boolean;
   /** Kendi desenlerin (en yenisi başta). Tarifin bir kopyası da sunucuda bu cihaza bağlı durur. */
   desenler?: Proje[];
+  /** 2.0: Keşfet'te ya da projede "Kaydet"e basılan projeler (en yenisi başta). */
+  kaydedilen?: string[];
 };
 
 const ANAHTAR = "atolyem";
@@ -57,33 +60,56 @@ export function kayitYaz(k: Kayit) {
   }
 }
 
-export function projeOnbellek(): Proje[] | null {
+/** Atölyenin katalog önbelleği: örgü eski anahtarda, diğerleri atölye ve dile göre ayrı. */
+const katalogAnahtari = (atolye: string) => (atolye === "orgu" ? PROJE_ONBELLEK : `atolyem-katalog-${atolye}-${ICERIK_DILI}`);
+
+export function projeOnbellek(atolye = "orgu"): Proje[] | null {
   try {
-    const p = JSON.parse(localStorage.getItem(PROJE_ONBELLEK) || "null");
+    const p = JSON.parse(localStorage.getItem(katalogAnahtari(atolye)) || "null");
     return Array.isArray(p) && p.length ? p : null;
   } catch {
     return null;
   }
 }
 
-export function projeOnbellekYaz(p: Proje[]) {
+export function projeOnbellekYaz(p: Proje[], atolye = "orgu") {
   try {
-    localStorage.setItem(PROJE_ONBELLEK, JSON.stringify(p));
+    localStorage.setItem(katalogAnahtari(atolye), JSON.stringify(p));
   } catch {}
 }
 
-/** Son vitrin (ana sayfa rafları); çevrimdışı açılışta kullanılır. */
-export function vitrinOnbellek(): Vitrin | null {
+const vitrinAnahtari = (atolye: string) => (atolye === "orgu" ? VITRIN_ONBELLEK : `atolyem-vitrin-${atolye}-${ICERIK_DILI}`);
+
+/** Son vitrin (atölye sayfasının rafları); çevrimdışı açılışta kullanılır. */
+export function vitrinOnbellek(atolye = "orgu"): Vitrin | null {
   try {
-    return vitrinOku(JSON.parse(localStorage.getItem(VITRIN_ONBELLEK) || "null"));
+    return vitrinOku(JSON.parse(localStorage.getItem(vitrinAnahtari(atolye)) || "null"));
   } catch {
     return null;
   }
 }
 
-export function vitrinOnbellekYaz(v: Vitrin) {
+export function vitrinOnbellekYaz(v: Vitrin, atolye = "orgu") {
   try {
-    localStorage.setItem(VITRIN_ONBELLEK, JSON.stringify(v));
+    localStorage.setItem(vitrinAnahtari(atolye), JSON.stringify(v));
+  } catch {}
+}
+
+const AKIS_ONBELLEK = `atolyem-akis-${ICERIK_DILI}`;
+
+/** Son Keşfet akışı. */
+export function akisOnbellek(): AkisKarti[] | null {
+  try {
+    const a = JSON.parse(localStorage.getItem(AKIS_ONBELLEK) || "null");
+    return Array.isArray(a) && a.length ? a : null;
+  } catch {
+    return null;
+  }
+}
+
+export function akisOnbellekYaz(a: AkisKarti[]) {
+  try {
+    localStorage.setItem(AKIS_ONBELLEK, JSON.stringify(a));
   } catch {}
 }
 

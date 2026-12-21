@@ -17,15 +17,60 @@ export type Raf = {
   /** tek: proje kimliği */
   proje?: string;
 };
-export type Vitrin = { atolye: string; kategoriler: Kategori[]; raflar: Raf[] };
+/** 2.0: Atölyeler ekranı ve "Ne yapmak istiyorsun" için atölye özeti (sunucu 0.13.0+; eskisinde boş gelir). */
+export type AtolyeOzet = {
+  id: string;
+  ad: string;
+  kisa: string;
+  renk: string | null;
+  aciklama: string | null;
+  foto_dugme: string | null;
+  kategoriler: { id: string; ad: string; ne: string[] }[];
+};
+/** Atölyeler arası "Ne yapılır": hangi atölyenin hangi kategorisi bu başlığa girer. */
+export type NeOzet = { id: string; ad: string; kaynak: { atolye: string; kategori: string }[] };
+export type Yakinda = { ad: string; renk: string | null };
+export type Vitrin = { atolye: string; kategoriler: Kategori[]; raflar: Raf[]; atolyeler: AtolyeOzet[]; ne: NeOzet[]; yakinda: Yakinda[] };
 
 const TURLER: readonly string[] = ["devam", "kategoriler", "liste", "tek", "kendi"];
 const metinMi = (x: unknown, n: number): x is string => typeof x === "string" && x.trim().length > 0 && x.length <= n;
 const kimlikMi = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9-]{1,60}$/.test(x);
 
+const renkMi = (x: unknown): x is string => typeof x === "string" && /^#[0-9a-fA-F]{6}$/.test(x);
+
+function atolyelerOku(x: unknown): AtolyeOzet[] {
+  return (Array.isArray(x) ? x : [])
+    .filter((a): a is AtolyeOzet => !!a && kimlikMi(a.id) && metinMi(a.ad, 60))
+    .map((a) => ({
+      id: a.id,
+      ad: a.ad,
+      kisa: metinMi(a.kisa, 30) ? a.kisa : a.ad,
+      renk: renkMi(a.renk) ? a.renk : null,
+      aciklama: metinMi(a.aciklama, 120) ? a.aciklama : null,
+      foto_dugme: metinMi(a.foto_dugme, 80) ? a.foto_dugme : null,
+      kategoriler: (Array.isArray(a.kategoriler) ? a.kategoriler : [])
+        .filter((k) => !!k && kimlikMi(k.id) && metinMi(k.ad, 60))
+        .map((k) => ({ id: k.id, ad: k.ad, ne: (Array.isArray(k.ne) ? k.ne : []).filter(kimlikMi) })),
+    }));
+}
+
+function neOku(x: unknown): NeOzet[] {
+  return (Array.isArray(x) ? x : [])
+    .filter((n): n is NeOzet => !!n && kimlikMi(n.id) && metinMi(n.ad, 60))
+    .map((n) => ({
+      id: n.id,
+      ad: n.ad,
+      kaynak: (Array.isArray(n.kaynak) ? n.kaynak : []).filter((k) => !!k && kimlikMi(k.atolye) && kimlikMi(k.kategori)).map((k) => ({ atolye: k.atolye, kategori: k.kategori })),
+    }))
+    .filter((n) => n.kaynak.length);
+}
+
+const yakindaOku = (x: unknown): Yakinda[] =>
+  (Array.isArray(x) ? x : []).filter((y): y is Yakinda => !!y && metinMi(y.ad, 60)).map((y) => ({ ad: y.ad, renk: renkMi(y.renk) ? y.renk : null }));
+
 /** Sunucunun ya da önbelleğin vitrinini doğrular; bozuk alanlar atılır, kullanılamıyorsa null. */
 export function vitrinOku(j: unknown): Vitrin | null {
-  const v = j as { atolye?: unknown; kategoriler?: unknown; raflar?: unknown } | null;
+  const v = j as { atolye?: unknown; kategoriler?: unknown; raflar?: unknown; atolyeler?: unknown; ne?: unknown; yakinda?: unknown } | null;
   if (!v || typeof v !== "object" || !Array.isArray(v.raflar)) return null;
   const kategoriler = (Array.isArray(v.kategoriler) ? v.kategoriler : [])
     .filter((k): k is Kategori => !!k && kimlikMi(k.id) && metinMi(k.ad, 60))
@@ -53,7 +98,7 @@ export function vitrinOku(j: unknown): Vitrin | null {
   // Devam ve kendi işin her zaman görünür: vitrin unutmuşsa başa ve sona eklenir.
   if (!raflar.some((r) => r.tur === "devam")) raflar.unshift({ tur: "devam", id: "devam", baslik: null, alt: null });
   if (!raflar.some((r) => r.tur === "kendi")) raflar.push({ tur: "kendi", id: "kendi", baslik: null, alt: null });
-  return { atolye: kimlikMi(v.atolye) ? v.atolye : "orgu", kategoriler, raflar };
+  return { atolye: kimlikMi(v.atolye) ? v.atolye : "orgu", kategoriler, raflar, atolyeler: atolyelerOku(v.atolyeler), ne: neOku(v.ne), yakinda: yakindaOku(v.yakinda) };
 }
 
 // ---------- paketteki tanımdan çözme (sunucudaki raflariCoz ile aynı kurallar) ----------
@@ -72,7 +117,23 @@ type RafTanimi = {
   en_cok?: number;
   en_az?: number;
 };
-export type AtolyeTanimi = { id: string; kategoriler?: { id: string; ad: string; ad_en?: string }[]; raflar?: RafTanimi[] };
+export type AtolyeTanimi = {
+  id: string;
+  ad?: string;
+  ad_en?: string;
+  kisa?: string;
+  kisa_en?: string;
+  renk?: string;
+  durum?: string;
+  aciklama?: string;
+  aciklama_en?: string;
+  foto_dugme?: string;
+  foto_dugme_en?: string;
+  projeler_en?: string;
+  kategoriler?: { id: string; ad: string; ad_en?: string; ne?: string[] }[];
+  raflar?: RafTanimi[];
+};
+export type AtolyeDosyasi = { atolyeler: AtolyeTanimi[]; ne?: { id: string; ad: string; ad_en?: string }[]; yakinda?: { ad: string; ad_en?: string; renk?: string }[] };
 
 const kategorisi = (p: Proje) => (Array.isArray(p.kategori) ? p.kategori : []);
 
@@ -87,7 +148,7 @@ function kosulUyar(p: Proje, k: Kosul, simdi: number): boolean {
 
 /** Atölye tanımını kataloğa göre çözer. Koşullar Türkçe katalogla değerlendirilir (seviye adları Türkçedir);
  *  kimlikler bütün dillerde aynıdır. Bayraklı raflar sunucu ayarına bağlı olduğu için burada çıkmaz. */
-export function vitrinCoz(at: AtolyeTanimi, katalog: Proje[], en: boolean, simdi = Date.now()): Vitrin {
+export function vitrinCoz(at: AtolyeTanimi, katalog: Proje[], en: boolean, simdi = Date.now(), dosya: AtolyeDosyasi | null = null): Vitrin {
   const liste = katalog.filter((p) => p.id !== SERBEST && p.adimlar?.length);
   const varMi = new Set(liste.map((p) => p.id));
   const raflar: Raf[] = [];
@@ -115,7 +176,25 @@ export function vitrinCoz(at: AtolyeTanimi, katalog: Proje[], en: boolean, simdi
   const kategoriler = (at.kategoriler ?? [])
     .filter((k) => liste.some((p) => kategorisi(p).includes(k.id)))
     .map((k) => ({ id: k.id, ad: (en && k.ad_en) || k.ad }));
-  return vitrinOku({ atolye: at.id, kategoriler, raflar })!;
+  // 2.0: paketteki dosyadan atölye listesi, "Ne yapılır" ve "Yakında" (yalnız açık atölyeler; örgü hep;
+  // İngilizcede yalnız İngilizce kataloğu olanlar: sunucudaki kuralla aynı).
+  const acik = (dosya?.atolyeler ?? []).filter((a) => a.id === "orgu" || (a.durum === "acik" && (!en || !!a.projeler_en)));
+  const atolyeler = acik.map((a) => ({
+    id: a.id,
+    ad: (en && a.ad_en) || a.ad || a.id,
+    kisa: (en && a.kisa_en) || a.kisa || a.ad || a.id,
+    renk: a.renk ?? null,
+    aciklama: (en ? a.aciklama_en : a.aciklama) ?? null,
+    foto_dugme: (en ? a.foto_dugme_en : a.foto_dugme) ?? null,
+    kategoriler: (a.kategoriler ?? []).map((k) => ({ id: k.id, ad: (en && k.ad_en) || k.ad, ne: k.ne ?? [] })),
+  }));
+  const ne = (dosya?.ne ?? []).map((n) => ({
+    id: n.id,
+    ad: (en && n.ad_en) || n.ad,
+    kaynak: atolyeler.flatMap((a) => a.kategoriler.filter((k) => k.ne.includes(n.id)).map((k) => ({ atolye: a.id, kategori: k.id }))),
+  })).filter((n) => n.kaynak.length);
+  const yakinda = (dosya?.yakinda ?? []).map((y) => ({ ad: (en && y.ad_en) || y.ad, renk: y.renk ?? null }));
+  return vitrinOku({ atolye: at.id, kategoriler, raflar, atolyeler, ne, yakinda })!;
 }
 
 // ---------- ekranda ----------

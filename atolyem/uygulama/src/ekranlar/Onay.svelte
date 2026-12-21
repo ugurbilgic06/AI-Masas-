@@ -32,7 +32,7 @@
       <ol class="nasil">
         <li><span class="mono">01</span><span><b>{t("Telefonu bir bardağa yasla.")}</b><small>{t("Ellerin ve işin görünsün, ışık önden gelsin.")}</small></span></li>
         <li><span class="mono">02</span><span><b>{t("Hocayı çağır, ne yaptığını söyle.")}</b><small>{t("Eller serbest: konuşarak sor, hoca sesle yanıtlar.")}</small></span></li>
-        <li><span class="mono">03</span><span><b>{t("Hoca bakar, düzeltir, ilerletir.")}</b><small>{t("İlmek kaçınca söyler, adım bitince sıradakine geçer.")}</small></span></li>
+        <li><span class="mono">03</span><span><b>{t("Hoca bakar, düzeltir, ilerletir.")}</b><small>{t("Yanlışı görünce söyler, adım bitince sıradakine geçer.")}</small></span></li>
       </ol>
     </section>
     <div class="alt-alan">

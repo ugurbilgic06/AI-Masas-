@@ -3,7 +3,7 @@
 
 import { ICERIK_DILI, INGILIZCE, t } from "./dil";
 import { API, PLATFORM, SURUM } from "./ortam";
-import type { Proje } from "../icerik/tipler";
+import type { Piksel, Proje } from "../icerik/tipler";
 import { vitrinOku, type Vitrin } from "../icerik/vitrin";
 
 export type Durum = {
@@ -29,13 +29,28 @@ export type Durum = {
 /** Kendi desenin: sunucu kapalıysa { acik: false } ve hiçbir yerde görünmez. kalan: okutulabilecek desen
  *  (sinirsiz planda bugün için, diğerlerinde deneme hakkı). plan: günlük tavanla okuyabilen planlar. */
 export type DesenHakki = { acik: boolean; kalan?: number; sinirsiz?: boolean; plan?: "usta" | "abone" | "hepsi" };
-export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; proje?: Proje; belirsiz?: string[]; hak?: DesenHakki };
+export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; proje?: Proje; belirsiz?: string[]; hak?: DesenHakki; emin?: boolean; benzer?: string[] };
+
+/** 2.0 Keşfet akışı: sosyal medyada ve dünyada öne çıkan işler. Fotoğraf ve proje Atölyem'in; kaynak dürüst yazılır. */
+export type AkisKarti = {
+  id: string;
+  tur: "akim" | "kultur";
+  atolye: string;
+  proje: string;
+  platform: string | null;
+  etiket: string | null;
+  bolge: string | null;
+  baslik: string;
+  metin: string;
+  kaynak: string | null;
+};
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
 export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+    // surum: sunucu 0.13.0 satışı sürüme göre açar (satis_surum); eski sürümler göndermez.
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}&surum=${encodeURIComponent(SURUM)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {
@@ -47,9 +62,10 @@ export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | 
  *  uygulamaya verir; 1.0 ve 1.1 k göndermez ve ilk kataloğu alır. */
 const KATALOG = 2;
 
-export async function projelerGetir(): Promise<Proje[] | null> {
+export async function projelerGetir(atolye = "orgu"): Promise<Proje[] | null> {
   try {
-    const r = await fetch(`${API}/api/projeler?k=${KATALOG}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
+    const at = atolye === "orgu" ? "" : `&atolye=${encodeURIComponent(atolye)}`;
+    const r = await fetch(`${API}/api/projeler?k=${KATALOG}${at}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
     if (!r.ok) return null;
     const j = (await r.json()) as { projeler?: Proje[] };
     return Array.isArray(j.projeler) && j.projeler.length ? j.projeler : null;
@@ -64,6 +80,18 @@ export async function vitrinGetir(atolye = "orgu"): Promise<Vitrin | null> {
     const r = await fetch(`${API}/api/vitrin?atolye=${encodeURIComponent(atolye)}${INGILIZCE ? `&dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
     if (!r.ok) return null;
     return vitrinOku(await r.json());
+  } catch {
+    return null;
+  }
+}
+
+/** Keşfet akışı (sunucu 0.13.0+). Eski sunucuda 404 döner; uygulama paketteki akışı kullanır. */
+export async function akisGetir(): Promise<AkisKarti[] | null> {
+  try {
+    const r = await fetch(`${API}/api/akis${INGILIZCE ? `?dil=${ICERIK_DILI}` : ""}`, { cache: "no-store" });
+    if (!r.ok) return null;
+    const j = (await r.json()) as { kartlar?: AkisKarti[] };
+    return Array.isArray(j.kartlar) ? j.kartlar : null;
   } catch {
     return null;
   }
@@ -142,6 +170,41 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
     return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   } finally {
     clearTimeout(z);
+  }
+}
+
+/** Fotoğraftan yap: beğenilen bitmiş işin fotoğrafından tarif. atolye null ise model kendisi seçer. */
+export async function fotoOkut(cihaz: string, gorsel: string, atolye: string | null): Promise<DesenSonucu> {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 150_000);
+  try {
+    const r = await fetch(`${API}/api/desen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, tur: "foto", gorseller: [gorsel], ...(atolye ? { atolye } : {}), ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
+      signal: iptal.signal,
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Fotoğraf okunamadı. Bir daha dener misin?") };
+  } catch {
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+/** Ütü boncuğu deseni: desen telefonda çıkarılır, sunucu adımları yazıp ders için saklar (model yok). */
+export async function pikselKaydet(cihaz: string, piksel: Piksel, baslik: string): Promise<DesenSonucu> {
+  try {
+    const r = await fetch(`${API}/api/desen`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cihaz, tur: "piksel", piksel, baslik, ...(INGILIZCE ? { dil: ICERIK_DILI } : {}) }),
+    });
+    const j = (await r.json()) as DesenSonucu;
+    return j && typeof j.ok === "boolean" ? j : { ok: false, kod: "sunucu", neden: t("Desen kaydedilemedi. Bir daha dener misin?") };
+  } catch {
+    return { ok: false, kod: "ag", neden: t("Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?") };
   }
 }
 

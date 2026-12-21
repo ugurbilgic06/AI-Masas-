@@ -211,7 +211,7 @@ if (calis("kota")) {
     await page.getByText("Deneme süren bitti.").waitFor({ timeout: 90000 });
     not("süre bitince bitiş ekranı", true, `${Math.round((Date.now() - t0) / 1000)} sn, uyarı: ${uyari ? JSON.stringify(uyari.slice(0, 90)) : "yok"}`);
     await ekran(page, "7-kota-bitis");
-    await page.getByRole("button", { name: "Masaya dön" }).first().click();
+    await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
     await bekle(300);
     await ekran(page, "8-kota-masa");
     const hemen = await page.getByText("Deneme bitti", { exact: true }).isVisible();
@@ -253,7 +253,7 @@ if (calis("geri")) {
     await page.getByRole("button", { name: /Derse başla/ }).waitFor();
     await bas();
     await bekle(500);
-    not("geri tuşu: proje → masa", await page.getByText("İLK DERS İÇİN").isVisible());
+    not("geri tuşu: proje → Keşfet (ilk ders kartı)", await page.getByText("İLK DERS İÇİN").isVisible());
     await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
     await page.getByRole("dialog").waitFor();
     await bas();
@@ -265,12 +265,17 @@ if (calis("geri")) {
     await page.getByText(/Ders bitti|adım ilerledin|Hazır olduğunda/i).first().waitFor({ timeout: 8000 });
     not("geri tuşu: derste → ders sonu", true);
     await ekran(page, "9-geri-ders-sonu");
+    // 2.0 yığını: ders sonu → dersin açıldığı proje → Keşfet → uygulama küçülür.
     await bas();
     await bekle(500);
+    not("geri tuşu: ders sonu → proje", await page.getByText("Malzemeler").first().isVisible());
+    await bas();
+    await bekle(500);
+    not("geri tuşu: proje → Keşfet", await page.getByText("Şu an öne çıkanlar").isVisible());
     await bas();
     await bekle(500);
     const kucuk = await page.evaluate(() => window.__kucuk);
-    not("geri tuşu: masada uygulamayı küçültür", kucuk === 1, `küçültme: ${kucuk}`);
+    not("geri tuşu: Keşfet'te uygulamayı küçültür", kucuk === 1, `küçültme: ${kucuk}`);
   } catch (e) {
     not("geri tuşu akışı", false, e.message.split("\n")[0]);
     await ekran(page, "9-hata");

@@ -1,11 +1,13 @@
 <script lang="ts">
-  import { seviyeAdi, t, tn } from "../cekirdek/dil";
+  import { INGILIZCE, seviyeAdi, t, tn } from "../cekirdek/dil";
   // Proje: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import { bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
+  import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { hedefSayisi } from "../icerik/sema";
+  import { pikselGorunum } from "../icerik/piksel";
   import { turAdi, type Proje } from "../icerik/tipler";
 
   const p = $derived(ui.proje as Proje);
@@ -13,7 +15,13 @@
   const n = $derived(p.adimlar.length);
   const bitti = $derived(il.tamam.length >= n);
   const basladi = $derived(il.tamam.length > 0 || il.adim > 0);
-  const tur = $derived(p.desen ? [t("Kendi desenin"), turAdi(p)].filter(Boolean).join(" · ") : turAdi(p));
+  const tur = $derived(
+    p.desen
+      ? [p.kaynak === "piksel" ? t("Ütü boncuğu deseni") : p.kaynak === "foto" ? t("Fotoğraftan") : t("Kendi desenin"), p.kaynak ? atolyeAdi(p) : turAdi(p)].filter(Boolean).join(" · ")
+      : [atolyeAdi(p), turAdi(p)].filter(Boolean).join(" · "),
+  );
+  const desen = $derived(pikselGorunum(p.piksel, INGILIZCE));
+  const kayitli = $derived(kaydedildiMi(p.id));
   const kapak = $derived(p.desen ? kareAl(p.id) : null);
   const iki = (x: number) => String(x).padStart(2, "0");
 
@@ -56,6 +64,11 @@
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
     <span class="etiket">{tur}</span>
+    {#if !p.desen}
+      <button class="ikon-dugme kaydet" onclick={() => kaydetDegistir(p)} aria-pressed={kayitli} aria-label={kayitli ? t("Kaydedildi") : t("Kaydet")}>
+        <Simge ad={kayitli ? "kaydedildi" : "kaydet"} />
+      </button>
+    {/if}
   </header>
 
   <div class="foto"><ProjeGorsel proje={p} kare={kapak} konum="48% 42%" /></div>
@@ -69,6 +82,13 @@
       {#if p.sure_dk}<div><span class="etiket">{t("Süre")}</span><b>~{t("{n} dk", { n: p.sure_dk })}</b></div>{/if}
     </div>
   </section>
+
+  {#if desen}
+    <section class="bolum">
+      <h2 class="h3">{t("Desen")}</h2>
+      <div class="piksel"><PikselIzgara px={desen} /></div>
+    </section>
+  {/if}
 
   {#if p.malzemeler?.length}
     <section class="bolum">
@@ -125,6 +145,19 @@
 <style>
   .geri {
     margin-left: -11px;
+  }
+
+  .ust-cubuk > .etiket {
+    flex: 1;
+  }
+
+  .kaydet {
+    margin-right: -10px;
+  }
+
+  .piksel {
+    max-width: 420px;
+    margin-top: 12px;
   }
 
   .foto {

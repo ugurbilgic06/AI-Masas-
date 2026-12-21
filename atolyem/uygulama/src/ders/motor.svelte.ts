@@ -226,6 +226,8 @@ export class Ders {
     });
     // İngilizce arayüzde hoca ve katalog İngilizce (en-US / en-GB terimleri); Türkçede parametre gitmez.
     if (INGILIZCE) q.set("dil", ICERIK_DILI);
+    // 2.0: örgü dışındaki atölyenin katalog projesi o atölyenin hocasıyla açılır (desenlerde sunucu kendisi bilir).
+    if (this.proje.atolye && this.proje.atolye !== "orgu" && !this.proje.desen && !this.proje.id.startsWith("desen-")) q.set("atolye", this.proje.atolye);
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {

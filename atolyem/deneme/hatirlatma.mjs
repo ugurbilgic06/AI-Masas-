@@ -189,7 +189,7 @@ await dene("ders-basinda-kalkar-sonunda-yenilenir", async () => {
 });
 
 await dene("hesap-anahtari", async () => {
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
   const anahtar = page.getByRole("switch", { name: /Yarım kalan projeyi hatırlat/ });
   await anahtar.waitFor();
@@ -254,7 +254,7 @@ await dene("izin-reddi", async () => {
   esit((await kayit()).hatirlatma, false, "kayıt");
   esit((await bildirim()).kurulan.length, once.kurulan.length, "kurulum yok");
   // Hesap'ta açmayı denerse telefon sormaz; ayarları anlatan satır çıkar.
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
   await page.getByRole("switch", { name: /Yarım kalan projeyi hatırlat/ }).click();
   await page.getByText("Bildirim izni kapalı: telefonun ayarlarından açabilirsin.").waitFor({ timeout: 3000 });
@@ -285,7 +285,7 @@ await dene("tarayicida-gorunmez", async () => {
   await kisaDers(/Derse devam et/);
   await bekle(400);
   if (await page.getByText("Kaldığın yeri hatırlatayım mı?").count()) throw new Error("tarayıcıda soruldu");
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
   await page.getByRole("switch", { name: /Kulaklıkla/ }).waitFor();
   if (await page.getByRole("switch", { name: /Yarım kalan projeyi hatırlat/ }).count()) throw new Error("tarayıcıda anahtar var");

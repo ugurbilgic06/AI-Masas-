@@ -79,7 +79,7 @@ async function cek(page, ad) {
   await cek(page, "masa-devam");
 
   // 5: proje
-  await page.getByRole("button", { name: "Tarife bak" }).click();
+  await page.locator("section.devam .devam-foto").click();
   await page.getByText("Malzemeler").waitFor();
   await cek(page, "proje");
   await page.getByRole("button", { name: /4\. tur: 3 sık, 1 arttırma/ }).click();
@@ -130,7 +130,7 @@ async function cek(page, ad) {
   await page.getByRole("button", { name: "Dersi bitir" }).click();
   await page.getByText(/Ders bitti/i).first().waitFor();
   await cek(page, "ders-sonu");
-  await page.getByRole("button", { name: "Masaya dön" }).first().click();
+  await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
   await page.getByRole("dialog").waitFor();
   await bekle(400);
@@ -183,7 +183,7 @@ async function cek(page, ad) {
         cihaz: "aaaaaaaa-2222-4333-8444-000000000009",
         ilerleme: { "amigurumi-cilek": { adim: 4, tamam: [0, 1, 2, 3], son: dun } },
         ayar: { kamera: "user", kulaklik: false },
-        onay: { t: Date.now(), surum: 1 },
+        onay: { t: Date.now(), surum: 2 },
         son_proje: "amigurumi-cilek",
       }),
     );

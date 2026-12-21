@@ -60,7 +60,7 @@ async function sayfaAc(cihaz, abone) {
         document.head.appendChild(s);
       });
       if (!localStorage.getItem("atolyem")) {
-        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 1 } }));
+        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 2 } }));
       }
       const urun = (identifier, priceString, price, ek = {}) => ({ identifier, priceString, price, currencyCode: "TRY", ...ek });
       const paket = (identifier, packageType, product) => ({ identifier, packageType, product });
@@ -147,7 +147,7 @@ try {
       not("sunucuda 10 dk paket", d1.paket_sn === 600 && d1.kalan_sn === 600, JSON.stringify({ paket: d1.paket_sn, kalan: d1.kalan_sn }));
       await page.evaluate(() => window.scrollTo(0, 0));
       await cek(page, "2-eklendi");
-      await page.getByRole("button", { name: "Masaya dön" }).first().click();
+      await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
       not("masada süre ek dakika olarak görünüyor", await page.getByRole("button", { name: /10 dk ek/ }).isVisible());
       await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
       await page.getByRole("dialog").waitFor();
@@ -193,7 +193,7 @@ try {
       not("abone: satın alınca derse dönülebiliyor", await page.getByRole("button", { name: /Derse dön/ }).isVisible());
       const d1 = await durum(B);
       not("sunucuda 30 dk paket", d1.paket_sn === 1800 && d1.kalan_sn === 1800, JSON.stringify({ paket: d1.paket_sn, kalan: d1.kalan_sn }));
-      await page.getByRole("button", { name: "Masaya dön" }).first().click();
+      await page.getByRole("button", { name: "Ana sayfaya dön" }).first().click();
       await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
       await page.getByRole("dialog").waitFor();
       await page.getByRole("button", { name: /Ek dakika al/ }).click();

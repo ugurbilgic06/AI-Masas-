@@ -4,6 +4,11 @@
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import Onay from "./ekranlar/Onay.svelte";
+  import Kesfet from "./ekranlar/Kesfet.svelte";
+  import Atolyeler from "./ekranlar/Atolyeler.svelte";
+  import Projelerim from "./ekranlar/Projelerim.svelte";
+  import Fotograftan from "./ekranlar/Fotograftan.svelte";
+  import Sekmeler from "./tasarim/bilesenler/Sekmeler.svelte";
   import Masa from "./ekranlar/Masa.svelte";
   import Katalog from "./ekranlar/Katalog.svelte";
   import Proje from "./ekranlar/Proje.svelte";
@@ -24,15 +29,25 @@
   const vurguProje = $derived(ui.proje ?? ders.proje ?? projeBul(kayit.son_proje));
   const renk = $derived(vurguRenkleri(vurguProje?.renk ?? VARSAYILAN_VURGU));
   const ekran = $derived(
-    !onayGecerli() ? "onay" : ui.ekran === "ders" && !ders.etkin ? "masa" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "masa" : ui.ekran,
+    !onayGecerli() ? "onay" : ui.ekran === "ders" && !ders.etkin ? "kesfet" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "kesfet" : ui.ekran,
   );
+  /** Sekme çubuğu sekmelerde ve sekmenin içindeki göz atma ekranlarında görünür. */
+  const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog"].includes(ekran));
 </script>
 
 <div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
   {#if ekran === "onay"}
     <Onay />
+  {:else if ekran === "kesfet"}
+    <Kesfet />
+  {:else if ekran === "atolyeler"}
+    <Atolyeler />
+  {:else if ekran === "projelerim"}
+    <Projelerim />
+  {:else if ekran === "fotograf"}
+    {#key ui.fotoAtolye}<Fotograftan />{/key}
   {:else if ekran === "masa"}
-    <Masa />
+    {#key ui.atolye}<Masa />{/key}
   {:else if ekran === "katalog"}
     <Katalog />
   {:else if ekran === "proje"}
@@ -45,6 +60,10 @@
     <Abonelik />
   {:else if ekran === "desen"}
     <Desen />
+  {/if}
+
+  {#if sekmeli}
+    <Sekmeler />
   {/if}
 
   {#if ui.panel === "hesap"}
@@ -73,7 +92,7 @@
     position: fixed;
     left: var(--kenar);
     right: var(--kenar);
-    bottom: calc(20px + var(--alt));
+    bottom: calc(84px + var(--alt));
     z-index: 60;
     padding: 14px 16px;
     border-radius: 8px;

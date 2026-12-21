@@ -3,38 +3,58 @@
 
 import { tick } from "svelte";
 import { ICERIK_DILI, INGILIZCE, MARKA, seviyeAdi, t, tn } from "./dil";
-import { kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDurum, projelerGetir, sunucudaSil, vitrinGetir, type Davet, type Durum } from "./api";
+import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
+import { akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
-import { SERBEST, yeniMi, type Proje } from "../icerik/tipler";
-import { vitrinCoz, type AtolyeTanimi, type Vitrin } from "../icerik/vitrin";
+import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje } from "../icerik/tipler";
+import { vitrinCoz, type AtolyeDosyasi, type AtolyeOzet, type AtolyeTanimi, type NeOzet, type Vitrin } from "../icerik/vitrin";
 import yedekTr from "../../../web/projeler.json";
 import atolyeTanimlari from "../../../web/atolyeler.json";
 import yedekUs from "../../../global/icerik/projeler.en-US.json";
 import yedekGb from "../../../global/icerik/projeler.en-GB.json";
+import nakisTr from "../../../web/atolyeler/nakis.json";
+import nakisEn from "../../../web/atolyeler/nakis.en.json";
+import boncukTr from "../../../web/atolyeler/boncuk.json";
+import boncukEn from "../../../web/atolyeler/boncuk.en.json";
+import kilTr from "../../../web/atolyeler/kil.json";
+import kilEn from "../../../web/atolyeler/kil.en.json";
+import akisDosyasi from "../../../web/akis.json";
 
-export type Ekran = "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen";
-/** Katalog ekranında ne listelenir: bütün projeler, bir kategori ya da vitrindeki bir raf. */
-export type KatalogSecimi = { tur: "tum" } | { tur: "kategori"; id: string } | { tur: "raf"; id: string };
+/** 2.0: dört sekme (kesfet, atolyeler, fotograf, projelerim); masa = bir atölyenin sayfası. */
+export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen";
+export type Sekme = "kesfet" | "atolyeler" | "fotograf" | "projelerim";
+/** Katalog ekranında ne listelenir: atölyenin bütün projeleri, bir kategorisi, bir rafı ya da atölyeler arası bir "ne". */
+export type KatalogSecimi = { tur: "tum" } | { tur: "kategori"; id: string } | { tur: "raf"; id: string } | { tur: "ne"; id: string };
 export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
 
 export const kayit: Kayit = $state(kayitYukle());
 export const durum: Durum = $state(ilkDurum());
-export const icerik = $state({ projeler: [] as Proje[], vitrin: null as Vitrin | null });
+export const icerik = $state({
+  /** Örgü ve tığ kataloğu (1.x'teki adıyla). */
+  projeler: [] as Proje[],
+  /** Örgünün vitrini; 2.0'da atölye listesi, "ne" ve "yakında" da burada gelir. */
+  vitrin: null as Vitrin | null,
+  /** 2.0: diğer atölyelerin katalogları (projelere atolye alanı eklenmiş) ve vitrinleri. */
+  kataloglar: {} as Record<string, Proje[]>,
+  vitrinler: {} as Record<string, Vitrin>,
+  akis: [] as AkisKarti[],
+});
 export const ui = $state({
-  ekran: "masa" as Ekran,
+  ekran: "kesfet" as Ekran,
   proje: null as Proje | null,
   panel: null as Panel,
   bildirim: "",
   yuklendi: false,
   katalog: { tur: "tum" } as KatalogSecimi,
-  /** Proje ekranından geri dönülecek ekran (katalogdan açıldıysa katalog). */
-  donus: "masa" as Ekran,
+  /** Açık atölye sayfası (masa) ve kataloğun atölyesi. */
+  atolye: "orgu",
+  /** Fotoğraftan yap ekranında seçili atölye (null: otomatik). */
+  fotoAtolye: null as string | null,
 });
 export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, proje: null as Proje | null });
 /** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
@@ -47,11 +67,92 @@ export const sonNotlar: { t: number; adim: number | null; metin: string }[] = []
 
 export const kaydet = () => kayitYaz($state.snapshot(kayit) as Kayit);
 
-/** Paketteki atölye tanımından ana sayfa (ilk açılış çevrimdışıysa). Koşullar Türkçe katalogla çözülür. */
-function yerelVitrin(): Vitrin {
-  const at = (atolyeTanimlari as { atolyeler: AtolyeTanimi[] }).atolyeler.find((a) => a.id === "orgu")!;
-  return vitrinCoz(at, (yedekTr as { projeler: Proje[] }).projeler, INGILIZCE);
+const DOSYA = atolyeTanimlari as AtolyeDosyasi;
+/** Paketteki kataloglar (ilk açılış çevrimdışıysa). İngilizcede İngiliz yazımı; sunucuya ulaşınca yerini alır. */
+const YEDEK_KATALOG: Record<string, { projeler: Proje[] }> = INGILIZCE
+  ? { nakis: nakisEn, boncuk: boncukEn, kil: kilEn }
+  : { nakis: nakisTr, boncuk: boncukTr, kil: kilTr };
+const yedekKatalog = (id: string): Proje[] => (YEDEK_KATALOG[id]?.projeler ?? []).map((p) => ({ ...p, atolye: id }));
+
+/** Paketteki atölye tanımından vitrin (ilk açılış çevrimdışıysa). Koşullar Türkçe katalogla çözülür. */
+function yerelVitrin(id = "orgu"): Vitrin | null {
+  const at = DOSYA.atolyeler.find((a) => a.id === id);
+  if (!at) return null;
+  const tr: Record<string, { projeler: Proje[] }> = { orgu: yedekTr as { projeler: Proje[] }, nakis: nakisTr, boncuk: boncukTr, kil: kilTr };
+  const katalog = tr[id]?.projeler ?? [];
+  return vitrinCoz(at, katalog, INGILIZCE, Date.now(), DOSYA);
 }
+
+/** Paketteki akış: dil alanları burada seçilir (sunucudaki akisIstek ile aynı). */
+function yerelAkis(): AkisKarti[] {
+  type K = Record<string, string | undefined>;
+  const sec = (k: K, ad: string) => (INGILIZCE ? k[ad + "_en"] : k[ad]) ?? null;
+  return ((akisDosyasi as { kartlar: K[] }).kartlar ?? [])
+    .map((k) => ({
+      id: k.id ?? "",
+      tur: k.tur === "kultur" ? ("kultur" as const) : ("akim" as const),
+      atolye: k.atolye ?? "",
+      proje: k.proje ?? "",
+      platform: k.platform ?? null,
+      etiket: k.etiket ?? null,
+      bolge: sec(k, "bolge"),
+      baslik: sec(k, "baslik") ?? "",
+      metin: sec(k, "metin") ?? "",
+      kaynak: sec(k, "kaynak"),
+    }))
+    .filter((k) => k.id && k.baslik && k.metin);
+}
+
+// ---------- atölyeler ----------
+/** Görünen atölyeler: sunucunun listesi, yoksa paketteki açık atölyeler. Örgü her zaman ilk. */
+export function atolyeler(): AtolyeOzet[] {
+  const l = icerik.vitrin?.atolyeler?.length ? icerik.vitrin.atolyeler : (yerelVitrin()?.atolyeler ?? []);
+  return l.length ? l : [{ id: "orgu", ad: t("Örgü ve tığ"), kisa: t("Örgü"), renk: null, aciklama: null, foto_dugme: null, kategoriler: [] }];
+}
+export const atolyeBilgi = (id: string): AtolyeOzet | null => atolyeler().find((a) => a.id === id) ?? null;
+/** Atölyeler arası "ne yapılır" listesi (Giyim, Takı, Ev...). */
+export const neler = (): NeOzet[] => (icerik.vitrin?.ne?.length ? icerik.vitrin.ne : (yerelVitrin()?.ne ?? []));
+export const yakindakiler = () => (icerik.vitrin?.yakinda?.length ? icerik.vitrin.yakinda : (yerelVitrin()?.yakinda ?? []));
+
+/** Atölyenin katalog projeleri (serbest ders hariç). */
+export function atolyeProjeleri(id: string): Proje[] {
+  const l = id === "orgu" ? icerik.projeler : (icerik.kataloglar[id] ?? []);
+  return l.filter((p) => p.id !== SERBEST);
+}
+/** Görünen bütün atölyelerin katalog projeleri. */
+export const tumProjeler = (): Proje[] => atolyeler().flatMap((a) => atolyeProjeleri(a.id));
+export const atolyeVitrini = (id: string): Vitrin | null => (id === "orgu" ? icerik.vitrin : (icerik.vitrinler[id] ?? null));
+
+/** "Ne yapılır" başlığındaki projeler: her atölyenin eşlenen kategorilerinden, tekrarsız. */
+export function neProjeleri(n: NeOzet): Proje[] {
+  const gorulen = new Set<string>();
+  return n.kaynak
+    .flatMap((k) => atolyeProjeleri(k.atolye).filter((p) => (p.kategori ?? []).includes(k.kategori)))
+    .filter((p) => !gorulen.has(p.id) && !!gorulen.add(p.id));
+}
+
+/** Atölyenin rengi (projede renk yoksa). */
+export const atolyeRengi = (id: string) => atolyeBilgi(id)?.renk ?? null;
+/** Projenin atölyesinin adı, kısa ya da uzun. */
+export const atolyeAdi = (p: Proje, kisa = false) => {
+  const a = atolyeBilgi(atolyesi(p));
+  return a ? (kisa ? a.kisa : a.ad) : "";
+};
+
+/** Keşfet akışı: projesi bu uygulamada bulunan kartlar. */
+export const akisKartlari = () => icerik.akis.filter((k) => !!projeBul(k.proje));
+
+// ---------- kaydedilenler ----------
+export const kaydedildiMi = (id: string) => (kayit.kaydedilen ?? []).includes(id);
+export function kaydetDegistir(p: Proje) {
+  const l = kayit.kaydedilen ?? [];
+  const var_ = l.includes(p.id);
+  kayit.kaydedilen = var_ ? l.filter((x) => x !== p.id) : [p.id, ...l].slice(0, 200);
+  kaydet();
+  titres("hafif");
+  bildir(var_ ? t("Kaydedilenlerden çıkarıldı.") : t("Kaydedildi. Projelerim'de bulursun."));
+}
+export const kaydedilenler = (): Proje[] => (kayit.kaydedilen ?? []).map((id) => projeBul(id)).filter((p): p is Proje => !!p);
 
 const BOS: Ilerleme = Object.freeze({ adim: 0, tamam: [] }) as Ilerleme;
 /** Okuma için (ekranlarda): kayıt yoksa boş ilerleme döner, kayda yazmaz. */
@@ -93,24 +194,64 @@ export function bildir(metin: string, ms = 3500) {
 }
 
 // ---------- gezinti ----------
-/** Masa ve katalogda kalınan yer: geri dönünce aynı yere kaydırılır. */
-const kaydirma: Partial<Record<Ekran, number>> = {};
+// 2.0: sekmeler kök ekranlardır; sekmenin içinde açılan ekranlar yığına girer, geri yığından döner. Ders, ders sonu ve
+// abonelik akış ekranlarıdır: yığına girmez, bitince yığının tepesine (ya da sekmeye) dönülür.
+type Konum = { ekran: Ekran; proje: Proje | null; atolye: string; katalog: KatalogSecimi; y: number };
+const yigin: Konum[] = [];
+const AKIS_EKRANI = new Set<Ekran>(["ders", "son", "abonelik"]);
+export const SEKMELER: readonly Ekran[] = ["kesfet", "atolyeler", "fotograf", "projelerim"];
+/** Sekmelerde kalınan yer: sekmeye dönünce aynı yere kaydırılır. */
+const sekmeKaydirma: Partial<Record<Ekran, number>> = {};
+/** Sekme çubuğunda hangi sekme yanar: yığının dibindeki sekme. */
+export const sekme = $state({ aktif: "kesfet" as Sekme });
 
-export function git(ekran: Ekran, proje: Proje | null = ui.proje, geriDonus = false) {
-  if (ui.ekran === "masa" || ui.ekran === "katalog") kaydirma[ui.ekran] = window.scrollY;
-  if (ekran === "proje" && ui.ekran !== "proje") ui.donus = ui.ekran === "katalog" ? "katalog" : "masa";
+function yerlesTepe(y: number) {
+  window.scrollTo(0, 0);
+  if (y > 0) void tick().then(() => window.scrollTo(0, y));
+}
+
+export function git(ekran: Ekran, proje: Proje | null = ui.proje) {
+  if (!AKIS_EKRANI.has(ui.ekran) && ui.ekran !== ekran) yigin.push({ ekran: ui.ekran, proje: ui.proje, atolye: ui.atolye, katalog: ui.katalog, y: window.scrollY });
+  if (yigin.length > 30) yigin.shift();
   ui.panel = null;
   ui.proje = proje;
   ui.ekran = ekran;
   durumCubugu(ekran === "ders");
   window.scrollTo(0, 0);
-  const y = geriDonus ? (kaydirma[ekran] ?? 0) : 0;
-  if (y > 0) void tick().then(() => window.scrollTo(0, y));
 }
 
-export function katalogAc(secim: KatalogSecimi) {
-  ui.katalog = secim;
+/** Sekme çubuğu: yığını boşaltır ve sekmenin köküne gider (aynı sekmeye dokununca başa kayar). */
+export function sekmeAc(s: Sekme) {
+  if (ui.ekran === s && !yigin.length) return window.scrollTo({ top: 0, behavior: "smooth" });
+  if ((SEKMELER as Ekran[]).includes(ui.ekran)) sekmeKaydirma[ui.ekran] = window.scrollY;
+  yigin.length = 0;
+  sekme.aktif = s;
+  ui.panel = null;
+  ui.proje = null;
+  ui.ekran = s;
+  durumCubugu(false);
+  yerlesTepe(s === "fotograf" ? 0 : (sekmeKaydirma[s] ?? 0));
+}
+
+/** Ders sonundan ya da bir akıştan ana sayfaya (Keşfet). */
+export const anaSayfa = () => sekmeAc("kesfet");
+
+export function atolyeAc(id: string) {
+  git("masa", null);
+  ui.atolye = id;
+}
+
+export function katalogAc(secim: KatalogSecimi, atolye = ui.atolye) {
   git("katalog", null);
+  ui.atolye = atolye;
+  ui.katalog = secim;
+}
+
+/** Fotoğraftan yap: atölye sayfasından açılınca o atölye seçili gelir. */
+export function fotografAc(atolye: string | null = null) {
+  ui.fotoAtolye = atolye;
+  if (atolye) git("fotograf", null);
+  else sekmeAc("fotograf");
 }
 
 export function panelAc(p: Panel) {
@@ -121,10 +262,18 @@ export function panelAc(p: Panel) {
 export function geri() {
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
-  if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "masa");
-  if (ui.ekran === "proje" && ui.donus === "katalog") return git("katalog", null, true);
-  if (ui.ekran === "proje" || ui.ekran === "katalog") return git("masa", null, true);
-  if (ui.ekran !== "masa") return git("masa");
+  if (ui.ekran === "abonelik" && ders.sonuc) return git("son", ders.proje);
+  const k = yigin.pop();
+  if (k) {
+    ui.panel = null;
+    ui.proje = k.proje;
+    ui.atolye = k.atolye;
+    ui.katalog = k.katalog;
+    ui.ekran = k.ekran;
+    durumCubugu(false);
+    return yerlesTepe(k.y);
+  }
+  if (ui.ekran !== "kesfet") return sekmeAc("kesfet");
   kucult();
 }
 
@@ -140,8 +289,8 @@ export function paylasimAc(p: Proje, kare?: string | null) {
 export function paylasimMetni(p: Proje, bitti: boolean): string {
   const adres = `https://${SUNUCU}/i/paylas${INGILIZCE ? "?dil=en" : ""}`;
   return bitti
-    ? t("Bitirdim: {proje}. Canlı örgü ve tığ hocam Atölyem ile: {adres}", { proje: p.baslik, adres })
-    : t("{proje} üzerinde çalışıyorum. Canlı örgü ve tığ hocam Atölyem ile: {adres}", { proje: p.baslik, adres });
+    ? t("Bitirdim: {proje}. Canlı el işi hocam Atölyem ile: {adres}", { proje: p.baslik, adres })
+    : t("{proje} üzerinde çalışıyorum. Canlı el işi hocam Atölyem ile: {adres}", { proje: p.baslik, adres });
 }
 
 export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
@@ -181,7 +330,7 @@ export function davetMetni(): string {
   const dk = davetDk();
   const esik = Math.max(1, Math.round((davet.esik_sn ?? 120) / 60));
   return t(
-    "Atölyem'de canlı örgü ve tığ hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}",
+    "Atölyem'de canlı el işi hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}",
     { kod: davet.kod ?? "", esik, dk, adres: `https://${SUNUCU}/i/davet${INGILIZCE ? "?dil=en" : ""}` },
   );
 }
@@ -215,10 +364,13 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
 export async function baslat() {
   const yedek = ICERIK_DILI === "en-GB" ? yedekGb : ICERIK_DILI === "en-US" ? yedekUs : yedekTr;
   icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
-  icerik.vitrin = vitrinOnbellek() ?? yerelVitrin();
+  const ov = vitrinOnbellek();
+  icerik.vitrin = ov?.atolyeler.length ? ov : yerelVitrin();
+  for (const a of atolyeler()) if (a.id !== "orgu") atolyeYerel(a.id);
+  icerik.akis = akisOnbellek() ?? yerelAkis();
   geriTusu(geri);
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
-  const [p, v] = await Promise.all([projelerGetir(), vitrinGetir(), durumYenile(), davetYenile()]);
+  const [p, v, a] = await Promise.all([projelerGetir(), vitrinGetir(), akisGetir(), durumYenile(), davetYenile()]);
   if (p) {
     icerik.projeler = p;
     projeOnbellekYaz(p);
@@ -227,8 +379,36 @@ export async function baslat() {
     icerik.vitrin = v;
     vitrinOnbellekYaz(v);
   }
+  if (a?.length) {
+    icerik.akis = a;
+    akisOnbellekYaz(a);
+  }
+  // Diğer atölyeler: sunucunun listesindekiler birlikte yüklenir (biri gelmezse paketteki ya da son katalog kalır).
+  await Promise.all(atolyeler().filter((x) => x.id !== "orgu").map((x) => atolyeYukle(x.id)));
   ui.yuklendi = true;
   void abonelikTazele();
+}
+
+/** Atölyenin son katalog ve vitrini (önbellek, yoksa paket). */
+function atolyeYerel(id: string) {
+  const k = projeOnbellek(id) ?? yedekKatalog(id);
+  if (k.length) icerik.kataloglar[id] = k.map((p) => (p.atolye ? p : { ...p, atolye: id }));
+  const v = vitrinOnbellek(id) ?? yerelVitrin(id);
+  if (v) icerik.vitrinler[id] = v;
+}
+
+async function atolyeYukle(id: string) {
+  if (!icerik.kataloglar[id]) atolyeYerel(id);
+  const [p, v] = await Promise.all([projelerGetir(id), vitrinGetir(id)]);
+  if (p) {
+    const l = p.map((x) => ({ ...x, atolye: id }));
+    icerik.kataloglar[id] = l;
+    projeOnbellekYaz(l, id);
+  }
+  if (v) {
+    icerik.vitrinler[id] = v;
+    vitrinOnbellekYaz(v, id);
+  }
 }
 
 export async function durumYenile(yokla = false) {
@@ -254,8 +434,15 @@ export function onayVer() {
 }
 
 // ---------- ders ----------
-export function projeBul(id?: string | null) {
-  return icerik.projeler.find((p) => p.id === id) ?? desenler().find((p) => p.id === id) ?? null;
+export function projeBul(id?: string | null): Proje | null {
+  if (!id) return null;
+  const o = icerik.projeler.find((p) => p.id === id);
+  if (o) return o;
+  for (const l of Object.values(icerik.kataloglar)) {
+    const p = l.find((x) => x.id === id);
+    if (p) return p;
+  }
+  return desenler().find((p) => p.id === id) ?? null;
 }
 
 // ---------- kendi desenin ----------
@@ -285,12 +472,51 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   if (r.hak) durum.desen = r.hak;
   if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Desen okunamadı. Bir daha dener misin?") };
   const p: Proje = { ...r.proje, desen: true };
-  kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
-  kaydet();
   // Listede deseni tanıtan kapak: ilk dersten sonra yerini işinin son karesi alır.
-  if (kapak) kareYaz(p.id, kapak);
+  desenEkle(p, kapak);
   titres("basari");
   return { ok: true, proje: p, belirsiz: r.belirsiz ?? [] };
+}
+
+/** Desen ya da fotoğraftan çıkan projeyi "Kendi desenlerim"e kaydeder (en yenisi başta). */
+function desenEkle(p: Proje, kapak: string | null) {
+  kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
+  kaydet();
+  if (kapak) kareYaz(p.id, kapak);
+}
+
+export type FotoOkuma =
+  | { ok: true; proje: Proje; emin: boolean; benzer: Proje[]; belirsiz: string[] }
+  | { ok: false; kod: string; neden: string; benzer: Proje[] };
+
+const benzerler = (r: DesenSonucu): Proje[] => (r.benzer ?? []).map((id) => projeBul(id)).filter((p): p is Proje => !!p && !desenMi(p));
+
+/** Fotoğraftan yap: fotoğrafı telefonda küçültür, okutur; başarılıysa projeyi "Kendi desenlerim"e kaydeder. */
+export async function fotoOku(dosya: Blob, atolye: string | null): Promise<FotoOkuma> {
+  let gorsel: string;
+  let kapak: string | null = null;
+  try {
+    gorsel = await jpegHazirla(dosya, 1600, 0.85);
+    kapak = await jpegHazirla(dosya, 480, 0.8).catch(() => null);
+  } catch {
+    return { ok: false, kod: "gorsel", neden: t("Fotoğraf açılamadı. Başka bir fotoğraf seçer misin?"), benzer: [] };
+  }
+  const r = await fotoOkut(kayit.cihaz, gorsel, atolye);
+  if (r.hak) durum.desen = r.hak;
+  if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Fotoğraf okunamadı. Bir daha dener misin?"), benzer: benzerler(r) };
+  const p: Proje = { ...r.proje, desen: true };
+  desenEkle(p, kapak);
+  titres("basari");
+  return { ok: true, proje: p, emin: r.emin !== false, benzer: benzerler(r), belirsiz: r.belirsiz ?? [] };
+}
+
+/** Ütü boncuğu: telefonda çıkarılan deseni kaydeder (sunucu adımları yazar); ders bu projeyle açılır. */
+export async function pikselProjesi(px: Piksel, baslik: string, kapak: string | null): Promise<{ ok: true; proje: Proje } | { ok: false; neden: string }> {
+  const r = await pikselKaydet(kayit.cihaz, px, baslik);
+  if (!r.ok || !r.proje) return { ok: false, neden: r.neden ?? t("Desen kaydedilemedi. Bir daha dener misin?") };
+  const p: Proje = { ...r.proje, desen: true };
+  desenEkle(p, kapak);
+  return { ok: true, proje: p };
 }
 
 /** Deseni telefondan ve sunucudan siler; ilerlemesi de gider. */
@@ -301,7 +527,7 @@ export function desenKaldir(p: Proje) {
   kaydet();
   kareSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);
-  git("masa", null);
+  if (ui.ekran === "proje") geri();
   bildir(t("Desen silindi."));
 }
 
@@ -422,7 +648,8 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
     await durumYenile(true);
     if (aboneMi()) {
       bildir(t("{plan} aboneliğin etkin. İyi çalışmalar!", { plan: planAdi(durum.plan) }));
-      git("masa");
+      if (ders.sonuc) git("son", ders.proje);
+      else geri();
       return true;
     }
     await bekle(2500);
@@ -461,8 +688,9 @@ export async function verileriSil() {
   delete kayit.desenler;
   delete kayit.desen_onay;
   void hatirlatmaIptal();
+  delete kayit.kaydedilen;
   Object.assign(kayit, yeni);
   ders.sonuc = null;
-  git("masa", null);
+  anaSayfa();
   bildir(desenVardi ? t("Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi.") : t("Ders geçmişin, ilerlemen ve fotoğrafların silindi."));
 }

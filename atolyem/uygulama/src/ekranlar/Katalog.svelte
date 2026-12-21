@@ -1,24 +1,25 @@
 <script lang="ts">
-  // Katalog: bütün projeler, bir kategori ya da vitrindeki bir raf, iki sütunlu kart ızgarası.
-  // Kategoriler üstte; seçim yerinde değişir, geri tuşu masaya döner.
+  // Katalog: atölyenin bütün projeleri, bir kategorisi ya da vitrindeki bir raf; 2.0'da atölyeler arası bir
+  // "ne yapılır" başlığı (Takı, Ev ve dekor...). İki sütunlu kart ızgarası; kategoriler üstte, seçim yerinde değişir.
   import { t, tn } from "../cekirdek/dil";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeKart from "../tasarim/bilesenler/ProjeKart.svelte";
-  import { geri, icerik, projeBul, ui, type KatalogSecimi } from "../cekirdek/uygulama.svelte";
+  import { atolyeBilgi, atolyeProjeleri, atolyeVitrini, geri, neler, neProjeleri, projeBul, ui, type KatalogSecimi } from "../cekirdek/uygulama.svelte";
   import { kategoriProjeleri, kategoriSay, rafProjeleri } from "../icerik/vitrin";
-  import { SERBEST } from "../icerik/tipler";
 
   const secim = $derived(ui.katalog);
-  const projeler = $derived(icerik.projeler.filter((p) => p.id !== SERBEST));
-  const kategoriler = $derived(icerik.vitrin ? kategoriSay(icerik.vitrin, projeler) : []);
-  const raf = $derived(secim.tur === "raf" ? (icerik.vitrin?.raflar.find((r) => r.id === secim.id) ?? null) : null);
+  const vitrin = $derived(atolyeVitrini(ui.atolye));
+  const projeler = $derived(atolyeProjeleri(ui.atolye));
+  const ne = $derived(secim.tur === "ne" ? (neler().find((n) => n.id === secim.id) ?? null) : null);
+  const kategoriler = $derived(vitrin && !ne ? kategoriSay(vitrin, projeler) : []);
+  const raf = $derived(secim.tur === "raf" ? (vitrin?.raflar.find((r) => r.id === secim.id) ?? null) : null);
   const kategori = $derived(secim.tur === "kategori" ? (kategoriler.find((k) => k.id === secim.id) ?? null) : null);
 
   const liste = $derived(
-    raf ? rafProjeleri(raf, projeBul) : kategori ? kategoriProjeleri(kategori.id, projeler) : projeler,
+    ne ? neProjeleri(ne) : raf ? rafProjeleri(raf, projeBul) : kategori ? kategoriProjeleri(kategori.id, projeler) : projeler,
   );
-  const baslik = $derived(raf?.baslik ?? kategori?.ad ?? t("Bütün projeler"));
-  const alt = $derived(raf?.alt ?? null);
+  const baslik = $derived(ne?.ad ?? raf?.baslik ?? kategori?.ad ?? t("Bütün projeler"));
+  const alt = $derived(ne ? t("Bütün atölyelerden") : (raf?.alt ?? (kategori || secim.tur === "tum" ? (atolyeBilgi(ui.atolye)?.ad ?? null) : null)));
 
   let cipler = $state<HTMLElement>();
 
@@ -34,7 +35,7 @@
   });
 </script>
 
-<div class="ekran katalog">
+<div class="ekran katalog sekmeli">
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
     <span class="etiket">{tn(liste.length, "{n} proje")}</span>
@@ -45,7 +46,7 @@
     {#if alt}<p>{alt}</p>{/if}
   </section>
 
-  {#if !raf && kategoriler.length}
+  {#if !raf && !ne && kategoriler.length}
     <div class="cipler" bind:this={cipler}>
       <button class={["cip", { secili: !kategori }]} aria-pressed={!kategori} onclick={() => sec({ tur: "tum" })}>{t("Hepsi")}</button>
       {#each kategoriler as k (k.id)}
@@ -66,10 +67,6 @@
 </div>
 
 <style>
-  .katalog {
-    padding-bottom: calc(28px + var(--alt));
-  }
-
   .geri {
     margin-left: -11px;
   }

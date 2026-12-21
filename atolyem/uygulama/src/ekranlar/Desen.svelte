@@ -5,7 +5,7 @@
   import { onDestroy } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
-  import { dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { anaSayfa, dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { yasDenetle } from "../cekirdek/yas";
@@ -193,7 +193,7 @@
         {#if hak && !hak.sinirsiz && satisMumkun()}
           <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
         {/if}
-        <button class="dugme ince" onclick={() => git("masa")}>{t("Masaya dön")}</button>
+        <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {:else if secili.length}
         {#if !onayli}
           <OnayKutusu bind:checked={riza}>
