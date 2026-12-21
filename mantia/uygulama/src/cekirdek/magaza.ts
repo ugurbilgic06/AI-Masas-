@@ -48,7 +48,7 @@ export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
   if (dakika) return { ad: t("{0} minutes", +dakika[1]), tur: "dakika", dkAy: 0, dk: +dakika[1], yillik: false, sira: 10 + +dakika[1] };
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const pro = id.includes("pro");
-  const dkAy = (pro ? planlar?.pro_dk : planlar?.plus_dk) || (pro ? 90 : 30);
+  const dkAy = (pro ? planlar?.pro_dk : planlar?.plus_dk) || (pro ? 60 : 20);
   const ad = pro ? (yillik ? t("Mantia Pro, yearly") : "Mantia Pro") : yillik ? t("Mantia Plus, yearly") : "Mantia Plus";
   return { ad, tur: pro ? "pro" : "plus", dkAy, dk: 0, yillik, sira: (pro ? 3 : 1) + (yillik ? 1 : 0) };
 }

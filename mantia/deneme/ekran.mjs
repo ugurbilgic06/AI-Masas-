@@ -57,7 +57,7 @@ if (listede("teklif")) {
     s4.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
     await s4.addInitScript(() => {
       const paket = (id, tur, fiyat, ay) => ({ identifier: id, packageType: tur, product: { identifier: id, priceString: fiyat, pricePerMonthString: ay, subscriptionPeriod: tur === "ANNUAL" ? "P1Y" : "P1M" } });
-      const liste = [paket("mantia_plus_aylik", "MONTHLY", "$9.99"), paket("mantia_plus_yillik", "ANNUAL", "$59.99", "$5.00"), paket("mantia_pro_aylik", "MONTHLY", "$19.99"), paket("mantia_pro_yillik", "ANNUAL", "$119.99", "$10.00")];
+      const liste = [paket("mantia_plus_aylik", "MONTHLY", "$6.99"), paket("mantia_plus_yillik", "ANNUAL", "$44.99", "$3.75"), paket("mantia_pro_aylik", "MONTHLY", "$14.99"), paket("mantia_pro_yillik", "ANNUAL", "$89.99", "$7.50")];
       const Purchases = {
         configure: async () => {},
         getOfferings: async () => ({ current: { availablePackages: liste }, all: {} }),

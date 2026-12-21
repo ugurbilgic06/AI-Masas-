@@ -97,7 +97,7 @@ try {
   const ucretsiz = `deneme-ucretsiz-${kok}`;
   const d = await al(`/api/durum?cihaz=${ucretsiz}&platform=android&surum=1.0.0`);
   kontrol("ücretsiz plan, 3 dk", d.j?.plan === "ucretsiz" && d.j.kalan_sn === 180 && d.j.hak_sn === 180, JSON.stringify(d.j).slice(0, 200));
-  kontrol("planlar plus/pro dakikası", d.j?.planlar?.plus_dk === 30 && d.j?.planlar?.pro_dk === 90, JSON.stringify(d.j?.planlar));
+  kontrol("planlar plus/pro dakikası", d.j?.planlar?.plus_dk === 20 && d.j?.planlar?.pro_dk === 60, JSON.stringify(d.j?.planlar));
   kontrol("satış açık, dakika paketleri", d.j?.satis === true && d.j?.paketler?.mantia_dk_15 === 15 && d.j?.paketler?.mantia_dk_45 === 45, JSON.stringify(d.j?.paketler));
   kontrol("servis açık", d.j?.servis === true, d.j?.servis_neden);
   const tr = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=TR`);
@@ -139,7 +139,7 @@ try {
   const rc = { ...eskiRc, [abone]: { entitlements: { plus: { expires_date: new Date(Date.now() + 25 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 5 * 86400e3).toISOString(), product_identifier: "mantia_plus_aylik" } }, subscriptions: { mantia_plus_aylik: { is_sandbox: true } }, non_subscriptions: {} } };
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(rc));
   const dp = await al(`/api/durum?cihaz=${abone}&yokla=1&platform=ios&surum=1.0.0`);
-  kontrol("Plus abonesi: 30 dk", dp.j?.plan === "plus" && dp.j.hak_sn === 1800, JSON.stringify(dp.j).slice(0, 200));
+  kontrol("Plus abonesi: 20 dk", dp.j?.plan === "plus" && dp.j.hak_sn === 1200, JSON.stringify(dp.j).slice(0, 200));
   const y1 = await gonder("/api/yorum", yorumGovde(abone));
   kontrol("kişisel yorum yazıldı", y1.j?.ok && y1.j.metin?.length > 60 && !!y1.j.baslik, JSON.stringify(y1.j).slice(0, 160));
   const yOnce = (await modelGunlugu()).filter((x) => x.includes("metin yorum")).length;

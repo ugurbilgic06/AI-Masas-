@@ -104,7 +104,7 @@ try {
   not("deneme hatasız bitti", false, String(e && e.stack || e));
 } finally {
   rcYaz(eski);
-  await ayar({ satis_acik: "0", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", oturum_max_sn: "1800", plus_dk: "30", pro_dk: "90" }).catch(() => {});
+  await ayar({ satis_acik: "0", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", oturum_max_sn: "1800", plus_dk: "20", pro_dk: "60" }).catch(() => {});
 }
 const kalan = sonuc.filter((x) => !x.ok).length;
 console.log(`ÖZET: ${sonuc.length - kalan}/${sonuc.length} geçti`);

@@ -24,8 +24,8 @@ const VARSAYILAN = {
   abone_katki_usd: 30, // gelir monitörü: bir abonenin ömür boyu net katkısı (USD); başa baş ölçütü
   yasal_acik: 0, // 1: gizlilik, koşullar, destek ve kaynaklar sayfaları yayında (Mirac'ın yasal metin onayıyla açılır)
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
-  plus_dk: 30, // Mantia Plus: abonelik ayı başına canlı okuma dakikası
-  pro_dk: 90, // Mantia Pro: abonelik ayı başına canlı okuma dakikası
+  plus_dk: 20, // Mantia Plus: abonelik ayı başına canlı okuma dakikası (Mirac 21 Ara kartı: 6,99 $/ay, 44,99 $/yıl)
+  pro_dk: 60, // Mantia Pro: abonelik ayı başına canlı okuma dakikası (14,99 $/ay, 89,99 $/yıl; paketler 15 dk 3,99 $, 45 dk 9,99 $)
   paket_urun: "mantia_dk_15=900,mantia_dk_45=2700", // dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
   paket_gun: 0, // dakika paketinin geçerlilik günü; 0 süresiz (Apple 3.1.1)
   urun_plan: "mantia_plus_aylik=plus,mantia_plus_yillik=plus,mantia_pro_aylik=pro,mantia_pro_yillik=pro", // mağaza ürünü = plan (bilgi için; plan RevenueCat yetkisinden okunur)

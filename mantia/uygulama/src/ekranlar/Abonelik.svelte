@@ -9,8 +9,8 @@
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
 
-  const plusDk = $derived(durum.planlar?.plus_dk ?? 30);
-  const proDk = $derived(durum.planlar?.pro_dk ?? 90);
+  const plusDk = $derived(durum.planlar?.plus_dk ?? 20);
+  const proDk = $derived(durum.planlar?.pro_dk ?? 60);
   const kalanDk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? 0) / 60)));
   const denemeDk = $derived(Math.max(1, Math.round((durum.hak_sn ?? 180) / 60)));
 
