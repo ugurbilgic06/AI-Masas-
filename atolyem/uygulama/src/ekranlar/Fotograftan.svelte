@@ -248,7 +248,7 @@
     <div class="alt-alan">
       <button class="dugme" onclick={() => dersBaslat(p)}>{t("Hocayla başla")}<Simge ad="ileri" boyut={24} /></button>
       <button class="dugme ince" onclick={() => git("proje", p)}>{t("Tarife bak")}</button>
-      <small><Simge ad="kilit" boyut={13} kalinlik={2} />{t("Tarif Projelerim'e kaydedildi. Fotoğrafın saklanmadı.")}</small>
+      <small><Simge ad="kilit" boyut={13} kalinlik={2} />{t("Tarif Projelerim'e kaydedildi. Fotoğrafını Atölyem saklamadı.")}</small>
     </div>
   {:else if hal === "olmadi" && sonuc && !sonuc.ok}
     <section class="bas">

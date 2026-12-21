@@ -494,7 +494,7 @@ export const EN: Record<string, Karsilik> = {
   "Hocanla birlikte bakacağınız yerler": "Things to check with your teacher",
   "Benzer projeler": "Similar projects",
   "Hocayla başla": "Start with your teacher",
-  "Tarif Projelerim'e kaydedildi. Fotoğrafın saklanmadı.": "The project is saved in My projects. Your photo wasn't kept.",
+  "Tarif Projelerim'e kaydedildi. Fotoğrafını Atölyem saklamadı.": "The project is saved in My projects. We didn't keep your photo.",
   "Bunu tam okuyamadım": "I couldn't quite read this",
   "Yeniden çek": "Take it again",
   "Galeriden başka seç": "Choose another from the gallery",
