@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.1";
+const SURUM = "0.6.2";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -2715,21 +2715,82 @@ async function ceviriBaslat(env, istek) {
   return { ok: sonuc.every((s) => s.ok), tur, istek: istekler.length, toplu: sonuc };
 }
 
-// Model yanıtından JSON (bazen ```json çitiyle gelir).
-function jsonAyikla(metin) {
+// Model yanıtından JSON (bazen ```json çitiyle gelir). Bozuk çıktıda önce onarır; düz anahtar listesi
+// verilirse (tarif çevirisi) her anahtarın değerini tek tek kurtarır.
+function jsonAyikla(metin, anahtarlar) {
+  if (Array.isArray(metin)) metin = metin.map((p) => (typeof p === "string" ? p : p?.text || "")).join("");
   if (typeof metin !== "string") return null;
   const s = metin.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  try {
-    return JSON.parse(s);
-  } catch {
-    const a = s.indexOf("{");
-    const b = s.lastIndexOf("}");
+  const dene = (x) => {
     try {
-      return a >= 0 && b > a ? JSON.parse(s.slice(a, b + 1)) : null;
+      return JSON.parse(x);
     } catch {
-      return null;
+      return undefined;
     }
+  };
+  let v = dene(s);
+  if (v !== undefined) return v;
+  const a = s.indexOf("{");
+  const b = s.lastIndexOf("}");
+  const govde = a >= 0 && b > a ? s.slice(a, b + 1) : s;
+  v = dene(govde) ?? dene(jsonOnar(govde));
+  if (v !== undefined) return v;
+  return anahtarlar?.length ? anahtarKurtar(s, anahtarlar) : null;
+}
+
+// Dizgi içindeki çıplak denetim karakterlerini kaçışlar, } ve ] önündeki fazla virgülü atar.
+function jsonOnar(s) {
+  let o = "";
+  let ic = false;
+  let kac = false;
+  for (const ch of s) {
+    if (ic) {
+      if (kac) kac = false;
+      else if (ch === "\\") kac = true;
+      else if (ch === '"') ic = false;
+      else if (ch < " ") {
+        o += ch === "\n" ? "\\n" : ch === "\r" ? "\\r" : ch === "\t" ? "\\t" : "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0");
+        continue;
+      }
+      o += ch;
+      continue;
+    }
+    if (ch === '"') ic = true;
+    else if (ch === "}" || ch === "]") o = o.replace(/,\s*$/, "");
+    o += ch;
   }
+  return o;
+}
+
+// Düz {"anahtar": "metin"} çıktısında her bilinen anahtarın değerini bir sonraki anahtara kadar okur
+// (değerdeki kaçışsız tırnak tüm nesneyi bozsa da öteki anahtarlar kurtulur).
+function anahtarKurtar(s, anahtarlar) {
+  const yer = [];
+  for (const k of anahtarlar) {
+    const ad = JSON.stringify(k);
+    const i = s.indexOf(ad);
+    if (i < 0) continue;
+    const m = /^\s*:\s*"/.exec(s.slice(i + ad.length));
+    if (m) yer.push({ k, bas: i, deger: i + ad.length + m[0].length });
+  }
+  yer.sort((x, y) => x.bas - y.bas);
+  const cikti = {};
+  yer.forEach((y, n) => {
+    // Değer, sonraki anahtara (son anahtarda metnin sonuna) kadar olan parçadaki son tırnakta biter.
+    const parca = s.slice(y.deger, n + 1 < yer.length ? yer[n + 1].bas : s.length);
+    const q = parca.lastIndexOf('"');
+    const ham = q >= 0 ? parca.slice(0, q) : parca;
+    let deger;
+    try {
+      deger = JSON.parse('"' + ham + '"');
+    } catch {
+      try {
+        deger = JSON.parse('"' + jsonOnar('"' + ham.replace(/(?<!\\)"/g, '\\"') + '"').slice(1, -1) + '"');
+      } catch {}
+    }
+    if (typeof deger === "string" && deger.trim()) cikti[y.k] = deger;
+  });
+  return Object.keys(cikti).length ? cikti : null;
 }
 const yanitMetni = (govde) =>
   govde?.choices?.[0]?.message?.content ??
@@ -2861,9 +2922,13 @@ async function ceviriTekrar(env, istek) {
       if (istek.max_tokens) govde.max_tokens = Math.min(32000, Number(istek.max_tokens) || govde.max_tokens);
       const r = await fetch(`${OR}/v1/chat/completions`, { method: "POST", headers: orBaslik(anahtar), body: JSON.stringify(govde) });
       const j = await r.json().catch(() => ({}));
-      const icerik = jsonAyikla(yanitMetni(j));
+      const metin = yanitMetni(j);
+      const icerik = jsonAyikla(metin, tur === "tarif" ? Object.keys(parca.metinler || {}) : null);
       if (icerik && typeof icerik === "object") gelen.set(i, Object.assign(gelen.get(i) || {}, icerik));
-      sonuc.push({ parca: i, ok: !!icerik, bitis: j.choices?.[0]?.finish_reason ?? null, maliyet: j.usage?.cost ?? null });
+      const s = { parca: i, ok: !!icerik, bitis: j.choices?.[0]?.finish_reason ?? null, maliyet: j.usage?.cost ?? null };
+      if (icerik && tur === "tarif") s.anahtar = `${Object.keys(icerik).length}/${Object.keys(parca.metinler || {}).length}`;
+      if (!icerik) s.ham = typeof metin === "string" ? `${metin.length}: ${metin.slice(0, 160)} … ${metin.slice(-160)}` : `${typeof metin} ${JSON.stringify(j.error || j).slice(0, 300)}`;
+      sonuc.push(s);
     })
   );
   // Önceki parçadaki çeviriler korunur, yeni gelenler üstüne yazılır.
