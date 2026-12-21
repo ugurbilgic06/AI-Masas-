@@ -22,6 +22,13 @@
     if (video) void d.hazirla(video);
   });
 
+  // Altyazı kutusuna sığmazsa (gösterim açıkken kutu kısalır) hocanın son sözleri görünür kalır.
+  let altyazi: HTMLElement | undefined = $state();
+  $effect(() => {
+    void d.gosterim;
+    if (altyazi && d.altyazi) altyazi.scrollTop = altyazi.scrollHeight;
+  });
+
   const p = $derived(d.proje);
   const n = $derived(p.adimlar.length);
   const iki = (x: number) => String(x).padStart(2, "0");
@@ -72,7 +79,7 @@
     {/if}
 
     {#if d.altyazi && d.hal === "canli" && !d.yakinSayim}
-      <p class="altyazi" transition:fade={{ duration: 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
+      <p class="altyazi" bind:this={altyazi} transition:fade={{ duration: 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
     {/if}
   </div>
 

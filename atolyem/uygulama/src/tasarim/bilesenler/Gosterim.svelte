@@ -178,4 +178,20 @@
     font-weight: 600;
     vertical-align: 1px;
   }
+
+  /* Kısa ekran (iPhone SE): çizim biraz küçülür, dört satırlık kare yazısı alttaki düğmelerin altında kalmaz. */
+  @media (max-height: 700px) {
+    .gosterim {
+      margin-top: 0;
+    }
+
+    .sahne {
+      width: 86%;
+      margin-inline: auto;
+    }
+
+    .alt {
+      margin-top: 2px;
+    }
+  }
 </style>
