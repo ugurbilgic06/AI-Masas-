@@ -93,7 +93,7 @@ function oturum(ws) {
     yanitta = true;
     const id = "resp_" + ++n;
     gonder({ type: "response.created", response: { id } });
-    const parcalar = metin.match(/.{1,18}(\s|$)/g) || [metin];
+    const parcalar = metin.match(/[\s\S]{1,16}/g) || [metin]; // gerçekte de sözcük ortasından bölünür
     const ses = ton(Math.min(3, 0.6 + metin.length / 40));
     const adim = Math.ceil(ses.length / parcalar.length / 2) * 2;
     for (let i = 0; i < parcalar.length; i++) {
@@ -155,7 +155,9 @@ function oturum(ws) {
       else if (/^(evet|yes)\b/i.test(m.trim())) yanit("Harika.", { ad: "hafiza", arg: { hatirla: true } });
       else if (/^(hayır|no)\b/i.test(m.trim())) yanit("Anladım.", { ad: "hafiza", arg: { hatirla: false } });
       else if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt.", hedef: "Ocak başında iş görüşmesi" } });
-      else if (/Nasıl görünüyorum|How do I look/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
+      // Gerçek modelde görülen hata: aracı çağırmak yerine çağrıyı konuşmasının yazısına dökmek (sayfa ayıklar)
+      else if (/How do I look/i.test(m)) yanit("Your posture is upright, nice.\n\n(Let me put it on screen)\nekrana_yaz(metin=\"Keep your hands visible\")");
+      else if (/Nasıl görünüyorum/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
       else if (/sessiz|quiet/i.test(m)) yanit("Hazır olduğunda devam edebilirsin.");
       else yanit("Merhaba! Telefonu göz hizasına koy ve biraz geri dur. İlk soru: bize kendinden bahseder misin?");
     } else if (x.type === "input_audio_buffer.append") {

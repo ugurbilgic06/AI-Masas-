@@ -194,6 +194,21 @@ async function prova(secenek, { karne = false, kopar = false, metin = null, bekl
   r = await hafizaPost({ cihaz: A, islem: "ac" });
   g = await hafizaGet(A);
   yaz("API aç (kabul kaydı: uygulama)", r.durum === 200 && !g.kapali && g.izin > 0 && d1(`SELECT kaynak FROM hafiza_izin WHERE kim = '${kim(A)}'`)[0].kaynak === "uygulama");
+  // Sosyal verilerini silen kullanıcı: karne, kabul ve "beni unut" işareti birlikte gider, bir sonraki prova baştan sorar
+  const kayitSay = (c) => ["hafiza", "hafiza_izin", "hafiza_kapali"].map((x) => d1(`SELECT COUNT(*) AS n FROM ${x} WHERE kim = '${kim(c)}'`)[0].n).join();
+  const S = "hafiza-cihaz-" + crypto.randomBytes(6).toString("hex");
+  await prova({ cihaz: S, izin: 3 }, { karne: true });
+  await hafizaPost({ cihaz: S, islem: "ac" });
+  const dolu = kayitSay(S);
+  r = await hafizaPost({ cihaz: S, islem: "sifirla" });
+  g = await hafizaGet(S);
+  yaz("API sıfırla: karne ve kabul silindi, hafıza kapalı da değil", dolu === "1,1,0" && r.durum === 200 && kayitSay(S) === "0,0,0" && !g.kapali && g.izin === null && g.provalar.length === 0, `${dolu} → ${kayitSay(S)}`);
+  await hafizaPost({ cihaz: S, islem: "kapat" });
+  await hafizaPost({ cihaz: S, islem: "sifirla" });
+  yaz("API sıfırla: \"beni unut\" işareti de gitti", kayitSay(S) === "0,0,0" && !(await hafizaGet(S)).kapali);
+  p = await prova({ cihaz: S }, { kopar: true });
+  yaz("sıfırlanan telefonda koç izni baştan soruyor", /saklamanı ister mi/.test(ilkMetin(p.satirlar)), ilkMetin(p.satirlar).slice(0, 70));
+  yaz("API sıfırla başka telefona dokunmuyor", (await hafizaGet(A)).izin > 0);
   yaz("API hatalı cihaz 400", (await fetch(`${TABAN}/api/hafiza?cihaz=x`)).status === 400);
   yaz("API hatalı işlem 400", (await hafizaPost({ cihaz: A, islem: "uc" })).durum === 400);
   const capr = await fetch(`${TABAN}/api/hafiza?cihaz=${A}`, { headers: { Origin: "capacitor://localhost" } });

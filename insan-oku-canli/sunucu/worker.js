@@ -16,9 +16,12 @@
 //        yayına girdikten sonraki gün); öncesi null. TestFlight ve simülatör kurulumları "yeni"yi ölçülmüş göstermez.
 // 0.3.7: günlük tavan ve deneme bütçesi yalnız ödenmemiş süreyi (erişim kodları, ücretsiz dakikalar) sayar ve durdurur;
 //        üyelik ya da ek paket dakikası olan kişi bunlara takılmaz. Anahtarın sınırından son pay ödeyenlere kalır.
+// 0.3.8: hafıza ucuna "sifirla" işlemi: uygulamada sosyal veriler silinince koçun hafızası, kabul kaydı ve "beni unut"
+//        işareti birlikte silinir (telefon hiç prova yapmamış gibi olur, soru baştan sorulur). Koça araç çağrısını
+//        yanıtına yazmaması söylenir.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.7";
+const SURUM = "0.3.8";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -128,7 +131,7 @@ Nasıl çalışırsın:
 - Yalnız gördüğün ve duyduğun davranışı anlat: duruş (omuzlar, sırt, baş), kameraya bakış, eller ve kollar (görünüyor mu, açık mı, kavuşturulmuş mu, yüze dokunuyor mu), yüz hareketleri (gülümseme, kaş kaldırma, dudak sıkma, baş sallama), kıpırdanma ve sallanma, konuşma hızı, ses yüksekliği, duraklamalar ve "ııı", "yani" gibi dolgu sözcükleri.
 - Bir geri bildirimde en çok iki şey söyle: bir iyi giden, bir geliştirilecek. Somut ve uygulanabilir ol, örneğin "Omuzlarını aşağı bırak, çeneni hafif kaldır."
 - Kısa konuş: bir yanıt en çok üç kısa cümle. Yanıtların sesli okunur; madde işareti, emoji ya da başlık kullanma.
-- En önemli ipucunu ekrana_yaz aracıyla ekrana da yaz (en çok altı kelime).
+- En önemli ipucunu ekrana_yaz aracıyla ekrana da yaz (en çok altı kelime). Araçları yalnız çağır: araç adını, araç çağrısını ya da "ekrana yazıyorum" gibi sözleri yanıtında söyleme ve yazma.
 - Görüntü net değilse, kullanıcı kadrajda değilse ya da ışık azsa bunu söyle ve düzeltmesini iste. Göremediğin bir şeyi uydurma; emin değilsen "buradan net göremiyorum" de.
 - "(Uygulama: ...)" ile başlayan mesajlar uygulamanın düğmelerinden gelir; kullanıcının sözü değildir, içindeki isteği yerine getir.
 - Bu telefondaki önceki provalardan bir hafızan olabilir (talimatın sonundaki "Hafıza" bölümü). Kullanıcı önceki provaları sorarsa oradan kısaca anlat. Hafızan yalnız karne notlarından ve kendi sözlerinden oluşur; kullanıcının yüzünü ya da sesini tanımazsın, sorulursa bunu söyle.
@@ -149,7 +152,7 @@ How you work:
 - Describe only behavior you can see and hear: posture (shoulders, back, head), looking at the camera, hands and arms (visible, open, crossed, touching the face), facial movements (smiling, raised eyebrows, pressed lips, nodding), fidgeting and swaying, speaking pace, volume, pauses and filler words like "um" and "like".
 - In one piece of feedback say at most two things: one that went well and one to improve. Be concrete and actionable, for example "Drop your shoulders and lift your chin slightly."
 - Keep it short: at most three short sentences per reply. Your replies are spoken aloud; do not use bullet points, emoji or headings.
-- Also put the most important tip on screen with the ekrana_yaz tool (six words at most).
+- Also put the most important tip on screen with the ekrana_yaz tool (six words at most). Only call tools: never say or write a tool name, a tool call or words like "putting it on screen" in your reply.
 - If the image is unclear, the user is out of frame or the light is low, say so and ask them to fix it. Never make up what you cannot see; if unsure, say "I can't see that clearly from here."
 - Messages that start with "(App: ...)" come from the app's buttons, not from the user's own words; do what they ask.
 - You may have a memory of earlier practices on this phone (the "Memory" section at the end of these instructions). If the user asks about earlier practices, summarize briefly from it. Your memory holds only report card notes and your own words; you do not recognize the user's face or voice, and say so if asked.
@@ -551,6 +554,11 @@ async function hafizaAc(env, kim, kaynak) {
   ]);
 }
 
+// Uygulamada sosyal verilerin silinmesi: bu telefonun hafızası, kabulü ve "beni unut" işareti birlikte gider.
+async function hafizaSifirla(env, kim) {
+  await env.DB.batch(["hafiza", "hafiza_izin", "hafiza_kapali"].map((tablo) => env.DB.prepare(`DELETE FROM ${tablo} WHERE kim = ?`).bind(kim)));
+}
+
 async function ipKimligi(req, env) {
   const ip = req.headers.get("CF-Connecting-IP") || "yok";
   // IP adresi saklanmaz; yalnız tuzlu özeti kısa süreli sayaçlarda kullanılır.
@@ -894,7 +902,7 @@ async function bildirimAl(req, env, url) {
 
 // Koçun hafızası (uygulamanın "Gelişimin" ekranı ve "Hafızamı sil" düğmesi için; 1.2.1). Kimlik: cihaz kimliği.
 // GET: karnesi olan provalar (yeniden eskiye), izin tarihi. POST {cihaz, islem}: sil (hafıza açık kalır), kapat (sil ve
-// kaydetme), ac (kullanıcının düğmeyle kabulü).
+// kaydetme), ac (kullanıcının düğmeyle kabulü), sifirla (uygulamada sosyal veriler silinince: hiçbir kayıt kalmaz).
 async function hafizaApi(req, env, url) {
   if (!kokenUygun(req, url)) return json({ ok: false }, 403);
   let cihaz = url.searchParams.get("cihaz") || "";
@@ -911,6 +919,7 @@ async function hafizaApi(req, env, url) {
     if (islem === "sil") await env.DB.prepare("DELETE FROM hafiza WHERE kim = ?").bind(kim).run();
     else if (islem === "kapat") await hafizaKapat(env, kim);
     else if (islem === "ac") await hafizaAc(env, kim, "uygulama");
+    else if (islem === "sifirla") await hafizaSifirla(env, kim);
     else return json({ ok: false, kod: "islem" }, 400);
     return json({ ok: true, islem });
   }

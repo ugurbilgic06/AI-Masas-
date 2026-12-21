@@ -80,7 +80,7 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
 - "Beni unut": `hafiza` aracı (`hatirla=false`) bu telefonun hafızasını siler ve kaydı kapatır; `hatirla=true` açar.
   Araç çıktısından sonra sunucu `response.create` gönderir (koç sonucu söyler).
 - Hafıza okunamazsa ya da tablo yoksa koç hafızasız çalışır; hafıza yazımı dakika yazımından ayrı yığındadır.
-- `/api/hafiza?cihaz=..` (GET: karneli provalar) ve `POST /api/hafiza {cihaz, islem: sil|kapat|ac}`: 1.2.1'deki
+- `/api/hafiza?cihaz=..` (GET: karneli provalar) ve `POST /api/hafiza {cihaz, islem: sil|kapat|ac|sifirla}`: 1.2.1'deki
   "Gelişimin" ekranı ve "Hafızamı sil" düğmesi için.
 - Temizlik: her dakika süresi geçen iz silinir; saatte bir (dakika 11) 180 günü geçen karne, izi bitmiş karnesiz
   kayıt ve 400 günü geçen "beni unut" işareti.
@@ -96,7 +96,7 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
 - Güvence (0.3.3): gerçek model "beni unut"a bir kez aracı çağırmadan "notlarını sildim" dedi. Koç birinci ağızdan
   silindiğini söyler (`SILME_SOZU`, koşullu sözler eşleşmez) ve o yanıtta `hafiza` aracı çağrılmadıysa sunucu siler ve
   kapatır (`oturum.olay.hafiza_kapat_guvence`). İlk açılış yanıtına bakılmaz. Kabul ise yalnız araçla olur.
-- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (65 kontrol).
+- Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (69 kontrol).
 - Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi (koç sorar, evet dersen saklanır); insanoku.com gizlilik
   sayfasına kısa cümleler.
 - Sayfa tarafı (web 0.4.0, İnsan Oku 1.2.1; canlıya alınması izin metninin onayına bağlı):
@@ -115,10 +115,14 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
     girişteki mavi kart başka senaryo seçiliyken de o provayı açar.
   - Girişte küre, hafızası ya da yarım provası olan kullanıcıda küçülür (`#ekran-giris.dolu`): senaryolar ilk bakışta
     görünür. İlk kez gelen büyük küreyi görür.
+  - Canlı altyazı (`aracYazisi`): model ara sıra aracı çağırmak yerine çağrıyı yazıya döküyor (21 Ara'da dokuz gerçek
+    denemenin birinde "ekrana_yaz(metin=…"). Sayfa bunu altyazıdan ayıklar, ipucunu araç çağrılmış gibi ekrana koyar.
+    "Koçu bildir" ham yazıyı gönderir.
   - Uygulama `&ekran=gelisim` ile bu ekranı doğrudan açabilir; geri tuşu `donus` adresine döner.
-  - Uygulamada sosyal veriler silinirken uygulama da `POST /api/hafiza sil` çağırır ve `io-canli` içinden `izin`,
-    `izinT`, `hafiza`, `hafizaBekler`, `yarim` alanlarını siler; `cihaz` kalır (ücretsiz dakika ona bağlı).
-  - Deneme: `node gelisim-deneme.cjs [A B C D]` (48 kontrol; `CIKTI=<klasör>` ekran görüntüsü yazar).
+  - Uygulamada sosyal veriler silinirken uygulama da `POST /api/hafiza sifirla` çağırır (sunucu 0.3.8: karne, kabul ve
+    "beni unut" işareti birlikte gider) ve `io-canli` içinden `izin`, `izinT`, `hafiza`, `hafizaBekler`, `yarim`
+    alanlarını siler; `cihaz` kalır (ücretsiz dakika ona bağlı). Koç yeniden açılınca izin ve hafıza soruları boş gelir.
+  - Deneme: `node gelisim-deneme.cjs [A B C D]` (51 kontrol; `CIKTI=<klasör>` ekran görüntüsü yazar).
 
 ## Uygulama sayfası ve köprü (web 0.2.1, 0.2.2 eklemeleri)
 

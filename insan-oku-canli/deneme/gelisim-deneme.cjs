@@ -191,6 +191,20 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     await page.click("#hafiza-anahtar");
     await page.waitForFunction(() => document.querySelector("#hafiza-anahtar").getAttribute("aria-checked") === "false");
     yaz("B karne yokken kapatma sorusuz", (await sunucu(cihaz)).kapali && (await depoOku(page)).hafiza === "hayir");
+    // Uygulama sosyal verileri silerken yaptığı gibi: sunucuda sıfırla, telefonda izin ve hafıza alanlarını sil
+    await fetch(`${TABAN}/api/hafiza`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, islem: "sifirla" }) });
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem("io-canli"));
+      for (const a of ["izin", "izinT", "hafiza", "hafizaBekler", "yarim"]) delete d[a];
+      localStorage.setItem("io-canli", JSON.stringify(d));
+    });
+    const yeni = await o.sayfa();
+    await ekran(yeni, "giris");
+    await yeni.waitForTimeout(700);
+    const kartsiz = await yeni.isHidden("#gelisim-ac");
+    await yeni.click("#basla");
+    await izinVer(yeni, null);
+    yaz("B veriler silinince izin ve hafıza soruları boş geliyor", kartsiz && (await yeni.$$eval("input[name=hafiza]", (x) => x.every((e) => !e.checked))) && (await yeni.isDisabled("#izin-kabul")) && (await yeni.isVisible("#izin-kalan")));
     yaz("B konsol hatası yok", o.hatalar.length === 0, o.hatalar.join(" / ").slice(0, 200));
     await o.ctx.close();
   };
@@ -277,6 +291,34 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     yaz("D sunucuya yazılamayan seçim bekletiliyor, prova başlıyor", d.hafiza === "evet" && !!d.hafizaBekler && Date.now() - t0 < 9000, `${Date.now() - t0} ms`);
     yaz("D bağlantı yine izin=3 taşıyor", /[?&]izin=3(&|$)/.test(page.ws.find((u) => u.includes("/api/canli")) || ""));
     await o.ctx.unroute("**/api/hafiza");
+    // Model aracı çağırmak yerine çağrıyı yazıya dökerse: altyazıda görünmez, ipucu ekrana düşer.
+    await page.evaluate(() => {
+      window.GORULEN = [];
+      new MutationObserver(() => window.GORULEN.push(document.querySelector("#altyazi").textContent)).observe(document.querySelector("#altyazi"), { childList: true, characterData: true, subtree: true });
+    });
+    await page.waitForFunction(() => document.querySelector("#durum").dataset.durum === "dinliyor", null, { timeout: 15000 });
+    await page.click("#kontrol");
+    await page.waitForFunction(() => !document.querySelector("#ipucu").hidden, null, { timeout: 8000 });
+    const gorulen = await page.evaluate(() => window.GORULEN);
+    yaz("D yazıya dökülen araç çağrısı altyazıda görünmüyor, ipucu ekrana düşüyor", (await yazi(page, "#ipucu")) === "Keep your hands visible" && gorulen.length > 1 && gorulen.every((x) => !/_|metin|\(/.test(x)) && (await yazi(page, "#altyazi")) === "Your posture is upright, nice.", JSON.stringify([await yazi(page, "#altyazi"), await yazi(page, "#ipucu")]));
+    const ayikla = await page.evaluate(() => {
+      const d = [
+        ['Bize kendinden bahseder misin?\n    \n    (Ekrana tip yazalım)\n    ekrana_yaz(metin="Kamera göz hizasında")', "Bize kendinden bahseder misin?", "Kamera göz hizasında"],
+        ["ekrana_yaz(metin='Çeneni kaldır') Şimdi yeniden dene.", "Şimdi yeniden dene.", "Çeneni kaldır"],
+        ['Güzel. ```tool_code\nprint(default_api.ekrana_yaz(metin="Omuzlarını bırak"))\n```', "Güzel.", "Omuzlarını bırak"],
+        ['Peki. ekrana_yaz({"metin": "Kameraya bak"})', "Peki.", "Kameraya bak"],
+        ['Teşekkürler. karne(ozet="İyi geçti.", iyi=["Dik durdun"], gelistir=["Yavaşla"])', "Teşekkürler.", ""],
+        ["Peki, hafiza(hatirla=false) hafızamı sildim.", "Peki, hafızamı sildim.", ""],
+        ["Karne (kısa bir özet) birazdan ekranda.", "Karne (kısa bir özet) birazdan ekranda.", ""],
+      ];
+      // Her örnek harf harf de verilir: hiçbir ara adımda araç adı ya da değişkeni görünmemeli.
+      return d.map(([ham, metin, ipucu]) => {
+        const s = aracYazisi(ham);
+        const sizinti = [...ham].map((_, i) => aracYazisi(ham.slice(0, i + 1)).metin).find((x) => /_|metin|hatirla|ozet=|karne\(|yazalım/.test(x));
+        return s.metin === metin && s.ipucu === ipucu && !sizinti ? "" : JSON.stringify([s, sizinti]);
+      }).filter(Boolean);
+    });
+    yaz("D araç yazısı ayıklama örnekleri (harf harf)", ayikla.length === 0, ayikla.join(" ").slice(0, 300));
     await bitirKarne(page, t0);
     await page.waitForSelector("#ekran-karne [data-gelisim]:not([hidden])", { timeout: 8000 });
     const s = await sunucu(d.cihaz);

@@ -318,6 +318,34 @@ let HAK = null; // uygulama modu: son /api/hak yanıtı
 let HAFIZA = null; // son /api/hafiza yanıtı: karneler, hafıza açık mı
 let HAFIZA_YAZ = null; // izin ekranındaki hafıza seçiminin yazımı; prova bağlanmadan önce kısaca beklenir
 
+// Model ara sıra aracı çağırmak yerine çağrıyı konuşmasının yazısına döküyor: (Ekrana yazalım) ekrana_yaz(metin="…").
+// Altyazıda yalnız koçun sözü kalır; yazıya dökülen ipucu, araç çağrılmış gibi ekrana düşer. Yazı parça parça geldiği
+// için bitmemiş çağrı ve yarım araç adı da gösterilmez.
+const ARAC_BASI = /(?:\([^()\n]*\)\s*)?(?:print\s*\(\s*)?(?:default_api\.)?\b(?:(ekrana_yaz)|hafiza|karne(?=\s*[({][({\s"']*(?:ozet|iyi|gelistir)))\s*[({]+/;
+function aracYazisi(ham) {
+  let metin = "";
+  let kalan = String(ham || "");
+  let ipucu = "";
+  for (let b = kalan.match(ARAC_BASI); b; b = kalan.match(ARAC_BASI)) {
+    metin += kalan.slice(0, b.index);
+    kalan = kalan.slice(b.index + b[0].length);
+    const son = kalan.search(/[)}]/);
+    if (son < 0) {
+      kalan = "";
+      break;
+    }
+    if (b[1]) ipucu = kalan.slice(0, son).replace(/^[\s"']*metin["']?\s*[:=]\s*/, "").replace(/^["'“]+|["'”\s]+$/g, "").trim().slice(0, 60);
+    kalan = kalan.slice(son).replace(/^[)}\s]+/, " ");
+  }
+  metin = (metin + kalan)
+    .replace(/```\w*/g, "")
+    .replace(/(?:[\w.]*_[\w.]*|\bkarne\s*[({][\w\s"'({]*)$/, "")
+    .replace(/\n\s*\([^()\n]*\)?\s*\w*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return { metin, ipucu };
+}
+
 // ---------- ekran ----------
 function metinleriYaz() {
   document.documentElement.lang = D.dil;
@@ -799,6 +827,7 @@ class Prova {
     this.karneIstendi = false;
     this.durtuldu = false;
     this.altyazi = "";
+    this.yaziIpucu = "";
   }
   durum(d) {
     this.sonDurum = d;
@@ -899,6 +928,7 @@ class Prova {
       case "response.created":
         this.yanitVar = true;
         this.altyazi = "";
+        this.yaziIpucu = "";
         this.altyaziYaz();
         if (!this.hocaKonusuyor) this.durum("dusunuyor");
         break;
@@ -975,7 +1005,8 @@ class Prova {
   }
   altyaziYaz() {
     const a = $("#altyazi");
-    const m = this.altyazi.trim();
+    const { metin: m, ipucu } = aracYazisi(this.altyazi);
+    if (ipucu && ipucu !== this.yaziIpucu) this.ipucu((this.yaziIpucu = ipucu));
     a.textContent = m.length > 260 ? "…" + m.slice(-260) : m;
     a.classList.toggle("solgun", !m);
   }
