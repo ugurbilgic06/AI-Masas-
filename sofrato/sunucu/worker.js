@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.7.1";
+const SURUM = "0.8.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -53,6 +53,10 @@ const VARSAYILAN = {
   dolap_cihaz_gunluk: 20, // bir cihazın günlük dolap isteği (öneri + tarif)
   dolap_ag_gunluk: 40, // ücretsiz planda aynı ağdan günlük dolap isteği
   dolap_toplam_gunluk: 800, // tüm cihazlarda günlük dolap isteği (maliyet sigortası; istek başı ~0,01 $)
+  // Gördüğünü pişir (21 Ara kararı): bağlantıdan, yapıştırılan yazıdan ve yemek fotoğrafından tarif. Açma ve hak desen_* ile ortak.
+  gor_model: "google/gemini-3.8-flash", // gönderi açıklaması, tarif sitesi ve yemek fotoğrafından tarif yazan model
+  gor_video_model: "google/gemini-3.8-flash", // YouTube videosunu izleyip tarif çıkaran model (video girdisi; yalnız Google AI Studio)
+  gor_video_max_sn: 1800, // bundan uzun YouTube videosu okunmaz (süre izleme sayfasından okunabildiğinde)
 };
 
 const TURLER = {
@@ -389,7 +393,14 @@ ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.
 ${liste}
 
 Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.gor ? gorSefNotu(tarif.gor) : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${hafiza}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+}
+
+/** Gördüğünü pişir tarifinde şefe kaynağın ne olduğu (kaynaktaki yazılar şefe gitmez). */
+function gorSefNotu(tur) {
+  if (tur === "yemek") return "Bu tarifi kullanıcının gönderdiği bir yemek fotoğrafına bakarak sen yazdın; ölçüler tahmini. Kullanıcı tadına ya da elindekine göre değiştirmek isterse esnek ol.\n";
+  const yer = { youtube: "bir YouTube videosundan", tiktok: "bir TikTok videosundan", instagram: "bir Instagram gönderisinden", web: "bir tarif sitesinden", metin: "kullanıcının yapıştırdığı bir yazıdan" }[tur] || "kullanıcının gösterdiği bir kaynaktan";
+  return `Bu tarifi ${yer} sen çıkardın; kaynakta yazmayan yerleri yemeğin bilinen tarifiyle tamamladın. Kullanıcı kaynakta gördüğünden farklı bir şey söylerse ona güven, gerekirse kısaca sor.\n`;
 }
 
 const ARACLAR = [
@@ -463,6 +474,8 @@ const ana = {
       if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
       if (yol === "/api/dolap/oneri" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "oneri");
       if (yol === "/api/dolap/tarif" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "tarif");
+      if (yol === "/api/dolap/foto" && req.method === "POST") return await dolapFotoIstek(req, env, ctx, url);
+      if (yol === "/api/gor" && req.method === "POST") return await gorIstek(req, env, ctx, url);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
@@ -508,6 +521,7 @@ const ana = {
       let istek = {};
       try { istek = JSON.parse(satir.veri); } catch {}
       if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
+      if (istek.is === "gor_test") ctx.waitUntil(gorTest(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "gor_test", s)));
       if (istek.is === "uzun_test")
         ctx.waitUntil(uzunTest(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "uzun_test", s)));
       if (istek.is === "ceviri") ctx.waitUntil(ceviriBaslat(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "ceviri", s)));
@@ -992,8 +1006,8 @@ async function desenHakki(env, ayar, cihaz, plan) {
   const p = plan || "ucretsiz";
   const sinirsiz = ayar.desen_plan === "hepsi" || (ayar.desen_plan === "abone" && p !== "ucretsiz") || (ayar.desen_plan !== "abone" && ayar.desen_plan !== "hepsi" && p === "bassef");
   const r = sinirsiz
-    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
-    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL").bind(cihaz).first();
+    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND (tur IS NULL OR tur = 'gor') AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
+    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND (tur IS NULL OR tur = 'gor')").bind(cihaz).first();
   const hak = sinirsiz ? ayar.desen_gunluk : ayar.desen_deneme;
   return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "bassef" };
 }
@@ -1289,6 +1303,609 @@ async function dolapIstek(req, env, ctx, url, tur) {
   const tarif = { ...sonuc.tarif, dolap: true, renk: DESEN_RENK[(Math.random() * DESEN_RENK.length) | 0] };
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri, tur) VALUES (?, ?, ?, ?, 'dolap')").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
   return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif } });
+}
+
+// ---------- gördüğünü pişir: bağlantıdan, yapıştırılan yazıdan ve yemek fotoğrafından tarif ----------
+// Kullanıcı TikTok, YouTube, Instagram ya da bir tarif sitesinin bağlantısını yapıştırır (isterse açıklamayı da), ya da
+// gördüğü bir yemeğin fotoğrafını gönderir; model şefin adım adım pişirtebileceği bir tarif yazar. YouTube videosunu model
+// kendisi izler (Gemini, yalnız herkese açık videolar); TikTok ve Instagram'da gönderinin açıklaması ve kapak karesi okunur;
+// sitelerde sayfadaki tarif verisi (schema.org Recipe), yoksa sayfanın yazısı kullanılır. Tarif kendi cümlelerimizle
+// yazılır; kaynak ve içerik üreticisi tarifte anılır, kapak karesi saklanmaz. Hak tarif okumayla ortaktır (desen_*);
+// tarif desen tablosunda tur = 'gor' olarak cihaza bağlı durur, canlı pişirme "desen-<id>" kimliğiyle açılır.
+const GOR_UA = "Mozilla/5.0 (compatible; SofratoBot/1.0; +https://sofrato.vardan.systems/destek)";
+const GOR_PLATFORM = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram", web: "internet sitesi", yemek: "yemek fotoğrafı", metin: "yapıştırılan yazı" };
+const GOR_ALERJEN = ["gluten", "süt", "yumurta", "balık", "kabuklu deniz ürünü", "kuruyemiş", "yer fıstığı", "susam", "soya", "hardal", "kereviz"];
+const GOR_SEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["tarif_var", "neden", "baslik", "alt", "raf", "seviye", "kisi", "sure_dk", "aktif_dk", "malzemeler", "adimlar", "guvenlik", "alerjen", "diyet", "belirsiz"],
+  properties: {
+    tarif_var: { type: "boolean", description: "Kaynakta pişirilebilir bir yemek ya da içecek var mı" },
+    neden: { type: "string", description: "tarif_var false ise kullanıcıya söylenecek kısa cümle; değilse boş" },
+    baslik: { type: "string" },
+    alt: { type: "string" },
+    raf: { type: "string", enum: DOLAP_RAF },
+    seviye: { type: "string", enum: DESEN_SEVIYE },
+    kisi: { type: "integer" },
+    sure_dk: { type: "integer" },
+    aktif_dk: { type: "integer" },
+    malzemeler: DOLAP_TARIF_SEMA.properties.malzemeler,
+    adimlar: DESEN_SEMA.properties.adimlar,
+    guvenlik: { type: "array", items: { type: "string" } },
+    alerjen: { type: "array", items: { type: "string", enum: GOR_ALERJEN } },
+    diyet: { type: "array", items: { type: "string", enum: ["vejetaryen", "vegan"] } },
+    belirsiz: { type: "array", items: { type: "string" } },
+  },
+};
+const GOR_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı internette ya da bir restoranda gördüğü bir yemeği evde pişirmek istiyor. Sana bir kaynak verildi (aşağıda KAYNAK). Görevin, bu yemeği Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği bir tarife çevirmek.
+
+Kurallar:
+- tarif_var: kaynakta pişirilebilir bir yemek ya da içecek varsa true. Yemekle ilgisi yoksa (dans, şaka, ürün tanıtımı, yemek görünmeyen fotoğraf, okunamayan sayfa) false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Bu videoda bir tarif bulamadım."), öteki alanları boş bırak.
+- Kaynaktaki tarife sadık kal: malzemeleri, miktarları, sıcaklıkları ve süreleri oradan al. Kaynak eksikse (miktar söylenmiyor, açıklama kısa) yemeğin bilinen, güvenilir bir ev tarifiyle tamamla ve tamamladığın yerleri "belirsiz" listesine kısaca yaz (en çok 5 madde, ör. "Miktarlar videoda söylenmiyor; 2 kişilik ölçü verdim.").
+- Tarifi kendi cümlelerinle yaz; kaynaktaki metni olduğu gibi kopyalama. Kişi adlarını, reklamları, indirim kodlarını, etiketleri (#) ve bağlantıları tarife koyma.
+- kisi: kaynaktaki porsiyon (1 ile 12 arası); yazmıyorsa 2 kişilik yaz ve miktarları buna göre ver.
+- malzemeler (en çok 20): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); kup, oz, lb ve °F'yi gram, ml ve °C'ye çevir; not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
+- adimlar: 3 ile 16 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
+- sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
+- alerjen: tarifte bulunanlar (süt: tereyağı, peynir, yoğurt ve krema da sayılır; gluten: un, bulgur, makarna ve ekmek de sayılır). diyet: et, tavuk, balık ve et suyu yoksa "vejetaryen"; hiçbir hayvansal ürün yoksa "vejetaryen" ve "vegan".
+- guvenlik: en çok 3 kısa not (kızgın yağ, tavuk 74 °C iç sıcaklık, çiğ yumurta gibi); gerekmiyorsa boş liste. Kaynakta güvensiz bir uygulama varsa (az pişmiş tavuk, pişmiş yemeği oda sıcaklığında uzun bekletmek) tarife güvenli olanı yaz ve belirsiz listesinde söyle.
+- baslik: yemeğin bilinen kısa adı (en çok 40 karakter). alt: tek satırlık açıklama (en çok 70 karakter).`;
+const GOR_KAYNAK = {
+  youtube: "Bir YouTube videosu. Videoyu izle ve dinle; videonun açıklamasında malzeme listesi ya da tarif varsa onu da kullan.",
+  tiktok: "Bir TikTok videosunun açıklaması ve kapak karesi. Açıklamada tarif yazıyorsa onu kullan. Yalnız yemeğin adı ya da kısa bir yazı varsa kapak karesine ve yemeğin bilinen tarifine göre yaz ve bunu belirsiz listesinde söyle.",
+  instagram: "Bir Instagram gönderisinin açıklaması ve görseli. Açıklamada tarif yazıyorsa onu kullan. Yalnız yemeğin adı ya da kısa bir yazı varsa görsele ve yemeğin bilinen tarifine göre yaz ve bunu belirsiz listesinde söyle.",
+  web: "Bir internet sayfasındaki tarif. Sayfada tarif dışında yazılar (yorumlar, reklamlar, başka tarifler) olabilir; yalnız sayfanın asıl tarifini kullan.",
+  yemek: "Kullanıcının çektiği ya da internette gördüğü bir yemeğin fotoğrafı (restoran tabağı olabilir). Yemeği tanı ve bu tabağa en yakın sonucu verecek bir ev tarifi yaz. belirsiz listesine mutlaka, tarifin fotoğraftaki tabağa göre yazıldığını ve ölçülerin tahmini olduğunu söyleyen kısa bir cümle ekle. Fotoğrafta yemek ya da içecek yoksa tarif_var false.",
+  metin: "Kullanıcının yapıştırdığı bir tarif ya da gönderi açıklaması.",
+};
+
+function b64Bayt(u) {
+  let s = "";
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+function htmlCoz(s) {
+  return String(s || "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
+    const kk = k.toLowerCase();
+    if (kk[0] === "#") {
+      const n = kk[1] === "x" ? parseInt(kk.slice(2), 16) : parseInt(kk.slice(1), 10);
+      return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : "";
+    }
+    return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", deg: "°", frac12: "½", frac14: "¼", frac34: "¾" }[kk] ?? m;
+  });
+}
+
+/** HTML'den okunur yazı: betik ve biçim blokları atılır, satır yapısı korunur. */
+function htmlYazi(html) {
+  return htmlCoz(
+    String(html || "")
+      .replace(/<(script|style|noscript|svg|template|iframe|head|nav|footer|form)\b[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|li|h[1-6]|tr|section|article|ul|ol)>/gi, "\n")
+      .replace(/<[^>]+>/g, " ")
+  )
+    .replace(/[ \t\u00a0\u200b]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function metaOku(html, ad) {
+  const etiket = (String(html).match(new RegExp(`<meta[^>]+(?:property|name)=["']${ad.replace(/[.:]/g, "\\$&")}["'][^>]*>`, "i")) || [])[0];
+  if (!etiket) return "";
+  const m = etiket.match(/content=(?:"([^"]*)"|'([^']*)')/i);
+  return m ? htmlCoz(m[1] ?? m[2] ?? "").trim() : "";
+}
+
+/** Adresi zaman ve boyut sınırıyla getirir. Gövde enCok baytı geçerse okuma kesilir (yönlenilen son adres yine döner). */
+async function gorGetir(adres, { kabul = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5", enCok = 2_000_000, sure = 12000, yonlen = "follow" } = {}) {
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), sure);
+  try {
+    const r = await fetch(adres, { headers: { "User-Agent": GOR_UA, Accept: kabul, "Accept-Language": "tr,en;q=0.8" }, redirect: yonlen, signal: iptal.signal });
+    const sonuc = { durum: r.status, url: r.url || adres, tip: r.headers.get("content-type") || "", konum: r.headers.get("location") };
+    if (!r.ok || !r.body) {
+      r.body?.cancel().catch(() => {});
+      return { ok: false, ...sonuc };
+    }
+    const okur = r.body.getReader();
+    const parcalar = [];
+    let n = 0;
+    for (;;) {
+      const { done, value } = await okur.read();
+      if (done) break;
+      n += value.length;
+      if (n > enCok) {
+        okur.cancel().catch(() => {});
+        return { ok: false, ...sonuc, durum: 413 };
+      }
+      parcalar.push(value);
+    }
+    const bayt = new Uint8Array(n);
+    let o = 0;
+    for (const p of parcalar) {
+      bayt.set(p, o);
+      o += p.length;
+    }
+    return { ok: true, ...sonuc, bayt, yazi: () => new TextDecoder("utf-8").decode(bayt) };
+  } catch (e) {
+    return { ok: false, durum: 0, url: adres, hata: desenKes(e && (e.name === "AbortError" ? "zaman aşımı" : e.message), 120) };
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+/** Kapak karesi: modele veri adresi olarak gider, saklanmaz. */
+async function gorselVeri(adres) {
+  if (!/^https:\/\//.test(String(adres || ""))) return null;
+  const r = await gorGetir(adres, { kabul: "image/jpeg,image/png,image/webp,image/*;q=0.5", enCok: 1_500_000, sure: 8000 });
+  const tip = (r.tip || "").split(";")[0].trim().toLowerCase();
+  if (!r.ok || !/^image\/(jpeg|png|webp)$/.test(tip)) return null;
+  return `data:${tip};base64,${b64Bayt(r.bayt)}`;
+}
+
+/** Yazının içindeki ilk bağlantı ve geri kalan yazı (TikTok paylaşımı "açıklama + bağlantı" olarak gelebilir). */
+function gorBaglantiAyir(yazi) {
+  const s = String(yazi || "").slice(0, 8000);
+  const m = s.match(/https?:\/\/[^\s<>"'`]+/i);
+  if (!m) return { url: "", metin: s.trim() };
+  return { url: m[0].replace(/[).,;!?»”"']+$/, ""), metin: (s.slice(0, m.index) + " " + s.slice(m.index + m[0].length)).trim() };
+}
+
+/** Bağlantının platformu ve düzgün biçimi. İç ağ, IP ya da garip kapı adreslerinde null. */
+function gorBaglantiCoz(ham) {
+  let u;
+  try {
+    u = new URL(String(ham || "").trim());
+  } catch {
+    return null;
+  }
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && u.port !== "80" && u.port !== "443")) return null;
+  const host = u.hostname.toLowerCase();
+  if (!host.includes(".") || /^[\d.]+$/.test(host) || host.includes(":") || /(^|\.)(localhost|local|internal|lan|home|arpa|test|invalid)$/.test(host)) return null;
+  const kok = host.replace(/^(www|m|mobile|music)\./, "");
+  if (kok === "youtu.be" || kok === "youtube.com" || kok === "youtube-nocookie.com") {
+    const id = kok === "youtu.be" ? u.pathname.slice(1).split("/")[0] : u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|live|embed|v)\/([\w-]{11})/) || [])[1];
+    if (!/^[\w-]{11}$/.test(id || "")) return { platform: "youtube", hata: true };
+    return { platform: "youtube", id, url: "https://www.youtube.com/watch?v=" + id };
+  }
+  if (kok === "tiktok.com" || kok.endsWith(".tiktok.com")) return { platform: "tiktok", url: "https://" + host + u.pathname };
+  if (kok === "instagram.com" || kok === "instagr.am") {
+    const kod = (u.pathname.match(/^\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,40})/) || [])[1];
+    if (!kod) return { platform: "instagram", hata: true };
+    return { platform: "instagram", kod, url: "https://www.instagram.com/p/" + kod + "/" };
+  }
+  u.hash = "";
+  return { platform: "web", url: u.href };
+}
+
+/** YouTube: başlık ve kanal oEmbed'den; açıklama ve süre izleme sayfasından (okunamazsa bilinmiyor sayılır). Video modele adresiyle gider. */
+async function gorYoutube(c) {
+  const [o, s] = await Promise.all([
+    gorGetir("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(c.url), { kabul: "application/json", enCok: 100_000 }),
+    gorGetir(c.url, { enCok: 3_000_000, sure: 9000 }),
+  ]);
+  if (!o.ok) return { ok: false, kod: [401, 403, 404].includes(o.durum) ? "gizli" : "okunamadi", durum: o.durum };
+  let j = {};
+  try {
+    j = JSON.parse(o.yazi());
+  } catch {}
+  let sure_sn = null;
+  let aciklama = "";
+  if (s.ok) {
+    const h = s.yazi();
+    const sn = h.match(/"lengthSeconds":"(\d+)"/);
+    if (sn) sure_sn = Number(sn[1]);
+    const ac = h.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/);
+    if (ac) {
+      try {
+        aciklama = JSON.parse('"' + ac[1] + '"');
+      } catch {}
+    }
+  }
+  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url };
+}
+
+/** TikTok: kısa bağlantı asıl adrese çözülür; açıklama, hesap ve kapak karesi oEmbed'den. */
+async function gorTiktok(c) {
+  let asil = c.url;
+  if (!/\/video\/\d+|\/photo\/\d+/.test(asil)) {
+    // vm./vt.tiktok.com ve tiktok.com/t/ kısa bağlantıları: yönlendirme zinciri elle izlenir (gövde indirilmez).
+    for (let i = 0; i < 4; i++) {
+      const r = await gorGetir(asil, { yonlen: "manual", enCok: 1, sure: 8000 });
+      if (!r.konum) break;
+      asil = new URL(r.konum, asil).href;
+      if (/\/video\/\d+|\/photo\/\d+/.test(asil)) break;
+    }
+  }
+  const temiz = asil.split("?")[0];
+  const o = await gorGetir("https://www.tiktok.com/oembed?url=" + encodeURIComponent(temiz), { kabul: "application/json", enCok: 200_000 });
+  if (!o.ok) return { ok: false, kod: o.durum === 404 || o.durum === 400 ? "gizli" : "okunamadi", durum: o.durum, url: temiz };
+  let j = {};
+  try {
+    j = JSON.parse(o.yazi());
+  } catch {
+    return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz };
+  }
+  const metin = htmlCoz(String(j.title || "")).trim().slice(0, 4000);
+  return {
+    ok: true,
+    url: temiz,
+    ad: metin.slice(0, 120),
+    yazar: j.author_unique_id ? "@" + desenKes(j.author_unique_id, 40) : desenKes(j.author_name, 60),
+    aciklama: metin,
+    gorsel: await gorselVeri(j.thumbnail_url),
+  };
+}
+
+/** Instagram: gönderinin gömme sayfasından açıklama, hesap ve görsel (giriş istemeyen herkese açık sayfa). */
+async function gorInstagram(c) {
+  const r = await gorGetir(`https://www.instagram.com/p/${c.kod}/embed/captioned/`, { enCok: 2_000_000 });
+  if (!r.ok) return { ok: false, kod: r.durum === 404 ? "gizli" : "okunamadi", durum: r.durum, url: c.url };
+  const h = r.yazi();
+  let yazar = "";
+  let metin = "";
+  const kutu = (h.match(/<div class="Caption">([\s\S]*?)<div class="CaptionComments">/) || h.match(/<div class="Caption">([\s\S]*?)<\/div>/) || [])[1];
+  if (kutu) {
+    yazar = htmlYazi((kutu.match(/<a class="CaptionUsername"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "");
+    metin = htmlYazi(kutu.replace(/<a class="CaptionUsername"[^>]*>[\s\S]*?<\/a>/, ""));
+  }
+  if (!metin) {
+    // Gömme sayfasının içindeki veri: "edge_media_to_caption" ... "text":"..."
+    const m = h.match(/edge_media_to_caption\\?"\s*:\s*\{\\?"edges\\?"\s*:\s*\[\{\\?"node\\?"\s*:\s*\{\\?"text\\?"\s*:\s*\\?"((?:[^"\\]|\\.)*?)\\?"\}/);
+    if (m) {
+      try {
+        metin = JSON.parse('"' + m[1].replace(/\\\\/g, "\\") + '"');
+      } catch {}
+    }
+  }
+  if (!yazar) yazar = htmlYazi((h.match(/<span class="UsernameText">([\s\S]*?)<\/span>/) || [])[1] || "");
+  const gorselAdr = htmlCoz((h.match(/<img[^>]+class="EmbeddedMediaImage"[^>]*src="([^"]+)"/) || h.match(/<img[^>]+src="([^"]+)"[^>]+class="EmbeddedMediaImage"/) || [])[1] || "");
+  metin = String(metin || "").trim().slice(0, 4000);
+  if (!metin && !gorselAdr) return { ok: false, kod: "okunamadi", durum: r.durum, url: c.url };
+  return { ok: true, url: c.url, ad: desenKes(metin, 120), yazar: yazar ? "@" + desenKes(yazar.replace(/^@/, ""), 40) : "", aciklama: metin, gorsel: await gorselVeri(gorselAdr) };
+}
+
+/** schema.org Recipe nesnesi (JSON-LD; @graph ya da mainEntity içinde de olabilir). */
+function jsonLdTarif(html) {
+  const bul = (x, d = 0) => {
+    if (!x || typeof x !== "object" || d > 6) return null;
+    if (Array.isArray(x)) {
+      for (const y of x) {
+        const b = bul(y, d + 1);
+        if (b) return b;
+      }
+      return null;
+    }
+    if ([].concat(x["@type"] || []).some((t) => String(t).toLowerCase() === "recipe")) return x;
+    return bul(x["@graph"], d + 1) || bul(x.mainEntity, d + 1) || null;
+  };
+  for (const m of String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const t = bul(JSON.parse(m[1].trim()));
+      if (t) return t;
+    } catch {}
+  }
+  return null;
+}
+
+function jsonLdOzet(t) {
+  const yazi = (x) => (typeof x === "string" ? htmlYazi(x) : x && typeof x === "object" ? htmlYazi(x.text || x.name || "") : "");
+  const adimlar = [];
+  const gez = (x, d = 0) => {
+    if (!x || d > 5) return;
+    if (Array.isArray(x)) return x.forEach((y) => gez(y, d + 1));
+    if (typeof x === "string") return void adimlar.push(htmlYazi(x));
+    if (x.itemListElement) {
+      if (x.name) adimlar.push("[" + htmlYazi(x.name) + "]");
+      return gez(x.itemListElement, d + 1);
+    }
+    const y = yazi(x);
+    if (y) adimlar.push(y);
+  };
+  gez(t.recipeInstructions);
+  const yazar = [].concat(t.author || []).map((a) => (typeof a === "string" ? a : a?.name)).filter(Boolean)[0];
+  return {
+    ad: desenKes(yazi(t.name), 120),
+    yazar: desenKes(yazar, 60),
+    metin: [
+      "Tarifin adı: " + yazi(t.name),
+      t.description ? "Açıklama: " + yazi(t.description).slice(0, 500) : "",
+      t.recipeYield ? "Porsiyon: " + [].concat(t.recipeYield).map(String).join(", ") : "",
+      t.totalTime ? "Toplam süre: " + t.totalTime : "",
+      t.prepTime ? "Hazırlık: " + t.prepTime : "",
+      t.cookTime ? "Pişirme: " + t.cookTime : "",
+      "Malzemeler:\n" + [].concat(t.recipeIngredient || t.ingredients || []).map((m) => "- " + yazi(m)).join("\n"),
+      "Yapılışı:\n" + adimlar.map((a, i) => `${i + 1}. ${a}`).join("\n"),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .slice(0, 14000),
+  };
+}
+
+/** Tarif sitesi: önce sayfadaki tarif verisi, yoksa sayfanın okunur yazısı. */
+async function gorWeb(c) {
+  const r = await gorGetir(c.url, { enCok: 3_000_000 });
+  if (!r.ok) return { ok: false, kod: r.durum === 404 || r.durum === 410 ? "gizli" : "okunamadi", durum: r.durum, url: c.url };
+  if (!/html|xml|text\/plain/i.test(r.tip)) return { ok: false, kod: "okunamadi", durum: 415, url: c.url };
+  const h = r.yazi();
+  const site = metaOku(h, "og:site_name") || new URL(r.url).hostname.replace(/^www\./, "");
+  const ld = jsonLdTarif(h);
+  if (ld) {
+    const o = jsonLdOzet(ld);
+    return { ok: true, url: r.url, ad: o.ad || metaOku(h, "og:title"), yazar: o.yazar || site, aciklama: "Site: " + site + "\n" + o.metin, veri: true };
+  }
+  const baslik = metaOku(h, "og:title") || htmlYazi((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "");
+  const govde = (h.match(/<article\b[\s\S]*?<\/article>/i) || h.match(/<main\b[\s\S]*?<\/main>/i) || h.match(/<body\b[\s\S]*<\/body>/i) || [h])[0];
+  const yazi = htmlYazi(govde);
+  if (yazi.length < 200) return { ok: false, kod: "okunamadi", durum: r.durum, url: c.url };
+  return { ok: true, url: r.url, ad: desenKes(baslik, 120), yazar: site, aciklama: "Site: " + site + "\nSayfa başlığı: " + baslik + "\n\n" + yazi.slice(0, 14000) };
+}
+
+/** Modelden tarif: kaynak türüne göre talimat, şemalı JSON. */
+async function gorModel(anahtar, model, tur, dil, icerik) {
+  const t0 = Date.now();
+  let r, j;
+  try {
+    r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: GOR_TALIMAT + "\n\nKAYNAK: " + GOR_KAYNAK[tur] + yanitDili(dil) },
+          { role: "user", content: icerik },
+        ],
+        response_format: { type: "json_schema", json_schema: { name: "tarif", strict: true, schema: GOR_SEMA } },
+        reasoning: { effort: "low" },
+        max_tokens: 12000,
+        usage: { include: true },
+      }),
+    });
+    j = await r.json().catch(() => ({}));
+  } catch (e) {
+    r = null;
+    j = { error: { message: String(e) } };
+  }
+  let v = null;
+  try {
+    const s = String(j?.choices?.[0]?.message?.content || "");
+    v = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1) || "null");
+  } catch {}
+  return { http: r ? r.status : 0, iyi: !!(r && r.ok && v), v, maliyet: sayiMi(j?.usage?.cost), girdi: j?.usage?.prompt_tokens, ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) };
+}
+
+function gorTemizle(v, tur) {
+  if (!v || v.tarif_var !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || (tur === "yemek" ? "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?" : "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?") };
+  const s = dolapTarifTemizle(v);
+  if (!s.ok) return { ok: false, neden: "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?" };
+  const kisi = Math.round(Number(v.kisi));
+  const tarif = {
+    ...s.tarif,
+    kisi: kisi >= 1 && kisi <= 12 ? kisi : 2,
+    alerjen: [...new Set((Array.isArray(v.alerjen) ? v.alerjen : []).filter((a) => GOR_ALERJEN.includes(a)))],
+    diyet: [...new Set((Array.isArray(v.diyet) ? v.diyet : []).filter((a) => a === "vejetaryen" || a === "vegan"))],
+  };
+  if (tarif.diyet.includes("vegan") && !tarif.diyet.includes("vejetaryen")) tarif.diyet.unshift("vejetaryen");
+  for (const k of ["alerjen", "diyet", "guvenlik"]) if (!tarif[k].length) delete tarif[k];
+  return { ok: true, tarif, belirsiz: (Array.isArray(v.belirsiz) ? v.belirsiz : []).slice(0, 5).map((b) => desenKes(b, 180)).filter(Boolean) };
+}
+
+const GOR_HATA = {
+  gizli: "Bu gönderi açılamadı; gizli ya da kaldırılmış olabilir. Herkese açık bir bağlantı dener misin?",
+  okunamadi: "Bu bağlantıyı okuyamadım. Gönderinin açıklamasını kopyalayıp aşağıya yapıştırır ya da ekran görüntüsünü tarif fotoğrafı olarak ekler misin?",
+};
+
+/**
+ * Kaynağı okur ve modelden tarif ister. Hak ve sayaçlar burada değil, istekte sayılır; öz test de bunu çağırır.
+ * k: { baglanti?, metin?, gorseller?, tur: "baglanti" | "yemek" }
+ */
+async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
+  const kayit = { tur: k.tur };
+  let kaynak = null;
+  let icerik = null;
+  let tur;
+  if (k.tur === "yemek") {
+    tur = "yemek";
+    kaynak = { tur: "yemek" };
+    icerik = [{ type: "text", text: "Yemeğin fotoğrafı:" + (k.metin ? "\nKullanıcının notu: " + k.metin : "") }, ...k.gorseller.map((url) => ({ type: "image_url", image_url: { url } }))];
+  } else {
+    // Bağlantı ve yapıştırılan yazı birlikte okunur: bağlantı yazının içinde de olabilir, kalan yazı ek açıklamadır.
+    const ayir = gorBaglantiAyir([k.baglanti || "", k.metin || ""].join("\n"));
+    const ekMetin = ayir.metin.slice(0, 6000);
+    const c = ayir.url ? gorBaglantiCoz(ayir.url) : null;
+    if (ayir.url && (!c || c.hata)) return { ok: false, kod: "baglanti", neden: "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?", kayit };
+    if (!c) {
+      // Yalnız yazı yapıştırılmış (bağlantısız açıklama ya da tarif).
+      const metin = ekMetin;
+      if (metin.replace(/\s/g, "").length < 20) return { ok: false, kod: "bos", neden: "Bir bağlantı ya da tarif yazısı yapıştır.", kayit };
+      tur = "metin";
+      kaynak = { tur: "metin" };
+      icerik = [{ type: "text", text: "Kullanıcının yapıştırdığı yazı:\n" + metin }];
+    } else {
+      tur = c.platform;
+      kayit.platform = c.platform;
+      const o = c.platform === "youtube" ? await gorYoutube(c) : c.platform === "tiktok" ? await gorTiktok(c) : c.platform === "instagram" ? await gorInstagram(c) : await gorWeb(c);
+      kayit.kaynak_durum = o.durum ?? 200;
+      if (!o.ok && !ekMetin) return { ok: false, kod: o.kod, neden: GOR_HATA[o.kod] || GOR_HATA.okunamadi, kayit };
+      if (o.ok && c.platform === "youtube" && o.sure_sn && o.sure_sn > ayar.gor_video_max_sn) return { ok: false, kod: "uzun", neden: "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?", kayit: { ...kayit, sure_sn: o.sure_sn } };
+      kaynak = { tur: c.platform, url: (o.ok && o.url) || c.url, ...(o.ok && o.ad ? { ad: o.ad } : {}), ...(o.ok && o.yazar ? { yazar: o.yazar } : {}) };
+      kayit.sure_sn = o.sure_sn;
+      kayit.aciklama_n = o.ok ? (o.aciklama || "").length : 0;
+      kayit.gorsel = !!(o.ok && o.gorsel);
+      kayit.veri = o.veri || undefined;
+      const satirlar = [
+        `${GOR_PLATFORM[c.platform]} kaynağı.`,
+        o.ok && o.ad && c.platform !== "tiktok" && c.platform !== "instagram" ? "Başlık: " + o.ad : "",
+        o.ok && o.yazar ? "Hesap ya da site: " + o.yazar : "",
+        o.ok && o.aciklama ? (c.platform === "web" ? o.aciklama : "Açıklama:\n" + o.aciklama) : "",
+        ekMetin ? "Kullanıcının yapıştırdığı açıklama:\n" + ekMetin : "",
+      ].filter(Boolean);
+      icerik = [{ type: "text", text: satirlar.join("\n") }];
+      if (o.ok && o.video) icerik.push({ type: "video_url", video_url: { url: o.video } });
+      if (o.ok && o.gorsel) icerik.push({ type: "image_url", image_url: { url: o.gorsel } });
+      if (!o.ok) tur = "metin";
+    }
+  }
+  if (modelYok) return { ok: true, kaynak, kayit, icerik: icerik.map((x) => (x.type === "text" ? { type: "text", text: x.text.slice(0, 600) } : { type: x.type })) };
+  const model = tur === "youtube" ? ayar.gor_video_model : ayar.gor_model;
+  const m = await gorModel(anahtar, model, tur, dil, icerik);
+  Object.assign(kayit, { model, http: m.http, maliyet: m.maliyet, girdi: m.girdi, ms: m.ms, hata: m.hata });
+  if (!m.iyi) return { ok: false, kod: "model", neden: "Tarif şu an çıkarılamadı. Biraz sonra tekrar dener misin?", kayit };
+  const s = gorTemizle(m.v, tur);
+  kayit.adim = s.ok ? s.tarif.adimlar.length : 0;
+  if (!s.ok) return { ok: false, kod: "tarif_yok", neden: s.neden, kayit };
+  return { ok: true, tarif: s.tarif, belirsiz: s.belirsiz, kaynak, kayit };
+}
+
+async function gorIstek(req, env, ctx, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
+  const tur = g.tur === "yemek" ? "yemek" : "baglanti";
+  const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
+  if (tur === "yemek" && (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000)))
+    return json({ ok: false, kod: "gorsel", neden: "Fotoğraf okunamadı. Başka bir fotoğraf seçer misin?" }, 400);
+  const baglanti = typeof g.baglanti === "string" ? g.baglanti.slice(0, 2000) : "";
+  const metin = typeof g.metin === "string" ? g.metin.slice(0, 8000) : "";
+  if (tur === "baglanti" && !baglanti.trim() && metin.replace(/\s/g, "").length < 20) return json({ ok: false, kod: "bos", neden: "Bir bağlantı ya da tarif yazısı yapıştır." }, 400);
+  if (tur === "baglanti") {
+    // Bozuk ya da gönderiye gitmeyen bağlantı hak ve sayaçlardan düşmeden geri çevrilir.
+    const ayir = gorBaglantiAyir([baglanti, metin].join("\n"));
+    const c = ayir.url ? gorBaglantiCoz(ayir.url) : null;
+    if (ayir.url && (!c || c.hata)) return json({ ok: false, kod: "baglanti", neden: "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?" }, 400);
+  }
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const d = await m.cihazDurumu(cihaz);
+  const hak = await desenHakki(env, ayar, cihaz, d.plan);
+  if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
+  if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
+  // Her deneme modele (ya da kaynağa) maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır (tarif okumayla ortak).
+  const gn = gun();
+  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
+  const sayaclar = [artir("toplam"), artir("c:" + cihaz)];
+  if (d.plan === "ucretsiz") sayaclar.push(artir("ip:" + (await ipKimligi(req, env))));
+  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
+  if (toplamN > ayar.desen_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
+  if (cihazN > ayar.desen_cihaz_gunluk) return json({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene.", hak }, 429);
+  if (agN > ayar.desen_ag_gunluk) return json({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
+  const dil = dilKodu(g.dil);
+  const s = await gorCalis(ayar, anahtar, { tur, baglanti, metin, gorseller }, dil);
+  ctx.waitUntil(kaydet(env, "gor", { cihaz: cihaz.slice(0, 8), ok: s.ok, kod: s.ok ? undefined : s.kod, ...s.kayit }));
+  if (!s.ok) return json({ ok: false, kod: s.kod, neden: s.neden, hak });
+  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
+  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
+  const tarif = { ...s.tarif, gor: s.kaynak.tur, kaynak: s.kaynak, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
+  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri, tur) VALUES (?, ?, ?, ?, 'gor')").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
+  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif }, belirsiz: s.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
+}
+
+// ---------- dolabı fotoğrafla ----------
+// Buzdolabı, kiler ya da tezgâh fotoğrafından (en çok 3) görünen malzemeler. Fotoğraf saklanmaz, yalnız modele gider;
+// liste uygulamaya döner, uygulama Dolap'a yazar. Sayaçlar Dolap'la ortaktır.
+const DOLAP_FOTO_SEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["malzemeler", "neden"],
+  properties: {
+    malzemeler: { type: "array", items: { type: "object", additionalProperties: false, required: ["ad", "emin"], properties: { ad: { type: "string" }, emin: { type: "boolean" } } } },
+    neden: { type: "string" },
+  },
+};
+const DOLAP_FOTO_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı buzdolabının, kilerinin, dolabının ya da tezgâhının fotoğrafını gönderdi. Yemek yapmakta kullanılabilecek, fotoğrafta görünen malzemeleri listele.
+
+Kurallar:
+- Malzemenin genel adını yaz, marka yazma: "yumurta", "domates", "kaşar peyniri", "tavuk göğsü", "yoğurt", "salça". Küçük harfle ve tekil yaz ("domatesler" değil "domates").
+- Yalnız gördüğünü yaz. Kapalı kutu, kavanoz ya da poşetin içinde ne olduğu anlaşılmıyorsa yazma. Büyük olasılıkla doğru ama emin olmadığın malzemede emin false olsun.
+- Su, gazlı içecek, ilaç, temizlik ürünü ve yemek olmayan şeyleri yazma; süt ve meyve suyu gibi yemekte kullanılabilenleri yaz.
+- En çok 30 malzeme; aynı şeyi iki kez yazma.
+- Fotoğrafta yiyecek görünmüyorsa malzemeler boş liste olsun ve "neden" alanına kısa, nazik bir cümle yaz (ör. "Fotoğrafta yiyecek göremedim."); değilse neden boş.`;
+
+async function dolapFotoIstek(req, env, ctx, url) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
+  const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
+  if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
+    return json({ ok: false, kod: "gorsel", neden: "Fotoğraf okunamadı. Başka bir fotoğraf seçer misin?" }, 400);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  if (!ayar.dolap_acik) return json({ ok: false, kod: "kapali", neden: "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin." }, 403);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin." }, 503);
+  const d = await m.cihazDurumu(cihaz);
+  const gn = gun();
+  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
+  const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
+  if (d.plan === "ucretsiz") sayaclar.push(artir("dolap:ip:" + (await ipKimligi(req, env))));
+  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
+  if (toplamN > ayar.dolap_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
+  if (cihazN > ayar.dolap_cihaz_gunluk || agN > ayar.dolap_ag_gunluk) return json({ ok: false, kod: "tavan", neden: "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin." }, 429);
+  const dil = dilKodu(g.dil);
+  const t0 = Date.now();
+  let r, j;
+  try {
+    r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
+      body: JSON.stringify({
+        model: ayar.dolap_model,
+        messages: [
+          { role: "system", content: DOLAP_FOTO_TALIMAT + yanitDili(dil) },
+          { role: "user", content: [{ type: "text", text: "Dolabın fotoğrafı:" }, ...gorseller.map((u) => ({ type: "image_url", image_url: { url: u } }))] },
+        ],
+        response_format: { type: "json_schema", json_schema: { name: "dolap_foto", strict: true, schema: DOLAP_FOTO_SEMA } },
+        reasoning: { effort: "low" },
+        max_tokens: 3000,
+        usage: { include: true },
+      }),
+    });
+    j = await r.json().catch(() => ({}));
+  } catch (e) {
+    r = null;
+    j = { error: { message: String(e) } };
+  }
+  let v = null;
+  try {
+    const s = String(j?.choices?.[0]?.message?.content || "");
+    v = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1) || "null");
+  } catch {}
+  const gorulen = new Set();
+  const malzemeler = (Array.isArray(v?.malzemeler) ? v.malzemeler : [])
+    .map((x) => ({ ad: desenKes(String(x?.ad || "").replace(/[\u0000-\u001f<>{}\[\]`"]/g, " "), 40), emin: x?.emin !== false }))
+    .filter((x) => x.ad && !gorulen.has(x.ad.toLocaleLowerCase("tr")) && gorulen.add(x.ad.toLocaleLowerCase("tr")))
+    .slice(0, 30);
+  ctx.waitUntil(kaydet(env, "dolap", { tur: "foto", cihaz: cihaz.slice(0, 8), ok: malzemeler.length > 0, http: r ? r.status : 0, n: malzemeler.length, foto: gorseller.length, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
+  if (!r || !r.ok || !v) return json({ ok: false, kod: "model", neden: "Şef şu an fotoğrafa bakamadı. Biraz sonra tekrar dener misin?" });
+  if (!malzemeler.length) return json({ ok: false, kod: "bos", neden: desenKes(v.neden, 160) || "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?" });
+  return json({ ok: true, malzemeler });
+}
+
+/** Öz test: bağlantıyı Worker'ın içinden okur (modelYok: true ise yalnız kaynak), modelden tarif ister; kayıt saklanmaz. */
+async function gorTest(env, istek) {
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const anahtar = istek.model === false ? null : await m.anahtar();
+  if (istek.model !== false && !anahtar) return { ok: false, hata: "anahtar yok" };
+  const s = await gorCalis(ayar, anahtar, { tur: istek.tur === "yemek" ? "yemek" : "baglanti", baglanti: String(istek.baglanti || ""), metin: String(istek.metin || ""), gorseller: [] }, dilKodu(istek.dil), istek.model === false);
+  return {
+    baglanti: String(istek.baglanti || "").slice(0, 120),
+    ok: s.ok,
+    kod: s.kod,
+    neden: s.neden,
+    kaynak: s.kaynak,
+    kayit: s.kayit,
+    icerik: s.icerik,
+    tarif: s.tarif ? { baslik: s.tarif.baslik, alt: s.tarif.alt, kisi: s.tarif.kisi, raf: s.tarif.raf, malzeme: s.tarif.malzemeler.slice(0, 8).map((x) => [x.miktar, x.birim, x.ad].filter(Boolean).join(" ")), adimlar: s.tarif.adimlar.map((a) => a.baslik), alerjen: s.tarif.alerjen, diyet: s.tarif.diyet } : undefined,
+    belirsiz: s.belirsiz,
+  };
 }
 
 // ---------- abonelik: RevenueCat ----------
@@ -3105,7 +3722,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

@@ -74,6 +74,27 @@ const DOLAP_TARIF = {
   ],
   guvenlik: [],
 };
+// Gördüğünü pişir (şema "tarif"): yazıda "TARIFYOK" geçerse tarif yok; dolabı fotoğrafla (şema "dolap_foto").
+const GOR = {
+  tarif_var: true, neden: "", baslik: "Fırında feta makarna", alt: "Videodaki viral tarif, 2 kişilik", raf: "viral", seviye: "Çırak", kisi: 2, sure_dk: 35, aktif_dk: 10,
+  malzemeler: [
+    { ad: "beyaz peynir", miktar: 200, birim: "gram", not: "blok", yan: false },
+    { ad: "çeri domates", miktar: 400, birim: "gram", not: "", yan: false },
+    { ad: "makarna", miktar: 250, birim: "gram", not: "kısa", yan: false },
+    { ad: "sarımsak", miktar: 2, birim: "diş", not: "ezilmiş", yan: false },
+    { ad: "zeytinyağı", miktar: 3, birim: "yemek kaşığı", not: "", yan: false },
+    { ad: "fesleğen", miktar: 0, birim: "", not: "süs için", yan: true },
+  ],
+  adimlar: [
+    { baslik: "Fırını ısıt", anlatim: "Fırını 200 °C'ye ısıt.", kontrol: "Fırın ısındı mı?", hedef: "200 °C", bekle_dk: 0 },
+    { baslik: "Tepsiyi hazırla", anlatim: "Domatesleri tepsiye diz, peyniri ortaya koy, zeytinyağı gezdir.", kontrol: "Peynir ortada mı?", hedef: "", bekle_dk: 0 },
+    { baslik: "Fırınla", anlatim: "Tepsiyi 30 dakika fırınla.", kontrol: "Domatesler patladı mı?", hedef: "yumuşak peynir", bekle_dk: 30 },
+    { baslik: "Karıştır ve servis et", anlatim: "Haşlanmış makarnayı ekle, sarımsakla karıştır.", kontrol: "Sos makarnayı sardı mı?", hedef: "kremamsı", bekle_dk: 0 },
+  ],
+  guvenlik: ["Fırın tepsisi çok sıcak olur."], alerjen: ["süt", "gluten"], diyet: ["vejetaryen"], belirsiz: ["Makarna miktarı videoda söylenmiyor; 250 gram verdim."],
+};
+const DOLAP_FOTO = { malzemeler: [{ ad: "yumurta", emin: true }, { ad: "domates", emin: true }, { ad: "kaşar peyniri", emin: true }, { ad: "yoğurt", emin: true }, { ad: "maydanoz", emin: false }], neden: "" };
+
 function desenOku(req, res) {
   let govde = "";
   req.on("data", (c) => (govde += c));
@@ -85,7 +106,10 @@ function desenOku(req, res) {
     log("desen", "model=" + x.model, "sema=" + (x.response_format?.json_schema?.name || "yok"), "resim=" + resimler.map((n) => Math.round(n * 0.75 / 1024) + "KB").join(","));
     const sema = x.response_format?.json_schema?.name;
     const yok = !resimler.length || Math.max(...resimler) < 30000;
-    const icerik = sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    const yazi = (Array.isArray(parcalar) ? parcalar : [{ text: String(parcalar || "") }]).map((c) => c.text || "").join(" ");
+    if (sema === "tarif") log("gor", "model=" + x.model, "video=" + (Array.isArray(parcalar) ? parcalar.some((c) => c.type === "video_url") : false), "resim=" + resimler.length, JSON.stringify(yazi.slice(0, 120)));
+    if (sema === "dolap_foto") log("dolap-foto", "resim=" + resimler.length);
+    const icerik = sema === "tarif" ? (/TARIFYOK/.test(yazi) || (resimler.length && Math.max(...resimler) < 30000) ? { ...GOR, tarif_var: false, neden: "Burada bir tarif bulamadım.", adimlar: [], malzemeler: [], belirsiz: [] } : GOR) : sema === "dolap_foto" ? (resimler.length && Math.max(...resimler) < 30000 ? { malzemeler: [], neden: "Fotoğrafta yiyecek göremedim." } : DOLAP_FOTO) : sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
     if (sema?.startsWith("dolap")) log("dolap-istek", (x.messages || [])[1]?.content || "");
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });
