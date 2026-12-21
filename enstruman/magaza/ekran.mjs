@@ -94,7 +94,7 @@ const durum = (dil, ad, ek = {}) => {
     cihaz: `magaza-${ad}-${Date.now()}`, ayar: { dil, kulaklik: false, kamera: "user", metronom: 0.8, gorunum: "acik" },
     enstrumanlar: ["gitar", "piyano", "baglama"], secili: "gitar", karsilandi: true, son_ders: "gitar-2",
     ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-2": { tamam: [0, 1], adim: 2 } },
-    gunler, sure: { [gunler[4]]: 7 * 60 + 12 }, yas: simdi, onay_surum: 2, ...ek,
+    gunler, sure: { [gunler[4]]: 7 * 60 + 12 }, yas: simdi, onay_surum: 3, ...ek,
   };
 };
 

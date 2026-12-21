@@ -482,10 +482,6 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
-   "k": "Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera karelerin hocaya gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
-   "n": "ekran: ekranlar/Ders.svelte"
-  },
-  {
    "k": "Canlı hoca bu enstrümanın tarihini, sesini ve nasıl çalındığını anlatır; sorularını yanıtlar.",
    "n": "ekran: ekranlar/Calis.svelte"
   },
@@ -520,6 +516,10 @@
   {
    "k": "Canlı hoca sürenin son 30 saniyesi.",
    "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.",
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Canlı hocanla daha çok çal",
@@ -767,7 +767,7 @@
   },
   {
    "k": "Ek dakika al",
-   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "Ek dakika paketleri",
@@ -867,7 +867,7 @@
   },
   {
    "k": "Gizlilik politikası",
-   "n": "ekran: ekranlar/Hesap.svelte"
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "Grup ve sahne",
@@ -1395,7 +1395,7 @@
   },
   {
    "k": "Plan seç",
-   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Ders.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Planlar yükleniyor…",

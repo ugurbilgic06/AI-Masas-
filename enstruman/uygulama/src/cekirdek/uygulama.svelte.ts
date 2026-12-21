@@ -16,8 +16,11 @@ import { disAc } from "./platform";
 import yedekEnstruman from "../../../web/enstrumanlar.json";
 import yedekDers from "../../../web/dersler.json";
 
-/** Canlı hoca onay metninin sürümü. 2: 18 yaş sınırı ve Google'ın 55 günlük saklaması (21 Ara 2026). */
-export const ONAY_SURUMU = 2;
+/**
+ * Canlı hoca onay metninin sürümü (artınca yeniden sorulur). 2: 18 yaş sınırı ve Google'ın 55 günlük saklaması;
+ * 3: ses ve görüntünün gittiği yerler adıyla (OpenRouter ve Google, yurt dışı) ve gizlilik politikası bağlantısı (21 Ara 2026).
+ */
+export const ONAY_SURUMU = 3;
 
 export type Ekran =
   | { ad: "karsilama" }

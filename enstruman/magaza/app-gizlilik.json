@@ -1,0 +1,13 @@
+{
+  "_not": "Müzik Hocam App Store 'App Privacy' yanıtları ve iOS PrivacyInfo.xcprivacy için tek kaynak. 21 Ara 2026'da App Store Connect'e kaydedilen yanıtlarla aynı (henüz yayınlanmadı; yayını ayrı kart ister). Değişirse mağazadaki yanıt ve PrivacyInfo.xcprivacy de değişmeli (uygulama/test/gizlilik-bildirimi.test.ts denetler). 'Bağlı' evet: cihaz kimliği, ders kaydı, satın alma ve bildirim notu sunucuda cihaz kimliğiyle durur; görüntü ve ses saklanmaz ama aynı oturumda gider ve Google 55 güne kadar tutabilir (temkinli seçim). IP adresi saklanmaz (tuzlu özeti 2 gün günlük sayaçta). Ad, e-posta, telefon, kesin konum, reklam kimliği yok. RevenueCat'in kendi bildirim dosyasına dokunulmaz.",
+  "izleme": false,
+  "turler": [
+    { "apple": "Audio Data", "anahtar": "AudioData", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Yalnız canlı derste, hocayla konuşurken; alıştırma sesi telefondan çıkmaz" },
+    { "apple": "Photos or Videos", "anahtar": "PhotosorVideos", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Canlı derste birkaç saniyede bir kamera karesi" },
+    { "apple": "Other User Content", "anahtar": "OtherUserContent", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "ProductPersonalization"], "not": "Hocanın telefonda duran notları her derste gider; 'Hocayı bildir' notu cihaz kimliğiyle 30 gün" },
+    { "apple": "Coarse Location", "anahtar": "CoarseLocation", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "IP'den çıkan ülke, abonelik dakikasını seçmek için o anda; mağaza ülkesi satın alma kaydında" },
+    { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Abonelik ve ek dakika olayları (RevenueCat)" },
+    { "apple": "Device ID", "anahtar": "DeviceID", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Uygulamanın ürettiği rastgele cihaz kimliği" },
+    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Ders kayıtları (süre, enstrüman, ders); günlük açılış sayacı (kimliksiz: platform ve ilk açılış, gün başına toplam)" }
+  ]
+}

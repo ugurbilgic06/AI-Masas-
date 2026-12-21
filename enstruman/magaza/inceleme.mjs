@@ -1,5 +1,6 @@
 // Müzik Hocam satın alma inceleme görselleri: App Store Connect'te her ürünün "Review Screenshot" alanı için, o ürün
-// seçiliyken abonelik ekranı (İngilizce, ABD fiyatları). Yerel deneme düzeni açık olmalı (enstruman/deneme/baslat.sh).
+// seçiliyken abonelik ekranı (İngilizce, ABD fiyatları), 1290×2796 (App Store ekran görüntüsü ölçüsü). Yerel deneme
+// düzeni açık olmalı (enstruman/deneme/baslat.sh).
 // Mağaza burada taklittir: Capacitor ve Purchases yerine ürünleri ABD fiyatıyla veren küçük bir nesne konur, /api/durum
 // yanıtında satış açık gösterilir. Gerçek sunucuda ve uygulamada satış bu betikle açılmaz.
 // Çalıştırma: NODE_PATH=$(npm root -g) node enstruman/magaza/inceleme.mjs  → magaza/gorseller-en/inceleme-<ürün>.jpg
@@ -51,7 +52,7 @@ for (const e of EKRANLAR) {
   const gercek = await (await fetch(`${ADRES}api/durum?cihaz=${cihaz}`)).json();
   if (!gercek.ok) throw new Error(`durum alınamadı: ${JSON.stringify(gercek)}`);
   const durum = { ...gercek, satis: true, rc: { ios: "taklit", android: "" }, planlar, paketler, paket_sn: 0, ...(e.ek ? { kalan_sn: 0, taban_kalan_sn: 0 } : {}) };
-  const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: "en-US" });
+  const ctx = await tarayici.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, locale: "en-US" });
   await ctx.addInitScript(({ teklifler, kayit }) => {
     if (!localStorage.getItem("enstruman")) localStorage.setItem("enstruman", JSON.stringify(kayit));
     const tamam = async () => ({ customerInfo: { entitlements: { active: {} }, managementURL: null } });
@@ -64,7 +65,7 @@ for (const e of EKRANLAR) {
     teklifler: TEKLIFLER,
     kayit: {
       cihaz, ayar: { dil: "en", kulaklik: false, kamera: "user", metronom: 0.8, gorunum: "acik" },
-      enstrumanlar: ["gitar"], secili: "gitar", karsilandi: true, son_ders: "gitar-1", ilerleme: {}, gunler: [], sure: {}, yas: Date.now(), onay_surum: 2,
+      enstrumanlar: ["gitar"], secili: "gitar", karsilandi: true, son_ders: "gitar-1", ilerleme: {}, gunler: [], sure: {}, yas: Date.now(), onay_surum: 3,
     },
   });
   const p = await ctx.newPage();

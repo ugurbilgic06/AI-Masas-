@@ -10,7 +10,9 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enst
 - Kullanım koşulları: https://enstruman.vardan.systems/kosullar (TR), https://enstruman.vardan.systems/terms (EN)
 - Yaş derecesi: 18+ (canlı hoca Google Gemini API ile çalışır; Gemini ek şartları 18 yaş altını yasaklar). Kumar, şiddet, cinsellik yok. Kullanıcıların birbirine yazdığı içerik yok.
 - Kategori: Eğitim (birincil), Müzik (ikincil).
-- Ülkeler: Çin ve Google Gemini API'nin desteklemediği yerler kapalı (Mirac 21 Ara 17.11 ve 20.35 UTC kartları): Hong Kong, Makao, Rusya, Belarus, Myanmar, Afganistan, İran, Küba ve Play'deki "Rest of world". Kaynak: ai.google.dev/available_regions; Gemini API şartları uygulamayı yalnız bu listedeki yerlerde sunmaya izin veriyor.
+- Ülkeler: Çin ve Google Gemini API'nin desteklemediği yerler kapalı (Mirac 21 Ara 17.11 ve 20.35 UTC kartları). Kaynak: ai.google.dev/available_regions; Gemini API şartları uygulamayı yalnız bu listedeki yerlerde sunmaya izin veriyor.
+  - App Store: 168 yer açık. Kapalı: Çin, Hong Kong, Makao, Rusya, Belarus, Myanmar, Afganistan (İran ve Küba Apple'ın listesinde yok). Uygulama ve beş ürün aynı listeyi kullanır.
+  - Play: 169 yer açık. Kapalı: aynı yerler, İran, Küba ve "Rest of World". Afganistan Play'de yalnız "Rest of World" içinde kapatılabildiği için App Store'da açık olan 15 küçük yer de Play'de kapandı: Karadağ, Kosova, Madagaskar, Malavi, Moritanya, Esvatini, Brunei, Butan, Guyana, Barbados, St. Vincent ve Grenadinler, São Tomé ve Príncipe, Nauru, Anguilla, Montserrat.
 - Abonelik grubu: "Müzik Hocam" (enstruman_hoca_aylik, enstruman_usta_aylik, enstruman_hoca_yillik); tüketilebilir: enstruman_ek_10, enstruman_ek_30.
 
 ## Metinler (kaynak dosyalar)
@@ -23,7 +25,7 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği com.vardan.enst
 
 ## App Review notu (EN)
 
-No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with the live teacher" and confirm that you are 18 or older. Live lessons are free to try without a purchase: every new install normally gets 10 free live minutes, and 60 while the app is in review. In a live lesson the teacher first plays the example (the app plays it with a cursor on screen), then plays along with the student at a slower tempo, then listens while the student plays alone and corrects them. The teacher is a Google Gemini model reached through our server; audio and occasional camera frames are sent only during a live lesson and are not stored by us (Google may keep them for up to 55 days for abuse monitoring). The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. They only add live minutes; no feature is behind the paywall. Restore Purchases is in Settings and on the paywall. Terms of use and privacy policy are linked on the paywall and in the description.
+No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with the live teacher". A consent sheet names the services that receive your voice and camera frames (Google Gemini and OpenRouter), links the privacy policy and asks you to confirm that you are 18 or older. Live lessons are free to try without a purchase: every new install normally gets 10 free live minutes, and 60 while the app is in review. In a live lesson the teacher first plays the example (the app plays it with a cursor on screen), then plays along with the student at a slower tempo, then listens while the student plays alone and corrects them. The teacher is a Google Gemini model reached through our server and OpenRouter; audio and occasional camera frames are sent only during a live lesson and are not stored by us (Google may keep them for up to 55 days for abuse monitoring). The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. They only add live minutes; no feature is behind the paywall. Restore Purchases is in Settings and on the paywall. Terms of use and privacy policy are linked on the paywall and in the description.
 
 ## Google Play "App access" (EN)
 
@@ -35,10 +37,10 @@ Sunucu ayarı: gönderim onaylanınca yönetim işiyle `inceleme_bitis` ileri bi
 
 ## Veri gizliliği beyanı (App Privacy / Data safety), taslak
 
-Yayını ayrı kartla (App Privacy). Hepsi "uygulama işlevi" amaçlı, cihaz kimliğine bağlı, izleme yok, reklam yok, üçüncü taraf analitik yok.
+App Privacy'nin tek kaynağı `app-gizlilik.json`: App Store Connect'te kayıtlı yanıtlar, iOS PrivacyInfo.xcprivacy ve bu tablo aynıdır (test/gizlilik-bildirimi.test.ts denetler). Yayını ayrı kartla. Hepsi cihaz kimliğine bağlı, izleme yok, reklam yok, üçüncü taraf analitik yok.
 
 - Audio Data ve Photos or Videos: yalnız canlı derste, işleme için Google'a (Gemini) gider. Biz saklamayız; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. "Saklanmıyor" denmez.
-- Other User Content: "Hocayı bildir" ile gönderilen bildirim (sunucuda 30 gün).
+- Other User Content: hocanın telefonda duran notları (her derste gider, sunucuda saklanmaz; amaç ayrıca kişiselleştirme) ve "Hocayı bildir" ile gönderilen bildirim (sunucuda 30 gün).
 - Coarse Location: ağ adresinden ülke (bölgeye göre dakika ve kötüye kullanım sınırı için); kesin konum yok.
 - Purchase History: RevenueCat üzerinden abonelik ve ek dakika (hak kontrolü).
 - Device ID: rastgele kurulum kimliği (dakika hakkı); reklam kimliği yok.

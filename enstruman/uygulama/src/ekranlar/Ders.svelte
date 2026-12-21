@@ -5,9 +5,11 @@
   // düzeltir. "tanis-<enstrüman>" dersinde listede alıştırma yok: hoca desen ya da notalar verdikçe ekranda
   // "Hocanın alıştırması" açılır (derste de bir parçayı ayrıca göstermek için).
   import { onMount } from "svelte";
-  import { dil, t } from "../dil/dil";
+  import { dil, t, turkceMi } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { yasDenetle } from "../cekirdek/yas";
+  import { yasalAdres } from "../cekirdek/ortam";
+  import { disAc } from "../cekirdek/platform";
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
@@ -55,6 +57,8 @@
   let bitti = $state(false);
   let hoca = $state<CanliHoca | null>(null);
   let hocaNeden = $state<string | null>(null);
+  /** Canlı ders süre bittiği için mi durdu (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
+  let sureBitti = $state(false);
   let onayPaneli = $state(false);
   let takilirsan = $state(false);
   let video = $state<HTMLVideoElement>();
@@ -360,6 +364,7 @@
       return;
     }
     hocaNeden = null;
+    sureBitti = false;
     // ABD gibi mağazanın yaş güvencesi istediği yerlerde: 18 yaş altına canlı hoca kapalı (Google Gemini şartı).
     yasBekliyor = true;
     const yasK = await yasDenetle().finally(() => (yasBekliyor = false));
@@ -463,6 +468,7 @@
           hoca = null;
           metronom.durdur();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
+          sureBitti = kod === "kota" || kod === "ip_tavan";
           void ui.durumYenile();
         },
       },
@@ -503,7 +509,12 @@
       <CanliKatman {hoca} bind:video cagir={hocayiCagir} kapat={hocayiKapat} />
     {/if}
     {#if hocaNeden}
-      <p class="kart bilgi-kart" role="status">{hocaNeden}</p>
+      <div class="kart bilgi-kart" role="status">
+        <p>{hocaNeden}</p>
+        {#if sureBitti && ui.satisMumkun}
+          <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: ui.aboneMi })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Plan seç")}</button>
+        {/if}
+      </div>
     {/if}
 
     {#if tanis && e && !gecici}
@@ -735,7 +746,8 @@
         <span class="onay-simge" aria-hidden="true"><Simge ad="hoca" boyut={26} /></span>
         <span class="rozet yas">18+</span>
       </div>
-      <p>{t("Canlı hoca bir yapay zekâdır. Ders sırasında sesin ve kamera karelerin hocaya gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
+      <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
+      <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>{t("Gizlilik politikası")}</button>
       <p class="yas-satir"><b>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</b></p>
       <button type="button" class="dugme" onclick={yasOnayla}>{t("18 yaşından büyüğüm, kabul ediyorum")}</button>
       <button type="button" class="dugme ince" onclick={() => (onayPaneli = false)}>{t("Vazgeç")}</button>
@@ -763,6 +775,16 @@
     padding: 12px 14px;
     color: var(--ikincil);
     font-size: 15px;
+  }
+
+  .bilgi-kart .dugme {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .onay .bag {
+    justify-self: start;
+    margin: -6px 0 -4px;
   }
 
   .adimlar {
