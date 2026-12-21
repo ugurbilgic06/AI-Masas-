@@ -1162,13 +1162,15 @@
      "baslik": "Tahtayı sabitle",
      "anlatim": "Tahtanın altına nemli bir bez koy ki kaymasın. Bıçağın keskin olsun; kör bıçak kayar ve keser.",
      "kontrol": "Tahta sabit mi, kaymıyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "İkiye böl ve soy",
      "anlatim": "Soğanın sap ucunu kes, kök ucunu bırak. Kökten uca ikiye böl, kabuğunu soy.",
      "kontrol": "Kök ucu duruyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pençe tutuşu",
@@ -1181,20 +1183,23 @@
      "baslik": "Dikey kesikler",
      "anlatim": "Yarım soğanı düz yüzü altta olacak şekilde koy. Köke kadar ama kökü kesmeden ince dikey kesikler at.",
      "kontrol": "Kesikler eşit aralıklı mı, kök bütün mü?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Küp küp doğra",
      "anlatim": "Şimdi kesiklere dik olarak, uçtan köke doğru ince dilimle; küçük küpler düşecek. Köke gelince dur.",
      "kontrol": "Küpler aşağı yukarı aynı boyda mı?",
      "hedef": "eşit küpler",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sonucu göster",
      "anlatim": "Doğradığın soğanı kameraya yakın göster; şef boyutlarına baksın.",
      "kontrol": "Parçaların boyu eşit mi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6318,13 +6323,15 @@
      "anlatim": "Pirinci bol ılık suya bir tutam tuzla 20 dakika koy. Böylece taneler pişerken kırılmaz.",
      "kontrol": "Pirinç suyun içinde mi?",
      "hedef": "20 dk",
-     "bekle_dk": 20
+     "bekle_dk": 20,
+     "foto": true
     },
     {
      "baslik": "Yıka ve süz",
      "anlatim": "Suyu berraklaşana kadar 3-4 kez yıka, süzgeçte iyice süz.",
      "kontrol": "Son yıkama suyu berrak mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kavur",
@@ -6333,13 +6340,15 @@
      "bak": true,
      "kurtarma": [
       "Pirinç tencereye yapışıyorsa iyi süzülmemiştir; ateşi biraz kıs, karıştırmaya devam et."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Suyu ekle",
      "anlatim": "Sıcak suyu ve tuzu ekle; ölçü pirincin 1,5 katı. Bir kez karıştır, sonra dokunma. Kaynayınca ateşi en kısığa al, kapağı kapat.",
      "kontrol": "Su kaynadı mı, ateş en kısıkta mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Suyunu çektir",
@@ -6350,7 +6359,8 @@
      "bak": true,
      "kurtarma": [
       "Dipten yanık kokusu geliyorsa ocağı hemen kapat; üstteki pilavı kazımadan başka kaba al."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Demlendir",
@@ -6358,7 +6368,8 @@
      "kontrol": "Pilav tane tane mi? Kameraya göster.",
      "hedef": "15 dk",
      "bekle_dk": 15,
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -6421,7 +6432,8 @@
      "baslik": "Yumurtaları çırp",
      "anlatim": "Yumurtaları bir tutam tuzla çatalla 30-40 saniye, sarı ve beyaz tamamen birleşip tek renk olana kadar çırp. Köpürtme.",
      "kontrol": "Beyaz lifler kalmadı mı, tek renk mi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tavayı ısıt",
@@ -6430,20 +6442,23 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Karıştırarak pişir",
      "anlatim": "Yumurtayı dök. Spatulayla hızlı, küçük daireler çizerek karıştır, bir yandan tavayı salla. Minik, kremamsı pıhtılar oluşsun.",
      "kontrol": "Küçük, yumuşak pıhtılar oluştu mu, yüzey hâlâ ıslak mı?",
      "hedef": "30-45 sn",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Düzelt ve tuttur",
      "anlatim": "Yüzey hâlâ biraz ıslakken karıştırmayı bırak. Yumurtayı tavaya düz yay, alt yüzü 10-15 saniye tutsun. Altı renk almamalı.",
      "kontrol": "Alt yüz tuttu mu, renk almadı mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Rulo katla",
@@ -6452,7 +6467,8 @@
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Servis et",
@@ -6515,7 +6531,8 @@
      "baslik": "Suyu kaynat",
      "anlatim": "Küçük tencerede yumurtaları rahatça örtecek kadar suyu kaynat. Sonra ateşi biraz kıs, su hafif kaynasın.",
      "kontrol": "Su kaynıyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yumurtaları indir",
@@ -6524,27 +6541,31 @@
      "bak": true,
      "kurtarma": [
       "Biri çatladıysa suya bir tutam tuz ya da birkaç damla sirke ekle; sızan beyazı tutar."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Süreyi seç",
      "anlatim": "Rafadan için 6 dakika: beyaz tutmuş, sarı akışkan. Kayısı için 8 dakika: sarı yumuşak ve jöle gibi. Katı için 10-11 dakika: sarı tamamen pişmiş ama yeşil halkasız.",
      "kontrol": "Hangi kıvamı istiyorsun? Zamanlayıcı kuruldu mu?",
      "hedef": "6, 8 ya da 10-11 dk",
-     "bekle_dk": 8
+     "bekle_dk": 8,
+     "foto": true
     },
     {
      "baslik": "Buzlu suya al",
      "anlatim": "Süre dolunca yumurtaları hemen buzlu suya al, 2-3 dakika beklet. Pişme durur, kabuk kolay soyulur.",
      "kontrol": "Yumurtalar buzlu suda mı?",
      "hedef": "2-3 dk",
-     "bekle_dk": 2
+     "bekle_dk": 2,
+     "foto": true
     },
     {
      "baslik": "Soy",
      "anlatim": "Yumurtayı geniş ucundan tezgâha vurup çatlat, avucunda yuvarlayarak kabuğunu kır. Akan suyun altında, zarın altından soy.",
      "kontrol": "Kabuk zarla birlikte kolay ayrılıyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kıvamı kontrol et",
@@ -6553,7 +6574,8 @@
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
-     ]
+     ],
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6596,7 +6618,8 @@
      "baslik": "Tahtayı sabitle",
      "anlatim": "Tahtanın altına nemli bir bez ser, tahtayı tezgâhın kenarına paralel önüne koy. Bastırınca kaymamalı.",
      "kontrol": "Tahta sabit mi, bastırınca kayıyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sapı kavra",
@@ -6606,7 +6629,8 @@
      "bak": true,
      "kurtarma": [
       "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pençe eli",
@@ -6615,13 +6639,15 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sabit taban aç",
      "anlatim": "Havucu uzunlamasına ikiye böl, kesik yüzünü tahtaya yatır. Yuvarlak sebze tahtada yuvarlanmamalı.",
      "kontrol": "Havuç kesik yüzü üstünde, sabit duruyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sallayarak dilimle",
@@ -6632,13 +6658,15 @@
      "kurtarma": [
       "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
       "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Sonucu göster",
      "anlatim": "Dilimleri tahtada yan yana diz ve kameraya yakından göster.",
      "kontrol": "Dilimlerin kalınlığı eşit mi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6691,7 +6719,8 @@
      "anlatim": "Havucu soy, iki ucunu kes. 5-6 santim boyunda parçalara böl.",
      "kontrol": "Parçalar aşağı yukarı aynı boyda mı?",
      "hedef": "5-6 cm",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Düz yüz aç",
@@ -6700,7 +6729,8 @@
      "bak": true,
      "kurtarma": [
       "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "İnce dilimle",
@@ -6710,7 +6740,8 @@
      "bak": true,
      "kurtarma": [
       "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Üst üste koy",
@@ -6719,20 +6750,23 @@
      "bak": true,
      "kurtarma": [
       "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Çubuk kes",
      "anlatim": "Yığını yine 2-3 milimetre aralıkla uzunlamasına keserek ince çubuklara ayır.",
      "kontrol": "Çubuklar kibrit çöpü inceliğinde ve eşit mi?",
      "hedef": "2×2 mm çubuklar",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sonucu göster",
      "anlatim": "Çubukları tahtaya bir avuç hâlinde yay, kameraya yakından göster.",
      "kontrol": "Kalınlık ve boy eşit mi?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6797,14 +6831,16 @@
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Unu kavur",
      "anlatim": "Unu ekle, tahta kaşıkla sürekli karıştırarak 1-2 dakika kavur. Çiğ un kokusu gitmeli, renk açık kalmalı.",
      "kontrol": "Un ve yağ pürüzsüz bir macun oldu mu, rengi açık sarı mı?",
      "hedef": "1-2 dk",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sütü azar azar ekle",
@@ -6813,7 +6849,8 @@
      "bak": true,
      "kurtarma": [
       "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kıvamına getir",
@@ -6824,18 +6861,21 @@
      "kurtarma": [
       "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
       "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Tatlandır",
      "anlatim": "Tuz, karabiber ve bir tutam muskat ekle, karıştır ve tadına bak.",
-     "kontrol": "Tuzu yerinde mi?"
+     "kontrol": "Tuzu yerinde mi?",
+     "foto": true
     },
     {
      "baslik": "Akışını göster",
      "anlatim": "Kaşıkla biraz alıp yavaşça geri dök; akışını kameraya göster.",
      "kontrol": "Sos parlak ve pürüzsüz akıyor mu, topak var mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -6898,7 +6938,8 @@
      "baslik": "Topla",
      "anlatim": "Unu, mayayı ve tuzu kapta karıştır. Suyu ve yağı ekle, kuru un kalmayana dek elinle topla.",
      "kontrol": "Kapta kuru un kaldı mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tezgâha al",
@@ -6907,7 +6948,8 @@
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "İt, katla, çevir",
@@ -6917,7 +6959,8 @@
      "bak": true,
      "kurtarma": [
       "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Pencere testi",
@@ -6926,14 +6969,16 @@
      "bak": true,
      "kurtarma": [
       "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Top yap",
      "anlatim": "Kenarlarını alta toplayarak hamura pürüzsüz bir top şekli ver. Yağlanmış kaba koy, üstünü ört; ılık yerde iki katına çıkana dek mayalanır.",
      "kontrol": "Hamurun üstü pürüzsüz ve gergin mi?",
      "hedef": "iki katı (yaklaşık 1 saat)",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []
@@ -6981,25 +7026,29 @@
      "baslik": "Tabağı seç",
      "anlatim": "Yemeğe göre büyük, düz ve sade bir tabak seç. Tabağın yaklaşık üçte biri boş kalacak.",
      "kontrol": "Tabak temiz mi, yemeğe göre yeterince büyük mü?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Ana öğeyi yerleştir",
      "anlatim": "Ana öğeyi tabağın ortasının biraz önüne, sana bakan tarafa koy. Tabağın kenarına dayanmasın.",
      "kontrol": "Ana öğe önde mi, kenara değmiyor mu?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Yükseklik ver",
      "anlatim": "Pilav ya da püreyi kaşıkla toplu bir öbek yap, ana öğeyi ona yasla. Yükseklik tabağı canlandırır.",
      "kontrol": "Tabakta yükseklik var mı, her şey yassı mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Renk ve tek sayı",
      "anlatim": "Sebze ya da garnitürü tek sayıda, üç ya da beş parça yerleştir. Yeşilliği en son, az ve yemekte olan bir otla koy.",
      "kontrol": "Renk dengesi var mı, garnitür tek sayıda mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Sosu kontrollü koy",
@@ -7008,13 +7057,15 @@
      "bak": true,
      "kurtarma": [
       "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Kenarı temizle ve göster",
      "anlatim": "Tabağın kenarını nemli kâğıt havluyla sil. Tabağı kameraya biraz yukarıdan ve önden göster.",
      "kontrol": "Kenarlar temiz mi, tabakta nefes alan bir boşluk var mı?",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": []

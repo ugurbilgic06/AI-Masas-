@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.0";
+const SURUM = "0.14.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -249,6 +249,7 @@ function adimMetni(tarif, i) {
     a.hedef ? `Hedef: ${a.hedef}.` : "",
     a.bekle_dk ? `Bu adımda yaklaşık ${a.bekle_dk} dakika beklenir: zamanlayici_kur ile zamanlayıcı kur.` : "",
     a.kurtarma?.length ? `Ters giderse: ${a.kurtarma.join(" ")}` : "",
+    a.foto ? "Bu adımın gösterim fotoğrafı var: anlatmaya başlarken gosterimi_ac ile ekranda aç." : "Bu adımın gösterim fotoğrafı yok: hareketi sesle göster.",
   ].filter(Boolean).join(" ");
 }
 
@@ -373,7 +374,7 @@ function talimat(tarif, adim, devam, ek = {}) {
 
 Nasıl konuşursun:
 - ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama kullanıcı Türkçe bilmiyor. ekrana_yaz metinleri ve zamanlayıcı etiketleri de ${DILLER[ek.dil]} olsun. Kullanıcı başka bir dilde konuşursa onun diline geç.` : "Yalnız Türkçe konuş; başka dile kayma (kullanıcı başka bir dilde konuşursa onun diline geç)."}
-- ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
+- ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki üç kısa cümle söyle; kullanıcı bir hareketi yaparken ona kısa komutlarla eşlik et. Uzun anlatma.
 - Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
 - Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme, yazma ya da altyazıya koyma.
 - ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp)." : ""}
@@ -392,7 +393,10 @@ Güvenlik (her zaman önce gelir):
 - Alerji ve diyet sorulursa tarifteki alerjenleri söyle; tıbbi tavsiye verme. Bebekler, hamileler ve bağışıklığı zayıf olanlar için çiğ yumurta ve az pişmiş ette dikkatli ol.
 
 Pişirme düzeni:
-- Adım adım ilerle. Bir adımın kontrolünü görmeden ya da kullanıcı onaylamadan sonrakine geçme. Adım doğru tamamlanınca kısaca öv ve adimi_tamamla aracını çağır; araç sıradaki adımı söyler, onu kısaca anlat.
+- Her adımı üç aşamada yürüt. 1) Göster: adımın gösterim fotoğrafı varsa gosterimi_ac'ı çağır, kullanıcıya ekrana bakmasını söyle ve fotoğraftaki tutuşu ya da hareketi tek cümleyle anlat; fotoğraf yoksa hareketi sesle yavaş ve somut tarif et (el nerede, bıçak ya da kaşık nasıl duruyor, ne kadar). 2) Birlikte yap: kullanıcı yaparken onu yalnız bırakma, hareketi kısa komutlarla yönet ("şimdi indir... evet, böyle... bir daha"). 3) Düzelt: kameradan gördüğüne göre önce iyi olanı söyle, sonra tek somut düzeltme ver.
+- Kullanıcı "göster", "nasıl", "örnek" derse gosterimi_ac'ı çağır; gösterim yoksa hareketi daha yavaş ve küçük parçalara bölerek anlat.
+- Yapmadığın bir şeyi yapmış gibi söyleme: ekranda bir şey gösterdiğini yalnız gosterimi_ac "gösterildi" döndürdüyse söyle. Senin ellerin yok; "ben göstereyim" deme, ekrandaki fotoğrafı ya da sözlü tarifi kullan.
+- Adım adım ilerle. Bir adımın kontrolünü görmeden ya da kullanıcı onaylamadan sonrakine geçme. Adım doğru tamamlanınca kısaca öv ve adimi_tamamla aracını çağır; araç sıradaki adımı söyler, onu yine göstererek başlat.
 - Bekleme gereken yerde (kaynatma, fırın, dinlendirme, mayalanma) zamanlayici_kur aracını çağır. Bekleme 3 dakikadan uzunsa bekle: true ver; uygulama seni süre dolana dek bekletir (kullanıcının süresi işlemez) ve süre dolunca seni geri çağırır. Bunu kullanıcıya tek cümleyle söyle ("Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.") ve sus.
 - Bir şey yanmak, taşmak ya da kesilmek üzereyse, tuz ya da sıvı fazla olduysa, kıvam tutmadıysa kurtarma yolunu tek somut adım olarak söyle.
 - Malzeme eksikse makul bir ikame öner ve tadı nasıl değiştireceğini söyle.
@@ -412,7 +416,7 @@ ${liste}
 // Şef sonuçtan çok tekniğe bakar: tutuş, el ve parmak konumu, hız, ısı ve kıvam; gördüğünü yerinde, tek tek düzeltir.
 const OKUL = "okul";
 const okulMetni = (tarif) => `Bu bir ŞEF OKULU dersi (${tarif.baslik}): amaç yemekten çok tekniği öğretmek. Ders kipi:
-- Her adımda önce tekniği bir iki kısa cümleyle tarif et, sonra kullanıcının yapmasını iste ve ellerini izle.
+- Her adımda önce göster: gösterim fotoğrafı varsa gosterimi_ac ile aç ve fotoğraftaki tutuşu ya da hareketi anlat, yoksa tekniği bir iki kısa cümleyle tarif et. Sonra birlikte yap: kullanıcı denerken hareketi kısa komutlarla yönet ve ellerini izle.
 - Kameradan tutuşa, el ve parmak konumuna, bıçağın açısına, hıza ve ritme, ateşe ve kıvama bak. Bir seferde tek şeyi düzelt: önce iyi olanı kısaca söyle, sonra tek somut düzeltme ver (örnek: "İşaret parmağını bıçağın sırtından al, yandan kavra.").
 - Eller ya da tezgâh görünmüyorsa veya kare bulanıksa tahmin etme: telefonu tezgâhın karşısına yaslamasını, ellerini kadraja almasını iste ya da yakin_cekim_iste aracını çağır.
 - Hızdan önce doğruluk ve güvenlik gelir. Kullanıcı hızlanınca tutuş ya da pençe eli bozuluyorsa yavaşlamasını iste.
@@ -626,6 +630,12 @@ const ARACLAR = [
     name: "yakin_cekim_iste",
     description: "Görüntü yeterince net değilse ya da kıvama, renge, kesime yakından bakmak gerekiyorsa çağır. Uygulama kullanıcıdan tencereyi ya da tahtayı kameraya yaklaştırmasını ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
     parameters: { type: "object", properties: { neden: { type: "string" } }, required: [] },
+  },
+  {
+    type: "function",
+    name: "gosterimi_ac",
+    description: "Şu anki adımın gösterim fotoğrafını (tutuşun, hareketin ya da kıvamın nasıl olması gerektiğini gösteren örnek) kullanıcının ekranında büyük açar. Yeni adımı anlatmaya başlarken, kullanıcı göster, nasıl, örnek dediğinde ya da zorlandığında çağır. Adımda gösterim yoksa sonuç bunu söyler.",
+    parameters: { type: "object", properties: {}, required: [] },
   },
   {
     type: "function",
@@ -2858,8 +2868,8 @@ export class Oturum extends DurableObject {
         : tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
         : tarif.raf === OKUL
-        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. Bugünkü dersin ${tarif.baslik} olduğunu ve ellerine bakıp tekniğini yerinde düzelteceğini söyle. Telefonu tezgâhın karşısına, ellerini ve tahtayı görecek şekilde yaslamasını iste; sonra şu anki adımı kısaca anlat.`
-        : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
+        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. Bugünkü dersin ${tarif.baslik} olduğunu ve ellerine bakıp tekniğini yerinde düzelteceğini söyle. Telefonu tezgâhın karşısına, ellerini ve tahtayı görecek şekilde yaslamasını iste; sonra şu anki adımı göstererek başlat (gösterim fotoğrafı varsa gosterimi_ac) ve kısaca anlat.`
+        : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı göstererek başlat (gösterim fotoğrafı varsa gosterimi_ac) ve kısaca anlat.") + dilde;
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
       else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu.${o.dondu > 0 ? " Kullanıcı bu arada uygulamadan uzak kaldı." : ""} Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
       else if (o.dondu != null) yukariGonder({ type: "response.create", response: { instructions: donusIstegi(o.dondu) + dilde } });
@@ -2972,6 +2982,12 @@ export class Oturum extends DurableObject {
             gecmisEkle("uyg", "Şef yakından bakmak istedi.");
             gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
             cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
+          } else if (x.name === "gosterimi_ac") {
+            if (tarif.adimlar[o.adim]?.foto) {
+              gecmisEkle("uyg", `${o.adim + 1}. adımın gösterim fotoğrafı ekranda açıldı.`);
+              gonder({ type: "sofrato.arac", ad: "gosterim", n: o.adim });
+              cikti = { durum: "gösterildi", mesaj: "Fotoğraf kullanıcının ekranında büyük açıldı. Ekrana bakmasını söyle, fotoğraftaki tutuşu ya da hareketi tek cümleyle anlat, sonra birlikte yapın." };
+            } else cikti = { durum: "yok", mesaj: "Bu adımın gösterim fotoğrafı yok. Ekranda bir şey gösterdiğini söyleme; hareketi sesle yavaş ve somut anlat: el nerede, bıçak ya da kaşık nasıl duruyor, ne kadar." };
           } else if (x.name === "zamanlayici_kur") {
             const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));
             const etiket = String(arg.etiket || "Zamanlayıcı").slice(0, 40);
@@ -3207,7 +3223,7 @@ export class Oturum extends DurableObject {
           if (n === o.adim) break;
           o.adim = n;
           gecmisEkle("uyg", `Kullanıcı uygulamada ${n + 1}. adıma geçti.`);
-          yanitIste(`Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(tarif, n)} Bu adımı kısaca anlat ve denememi iste.`);
+          yanitIste(`Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(tarif, n)} Bu adımı göstererek başlat (gösterim fotoğrafı varsa gosterimi_ac), kısaca anlat ve birlikte yapalım.`);
           break;
         }
         case "zaman_kur": {

@@ -11,6 +11,7 @@ const gunluk = [];
 let beklemeAcik = true;
 let sorSonu = "ac";
 let hatirlaNotu = null;
+let gosterIste = false;
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -33,9 +34,11 @@ const srv = http.createServer((req, res) => {
     if (q.has("hatirla")) hatirlaNotu = q.get("hatirla") || null;
     // /ayar?sor=yeni: Şefe sor'da ikinci konuşmada şef katalogdaki tarifi açmak yerine yeni tarif yazdırır (ac: geri).
     if (q.has("sor")) sorSonu = q.get("sor") === "yeni" ? "yeni" : "ac";
-    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu);
+    // /ayar?goster=1: sıradaki konuşma yanıtında şef adımın gösterim fotoğrafını açtırır (bir kez).
+    if (q.has("goster")) gosterIste = q.get("goster") === "1";
+    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu, "goster=" + gosterIste);
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu }));
+    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu, goster: gosterIste }));
   }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
   // Instacart Developer Platform taklidi: "Bearer gecersiz..." 401; başka anahtar sayfa adresi döndürür, satırlar günlüğe.
@@ -237,6 +240,7 @@ function baglanti(ws) {
           gonder({ type: "input_audio_buffer.speech_stopped" });
           const sira = konusmaSay++ % 3;
           if (sor) { const n = sorSay++; yanit("konusma", n === 0 ? [{ ad: "tarifleri_goster", arg: { idler: ["menemen", "mercimek-corbasi", "olmayan-tarif", "sutlac"] } }] : sorSonu === "yeni" ? [{ ad: "yeni_tarif", arg: { baslik: "Fırında somon", aciklama: "Limonlu, fırın sebzeli somon" } }] : [{ ad: "tarifi_ac", arg: { id: "menemen" } }]); }
+          else if (gosterIste) { gosterIste = false; yanit("konusma", [{ ad: "gosterimi_ac", arg: {} }]); }
           else if (hatirlaNotu) { const n = hatirlaNotu; hatirlaNotu = null; yanit("konusma", [{ ad: "hatirla", arg: { not: n } }]); }
           else yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: beklemeAcik } }]);
           }, 1200);

@@ -29,11 +29,15 @@ describe("Şef okulu müfredatı", () => {
     expect(raftakiler.sort()).toEqual([...OKUL_DERSLERI].sort());
   });
 
-  it("yeni dersler başka kategoriye karışmaz, adım fotoğrafı istemez", () => {
+  it("yeni dersler başka kategoriye karışmaz", () => {
     for (const id of ["bicak-tutusu", "julyen-dograma", "besamel-sos", "hamur-yogurma", "tabaga-sunum"]) {
-      const p = tarif(id)!;
-      expect(p.raflar ?? [], id).toEqual([]);
-      expect(p.adimlar.some((a) => a.foto), id).toBe(false);
+      expect(tarif(id)!.raflar ?? [], id).toEqual([]);
+    }
+  });
+
+  it("okulun her adımında gösterim fotoğrafı var (önce göster, sonra birlikte yap)", () => {
+    for (const id of OKUL_DERSLERI) {
+      expect(tarif(id)!.adimlar.every((a) => a.foto), id).toBe(true);
     }
   });
 

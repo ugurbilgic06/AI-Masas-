@@ -1,5 +1,6 @@
 <script lang="ts">
   // Adımın örnek fotoğrafı: küçük ya da geniş; dokununca tam ekran açılır. Adres yoksa ya da yüklenemezse hiç görünmez.
+  // ac her arttığında (şef gösterim fotoğrafını açtırınca) fotoğraf hazır olur olmaz kendiliğinden büyür.
   import { t } from "../../dil/dil";
   import { adimFoto } from "../../icerik/gorseller";
   import type { Tarif } from "../../icerik/tipler";
@@ -9,13 +10,18 @@
     tarif,
     sira,
     tur = "kucuk",
-    baslik
+    baslik,
+    ac = 0
   }: {
     tarif: Tarif;
     sira: number;
     tur?: "kucuk" | "genis";
     baslik?: string;
+    ac?: number;
   } = $props();
+
+  /** Şefin açtığı fotoğraf bu kadar saniye sonra kendiliğinden kapanır (kullanıcı dokunmazsa). */
+  const SEF_SN = 15;
 
   const adres = $derived(adimFoto(tarif, sira));
   const metin = $derived(
@@ -28,7 +34,11 @@
       hazir: false,
       hata: false,
       acik: false,
-      buyukHazir: false
+      buyukHazir: false,
+      // Şef açtı: başlıkta "Şef gösteriyor" yazar.
+      sef: false,
+      // Kendiliğinden kapanma sürüyor; kullanıcı dokununca durur.
+      sure: false
     });
 
     return durum;
@@ -55,6 +65,23 @@
     foto.acik = false;
     foto.hata = true;
   }
+
+  let sonAc = 0;
+  $effect(() => {
+    if (!ac || ac === sonAc || !foto.hazir || foto.hata) return;
+    sonAc = ac;
+    // Kullanıcı zaten büyütmüşse olduğu gibi kalır.
+    if (foto.acik) return;
+    foto.sef = true;
+    foto.sure = true;
+    buyut();
+  });
+
+  $effect(() => {
+    if (!foto.acik || !foto.sure) return;
+    const z = window.setTimeout(() => (foto.acik = false), SEF_SN * 1000);
+    return () => window.clearTimeout(z);
+  });
 </script>
 
 {#key foto}
@@ -85,7 +112,12 @@
         data-foto-pencere
         {@attach goster}
         aria-label={metin}
-        onclose={() => (foto.acik = false)}
+        onclose={() => {
+          foto.acik = false;
+          foto.sef = false;
+          foto.sure = false;
+        }}
+        onpointerdown={() => (foto.sure = false)}
         onclick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
@@ -109,7 +141,12 @@
           </div>
 
           <figcaption>
-            <span>{metin}</span>
+            <span class="yazi">
+              {#if foto.sef}
+                <small>{t("Şef gösteriyor")}</small>
+              {/if}
+              <span>{metin}</span>
+            </span>
             <button
               type="button"
               class="kapat"
@@ -265,6 +302,18 @@
   figcaption span {
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+
+  .yazi {
+    display: grid;
+    gap: 2px;
+  }
+
+  .yazi small {
+    color: var(--kamera-vurgu);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
   }
 
   .kapat {

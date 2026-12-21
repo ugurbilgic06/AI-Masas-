@@ -236,6 +236,39 @@ kontrol("defterde Şef okulu mezunu 1/9", /1\/9/.test(await metin(page.locator("
 kontrol("sayfa hatası yok (2)", hatalar.length === 0, hatalar.join(" | "));
 await ctx.close();
 
+// 5b) Önce göster: şef adımın gösterim fotoğrafını büyük açar, kullanıcı dokunmazsa 15 sn sonra kendiliğinden kapanır
+console.log("Önce göster");
+await fetch(`${MODEL}/ayar?goster=1`);
+({ ctx, page, hatalar } = await sayfaAc());
+await page.evaluate(() => window.__sofrato.git("tarif", window.__sofrato.tarifBul("sogan-dograma")));
+await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et/ }).first().click();
+await page.waitForFunction(() => { const x = window.__sofrato; return x?.ui?.ekran === "hazirlik" || !!x?.ders?.etkin; }, null, { timeout: 10000 });
+if ((await page.evaluate(() => window.__sofrato.ui.ekran)) === "hazirlik") await page.getByRole("button", { name: /Pişirmeye başla/ }).click();
+await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).waitFor({ timeout: 10000 });
+await bekle(800);
+await gunlukIsaretle();
+await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).first().click();
+d = await bekleDurum(page, (x) => x.hal === "canli", 20000, "canli-goster");
+kontrol("şef bağlandı (göster)", d.hal === "canli", JSON.stringify(d));
+kontrol("adımın küçük gösterim fotoğrafı ekranda", (await page.locator(".ders-foto .foto").count()) === 1);
+const pencere = page.locator("dialog[data-foto-pencere]");
+const acildi = await pencere.waitFor({ state: "visible", timeout: 30000 }).then(() => true).catch(() => false);
+const acilisT = Date.now();
+kontrol("şef gösterim fotoğrafını büyük açtı", acildi);
+kontrol("başlıkta Şef gösteriyor", acildi && (await pencere.getByText("Şef gösteriyor").count()) === 1);
+kontrol("büyük fotoğraf bu adımınki (sogan-dograma-1)", acildi && /sogan-dograma-1\.jpg/.test((await pencere.locator("img").getAttribute("src")) || ""));
+await bekle(700);
+await cek(page, "sef-gosteriyor");
+const gg = await yeniGunluk();
+kontrol("şefe 'gösterildi' sonucu gitti", gg.some((s) => /arac_cikti.*gösterildi/.test(s)), gg.filter((s) => /arac/.test(s)).join(" | "));
+const kapandi = await pencere.waitFor({ state: "detached", timeout: 20000 }).then(() => true).catch(() => false);
+const acikSn = (Date.now() - acilisT) / 1000;
+kontrol("kendiliğinden kapandı (~15 sn)", kapandi && acikSn > 13 && acikSn < 18, acikSn.toFixed(1) + " sn");
+kontrol("sayfa hatası yok (göster)", hatalar.length === 0, hatalar.join(" | "));
+await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+await bekle(500);
+await ctx.close();
+
 // 6) Mezuniyet
 console.log("Mezuniyet");
 const defter = DERSLER.map((id, i) => ({ id: `m${i}`, tarif: id, baslik: id, raflar: ["okul"], zaman: t0 - (10 - i) * 86400e3, dk: 9 }));

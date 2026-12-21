@@ -516,6 +516,7 @@
                       sira={d.ilerleme.adim}
                       tur="kucuk"
                       baslik={adim.baslik}
+                      ac={d.gosterim?.n === d.ilerleme.adim ? d.gosterim.s : 0}
                     />
                   </div>
                 {/if}

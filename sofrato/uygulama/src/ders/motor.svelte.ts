@@ -29,6 +29,7 @@ import { Ses } from "./ses";
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
 import { sefBul } from "../icerik/sefler";
+import { adimFoto } from "../icerik/gorseller";
 import { izEkle, izGecerli, izOzeti } from "../icerik/hafiza";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
@@ -149,6 +150,8 @@ export class Ders {
   kaldigiYer = $state(false);
   /** Şefin az önce aldığı not (kısa süre gösterilir). */
   hatirlandi = $state<string | null>(null);
+  /** Şefin ekranda açtığı gösterim fotoğrafı: n adım sırası, s her açışta artar (aynı adımı yeniden açabilsin). */
+  gosterim = $state<{ n: number; s: number } | null>(null);
 
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
@@ -543,6 +546,9 @@ export class Ders {
     if (x.ad === "adim" && typeof x.n === "number") this.adimaGec(x.n, true);
     else if (x.ad === "yaz") this.notGoster(x.metin || "");
     else if (x.ad === "yakin") void this.yakindanBak();
+    else if (x.ad === "gosterim" && typeof x.n === "number") {
+      if (adimFoto(this.tarif, x.n)) this.gosterim = { n: x.n, s: (this.gosterim?.s ?? 0) + 1 };
+    }
     else if (x.ad === "zamanlayici" && typeof x.sn === "number" && x.sn > 0) this.zamanlayiciKur(x.sn / 60, x.etiket || "", !!x.bekle, true);
     else if (x.ad === "hatirla" && x.not) {
       if (this.b.hatirla(x.not)) {
