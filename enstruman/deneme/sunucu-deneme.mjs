@@ -326,10 +326,11 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
 }
 
 // 11) Süre sınırları (0.3.5): mağaza incelemesi sürerken ücretsiz süre ve ağ tavanı yükselir, tarih geçince kendiliğinden
-//     eski hâline döner; ağ tavanı ve günlük tavan yalnız ücretsiz denemeleri durdurur, ek dakikası olan derse girer ve
-//     onun ek dakikası ücretsiz sayaçlara yazılmaz.
+//     eski hâline döner; ağ tavanı ve günlük tavan yalnız ücretsiz denemeleri durdurur: abone de ek dakikası olan da derse
+//     girer, ödenmiş süreleri ücretsiz sayaçlara (bu ağ ve bütün ağlar) yazılmaz.
 {
   const fs = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
   const RC = D + "/kayit/rc-durum.json";
   const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
   const durumAl = (c, yokla = false) => fetch(`${YEREL}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`).then((r) => r.json());
@@ -372,6 +373,22 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("ek dakikalı derse girer, ücretsiz deneme girmez", g3 === "hazir" && g4 !== "hazir", `${g3}, ${g4}`);
   const e3 = await durumAl(alici);
   not("ek dakikadan düşer", e3.paket_sn < 600 && e3.paket_sn >= 590, `${e3.paket_sn} sn kaldı`);
+
+  // Abone (sahte RevenueCat'te Hoca aylık), iki ücretsiz tavan da doluyken.
+  const abone = rastgeleCihaz(), ay = new Date(Date.now() + 30 * 86400e3).toISOString(), bas = new Date(Date.now() - 60e3).toISOString();
+  fs.writeFileSync(RC, JSON.stringify({ ...JSON.parse(fs.readFileSync(RC, "utf8")), [abone]: {
+    entitlements: { hoca: { expires_date: ay, purchase_date: bas, product_identifier: "enstruman_hoca_aylik" } },
+    subscriptions: { enstruman_hoca_aylik: { expires_date: ay, purchase_date: bas, store: "app_store", is_sandbox: true } }, non_subscriptions: {},
+  } }));
+  await ayar({ ip_gunluk_sn: "0" });
+  const ucretsizSayac = () => JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "enstruman-db", "--local", "--json", "--command", "SELECT COALESCE(SUM(sn), 0) AS sn FROM ip_gun"], { cwd: D + "/sunucu", encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results[0].sn;
+  const a1 = await durumAl(abone, true);
+  const s0 = ucretsizSayac();
+  const g5 = await gir(abone, 2600), g6 = await gir(alici, 2600);
+  const s1 = ucretsizSayac(), a2 = await durumAl(abone), e4 = await durumAl(alici);
+  not("abone: günlük ve ağ tavanı doluyken derse girer", a1.plan === "hoca" && a1.servis === true && g5 === "hazir", `${a1.plan}, servis ${a1.servis}, ${g5}`);
+  not("abonenin süresi kendi planından düşer", a2.kalan_sn < a1.kalan_sn && a2.kalan_sn >= a1.kalan_sn - 10, `${a1.kalan_sn} → ${a2.kalan_sn} sn`);
+  not("ödenmiş süre ücretsiz sayaçlara yazılmaz", g6 === "hazir" && e4.paket_sn < e3.paket_sn && s1 === s0, `sayaç ${s0} → ${s1} sn, ek dakika ${e3.paket_sn} → ${e4.paket_sn} sn`);
   await ayar({ satis_acik: "0", ...once, inceleme_bitis: GECMIS });
 }
 
