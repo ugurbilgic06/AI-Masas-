@@ -131,6 +131,11 @@ function baglanti(ws) {
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));
+      // Nota adları ve marka (0.3.2): hoca ekrandakiyle aynı adları söylesin.
+      const hedef = (t.match(/Hedef notalar: [^.]*/) || [""])[0];
+      const adlandirma = (t.match(/Nota adlarını öğrencinin ekranındaki gibi söyle: [^.]*/) || [""])[0];
+      const marka = (t.match(/^Sen (.+?) uygulamasının/m) || ["", ""])[1];
+      log("adlar", JSON.stringify({ hedef, adlandirma, marka }));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 100);
     }
     if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });

@@ -260,6 +260,38 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   d.ws.close();
 }
 
+// 9) Dile göre nota adları ve marka (0.3.2): solfej dillerinde Do-Re-Mi, Almancada H, öğrencinin ayarı (adl) önce gelir.
+{
+  const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
+  const dene = async (dil, adl) => {
+    const g0 = (await gunluk()).length;
+    const p = { cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil, gosterim: "1" };
+    if (adl) p.adl = adl;
+    const d = ders(p);
+    await d.acildi;
+    let x = {};
+    try {
+      await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır");
+      const satir = (await gunluk()).slice(g0).find((l) => / adlar /.test(l));
+      x = satir ? JSON.parse(satir.slice(satir.indexOf("{"))) : {};
+      d.gonder({ type: "bitir" });
+      await bekle(300);
+    } catch {}
+    d.ws.close();
+    return x;
+  };
+  const es = await dene("es");
+  not("İspanyolca: solfej ve yerel marka", /Mi2 La2 Re3 Sol3 Si3 Mi4/.test(es.hedef || "") && /Do Re Mi/.test(es.adlandirma || "") && es.marka === "Mi Profe de Música", JSON.stringify(es));
+  const de = await dene("de");
+  not("Almanca: harf ve H", /E2 A2 D3 G3 H3 E4/.test(de.hedef || "") && /H/.test(de.adlandirma || "") && de.marka === "Mein Musiklehrer", JSON.stringify(de));
+  const en = await dene("en");
+  not("İngilizce: harf ve B", /E2 A2 D3 G3 B3 E4/.test(en.hedef || "") && en.marka === "My Music Teacher", JSON.stringify(en));
+  const trHarf = await dene("tr", "harf");
+  not("Türkçe, harf ayarı: harf ve kural cümlesi", /E2 A2 D3 G3 B3 E4/.test(trHarf.hedef || "") && /C D E/.test(trHarf.adlandirma || ""), JSON.stringify(trHarf));
+  const tr = await dene("tr");
+  not("Türkçe: solfej, kural cümlesi yok", /Mi2 La2 Re3 Sol3 Si3 Mi4/.test(tr.hedef || "") && !tr.adlandirma && tr.marka === "Müzik Hocam", JSON.stringify(tr));
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);

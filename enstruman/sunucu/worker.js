@@ -5,14 +5,19 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.1";
+const SURUM = "0.3.2";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
 // Marka her dilde çevrilir (Mirac 21 Ara 14.40 UTC kararı): Türkçe Müzik Hocam, İngilizce My Music Teacher.
 const URUN = "Müzik Hocam";
 const URUN_EN = "My Music Teacher";
-const urunAdi = (dil) => (dil === "tr" ? URUN : URUN_EN);
+// Diğer dillerdeki ad: araclar/ceviri-sozluk.json "brand" ile aynı (mağaza sayfası ve uygulama bu adı kullanır).
+const URUN_DILLER = {
+  es: "Mi Profe de Música", pt: "Meu Professor de Música", de: "Mein Musiklehrer", fr: "Mon Prof de Musique",
+  it: "Il Mio Maestro di Musica", ja: "わたしの音楽先生", ko: "나의 음악 선생님", id: "Guru Musikku",
+};
+const urunAdi = (dil) => (dil === "tr" ? URUN : URUN_DILLER[dil] || URUN_EN);
 
 // Yönetim sayfasından değiştirilebilen ayarlar.
 const VARSAYILAN = {
@@ -415,22 +420,35 @@ function notaCoz(n) {
   const m = /^([A-G])(#|b)?(-?\d)?$/.exec(String(n || "").trim());
   return m ? { harf: m[1], isaret: m[2] || "", oktav: m[3] != null ? +m[3] : null } : null;
 }
-/** Türkçede Do-Re-Mi (Fa#3, Sib2), diğer dillerde harf (F#3, Bb2). */
-function notaAdi(n, dil = "tr") {
+// Hocaya giden nota adları uygulamanın ekranıyla aynı olsun (0.3.2): Türkçe ve solfej kullanan dillerde Do-Re-Mi,
+// diğerlerinde harf, Almancada Si "H". Uygulama öğrencinin ayarını "adl" ile yollar (solfej | harf); yoksa dile göre.
+const SOLFEJ_DILLERI = new Set(["tr", "it", "fr", "es", "pt", "ro", "ru", "uk", "bg", "el", "ar", "he", "az"]);
+/** Hocanın talimatında nota adı kuralı (Türkçe solfejde gerekmez). */
+const ADLANDIRMA_SOZU = { solfej: "Do Re Mi Fa Sol La Si", harf: "C D E F G A B", "harf-de": "C D E F G A H (Si notası H)" };
+/** Adlandırma kodu: "tr" (Türkçe solfej), "solfej", "harf" ya da "harf-de". */
+function adlandirmaKodu(dil, adl) {
+  const solfej = adl === "solfej" || (adl !== "harf" && SOLFEJ_DILLERI.has(dil));
+  if (dil === "tr") return solfej ? "tr" : "harf";
+  if (solfej) return "solfej";
+  return dil === "de" ? "harf-de" : "harf";
+}
+/** Solfejde Do-Re-Mi (Fa#3, Sib2), harfte F#3, Bb2 (Almancada B yerine H). İkinci değer dil ya da adlandırma kodu. */
+function notaAdi(n, ad = "tr") {
   const x = notaCoz(n);
   if (!x) return String(n || "");
-  const ad = dil === "tr" ? SOLFEJ[x.harf] : x.harf;
-  return `${ad}${x.isaret}${x.oktav != null ? x.oktav : ""}`;
+  const harf = ad === "tr" || ad === "solfej" ? SOLFEJ[x.harf] : ad === "harf-de" && x.harf === "B" && !x.isaret ? "H" : x.harf;
+  return `${harf}${x.isaret}${x.oktav != null ? x.oktav : ""}`;
 }
 function notalarMetni(s, dil) {
   return String(s || "").split(/\s+/).filter(Boolean).map((n) => (n === "-" ? "sus" : notaAdi(n, dil))).join(" ");
 }
 const VURUS_AD = { A: "aşağı", Y: "yukarı", V: "vuruş", "-": "boş", X: "susturma" };
 /** "Em", "F#m", "Bb7" gibi akor adlarında kök notayı Türkçede Do-Re-Mi ile yazar (Mi minör değil, "Mim" gibi kısa). */
-function akorAdi(a, dil = "tr") {
+function akorAdi(a, ad = "tr") {
   const m = /^([A-G])(#|b)?(.*)$/.exec(String(a || "").trim());
   if (!m) return String(a || "");
-  return dil === "tr" ? `${SOLFEJ[m[1]]}${m[2] || ""}${m[3]}` : a;
+  if (ad === "tr" || ad === "solfej") return `${SOLFEJ[m[1]]}${m[2] || ""}${m[3]}`;
+  return ad === "harf-de" && m[1] === "B" && !m[2] ? `H${m[3]}` : a;
 }
 
 const TUR_AD = { durus: "duruş ve tutuş", akort: "akort", nota: "nota çalma", bul: "notayı bulma", akor: "akor", ritim: "ritim", serbest: "serbest çalma", dinle: "dinleme" };
@@ -572,8 +590,8 @@ function talimat(ders, enst, adim, devam, ek = {}) {
     ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
     : serbest
       ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar kur ve aşağıdaki düzenle göster, birlikte çal, tek başına çaldır. adimi_tamamla aracını kullanma.\n${ekrandaYok}${sesBilgisi}`
-      : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, dil, enst)}\nAraçlar ekrandaki alıştırmayı çalar ve ölçer. Bir parçayı ayrıca göstermek ya da küçük parçaya bölmek istersen desen ya da notalar ver; uygulama onu "Hocanın alıştırması" olarak açar, öğrenci kapatınca ekrandaki alıştırmaya döner.\n${sesBilgisi}`;
-  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}
+      : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, ek.ad || dil, enst)}\nAraçlar ekrandaki alıştırmayı çalar ve ölçer. Bir parçayı ayrıca göstermek ya da küçük parçaya bölmek istersen desen ya da notalar ver; uygulama onu "Hocanın alıştırması" olarak açar, öğrenci kapatınca ekrandaki alıştırmaya döner.\n${sesBilgisi}`;
+  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
 
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
@@ -595,7 +613,7 @@ Gözlerin:
 Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştırmada önce göster, sonra birlikte çal, en son öğrenci tek başına çalsın:
 1) Anlat: alıştırmayı en çok iki kısa cümleyle anlat (ne çalacağız, el ya da parmak nerede).
 2) Göster: "Önce ben çalayım, ekrandan izle" de ve ornek_cal aracını çağır. Uygulama doğrusunu çalar, ekranda imleç notaları ya da vuruşları tek tek gösterir. Çalma bitene kadar sus; sonucu gelince devam et.
-3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar; bu sırada kamerada eline bak. Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle.
+3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar; bu sırada kamerada eline bak. Birlikte çalmadan önce "sıra sende", "tek başına" ya da "tekrarla" deme: bunlar yalnız 4. adım içindir. Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle.
 4) Sen çal: "Şimdi tek başına" de ve dinle aracını çağır, sonra sus: uygulama sayar, öğrenci çalar, telefonun ölçümü aracın sonucu olarak gelir. Bu arada "başla", "seni dinliyorum" gibi bir şey söyleme.
 5) Düzelt: rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Zorlanılan yeri gerekirse yeniden göster ya da yavaş tempoda birlikte çalın, sonra yeniden dinle.
 6) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu da aynı düzenle anlat ve göster.
@@ -1271,6 +1289,7 @@ export class Oturum extends DurableObject {
       hatirla: q.get("hatirla") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
       dil: dilKodu(q.get("dil")),
+      adl: q.get("adl") === "solfej" || q.get("adl") === "harf" ? q.get("adl") : null,
       seviye: SEVIYE.includes(q.get("seviye")) ? q.get("seviye") : "",
       el: q.get("el") === "sol" ? "sol" : "sag",
       kulaklik: q.get("kulaklik") === "1",
@@ -1348,6 +1367,7 @@ export class Oturum extends DurableObject {
       }
     };
 
+    o.ad = adlandirmaKodu(o.dil, o.adl);
     const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.ulke);
     if (!izin.ok) {
       gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden });
@@ -1469,7 +1489,7 @@ export class Oturum extends DurableObject {
           gonder({ type: "hoca.arac", ad: "ders_bitti" });
         } else {
           o.adim += 1;
-          cikti = { durum: "tamam", sıradaki: adimMetni(ders, o.adim, o.dil, enst) };
+          cikti = { durum: "tamam", sıradaki: adimMetni(ders, o.adim, o.ad, enst) };
           gecmisEkle("uyg", `${o.adim + 1}. alıştırmaya geçildi: ${ders.adimlar[o.adim].baslik}`);
           gonder({ type: "hoca.arac", ad: "adim", n: o.adim });
         }
@@ -1734,7 +1754,7 @@ export class Oturum extends DurableObject {
       ws.addEventListener("error", () => ustKapandi(ws, null));
       return { ws };
     };
-    const ekBilgi = () => ({ dil: o.dil, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla });
+    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla });
 
     // ---- Arka plan yenilemesi (Gemini Live her yanıtta bütün geçmişi yeniden sayar; uzun derste maliyet büyür) ----
     const sakin = () => {
@@ -1848,7 +1868,7 @@ export class Oturum extends DurableObject {
             s.yakin++;
             gecmisEkle("uyg", "Öğrenci yakından net bir fotoğraf gönderdi.");
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            uygulamaMesaji(`[Uygulama] Bu, öğrencinin elinin ve enstrümanının yakından çekilmiş net fotoğrafı. ${adimVar ? adimMetni(ders, o.adim, o.dil, enst) : ""} Parmak, el ve bilek konumunu kısaca değerlendir; emin değilsen söyle.`);
+            uygulamaMesaji(`[Uygulama] Bu, öğrencinin elinin ve enstrümanının yakından çekilmiş net fotoğrafı. ${adimVar ? adimMetni(ders, o.adim, o.ad, enst) : ""} Parmak, el ve bilek konumunu kısaca değerlendir; emin değilsen söyle.`);
           }
           break;
         case "rapor": {
@@ -1899,7 +1919,7 @@ export class Oturum extends DurableObject {
           break;
         case "kontrol":
           gecmisEkle("uyg", "Öğrenci duruşuna bakmanı istedi.");
-          uygulamaMesaji(`[Uygulama] Öğrenci duruşuna ve eline bakmanı istedi. Kameradaki son kareye göre kısaca değerlendir. ${adimVar ? adimMetni(ders, o.adim, o.dil, enst) : ""}`);
+          uygulamaMesaji(`[Uygulama] Öğrenci duruşuna ve eline bakmanı istedi. Kameradaki son kareye göre kısaca değerlendir. ${adimVar ? adimMetni(ders, o.adim, o.ad, enst) : ""}`);
           break;
         case "adim": {
           if (!adimVar) break;
@@ -1907,7 +1927,7 @@ export class Oturum extends DurableObject {
           if (n === o.adim) break;
           o.adim = n;
           gecmisEkle("uyg", `Öğrenci uygulamada ${n + 1}. alıştırmaya geçti.`);
-          uygulamaMesaji(`[Uygulama] Öğrenci uygulamada ${n + 1}. alıştırmaya geçti. ${adimMetni(ders, n, o.dil, enst)} Bu alıştırmayı kısaca anlat.`);
+          uygulamaMesaji(`[Uygulama] Öğrenci uygulamada ${n + 1}. alıştırmaya geçti. ${adimMetni(ders, n, o.ad, enst)} Bu alıştırmayı kısaca anlat.`);
           break;
         }
         case "ping":
