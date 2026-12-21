@@ -56,7 +56,7 @@
       <ul class="maddeler">
         <li>{@html t("Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.")}</li>
         <li>{@html t("Hoca kaldığın yeri hatırlasın diye her projenin <b>kısa notu</b> (hocanın son sözleri, sayaç ve adım) telefonunda tutulur; ders başlarken özeti aynı yapay zekâya gider, sunucuda saklanmaz.")}</li>
-        <li>{@html t("Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</li>
+        <li>{@html t("Görüntün ve sesin Atölyem'de <b>kaydedilmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</li>
         <li>{t("Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.")}</li>
       </ul>
       <OnayKutusu bind:checked={aktarim}>

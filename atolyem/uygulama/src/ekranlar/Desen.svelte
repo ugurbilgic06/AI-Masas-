@@ -197,7 +197,7 @@
       {:else if secili.length}
         {#if !onayli}
           <OnayKutusu bind:checked={riza}>
-            {@html t("Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")}
+            {@html t("Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
             <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
           </OnayKutusu>
         {/if}

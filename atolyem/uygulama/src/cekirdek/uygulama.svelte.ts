@@ -424,9 +424,9 @@ async function abonelikTazele() {
   if (await magaza.magazadaEtkin()) await durumYenile(true);
 }
 
-/** Rıza metninin sürümü. 2: yalnız 18 yaş üstü (Google Gemini şartı); 3: hoca hafızasının notu da rızada (2.0).
- *  Daha eski rıza ilk açılışta yeniden sorulur. */
-export const ONAY_SURUMU = 3;
+/** Rıza metninin sürümü. 2: yalnız 18 yaş üstü (Google Gemini şartı); 3: hoca hafızasının notu da rızada (2.0);
+ *  4: Google'ın kötüye kullanım denetimi için 55 güne kadar saklaması rızada (2.0.1). Daha eski rıza ilk açılışta yeniden sorulur. */
+export const ONAY_SURUMU = 4;
 export const onayGecerli = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUMU;
 
 export function onayVer() {
@@ -450,9 +450,12 @@ export function projeBul(id?: string | null): Proje | null {
 // ---------- kendi desenin ----------
 /** Desen okuma sunucuda açık mı (hak bitmiş olsa da giriş görünür; ekran planı anlatır). */
 export const desenAcik = () => !!durum.desen?.acik;
-export const desenOnayli = () => !!kayit.desen_onay;
+/** Fotoğraf rızası metninin sürümü. 2: Google'ın 55 güne kadar saklaması rızada (2.0.1); eski rıza yeniden sorulur. */
+export const DESEN_ONAY_SURUMU = 2;
+export const desenOnayli = () => !!kayit.desen_onay && (kayit.desen_onay_surum ?? 1) >= DESEN_ONAY_SURUMU;
 export function desenOnayVer() {
   kayit.desen_onay = Date.now();
+  kayit.desen_onay_surum = DESEN_ONAY_SURUMU;
   kaydet();
 }
 /** Kendi desenlerin, en yenisi başta. */
@@ -702,6 +705,7 @@ export async function verileriSil() {
   delete kayit.hatirlatma;
   delete kayit.desenler;
   delete kayit.desen_onay;
+  delete kayit.desen_onay_surum;
   void hatirlatmaIptal();
   delete kayit.kaydedilen;
   Object.assign(kayit, yeni);

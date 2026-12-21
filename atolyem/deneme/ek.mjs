@@ -60,7 +60,7 @@ async function sayfaAc(cihaz, abone) {
         document.head.appendChild(s);
       });
       if (!localStorage.getItem("atolyem")) {
-        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 3 } }));
+        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 4 } }));
       }
       const urun = (identifier, priceString, price, ek = {}) => ({ identifier, priceString, price, currencyCode: "TRY", ...ek });
       const paket = (identifier, packageType, product) => ({ identifier, packageType, product });

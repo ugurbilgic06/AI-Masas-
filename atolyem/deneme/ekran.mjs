@@ -183,7 +183,7 @@ async function cek(page, ad) {
         cihaz: "aaaaaaaa-2222-4333-8444-000000000009",
         ilerleme: { "amigurumi-cilek": { adim: 4, tamam: [0, 1, 2, 3], son: dun } },
         ayar: { kamera: "user", kulaklik: false },
-        onay: { t: Date.now(), surum: 3 },
+        onay: { t: Date.now(), surum: 4 },
         son_proje: "amigurumi-cilek",
       }),
     );

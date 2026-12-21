@@ -17,6 +17,8 @@ export type Kayit = {
   onay?: { t: number; surum: number };
   /** "Kendi desenin": desen fotoğraflarının yurt dışındaki yapay zekâya aktarılmasına açık rıza (zaman). */
   desen_onay?: number;
+  /** desen_onay verilirken gösterilen rıza metninin sürümü (yoksa 1). */
+  desen_onay_surum?: number;
   son_proje?: string;
   /** Görülen davet ödülü sayısı (davet edilen + kendi kodu): her ödül bir kez duyurulur. */
   davet_odul?: number;

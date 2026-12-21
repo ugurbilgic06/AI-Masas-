@@ -383,7 +383,7 @@
       {:else if mod === "piksel" || (tarifAcik && !hakBitti)}
         {#if mod === "tarif" && !onayli}
           <OnayKutusu bind:checked={riza}>
-            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf saklanmaz.")}
+            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
             <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
           </OnayKutusu>
         {/if}
@@ -392,7 +392,7 @@
           <button class="dugme ikincil" disabled={mod === "tarif" && !onayli && !riza} onclick={() => cek(false)}><Simge ad="galeri" boyut={22} />{t("Galeriden seç")}</button>
         </div>
         <small>
-          <Simge ad="kilit" boyut={13} kalinlik={2} />{t("Fotoğrafın saklanmaz.")}
+          <Simge ad="kilit" boyut={13} kalinlik={2} />{t("Fotoğrafını Atölyem saklamaz.")}
           {#if mod === "tarif" && hak}{" "}{hak.sinirsiz ? tn(hak.kalan ?? 0, "Bugün {n} hakkın var.") : tn(hak.kalan ?? 0, "{n} ücretsiz deneme.")}{/if}
         </small>
       {/if}

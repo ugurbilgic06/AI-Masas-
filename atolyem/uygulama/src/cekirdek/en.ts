@@ -142,8 +142,8 @@ export const EN: Record<string, Karsilik> = {
     "During a live lesson, <b>a camera frame every few seconds</b> and <b>your voice</b> are sent to an AI to get a reply: Google Gemini via OpenRouter, <b>outside your country</b>.",
   "Hoca kaldığın yeri hatırlasın diye her projenin <b>kısa notu</b> (hocanın son sözleri, sayaç ve adım) telefonunda tutulur; ders başlarken özeti aynı yapay zekâya gider, sunucuda saklanmaz.":
     "So your teacher remembers where you left off, a <b>short note</b> for each project (the teacher's last words, the counter and step) is kept on your phone; when a lesson starts, a summary of it goes to the same AI and isn't stored on our servers.",
-  "Görüntün ve sesin <b>kaydedilmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.":
-    "Your images and voice are <b>not recorded</b>. Only your lesson time and current step are kept, with a random device ID.",
+  "Görüntün ve sesin Atölyem'de <b>kaydedilmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.":
+    "We don't <b>record</b> your images or voice; Google may keep them for up to 55 days for abuse monitoring. Only your lesson time and current step are kept, with a random device ID.",
   "Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.": "Point the camera at your hands. Your face doesn't need to be in view.",
   "18 yaşından büyüğüm.": "I'm 18 or older.",
   "Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol.": "AI can make mistakes. Take care with sharp tools.",
@@ -306,7 +306,7 @@ export const EN: Record<string, Karsilik> = {
   "Bugün {n} desen daha okutabilirsin.": { one: "You can read {n} more pattern today.", other: "You can read {n} more patterns today." },
   "Deneme hakkın: {n} desen.": { one: "Trial: {n} pattern.", other: "Trial: {n} patterns." },
   "Planlara bak": "See plans",
-  "Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.": "I give my <b>explicit consent</b> for my pattern photos to be sent to the AI service abroad to extract the steps. The photos are not stored.",
+  "Desen fotoğraflarımın adımları çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.": "I give my <b>explicit consent</b> for my pattern photos to be sent to the AI service abroad to extract the steps. We don't store the photos; Google may keep them for up to 55 days for abuse monitoring.",
   "Aydınlatma metni": "Privacy notice",
   "Desenimi oku": "Read my pattern",
   "Fotoğrafları temizle": "Clear photos",
@@ -520,8 +520,8 @@ export const EN: Record<string, Karsilik> = {
   "Fotoğraftan tarif {plan} her gün açık.": "Projects from photos are available every day {plan}.",
   "Konu ortada, arka plan sade olsun": "Subject in the middle, plain background",
   "Bütün işi kareye al, ışık önden gelsin": "Fit the whole piece in the frame, with light from the front",
-  "Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf saklanmaz.": "I give my <b>explicit consent</b> for my photo to be sent to an AI service outside Türkiye to work out the steps. The photo isn't kept.",
-  "Fotoğrafın saklanmaz.": "Your photo isn't kept.",
+  "Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.": "I give my <b>explicit consent</b> for my photo to be sent to an AI service outside Türkiye to work out the steps. We don't keep the photo; Google may keep it for up to 55 days for abuse monitoring.",
+  "Fotoğrafını Atölyem saklamaz.": "We don't keep your photo.",
   "Bugün {n} hakkın var.": { one: "You have {n} read left today.", other: "You have {n} reads left today." },
   "{n} ücretsiz deneme.": { one: "{n} free try.", other: "{n} free tries." },
   "{g} × {y} boncuk deseni": "{g} × {y} bead pattern",
