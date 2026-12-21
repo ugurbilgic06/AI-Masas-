@@ -1,0 +1,159 @@
+{
+  "_not": "Mantia mağaza metinleri (en-US). Yayıncı Vardan (Mirac 21 Ara 2026 kararı). Uzunluklar denetle.mjs ile denetlenir. Gönderim, satış ve yasal metin yayını ayrıca onayla.",
+  "kimlik": {
+    "bundle_id": "com.vardan.mantia",
+    "sku": "mantia-ios",
+    "birincil_dil": "en-US",
+    "kategori": {
+      "app_store": [
+        "LIFESTYLE",
+        "ENTERTAINMENT"
+      ],
+      "play": "LIFESTYLE"
+    },
+    "yas": "18+",
+    "destek_url": "https://mantia.vardan.systems/support",
+    "pazarlama_url": "https://mantia.vardan.systems/",
+    "gizlilik_url": "https://mantia.vardan.systems/privacy",
+    "kosullar_url": "https://mantia.vardan.systems/terms",
+    "kapali_ulkeler_asc": [
+      "TUR",
+      "SAU",
+      "ARE",
+      "QAT",
+      "KWT",
+      "BHR",
+      "OMN",
+      "JOR",
+      "IRQ",
+      "DZA",
+      "NGA",
+      "CHN",
+      "HKG",
+      "MAC",
+      "VNM",
+      "MYS",
+      "KGZ",
+      "TJK",
+      "TKM"
+    ],
+    "kapali_ulkeler_play": [
+      "TR",
+      "SA",
+      "AE",
+      "QA",
+      "KW",
+      "BH",
+      "OM",
+      "JO",
+      "IQ",
+      "DZ",
+      "NG",
+      "CN",
+      "HK",
+      "MO",
+      "VN",
+      "MY",
+      "KG",
+      "TJ",
+      "TM"
+    ]
+  },
+  "app_store": {
+    "ad": "Mantia: Live Astrology & Tarot",
+    "alt_baslik": "Coffee cup & birth chart guide",
+    "tanitim_metni": "Show your coffee cup, tarot cards or I Ching coins to the camera and talk it through with a live AI guide who knows your birth chart.",
+    "anahtar_sozcukler": "horoscope,zodiac,tasseography,tea leaves,i ching,vedic,bazi,saju,numerology,moon,natal,retrograde",
+    "yenilikler": "Welcome to Mantia.",
+    "aciklama": "Mantia is a live reading companion for the sky and the symbols around you. Point your camera at your coffee cup, tea leaves, tarot cards or I Ching coins, and your guide looks with you and talks it through out loud, in a real conversation.\n\nLIVE READINGS BY CAMERA AND VOICE\n• Coffee cup and tea leaf readings in the Turkish, Greek, Armenian and Arab tradition\n• Tarot with your own deck, or let Mantia draw the cards for you\n• I Ching with three coins, line by line\n• Birth chart conversations about what is moving in your sky\nChoose your guide: warm Selene, grounded Orion or playful Nova. Your guide knows your chart, saves the symbols and cards it finds, and leaves a short summary in your journal.\n\nYOUR CHART, THREE WAYS\n• Western natal chart with Placidus houses and aspects\n• Vedic (sidereal) chart with your Moon sign and nakshatra\n• Chinese zodiac and BaZi / Saju four pillars\n• Numerology, and the night sky you were born under as a star map you can save\nCharts are calculated on your phone.\n\nYOUR SKY, EVERY DAY\n• A free daily horoscope for every sign\n• Moon phases, retrogrades and the transits touching your own chart\n• With Plus or Pro: a daily reading written from your own chart, and full compatibility readings for partners, friends and family\n\nPLANS\nYour charts, the daily horoscope, the star map and your journal are free, and you can try a short live reading for free. Mantia Plus ($6.99 a month or $44.99 a year) includes 20 live minutes a month. Mantia Pro ($14.99 a month or $89.99 a year) includes 60. Extra minute packs of 15 or 45 minutes never expire. Prices may vary by country.\n\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. You can manage or cancel them at any time in your account settings.\n\nPLEASE NOTE\nMantia is for entertainment and self-reflection. Readings don't predict the future and aren't medical, legal, financial or mental-health advice. The guides are AI voices, not people and not psychics. Camera frames go to the AI only during a live reading and aren't kept on our servers. Mantia is for adults 18 and over and isn't available in every country.\n\nTerms of Use: https://mantia.vardan.systems/terms\nPrivacy Policy: https://mantia.vardan.systems/privacy",
+    "inceleme_notu": "No account or login is needed. Mantia is a live reading companion: the user shows a coffee cup, tea leaves, tarot cards or I Ching coins to the camera and an AI guide (Google Gemini Live via OpenRouter) answers by voice in real time.\n\nHow to test: complete the short onboarding (age 18+ confirmation and the entertainment and AI notice), optionally add birth details, then open Read and pick any reading. A coffee cup or tarot reading needs the camera; the Birth chart reading works with voice only. New devices get free live minutes, enough for a full test.\n\nIn-app purchases: Plus and Pro (monthly and yearly) add monthly live minutes, a personal daily reading and full compatibility readings. Minute packs (15 and 45 minutes) are consumables that never expire. Restore and Manage subscription are on the Plans screen.\n\nWhat is unique: the guide sees the user's own cup, cards or coins live and talks it through in a conversation; charts are calculated on the phone from astronomical algorithms (Meeus, ELP-2000/82, Hipparcos star catalogue), including Western, Vedic and Chinese (BaZi) systems. Every reading is framed as entertainment and self-reflection, the guides disclose that they are AI, there is no palm or face reading, and camera frames are not stored. The app is 18+ and is not offered in countries where fortune telling is restricted."
+  },
+  "play": {
+    "baslik": "Mantia: Live Astrology & Tarot",
+    "kisa_aciklama": "Show your cup, cards or coins to a live AI guide who knows your birth chart.",
+    "uzun_aciklama_kaynak": "app_store.aciklama"
+  },
+  "abonelik_grubu": {
+    "ad": "Mantia",
+    "gorunen_ad": "Mantia membership"
+  },
+  "urunler": [
+    {
+      "kimlik": "mantia_pro_yillik",
+      "tur": "abonelik",
+      "sure": "P1Y",
+      "seviye": 1,
+      "referans": "Pro yearly",
+      "ad": "Mantia Pro, yearly",
+      "aciklama": "60 live minutes a month, billed yearly",
+      "fiyat_usd": 89.99,
+      "play": "mantia_pro:yillik"
+    },
+    {
+      "kimlik": "mantia_pro_aylik",
+      "tur": "abonelik",
+      "sure": "P1M",
+      "seviye": 1,
+      "referans": "Pro monthly",
+      "ad": "Mantia Pro",
+      "aciklama": "60 live minutes a month and daily readings",
+      "fiyat_usd": 14.99,
+      "play": "mantia_pro:aylik"
+    },
+    {
+      "kimlik": "mantia_plus_yillik",
+      "tur": "abonelik",
+      "sure": "P1Y",
+      "seviye": 2,
+      "referans": "Plus yearly",
+      "ad": "Mantia Plus, yearly",
+      "aciklama": "20 live minutes a month, billed yearly",
+      "fiyat_usd": 44.99,
+      "play": "mantia_plus:yillik"
+    },
+    {
+      "kimlik": "mantia_plus_aylik",
+      "tur": "abonelik",
+      "sure": "P1M",
+      "seviye": 2,
+      "referans": "Plus monthly",
+      "ad": "Mantia Plus",
+      "aciklama": "20 live minutes a month and daily readings",
+      "fiyat_usd": 6.99,
+      "play": "mantia_plus:aylik"
+    },
+    {
+      "kimlik": "mantia_dk_15",
+      "tur": "tuketilebilir",
+      "referans": "15 minutes",
+      "ad": "15 minutes",
+      "aciklama": "15 live guide minutes that never expire",
+      "fiyat_usd": 3.99,
+      "play": "mantia_dk_15"
+    },
+    {
+      "kimlik": "mantia_dk_45",
+      "tur": "tuketilebilir",
+      "referans": "45 minutes",
+      "ad": "45 minutes",
+      "aciklama": "45 live guide minutes that never expire",
+      "fiyat_usd": 9.99,
+      "play": "mantia_dk_45"
+    }
+  ],
+  "revenuecat": {
+    "proje": "proj613a1bd2",
+    "ios_uygulama": "app0c39688bf9",
+    "android_uygulama": "app64b1754cd8",
+    "yetkiler": {
+      "plus": "entlc54521dc2d",
+      "pro": "entl45f56b9490"
+    },
+    "teklifler": {
+      "default": "ofrng27c76522ca",
+      "dakika": "ofrng3d44ad815b"
+    },
+    "bildirim": "https://mantia.vardan.systems/api/odeme/revenuecat (gizli başlık yok; sunucu her olayı GET /v1/subscribers ile doğrular)",
+    "eksik": "App Store uygulama içi satın alma anahtarı (.p8) ve Play hizmet hesabı JSON'u RevenueCat panelinde Mirac yükler (gizli değer)."
+  }
+}
