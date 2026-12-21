@@ -122,6 +122,20 @@ await page.locator(".sef-karti").getByRole("button", { name: "Değiştir" }).cli
 await bekle(500);
 kontrol("şef seçme paneli açılır", (await s(() => window.__sofrato.ui.panel)) === "sefSec");
 await cek("sef-sec");
+const dinle = page.getByRole("button", { name: /Selim: sesini dinle/ });
+kontrol("her şefte ses örneği düğmesi", (await page.getByRole("button", { name: /sesini dinle/ }).count()) === 3);
+await dinle.click();
+await bekle(1800); // örnek 7-8 sn sürer: 1,8 sn sonra hâlâ çalıyorsa ses gerçekten açılmıştır (hata hemen sıfırlar)
+const calma = await s(() => [...document.querySelectorAll(".dinle")].map((b) => b.getAttribute("aria-pressed")));
+kontrol("dinle: yalnız Selim çalıyor", calma.join(",") === "false,true,false", calma.join(","));
+await cek("sef-sec-dinle");
+await page.getByRole("button", { name: /Selim: sesi durdur/ }).click();
+await bekle(200);
+kontrol("ikinci dokunuş sesi durdurur", (await page.locator('.dinle[aria-pressed="true"]').count()) === 0);
+await page.getByRole("button", { name: /Ada: sesini dinle/ }).click();
+await page.waitForFunction(() => !document.querySelector('.dinle[aria-pressed="true"]'), null, { timeout: 15000 }).catch(() => {});
+kontrol("ses örneği bitince düğme eski hâline döner", (await page.locator('.dinle[aria-pressed="true"]').count()) === 0);
+kontrol("dinlemek seçimi değiştirmez", (await s(() => JSON.parse(localStorage.getItem("sofrato")).ayar.sef ?? "ada")) === "ada");
 await page.getByRole("radio", { name: /Selim/ }).click();
 await bekle(200);
 await page.getByRole("button", { name: "Tamam" }).click();

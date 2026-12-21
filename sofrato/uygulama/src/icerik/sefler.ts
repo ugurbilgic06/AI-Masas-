@@ -2,11 +2,17 @@
 // Kullanıcı Hesap'tan ya da hazırlık ekranından seçer; seçim cihazda kalır ve canlı şefe ?sef= ile gider.
 // Sunucudaki SEFLER tablosuyla aynı kimlikler kullanılır (ada, selim, deniz).
 
-import { t } from "../dil/dil";
+import { t, turkceMi } from "../dil/dil";
 
 const dosyalar = import.meta.glob("../varliklar/sefler/*.jpg", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const YUZ: Record<string, string> = Object.fromEntries(
   Object.entries(dosyalar).map(([yol, adres]) => [yol.slice(yol.lastIndexOf("/") + 1, -4), adres]),
+);
+
+// Ses örnekleri: şefin canlı sesiyle (aynı ses adı) kısa bir tanışma cümlesi; Türkçe ve İngilizce.
+const sesDosyalari = import.meta.glob("../varliklar/sefler/ses/*.mp3", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const SES: Record<string, string> = Object.fromEntries(
+  Object.entries(sesDosyalari).map(([yol, adres]) => [yol.slice(yol.lastIndexOf("/") + 1, -4), adres]),
 );
 
 export type SefKimligi = "ada" | "selim" | "deniz";
@@ -54,3 +60,6 @@ export function sefBul(id?: string | null): Sef {
 
 /** Şefin yüzü (paketteki görsel); yoksa null, bileşen baş harfi gösterir. */
 export const sefYuzu = (id: string): string | null => YUZ[id] ?? null;
+
+/** Şefin ses örneği: Türkçe arayüzde Türkçe, diğer dillerde İngilizce. Yoksa null. */
+export const sefSesi = (id: string): string | null => SES[`${id}-${turkceMi() ? "tr" : "en"}`] ?? null;
