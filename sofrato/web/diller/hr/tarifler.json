@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Držanje noža",
+   "alt": "Pravilno primi nož, učvrsti dasku i zaštiti prste",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kuharski nož",
+    "Daska za rezanje",
+    "Vlažna krpa"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mrkva",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "za vježbu",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Učvrsti dasku",
+     "anlatim": "Ispod daske stavi vlažnu krpu, a dasku postavi ispred sebe paralelno s rubom radne ploče. Kad pritisneš, ne smije kliziti.",
+     "kontrol": "Je li daska stabilna, klizi li kad je pritisneš?",
+     "bak": true
+    },
+    {
+     "baslik": "Uhvati dršku",
+     "anlatim": "Palcem i bočnom stranom kažiprsta ruke kojom držiš nož stisni oštricu s obje strane odmah ispred drške; preostala tri prsta neka obuhvate dršku. Ne ispružaj kažiprst duž hrpta noža.",
+     "kontrol": "Jesu li palac i kažiprst sa strana oštrice, a ostali prsti oko drške?",
+     "hedef": "hvat uštipkom",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Položaj pandže",
+     "anlatim": "Vrhove prstiju druge ruke savij prema unutra tako da nokti gledaju prema dolje. Bočna strana noža neka se naslanja na zglobove prstiju; palac neka ostane iza prstiju.",
+     "kontrol": "Jesu li vrhovi prstiju savijeni prema unutra, a palac povučen iza?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Napravi ravnu podlogu",
+     "anlatim": "Prepolovi mrkvu po dužini pa je položi odrezanom stranom na dasku. Okruglo povrće ne smije se kotrljati po dasci.",
+     "kontrol": "Stoji li mrkva stabilno na odrezanoj strani?",
+     "bak": true
+    },
+    {
+     "baslik": "Nareži zibanjem oštrice",
+     "anlatim": "Vrh noža neka ostane na dasci, a dršku spuštaj prema dolje i naprijed kako bi rezao/la. Ruka u položaju pandže sa svakim se rezom lagano pomiče unatrag. Prvo preciznost i ujednačenost, brzina dolazi poslije.",
+     "kontrol": "Odvaja li se vrh noža od daske, jesu li ploške približno jednake?",
+     "hedef": "20 jednakih ploški",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Pokaži rezultat",
+     "anlatim": "Posloži ploške jednu do druge na dasku i pokaži ih izbliza kameri.",
+     "kontrol": "Jesu li ploške jednake debljine?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Ne pokušavaj uhvatiti nož koji pada; odmakni se.",
+    "Oštar nož je sigurniji od tupog; tupi nož klizi.",
+    "Ne ostavljaj nož u pjenastoj vodi; operi ga, osuši i spremi na mjesto."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Julienne rezanje",
+   "alt": "Ujednačeni štapići povrća tanki poput šibice",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kuharski nož",
+    "Daska za rezanje",
+    "Vlažna krpa",
+    "Gulilica za povrće"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mrkva",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "tikvica",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "po želji",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Odredi duljinu",
+     "anlatim": "Oguli mrkvu i odreži oba kraja. Nareži je na komade duljine 5-6 centimetara.",
+     "kontrol": "Jesu li komadi otprilike iste duljine?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Napravi ravnu plohu",
+     "anlatim": "Odreži tanku plošku s jedne strane komada kako bi dobio/la ravnu plohu, pa tu stranu položi na dasku. Tako se više neće kotrljati.",
+     "kontrol": "Stoji li komad mirno na dasci bez ljuljanja?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Nareži na tanke ploške",
+     "anlatim": "Držeći ruku u položaju pandže, nareži ujednačene ploške debljine 2-3 milimetra.",
+     "kontrol": "Jesu li ploške debljine 2-3 mm i jednake debljine?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Složi na hrpu",
+     "anlatim": "Složi tri do četiri ploške jednu na drugu tako da im rubovi budu poravnati.",
+     "kontrol": "Je li hrpica uredna i stabilna?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Nareži na štapiće",
+     "anlatim": "Režući po dužini u razmacima od 2-3 milimetra, nareži hrpicu na tanke štapiće.",
+     "kontrol": "Jesu li štapići ujednačeni i tanki poput šibice?",
+     "hedef": "štapići 2×2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Pokaži rezultat",
+     "anlatim": "Rasporedi pregršt štapića po dasci i pokaži ih izbliza kameri.",
+     "kontrol": "Jesu li debljina i duljina ujednačene?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nikada ne pružaš vrhove prstiju ispred oštrice noža.",
+    "Ne forsiraj rezanje zadnjeg, kratkog komada; sačuvaj ostatak za juhu."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Bešamel umak",
+   "alt": "Bez grudica i svilenkast: maslac, brašno i mlijeko",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Mali lonac",
+    "Pjenjača",
+    "Drvena kuhača"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "maslac",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "brašno",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "ravna žlica",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "mlijeko",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "sobne temperature",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sol, crni papar, muškatni oraščić",
+     "not": "po osjećaju",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Otopi maslac",
+     "anlatim": "Stavi lonac na laganu do srednju vatru i otopi maslac. Neka se zapjeni, ali ne smije potamnjeti.",
+     "kontrol": "Je li se maslac otopio i ostao svijetle boje?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Preprži brašno",
+     "anlatim": "Dodaj brašno i prži ga 1-2 minute uz neprestano miješanje drvenom kuhačom. Miris sirovog brašna mora nestati, a boja ostati svijetla.",
+     "kontrol": "Jesu li se brašno i maslac povezali u glatku pastu svijetložute boje?",
+     "hedef": "1-2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Postupno dodaj mlijeko",
+     "anlatim": "Miješajući pjenjačom dodaj trećinu mlijeka. Kad se zgusne i postane glatko, dodaj ostatak u dva navrata; svaki put dobro promiješaj pjenjačom.",
+     "kontrol": "Ima li grudica? Prolazi li pjenjača dnom i uz rubove lonca?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Postigni pravu gustoću",
+     "anlatim": "Smanji vatru i kuhaj 3-4 minute uz stalno miješanje. Umak bi trebao obložiti poleđinu žlice.",
+     "kontrol": "Kad prstom povučeš crtu po poleđini žlice, ostaje li crta čista?",
+     "hedef": "3-4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Začini",
+     "anlatim": "Dodaj sol, crni papar i prstohvat muškatnog oraščića, promiješaj i kušaj.",
+     "kontrol": "Je li dovoljno slano?"
+    },
+    {
+     "baslik": "Pokaži gustoću",
+     "anlatim": "Zagrabi malo žlicom pa polako izlijevaj natrag; pokaži kameri kako umak teče.",
+     "kontrol": "Teče li umak sjajno i glatko, bez grudica?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kipući bešamel prska; drži lice podalje od lonca i miješaj kuhačom s dugom drškom."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Miješenje tijesta",
+   "alt": "Umijesi dizano tijesto rukom i položi test prozora",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Široka zdjela",
+    "Radna površina ili velika daska",
+    "Strugač za tijesto (ako imaš)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "brašno",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "topla voda",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "suhi kvasac",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sol",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "maslinovo ulje",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Poveži sastojke",
+     "anlatim": "U zdjeli pomiješaj brašno, kvasac i sol. Dodaj vodu i ulje pa rukom povezuj dok ne nestane suhog brašna.",
+     "kontrol": "Je li u zdjeli ostalo suhog brašna?",
+     "bak": true
+    },
+    {
+     "baslik": "Prebaci na radnu površinu",
+     "anlatim": "Prebaci tijesto na radnu plohu. Započni bez posipanja brašnom; normalno je da se prvih nekoliko minuta lijepi.",
+     "kontrol": "Je li tijesto na radnoj površini i jesu li ruke spremne?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Guraj, preklopi, okreni",
+     "anlatim": "Donjim dijelom dlana gurni tijesto prema naprijed, preklopi ga natrag i okreni za četvrtinu kruga. Nastavi u tom ritmu koristeći težinu ruke.",
+     "kontrol": "Guraš li donjim dijelom dlana ili vrhovima prstiju? Preklapa li se i okreće tijesto svaki put?",
+     "hedef": "8-10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Test prozora",
+     "anlatim": "Otkini komad veličine oraha i polako ga rastegni prstima. Ako se stanji tako da propušta svjetlost bez pucanja, tijesto je spremno.",
+     "kontrol": "Razvlači li se komad u tanku opnu bez pucanja?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Oblikuj kuglu",
+     "anlatim": "Podvijajući rubove prema dolje, oblikuj glatku kuglu. Stavi je u nauljenu zdjelu, pokrij i ostavi na toplom mjestu dok se ne udvostruči.",
+     "kontrol": "Je li površina tijesta glatka i zategnuta?",
+     "hedef": "dvostruki volumen (oko 1 sat)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Serviranje na tanjur",
+   "alt": "Elegantan tanjur uz visinu, boje i prazan prostor",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Širok, plitak i jednostavan tanjur",
+    "Žlica",
+    "Papirnati ručnik",
+    "Kuhinjska hvataljka ili vilica"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "piletina ili krumpir",
+     "not": "kuhano ili pečeno; može bilo što što si pripremio/la kod kuće",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "peršin ili kopar",
+     "not": "nekoliko grančica",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "jogurt",
+     "not": "po želji; za umak",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Odaberi tanjur",
+     "anlatim": "Odaberi velik, plitak i jednostavan tanjur u skladu s jelom. Otprilike trećina tanjura treba ostati prazna.",
+     "kontrol": "Je li tanjur čist i dovoljno velik za jelo?",
+     "bak": true
+    },
+    {
+     "baslik": "Postavi glavni element",
+     "anlatim": "Glavni element stavi malo ispred sredine tanjura, prema sebi. Pazi da se ne naslanja na rub tanjura.",
+     "kontrol": "Je li glavni element sprijeda i ne dodiruje li rub?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodaj visinu",
+     "anlatim": "Rižu ili pire oblikuj žlicom u urednu hrpicu pa na nju nasloni glavni element. Visina unosi živost u tanjur.",
+     "kontrol": "Ima li na tanjuru visine ili je sve ravno?",
+     "bak": true
+    },
+    {
+     "baslik": "Boja i neparni brojevi",
+     "anlatim": "Povrće ili prilog posloži u neparnom broju, u tri ili pet komada. Svježe začinsko bilje dodaj na samom kraju, u maloj količini i biraj ono koje već odgovara jelu.",
+     "kontrol": "Postoji li ravnoteža boja i je li prilog u neparnom broju?",
+     "bak": true
+    },
+    {
+     "baslik": "Pažljivo nanesi umak",
+     "anlatim": "Nemoj samo preliti umak preko jela. Poleđinom žlice napravi kapljicu pa je povuci u crtu pokraj jela ili napravi tanku podlogu ispod njega.",
+     "kontrol": "Djeluje li umak neuredno ili je nanesen kontrolirano?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Očisti rub i prezentiraj",
+     "anlatim": "Vlažnim papirnatim ručnikom obriši rub tanjura. Pokaži tanjur kameri lagano odozgo i s prednje strane.",
+     "kontrol": "Jesu li rubovi čisti i ima li tanjur dovoljno slobodnog prostora koji 'diše'?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Tvoje jelo",
    "alt": "Reci što kuhaš i kuhar će biti uz tebe",

@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Veitsiotekniikka",
+   "alt": "Pidä veitsestä oikein, tue lauta ja suojaa sormesi",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kokkiveitsi",
+    "Leikkuulauta",
+    "Kostea liina"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "porkkana",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "harjoitteluun",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tukevoita lauta",
+     "anlatim": "Aseta leikkuulaudan alle kostea liina ja aseta lauta eteesi työtason reunan suuntaisesti. Sen ei tulisi liikkua painettaessa.",
+     "kontrol": "Pysyykö leikkuulauta paikallaan, vai liukuuko se painettaessa?",
+     "bak": true
+    },
+    {
+     "baslik": "Ota veitsestä ote",
+     "anlatim": "Purista veistä pitelevän kätesi peukalolla ja etusormen sivulla terän tyveä molemmin puolin, aivan kahvan edestä. Kierrä loput kolme sormea kahvan ympärille. Älä ojenna etusormea terän selkää pitkin.",
+     "kontrol": "Ovatko peukalo ja etusormi terän molemmin puolin ja loput sormet kahvan ympärillä?",
+     "hedef": "pihtiote",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Koukkusormet",
+     "anlatim": "Koukkista toisen kätesi sormenpäät sisäänpäin niin, että kynnet osoittavat alaspäin. Nojaa veitsen kylkeä sorminiveliisi ja pidä peukalo sormien takana suojassa.",
+     "kontrol": "Ovatko sormenpäät koukussa sisäänpäin ja peukalo turvassa takana?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Tee vakaa pohja",
+     "anlatim": "Halkaise porkkana pitkittäin kahtia ja aseta leikattu leikkauspinta lautaa vasten. Pyöreä kasvis ei saa päästä pyörimään laudalla.",
+     "kontrol": "Lepääkö porkkana vakaasti leikkauspintansa päällä?",
+     "bak": true
+    },
+    {
+     "baslik": "Viipaloi keinuttaen",
+     "anlatim": "Pidä veitsen kärki leikkuulaudassa ja viipaloi laskemalla kahvaa alas ja eteenpäin. Koukussa oleva käsi siirtyy hieman taaksepäin jokaisella leikkauksella. Panosta ensin tasaisuuteen, nopeus tulee myöhemmin.",
+     "kontrol": "Nouseeko veitsen kärki irti laudasta, ovatko viipaleet suunnilleen samanpaksuisia?",
+     "hedef": "20 tasakokoista viipaletta",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Näytä lopputulos",
+     "anlatim": "Asettele viipaleet vierekkäin laudalle ja näytä niitä läheltä kameralle.",
+     "kontrol": "Ovatko viipaleet samanpaksuisia?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Älä yritä ottaa kiinni putoavasta veitsestä; siirry taaksepäin.",
+    "Terävä veitsi on tylsää turvallisempi; tylsä veitsi lipeää helposti.",
+    "Älä jätä veistä tiskiveteen; pese se, kuivaa heti ja laita omalle paikalleen."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Julienne-suikalointi",
+   "alt": "Tulitikkumaisen ohuita ja tasakokoisia kasvissuikaleita",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kokkiveitsi",
+    "Leikkuulauta",
+    "Kostea liina",
+    "Kuorimaveitsi"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "porkkana",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "kesäkurpitsa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "halutessasi",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pätki",
+     "anlatim": "Kuori porkkana ja leikkaa molemmat päät pois. Leikkaa se 5–6 cm pitkiksi paloiksi.",
+     "kontrol": "Ovatko palat suunnilleen samanpituisia?",
+     "hedef": "5–6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Leikkaa tasainen pinta",
+     "anlatim": "Leikkaa palan toiselta sivulta ohut siivu tasaisen pinnan saamiseksi ja aseta pala tuo leikattu pinta lautaa vasten. Nyt se ei enää pyöri.",
+     "kontrol": "Pysyykö pala leikkuulaudalla heilumatta?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Viipaloi ohuesti",
+     "anlatim": "Leikkaa koukkuotetta käyttäen 2–3 millimetrin paksuisia, tasaisia viipaleita.",
+     "kontrol": "Ovatko viipaleet 2–3 mm ja samanpaksuisia?",
+     "hedef": "2–3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Lado päällekkäin",
+     "anlatim": "Lado kolme tai neljä viipaletta siististi päällekkäin reunat tasan.",
+     "kontrol": "Onko pino siisti ja tukeva?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Leikkaa suikaleiksi",
+     "anlatim": "Leikkaa pinoa pitkittäin 2–3 millimetrin välein ohuiksi suikaleiksi.",
+     "kontrol": "Ovatko suikaleet tulitikunohuita ja tasakokoisia?",
+     "hedef": "2×2 mm suikaleet",
+     "bak": true
+    },
+    {
+     "baslik": "Näytä lopputulos",
+     "anlatim": "Levitä kourallinen suikaleita laudalle ja näytä kameralle läheltä.",
+     "kontrol": "Ovatko paksuus ja pituus tasaisia?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Älä koskaan ojenna sormenpäitä veitsen eteen.",
+    "Älä yritä leikata liian lyhyttä loppupalaa loppuun asti; säästä jämä keittoon."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Bechamelkastike",
+   "alt": "Paakuton ja silkkisen pehmeä: voita, jauhoja ja maitoa",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Pieni kattila",
+    "Pallovispilä",
+    "Puulusikka"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "voi",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "vehnäjauho",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "tasamitta",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "maito",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "huoneenlämpöisenä",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "suola, mustapippuri, muskottipähkinä",
+     "not": "maun mukaan",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Sulata voi",
+     "anlatim": "Laita kattila matalalle tai keskilämmölle ja sulata voi. Anna sen kuohahtaa, mutta älä anna sen ruskistua.",
+     "kontrol": "Onko voi sulanut ja väriltään vaaleaa?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Kuullota jauhot",
+     "anlatim": "Lisää vehnäjauhot ja kypsennä puulusikalla koko ajan sekoittaen 1–2 minuuttia. Raaka jauhoinen maku saa hävitä, mutta värin tulee pysyä vaaleana.",
+     "kontrol": "Muodostavatko jauhot ja voi tasaisen tahnan, ja onko väri vaaleankeltainen?",
+     "hedef": "1–2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Lisää maito vähitellen",
+     "anlatim": "Lisää kolmasosa maidosta samalla vispilällä sekoittaen. Kun seos sakenee ja muuttuu tasaiseksi, lisää loput kahdessa erässä; vatkaa huolellisesti jokaisen lisäyksen jälkeen.",
+     "kontrol": "Onko seoksessa paakkuja? Yltääkö vispilä kattilan pohjaan ja reunoille asti?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Keitä sopivan paksuksi",
+     "anlatim": "Laske lämpöä ja hauduta koko ajan sekoittaen 3–4 minuuttia. Kastikkeen tulee peittää lusikan selkä.",
+     "kontrol": "Kun vedät sormella viivan lusikan selkään, jääkö jälki auki?",
+     "hedef": "3–4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Mausta",
+     "anlatim": "Lisää suola, mustapippuri ja ripaus muskottipähkinää, sekoita ja tarkista maku.",
+     "kontrol": "Onko suolaa sopivasti?"
+    },
+    {
+     "baslik": "Näytä juoksevuus",
+     "anlatim": "Ota kastiketta vähän lusikkaan ja valuta hitaasti takaisin kattilaan; näytä sen rakenne kameralle.",
+     "kontrol": "Valuuko kastike kiiltävänä ja tasaisena, onko se täysin paakutonta?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Kiehuva bechamel roiskuu helposti; pidä kasvot loitolla kattilasta ja käytä sekoittamiseen pitkävartista lusikkaa."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Taikinan vaivaaminen",
+   "alt": "Vaivaa hiivataikina käsin ja tee ikkunatesti",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Tilava kulho",
+    "Työtaso tai suuri leikkuulauta",
+    "Taikinakaavin (jos on)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vehnäjauho",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "kädenlämpöinen vesi",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "kuivahiiva",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "suola",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "oliiviöljy",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kokoa ainekset",
+     "anlatim": "Sekoita kulhossa jauhot, hiiva ja suola. Lisää vesi ja öljy, kokoa taikina käsin tasaiseksi niin, ettei kuivaa jauhoa jää kulhoon.",
+     "kontrol": "Jäikö kulhoon kuivaa jauhoa?",
+     "bak": true
+    },
+    {
+     "baslik": "Siirrä työtasolle",
+     "anlatim": "Kumoa taikina työtasolle. Aloita lisäämättä jauhoja; taikinan tarttuminen alussa on täysin normaalia.",
+     "kontrol": "Onko taikina työtasolla ja kädet valmiina?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Työnnä, taita, käännä",
+     "anlatim": "Työnnä taikinaa eteenpäin kämmenen tyvellä, taita se takaisin kaksin kerroin ja käännä neljänneskierros. Jatka tätä rytmiä hyödyntäen käsivartesi painoa.",
+     "kontrol": "Työnnätkö kämmenen tyvellä vai sormenpäillä? Taituuko ja kääntyykö taikina joka kerta?",
+     "hedef": "8–10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Ikkunatesti",
+     "anlatim": "Ota saksanpähkinän kokoinen pala taikinaa ja venytä sitä varovasti sormillasi. Jos se ohenee valoa läpäiseväksi kalvoksi repeämättä, taikina on valmis.",
+     "kontrol": "Venyykö pala ohueksi kalvoksi repeämättä?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Pyöritä palloksi",
+     "anlatim": "Muotoile taikinasta tasainen pallo kääntämällä reunat sen alle. Nosta öljyttyyn kulhoon ja peitä; anna kohota lämpimässä paikassa kaksinkertaiseksi.",
+     "kontrol": "Onko taikinan pinta tasainen ja kimmoisa?",
+     "hedef": "kaksinkertaiseksi (noin 1 tunti)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Annoksen asettelu",
+   "alt": "Luo tyylikäs lautanen korkeuden, värien ja tilan avulla",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Suuri, litteä ja pelkistetty lautanen",
+    "Lusikka",
+    "Talouspaperi",
+    "Pihdit tai haarukka"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kanaa tai perunaa",
+     "not": "kypsennettynä; mikä tahansa kotoa löytyvä ruoka käy",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "persilja tai tilli",
+     "not": "muutama oksa",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "turkkilainen jogurtti",
+     "not": "halutessasi; kastikkeeksi",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Valitse lautanen",
+     "anlatim": "Valitse ruokaan sopiva suuri, litteä ja selkeälinjainen lautanen. Noin kolmasosa lautasesta saa jäädä tyhjäksi.",
+     "kontrol": "Onko lautanen puhdas ja riittävän suuri annokselle?",
+     "bak": true
+    },
+    {
+     "baslik": "Asettele pääraaka-aine",
+     "anlatim": "Aseta pääraaka-aine hieman lautasen keskikohdan etupuolelle, itseesi päin. Varo laittamasta sitä aivan lautasen reunaan kiinni.",
+     "kontrol": "Onko pääraaka-aine edessä eikä kosketa reunaa?",
+     "bak": true
+    },
+    {
+     "baslik": "Tuo korkeutta",
+     "anlatim": "Muotoile riisistä tai soseesta siisti keko lusikalla ja nojaa pääraaka-aine sitä vasten. Korkeus herättää annoksen eloon.",
+     "kontrol": "Onko lautasella korkeutta vai onko kaikki litteää?",
+     "bak": true
+    },
+    {
+     "baslik": "Väriä ja parittomia lukuja",
+     "anlatim": "Asettele kasvikset tai lisukkeet parittomana määränä, kolme tai viisi palaa. Lisää yrtit aivan viimeiseksi: hillitysti ja mieluiten sellaista yrttiä, jota on jo ruoassa.",
+     "kontrol": "Ovatko värit tasapainossa ja lisukkeiden määrä pariton?",
+     "bak": true
+    },
+    {
+     "baslik": "Annostele kastike harkiten",
+     "anlatim": "Älä kaada kastiketta suoraan ruoan päälle. Laita lusikan selkäpuolella pisara viereen ja vedä siitä tyylikäs viiva, tai tee kastikkeesta ohut pohja ruoan alle.",
+     "kontrol": "Onko kastike hallitusti vai levinneenä?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Puhdista reunat ja esittele",
+     "anlatim": "Pyyhi lautasen reunat kostealla talouspaperilla. Näytä lautasta kameralle hieman viistosti ylhäältä ja edestä.",
+     "kontrol": "Ovatko reunat siistit ja onko lautasella hengittävyyttä?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Oma annoksesi",
    "alt": "Kerro mitä kokkaat, keittiömestari auttaa",

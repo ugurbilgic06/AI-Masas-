@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Úchop nože",
+   "alt": "Drž nůž správně, zajisti prkénko a chraň si prsty",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kuchařský nůž",
+    "Prkénko na krájení",
+    "Vlhká utěrka"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mrkev",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "na nácvik",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zajisti prkénko",
+     "anlatim": "Pod prkénko rozprostři vlhkou utěrku a polož ho před sebe rovnoběžně s hranou linky. Když na něj zatlačíš, nesmí se pohnout.",
+     "kontrol": "Je prkénko stabilní, nebo při zatlačení klouže?",
+     "bak": true
+    },
+    {
+     "baslik": "Uchop rukojeť",
+     "anlatim": "Palcem a bokem ukazováčku ruky, která drží nůž, pevně stiskni čepel hned před rukojetí; zbývajícími třemi prsty obemkni rukojeť. Ukazováček nepokládej na hřbet nože.",
+     "kontrol": "Jsou palec a ukazováček po stranách čepele a objímají zbývající prsty rukojeť?",
+     "hedef": "klešťový úchop",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Ruka v pozici drápu",
+     "anlatim": "Konečky prstů druhé ruky zahni dovnitř tak, aby nehty směřovaly dolů. Plocha čepele ať se opírá o klouby prstů; palec drž schovaný za ostatními prsty.",
+     "kontrol": "Máš konečky prstů zahnuté dovnitř a palec bezpečně vzadu?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Vytvoř stabilní základnu",
+     "anlatim": "Rozkroj mrkev podélně napůl a položenou řeznou stranou ji dej na prkénko. Kulatá zelenina se na prkénku nesmí kutálet.",
+     "kontrol": "Leží mrkev stabilně na řezné straně?",
+     "bak": true
+    },
+    {
+     "baslik": "Krájej kolébavým pohybem",
+     "anlatim": "Špičku nože nechávej na prkénku a krájej pohybem rukojeti dolů a dopředu. Pomocná ruka („dráp“) při každém řezu o kousek ustoupí. Nejdřív dbej na stejnoměrnost, rychlost přijde časem.",
+     "kontrol": "Zvedá se špička nože z prkénka? Jsou plátky přibližně stejně silné?",
+     "hedef": "20 stejnoměrných plátků",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Ukaž výsledek",
+     "anlatim": "Rozlož plátky vedle sebe na prkénko a ukaž je zblízka do kamery.",
+     "kontrol": "Mají plátky stejnou tloušťku?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Nikdy se nepokoušej chytit padající nůž; raději ucouvni.",
+    "Ostrý nůž je bezpečnější než tupý; tupý nůž snadno sklouzne.",
+    "Nenechávej nůž ve dřezu pod pěnou; hned ho umyj, osuš a ukliď."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Krájení na julienne",
+   "alt": "Rovnoměrné proužky zeleniny tenké jako zápalky",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kuchařský nůž",
+    "Prkénko na krájení",
+    "Vlhká utěrka",
+    "Škrabka na zeleninu"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mrkev",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "cuketa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "volitelně",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Zkrať na stejnou délku",
+     "anlatim": "Oloupej mrkev a odkroj oba konce. Rozkrájej ji na špalíčky dlouhé 5–6 cm.",
+     "kontrol": "Jsou špalíčky přibližně stejně dlouhé?",
+     "hedef": "5–6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Seřízni rovnou plochu",
+     "anlatim": "Z jedné strany špalíčku odřízni tenký plátek, aby vznikla rovná plocha, a tou ho polož na prkénko. Teď už se nebude kutálet.",
+     "kontrol": "Stojí špalíček na prkénku pevně bez viklání?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Nakrájej na tenké plátky",
+     "anlatim": "Pomocí úchopu v pozici drápu nakrájej rovnoměrné plátky silné 2–3 milimetry.",
+     "kontrol": "Mají plátky tloušťku 2–3 mm a jsou rovnoměrné?",
+     "hedef": "2–3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Poskládej na sebe",
+     "anlatim": "Polož na sebe tři až čtyři plátky tak, aby jejich okraje přesně lícovaly.",
+     "kontrol": "Je hromádka rovná a stabilní?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Nakrájej na nudličky",
+     "anlatim": "Hromádku podélně rozkrájej ve 2–3milimetrových rozestupech na jemné nudličky.",
+     "kontrol": "Jsou nudličky stejně tenké jako zápalky?",
+     "hedef": "nudličky 2 × 2 mm",
+     "bak": true
+    },
+    {
+     "baslik": "Ukaž výsledek",
+     "anlatim": "Rozprostři hrst nudliček na prkénko a ukaž je zblízka do kamery.",
+     "kontrol": "Jsou tloušťka i délka rovnoměrné?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Konečky prstů nikdy nevystrkuj před nůž.",
+    "Nesnaž se dokrojit úplně poslední malý kousek; odřezky schovej do polévky."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Bešamelová omáčka",
+   "alt": "Hedvábná a bez hrudek: máslo, mouka a mléko",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Malý kastrůlek",
+    "Drátěná metla",
+    "Vařečka"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "máslo",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "hladká mouka",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "zarovnaná",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "mléko",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "pokojové teploty",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "sůl, pepř, muškátový oříšek",
+     "not": "podle chuti",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rozpusť máslo",
+     "anlatim": "Postav kastrůlek na mírný až střední oheň a rozpusť máslo. Nech ho zpěnit, ale hlídej, aby nezhnědlo.",
+     "kontrol": "Je máslo rozpuštěné a má světlou barvu?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Orestuj mouku",
+     "anlatim": "Přisyp mouku a za stálého míchání vařečkou ji 1–2 minuty restuj. Syrová vůně mouky musí zmizet, ale barva musí zůstat světlá.",
+     "kontrol": "Vznikla z mouky a másla hladká jíška se světle žlutou barvou?",
+     "hedef": "1–2 min",
+     "bak": true
+    },
+    {
+     "baslik": "Přilévej mléko po troškách",
+     "anlatim": "Za stálého šlehání metličkou přilij třetinu mléka. Jakmile omáčka zhoustne a vyhladí se, přilij zbytek nadvakrát; pokaždé pečlivě prošlehej.",
+     "kontrol": "Nejsou v ní hrudky? Dosáhne metla až na dno i do rohů kastrůlku?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Svař na správnou hustotu",
+     "anlatim": "Stáhni plamen a za stálého míchání vař 3–4 minuty. Omáčka by měla rovnoměrně ulpívat na zadní straně lžíce.",
+     "kontrol": "Když prstem přejedeš po hřbetu lžíce, zůstane cestička čistá a nezalije se?",
+     "hedef": "3–4 min",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Dochuť",
+     "anlatim": "Přidej sůl, pepř a špetku strouhaného muškátového oříšku, promíchej a ochutnej.",
+     "kontrol": "Je omáčka akorát slaná?"
+    },
+    {
+     "baslik": "Předveď konzistenci",
+     "anlatim": "Naber trochu omáčky na lžíci a pomalu ji nech stékat zpět; ukaž proud omáčky do kamery.",
+     "kontrol": "Stéká omáčka leskle a hladce bez jakýchkoli hrudek?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Vařící se bešamel prská; drž obličej dál od hrnce a při míchání používej vařečku s dlouhou rukojetí."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Hnětení těsta",
+   "alt": "Uhněťte kynuté těsto ručně a projděte testem okénka",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velká mísa",
+    "Pracovní plocha nebo velký vál",
+    "Karta na těsto (pokud máte)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "mouka",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "vlažná voda",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "sušené droždí",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "sůl",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olivový olej",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Spojte suroviny",
+     "anlatim": "V míse promíchejte mouku, droždí a sůl. Přidejte vodu a olej a rukama zpracovávejte, dokud nezmizí všechna suchá mouka.",
+     "kontrol": "Zůstala v míse nějaká suchá mouka?",
+     "bak": true
+    },
+    {
+     "baslik": "Přeneste na vál",
+     "anlatim": "Přesuňte těsto na pracovní plochu. Začněte bez podsypávání moukou; je naprosto normální, že se zpočátku lepí.",
+     "kontrol": "Je těsto na válu a ruce připravené?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Tlačte, překládejte, otáčejte",
+     "anlatim": "Spodní částí dlaně zatlačte těsto dopředu, přeložte ho zpátky a otočte o čtvrt otáčky. Využijte váhu paže a pokračujte v tomto rytmu.",
+     "kontrol": "Tlačíte spodní částí dlaně, nebo konečky prstů? Překládá a otáčí se těsto při každém pohybu?",
+     "hedef": "8–10 min",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Test okénka",
+     "anlatim": "Odkrojte kousek o velikosti vlašského ořechu a prsty ho opatrně roztahujte. Pokud se natáhne na tenkou průsvitnou blánu, aniž by se trhal, těsto je hotové.",
+     "kontrol": "Vytvoří kousek tenkou blánu, aniž by praskl?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Vytvarujte bochánek",
+     "anlatim": "Okraje těsta vtahujte dospodu a vytvarujte hladký bochánek. Vložte do vymazané mísy, zakryjte a nechte na teplém místě kynout, dokud nezdvojnásobí svůj objem.",
+     "kontrol": "Je povrch těsta hladký a napnutý?",
+     "hedef": "dvojnásobný objem (cca 1 hodina)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Servírování na talíř",
+   "alt": "Elegantní talíř díky výšce, barvám a volnému prostoru",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Velký, plochý a jednoduchý talíř",
+    "Lžíce",
+    "Papírová utěrka",
+    "Kleště nebo vidlička"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "kuřecí maso nebo brambory",
+     "not": "tepelně upravené; poslouží cokoliv, co jste doma uvařili",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "hladkolistá petrželka nebo kopr",
+     "not": "pár snítek",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "jogurt",
+     "not": "volitelně; na omáčku",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vyberte talíř",
+     "anlatim": "Zvolte velký, plochý a jednoduchý talíř, který odpovídá danému pokrmu. Přibližně třetina talíře by měla zůstat prázdná.",
+     "kontrol": "Je talíř čistý a dostatečně velký pro dané jídlo?",
+     "bak": true
+    },
+    {
+     "baslik": "Umístěte hlavní prvek",
+     "anlatim": "Položte hlavní prvek mírně před střed talíře, směrem k vám. Neměl by se opírat o okraj talíře.",
+     "kontrol": "Je hlavní prvek v popředí a nedotýká se okraje?",
+     "bak": true
+    },
+    {
+     "baslik": "Dodejte výšku",
+     "anlatim": "Z rýže nebo pyré vytvořte lžící úhledný kopeček a hlavní prvek o něj opřete. Výška dodá talíři dynamiku.",
+     "kontrol": "Je na talíři vytvořená výška, nebo je všechno placaté?",
+     "bak": true
+    },
+    {
+     "baslik": "Barva a lichá čísla",
+     "anlatim": "Zeleninu nebo přílohu naaranžujte v lichém počtu – po třech nebo pěti kusech. Bylinky přidejte až na samý závěr, střídmě a ideálně takové, které už v jídle jsou.",
+     "kontrol": "Jsou barvy vyvážené a příloha v lichém počtu?",
+     "bak": true
+    },
+    {
+     "baslik": "Naneste omáčku s citem",
+     "anlatim": "Nelijte omáčku přímo na jídlo. Hřbetem lžíce vytvořte vedle kapku a táhlým pohybem ji rozetřete do linky, případně pod jídlem vytvořte tenké lůžko.",
+     "kontrol": "Působí omáčka nahodile, nebo je nanesená přesně?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Očistěte okraj a vystavte",
+     "anlatim": "Okraj talíře otřete navlhčenou papírovou utěrkou. Ukažte talíř kameře mírně shora a zepředu.",
+     "kontrol": "Jsou okraje čisté a má talíř prostor k nadechnutí?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Vlastní jídlo",
    "alt": "Řekni, co vaříš, a šéfkuchař ti bude po boku",

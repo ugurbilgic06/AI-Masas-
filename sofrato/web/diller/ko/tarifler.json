@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "칼 잡는 법",
+   "alt": "칼을 올바르게 쥐고, 도마를 고정하며, 손가락을 보호해요",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "셰프 나이프",
+    "도마",
+    "젖은 행주"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "당근",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "연습용",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "도마 고정하기",
+     "anlatim": "도마 아래에 젖은 행주를 깔고, 도마를 조리대 가장자리와 평행하게 앞에 놓으세요. 눌렀을 때 밀리지 않아야 해요.",
+     "kontrol": "도마가 단단히 고정되었나요? 눌렀을 때 밀리지 않나요?",
+     "bak": true
+    },
+    {
+     "baslik": "칼자루 잡기",
+     "anlatim": "칼을 잡는 손의 엄지와 검지 옆면으로 칼자루 바로 앞쪽 칼날의 양면을 단단히 잡으세요. 나머지 세 손가락은 칼자루를 감싸 쥐세요. 검지를 칼등 위에 올려놓지 마세요.",
+     "kontrol": "엄지와 검지가 칼날 양면에 있고, 나머지 손가락이 칼자루를 감싸 쥐고 있나요?",
+     "hedef": "핀치 그립",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "고양이 손 만들기",
+     "anlatim": "다른 손의 손가락 끝을 안으로 둥글게 말아 손톱이 아래를 향하게 하세요. 칼날 옆면이 손가락 마디에 닿게 하고, 엄지는 다른 손가락 뒤쪽에 두세요.",
+     "kontrol": "손가락 끝이 안으로 잘 말려 있고, 엄지손가락이 뒤에 있나요?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "평평한 면 만들기",
+     "anlatim": "당근을 세로로 반 잘라 자른 면이 도마에 닿도록 놓으세요. 둥근 채소가 도마 위에서 굴러가지 않아야 해요.",
+     "kontrol": "당근이 자른 면으로 바닥에 놓여 흔들리지 않나요?",
+     "bak": true
+    },
+    {
+     "baslik": "시소처럼 썰기",
+     "anlatim": "칼끝은 도마에 닿은 채로 두고, 칼자루를 아래로 내리면서 앞으로 밀어 썰어주세요. 고양이 손은 썰 때마다 조금씩 뒤로 물러나요. 속도보다 균일한 크기가 먼저예요.",
+     "kontrol": "칼끝이 도마에서 떨어지지 않고, 조각들이 대체로 일정한가요?",
+     "hedef": "20개 균일한 조각",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "결과물 보여주기",
+     "anlatim": "썬 당근을 도마 위에 나란히 펼쳐 카메라에 가까이 보여주세요.",
+     "kontrol": "조각들의 두께가 균일한가요?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "떨어지는 칼을 잡으려고 하지 마세요. 뒤로 물러서세요.",
+    "날카로운 칼이 무딘 칼보다 안전해요. 무딘 칼은 미끄러지기 쉬워요.",
+    "거품이 있는 물속에 칼을 넣어두지 마세요. 바로 씻고 물기를 닦아 제자리에 보관하세요."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "줄리엔 썰기",
+   "alt": "성냥개비처럼 가늘고 일정한 채소 채썰기",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "셰프 나이프",
+    "도마",
+    "젖은 행주",
+    "감자칼"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "당근",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "애호박",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "선택 사항",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "길이 맞추기",
+     "anlatim": "당근 껍질을 벗기고 양쪽 끝을 잘라내세요. 5~6cm 길이로 토막 내세요.",
+     "kontrol": "토막들의 길이가 거의 같은가요?",
+     "hedef": "5~6cm",
+     "bak": true
+    },
+    {
+     "baslik": "평평한 면 만들기",
+     "anlatim": "토막의 한쪽 면을 얇게 잘라내 평평한 면을 만들고, 그 면이 바닥에 닿게 놓으세요. 이제 굴러가지 않아요.",
+     "kontrol": "재료가 도마 위에서 흔들리지 않고 안정적인가요?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "얇게 편 썰기",
+     "anlatim": "고양이 손 자세를 유지하며 2~3밀리미터 두께로 일정하게 편 썰어주세요.",
+     "kontrol": "두께가 2~3mm로 고르고 일정한가요?",
+     "hedef": "2~3mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "겹쳐 놓기",
+     "anlatim": "편 썬 조각을 서너 장씩 가장자리를 맞춰 겹쳐 놓으세요.",
+     "kontrol": "겹쳐 놓은 재료가 흐트러지지 않고 안정적인가요?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "채썰기",
+     "anlatim": "겹쳐 놓은 재료를 다시 세로 방향으로 2~3밀리미터 간격으로 썰어 가느다란 채로 만드세요.",
+     "kontrol": "성냥개비처럼 가늘고 고르게 썰렸나요?",
+     "hedef": "2×2mm 채",
+     "bak": true
+    },
+    {
+     "baslik": "결과물 보여주기",
+     "anlatim": "채 썬 채소를 도마 위에 한 줌 정도 펼쳐 카메라에 가까이 보여주세요.",
+     "kontrol": "두께와 길이가 일정한가요?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "손가락 끝을 절대로 칼날 앞으로 내밀지 마세요.",
+    "작게 남은 마지막 조각을 억지로 썰려고 하지 마세요. 남은 자투리는 국물용으로 남겨두세요."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "베샤멜 소스",
+   "alt": "덩어리 없이 부드러운: 버터, 밀가루, 우유",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "작은 냄비",
+    "거품기",
+    "나무주걱"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "버터",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "밀가루",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "깎아서",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "우유",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "실온 상태",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "소금, 후추, 넛맥",
+     "not": "적당량",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "버터 녹이기",
+     "anlatim": "냄비를 약중불에 올리고 버터를 녹여주세요. 거품이 일되 색이 나지 않아야 해요.",
+     "kontrol": "버터가 완전히 녹았고 색이 밝은가요?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "밀가루 볶기",
+     "anlatim": "밀가루를 넣고 나무주걱으로 계속 저으며 1~2분간 볶아주세요. 날밀가루 냄새는 날아가고 색은 밝게 유지되어야 해요.",
+     "kontrol": "밀가루와 버터가 부드러운 반죽처럼 잘 섞였고, 밝은 노란색인가요?",
+     "hedef": "1~2분",
+     "bak": true
+    },
+    {
+     "baslik": "우유 조금씩 넣기",
+     "anlatim": "거품기로 저으면서 우유의 3분의 1을 부어주세요. 걸쭉하고 부드러워지면 남은 우유를 두 번에 나누어 넣고, 넣을 때마다 잘 저어주세요.",
+     "kontrol": "덩어리가 없나요? 거품기가 냄비 바닥과 구석까지 잘 닿고 있나요?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "농도 맞추기",
+     "anlatim": "불을 약불로 줄이고 계속 저어가며 3~4분간 끓여주세요. 소스가 숟가락 뒷면을 부드럽게 감싸야 해요.",
+     "kontrol": "숟가락 뒷면에 손가락으로 선을 그었을 때 선이 그대로 유지되나요?",
+     "hedef": "3~4분",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "간 맞추기",
+     "anlatim": "소금, 후추, 넛맥 한 꼬집을 넣고 잘 섞은 뒤 간을 보세요.",
+     "kontrol": "소금 간이 알맞은가요?"
+    },
+    {
+     "baslik": "농도 보여주기",
+     "anlatim": "숟가락으로 소스를 조금 떠서 천천히 흘려내리며 농도를 카메라에 보여주세요.",
+     "kontrol": "소스가 덩어리 없이 윤기 있고 매끄럽게 흘러내리나요?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "끓어오르는 베샤멜 소스는 튈 수 있어요. 얼굴을 냄비에서 멀리하고, 저을 때는 손잡이가 긴 숟가락을 사용하세요."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "반죽 치대기",
+   "alt": "손으로 발효 반죽을 치대어 윈도우페인 테스트 통과하기",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "넓은 볼",
+    "조리대 또는 넓은 도마",
+    "스크래퍼 (있으면 준비)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "밀가루",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "미온수",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "드라이이스트",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "소금",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "올리브오일",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "뭉치기",
+     "anlatim": "볼에 밀가루, 이스트, 소금을 넣고 섞어주세요. 물과 오일을 넣고 날가루가 보이지 않을 때까지 손으로 뭉쳐줍니다.",
+     "kontrol": "볼에 날가루가 남아 있나요?",
+     "bak": true
+    },
+    {
+     "baslik": "조리대로 옮기기",
+     "anlatim": "반죽을 조리대로 옮겨주세요. 덧가루는 뿌리지 말고 시작하세요. 처음 몇 분 동안 들러붙는 건 자연스러운 현상이에요.",
+     "kontrol": "반죽이 조리대 위에 있고, 두 손은 준비되셨나요?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "밀고, 접고, 돌리기",
+     "anlatim": "손바닥 아래쪽으로 반죽을 앞으로 밀어낸 뒤, 다시 접어 올리고 90도 돌려주세요. 팔의 무게를 실어 이 리듬을 유지해 줍니다.",
+     "kontrol": "손끝이 아닌 손바닥 아래로 밀고 있나요? 반죽을 매번 접어서 돌리고 있나요?",
+     "hedef": "8-10분",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "윈도우페인 테스트",
+     "anlatim": "호두 크기만큼 떼어내 손가락으로 살살 늘려보세요. 찢어지지 않고 빛이 투과할 만큼 얇게 펴지면 반죽 완성이에요.",
+     "kontrol": "반죽 조각이 찢어지지 않고 얇은 막처럼 펴지나요?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "둥글리기",
+     "anlatim": "가장자리를 아래쪽으로 모아가며 매끄러운 둥근 모양을 만들어주세요. 기름칠한 볼에 넣고 덮은 뒤, 따뜻한 곳에서 2배로 부풀 때까지 발효합니다.",
+     "kontrol": "반죽 표면이 매끄럽고 팽팽한가요?",
+     "hedef": "2배 크기 (약 1시간)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "플레이팅하기",
+   "alt": "높낮이, 색감, 여백을 활용한 감각적인 플레이팅",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "넓고 평평하며 심플한 접시",
+    "숟가락",
+    "키친타월",
+    "집게 또는 포크"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "닭고기 또는 감자",
+     "not": "조리된 것; 집에 있는 요리도 좋아요",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "파슬리 또는 딜",
+     "not": "몇 줄기",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "요거트",
+     "not": "선택 사항; 소스용",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "접시 고르기",
+     "anlatim": "요리에 맞게 크고 평평하며 심플한 접시를 골라주세요. 접시의 3분의 1 정도는 여백으로 남겨둡니다.",
+     "kontrol": "접시가 깨끗하고 요리를 담기에 충분히 큰가요?",
+     "bak": true
+    },
+    {
+     "baslik": "메인 재료 담기",
+     "anlatim": "메인 재료를 접시 중앙보다 약간 앞쪽, 나를 바라보는 쪽에 놓아주세요. 접시 가장자리에 닿지 않도록 합니다.",
+     "kontrol": "메인 재료가 앞쪽에 있고 가장자리에 닿지 않나요?",
+     "bak": true
+    },
+    {
+     "baslik": "높낮이 주기",
+     "anlatim": "밥이나 퓌레를 숟가락으로 도톰하게 담고, 메인 재료를 그 위에 기대어 놓으세요. 입체감이 생기면 접시가 한결 살아납니다.",
+     "kontrol": "접시에 볼륨감이 있나요, 아니면 다 평평한가요?",
+     "bak": true
+    },
+    {
+     "baslik": "색감과 홀수 배치",
+     "anlatim": "가니시 채소는 3개나 5개처럼 홀수로 배치해 주세요. 허브류는 맨 마지막에, 요리에 어울리는 것으로 살짝만 얹어줍니다.",
+     "kontrol": "색감 균형이 맞고 가니시 개수가 홀수인가요?",
+     "bak": true
+    },
+    {
+     "baslik": "소스 섬세하게 곁들이기",
+     "anlatim": "소스를 음식 위에 바로 붓지 마세요. 숟가락 뒷면으로 옆에 한 방울 떨어뜨린 뒤 스윽 그어 모양을 내거나, 바닥에 얇게 깔아줍니다.",
+     "kontrol": "소스가 지저분하지 않고 깔끔하게 연출되었나요?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "가장자리 정리 및 보여주기",
+     "anlatim": "접시 가장자리를 젖은 키친타월로 깨끗이 닦아주세요. 접시를 카메라 살짝 위쪽 정면에서 보여줍니다.",
+     "kontrol": "가장자리가 깨끗하고 접시에 여백이 잘 살아있나요?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "자유 요리",
    "alt": "어떤 요리를 하는지 알려주시면 셰프가 함께해 드려요",

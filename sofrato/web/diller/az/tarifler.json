@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "Bıçağın tutulması",
+   "alt": "Bıçağı düzgün tut, taxtanı sabitlə, barmaqlarını qoru",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Şef bıçağı",
+    "Doğrama taxtası",
+    "Nəm dəsmal"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "yerkökü",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "məşq etmək üçün",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Taxtanı sabitlə",
+     "anlatim": "Taxtanın altına nəm bir dəsmal sər, taxtanı masanın kənarına paralel olaraq qabağına qoy. Üzərinə basanda sürüşməməlidir.",
+     "kontrol": "Taxta sabitdirmi, basanda sürüşür?",
+     "bak": true
+    },
+    {
+     "baslik": "Dəstəyi tut",
+     "anlatim": "Bıçağı tutan əlinin baş barmağı və şəhadət barmağının yan tərəfi dəstəyin düz önündən bıçağın hər iki tərəfini sıxsın; qalan üç barmaq isə dəstəyi qavrasın. Şəhadət barmağını bıçağın üstünə uzatma.",
+     "kontrol": "Baş barmaq və şəhadət barmağı bıçağın iki tərəfindədirmi, qalan barmaqlar dəstəyi qavrayırmı?",
+     "hedef": "qısqac tutuşu",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Pəncə əli",
+     "anlatim": "Digər əlinin barmaq uclarını içəri bük, dırnaqların aşağı baxsın. Bıçağın yan tərəfi barmaq oynaqlarına söykənsin; baş barmaq barmaqların arxasında qalsın.",
+     "kontrol": "Barmaq ucları içəri bükülüb, baş barmaq geridədirmi?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Sabit tərəf yarat",
+     "anlatim": "Yerkökünü uzununa tən ortadan böl, kəsilmiş səthini taxtanın üzərinə qoy. Dairəvi tərəvəz taxtanın üzərində diyirlənməməlidir.",
+     "kontrol": "Yerkökü kəsilmiş səthi üstündə sabit dururmu?",
+     "bak": true
+    },
+    {
+     "baslik": "Yellədərək dilimlə",
+     "anlatim": "Bıçağın ucu taxtada qalsın, dəstəyini aşağı və irəli endirərək dilimlə. Pəncə əli hər kəsimdə bir az geri çəkilir. Əvvəlcə bərabərlik, sürət sonra gəlir.",
+     "kontrol": "Bıçağın ucu taxtadan qalxırmı, dilimlər təxminən bərabərdirmi?",
+     "hedef": "20 bərabər dilim",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Nəticəni göstər",
+     "anlatim": "Dilimləri taxtanın üstünə yanaşı düz və kameraya yaxından göstər.",
+     "kontrol": "Dilimlərin qalınlığı bərabərdirmi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Düşən bıçağı tutmağa çalışma; geri çəkil.",
+    "İti bıçaq küt bıçaqdan daha təhlükəsizdir; küt bıçaq sürüşür.",
+    "Bıçağı köpüklü suyun içində qoyma; yu, qurut, yerinə qoy."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Jülyen doğrama",
+   "alt": "Kibrit çöpü qalınlığında, bərabər tərəvəz çubuqları",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Şef bıçağı",
+    "Doğrama taxtası",
+    "Nəm dəsmal",
+    "Tərəvəzsoyan"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "yerkökü",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "kabaçok",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "istəyə görə",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ölçülə",
+     "anlatim": "Yerkökünü soy, hər iki ucunu kəs. 5-6 sm uzunluğunda hissələrə böl.",
+     "kontrol": "Hissələr təxminən eyni ölçüdədirmi?",
+     "hedef": "5-6 sm",
+     "bak": true
+    },
+    {
+     "baslik": "Düz səth aç",
+     "anlatim": "Hissənin bir kənarından nazik dilim kəsərək düz səth yarat, həmin səthi taxtanın üzərinə qoy. Artıq diyirlənməyəcək.",
+     "kontrol": "Hissə taxtada tərpənmədən dururmu?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Nazik dilimlə",
+     "anlatim": "Pəncə tutuşu ilə 2-3 millimetr qalınlığında, bərabər dilimlər kəs.",
+     "kontrol": "Dilimlər 2-3 mm-dirmi, qalınlıqları bərabərdirmi?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Üst-üstə qoy",
+     "anlatim": "Dilimlərdən üç-dördünü kənarları eyni xəttə düşəcək şəkildə üst-üstə qoy.",
+     "kontrol": "Yığım düz və sabitdirmi?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Çubuq kəs",
+     "anlatim": "Yığımı yenə 2-3 millimetrlik intervallarla uzununa kəsərək nazik çubuqlara ayır.",
+     "kontrol": "Çubuqlar kibrit çöpü qalınlığında və bərabərdirmi?",
+     "hedef": "2×2 mm çubuqlar",
+     "bak": true
+    },
+    {
+     "baslik": "Nəticəni göstər",
+     "anlatim": "Çubuqları taxtanın üzərinə bir ovuc şəklində yay, kameraya yaxından göstər.",
+     "kontrol": "Qalınlıq və uzunluq eynidirmi?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Barmaq uclarını heç vaxt bıçağın qabağına uzatma.",
+    "Qısa qalan son hissəni kəsməyə məcbur etmə; qalanını şorbaya ayır."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Beşamel sousu",
+   "alt": "Düyünsüz və ipək kimi: kərə yağı, un və süd",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kiçik qazan",
+    "Çırpıcı tel",
+    "Taxta qaşıq"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "kərə yağı",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "un",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "təpələmə olmayan",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "süd",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "otaq temperaturunda",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "duz, istiot, cövüz",
+     "not": "zövqə görə",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kərə yağını ərit",
+     "anlatim": "Qazanı zəif-orta oda qoy, kərə yağını ərit. Köpüklənsin, amma rəngi dəyişməsin.",
+     "kontrol": "Kərə yağı əridimi, rəngi açıqdırmı?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Unu qovur",
+     "anlatim": "Unu əlavə et, taxta qaşıqla fasiləsiz qarışdıraraq 1-2 dəqiqə qovur. Çiy un qoxusu getməli, rəngi açıq qalmalıdır.",
+     "kontrol": "Un və yağ hamar məcun halına gəldimi, rəngi açıq sarıdırmı?",
+     "hedef": "1-2 dəq",
+     "bak": true
+    },
+    {
+     "baslik": "Südü az-az əlavə et",
+     "anlatim": "Telle çırparaq südün üçdə birini tök. Qatılaşıb hamarlaşdıqdan sonra qalanını iki dəfəyə əlavə et; hər dəfəsində yaxşıca çırp.",
+     "kontrol": "Düyün qaldımı? Çırpıcı qazanın dibinə və kənarlarına çatırmı?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Qatılığına çatdır",
+     "anlatim": "Odu zəiflət, fasiləsiz qarışdıraraq 3-4 dəqiqə bişir. Sous qaşığın arxasını örtməlidir.",
+     "kontrol": "Qaşığın arxasına barmaqla xətt çəkəndə xətt bağlanmır ki?",
+     "hedef": "3-4 dəq",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Dadlandır",
+     "anlatim": "Duz, istiot və bir çimdik muskat əlavə et, qarışdır və dadına bax.",
+     "kontrol": "Duzu yerindədirmi?"
+    },
+    {
+     "baslik": "Axışını göstər",
+     "anlatim": "Qaşıqla bir az götürüb yavaşca geri tök; axışını kameraya göstər.",
+     "kontrol": "Sous parlaq və hamar şəkildə axırmı, düyün var?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Qaynayan beşamel ətrafa sıçrayır; üzünü qazandan uzaq tut, qarışdırarkən uzun saplaqlı qaşıqdan istifadə et."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Xəmir yoğurma",
+   "alt": "Mayalı xəmiri əllə yoğur, pəncərə testindən keçir",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş qab",
+    "Masa və ya böyük taxta",
+    "Xəmir kəsici (varsa)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "un",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "Ilıq su",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "quru maya",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "duz",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "zeytun yağı",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Toparla",
+     "anlatim": "Unu, mayanı və duzu qabda qarışdır. Suyu və yağı əlavə et, quru un qalmayana qədər əlinlə toparla.",
+     "kontrol": "Qabda quru un qaldı?",
+     "bak": true
+    },
+    {
+     "baslik": "Masaya qoy",
+     "anlatim": "Xəmiri masaya qoy. Un səpmədən başla; ilk dəqiqələrdə yapışması normaldır.",
+     "kontrol": "Xəmir masadadır, əllər hazırdır?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "İtələ, qatla, çevir",
+     "anlatim": "Ovcunun içiylə xəmiri irəli doğru itələ, geri qatla, dörddəbir dövrə çevir. Qolunun ağırlığından istifadə edərək bu ritmi davam etdir.",
+     "kontrol": "Ovucun içi ilə itələyirsən, yoxsa barmaq ucları ilə? Xəmir hər dəfə qatlanıb çevrilir?",
+     "hedef": "8-10 dəq",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Pəncərə testi",
+     "anlatim": "Qoz boyda bir parça qopar, barmaqlarınla yavaşca dart. Cırılmadan işıq keçirəcək qədər nazilirsə, xəmir hazırdır.",
+     "kontrol": "Parça cırılmadan nazik bir pərdə olur?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Kündələ",
+     "anlatim": "Kənarlarını altına yığaraq xəmirə hamar bir kündə forması ver. Yağlanmış qaba qoy, üstünü ört; ilıq yerdə iki qatına çıxana qədər mayalansın.",
+     "kontrol": "Xəmirin üstü hamar və gərgindir?",
+     "hedef": "iki qatı (təxminən 1 saat)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Qabda təqdimat",
+   "alt": "Hündürlük, rəng və boşluqla zövqlü bir boşqab",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Geniş, yastı və sadə bir boşqab",
+    "Qaşıq",
+    "Kağız dəsmal",
+    "Maşa və ya çəngəl"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "toyuq və ya kartof",
+     "not": "bişmiş; evdə nə bişirmisənsə o da olar",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "cəfəri və ya şüyüd",
+     "not": "bir neçə budaq",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "qatıq",
+     "not": "istəyə görə; sous üçün",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Boşqabı seç",
+     "anlatim": "Yeməyə uyğun böyük, yastı və sadə bir boşqab seç. Boşqabın təxminən üçdə biri boş qalacaq.",
+     "kontrol": "Boşqab təmizdir, yeməyə görə kifayət qədər böyükdür?",
+     "bak": true
+    },
+    {
+     "baslik": "Əsas komponenti yerləşdir",
+     "anlatim": "Əsas komponenti boşqabın ortasından bir az önə, sənə baxan tərəfə qoy. Boşqabın kənarına toxunmasın.",
+     "kontrol": "Əsas komponent öndədir, kənara dəymir?",
+     "bak": true
+    },
+    {
+     "baslik": "Hündürlük ver",
+     "anlatim": "Plovu və ya püreni qaşıqla yığcam bir təpəcik et, əsas komponenti ona söykə. Hündürlük boşqaba canlılıq qatar.",
+     "kontrol": "Boşqabda hündürlük var, yoxsa hər şey yastıdır?",
+     "bak": true
+    },
+    {
+     "baslik": "Rəng və tək say",
+     "anlatim": "Tərəvəzi və ya qarniri tək sayda, üç və ya beş parça yerləşdir. Göyərtini ən sonda, az miqdarda və yeməkdə olan bir otla əlavə et.",
+     "kontrol": "Rəng balansı var, qarnir tək saydadır?",
+     "bak": true
+    },
+    {
+     "baslik": "Sousu ölçülü qoy",
+     "anlatim": "Sousu yeməyin üstünə tökmə. Qaşığın arxasıyla yanına bir damcı qoyub çəkərək iz burax və ya altına incə bir yataq et.",
+     "kontrol": "Sous dağınıqdır, yoxsa səliqəli?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Kənarını təmizlə və göstər",
+     "anlatim": "Boşqabın kənarını nəm kağız dəsmalla sil. Boşqabı kameraya bir az yuxarıdan və öndən göstər.",
+     "kontrol": "Kənarlar təmizdir, boşqabda nəfəs alan bir boşluq var?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Öz yeməyin",
    "alt": "Nə bişirdiyini de, şef yanında olsun",

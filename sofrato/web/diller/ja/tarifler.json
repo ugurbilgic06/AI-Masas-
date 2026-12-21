@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "包丁の持ち方",
+   "alt": "包丁を正しく握り、まな板を固定して、指先を守る",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "牛刀（シェフナイフ）",
+    "まな板",
+    "湿らせたふきん"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "にんじん",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "練習用",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "まな板を固定する",
+     "anlatim": "まな板の下に湿らせたふきんを敷き、調理台の縁と平行になるよう目の前に置きます。上から押しても滑らないようにしてください。",
+     "kontrol": "まな板はしっかり固定されていますか？押しても滑りませんか？",
+     "bak": true
+    },
+    {
+     "baslik": "柄を握る",
+     "anlatim": "包丁を持つ手の親指と人差し指の側面で、柄のすぐ前の刃の両面をしっかりと挟み込みます。残りの3本の指で柄を包み込むように握りましょう。人差し指を峰（包丁の背）に伸ばさないでください。",
+     "kontrol": "親指と人差し指で刃を挟み、残りの指で柄をしっかり握れていますか？",
+     "hedef": "ピンチグリップ（挟み持ち）",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "猫の手にする",
+     "anlatim": "もう片方の手の指先を内側に丸め、爪が下を向くようにします。包丁の腹（側面）を第二関節に当て、親指は他の指の後ろに隠しましょう。",
+     "kontrol": "指先は内側に丸まっていますか？親指は奥に引っ込んでいますか？",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "安定する面を作る",
+     "anlatim": "にんじんを縦半分に切り、切り口を下にしてまな板に置きます。丸い野菜がまな板の上で転がらないようにしましょう。",
+     "kontrol": "にんじんは切り口を下にして、安定して置かれていますか？",
+     "bak": true
+    },
+    {
+     "baslik": "リズミカルに薄切りにする",
+     "anlatim": "切っ先（刃先）はまな板につけたまま、柄を前に押し出すように下ろして切っていきます。切るたびに「猫の手」を少しずつ後ろに引いていきましょう。まずは均一さを意識し、スピードは後からついてきます。",
+     "kontrol": "刃先がまな板から離れていませんか？厚みはおおよそ均一ですか？",
+     "hedef": "均一な薄切り20枚",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "仕上がりを見せる",
+     "anlatim": "スライスしたにんじんをまな板の上に並べ、カメラに近づけて見せてください。",
+     "kontrol": "スライスの厚みは均一ですか？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "落ちてくる包丁をつかもうとしないでください。すぐに一歩下がりましょう。",
+    "切れ味の鋭い包丁は、滑りやすい切れ味の鈍い包丁よりも安全です。",
+    "泡立った洗い桶の中に包丁を放置しないでください。洗ったらすぐに拭いて元の場所に戻しましょう。"
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "千切り（ジュリエンヌ）",
+   "alt": "マッチ棒のような細さの、均一な野菜スティック",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "牛刀（シェフナイフ）",
+    "まな板",
+    "湿らせたふきん",
+    "ピーラー"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "にんじん",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "ズッキーニ",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "お好みで",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "長さを揃える",
+     "anlatim": "にんじんの皮をむき、両端を切り落とします。5〜6cmの長さに切り分けましょう。",
+     "kontrol": "それぞれの長さはおおよそ揃っていますか？",
+     "hedef": "5〜6cm",
+     "bak": true
+    },
+    {
+     "baslik": "平らな面を作る",
+     "anlatim": "にんじんの側面を薄く1枚切り落として平らな面を作り、その面を下にしてまな板に置きます。これで転がらなくなります。",
+     "kontrol": "まな板の上でグラグラせずに安定していますか？",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "薄切りにする",
+     "anlatim": "猫の手でしっかりと押さえながら、2〜3ミリ厚の均一な薄切りにします。",
+     "kontrol": "厚さは2〜3mmになっていますか？均一な厚みですか？",
+     "hedef": "2〜3mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "重ねる",
+     "anlatim": "薄切りにしたにんじんを3〜4枚、端を揃えてきれいに重ねます。",
+     "kontrol": "重ねた束は崩れず安定していますか？",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "千切りにする",
+     "anlatim": "重ねた束を端から2〜3ミリ幅で細長く切っていき、細いスティック状にします。",
+     "kontrol": "マッチ棒のように細く、太さは均一ですか？",
+     "hedef": "2×2mmの千切り",
+     "bak": true
+    },
+    {
+     "baslik": "仕上がりを見せる",
+     "anlatim": "千切りにしたにんじんを一握り分まな板の上に広げ、カメラに近づけて見せてください。",
+     "kontrol": "太さと長さは均一に揃っていますか？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "指先を刃の前に出すことは絶対に避けてください。",
+    "小さくなった最後の端切れを無理に切ろうとしないでください。残りはスープなどの出汁用に取っておきましょう。"
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "ベシャメルソース",
+   "alt": "ダマのないなめらかな仕上がり：バター、小麦粉、牛乳",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "小鍋",
+    "泡立て器",
+    "木べら"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "バター",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "薄力粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "すりきり",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "牛乳",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "室温に戻したもの",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "塩、黒こしょう、ナツメグ",
+     "not": "お好みの量で",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "バターを溶かす",
+     "anlatim": "小鍋を弱火〜中火にかけ、バターを溶かします。泡立つくらいまで温めますが、焦がさないように注意してください。",
+     "kontrol": "バターは溶けましたか？色は明るいままですか？",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "小麦粉を炒める",
+     "anlatim": "小麦粉を加え、木べらで絶えず混ぜながら1〜2分炒めます。粉っぽさを飛ばしつつ、色は白いまま保ちましょう。",
+     "kontrol": "粉とバターがなめらかなペースト状になりましたか？淡い黄色を保っていますか？",
+     "hedef": "1〜2分",
+     "bak": true
+    },
+    {
+     "baslik": "牛乳を少しずつ加える",
+     "anlatim": "泡立て器でよく混ぜながら、牛乳の1/3量を加えます。とろみがついてなめらかになったら、残りを2回に分けて加え、その都度しっかりと混ぜ合わせましょう。",
+     "kontrol": "ダマは残っていませんか？泡立て器が鍋底やフチ全体に行き届いていますか？",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "とろみをつける",
+     "anlatim": "弱火にし、絶えず混ぜながら3〜4分煮詰めます。スプーンの背を覆うくらいの濃度になれば完成です。",
+     "kontrol": "スプーンの背に指で線を引いたとき、その線がしっかりと残りますか？",
+     "hedef": "3〜4分",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "味を調える",
+     "anlatim": "塩、黒こしょう、ナツメグひとつまみを加えて混ぜ、味見をします。",
+     "kontrol": "塩気はちょうどよいですか？"
+    },
+    {
+     "baslik": "とろみを見せる",
+     "anlatim": "スプーンでソースを少しすくい、ゆっくりと鍋に戻しながら、その流れ落ちる様子をカメラに見せてください。",
+     "kontrol": "ダマがなく、ツヤのあるなめらかなとろみになっていますか？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "沸騰したベシャメルソースは跳ねやすいです。鍋に顔を近づけすぎないようにし、混ぜる際は柄の長いスプーンを使いましょう。"
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "生地のこね方",
+   "alt": "イースト生地を手ごねして、グルテンウィンドウテストをクリアする",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大きめのボウル",
+    "作業台または大きめのまな板",
+    "ドレッジ・スケッパー（あれば）"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "小麦粉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "ぬるま湯",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "ドライイースト",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "塩",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "オリーブオイル",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "まとめる",
+     "anlatim": "ボウルに小麦粉、ドライイースト、塩を入れて混ぜ合わせます。ぬるま湯とオリーブオイルを加え、粉っぽさがなくなるまで手でひとまとめにします。",
+     "kontrol": "ボウルに粉っぽさは残っていませんか？",
+     "bak": true
+    },
+    {
+     "baslik": "作業台に出す",
+     "anlatim": "生地を作業台に出します。打ち粉は振らずに始めてください。最初の数分間ベタつくのは正常です。",
+     "kontrol": "生地は台の上にあり、手の準備はできていますか？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "押して、折り、回す",
+     "anlatim": "手のひらの付け根を使って生地を前方にグッと押し出し、手前に折り返して90度回します。腕の体重をかけながら、このリズムを繰り返します。",
+     "kontrol": "指先ではなく手のひらの付け根で押していますか？毎回折り返して回していますか？",
+     "hedef": "8〜10分",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "ウィンドウテスト",
+     "anlatim": "クルミ大の生地をちぎり、指先でゆっくりと広げます。破れずに光が透けるほど薄く伸びれば、こね上がりです。",
+     "kontrol": "破れずに薄い膜が張るまで伸びますか？",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "丸める",
+     "anlatim": "生地の端を下へ巻き込むようにして、表面をなめらかに丸めます。油を薄く塗ったボウルに入れ、ラップなどをかぶせて温かい場所に置き、2倍の大きさになるまで発酵させます。",
+     "kontrol": "生地の表面がつるんと張っていますか？",
+     "hedef": "2倍の大きさ（約1時間）",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "盛り付けの基本",
+   "alt": "高さ、彩り、余白で美しく仕上げるプレート",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大きめで平らなシンプルなお皿",
+    "スプーン",
+    "キッチンペーパー",
+    "トングまたはフォーク"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "チキンまたはじゃがいも",
+     "not": "調理済みのもの。家にあるおかずで構いません",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "パセリまたはディル",
+     "not": "数本",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "ヨーグルト",
+     "not": "お好みで。ソース用",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "お皿を選ぶ",
+     "anlatim": "料理に対して大きめで、平らなシンプルな器を選びます。お皿全体の約3分の1は余白として残すようにします。",
+     "kontrol": "お皿は清潔で、料理に対して十分な大きさがありますか？",
+     "bak": true
+    },
+    {
+     "baslik": "メインを配置する",
+     "anlatim": "メインの料理をお皿の中央より少し手前、自分に近い側に置きます。お皿のフチに当たらないようにしてください。",
+     "kontrol": "メインは手前にあり、フチに触れていませんか？",
+     "bak": true
+    },
+    {
+     "baslik": "高さを出す",
+     "anlatim": "ご飯やピュレをスプーンでこんもりと盛り、そこにメインを立てかけるように置きます。高さを出すことで、立体感のある美しい一皿になります。",
+     "kontrol": "高さが出ていますか？平べったくなっていませんか？",
+     "bak": true
+    },
+    {
+     "baslik": "彩りと奇数ルール",
+     "anlatim": "野菜や付け合わせは、3個や5個など奇数の数でバランスよく配置します。ハーブ類は最後に、料理に合うものを少量だけ添えます。",
+     "kontrol": "色のバランスは良いですか？付け合わせの数は奇数になっていますか？",
+     "bak": true
+    },
+    {
+     "baslik": "ソースは計算して添える",
+     "anlatim": "ソースを料理の上から適当にかけないようにしましょう。スプーンの背を使って横に一滴落としてスッと引くか、料理の下に薄く敷きます。",
+     "kontrol": "ソースが散らからず、きれいに添えられていますか？",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "フチを拭いて完成",
+     "anlatim": "お皿のフチを湿らせたキッチンペーパーでさっと拭き取ります。カメラの少し斜め上・正面からお皿を見せてみましょう。",
+     "kontrol": "フチはきれいですか？お皿に心地よい余白がありますか？",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "自由料理",
    "alt": "作りたい料理を教えてください。シェフがそばでサポートします",

@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "握刀姿势",
+   "alt": "正确握刀、固定砧板、保护手指",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "主厨刀",
+    "砧板",
+    "湿抹布"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "胡萝卜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "用于练习",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "固定砧板",
+     "anlatim": "在砧板下铺一块湿抹布，将砧板平放在操作台边缘前方。用力按压时砧板不应滑动。",
+     "kontrol": "砧板稳固吗？用力按压时会滑动吗？",
+     "bak": true
+    },
+    {
+     "baslik": "握住刀柄",
+     "anlatim": "用持刀手的大拇指和食指侧面，在刀柄前侧紧紧捏住刀身两侧；其余三根手指自然握住刀柄。食指不要伸直搭在刀背上。",
+     "kontrol": "大拇指和食指是否捏住刀身两侧？其余手指是否握紧刀柄？",
+     "hedef": "钳式握刀法",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "猫爪手势",
+     "anlatim": "另一只手的手指指尖向内弯曲，指甲朝下。刀面贴着手指关节；大拇指藏在其他手指后方。",
+     "kontrol": "指尖向内扣了吗？大拇指是否藏在后面？",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "切出平整底面",
+     "anlatim": "将胡萝卜纵向切成两半，切面朝下平放在砧板上。圆形的食材不应在砧板上滚动。",
+     "kontrol": "胡萝卜切面朝下平放稳当了吗？",
+     "bak": true
+    },
+    {
+     "baslik": "摇摆切片",
+     "anlatim": "刀尖不离砧板，刀柄向下并向前推进切片。每切一刀，按压食材的猫爪手便稍微后移一点。先追求均匀，熟练后再提速。",
+     "kontrol": "刀尖是否一直贴着砧板？切出的薄片厚度大致均匀吗？",
+     "hedef": "20片均匀薄片",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "展示成果",
+     "anlatim": "将切好的薄片在砧板上一字排开，凑近镜头展示。",
+     "kontrol": "切片的厚度均匀吗？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "掉落的刀千万不要用手去接，立刻后退。",
+    "锋利的刀比钝刀更安全；钝刀容易打滑。",
+    "不要把刀泡在有洗洁精泡沫的水里；用完立即清洗、擦干并归位。"
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "切细丝（Julienne）",
+   "alt": "火柴棍粗细、均匀的蔬菜丝",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "主厨刀",
+    "砧板",
+    "湿抹布",
+    "削皮刀"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "胡萝卜",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "西葫芦",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "可选用",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切段定长",
+     "anlatim": "胡萝卜削皮，切去两头。切成5-6厘米长的小段。",
+     "kontrol": "各段长度大致相同吗？",
+     "hedef": "5-6厘米",
+     "bak": true
+    },
+    {
+     "baslik": "修出平面",
+     "anlatim": "在小段的一侧切下薄薄一片修出一个平面，将该平面贴在砧板上。这样就不会滚动了。",
+     "kontrol": "小段平稳立在砧板上不晃动了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "切薄片",
+     "anlatim": "保持猫爪手势，切出2-3毫米厚、均匀的薄片。",
+     "kontrol": "薄片是2-3毫米厚吗？厚度均匀吗？",
+     "hedef": "2-3毫米",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "叠放薄片",
+     "anlatim": "取三四片切好的薄片，边缘对齐叠放在一起。",
+     "kontrol": "叠放整齐且平稳吗？",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "切细丝",
+     "anlatim": "顺着长度方向，同样以2-3毫米的间距切下，切成均匀的细丝。",
+     "kontrol": "切出的细丝像火柴棍一样细且粗细均匀吗？",
+     "hedef": "2×2毫米细丝",
+     "bak": true
+    },
+    {
+     "baslik": "展示成果",
+     "anlatim": "把切好的细丝抓一把铺在砧板上，凑近镜头展示。",
+     "kontrol": "粗细和长度均匀吗？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "无论何时都不要把指尖伸到刀口前方。",
+    "切到最后很短的一小截时不要硬切；剩余边角料留着煮汤。"
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "白汁（Beşamel）",
+   "alt": "顺滑无颗粒：黄油、面粉与牛奶",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "小奶锅",
+    "手动打蛋器",
+    "木勺"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "黄油",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "面粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "平平一匙",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "室温",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "盐、黑胡椒、肉豆蔻粉",
+     "not": "适量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "融化黄油",
+     "anlatim": "将锅置于中小火上，融化黄油。让黄油起泡但不要让它变色。",
+     "kontrol": "黄油完全融化了吗？颜色是否保持浅淡？",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "炒面粉",
+     "anlatim": "加入面粉，用木勺不断翻炒1-2分钟。去除生面粉味，同时保持浅色。",
+     "kontrol": "面粉和黄油形成顺滑的面糊了吗？颜色是浅黄色吗？",
+     "hedef": "1-2分钟",
+     "bak": true
+    },
+    {
+     "baslik": "少量多次加入牛奶",
+     "anlatim": "用打蛋器搅拌的同时倒入三分之一的牛奶。等面糊变稠顺滑后，分两次加入剩余牛奶；每次加入都要彻底搅打均匀。",
+     "kontrol": "有面疙瘩吗？打蛋器有没有顾及到锅底和锅边四周？",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "熬出浓稠质感",
+     "anlatim": "转小火，不停搅拌熬煮3-4分钟。酱汁应该能挂在勺背上。",
+     "kontrol": "用手指在勺背上划一条线，划痕不会马上合拢吗？",
+     "hedef": "3-4分钟",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "调味",
+     "anlatim": "加入盐、黑胡椒和一小撮肉豆蔻粉，搅拌均匀后尝一尝味道。",
+     "kontrol": "咸淡合适吗？"
+    },
+    {
+     "baslik": "展示流动质感",
+     "anlatim": "用勺子舀起一些酱汁缓缓倒回锅中；对着镜头展示其流淌状态。",
+     "kontrol": "酱汁流淌时光亮顺滑吗？是否有结块？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "煮沸的白汁容易飞溅；脸部远离锅口，搅拌时使用长柄勺。"
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "揉面",
+   "alt": "手工揉制发酵面团，轻松通过手套膜测试",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大碗",
+    "操作台或大案板",
+    "刮板（如有）"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "面粉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "温水",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "干酵母",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "盐",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄榄油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "混合成团",
+     "anlatim": "在碗中混合面粉、酵母和盐。加入温水和油，用手翻拌揉合，直至看不到干粉。",
+     "kontrol": "碗里还有干面粉吗？",
+     "bak": true
+    },
+    {
+     "baslik": "移至操作台",
+     "anlatim": "将面团移到操作台上。先不要撒干粉，前几分钟面团有些粘手是正常的。",
+     "kontrol": "面团已经在操作台上了吗？准备好动手了吗？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "推、折、转",
+     "anlatim": "用掌根向前推开面团，对折收回，再旋转四分之一圈。利用手臂的力量，保持这个节奏持续揉面。",
+     "kontrol": "是用掌根在推，还是只用了手指？面团每次都有对折并旋转吗？",
+     "hedef": "8-10分钟",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "手套膜测试",
+     "anlatim": "揪下一块核桃大小的面团，用手指轻轻向四周拉开。如果能拉出透光的薄膜且不易破裂，面团就揉好了。",
+     "kontrol": "小面团能拉出不易破的薄膜吗？",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "收圆发酵",
+     "anlatim": "把边缘往底部收拢，将面团整理成表面光滑的圆球。放入抹了油的碗中，盖好，在温暖处发酵至两倍大。",
+     "kontrol": "面团表面光滑紧致吗？",
+     "hedef": "两倍大（约1小时）",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "装盘摆盘",
+   "alt": "巧妙运用高度、色彩与留白，打造优雅餐盘",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "宽大、平整且素净的餐盘",
+    "勺子",
+    "厨房纸巾",
+    "食物夹或叉子"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "鸡肉或土豆",
+     "not": "熟的；家里现成的菜也可以",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "欧芹或莳萝",
+     "not": "几枝",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "酸奶",
+     "not": "可选；用于淋酱",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "选对餐盘",
+     "anlatim": "根据菜品选择一个尺寸稍大、平整且款式简约的盘子。盘中大约留出三分之一的空白区域。",
+     "kontrol": "盘子干净吗？对这道菜来说尺寸够大吗？",
+     "bak": true
+    },
+    {
+     "baslik": "放置主菜",
+     "anlatim": "把主菜摆在盘子中心稍微靠前、正对你的位置。注意不要紧挨着盘子边缘。",
+     "kontrol": "主菜在靠前的位置吗？有没有碰到盘边？",
+     "bak": true
+    },
+    {
+     "baslik": "营造层次感",
+     "anlatim": "用勺子将米饭或果泥堆成紧凑的小山，把主菜倚靠在上面。立体的层次能让摆盘瞬间灵动起来。",
+     "kontrol": "盘里的菜肴有立体高度吗，还是全都平铺着？",
+     "bak": true
+    },
+    {
+     "baslik": "色彩与单数原则",
+     "anlatim": "搭配蔬菜或配菜时采用单数，摆放三件或五件。最后点缀少许香草，最好选用菜品中本身用到的新鲜绿植。",
+     "kontrol": "色彩平衡吗？配菜的数量是单数吗？",
+     "bak": true
+    },
+    {
+     "baslik": "精致淋酱",
+     "anlatim": "不要把酱汁直接浇在食物上。可以用勺背在旁边点上一滴然后轻轻划出弧线，或者在食物底部铺一层薄薄的酱底。",
+     "kontrol": "酱汁是显得凌乱，还是利落规整？",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "擦边收尾与展示",
+     "anlatim": "用湿润的厨房纸巾擦净盘边。将盘子稍微向前倾斜，以俯拍微仰的角度展示在镜头前。",
+     "kontrol": "盘边干净吗？盘中是否有舒适的呼吸留白？",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "随心烹饪",
    "alt": "告诉我你在做什么，大厨时刻陪伴你左右",

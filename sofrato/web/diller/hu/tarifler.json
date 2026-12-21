@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "A kés helyes tartása",
+   "alt": "Fogd stabilan a kést, rögzítsd a deszkát, óvd az ujjaidat",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Szakácskés",
+    "Vágódeszka",
+    "Nedves konyharuha"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "sárgarépa",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "a gyakorláshoz",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Rögzítsd a deszkát",
+     "anlatim": "Tegyél egy nedves konyharuhát a vágódeszka alá, és helyezd a deszkát a pult szélével párhuzamosan magad elé. Ha rányomsz, nem szabad elmozdulnia.",
+     "kontrol": "Stabil a vágódeszka, vagy elcsúszik, ha rányomsz?",
+     "bak": true
+    },
+    {
+     "baslik": "Fogd meg a markolatot",
+     "anlatim": "A kést tartó kezed hüvelykujjával és a mutatóujjad oldalával fogd közre a penge tövét közvetlenül a markolat előtt; a többi három ujjaddal pedig kulcsold át a markolatot. A mutatóujjadat soha ne nyújtsd ki a kés hátára.",
+     "kontrol": "A hüvelyk- és mutatóujjad a penge két oldalán van, a többi ujjad pedig a markolatra zárul?",
+     "hedef": "csipeszfogás",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "Alakíts ki karmot",
+     "anlatim": "A másik kezed ujjbegyeit hajlítsd befelé úgy, hogy a körmeid lefelé nézzenek. A kés lapja feküdjön fel az ujjperceidre; a hüvelykujjad maradjon a többi ujjad mögött.",
+     "kontrol": "Be vannak hajlítva az ujjbegyeid, és a hüvelykujjad hátrébb van?",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "Hozz létre stabil alapot",
+     "anlatim": "Vágd a répát hosszában ketté, és fektesd a vágási felületével a deszkára. A kerek zöldségeknek nem szabad elgurulniuk a vágódeszkán.",
+     "kontrol": "A répa stabilan áll a vágási felületén?",
+     "bak": true
+    },
+    {
+     "baslik": "Szeletelj ringató mozdulattal",
+     "anlatim": "A kés hegye maradjon végig a deszkán, miközben a markolatot lefelé és előre tolva szeletelsz. A karomként tartott kezedet minden vágásnál húzd egy kicsit hátrébb. Először az egyenletességre törekedj, a sebesség magától jön majd.",
+     "kontrol": "Elemelkedik a kés hegye a deszkáról? Körülbelül egyformák a szeletek?",
+     "hedef": "20 egyenletes szelet",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "Mutasd az eredményt",
+     "anlatim": "Rendezd el a szeleteket egymás mellett a vágódeszkán, és mutasd meg őket közelről a kamerának.",
+     "kontrol": "Egyenletes a szeletek vastagsága?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Soha ne próbáld meg elkapni a leeső kést; inkább lépj hátra.",
+    "Az éles kés biztonságosabb az életlennél; az életlen kés könnyebben megcsúszik.",
+    "Ne hagyd a kést a habos mosogatóvízben; mosd el, töröld szárazra, és tedd a helyére."
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "Julienne-re vágás",
+   "alt": "Gyufaszál vékonyságú, egyenletes zöldségcsíkok",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Szakácskés",
+    "Vágódeszka",
+    "Nedves konyharuha",
+    "Zöldséghámozó"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "sárgarépa",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "cukkini",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "ízlés szerint",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Vágd méretre",
+     "anlatim": "Hámozd meg a répát, és vágd le mindkét végét. Vágd fel körülbelül 5-6 centiméteres darabokra.",
+     "kontrol": "Körülbelül egyforma hosszúak a darabok?",
+     "hedef": "5-6 cm",
+     "bak": true
+    },
+    {
+     "baslik": "Készíts egyenes felületet",
+     "anlatim": "Vágj le egy vékony szeletet a darab egyik oldalából, hogy egyenes felületet kapj, majd fordítsd ezt az oldalt a vágódeszkára. Így már nem fog elgurulni.",
+     "kontrol": "Stabilan, billegés nélkül áll a darab a deszkán?",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "Szeleteld vékonyra",
+     "anlatim": "Tartsd a kezed karomfogásban, és vágj 2-3 milliméter vastag, egyenletes szeleteket.",
+     "kontrol": "A szeletek 2-3 mm vastagok, és egyenletesek?",
+     "hedef": "2-3 mm",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "Helyezd egymásra",
+     "anlatim": "Tegyél egymásra három-négy szeletet úgy, hogy a széleik pontosan illeszkedjenek.",
+     "kontrol": "Szépen, stabilan áll a halom?",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "Vágd csíkokra",
+     "anlatim": "A felhalmozott szeleteket ismét 2-3 milliméteres közökkel vágd végig hosszában, hogy vékony csíkokat kapj.",
+     "kontrol": "Gyufaszál vastagságúak és egyenletesek a csíkok?",
+     "hedef": "2×2 mm-es csíkok",
+     "bak": true
+    },
+    {
+     "baslik": "Mutasd az eredményt",
+     "anlatim": "Teríts szét egy marék csíkot a vágódeszkán, és mutasd meg őket közelről a kamerának.",
+     "kontrol": "Egyenletes a vastagságuk és a hosszuk?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "Soha ne nyújtsd ki az ujjbegyeidet a kés pengéje elé.",
+    "Ne próbáld meg az utolsó, túl rövid darabot is felszeletelni; tedd félre inkább egy levesbe."
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "Besamelmártás",
+   "alt": "Csomómentes és selymes: vaj, liszt és tej",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Kisebb lábas",
+    "Kézi habverő",
+    "Fakanál"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "vaj",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "finomliszt",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "csapott",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "tej",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "szobahőmérsékletű",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "só, fekete bors, szerecsendió",
+     "not": "ízlés szerint",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Olvaszd fel a vajat",
+     "anlatim": "Tedd a lábast alacsony-közepes lángra, és olvaszd fel a vajat. Habozzon fel finoman, de ne kapjon színt.",
+     "kontrol": "Felolvadt a vaj, és szép világos maradt a színe?",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "Pirítsd le a lisztet",
+     "anlatim": "Add hozzá a lisztet, és fakanállal folyamatosan kevergetve pirítsd 1-2 percig. A nyers lisztillatnak el kell tűnnie, de a színe maradjon világos.",
+     "kontrol": "A liszt és a vaj sima pasztát alkot, és a színe világossárga maradt?",
+     "hedef": "1-2 perc",
+     "bak": true
+    },
+    {
+     "baslik": "Fokozatosan add hozzá a tejet",
+     "anlatim": "Kézi habverővel folyamatosan keverve öntsd hozzá a tej egyharmadát. Amikor besűrűsödik és kisimul, add hozzá a maradékot két részletben; minden adag után keverd teljesen simára.",
+     "kontrol": "Csomós maradt? Átért a habverő a lábas aljára és sarkaiba is?",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "Sűrítsd be",
+     "anlatim": "Vedd lejjebb a lángot, és folyamatos kevergetés mellett főzd 3-4 percig. A mártásnak szép bevonatot kell képeznie a kanál hátán.",
+     "kontrol": "Ha végighúzod az ujjad a kanál hátán, megmarad a vonal, és nem folyik össze?",
+     "hedef": "3-4 perc",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "Ízesítsd",
+     "anlatim": "Adj hozzá sót, fekete borsot és egy csipet szerecsendiót, keverd össze, majd kóstold meg.",
+     "kontrol": "Megfelelő a sóssága?"
+    },
+    {
+     "baslik": "Mutasd meg az állagát",
+     "anlatim": "Meríts ki egy keveset a kanállal, majd lassan csurgasd vissza; mutasd meg a kamerának az állagát.",
+     "kontrol": "Fényesen és selymesen folyik a mártás, vagy látszanak benne csomók?",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "A forrásban lévő besamel könnyen fröcsköl; tartsd távol az arcod a lábastól, és keveréshez használj hosszú nyelű kanalat."
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "Tésztadagasztás",
+   "alt": "Dagaszd kézzel az élesztős tésztát, menjen át az ablakpróbán",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Nagy tál",
+    "Munkalap vagy nagy vágódeszka",
+    "Habkártya vagy tésztakaparó (ha van)"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "liszt",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "langyos víz",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "szárított élesztő",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "só",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "olívaolaj",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Állítsd össze",
+     "anlatim": "Keverd össze a tálban a lisztet, az élesztőt és a sót. Add hozzá a vizet és az olajat, majd kézzel gyúrd össze, amíg már nem marad száraz liszt.",
+     "kontrol": "Maradt még száraz liszt a tálban?",
+     "bak": true
+    },
+    {
+     "baslik": "Tedd a munkalapra",
+     "anlatim": "Borítsd a tésztát a munkalapra. Lisztezés nélkül kezdj hozzá; teljesen normális, ha az első pár percben még ragad.",
+     "kontrol": "A tészta a munkalapon van, és a kezeid készen állnak?",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "Nyomd, hajtsd, fordítsd",
+     "anlatim": "A tenyered alsó párnájával told előre a tésztát, hajtsd vissza magad felé, majd fordítsd el egy negyed fordulattal. Folytasd ezt a ritmust a karod súlyát használva.",
+     "kontrol": "A tenyértővel nyomod, nem az ujjbegyeiddel? Minden alkalommal meghajtod és elfordítod a tésztát?",
+     "hedef": "8-10 perc",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "Ablakpróba",
+     "anlatim": "Csípj le egy dió nagyságú darabot, és az ujjaiddal óvatosan feszítsd szét. Ha szakadás nélkül olyan vékonyra nyúlik, hogy átengedi a fényt, a tészta elkészült.",
+     "kontrol": "Szakadás nélkül vékony hártyává nyúlik a tészta?",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "Formázz gombócot",
+     "anlatim": "A széleket alulra hajtva formázz sima felületű gombócot a tésztából. Tedd egy kiolajozott tálba, takard le; meleg helyen keleszd, amíg a duplájára nem nő.",
+     "kontrol": "A tészta teteje sima és feszes?",
+     "hedef": "duplájára (kb. 1 óra)",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "Tálalás a tányéron",
+   "alt": "Elegáns tányér magassággal, színekkel és térrel",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "Nagy, lapos és letisztult tányér",
+    "Kanál",
+    "Papírtörlő",
+    "Csipesz vagy villa"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "csirke vagy burgonya",
+     "not": "készre sütve/főzve; bármi jó, amit otthon készítettél",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "petrezselyem vagy kapor",
+     "not": "pár szál",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "joghurt",
+     "not": "ízlés szerint; a mártáshoz",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "Válaszd ki a tányért",
+     "anlatim": "Válassz az ételhez képest tágas, lapos és letisztult tányért. A tányér körülbelül egyharmada maradjon üresen.",
+     "kontrol": "Tiszta a tányér, és elég nagy az ételhez mérten?",
+     "bak": true
+    },
+    {
+     "baslik": "Helyezd el a fő elemet",
+     "anlatim": "Tedd a fő elemet a tányér közepétől kicsit előrébb, a feléd eső oldalra. Ügyelj rá, hogy ne érjen a tányér pereméhez.",
+     "kontrol": "A fő elem elöl van, és nem ér a peremhez?",
+     "bak": true
+    },
+    {
+     "baslik": "Adj neki magasságot",
+     "anlatim": "Halmozz fel kanállal egy adag rizst vagy pürét, és támaszd neki a fő elemet. A magasság élettel telivé teszi a tányért.",
+     "kontrol": "Van magassága a tálalásnak, vagy minden teljesen lapos?",
+     "bak": true
+    },
+    {
+     "baslik": "Szín és páratlan számok",
+     "anlatim": "A zöldségeket vagy a köretet páratlan számban – három vagy öt darabban – helyezd el. A zöldfűszert legutoljára tedd rá, mértékkel, olyat választva, ami magában az ételben is szerepel.",
+     "kontrol": "Harmóniában vannak a színek, és páratlan számú a köret?",
+     "bak": true
+    },
+    {
+     "baslik": "Adagold finoman a mártást",
+     "anlatim": "Ne öntsd a mártást közvetlenül az ételre. A kanál hátával tegyél egy pöttyöt mellé, és húzz belőle egy csíkot, vagy készíts belőle egy vékony ágyat az étel alá.",
+     "kontrol": "A mártás szétfolyt, vagy szépen kontrollált?",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "Tisztítsd meg a peremet és mutasd meg",
+     "anlatim": "Töröld át a tányér peremét egy nedves papírtörlővel. Mutasd meg a tányért a kamerának kicsit felülről és szemből.",
+     "kontrol": "Tiszta a perem, és maradt szellős tér a tányéron?",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "Saját recept",
    "alt": "Mondd el, mit főzöl, a séf melletted lesz",

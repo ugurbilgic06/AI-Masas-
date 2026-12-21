@@ -7018,6 +7018,480 @@
    ]
   },
   {
+   "id": "bicak-tutusu",
+   "baslik": "握刀姿勢",
+   "alt": "正確握刀、固定砧板、保護手指",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Çırak",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#6F8A9A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "主廚刀",
+    "砧板",
+    "濕布"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "紅蘿蔔",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "練習用",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "固定砧板",
+     "anlatim": "在砧板下方鋪一條濕布，將砧板平行擺放在流理台邊緣前。按壓時砧板不應滑動。",
+     "kontrol": "砧板穩固嗎？按壓時會不會滑動？",
+     "bak": true
+    },
+    {
+     "baslik": "握緊刀柄",
+     "anlatim": "用握刀手的大拇指與食指側面，在刀柄前方緊緊捏住刀身的兩側；其餘三指順勢握住刀柄。食指切勿伸直放在刀背上。",
+     "kontrol": "大拇指與食指是否夾在刀身兩側？其餘手指有握緊刀柄嗎？",
+     "hedef": "夾刀握法（pinch grip）",
+     "bak": true,
+     "kurtarma": [
+      "İşaret parmağı bıçağın sırtındaysa geri çek, yandan kavra; sırttaki parmak bileği kilitler, kontrolü azaltır."
+     ]
+    },
+    {
+     "baslik": "貓爪手勢",
+     "anlatim": "另一隻手的手指微向內彎曲成爪狀，指甲朝下。讓刀身側面貼著手指關節；大拇指務必收在其他手指後方。",
+     "kontrol": "指尖有向內彎曲嗎？大拇指有收在後方嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçları düz kaldıysa elini kaldır, hafif bir yumruk yapıp aç; boğumlar öne çıkınca yeniden yerleştir."
+     ]
+    },
+    {
+     "baslik": "切出平穩切面",
+     "anlatim": "將紅蘿蔔縱向對半切開，將切面朝下平放在砧板上。圓形的蔬菜就不會在砧板上滾動。",
+     "kontrol": "紅蘿蔔切面朝下時能穩穩固定嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "以滾刀推切切片",
+     "anlatim": "刀尖貼著砧板不離地，刀柄向下並向前推切下刀。每切一刀，貓爪手就順勢向後退一點。先求厚薄均勻，速度熟練自然會來。",
+     "kontrol": "刀尖有離開砧板嗎？切片厚度大致均勻嗎？",
+     "hedef": "20 片厚薄均勻的切片",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler bir kalın bir ince oluyorsa yavaşla; ritmi pençe eli belirlesin.",
+      "Bıçak takılıyorsa sap yerine bıçağın tamamıyla ileri doğru kaydırarak kes."
+     ]
+    },
+    {
+     "baslik": "展示成果",
+     "anlatim": "將切片在砧板上一字排開，靠近鏡頭展示。",
+     "kontrol": "切片的厚度均勻嗎？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "掉落的刀子千萬別伸手去接，請立刻後退。",
+    "鋒利的刀比鈍刀更安全；鈍刀容易打滑失控。",
+    "切勿將刀子泡在充滿泡泡的水槽裡；請直接清洗、擦乾並歸位。"
+   ]
+  },
+  {
+   "id": "julyen-dograma",
+   "baslik": "切絲（Julienne）",
+   "alt": "如火柴棒般粗細、均勻的蔬菜絲",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 12,
+   "aktif_dk": 12,
+   "kisi": 1,
+   "renk": "#D9772B",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "主廚刀",
+    "砧板",
+    "濕布",
+    "削皮刀"
+   ],
+   "alerjen": [],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "紅蘿蔔",
+     "miktar": 2,
+     "birim": "adet",
+     "olcekleme": false,
+     "ad_tr": "havuç"
+    },
+    {
+     "ad": "櫛瓜",
+     "miktar": 1,
+     "birim": "adet",
+     "not": "可依喜好選用",
+     "olcekleme": false,
+     "ad_tr": "kabak"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "切成等長段",
+     "anlatim": "將紅蘿蔔削皮並切除頭尾。切成約 5-6 公分長的小段。",
+     "kontrol": "每段長度大致相同嗎？",
+     "hedef": "5-6 公分",
+     "bak": true
+    },
+    {
+     "baslik": "修出平整面",
+     "anlatim": "在每段的邊緣薄切一片修出平面，將該面平放在砧板上。這樣就不會滾動了。",
+     "kontrol": "食材平放在砧板上穩固不搖晃嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Parça hâlâ sallanıyorsa karşı yanından da ince bir dilim al; iki düz yüz onu sabitler."
+     ]
+    },
+    {
+     "baslik": "切成薄片",
+     "anlatim": "維持貓爪手勢，切出厚度約 2-3 毫米的均勻薄片。",
+     "kontrol": "薄片厚度在 2-3 毫米之間嗎？厚薄有一致嗎？",
+     "hedef": "2-3 毫米",
+     "bak": true,
+     "kurtarma": [
+      "Dilimler kalın çıkıyorsa pençe elini her kesişte daha az geri çek."
+     ]
+    },
+    {
+     "baslik": "疊放薄片",
+     "anlatim": "將三到四片薄片對齊邊緣、重疊擺放。",
+     "kontrol": "疊放整齊且穩固嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Yığın kayıyorsa daha az dilimle çalış; iki üç dilim yeter."
+     ]
+    },
+    {
+     "baslik": "切成細絲",
+     "anlatim": "以同樣 2-3 毫米的間距順著長度切下，切成細條狀。",
+     "kontrol": "細絲粗細如火柴棒般均勻嗎？",
+     "hedef": "2×2 毫米細絲",
+     "bak": true
+    },
+    {
+     "baslik": "展示成果",
+     "anlatim": "在砧板上抓起一把蔬菜絲散開，靠近鏡頭展示。",
+     "kontrol": "粗細與長度都均勻嗎？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "指尖絕對不能伸到刀鋒前方。",
+    "切到最後剩下一小塊時，別勉強切完；剩餘部分留著煮湯用。"
+   ]
+  },
+  {
+   "id": "besamel-sos",
+   "baslik": "白醬（Bechamel）",
+   "alt": "絲滑無結塊：奶油、麵粉與牛奶",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 15,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#E6D3A3",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "單手小湯鍋",
+    "打蛋器",
+    "木匙"
+   ],
+   "alerjen": [
+    "süt",
+    "gluten"
+   ],
+   "diyet": [
+    "vejetaryen"
+   ],
+   "malzemeler": [
+    {
+     "ad": "奶油",
+     "miktar": 30,
+     "birim": "g",
+     "ad_tr": "tereyağı"
+    },
+    {
+     "ad": "中筋麵粉",
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "not": "平匙",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "牛奶",
+     "miktar": 500,
+     "birim": "ml",
+     "not": "室溫",
+     "ad_tr": "süt"
+    },
+    {
+     "ad": "鹽、黑胡椒、肉豆蔻粉",
+     "not": "適量",
+     "olcekleme": false,
+     "ad_tr": "tuz, karabiber, muskat"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "融化奶油",
+     "anlatim": "將湯鍋置於中小火上，融化奶油。煮至起泡即可，切勿讓它變色上色。",
+     "kontrol": "奶油完全融化了嗎？顏色有保持淺白嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Tereyağı kahverengileşmeye başladıysa tencereyi ocaktan al, biraz soğusun."
+     ]
+    },
+    {
+     "baslik": "拌炒麵粉",
+     "anlatim": "加入麵粉，用木匙持續攪拌炒 1-2 分鐘。去除麵粉生味，同時維持淡淺色澤。",
+     "kontrol": "麵粉與奶油炒成滑順的麵糊了嗎？顏色是淺黃色嗎？",
+     "hedef": "1-2 分鐘",
+     "bak": true
+    },
+    {
+     "baslik": "分次倒入牛奶",
+     "anlatim": "一邊用打蛋器攪拌，一邊先倒入三分之一的牛奶。待質地變濃稠且滑順後，將剩餘牛奶分兩次加入；每次倒入都要徹底攪勻。",
+     "kontrol": "有結塊嗎？打蛋器是否有確實刮到鍋底與邊緣？",
+     "bak": true,
+     "kurtarma": [
+      "Topaklandıysa tencereyi ocaktan al ve hızla çırp; geçmezse süzgeçten geçir."
+     ]
+    },
+    {
+     "baslik": "煮至理想濃稠度",
+     "anlatim": "轉小火，持續攪拌熬煮 3-4 分鐘。醬汁應能均勻附著在湯匙背面。",
+     "kontrol": "用手指在湯匙背面的醬汁劃一道線，線條不會合攏嗎？",
+     "hedef": "3-4 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Çok koyulaştıysa birkaç kaşık sıcak süt ekleyip çırp.",
+      "Sulu kaldıysa bir iki dakika daha karıştırarak pişir."
+     ]
+    },
+    {
+     "baslik": "調味",
+     "anlatim": "加入鹽、黑胡椒與少許肉豆蔻粉，攪拌均勻並試吃調整。",
+     "kontrol": "鹹淡適中嗎？"
+    },
+    {
+     "baslik": "展示質地流動感",
+     "anlatim": "用湯匙舀起少許醬汁慢慢倒回鍋中，將滑順的流動感展示在鏡頭前。",
+     "kontrol": "醬汁光澤且質地順滑流動嗎？有沒有任何結塊？",
+     "bak": true
+    }
+   ],
+   "guvenlik": [
+    "沸騰的白醬容易噴濺；臉部請與鍋子保持距離，攪拌時請使用長柄匙。"
+   ]
+  },
+  {
+   "id": "hamur-yogurma",
+   "baslik": "揉麵糰",
+   "alt": "純手工揉酵母麵糰，輕鬆通過透光薄膜測試",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 20,
+   "aktif_dk": 15,
+   "kisi": 4,
+   "renk": "#C9A46A",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "大攪拌盆",
+    "料理檯面或大砧板",
+    "刮板（如有）"
+   ],
+   "alerjen": [
+    "gluten"
+   ],
+   "diyet": [
+    "vegan"
+   ],
+   "malzemeler": [
+    {
+     "ad": "麵粉",
+     "miktar": 250,
+     "birim": "g",
+     "ad_tr": "un"
+    },
+    {
+     "ad": "溫水",
+     "miktar": 160,
+     "birim": "ml",
+     "ad_tr": "ılık su"
+    },
+    {
+     "ad": "速發酵母粉",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kuru maya"
+    },
+    {
+     "ad": "鹽",
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
+    },
+    {
+     "ad": "橄欖油",
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "混合成糰",
+     "anlatim": "將麵粉、酵母和鹽在盆中拌勻。加入水和橄欖油，用手翻拌揉合，直到看不見乾麵粉。",
+     "kontrol": "盆底還有沒有殘留乾粉？",
+     "bak": true
+    },
+    {
+     "baslik": "移至檯面",
+     "anlatim": "將麵糰移到料理檯上。先不要撒手粉；前幾分鐘稍微黏手是完全正常的。",
+     "kontrol": "麵糰移到檯面上了嗎？雙手準備好了嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Çok yapışıyorsa un ekleme; iki üç dakika yoğurunca toparlanır. Gerekirse ellerini hafif yağla."
+     ]
+    },
+    {
+     "baslik": "推、折、轉",
+     "anlatim": "用手掌根部將麵糰往前推開，對折收回，再轉九十度。善用手臂的力量，保持這個節奏持續揉麵。",
+     "kontrol": "是用掌根推還是用指尖？每次推開後都有對折並旋轉嗎？",
+     "hedef": "8-10 分鐘",
+     "bak": true,
+     "kurtarma": [
+      "Parmak uçlarıyla sıkıştırıyorsa avuç topuğuna geç; hamuru sıkma, ger."
+     ]
+    },
+    {
+     "baslik": "薄膜測試",
+     "anlatim": "捏下核桃大小的一塊麵糰，用指尖輕輕向外撐開。如果能拉出透光且不易破的薄膜，就代表揉好了。",
+     "kontrol": "麵糰能拉出一層不破裂的薄膜嗎？",
+     "bak": true,
+     "kurtarma": [
+      "Yırtılıyorsa iki üç dakika daha yoğur, sonra yeniden dene."
+     ]
+    },
+    {
+     "baslik": "滾圓發酵",
+     "anlatim": "將麵糰邊緣往底部收攏，整成表面光滑的圓球狀。放入抹了少許油的盆中，蓋上保鮮膜或濕布；放在溫暖處發酵至兩倍大。",
+     "kontrol": "麵糰表面是否光滑且緊實？",
+     "hedef": "膨脹至兩倍大（約 1 小時）",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
+   "id": "tabaga-sunum",
+   "baslik": "餐盤擺盤",
+   "alt": "善用層次感、色彩與留白，呈現高雅精緻的擺盤",
+   "raf": "okul",
+   "raflar": [],
+   "seviye": "Kalfa",
+   "sure_dk": 10,
+   "aktif_dk": 10,
+   "kisi": 1,
+   "renk": "#8C6A4E",
+   "foto": true,
+   "eklendi": "2026-12-21",
+   "ekipman": [
+    "寬大、平整且素雅的餐盤",
+    "湯匙",
+    "廚房紙巾",
+    "食物夾或叉子"
+   ],
+   "alerjen": [],
+   "diyet": [],
+   "malzemeler": [
+    {
+     "ad": "雞肉或馬鈴薯",
+     "not": "已煮熟；家裡剛做好的現成料理也可以",
+     "olcekleme": false,
+     "ad_tr": "tavuk ya da patates"
+    },
+    {
+     "ad": "歐芹（巴西里）或蒔蘿",
+     "not": "幾枝",
+     "olcekleme": false,
+     "ad_tr": "maydanoz ya da dereotu"
+    },
+    {
+     "ad": "優格",
+     "not": "可選；用於盤飾醬汁",
+     "olcekleme": false,
+     "ad_tr": "yoğurt"
+    }
+   ],
+   "adimlar": [
+    {
+     "baslik": "挑選餐盤",
+     "anlatim": "依料理份量挑選一個尺寸偏大、平整且簡約的盤子。盤面大約保留三分之一的留白空間。",
+     "kontrol": "盤子乾淨嗎？大小與料理份量搭配得宜嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "擺放主菜",
+     "anlatim": "將主角食材放在盤面中心偏前、靠近自己的位置。注意不要靠著盤緣。",
+     "kontrol": "主菜是否偏前放置？沒有碰觸到盤緣吧？",
+     "bak": true
+    },
+    {
+     "baslik": "堆疊高度",
+     "anlatim": "用湯匙將米飯或泥狀配菜整成一小堆，再把主菜倚靠在上面。適當的高度能讓整盤料理更加立體生動。",
+     "kontrol": "盤中的擺設有立體層次嗎？還是全都平扁扁的？",
+     "bak": true
+    },
+    {
+     "baslik": "色彩點綴與單數原則",
+     "anlatim": "擺放蔬菜或配菜時以單數為原則，放三件或五件。最後再點綴少許料理中用到的新鮮香草。",
+     "kontrol": "顏色搭配協調嗎？配料數量是單數嗎？",
+     "bak": true
+    },
+    {
+     "baslik": "細緻淋醬",
+     "anlatim": "不要直接把醬汁整杓澆在主菜上。可以用湯匙背面在旁邊點上一滴並拉出弧線，或者在主菜底下鋪一層薄薄的醬汁底。",
+     "kontrol": "醬汁看起來乾淨俐落，還是顯得雜亂？",
+     "bak": true,
+     "kurtarma": [
+      "Sos fazla aktıysa kâğıt havlunun ucunu bükerek sil."
+     ]
+    },
+    {
+     "baslik": "擦拭盤緣與展示",
+     "anlatim": "用微濕的廚房紙巾將盤緣擦拭乾淨。將盤子稍稍前傾、由斜上方展示給鏡頭看。",
+     "kontrol": "盤緣乾淨嗎？盤面是否有呼吸般的適度留白？",
+     "bak": true
+    }
+   ],
+   "guvenlik": []
+  },
+  {
    "id": "serbest",
    "baslik": "自由料理",
    "alt": "告訴我你在做什麼，大廚隨時在身邊協助你",
