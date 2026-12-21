@@ -1575,7 +1575,8 @@ async function ozTest(env, istek) {
   u.searchParams.set("k", istek.kod || "");
   u.searchParams.set("dil", dil);
   u.searchParams.set("senaryo", sonuc.senaryo);
-  u.searchParams.set("cihaz", "oztest-" + rastgele(12));
+  // Hafıza denemesi için aynı test cihazı verilebilir (yalnız "oztest-" ile başlayan kimlik; gerçek kullanıcıya dokunmaz).
+  u.searchParams.set("cihaz", /^oztest-[\w-]{6,40}$/.test(istek.cihaz || "") ? istek.cihaz : "oztest-" + rastgele(12));
   u.searchParams.set("platform", "oztest");
   u.searchParams.set("_ip", "oztest");
   u.searchParams.set("_id", id.toString());
