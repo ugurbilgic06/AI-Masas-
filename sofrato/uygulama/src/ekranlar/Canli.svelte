@@ -7,6 +7,7 @@
   import { panelAc } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
+  import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Zamanlayicilar from "../tasarim/bilesenler/Zamanlayicilar.svelte";
   import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
@@ -310,20 +311,34 @@
             <Dalga hal={d.hal === "baglaniyor" ? "baglaniyor" : d.alt} />
             <span>{durumYazisi}</span>
           </div>
+
           {#if !d.serbest && adim?.hedef}
             <span class="hedef">{adim.hedef}</span>
           {/if}
         </div>
 
         {#key d.ilerleme.adim}
-          <h1 class="ders-baslik">
-            {d.serbest ? t("Serbest pişirme") : adim?.baslik ?? d.tarif.baslik}
-          </h1>
+          <div class="ders-baslik-grubu">
+            <h1 class="ders-baslik">
+              {d.serbest ? t("Serbest pişirme") : adim?.baslik ?? d.tarif.baslik}
+            </h1>
+
+            {#if !d.serbest && adim}
+              <div class="ders-foto"><AdimFotosu
+                  tarif={d.tarif}
+                  sira={d.ilerleme.adim}
+                  tur="kucuk"
+                  baslik={adim.baslik}
+                /></div>
+            {/if}
+          </div>
 
           {#if d.not}
             <div class="sef-notu" aria-live="polite">
               <div class="not-baslik">
-                <Simge ad="kalem" boyut={19} /> {t("Şefin notu")} </div>
+                <Simge ad="kalem" boyut={19} />
+                {t("Şefin notu")}
+              </div>
               <p>{d.not}</p>
             </div>
           {:else}
@@ -343,13 +358,19 @@
                 onclick={() => d.zamanlayiciKur(zaman.dk, zaman.etiket, false)}
               >
                 <Simge ad="zamanlayici" boyut={23} />
-                <span><span class="mono">{t("{0} dk", zaman.dk)}</span> {t("zamanlayıcı")}</span>
+                <span>
+                  <span class="mono">{t("{0} dk", zaman.dk)}</span>
+                  {t("zamanlayıcı")}
+                </span>
               </button>
+
               <button
                 class="zaman-beklet"
                 disabled={d.hal !== "canli"}
                 onclick={() => d.zamanlayiciKur(zaman.dk, zaman.etiket, true)}
-              > {t("Kur ve şefi beklet")} </button>
+              >
+                {t("Kur ve şefi beklet")}
+              </button>
             </div>
           {/if}
         {/key}
@@ -1208,6 +1229,152 @@
   @media (prefers-reduced-motion: reduce) {
     .flas {
       opacity: 0.35;
+    }
+  }
+
+  /* Adım fotoğrafı ve zamanlayıcı yerleşimi (tasarım turu 4) */
+  .sayfa-icerik.ders {
+    --adim-foto-boyut: 48px;
+    --adim-foto-yuvarlak: 12px;
+
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .ders .durum-satir {
+    flex: none;
+    min-inline-size: 0;
+  }
+
+  .ders .durum {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+  }
+
+  .ders .durum > span {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .ders-baslik-grubu {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    min-inline-size: 0;
+    margin-block: 12px 10px;
+  }
+
+  .ders-baslik-grubu .ders-baslik {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--murekkep);
+    font-family: var(--baslik);
+    font-size: clamp(1.625rem, 7.1vi, 1.875rem);
+    font-weight: 650;
+    line-height: 1.13;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .ders-foto {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: center;
+  }
+
+  .ders-foto:empty {
+    display: none;
+  }
+
+  .ders-baslik-grubu:has(.ders-foto:not(:empty)) .ders-baslik {
+    font-size: clamp(1.4375rem, 6.35vi, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .ders .anlatim {
+    margin-block-start: 0;
+  }
+
+  /*
+   * While a timer is offered, reserve its space first.
+   * Long instructions remain scrollable instead of displacing the timer.
+   */
+  .sayfa-icerik.ders:has(.oneri) {
+    --adim-foto-boyut: 44px;
+    --adim-foto-yuvarlak: 11px;
+
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    gap: 0;
+  }
+
+  .ders:has(.oneri) .ders-baslik-grubu {
+    flex: none;
+    gap: 10px;
+    margin-block: 8px;
+  }
+
+  .ders:has(.oneri) .ders-baslik-grubu:has(.ders-foto:not(:empty)) .ders-baslik {
+    font-size: clamp(1.375rem, 6vi, 1.625rem);
+    line-height: 1.14;
+  }
+
+  .ders:has(.oneri) > .anlatim,
+  .ders:has(.oneri) > .sef-notu {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    margin-block: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 6px;
+  }
+
+  .ders:has(.oneri) > .anlatim {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .ders:has(.oneri) > .oneri {
+    flex: none;
+    margin-block-start: 12px;
+  }
+
+  .ders .oneri .zaman-kur,
+  .ders .oneri .zaman-beklet {
+    min-block-size: 44px;
+    text-align: center;
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 350px) {
+    .sayfa-icerik.ders {
+      --adim-foto-boyut: 44px;
+      --adim-foto-yuvarlak: 11px;
+    }
+
+    .ders-baslik-grubu {
+      gap: 10px;
+      margin-block: 10px 8px;
+    }
+
+    .ders-baslik-grubu:has(.ders-foto:not(:empty)) .ders-baslik {
+      font-size: 1.375rem;
+    }
+
+    .ders .durum {
+      gap: 8px;
+    }
+
+    .ders .durum > span {
+      font-size: 0.9375rem;
     }
   }
 </style>

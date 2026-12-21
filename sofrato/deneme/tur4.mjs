@@ -94,6 +94,10 @@ async function tur(gorunum) {
   await kutular.nth(2).click();
   await page.locator(".ekipmanlar button").first().click().catch(() => {});
   await bekle(300);
+  await s(() => document.querySelector(".kaydir")?.scrollTo(0, 0));
+  await bekle(200);
+  await cek("03-hazirlik-ust");
+  await kaydir(".ekipmanlar", 420);
   await cek("03-hazirlik");
   await s(() => document.querySelector(".kaydir")?.scrollTo(0, 99999));
   await cek("04-hazirlik-alt");

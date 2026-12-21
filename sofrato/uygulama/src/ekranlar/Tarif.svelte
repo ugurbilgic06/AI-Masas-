@@ -30,6 +30,7 @@
     miktarYaz,
     oran
   } from "../icerik/olcu";
+  import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
 
@@ -281,54 +282,83 @@
               {const tamam = $derived(ilerleme.tamam.includes(i))}
               {const guncel = $derived(!bitti && !tamam && sira === i)}
               {const acik = $derived(acikAdim === i)}
+
               <li class={{ tamam, guncel, acik }}>
-                <button
-                  class="adim-dugme"
-                  aria-expanded={acik}
-                  aria-controls={"adim-icerik-" + i}
-                  aria-current={guncel ? "step" : undefined}
-                  onclick={() => (acikAdim = acik ? null : i)}
-                >
-                  <span
-                    class="sira mono"
-                    aria-label={tamam ? t("{0}. adım tamamlandı", i + 1) : t("{0}. adım", i + 1)}
+                <div class="adim-baslik-satiri">
+                  <button
+                    class="adim-dugme"
+                    aria-expanded={acik}
+                    aria-controls={"adim-icerik-" + i}
+                    aria-current={guncel ? "step" : undefined}
+                    onclick={() => (acikAdim = acik ? null : i)}
                   >
-                    {#if tamam}
-                      <Simge ad="tamam" boyut={20} kalinlik={2.3} />
-                    {:else}
-                      {i + 1}
-                    {/if}
-                  </span>
+                    <span
+                      class="sira mono"
+                      aria-label={tamam
+                        ? t("{0}. adım tamamlandı", i + 1)
+                        : t("{0}. adım", i + 1)}
+                    >
+                      {#if tamam}
+                        <Simge ad="tamam" boyut={20} kalinlik={2.3} />
+                      {:else}
+                        {i + 1}
+                      {/if}
+                    </span>
 
-                  <span class="adim-ozet">
-                    <span class="adim-isim">{adim.baslik}</span>
-                    {#if adim.hedef}
-                      <span class="hedef">{adim.hedef}</span>
-                    {/if}
-                    {#if adim.bekle_dk}
-                      <span class="bekle mono">
-                        <Simge ad="saat" boyut={15} /> {t("{0} dk bekleme", adim.bekle_dk)} </span>
-                    {/if}
-                  </span>
+                    <span class="adim-ozet">
+                      <span class="adim-isim">{adim.baslik}</span>
 
-                  <span class="ok">
-                    <Simge ad="asagi" boyut={21} />
-                  </span>
-                </button>
+                      {#if adim.hedef}
+                        <span class="hedef">{adim.hedef}</span>
+                      {/if}
+
+                      {#if adim.bekle_dk}
+                        <span class="bekle mono">
+                          <Simge ad="saat" boyut={15} />
+                          {t("{0} dk bekleme", adim.bekle_dk)}
+                        </span>
+                      {/if}
+                    </span>
+
+                    <span class="ok">
+                      <Simge ad="asagi" boyut={21} />
+                    </span>
+                  </button>
+
+                  <AdimFotosu
+                    tarif={p}
+                    sira={i}
+                    tur="kucuk"
+                    baslik={adim.baslik}
+                  />
+                </div>
 
                 <div
                   class="adim-icerik"
                   id={"adim-icerik-" + i}
                   hidden={!acik}
                 >
+                  {#if acik}
+                    <AdimFotosu
+                      tarif={p}
+                      sira={i}
+                      tur="genis"
+                      baslik={adim.baslik}
+                    />
+                  {/if}
+
                   <p>{adim.anlatim}</p>
+
                   {#if adim.kontrol}
                     <div class="ipucu">
                       <h3>
-                        <Simge ad="yakin" boyut={18} /> {t("Şef neye bakacak")} </h3>
+                        <Simge ad="yakin" boyut={18} />
+                        {t("Şef neye bakacak")}
+                      </h3>
                       <p>{adim.kontrol}</p>
                     </div>
                   {/if}
+
                   {#if adim.kurtarma?.length}
                     <div class="ipucu kurtarma">
                       <h3>{t("Ters giderse")}</h3>
@@ -944,5 +974,196 @@
 
   .servis :global(svg) {
     flex-shrink: 0;
+  }
+
+  /* Adım fotoğrafları (tasarım turu 4) */
+  .adim-listesi {
+    --adim-foto-boyut: 56px;
+    --adim-foto-yuvarlak: 13px;
+    --adim-foto-genis-yuvarlak: 16px;
+    --adim-foto-sonra: 16px;
+  }
+
+  .adim-baslik-satiri {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 72px;
+    padding-block: 10px;
+    padding-inline-end: 32px;
+    border-radius: 13px;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .adim-baslik-satiri:has(.adim-dugme:active) {
+    background: var(--keten);
+  }
+
+  .guncel .adim-baslik-satiri:has(.adim-dugme:active) {
+    background: var(--vurgu-zemin);
+  }
+
+  .adim-baslik-satiri .adim-dugme {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    align-items: center;
+    gap: 13px;
+    box-sizing: border-box;
+    inline-size: auto;
+    min-inline-size: 0;
+    min-block-size: 52px;
+    padding-block: 4px;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    text-align: start;
+    touch-action: manipulation;
+  }
+
+  .adim-baslik-satiri .adim-dugme:active {
+    background: none;
+    transform: none;
+  }
+
+  .adim-baslik-satiri .adim-dugme:focus-visible {
+    outline: 3px solid var(--vurgu-yazi);
+    outline-offset: 2px;
+  }
+
+  .adim-baslik-satiri .sira {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 36px;
+    block-size: 36px;
+    margin-block: 0;
+    border-radius: 50%;
+    font-variant-numeric: tabular-nums;
+    transition: transform var(--hizli) var(--egri);
+  }
+
+  .adim-baslik-satiri .adim-dugme:active .sira {
+    transform: scale(0.92);
+  }
+
+  .adim-baslik-satiri .adim-ozet {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-inline-size: 0;
+  }
+
+  .adim-baslik-satiri .adim-isim {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+
+  .adim-baslik-satiri .hedef {
+    margin: 0;
+    color: var(--ikincil);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .adim-baslik-satiri .bekle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--ikincil);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+
+  .adim-baslik-satiri .bekle :global(svg) {
+    flex: none;
+  }
+
+  /*
+   * The chevron remains part of the expansion button.
+   * The photo is a separate sibling immediately before it visually.
+   */
+  .adim-baslik-satiri .ok {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 44px;
+    margin-block: auto;
+    margin-inline: 0;
+    color: var(--ikincil);
+    transform: rotate(0deg);
+    transition: transform 220ms var(--egri);
+  }
+
+  .adim-listesi .acik .adim-baslik-satiri .ok {
+    transform: rotate(180deg);
+  }
+
+  .adim-listesi .adim-icerik[hidden] {
+    display: none;
+  }
+
+  .adim-listesi .adim-icerik:not([hidden]) {
+    padding-block-start: 4px;
+  }
+
+  .adim-listesi .adim-icerik > p:first-of-type {
+    margin-block-start: 0;
+  }
+
+  @media (max-width: 360px) {
+    .adim-listesi {
+      --adim-foto-boyut: 48px;
+      --adim-foto-yuvarlak: 11px;
+    }
+
+    .adim-baslik-satiri {
+      gap: 9px;
+      padding-inline-end: 28px;
+    }
+
+    .adim-baslik-satiri .adim-dugme {
+      gap: 10px;
+    }
+
+    .adim-baslik-satiri .sira {
+      inline-size: 32px;
+      block-size: 32px;
+    }
+
+    .adim-baslik-satiri .adim-isim {
+      font-size: 1rem;
+    }
+
+    .adim-baslik-satiri .ok {
+      inline-size: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .adim-baslik-satiri,
+    .adim-baslik-satiri .sira,
+    .adim-baslik-satiri .ok {
+      transition: none;
+    }
+
+    .adim-baslik-satiri .adim-dugme:active .sira {
+      transform: none;
+    }
   }
 </style>

@@ -6,15 +6,30 @@
     sef,
     boyut = 44,
     konusuyor = false,
-    koyu = false,
-  }: { sef: Sef; boyut?: number; konusuyor?: boolean; koyu?: boolean } = $props();
+    koyu = false
+  }: {
+    sef: Sef;
+    boyut?: number;
+    konusuyor?: boolean;
+    koyu?: boolean;
+  } = $props();
 
   const yuz = $derived(sefYuzu(sef.id));
 </script>
 
-<span class={["yuz", sef.ton, { konusuyor, koyu }]} style:--boyut="{boyut}px" aria-hidden="true">
+<span
+  class={["yuz", sef.ton, { konusuyor, koyu }]}
+  style:--boyut="{boyut}px"
+  aria-hidden="true"
+>
   {#if yuz}
-    <img src={yuz} alt="" width={boyut} height={boyut} draggable="false" />
+    <img
+      src={yuz}
+      alt=""
+      width={boyut}
+      height={boyut}
+      draggable="false"
+    />
   {:else}
     <b>{sef.ad.charAt(0)}</b>
   {/if}
@@ -24,73 +39,97 @@
   .yuz {
     --halka: var(--vurgu);
     --ic: var(--beyaz);
+    --harf: var(--vurgu-yazi);
+    --zemin: var(--porselen);
+    --cerceve: clamp(1.5px, calc(var(--boyut) * 0.035), 2.5px);
+
     position: relative;
     display: inline-grid;
-    width: var(--boyut);
-    height: var(--boyut);
     flex: none;
     place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--boyut);
+    block-size: var(--boyut);
+    border: var(--cerceve) solid var(--ic);
     border-radius: 50%;
-    border: 2px solid var(--ic);
-    background: var(--porselen);
-    color: var(--vurgu-yazi);
     outline: 1.5px solid var(--halka);
+    outline-offset: 0;
+    background: var(--zemin);
+    color: var(--harf);
+    vertical-align: middle;
+    line-height: 1;
+    user-select: none;
   }
 
   .basari {
     --halka: var(--basari);
+    --harf: var(--basari);
+    --zemin: var(--basari-zemin);
   }
 
   .uyari {
     --halka: var(--uyari);
+    --harf: var(--uyari);
+    --zemin: var(--uyari-zemin);
   }
 
-  /* Kamera ekranında (koyu zemin) halka açık tonda */
   .koyu {
     --halka: var(--kamera-vurgu);
     --ic: var(--kamera);
+    --harf: var(--kamera-vurgu);
+    --zemin: var(--kamera-plaka);
   }
 
   img {
-    width: 100%;
-    height: 100%;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
     border-radius: 50%;
     object-fit: cover;
+    pointer-events: none;
   }
 
   b {
     font-family: var(--baslik);
-    font-size: calc(var(--boyut) * 0.42);
+    font-size: calc(var(--boyut) * 0.43);
     font-weight: 700;
     line-height: 1;
   }
 
   .konusuyor::after {
     position: absolute;
+    inset: -5px;
+    box-sizing: border-box;
     border: 2px solid var(--halka);
     border-radius: 50%;
-    animation: nabiz 1.5s var(--egri) infinite;
-    content: "";
-    inset: -7px;
     pointer-events: none;
+    content: "";
+    animation: nabiz 1650ms var(--egri) infinite;
   }
 
   @keyframes nabiz {
-    from {
-      opacity: 0.9;
-      transform: scale(1);
+    0% {
+      opacity: 0.8;
+      transform: scale(0.97);
     }
 
-    to {
+    65% {
       opacity: 0;
-      transform: scale(1.3);
+      transform: scale(1.2);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.2);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .konusuyor::after {
+      opacity: 0.75;
       animation: none;
-      opacity: 0.85;
     }
   }
 </style>

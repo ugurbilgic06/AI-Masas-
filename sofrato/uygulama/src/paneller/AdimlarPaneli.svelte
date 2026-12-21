@@ -1,12 +1,14 @@
 <script lang="ts">
+  // Şimdiki adımın anlatımı, gezinme ve tarifin bütün adımları; fotoğrafı olan adımda örnek fotoğraf.
   import { t } from "../dil/dil";
-  // Şimdiki adımın anlatımı, gezinme ve tarifin bütün adımları.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import { geri, panelAc } from "../cekirdek/uygulama.svelte";
   import type { Ders } from "../ders/motor.svelte";
 
   let { d }: { d: Ders } = $props();
+
   const p = $derived(d.tarif);
   const n = $derived(p.adimlar.length);
   const iki = (x: number) => String(x).padStart(2, "0");
@@ -22,72 +24,123 @@
   <section class="simdiki" aria-labelledby="simdiki-baslik">
     <div class="ust">
       <span class="etiket">{t("Adım {0}/{1}", il.adim + 1, n)}</span>
+
       {#if adim.bekle_dk != null && adim.bekle_dk > 0}
         <span class="bekle">
-          <Simge ad="zamanlayici" boyut={16} /> {t("{0} dk", adim.bekle_dk)} </span>
+          <Simge ad="zamanlayici" boyut={16} />
+          {t("{0} dk", adim.bekle_dk)}
+        </span>
       {/if}
     </div>
-    <h3 class="h2" id="simdiki-baslik" aria-live="polite">{adim.baslik}</h3>
+
+    <h3 class="h2" id="simdiki-baslik" aria-live="polite">
+      {adim.baslik}
+    </h3>
+
+    <AdimFotosu
+      tarif={p}
+      sira={il.adim}
+      tur="genis"
+      baslik={adim.baslik}
+    />
+
     {#if adim.hedef}
       <p class="hedef"><b>{t("Hedef:")}</b> {adim.hedef}</p>
     {/if}
+
     <p class="anlatim">{adim.anlatim}</p>
+
     {#if adim.kontrol}
       <div class="kontrol">
-        <span aria-hidden="true"><Simge ad="yakin" boyut={19} /></span>
+        <span aria-hidden="true">
+          <Simge ad="yakin" boyut={20} />
+        </span>
         <div>
           <b>{t("Nasıl anlarsın?")}</b>
           <p>{adim.kontrol}</p>
         </div>
       </div>
     {/if}
+
     <div class="gezinti">
-      <button class="dugme ikincil orta" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}>
-        <Simge ad="geri" boyut={20} />{t("Önceki")} </button>
+      <button
+        class="dugme ikincil orta"
+        disabled={il.adim === 0}
+        onclick={() => git(il.adim - 1)}
+      >
+        <Simge ad="geri" boyut={20} />
+        {t("Önceki")}
+      </button>
+
       <button class="dugme orta" onclick={() => git(il.adim + 1)}>
-        {il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}<Simge ad="ileri" boyut={20} />
+        {il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}
+        <Simge ad="ileri" boyut={20} />
       </button>
     </div>
   </section>
 
   <section class="butun">
     <h3 class="h3">{t("Tüm adımlar")}</h3>
+
     <div class="liste">
       {#each p.adimlar as a, i}
         {const tamam = $derived(il.tamam.includes(i))}
-        <button
-          class={["satir adim", { simdi: i === il.adim, tamam }]}
-          id={`adim-${iki(i + 1)}`}
-          aria-current={i === il.adim ? "step" : undefined}
-          aria-label={t("Adım {0}: {1}", i + 1, a.baslik) + (tamam ? t(", tamamlandı") : "")}
-          onclick={() => git(i)}
-        >
-          <span class="no" aria-hidden="true">
-            {#if tamam}
-              <Simge ad="tamam" boyut={17} kalinlik={2.5} />
-            {:else}
-              {i + 1}
+        <div class={["adim-satiri", { simdi: i === il.adim, tamam }]}>
+          <button
+            class={["satir adim", { simdi: i === il.adim, tamam }]}
+            id={`adim-${iki(i + 1)}`}
+            aria-current={i === il.adim ? "step" : undefined}
+            aria-label={t("Adım {0}: {1}", i + 1, a.baslik) + (tamam ? t(", tamamlandı") : "")}
+            onclick={() => git(i)}
+          >
+            <span class="no" aria-hidden="true">
+              {#if tamam}
+                <Simge ad="tamam" boyut={17} kalinlik={2.5} />
+              {:else}
+                {i + 1}
+              {/if}
+            </span>
+
+            <span class="ad">{a.baslik}</span>
+
+            {#if i === il.adim}
+              <span class="burada" aria-hidden="true">
+                <Simge ad="sag" boyut={18} />
+              </span>
             {/if}
-          </span>
-          <span class="ad">{a.baslik}</span>
-          {#if i === il.adim}
-            <span class="burada" aria-hidden="true"><Simge ad="sag" boyut={18} /></span>
-          {/if}
-        </button>
+          </button>
+
+          <AdimFotosu
+            tarif={p}
+            sira={i}
+            tur="kucuk"
+            baslik={a.baslik}
+          />
+        </div>
       {/each}
     </div>
   </section>
 
   <button class="satir bildir" onclick={() => panelAc("bildir")}>
-    <Simge ad="bayrak" boyut={18} />{t("Şefin bir yanıtını bildir")} </button>
+    <Simge ad="bayrak" boyut={18} />
+    {t("Şefin bir yanıtını bildir")}
+  </button>
 </Yaprak>
 
 <style>
   .simdiki {
+    --adim-foto-genis-yuvarlak: 14px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    box-sizing: border-box;
     padding: 17px;
     border: 1px solid var(--cizgi);
     border-radius: 21px;
     background: var(--beyaz);
+    color: var(--murekkep);
+    font-family: var(--govde);
   }
 
   .ust {
@@ -95,241 +148,389 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 9px;
-    margin-bottom: 11px;
+    gap: 8px 12px;
+    min-block-size: 22px;
   }
 
   .ust .etiket {
     color: var(--vurgu-yazi);
-    font-size: 14px;
-    font-weight: 710;
+    font-size: 0.875rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
+    line-height: 1.35;
   }
 
   .bekle {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
-    border-radius: 99px;
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
-    font-size: 13px;
-    font-weight: 680;
+    padding-block: 5px;
+    padding-inline: 10px;
+    border-radius: 999px;
+    background: var(--keten);
+    color: var(--ikincil);
+    font-size: 0.8125rem;
+    font-weight: 650;
     font-variant-numeric: tabular-nums;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
-  .simdiki h3 {
+  .simdiki h3,
+  .simdiki p,
+  .butun h3 {
     margin: 0;
-    line-height: 1.16;
+  }
+
+  .simdiki .h2 {
+    margin-block-start: -5px;
+    color: var(--murekkep);
+    font-family: var(--baslik);
+    font-size: clamp(1.625rem, 6.9vi, 2rem);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .hedef {
-    margin: 10px 0 0;
     color: var(--ikincil);
-    font-size: 14px;
+    font-size: 0.9375rem;
     line-height: 1.45;
   }
 
   .hedef b {
-    font-weight: 710;
+    color: var(--murekkep);
+    font-weight: 650;
   }
 
   .anlatim {
-    margin: 15px 0 0;
-    font-size: 16px;
+    color: var(--murekkep);
+    font-size: 1.0625rem;
     line-height: 1.55;
-    white-space: pre-line;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .hedef + .anlatim {
+    margin-block-start: -6px;
   }
 
   .kontrol {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    align-items: start;
-    gap: 10px;
-    margin-top: 16px;
-    padding: 13px;
-    border-radius: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px;
+    border-radius: 15px;
     background: var(--porselen);
+    color: var(--murekkep);
   }
 
   .kontrol > span {
-    display: flex;
-    margin-top: 1px;
+    display: inline-flex;
+    flex: none;
+    margin-block-start: 1px;
     color: var(--uyari);
+  }
+
+  .kontrol > div {
+    min-inline-size: 0;
   }
 
   .kontrol b {
     display: block;
     color: var(--uyari);
-    font-size: 14px;
-    font-weight: 720;
+    font-size: 0.9375rem;
+    font-weight: 700;
     line-height: 1.35;
   }
 
   .kontrol p {
-    margin: 4px 0 0;
-    font-size: 14px;
+    margin-block-start: 5px;
+    font-size: 0.9375rem;
     line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .gezinti {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 9px;
-    margin-top: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-block-start: 3px;
   }
 
   .gezinti .dugme {
-    width: 100%;
-    min-width: 0;
-    min-height: 50px;
-    height: auto;
-    padding: 12px 7px;
-    gap: 6px;
-    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 52px;
+    padding-block: 12px;
+    padding-inline: 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--vurgu);
+    color: var(--ters);
+    font-family: var(--govde);
+    font-size: 1rem;
+    font-weight: 650;
     line-height: 1.3;
-    white-space: normal;
+    text-align: center;
+    touch-action: manipulation;
+    transition: transform var(--hizli) var(--egri);
   }
 
   .gezinti .dugme :global(svg) {
     flex: none;
   }
 
+  .gezinti .dugme.ikincil {
+    border: 1px solid var(--cizgi);
+    background: var(--keten);
+    color: var(--murekkep);
+  }
+
   .gezinti .dugme:disabled {
-    border-color: var(--cizgi);
     background: var(--keten);
     color: var(--ikincil);
-    opacity: 1;
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .gezinti .dugme:enabled:active {
+    transform: scale(0.965);
   }
 
   .butun {
-    margin-top: 27px;
+    margin-block-start: 28px;
   }
 
-  .butun h3 {
-    margin: 0 0 12px;
+  .butun .h3 {
+    margin-block-end: 13px;
+    color: var(--murekkep);
+    font-family: var(--baslik);
+    font-size: 1.4375rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
   }
 
   .liste {
+    --adim-foto-boyut: 50px;
+    --adim-foto-yuvarlak: 12px;
+
+    overflow: hidden;
     border: 1px solid var(--cizgi);
     border-radius: 19px;
     background: var(--beyaz);
   }
 
-  .adim {
+  .adim-satiri {
     display: flex;
     align-items: center;
     gap: 12px;
-    width: 100%;
-    min-height: 62px;
-    height: auto;
-    padding: 12px 14px;
     box-sizing: border-box;
-    text-align: start;
+    min-block-size: 65px;
+    padding-inline: 14px 12px;
+    background: var(--beyaz);
     transition: background-color var(--hizli) var(--egri);
   }
 
-  .adim:first-child {
-    border-radius: 18px 18px 0 0;
+  .adim-satiri + .adim-satiri {
+    border-block-start: 1px solid var(--cizgi);
   }
 
-  .adim:last-child {
-    border-bottom: 0;
-    border-radius: 0 0 18px 18px;
+  .adim-satiri.simdi {
+    background: var(--vurgu-zemin);
   }
 
-  .adim:only-child {
-    border-radius: 18px;
-  }
-
-  .adim:active {
+  .adim-satiri:has(.adim:active) {
     background: var(--keten);
   }
 
-  .no {
-    display: grid;
+  .adim-satiri.simdi:has(.adim:active) {
+    background: var(--vurgu-zemin);
+  }
+
+  .adim-satiri:has(> :global(.foto)) {
+    min-block-size: 74px;
+  }
+
+  .adim {
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    inline-size: auto;
+    min-inline-size: 0;
+    min-block-size: 64px;
+    margin: 0;
+    padding-block: 13px;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--murekkep);
+    font-family: var(--govde);
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .adim .no {
+    display: inline-grid;
     flex: none;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    box-sizing: border-box;
+    inline-size: 34px;
+    block-size: 34px;
     border-radius: 50%;
     background: var(--keten);
     color: var(--ikincil);
     font-family: var(--baslik);
-    font-size: 17px;
-    font-weight: 550;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
+    transition: transform var(--hizli) var(--egri);
   }
 
-  .ad {
-    flex: 1;
-    min-width: 0;
-    font-size: 15px;
-    font-weight: 580;
+  .adim:active .no {
+    transform: scale(0.9);
+  }
+
+  .adim .ad {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: 1rem;
+    font-weight: 550;
     line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
-  .tamam .no {
+  .adim.tamam .no {
     background: var(--basari-zemin);
     color: var(--basari);
   }
 
-  .simdi {
-    background: var(--vurgu-zemin);
-    color: var(--vurgu-yazi);
+  .adim.tamam .ad {
+    color: var(--ikincil);
   }
 
-  .simdi .no {
+  .adim.simdi .no {
     background: var(--vurgu);
     color: var(--ters);
   }
 
-  .simdi .ad {
-    font-weight: 730;
+  .adim.simdi .ad {
+    color: var(--vurgu-yazi);
+    font-weight: 700;
   }
 
   .burada {
-    display: flex;
+    display: inline-flex;
     flex: none;
+    align-items: center;
+    color: var(--vurgu-yazi);
   }
 
   .bildir {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    width: 100%;
-    min-height: 52px;
-    height: auto;
-    margin-top: 13px;
-    padding: 12px 0;
-    border-bottom: 0;
+    justify-content: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 52px;
+    margin-block-start: 14px;
+    padding-block: 13px;
+    padding-inline: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
     color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 580;
+    font-family: var(--govde);
+    font-size: 0.9375rem;
+    font-weight: 550;
     line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .bildir:active {
+    background: var(--keten);
+  }
+
+  .bildir :global(svg) {
+    flex: none;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--vurgu-yazi);
+    outline-offset: 3px;
+  }
+
+  .adim:focus-visible {
+    outline-offset: -3px;
   }
 
   @media (max-width: 350px) {
     .simdiki {
+      gap: 13px;
       padding: 14px;
     }
 
     .gezinti {
-      gap: 7px;
+      gap: 8px;
     }
 
     .gezinti .dugme {
-      gap: 3px;
-      padding-inline: 4px;
-      font-size: 14px;
+      gap: 5px;
+      padding-inline: 7px;
+      font-size: 0.9375rem;
+    }
+
+    .liste {
+      --adim-foto-boyut: 46px;
+    }
+
+    .adim-satiri {
+      gap: 9px;
+      padding-inline: 11px;
     }
 
     .adim {
-      padding-inline: 11px;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    .adim .no {
+      inline-size: 30px;
+      block-size: 30px;
+    }
+
+    .adim .ad {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gezinti .dugme,
+    .adim-satiri,
+    .adim .no,
+    .bildir {
+      transition: none;
+    }
+
+    .gezinti .dugme:enabled:active,
+    .adim:active .no {
+      transform: none;
     }
   }
 </style>
