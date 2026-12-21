@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.8.1";
+const SURUM = "0.8.2";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -1517,7 +1517,8 @@ async function gorYoutube(c) {
     }
     veri.oynatma = (h.match(/"playabilityStatus":\{"status":"([A-Z_]+)"/) || [])[1];
   }
-  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url, kisa: !!c.kisa, tani: veri };
+  const kapakAdr = c.id ? `https://i.ytimg.com/vi/${c.id}/${c.kisa ? "oar2" : "hq720"}.jpg` : j.thumbnail_url;
+  return { ok: true, url: c.url, ad: desenKes(j.title, 120), yazar: desenKes(j.author_name, 60), aciklama: String(aciklama).slice(0, 5000), sure_sn, video: c.url, kisa: !!c.kisa, tani: veri, kapakAdr, kapakYedek: j.thumbnail_url };
 }
 
 /** TikTok gönderi sayfasındaki veri (giriş istemeyen herkese açık sayfa): __UNIVERSAL_DATA_FOR_REHYDRATION__ içindeki gönderi. */
@@ -1575,7 +1576,8 @@ async function gorTiktok(c) {
   }
   const metin = htmlCoz(String(j.title || "")).trim().slice(0, 4000);
   const gorsel = await gorselVeri(j.thumbnail_url);
-  if (!metin && !gorsel) return { ok: false, kod: "okunamadi", durum: o.durum, url: temiz, tani };
+  // Sayfa verisi gönderinin olmadığını söylediyse (10204 vb.) ve oEmbed de boşsa: kaldırılmış ya da gizli.
+  if (!metin && !gorsel) return { ok: false, kod: typeof tani.veri === "number" && tani.veri ? "gizli" : "okunamadi", durum: o.durum, url: temiz, tani };
   return {
     ok: true,
     url: temiz,
@@ -1681,15 +1683,17 @@ async function gorWeb(c) {
   const h = r.yazi();
   const site = metaOku(h, "og:site_name") || new URL(r.url).hostname.replace(/^www\./, "");
   const ld = jsonLdTarif(h);
+  const ldGorsel = ld ? [].concat(ld.image || []).map((x) => (typeof x === "string" ? x : x && x.url)).find((x) => /^https:\/\//.test(String(x || ""))) : "";
+  const kapakAdr = ldGorsel || metaOku(h, "og:image") || "";
   if (ld) {
     const o = jsonLdOzet(ld);
-    return { ok: true, url: r.url, ad: o.ad || metaOku(h, "og:title"), yazar: o.yazar || site, aciklama: "Site: " + site + "\n" + o.metin, veri: true };
+    return { ok: true, url: r.url, ad: o.ad || metaOku(h, "og:title"), yazar: o.yazar || site, aciklama: "Site: " + site + "\n" + o.metin, veri: true, kapakAdr };
   }
   const baslik = metaOku(h, "og:title") || htmlYazi((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "");
   const govde = (h.match(/<article\b[\s\S]*?<\/article>/i) || h.match(/<main\b[\s\S]*?<\/main>/i) || h.match(/<body\b[\s\S]*<\/body>/i) || [h])[0];
   const yazi = htmlYazi(govde);
   if (yazi.length < 200) return { ok: false, kod: "okunamadi", durum: r.durum, url: c.url };
-  return { ok: true, url: r.url, ad: desenKes(baslik, 120), yazar: site, aciklama: "Site: " + site + "\nSayfa başlığı: " + baslik + "\n\n" + yazi.slice(0, 14000) };
+  return { ok: true, url: r.url, ad: desenKes(baslik, 120), yazar: site, aciklama: "Site: " + site + "\nSayfa başlığı: " + baslik + "\n\n" + yazi.slice(0, 14000), kapakAdr };
 }
 
 /** Modelden tarif: kaynak türüne göre talimat, şemalı JSON. */
@@ -1754,6 +1758,7 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
   const kayit = { tur: k.tur };
   let kaynak = null;
   let icerik = null;
+  let kaynakSonuc = null;
   let tur;
   if (k.tur === "yemek") {
     tur = "yemek";
@@ -1776,6 +1781,7 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
       tur = c.platform;
       kayit.platform = c.platform;
       const o = c.platform === "youtube" ? await gorYoutube(c) : c.platform === "tiktok" ? await gorTiktok(c) : c.platform === "instagram" ? await gorInstagram(c) : await gorWeb(c);
+      kaynakSonuc = o;
       kayit.kaynak_durum = o.durum ?? 200;
       if (o.tani) kayit.tani = o.tani;
       if (!o.ok && !ekMetin) return { ok: false, kod: o.kod, neden: GOR_HATA[o.kod] || GOR_HATA.okunamadi, kayit };
@@ -1805,7 +1811,7 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
       if (!o.ok) tur = "metin";
     }
   }
-  if (modelYok) return { ok: true, kaynak, kayit, icerik: icerik.map((x) => (x.type === "text" ? { type: "text", text: x.text.slice(0, 600) } : { type: x.type })) };
+  if (modelYok) return { ok: true, kaynak, kayit, kapak: await gorKapak(kaynakSonuc), icerik: icerik.map((x) => (x.type === "text" ? { type: "text", text: x.text.slice(0, 600) } : { type: x.type })) };
   const model = tur === "youtube" ? ayar.gor_video_model : ayar.gor_model;
   const m = await gorModel(anahtar, model, tur, dil, icerik);
   Object.assign(kayit, { model, http: m.http, maliyet: m.maliyet, girdi: m.girdi, ms: m.ms, hata: m.hata });
@@ -1813,7 +1819,20 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
   const s = gorTemizle(m.v, tur);
   kayit.adim = s.ok ? s.tarif.adimlar.length : 0;
   if (!s.ok) return { ok: false, kod: "tarif_yok", neden: s.neden, kayit };
-  return { ok: true, tarif: s.tarif, belirsiz: s.belirsiz, kaynak, kayit };
+  return { ok: true, tarif: s.tarif, belirsiz: s.belirsiz, kaynak, kayit, kapak: await gorKapak(kaynakSonuc) };
+}
+
+/** Kaynağın kapak karesi (telefonda tarifin kapağı olur): küçükse olduğu gibi, büyükse gönderilmez. */
+async function gorKapak(o) {
+  if (!o || !o.ok) return null;
+  const sigar = (x) => (x && x.length <= 700_000 ? x : null);
+  if (o.gorsel) return sigar(o.gorsel);
+  for (const adr of [o.kapakAdr, o.kapakYedek]) {
+    if (!adr) continue;
+    const v = sigar(await gorselVeri(adr));
+    if (v) return v;
+  }
+  return null;
 }
 
 async function gorIstek(req, env, ctx, url) {
@@ -1859,7 +1878,7 @@ async function gorIstek(req, env, ctx, url) {
   const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ?").bind(cihaz).first();
   const tarif = { ...s.tarif, gor: s.kaynak.tur, kaynak: s.kaynak, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
   await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri, tur) VALUES (?, ?, ?, ?, 'gor')").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
-  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif }, belirsiz: s.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
+  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif }, belirsiz: s.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) }, ...(s.kapak ? { kapak: s.kapak } : {}) });
 }
 
 // ---------- dolabı fotoğrafla ----------
@@ -1958,6 +1977,7 @@ async function gorTest(env, istek) {
     neden: s.neden,
     kaynak: s.kaynak,
     kayit: s.kayit,
+    kapak_kb: s.kapak ? Math.round(s.kapak.length / 1024) : 0,
     icerik: s.icerik,
     tarif: s.tarif ? { baslik: s.tarif.baslik, alt: s.tarif.alt, kisi: s.tarif.kisi, raf: s.tarif.raf, malzeme: s.tarif.malzemeler.slice(0, 8).map((x) => [x.miktar, x.birim, x.ad].filter(Boolean).join(" ")), adimlar: s.tarif.adimlar.map((a) => a.baslik), alerjen: s.tarif.alerjen, diyet: s.tarif.diyet } : undefined,
     belirsiz: s.belirsiz,
