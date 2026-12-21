@@ -29,5 +29,5 @@ export function eklenti<T>(ad: string): T | undefined {
 
 export type YasalSayfa = "gizlilik" | "kosullar" | "destek" | "kaynaklar";
 const SAYFA: Record<YasalSayfa, string> = { gizlilik: "privacy", kosullar: "terms", destek: "support", kaynaklar: "sources" };
-/** Yasal sayfalar İngilizce (çevirileri sunucu üretir; sayfa ?dil= ile seçili dili gösterir). */
+/** Yasal sayfalar şimdilik yalnız İngilizce; ?dil= ileride çevrilmiş sayfa için taşınır (sunucu bugün yok sayar). */
 export const yasalAdres = (s: YasalSayfa, dil = "en") => `https://${SUNUCU}/${SAYFA[s]}${dil !== "en" ? `?dil=${dil}` : ""}`;

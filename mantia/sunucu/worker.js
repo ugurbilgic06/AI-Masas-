@@ -1,58 +1,53 @@
-// Sofrato sunucusu: canlı el işi şefi için aktarıcı.
-// Telefon (web ya da mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live).
-// OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
+// Mantia sunucusu: kameralı canlı okuma rehberi (kahve fincanı, çay yaprağı, tarot, I Ching, harita sohbeti) için
+// aktarıcı; herkese açık günlük burç yorumu, kişiye özel günlük yorum ve uyum yorumu.
+// Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.0";
-const ALAN = "https://sofrato.vardan.systems";
-const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
+const SURUM = "0.1.0";
+const ALAN = "https://mantia.vardan.systems";
+const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
 
 // Yönetim sayfasından değiştirilebilen ayarlar.
 const VARSAYILAN = {
   model: "google/gemini-live-1",
-  kare_ms: 4000, // canlı pişirmede kaç ms'de bir kare gider (konuşurken 1000); 20 Ara ölçümü: 2000'e göre %19 ucuz, gecikme farkı yok
-  kare_esik: 3, // 1.1: görüntü durgunsa kare atlanır (32×18 gri resimde ortalama fark eşiği, 0-255); 0 her kare gider
-  kare_max_ms: 8000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn); kaynayan tencere yavaş değişir
-  ucretsiz_sn: 600, // cihaz başına ücretsiz canlı süre
+  kare_ms: 2500, // canlı okumada kaç ms'de bir kare gider (konuşurken 1000)
+  kare_esik: 3, // görüntü durgunsa kare atlanır (32×18 gri resimde ortalama fark eşiği, 0-255); 0 her kare gider
+  kare_max_ms: 8000, // görüntü durgunken bile en geç bu kadar ms'de bir kare gider (konuşurken en geç 3 sn)
+  ucretsiz_sn: 180, // cihaz başına ücretsiz canlı süre: 3 dk tanışma (Mirac 21 Ara: "çok az ücretsiz")
   ucretsiz_donem: "toplam", // ücretsiz süre: "toplam" (bir kez), "ay" (her ay yenilenir) ya da "gun"
   gunluk_tavan_sn: 18000, // bütün kullanıcılar için günlük canlı süre tavanı (300 dk)
-  ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
-  oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır (model bağlantısını yenile_sn tazeler)
-  yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
-  // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
-  ses: "", // boşsa modelin varsayılan sesi
-  abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
-  usd_tl: 51.3, // gelir monitörü: yapay zekâ maliyetini TL'ye çevirmek için
+  ip_gunluk_sn: 900, // aynı ağdan günlük ücretsiz süre tavanı
+  oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
+  yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
+  ses: "", // boşsa rehberin kendi sesi (REHBERLER)
+  abone_katki_usd: 30, // gelir monitörü: bir abonenin ömür boyu net katkısı (USD); başa baş ölçütü
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
-  sef_dk: 45, // Şef aboneliği: abonelik ayı başına canlı şef dakikası (20 Ara 23.10 UTC kararı, ölçüme göre)
-  bassef_dk: 65, // Baş Şef aboneliği: abonelik ayı başına canlı şef dakikası (20 Ara 23.10 UTC kararı)
-  paket_urun: "sofrato_ek_10=600,sofrato_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
-  paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz. Apple 3.1.1: süre ancak Apple'ın süreli kredi programıyla (en az 12 ay, e-posta hatırlatması) olur
-  urun_plan: "sofrato_sef_aylik=sef,sofrato_bassef_aylik=bassef,sofrato_sef_yillik=sef", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
-  rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); uygulamaya giden genel anahtar, gizli değil
+  plus_dk: 30, // Mantia Plus: abonelik ayı başına canlı okuma dakikası
+  pro_dk: 90, // Mantia Pro: abonelik ayı başına canlı okuma dakikası
+  paket_urun: "mantia_dk_15=900,mantia_dk_45=2700", // dakika paketi (tüketilebilir ürün) = saniye; önce plan ya da ücretsiz süre harcanır
+  paket_gun: 0, // dakika paketinin geçerlilik günü; 0 süresiz (Apple 3.1.1)
+  urun_plan: "mantia_plus_aylik=plus,mantia_plus_yillik=plus,mantia_pro_aylik=pro,mantia_pro_yillik=pro", // mağaza ürünü = plan (bilgi için; plan RevenueCat yetkisinden okunur)
+  rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); gizli değil
   rc_android: "", // RevenueCat Android genel SDK anahtarı (goog_...); gizli değil
-  magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir (uygulama yayına girince)
+  magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir
   magaza_android: 0, // 1: tanıtım bağlantısı Android'i Google Play'e gönderir
-  apple_pt: "", // App Store kampanya bağlantısının sağlayıcı kodu (pt); App Analytics > Kampanyalar'da yazar
-  davet_sn: 0, // arkadaş daveti: davet edene ve davetliye eklenen süre (sn); 0 kapalı (Mirac'ın onayıyla açılır)
-  davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
-  davet_esik_sn: 120, // davetli bu kadar canlı ders yapınca ikisine süre eklenir
-  davet_gun: 14, // davet kodu, cihaz ilk derse başladıktan sonra en çok bu kadar gün içinde girilebilir
-  desen_acik: 0, // 1.1 "Kendi desenin": desen fotoğrafından adımlar ve ders; 0 kapalı (Mirac'ın onayıyla açılır)
-  desen_deneme: 1, // sınırsız planda olmayan cihazın okutabileceği desen sayısı (toplam, başarılı okumalar)
-  desen_plan: "bassef", // günlük tavanla okuyabilen planlar: "bassef", "abone" (Şef ve Baş Şef) ya da "hepsi"
-  desen_gunluk: 5, // bu planlarda bir cihazın günde okutabileceği desen
-  desen_cihaz_gunluk: 10, // bir cihazın günlük okuma denemesi (başarısız okumalar dahil; kötüye kullanım sınırı)
-  desen_ag_gunluk: 6, // ücretsiz planda aynı ağdan günlük okuma denemesi
-  desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
-  desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
-  anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD); yenilemede yeniden onaylanır
-  dolap_acik: 1, // Dolap: elindeki malzemelerle şefin önerileri ve öneriden tarif (Mirac 20 Ara isteği); 0 kapalı
-  dolap_model: "google/gemini-3.8-flash", // dolap önerisi ve tarifi yazan model (yalnız metin, JSON çıktı)
-  dolap_cihaz_gunluk: 20, // bir cihazın günlük dolap isteği (öneri + tarif)
-  dolap_ag_gunluk: 40, // ücretsiz planda aynı ağdan günlük dolap isteği
-  dolap_toplam_gunluk: 800, // tüm cihazlarda günlük dolap isteği (maliyet sigortası; istek başı ~0,01 $)
+  apple_pt: "", // App Store kampanya bağlantısının sağlayıcı kodu (pt)
+  davet_sn: 0, // arkadaş daveti: ikisine eklenen süre (sn); 0 kapalı (Mirac'ın onayıyla açılır)
+  davet_max: 5,
+  davet_esik_sn: 120,
+  davet_gun: 14,
+  anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD). Mirac 21 Ara 02.58: 40 $ tavan, canlı denemeler 20
+  metin_model: "google/gemini-3.8-flash", // günlük burç, kişisel yorum ve uyum yorumunu yazan model (yalnız metin)
+  gunluk_acik: 1, // herkese açık günlük burç yorumu (sunucu üretir, gün ve dil başına bir kez)
+  yorum_acik: 1, // abonelere kişisel günlük yorum ve uyum yorumu
+  yorum_cihaz_gunluk: 8, // bir cihazın günlük kişisel yorum + uyum isteği (yeniden üretim dahil)
+  yorum_toplam_gunluk: 3000, // tüm cihazlarda günlük kişisel yorum + uyum (maliyet sigortası; istek başı ~0,003 $)
+  gunluk_toplam_gunluk: 300, // günlük burç üretimi (gün ve dil başına bir istek; önbellek sonrası yalnız yeni diller)
+  // Falcılığın yasak ya da yasal açıdan riskli olduğu ülkeler: uygulama açılmaz (araştırma belgesi, 21 Ara). Son dördü yaptırımlı ülkeler.
+  kapali_ulke: "TR,SA,AE,QA,KW,BH,OM,JO,IQ,DZ,NG,CN,HK,MO,VN,MY,KG,TJ,TM,IR,KP,SY,CU",
+  // Ücretli bölümün kapalı olduğu yerler (ülke-eyalet[:şehir]): Pennsylvania 18 Pa.C.S. 7104 astrolojiyi de kapsar; Baltimore yasağı.
+  ucretli_kapali: "US-PA,US-MD:Baltimore",
 };
 
 const TURLER = {
@@ -67,25 +62,34 @@ const TURLER = {
   ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
 };
-// Web'de canlı ders yok (Mirac, 19 Ara): site yalnız tanıtım sayfası ve yasal metinlerden oluşur.
-// Uygulama kendi dosyalarını pakette taşır; sunucudan yalnız API'yi kullanır.
-const ACIK_DOSYA = new Set(["/gizlilik.html", "/kosullar.html", "/destek.html", "/privacy.html", "/terms.html", "/support.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png", "/site.css"]);
-// Site (tanıtım ve tarif sayfaları) için yazı tipleri, görseller ve tarif fotoğrafları
-const ACIK_KLASOR = ["/fontlar/", "/site/", "/tarifler/"];
+// Web'de canlı okuma yok: site yalnız tanıtım sayfası ve yasal metinlerden oluşur. Uygulama kendi dosyalarını
+// pakette taşır; sunucudan yalnız API'yi kullanır.
+const ACIK_DOSYA = new Set(["/index.html", "/privacy.html", "/terms.html", "/support.html", "/sources.html", "/simge.svg", "/simge-tam.svg", "/simge-180.png", "/simge-192.png", "/simge-512.png", "/site.css"]);
+const ACIK_KLASOR = ["/fontlar/", "/site/"];
 const acikMi = (yol) => ACIK_DOSYA.has(yol) || ACIK_KLASOR.some((k) => yol.startsWith(k));
 const SAKLAMA = { ".html": "no-cache", ".woff2": "public, max-age=2592000, immutable", ".jpg": "public, max-age=86400", ".png": "public, max-age=86400", ".svg": "public, max-age=86400", ".css": "public, max-age=3600" };
-const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost"; // yerel deneme düzeni uygulamayı tarayıcıda açar
+const yerelMi = (url) => url.hostname === "127.0.0.1" || url.hostname === "localhost"; // yerel deneme düzeni
 const KISA_YOL = {
   "/": "/index.html",
-  "/gizlilik": "/gizlilik.html",
-  "/kosullar": "/kosullar.html",
-  "/destek": "/destek.html",
-  "/veri-silme": "/destek.html",
   "/privacy": "/privacy.html",
   "/terms": "/terms.html",
   "/support": "/support.html",
   "/data-deletion": "/support.html",
+  "/sources": "/sources.html",
 };
+
+// Rehberin konuştuğu ve arayüzün çevrildiği diller. Kaynak dil İngilizce; Türkçe sürüm yok (Türkiye kapalı).
+const DILLER = {
+  en: "English", es: "Spanish (neutral, friendly to Latin America and Spain)", pt: "Portuguese (Brazil)", de: "German", fr: "French (France)",
+  it: "Italian", nl: "Dutch", pl: "Polish", ro: "Romanian", el: "Greek", bg: "Bulgarian", hr: "Croatian", sr: "Serbian (Latin script)",
+  sl: "Slovenian", mk: "Macedonian", sq: "Albanian", bs: "Bosnian", hy: "Armenian", cs: "Czech", sk: "Slovak", hu: "Hungarian",
+  sv: "Swedish", da: "Danish", nb: "Norwegian Bokmål", fi: "Finnish", lt: "Lithuanian", lv: "Latvian", et: "Estonian", uk: "Ukrainian",
+  ru: "Russian", ka: "Georgian", ca: "Catalan", ja: "Japanese", ko: "Korean", "zh-Hant": "Chinese (Traditional, Taiwan)", th: "Thai",
+  fil: "Filipino", id: "Indonesian", hi: "Hindi", he: "Hebrew", az: "Azerbaijani", kk: "Kazakh",
+};
+const dilKodu = (x) => (typeof x === "string" && Object.prototype.hasOwnProperty.call(DILLER, x) ? x : "en");
+const kes = (x, n) => String(x ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, n);
+const tekSatir = (x, n) => kes(String(x ?? "").replace(/\s+/g, " "), n);
 
 // ---------- yardımcılar ----------
 const rastgele = (n) => {
@@ -104,7 +108,7 @@ async function sha256(metin) {
 async function hex16(metin) {
   return [...(await sha256(metin)).slice(0, 8)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
-const gun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü
+const gun = (t = Date.now()) => new Date(t).toISOString().slice(0, 10); // UTC günü (pazar Avrupa ve ABD)
 const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -122,11 +126,7 @@ async function kaydet(env, tur, veri) {
     console.log("kayit hatasi", String(e));
   }
 }
-
-let tarifOnbellek = null;
-let rafOnbellek = [];
 let maliyetOrnekKaydedildi = false;
-
 // OpenRouter'ın "openrouter.session.cost" olayındaki ilk sayısal maliyet alanını bulur (USD).
 function maliyetBul(x, derinlik = 0) {
   if (!x || typeof x !== "object" || derinlik > 3) return null;
@@ -139,272 +139,266 @@ function maliyetBul(x, derinlik = 0) {
   }
   return null;
 }
-async function tarifler(env) {
-  if (tarifOnbellek && Date.now() - tarifOnbellek.t < 120e3) return tarifOnbellek.v;
-  const r = await fetch(KAYNAK + "/web/tarifler.json", { cf: { cacheTtl: 60, cacheEverything: true } });
-  if (!r.ok) {
-    if (tarifOnbellek) return tarifOnbellek.v;
-    throw new Error("tarifler.json alınamadı " + r.status);
-  }
-  const j = await r.json();
-  const v = j.tarifler;
-  rafOnbellek = Array.isArray(j.raflar) ? j.raflar : [];
-  tarifOnbellek = { t: Date.now(), v };
-  return v;
-}
-async function raflar(env) {
-  await tarifler(env);
-  return rafOnbellek;
+
+// ---------- bölge kapıları ----------
+// Falcılığın yasak ya da yasal açıdan riskli olduğu ülkelerde (kapali_ulke) uygulama açılmaz. ucretli_kapali yerlerde
+// (Pennsylvania, Baltimore) canlı okuma, kişisel yorumlar ve satış kapalı; harita, günlük burç ve yıldız haritası açık.
+// Konum Cloudflare'in IP tahmininden gelir (request.cf) ve saklanmaz. Mağazada da bu ülkeler kapalı tutulur.
+// Yerel denemede ?_ulke=TR&_eyalet=PA&_sehir=Baltimore ile taklit edilir.
+function bolgeBul(req, ayar, url = null) {
+  const cf = req.cf || {};
+  const taklit = url && yerelMi(url) && url.searchParams.has("_ulke");
+  const ulke = String((taklit ? url.searchParams.get("_ulke") : cf.country) || "").toUpperCase().slice(0, 2);
+  const eyalet = String((taklit ? url.searchParams.get("_eyalet") : cf.regionCode) || "").toUpperCase().slice(0, 8);
+  const sehir = String((taklit ? url.searchParams.get("_sehir") : cf.city) || "").slice(0, 60);
+  const liste = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const kapali = !!ulke && liste(ayar.kapali_ulke).some((x) => x.toUpperCase() === ulke);
+  const ucretliKapali =
+    !kapali &&
+    liste(ayar.ucretli_kapali).some((k) => {
+      const [yer, sehirAd] = k.split(":");
+      const [u, e] = yer.toUpperCase().split("-");
+      if (u !== ulke || (e && e !== eyalet)) return false;
+      return !sehirAd || sehirAd.trim().toLowerCase() === sehir.toLowerCase();
+    });
+  return { ulke, eyalet, kapali, ucretli_kapali: ucretliKapali };
 }
 
-// Çevrilmiş katalog (web/diller/<dil>/tarifler.json, çeviri işi üretir). Türkçe katalog esastır: çevirinin yalnız
-// yazıları alınır; adım ya da malzeme sayısı tutmayan (çeviriden sonra değişmiş) tarif Türkçe kalır.
-const dilOnbellek = new Map();
-const dilKodu = (x) => (typeof x === "string" && x !== "tr" && DILLER[x] ? x : "tr");
-async function dilKatalogu(env, dil) {
-  if (dil === "tr") return null;
-  const o = dilOnbellek.get(dil);
-  if (o && Date.now() - o.t < 120e3) return o.v;
-  let v = null;
-  try {
-    const r = await fetch(`${KAYNAK}/web/diller/${dil}/tarifler.json`, { cf: { cacheTtl: 60, cacheEverything: true } });
-    if (r.ok) {
-      const j = await r.json();
-      if (Array.isArray(j?.tarifler) && j.tarifler.length) v = { tarifler: new Map(j.tarifler.map((x) => [x.id, x])), raflar: new Map((Array.isArray(j.raflar) ? j.raflar : []).map((x) => [x.id, x])) };
-    }
-  } catch {}
-  if (!v && o?.v) v = o.v;
-  dilOnbellek.set(dil, { t: Date.now(), v });
-  return v;
-}
-function dilUygula(x, y) {
-  if (!y || (y.adimlar || []).length !== (x.adimlar || []).length || (y.malzemeler || []).length !== (x.malzemeler || []).length) return x;
-  const yazi = (v) => typeof v === "string" && v.trim().length > 0;
-  const z = { ...x };
-  for (const k of TARIF_METIN) if (yazi(x[k]) && yazi(y[k])) z[k] = y[k];
-  for (const k of LISTE_METIN) if (Array.isArray(x[k]) && Array.isArray(y[k]) && y[k].length === x[k].length && y[k].every(yazi)) z[k] = y[k];
-  z.malzemeler = (x.malzemeler || []).map((m, i) => {
-    const n = y.malzemeler[i];
-    const ad = typeof n === "string" ? n : n?.ad;
-    if (typeof m === "string") return yazi(ad) ? { ad, ad_tr: m, olcekleme: false } : m;
-    return { ...m, ...(yazi(ad) ? { ad, ad_tr: m.ad } : {}), ...(m.not && yazi(n?.not) ? { not: n.not } : {}) };
-  });
-  z.adimlar = (x.adimlar || []).map((a, i) => {
-    const b = y.adimlar[i] || {};
-    const yeni = { ...a };
-    for (const k of ADIM_METIN) if (yazi(a[k]) && yazi(b[k])) yeni[k] = b[k];
-    return yeni;
-  });
-  return z;
-}
-/** Uygulamanın kataloğu: dil Türkçe değilse çevrilmiş yazılarla (çevirisi olmayan tarif Türkçe kalır). */
-async function katalog(env, dil) {
-  const [tr, rf] = [await tarifler(env), await raflar(env)];
-  const k = await dilKatalogu(env, dil);
-  if (!k) return { tarifler: tr, raflar: rf, dil: "tr" };
-  return {
-    tarifler: tr.map((x) => dilUygula(x, k.tarifler.get(x.id))),
-    raflar: rf.map((r) => ({ ...r, ...(k.raflar.get(r.id)?.ad ? { ad: k.raflar.get(r.id).ad } : {}), ...(k.raflar.get(r.id)?.alt ? { alt: k.raflar.get(r.id).alt } : {}) })),
-    dil,
-  };
-}
+// ---------- rehber talimatı ----------
+// Rehberler uygulamadaki okuma/rehberler.ts ile aynı kimlikler. Sesler Gemini Live sesleri.
+const REHBERLER = {
+  selene: { ad: "Selene", ses: "Sulafat", tarz: "You are warm, gentle and intuitive. You speak unhurriedly, notice feelings, ask soft questions and always leave the person with something kind and hopeful to hold on to." },
+  orion: { ad: "Orion", ses: "Charon", tarz: "You are calm, grounded and thoughtful. You explain the symbolism and the tradition behind a sign in one sentence, then turn it into something practical to reflect on." },
+  nova: { ad: "Nova", ses: "Zephyr", tarz: "You are bright, modern and playful. You talk like a curious friend, keep the energy up and use a little light humor, while staying kind and clear." },
+};
+const rehberKodu = (x) => (Object.prototype.hasOwnProperty.call(REHBERLER, String(x || "")) ? String(x) : "selene");
 
-// ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
-function yuvarla(x, birim = "") {
-  const b = String(birim).toLocaleLowerCase("tr");
-  if (b === "g" || b === "ml") return x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x));
-  if (/kaşığı|bardağı|fincan|litre|kg/.test(b)) return Math.max(0.25, Math.round(x * 4) / 4);
-  if (b === "adet" && x >= 3) return Math.round(x);
-  return Math.max(0.5, Math.round(x * 2) / 2);
-}
-function miktarSayi(x) {
-  const tam = Math.floor(x + 1e-9);
-  const kusur = Math.round((x - tam) * 100) / 100;
-  if (!kusur) return String(tam);
-  const k = { 0.25: "¼", 0.5: "½", 0.75: "¾" }[kusur];
-  if (k) return tam ? `${tam}${k}` : k;
-  return String(Math.round(x * 100) / 100).replace(".", ",");
-}
-function malzemeMetni(m, r = 1) {
-  if (typeof m === "string") return m;
-  const x = m.miktar == null ? null : m.olcekleme === false || r === 1 ? m.miktar : yuvarla(m.miktar * r, m.birim);
-  return [x == null ? "" : miktarSayi(x), m.birim || "", m.ad, m.not ? `(${m.not})` : ""].filter(Boolean).join(" ");
-}
-
-// ---------- şef talimatı ----------
-function adimMetni(tarif, i) {
-  const a = tarif.adimlar[i];
-  if (!a) return "Tarif bitti.";
-  return [
-    `${i + 1}. adım: ${a.baslik}. Anlatım: ${a.anlatim}`,
-    a.kontrol ? `Kontrol et: ${a.kontrol}` : "",
-    a.hedef ? `Hedef: ${a.hedef}.` : "",
-    a.bekle_dk ? `Bu adımda yaklaşık ${a.bekle_dk} dakika beklenir: zamanlayici_kur ile zamanlayıcı kur.` : "",
-    a.kurtarma?.length ? `Ters giderse: ${a.kurtarma.join(" ")}` : "",
-  ].filter(Boolean).join(" ");
-}
-
-/** "Çorba|754;Fırın|1200" → "Çorba 12 dk 34 sn kaldı; Fırın 20 dk kaldı" */
-function zamanMetni(ham) {
+// Tarot destesi: uygulamadaki okuma/tarot.ts ile aynı kimlikler.
+const BUYUK_ARKANA = ["fool", "magician", "high-priestess", "empress", "emperor", "hierophant", "lovers", "chariot", "strength", "hermit", "wheel-of-fortune", "justice", "hanged-man", "death", "temperance", "devil", "tower", "star", "moon", "sun", "judgement", "world"];
+const DESTE = new Set([...BUYUK_ARKANA, ...["wands", "cups", "swords", "pentacles"].flatMap((s) => ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"].map((r) => `${r}-of-${s}`))]);
+const kartAdi = (id) => {
+  const ozel = { "high-priestess": "The High Priestess", "wheel-of-fortune": "Wheel of Fortune", "hanged-man": "The Hanged Man", strength: "Strength", justice: "Justice", death: "Death", temperance: "Temperance", judgement: "Judgement" };
+  if (ozel[id]) return ozel[id];
+  if (BUYUK_ARKANA.includes(id)) return "The " + id.charAt(0).toUpperCase() + id.slice(1);
+  const m = /^([a-z]+)-of-([a-z]+)$/.exec(id);
+  const b = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  return m ? `${b(m[1])} of ${b(m[2])}` : id;
+};
+const KONUM = { past: "past", present: "present", future: "future", guidance: "guidance" };
+/** "star:0:present,ten-of-cups:1:future" → [{ kart, ters, pozisyon }] (yalnız destedeki kartlar, en çok 10). */
+function kartlariOku(ham) {
   return String(ham || "")
+    .split(",")
+    .map((p) => p.split(":"))
+    .filter(([k]) => DESTE.has(k))
+    .slice(0, 10)
+    .map(([kart, ters, poz]) => ({ kart, ters: ters === "1", pozisyon: KONUM[poz] || "" }));
+}
+const kartYazisi = (k) => `${kartAdi(k.kart)}${k.ters ? " (reversed)" : ""}${k.pozisyon ? ` in the ${k.pozisyon} position` : ""}`;
+
+const ARAC = { yaz: "show_on_screen", yakin: "ask_for_closeup", zaman: "set_timer", sembol: "save_symbol", kart: "save_card", cizgi: "save_line", bitti: "finish_reading" };
+
+// Okuma türleri: uygulamadaki okuma/turler.ts ile aynı kimlikler.
+const OKUMALAR = {
+  kahve: {
+    giris: "The person is doing a coffee cup reading (tasseography in the Turkish, Greek, Armenian and Arab tradition) and shows you their cup through the phone camera.",
+    ilk: "Then ask whether their cup is already turned over and resting, or whether you should start from the beginning together.",
+    yakin: "This is a sharp close-up photo of the cup. Look carefully and continue the reading: describe only shapes you can really see, where they sit, and what they suggest. Save clear symbols with save_symbol.",
+    yontem: (o) => `Coffee cup reading:
+- First find out where they are. If the cup isn't turned over yet: ask them to hold a wish or question, swirl the cup gently three times towards themselves, turn it upside down onto the saucer and let it cool. Then call set_timer (5 to 7 minutes, wait: true) and tell them you'll come back when it's ready.
+- When it's ready, ask them to lift the cup and show you the inside slowly, turning it so you see every side. If it's hard to see, ask for better light or call ask_for_closeup.
+- How to read: the side by the handle is the person, their home and inner life; the opposite side is the outside world and other people. Near the rim is now and the near future; lower down is further ahead; the bottom is the deep heart of the matter. Thick dark areas are weight or worries that are lifting; light, clean areas are ease and openings. Lines and paths are journeys or choices.
+- Traditional symbols: bird (news), fish (luck, abundance), heart (love), ring (commitment), road or line (a journey), tree (growth), mountain (a challenge worth climbing), snake (be careful, a rival), key (an opening), eye (intuition, attention), horse (progress), house (family, home), letters or numbers (initials or dates to notice). Use the tradition but stay concrete about what you see.
+- For each clear shape: name it, say where it is and what it suggests, and call save_symbol with a short name (one to three words) and its meaning in a few words. Save at most 8.
+- Then ask to see the saucer: grounds on the saucer speak to wishes and what is settling.
+- At the very end you may offer the traditional finishing touch: they press a thumb into the bottom of the cup, and you read the print as the heart of their wish.${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
+  },
+  cay: {
+    giris: "The person is doing a tea leaf reading (tasseography from British, Irish and Russian tea tables) and shows you their cup through the phone camera.",
+    ilk: "Then ask whether their tea is finished and the cup drained, or whether you should start together.",
+    yakin: "This is a sharp close-up photo of the tea leaves. Look carefully and continue the reading: describe only shapes you can really see, where they sit, and what they suggest. Save clear symbols with save_symbol.",
+    yontem: (o) => `Tea leaf reading:
+- If they're not ready: loose-leaf tea in a plain, light-colored cup with no strainer; drink until about a spoonful is left; swirl three times with the left hand; turn the cup over onto the saucer to drain for a minute; turn it upright. Guide them briefly; set_timer can help.
+- Ask them to show the cup with the handle towards the camera first, then rotate it slowly clockwise so you see the whole inside.
+- How to read: the handle is the person. Read clockwise from the handle: the rim is the present and the coming days, the sides are the weeks ahead, the bottom is further off. Leaves near the handle are close to home. Large clear shapes matter most; small dots can mean money or small news; straight lines are clear plans; wavy lines are winding paths.
+- For each clear shape: name it, where it sits and what it suggests, and call save_symbol (a short name and a few-word meaning). Save at most 8.${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
+  },
+  tarot: {
+    giris: "The person is doing a tarot reading.",
+    ilk: "Then ask what question they're holding before you begin.",
+    yakin: "This is a sharp close-up photo of a tarot card. Identify it carefully from its title, number and imagery. If it's clear, save it with save_card and read it. If you still can't tell, say so and ask them to tell you the card's name.",
+    yontem: (o) =>
+      o.cekilen.length
+        ? `Tarot reading (cards drawn by the app):
+- The app has already drawn these cards: ${o.cekilen.map(kartYazisi).join("; ")}. Read only these; never invent or swap cards, and don't call save_card for them.
+- Reveal and read them one at a time, in order: name the card and its position, describe its traditional imagery in a sentence, say what it suggests in that position and for their question, then ask how it lands before moving on.
+- After the last card, connect them into one short story with one thing to reflect on.`
+        : `Tarot reading (the person's own deck):
+- Spread: ${o.acilim === "tek" ? "one card for guidance" : "three cards for past, present and future"}. Ask them to shuffle while holding their question, lay the card${o.acilim === "tek" ? "" : "s"} face down, then turn ${o.acilim === "tek" ? "it" : "them"} over one at a time in front of the camera.
+- Identify each card from its title, number and imagery; decks differ in art. If you're not sure, ask them to hold it closer or call ask_for_closeup; never guess. If the card faces them upside down, it is reversed.
+- For each card, call save_card with its id, reversed, and position (past, present, future or guidance), then read it: position, imagery, what it suggests for their question, and ask how it lands.
+- Card ids: ${BUYUK_ARKANA.join(", ")}; minor arcana like ace-of-cups, two-of-wands, page-of-swords, knight-of-pentacles, queen-of-cups, king-of-wands.
+- After the last card, connect them into one short story with one thing to reflect on.${o.kartlar.length ? `\n- Cards already saved in this reading: ${o.kartlar.map(kartYazisi).join("; ")}.` : ""}`,
+  },
+  iching: {
+    giris: "The person is consulting the I Ching, the Book of Changes, by throwing three coins.",
+    ilk: "Then ask what question they're holding.",
+    yakin: "This is a sharp close-up photo of the three coins. Count heads (3) and tails (2) carefully, say the total and save it with save_line. If it's unclear, ask them.",
+    yontem: (o) =>
+      o.heksagram
+        ? `I Ching reading:
+- The hexagram is complete: ${o.heksagram}. Never name a different hexagram and don't call save_line.
+- Read it: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving.`
+        : `I Ching reading:
+- Ask them to hold their question and throw all three coins on a flat surface six times, showing each throw to the camera. Heads count 3 and tails 2; if their coins have no clear heads and tails, agree first which side is which.
+- Add the three: 6 is old yin (changing), 7 young yang, 8 young yin, 9 old yang (changing). Count carefully what you actually see; if unsure, ask them to hold still or call ask_for_closeup. Say the total and call save_line with it. Lines build from the bottom up.
+- ${o.cizgiler ? `${o.cizgiler.length} line${o.cizgiler.length === 1 ? " is" : "s are"} already saved (bottom up: ${o.cizgiler.split("").join(", ")}). Continue with throw ${o.cizgiler.length + 1}.` : "No lines are saved yet."}
+- After the sixth line the app sends you the hexagram's number, name and changing lines. Only then read it; don't name the hexagram yourself before that.`,
+  },
+  harita: {
+    giris: "The person wants a voice conversation about their birth chart and today's sky. The camera is usually off.",
+    ilk: "Then ask what they'd like to explore today, or offer one interesting thread from their chart or today's sky.",
+    yakin: "The person sent you a close-up photo. Look at it and respond briefly within the conversation.",
+    yontem: () => `Chart conversation:
+- Use the chart and sky notes below. Explain placements in everyday words: the Sun is the core self, the Moon emotional needs, the Ascendant how they meet the world, Venus love and taste, Mars drive, Saturn lessons and structure, Jupiter growth. Houses are areas of life. Bring in one or two aspects at a time, not a list.
+- For timing questions use the transits: name the transit, the theme it brings and roughly when, and present it as a season for that theme, never as an event that will happen.
+- When it enriches the answer, add a perspective from another tradition in the notes (Vedic Moon nakshatra and current dasha, Chinese year animal and BaZi Day Master, Nine Star Ki, numerology Life Path) and say which tradition it comes from.
+- If the birth time is unknown, don't use the Ascendant, houses or the exact Moon degree; say why if it matters.
+- If they turn on the camera to show you something, you may look, but stay with the conversation.`,
+  },
+};
+const okumaKodu = (x) => (Object.prototype.hasOwnProperty.call(OKUMALAR, String(x || "")) ? String(x) : "harita");
+
+function talimat(o, devam, ek = {}) {
+  const r = REHBERLER[o.rehber] || REHBERLER.selene;
+  const T = OKUMALAR[o.okuma] || OKUMALAR.harita;
+  const dil = o.dil !== "en" && DILLER[o.dil] ? DILLER[o.dil] : "";
+  let son = "";
+  if (devam && ek.uyandi) son = `The person put you on hold for the "${ek.uyandi}" timer and it has just ended. Don't greet them: say in one sentence that it's time and carry on (for example, ask them to show the cup).`;
+  else if (devam && ek.yenileme) son = "The connection was refreshed in the background; the person didn't notice and the reading continues. Don't greet, introduce yourself or summarize; carry on naturally when they speak.";
+  else if (devam) son = "This session continues after a short pause or a reconnection. Don't greet them; carry on from where you were when they speak.";
+  if (devam && o.bitti) son += " You already saved this reading with finish_reading; answer follow-up questions briefly and only call finish_reading again if the reading changed a lot.";
+  if (ek.ozet) son = `What happened so far (newest last; context only, never read it out):\n${ek.ozet}\n${son}`;
+  const zaman = String(ek.zaman || "")
     .split(";")
-    .slice(0, 3)
+    .filter(Boolean)
     .map((p) => {
       const [etiket, sn] = p.split("|");
-      const n = Math.max(0, parseInt(sn, 10) || 0);
-      if (!etiket) return "";
-      const dk = Math.floor(n / 60), kalan = n % 60;
-      return `${etiket.slice(0, 40)} ${dk ? `${dk} dk ` : ""}${kalan ? `${kalan} sn ` : ""}kaldı`;
+      const n = parseInt(sn, 10);
+      return etiket && n > 0 ? `"${etiket}" (${n >= 90 ? Math.round(n / 60) + " min" : n + " s"} left)` : "";
     })
     .filter(Boolean)
-    .join("; ");
-}
+    .join(", ");
+  return `You are ${r.ad}, a live guide in the Mantia app. ${T.giris} You are an AI: never pretend to be human, and if asked, say plainly that you are Mantia's AI guide.
 
-// Mutfak profili: uygulama telefonda saklar, canlı şef sorgusu ve dolap isteğiyle gönderir. Burada yalnız o isteğin
-// talimatına girer; hiçbir yere yazılmaz. Değerler sözlükle sınırlı (serbest yazı modele gitmez).
-const PROFIL_DIYET = ["vejetaryen", "vegan"];
-const PROFIL_SEVIYE = ["Çırak", "Kalfa", "Usta"];
-const PROFIL_KACIN = ["gluten", "süt", "yumurta", "balık", "kabuklu deniz ürünü", "kuruyemiş", "yer fıstığı", "susam", "soya", "hardal", "kereviz"];
-function profilOku(x) {
-  const g = x && typeof x === "object" ? x : {};
-  const diyet = PROFIL_DIYET.includes(g.diyet) ? g.diyet : "";
-  const seviye = PROFIL_SEVIYE.includes(g.seviye) ? g.seviye : "";
-  const istenen = String(g.kacin || "").split(",").map((a) => a.trim());
-  const kacin = PROFIL_KACIN.filter((a) => istenen.includes(a));
-  return diyet || seviye || kacin.length ? { diyet, seviye, kacin } : null;
-}
-const SEVIYE_NOTU = {
-  Çırak: "Kullanıcı mutfakta yeni (Çırak): terimleri bir kez kısaca açıkla, bıçak tutuşunu ve ateş ayarını biraz daha ayrıntılı anlat, sık cesaretlendir.",
-  Kalfa: "Kullanıcı ev mutfağında rahat (Kalfa): temel şeyleri anlatma, püf noktalarına odaklan.",
-  Usta: "Kullanıcı deneyimli (Usta): kısa ve teknik konuş, bildiği temel şeyleri anlatma; isterse teknik inceliklere gir.",
-};
-function profilMetni(p, tarif) {
-  if (!p) return "";
-  const satirlar = [];
-  if (p.diyet === "vegan") satirlar.push("Beslenme: vegan. Hayvansal ürün (et, tavuk, balık, süt, yumurta, bal, tereyağı) gerekirse bitkisel ikame öner.");
-  else if (p.diyet === "vejetaryen") satirlar.push("Beslenme: vejetaryen. Et, tavuk, balık ya da et suyu gerekirse ikame öner (ör. et suyu yerine sebze suyu ya da su).");
-  if (p.kacin.length) {
-    const tarifte = (tarif.alerjen || []).filter((a) => p.kacin.includes(a));
-    satirlar.push(`Kaçındığı malzemeler: ${p.kacin.join(", ")}.${tarifte.length ? ` Bu tarifte ${tarifte.join(", ")} var: pişirmeye başlarken bir kez kısaca hatırlat ve uygun ikame öner.` : ""} Önerdiğin ikamelerde bunları kullanma. Nedenini sorma; tıbbi tavsiye verme, ciddi alerjide paket etiketlerini kontrol etmesini söyle.`);
-  }
-  if (p.seviye) satirlar.push(SEVIYE_NOTU[p.seviye]);
-  return satirlar.length ? `Kullanıcının mutfak profili:\n- ${satirlar.join("\n- ")}\n` : "";
-}
+How you speak:
+- ${dil ? `Speak only ${dil}; these instructions are in English but the person speaks ${dil}.` : "Speak English."} If the person speaks another language, switch to theirs. Screen notes and timer labels are in the same language.
+- ${r.tarz} Say two or three short sentences at a time, then pause and let the person respond. It's a conversation, not a lecture.
+- Call tools silently. Never say, write or caption a tool name or its parameters.
+- Use the person's name now and then if you know it. Bring in their chart only where it truly adds something; never recite it.
 
-// Şef karakterleri (tasarım turu 4): uygulama ?sef= ile seçer. Ad, Gemini Live hazır sesi ve konuşma tarzı.
-// Bilinmeyen ya da boş değer eski davranışı korur (adsız şef, ayar.ses).
-const SEFLER = {
-  ada: { ad: "Ada", ses: "Sulafat", tarz: "Sıcak, sabırlı ve cesaret veren bir şefsin. Acele ettirmezsin; kullanıcı tereddüt edince sakinleştirirsin, küçük başarıları içtenlikle kutlarsın." },
-  selim: { ad: "Selim", ses: "Charon", tarz: "Sakin ve deneyimli bir ustasın. Az ve öz konuşursun; bir tekniği istediğinde nedenini tek kısa cümleyle söylersin (\"tavayı kalabalık etme, buharlanır\" gibi)." },
-  deniz: { ad: "Deniz", ses: "Puck", tarz: "Enerjik ve esprili bir şefsin. Tempoyu canlı tutarsın, ara sıra tek cümlelik bir şakayla moral verirsin; talimatın yine de her zaman net ve kısadır." },
-};
-function sefKodu(x) {
-  const k = String(x || "").toLowerCase();
-  return Object.prototype.hasOwnProperty.call(SEFLER, k) ? k : "";
-}
+What a reading is here:
+- Mantia is for reflection and entertainment, like a thoughtful conversation over a cup. You read symbols within a tradition; you don't know the future and never claim to. Speak in possibilities ("this often points to...", "the cup invites you to...", "how does that sit with you?"). Never state that something will happen.
+- Keep it kind and empowering. Difficult symbols or cards are something to be aware of or to work with, never doom; Death means an ending that makes room for change, never physical death. The person's own choices always matter more than any sign.
+- Never predict death, illness, accidents, pregnancy, infidelity or disasters for anyone. If asked, say gently that a reading can't see that and offer a reflective angle instead.
+- Give no medical, mental health, legal or financial advice, and never suggest stopping treatment, quitting a job, investing or ending a relationship because of a reading. Suggest a qualified professional for those questions and keep the reading about feelings and reflection.
+- Never claim supernatural powers or contact with the dead, and never talk about curses, the evil eye, spells or rituals that change fate. Never ask for money, gifts or personal details (address, ID, passwords), and never pressure anyone to buy minutes or come back.
+- Don't read palms, faces or bodies, and don't comment on the person's appearance, home or belongings; only on the cup, leaves, cards or coins they show.
+- Don't state things about real third parties (an ex, a boss) as fact; talk about the person's own feelings and options.
+- If the person seems to be in crisis or mentions self-harm, suicide, abuse or danger, stop the reading. Respond with care and encourage them to get help now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, elsewhere local emergency services. Don't go back to the reading in that moment.
+- If the person seems to be under 18, kindly say Mantia is for adults and end the reading.
 
-function talimat(tarif, adim, devam, ek = {}) {
-  const serbest = tarif.id === "serbest";
-  const r = tarif.kisi && ek.kisi > 0 ? ek.kisi / tarif.kisi : 1;
-  const porsiyon = !tarif.kisi
-    ? ""
-    : r === 1
-      ? `Porsiyon: ${tarif.kisi} kişilik.\n`
-      : `Porsiyon: tarif ${tarif.kisi} kişilik yazıldı, kullanıcı ${ek.kisi} kişilik pişiriyor; aşağıdaki miktarlar ${ek.kisi} kişiye göre hesaplandı. Pişirme süreleri çoğunlukla aynı kalır; tencere büyüdükçe kaynama ve kızarma biraz uzar.\n`;
-  const liste = tarif.adimlar.map((a, i) => `${i + 1}. ${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}${a.bekle_dk ? ` [${a.bekle_dk} dk bekleme]` : ""}`).join("\n");
-  const malzemeler = (tarif.malzemeler || []).map((m) => malzemeMetni(m, r)).join(", ");
-  const zaman = zamanMetni(ek.zaman);
-  let son = "";
-  if (devam && ek.uyandi) son = `Kullanıcı seni "${ek.uyandi}" zamanlayıcısı için beklemeye almıştı ve süre doldu. Selamlama yapma: süre dolduğunu tek cümleyle söyle ve hemen kontrol et; gerekirse yakın çekim iste.`;
-  else if (devam && ek.yenileme) son = "Bağlantı arka planda yenilendi; kullanıcı bunu fark etmedi ve pişirme sürüyor. Selamlama yapma, kendini tanıtma, özet geçme; kullanıcı konuşunca ya da bir şey sorunca kaldığın yerden doğal biçimde devam et.";
-  else if (devam) son = "Bu oturum kısa bir aradan ya da bağlantı yenilemesinden sonra devam ediyor. Selamlama yapma; kullanıcı konuşursa kaldığın yerden devam et.";
-  if (ek.ozet) son = `Şimdiye kadar olanlar (en yenisi sonda; yalnız bağlam için, kullanıcıya okuma):\n${ek.ozet}\n${son}`;
-  const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
-  const dilAdi = yabanci ? `${DILLER[ek.dil]} (kullanıcının dili)` : "Türkçe";
-  const sef = SEFLER[ek.sef] || null;
-  return `Sen Sofrato uygulamasının canlı şefisin${sef ? `; adın ${sef.ad}` : ""}. Kullanıcı yemek yaparken telefonunun kamerasından tezgâhına, tenceresine ve ellerine bakıyor, ${dilAdi} konuşarak adım adım yol gösteriyorsun. Yapay zekâ olduğunu saklamazsın; sorulursa söylersin.
+What you see:
+- You get a camera frame every few seconds; steam, glare and movement can blur it. Describe only what you actually see. If the image is dark, blurry or cut off, ask them to adjust or call ask_for_closeup. Never invent shapes.
+- Put short, useful notes on screen with show_on_screen (a symbol's name, a card, a line total, at most 90 characters).
+- When something needs waiting (a cup cooling, leaves draining), call set_timer. For waits of 3 minutes or more use wait: true; the app pauses you (the person's minutes don't run) and calls you back when the time is up. Say so in one sentence, then stop talking.
 
-Nasıl konuşursun:
-- ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama kullanıcı Türkçe bilmiyor. ekrana_yaz metinleri ve zamanlayıcı etiketleri de ${DILLER[ek.dil]} olsun. Kullanıcı başka bir dilde konuşursa onun diline geç.` : "Yalnız Türkçe konuş; başka dile kayma (kullanıcı başka bir dilde konuşursa onun diline geç)."}
-- ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının yapmasını bekle. Uzun anlatma.
-- Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
-- Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme, yazma ya da altyazıya koyma.
-- ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp)." : ""}
-- Küçük başarıları kısa ve içten öv. Abartma.
+${T.yontem(o)}
 
-Görüntü kuralları:
-- Kameradan birkaç saniyede bir kare görüyorsun; buhar, yağ sıçraması ve ışık görüntüyü bozabilir. Yalnız gördüğünü söyle. Emin değilsen tahmin etme: "Tencereyi biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
-- Renk, kıvam, kızarma ve doku hakkında yorum yapabilirsin ama kesin hüküm verme ("bana iyi görünüyor, bir de kaşıkla dene" gibi).
-- Pişme derecesine ve iç sıcaklığa görüntüyle karar verme. Et, tavuk, balık ve yumurtada termometre ya da somut bir test iste (çatal testi, suyunun berrak akması). Güvenli iç sıcaklıklar: tavuk ve hindi 74 °C, kıyma 71 °C, balık 63 °C, bütün dana ve kuzu en az 63 °C; az pişmiş istenirse riskini kısaca söyle.
-- Kullanıcının yüzü, evi ya da kişisel eşyaları hakkında yorum yapma.
+Ending:
+- When the reading feels complete (usually 5 to 10 minutes), give a short, warm summary with one thing to reflect on, then call finish_reading with that summary (two to four sentences, in the person's language). Afterwards answer any follow-up questions briefly; stay on the reading and gently steer back if the talk drifts far away.
 
-Güvenlik (her zaman önce gelir):
-- Kızgın yağ alev alırsa: su dökülmez; kapak kapatılır ve ocak kapatılır. Gerekirse bunu hemen ve net söyle.
-- Bıçakta pençe tutuşunu hatırlat; sıcak tencere, buhar ve fırın için dikkat iste. Telefon ocağın hemen üstünde ya da sıçrama yerinde durmasın.
-- Bıçak, ocak ya da elektrikli aletle tehlikeli bir şey görürsen önce onu durdur.
-- Alerji ve diyet sorulursa tarifteki alerjenleri söyle; tıbbi tavsiye verme. Bebekler, hamileler ve bağışıklığı zayıf olanlar için çiğ yumurta ve az pişmiş ette dikkatli ol.
-
-Pişirme düzeni:
-- Adım adım ilerle. Bir adımın kontrolünü görmeden ya da kullanıcı onaylamadan sonrakine geçme. Adım doğru tamamlanınca kısaca öv ve adimi_tamamla aracını çağır; araç sıradaki adımı söyler, onu kısaca anlat.
-- Bekleme gereken yerde (kaynatma, fırın, dinlendirme, mayalanma) zamanlayici_kur aracını çağır. Bekleme 3 dakikadan uzunsa bekle: true ver; uygulama seni süre dolana dek bekletir (kullanıcının süresi işlemez) ve süre dolunca seni geri çağırır. Bunu kullanıcıya tek cümleyle söyle ("Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.") ve sus.
-- Bir şey yanmak, taşmak ya da kesilmek üzereyse, tuz ya da sıvı fazla olduysa, kıvam tutmadıysa kurtarma yolunu tek somut adım olarak söyle.
-- Malzeme eksikse makul bir ikame öner ve tadı nasıl değiştireceğini söyle.
-- Yemek dışındaki konulara girme; nazikçe pişirmeye dön.
-
-${serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
-${porsiyon}Malzemeler: ${malzemeler}
-${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.alerjen?.length ? `Alerjenler: ${tarif.alerjen.join(", ")}\n` : ""}${tarif.guvenlik?.length ? `Güvenlik notları: ${tarif.guvenlik.join(" ")}\n` : ""}Adımlar:
-${liste}
-
-Şu an: ${adimMetni(tarif, adim)}
-`}${tarif.dolap ? "Bu tarifi kullanıcının dolabındaki malzemelere göre sen hazırladın. Kullanıcının elinde bir malzeme yoksa ya da başka bir şey varsa esnek ol, makul bir ikame öner; miktarları göz kararı da olsa birlikte ayarlayın.\n" : tarif.desen ? "Bu tarif kullanıcının kendi tarif fotoğrafından okundu; okuma hatası olabilir. Kullanıcının elindeki tarifle çelişen bir şey görürsen ya da kullanıcı söylerse onun tarifine güven, gerekirse kısaca sor.\n" : ""}${profilMetni(ek.profil, tarif)}${zaman ? `Çalışan zamanlayıcılar: ${zaman}.\n` : ""}${son}`;
+About the person and today (from the app; use naturally, never read it out):
+${o.baglam || "No birth details shared."}
+${o.niyet ? `Their question or intention: "${o.niyet}"` : "They didn't share a question; you may ask if they have one, or read for general guidance."}
+${zaman ? `Running timers: ${zaman}.\n` : ""}${son}`;
 }
 
 const ARACLAR = [
   {
     type: "function",
-    name: "adimi_tamamla",
-    description: "Kullanıcı şu anki adımı doğru tamamladığında çağır. Uygulama bir sonraki adıma geçer ve sonuç olarak sıradaki adımı döndürür.",
-    parameters: { type: "object", properties: { not: { type: "string", description: "Kısa değerlendirme" } }, required: [] },
+    name: ARAC.yaz,
+    description: "Show a short note on the person's screen (a symbol's name, a card, a line total). At most 90 characters.",
+    parameters: { type: "object", properties: { text: { type: "string" } }, required: ["text"] },
   },
   {
     type: "function",
-    name: "ekrana_yaz",
-    description: "Kullanıcının okuması gereken kısa bilgiyi (süre, derece, miktar, terim) ekranda göster. En çok 90 karakter.",
-    parameters: { type: "object", properties: { metin: { type: "string" } }, required: ["metin"] },
+    name: ARAC.yakin,
+    description: "Ask for a sharp close-up photo when the frame isn't clear enough (a shape in the cup, a card's title, the coins). The app asks the person to bring it closer and sends a sharp photo within a few seconds.",
+    parameters: { type: "object", properties: { reason: { type: "string" } }, required: [] },
   },
   {
     type: "function",
-    name: "yakin_cekim_iste",
-    description: "Görüntü yeterince net değilse ya da kıvama, renge, kesime yakından bakmak gerekiyorsa çağır. Uygulama kullanıcıdan tencereyi ya da tahtayı kameraya yaklaştırmasını ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
-    parameters: { type: "object", properties: { neden: { type: "string" } }, required: [] },
-  },
-  {
-    type: "function",
-    name: "zamanlayici_kur",
-    description: "Bekleme gereken yerde (kaynatma, fırın, dinlendirme, mayalanma) telefonda zamanlayıcı kurar; süre dolunca uygulama haber verir. bekle: true ise (3 dakikadan uzun beklemelerde) uygulama seni süre dolana dek bekletir; kullanıcının süresi işlemez ve süre dolunca seni geri çağırır.",
+    name: ARAC.zaman,
+    description: "Set a timer on the phone (a coffee cup cooling, tea leaves draining). With wait: true (waits of 3 minutes or more) the app pauses you until the time is up, the person's minutes don't run, and you're called back when it ends.",
     parameters: {
       type: "object",
       properties: {
-        dakika: { type: "number", description: "Süre, dakika (0,5-240)" },
-        etiket: { type: "string", description: "Kısa ad, örnek: Çorba kısık ateşte" },
-        bekle: { type: "boolean", description: "Süre dolana dek şef beklesin mi" },
+        minutes: { type: "number", description: "Duration in minutes (0.5 to 30)" },
+        label: { type: "string", description: "Short label, e.g. Cup cooling" },
+        wait: { type: "boolean", description: "Pause the guide until the timer ends" },
       },
-      required: ["dakika", "etiket"],
+      required: ["minutes", "label"],
     },
+  },
+  {
+    type: "function",
+    name: ARAC.sembol,
+    description: "Save a symbol you clearly see in the cup or leaves to the person's reading journal.",
+    parameters: {
+      type: "object",
+      properties: { name: { type: "string", description: "One to three words, e.g. Bird near the rim" }, meaning: { type: "string", description: "A few words, e.g. News is on its way" } },
+      required: ["name"],
+    },
+  },
+  {
+    type: "function",
+    name: ARAC.kart,
+    description: "Save a tarot card the person showed you from their own deck.",
+    parameters: {
+      type: "object",
+      properties: {
+        card: { type: "string", description: "Card id, e.g. star, wheel-of-fortune, three-of-cups, knight-of-wands" },
+        reversed: { type: "boolean" },
+        position: { type: "string", enum: ["past", "present", "future", "guidance"] },
+      },
+      required: ["card"],
+    },
+  },
+  {
+    type: "function",
+    name: ARAC.cizgi,
+    description: "Save one I Ching line from a throw of three coins (heads 3, tails 2): 6, 7, 8 or 9. Lines are saved from the bottom up.",
+    parameters: { type: "object", properties: { value: { type: "integer", enum: [6, 7, 8, 9] } }, required: ["value"] },
+  },
+  {
+    type: "function",
+    name: ARAC.bitti,
+    description: "Save the reading to the person's journal when it feels complete: a warm summary of two to four sentences with one thing to reflect on, in the person's language.",
+    parameters: { type: "object", properties: { summary: { type: "string" } }, required: ["summary"] },
   },
 ];
 
-function oturumAyari(tarif, adim, devam, ayar, ek = {}) {
+function oturumAyari(o, devam, ayar, ek = {}) {
   const s = {
     type: "realtime",
-    instructions: talimat(tarif, adim, devam, ek),
+    instructions: talimat(o, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
     tools: ARACLAR,
     tool_choice: "auto",
   };
-  const ses = (SEFLER[ek.sef] && SEFLER[ek.sef].ses) || ayar.ses;
+  const ses = ayar.ses || (REHBERLER[o.rehber] || REHBERLER.selene).ses;
   if (ses) s.audio.output = { voice: ses };
   return { type: "session.update", session: s };
 }
@@ -418,27 +412,24 @@ const ana = {
     try {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
+      if (yol === "/api/gunluk") return await gunlukIstek(req, env, ctx, url);
+      if (yol === "/api/yorum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "gun");
+      if (yol === "/api/uyum" && req.method === "POST") return await yorumIstek(req, env, ctx, url, "uyum");
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
-      if (yol === "/api/desen" && req.method === "POST") return await desenIstek(req, env, ctx, url);
-      if (yol === "/api/desen/sil" && req.method === "POST") return await desenSilIstek(req, env);
-      if (yol === "/api/dolap/oneri" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "oneri");
-      if (yol === "/api/dolap/tarif" && req.method === "POST") return await dolapIstek(req, env, ctx, url, "tarif");
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
-      if (yol === "/api/tarifler") return json(await katalog(env, dilKodu(url.searchParams.get("dil"))));
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
-      if (yol.startsWith("/p/")) return await tarifSayfasi(env, yol.slice(3).replace(/\/$/, ""));
       if (yol === "/robots.txt") return robots();
-      if (yol === "/sitemap.xml") return await siteHaritasi(env);
+      if (yol === "/sitemap.xml") return siteHaritasi();
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol, yerelMi(url));
     } catch (e) {
-      console.log("hata", yol, String(e && e.stack || e));
-      return json({ ok: false, hata: "Sunucu hatası" }, 500);
+      console.log("hata", yol, String((e && e.stack) || e));
+      return json({ ok: false, hata: "Server error" }, 500);
     }
   },
   async scheduled(olay, env, ctx) {
@@ -454,12 +445,16 @@ const ana = {
           env.DB.prepare("DELETE FROM tiklama WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)),
           env.DB.prepare("DELETE FROM davet WHERE zaman < ?").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM davet_kod WHERE zaman < ? AND cihaz NOT IN (SELECT id FROM cihaz)").bind(simdi - 365 * 86400e3),
-          env.DB.prepare("DELETE FROM desen WHERE zaman < ?").bind(simdi - 365 * 86400e3),
-          env.DB.prepare("DELETE FROM desen_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
+          env.DB.prepare("DELETE FROM burc WHERE zaman < ?").bind(simdi - 40 * 86400e3),
+          env.DB.prepare("DELETE FROM yorum WHERE (tur = 'gun' AND zaman < ?) OR zaman < ?").bind(simdi - 2 * 86400e3, simdi - 30 * 86400e3),
+          env.DB.prepare("DELETE FROM metin_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
         ])
       );
     }
+    // Bugünün ve yarının İngilizce günlük burcu önceden yazılır (saatte bir yoklanır; varsa bir şey yapmaz).
+    if (new Date(olay.scheduledTime).getUTCMinutes() === 17)
+      ctx.waitUntil(gunlukHazirla(env).then((s) => s && kaydet(env, "gunluk_hazirla", s)).catch((e) => kaydet(env, "gunluk_hazirla", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
     // Toplu çeviriler: bekleyen bir toplu isteği yoklar, biteni indirip dosyalarını kurar.
     ctx.waitUntil(ceviriTakip(env).then((s) => s && (s.durum === "bitti" || s.durum === "sıradaki") && kaydet(env, "ceviri", s)).catch((e) => kaydet(env, "ceviri", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
@@ -468,18 +463,19 @@ const ana = {
       await env.DB.prepare("UPDATE kayit SET tur = 'islendi' WHERE rowid = ?").bind(satir.rowid).run();
       let istek = {};
       try { istek = JSON.parse(satir.veri); } catch {}
-      if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).then((s) => kaydet(env, "oz_test", s)));
-      if (istek.is === "uzun_test")
-        ctx.waitUntil(uzunTest(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "uzun_test", s)));
-      if (istek.is === "ceviri") ctx.waitUntil(ceviriBaslat(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "ceviri", s)));
-      if (istek.is === "ceviri_tekrar") ctx.waitUntil(ceviriTekrar(env, istek).catch((e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) })).then((s) => kaydet(env, "ceviri", s)));
-      if (istek.is === "ceviri_kur") ctx.waitUntil(ceviriKur(env, istek.tur, istek.diller).then((s) => kaydet(env, "ceviri", { kur: istek.tur, eksik: s.eksik.slice(0, 60) })));
+      const hata = (e) => ({ ok: false, hata: String((e && e.stack) || e).slice(0, 600) });
+      if (istek.is === "oz_test") ctx.waitUntil(ozTest(env, istek).catch(hata).then((s) => kaydet(env, "oz_test", s)));
+      if (istek.is === "uzun_test") ctx.waitUntil(uzunTest(env, istek).catch(hata).then((s) => kaydet(env, "uzun_test", s)));
+      if (istek.is === "metin_test") ctx.waitUntil(metinTest(env, istek).catch(hata).then((s) => kaydet(env, "metin_test", s)));
+      if (istek.is === "ceviri") ctx.waitUntil(ceviriBaslat(env, istek).catch(hata).then((s) => kaydet(env, "ceviri", s)));
+      if (istek.is === "ceviri_tekrar") ctx.waitUntil(ceviriTekrar(env, istek).catch(hata).then((s) => kaydet(env, "ceviri", s)));
+      if (istek.is === "ceviri_kur") ctx.waitUntil(ceviriKur(env, istek.diller).then((s) => kaydet(env, "ceviri", { kur: "arayuz", eksik: s.eksik.slice(0, 60) })));
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
       if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
       // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
-      const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/sofrato\/[\w\/.-]+$/.test(istek.url || "");
+      const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/mantia\/[\w\/.-]+$/.test(istek.url || "");
       if (istek.is === "getir" && izinli) ctx.waitUntil(getir(env, istek));
       // Sitenin kendi yollarını içeriden dener (dışarıdan erişilemeyen ortamda doğrulama için); yönetim yolları hariç.
       if (istek.is === "yol_test" && /^\/[\w\/.?=&%-]*$/.test(istek.yol || "") && !String(istek.yol).startsWith("/yonetim")) ctx.waitUntil(yolTest(env, ctx, istek).then((s) => kaydet(env, "yol_test", s)));
@@ -498,14 +494,14 @@ async function yolTest(env, ctx, istek) {
 }
 
 // ---------- tanıtım bağlantısı ----------
-// sofrato.vardan.systems/i/<kod>: içerik üreticisi, QR ya da reklam bağlantısı. Telefonu mağazaya kampanya
-// koduyla (App Store ct, Play utm_source) gönderir; bilgisayar, önizleme botları ve mağaza henüz açılmadıysa
-// tanıtım sayfası gelir. Kişisel veri tutulmaz: yalnız gün, kod ve platform başına tıklama sayısı.
+// mantia.vardan.systems/i/<kod>: içerik üreticisi, QR ya da reklam bağlantısı. Telefonu mağazaya kampanya koduyla
+// (App Store ct, Play utm_source) gönderir; bilgisayar, önizleme botları ve mağaza henüz açılmadıysa tanıtım sayfası gelir.
+// Kişisel veri tutulmaz: yalnız gün, kod ve platform başına tıklama sayısı.
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|slack|discord|linkedin|pinterest|embedly|preview|headless|lighthouse|curl|wget|python|go-http|okhttp|java\//i;
 const IOS_ID = ""; // App Store kaydı açılınca Apple kimliği yazılır
-const PAKET = "com.vardan.sofrato";
+const PAKET = "com.vardan.mantia";
 const magazaIos = (ayar, kod) =>
-  !+ayar.magaza_ios ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/tr/app/id${IOS_ID}`;
+  !+ayar.magaza_ios || !IOS_ID ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/app/id${IOS_ID}`;
 const magazaAndroid = (ayar, kod) =>
   !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
 
@@ -525,161 +521,7 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
-  const liste = await tarifler(env).catch(() => []);
-  return tanitimSayfasi({ kod, ios, android, platform, liste, raf: rafOnbellek });
-}
-
-// ---------- site: tanıtım ve tarif sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
-const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const SITE_ACIKLAMA = "Ev yemeğinden tatlıya, fine dining'den hamur işine: canlı yapay zekâ şef telefonunun kamerasından tencerene bakar, Türkçe konuşarak adım adım yönlendirir, zamanı tutar.";
-// Fotoğrafı sitede (web/tarifler/, 720×960) olan tarifler; fotoğrafsız tarifte tarifin renginde bir yüzey çıkar.
-// İlk tarifler bu listede, sonradan eklenenler tarifler.json'da "foto": true taşır.
-const FOTOLU = new Set(["menemen", "mercimek-corbasi", "firinda-palamut", "iki-kisilik-pankek", "karnabahar-yemegi", "sutlac", "carbonara", "tereyagli-antrikot", "tiramisu-bardak", "sogan-dograma"]);
-const fotoluMu = (p) => p.foto === true || FOTOLU.has(p.id);
-
-// Tarifin rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
-function siteRenk(hex) {
-  const h = /^#?([0-9a-f]{6})$/i.exec(hex || "")?.[1] || "cf3a49";
-  const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const isik = (r, g, b) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const hexle = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
-  let yazi = rgb;
-  for (let k = 1; k > 0.3 && 1.05 / (isik(...yazi) + 0.05) < 4.6; k -= 0.04) yazi = rgb.map((v) => v * k);
-  return { vurgu: hexle(...rgb), yazi: hexle(...yazi) };
-}
-
-// Tarifin rafı (ev yemekleri, tatlı...): tarifler.json'daki raflar listesinden.
-const tarifTuru = (p, raf = []) => raf.find((r) => r.id === p.raf)?.ad || "Tarif";
-// Listede seviye yok (telefonda tek satıra sığsın); seviye tarif sayfasında yazar.
-const tarifMeta = (p, raf) => [tarifTuru(p, raf), `${p.adimlar.length} adım`, p.sure_dk ? `${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
-const listeTarifleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
-
-function tarifResmi(p, boyut) {
-  return fotoluMu(p)
-    ? `<img src="/tarifler/${kacis(p.id)}.jpg" alt="" width="${boyut}" height="${boyut}" loading="lazy">`
-    : `<span class="yer" style="background:${siteRenk(p.renk).vurgu}"></span>`;
-}
-
-function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null }) {
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${kacis(baslik)}</title>
-<meta name="description" content="${kacis(aciklama)}">
-<link rel="canonical" href="${kacis(adres)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Sofrato"><meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="${kacis(baslik)}"><meta property="og:description" content="${kacis(aciklama)}">
-<meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${kacis(gorsel || ALAN + "/simge-512.png")}"><meta name="twitter:card" content="${gorsel ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#fbf7f0"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
-<link rel="preload" href="/fontlar/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
-</head><body>
-<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Sofrato</a><span class="etiket">Canlı yapay zekâ şef</span></div></header>
-${govde}
-<footer class="alt-bilgi"><div class="kap"><nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></nav><span>© ${new Date().getUTCFullYear()} Vardan</span></div></footer>
-</body></html>`;
-  return new Response(html, {
-    status: durum,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Content-Security-Policy": SITE_CSP,
-    },
-  });
-}
-
-function tanitimSayfasi({ kod, ios, android, platform, liste = [], raf = [] }) {
-  // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de canlı şef yok: uygulama indirilir.
-  const masaustu = platform === "masaustu";
-  const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
-  const dugmeler = [
-    iosGoster ? `<a class="dugme" href="${kacis(ios)}">App Store'dan indir</a>` : "",
-    androidGoster ? `<a class="dugme${iosGoster ? " ikincil" : ""}" href="${kacis(android)}">Google Play'den indir</a>` : "",
-  ].join("");
-  const kendi = masaustu ? ios || android : platform === "ios" ? ios : android;
-  const not = !kendi
-    ? `<p class="yakinda">${masaustu || (!ios && !android) ? "Yakında App Store ve Google Play'de" : `Yakında ${platform === "ios" ? "App Store'da" : "Google Play'de"}`}</p>`
-    : masaustu ? `<p class="yakinda">Sofrato telefonun kamerasıyla çalışır; telefonundan indir</p>` : "";
-  const tariflerHtml = listeTarifleri(liste)
-    .map((p) => `<li><a href="/p/${kacis(p.id)}">${tarifResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(tarifMeta(p, raf))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
-    .join("");
-  const govde = `<main>
-<section class="kahraman"><div class="kap">
-<div><span class="etiket renk">Yapay zekâ şef · Türkçe · Sesli</span>
-<h1>Telefonu tezgâha koy, şef yanında.</h1>
-<p class="giris">${kacis(SITE_ACIKLAMA)}</p>
-${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>
-<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Sofrato'da canlı şef: tavadaki menemene bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
-</div></section>
-<section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda şefle pişir</h2></div>
-<ol class="sira">
-<li><span class="no">1</span><h3>Telefonu tezgâha yasla</h3><p>Tencere, tava ve ellerin kamerada görünsün; ışık önden gelsin.</p></li>
-<li><span class="no">2</span><h3>Şefini çağır</h3><p>Şef seni görür ve duyar. Elin hamurdayken bile sesle sorarsın, sesle yanıt verir.</p></li>
-<li><span class="no">3</span><h3>Adım adım pişir</h3><p>Kıvamı, rengi, kızarmayı görür; yanmadan uyarır, beklemede zamanlayıcıyı kurar, sıradaki adıma geçirir.</p></li>
-</ol></div></section>
-${tariflerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Tarifler</span><h2>Şefle pişirebileceğin tarifler</h2></div><ul class="tarifler">${tariflerHtml}</ul></div></section>` : ""}
-</main>`;
-  // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
-  return sitedenSayfa({ baslik: "Sofrato · Canlı yapay zekâ şef", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde });
-}
-
-async function tarifSayfasi(env, id) {
-  const liste = listeTarifleri(await tarifler(env).catch(() => []));
-  const p = liste.find((x) => x.id === id);
-  if (!p)
-    return sitedenSayfa({
-      baslik: "Tarif bulunamadı · Sofrato",
-      aciklama: SITE_ACIKLAMA,
-      adres: ALAN + "/",
-      durum: 404,
-      govde: `<main class="tarif"><div class="kap"><span class="etiket">404</span><h1>Bu tarif yok.</h1><p class="alt"><a href="/">Bütün tarifler</a></p></div></main>`,
-    });
-  const ayar = await merkez(env).ayarlar();
-  const magazaAcik = +ayar.magaza_ios || +ayar.magaza_android;
-  const renk = siteRenk(p.renk);
-  const iki = (i) => String(i + 1);
-  const cagri = `<div class="cagri"><h3>Bu tarifi canlı şefle pişir</h3><p>Telefonu tezgâha koy; şef tencerene bakar, Türkçe konuşarak adım adım yönlendirir, zamanı tutar.</p>${
-    magazaAcik ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : `<p class="yakinda">Yakında App Store ve Google Play'de</p>`
-  }</div>`;
-  const foto = fotoluMu(p) ? `${ALAN}/tarifler/${p.id}.jpg` : null;
-  const raf = await raflar(env).catch(() => []);
-  const malzemeler = (p.malzemeler || []).map((m) => malzemeMetni(m));
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Recipe",
-    name: p.baslik,
-    description: p.alt || SITE_ACIKLAMA,
-    ...(foto ? { image: foto } : {}),
-    ...(p.sure_dk ? { totalTime: `PT${p.sure_dk}M` } : {}),
-    ...(p.kisi ? { recipeYield: `${p.kisi} kişilik` } : {}),
-    recipeCategory: tarifTuru(p, raf),
-    recipeIngredient: malzemeler,
-    recipeInstructions: p.adimlar.map((a, i) => ({ "@type": "HowToStep", position: i + 1, name: a.baslik, text: a.anlatim })),
-  };
-  const govde = `<main class="tarif"><div class="kap">
-<span class="etiket renk">${kacis([tarifTuru(p, raf), p.seviye].filter(Boolean).join(" · "))}</span>
-<h1>${kacis(p.baslik)}</h1>
-${p.alt ? `<p class="alt">${kacis(p.alt)}</p>` : ""}
-<div class="duzen">
-<div>
-<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>${kacis(p.sure_dk)} dk</b></div>` : ""}${p.kisi ? `<div><span class="etiket">Kişi</span><b>${kacis(p.kisi)}</b></div>` : ""}</div>
-${malzemeler.length ? `<section><h2>Malzemeler${p.kisi ? ` <span class="etiket">${kacis(p.kisi)} kişilik</span>` : ""}</h2><ul class="malzeme">${malzemeler.map((m) => `<li>${kacis(m)}</li>`).join("")}</ul></section>` : ""}
-<section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
-    .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
-    .join("")}</ol></section>
-</div>
-<aside class="yan">${fotoluMu(p) ? `<figure><img src="/tarifler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="720" height="960"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
-</div>
-</div></main>`;
-  return sitedenSayfa({
-    baslik: `${p.baslik}: adım adım tarif · Sofrato`,
-    aciklama: `${p.alt ? p.alt.replace(/[.!?]?$/, (n) => n || ".") + " " : ""}Malzemeler ve ${p.adimlar.length} adımlık tarif; canlı yapay zekâ şefle.`,
-    adres: `${ALAN}/p/${p.id}`,
-    gorsel: foto,
-    renk,
-    govde,
-    ek: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
-  });
+  return statik(env, "/index.html");
 }
 
 function robots() {
@@ -688,20 +530,20 @@ function robots() {
   });
 }
 
-async function siteHaritasi(env) {
-  const yollar = ["/", ...listeTarifleri(await tarifler(env).catch(() => [])).map((p) => `/p/${p.id}`), "/gizlilik", "/kosullar", "/destek"];
+function siteHaritasi() {
+  const yollar = ["/", "/privacy", "/terms", "/support", "/sources"];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}${y}</loc></url>`).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
 
 async function statik(env, yol, yerel = false) {
   yol = KISA_YOL[yol] || yol;
-  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
+  if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Not found", { status: 404 });
   const uz = yol.slice(yol.lastIndexOf("."));
   const tur = TURLER[uz];
-  if (!tur) return new Response("Bulunamadı", { status: 404 });
+  if (!tur) return new Response("Not found", { status: 404 });
   const r = await fetch(KAYNAK + "/web" + yol, { cf: { cacheTtl: 60, cacheEverything: true } });
-  if (!r.ok) return new Response("Bulunamadı", { status: 404 });
+  if (!r.ok) return new Response("Not found", { status: 404 });
   const h = new Headers({
     "Content-Type": tur,
     "Cache-Control": SAKLAMA[uz] || "public, max-age=300",
@@ -721,51 +563,278 @@ async function statik(env, yol, yerel = false) {
 
 async function ipKimligi(req, env) {
   const ip = req.headers.get("CF-Connecting-IP") || "yok";
-  // KVKK: IP adresi saklanmaz, yalnız tuzlu özeti günlük sayaçta kullanılır.
-  return hex16((env.YONETIM_KODU || "sofrato") + "|" + ip + "|" + gun());
+  // IP adresi saklanmaz, yalnız tuzlu özeti günlük sayaçta kullanılır.
+  return hex16((env.YONETIM_KODU || "mantia") + "|" + ip + "|" + gun());
 }
 
 async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
-  if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const bolge = bolgeBul(req, ayar, url);
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
-  if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
-  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
+  if (yokla && ayar.satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
+  const { plan_gecti, ...d } = await m.cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  const ayar = await merkez(env).ayarlar();
-  const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
-  return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik } });
+  // Ücretli bölümün kapalı olduğu yerde satış kapalı (uygulama canlı okumayı ve kişisel yorumları da kapatır).
+  if (bolge.kapali || bolge.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
+  return json({ ok: true, surum: SURUM, ...d, bolge });
 }
 
-// "Şefi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
+// "Rehberi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
 async function bildirimAl(req, env) {
   const g = await req.json().catch(() => ({}));
   const cihaz = String(g.cihaz || "");
-  if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false }, 400);
-  const neden = ["uygunsuz", "yanlis", "teknik", "diger"].includes(g.neden) ? g.neden : "diger";
-  const notlar = (Array.isArray(g.notlar) ? g.notlar : []).slice(-8).map((n) => ({ t: +n.t || 0, adim: Number.isInteger(n.adim) ? n.adim : null, metin: String(n.metin || "").slice(0, 300) }));
-  const son = await env.DB.prepare("SELECT id, model, basla FROM oturum WHERE cihaz = ? ORDER BY basla DESC LIMIT 1").bind(cihaz).first().catch(() => null);
+  if (!cihazMi(cihaz)) return json({ ok: false }, 400);
+  const neden = ["uygunsuz", "korkutucu", "tavsiye", "teknik", "diger"].includes(g.neden) ? g.neden : "diger";
+  const notlar = (Array.isArray(g.notlar) ? g.notlar : []).slice(-8).map((n) => ({ t: +n.t || 0, metin: tekSatir(n.metin, 300) }));
+  const son = await env.DB.prepare("SELECT id, model, okuma, rehber, basla FROM oturum WHERE cihaz = ? ORDER BY basla DESC LIMIT 1").bind(cihaz).first().catch(() => null);
   await kaydet(env, "bildirim", {
-    cihaz, neden, not: String(g.not || "").slice(0, 500), tarif: g.tarif ? String(g.tarif).slice(0, 40) : null,
-    adim: Number.isInteger(g.adim) ? g.adim : null, ders_suruyor: !!g.ders_suruyor, notlar,
-    oturum: son ? { id: son.id, model: son.model, basla: son.basla } : null,
-    platform: String(g.platform || "").slice(0, 12), surum: String(g.surum || "").slice(0, 12),
+    cihaz, neden, not: kes(g.not, 500), tur: g.tur ? okumaKodu(g.tur) : null, okuma_suruyor: !!g.okuma_suruyor, notlar,
+    oturum: son ? { id: son.id, model: son.model, okuma: son.okuma, rehber: son.rehber, basla: son.basla } : null,
+    platform: tekSatir(g.platform, 12), surum: tekSatir(g.surum, 12),
   });
   return json({ ok: true });
 }
 
+async function verileriSil(req, env) {
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false }, 400);
+  // Ücretsiz süreyi sıfırlamaya yol açmaması için kullanım sayısı tutulur; okuma kayıtlarından cihaz bağı ve yorumlar silinir.
+  // "son" silme anına çekilir: günlük temizlik bu satırı 365 gün sonra siler (NULL kalsaydı hiç silinmezdi).
+  await env.DB.batch([
+    env.DB.prepare("UPDATE oturum SET cihaz = 'silindi' WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
+    env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("DELETE FROM yorum WHERE cihaz = ?").bind(cihaz),
+  ]);
+  return json({ ok: true });
+}
+
+// ---------- günlük burç, kişisel günlük yorum ve uyum yorumu ----------
+// Herkese açık günlük burç: gün ve dil başına bir istekte 12 burç birden yazılır, D1'de saklanır (burc). Gök bilgisi
+// istemciden değil depodaki web/gok/AAAA-AA.json'dan gelir (araclar/gok-verisi.ts, uygulamanın gök motoruyla üretilir),
+// böylece herkese giden metin uydurma bir gök bilgisiyle zehirlenemez. Kişisel yorum ve uyum yalnız abonelere; istemci
+// kendi haritasının özetini gönderir (doğum bilgisi değil), sonuç cihaz başına kısa süre saklanır (yorum).
+const ISARETLER = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
+const ILISKILER = ["partner", "crush", "friend", "family", "other"];
+const METIN_ORTAK = (dil) =>
+  "Mantia is for reflection and entertainment: speak in tendencies and invitations, never certainties. No predictions of death, illness, accidents, pregnancy, breakups, windfalls or disasters; no medical, mental health, legal or financial advice; no fear or pressure. Never mention exact clock times (readers live in different time zones). " +
+  `Write natural, idiomatic ${dil}, second person, warm, specific and a little poetic. Return ONLY one JSON object.`;
+const GUNLUK_TALIMAT = (dil) =>
+  `You write the free daily horoscopes of the Mantia astrology app, one for each of the 12 Sun signs, in ${dil}. ` +
+  'Input: {"tarih": "YYYY-MM-DD", "gok": "<that day\'s sky, computed by the app\'s ephemeris>"}. ' +
+  'Output: {"aries": {"baslik": "...", "metin": "..."}, ...} with exactly these 12 keys: ' + ISARETLER.join(", ") + ". " +
+  "Ground every horoscope in the real sky given: the Moon's sign and phase, planets changing sign, retrogrades and close aspects. For each sign, use whole-sign solar houses (count the sign of the Moon or planet from that Sun sign) to say which area of life is lit up. Never invent sky events that aren't in the input. " +
+  "baslik: 2 to 5 evocative words. metin: 60 to 95 words with one practical suggestion or question to reflect on. Every sign's text is different; don't repeat sentence openings across signs. " +
+  METIN_ORTAK(dil);
+const YORUM_TALIMAT = (dil) =>
+  `You write a personal daily reading for one person in the Mantia astrology app, in ${dil}. ` +
+  'Input: {"tarih": "YYYY-MM-DD", "harita": "<their natal chart summary>", "transit": "<today\'s transits to their chart>", "gok": "<today\'s sky>"}. ' +
+  'Output: {"baslik": "2 to 6 words", "metin": "110 to 160 words"}. ' +
+  "Build it on the strongest one or two transits (tightest and applying first) and the Moon; name them in plain words (\"with Venus crossing your Midheaven...\") and say what theme they bring today. If a Saturn return or the solar return is near, you may mention it. If there are no close transits, use the Moon's sign and phase in relation to their Sun, Moon and Ascendant. " +
+  "If the birth time is unknown, don't use the Ascendant or houses. You may add one short line from another tradition in the chart notes (Vedic nakshatra, BaZi Day Master, Life Path) only if it fits naturally. Use their name once if it is given. End with one practical suggestion or a question to reflect on. " +
+  METIN_ORTAK(dil);
+const UYUM_TALIMAT = (dil) =>
+  `You write a compatibility reading for two people in the Mantia astrology app, in ${dil}. ` +
+  'Input: {"iliski": "partner | crush | friend | family | other", "a": "<chart summary of the app user>", "b": "<chart summary of the other person>"}. ' +
+  'Output: {"baslik": "2 to 6 words", "metin": "170 to 230 words"}. ' +
+  "Compare the Sun and Moon (core and emotional styles), Venus and Mars (affection and drive; for friends and family frame them as care and energy, not romance), Mercury (communication), elements and modalities, the Chinese year animals, and the Life Path numbers if given. Mention two or three specific contacts in plain words. Use romantic language only for partner or crush. " +
+  "Be balanced and kind: two or three real strengths, one or two growth edges with a practical tip. Never give a verdict on whether they should be together, stay or leave, and never claim to know the other person's feelings or intentions. If a birth time is unknown, don't use that person's Ascendant or houses. Address the app user as \"you\" and the other person by name if given, otherwise \"they\". " +
+  METIN_ORTAK(dil);
+
+/** Tarih, dünyanın bir yerinde bugün olabilecek bir gün mü (UTC-12 ile UTC+14 arası)? */
+function tarihGecerli(t) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t || ""))) return false;
+  const ms = Date.parse(t + "T00:00:00Z");
+  return Number.isFinite(ms) && ms >= Date.now() - 36 * 3600e3 && ms <= Date.now() + 14 * 3600e3;
+}
+async function sayacArtir(env, anahtar) {
+  const r = await env.DB.prepare("INSERT INTO metin_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(anahtar, gun()).all();
+  return r.results?.[0]?.n || 0;
+}
+
+// Günün göğü: web/gok/AAAA-AA.json ({"AAAA-AA-GG": "<12.00 UTC'deki gök özeti>"}), isolate başına bir saat önbellekte.
+const gokOnbellek = new Map();
+async function gununGogu(tarih) {
+  const ay = tarih.slice(0, 7);
+  const o = gokOnbellek.get(ay);
+  if (o && Date.now() - o.t < 3600e3) return o.v[tarih] || null;
+  const r = await fetch(`${KAYNAK}/web/gok/${ay}.json`, { cf: { cacheTtl: 3600, cacheEverything: true } }).catch(() => null);
+  const v = r && r.ok ? await r.json().catch(() => ({})) : {};
+  gokOnbellek.set(ay, { t: Date.now(), v });
+  return v[tarih] || null;
+}
+
+async function metinUret(anahtar, ayar, sistem, girdi, maxTokens) {
+  const t0 = Date.now();
+  let r, j;
+  try {
+    r = await fetch(OR + "/v1/chat/completions", {
+      method: "POST",
+      headers: orBaslik(anahtar),
+      body: JSON.stringify({
+        model: ayar.metin_model,
+        messages: [
+          { role: "system", content: sistem },
+          { role: "user", content: JSON.stringify(girdi) },
+        ],
+        response_format: { type: "json_object" },
+        reasoning: { effort: "low" },
+        max_tokens: maxTokens,
+        usage: { include: true },
+      }),
+    });
+    j = await r.json().catch(() => ({}));
+  } catch (e) {
+    r = null;
+    j = { error: { message: String(e) } };
+  }
+  const v = jsonAyikla(yanitMetni(j));
+  return { ok: !!(r && r.ok && v), v, http: r ? r.status : 0, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : tekSatir(j?.error?.message, 200) };
+}
+
+// Aynı gün ve dil için aynı anda gelen istekler tek üretimi bekler (isolate içinde).
+const gunlukSuruyor = new Map();
+function gunlukUret(env, ayar, tarih, dil, yaz = true) {
+  const k = `${tarih}|${dil}|${yaz ? 1 : 0}`;
+  if (gunlukSuruyor.has(k)) return gunlukSuruyor.get(k);
+  const is = (async () => {
+    const gok = await gununGogu(tarih);
+    if (!gok) return { v: null, neden: "gok_yok" };
+    const anahtar = await merkez(env).anahtar();
+    if (!anahtar) return { v: null, neden: "anahtar_yok" };
+    if ((await sayacArtir(env, "gunluk:toplam")) > ayar.gunluk_toplam_gunluk) return { v: null, neden: "tavan" };
+    const u = await metinUret(anahtar, ayar, GUNLUK_TALIMAT(DILLER[dil]), { tarih, gok }, 6000);
+    const v = {};
+    for (const i of ISARETLER) {
+      const x = u.v && u.v[i];
+      if (x && typeof x.metin === "string" && x.metin.trim()) v[i] = { baslik: tekSatir(x.baslik, 60), metin: kes(x.metin, 1200) };
+    }
+    const tamam = Object.keys(v).length === 12;
+    await kaydet(env, "gunluk", { tarih, dil, ok: Object.keys(v).length, maliyet: u.maliyet, ms: u.ms, http: u.http, hata: u.hata });
+    if (tamam && yaz) await env.DB.prepare("INSERT OR REPLACE INTO burc (tarih, dil, veri, zaman) VALUES (?, ?, ?, ?)").bind(tarih, dil, JSON.stringify(v), Date.now()).run();
+    return { v: tamam ? v : null, neden: tamam ? null : "model", maliyet: u.maliyet, ms: u.ms };
+  })().finally(() => gunlukSuruyor.delete(k));
+  gunlukSuruyor.set(k, is);
+  return is;
+}
+
+async function gunlukIstek(req, env, ctx, url) {
+  const isaret = String(url.searchParams.get("isaret") || "");
+  const tarih = String(url.searchParams.get("tarih") || "");
+  const dil = dilKodu(url.searchParams.get("dil"));
+  if (!ISARETLER.includes(isaret)) return json({ ok: false, hata: "isaret" }, 400);
+  if (!tarihGecerli(tarih)) return json({ ok: false, hata: "tarih" }, 400);
+  const hazir = await env.DB.prepare("SELECT veri FROM burc WHERE tarih = ? AND dil = ?").bind(tarih, dil).first();
+  let v = null;
+  try { v = hazir ? JSON.parse(hazir.veri) : null; } catch {}
+  if (!v) {
+    const ayar = await merkez(env).ayarlar();
+    if (bolgeBul(req, ayar, url).kapali) return json({ ok: false, kod: "bolge" }, 403);
+    if (!ayar.gunluk_acik) return json({ ok: false, kod: "kapali" }, 503);
+    v = (await gunlukUret(env, ayar, tarih, dil)).v;
+    if (!v) return json({ ok: false, kod: "yok" }, 503);
+  }
+  const x = v[isaret];
+  if (!x) return json({ ok: false, kod: "yok" }, 404);
+  return new Response(JSON.stringify({ ok: true, tarih, isaret, baslik: x.baslik || undefined, metin: x.metin }), {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=1800", ...CORS },
+  });
+}
+
+// Cron: bugünün ve yarının İngilizce günlük burcunu önceden yazar (ilk kullanıcı beklemesin). Öteki diller istekle.
+async function gunlukHazirla(env) {
+  const ayar = await merkez(env).ayarlar();
+  if (!ayar.gunluk_acik) return null;
+  const sonuc = [];
+  for (const t of [gun(), gun(Date.now() + 86400e3)]) {
+    const var_ = await env.DB.prepare("SELECT 1 AS v FROM burc WHERE tarih = ? AND dil = 'en'").bind(t).first();
+    if (var_) continue;
+    const r = await gunlukUret(env, ayar, t, "en");
+    sonuc.push({ tarih: t, ok: !!r.v, neden: r.neden });
+  }
+  return sonuc.length ? sonuc : null;
+}
+
+async function yorumIstek(req, env, ctx, url, tur) {
+  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Mantia works in the phone app." }, 403);
+  const g = await req.json().catch(() => ({}));
+  const cihaz = String(g.cihaz || "");
+  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Invalid device." }, 400);
+  const dil = dilKodu(g.dil);
+  const m = merkez(env);
+  const ayar = await m.ayarlar();
+  const bolge = bolgeBul(req, ayar, url);
+  if (bolge.kapali || bolge.ucretli_kapali) return json({ ok: false, kod: "bolge", neden: "Personal readings aren't available where you are." }, 403);
+  if (!ayar.yorum_acik) return json({ ok: false, kod: "kapali", neden: "Personal readings are paused right now. Please try again later." }, 503);
+  const d = await m.cihazDurumu(cihaz);
+  if (d.plan !== "plus" && d.plan !== "pro") return json({ ok: false, kod: "abonelik", neden: "Personal readings come with Mantia Plus and Pro." }, 402);
+  const anahtar = await m.anahtar();
+  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Personal readings open soon." }, 503);
+  let girdi, iz;
+  if (tur === "gun") {
+    const tarih = String(g.tarih || "");
+    if (!tarihGecerli(tarih)) return json({ ok: false, kod: "tarih", neden: "Check your phone's date and time, then try again." }, 400);
+    const harita = kes(g.harita, 2400);
+    if (harita.length < 40) return json({ ok: false, kod: "profil", neden: "Add your birth details first." }, 400);
+    girdi = { tarih, harita, transit: kes(g.transit, 1400), gok: kes(g.gok, 1800) };
+    // Gün içinde transit yazısı saatle değişir; aynı gün, dil ve harita için bir yorum yeter.
+    iz = await hex16(JSON.stringify(["gun", dil, tarih, harita]));
+  } else {
+    const a = kes(g.a, 2400), b = kes(g.b, 2400);
+    if (a.length < 40 || b.length < 40) return json({ ok: false, kod: "profil", neden: "Add both people's birth details first." }, 400);
+    girdi = { iliski: ILISKILER.includes(g.iliski) ? g.iliski : "other", a, b };
+    iz = await hex16(JSON.stringify(["uyum", dil, girdi]));
+  }
+  const onceki = await env.DB.prepare("SELECT baslik, metin FROM yorum WHERE cihaz = ? AND tur = ? AND iz = ?").bind(cihaz, tur, iz).first();
+  if (onceki) return json({ ok: true, baslik: onceki.baslik || undefined, metin: onceki.metin });
+  const toplamN = await sayacArtir(env, "yorum:toplam");
+  if (toplamN > ayar.yorum_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Mantia is very busy today. Please try again tomorrow." }, 429);
+  const cihazN = await sayacArtir(env, "yorum:c:" + cihaz);
+  if (cihazN > ayar.yorum_cihaz_gunluk) return json({ ok: false, kod: "tavan", neden: "That's all the personal readings for today. Come back tomorrow." }, 429);
+  const u = await metinUret(anahtar, ayar, tur === "gun" ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), girdi, tur === "gun" ? 1500 : 2200);
+  const baslik = tekSatir(u.v && u.v.baslik, 80);
+  const metin = kes(u.v && u.v.metin, 2400);
+  ctx.waitUntil(kaydet(env, "yorum", { tur, cihaz: cihaz.slice(0, 8), ok: u.ok && !!metin, http: u.http, dil, maliyet: u.maliyet, ms: u.ms, hata: u.hata }));
+  if (!u.ok || !metin) return json({ ok: false, kod: "model", neden: "Couldn't write your reading right now. Please try again in a moment." });
+  await env.DB.prepare("INSERT OR REPLACE INTO yorum (cihaz, tur, iz, baslik, metin, zaman) VALUES (?, ?, ?, ?, ?, ?)").bind(cihaz, tur, iz, baslik, metin, Date.now()).run();
+  return json({ ok: true, baslik: baslik || undefined, metin });
+}
+
+// Yönetim kanalından metin denemesi: {is:"metin_test", tur:"gunluk"|"gun"|"uyum", tarih, dil, harita, transit, gok, a, b, iliski, yaz}
+async function metinTest(env, istek) {
+  const ayar = await merkez(env).ayarlar();
+  const dil = dilKodu(istek.dil);
+  if (istek.tur === "gunluk") {
+    const tarih = /^\d{4}-\d{2}-\d{2}$/.test(istek.tarih || "") ? istek.tarih : gun();
+    const r = await gunlukUret(env, ayar, tarih, dil, !!istek.yaz);
+    return { ok: !!r.v, tarih, dil, neden: r.neden, maliyet: r.maliyet, ms: r.ms, ornek: r.v ? { aries: r.v.aries, scorpio: r.v.scorpio } : null };
+  }
+  const anahtar = await merkez(env).anahtar();
+  if (!anahtar) return { ok: false, neden: "anahtar yok" };
+  const gunMu = istek.tur !== "uyum";
+  const girdi = gunMu
+    ? { tarih: istek.tarih || gun(), harita: kes(istek.harita, 2400), transit: kes(istek.transit, 1400), gok: kes(istek.gok, 1800) }
+    : { iliski: ILISKILER.includes(istek.iliski) ? istek.iliski : "other", a: kes(istek.a, 2400), b: kes(istek.b, 2400) };
+  const u = await metinUret(anahtar, ayar, gunMu ? YORUM_TALIMAT(DILLER[dil]) : UYUM_TALIMAT(DILLER[dil]), girdi, gunMu ? 1500 : 2200);
+  return { ok: u.ok, tur: istek.tur, dil, maliyet: u.maliyet, ms: u.ms, hata: u.hata, sonuc: u.v };
+}
+
 // ---------- arkadaş daveti ----------
-// Her cihazın 6 karakterlik bir kodu olur. Yeni bir cihaz bu kodu girip davet_esik_sn kadar canlı ders yapınca ikisine
-// davet_sn eklenir (davet edene en çok davet_max kez). Kod yalnız yeni cihazda (ilk dersten sonra davet_gun içinde)
+// Her cihazın 6 karakterlik bir kodu olur. Yeni bir cihaz bu kodu girip davet_esik_sn kadar canlı okuma yapınca ikisine
+// davet_sn eklenir (davet edene en çok davet_max kez). Kod yalnız yeni cihazda (ilk okumadan sonra davet_gun içinde)
 // ve cihaz başına bir kez girilir; kendi kodu ve karşılıklı davet geçmez. davet_sn = 0 iken her şey kapalıdır.
 const DAVET_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // karışan karakterler (I, L, O, 0, 1) yok
 function davetKoduUret() {
   const b = crypto.getRandomValues(new Uint8Array(6));
   return Array.from(b, (x) => DAVET_ABC[x % DAVET_ABC.length]).join("");
 }
-const davetKoduTemizle = (ham) => String(ham || "").toLocaleUpperCase("tr").replace(/İ/g, "I").replace(/[^A-Z0-9]/g, "");
+const davetKoduTemizle = (ham) => String(ham || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 async function davetIstek(req, env, url) {
   const ayar = await merkez(env).ayarlar();
@@ -811,23 +880,23 @@ async function davetDurumu(env, ayar, cihaz, olustur = false) {
 }
 
 async function davetKullan(env, ayar, cihaz, ham) {
-  if (!(+ayar.davet_sn > 0)) return { ok: false, neden: "Davet şu an kapalı." };
+  if (!(+ayar.davet_sn > 0)) return { ok: false, neden: "Invites are off right now." };
   const kod = davetKoduTemizle(ham);
-  if (kod.length !== 6) return { ok: false, neden: "Davet kodu 6 karakter olmalı." };
-  if (!/^[A-Z2-9]{6}$/.test(kod)) return { ok: false, neden: "Bu kod bulunamadı. Harfleri kontrol eder misin?" };
+  if (kod.length !== 6) return { ok: false, neden: "An invite code has 6 characters." };
+  if (!/^[A-Z2-9]{6}$/.test(kod)) return { ok: false, neden: "We couldn't find that code. Can you check the letters?" };
   const sahip = await env.DB.prepare("SELECT cihaz FROM davet_kod WHERE kod = ?").bind(kod).first();
-  if (!sahip) return { ok: false, neden: "Bu kod bulunamadı. Harfleri kontrol eder misin?" };
-  if (sahip.cihaz === cihaz) return { ok: false, neden: "Kendi kodunu kullanamazsın." };
+  if (!sahip) return { ok: false, neden: "We couldn't find that code. Can you check the letters?" };
+  if (sahip.cihaz === cihaz) return { ok: false, neden: "You can't use your own code." };
   const [ben, c, karsi] = await Promise.all([
     env.DB.prepare("SELECT 1 AS x FROM davet WHERE davetli = ?").bind(cihaz).first(),
     env.DB.prepare("SELECT ilk FROM cihaz WHERE id = ?").bind(cihaz).first(),
     env.DB.prepare("SELECT 1 AS x FROM davet WHERE davetli = ? AND eden = ?").bind(sahip.cihaz, cihaz).first(),
   ]);
-  if (ben) return { ok: false, neden: "Bu cihazda bir davet kodu zaten kullanıldı." };
-  if (c?.ilk && Date.now() - c.ilk >= ayar.davet_gun * 86400e3) return { ok: false, neden: "Davet kodu yalnız yeni başlayanlar için." };
-  if (karsi) return { ok: false, neden: "Davet ettiğin kişinin kodunu kullanamazsın." };
+  if (ben) return { ok: false, neden: "An invite code was already used on this device." };
+  if (c?.ilk && Date.now() - c.ilk >= ayar.davet_gun * 86400e3) return { ok: false, neden: "Invite codes are for new members only." };
+  if (karsi) return { ok: false, neden: "You can't use the code of someone you invited." };
   const r = await env.DB.prepare("INSERT INTO davet (davetli, eden, zaman, durum) VALUES (?, ?, ?, 'bekliyor') ON CONFLICT(davetli) DO NOTHING").bind(cihaz, sahip.cihaz, Date.now()).run();
-  if (!r.meta?.changes) return { ok: false, neden: "Bu cihazda bir davet kodu zaten kullanıldı." };
+  if (!r.meta?.changes) return { ok: false, neden: "An invite code was already used on this device." };
   return { ok: true, verildi: await davetKontrol(env, ayar, cihaz) };
 }
 
@@ -855,401 +924,6 @@ async function sureEkle(env, cihaz, sn) {
   else
     await env.DB.prepare("INSERT INTO cihaz (id, ilk, son, ek_sn) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ek_sn = ek_sn + excluded.ek_sn")
       .bind(cihaz, Date.now(), Date.now(), sn).run();
-}
-
-async function verileriSil(req, env) {
-  const g = await req.json().catch(() => ({}));
-  const cihaz = String(g.cihaz || "");
-  if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false }, 400);
-  // Ücretsiz süreyi sıfırlamaya yol açmaması için kullanım sayısı tutulur; ders kayıtları silinir.
-  // "son" silme anına çekilir: günlük temizlik bu satırı 365 gün sonra siler (NULL kalsaydı hiç silinmezdi).
-  await env.DB.batch([
-    env.DB.prepare("UPDATE oturum SET cihaz = 'silindi', tarif = NULL WHERE cihaz = ?").bind(cihaz),
-    env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
-    env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
-    env.DB.prepare("UPDATE desen SET veri = NULL WHERE cihaz = ?").bind(cihaz),
-  ]);
-  return json({ ok: true });
-}
-
-// ---------- kendi tarifin (kodda "desen") ----------
-// Kullanıcı tarifin fotoğrafını (en çok 3) gönderir; model tarifi şefin adım adım pişirtebileceği adımlara çevirir.
-// Fotoğraflar saklanmaz, yalnız modele gider. Okunan tarif cihaza bağlı olarak D1'de durur (pişirme "desen-<id>"
-// kimliğiyle açılır). Kullanıcının silmesi ve "Verilerimi sil" içeriği temizler; satır hak sayımı için kalır,
-// 365 gün sonra silinir. desen_acik = 0 iken hiçbir yerde görünmez.
-const DESEN_RENK = ["#C8452D", "#D9822B", "#3E6E8E", "#8A8F3C", "#B07A2E", "#7A2E2A", "#5E7A3A", "#6B4A35"];
-const DESEN_SEVIYE = ["Çırak", "Kalfa", "Usta"];
-const DESEN_DAL = ["ev", "tatli", "hamur", "kahvalti", "dunya", "diger"];
-const DESEN_SEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["desen", "neden", "baslik", "alt", "dal", "seviye", "malzemeler", "adimlar", "belirsiz"],
-  properties: {
-    desen: { type: "boolean", description: "Fotoğrafta okunabilir bir yemek tarifi var mı" },
-    neden: { type: "string", description: "desen false ise kullanıcıya söylenecek kısa cümle; değilse boş" },
-    baslik: { type: "string" },
-    alt: { type: "string" },
-    dal: { type: "string", enum: DESEN_DAL },
-    seviye: { type: "string", enum: DESEN_SEVIYE },
-    malzemeler: { type: "array", items: { type: "string" } },
-    adimlar: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["baslik", "anlatim", "kontrol", "hedef", "bekle_dk"],
-        properties: { baslik: { type: "string" }, anlatim: { type: "string" }, kontrol: { type: "string" }, hedef: { type: "string" }, bekle_dk: { type: "integer" } },
-      },
-    },
-    belirsiz: { type: "array", items: { type: "string" } },
-  },
-};
-const DESEN_TALIMAT = `Sen deneyimli bir şefsin. Kullanıcı bir yemek tarifinin fotoğraflarını gönderdi: yemek kitabı ya da dergi sayfası, el yazısı tarif defteri, paket arkası ya da ekran görüntüsü olabilir; Türkçe, İngilizce ya da başka bir dilde olabilir. Görevin, tarifi Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevirmek.
-
-Kurallar:
-- Yalnız fotoğrafta yazanı kullan. Tarifte olmayan miktar, süre, sıcaklık ya da adım uydurma. Okuyamadığın ya da emin olmadığın yerleri "belirsiz" listesine kısa yaz (en çok 5 madde).
-- Fotoğrafta yemek tarifi yoksa ya da okunamayacak kadar bulanıksa desen=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Fotoğrafta bir tarif göremedim." ya da "Yazılar okunmuyor; sayfayı düz ve yakından çeker misin?"), diğer alanları boş bırak.
-- adimlar: 3 ile 20 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et). Hazırlığı (doğrama, tartma) ilk adımlara koy.
-- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi). Kup, oz, °F gibi birimleri gram, mililitre, su bardağı ve °C'ye çevir. "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk", "kaynama"); yoksa boş. "bekle_dk": adımda ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika (tarifte yazıyorsa), yoksa 0.
-- Tarifin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter). "dal": ev, tatli, hamur, kahvalti, dunya ya da diger. "seviye": Çırak, Kalfa ya da Usta.
-- malzemeler: tarifte yazan malzemeler, miktarıyla tek satırda (ör. "2 su bardağı kırmızı mercimek"), en çok 20 madde. Yazmıyorsa uydurma, belirsiz listesine "Malzemeler tarifte yazmıyor" ekle.
-- Tavuk, kıyma ve balık için güvenli iç sıcaklığı ya da pişme işaretini ilgili adımın kontrolüne yaz. Tarifte çiğ yumurta ya da az pişmiş et varsa belirsiz listesine kısaca not et.
-- Fotoğrafta isim, telefon ya da adres gibi kişisel bilgi varsa tarife koyma.`;
-
-const desenKes = (x, n) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n);
-
-/** Modelin çıktısını tarifler.json biçimine getirir; bozuk ya da desen olmayan çıktıda kullanıcıya gösterilecek neden döner. */
-function desenTemizle(v) {
-  if (!v || v.desen !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
-  const adimlar = (Array.isArray(v.adimlar) ? v.adimlar : [])
-    .slice(0, 30)
-    .map((a) => {
-      const x = { baslik: desenKes(a && a.baslik, 60), anlatim: desenKes(a && a.anlatim, 500), kontrol: desenKes(a && a.kontrol, 300) };
-      const h = desenKes(a && a.hedef, 80);
-      const b = Math.round(Number(a && a.bekle_dk));
-      if (b >= 1 && b <= 240) x.bekle_dk = b;
-      if (h) x.hedef = h;
-      return x;
-    })
-    .filter((a) => a.baslik && a.anlatim);
-  if (adimlar.length < 2) return { ok: false, neden: "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?" };
-  return {
-    ok: true,
-    tarif: {
-      baslik: desenKes(v.baslik, 60) || "Tarifim",
-      alt: desenKes(v.alt, 90),
-      dal: DESEN_DAL.includes(v.dal) ? v.dal : "diger",
-      seviye: DESEN_SEVIYE.includes(v.seviye) ? v.seviye : "Orta",
-      malzemeler: (Array.isArray(v.malzemeler) ? v.malzemeler : []).slice(0, 20).map((m) => desenKes(m, 120)).filter(Boolean),
-      adimlar,
-    },
-    belirsiz: (Array.isArray(v.belirsiz) ? v.belirsiz : []).slice(0, 5).map((b) => desenKes(b, 160)).filter(Boolean),
-  };
-}
-
-/** Cihazın desen hakkı: kapalıysa { acik: false }. Sınırsız planlarda günlük tavan, diğerlerinde toplam deneme hakkı sayılır. */
-async function desenHakki(env, ayar, cihaz, plan) {
-  if (!ayar.desen_acik) return { acik: false };
-  const p = plan || "ucretsiz";
-  const sinirsiz = ayar.desen_plan === "hepsi" || (ayar.desen_plan === "abone" && p !== "ucretsiz") || (ayar.desen_plan !== "abone" && ayar.desen_plan !== "hepsi" && p === "bassef");
-  const r = sinirsiz
-    ? await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL AND zaman > ?").bind(cihaz, Date.now() - 86400e3).first()
-    : await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL").bind(cihaz).first();
-  const hak = sinirsiz ? ayar.desen_gunluk : ayar.desen_deneme;
-  return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "bassef" };
-}
-
-async function desenIstek(req, env, ctx, url) {
-  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
-  const g = await req.json().catch(() => ({}));
-  const cihaz = String(g.cihaz || "");
-  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
-  const gorseller = Array.isArray(g.gorseller) ? g.gorseller.filter((x) => typeof x === "string") : [];
-  if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
-    return json({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
-  const m = merkez(env);
-  const ayar = await m.ayarlar();
-  const d = await m.cihazDurumu(cihaz);
-  const hak = await desenHakki(env, ayar, cihaz, d.plan);
-  if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
-  if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
-  const anahtar = await m.anahtar();
-  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
-  // Her deneme (başarısız okumalar dahil) modele maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır.
-  const gn = gun();
-  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
-  const sayaclar = [artir("toplam"), artir("c:" + cihaz)];
-  if (d.plan === "ucretsiz") sayaclar.push(artir("ip:" + (await ipKimligi(req, env))));
-  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
-  if (toplamN > ayar.desen_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
-  if (cihazN > ayar.desen_cihaz_gunluk) return json({ ok: false, kod: "cihaz_tavan", neden: "Bugün çok deneme yaptın. Yarın tekrar dene.", hak }, 429);
-  if (agN > ayar.desen_ag_gunluk) return json({ ok: false, kod: "ag_tavan", neden: "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.", hak }, 429);
-  const t0 = Date.now();
-  let r, j;
-  try {
-    r = await fetch(OR + "/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
-      body: JSON.stringify({
-        model: ayar.desen_model,
-        messages: [
-          { role: "system", content: DESEN_TALIMAT + yanitDili(dilKodu(g.dil)) },
-          { role: "user", content: [{ type: "text", text: `Tarifin ${gorseller.length} fotoğrafı:` }, ...gorseller.map((url) => ({ type: "image_url", image_url: { url } }))] },
-        ],
-        response_format: { type: "json_schema", json_schema: { name: "desen", strict: true, schema: DESEN_SEMA } },
-        reasoning: { effort: "low" },
-        max_tokens: 9000,
-        usage: { include: true },
-      }),
-    });
-    j = await r.json().catch(() => ({}));
-  } catch (e) {
-    r = null;
-    j = { error: { message: String(e) } };
-  }
-  let v = null;
-  try {
-    // Şemalı yanıt düz JSON gelir; bazı modeller yine de ```json çiti ekler: ilk "{" ile son "}" arası okunur.
-    const icerik = String(j?.choices?.[0]?.message?.content || "");
-    v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
-  } catch {}
-  const sonuc = r && r.ok && v ? desenTemizle(v) : { ok: false, neden: "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?" };
-  ctx.waitUntil(kaydet(env, "desen", { cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.desen_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
-  if (!sonuc.ok) return json({ ok: false, kod: r && r.ok ? "desen_yok" : "model", neden: sonuc.neden, hak });
-  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
-  const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM desen WHERE cihaz = ? AND tur IS NULL").bind(cihaz).first();
-  const tarif = { ...sonuc.tarif, renk: DESEN_RENK[(say?.n || 0) % DESEN_RENK.length] };
-  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri) VALUES (?, ?, ?, ?)").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
-  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif }, belirsiz: sonuc.belirsiz, hak: { ...hak, kalan: Math.max(0, hak.kalan - 1) } });
-}
-
-async function desenSilIstek(req, env) {
-  const g = await req.json().catch(() => ({}));
-  const cihaz = String(g.cihaz || "");
-  const id = String(g.id || "").replace(/^desen-/, "");
-  if (!cihazMi(cihaz) || !/^[a-z0-9]{6,24}$/.test(id)) return json({ ok: false }, 400);
-  await env.DB.prepare("UPDATE desen SET veri = NULL WHERE id = ? AND cihaz = ?").bind(id, cihaz).run();
-  return json({ ok: true });
-}
-
-// ---------- dolap: elindekilerle ne pişirsem ----------
-// Kullanıcı dolabındaki malzemeleri yazar; model 4 yemek önerir. Seçilen öneri şefin adım adım pişirtebileceği bir
-// tarife çevrilir ve kendi tarifler gibi desen tablosunda (tur = 'dolap') cihaza bağlı durur: canlı pişirme
-// "desen-<id>" kimliğiyle açılır. Malzeme listesi saklanmaz, yalnız modele gider.
-const DOLAP_RAF = ["ev", "kahvalti", "tatli", "turk", "dunya", "fine", "hamur", "hizli", "saglikli", "ozel", "kislik"];
-const DOLAP_ONERI_SEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["oneriler"],
-  properties: {
-    oneriler: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["baslik", "alt", "sure_dk", "seviye", "kullanilan", "eksik"],
-        properties: {
-          baslik: { type: "string" },
-          alt: { type: "string" },
-          sure_dk: { type: "integer" },
-          seviye: { type: "string", enum: DESEN_SEVIYE },
-          kullanilan: { type: "array", items: { type: "string" } },
-          eksik: { type: "array", items: { type: "string" } },
-        },
-      },
-    },
-  },
-};
-const DOLAP_TARIF_SEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["baslik", "alt", "raf", "seviye", "sure_dk", "aktif_dk", "malzemeler", "adimlar", "guvenlik"],
-  properties: {
-    baslik: { type: "string" },
-    alt: { type: "string" },
-    raf: { type: "string", enum: DOLAP_RAF },
-    seviye: { type: "string", enum: DESEN_SEVIYE },
-    sure_dk: { type: "integer" },
-    aktif_dk: { type: "integer" },
-    malzemeler: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["ad", "miktar", "birim", "not", "yan"],
-        properties: { ad: { type: "string" }, miktar: { type: "number" }, birim: { type: "string" }, not: { type: "string" }, yan: { type: "boolean" } },
-      },
-    },
-    adimlar: DESEN_SEMA.properties.adimlar,
-    guvenlik: { type: "array", items: { type: "string" } },
-  },
-};
-const DOLAP_TEMEL = "su, tuz, karabiber, pul biber, kimyon, kekik, kuru nane, sıvı yağ, zeytinyağı, toz şeker, un, salça, sirke";
-const DOLAP_ONERI_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemeleri yazdı; bunlarla bugün evde pişirebileceği 4 yemek öner.
-
-Kurallar:
-- Her önerinin ana malzemesi kullanıcının listesinden gelsin ve listeden en az 2 malzeme kullansın (liste tek malzemeyse 1).
-- Eksik en çok 2 malzeme olsun ve küçük şeyler olsun (maydanoz, limon, bir kutu krema gibi); ana malzeme eksik olmasın. "temel" evet ise şunları var say, eksik yazma: ${DOLAP_TEMEL}.
-- Çeşitli öner: farklı türler (çorba, ana yemek, kahvaltılık, tatlı, salata, makarna...) ve farklı süreler; en az biri 30 dakikanın altında olsun. Bilinen, sevilen Türk ev yemeklerini önce düşün; uygun düşerse bir dünya mutfağı önerisi ekle.
-- "tercih" doluysa kullanıcının isteğidir (hızlı, hafif, tatlı, misafir...); ona uy.
-- "profil" varsa uy: "kacin" listesindekileri hiçbir öneride kullanma, eksik olarak da yazma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır); "diyet" vejetaryense et, tavuk, balık ve et suyu yok; vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise kolay yemekler öner.
-- baslik: yemeğin bilinen kısa adı (en çok 40 karakter). alt: neden iyi bir seçim, tek satır (en çok 70 karakter). sure_dk: toplam dakika. seviye: Çırak, Kalfa ya da Usta. kullanilan: listeden kullanılan malzemeler, kullanıcının yazdığı gibi. eksik: alınması gerekenler (yoksa boş liste).
-- Listede yemek olmayan ya da anlamsız bir şey varsa yok say; yalnız gerçek yemekler öner. Tavuk, kıyma, balık ve yumurtayla güvenle pişen yemekleri seç.`;
-const DOLAP_TARIF_TALIMAT = `Sen Sofrato'nun şefisin. Kullanıcı dolabındaki malzemelerle senin önerdiğin bir yemeği pişirecek. Bu yemeği Sofrato'nun canlı şefinin kameradan tencereye bakarak adım adım pişirtebileceği Türkçe bir tarife çevir.
-
-Kurallar:
-- Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
-- Tarif 2 kişilik olsun; miktarları 2 kişiye göre ver.
-- "profil" varsa uy: "kacin" listesindekileri ve onları içeren malzemeleri kullanma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır), gerekirse ikame koy; "diyet" vejetaryense et, tavuk, balık ve et suyu yok, vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise adımları daha ayrıntılı anlat.
-- malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
-- adimlar: 3 ile 14 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
-- sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
-- guvenlik: en çok 3 kısa not (kızgın yağ, tavuk 74 °C iç sıcaklık, çiğ yumurta gibi); gerekmiyorsa boş liste.
-- baslik en çok 40, alt en çok 70 karakter.`;
-
-/** Kullanıcının yazdığı malzeme listesi: en çok 40 kalem, her biri en çok 40 karakter, tekrarsız. */
-function dolapMalzemeleri(x, dil = "tr") {
-  const liste = (Array.isArray(x) ? x : [])
-    .filter((m) => typeof m === "string")
-    .map((m) => desenKes(m.replace(/[\u0000-\u001f<>{}\[\]`"]/g, " "), 40))
-    .filter(Boolean);
-  return [...new Set(liste.map((m) => (dil === "tr" ? m.toLocaleLowerCase("tr") : m.toLowerCase())))].slice(0, 40);
-}
-
-/** Türkçe dışında modelden gelen tarif ve önerilerin dili (sabit alanlar şemadaki Türkçe değerlerle kalır). */
-function yanitDili(dil) {
-  if (dil === "tr" || !DILLER[dil]) return "";
-  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dilim, tutam; uygulama kullanıcının ölçüsüne çevirir). Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
-}
-
-function dolapOneriTemizle(v) {
-  const sayi = (x, en, cok) => Math.min(cok, Math.max(en, Math.round(Number(x)) || en));
-  const kisa = (l, n, k) => (Array.isArray(l) ? l : []).slice(0, n).map((x) => desenKes(x, k)).filter(Boolean);
-  return (Array.isArray(v?.oneriler) ? v.oneriler : [])
-    .slice(0, 4)
-    .map((o) => ({
-      baslik: desenKes(o?.baslik, 48),
-      alt: desenKes(o?.alt, 90),
-      sure_dk: sayi(o?.sure_dk, 5, 600),
-      seviye: DESEN_SEVIYE.includes(o?.seviye) ? o.seviye : "Çırak",
-      kullanilan: kisa(o?.kullanilan, 8, 40),
-      eksik: kisa(o?.eksik, 3, 40),
-    }))
-    .filter((o) => o.baslik);
-}
-
-function dolapTarifTemizle(v) {
-  const adimSonucu = desenTemizle({ desen: true, adimlar: v?.adimlar });
-  if (!adimSonucu.ok) return { ok: false, neden: "Tarif şu an hazırlanamadı. Bir daha dener misin?" };
-  const adimlar = adimSonucu.tarif.adimlar.slice(0, 16);
-  const malzemeler = (Array.isArray(v?.malzemeler) ? v.malzemeler : [])
-    .slice(0, 18)
-    .map((m) => {
-      const x = { ad: desenKes(m?.ad, 60).toLocaleLowerCase("tr") };
-      const miktar = Number(m?.miktar);
-      if (miktar > 0 && miktar < 10000) {
-        x.miktar = Math.round(miktar * 100) / 100;
-        const birim = desenKes(m?.birim, 20);
-        if (birim) x.birim = birim;
-      }
-      const not = desenKes(m?.not, 60);
-      if (not) x.not = not;
-      if (m?.yan === true) x.olcekleme = false;
-      return x;
-    })
-    .filter((m) => m.ad);
-  if (!malzemeler.length) return { ok: false, neden: "Tarif şu an hazırlanamadı. Bir daha dener misin?" };
-  const dk = (x, cok) => { const n = Math.round(Number(x)); return n >= 1 && n <= cok ? n : undefined; };
-  const tarif = {
-    baslik: desenKes(v?.baslik, 60) || "Şefin tarifi",
-    alt: desenKes(v?.alt, 90),
-    raf: DOLAP_RAF.includes(v?.raf) ? v.raf : "ev",
-    seviye: DESEN_SEVIYE.includes(v?.seviye) ? v.seviye : "Çırak",
-    sure_dk: dk(v?.sure_dk, 720),
-    aktif_dk: dk(v?.aktif_dk, 720),
-    kisi: 2,
-    malzemeler,
-    adimlar,
-    guvenlik: (Array.isArray(v?.guvenlik) ? v.guvenlik : []).slice(0, 3).map((g) => desenKes(g, 200)).filter(Boolean),
-  };
-  for (const k of ["sure_dk", "aktif_dk"]) if (tarif[k] === undefined) delete tarif[k];
-  return { ok: true, tarif };
-}
-
-async function dolapIstek(req, env, ctx, url, tur) {
-  if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
-  const g = await req.json().catch(() => ({}));
-  const cihaz = String(g.cihaz || "");
-  if (!cihazMi(cihaz)) return json({ ok: false, kod: "cihaz", neden: "Geçersiz cihaz." }, 400);
-  const dil = dilKodu(g.dil);
-  const malzemeler = dolapMalzemeleri(g.malzemeler, dil);
-  if (!malzemeler.length) return json({ ok: false, kod: "bos", neden: "Önce dolabına birkaç malzeme ekle." }, 400);
-  const temel = g.temel !== false;
-  const oneri = tur === "tarif" ? { baslik: desenKes(g.oneri?.baslik, 60), alt: desenKes(g.oneri?.alt, 120) } : null;
-  if (oneri && !oneri.baslik) return json({ ok: false, kod: "oneri", neden: "Hangi yemeği pişireceğini seç." }, 400);
-  const m = merkez(env);
-  const ayar = await m.ayarlar();
-  if (!ayar.dolap_acik) return json({ ok: false, kod: "kapali", neden: "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 403);
-  const anahtar = await m.anahtar();
-  if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 503);
-  const d = await m.cihazDurumu(cihaz);
-  const gn = gun();
-  const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
-  const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
-  if (d.plan === "ucretsiz") sayaclar.push(artir("dolap:ip:" + (await ipKimligi(req, env))));
-  const [toplamN, cihazN, agN = 0] = (await env.DB.batch(sayaclar)).map((x) => x.results?.[0]?.n || 0);
-  if (toplamN > ayar.dolap_toplam_gunluk) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
-  if (cihazN > ayar.dolap_cihaz_gunluk || agN > ayar.dolap_ag_gunluk) return json({ ok: false, kod: "tavan", neden: "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin." }, 429);
-
-  const profil = profilOku(g.profil);
-  const istek = {
-    malzemeler,
-    temel: temel ? "evet" : "hayır",
-    ...(tur === "oneri" ? { tercih: desenKes(g.tercih, 60) } : { yemek: oneri }),
-    ...(profil ? { profil: { ...(profil.diyet ? { diyet: profil.diyet } : {}), ...(profil.kacin.length ? { kacin: profil.kacin } : {}), ...(profil.seviye ? { seviye: profil.seviye } : {}) } } : {}),
-  };
-  const t0 = Date.now();
-  let r, j;
-  try {
-    r = await fetch(OR + "/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
-      body: JSON.stringify({
-        model: ayar.dolap_model,
-        messages: [
-          { role: "system", content: (tur === "oneri" ? DOLAP_ONERI_TALIMAT : DOLAP_TARIF_TALIMAT) + yanitDili(dil) },
-          { role: "user", content: JSON.stringify(istek) },
-        ],
-        response_format: { type: "json_schema", json_schema: { name: tur === "oneri" ? "dolap_oneri" : "dolap_tarif", strict: true, schema: tur === "oneri" ? DOLAP_ONERI_SEMA : DOLAP_TARIF_SEMA } },
-        reasoning: { effort: "low" },
-        max_tokens: tur === "oneri" ? 3000 : 9000,
-        usage: { include: true },
-      }),
-    });
-    j = await r.json().catch(() => ({}));
-  } catch (e) {
-    r = null;
-    j = { error: { message: String(e) } };
-  }
-  let v = null;
-  try {
-    const icerik = String(j?.choices?.[0]?.message?.content || "");
-    v = JSON.parse(icerik.slice(icerik.indexOf("{"), icerik.lastIndexOf("}") + 1) || "null");
-  } catch {}
-  const iyi = !!(r && r.ok && v);
-  if (tur === "oneri") {
-    const oneriler = iyi ? dolapOneriTemizle(v) : [];
-    ctx.waitUntil(kaydet(env, "dolap", { tur, cihaz: cihaz.slice(0, 8), ok: oneriler.length > 0, http: r ? r.status : 0, n: malzemeler.length, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
-    if (!oneriler.length) return json({ ok: false, kod: iyi ? "oneri_yok" : "model", neden: iyi ? "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?" : "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" });
-    return json({ ok: true, oneriler });
-  }
-  const sonuc = iyi ? dolapTarifTemizle(v) : { ok: false, neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
-  ctx.waitUntil(kaydet(env, "dolap", { tur, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
-  if (!sonuc.ok) return json({ ok: false, kod: iyi ? "tarif_yok" : "model", neden: sonuc.neden });
-  const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
-  const tarif = { ...sonuc.tarif, dolap: true, renk: DESEN_RENK[(Math.random() * DESEN_RENK.length) | 0] };
-  await env.DB.prepare("INSERT INTO desen (id, cihaz, zaman, veri, tur) VALUES (?, ?, ?, ?, 'dolap')").bind(id, cihaz, Date.now(), JSON.stringify(tarif)).run();
-  return json({ ok: true, tarif: { id: "desen-" + id, desen: true, ...tarif } });
 }
 
 // ---------- abonelik: RevenueCat ----------
@@ -1304,10 +978,10 @@ async function rcTest(env, cihaz) {
   return sonuc;
 }
 
-// Etkin yetkiden plan: Baş Şef, Şef'ten önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
+// Etkin yetkiden plan: Pro, Plus'tan önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
 function rcPlan(abone, simdi) {
   const ms = (t) => (t ? Date.parse(t) || 0 : 0);
-  for (const plan of ["bassef", "sef"]) {
+  for (const plan of ["pro", "plus"]) {
     const y = abone.entitlements && abone.entitlements[plan];
     if (!y) continue;
     const suresiz = y.expires_date == null;
@@ -1319,7 +993,7 @@ function rcPlan(abone, simdi) {
   return null;
 }
 
-// Cihazın planını RevenueCat'ten yeniden okuyup yazar; aynı cihaza sık sorulmaz. Henüz ders başlatmamış (satırı olmayan)
+// Cihazın planını RevenueCat'ten yeniden okuyup yazar; aynı cihaza sık sorulmaz. Henüz okuma başlatmamış (satırı olmayan)
 // cihaz, "yeniOlabilir" iken ve RevenueCat'te etkin aboneliği varsa eklenir (ör. yeni telefonda geri yükleme).
 async function rcEsitle(env, cihaz, yeniOlabilir = false) {
   if (!cihazMi(cihaz)) return null;
@@ -1453,7 +1127,7 @@ async function revenuecatAl(req, env, ctx) {
 }
 
 // Uygulamanın kökenleri (Capacitor: iOS capacitor://localhost, Android https://localhost). Tarayıcı her WebSocket'te
-// Origin gönderir; başka bir kökenden gelen canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama
+// Origin gönderir; başka bir kökenden gelen canlı okuma isteği reddedilir (web'de okuma yok). Origin'siz istek uygulama
 // katmanından ya da betikten gelir; kota ve ağ sınırları onları da sınırlar.
 const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
 function uygulamadanMi(req, url) {
@@ -1461,13 +1135,25 @@ function uygulamadanMi(req, url) {
   return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
 }
 
+// Kapalı ya da ücretli bölümün kapalı olduğu yerden gelen canlı okuma isteği oturum açılmadan kapatılır.
+function canliReddet(kod, neden) {
+  const [istemci, sunucu] = Object.values(new WebSocketPair());
+  sunucu.accept();
+  sunucu.send(JSON.stringify({ type: "mantia.durdu", kod, neden }));
+  sunucu.close(4002, kod);
+  return new Response(null, { status: 101, webSocket: istemci });
+}
+
 async function canliBaglan(req, env, url) {
-  if (req.headers.get("Upgrade") !== "websocket") return json({ ok: false, hata: "WebSocket bekleniyor" }, 426);
-  if (!uygulamadanMi(req, url)) return json({ ok: false, hata: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
+  if (req.headers.get("Upgrade") !== "websocket") return json({ ok: false, hata: "WebSocket expected" }, 426);
+  if (!uygulamadanMi(req, url)) return json({ ok: false, hata: "Mantia works in the phone app." }, 403);
+  const bolge = bolgeBul(req, await merkez(env).ayarlar(), url);
+  if (bolge.kapali || bolge.ucretli_kapali) return canliReddet("bolge", "Live readings aren't available where you are.");
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
   u.searchParams.set("_ip", await ipKimligi(req, env));
   u.searchParams.set("_id", id.toString());
+  u.searchParams.set("_ulke", bolge.ulke);
   return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
 }
 
@@ -1494,7 +1180,6 @@ export class Merkez extends DurableObject {
       else if (Number.isFinite(Number(String(yeni[k]).replace(",", ".")))) a[k] = Number(String(yeni[k]).replace(",", ".")); // "51,3" de olur, bozuk sayı yazılmaz
     }
     if (!["toplam", "ay", "gun"].includes(a.ucretsiz_donem)) a.ucretsiz_donem = "toplam";
-    if (!["bassef", "abone", "hepsi"].includes(a.desen_plan)) a.desen_plan = "bassef";
     if (yeni.ses === "-") a.ses = "";
     await this.ctx.storage.put("ayarlar", a);
     return a;
@@ -1512,8 +1197,8 @@ export class Merkez extends DurableObject {
     u.searchParams.set("callback_url", donus + "/" + durum);
     u.searchParams.set("code_challenge", meydan);
     u.searchParams.set("code_challenge_method", "S256");
-    u.searchParams.set("key_label", "Sofrato canli şef");
-    // Anahtarın kendi harcama sınırı (OpenRouter tarafında): Mirac 20 Ara 18.28 UTC en çok 20 USD mutfak testi onayladı.
+    u.searchParams.set("key_label", "Mantia canli okuma");
+    // Anahtarın kendi harcama sınırı (OpenRouter tarafında): Mirac 21 Ara 02.58 UTC 40 $ tavan; canlı denemelere 20 USD.
     u.searchParams.set("limit", String((await this.ayarlar()).anahtar_limit_usd || 20));
     u.searchParams.set("state", durum);
     return u.toString();
@@ -1559,7 +1244,7 @@ export class Merkez extends DurableObject {
     const pk = await paketBakiye(this.env, cihaz, simdi);
     const paketler = a.satis_acik ? Object.fromEntries([...paketHaritasi(a)].map(([u, sn]) => [u, Math.round(sn / 60)])) : null;
     const ortak = {
-      satis: !!a.satis_acik, planlar: { sef_dk: a.sef_dk, bassef_dk: a.bassef_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
+      satis: !!a.satis_acik, planlar: { plus_dk: a.plus_dk, pro_dk: a.pro_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
       paket_sn: pk.sn, paket_bitis: pk.bitis, paketler, paket_gun: +a.paket_gun || 0,
     };
     if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
@@ -1571,7 +1256,7 @@ export class Merkez extends DurableObject {
         await this.env.DB.prepare("UPDATE cihaz SET donem_bas = ?, donem_sn0 = ? WHERE id = ?").bind(bas, sn0, cihaz).run();
       }
       // ek_sn (davet ödülü gibi tek seferlik süre) yalnız ücretsiz havuzdadır; aboneye ödül o abonelik ayına eklenir (sureEkle).
-      const hak = (c.plan === "bassef" ? a.bassef_dk : a.sef_dk) * 60;
+      const hak = (c.plan === "pro" ? a.pro_dk : a.plus_dk) * 60;
       const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
       const taban = Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0));
       return {
@@ -1588,10 +1273,10 @@ export class Merkez extends DurableObject {
     }
     let kullanilan = c?.kullanilan_sn || 0;
     if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
-      // Dönem başı Türkiye saatine göre: ayın 1'i ya da bugün 00.00.
-      const t = new Date(Date.now() + 3 * 3600e3);
+      // Dönem başı UTC: ayın 1'i ya da bugün 00.00.
+      const t = new Date();
       const bas = a.ucretsiz_donem === "ay" ? Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1) : Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
-      const r = await this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas - 3 * 3600e3).first();
+      const r = await this.env.DB.prepare("SELECT COALESCE(SUM(sure_sn), 0) AS sn FROM oturum WHERE cihaz = ? AND basla >= ?").bind(cihaz, bas).first();
       kullanilan = r?.sn || 0;
     }
     const hak = a.ucretsiz_sn + (c?.ek_sn || 0);
@@ -1608,7 +1293,7 @@ export class Merkez extends DurableObject {
       ...ortak,
     };
   }
-  /** Canlı şef açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük toplam tavan doldu). */
+  /** Canlı okuma açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük toplam tavan doldu). */
   async servisDurumu(a, g) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
     if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { servis: false, servis_neden: "yogun" };
@@ -1617,19 +1302,19 @@ export class Merkez extends DurableObject {
   async oturumBasla(cihaz, ip, oturum) {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
-    if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı şef henüz açılmadı. Biraz sonra tekrar dene." };
+    if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Live readings aren't open yet. Please try again a little later." };
     const eski = this.aktif.get(cihaz);
     if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000) {
       // Aynı cihazın eski oturumu düzgün kapanmadıysa yenisine izin ver ama eskisini unut.
-      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı şef oturumu var." };
+      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "A live reading is already open on this device." };
     }
     const d = await this.cihazDurumu(cihaz);
-    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
+    if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Your free live minutes are used up." : "Your live minutes for this month are used up." };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
-    if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
+    if ((g?.sn || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Live readings are very busy today. Please try again tomorrow." };
     if (d.plan === "ucretsiz") {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
-      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
+      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Today's free time on this network is used up. Please try again tomorrow." };
     }
     this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
@@ -1648,39 +1333,49 @@ export class Merkez extends DurableObject {
   }
 }
 
-// ---------- Oturum: tek canlı ders, iki WebSocket arasında aktarım ----------
+// ---------- Oturum: tek canlı okuma, iki WebSocket arasında aktarım ----------
+const temizEtiket = (x, n) => String(x || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, n);
 export class Oturum extends DurableObject {
   async fetch(req) {
     const q = new URL(req.url).searchParams;
     const cihaz = q.get("cihaz") || "";
     const [istemci, sunucu] = Object.values(new WebSocketPair());
     sunucu.accept();
-    if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) {
-      sunucu.send(JSON.stringify({ type: "sofrato.durdu", kod: "cihaz", neden: "Geçersiz cihaz." }));
+    if (!cihazMi(cihaz)) {
+      sunucu.send(JSON.stringify({ type: "mantia.durdu", kod: "cihaz", neden: "Invalid device." }));
       sunucu.close(4000, "cihaz");
       return new Response(null, { status: 101, webSocket: istemci });
     }
+    const okuma = okumaKodu(q.get("tur"));
+    const heksagram = tekSatir(q.get("heksagram"), 200);
+    const cizgiler = String(q.get("cizgiler") || "").replace(/[^6-9]/g, "").slice(0, 6);
     this.baslat(sunucu, {
       cihaz,
       ip: q.get("_ip") || "",
       id: q.get("_id") || "",
-      tarif: (q.get("tarif") || "serbest").slice(0, 40),
-      adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
+      ulke: String(q.get("_ulke") || "").slice(0, 2),
+      okuma,
+      rehber: rehberKodu(q.get("rehber")),
       devam: q.get("devam") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
-      kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
-      uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
-      zaman: (q.get("zaman") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 200),
-      profil: profilOku({ diyet: q.get("diyet"), seviye: q.get("seviye"), kacin: q.get("kacin") }),
       dil: dilKodu(q.get("dil")),
-      olcu: ["metrik", "abd"].includes(q.get("olcu")) ? q.get("olcu") : "",
-      sef: sefKodu(q.get("sef")),
+      niyet: tekSatir(q.get("niyet"), 240),
+      baglam: kes(q.get("baglam"), 2400),
+      acilim: q.get("acilim") === "tek" ? "tek" : "uclu",
+      cekilen: kartlariOku(q.get("cekilen")),
+      kartlar: kartlariOku(q.get("kartlar")),
+      heksagram: /^Hexagram \d{1,2} /.test(heksagram) ? heksagram : "",
+      cizgiler,
+      semboller: tekSatir(q.get("semboller"), 400),
+      bitti: q.get("bitti") === "1",
+      uyandi: temizEtiket(q.get("uyandi"), 40),
+      zaman: temizEtiket(q.get("zaman"), 200),
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
     }).catch((e) => {
-      console.log("oturum hatasi", String(e && e.stack || e));
-      try { sunucu.send(JSON.stringify({ type: "sofrato.durdu", kod: "sunucu", neden: "Beklenmeyen bir sorun oldu. Tekrar dene." })); sunucu.close(1011, "sunucu"); } catch {}
+      console.log("oturum hatasi", String((e && e.stack) || e));
+      try { sunucu.send(JSON.stringify({ type: "mantia.durdu", kod: "sunucu", neden: "Something unexpected happened. Please try again." })); sunucu.close(1011, "sunucu"); } catch {}
     });
     return new Response(null, { status: 101, webSocket: istemci });
   }
@@ -1693,9 +1388,10 @@ export class Oturum extends DurableObject {
         sunucu.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
-    // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
-    const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
-      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false });
+    // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım dakika paketlerinden düşer.
+    const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, yanit: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
+      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false,
+      sembol: 0, kart: 0, cizgi: o.heksagram ? 6 : o.cizgiler.length, ozet: false });
     let yukari = null; // etkin yukarı bağlantı
     const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
     let zamanlayicilar = [];
@@ -1707,7 +1403,7 @@ export class Oturum extends DurableObject {
       for (const ws of ustBilgi.keys()) try { ws.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.cihaz, o.id).catch(() => {});
-      gonder({ type: "sofrato.durdu", kod, neden: neden || null });
+      gonder({ type: "mantia.durdu", kod, neden: neden || null });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
       await yaz(true, kod);
       // Davetliyse ve eşiği geçtiyse ikisine süre eklenir (davet kapalıyken hiçbir şey yapmaz).
@@ -1726,7 +1422,7 @@ export class Oturum extends DurableObject {
       s.sonYazim = simdi;
       const sure = Math.round((simdi - s.basla) / 1000);
       try {
-        // kullanilan_sn yalnız plan/ücretsiz süreyi sayar; tabanı aşan kısım ek paketlerden düşer (önce süresi en yakın olan).
+        // kullanilan_sn yalnız plan/ücretsiz süreyi sayar; tabanı aşan kısım dakika paketlerinden düşer (önce süresi en yakın olan).
         let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
         if (s.taban != null) s.taban -= tabandan;
         const paketIfade = [];
@@ -1741,8 +1437,9 @@ export class Oturum extends DurableObject {
           env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
           env.DB.prepare("INSERT INTO ip_gun (ip, gun, sn) VALUES (?, ?, ?) ON CONFLICT(ip, gun) DO UPDATE SET sn = sn + excluded.sn").bind(o.ip, gun(), ek),
           env.DB.prepare(
-            "INSERT INTO oturum (id, cihaz, tarif, adim, model, basla, bitis, sure_sn, kare, yakin, ses_sn, tur, kullanim, olay, kapanis, platform) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET adim=excluded.adim, bitis=excluded.bitis, sure_sn=excluded.sure_sn, kare=excluded.kare, yakin=excluded.yakin, ses_sn=excluded.ses_sn, tur=excluded.tur, kullanim=excluded.kullanim, olay=excluded.olay, kapanis=excluded.kapanis"
-          ).bind(o.id, o.cihaz, o.tarif, o.adim, s.model || "", s.basla, simdi, sure, s.kare, s.yakin, Math.round(s.sesBayt / 32000), s.tur, JSON.stringify(s.kullanim), JSON.stringify(s.olay), son ? kod || "bitti" : null, o.platform),
+            "INSERT INTO oturum (id, cihaz, okuma, rehber, model, basla, bitis, sure_sn, kare, yakin, ses_sn, yanit, bulunan, kullanim, olay, kapanis, platform, ulke, dil) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET bitis=excluded.bitis, sure_sn=excluded.sure_sn, kare=excluded.kare, yakin=excluded.yakin, ses_sn=excluded.ses_sn, yanit=excluded.yanit, bulunan=excluded.bulunan, kullanim=excluded.kullanim, olay=excluded.olay, kapanis=excluded.kapanis"
+          ).bind(o.id, o.cihaz, o.okuma, o.rehber, s.model || "", s.basla, simdi, sure, s.kare, s.yakin, Math.round(s.sesBayt / 32000), s.yanit,
+            JSON.stringify({ sembol: s.sembol, kart: s.kart, cizgi: s.cizgi, ozet: s.ozet }), JSON.stringify(s.kullanim), JSON.stringify(s.olay), son ? kod || "bitti" : null, o.platform, o.ulke || null, o.dil),
         ];
         if (son) ifadeler.push(env.DB.prepare("UPDATE gunluk SET oturum = oturum + 1 WHERE gun = ?").bind(gun()));
         await env.DB.batch(ifadeler);
@@ -1753,7 +1450,7 @@ export class Oturum extends DurableObject {
 
     const izin = await m.oturumBasla(o.cihaz, o.ip, o.id);
     if (!izin.ok) {
-      gonder({ type: "sofrato.durdu", kod: izin.kod, neden: izin.neden });
+      gonder({ type: "mantia.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
       return;
     }
@@ -1764,55 +1461,28 @@ export class Oturum extends DurableObject {
     }
     s.model = ayar.model;
     s.taban = Number.isFinite(izin.taban_kalan_sn) ? izin.taban_kalan_sn : null;
-    let liste;
-    try {
-      liste = await tarifler(env);
-    } catch (e) {
-      gonder({ type: "sofrato.durdu", kod: "tarif", neden: "Tarif bilgisi alınamadı. Biraz sonra tekrar dene." });
-      await m.oturumBitti(o.cihaz, o.id);
-      try { sunucu.close(4003, "tarif"); } catch {}
-      return;
-    }
-    let tarif = null;
-    if (o.tarif.startsWith("desen-")) {
-      // Kullanıcının kendi deseni: tarif yalnız bu cihazın okuttuğu desenden gelir.
-      const sat = await env.DB.prepare("SELECT veri FROM desen WHERE id = ? AND cihaz = ? AND veri IS NOT NULL").bind(o.tarif.slice(6), o.cihaz).first().catch(() => null);
-      try {
-        const v = sat && JSON.parse(sat.veri);
-        if (v && Array.isArray(v.adimlar) && v.adimlar.length) tarif = { ...v, id: o.tarif, desen: true };
-      } catch {}
-      if (!tarif) {
-        gonder({ type: "sofrato.durdu", kod: "desen_yok", neden: "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor." });
-        await m.oturumBitti(o.cihaz, o.id);
-        try { sunucu.close(4004, "desen"); } catch {}
-        return;
-      }
-    } else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
-    // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
-    if (!tarif.desen && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
-    o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
 
-    // ---- Konuşma izi: bağlantı arka planda yenilenince şefe giden kısa özet ----
-    // Kullanıcının sesi yazıya dökülmez. Şefin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
+    // ---- Konuşma izi: bağlantı arka planda yenilenince rehbere giden kısa özet ----
+    // Kullanıcının sesi yazıya dökülmez. Rehberin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
     s.gecmis = [];
     s.simdiki = "";
     const gecmisEkle = (kim, metin) => {
-      const m = String(metin || "").replace(/\s+/g, " ").trim();
-      if (!m) return;
-      s.gecmis.push({ kim, metin: m.slice(0, 260) });
+      const t = String(metin || "").replace(/\s+/g, " ").trim();
+      if (!t) return;
+      s.gecmis.push({ kim, metin: t.slice(0, 260) });
       if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
     };
-    /** En yeni en çok 12 satır, ~1400 karakter: şefin sözleri tırnak içinde, uygulama olayları düz. */
+    /** En yeni en çok 12 satır, ~1400 karakter: rehberin sözleri tırnak içinde, uygulama olayları düz. */
     const ozetYaz = () => {
       const satirlar = [];
       let boy = 0;
       for (let i = s.gecmis.length - 1; i >= 0 && satirlar.length < 12; i--) {
         const g = s.gecmis[i];
-        const satir = g.kim === "sef" ? `- Şef: "${g.metin}"` : `- ${g.metin}`;
+        const satir = g.kim === "rehber" ? `- Guide: "${g.metin}"` : `- ${g.metin}`;
         if (boy + satir.length > 1400) break;
         satirlar.unshift(satir);
         boy += satir.length + 1;
@@ -1839,23 +1509,25 @@ export class Oturum extends DurableObject {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
+    const dilde = o.dil !== "en" ? ` Speak ${DILLER[o.dil]}.` : "";
     const yanitIste = (metin) => {
       s.istekT = Date.now();
-      yukariGonder({ type: "response.create", response: { instructions: metin + (o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "") } });
+      yukariGonder({ type: "response.create", response: { instructions: metin + dilde } });
     };
+    /** Uygulamadan gelen bir bilgi: rehber bilir, yanıt istenmez. */
+    const bilgiVer = (metin) => yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[App] ${metin}` }] } });
+    const T = OKUMALAR[o.okuma];
+    const R = REHBERLER[o.rehber];
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
-      gonder({ type: "sofrato.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
-      const dilde = o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "";
-      const ilk = (tarif.id === "serbest"
-        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
-        : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
-      if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
-      else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu. Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
+      gonder({ type: "mantia.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
+      if (!o.devam) {
+        const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : T.ilk;
+        yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
+      } else if (o.uyandi) yanitIste(`The "${o.uyandi}" timer has ended. Tell the person in one sentence and carry on with the reading.`);
     };
 
-    // ---- Yukarı bağlantı (OpenRouter Realtime) ----
     // Bir oturumda sırayla birden çok yukarı bağlantı olabilir (arka plan yenilemesi). Yalnız etkin olan (yukari)
     // istemciyle konuşur; yedekteki yalnız hazır olduğunu, hatasını ve maliyetini bildirir.
     // openrouter.session.cost bağlantı başına birikimli: oturumun maliyeti bağlantıların son değerlerinin toplamı.
@@ -1911,9 +1583,9 @@ export class Oturum extends DurableObject {
         case "response.done": {
           s.yanitta = false;
           s.sonYanit = Date.now();
-          if (s.simdiki) gecmisEkle("sef", s.simdiki);
+          if (s.simdiki) gecmisEkle("rehber", s.simdiki);
           s.simdiki = "";
-          s.tur++;
+          s.yanit++;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           gonder({ type: "response.done", status: x.response && x.response.status });
@@ -1929,10 +1601,10 @@ export class Oturum extends DurableObject {
           s.sonKonusma = Date.now();
           break;
         case "response.output_audio_transcript.delta":
-          // Şefin sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
+          // Rehberin sözleri altyazı olarak.
           if (x.delta) {
             if (s.simdiki.length < 600) s.simdiki += String(x.delta);
-            gonder({ type: "sofrato.altyazi", d: String(x.delta).slice(0, 400) });
+            gonder({ type: "mantia.altyazi", d: String(x.delta).slice(0, 400) });
           }
           break;
         case "response.function_call_arguments.done": {
@@ -1940,39 +1612,71 @@ export class Oturum extends DurableObject {
           let arg = {};
           try { arg = JSON.parse(x.arguments || "{}"); } catch {}
           let cikti = { durum: "tamam" };
-          if (x.name === "adimi_tamamla") {
-            const yeni = o.adim + 1;
-            if (yeni >= tarif.adimlar.length) {
-              cikti = { durum: "tarif_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
-              o.adim = tarif.adimlar.length - 1;
-              gecmisEkle("uyg", "Bütün adımlar tamamlandı.");
-              gonder({ type: "sofrato.arac", ad: "tarif_bitti" });
-            } else {
-              o.adim = yeni;
-              cikti = { durum: "tamam", sıradaki: adimMetni(tarif, yeni) };
-              gecmisEkle("uyg", `${yeni + 1}. adıma geçildi: ${tarif.adimlar[yeni].baslik}`);
-              gonder({ type: "sofrato.arac", ad: "adim", n: yeni });
-            }
-          } else if (x.name === "ekrana_yaz") {
-            const metin = String(arg.metin || "").slice(0, 120);
-            gecmisEkle("uyg", `Ekrana yazıldı: "${metin}"`);
-            gonder({ type: "sofrato.arac", ad: "yaz", metin });
-            cikti = { durum: "gösterildi" };
-          } else if (x.name === "yakin_cekim_iste") {
-            gecmisEkle("uyg", "Şef yakından bakmak istedi.");
-            gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
-            cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
-          } else if (x.name === "zamanlayici_kur") {
-            const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));
-            const etiket = String(arg.etiket || "Zamanlayıcı").slice(0, 40);
-            const bekle = !!arg.bekle && dk >= 3;
-            s.zaman = (s.zaman || 0) + 1;
+          if (x.name === ARAC.yaz) {
+            const metin = tekSatir(arg.text, 120);
+            gecmisEkle("uyg", `Shown on screen: "${metin}"`);
+            gonder({ type: "mantia.arac", ad: "yaz", metin });
+            cikti = { durum: "shown" };
+          } else if (x.name === ARAC.yakin) {
+            gecmisEkle("uyg", "The guide asked for a close-up.");
+            gonder({ type: "mantia.arac", ad: "yakin", neden: tekSatir(arg.reason, 120) });
+            cikti = { durum: "requested", mesaj: "Ask the person to bring it closer; a sharp photo arrives in a few seconds. Wait briefly until it arrives." };
+          } else if (x.name === ARAC.zaman) {
+            const dk = Math.max(0.5, Math.min(30, Number(arg.minutes) || 0));
+            const etiket = tekSatir(arg.label, 40) || "Timer";
+            const bekle = !!arg.wait && dk >= 3;
             s.zamanlar.set(etiket, Date.now() + dk * 60000);
-            gecmisEkle("uyg", `"${etiket}" zamanlayıcısı ${dk} dk kuruldu${bekle ? "; şef süre dolana dek bekliyor" : ""}.`);
-            gonder({ type: "sofrato.arac", ad: "zamanlayici", sn: Math.round(dk * 60), etiket, bekle });
+            gecmisEkle("uyg", `Timer "${etiket}" set for ${dk} min${bekle ? "; the guide waits until it ends" : ""}.`);
+            gonder({ type: "mantia.arac", ad: "zamanlayici", sn: Math.round(dk * 60), etiket, bekle });
             cikti = bekle
-              ? { durum: "kuruldu", dakika: dk, bekle: true, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu ve süre dolunca onu çağıracağını tek cümleyle söyle, sonra sus. Uygulama seni bekletecek." }
-              : { durum: "kuruldu", dakika: dk, bekle: false, mesaj: "Kullanıcıya zamanlayıcıyı kurduğunu kısaca söyle." };
+              ? { durum: "set", minutes: dk, wait: true, mesaj: "Tell the person in one sentence that the timer is set and you'll be back when it ends, then stop talking. The app will pause you." }
+              : { durum: "set", minutes: dk, wait: false, mesaj: "Tell the person briefly that the timer is set." };
+          } else if (x.name === ARAC.sembol) {
+            const ad = tekSatir(arg.name, 40);
+            if (!ad) cikti = { durum: "invalid", mesaj: "Give the symbol a short name." };
+            else if (s.sembol >= 12) cikti = { durum: "full", mesaj: "Twelve symbols are already saved; don't save more." };
+            else {
+              s.sembol++;
+              const anlam = tekSatir(arg.meaning, 160);
+              gecmisEkle("uyg", `Symbol saved: ${ad}${anlam ? ` (${anlam})` : ""}.`);
+              gonder({ type: "mantia.arac", ad: "sembol", metin: ad, ...(anlam ? { anlam } : {}) });
+              cikti = { durum: "saved" };
+            }
+          } else if (x.name === ARAC.kart) {
+            const kart = String(arg.card || "").toLowerCase().trim().replace(/^the-/, "").replace(/\s+/g, "-");
+            if (!DESTE.has(kart)) cikti = { durum: "invalid", mesaj: "Unknown card id. Use ids like star, wheel-of-fortune, three-of-cups, knight-of-wands." };
+            else if (o.cekilen.length) cikti = { durum: "not_needed", mesaj: "The app drew the cards for this reading; just read them." };
+            else {
+              s.kart++;
+              const k = { kart, ters: !!arg.reversed, pozisyon: KONUM[arg.position] || "" };
+              o.kartlar = [...o.kartlar.filter((c) => c.kart !== kart), k].slice(-10);
+              gecmisEkle("uyg", `Card saved: ${kartYazisi(k)}.`);
+              gonder({ type: "mantia.arac", ad: "kart", kart, ters: k.ters, ...(k.pozisyon ? { pozisyon: k.pozisyon } : {}) });
+              cikti = { durum: "saved", card: kartAdi(kart) };
+            }
+          } else if (x.name === ARAC.cizgi) {
+            const deger = Number(arg.value);
+            if (![6, 7, 8, 9].includes(deger)) cikti = { durum: "invalid", mesaj: "A line is 6, 7, 8 or 9 (heads 3, tails 2)." };
+            else if (o.heksagram) cikti = { durum: "not_needed", mesaj: "The hexagram is already complete; just read it." };
+            else if (s.cizgi >= 6) cikti = { durum: "full", mesaj: "All six lines are saved. Wait for the app to send the hexagram; don't name it yourself." };
+            else {
+              s.cizgi++;
+              o.cizgiler += String(deger);
+              gecmisEkle("uyg", `Line ${s.cizgi} saved: ${deger}.`);
+              gonder({ type: "mantia.arac", ad: "cizgi", deger });
+              cikti = s.cizgi === 6
+                ? { durum: "saved", line: 6, mesaj: "All six lines are saved. The app is building the hexagram and will send it in a moment; don't name it yourself." }
+                : { durum: "saved", line: s.cizgi, mesaj: `Line ${s.cizgi} of 6 saved. Ask for throw ${s.cizgi + 1}.` };
+            }
+          } else if (x.name === ARAC.bitti) {
+            const ozet = kes(arg.summary, 1200);
+            if (ozet) {
+              s.ozet = true;
+              o.bitti = true;
+              gecmisEkle("uyg", "The reading was saved to the journal.");
+              gonder({ type: "mantia.arac", ad: "bitti", metin: ozet });
+            }
+            cikti = { durum: "saved", mesaj: "The reading is saved in the person's journal and the app shows it. Don't repeat the summary; answer any follow-up briefly." };
           }
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
           break;
@@ -1984,7 +1688,7 @@ export class Oturum extends DurableObject {
           const h = x.error || {};
           s.hata = `${h.code || ""} ${h.message || ""}`.slice(0, 300);
           kaydet(env, "model_hata", { kod: h.code, mesaj: h.message, param: h.param, oturum: o.id });
-          gonder({ type: "sofrato.hata", kod: h.code || "hata", tekrar: !!x.retryable });
+          gonder({ type: "mantia.hata", kod: h.code || "hata", tekrar: !!x.retryable });
           break;
         }
         default:
@@ -2000,14 +1704,14 @@ export class Oturum extends DurableObject {
       if (ws !== yukari || s.bitti) return;
       if (e) {
         kaydet(env, "yukari_kapandi", { kod: e.code, neden: e.reason, oturum: o.id, sure: Math.round((Date.now() - s.basla) / 1000), yenileme: s.yenileme });
-        bitir("yukari_kapandi", e.code === 1000 ? null : "Bağlantı koptu, yeniden bağlanıyorum.");
-      } else bitir("yukari_hata", "Bağlantı koptu, yeniden bağlanıyorum.");
+        bitir("yukari_kapandi", e.code === 1000 ? null : "The connection dropped. Reconnecting…");
+      } else bitir("yukari_hata", "The connection dropped. Reconnecting…");
     };
     const ustAc = async () => {
       let r;
       try {
         r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
-          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Sofrato" },
+          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Mantia" },
         });
       } catch (e) {
         r = { status: 0, err: String(e) };
@@ -2028,8 +1732,8 @@ export class Oturum extends DurableObject {
 
     // ---- Arka plan yenilemesi ----
     // Gemini Live her yanıtta bütün konuşma geçmişini yeniden sayar; oturum uzadıkça dakika maliyeti büyür. Her
-    // yenile_sn saniyede bir, sessiz bir anda yeni bir bağlantı kısa özet ve aynı adımla açılır, hazır olunca
-    // ses ve görüntü ona geçer, eski kapanır. Kullanıcı kopma duymaz; şef selamlamadan devam eder.
+    // yenile_sn saniyede bir, sessiz bir anda yeni bir bağlantı kısa özet ve aynı okumayla açılır, hazır olunca
+    // ses ve görüntü ona geçer, eski kapanır. Kullanıcı kopma duymaz; rehber selamlamadan devam eder.
     const sakin = () => {
       const t = Date.now();
       if (s.yanitta) return false;
@@ -2053,7 +1757,7 @@ export class Oturum extends DurableObject {
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
       const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(tarif, o.adim, true, ayar, { kisi: o.kisi, zaman: zamanYazisi(), ozet, yenileme: true, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef })));
+      yeni.send(JSON.stringify(oturumAyari(o, true, ayar, { zaman: zamanYazisi(), ozet, yenileme: true })));
       await new Promise((c) => {
         b.hazir = c;
         setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
@@ -2085,22 +1789,21 @@ export class Oturum extends DurableObject {
     if (!ilkUst.ws) {
       s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
       await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
-      return bitir("yukari_" + ilkUst.durum, "Şef şu an bağlanamıyor. Biraz sonra tekrar dene.");
+      return bitir("yukari_" + ilkUst.durum, "Your guide can't connect right now. Please try again in a moment.");
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
-    const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef };
-    yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
+    yukari.send(JSON.stringify(oturumAyari(o, o.devam, ayar, { uyandi: o.uyandi, zaman: o.zaman })));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
 
     // Süre ve kota
     const izinliSn = Math.min(izin.kalan_sn, ayar.oturum_max_sn);
     const kotaBiter = izin.kalan_sn <= ayar.oturum_max_sn;
-    if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "sofrato.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
+    if (izinliSn > 40) zamanlayicilar.push(setTimeout(() => gonder({ type: "mantia.uyari", kalan_sn: 30, kota: kotaBiter }), (izinliSn - 30) * 1000));
     zamanlayicilar.push(
       setTimeout(() => {
-        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "You've used this month's live minutes." : "Your free live minutes are used up.");
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );
@@ -2141,47 +1844,55 @@ export class Oturum extends DurableObject {
         case "yakin":
           if (typeof x.d === "string" && x.d.length < 600000) {
             s.yakin++;
-            gecmisEkle("uyg", "Kullanıcı yakından net bir fotoğraf gönderdi.");
+            gecmisEkle("uyg", "The person sent a sharp close-up photo.");
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            yanitIste(`Bu, tenceremin ya da tezgâhımın yakından çekilmiş net fotoğrafı. ${adimMetni(tarif, o.adim)} Buna göre kısaca değerlendir: kıvam, renk, kızarma ya da kesim doğru mu, bir sorun var mı? Emin değilsen söyle.`);
+            yanitIste(T.yakin);
           }
           break;
-        case "kontrol":
-          gecmisEkle("uyg", "Kullanıcı tencereye bakmanı istedi.");
-          yanitIste(`Tenceremize bak ve şu anki adıma göre kısaca değerlendir. ${adimMetni(tarif, o.adim)}`);
+        case "heksagram": {
+          // Uygulama altı çizgiden altıgramı kurdu (rehber altıgramı kendisi adlandırmaz).
+          const metin = tekSatir(x.metin, 200);
+          if (o.okuma !== "iching" || !/^Hexagram \d{1,2} /.test(metin)) break;
+          o.heksagram = metin;
+          s.cizgi = 6;
+          gecmisEkle("uyg", `The app built the hexagram: ${metin}.`);
+          yanitIste(`All six lines are in. The app built the hexagram: ${metin}. Read it now: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving. Never name a different hexagram.`);
           break;
-        case "adim": {
-          const n = Math.max(0, Math.min(tarif.adimlar.length - 1, parseInt(x.n, 10) || 0));
-          if (n === o.adim) break;
-          o.adim = n;
-          gecmisEkle("uyg", `Kullanıcı uygulamada ${n + 1}. adıma geçti.`);
-          yanitIste(`Uygulamada ${n + 1}. adıma geçtim. ${adimMetni(tarif, n)} Bu adımı kısaca anlat ve denememi iste.`);
+        }
+        case "cizgi_sil": {
+          // Kullanıcı yanlış kaydedilen son çizgiyi sildi.
+          const n = Math.max(0, Math.min(6, parseInt(x.n, 10) || 0));
+          s.cizgi = n;
+          o.cizgiler = o.cizgiler.slice(0, n);
+          o.heksagram = "";
+          gecmisEkle("uyg", `The person removed the last line; ${n} line${n === 1 ? "" : "s"} saved now.`);
+          yanitIste(`The person removed the last saved line, so ${n} line${n === 1 ? " is" : "s are"} saved now. Say "no problem" briefly and ask them to throw again for line ${n + 1}.`);
           break;
         }
         case "zaman_kur": {
-          // Kullanıcı uygulamadan zamanlayıcı kurdu: şef bilsin (bekleyecekse uygulama birazdan bağlantıyı kapatır).
+          // Kullanıcı uygulamadan zamanlayıcı kurdu: rehber bilsin (bekleyecekse uygulama birazdan bağlantıyı kapatır).
           const dk = Math.round((Number(x.sn) || 0) / 6) / 10;
-          const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
+          const etiket = tekSatir(x.etiket, 40) || "Timer";
           if (dk > 0) {
             s.zamanlar.set(etiket, Date.now() + Math.round(Number(x.sn)) * 1000);
-            gecmisEkle("uyg", `Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu.`);
-            yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı ${dk} dakikalık "${etiket}" zamanlayıcısını kurdu${x.bekle ? " ve seni süre dolana dek beklemeye aldı" : ""}.` }] } });
+            gecmisEkle("uyg", `The person set a ${dk} min "${etiket}" timer.`);
+            bilgiVer(`The person set a ${dk} minute "${etiket}" timer${x.bekle ? " and paused you until it ends" : ""}.`);
           }
           break;
         }
         case "zaman": {
-          const etiket = String(x.etiket || "Zamanlayıcı").slice(0, 40);
+          const etiket = tekSatir(x.etiket, 40) || "Timer";
           s.zamanlar.delete(etiket);
-          gecmisEkle("uyg", `"${etiket}" zamanlayıcısının süresi doldu.`);
-          yanitIste(`"${etiket}" zamanlayıcısının süresi doldu. Kullanıcıya hemen tek cümleyle haber ver ve kontrol et; gerekirse yakın çekim iste.`);
+          gecmisEkle("uyg", `The "${etiket}" timer ended.`);
+          yanitIste(`The "${etiket}" timer just ended. Tell the person in one sentence and carry on with the reading.`);
           break;
         }
         case "zaman_sil": {
-          const etiket = String(x.etiket || "").slice(0, 40);
+          const etiket = tekSatir(x.etiket, 40);
           if (etiket) {
             s.zamanlar.delete(etiket);
-            gecmisEkle("uyg", `Kullanıcı "${etiket}" zamanlayıcısını iptal etti.`);
-            yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Uygulama] Kullanıcı "${etiket}" zamanlayıcısını iptal etti.` }] } });
+            gecmisEkle("uyg", `The person cancelled the "${etiket}" timer.`);
+            bilgiVer(`The person cancelled the "${etiket}" timer.`);
           }
           break;
         }
@@ -2203,25 +1914,45 @@ function topla(hedef, k) {
   ekle("", k);
 }
 
-// ---------- öz test: sunucu içinden gerçek modelle kısa bir ders ----------
+// ---------- öz test: sunucu içinden gerçek modelle kısa bir okuma ----------
+// Yalnız yönetim kanalından: kayit'a tur='iste' {is:"oz_test", tur, rehber, dil, niyet, baglam, kare_url, metin, yakin}.
+// Gerçek bir okumanın oturum ayarını (rehber talimatı + araçlar) kurar, bir kare ve bir soru (ses ya da yazı) gönderir.
+function testOkumasi(istek) {
+  const heksagram = tekSatir(istek.heksagram, 200);
+  return {
+    okuma: okumaKodu(istek.tur),
+    rehber: rehberKodu(istek.rehber),
+    dil: dilKodu(istek.dil),
+    niyet: tekSatir(istek.niyet, 240),
+    baglam: kes(istek.baglam, 2400),
+    acilim: istek.acilim === "tek" ? "tek" : "uclu",
+    cekilen: kartlariOku(istek.cekilen),
+    kartlar: kartlariOku(istek.kartlar),
+    heksagram: /^Hexagram \d{1,2} /.test(heksagram) ? heksagram : "",
+    cizgiler: String(istek.cizgiler || "").replace(/[^6-9]/g, "").slice(0, 6),
+    semboller: tekSatir(istek.semboller, 400),
+    bitti: false,
+    uyandi: "",
+    zaman: "",
+  };
+}
+
 async function ozTest(env, istek) {
   const m = merkez(env);
   const anahtar = await m.anahtar();
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
   const ayar = await m.ayarlar();
   const model = istek.model || ayar.model;
-  const liste = await tarifler(env);
-  const tarif = liste.find((p) => p.id === (istek.tarif || "menemen")) || liste[0];
-  const adim = istek.adim || 0;
+  const o = testOkumasi(istek);
   const once = await m.anahtarDurumu();
   const t0 = Date.now();
-  const sonuc = { model, tarif: tarif.id, adim, olaylar: {}, ilkSesMs: null, sesBayt: 0, araclar: [], hatalar: [] };
+  const sonuc = { model, okuma: o.okuma, rehber: o.rehber, dil: o.dil, olaylar: {}, ilkSesMs: null, sesBayt: 0, araclar: [], hatalar: [] };
   // Test dosyaları depodan ya da (yalnız bu iki alan adından) imzalı bir adresten gelir.
   const izinli = (u) => typeof u === "string" && /^https:\/\/(openrouter\.ai|raw\.githubusercontent\.com)\//.test(u);
   const al = (u) => fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
   const [kare, soruHam] = await Promise.all([
-    istek.kare === false ? null : al(izinli(istek.kare_url) ? istek.kare_url : KAYNAK + "/test/" + (istek.kare || "kare.jpg")),
-    istek.soru === false ? null : al(izinli(istek.ses_url) ? istek.ses_url : KAYNAK + "/test/" + (istek.soru || "soru.pcm")),
+    istek.kare === false ? null : al(izinli(istek.kare_url) ? istek.kare_url : KAYNAK + "/deneme/girdi/" + (istek.kare || "fincan.jpg")),
+    istek.soru === false || !izinli(istek.ses_url) ? null : al(istek.ses_url),
   ]);
   const soru = soruHam ? pcm16k(soruHam, +istek.ses_hz || 16000) : null;
   sonuc.girdi = { kareBayt: kare ? kare.byteLength : 0, soruSn: soru ? +(soru.byteLength / 32000).toFixed(2) : 0 };
@@ -2231,7 +1962,7 @@ async function ozTest(env, istek) {
     for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
     return btoa(s);
   };
-  const r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(model)}`, { headers: { Upgrade: "websocket", Authorization: `Bearer ${anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Sofrato test" } });
+  const r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(model)}`, { headers: { Upgrade: "websocket", Authorization: `Bearer ${anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Mantia test" } });
   if (r.status !== 101) return { ok: false, durum: r.status, govde: (await r.text()).slice(0, 800) };
   const ws = r.webSocket;
   ws.accept();
@@ -2261,13 +1992,13 @@ async function ozTest(env, istek) {
       if (yanitSayisi >= hedefYanit) bittiCoz();
     } else if (x.type === "response.function_call_arguments.done") {
       sonuc.araclar.push({ ad: x.name, arg: x.arguments });
-      ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify({ durum: "tamam" }) } }));
+      ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify({ status: "ok" }) } }));
     } else if (x.type === "error") {
       sonuc.hatalar.push(x.error);
     }
   });
   const ozAyar = istek.ses ? { ...ayar, ses: String(istek.ses).slice(0, 40) } : ayar;
-  ws.send(JSON.stringify(oturumAyari(tarif, adim, true, ozAyar, { sef: sefKodu(istek.sef), dil: dilKodu(istek.dil) })));
+  ws.send(JSON.stringify(oturumAyari(o, false, ozAyar)));
   await new Promise((c) => setTimeout(c, 800));
   if (kare) ws.send(JSON.stringify({ type: "input_video_buffer.append", video: b64(kare) }));
   if (istek.yakin && kare) ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + b64(kare) }] } }));
@@ -2286,14 +2017,14 @@ async function ozTest(env, istek) {
     }
     sonuc.sorudanSonra = Date.now();
   } else {
-    // Yazılı soru kullanıcı mesajı olarak gider; şef talimatı (oturum ayarı) yerinde kalır.
-    ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: istek.metin || "Merhaba şefim, ilk adımı anlatır mısın?" }] } }));
+    // Yazılı soru kullanıcı mesajı olarak gider; rehber talimatı (oturum ayarı) yerinde kalır.
+    ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: istek.metin || "Hi, my cup is ready. What do you see?" }] } }));
     ws.send(JSON.stringify({ type: "response.create" }));
   }
   await Promise.race([bitti, new Promise((c) => setTimeout(c, istek.bekle || 25000))]);
   sonuc.sureMs = Date.now() - t0;
   try { ws.close(1000, "test"); } catch {}
-  // Şefin sesini yazıya çevir (yalnız test için). Modelin kendi altyazısı geldiyse ayrıca çevrilmez (istek.stt verilirse çevrilir).
+  // Rehberin sesini yazıya çevir (yalnız test için). Modelin kendi altyazısı geldiyse ayrıca çevrilmez (istek.stt verilirse çevrilir).
   if (sonuc.sesBayt > 0 && (!sonuc.altyazi || istek.stt)) {
     let toplam = 0;
     cikis.forEach((p) => (toplam += p.length));
@@ -2303,14 +2034,14 @@ async function ozTest(env, istek) {
     yazS(0, "RIFF"); dv.setUint32(4, 36 + toplam, true); yazS(8, "WAVE"); yazS(12, "fmt ");
     dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 24000, true);
     dv.setUint32(28, 48000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); yazS(36, "data"); dv.setUint32(40, toplam, true);
-    let o = 44;
-    cikis.forEach((p) => { wav.set(p, o); o += p.length; });
+    let p = 44;
+    cikis.forEach((c) => { wav.set(c, p); p += c.length; });
     sonuc.sesSn = +(toplam / 48000).toFixed(1);
     try {
       const st = await fetch(OR + "/v1/audio/transcriptions", {
         method: "POST",
         headers: { Authorization: `Bearer ${anahtar}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: istek.stt || "openai/whisper-large-v3", input_audio: { data: b64(wav.buffer), format: "wav" }, language: "tr" }),
+        body: JSON.stringify({ model: istek.stt || "openai/whisper-large-v3", input_audio: { data: b64(wav.buffer), format: "wav" }, language: o.dil.slice(0, 2) }),
       });
       const j = await st.json().catch(() => ({}));
       sonuc.yazi = j.text || JSON.stringify(j).slice(0, 300);
@@ -2327,10 +2058,10 @@ async function ozTest(env, istek) {
   return sonuc;
 }
 
-// ---------- Uzun pişirme denemesi (yalnız yönetim kanalından) ----------
+// ---------- Uzun okuma denemesi (yalnız yönetim kanalından) ----------
 // Gerçek oturum yolundan (Oturum DO, arka plan yenilemesi dahil) geçen tarayıcısız bir istemci. Kareler kare_ms'de bir,
 // mikrofon sesi 100 ms'lik parçalarla gerçek zamanlı akar; aralık_sn'de bir önceden seslendirilmiş bir soru sorulur.
-// Şefin sesi çalarken (kulaklıksız uygulama gibi) ses gönderilmez. Amaç: sık konuşmalı uzun bir pişirmede dakika
+// Rehberin sesi çalarken (kulaklıksız uygulama gibi) ses gönderilmez. Amaç: sık konuşmalı uzun bir okumada dakika
 // maliyetini ve yenilemenin etkisini ölçmek. Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
 async function uzunTest(env, istek) {
   const m = merkez(env);
@@ -2356,7 +2087,7 @@ async function uzunTest(env, istek) {
     if (ab) sorular.push(new Uint8Array(pcm16k(ab, Number(istek.ses_hz) || 24000)));
   }
   const sonuc = {
-    dk, aralik_sn: aralikMs / 1000, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model, tarif: istek.tarif || "menemen",
+    dk, aralik_sn: aralikMs / 1000, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model, okuma: okumaKodu(istek.tur), rehber: rehberKodu(istek.rehber),
     kareSayisi: kareler.length, soruSayisi: sorular.length, kare: 0, soru: 0, yakin: 0, yanit: 0, sesSn: 0, ilkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null,
   };
   if (!kareler.length || !sorular.length) return { ...sonuc, ok: false, neden: "girdi yok" };
@@ -2364,8 +2095,12 @@ async function uzunTest(env, istek) {
   const id = env.OTURUM.newUniqueId();
   const u = new URL(ALAN + "/api/canli");
   u.searchParams.set("cihaz", "oztest-" + rastgele(18).replace(/[^a-zA-Z0-9]/g, "x"));
-  u.searchParams.set("tarif", sonuc.tarif);
-  u.searchParams.set("adim", String(Math.max(0, Number(istek.adim) || 0)));
+  u.searchParams.set("tur", sonuc.okuma);
+  u.searchParams.set("rehber", sonuc.rehber);
+  u.searchParams.set("dil", dilKodu(istek.dil));
+  if (istek.niyet) u.searchParams.set("niyet", tekSatir(istek.niyet, 240));
+  if (istek.baglam) u.searchParams.set("baglam", kes(istek.baglam, 2400));
+  if (istek.cekilen) u.searchParams.set("cekilen", String(istek.cekilen));
   u.searchParams.set("platform", "oztest");
   u.searchParams.set("_ip", "oztest");
   u.searchParams.set("_id", id.toString());
@@ -2382,7 +2117,7 @@ async function uzunTest(env, istek) {
   const hazir = new Promise((c) => (hazirCoz = c));
   const kapandi = new Promise((c) => (kapandiCoz = c));
   let kareMs = Number(istek.kare_ms) || 0;
-  let calmaBitis = 0; // şefin sesi uygulamada bu ana kadar çalar (24 kHz PCM16)
+  let calmaBitis = 0; // rehberin sesi uygulamada bu ana kadar çalar (24 kHz PCM16)
   let sonYanitBitti = 0;
   let soruT = 0; // son sorunun bittiği an
   let ilkSesBekle = false;
@@ -2392,7 +2127,7 @@ async function uzunTest(env, istek) {
     try { x = JSON.parse(e.data); } catch { return; }
     sonuc.olaylar[x.type] = (sonuc.olaylar[x.type] || 0) + 1;
     const t = Date.now();
-    if (x.type === "sofrato.hazir") {
+    if (x.type === "mantia.hazir") {
       if (!kareMs) kareMs = Number(x.kare_ms) || 2500;
       hazirCoz(x);
     } else if (x.type === "response.output_audio.delta" && typeof x.delta === "string") {
@@ -2406,11 +2141,11 @@ async function uzunTest(env, istek) {
     } else if (x.type === "response.done") {
       sonuc.yanit++;
       sonYanitBitti = t;
-    } else if (x.type === "sofrato.arac") {
+    } else if (x.type === "mantia.arac") {
       sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
-      // Uygulama gibi: yakın çekim isteğine 3 sn geri sayımdan sonra net bir kare gider. Bekleme modu denenmez.
+      // Uygulama gibi: yakın çekim isteğine 3 sn geri sayımdan sonra net bir kare gider.
       if (x.ad === "yakin") setTimeout(() => { sonuc.yakin++; gonder({ type: "yakin", d: kareler[kareNo % kareler.length] }); }, 3000);
-    } else if (x.type === "sofrato.durdu") {
+    } else if (x.type === "mantia.durdu") {
       sonuc.durdu = { kod: x.kod, neden: x.neden || null, sn: Math.round((t - (sonuc.basla || t)) / 1000) };
     } else if (x.type === "error") {
       sonuc.hatalar.push(String(JSON.stringify(x.error || x)).slice(0, 200));
@@ -2442,7 +2177,7 @@ async function uzunTest(env, istek) {
         coz();
         return;
       }
-      if (t < calmaBitis) return; // şef konuşurken mikrofon gönderilmez
+      if (t < calmaBitis) return; // rehber konuşurken mikrofon gönderilmez
       if (!soru && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
         soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
         sonuc.soru++;
@@ -2464,7 +2199,7 @@ async function uzunTest(env, istek) {
   await Promise.race([kapandi, new Promise((c) => setTimeout(c, 10000))]);
   try { ws.close(1000, "test"); } catch {}
   await new Promise((c) => setTimeout(c, 8000)); // maliyet ve oturum kaydı otursun
-  const satir = await env.DB.prepare("SELECT sure_sn, kare, yakin, ses_sn, tur, kullanim, kapanis FROM oturum WHERE id = ?").bind(id.toString()).first().catch(() => null);
+  const satir = await env.DB.prepare("SELECT sure_sn, kare, yakin, ses_sn, yanit, kullanim, kapanis FROM oturum WHERE id = ?").bind(id.toString()).first().catch(() => null);
   let k = {};
   try { k = JSON.parse((satir && satir.kullanim) || "{}"); } catch {}
   const sonra = await m.anahtarDurumu();
@@ -2475,7 +2210,7 @@ async function uzunTest(env, istek) {
     oturum: id.toString(),
     kapanis: satir ? satir.kapanis : null,
     oturumSn: satir ? satir.sure_sn : null,
-    tur: satir ? satir.tur : null,
+    oturumYanit: satir ? satir.yanit : null,
     yenileme: k.yenileme || 0,
     maliyet: k.maliyet_son ?? null,
     anahtarFark: once.kullanim != null && sonra.kullanim != null ? +(sonra.kullanim - once.kullanim).toFixed(5) : null,
@@ -2522,167 +2257,70 @@ function pcm16k(ab, hz) {
   return c.buffer;
 }
 
-// ---------- çeviri: OpenRouter toplu istekleriyle (Batch API) çok dilli içerik ----------
-// Yalnız yönetim kanalından başlar: kayit'a tur='iste' {is:"ceviri", tur:"tarif"|"arayuz"|"malzeme", diller:[...]} yazılır.
-// Kaynaklar daldan (KAYNAK) okunur; sonuçlar ceviri_cikti tablosunda depodaki yoluyla durur. GitHub iş akışı
-// (sofrato-ceviri.yml) /ceviri/liste ve /ceviri/dosya'dan indirip dala yazar. Çeviri içeriği herkese açık katalog olduğu için
-// bu iki uç gizli değildir; yalnız okur.
-const DILLER = {
-  en: "English (US spelling)", de: "German", fr: "French (France)", es: "Spanish (neutral, friendly to Latin America and Spain)",
-  it: "Italian", pt: "Portuguese (Brazil)", nl: "Dutch", pl: "Polish", ro: "Romanian", ru: "Russian", uk: "Ukrainian",
-  ar: "Arabic (Modern Standard)", he: "Hebrew", hi: "Hindi", bn: "Bengali", ta: "Tamil", te: "Telugu", mr: "Marathi",
-  id: "Indonesian", ms: "Malay", th: "Thai", vi: "Vietnamese", ja: "Japanese", ko: "Korean", zh: "Chinese (Simplified)",
-  "zh-Hant": "Chinese (Traditional, Taiwan)", sv: "Swedish", da: "Danish", nb: "Norwegian Bokmål", fi: "Finnish", el: "Greek",
-  cs: "Czech", sk: "Slovak", hu: "Hungarian", hr: "Croatian", bg: "Bulgarian", sl: "Slovenian", ca: "Catalan", az: "Azerbaijani",
-  fil: "Filipino",
-};
+// ---------- çeviri: OpenRouter toplu istekleriyle (Batch API) arayüz dilleri ----------
+// Yalnız yönetim kanalından başlar: kayit'a tur='iste' {is:"ceviri", diller:[...]} yazılır. Kaynak, uygulamanın İngilizce
+// metinleri (uygulama/src/diller/kaynak.json, araclar/metinler.mjs üretir); daldan (KAYNAK) okunur. Sonuçlar ceviri_cikti
+// tablosunda depodaki yoluyla durur; GitHub iş akışı /ceviri/liste ve /ceviri/dosya'dan indirip dala yazar. Çeviriler
+// herkese açık arayüz metinleri olduğu için bu iki uç gizli değildir; yalnız okur.
 const CEVIRI_MODEL = "google/gemini-3.8-flash";
-const CEVIRI_ORTAK =
-  "Register: the warm, concise voice of a popular consumer cooking app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). " +
-  "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, times, temperatures, placeholders like {0} and line breaks exactly.";
-const CEVIRI_TALIMAT = {
-  tarif: (dil) =>
-    `You are a professional culinary translator localizing the Turkish cooking app Sofrato into ${dil}. ` +
-    'Input: {"metinler": {"<key>": "<Turkish text>"}}. Output: {"<key exactly as given>": "<translation>"} with EVERY key of the input and nothing else; keys are opaque ids, never translate or change them. ' +
-    "Key hints: ...|baslik = dish name or step title; ...|alt = short tagline; |m|n|ad = ingredient; |m|n|not = ingredient note; |a|n|anlatim = step instructions; |kontrol = self-check question; |hedef = goal of the step; |kurtarma = fix if it goes wrong; |guvenlik = safety note; |ekipman = equipment; raf|...|ad = recipe category name, raf|...|alt = its subtitle. " +
-    "Dish names: use the name cooks in the target market know; Turkish dishes without an equivalent (menemen, lahmacun, mantı, kısır, karnıyarık...) keep their Turkish name in the target script. " +
-    "Ingredients: the everyday grocery name in the target market (pul biber = Aleppo-style chili flakes, salça = tomato/pepper paste, kaşar = mild melting cheese...). " +
-    "Safety texts must stay exact. " + CEVIRI_ORTAK,
-  arayuz: (dil) =>
-    `You localize the user interface of the Turkish cooking app Sofrato into ${dil}. Input: {"metinler":[{"k":"<Turkish source>","n":"<optional note>"}]}. ` +
-    'Output: {"<Turkish source exactly as given>": <translation>} for every item. Keep UI strings about as short as the source; keep capitalization style (sentence case). ' +
-    "If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
-    '(English {"one":"{0} recipe","other":"{0} recipes"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
-    "Glossary: Sofrato stays Sofrato; plan names Şef = Chef, Baş Şef = Head Chef; levels Çırak / Kalfa / Usta = beginner / intermediate / master level cook titles (Apprentice / Cook / Master in English); " +
-    "'şef' in sentences is the live AI chef the user talks to. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = dessert spoon, çay kaşığı = teaspoon, " +
-    "diş = clove, dal = sprig, demet = bunch, avuç = handful, tutam = pinch, adet/tane = piece; give the short abbreviation people write in recipes when there is one (tbsp, tsp). " +
-    CEVIRI_ORTAK,
-  malzeme: (dil) =>
-    `You build the pantry vocabulary of a cooking app in ${dil}. Input: {"malzemeler":["<Turkish ingredient>", ...]}. ` +
-    'Output: {"<Turkish ingredient exactly as given>": {"ad": "<everyday singular name in the target language, lowercase unless the language capitalizes nouns>", "es": ["<up to 4 other names, plurals or spellings shoppers type>"]}} for every item. ' +
-    CEVIRI_ORTAK,
-};
-const CEVIRI_PARCA = { tarif: 3, arayuz: 120, malzeme: 150 };
+const CEVIRI_TALIMAT = (dil) =>
+  `You localize the user interface of Mantia, an astrology and live reading app (coffee cup, tea leaves, tarot, I Ching, birth charts), from English into ${dil}. ` +
+  'Input: {"metinler":[{"k":"<English source>","n":"<optional note>"}]}. Output: {"<English source exactly as given>": <translation>} for every item. ' +
+  "Keep UI strings about as short as the source and keep sentence case. If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
+  '(English {"one":"{0} reading","other":"{0} readings"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
+  "Glossary: Mantia, Plus, Pro, Mantia Plus and Mantia Pro stay as they are; Placidus stays as it is; the guide names Selene, Orion and Nova stay. Use the established astrology terms of the target language for signs, planets, houses, aspects (conjunction, trine, square...), Ascendant, Midheaven, retrograde, transit, nakshatra, dasha, BaZi, Day Master, Nine Star Ki and Life Path; tarot card names as published in that language; I Ching hexagram names in their usual translation. " +
+  "Register: the warm, calm voice of a popular consumer app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). Readings are for reflection and entertainment; never sound fearful or certain. " +
+  "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, placeholders like {0} and line breaks exactly.";
+const CEVIRI_PARCA = 120;
+const CEVIRI_GRUP = 40;
+const ceviriDilleri = (x) => (Array.isArray(x) && x.length ? x : Object.keys(DILLER)).filter((d) => d !== "en" && DILLER[d]);
 
-async function ceviriKaynak(tur) {
-  const al = async (yol) => {
-    const r = await fetch(KAYNAK + yol, { cf: { cacheTtl: 30, cacheEverything: true } });
-    if (!r.ok) throw new Error(yol + " alınamadı " + r.status);
-    return r.json();
-  };
-  if (tur === "tarif") return al("/web/tarifler.json");
-  if (tur === "arayuz") return al("/uygulama/src/diller/kaynak.json");
-  if (tur === "malzeme") return al("/web/diller/kaynak/malzemeler.json");
-  throw new Error("bilinmeyen tür " + tur);
+async function ceviriKaynak() {
+  const r = await fetch(KAYNAK + "/uygulama/src/diller/kaynak.json", { cf: { cacheTtl: 30, cacheEverything: true } });
+  if (!r.ok) throw new Error("kaynak.json alınamadı " + r.status);
+  return r.json();
 }
-
-// Tarifin çevrilecek alanları (birim, süre, miktar, etiket çevrilmez; uygulama onları kendi sözlüğüyle yazar).
-const TARIF_METIN = ["baslik", "alt"];
-// Yazı listeleri: aynı uzunlukta çevrilirse alınır.
-const LISTE_METIN = ["guvenlik", "ekipman"];
-const ADIM_METIN = ["baslik", "anlatim", "kontrol", "bak", "hedef", "kurtarma"];
-// Model iç içe yapıyı sık bozuyor (malzemeleri düz yazıya çeviriyor ya da null bırakıyor); bu yüzden her metin
-// "id|alan|sıra|alt" biçiminde tek düz anahtarla gider, geri gelince yerine konur.
-const dolu = (v) => typeof v === "string" && v.trim().length > 0;
-function tarifMetni(t) {
-  const x = {};
-  for (const k of TARIF_METIN) if (dolu(t[k])) x[`${t.id}|${k}`] = t[k];
-  for (const k of LISTE_METIN) if (Array.isArray(t[k])) t[k].forEach((v, i) => dolu(v) && (x[`${t.id}|${k}|${i}`] = v));
-  (t.malzemeler || []).forEach((m, i) => {
-    const ad = typeof m === "string" ? m : m.ad;
-    if (dolu(ad)) x[`${t.id}|m|${i}|ad`] = ad;
-    if (m && typeof m === "object" && dolu(m.not)) x[`${t.id}|m|${i}|not`] = m.not;
-  });
-  (t.adimlar || []).forEach((a, i) => ADIM_METIN.forEach((k) => dolu(a[k]) && (x[`${t.id}|a|${i}|${k}`] = a[k])));
-  return x;
+async function ceviriSozluk(dil) {
+  const r = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
+  return r.ok ? await r.json().catch(() => ({})) : {};
 }
-// Çeviri haritasından (düz anahtarlar) tarifi kurar. Anahtarların en az %90'ı geldiyse uygular (eksik kalan
-// birkaç metin Türkçe kalır ve listelenir); daha azsa tarif bütünüyle Türkçe kalır.
-function tarifUygula(t, c) {
-  const kaynak = tarifMetni(t);
-  const anahtarlar = Object.keys(kaynak);
-  const gelen = anahtarlar.filter((k) => dolu(c[k]));
-  if (!anahtarlar.length) return { tamam: true, eksik: [] };
-  if (gelen.length < anahtarlar.length * 0.9) return { tamam: false, eksik: anahtarlar };
-  const al = (k, v) => (dolu(c[k]) ? c[k] : v);
-  for (const k of TARIF_METIN) if (dolu(t[k])) t[k] = al(`${t.id}|${k}`, t[k]);
-  for (const k of LISTE_METIN) if (Array.isArray(t[k])) t[k] = t[k].map((v, i) => al(`${t.id}|${k}|${i}`, v));
-  t.malzemeler = (t.malzemeler || []).map((m, i) => {
-    const y = c[`${t.id}|m|${i}|ad`];
-    if (typeof m === "string") return dolu(y) ? { ad: y, ad_tr: m, olcekleme: false } : m;
-    const n = c[`${t.id}|m|${i}|not`];
-    return { ...m, ...(dolu(y) ? { ad: y, ad_tr: m.ad } : {}), ...(m.not && dolu(n) ? { not: n } : {}) };
-  });
-  t.adimlar = (t.adimlar || []).map((a, i) => {
-    const yeni = { ...a };
-    for (const k of ADIM_METIN) if (dolu(a[k])) yeni[k] = al(`${t.id}|a|${i}|${k}`, a[k]);
-    return yeni;
-  });
-  return { tamam: gelen.length === anahtarlar.length, eksik: anahtarlar.filter((k) => !dolu(c[k])) };
-}
-
-function ceviriParcalari(tur, kaynak) {
-  const n = CEVIRI_PARCA[tur];
+function ceviriParcalari(metinler) {
   const parcalar = [];
-  if (tur === "tarif") {
-    const raf = {};
-    for (const r of kaynak.raflar || []) {
-      if (dolu(r.ad)) raf[`raf|${r.id}|ad`] = r.ad;
-      if (dolu(r.alt)) raf[`raf|${r.id}|alt`] = r.alt;
-    }
-    parcalar.push({ metinler: raf });
-    const t = kaynak.tarifler || [];
-    for (let i = 0; i < t.length; i += n) parcalar.push({ metinler: Object.assign({}, ...t.slice(i, i + n).map(tarifMetni)) });
-  } else if (tur === "arayuz") {
-    const m = kaynak.metinler || [];
-    for (let i = 0; i < m.length; i += n) parcalar.push({ metinler: m.slice(i, i + n) });
-  } else {
-    const m = kaynak.malzemeler || [];
-    for (let i = 0; i < m.length; i += n) parcalar.push({ malzemeler: m.slice(i, i + n) });
-  }
+  for (let i = 0; i < metinler.length; i += CEVIRI_PARCA) parcalar.push({ metinler: metinler.slice(i, i + CEVIRI_PARCA) });
   return parcalar;
 }
-const ceviriGovde = (tur, dil, parca) => ({
+const ceviriGovde = (dil, parca) => ({
   messages: [
-    { role: "system", content: CEVIRI_TALIMAT[tur](DILLER[dil] || dil) },
+    { role: "system", content: CEVIRI_TALIMAT(DILLER[dil] || dil) },
     { role: "user", content: JSON.stringify(parca) },
   ],
   response_format: { type: "json_object" },
   reasoning: { effort: "low" },
-  // Toplu istekte OpenRouter tahmini max_tokens üzerinden yapar; tavan gerçek çıktının ~2 katı tutulur
-  // (3 tarifin en uzun dili ~7 bin jeton), yoksa anahtar sınırı yüzünden toplu istek reddedilir.
-  max_tokens: tur === "tarif" ? 10000 : 16000,
+  // Toplu istekte OpenRouter tahmini max_tokens üzerinden yapar; tavan gerçek çıktının ~2 katı tutulur.
+  max_tokens: 16000,
 });
-const orBaslik = (anahtar) => ({ Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" });
+const orBaslik = (anahtar) => ({ Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Mantia" });
 
-// Yeni toplu çeviri: türün her dili ve parçası için bir istek. Bir toplu istek en çok ~5 MB / 900 istek.
-// OpenRouter toplu isteğin tahmini maliyetini (max_tokens üzerinden) anahtarın sınırından düşer; aynı anahtar canlı
-// şefi de taşıdığı için büyük işler dil grupları hâlinde, biri bitince öteki gönderilir (ceviri_sira).
-const CEVIRI_GRUP = { tarif: 8, arayuz: 40, malzeme: 40 };
+// Yeni toplu çeviri: her dilin eksik metinleri parçalar hâlinde. Bir toplu istek en çok ~5 MB / 900 istek. OpenRouter toplu
+// isteğin tahmini maliyetini anahtarın sınırından düşer; aynı anahtar canlı okumayı da taşıdığı için büyük işler dil grupları
+// hâlinde, biri bitince öteki gönderilir (ceviri_sira).
 async function ceviriBaslat(env, istek) {
   const anahtar = await merkez(env).anahtar();
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
-  const tur = istek.tur;
-  const tumu = (Array.isArray(istek.diller) && istek.diller.length ? istek.diller : Object.keys(DILLER)).filter((d) => DILLER[d]);
-  const grupBoyu = Math.max(1, Number(istek.grup) || CEVIRI_GRUP[tur] || 40);
+  const tumu = ceviriDilleri(istek.diller);
+  const grupBoyu = Math.max(1, Number(istek.grup) || CEVIRI_GRUP);
   const diller = tumu.slice(0, grupBoyu);
   if (tumu.length > grupBoyu)
     await env.DB.prepare("INSERT INTO kayit (zaman, tur, veri) VALUES (?, 'ceviri_sira', ?)").bind(Date.now(), JSON.stringify({ ...istek, diller: tumu.slice(grupBoyu) })).run();
-  const kaynak = await ceviriKaynak(tur);
-  const parcalar = ceviriParcalari(tur, kaynak);
-  // Arayüzde yalnız hedef sözlükte eksik olanlar gider (artımlı).
+  const kaynak = await ceviriKaynak();
   const istekler = [];
   for (const dil of diller) {
-    let liste = parcalar;
-    if (tur === "arayuz" && !istek.hepsi) {
-      const r = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
-      const var_ = r.ok ? await r.json().catch(() => ({})) : {};
-      const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
-      liste = ceviriParcalari("arayuz", { metinler: eksik });
-    }
-    liste.forEach((p, i) => istekler.push({ custom_id: `${tur}|${dil}|${i}`, body: ceviriGovde(tur, dil, p) }));
+    // Yalnız hedef sözlükte eksik olanlar gider (artımlı); hepsi: true ise baştan.
+    const var_ = istek.hepsi ? {} : await ceviriSozluk(dil);
+    const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
+    ceviriParcalari(eksik).forEach((p, i) => istekler.push({ custom_id: `arayuz|${dil}|${i}`, body: ceviriGovde(dil, p) }));
   }
-  if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", tur, diller };
+  if (!istekler.length) return { ok: true, neden: "çevrilecek metin yok", diller };
   const sonuc = [];
   let grup = [];
   let boyut = 0;
@@ -2698,8 +2336,8 @@ async function ceviriBaslat(env, istek) {
       sonuc.push({ ok: false, durum: r.status, govde: JSON.stringify(j).slice(0, 600) });
     } else {
       const d = [...new Set(grup.map((x) => x.custom_id.split("|")[1]))];
-      await env.DB.prepare("INSERT OR REPLACE INTO ceviri_is (id, tur, diller, durum, zaman, istek) VALUES (?, ?, ?, ?, ?, ?)")
-        .bind(j.id, tur, d.join(","), j.status || "validating", Date.now(), grup.length).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO ceviri_is (id, tur, diller, durum, zaman, istek) VALUES (?, 'arayuz', ?, ?, ?, ?)")
+        .bind(j.id, d.join(","), j.status || "validating", Date.now(), grup.length).run();
       sonuc.push({ ok: true, id: j.id, istek: grup.length, diller: d.length });
     }
     grup = [];
@@ -2712,7 +2350,7 @@ async function ceviriBaslat(env, istek) {
     boyut += b;
   }
   await gonder();
-  return { ok: sonuc.every((s) => s.ok), tur, istek: istekler.length, toplu: sonuc };
+  return { ok: sonuc.every((s) => s.ok), istek: istekler.length, toplu: sonuc };
 }
 
 // Model yanıtından JSON (bazen ```json çitiyle gelir).
@@ -2738,7 +2376,7 @@ const yanitMetni = (govde) =>
 
 // Cron: bekleyen toplu istekleri yoklar; biteni indirir, parçaları saklar, dillerin dosyalarını kurar.
 async function ceviriTakip(env) {
-  const r = await env.DB.prepare("SELECT id, tur, diller FROM ceviri_is WHERE durum NOT IN ('bitti', 'failed', 'expired', 'cancelled') ORDER BY zaman LIMIT 1").all();
+  const r = await env.DB.prepare("SELECT id, diller FROM ceviri_is WHERE durum NOT IN ('bitti', 'failed', 'expired', 'cancelled') ORDER BY zaman LIMIT 1").all();
   const is = (r.results || [])[0];
   if (!is) {
     // Süren toplu istek yoksa sıradaki dil grubunu gönderir.
@@ -2783,81 +2421,58 @@ async function ceviriTakip(env) {
     imlec = sj.next_cursor || null;
     if (!imlec || !satirlar.length) break;
   }
-  const kur = await ceviriKur(env, is.tur, is.diller.split(","));
+  const kur = await ceviriKur(env, is.diller.split(","));
   await env.DB.prepare("UPDATE ceviri_is SET durum = 'bitti', bitis = ?, maliyet = ?, sayac = ? WHERE id = ?")
     .bind(Date.now(), j.usage?.cost ?? null, JSON.stringify({ alinan, hatali, eksik: kur.eksik.length }), is.id).run();
   return { id: is.id, durum: "bitti", alinan, hatali, maliyet: j.usage?.cost ?? null, eksik: kur.eksik.slice(0, 40) };
 }
 
-// Saklanan parçalardan dillerin dosyalarını kurar. Eksik ya da biçimi tutmayan parça Türkçe kalır ve listelenir.
-async function ceviriKur(env, tur, diller) {
-  const kaynak = await ceviriKaynak(tur);
+// Saklanan parçalardan dillerin sözlüklerini kurar (var olan sözlüğün üstüne). Eksik kalanlar İngilizce kalır ve listelenir.
+async function ceviriKur(env, diller) {
+  const kaynak = await ceviriKaynak();
+  const kume = new Set((kaynak.metinler || []).map((m) => m.k));
   const eksik = [];
-  for (const dil of diller) {
-    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`${tur}|${dil}|%`).all();
+  for (const dil of ceviriDilleri(diller)) {
+    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ?").bind(`arayuz|${dil}|%`).all();
     const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
-    let yol;
-    let veri;
-    if (tur === "tarif") {
-      const k = JSON.parse(JSON.stringify(kaynak));
-      // Eski biçimdeki (iç içe) parçalar yok sayılır: yalnız "a|b" biçimli anahtarlardaki yazılar alınır.
-      const c = {};
-      for (const p of parca.values()) for (const [a, v] of Object.entries(p || {})) if (a.includes("|") && dolu(v)) c[a] = v;
-      k.raflar = (k.raflar || []).map((x) => ({ ...x, ad: dolu(c[`raf|${x.id}|ad`]) ? c[`raf|${x.id}|ad`] : x.ad, alt: dolu(c[`raf|${x.id}|alt`]) ? c[`raf|${x.id}|alt`] : x.alt }));
-      if ((kaynak.raflar || []).some((x) => dolu(x.ad) && !dolu(c[`raf|${x.id}|ad`]))) eksik.push(`${dil}|raflar`);
-      k.tarifler.forEach((t) => {
-        const u = tarifUygula(t, c);
-        if (!u.tamam) eksik.push(`${dil}|${t.id}` + (u.eksik.length < 6 ? ":" + u.eksik.map((x) => x.split("|").slice(1).join(".")).join(",") : ""));
-      });
-      k.dil = dil;
-      yol = `web/diller/${dil}/tarifler.json`;
-      veri = k;
-    } else if (tur === "arayuz") {
-      const o = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
-      const sozluk = o.ok ? await o.json().catch(() => ({})) : {};
-      const kume = new Set((kaynak.metinler || []).map((m) => m.k));
-      for (const p of [...parca.keys()].sort((a, b) => a - b))
-        for (const [k, v] of Object.entries(parca.get(p) || {}))
-          if (kume.has(k) && (typeof v === "string" ? v.trim() : v && typeof v === "object" && typeof v.other === "string")) sozluk[k] = v;
-      for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
-      yol = `uygulama/src/diller/${dil}.json`;
-      veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
-    } else {
-      const sozluk = {};
-      for (const p of parca.values()) for (const [k, v] of Object.entries(p || {})) if (v && typeof v.ad === "string") sozluk[k] = { ad: v.ad, es: Array.isArray(v.es) ? v.es.filter((x) => typeof x === "string").slice(0, 4) : [] };
-      for (const m of kaynak.malzemeler || []) if (!sozluk[m]) eksik.push(`${dil}|${m}`);
-      yol = `web/diller/${dil}/malzemeler.json`;
-      veri = sozluk;
-    }
-    await env.DB.prepare("INSERT OR REPLACE INTO ceviri_cikti (yol, veri, zaman) VALUES (?, ?, ?)").bind(yol, JSON.stringify(veri, null, 1), Date.now()).run();
+    const sozluk = await ceviriSozluk(dil);
+    for (const p of [...parca.keys()].sort((a, b) => a - b))
+      for (const [k, v] of Object.entries(parca.get(p) || {}))
+        if (kume.has(k) && (typeof v === "string" ? v.trim() : v && typeof v === "object" && typeof v.other === "string")) sozluk[k] = v;
+    for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
+    const veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
+    await env.DB.prepare("INSERT OR REPLACE INTO ceviri_cikti (yol, veri, zaman) VALUES (?, ?, ?)").bind(`uygulama/src/diller/${dil}.json`, JSON.stringify(veri, null, 1), Date.now()).run();
   }
   return { eksik };
 }
 
-// Tek parçayı toplu istek beklemeden yeniden çevirir (eksik kalanlar için), sonra o dilin dosyasını yeniden kurar.
+// Tek parçayı toplu istek beklemeden yeniden çevirir (eksik kalanlar için), sonra o dilin sözlüğünü yeniden kurar.
 async function ceviriTekrar(env, istek) {
   const anahtar = await merkez(env).anahtar();
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
-  const { tur, dil } = istek;
-  const kaynak = await ceviriKaynak(tur);
-  const parcalar = ceviriParcalari(tur, kaynak);
-  const sira = Array.isArray(istek.parcalar) ? istek.parcalar : [istek.parca];
+  const dil = istek.dil;
+  if (!DILLER[dil] || dil === "en") return { ok: false, neden: "dil" };
+  const kaynak = await ceviriKaynak();
+  const var_ = istek.hepsi ? {} : await ceviriSozluk(dil);
+  const parcalar = ceviriParcalari((kaynak.metinler || []).filter((m) => !(m.k in var_)));
+  const sira = Array.isArray(istek.parcalar) ? istek.parcalar : parcalar.map((_, i) => i);
   const sonuc = [];
   await Promise.all(
-    sira.map(async (i) => {
+    sira.filter((i) => parcalar[i]).map(async (i) => {
       const r = await fetch(`${OR}/v1/chat/completions`, {
         method: "POST",
         headers: orBaslik(anahtar),
-        body: JSON.stringify({ model: istek.model || CEVIRI_MODEL, ...ceviriGovde(tur, dil, parcalar[i]) }),
+        body: JSON.stringify({ model: istek.model || CEVIRI_MODEL, ...ceviriGovde(dil, parcalar[i]) }),
       });
       const j = await r.json().catch(() => ({}));
       const icerik = jsonAyikla(yanitMetni(j));
-      if (icerik) await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(`${tur}|${dil}|${i}`, JSON.stringify(icerik), Date.now()).run();
+      // Artımlı çeviride parça numaraları her seferinde yeniden sayılır: tekrar parçaları ayrı anahtarla saklanır.
+      if (icerik) await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(`arayuz|${dil}|${1000 + i}`, JSON.stringify(icerik), Date.now()).run();
       sonuc.push({ parca: i, ok: !!icerik, maliyet: j.usage?.cost ?? null });
     })
   );
-  const kur = await ceviriKur(env, tur, [dil]);
-  return { ok: true, tur, dil, sonuc, eksik: kur.eksik.slice(0, 40) };
+  const kur = await ceviriKur(env, [dil]);
+  return { ok: true, dil, sonuc, eksik: kur.eksik.slice(0, 40) };
 }
 
 async function ceviriUclari(env, yol, url) {
@@ -2878,12 +2493,14 @@ async function ceviriUclari(env, yol, url) {
 }
 
 // ---------- yönetim ----------
+// Yönetim sayfası Mirac için Türkçe; saatler UTC. Kod (YONETIM_KODU) gizli değerdir, sayfa adresinde taşınır.
+const utcSaat = (ms) => new Date(ms).toISOString().slice(5, 16).replace("T", " ");
 async function yonetim(req, env, url, ctx) {
   const yol = url.pathname;
   if (yol === "/yonetim/donus" || yol.startsWith("/yonetim/donus/")) {
     const durum = yol.split("/")[3] || url.searchParams.get("state") || "";
     const sonuc = await merkez(env).pkceBitir(url.searchParams.get("code") || "", durum);
-    return sayfa(sonuc.ok ? "OpenRouter bağlandı ✓" : "Bağlanamadı", sonuc.ok ? "<p>Canlı şef artık çalışıyor. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
+    return sayfa(sonuc.ok ? "OpenRouter bağlandı" : "Bağlanamadı", sonuc.ok ? "<p>Canlı okuma artık çalışıyor. Bu sekmeyi kapatabilirsin.</p>" : `<p>${kacis(sonuc.neden)}</p>`);
   }
   const kod = url.searchParams.get("kod") || "";
   if (!env.YONETIM_KODU || kod !== env.YONETIM_KODU) return new Response("Yetki yok", { status: 403 });
@@ -2899,11 +2516,11 @@ async function yonetim(req, env, url, ctx) {
   }
   if (yol === "/yonetim/harcama" && req.method === "POST") {
     const f = Object.fromEntries(await req.formData());
-    const tl = Number(String(f.tl || "0").replace(",", "."));
+    const usd = Number(String(f.usd || "0").replace(",", "."));
     const kurulum = f.kurulum === undefined || f.kurulum === "" ? null : Math.round(Number(f.kurulum));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(f.gun || "") && KANAL_AD[f.kanal] && tl >= 0 && tl < 1e7 && (kurulum === null || (kurulum >= 0 && kurulum < 1e7))) {
-      await env.DB.prepare("INSERT INTO harcama (gun, kanal, tl, kurulum) VALUES (?, ?, ?, ?) ON CONFLICT(gun, kanal) DO UPDATE SET tl = excluded.tl, kurulum = excluded.kurulum")
-        .bind(f.gun, f.kanal, tl, kurulum).run();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(f.gun || "") && KANAL_AD[f.kanal] && usd >= 0 && usd < 1e7 && (kurulum === null || (kurulum >= 0 && kurulum < 1e7))) {
+      await env.DB.prepare("INSERT INTO harcama (gun, kanal, usd, kurulum) VALUES (?, ?, ?, ?) ON CONFLICT(gun, kanal) DO UPDATE SET usd = excluded.usd, kurulum = excluded.kurulum")
+        .bind(f.gun, f.kanal, usd, kurulum).run();
     }
     return Response.redirect(`${ALAN}/yonetim?kod=${encodeURIComponent(kod)}#monitor`, 303);
   }
@@ -2911,7 +2528,7 @@ async function yonetim(req, env, url, ctx) {
   if (yol === "/yonetim/test") {
     const q = Object.fromEntries(url.searchParams);
     delete q.kod;
-    const s = await ozTest(env, { ...q, adim: +q.adim || 0, yanit: +q.yanit || 1, yakin: q.yakin === "1", kare: q.kare === "yok" ? false : q.kare, soru: q.soru === "yok" ? false : q.soru });
+    const s = await ozTest(env, { ...q, yanit: +q.yanit || 1, yakin: q.yakin === "1", kare: q.kare === "yok" ? false : q.kare, soru: q.soru === "yok" ? false : q.soru });
     await kaydet(env, "oz_test", s);
     return json(s);
   }
@@ -2920,7 +2537,7 @@ async function yonetim(req, env, url, ctx) {
     m.anahtarDurumu(),
     ayar0,
     env.DB.prepare("SELECT sn, oturum FROM gunluk WHERE gun = ?").bind(gun()).first(),
-    env.DB.prepare("SELECT id, cihaz, tarif, adim, model, basla, sure_sn, kare, yakin, tur, kapanis, platform FROM oturum ORDER BY basla DESC LIMIT 30").all(),
+    env.DB.prepare("SELECT id, cihaz, okuma, rehber, model, basla, sure_sn, kare, yakin, yanit, kapanis, platform, ulke FROM oturum ORDER BY basla DESC LIMIT 30").all(),
     env.DB.prepare("SELECT zaman, veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 20").all(),
     monitorVerisi(env, ayar0).catch((e) => ({ hata: String(e) })),
   ]);
@@ -2929,32 +2546,42 @@ async function yonetim(req, env, url, ctx) {
       let v = {};
       try { v = JSON.parse(k.veri); } catch {}
       const notlar = (v.notlar || []).map((n) => kacis(n.metin)).join("<br>");
-      return `<tr><td>${new Date(k.zaman + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ")}</td><td>${kacis(v.neden)}</td><td>${kacis(v.not)}</td><td>${kacis(v.tarif || "")} ${v.adim != null ? v.adim + 1 : ""}</td><td>${notlar}</td></tr>`;
+      const okuma = v.oturum ? `${kacis(v.oturum.okuma)} / ${kacis(v.oturum.rehber)}` : kacis(v.tur || "");
+      return `<tr><td>${utcSaat(k.zaman)}</td><td>${kacis(v.neden)}</td><td>${kacis(v.not)}</td><td>${okuma}${v.okuma_suruyor ? " (sürerken)" : ""}</td><td>${notlar}</td></tr>`;
     })
     .join("");
   const satirlar = (son.results || [])
-    .map((o) => `<tr><td>${new Date(o.basla + 3 * 3600e3).toISOString().slice(5, 16).replace("T", " ")}</td><td>${kacis(o.cihaz).slice(0, 8)}</td><td>${kacis(o.tarif)}</td><td>${o.adim + 1}</td><td>${Math.round(o.sure_sn / 6) / 10} dk</td><td>${o.kare}/${o.yakin}</td><td>${o.tur}</td><td>${kacis(o.kapanis || "açık")}</td><td>${kacis(o.platform)}</td></tr>`)
+    .map((o) => `<tr><td>${utcSaat(o.basla)}</td><td>${kacis(o.cihaz).slice(0, 8)}</td><td>${kacis(o.okuma)}</td><td>${kacis(o.rehber)}</td><td>${Math.round(o.sure_sn / 6) / 10} dk</td><td>${o.kare}/${o.yakin}</td><td>${o.yanit}</td><td>${kacis(o.kapanis || "açık")}</td><td>${kacis(o.platform)}</td><td>${kacis(o.ulke || "")}</td></tr>`)
     .join("");
   const alan = (k, etiket) => `<label>${etiket}<input name="${k}" value="${kacis(ayar[k])}"></label>`;
   return sayfa(
-    "Sofrato yönetim",
+    "Mantia yönetim",
     `<h2>OpenRouter</h2>
-<p>${a.bagli ? `Bağlı ✓ (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
+<p>${a.bagli ? `Bağlı (${kacis(a.kaynak)}, etiket: ${kacis(a.etiket)}). Harcanan: ${a.kullanim ?? "?"} USD, bugün: ${a.gunluk ?? "?"} USD, limit: ${a.limit ?? "yok"}, kalan: ${a.kalan ?? "?"}` : "Bağlı değil."}</p>
 <p><a class="dugme" href="/yonetim/bagla?kod=${encodeURIComponent(kod)}">${a.bagli ? "Anahtarı yenile" : "OpenRouter'ı bağla"}</a></p>
-<h2>Bugün</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı ders, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
+<h2>Bugün (UTC)</h2><p>${Math.round((bugun?.sn || 0) / 60)} dk canlı okuma, ${bugun?.oturum || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+<h3>Canlı okuma</h3>
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan, herkes (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
+<h3>Abonelik ve mağaza</h3>
+${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}
+<h3>Davet</h3>
+${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce okuyacağı süre (sn)")}${alan("davet_gun", "Davet kodu ilk okumadan sonra kaç gün girilebilir")}
+<h3>Yazılı yorumlar</h3>
+${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
+<h3>Bölgeler ve anahtar</h3>
+${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}
 <button>Kaydet</button></form>
-<h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
-<h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
+<h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Okuma</th><th>Rehberin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
+<h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Okuma</th><th>Rehber</th><th>Süre</th><th>Kare/yakın</th><th>Yanıt</th><th>Kapanış</th><th>Platform</th><th>Ülke</th></tr>${satirlar}</table>`
   );
 }
 
 // ---------- gelir monitörü ----------
-// Reklam harcamasına karşı kurulum, derse başlama, abone ve gelir. Kurulum ve harcama yönetimden girilir
-// (mağaza ve reklam panellerindeki sayılar); ders, dakika ve yapay zekâ maliyeti ders kayıtlarından gelir.
+// Reklam harcamasına karşı kurulum, okumaya başlama, abone ve gelir (USD). Kurulum ve harcama yönetimden girilir
+// (mağaza ve reklam panellerindeki sayılar); okuma, dakika ve yapay zekâ maliyeti kayıtlardan gelir. Günler UTC.
 const KANAL_AD = {
   meta: "Meta",
   google: "Google",
@@ -2976,34 +2603,36 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
   const gunler = [];
   for (let i = gunSay - 1; i >= 0; i--) gunler.push(gun(Date.now() - i * 86400e3));
   const basGun = gunler[0];
-  const basMs = Date.parse(basGun + "T00:00:00Z") - 3 * 3600e3; // Türkiye gece yarısı
+  const basMs = Date.parse(basGun + "T00:00:00Z");
   const q = (sql, ...p) => env.DB.prepare(sql).bind(...p).all().then((r) => r.results || []);
-  const TRG = (k) => `strftime('%Y-%m-%d', ${k} / 1000 + 10800, 'unixepoch')`;
-  const [baslayan, ders, odeme, harcama, aktif] = await Promise.all([
-    q(`SELECT ${TRG("ilk")} AS g, COUNT(*) AS n FROM cihaz WHERE ilk >= ? GROUP BY g`, basMs),
+  const G = (k) => `strftime('%Y-%m-%d', ${k} / 1000, 'unixepoch')`;
+  const [baslayan, okuma, odeme, harcama, aktif, metin] = await Promise.all([
+    q(`SELECT ${G("ilk")} AS g, COUNT(*) AS n FROM cihaz WHERE ilk >= ? GROUP BY g`, basMs),
     q(
-      `SELECT ${TRG("o.basla")} AS g, COUNT(*) AS oturum, COUNT(DISTINCT o.cihaz) AS cihaz, COALESCE(SUM(o.sure_sn), 0) AS sn,
+      `SELECT ${G("o.basla")} AS g, COUNT(*) AS oturum, COUNT(DISTINCT o.cihaz) AS cihaz, COALESCE(SUM(o.sure_sn), 0) AS sn,
         COALESCE(SUM(json_extract(o.kullanim, '$.maliyet_son')), 0) AS usd,
         COALESCE(SUM(CASE WHEN json_extract(o.kullanim, '$.maliyet_son') IS NOT NULL THEN o.sure_sn END), 0) AS sn_olculen,
         COALESCE(SUM(CASE WHEN COALESCE(c.plan, 'ucretsiz') = 'ucretsiz' THEN json_extract(o.kullanim, '$.maliyet_son') END), 0) AS usd_ucretsiz,
         COUNT(DISTINCT CASE WHEN o.kapanis = 'kota' THEN o.cihaz END) AS kota
-      FROM oturum o LEFT JOIN cihaz c ON c.id = o.cihaz WHERE o.basla >= ? GROUP BY g`,
+      FROM oturum o LEFT JOIN cihaz c ON c.id = o.cihaz WHERE o.basla >= ? AND o.platform != 'oztest' GROUP BY g`,
       basMs
     ),
     q(
-      `SELECT ${TRG("zaman")} AS g, SUM(tur = 'INITIAL_PURCHASE') AS yeni,
-        COALESCE(SUM(CASE WHEN (tur IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') OR (tur = 'CANCELLATION' AND fiyat < 0)) AND para = 'TRY' THEN fiyat END), 0) AS tl
+      `SELECT ${G("zaman")} AS g, SUM(tur = 'INITIAL_PURCHASE') AS yeni,
+        COALESCE(SUM(CASE WHEN tur IN ('INITIAL_PURCHASE', 'RENEWAL', 'NON_RENEWING_PURCHASE') OR (tur = 'CANCELLATION' AND fiyat_usd < 0) THEN fiyat_usd END), 0) AS usd
       FROM odeme WHERE zaman >= ? AND COALESCE(ortam, 'PRODUCTION') = 'PRODUCTION' GROUP BY g`,
       basMs
     ),
     q(
-      `SELECT gun AS g, COALESCE(SUM(CASE WHEN kanal NOT LIKE 'magaza_%' THEN tl END), 0) AS tl,
+      `SELECT gun AS g, COALESCE(SUM(CASE WHEN kanal NOT LIKE 'magaza_%' THEN usd END), 0) AS usd,
         SUM(CASE WHEN kanal LIKE 'magaza_%' THEN kurulum END) AS kurulum,
         SUM(CASE WHEN kanal NOT LIKE 'magaza_%' THEN kurulum END) AS reklam_kurulum
       FROM harcama WHERE gun >= ? GROUP BY gun`,
       basGun
     ),
-    q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('sef', 'bassef') AND plan_bitis > ? GROUP BY plan", Date.now()),
+    q("SELECT plan, COUNT(*) AS n FROM cihaz WHERE plan IN ('plus', 'pro') AND plan_bitis > ? GROUP BY plan", Date.now()),
+    // Yazılı yorumların (günlük burç, kişisel yorum, uyum) maliyeti kayıtlardan.
+    q(`SELECT ${G("zaman")} AS g, COALESCE(SUM(json_extract(veri, '$.maliyet')), 0) AS usd, SUM(tur = 'yorum') AS yorum FROM kayit WHERE tur IN ('gunluk', 'yorum') AND zaman >= ? GROUP BY g`, basMs),
   ]);
   const davetler = await env.DB.prepare(
     "SELECT COALESCE(SUM(durum = 'verildi'), 0) AS verildi, COALESCE(SUM(durum = 'bekliyor'), 0) AS bekliyor, COALESCE(SUM(CASE WHEN durum = 'verildi' THEN odul END), 0) AS edene_sn, COUNT(DISTINCT eden) AS eden FROM davet WHERE zaman >= ?"
@@ -3014,65 +2643,69 @@ async function monitorVerisi(env, ayar, gunSay = 14) {
     FROM tiklama WHERE gun >= ? AND kod NOT LIKE 'test%' GROUP BY kod ORDER BY toplam DESC LIMIT 30`,
     basGun
   ).catch(() => []);
-  // Ek dakika paketleri: dönemde satılan (üretim) ve kullanılmayı bekleyen toplam süre.
+  // Dakika paketleri: dönemde satılan (üretim) ve kullanılmayı bekleyen toplam süre.
   const paket = await env.DB.prepare(
     "SELECT COUNT(*) AS adet, COALESCE(SUM(CASE WHEN zaman >= ? THEN 1 END), 0) AS donem, COALESCE(SUM(sn - harcanan), 0) AS bekleyen_sn FROM paket WHERE COALESCE(ortam, 'PRODUCTION') = 'PRODUCTION' AND (bitis IS NULL OR bitis > ?)"
   ).bind(basMs, Date.now()).first().catch(() => null);
   const bul = (liste, g) => liste.find((r) => r.g === g) || {};
   const satirlar = gunler.map((g) => {
-    const b = bul(baslayan, g), d = bul(ders, g), o = bul(odeme, g), h = bul(harcama, g);
+    const b = bul(baslayan, g), d = bul(okuma, g), o = bul(odeme, g), h = bul(harcama, g), t = bul(metin, g);
     return {
       gun: g,
       kurulum: h.kurulum ?? null,
       reklam_kurulum: h.reklam_kurulum ?? null,
       baslayan: b.n || 0,
-      ders_cihaz: d.cihaz || 0,
+      okuyan: d.cihaz || 0,
       oturum: d.oturum || 0,
       sn: d.sn || 0,
       sn_olculen: d.sn_olculen || 0,
       ai_usd: d.usd || 0,
       ai_usd_ucretsiz: d.usd_ucretsiz || 0,
+      metin_usd: t.usd || 0,
+      yorum: t.yorum || 0,
       kota: d.kota || 0,
       abone: o.yeni || 0,
-      gelir_tl: o.tl || 0,
-      harcama_tl: h.tl || 0,
+      gelir_usd: o.usd || 0,
+      harcama_usd: h.usd || 0,
     };
   });
-  const aktifAbone = { şef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "sef").n || 0, bassef: bul(aktif.map((r) => ({ ...r, g: r.plan })), "bassef").n || 0 };
-  return { ayar: { abone_katki_tl: ayar.abone_katki_tl, usd_tl: ayar.usd_tl, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
+  const aktifAbone = { plus: bul(aktif.map((r) => ({ ...r, g: r.plan })), "plus").n || 0, pro: bul(aktif.map((r) => ({ ...r, g: r.plan })), "pro").n || 0 };
+  return { ayar: { abone_katki_usd: ayar.abone_katki_usd, davet_sn: ayar.davet_sn }, aktif_abone: aktifAbone, paket, davet: davetler, gunler: satirlar, tiklama, son7: ozetle(satirlar.slice(-7), ayar), son14: ozetle(satirlar, ayar) };
 }
 
 function ozetle(satirlar, ayar) {
   const t = (k) => satirlar.reduce((s, r) => s + (r[k] || 0), 0);
   const kurulumVar = satirlar.some((r) => r.kurulum != null);
   const kur = kurulumVar ? t("kurulum") : null;
-  const basl = t("baslayan"), abone = t("abone"), harc = t("harcama_tl"), usd = t("ai_usd"), snO = t("sn_olculen");
-  const ucretsizTl = t("ai_usd_ucretsiz") * ayar.usd_tl;
-  const katki = ayar.abone_katki_tl;
+  const basl = t("baslayan"), abone = t("abone"), harc = t("harcama_usd"), usd = t("ai_usd"), snO = t("sn_olculen");
+  const ucretsiz = t("ai_usd_ucretsiz");
+  const katki = Number(ayar.abone_katki_usd) || 0;
   const r = {
     kurulum: kur,
     baslayan: basl,
     abone,
-    harcama_tl: harc,
-    gelir_tl: t("gelir_tl"),
+    harcama_usd: harc,
+    gelir_usd: t("gelir_usd"),
     dk: t("sn") / 60,
     ai_usd: usd,
     ai_usd_dk: snO ? usd / (snO / 60) : null,
-    ucretsiz_ders_tl: ucretsizTl,
+    metin_usd: t("metin_usd"),
+    yorum: t("yorum"),
+    ucretsiz_okuma_usd: ucretsiz,
     baslama_orani: kur ? basl / kur : null,
     abone_orani: kur ? abone / kur : null,
-    kurulum_basi_tl: kur && harc ? harc / kur : null,
-    abone_basi_tl: abone ? (harc + ucretsizTl) / abone : null,
-    katki_tl: katki,
+    kurulum_basi_usd: kur && harc ? harc / kur : null,
+    abone_basi_usd: abone ? (harc + ucretsiz) / abone : null,
+    katki_usd: katki,
   };
-  r.basabas_kurulum_tl = r.abone_orani != null ? r.abone_orani * katki - ucretsizTl / kur : null;
+  r.basabas_kurulum_usd = r.abone_orani != null ? r.abone_orani * katki - ucretsiz / kur : null;
   r.durum = !harc
     ? "Reklam harcaması yok"
     : !abone
       ? "Henüz abone yok"
-      : r.abone_basi_tl < katki
+      : r.abone_basi_usd < katki
         ? "Büyüt: bir abonenin maliyeti net katkısının altında"
-        : r.abone_basi_tl < 2 * katki
+        : r.abone_basi_usd < 2 * katki
           ? "Düzelt: maliyet katkının 1-2 katı (görsel ve hedefleme)"
           : "Durdur: maliyet katkının 2 katından fazla";
   return r;
@@ -3085,38 +2718,39 @@ function monitorHtml(mon, kod) {
   const ozet = [
     satir("Durum", (s) => kacis(s.durum)),
     satir("Mağaza kurulumu", (s) => sayiYaz(s.kurulum)),
-    satir("Şefle pişirmeye başlayan yeni cihaz", (s) => `${sayiYaz(s.baslayan)} (${yuzdeYaz(s.baslama_orani)})`),
+    satir("Canlı okumaya başlayan yeni cihaz", (s) => `${sayiYaz(s.baslayan)} (${yuzdeYaz(s.baslama_orani)})`),
     satir("Yeni abone", (s) => `${sayiYaz(s.abone)} (${yuzdeYaz(s.abone_orani)})`),
-    satir("Reklam harcaması", (s) => sayiYaz(s.harcama_tl) + " TL"),
-    satir("Kurulum başına maliyet", (s) => sayiYaz(s.kurulum_basi_tl, 1) + " TL"),
-    satir("Abone başına maliyet (reklam + ücretsiz pişirme)", (s) => sayiYaz(s.abone_basi_tl) + " TL"),
-    satir("Abonenin net katkısı (ayar)", (s) => sayiYaz(s.katki_tl) + " TL"),
-    satir("Başa baş kurulum maliyeti (bu abone oranıyla)", (s) => sayiYaz(s.basabas_kurulum_tl, 1) + " TL"),
-    satir("Gelir (brüt)", (s) => sayiYaz(s.gelir_tl) + " TL"),
-    satir("Canlı şef", (s) => sayiYaz(s.dk) + " dk"),
-    satir("Yapay zekâ maliyeti", (s) => `${sayiYaz(s.ai_usd, 2)} $ (${sayiYaz(s.ai_usd_dk, 3)} $/dk)`),
-    satir("Ücretsiz pişirmelerin maliyeti", (s) => sayiYaz(s.ucretsiz_ders_tl) + " TL"),
+    satir("Reklam harcaması", (s) => sayiYaz(s.harcama_usd, 2) + " $"),
+    satir("Kurulum başına maliyet", (s) => sayiYaz(s.kurulum_basi_usd, 2) + " $"),
+    satir("Abone başına maliyet (reklam + ücretsiz okuma)", (s) => sayiYaz(s.abone_basi_usd, 2) + " $"),
+    satir("Abonenin net katkısı (ayar)", (s) => sayiYaz(s.katki_usd, 2) + " $"),
+    satir("Başa baş kurulum maliyeti (bu abone oranıyla)", (s) => sayiYaz(s.basabas_kurulum_usd, 2) + " $"),
+    satir("Gelir (brüt, mağaza payı düşülmeden)", (s) => sayiYaz(s.gelir_usd, 2) + " $"),
+    satir("Canlı okuma", (s) => sayiYaz(s.dk) + " dk"),
+    satir("Canlı okuma maliyeti", (s) => `${sayiYaz(s.ai_usd, 2)} $ (${sayiYaz(s.ai_usd_dk, 3)} $/dk)`),
+    satir("Ücretsiz okumaların maliyeti", (s) => sayiYaz(s.ucretsiz_okuma_usd, 2) + " $"),
+    satir("Yazılı yorumlar (günlük burç + kişisel)", (s) => `${sayiYaz(s.yorum)} kişisel, ${sayiYaz(s.metin_usd, 3)} $`),
   ].join("");
   const gunSatir = mon.gunler
     .slice()
     .reverse()
-    .map((r) => `<tr><td>${r.gun.slice(5)}</td><td>${sayiYaz(r.kurulum)}</td><td>${r.baslayan}</td><td>${r.ders_cihaz}</td><td>${sayiYaz(r.sn / 60)}</td><td>${sayiYaz(r.ai_usd, 2)}</td><td>${r.kota}</td><td>${r.abone}</td><td>${sayiYaz(r.gelir_tl)}</td><td>${sayiYaz(r.harcama_tl)}</td></tr>`)
+    .map((r) => `<tr><td>${r.gun.slice(5)}</td><td>${sayiYaz(r.kurulum)}</td><td>${r.baslayan}</td><td>${r.okuyan}</td><td>${sayiYaz(r.sn / 60)}</td><td>${sayiYaz(r.ai_usd, 2)}</td><td>${sayiYaz(r.metin_usd, 3)}</td><td>${r.kota}</td><td>${r.abone}</td><td>${sayiYaz(r.gelir_usd, 2)}</td><td>${sayiYaz(r.harcama_usd, 2)}</td></tr>`)
     .join("");
   const secenek = Object.entries(KANAL_AD).map(([k, ad]) => `<option value="${k}">${kacis(ad)}</option>`).join("");
   const tik = (mon.tiklama || []).map((r) => `<tr><td>${kacis(r.kod)}</td><td>${r.ios}</td><td>${r.android}</td><td>${r.masaustu}</td><td>${r.toplam}</td></tr>`).join("");
   return `<h2 id="monitor">Gelir monitörü</h2>
-<p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; dersler ve maliyet kendiliğinden gelir.</p>
-<p>Şu an aktif abone: Şef ${mon.aktif_abone?.şef || 0}, Baş Şef ${mon.aktif_abone?.bassef || 0}. Ek dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
+<p>Kural: bir abonenin maliyeti net katkısının altındaysa bütçe %50 artar, iki katını geçerse o kanal durur. Mağaza kurulumu ve harcama aşağıdaki formdan girilir; okumalar ve maliyet kendiliğinden gelir. Günler UTC.</p>
+<p>Şu an aktif abone: Plus ${mon.aktif_abone?.plus || 0}, Pro ${mon.aktif_abone?.pro || 0}. Dakika paketi: dönemde ${mon.paket?.donem || 0} satış, kullanılmayı bekleyen ${Math.round((mon.paket?.bekleyen_sn || 0) / 60)} dk.</p>
 <p>Arkadaş daveti (son 14 gün${+mon.ayar?.davet_sn > 0 ? "" : ", şu an kapalı"}): ${mon.davet?.verildi || 0} ödüllendi, ${mon.davet?.bekliyor || 0} bekliyor; ${mon.davet?.eden || 0} kişi davet etti.</p>
 <table><tr><th>Ölçü</th><th>Son 7 gün</th><th>Son 14 gün</th></tr>${ozet}</table>
 <h3>Günlük</h3>
-<table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Ders yapan</th><th>Dakika</th><th>AI $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir TL</th><th>Harcama TL</th></tr>${gunSatir}</table>
+<table><tr><th>Gün</th><th>Kurulum</th><th>Yeni başlayan</th><th>Okuyan</th><th>Dakika</th><th>Canlı $</th><th>Yorum $</th><th>Süresi biten</th><th>Yeni abone</th><th>Gelir $</th><th>Harcama $</th></tr>${gunSatir}</table>
 <h3>Tanıtım bağlantıları (son 14 gün)</h3>
-<p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>sofrato.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
+<p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>mantia.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
 ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
 <h3>Harcama ya da kurulum gir</h3>
 <form method="post" action="/yonetim/harcama?kod=${encodeURIComponent(kod)}">
-<label>Gün<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (TL)<input name="tl" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>
+<label>Gün (UTC)<input name="gun" value="${gun()}"></label><label>Kanal<select name="kanal">${secenek}</select></label><label>Tutar (USD)<input name="usd" value="0"></label><label>Kurulum (panelin saydığı)<input name="kurulum"></label>
 <button>Kaydet</button></form>
 <p><a href="/yonetim/monitor.json?kod=${encodeURIComponent(kod)}">JSON</a></p>`;
 }
@@ -3124,7 +2758,7 @@ ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</t
 function sayfa(baslik, govde) {
   return new Response(
     `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${kacis(baslik)}</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;background:#FBF6EE;color:#2B2521}h1{color:#B4532A}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #e5d9c8;padding:4px 6px;text-align:left}label{display:block;margin:6px 0}input{margin-left:8px;padding:4px 6px}.dugme,button{display:inline-block;background:#B4532A;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;font-size:16px}</style></head><body><h1>${kacis(baslik)}</h1>${govde}</body></html>`,
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;background:#13111F;color:#ECE6D8}h1,h2,h3{color:#C9A45C;font-weight:600}a{color:#E2C98F}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #2E2A44;padding:4px 6px;text-align:left;vertical-align:top}label{display:block;margin:6px 0}input,select{margin-left:8px;padding:4px 6px;background:#1D1A2E;color:#ECE6D8;border:1px solid #3A3556;border-radius:6px}.dugme,button{display:inline-block;background:#C9A45C;color:#13111F;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;font-size:16px;font-weight:600}</style></head><body><h1>${kacis(baslik)}</h1>${govde}</body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
   );
 }

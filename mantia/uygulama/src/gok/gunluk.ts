@@ -1,6 +1,6 @@
 // Günün göğü: Ay evresi ve burcu, dolunay adları, geri gitmeler ve duruşlar, burç girişleri, tutulmalar,
 // boşta Ay, gökteki açılar ve kişinin doğum haritasına transitler. Günlük yorum ve canlı danışmana giden
-// özet buradan çıkar (İngilizce, kısa). Hesaplar telefonda yapılır; sunucu yıllık özeti araclar/gok-yili.ts'ten okur.
+// özet buradan çıkar (İngilizce, kısa). Hesaplar telefonda yapılır; sunucu günlük burç için aylık gök dosyalarını (web/gok, araclar/gok-verisi.ts) okur.
 
 import * as A from "astronomy-engine";
 import { ACILAR, cisimBoylami, type AciTuru, type Harita } from "./harita";

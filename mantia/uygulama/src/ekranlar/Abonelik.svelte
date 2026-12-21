@@ -60,7 +60,7 @@
     <section class="bolum">
       <table class="karsilastir">
         <thead>
-          <tr><th scope="col"><span class="gizli">{t("Feature")}</span></th><th scope="col">{t("Free")}</th><th scope="col">Plus</th><th scope="col">Pro</th></tr>
+          <tr><th scope="col"><span class="gizli">{t("Feature")}</span></th><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
         </thead>
         <tbody>
           {#each satirlar as s (s.ad)}

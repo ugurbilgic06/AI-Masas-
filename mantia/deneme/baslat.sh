@@ -1,32 +1,34 @@
 #!/usr/bin/env bash
-# Sofrato yerel deneme düzenini başlatır: sunucu (wrangler dev), site dosyaları, sahte model,
+# Mantia yerel deneme düzenini başlatır: sunucu (wrangler dev), site ve gök dosyaları, sahte model,
 # sahte RevenueCat ve uygulama (vite). İnternet, OpenRouter ya da mağaza gerekmez. Ayrıntı: OKU.md
 set -euo pipefail
 BURASI="$(cd "$(dirname "$0")" && pwd)"
-SOFRATO="$(dirname "$BURASI")"
-D="${SOFRATO_DENEME:-/tmp/sofrato-deneme}"
+MANTIA="$(dirname "$BURASI")"
+D="${MANTIA_DENEME:-/tmp/mantia-deneme}"
 mkdir -p "$D/sunucu" "$D/kayit"
 
 # Sunucu: depodaki worker.js, dış adresleri yerel taklitlere çevrilmiş.
 sed -e 's#^const KAYNAK = .*#const KAYNAK = "http://127.0.0.1:8788";#' \
     -e 's#^const OR = .*#const OR = "http://127.0.0.1:8790/api";#' \
     -e 's#^const RC_API = .*#const RC_API = "http://127.0.0.1:8791/v1/subscribers/";#' \
-    "$SOFRATO/sunucu/worker.js" > "$D/sunucu/worker.js"
+    "$MANTIA/sunucu/worker.js" > "$D/sunucu/worker.js"
 [ "$(grep -c '^const \(KAYNAK\|OR\|RC_API\) = "http://127.0.0.1' "$D/sunucu/worker.js")" = 3 ] || { echo "worker.js'de adres satırları bulunamadı" >&2; exit 1; }
 cp "$BURASI/wrangler.jsonc" "$D/sunucu/"
 cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
 [ -f "$D/kayit/rc-durum.json" ] || echo '{}' > "$D/kayit/rc-durum.json"
 [ -d "$D/node_modules/wrangler" ] || (cd "$D" && npm install --no-audit --no-fund --loglevel=error)
-[ -d "$SOFRATO/uygulama/node_modules" ] || (cd "$SOFRATO/uygulama" && npm ci --no-audit --no-fund --loglevel=error)
+[ -d "$MANTIA/uygulama/node_modules" ] || (cd "$MANTIA/uygulama" && npm ci --no-audit --no-fund --loglevel=error)
 
 # Yerel veritabanı şeması (sema.sql tekrar çalıştırılabilir: CREATE ... IF NOT EXISTS).
-(cd "$D/sunucu" && npx wrangler d1 execute sofrato-db --local --file "$SOFRATO/sunucu/sema.sql" > "$D/kayit/sema.log" 2>&1) \
+(cd "$D/sunucu" && npx wrangler d1 execute mantia-db --local --file "$MANTIA/sunucu/sema.sql" > "$D/kayit/sema.log" 2>&1) \
   || { echo "sema.sql uygulanamadı, kayıt: $D/kayit/sema.log" >&2; exit 1; }
 
-# Sahte kamera (Playwright) ve "son kare" görseli.
+# Sahte kamera (Playwright): koyu zeminde fincan benzeri bir halka; sahte model görüntüye bakmaz.
 if [ ! -f "$D/kamera.y4m" ]; then
-  ffmpeg -loglevel error -y -loop 1 -i "$SOFRATO/tasarim/gorsel/mutfak-menemen.jpg" -frames:v 5 -r 5 -vf "scale=720:960,format=yuv420p" "$D/kamera.y4m"
-  ffmpeg -loglevel error -y -i "$SOFRATO/tasarim/gorsel/mutfak-menemen.jpg" -vf "scale=720:960" -q:v 4 "$D/kendi-is.jpg"
+  ffmpeg -loglevel error -y -f lavfi -i "color=c=0x1b1410:s=720x960:d=1" \
+    -vf "geq=r='if(lt(hypot(X-360,Y-480),260),if(lt(hypot(X-360,Y-480),220),70+30*sin(X/9)*cos(Y/11),235),27)':g='if(lt(hypot(X-360,Y-480),260),if(lt(hypot(X-360,Y-480),220),45+20*sin(X/9)*cos(Y/11),228),20)':b='if(lt(hypot(X-360,Y-480),260),if(lt(hypot(X-360,Y-480),220),30+12*sin(X/9)*cos(Y/11),220),16)',format=yuv420p" \
+    -frames:v 5 -r 5 "$D/kamera.y4m"
+  ffmpeg -loglevel error -y -i "$D/kamera.y4m" -frames:v 1 -q:v 4 "$D/fincan.jpg"
 fi
 
 acik() { curl -s --noproxy '*' -o /dev/null --max-time 2 "http://127.0.0.1:$1/" ; }
@@ -38,8 +40,8 @@ baslat() { # ad port komut...
 (cd "$D/sunucu" && baslat sunucu 8787 npx wrangler dev --port 8787 --local --test-scheduled)
 (cd "$D/kayit" && baslat model 8790 node "$D/sahte-model.mjs")
 (cd "$D/kayit" && baslat rc 8791 node "$D/sahte-rc.mjs")
-baslat statik 8788 python3 -m http.server 8788 --bind 127.0.0.1 --directory "$SOFRATO"
-(cd "$SOFRATO/uygulama" && baslat vite 5173 npx vite --host 127.0.0.1 --port 5173)
+baslat statik 8788 python3 -m http.server 8788 --bind 127.0.0.1 --directory "$MANTIA"
+(cd "$MANTIA/uygulama" && baslat vite 5173 npx vite --host 127.0.0.1 --port 5173)
 
 for i in $(seq 1 90); do
   hepsi=1

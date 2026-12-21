@@ -1,0 +1,271 @@
+// Mantia sunucusu uçtan uca (tarayıcısız): durum ve bölge kapıları, günlük burç, kişisel yorum ve uyum (abonelik
+// kapısı ve önbellek), canlı okuma (kahve: sembol, yakın çekim, bekleyen zamanlayıcı, okuma özeti; tarot: uygulamanın
+// çektiği kartlar; I Ching: çizgi), bölge kapısı, bildirim, veri silme, yönetim sayfası ve gelir monitörü.
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/sunucu.mjs   (yaklaşık 1,5 dakika)
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
+const SUNUCU = "http://127.0.0.1:8787";
+const MODEL = "http://127.0.0.1:8790";
+const KOD = process.env.YONETIM_KODU || "yerel-test-kodu-1234";
+const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+const kok = Date.now().toString(36);
+
+let gecen = 0;
+const kalan = [];
+function kontrol(ad, kosul, ayrinti = "") {
+  if (kosul) gecen++;
+  else kalan.push(ad + (ayrinti ? ` (${ayrinti})` : ""));
+  console.log(kosul ? "  ✓" : "  ✗", ad, kosul ? "" : ayrinti);
+}
+const al = async (yol) => {
+  const r = await fetch(SUNUCU + yol);
+  return { http: r.status, j: await r.json().catch(() => null), h: r.headers };
+};
+const gonder = async (yol, govde) => {
+  const r = await fetch(SUNUCU + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde) });
+  return { http: r.status, j: await r.json().catch(() => null) };
+};
+async function ayarla(ayar) {
+  const r = await fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(KOD)}`, { method: "POST", body: new URLSearchParams(ayar), redirect: "manual" });
+  if (r.status >= 400) throw new Error("ayar kaydedilemedi: " + r.status);
+}
+const d1 = (sql) =>
+  JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "mantia-db", "--local", "--json", "--command", sql], { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
+const modelGunlugu = async () => (await (await fetch(MODEL + "/gunluk")).text()).split("\n");
+
+// 100 ms'lik PCM16 16 kHz: yüksek ton (konuşma) ya da sessizlik.
+const tonPcm = (gurultu) => {
+  const b = Buffer.alloc(3200);
+  for (let i = 0; i < 1600; i++) b.writeInt16LE(gurultu ? Math.round(8000 * Math.sin((2 * Math.PI * 440 * i) / 16000)) : 0, i * 2);
+  return b.toString("base64");
+};
+const SES = tonPcm(true), SESSIZ = tonPcm(false);
+const KARE = readFileSync(`${D}/fincan.jpg`).toString("base64");
+const bugun = new Date().toISOString().slice(0, 10);
+const HARITA = "Natal chart of Ava: Sun 28°10' Leo in house 12; Moon 3°02' Pisces in house 7; Ascendant 14°40' Virgo; Venus 12° Cancer; Mars 2° Gemini. Life Path 7. Chinese year: Wood Dog.";
+const HARITA2 = "Natal chart of Sam: Sun 12°05' Pisces in house 5; Moon 20°44' Scorpio in house 1; Ascendant 9°12' Scorpio; Venus 2° Aries; Mars 18° Capricorn. Life Path 3. Chinese year: Water Monkey.";
+
+// Canlı okuma istemcisi (uygulama gibi): kare her 1 sn, mikrofon 100 ms'de bir; "konus()" 1,5 sn yüksek ses gönderir.
+async function canli(parametre) {
+  const q = new URLSearchParams({ platform: "deneme", surum: "1.0.0", dil: "en", ...parametre });
+  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${q}`);
+  const c = { ws, olaylar: [], arac: [], durdu: null, hazir: null, kapandi: false, yanit: 0, altyazi: "" };
+  ws.onmessage = (e) => {
+    let x;
+    try { x = JSON.parse(e.data); } catch { return; }
+    c.olaylar.push(x.type);
+    if (x.type === "mantia.hazir") c.hazir = x;
+    if (x.type === "mantia.arac") c.arac.push(x);
+    if (x.type === "mantia.durdu") c.durdu = x;
+    if (x.type === "mantia.altyazi") c.altyazi += x.d;
+    if (x.type === "response.done") c.yanit++;
+  };
+  ws.onclose = () => (c.kapandi = true);
+  await new Promise((coz) => { ws.onopen = coz; ws.onerror = coz; });
+  let konusuyor = 0;
+  c.zaman = setInterval(() => {
+    if (ws.readyState !== 1) return;
+    ws.send(JSON.stringify({ type: "ses", d: konusuyor > 0 ? SES : SESSIZ }));
+    if (konusuyor > 0) konusuyor--;
+  }, 100);
+  c.kareZ = setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ type: "kare", d: KARE })), 1000);
+  c.konus = () => (konusuyor = 15);
+  c.bekleHazir = async (ms = 8000) => { const t = Date.now(); while (!c.hazir && !c.durdu && Date.now() - t < ms) await bekle(100); return c.hazir; };
+  c.bekleArac = async (ad, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { const a = c.arac.find((x) => x.ad === ad); if (a) return a; if (c.durdu) return null; await bekle(100); } return null; };
+  c.bekleYanit = async (n, ms = 10000) => { const t = Date.now(); while (c.yanit < n && Date.now() - t < ms && !c.durdu) await bekle(100); return c.yanit >= n; };
+  c.kapat = async () => {
+    if (ws.readyState === 1) ws.send(JSON.stringify({ type: "bitir" }));
+    const t = Date.now();
+    while (!c.kapandi && Date.now() - t < 6000) await bekle(100);
+    clearInterval(c.zaman);
+    clearInterval(c.kareZ);
+    try { ws.close(); } catch {}
+  };
+  return c;
+}
+
+const eskiRc = (() => { try { return JSON.parse(readFileSync(`${D}/kayit/rc-durum.json`, "utf8")); } catch { return {}; } })();
+try {
+  await ayarla({ satis_acik: "1", rc_ios: "appl_yerel_sahte", rc_android: "goog_yerel_sahte" });
+  await fetch(MODEL + "/ayar?bekle=1&metin_hata=0");
+
+  console.log("Sağlık ve durum");
+  const s = await al("/api/saglik");
+  kontrol("sağlık 0.1.0", s.j?.ok && s.j.surum === "0.1.0", JSON.stringify(s.j));
+  const ucretsiz = `deneme-ucretsiz-${kok}`;
+  const d = await al(`/api/durum?cihaz=${ucretsiz}&platform=android&surum=1.0.0`);
+  kontrol("ücretsiz plan, 3 dk", d.j?.plan === "ucretsiz" && d.j.kalan_sn === 180 && d.j.hak_sn === 180, JSON.stringify(d.j).slice(0, 200));
+  kontrol("planlar plus/pro dakikası", d.j?.planlar?.plus_dk === 30 && d.j?.planlar?.pro_dk === 90, JSON.stringify(d.j?.planlar));
+  kontrol("satış açık, dakika paketleri", d.j?.satis === true && d.j?.paketler?.mantia_dk_15 === 15 && d.j?.paketler?.mantia_dk_45 === 45, JSON.stringify(d.j?.paketler));
+  kontrol("servis açık", d.j?.servis === true, d.j?.servis_neden);
+  const tr = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=TR`);
+  kontrol("Türkiye kapalı, satış yok", tr.j?.bolge?.kapali === true && tr.j.satis === false && tr.j.rc === null, JSON.stringify(tr.j?.bolge));
+  const pa = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=PA&_sehir=Philadelphia`);
+  kontrol("Pennsylvania: ücretli bölüm kapalı", pa.j?.bolge?.kapali === false && pa.j.bolge.ucretli_kapali === true && pa.j.satis === false, JSON.stringify(pa.j?.bolge));
+  const bal = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=MD&_sehir=Baltimore`);
+  const ann = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=MD&_sehir=Annapolis`);
+  kontrol("Baltimore kapalı, Maryland'in geri kalanı açık", bal.j?.bolge?.ucretli_kapali === true && ann.j?.bolge?.ucretli_kapali === false && ann.j.satis === true);
+  const ny = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=US&_eyalet=NY&_sehir=New%20York`);
+  const de = await al(`/api/durum?cihaz=${ucretsiz}&_ulke=DE`);
+  kontrol("New York ve Almanya açık", ny.j?.bolge?.kapali === false && !ny.j.bolge.ucretli_kapali && de.j?.bolge?.kapali === false && !de.j.bolge.ucretli_kapali);
+  const davet = await al(`/api/davet?cihaz=${ucretsiz}`);
+  kontrol("davet kapalı", davet.j?.ok && davet.j.acik === false, JSON.stringify(davet.j));
+
+  console.log("Günlük burç");
+  const g1 = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=en`);
+  kontrol("günlük burç yazıldı", g1.j?.ok && g1.j.metin?.length > 50 && g1.j.isaret === "leo", JSON.stringify(g1.j).slice(0, 160));
+  kontrol("günlük burç önbelleğe açık", (g1.h.get("cache-control") || "").includes("public"), g1.h.get("cache-control"));
+  const g2 = await al(`/api/gunluk?isaret=pisces&tarih=${bugun}&dil=en`);
+  const gunlukIstek = (await modelGunlugu()).filter((x) => x.includes("metin gunluk") && x.includes("dil=English")).length;
+  kontrol("ikinci burç aynı üretimden (tek model isteği)", g2.j?.ok && gunlukIstek === 1, "istek=" + gunlukIstek);
+  const gModel = (await modelGunlugu()).find((x) => x.includes("metin gunluk"));
+  kontrol("gök verisi sunucudan (istemciden değil)", gModel && !/gok=0kr/.test(gModel), gModel);
+  const gEs = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=es`);
+  kontrol("İspanyolca burç ayrı üretim", gEs.j?.ok && (await modelGunlugu()).some((x) => x.includes("metin gunluk") && x.includes("dil=Spanish")));
+  const gTr = await al(`/api/gunluk?isaret=leo&tarih=${bugun}&dil=de&_ulke=TR`);
+  kontrol("kapalı ülkede yeni üretim yok", gTr.http === 403, String(gTr.http));
+  const gEski = await al(`/api/gunluk?isaret=leo&tarih=2020-01-01&dil=en`);
+  kontrol("eski tarih reddedilir", gEski.http === 400);
+
+  console.log("Kişisel yorum ve uyum");
+  const yorumGovde = (cihaz) => ({ cihaz, tarih: bugun, harita: HARITA, transit: "Venus conjunct Midheaven (0.4°, applying)", gok: "Moon in Taurus", dil: "en", platform: "android", surum: "1.0.0" });
+  const y0 = await gonder("/api/yorum", yorumGovde(ucretsiz));
+  kontrol("ücretsiz planda kişisel yorum yok (402)", y0.http === 402 && y0.j?.kod === "abonelik", JSON.stringify(y0.j));
+  const abone = `deneme-plus-${kok}`;
+  const rc = { ...eskiRc, [abone]: { entitlements: { plus: { expires_date: new Date(Date.now() + 25 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 5 * 86400e3).toISOString(), product_identifier: "mantia_plus_aylik" } }, subscriptions: { mantia_plus_aylik: { is_sandbox: true } }, non_subscriptions: {} } };
+  writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(rc));
+  const dp = await al(`/api/durum?cihaz=${abone}&yokla=1&platform=ios&surum=1.0.0`);
+  kontrol("Plus abonesi: 30 dk", dp.j?.plan === "plus" && dp.j.hak_sn === 1800, JSON.stringify(dp.j).slice(0, 200));
+  const y1 = await gonder("/api/yorum", yorumGovde(abone));
+  kontrol("kişisel yorum yazıldı", y1.j?.ok && y1.j.metin?.length > 60 && !!y1.j.baslik, JSON.stringify(y1.j).slice(0, 160));
+  const yOnce = (await modelGunlugu()).filter((x) => x.includes("metin yorum")).length;
+  const y2 = await gonder("/api/yorum", yorumGovde(abone));
+  const ySonra = (await modelGunlugu()).filter((x) => x.includes("metin yorum")).length;
+  kontrol("aynı gün aynı yorum önbellekten", y2.j?.metin === y1.j?.metin && yOnce === ySonra, `${yOnce}→${ySonra}`);
+  const yPa = await gonder("/api/yorum?_ulke=US&_eyalet=PA", yorumGovde(abone));
+  kontrol("Pennsylvania'da kişisel yorum kapalı", yPa.http === 403 && yPa.j?.kod === "bolge", JSON.stringify(yPa.j));
+  const yKisa = await gonder("/api/yorum", { ...yorumGovde(abone), harita: "Sun Leo" });
+  kontrol("doğum bilgisi yoksa yorum yok", yKisa.http === 400 && yKisa.j?.kod === "profil");
+  const u1 = await gonder("/api/uyum", { cihaz: abone, a: HARITA, b: HARITA2, iliski: "partner", dil: "en" });
+  kontrol("uyum yorumu yazıldı", u1.j?.ok && u1.j.metin?.length > 60, JSON.stringify(u1.j).slice(0, 160));
+  await fetch(MODEL + "/ayar?metin_hata=1");
+  const uHata = await gonder("/api/uyum", { cihaz: abone, a: HARITA, b: HARITA2, iliski: "friend", dil: "en" });
+  await fetch(MODEL + "/ayar?metin_hata=0");
+  kontrol("model hatasında açık neden", uHata.j?.ok === false && uHata.j.kod === "model" && /try again/.test(uHata.j.neden || ""), JSON.stringify(uHata.j));
+  const yorumKayit = d1(`SELECT tur, COUNT(*) AS n FROM yorum WHERE cihaz = '${abone}' GROUP BY tur ORDER BY tur`);
+  kontrol("yorumlar cihaz başına saklandı", JSON.stringify(yorumKayit) === JSON.stringify([{ tur: "gun", n: 1 }, { tur: "uyum", n: 1 }]), JSON.stringify(yorumKayit));
+
+  console.log("Canlı okuma: kahve");
+  const kc = `deneme-kahve-${kok}`;
+  const k = await canli({ cihaz: kc, tur: "kahve", rehber: "orion", niyet: "Will I find my way at work?", baglam: HARITA + "\nToday's transits: Venus conjunct Midheaven\nSky now: Moon in Taurus" });
+  const hz = await k.bekleHazir();
+  kontrol("okuma açıldı (mantia.hazir)", !!hz && hz.kalan_sn === 180, JSON.stringify(k.durdu || hz));
+  kontrol("rehber selamladı", await k.bekleYanit(1));
+  const mg1 = await modelGunlugu();
+  const okumaSatiri = mg1.filter((x) => x.includes(" okuma ")).at(-1) || "";
+  kontrol("talimat: kahve, Orion, eğlence, YZ, kriz hattı, bağlam", /okuma kahve rehber=Orion eglence=true yz=true kriz=true baglam=true/.test(okumaSatiri), okumaSatiri);
+  const ayarSatiri = mg1.filter((x) => x.includes("session.update")).at(-1) || "";
+  kontrol("7 araç ve Orion'un sesi (Charon)", /araclar=show_on_screen,ask_for_closeup,set_timer,save_symbol,save_card,save_line,finish_reading/.test(ayarSatiri) && /ses=Charon/.test(ayarSatiri), ayarSatiri);
+  const selam = mg1.filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("selam: Mantia'nın YZ rehberi olarak tanıtır", /introduce yourself as Orion, Mantia's AI guide/.test(selam), selam);
+  await bekle(5200);
+  k.konus();
+  const yaz = await k.bekleArac("yaz");
+  const sembol = await k.bekleArac("sembol");
+  kontrol("ekran notu ve sembol", yaz?.metin === "Bird near the rim" && sembol?.metin === "Bird near the rim" && sembol?.anlam === "News is on its way", JSON.stringify(k.arac));
+  kontrol("altyazı geliyor", k.altyazi.length > 20, k.altyazi.slice(0, 80));
+  await bekle(5600);
+  k.konus();
+  const yakin = await k.bekleArac("yakin");
+  kontrol("yakın çekim isteği", !!yakin, JSON.stringify(k.arac.map((x) => x.ad)));
+  k.ws.send(JSON.stringify({ type: "yakin", d: KARE }));
+  await bekle(800);
+  kontrol("yakın çekim modele resim olarak gitti", (await modelGunlugu()).some((x) => /oge message input_image:\d+KB/.test(x)));
+  await bekle(4800);
+  k.konus();
+  const zaman = await k.bekleArac("zamanlayici");
+  kontrol("bekleyen zamanlayıcı (3 dk)", zaman?.sn === 180 && zaman.bekle === true && zaman.etiket === "Cup cooling", JSON.stringify(zaman));
+  await bekle(5600);
+  k.konus();
+  const bitti = await k.bekleArac("bitti");
+  kontrol("okuma özeti deftere", (bitti?.metin || "").startsWith("Your cup shows movement"), JSON.stringify(bitti));
+  await bekle(1500);
+  await k.kapat();
+  kontrol("bitir: mantia.durdu", !!k.durdu, JSON.stringify(k.durdu));
+  await bekle(1500);
+  const ot = d1(`SELECT okuma, rehber, yanit, bulunan, kapanis, dil, platform, sure_sn, kare, yakin FROM oturum WHERE cihaz = '${kc}'`)[0];
+  let bulunan = {};
+  try { bulunan = JSON.parse(ot?.bulunan || "{}"); } catch {}
+  kontrol("oturum kaydı: kahve/orion, yanıtlar, bulunanlar", ot?.okuma === "kahve" && ot.rehber === "orion" && ot.yanit >= 5 && ot.dil === "en" && ot.yakin === 1 && bulunan.sembol === 1 && bulunan.ozet === true, JSON.stringify(ot));
+  const dk = await al(`/api/durum?cihaz=${kc}`);
+  kontrol("kullanılan süre ücretsiz hakdan düştü", dk.j?.kalan_sn < 180 && dk.j.kalan_sn >= 180 - (ot?.sure_sn || 0) - 1, `kalan=${dk.j?.kalan_sn} sure=${ot?.sure_sn}`);
+
+  console.log("Canlı okuma: tarot (uygulamanın çektiği kartlar)");
+  const tc = `deneme-tarot-${kok}`;
+  const t = await canli({ cihaz: tc, tur: "tarot", rehber: "nova", acilim: "uclu", cekilen: "tower:0:past,star:0:present,three-of-cups:1:future", niyet: "New job?" });
+  kontrol("tarot açıldı", !!(await t.bekleHazir()));
+  await t.bekleYanit(1);
+  const tSelam = (await modelGunlugu()).filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("selam: kartlar çekildi, soruyu sorar", /their cards are dr/.test(tSelam), tSelam);
+  const tOkuma = (await modelGunlugu()).filter((x) => x.includes(" okuma ")).at(-1) || "";
+  kontrol("tarot talimatı ve Nova (Zephyr)", /okuma tarot rehber=Nova/.test(tOkuma) && (await modelGunlugu()).filter((x) => x.includes("session.update")).at(-1).includes("ses=Zephyr"), tOkuma);
+  await bekle(5200);
+  t.konus();
+  const tYaz = await t.bekleArac("yaz");
+  await bekle(600);
+  const kartCikti = (await modelGunlugu()).filter((x) => x.includes("arac_cikti")).slice(-2).join(" | ");
+  kontrol("çekilmiş kartta save_card gerekmez (kart olayı yok)", !!tYaz && !t.arac.some((x) => x.ad === "kart") && kartCikti.includes("not_needed"), kartCikti);
+  await t.kapat();
+
+  console.log("Canlı okuma: I Ching");
+  const ic = `deneme-iching-${kok}`;
+  const ich = await canli({ cihaz: ic, tur: "iching", rehber: "selene" });
+  kontrol("I Ching açıldı", !!(await ich.bekleHazir()));
+  await ich.bekleYanit(1);
+  await bekle(5200);
+  ich.konus();
+  const cizgi = await ich.bekleArac("cizgi");
+  kontrol("çizgi kaydı (7)", cizgi?.deger === 7, JSON.stringify(ich.arac));
+  await ich.kapat();
+
+  console.log("Bölge kapısı ve oturum kuralları");
+  const bk = await canli({ cihaz: `deneme-bolge-${kok}`, tur: "kahve", _ulke: "TR" });
+  await bk.bekleHazir(4000);
+  kontrol("Türkiye'den canlı okuma kapalı", bk.durdu?.kod === "bolge" && !bk.hazir, JSON.stringify(bk.durdu));
+  await bk.kapat();
+  const kotaC = `deneme-kota-${kok}`;
+  d1(`INSERT INTO cihaz (id, ilk, son, kullanilan_sn) VALUES ('${kotaC}', ${Date.now()}, ${Date.now()}, 175)`);
+  const kt = await canli({ cihaz: kotaC, tur: "cay" });
+  await kt.bekleHazir(4000);
+  kontrol("ücretsiz süre bitince kota", kt.durdu?.kod === "kota" && /free live minutes/.test(kt.durdu.neden || ""), JSON.stringify(kt.durdu));
+  await kt.kapat();
+
+  console.log("Bildirim, silme, yönetim");
+  const b = await gonder("/api/bildir", { cihaz: kc, neden: "korkutucu", not: "The guide sounded too certain.", tur: "kahve", okuma_suruyor: false, notlar: [{ t: 12, metin: "Bird near the rim" }], platform: "android", surum: "1.0.0" });
+  kontrol("bildirim alındı", b.j?.ok === true);
+  const bk2 = d1("SELECT veri FROM kayit WHERE tur = 'bildirim' ORDER BY zaman DESC LIMIT 1")[0];
+  kontrol("bildirim son okumayla eşleşti", bk2 && JSON.parse(bk2.veri).oturum?.okuma === "kahve" && JSON.parse(bk2.veri).neden === "korkutucu", bk2?.veri?.slice(0, 160));
+  const sil = await gonder("/api/sil", { cihaz: abone });
+  const kalanYorum = d1(`SELECT COUNT(*) AS n FROM yorum WHERE cihaz = '${abone}'`)[0].n;
+  kontrol("veri silme: yorumlar silindi", sil.j?.ok && kalanYorum === 0, `n=${kalanYorum}`);
+  const yon = await fetch(`${SUNUCU}/yonetim?kod=${encodeURIComponent(KOD)}`);
+  const yonHtml = await yon.text();
+  kontrol("yönetim sayfası", yon.status === 200 && yonHtml.includes("Mantia yönetim") && yonHtml.includes("Mantia Plus: aylık dakika") && yonHtml.includes("kahve"), String(yon.status));
+  const yasak = await fetch(`${SUNUCU}/yonetim?kod=yanlis`);
+  kontrol("yönetim kodsuz kapalı", yasak.status === 403);
+  const mon = await al(`/yonetim/monitor.json?kod=${encodeURIComponent(KOD)}`);
+  kontrol("gelir monitörü (USD, okuma ve yorum maliyeti)", mon.j?.son7 && mon.j.son7.dk > 0 && mon.j.son7.metin_usd > 0 && "gelir_usd" in mon.j.son7, JSON.stringify(mon.j?.son7 || mon.j).slice(0, 200));
+  const site = await fetch(`${SUNUCU}/privacy`);
+  kontrol("gizlilik sayfası", site.status === 200 && (await site.text()).includes("Mantia"), String(site.status));
+} finally {
+  writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
+  await ayarla({ satis_acik: "0" }).catch(() => {});
+  await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
+}
+console.log(`\nÖZET: ${gecen} / ${gecen + kalan.length} geçti`);
+if (kalan.length) {
+  console.log("Kalanlar:\n- " + kalan.join("\n- "));
+  process.exitCode = 1;
+}

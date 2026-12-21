@@ -2,6 +2,14 @@
  "aciklama": "Arayüzün Türkçe kaynak metinleri (araclar/metinler.mjs üretir; elle düzenleme).",
  "metinler": [
   {
+   "k": "1 person",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "1 reading",
+   "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
    "k": "A Japanese system built on the magic square of the I Ching. Your year star is your core nature.",
    "n": "ekran: ekranlar/Harita.svelte"
   },
@@ -20,6 +28,10 @@
   {
    "k": "A chatty, curious Moon. Messages, ideas and short trips flow.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "A daily reading written for you",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "A day for ambition, money matters and results.",
@@ -90,6 +102,10 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "A live reading is already open on this device.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "A live reading needs camera and microphone access. Allow both for Mantia in your phone's settings and try again.",
    "n": "ekran: okuma/motor.svelte.ts"
   },
@@ -150,10 +166,6 @@
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
-   "k": "Abonelik",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Abundance",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -166,12 +178,20 @@
    "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
+   "k": "Add a partner, friends or family",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Add birth details",
    "n": "ekran: ekranlar/Harita.svelte, ekranlar/Uyum.svelte"
   },
   {
+   "k": "Add both people's birth details first.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Add minutes",
-   "n": "ekran: paneller/DakikaPaneli.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Sen.svelte, paneller/DakikaPaneli.svelte"
   },
   {
    "k": "Add someone",
@@ -195,7 +215,7 @@
   },
   {
    "k": "Add your birth details",
-   "n": "ekran: ekranlar/Oku.svelte"
+   "n": "ekran: ekranlar/Oku.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Add your birth details first, then add the people in your life to compare charts.",
@@ -203,7 +223,7 @@
   },
   {
    "k": "Add your birth details first.",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Add your birth details to see the sky the night you were born.",
@@ -286,6 +306,14 @@
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
+   "k": "An invite code has 6 characters.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "An invite code was already used on this device.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "An optimistic, restless Moon. Learn something, go somewhere, laugh.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
@@ -296,6 +324,10 @@
   {
    "k": "Annular",
    "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Appearance",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Approach",
@@ -338,8 +370,20 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Astronomy Engine, GeoNames, Hipparcos star data",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Auto",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "B'en · Reed",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "BaZi: true solar time",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Back",
@@ -352,6 +396,10 @@
   {
    "k": "Balance and refinement.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Basics",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Beauty and harmony.",
@@ -378,10 +426,6 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "Beklenmeyen bir sorun oldu. Tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Birch",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -396,6 +440,10 @@
   {
    "k": "Birth details",
    "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Birth details, people, journal and photos on this phone, and your account data on our server.",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Birth time unknown, so this shows 10 PM on the birthday. Add the time for the exact sky.",
@@ -458,56 +506,16 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
-   "k": "Bu ayki canlı şef süren doldu.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu cihazda açık bir canlı şef oturumu var.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu cihazda bir davet kodu zaten kullanıldı.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu kod bulunamadı. Harfleri kontrol eder misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Buck",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "Bugün çok deneme yaptın. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Buy {0} for {1}",
    "n": "{0} = b.ad; {1} = secilen.product.priceString · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "By sign",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Call {0}",
@@ -532,14 +540,6 @@
   {
    "k": "Cancer",
    "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
-   "k": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Canlı şef henüz açılmadı. Biraz sonra tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Capricorn",
@@ -578,8 +578,16 @@
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Chart settings",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Chart systems",
    "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Check your phone's date and time, then try again.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Checking the light",
@@ -626,6 +634,10 @@
    "n": "ekran: paneller/RehberSecPaneli.svelte"
   },
   {
+   "k": "Choose your plan",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Chuwen · Monkey",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -647,7 +659,7 @@
   },
   {
    "k": "Close",
-   "n": "ekran: tasarim/bilesenler/Yaprak.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Yaprak.svelte"
   },
   {
    "k": "Closer look",
@@ -683,7 +695,7 @@
   },
   {
    "k": "Compatibility",
-   "n": "ekran: ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Confident, ambitious and lucky.",
@@ -746,6 +758,10 @@
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
+   "k": "Couldn't write your reading right now. Please try again in a moment.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Couldn't write your reading right now. Try again in a moment.",
    "n": "ekran: ekranlar/Uyum.svelte"
   },
@@ -783,7 +799,7 @@
   },
   {
    "k": "Daily reading",
-   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "Darkening of the Light",
@@ -794,24 +810,8 @@
    "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
   },
   {
-   "k": "Davet ettiğin kişinin kodunu kullanamazsın.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Davet kodu 6 karakter olmalı.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Davet kodu yalnız yeni başlayanlar için.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Davet şu an kapalı.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Day",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Day Master",
@@ -830,6 +830,10 @@
    "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
+   "k": "Delete my data",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Delete {0}",
    "n": "{0} = eski.ad · ekran: ekranlar/Kisi.svelte"
   },
@@ -840,10 +844,6 @@
   {
    "k": "Deliverance",
    "n": "sabit değer · ekran: okuma/iching.ts"
-  },
-  {
-   "k": "Deneme tarif okuma hakkını kullandın.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Development",
@@ -910,6 +910,10 @@
    "n": "ekran: ekranlar/Gokyuzu.svelte"
   },
   {
+   "k": "Each day's Moon and your reading",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Earth",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -924,6 +928,10 @@
   {
    "k": "Edit",
    "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Edit birth details",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Edit your birth details",
@@ -992,6 +1000,10 @@
   {
    "k": "Family",
    "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Feature",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Feelings run quick and direct. Good for starting, less so for waiting.",
@@ -1070,12 +1082,8 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
-   "k": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "k": "For your partner, a crush, friends and family.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Found your subscription. Turning it on…",
@@ -1091,7 +1099,7 @@
   },
   {
    "k": "Free",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/Abonelik.svelte"
   },
   {
    "k": "Free-spirited, energetic and warm.",
@@ -1122,6 +1130,10 @@
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
+   "k": "From your own chart and today's transits, not just your Sun sign.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Full",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -1130,8 +1142,16 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Full compatibility readings",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Full name at birth",
    "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Full readings",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Future",
@@ -1172,10 +1192,6 @@
   {
    "k": "Get ready",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Geçersiz cihaz.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Goat",
@@ -1234,10 +1250,6 @@
    "n": "ekran: paneller/RehberSecPaneli.svelte"
   },
   {
-   "k": "Hangi yemeği pişireceğini seç.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Happy solar return!",
    "n": "ekran: ekranlar/Bugun.svelte"
   },
@@ -1256,6 +1268,14 @@
   {
    "k": "Healing and grace.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Help and contact",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Help and legal",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Hexagram lines from the bottom: {0}",
@@ -1298,6 +1318,10 @@
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
+   "k": "House system",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "House {0}: {1}",
    "n": "{0} = x.ev; {1} = evAlani(x.ev) · ekran: ekranlar/Harita.svelte"
   },
@@ -1336,6 +1360,10 @@
   {
    "k": "I understand Mantia is for entertainment and self-reflection, and I agree to the",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "I use headphones",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "I'm 18 or older.",
@@ -1422,6 +1450,18 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "Invalid device.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Invite codes are for new members only.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Invites are off right now.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "It's been quiet for a while. I'll pause your guide in half a minute; just speak to bring them back.",
    "n": "ekran: okuma/motor.svelte.ts"
   },
@@ -1478,10 +1518,6 @@
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
   {
-   "k": "Kendi kodunu kullanamazsın.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Ketu",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -1511,7 +1547,7 @@
   },
   {
    "k": "Language",
-   "n": "ekran: paneller/DilPaneli.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, paneller/DilPaneli.svelte"
   },
   {
    "k": "Last 30 seconds of your live minutes.",
@@ -1590,6 +1626,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Live reading time left.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Live readings",
    "n": "ekran: ekranlar/Oku.svelte"
   },
@@ -1599,11 +1639,19 @@
   },
   {
    "k": "Live readings are very busy today. Please try again tomorrow.",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
+   "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Live readings aren't available in your area.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings aren't open yet. Please try again a little later.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Live readings by camera and voice",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Live readings need a plan. Your charts, the daily sky and your journal stay free.",
@@ -1612,6 +1660,10 @@
   {
    "k": "Live readings open soon. Your charts and daily sky are ready now.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings with your guide",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Loading plans…",
@@ -1666,8 +1718,20 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Manage or cancel",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Manage or cancel subscription",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Manik' · Deer",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Mantia Plus",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Mantia Plus, yearly",
@@ -1690,6 +1754,10 @@
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
+   "k": "Mantia is very busy today. Please try again tomorrow.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Mantia isn't available in your region",
    "n": "ekran: App.svelte"
   },
@@ -1700,6 +1768,14 @@
   {
    "k": "Mantia threw the coins for you. Your guide will read the hexagram with you.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Mantia works in the phone app.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Mantia {0}. For reflection and entertainment. Your guide is an AI, not a psychic.",
+   "n": "{0} = SURUM · ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Mars",
@@ -1822,6 +1898,10 @@
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
+   "k": "Morning reading reminder",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Mostly {0}: {1}.",
    "n": "{0} = t(bas(denge.enCokEl)).toLowerCase(); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/Harita.svelte"
   },
@@ -1888,6 +1968,10 @@
   {
    "k": "Next: {0}",
    "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Night",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Nine",
@@ -2042,6 +2126,10 @@
    "n": "sabit değer · ekran: okuma/tarot.ts"
   },
   {
+   "k": "Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Partial",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -2098,8 +2186,28 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "People and compatibility",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Personal",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Personal readings are paused right now. Please try again later.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Personal readings aren't available where you are.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Personal readings come with Mantia Plus and Pro.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Personal readings open soon.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Personal year",
@@ -2130,12 +2238,28 @@
    "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
   },
   {
+   "k": "Placidus",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Placidus is the most common; Whole sign is the oldest.",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Plan",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Planets",
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Plans",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Plans can't be opened on this device right now. Please try again later.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Plans include live minutes every month and a personal daily reading built from your chart.",
@@ -2148,6 +2272,10 @@
   {
    "k": "Playful and curious",
    "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Plus",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Pluto",
@@ -2167,7 +2295,7 @@
   },
   {
    "k": "Privacy",
-   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Privacy Policy",
@@ -2176,6 +2304,10 @@
   {
    "k": "Private to this phone",
    "n": "ekran: ekranlar/Defter.svelte"
+  },
+  {
+   "k": "Pro",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Progress",
@@ -2234,6 +2366,10 @@
    "n": "ekran: ekranlar/Defter.svelte"
   },
   {
+   "k": "Readings are for reflection and entertainment, not advice. Your guide is an AI.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Readings don't predict the future and aren't medical, legal, financial or mental-health advice. Important decisions are yours to make.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
@@ -2266,6 +2402,10 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "Reminder time",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Renewal and change.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -2274,12 +2414,16 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "Renews on {0}.",
+   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Repeating numbers are said to amplify the message of their digit.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
    "k": "Report a problem",
-   "n": "ekran: paneller/BildirPaneli.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, paneller/BildirPaneli.svelte"
   },
   {
    "k": "Report a problem with this reading",
@@ -2327,7 +2471,7 @@
   },
   {
    "k": "Rising",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Rooster",
@@ -2402,6 +2546,14 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "See Mantia Plus",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "See more of your sky.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "See my chart",
    "n": "ekran: ekranlar/Kurulum.svelte"
   },
@@ -2418,10 +2570,6 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "Sen",
-   "n": "ekran: ekranlar/Sen.svelte"
-  },
-  {
    "k": "Send report",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
@@ -2436,6 +2584,10 @@
   {
    "k": "Set it and pause {0}",
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Settings",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Seven",
@@ -2486,6 +2638,10 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "Show your coffee cup, tea leaves, tarot cards or I Ching coins. Your guide reads them with you, knowing your chart.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Show your coffee cup, tea leaves, tarot cards or coins.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
@@ -2526,10 +2682,6 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "Sofrato yalnız telefon uygulamasında çalışır.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Solar return in {0} days",
    "n": "{0} = gunKaldi(hesap.donus) · ekran: ekranlar/Bugun.svelte"
   },
@@ -2542,8 +2694,16 @@
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
+   "k": "Something unexpected happened. Please try again.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Soul Urge",
    "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Sources and credits",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Spark and stretch",
@@ -2568,6 +2728,10 @@
   {
    "k": "Star map",
    "n": "ekran: ekranlar/Gokyuzu.svelte"
+  },
+  {
+   "k": "Star map and journal",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Start a reading",
@@ -2690,32 +2854,8 @@
    "n": "ekran: ekranlar/Kayit.svelte, ekranlar/Kisi.svelte"
   },
   {
-   "k": "Tarif bilgisi alınamadı. Biraz sonra tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tarif okuma şu an kapalı.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "k": "Tap again to delete everything",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Tarot",
@@ -2758,6 +2898,10 @@
    "n": "ekran: ekranlar/Onay.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "Terms of use",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Thai birthday color: {0}",
    "n": "{0} = tay.renk · ekran: ekranlar/Harita.svelte"
   },
@@ -2766,8 +2910,16 @@
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
+   "k": "Thanks for being here.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "That date is in the future.",
    "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "That's all the personal readings for today. Come back tomorrow.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "The Abysmal Water",
@@ -3230,12 +3382,20 @@
    "n": "ekran: cekirdek/yardimci.ts, ekranlar/Bugun.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Today's free time on this network is used up. Please try again tomorrow.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Tomorrow",
    "n": "ekran: cekirdek/yardimci.ts"
   },
   {
    "k": "Total",
    "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "Traditional. Turn off to use clock time, like most apps.",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Transformation and release.",
@@ -3296,6 +3456,10 @@
   {
    "k": "Unknown",
    "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Unlock your chart, personal transits and compatibility.",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Upright, principled and a natural leader.",
@@ -3382,6 +3546,10 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "We couldn't find that code. Can you check the letters?",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Wednesday (day)",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -3400,6 +3568,10 @@
   {
    "k": "Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Western, Vedic and Chinese charts",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "What happened? (optional)",
@@ -3439,7 +3611,7 @@
   },
   {
    "k": "Whole sign",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Wholeness and light.",
@@ -3527,11 +3699,19 @@
   },
   {
    "k": "You",
-   "n": "ekran: ekranlar/Uyum.svelte, tasarim/bilesenler/AltMenu.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, ekranlar/Uyum.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
    "k": "You asked",
    "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "You can't use the code of someone you invited.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "You can't use your own code.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "You left the app, so I ended the reading. Start again whenever you're ready.",
@@ -3626,6 +3806,10 @@
    "n": "{0} = ucretsizDk · ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "Your free live minutes are used up.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Your free minutes are used up.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -3639,11 +3823,15 @@
   },
   {
    "k": "Your guide",
-   "n": "ekran: ekranlar/Hazirlik.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Your guide is an AI.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your guide keeps listening while it speaks, so you can interrupt it.",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Your guide knows your chart and today's transits. Ask about anything: love, work, timing, a decision.",
@@ -3662,12 +3850,20 @@
    "n": "ekran: paneller/DilPaneli.svelte"
   },
   {
+   "k": "Your guide, every month",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Your journal is empty",
    "n": "ekran: ekranlar/Defter.svelte"
   },
   {
    "k": "Your life periods (dashas)",
    "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Your live minutes for this month are used up.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Your mic is off",
@@ -3726,12 +3922,20 @@
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
+   "k": "Your readings",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Your sign",
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
    "k": "Your sky, every day.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Your star map",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Your strongest mode is {0}, {1}.",
@@ -3994,6 +4198,10 @@
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
+   "k": "min",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "mind and communication",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -4036,6 +4244,10 @@
   {
    "k": "practicality and patience",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "renews {0}",
+   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "retrograde",
@@ -4218,8 +4430,24 @@
    "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
   },
   {
+   "k": "{0} min a month",
+   "n": "{0} = plusDk | {0} = proDk · ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "{0} min left",
    "n": "{0} = kalanDakika · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} min of live reading to try",
+   "n": "{0} = Math.max(0, kalanDk) · ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "{0} min of live readings left",
+   "n": "{0} = kalanDk · ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "{0} min to try",
+   "n": "{0} = denemeDk · ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "{0} minutes",
@@ -4232,6 +4460,10 @@
   {
    "k": "{0} of {1}",
    "n": "{0} = t(DERECE_AD[m[1]] ?? m[1]); {1} = t(TAKIM_AD[m[2]] ?? m[2]) · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "{0} people",
+   "n": "{0} = kisiler().length · ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "{0} period",
@@ -4304,30 +4536,6 @@
   {
    "k": "{0}, {1} left. Tap to cancel",
    "n": "{0} = z.etiket; {1} = sure(sn) · ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
-  },
-  {
-   "k": "Önce dolabına birkaç malzeme ekle.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Ücretsiz canlı şef süren doldu.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Şef bugün çok yoğun. Yarın yine buradayız.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
-   "k": "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   }
  ]
 }

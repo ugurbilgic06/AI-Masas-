@@ -11,7 +11,8 @@
     "test": "vitest run",
     "denetle": "node araclar/denetle.mjs",
     "kontrol": "svelte-check --threshold warning && node araclar/denetle.mjs && vitest run",
-    "metinler": "node araclar/metinler.mjs"
+    "metinler": "node araclar/metinler.mjs",
+    "gok-verisi": "rolldown araclar/gok-verisi.ts --platform node --format esm -o /tmp/mantia-gok-verisi.mjs && node /tmp/mantia-gok-verisi.mjs"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

@@ -1,14 +1,18 @@
-// Gemini Live benzeri sahte model: Sofrato aktarıcısını ve istemciyi ağsız denemek için.
+// Gemini Live benzeri sahte model: Mantia aktarıcısını ve uygulamayı ağsız denemek için. Ayrıca yazılı yorumlar
+// (günlük burç, kişisel yorum, uyum) için sohbet tamamlama ve OpenRouter anahtar bilgisi.
 import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
 const CUMLELER = [
-  "Güzel, biberler yumuşamış. Şimdi domatesleri ekle ve bir tutam tuz at.",
-  "Sos koyulaşıyor ama dibi tutmasın; ateşi biraz kıs ve tahta kaşıkla dibini sıyır.",
-  "Çorba kısık ateşte yirmi dakika pişsin. Zamanlayıcıyı kurdum, süre dolunca seni çağırırım.",
+  "I can see a bird near the rim, wings open. In coffee reading that often points to news on its way.",
+  "Let me look more closely at the handle side; bring the cup a little closer to the camera.",
+  "The grounds need a minute to settle. I've set a short timer and I'll be right here.",
+  "This card speaks of renewal after a hard stretch. What feels ready to begin again for you?",
 ];
+const ISARETLER = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
 const gunluk = [];
 let beklemeAcik = true;
+let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -19,75 +23,51 @@ function tonPcm(ms, hz = 220) {
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
-  // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar (bekleme modu açılmaz), /ayar?bekle=1 geri alır.
+  // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar, /ayar?metin_hata=1 yazılı yorumu bozar.
   if (req.url.startsWith("/ayar")) {
     const q = new URL(req.url, "http://x").searchParams;
     if (q.has("bekle")) beklemeAcik = q.get("bekle") !== "0";
-    log("ayar", "bekle=" + beklemeAcik);
+    if (q.has("metin_hata")) metinHata = q.get("metin_hata") === "1";
+    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata);
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ bekle: beklemeAcik }));
+    return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
   }
-  if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
+  if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return metinYaz(req, res);
   res.writeHead(404); res.end();
 });
-// Sohbet tamamlama: kendi tarifin (fotoğraftan tarif; küçük resimde "tarif yok") ve dolap (öneri, öneriden tarif).
-const DESEN = {
-  desen: true, neden: "", baslik: "Annemin mercimek köftesi", alt: "Defterden okunan pratik tarif", dal: "ev", seviye: "Çırak",
-  malzemeler: ["1 su bardağı kırmızı mercimek", "1 su bardağı ince bulgur", "1 kuru soğan"],
-  adimlar: [
-    { baslik: "Mercimeği haşla", anlatim: "Mercimeği 2,5 su bardağı suyla yumuşayana dek pişir.", kontrol: "Mercimek dağıldı mı?", hedef: "dağılmış", bekle_dk: 15 },
-    { baslik: "Bulguru ekle", anlatim: "Ocağı kapat, bulguru ekle, kapağı kapatıp demlendir.", kontrol: "Bulgur suyu çekti mi?", hedef: "", bekle_dk: 20 },
-    { baslik: "Soğanı kavur", anlatim: "Soğanı zeytinyağında pembeleşene dek kavur, karışıma ekle.", kontrol: "Soğanlar pembeleşti mi?", hedef: "pembe", bekle_dk: 0 },
-    { baslik: "Şekil ver", anlatim: "Ilık karışımı yoğur, avucunda sıkarak şekil ver.", kontrol: "Köfteler dağılmıyor mu?", hedef: "", bekle_dk: 0 },
-  ],
-  belirsiz: ["Salça miktarı defterde okunmuyor"],
-};
-const DOLAP_ONERI = {
-  oneriler: [
-    { baslik: "Menemen", alt: "Domates ve biberle 15 dakikada sıcak kahvaltı", sure_dk: 15, seviye: "Çırak", kullanilan: ["yumurta", "domates", "biber"], eksik: [] },
-    { baslik: "Domatesli bulgur pilavı", alt: "Tencerede tek başına doyurucu bir yan yemek", sure_dk: 30, seviye: "Çırak", kullanilan: ["domates", "biber"], eksik: ["bulgur"] },
-    { baslik: "Biber dolması (zeytinyağlı)", alt: "Misafire de olur, soğuk da yenir", sure_dk: 70, seviye: "Kalfa", kullanilan: ["biber", "domates"], eksik: ["pirinç", "taze nane"] },
-    { baslik: "Shakshuka", alt: "Menemenin baharatlı Kuzey Afrika kuzeni", sure_dk: 25, seviye: "Çırak", kullanilan: ["yumurta", "domates", "biber"], eksik: [] },
-  ],
-};
-const DOLAP_TARIF = {
-  baslik: "Domatesli bulgur pilavı", alt: "Tencerede tek başına doyurucu bir yan yemek", raf: "ev", seviye: "Çırak", sure_dk: 30, aktif_dk: 12,
-  malzemeler: [
-    { ad: "pilavlık bulgur", miktar: 1, birim: "su bardağı", not: "", yan: false },
-    { ad: "domates", miktar: 2, birim: "adet", not: "rendelenmiş", yan: false },
-    { ad: "sivri biber", miktar: 2, birim: "adet", not: "ince doğranmış", yan: false },
-    { ad: "tereyağı", miktar: 1, birim: "yemek kaşığı", not: "", yan: false },
-    { ad: "sıcak su", miktar: 1.5, birim: "su bardağı", not: "", yan: false },
-    { ad: "tuz", miktar: 0, birim: "", not: "", yan: true },
-  ],
-  adimlar: [
-    { baslik: "Biberleri sotele", anlatim: "Tereyağını orta ateşte erit, biberleri 2 dakika sotele.", kontrol: "Biberler yumuşadı mı?", hedef: "parlak yeşil", bekle_dk: 0 },
-    { baslik: "Domatesi ekle", anlatim: "Rendelenmiş domatesi ekle, suyunu çekene dek pişir.", kontrol: "Sos koyulaştı mı?", hedef: "koyu sos", bekle_dk: 0 },
-    { baslik: "Bulguru kavur", anlatim: "Bulguru ekle, 1 dakika karıştırarak kavur.", kontrol: "Bulgur sosla kaplandı mı?", hedef: "", bekle_dk: 0 },
-    { baslik: "Pişir ve demlendir", anlatim: "Sıcak suyu ve tuzu ekle, kısık ateşte suyunu çekene dek pişir, sonra 10 dakika demlendir.", kontrol: "Su tamamen çekildi mi?", hedef: "taneli", bekle_dk: 15 },
-  ],
-  guvenlik: [],
-};
-function desenOku(req, res) {
+
+// Yazılı yorumlar: sistem talimatına göre günlük burç (12 burç), kişisel günlük yorum ya da uyum.
+function metinYaz(req, res) {
   let govde = "";
   req.on("data", (c) => (govde += c));
   req.on("end", () => {
     let x = {};
     try { x = JSON.parse(govde); } catch {}
-    const parcalar = (x.messages || [])[1]?.content;
-    const resimler = (Array.isArray(parcalar) ? parcalar : []).filter((c) => c.type === "image_url").map((c) => c.image_url.url.length);
-    log("desen", "model=" + x.model, "sema=" + (x.response_format?.json_schema?.name || "yok"), "resim=" + resimler.map((n) => Math.round(n * 0.75 / 1024) + "KB").join(","));
-    const sema = x.response_format?.json_schema?.name;
-    const yok = !resimler.length || Math.max(...resimler) < 30000;
-    const icerik = sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
-    if (sema?.startsWith("dolap")) log("dolap-istek", (x.messages || [])[1]?.content || "");
+    const sistem = String((x.messages || [])[0]?.content || "");
+    let girdi = {};
+    try { girdi = JSON.parse((x.messages || [])[1]?.content || "{}"); } catch {}
+    const tur = /free daily horoscopes/.test(sistem) ? "gunluk" : /compatibility reading/.test(sistem) ? "uyum" : /personal daily reading/.test(sistem) ? "yorum" : "bilinmiyor";
+    const dil = (sistem.match(/ in ([A-Z][^.,(]*?)(?: \(|\.)/) || [])[1] || "?";
+    log("metin", tur, "model=" + x.model, "dil=" + dil, "girdi=" + Object.keys(girdi).join(","), "gok=" + String(girdi.gok || "").length + "kr", "harita=" + String(girdi.harita || girdi.a || "").length + "kr");
+    if (metinHata) {
+      res.writeHead(500, { "Content-Type": "application/json" });
+      return res.end(JSON.stringify({ error: { message: "sahte hata" } }));
+    }
+    let icerik;
+    if (tur === "gunluk") {
+      icerik = Object.fromEntries(ISARETLER.map((s, i) => [s, { baslik: `A ${["quiet", "bright", "steady", "curious"][i % 4]} turn`, metin: `With the Moon moving through your ${i + 1}th solar house, ${s} is invited to slow down and notice what is already working. A small, honest conversation could open more than you expect. Today, ask yourself what you want to keep and what you're ready to let go.` }]));
+    } else if (tur === "uyum") {
+      icerik = { baslik: "Fire meets steady earth", metin: "Your Sun and their Moon share an easy trine, so warmth comes naturally between you. Venus and Mars ask for patience: one of you moves fast, the other likes to be sure. Talk plans through before deciding. A growth edge: say what you need out loud rather than hoping it is noticed." };
+    } else {
+      icerik = { baslik: "Room to begin again", metin: "With Venus crossing your Midheaven, the way you show up at work or in public feels softer and more generous today. The Moon in a water sign asks you to listen to what your body is telling you. If a conversation has been waiting, today is gentle enough for it. What would feel like a fresh start, even a small one?" };
+    }
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ id: "gen-1", model: x.model, choices: [{ message: { role: "assistant", content: JSON.stringify(icerik) } }], usage: { prompt_tokens: 2400, completion_tokens: 900, cost: 0.0213 } }));
-    }, 1200);
+      res.end(JSON.stringify({ id: "gen-1", model: x.model, choices: [{ message: { role: "assistant", content: JSON.stringify(icerik) } }], usage: { prompt_tokens: 1800, completion_tokens: tur === "gunluk" ? 2400 : 300, cost: tur === "gunluk" ? 0.0061 : 0.0012 } }));
+    }, 400);
   });
 }
 
@@ -99,7 +79,7 @@ srv.on("upgrade", (req, sock, head) => {
 });
 let baglantiNo = 0;
 function baglanti(ws) {
-  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0;
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?";
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
@@ -128,27 +108,45 @@ function baglanti(ws) {
     gonder({ type: "openrouter.session.cost", cost: maliyet });
     yanitta = false; sonCevap = Date.now();
   }
+  // Okuma türüne göre araç sırası (konuşma başına bir adım).
+  const sira = () => {
+    const n = konusmaSay++ - 1; // ilk konuşma sıranın başı
+    if (okuma === "tarot") return [[{ ad: "save_card", arg: { card: "star", reversed: false, position: "present" } }, { ad: "show_on_screen", arg: { text: "The Star · present" } }], [{ ad: "ask_for_closeup", arg: { reason: "I'd like to read the card's title" } }], [{ ad: "finish_reading", arg: { summary: "The Star sits at the heart of your spread: hope returning after a hard stretch. Notice what feels ready to begin again." } }]][n % 3];
+    if (okuma === "harita") return []; // harita sohbeti: araçsız konuşma
+    if (okuma === "iching") return [[{ ad: "save_line", arg: { value: 7 } }], [{ ad: "save_line", arg: { value: 8 } }], [{ ad: "save_line", arg: { value: 9 } }]][n % 3];
+    return [
+      [{ ad: "show_on_screen", arg: { text: "Bird near the rim" } }, { ad: "save_symbol", arg: { name: "Bird near the rim", meaning: "News is on its way" } }],
+      [{ ad: "ask_for_closeup", arg: { reason: "a closer look at the handle side" } }],
+      [{ ad: "set_timer", arg: { minutes: 3, label: "Cup cooling", wait: beklemeAcik } }],
+      [{ ad: "finish_reading", arg: { summary: "Your cup shows movement: a bird near the rim and an open road below it. Something you've waited to hear may arrive soon. What would you like to say yes to?" } }],
+    ][n % 4];
+  };
   ws.on("message", (veri) => {
     let x; try { x = JSON.parse(veri.toString()); } catch { return; }
     if (x.type === "session.update") {
       if (ayarli) return gonder({ type: "error", error: { code: "session_already_configured", message: "already" } });
       ayarli = true;
-      { const t = x.session.instructions || ""; const m = t.match(/Tarif: [^\n]*/); const n = t.match(/Şu an: [^\n]*/); if (m) log("tarif", m[0], "|", (n ? n[0] : "").slice(0, 80)); if (/tarif fotoğrafından okundu/.test(t)) log("desen-notu"); if (/dolabındaki malzemelere göre sen hazırladın/.test(t)) log("dolap-notu"); if (/Kullanıcının mutfak profili/.test(t)) log("profil-notu", JSON.stringify((t.match(/Kullanıcının mutfak profili:\n((?:- [^\n]*\n?)+)/) || [])[1] || "")); if (/Bağlantı arka planda yenilendi/.test(t)) { const oz = (t.match(/Şimdiye kadar olanlar[^\n]*\n([\s\S]*?)\nBağlantı arka planda/) || [])[1] || ""; log("yenileme-notu", "baglanti=" + no, "ozet=" + oz.split("\n").length + "satir/" + oz.length + "kr", JSON.stringify(oz.split("\n").slice(-2).join(" | ").slice(0, 160))); } }
-      log("session.update", "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + (x.session.instructions || "").length + "kr", "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
+      const t = x.session.instructions || "";
+      const ilk = t.split("\n")[0];
+      okuma = /tarot/i.test(ilk) ? "tarot" : /I Ching/i.test(ilk) ? "iching" : /tea leaf/i.test(ilk) ? "cay" : /coffee/i.test(ilk) ? "kahve" : "harita";
+      const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
+      log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t));
+      if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
+      log("session.update", "araclar=" + (x.session.tools || []).map((a) => a.name).join(","), "talimat=" + t.length + "kr", "ses=" + (x.session.audio?.output?.voice || "-"), "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);
     }
     if (!ayarli) return gonder({ type: "error", error: { code: "session_not_configured", message: "first event must be session.update" } });
     switch (x.type) {
       case "response.create":
-        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 90));
+        log("response.create", JSON.stringify(x.response && x.response.instructions || "").slice(0, 120));
         yanit("istek");
         break;
       case "input_video_buffer.append":
         kare++; if (kare % 5 === 1) log("kare", kare, Math.round(x.video.length * 0.75 / 1024) + "KB");
         break;
       case "conversation.item.create":
-        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 100));
-        else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","));
+        if (x.item.type === "function_call_output") log("arac_cikti", x.item.call_id, x.item.output.slice(0, 120));
+        else log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : c.text ? ":" + JSON.stringify(c.text.slice(0, 100)) : "")).join(","));
         break;
       case "input_audio_buffer.append": {
         sesParca++;
@@ -159,10 +157,9 @@ function baglanti(ws) {
         if (rms > 250 && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {
-          konusma = false;
-          gonder({ type: "input_audio_buffer.speech_stopped" });
-          const sira = konusmaSay++ % 3;
-          yanit("konusma", sira === 0 ? [{ ad: "ekrana_yaz", arg: { metin: "Orta ateş · 2-3 dk" } }, { ad: "adimi_tamamla", arg: { not: "biberler yumuşadı" } }] : sira === 1 ? [{ ad: "yakin_cekim_iste", arg: { neden: "kıvama yakından bakacağım" } }] : [{ ad: "zamanlayici_kur", arg: { dakika: 20, etiket: "Çorba kısık ateşte", bekle: beklemeAcik } }]);
+            konusma = false;
+            gonder({ type: "input_audio_buffer.speech_stopped" });
+            yanit("konusma", sira());
           }, 1200);
         }
         break;

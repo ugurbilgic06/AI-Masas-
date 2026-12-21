@@ -141,6 +141,11 @@
             <button role="radio" aria-checked={gorunum === "sistem"} class={{ sec: gorunum === "sistem" }} onclick={() => gorunumSec("sistem")}>{t("Auto")}</button>
           </div>
         </div>
+        <div class="satir ic">
+          <span class="glif" aria-hidden="true"><Simge ad="kulak" boyut={16} /></span>
+          <span class="dolgu">{t("I use headphones")}<small>{t("Your guide keeps listening while it speaks, so you can interrupt it.")}</small></span>
+          <button class={["anahtar", { acik: kayit.ayar.kulaklik }]} role="switch" aria-checked={kayit.ayar.kulaklik} aria-label={t("I use headphones")} onclick={() => ayarYaz("kulaklik", !kayit.ayar.kulaklik)}><i></i></button>
+        </div>
         {#if cokDil}
           <button class="satir ic" onclick={() => panelAc("dil")}>
             <span class="glif" aria-hidden="true"><Simge ad="dunya" boyut={16} /></span>
@@ -157,7 +162,7 @@
         <div class="satir ic secimli">
           <span class="dolgu">{t("House system")}<small>{t("Placidus is the most common; Whole sign is the oldest.")}</small></span>
           <div class="segment" role="radiogroup" aria-label={t("House system")}>
-            <button role="radio" aria-checked={(kayit.ayar.evSistemi ?? "placidus") === "placidus"} class={{ sec: (kayit.ayar.evSistemi ?? "placidus") === "placidus" }} onclick={() => ayarYaz("evSistemi", "placidus")}>Placidus</button>
+            <button role="radio" aria-checked={(kayit.ayar.evSistemi ?? "placidus") === "placidus"} class={{ sec: (kayit.ayar.evSistemi ?? "placidus") === "placidus" }} onclick={() => ayarYaz("evSistemi", "placidus")}>{t("Placidus")}</button>
             <button role="radio" aria-checked={kayit.ayar.evSistemi === "whole"} class={{ sec: kayit.ayar.evSistemi === "whole" }} onclick={() => ayarYaz("evSistemi", "whole")}>{t("Whole sign")}</button>
           </div>
         </div>

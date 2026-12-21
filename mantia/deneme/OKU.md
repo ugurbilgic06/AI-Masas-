@@ -1,47 +1,35 @@
-# Sofrato yerel deneme düzeni
+# Mantia yerel deneme düzeni
 
-Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yerelde çalıştırır; uygulama (`uygulama/`) vite ile açılır. Playwright ekran çeker ve uç durumları dener. İnternet, OpenRouter, mağaza ya da gerçek gizli değer gerekmez.
+Sunucuyu (`sunucu/worker.js`), sahte bir canlı modeli ve sahte RevenueCat'i yerelde çalıştırır; uygulama (`uygulama/`) vite ile açılır. İnternet, OpenRouter, mağaza ya da gerçek gizli değer gerekmez.
 
-## Başlat
+## Başlat ve durdur
 
-    sofrato/deneme/baslat.sh
+    mantia/deneme/baslat.sh
+    mantia/deneme/durdur.sh
 
-İlk seferde wrangler kurulur ve yerel veritabanına `sunucu/sema.sql` uygulanır (yaklaşık 20 sn). Her şey `/tmp/sofrato-deneme` altında durur (`SOFRATO_DENEME` ile değişir); süreç kayıtları `kayit/` klasöründe.
+İlk seferde wrangler kurulur ve yerel veritabanına `sunucu/sema.sql` uygulanır (yaklaşık 20 sn). Her şey `/tmp/mantia-deneme` altında durur (`MANTIA_DENEME` ile değişir); süreç kayıtları `kayit/` klasöründe. Sahte kamera görüntüsü (`kamera.y4m`, fincana benzer bir halka) ve `fincan.jpg` ilk açılışta ffmpeg ile üretilir.
 
 | Port | Ne |
 | --- | --- |
 | 8787 | sunucu (`wrangler dev --local`, depodaki worker.js; dış adresler yerele çevrilir) |
-| 8788 | site dosyaları (sunucu tarifleri buradan okur) |
-| 8790 | sahte model (`sahte-model.mjs`: altyazı, adım, yakın çekim, zamanlayıcı ve bekleme, maliyet olayı; kendi tarifin ve dolap için sohbet tamamlama; `GET /gunluk` günlük, `GET /ayar?bekle=0` zamanlayıcıyı beklemesiz kurar, `bekle=1` geri alır) |
+| 8788 | `mantia/` klasörü (sunucu site sayfalarını, gök verisini ve arayüz metinlerini buradan okur) |
+| 8790 | sahte model (`sahte-model.mjs`): canlı okumada okuma türüne göre araç sırası (kahve: sembol, yakın çekim, bekleyen zamanlayıcı, bitiş; tarot: kart, yakın çekim, bitiş; I Ching: çizgiler; harita sohbeti: araçsız), altyazı ve maliyet olayı; günlük burç, kişisel yorum ve uyum için sohbet tamamlama. `GET /gunluk` günlük, `GET /ayar?bekle=0` zamanlayıcıyı beklemesiz kurar (`bekle=1` geri alır), `metin_hata=1` yazılı yorumları hataya düşürür |
 | 8791 | sahte RevenueCat (`sahte-rc.mjs`, yanıtlar `kayit/rc-durum.json`) |
 | 5173 | uygulama (vite; `/api` isteklerini 8787'ye iletir) |
 
-Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234` (yalnız yerel, sahte kod).
-Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım sayfası `http://127.0.0.1:8787/indir`, tarif tarifleri `/p/<tarif-id>`, ayrıca `/robots.txt` ve `/sitemap.xml`. Biçim `sofrato/web/site.css`'te; sayfaların HTML'i `sunucu/worker.js` içinde (`sitedenSayfa`).
+Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234` (yalnız yerel, sahte kod). Yerelde bölge denemesi için sunucuya `?_ulke=US&_eyalet=PA&_sehir=Baltimore` eklenebilir (yalnız 127.0.0.1'de geçerli).
 
 ## Dene
 
-    NODE_PATH=$(npm root -g) node sofrato/deneme/ekran.mjs [çıktı klasörü]
-    NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
-    NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs
-    node sofrato/deneme/yenileme.mjs
-    NODE_PATH=$(npm root -g) node sofrato/deneme/paylas.mjs
-    NODE_PATH=$(npm root -g) node sofrato/deneme/davet.mjs
-    NODE_PATH=$(npm root -g) node sofrato/deneme/hatirlatma.mjs
-    NODE_PATH=$(npm root -g) node sofrato/deneme/kare.mjs
-    NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
+    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (55 kontrol, ~1 dk)
+    node mantia/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]   # model bağlantısının arka planda yenilenmesi (10 kontrol)
+    node mantia/deneme/paket.mjs           # dakika paketleri ve abonelik dakikaları (12 kontrol, ~2,5 dk)
+    node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı]   # ekran görüntüleri (Playwright)
 
-- `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, tarif, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
-- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
-- `dolap.mjs`: alt menü, Keşfet (kategori, arama, süzgeç), Dolap (malzeme ekleme, eşleşen tarifler, "Şef önersin", öneriden tarif ve canlı şef), Hesap; ekran görüntüleri `dolap/` klasörüne.
-- `yenileme.mjs`: model bağlantısının arka planda özetle yenilenmesi (tarayıcısız WebSocket istemcisi; `yenile_sn` geçici olarak 20 sn yapılır, sonda 300'e döner): kopma olmadan en az 2 yenileme, eski bağlantıların "yenilendi" ile kapanması, özetin yeni bağlantıya gitmesi, selamlamanın tekrarlanmaması, yenilemeden sonra yanıt, `oturum.kullanim.yenileme` ve maliyetin bağlantı başına toplanması.
-- Not (20 Ara): GPT-6.3 Astra yeniden tasarımından sonra `uc.mjs`, `dolap.mjs` ve `yenileme.mjs` güncel; diğer betikler Atölyem'den kalan ekran adlarını kullanabilir, çalıştırmadan önce seçicilerini denetle.
-- `paylas.mjs`: "Bitirdim" paylaşım kartı: biten tarifte kart (dersin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), ders sonunda ilerleme kartı, fotoğrafsız tarifte "Fotoğraf çek". Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.
-- `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
-- `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste şefe giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.
-- `desen.mjs`: "Kendi desenin": masada giriş, en çok 3 fotoğraf, ilk okumadan önce açık rıza, "desen değil" yanıtında hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), okunan tarifle ders (şef talimatında desen ve "desenine güven" notu), "Kendi işin" satırı, deneme hakkının bitmesi (sunucu da 402 döner), günlük tavanlı plan yazısı, sunucu doğrulaması, "Deseni sil" (sunucuda tarif NULL, silinen desenle ders 4004 ile kapanır), okuma kayıtları ve ayar kapalıyken gizlenme. Denemede desen açılır, sonda kapalı hâline döner.
-- Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
+- `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
+- `yenileme.mjs`: oturum kopmadan model bağlantısı yenilenir; yeni bağlantıya özet gider, selamlama tekrarlanmaz, maliyet bağlantıların toplamıdır.
+- `paket.mjs`: `mantia_dk_15` ve `mantia_dk_45` paketleri bir kez yazılır; önce ücretsiz ya da plan süresi, sonra paket harcanır; geri yüklemede paket yeni cihaza geçer.
+- `ekran.mjs`: Oku, Bugün, Harita (dört sekme), Gökyüzü, Defter, Uyum, Abonelik ve Sen ekranları; örnek profil, kişi ve defter kayıtlarıyla. Sayfa içi kaydırma alanı olduğundan görüntü ekran boyundadır.
+- Tarayıcıda uç durum denemesi (kamera izni reddi, kopma, arka plan, Android geri tuşu) tasarım turundan sonra yeni ekranlara göre yazılacak.
 
-## Durdur
-
-    sofrato/deneme/durdur.sh
+Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.
