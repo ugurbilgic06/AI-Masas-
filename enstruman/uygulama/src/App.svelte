@@ -1,0 +1,78 @@
+<script lang="ts">
+  // Kök: açık ekranı çizer; sekme ekranlarında alt menü. Gece modu cihazın ayarını izler.
+  import { onMount } from "svelte";
+  import { fade } from "svelte/transition";
+  import { ui } from "./cekirdek/uygulama.svelte";
+  import { durumCubugu, geriTusu } from "./cekirdek/platform";
+  import Karsilama from "./ekranlar/Karsilama.svelte";
+  import Calis from "./ekranlar/Calis.svelte";
+  import Kesfet from "./ekranlar/Kesfet.svelte";
+  import Enstruman from "./ekranlar/Enstruman.svelte";
+  import Ders from "./ekranlar/Ders.svelte";
+  import Araclar from "./ekranlar/Araclar.svelte";
+  import Hesap from "./ekranlar/Hesap.svelte";
+  import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
+
+  let koyu = $state(false);
+
+  onMount(() => {
+    void ui.yukle();
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    koyu = mq.matches;
+    const f = (e: MediaQueryListEvent) => (koyu = e.matches);
+    mq.addEventListener("change", f);
+    geriTusu(() => {
+      if (!ui.geri()) (window as unknown as { Capacitor?: { Plugins?: { App?: { minimizeApp?: () => void } } } }).Capacitor?.Plugins?.App?.minimizeApp?.();
+    });
+    return () => mq.removeEventListener("change", f);
+  });
+
+  $effect(() => {
+    document.documentElement.dataset.gorunum = koyu ? "koyu" : "acik";
+    durumCubugu(koyu, koyu ? "#121216" : "#F6F4EF");
+  });
+
+  const sekmeli = $derived(["calis", "kesfet", "araclar", "hesap"].includes(ui.ekran.ad));
+</script>
+
+{#if ui.ekran.ad === "karsilama"}
+  <Karsilama />
+{:else if ui.ekran.ad === "calis"}
+  <Calis />
+{:else if ui.ekran.ad === "kesfet"}
+  <Kesfet />
+{:else if ui.ekran.ad === "enstruman"}
+  {#key ui.ekran.id}<Enstruman id={ui.ekran.id} />{/key}
+{:else if ui.ekran.ad === "ders"}
+  {#key ui.ekran.id}<Ders id={ui.ekran.id} adim={ui.ekran.adim} canli={ui.ekran.canli} />{/key}
+{:else if ui.ekran.ad === "araclar"}
+  {#key `${ui.ekran.sekme}-${ui.ekran.enst}`}<Araclar sekme={ui.ekran.sekme} enst={ui.ekran.enst} />{/key}
+{:else if ui.ekran.ad === "hesap"}
+  <Hesap />
+{/if}
+
+{#if sekmeli}
+  <AltMenu />
+{/if}
+
+{#if ui.bildirim}
+  <div class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</div>
+{/if}
+
+<style>
+  .bildirim {
+    position: fixed;
+    z-index: 80;
+    left: 50%;
+    bottom: calc(var(--menu) + 16px);
+    max-width: min(92vw, 480px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--murekkep);
+    color: var(--kagit);
+    font-size: 15px;
+    font-weight: 560;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  }
+</style>

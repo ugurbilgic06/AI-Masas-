@@ -1,0 +1,67 @@
+// Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması.
+// Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
+
+import { eklenti } from "./ortam";
+
+type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
+type Uygulama = { addListener(ad: string, f: (...a: unknown[]) => void): Promise<unknown> | unknown };
+type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
+
+const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
+
+let sonCubuk = "";
+/** Üst çubuk rengi; koyu zeminde açık yazı. */
+export function durumCubugu(koyu: boolean, zemin: string) {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", zemin);
+  const sb = eklenti<DurumCubugu>("StatusBar");
+  const anahtar = zemin + (koyu ? "k" : "a");
+  if (!sb || sonCubuk === anahtar) return;
+  sonCubuk = anahtar;
+  sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
+  sessiz(sb.setBackgroundColor({ color: zemin }));
+}
+
+/** Kısa dokunsal geri bildirim. */
+export function titres(tur: "hafif" | "orta" | "basari" = "hafif") {
+  const h = eklenti<Dokunsal>("Haptics");
+  if (h) {
+    if (tur === "basari") sessiz(h.notification({ type: "SUCCESS" }));
+    else sessiz(h.impact({ style: tur === "hafif" ? "LIGHT" : "MEDIUM" }));
+    return;
+  }
+  try {
+    navigator.vibrate?.(tur === "hafif" ? 12 : tur === "orta" ? 30 : [20, 60, 30]);
+  } catch {}
+}
+
+/** Android geri tuşu. Dinleyici yoksa tuş uygulamayı kapatır. */
+export function geriTusu(f: () => void) {
+  const a = eklenti<Uygulama>("App");
+  if (a?.addListener) sessiz(a.addListener("backButton", f));
+}
+
+/** Uygulama arka plana geçti / döndü. */
+export function durumDegisti(f: (aktif: boolean) => void) {
+  const a = eklenti<Uygulama>("App");
+  if (a?.addListener) sessiz(a.addListener("appStateChange", (e: unknown) => f(!!(e as { isActive?: boolean })?.isActive)));
+  else document.addEventListener("visibilitychange", () => f(!document.hidden));
+}
+
+export function disAc(adres: string) {
+  window.open(adres, "_blank", "noopener");
+}
+
+/** Ders ve akortta ekran kararmasın. */
+export class Uyanik {
+  private kilit: { release(): Promise<void> } | null = null;
+  async iste() {
+    try {
+      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } }).wakeLock;
+      if (wl && !this.kilit) this.kilit = await wl.request("screen");
+    } catch {}
+  }
+  birak() {
+    if (this.kilit) sessiz(this.kilit.release());
+    this.kilit = null;
+  }
+}

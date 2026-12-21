@@ -1,0 +1,115 @@
+// Telefonda saklanan her şey (localStorage "enstruman"). Sunucuya yalnız cihaz kimliği ve canlı dersteki
+// bağlam (iz ve hafıza notları) gider; kayıtlar ve sesler telefondan çıkmaz.
+
+import { rastgeleId } from "./yardimci";
+import type { Adlandirma } from "../muzik/nota";
+import type { Katalog } from "../icerik/tipler";
+
+export type Ilerleme = {
+  /** Kalınan alıştırma. */
+  adim: number;
+  /** Başarıyla geçilen alıştırmalar. */
+  tamam: number[];
+  /** Alıştırma başına en iyi puan. */
+  puan?: Record<number, number>;
+  son?: number;
+  /** Konuşma izi: hocanın son sözleri ve uygulama olayları (en çok 24 satır). Hoca dönüşte buradan hatırlar. */
+  iz?: string[];
+  izT?: number;
+};
+
+/** Hocanın hafızasındaki not (hatirla aracıyla hoca yazar; kullanıcı Hesap'ta görüp siler). */
+export type HafizaNotu = { id: string; metin: string; t: number; ders?: string };
+
+export type Ayar = {
+  /** Arayüz dili (yoksa cihazın dili). */
+  dil?: string;
+  /** Nota adları: Do Re Mi ya da C D E (yoksa dile göre). */
+  ad?: Adlandirma;
+  /** Çalan el: solaksa şekiller aynalanır. */
+  el?: "sag" | "sol";
+  kulaklik: boolean;
+  kamera: "user" | "environment";
+  /** Hocanın hafızası (varsayılan açık). */
+  hafiza?: boolean;
+  /** Ölçülen cihaz gecikmesi (sn): hoparlörden tık → mikrofon. */
+  gecikme?: number | null;
+  /** Metronom ses düzeyi (0-1). */
+  metronom?: number;
+};
+
+export type Kayit = {
+  cihaz: string;
+  ayar: Ayar;
+  /** Benim enstrümanlarım (kimlik; en son eklenen başta). */
+  enstrumanlar: string[];
+  /** Şu an çalışılan enstrüman. */
+  secili?: string;
+  ilerleme: Record<string, Ilerleme>;
+  /** Çalışılan günler ("2026-12-21", son 90). */
+  gunler: string[];
+  /** Gün başına çalışma süresi (sn). */
+  sure: Record<string, number>;
+  hafiza?: HafizaNotu[];
+  /** İlk açılış tamamlandı mı. */
+  karsilandi?: boolean;
+  /** Canlı hoca ve kamera için 13 yaş onayı (zaman). */
+  yas?: number;
+  son_ders?: string;
+};
+
+const ANAHTAR = "enstruman";
+const KATALOG = "enstruman-katalog";
+
+const ilkAyar = (): Ayar => ({ kulaklik: false, kamera: "user", metronom: 0.8 });
+
+export function kayitYukle(): Kayit {
+  let d: Partial<Kayit> = {};
+  try {
+    d = JSON.parse(localStorage.getItem(ANAHTAR) || "{}");
+  } catch {
+    d = {};
+  }
+  const k: Kayit = {
+    ...d,
+    cihaz: d.cihaz || rastgeleId(),
+    ayar: { ...ilkAyar(), ...(d.ayar || {}) },
+    enstrumanlar: Array.isArray(d.enstrumanlar) ? d.enstrumanlar : [],
+    ilerleme: d.ilerleme || {},
+    gunler: Array.isArray(d.gunler) ? d.gunler : [],
+    sure: d.sure || {},
+  };
+  kayitYaz(k);
+  return k;
+}
+
+export function kayitYaz(k: Kayit) {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify(k));
+  } catch {
+    // Depo doluysa bu oturumda bellekte kalır.
+  }
+}
+
+/** Son alınan katalog (bağlantı yokken). */
+export function katalogOnbellek(): Katalog | null {
+  try {
+    const k = JSON.parse(localStorage.getItem(KATALOG) || "null") as Katalog | null;
+    return k && Array.isArray(k.enstrumanlar) && k.enstrumanlar.length ? k : null;
+  } catch {
+    return null;
+  }
+}
+
+export function katalogOnbellekYaz(k: Katalog) {
+  try {
+    localStorage.setItem(KATALOG, JSON.stringify(k));
+  } catch {}
+}
+
+/** "Verilerimi sil": ilerleme, hafıza ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle). */
+export function yereliSil(cihaz: string): Kayit {
+  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {} };
+  kayitYaz(k);
+  return k;
+}

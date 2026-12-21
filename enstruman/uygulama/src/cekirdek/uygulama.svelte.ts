@@ -1,0 +1,205 @@
+// Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
+// Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
+
+import { katalogGetir, durumGetir, ilkDurum, type Durum } from "./api";
+import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
+import { gunAnahtari, seri } from "./yardimci";
+import { dil } from "../dil/dil";
+import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
+import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
+import { dersleri } from "../icerik/katalog";
+import yedekEnstruman from "../../../web/enstrumanlar.json";
+import yedekDers from "../../../web/dersler.json";
+
+export type Ekran =
+  | { ad: "karsilama" }
+  | { ad: "calis" }
+  | { ad: "kesfet" }
+  | { ad: "enstruman"; id: string }
+  | { ad: "ders"; id: string; adim?: number; canli?: boolean }
+  | { ad: "araclar"; sekme?: "akort" | "metronom"; enst?: string }
+  | { ad: "hesap" };
+
+export type Sekme = "calis" | "kesfet" | "araclar" | "hesap";
+
+class Uygulama {
+  kayit = $state<Kayit>(kayitYukle());
+  katalog = $state<Katalog>(katalogOnbellek() ?? katalogKur(yedekEnstruman as never, yedekDers as never));
+  durum = $state<Durum>(ilkDurum());
+  ekran = $state<Ekran>({ ad: "calis" });
+  bildirim = $state<string | null>(null);
+  private gecmis: Ekran[] = [];
+  private bildirimZ = 0;
+
+  constructor() {
+    if (!this.kayit.karsilandi) this.ekran = { ad: "karsilama" };
+  }
+
+  /** Açılışta: katalog ve sunucu durumu (bağlantı yoksa paketteki katalog kalır). */
+  async yukle() {
+    const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
+    if (k) {
+      this.katalog = k;
+      katalogOnbellekYaz(k);
+    }
+    if (d) this.durum = d;
+  }
+
+  async durumYenile() {
+    const d = await durumGetir(this.kayit.cihaz);
+    if (d) this.durum = d;
+  }
+
+  kaydet() {
+    kayitYaz($state.snapshot(this.kayit) as Kayit);
+  }
+
+  git(e: Ekran) {
+    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) this.gecmis.push(this.ekran);
+    if (this.gecmis.length > 20) this.gecmis.shift();
+    this.ekran = e;
+    window.scrollTo?.(0, 0);
+  }
+
+  /** Alt menü: sekmeye geçerken geçmiş sıfırlanır. */
+  sekme(s: Sekme) {
+    this.gecmis = [];
+    this.ekran = s === "araclar" ? { ad: "araclar" } : ({ ad: s } as Ekran);
+    window.scrollTo?.(0, 0);
+  }
+
+  geri(): boolean {
+    const o = this.gecmis.pop();
+    if (!o) {
+      if (this.ekran.ad !== "calis" && this.ekran.ad !== "karsilama") {
+        this.ekran = { ad: "calis" };
+        return true;
+      }
+      return false;
+    }
+    this.ekran = o;
+    return true;
+  }
+
+  get aktifSekme(): Sekme {
+    const a = this.ekran.ad;
+    if (a === "kesfet" || a === "enstruman") return "kesfet";
+    if (a === "araclar") return "araclar";
+    if (a === "hesap") return "hesap";
+    return "calis";
+  }
+
+  bildir(metin: string, ms = 2600) {
+    this.bildirim = metin;
+    clearTimeout(this.bildirimZ);
+    this.bildirimZ = window.setTimeout(() => (this.bildirim = null), ms);
+  }
+
+  get adlandirma(): Adlandirma {
+    return this.kayit.ayar.ad ?? varsayilanAdlandirma(dil());
+  }
+
+  enstruman(id: string | undefined): Enstruman | undefined {
+    return id ? this.katalog.enstrumanlar.find((e) => e.id === id) : undefined;
+  }
+
+  ders(id: string | undefined): Ders | undefined {
+    return id ? this.katalog.dersler.find((d) => d.id === id) : undefined;
+  }
+
+  dersleri(enstId: string): Ders[] {
+    return dersleri(this.katalog, enstId);
+  }
+
+  get seciliEnstruman(): Enstruman | undefined {
+    return this.enstruman(this.kayit.secili ?? this.kayit.enstrumanlar[0]);
+  }
+
+  /** Enstrümanı "benim enstrümanlarım"a ekler ve seçer. */
+  enstrumanSec(id: string) {
+    this.kayit.enstrumanlar = [id, ...this.kayit.enstrumanlar.filter((x) => x !== id)].slice(0, 12);
+    this.kayit.secili = id;
+    this.kaydet();
+  }
+
+  ilerleme(dersId: string): Ilerleme {
+    let il = this.kayit.ilerleme[dersId];
+    if (!il) {
+      il = { adim: 0, tamam: [] };
+      this.kayit.ilerleme[dersId] = il;
+    }
+    return this.kayit.ilerleme[dersId];
+  }
+
+  /** Enstrümanın kaldığı ders: tamamlanmamış ilk ders (yoksa son ders). */
+  siradakiDers(enstId: string): Ders | undefined {
+    const d = this.dersleri(enstId);
+    return d.find((x) => (this.kayit.ilerleme[x.id]?.tamam.length ?? 0) < x.adimlar.length) ?? d[d.length - 1];
+  }
+
+  dersTamamMi(d: Ders): boolean {
+    return (this.kayit.ilerleme[d.id]?.tamam.length ?? 0) >= d.adimlar.length;
+  }
+
+  /** Çalışma süresi ekle (sn). */
+  calismaEkle(sn: number) {
+    if (!(sn > 0)) return;
+    const g = gunAnahtari();
+    this.kayit.sure[g] = (this.kayit.sure[g] ?? 0) + Math.round(sn);
+    if (!this.kayit.gunler.includes(g)) this.kayit.gunler = [...this.kayit.gunler, g].slice(-90);
+    this.kaydet();
+  }
+
+  /** Bugünkü çalışma süresi (sn) ve kesintisiz gün serisi. */
+  get bugun(): number {
+    return this.kayit.sure[gunAnahtari()] ?? 0;
+  }
+
+  get seri(): number {
+    return seri(this.kayit.gunler);
+  }
+
+  /** Alıştırma başarıyla geçildi: puan ve kalınan yer yazılır. Ders bitti mi döner. */
+  adimTamam(dersId: string, adim: number, puan: number | null): boolean {
+    const d = this.ders(dersId);
+    const il = this.ilerleme(dersId);
+    if (!il.tamam.includes(adim)) il.tamam = [...il.tamam, adim].sort((a, b) => a - b);
+    if (puan != null) il.puan = { ...(il.puan ?? {}), [adim]: Math.max(puan, il.puan?.[adim] ?? 0) };
+    il.son = Date.now();
+    if (d) il.adim = Math.min(adim + 1, d.adimlar.length - 1);
+    this.kayit.son_ders = dersId;
+    this.kaydet();
+    return !!d && il.tamam.length >= d.adimlar.length;
+  }
+
+  /** Kalınan alıştırma (derse dönüşte). */
+  adimYaz(dersId: string, adim: number) {
+    const il = this.ilerleme(dersId);
+    il.adim = adim;
+    il.son = Date.now();
+    this.kayit.son_ders = dersId;
+    this.kaydet();
+  }
+
+  /** Dil değişince uygulama yeniden açılır (sözlük ve biçimler baştan yüklenir). */
+  dilDegistir(kod: string) {
+    if (kod === dil()) return;
+    this.kayit.ayar.dil = kod;
+    this.kaydet();
+    location.reload();
+  }
+
+  /** İlk açılış bitti: enstrüman seçilir, Çalış ekranı açılır. */
+  karsila(enstId: string | null) {
+    if (enstId) this.enstrumanSec(enstId);
+    this.kayit.karsilandi = true;
+    this.kaydet();
+    this.gecmis = [];
+    this.ekran = enstId ? { ad: "calis" } : { ad: "kesfet" };
+  }
+}
+
+export const ui = new Uygulama();
+
+// Yerel denemede (vite dev) ekran betikleri durumu buradan okur; mağaza paketinde yoktur.
+if (import.meta.env.DEV) (window as unknown as { __enstruman: unknown }).__enstruman = { ui };

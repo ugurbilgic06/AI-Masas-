@@ -1,0 +1,105 @@
+// Katalog ve ders içeriğinin biçimi (enstruman/web/enstrumanlar.json ve dersler.json; üreticiler enstruman/araclar).
+
+export type Akort = {
+  id: string;
+  ad: string;
+  en: string;
+  /** Kalından inceye (gitarda 6. telden 1. tele) bilimsel nota adları. */
+  teller: string[];
+  /** Tellerin özel adları (bağlama: Alt tel, Orta tel, Üst tel). */
+  adlar?: string[];
+  /** Oktavı yok say (bağlamada alt tellerin oktav teli). */
+  oktavsiz?: boolean;
+  not?: string;
+};
+
+export type Katman = "tam" | "baslangic" | "tanis";
+
+export type Enstruman = {
+  id: string;
+  ad: string;
+  en: string;
+  aile: string;
+  bolge: string;
+  sistem: string;
+  katman: Katman;
+  dinleme: string;
+  etiket: string[];
+  ulke: string[];
+  alt: string;
+  alt_en: string;
+  tanit: string;
+  tanit_en?: string;
+  akortlar?: Akort[];
+};
+
+export type Hedef = {
+  notalar?: string;
+  sureler?: string;
+  tempo?: number;
+  yer?: string;
+  eslik?: string;
+  akorlar?: string;
+  olcu?: number;
+  vurus?: string;
+  tekrar?: number;
+  tel?: string;
+  sure_sn?: number;
+  teller?: string;
+};
+
+export type AdimTuru = "durus" | "akort" | "nota" | "bul" | "akor" | "ritim" | "serbest";
+
+export type Adim = {
+  tur: AdimTuru;
+  baslik: string;
+  anlatim: string;
+  bak?: string;
+  kontrol?: string;
+  kurtarma?: string;
+  ipucu?: string;
+  hedef?: Hedef;
+};
+
+export type Ders = {
+  id: string;
+  enstruman: string;
+  seviye: string;
+  sira: number;
+  baslik: string;
+  en: string;
+  alt: string;
+  dk: number;
+  adimlar: Adim[];
+};
+
+export type Secenek = { id: string; ad: string; en: string };
+
+export type AkorSekli = { perde: string; parmak: string };
+
+export type Katalog = {
+  enstrumanlar: Enstruman[];
+  aileler: Secenek[];
+  bolgeler: Secenek[];
+  sistemler: Secenek[];
+  katmanlar: Secenek[];
+  dersler: Ders[];
+  /** Enstrüman → akor adı → perde ve parmak dizisi (kalın telden). */
+  sekiller: Record<string, Record<string, AkorSekli>>;
+  /** Piyano akorlarının notaları ("C3 E3 G3"). */
+  piyano_akor: Record<string, string>;
+};
+
+/** Sunucunun /api/katalog yanıtı ya da paketteki iki dosya. */
+export function katalogKur(e: { enstrumanlar?: Enstruman[]; aileler?: Secenek[]; bolgeler?: Secenek[]; sistemler?: Secenek[]; katmanlar?: Secenek[] }, d: { dersler?: Ders[]; sekiller?: Katalog["sekiller"]; piyano_akor?: Record<string, string> }): Katalog {
+  return {
+    enstrumanlar: e.enstrumanlar ?? [],
+    aileler: e.aileler ?? [],
+    bolgeler: e.bolgeler ?? [],
+    sistemler: e.sistemler ?? [],
+    katmanlar: e.katmanlar ?? [],
+    dersler: d.dersler ?? [],
+    sekiller: d.sekiller ?? {},
+    piyano_akor: d.piyano_akor ?? {},
+  };
+}

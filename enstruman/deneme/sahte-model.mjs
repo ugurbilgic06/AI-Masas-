@@ -59,7 +59,7 @@ function baglanti(ws) {
   function karar() {
     const t = sonMetin;
     if (t.startsWith("(Telefon raporu)")) {
-      const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf/.test(t);
+      const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf|duymadı|duyulmadı|yanlış|değerlendirmedi/.test(t);
       return iyi
         ? yanit("rapor-iyi", "Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
         : yanit("rapor-hata", "Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
