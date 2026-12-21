@@ -845,6 +845,9 @@ const ana = {
           env.DB.prepare("DELETE FROM desen WHERE zaman < ?").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM desen_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
+          // Satın alma kayıtları (gizlilik metni: en çok 10 yıl). Kalan dakikası olan ek paket silinmez (Apple 3.1.1).
+          env.DB.prepare("DELETE FROM odeme WHERE zaman < ?").bind(simdi - 3650 * 86400e3),
+          env.DB.prepare("DELETE FROM paket WHERE bitis IS NULL AND harcanan >= sn AND zaman < ?").bind(simdi - 3650 * 86400e3),
         ])
       );
     }
