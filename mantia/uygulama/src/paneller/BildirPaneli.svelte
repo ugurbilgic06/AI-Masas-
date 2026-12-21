@@ -29,7 +29,7 @@
     });
     gonderiliyor = false;
     ui.panel = null;
-    bildir(ok ? t("Thank you. Your report reached us.") : t("Couldn't send it. You can write to support@vardan.systems."), 5000);
+    bildir(ok ? t("Thank you. Your report reached us.") : t("Couldn't send it. You can write to info@vardan.systems."), 5000);
   }
 </script>
 

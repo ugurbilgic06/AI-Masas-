@@ -5,11 +5,15 @@
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
   import Marka from "../tasarim/bilesenler/Marka.svelte";
-  import { durum, onayVer, panelAc } from "../cekirdek/uygulama.svelte";
+  import { durum, onayVer, panelAc, ui } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
 
   let adim = $state<1 | 2>(1);
+  // İlk adım gök sahnesiyle başlar: durum çubuğu gece renginde (App.svelte).
+  $effect(() => {
+    ui.koyuUst = adim === 1 ? "onay" : null;
+  });
   let yas = $state(false);
   let anladim = $state(false);
   const ucretsizDk = $derived(Math.max(1, Math.round((durum.hak_sn || 180) / 60)));

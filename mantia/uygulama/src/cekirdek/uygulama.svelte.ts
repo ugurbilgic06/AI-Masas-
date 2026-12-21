@@ -42,6 +42,8 @@ export const ui = $state({
   /** Açık defter kaydı (kayit ekranı) ya da uyum kişisi. */
   kayitId: null as string | null,
   kisiId: null as string | null,
+  /** Üstü gök sahnesiyle başlayan ekran (karşılamanın ilk adımı, ilk harita) kendini yazar: o ekrandayken durum çubuğu iki temada da gece renginde. */
+  koyuUst: null as Ekran | "onay" | null,
 });
 
 export const okuma = $state({

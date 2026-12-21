@@ -2,7 +2,7 @@
   // Doğum bilgileri (ilk açılışta ve "Sen" sekmesinden düzenlerken). Kaydedince büyük üçlü ve birkaç işaret gösterilir.
   import { t } from "../dil/dil";
   import type { Yer } from "../cekirdek/depo";
-  import { benimHaritam, geri, git, isaretAdi, kayit, profilKaydet, profilVar } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, geri, git, isaretAdi, kayit, profilKaydet, profilVar, ui } from "../cekirdek/uygulama.svelte";
   import { buyukUclu } from "../gok/kisi";
   import { ISARET_SEMBOL } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
@@ -43,6 +43,10 @@
 
   const k = $derived(goster ? benimHaritam() : null);
   const uclu = $derived(k ? buyukUclu(k) : null);
+  // İlk harita gök sahnesiyle başlar: durum çubuğu gece renginde (App.svelte).
+  $effect(() => {
+    ui.koyuUst = goster && k && uclu ? "kurulum" : null;
+  });
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 </script>
 
@@ -88,7 +92,7 @@
         </div>
         <div>
           <dt>{t("Vedic Moon")}</dt>
-          <dd>{t("{0} in {1}", isaretAdi(k.vedik.ay.isaret), k.vedik.ay.naksatra.ad)}</dd>
+          <dd>{t("{0} · {1}", isaretAdi(k.vedik.ay.isaret), k.vedik.ay.naksatra.ad)}</dd>
         </div>
         <div>
           <dt>{t("Life Path")}</dt>

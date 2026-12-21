@@ -84,6 +84,8 @@ export const GECE_ZEMIN = "#101421";
 /** Gündüz (parşömen) sayfa zemini. */
 export const GUNDUZ_ZEMIN = "#F6F0E5";
 export const KAMERA_CUBUK = "#080D17";
+/** Gök ekranlarının üst rengi (temel.css --gok): yıldız haritası ve gök sahneleri iki temada da karanlık. */
+export const GOK_CUBUK = "#0B1020";
 
 /**
  * Vurgu rengini arayüze uygun hâle getirir: yazı için zeminde en az 4,6:1 karşıtlık sağlayan tonu ve çok

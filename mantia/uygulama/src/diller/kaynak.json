@@ -802,7 +802,7 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
-   "k": "Couldn't send it. You can write to support@vardan.systems.",
+   "k": "Couldn't send it. You can write to info@vardan.systems.",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
@@ -4687,7 +4687,7 @@
   },
   {
    "k": "{0} in {1}",
-   "n": "{0} = evreYazi(e); {1} = isaretAdi(e.isaret) | {0} = tutulmaYazi(x); {1} = isaretAdi(x.isaret) | {0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad · ekran: ekranlar/Bugun.svelte, ekranlar/Kurulum.svelte"
+   "n": "{0} = evreYazi(e); {1} = isaretAdi(e.isaret) | {0} = tutulmaYazi(x); {1} = isaretAdi(x.isaret) · ekran: ekranlar/Bugun.svelte"
   },
   {
    "k": "{0} is active. Welcome!",
@@ -4827,7 +4827,7 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte, paylasim/icerik.ts"
+   "n": "{0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Kurulum.svelte, ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "{0} · {1} min",

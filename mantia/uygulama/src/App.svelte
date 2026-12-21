@@ -26,7 +26,7 @@
   import DilPaneli from "./paneller/DilPaneli.svelte";
   import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
   import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
-  import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
+  import { GECE_ZEMIN, GOK_CUBUK, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
   onMount(() => void baslat());
@@ -46,7 +46,9 @@
   $effect(() => {
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
     const canli = ekran === "okuma";
-    durumCubugu(canli || gece, canli ? KAMERA_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
+    // Yıldız haritası ve gök sahnesiyle başlayan ekranlar gündüz temasında da karanlık: çubuk krem kalırsa üstte şerit olur.
+    const gok = ekran === "gokyuzu" || ui.koyuUst === ekran;
+    durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
   });
 </script>
 
