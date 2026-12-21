@@ -4,7 +4,7 @@
   // ana iş canlı hocayla tanışmaktır.
   import { t, yerel } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
-  import { dersBasligi, enstrumanAdi, secenekAdi, tanitMetin } from "../icerik/katalog";
+  import { dersBasligi, enstrumanAdi, secenekAdi, tanitMetin, telAdi } from "../icerik/katalog";
   import { katmanRozeti, koken, telefonDuyar } from "../icerik/kesif";
   import { adCevir } from "../muzik/nota";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
@@ -83,7 +83,7 @@
               <li>
                 <button type="button" class="akort" onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e.id })}>
                   <b>{secenekAdi(a)}</b>
-                  <small class="notalar">{a.teller.map((n, i) => (a.adlar?.[i] ? `${t(a.adlar[i])}: ` : "") + adCevir(n, ui.adlandirma, !a.oktavsiz)).join(" · ")}</small>
+                  <small class="notalar">{a.teller.map((n, i) => (telAdi(a, i) ? `${telAdi(a, i)}: ` : "") + adCevir(n, ui.adlandirma, !a.oktavsiz)).join(" · ")}</small>
                 </button>
               </li>
             {/each}

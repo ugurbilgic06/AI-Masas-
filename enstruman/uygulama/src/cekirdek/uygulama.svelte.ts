@@ -8,6 +8,7 @@ import { dil } from "../dil/dil";
 import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
 import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
 import { dersleri } from "../icerik/katalog";
+import { yerellestir } from "../icerik/ceviri";
 import type { Koleksiyon } from "../icerik/kesif";
 import * as magaza from "./magaza";
 import { PLATFORM } from "./ortam";
@@ -34,7 +35,8 @@ export type Sekme = "calis" | "kesfet" | "araclar" | "hesap";
 
 class Uygulama {
   kayit = $state<Kayit>(kayitYukle());
-  katalog = $state<Katalog>(katalogOnbellek() ?? katalogKur(yedekEnstruman as never, yedekDers as never));
+  /** Seçili dile yerelleştirilmiş katalog (önbelleğe ham hâli yazılır; dil değişince uygulama yeniden açılır). */
+  katalog = $state<Katalog>(yerellestir(katalogOnbellek() ?? katalogKur(yedekEnstruman as never, yedekDers as never)));
   durum = $state<Durum>(ilkDurum());
   ekran = $state<Ekran>({ ad: "calis" });
   bildirim = $state<string | null>(null);
@@ -49,7 +51,7 @@ class Uygulama {
   async yukle() {
     const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
     if (k) {
-      this.katalog = k;
+      this.katalog = yerellestir(k);
       katalogOnbellekYaz(k);
     }
     if (d) this.durum = d;

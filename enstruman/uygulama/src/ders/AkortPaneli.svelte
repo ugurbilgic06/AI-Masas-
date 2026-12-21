@@ -6,7 +6,7 @@
   import { dil, t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import type { Enstruman } from "../icerik/tipler";
-  import { secenekAdi, sesAraligi } from "../icerik/katalog";
+  import { secenekAdi, sesAraligi, telAdi as ozelTelAdi } from "../icerik/katalog";
   import { adCevir, notaAdi, notaMidi, sinifFarki } from "../muzik/nota";
   import { akortRaporu, type TelOlcumu } from "../muzik/degerlendir";
   import { notaSesi, tiniBul } from "../muzik/sentez";
@@ -77,8 +77,7 @@
   );
 
   function telAdi(i: number): string {
-    const ad = akort?.adlar?.[i];
-    return ad ? t(ad) : t("{0}. tel", teller.length - i);
+    return ozelTelAdi(akort, i) ?? t("{0}. tel", teller.length - i);
   }
 
   function dinlet(i: number) {

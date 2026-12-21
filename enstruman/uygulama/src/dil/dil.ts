@@ -1,7 +1,9 @@
 // Arayüz dili. Türkçe kaynak metin anahtardır (gettext düzeni): t("Hocayla çal") seçili dilin sözlüğünden gelir,
 // sözlükte yoksa Türkçe kalır. Sözlükler src/diller/<kod>.json (kaynak listesi src/diller/kaynak.json,
-// `npm run metinler` çıkarır). Yalnız seçili dil yüklenir; dil değişince uygulama yeniden açılır, bu yüzden t() modül
-// düzeyinde de güvenle çağrılır (main.ts sözlüğü uygulamadan önce yükler). İlk sürümde Türkçe ve İngilizce var.
+// `npm run metinler` çıkarır). Yalnız seçili dil yüklenir (Türkçe ve İngilizce dışında altında İngilizce: sonradan
+// eklenen ve henüz çevrilmemiş metin Türkçe değil İngilizce görünür); dil değişince uygulama yeniden açılır, bu yüzden
+// t() modül düzeyinde de güvenle çağrılır (main.ts sözlüğü uygulamadan önce yükler). Diğer 8 dilin sözlüğü ve içerik
+// çevirisi sunucunun çeviri işinden gelir (Mirac 21 Ara 17.07 UTC kararı; araclar/ceviri-getir.mjs).
 
 export type DilKodu = (typeof DILLER)[number]["kod"];
 
@@ -9,6 +11,14 @@ export type DilKodu = (typeof DILLER)[number]["kod"];
 export const DILLER = [
   { kod: "tr", ad: "Türkçe" },
   { kod: "en", ad: "English" },
+  { kod: "es", ad: "Español" },
+  { kod: "pt", ad: "Português (Brasil)" },
+  { kod: "de", ad: "Deutsch" },
+  { kod: "fr", ad: "Français" },
+  { kod: "it", ad: "Italiano" },
+  { kod: "id", ad: "Bahasa Indonesia" },
+  { kod: "ja", ad: "日本語" },
+  { kod: "ko", ad: "한국어" },
 ] as const;
 
 const KODLAR = new Set<string>(DILLER.map((d) => d.kod));
@@ -97,8 +107,12 @@ export async function dilHazirla(secim: DilKodu = dilSecimi()): Promise<void> {
   kod = secim;
   sozluk = {};
   if (kod !== "tr") {
-    const yukle = SOZLUKLER[`../diller/${kod}.json`];
-    if (yukle) sozluk = (await yukle()).default ?? {};
+    const yukle = async (k: string) => {
+      const y = SOZLUKLER[`../diller/${k}.json`];
+      return y ? ((await y()).default ?? {}) : {};
+    };
+    const [ingilizce, secili] = await Promise.all([yukle("en"), kod === "en" ? Promise.resolve({}) : yukle(kod)]);
+    sozluk = { ...ingilizce, ...secili };
   }
   try {
     cogul = new Intl.PluralRules(yerel());

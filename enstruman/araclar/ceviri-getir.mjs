@@ -144,6 +144,8 @@ function magazaDenetle(dil, m) {
   return { m, sorun };
 }
 
+// Android kaynak klasörü eski ISO kodunu ister: Endonezce values-in (values-id bazı sürümlerde eşleşmez).
+const ANDROID_DIL = { id: "in", he: "iw" };
 const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "\\'").replace(/"/g, '\\"');
 const plistMetni = (s) => String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ");
 
@@ -178,7 +180,7 @@ for (const dil of diller) {
       if (m.izinler && terim.home_screen_name) {
         const kisa = terim.home_screen_name;
         yaz(
-          `store-kit/android/app/src/main/res/values-${dil}/strings.xml`,
+          `store-kit/android/app/src/main/res/values-${ANDROID_DIL[dil] || dil}/strings.xml`,
           `<?xml version='1.0' encoding='utf-8'?>\n<resources>\n    <string name="app_name">${xml(kisa)}</string>\n    <string name="title_activity_main">${xml(kisa)}</string>\n</resources>\n`
         );
         yaz(

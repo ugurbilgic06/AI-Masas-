@@ -6,7 +6,7 @@ name: Enstrüman · uygulama derlemesi (dal)
 on:
   push:
     branches: [claude/project-thread-ehulwo]
-    paths: ['.github/workflows/enstruman-uygulama.yml', 'enstruman/store-kit/**', 'enstruman/uygulama/**', 'enstruman/web/enstrumanlar.json', 'enstruman/web/dersler.json']
+    paths: ['.github/workflows/enstruman-uygulama.yml', 'enstruman/store-kit/**', 'enstruman/uygulama/**', 'enstruman/web/enstrumanlar.json', 'enstruman/web/dersler.json', 'enstruman/web/ceviri/**']
   workflow_dispatch:
 permissions:
   contents: write

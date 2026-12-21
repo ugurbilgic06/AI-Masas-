@@ -151,6 +151,15 @@ body {
   overscroll-behavior: none;
 }
 
+/* Doğu Asya dilleri: Korecede sözcük ortadan bölünmesin; Japoncada satır sözcük öbeğinden kırılsın (destekleyen
+   WebView'de; desteklemeyen yerde eski davranış). Taşan tek sözcüğü overflow-wrap yine böler. */
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
 h1,
 h2,
 h3,

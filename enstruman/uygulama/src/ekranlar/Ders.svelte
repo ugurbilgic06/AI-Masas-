@@ -320,6 +320,7 @@
         seviye: ders?.seviye ?? "Çırak",
         el: ui.kayit.ayar.el ?? "sag",
         kulaklik: ui.kayit.ayar.kulaklik,
+        adlandirma: ui.adlandirma,
         kamera: ui.kayit.ayar.kamera ?? "user",
         ilerleme: il,
         adim: () => no,

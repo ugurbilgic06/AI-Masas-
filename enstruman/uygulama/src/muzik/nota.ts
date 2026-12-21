@@ -1,10 +1,14 @@
 // Nota adları, MIDI numarası, frekans ve sent hesapları.
-// Derslerde notalar bilimsel adla yazılır (C4 = orta Do, A4 = 440 Hz). Ekranda dile göre "Do4" ya da "C4" görünür.
+// Derslerde notalar bilimsel adla yazılır (C4 = orta Do, A4 = 440 Hz). Ekranda dile göre "Do4" ya da "C4" görünür
+// (Almancada Si "H" yazılır).
+
+import { dil as seciliDil, m, t } from "../dil/dil";
 
 export const LA4 = 440;
 
 const HARF: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const ADLAR_HARF = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+const ADLAR_HARF_DE = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "H"];
 const ADLAR_SOLFEJ = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
 
 /** Nota adlandırma: "solfej" (Do Re Mi) ya da "harf" (C D E). */
@@ -30,7 +34,7 @@ export const sinif = (m: number): number => ((Math.round(m) % 12) + 12) % 12;
 /** MIDI → ekrandaki ad ("Do4", "C4"). oktav false ise yalnız ad ("Do"). */
 export function notaAdi(midi: number, a: Adlandirma = "solfej", oktav = true): string {
   const r = Math.round(midi);
-  const ad = (a === "solfej" ? ADLAR_SOLFEJ : ADLAR_HARF)[sinif(r)];
+  const ad = (a === "solfej" ? ADLAR_SOLFEJ : seciliDil() === "de" ? ADLAR_HARF_DE : ADLAR_HARF)[sinif(r)];
   return oktav ? ad + (Math.floor(r / 12) - 1) : ad;
 }
 
@@ -78,16 +82,16 @@ export function akorCoz(ad: string): Akor | null {
 
 export const akorSiniflari = (a: Akor): number[] => ARALIKLAR[a.tur].map((x) => (a.kok + x) % 12);
 
-const TUR_TR: Record<AkorTuru, string> = { "": "majör", m: "minör", "7": "7", m7: "minör 7", maj7: "majör 7", sus2: "sus2", sus4: "sus4", dim: "eksik", "5": "beşli" };
-const TUR_EN: Record<AkorTuru, string> = { "": "major", m: "minor", "7": "7", m7: "minor 7", maj7: "major 7", sus2: "sus2", sus4: "sus4", dim: "diminished", "5": "power chord" };
+// Akor türlerinin adları arayüz sözlüğünden gelir (İngilizcesi major, minor...; 7, sus2, sus4 her dilde aynı).
+const TUR_TR: Record<AkorTuru, string> = { "": m("majör"), m: m("minör"), "7": "7", m7: m("minör 7"), maj7: m("majör 7"), sus2: "sus2", sus4: "sus4", dim: m("eksik"), "5": m("beşli") };
 
-/** Akorun okunuşu: "Em" → "Mi minör" (solfej, Türkçe) ya da "E minor". */
+/** Akorun okunuşu: "Em" → "Mi minör" (solfej, Türkçe) ya da "E minor" (seçili dilin sözlüğüyle). */
 export function akorOkunusu(ad: string, a: Adlandirma = "solfej", dil = "tr"): string {
   const k = akorCoz(ad);
   if (!k) return ad;
   const kok = notaAdi(k.kok + 60, a, false);
-  const tur = (dil === "tr" ? TUR_TR : TUR_EN)[k.tur];
-  return `${kok} ${tur}`;
+  const tur = TUR_TR[k.tur];
+  return `${kok} ${dil === "tr" || /^(7|sus2|sus4)$/.test(tur) ? tur : t(tur)}`;
 }
 
 /** Süre dizisi ("1 1 1.5 0.5") → sayılar; eksikse 1 vuruş. */

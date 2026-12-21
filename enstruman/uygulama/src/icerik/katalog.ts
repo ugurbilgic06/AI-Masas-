@@ -1,8 +1,8 @@
 // Katalog yardımcıları: dile göre adlar, süzme ve arama, enstrümanın dersleri ve ses aralığı.
 
-import { dil } from "../dil/dil";
+import { dil, m, t } from "../dil/dil";
 import { notaMidi } from "../muzik/nota";
-import type { Adim, AdimEn, Ders, Enstruman, Katalog, Secenek } from "./tipler";
+import type { Adim, AdimEn, Akort, Ders, Enstruman, Katalog, Secenek } from "./tipler";
 
 const tr = () => dil() === "tr";
 
@@ -14,6 +14,15 @@ export const dersBasligi = (d: Ders) => (tr() ? d.baslik : d.en || d.baslik);
 /** Adımın ekranda görünen metni: Türkçe dışında İngilizcesi (eksikse Türkçesi). Hocaya giden metinler Türkçe kalır. */
 export const adimMetni = (a: Adim, alan: Exclude<keyof AdimEn, "yer">): string => (tr() ? a[alan] : a.en?.[alan] || a[alan]) ?? "";
 export const adimYeri = (a: Adim): string => (tr() ? a.hedef?.yer : a.en?.yer || a.hedef?.yer) ?? "";
+
+// Bağlama tellerinin adları katalogda Türkçe; İngilizcesi arayüz sözlüğünde, diğer diller içerik çevirisinde (adlar_en).
+export const TEL_ADLARI = [m("Alt tel"), m("Orta tel"), m("Üst tel")];
+/** Akorttaki i. telin özel adı (seçili dilde); özel adı yoksa null. */
+export const telAdi = (a: Akort | undefined, i: number): string | null => {
+  const ad = a?.adlar?.[i];
+  if (!ad) return null;
+  return tr() ? ad : a.adlar_en?.[i] || t(ad);
+};
 
 /** Arama için sadeleştirme: küçük harf, Türkçe harfler ve aksanlar düz. */
 export function sade(s: string): string {

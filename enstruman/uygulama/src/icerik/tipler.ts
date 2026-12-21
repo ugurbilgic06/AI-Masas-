@@ -8,6 +8,8 @@ export type Akort = {
   teller: string[];
   /** Tellerin özel adları (bağlama: Alt tel, Orta tel, Üst tel). */
   adlar?: string[];
+  /** Aynı adların seçili dildeki hâli (icerik/ceviri.ts koyar); yoksa arayüz sözlüğü (katalog.ts telAdi). */
+  adlar_en?: string[];
   /** Oktavı yok say (bağlamada alt tellerin oktav teli). */
   oktavsiz?: boolean;
   not?: string;

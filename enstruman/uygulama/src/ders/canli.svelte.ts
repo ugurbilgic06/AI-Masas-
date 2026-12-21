@@ -38,6 +38,8 @@ export type CanliBaglam = {
   seviye: string;
   el: "sag" | "sol";
   kulaklik: boolean;
+  /** Ekrandaki nota adları (solfej ya da harf): hoca da aynı adları söyler. */
+  adlandirma?: "solfej" | "harf";
   kamera: "user" | "environment";
   ilerleme: Ilerleme;
   /** Şu anki alıştırma. */
@@ -232,6 +234,7 @@ export class CanliHoca {
       el: this.b.el,
     });
     if (this.b.kulaklik) q.set("kulaklik", "1");
+    if (this.b.adlandirma) q.set("adl", this.b.adlandirma);
     if (devam) {
       const ozet = izOzeti(this.b.ilerleme.iz);
       if (ozet) q.set("ozet", ozet);

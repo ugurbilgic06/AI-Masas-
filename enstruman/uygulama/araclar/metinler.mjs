@@ -13,6 +13,8 @@ const OZNITELIK = new Set(["aria-label", "placeholder", "alt", "title", "aria-va
 const BILESEN_OZNITELIK = new Set(["baslik", "aciklama", "metin", "etiket", "yazi", "ipucu"]);
 // Çevrilmeyen yazılar: platform adları, adres kalıbı ve nota adı düğmeleri her dilde aynı kalır.
 const CEVRILMEZ = new Set(["TikTok", "YouTube", "Instagram", "https://", "Do Re Mi", "C D E"]);
+// Yalnız sayı ve birimden oluşan yazılar (440 Hz, {0} Hz, 90 BPM) her dilde aynıdır.
+const cevrilmez = (k) => CEVRILMEZ.has(k) || /^(\{\d+\}|\d+)\s*(Hz|BPM|ms)$/.test(k);
 
 function dosyalar(d, uzanti) {
   const sonuc = [];
@@ -51,7 +53,7 @@ function svelteCevir(yol) {
       const bas = d[0].type === "Text" ? d[0].data.match(/^\s*/)[0] : "";
       const son = d.at(-1).type === "Text" ? d.at(-1).data.match(/\s*$/)[0] : "";
       const k = sade(anahtar);
-      if (CEVRILMEZ.has(k)) return;
+      if (cevrilmez(k)) return;
       const arg = args.length ? ", " + args.join(", ") : "";
       degisim.push({ bas: d[0].start, son: d.at(-1).end, yeni: `${bas ? " " : ""}{t(${JSON.stringify(k)}${arg})}${son ? " " : ""}` });
     };
@@ -86,7 +88,7 @@ function svelteCevir(yol) {
             args.push(ifade(kod, v));
           }
         }
-        if (CEVRILMEZ.has(sade(anahtar))) continue;
+        if (cevrilmez(sade(anahtar))) continue;
         degisim.push({ bas: a.start, son: a.end, yeni: `${a.name}={t(${JSON.stringify(sade(anahtar))}${args.length ? ", " + args.join(", ") : ""})}` });
       }
     }
