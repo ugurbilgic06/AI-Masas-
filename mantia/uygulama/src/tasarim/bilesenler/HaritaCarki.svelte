@@ -1,12 +1,15 @@
 <script lang="ts">
   // Doğum haritası çarkı: dışta burç halkası, içte evler (saat biliniyorsa), gezegen işaretleri ve ortada açı
   // çizgileri. Yükselen solda, burçlar saat yönünün tersine ilerler (geleneksel çizim). Saat bilinmiyorsa
-  // Güneş burcunun başı solda durur ve ev çizilmez.
+  // Güneş burcunun başı solda durur ve ev çizilmez. vurgu: rehberin o an anlattığı noktalar parlar, ötekiler geri çekilir.
   import { t } from "../../dil/dil";
   import type { Harita } from "../../gok/harita";
   import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretNo, norm360, RAD, type Cisim } from "../../gok/temel";
+  import type { HaritaNoktasi } from "../../okuma/dayanak";
 
-  let { harita, boyut = 340 }: { harita: Harita; boyut?: number } = $props();
+  let { harita, boyut = 340, vurgu = [] }: { harita: Harita; boyut?: number; vurgu?: HaritaNoktasi[] } = $props();
+
+  const parlakMi = (x: HaritaNoktasi) => vurgu.includes(x);
 
   const R_DIS = 98;
   const R_BURC = 80;
@@ -60,7 +63,7 @@
       .map((a) => {
         const boy = (x: Cisim | "asc" | "mc") => (x === "asc" ? harita.asc! : x === "mc" ? harita.mc! : harita.cisimler[x].boylam);
         const uyumlu = a.tur === "trine" || a.tur === "sextile";
-        return { p1: nokta(boy(a.a), R_ACI), p2: nokta(boy(a.b), R_ACI), uyumlu, opak: Math.max(0.25, 1 - a.orb / 8) };
+        return { a: a.a, b: a.b, p1: nokta(boy(a.a), R_ACI), p2: nokta(boy(a.b), R_ACI), uyumlu, opak: Math.max(0.25, 1 - a.orb / 8) };
       }),
   );
 
@@ -99,12 +102,13 @@
   {#if harita.asc != null && harita.mc != null}
     {const ac = $derived(nokta(harita.asc, R_DIS + 6))}
     {const mc = $derived(nokta(harita.mc, R_DIS + 6))}
-    <text x={f(ac.x)} y={f(ac.y)} class="eksen-yazi" text-anchor="middle" dominant-baseline="central">AC</text>
-    <text x={f(mc.x)} y={f(mc.y)} class="eksen-yazi" text-anchor="middle" dominant-baseline="central">MC</text>
+    <text x={f(ac.x)} y={f(ac.y)} class={["eksen-yazi", { sonuk: vurgu.length && !parlakMi("asc") }]} text-anchor="middle" dominant-baseline="central">AC</text>
+    <text x={f(mc.x)} y={f(mc.y)} class={["eksen-yazi", { sonuk: vurgu.length && !parlakMi("mc") }]} text-anchor="middle" dominant-baseline="central">MC</text>
   {/if}
 
   {#each acilar as a, i (i)}
-    <line x1={f(a.p1.x)} y1={f(a.p1.y)} x2={f(a.p2.x)} y2={f(a.p2.y)} class={a.uyumlu ? "uyumlu" : "gergin"} opacity={a.opak.toFixed(2)} />
+    {const parlak = $derived(parlakMi(a.a) && parlakMi(a.b))}
+    <line x1={f(a.p1.x)} y1={f(a.p1.y)} x2={f(a.p2.x)} y2={f(a.p2.y)} class={[a.uyumlu ? "uyumlu" : "gergin", { parlak }]} opacity={(parlak ? 1 : vurgu.length ? 0.16 : a.opak).toFixed(2)} />
   {/each}
 
   {#each gezegenler as g (g.c)}
@@ -112,9 +116,10 @@
     {const ic = $derived(nokta(g.gercek, R_BURC - 5))}
     {const yer = $derived(nokta(g.ciz, R_GEZEGEN))}
     {const bag = $derived(nokta(g.ciz, R_GEZEGEN + 7))}
+    {#if parlakMi(g.c)}<circle cx={f(yer.x)} cy={f(yer.y)} r="8.5" class="hale" />{/if}
     <line x1={f(isaretUcu.x)} y1={f(isaretUcu.y)} x2={f(ic.x)} y2={f(ic.y)} class="gezegen-cizgi" />
     <line x1={f(ic.x)} y1={f(ic.y)} x2={f(bag.x)} y2={f(bag.y)} class="bag-cizgi" />
-    <text x={f(yer.x)} y={f(yer.y)} class={["isaret", "gezegen", { isik: g.c === "sun" || g.c === "moon" }]} text-anchor="middle" dominant-baseline="central">{CISIM_SEMBOL[g.c]}</text>
+    <text x={f(yer.x)} y={f(yer.y)} class={["isaret", "gezegen", { isik: g.c === "sun" || g.c === "moon", parlak: parlakMi(g.c), sonuk: vurgu.length && !parlakMi(g.c) }]} text-anchor="middle" dominant-baseline="central">{CISIM_SEMBOL[g.c]}</text>
   {/each}
 </svg>
 
@@ -223,5 +228,44 @@
 
 .gezegen.isik {
   fill: var(--vurgu-yazi);
+}
+
+.gezegen,
+.eksen-yazi {
+  transition: opacity 0.4s ease;
+}
+
+.gezegen.sonuk,
+.eksen-yazi.sonuk {
+  opacity: 0.42;
+}
+
+.gezegen.parlak {
+  fill: var(--vurgu-yazi);
+  font-size: 0.8125rem;
+}
+
+.hale {
+  fill: var(--vurgu-zemin);
+  stroke: var(--vurgu-sinir);
+  stroke-width: 0.7;
+  animation: hale 0.6s ease-out;
+}
+
+.uyumlu.parlak,
+.gergin.parlak {
+  stroke-width: 1.5;
+}
+
+@keyframes hale {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hale {
+    animation: none;
+  }
 }
 </style>

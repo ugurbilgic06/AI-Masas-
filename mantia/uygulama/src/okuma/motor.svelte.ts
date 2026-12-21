@@ -19,6 +19,7 @@ import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekir
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
+import type { YorumBolumu } from "./dayanak";
 import { altigram, altigramOzeti, type Altigram, type Cizgi } from "./iching";
 import { DESTE, kartAdi } from "./tarot";
 import type { TurBilgisi } from "./turler";
@@ -43,6 +44,8 @@ export type Sonuc = {
   semboller: Sembol[];
   kartlar: Kart[];
   cizgiler: Cizgi[];
+  /** Rehberin anlattığı yorum, bölüm bölüm (el, harita, sayılar). */
+  bolumler: YorumBolumu[];
   /** Konuşma izinin sunucuya gidecek kısmı (defterde "bu okumaya devam et" için durur). */
   iz: string[];
 };
@@ -53,6 +56,7 @@ export type DevamAnlik = {
   semboller: Sembol[];
   kartlar: Kart[];
   cizgiler: Cizgi[];
+  bolumler?: YorumBolumu[];
   ozet: string | null;
   zaman: { id: number; etiket: string; bitis: number }[];
   dk: number;
@@ -101,6 +105,12 @@ const ZAMAN_UYANDIR_MS = 600;
 /** Telefonda çalışan zamanlayıcı. bitis: bitiş anı (ms), sn: toplam süre. */
 export type Zamanlayici = { id: number; etiket: string; bitis: number; sn: number; bekle: boolean };
 const ALTYAZI_UZUNLUK = 170;
+/** Haritanın, günün göğünün ve yılın özeti sunucuya en çok bu kadar harfle gider (sunucunun sınırıyla aynı). */
+const BAGLAM_BOYU = 3400;
+/** Bir okumada saklanan yorum bölümü (devamlarla birlikte). */
+const BOLUM_EN_COK = 24;
+/** Net fotoğraf: uzun kenar ve sunucuya gidebilecek en uzun metin (base64); aşarsa daha küçük çekilir. */
+const FOTO = { kenar: 1600, boy: 640_000 };
 /** Konuşma izinde en çok bu kadar satır durur; sunucuya giden özet adres boyuyla da sınırlıdır. */
 const IZ_EN_COK = 24;
 const IZ_ADRES_BOYU = 3600;
@@ -140,6 +150,12 @@ type Olay = {
   ters?: boolean;
   pozisyon?: string;
   deger?: number;
+  an?: string;
+  tip?: string;
+  baslik?: string;
+  yer?: string;
+  konu?: string;
+  sol?: boolean;
 };
 
 export class Okuma {
@@ -180,6 +196,12 @@ export class Okuma {
   cizgiler = $state<Cizgi[]>([]);
   altigram = $state<Altigram | null>(null);
   ozet = $state<string | null>(null);
+  /** Rehberin yorumu (el, harita, sayılar): hazırlanıyor ("yaziliyor") ya da anlatılıyor ("anlatiyor"). null: rehber kendi konuşuyor. */
+  yorumHali = $state<"yaziliyor" | "anlatiyor" | null>(null);
+  /** Anlatılan bölümler, en yeni sonda (devam eden okumada öncekilerle birlikte). */
+  bolumler = $state<YorumBolumu[]>([]);
+  /** El falı: rehberin baktığı net fotoğraf. Yalnız bellekte durur, okuma bitince silinir. */
+  avuc = $state<string | null>(null);
   /** Mola nedeni (zamanlayıcı beklemesi değilse): sessizlik ya da uygulamadan çıkma. */
   molaNedeni = $state<"sessiz" | "arka_plan" | null>(null);
 
@@ -211,6 +233,8 @@ export class Okuma {
   private notT = 0;
   private bekleyenNot: string | null = null;
   private sonNot: string | null = null;
+  /** Kişinin sorduğu ek konu anlatılırken: o konunun bölümleri buna bağlanır. */
+  private konu: string | null = null;
   private baslaT = 0;
   private araliklar: number[] = [];
   private kareZ = 0;
@@ -250,6 +274,7 @@ export class Okuma {
         this.cizgiler = d.cizgiler.slice(0, 6);
         if (this.cizgiler.length === 6) this.altigram = altigram(this.cizgiler);
       }
+      this.bolumler = (d.bolumler ?? []).slice(-BOLUM_EN_COK);
       this.ozet = d.ozet;
       this.oncekiDk = Math.max(0, d.dk);
       this.donusDk = Math.max(0, Math.round(d.araDk));
@@ -349,7 +374,7 @@ export class Okuma {
       rehber: this.rehberId,
     });
     if (this.b.niyet.trim()) q.set("niyet", this.b.niyet.trim().slice(0, 240));
-    if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, 2400));
+    if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, BAGLAM_BOYU));
     if (this.b.hafiza) q.set("hafiza", this.b.hafiza);
     if (this.tur.id === "el" && this.b.elOnay) q.set("el_onay", "1");
     if (this.tur.id === "tarot") q.set("acilim", this.b.acilim ?? "uclu");
@@ -430,6 +455,9 @@ export class Okuma {
         this.hal = "canli";
         this.alt = "dinliyor";
         this.kareDongusu();
+        // Yorum yarıdayken bağlantı koptuysa rehber aynı avuca bakar: el yeniden istenmez.
+        this.yorumHali = null;
+        if (this.avuc && !this.ozet) this.gonder({ type: "yakin", d: this.avuc, devam: true });
         // Rehber katıldı: bu okuma artık sürdürülebilir (önceki yarım okumanın kaydının yerine geçer).
         this.devamYazSimdi(false);
         // Bağlantı arka plandayken kurulduysa rehber hemen bekler (dakikalar işlemesin).
@@ -458,6 +486,9 @@ export class Okuma {
         break;
       case "mantia.arac":
         this.arac(x);
+        break;
+      case "mantia.yorum":
+        this.yorum(x);
         break;
       case "mantia.uyari":
         // Süre uyarısı gösterilir; oturum yenilemesi sessizdir (uygulama 300 ms'de kaldığı yerden bağlanır).
@@ -488,7 +519,13 @@ export class Okuma {
     }, ms);
   }
 
-  /** Rehberin sözünü keser. */
+  /** Kullanıcı rehberin sözünü ekrandan kesti: sunucu da bilir (kesilen bölüm yinelenmez, kişiye konuşacak zaman kalır). */
+  sozunuKes() {
+    this.sesiKes();
+    this.gonder({ type: "kesildi" });
+  }
+
+  /** Rehberin sesini keser. */
   sesiKes() {
     this.ses?.kes();
     this.susturuldu = this.yanitVar;
@@ -557,7 +594,7 @@ export class Okuma {
       await bekle(800);
       if (this.bitirildi) return;
     }
-    const foto = this.kamera.kare(1280, 0.85);
+    const foto = this.netFoto();
     this.yakinSayim = 0;
     this.flas = true;
     titres("hafif");
@@ -566,6 +603,7 @@ export class Okuma {
     this.bekleyenNot = null;
     if (goster) this.notCiz(goster);
     if (foto) {
+      if (this.tur.id === "el") this.avuc = foto;
       this.gonder({ type: "yakin", d: foto });
       this.izEkle("- The person sent a sharp close-up photo.");
       // Rehber net fotoğrafı az önce gördü: sıradaki olağan kare yeniden hareket ya da süre bekler.
@@ -574,8 +612,43 @@ export class Okuma {
     }
   }
 
+  /** Rehbere gidecek net fotoğraf; çok yer tutarsa daha küçük çekilir (sunucunun boy sınırı). */
+  private netFoto(): string | null {
+    let k: string | null = null;
+    for (const [kenar, kalite] of [[FOTO.kenar, 0.85], [1280, 0.82], [1280, 0.65]]) {
+      k = this.kamera.kare(kenar, kalite);
+      if (!k || k.length <= FOTO.boy) return k;
+    }
+    return k;
+  }
+
+  /** Rehberin yorumu: hazırlanıyor, sıradaki bölüm anlatılmaya başladı ya da yorum yazılamadı (rehber kendi okur). */
+  private yorum(x: Olay) {
+    if (x.an === "basladi") this.yorumHali = "yaziliyor";
+    else if (x.an === "yok") this.yorumHali = null;
+    else if (x.an === "bolum" && x.metin) {
+      const tip = x.tip === "ilk" || x.tip === "son" ? x.tip : "parca";
+      if (tip === "ilk") this.konu = x.konu?.slice(0, 240) ?? null;
+      const kisa = (y: string | undefined, n: number) => y?.replace(/\s+/g, " ").trim().slice(0, n) || undefined;
+      const b: YorumBolumu = { tip, metin: x.metin.trim().slice(0, 1500) };
+      const [baslik, anlam, yer] = [kisa(x.baslik, 60), kisa(x.anlam, 100), kisa(x.yer, 100)];
+      if (baslik) b.baslik = baslik;
+      if (anlam) b.anlam = anlam;
+      if (yer) b.yer = yer;
+      if (this.konu) b.konu = this.konu;
+      if (x.sol === true) b.sol = true;
+      if (tip === "son") this.konu = null;
+      this.yorumHali = "anlatiyor";
+      this.bolumler = [...this.bolumler, b].slice(-BOLUM_EN_COK);
+      if (baslik) titres("hafif");
+      this.devamYazGec();
+    }
+  }
+
   private arac(x: Olay) {
     if (x.ad === "yaz") {
+      // Bölümün başlığı ekranda zaten duruyor (sunucu onu eski sürümler için ayrıca yazdırır).
+      if (this.yorumHali === "anlatiyor" && x.metin && x.metin === this.bolumler.at(-1)?.baslik) return;
       this.notGoster(x.metin || "");
       if (x.metin) this.izEkle(`- Shown on screen: "${x.metin.slice(0, 120)}"`);
     } else if (x.ad === "yakin") void this.yakindanBak();
@@ -836,6 +909,7 @@ export class Okuma {
   bitir(neden: string | null, kod: string) {
     if (this.bitirildi) return;
     this.bitirildi = true;
+    this.avuc = null;
     const kare = this.baslaT && this.kamera.videoVar && !this.tur.kareSaklanmaz ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
     [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
@@ -861,6 +935,7 @@ export class Okuma {
       semboller: $state.snapshot(this.semboller) as Sembol[],
       kartlar: $state.snapshot(this.kartlar) as Kart[],
       cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
+      bolumler: $state.snapshot(this.bolumler) as YorumBolumu[],
       iz: this.izOzeti().split("\n").filter(Boolean),
     });
   }
@@ -919,6 +994,7 @@ export class Okuma {
       semboller: $state.snapshot(this.semboller) as Sembol[],
       kartlar: $state.snapshot(this.kartlar) as Kart[],
       cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
+      ...(this.bolumler.length ? { bolumler: $state.snapshot(this.bolumler) as YorumBolumu[] } : {}),
       ozet: this.ozet,
       zaman: this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
       dk: Math.round(this.toplamDk() * 10) / 10,

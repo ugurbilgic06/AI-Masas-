@@ -3,7 +3,7 @@
 
 import { MediaQuery } from "svelte/reactivity";
 import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
-import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, sunucudaSil, uyumGetir, yorumGetir, type Durum } from "./api";
+import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
@@ -13,8 +13,8 @@ import { turBul, type TurBilgisi } from "../okuma/turler";
 import { rehberBul } from "../okuma/rehberler";
 import { kartAdiEn } from "../okuma/tarot";
 import { altigram, type Cizgi } from "../okuma/iching";
-import { haritaOzeti, kisiHesapla, type KisiHaritasi } from "../gok/kisi";
-import { ayDurumu, gokOzeti, transitOzeti } from "../gok/gunluk";
+import { haritaOzeti, kisiHesapla, portreGirdisi, type KisiHaritasi } from "../gok/kisi";
+import { ayDurumu, gokOzeti, transitOzeti, yilOzeti } from "../gok/gunluk";
 import { isoTarih, tarihCoz } from "../gok/zaman";
 import { kisiselDongu } from "../gok/sayi";
 import { ISARETLER } from "../gok/temel";
@@ -240,6 +240,33 @@ export async function kisiselYorum(yenile = false): Promise<{ ok: boolean; basli
   return r;
 }
 
+// ---------- harita portresi ----------
+/** Portrenin yazıldığı haritanın izi: harita, ev sistemi ya da ad değişince yenisi yazılır. */
+function portreIzi(k: KisiHaritasi) {
+  const girdi = portreGirdisi(k, kayit.profil?.ad);
+  return { girdi, iz: JSON.stringify(girdi) };
+}
+
+/** Bu haritaya bu dilde yazılmış portre (telefonda); yoksa null. */
+export function portrem(): Portre | null {
+  const p = kayit.portre;
+  const k = p && benimHaritam();
+  return p && k && p.dil === dil() && p.iz === portreIzi(k).iz ? p.veri : null;
+}
+
+/** Yazılı portreyi ister ve telefonda saklar. Sunucu aynı haritayı aynı dilde bir kez yazar: abone olunca aynı portrenin
+ *  bölümleri açılır. */
+export async function portreYaz(): Promise<{ ok: boolean; neden?: string }> {
+  const k = benimHaritam();
+  if (!k) return { ok: false, neden: t("Add your birth details first.") };
+  const { girdi, iz } = portreIzi(k);
+  const r = await portreGetir(kayit.cihaz, girdi);
+  if (!r.ok || !r.baslik || !r.acilis || !r.bolumler || !r.imza) return { ok: false, neden: r.neden ?? t("Couldn't write your reading right now. Please try again in a moment.") };
+  kayit.portre = { iz, dil: dil(), veri: { tam: !!r.tam, baslik: r.baslik, acilis: r.acilis, bolumler: r.bolumler, imza: r.imza } };
+  kaydet();
+  return { ok: true };
+}
+
 // ---------- okuma ----------
 /** Okuma türünü seçer, hazırlık ekranını açar. */
 export function hazirlikAc(tur: OkumaTuru) {
@@ -247,13 +274,23 @@ export function hazirlikAc(tur: OkumaTuru) {
   git("hazirlik");
 }
 
-/** Rehberin bildiği kişisel bağlam: harita, bugünün transitleri ve gökyüzü (numerolojide önce sayılar). */
+/** Rehberin bildiği kişisel bağlam: harita, bugünün transitleri ve gökyüzü (numerolojide önce sayılar; harita sohbetinde
+ *  önümüzdeki on iki ay da, "bu yıl" sorusunun gerçek tarihleri olsun). */
 function okumaBaglami(tur?: OkumaTuru): string {
   const k = benimHaritam();
   const simdi = new Date();
   const parcalar = [k ? haritaOzeti(k, kayit.profil?.ad) : "No birth details shared.", k ? `Today's transits:\n${transitOzeti(k.harita, simdi)}` : "", `Sky now:\n${gokOzeti(simdi)}`];
   if (tur === "sayi") parcalar.unshift(sayiBaglami(k, simdi));
+  if (tur === "harita" && k) parcalar.push(`The next twelve months:\n${yilOzetim(k, simdi)}`);
   return parcalar.filter(Boolean).join("\n");
+}
+
+let yilOnbellek: { k: KisiHaritasi; gun: string; ozet: string } | null = null;
+/** Kişinin önümüzdeki on iki ayı. Hesap telefonda belirgin sürer: harita ve gün başına bir kez yapılır. */
+function yilOzetim(k: KisiHaritasi, simdi: Date): string {
+  const gun = bugunTarih(simdi);
+  if (yilOnbellek?.k !== k || yilOnbellek.gun !== gun) yilOnbellek = { k, gun, ozet: yilOzeti(k.harita, simdi) };
+  return yilOnbellek.ozet;
 }
 
 /** Numeroloji okumasının sayıları (uygulama hesaplar; rehber yeniden hesaplamaz). */
@@ -276,7 +313,7 @@ export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: 
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   if (okuma.etkin) return;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
-    okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [], iz: [] };
+    okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [], bolumler: [], iz: [] };
     // Devam denemesiyse dakika alınınca aynı okuma sürdürülebilsin.
     okuma.kimlik = s.devam?.kimlik ?? null;
     okuma.rehberId = s.devam?.rehber ?? null;
@@ -308,6 +345,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
           semboller: d.semboller as Sembol[],
           kartlar: d.kartlar as Kart[],
           cizgiler: d.cizgiler as Cizgi[],
+          bolumler: d.bolumler,
           ozet: d.ozet,
           zaman: d.zaman,
           dk: d.dk,
@@ -359,7 +397,7 @@ function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: stri
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
-  const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.sureDk >= 2);
+  const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.bolumler.length || s.sureDk >= 2);
   if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
   else okuma.defterId = tur && icerik ? defterEkle(tur.id, s, ek.niyet, ek.rehber) : null;
   okuma.sonuc = s;
@@ -505,6 +543,7 @@ export function defterdenDevam(id: string) {
     semboller: k.semboller ?? [],
     kartlar: k.kartlar ?? [],
     cizgiler: k.cizgiler ?? [],
+    ...(k.bolumler?.length ? { bolumler: k.bolumler } : {}),
     // Özet ize girdi: rehber okumayı yeniden özetleyebilsin diye "bitti" sayılmaz.
     ozet: null,
     iz,
@@ -539,6 +578,8 @@ export const defter = (): DefterKaydi[] => kayit.defter ?? [];
 const EN_COK_KAYIT = 300;
 /** Konuşma izini taşıyan en yeni kayıt sayısı. */
 const IZ_KAYIT = 40;
+/** Yorumun tam metnini taşıyan en yeni kayıt sayısı. */
+const BOLUM_KAYIT = 100;
 
 /** Devam eden okumanın defter kaydı: bulunanlar ve süre yenilenir, yeni özet ve fotoğraf eskisinin yerine geçer. */
 function defterGuncelle(id: string, s: Sonuc): string {
@@ -551,6 +592,7 @@ function defterGuncelle(id: string, s: Sonuc): string {
   if (s.semboller.length) k.semboller = s.semboller;
   if (s.kartlar.length) k.kartlar = s.kartlar;
   if (s.cizgiler.length) k.cizgiler = s.cizgiler;
+  if (s.bolumler.length) k.bolumler = s.bolumler;
   if (s.kare) {
     kareYaz(k.id, s.kare);
     k.foto = true;
@@ -572,12 +614,14 @@ export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: st
     ...(s.semboller.length ? { semboller: s.semboller } : {}),
     ...(s.kartlar.length ? { kartlar: s.kartlar } : {}),
     ...(s.cizgiler.length ? { cizgiler: s.cizgiler } : {}),
+    ...(s.bolumler.length ? { bolumler: s.bolumler } : {}),
     ...(s.kare ? { foto: true } : {}),
   };
   if (s.kare) kareYaz(k.id, s.kare);
   kayit.defter = [k, ...defter()].slice(0, EN_COK_KAYIT);
-  // Konuşma izi yalnız en yeni okumalarda durur (telefonun deposu dolmasın); eskilerde özet ve bulunanlar kalır.
+  // Konuşma izi ve yorumun tam metni yalnız en yeni okumalarda durur (telefonun deposu dolmasın); eskilerde özet ve bulunanlar kalır.
   for (const x of kayit.defter.slice(IZ_KAYIT)) delete x.iz;
+  for (const x of kayit.defter.slice(BOLUM_KAYIT)) delete x.bolumler;
   kaydet();
   return k.id;
 }

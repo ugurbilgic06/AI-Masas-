@@ -1,6 +1,7 @@
 // Sunucuyla konuşan tek yer (canlı okuma kanalı hariç: o okuma/motor.svelte.ts'de).
 import { API, PLATFORM, SURUM } from "./ortam";
 import { dil, t } from "../dil/dil";
+import type { PortreGirdisi } from "../gok/kisi";
 
 export type Plan = "ucretsiz" | "plus" | "pro";
 
@@ -75,6 +76,24 @@ export async function yorumGetir(cihaz: string, tarih: string, harita: string, t
 /** İki kişinin uyum yorumu (abonelik). */
 export async function uyumGetir(cihaz: string, a: string, b: string, iliski: string): Promise<YorumSonucu> {
   const r = await gonder<YorumSonucu>("/api/uyum", { cihaz, a, b, iliski, dil: dil(), platform: PLATFORM, surum: SURUM }, 60_000);
+  return r ?? { ok: false, kod: "ag", neden: t("Couldn't connect. Check your internet and try again.") };
+}
+
+/** Harita ekranındaki yazılı portrenin bir bölümü; metin ve dayanak yalnız açıksa gelir. */
+export type PortreBolumu = { id: "ic" | "ask" | "is" | "dugum" | "yetenek"; baslik: string; metin?: string; dayanak?: string[] };
+
+export type Portre = {
+  /** Bölümler açık mı (Plus ve Pro; satış kapalıyken herkes). Değilse yalnız bölüm başlıkları gelir. */
+  tam: boolean;
+  baslik: string;
+  acilis: string;
+  bolumler: PortreBolumu[];
+  imza: string;
+};
+
+/** Doğum haritasının yazılı portresi: hesaplanmış harita gider (doğum tarihi, saati ve yeri gitmez). Yazılması yarım dakikayı bulabilir. */
+export async function portreGetir(cihaz: string, harita: PortreGirdisi): Promise<Partial<Portre> & { ok: boolean; kod?: string; neden?: string }> {
+  const r = await gonder<Portre>("/api/portre", { cihaz, harita, dil: dil(), platform: PLATFORM, surum: SURUM }, 100_000);
   return r ?? { ok: false, kod: "ag", neden: t("Couldn't connect. Check your internet and try again.") };
 }
 

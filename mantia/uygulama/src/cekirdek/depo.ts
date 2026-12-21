@@ -1,6 +1,8 @@
 // Telefonda saklanan her şey (localStorage "mantia"). Doğum bilgisi, kişiler ve okuma defteri yalnız bu
 // telefonda durur; sunucuya yalnız o anki okuma ya da yorum için kısa bir özet gider, saklanmaz.
 
+import type { YorumBolumu } from "../okuma/dayanak";
+import type { Portre } from "./api";
 import { rastgeleId } from "./yardimci";
 
 export type Yer = { ad: string; ulke: string; eyalet?: string; enlem: number; boylam: number; tz: string };
@@ -26,6 +28,8 @@ export type DefterKaydi = {
   kartlar?: { kart: string; ters: boolean; pozisyon?: string }[];
   /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste. */
   cizgiler?: number[];
+  /** Rehberin anlattığı yorumun tam metni, bölüm bölüm (el, harita, sayılar). Son okumalarda durur; eskilerde özet kalır. */
+  bolumler?: YorumBolumu[];
   foto?: boolean;
   /** Kullanıcının sonradan eklediği not. */
   not?: string;
@@ -67,6 +71,8 @@ export type DevamKaydi = {
   semboller: { ad: string; anlam?: string }[];
   kartlar: { kart: string; ters: boolean; pozisyon?: string }[];
   cizgiler: number[];
+  /** Rehberin anlattığı bölümler (el, harita, sayılar). */
+  bolumler?: YorumBolumu[];
   /** Rehberin okuma sonu özeti (kaydettiyse). */
   ozet: string | null;
   /** Konuşma izi: rehberin sözleri ve uygulama olayları, en yeni sonda. */
@@ -92,6 +98,8 @@ export type Kayit = {
   defter?: DefterKaydi[];
   /** Günlük kişisel yorumun önbelleği: tarih (yerel YYYY-AA-GG) ve dil değişince yenilenir. */
   yorum?: { tarih: string; dil: string; metin: string; baslik?: string };
+  /** Harita ekranındaki yazılı portre: hangi harita (iz) ve dil için yazıldıysa onunla; ikisinden biri değişince yenisi istenir. */
+  portre?: { iz: string; dil: string; veri: Portre };
   /** Sabah yorumu bildirimi: açık mı, saat (gece yarısından dakika). */
   bildirim?: { acik: boolean; dk: number };
   davet_odul?: number;
