@@ -112,7 +112,7 @@ function baglanti(ws) {
   const sira = () => {
     const n = konusmaSay++ - 1; // ilk konuşma sıranın başı
     if (okuma === "tarot") return [[{ ad: "save_card", arg: { card: "star", reversed: false, position: "present" } }, { ad: "show_on_screen", arg: { text: "The Star · present" } }], [{ ad: "ask_for_closeup", arg: { reason: "I'd like to read the card's title" } }], [{ ad: "finish_reading", arg: { summary: "The Star sits at the heart of your spread: hope returning after a hard stretch. Notice what feels ready to begin again." } }]][n % 3];
-    if (okuma === "harita") return []; // harita sohbeti: araçsız konuşma
+    if (okuma === "harita" || okuma === "sayi") return []; // harita sohbeti ve numeroloji: araçsız konuşma
     if (okuma === "iching") return [[{ ad: "save_line", arg: { value: 7 } }], [{ ad: "save_line", arg: { value: 8 } }], [{ ad: "save_line", arg: { value: 9 } }]][n % 3];
     return [
       [{ ad: "show_on_screen", arg: { text: "Bird near the rim" } }, { ad: "save_symbol", arg: { name: "Bird near the rim", meaning: "News is on its way" } }],
@@ -128,10 +128,13 @@ function baglanti(ws) {
       ayarli = true;
       const t = x.session.instructions || "";
       const ilk = t.split("\n")[0];
-      okuma = /tarot/i.test(ilk) ? "tarot" : /I Ching/i.test(ilk) ? "iching" : /tea leaf/i.test(ilk) ? "cay" : /coffee/i.test(ilk) ? "kahve" : "harita";
+      okuma = /numerology/i.test(ilk) ? "sayi" : /tarot/i.test(ilk) ? "tarot" : /I Ching/i.test(ilk) ? "iching" : /tea leaf/i.test(ilk) ? "cay" : /coffee/i.test(ilk) ? "kahve" : "harita";
       const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
       log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t));
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
+      if (/What you remember from this person's earlier readings/.test(t)) log("hafiza-notu", "baglanti=" + no, "satir=" + ((t.split("What you remember from this person's earlier readings")[1] || "").split("\nUse it the way")[0].match(/\n- /g) || []).length, "tarot=" + /Tarot reading/.test(t));
+      if (/coming back to a reading from/i.test(t)) log("uzun-donus", "baglanti=" + no, "sure=" + ((t.match(/coming back to a reading from ([\w ]+?) ago/) || [])[1] || "?"), "ozet=" + /summary saved at the end of that reading/.test(t), "bitti=" + /You already saved this reading/.test(t));
+      if (okuma === "sayi") log("sayi-notu", "baglanti=" + no, "yasam=" + /Life Path 7/.test(t), "yontem=" + /Numerology reading:/.test(t));
       if (/stepped away from this reading/i.test(t)) log("donus-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir", "sure=" + ((t.match(/stepped away from this reading ([\w ]+?) ago/) || [])[1] || "?"), "sembol=" + /Symbol saved: Bird/.test(t));
       log("session.update", "araclar=" + (x.session.tools || []).map((a) => a.name).join(","), "talimat=" + t.length + "kr", "ses=" + (x.session.audio?.output?.voice || "-"), "giris=" + JSON.stringify(x.session.audio && x.session.audio.input && x.session.audio.input.format));
       return setTimeout(() => gonder({ type: "session.updated", session: { id: "sess_1" } }), 150);

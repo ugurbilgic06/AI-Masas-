@@ -43,6 +43,8 @@ export type Sonuc = {
   semboller: Sembol[];
   kartlar: Kart[];
   cizgiler: Cizgi[];
+  /** Konuşma izinin sunucuya gidecek kısmı (defterde "bu okumaya devam et" için durur). */
+  iz: string[];
 };
 
 /** Devam kaydının okumadan gelen kısmı (uygulama türü, rehberi, niyeti ve zamanı ekler). */
@@ -68,6 +70,8 @@ export type OkumaBaglami = {
   niyet: string;
   /** Doğum haritası ve günün göğü özeti (rehberin bildiği kişisel bağlam). */
   baglam: string;
+  /** Rehberin hafızası: defterdeki önceki okumaların kısa notları (boşsa gönderilmez). */
+  hafiza?: string;
   /** Tarot: tek kart ya da üçlü açılım. */
   acilim?: "tek" | "uclu";
   /** Uygulamanın çektiği kartlar ya da attığı paralar (kullanıcının destesi/parası yoksa). */
@@ -344,6 +348,7 @@ export class Okuma {
     });
     if (this.b.niyet.trim()) q.set("niyet", this.b.niyet.trim().slice(0, 240));
     if (this.b.baglam) q.set("baglam", this.b.baglam.slice(0, 2400));
+    if (this.b.hafiza) q.set("hafiza", this.b.hafiza);
     if (this.tur.id === "tarot") q.set("acilim", this.b.acilim ?? "uclu");
     // Uygulamanın çektiği kartlar ve attığı paralar: rehber bunları okur (kendisi uydurmaz).
     if (this.b.cekilen?.length) q.set("cekilen", this.kartlar.map((k) => `${k.kart}:${k.ters ? 1 : 0}:${k.pozisyon ?? ""}`).join(","));
@@ -853,6 +858,7 @@ export class Okuma {
       semboller: $state.snapshot(this.semboller) as Sembol[],
       kartlar: $state.snapshot(this.kartlar) as Kart[],
       cizgiler: $state.snapshot(this.cizgiler) as Cizgi[],
+      iz: this.izOzeti().split("\n").filter(Boolean),
     });
   }
 

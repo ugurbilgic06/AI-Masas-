@@ -1,8 +1,8 @@
 <script lang="ts">
   // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
   import { t } from "../dil/dil";
-  import { aboneMi, devamiBirak, devamKaydi, durum, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, ucretliKapali } from "../cekirdek/uygulama.svelte";
-  import { tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
+  import { aboneMi, defterdenDevam, devamiBirak, devamKaydi, durum, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { sonZaman, tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
   import { TURLER, turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
   import { CISIM_SEMBOL } from "../gok/temel";
@@ -27,8 +27,16 @@
     const dk = Math.max(0, Math.floor((simdi.getTime() - d.t) / 60000));
     return { tur: turBul(d.tur), once: dk < 1 ? t("just now") : t("{0} min ago", dk) };
   });
-  // Harita sohbeti profil varsa en üstte, yoksa en altta.
-  const sirali = $derived(profilVar() ? [TURLER[4], ...TURLER.slice(0, 4)] : TURLER);
+  // Yarım okuma yoksa son 7 günün en yeni okuması: rehber kaldığı yerden sürdürür (defterden devam).
+  const son = $derived.by(() => {
+    if (devam || (mesaj && (ucretliKapali() || !durum.servis))) return null;
+    const k = sonOkuma();
+    return k ? { id: k.id, tur: turBul(k.tur), once: sonZaman(k.son ?? k.zaman) } : null;
+  });
+  // Harita sohbeti ve numeroloji profil varsa en üstte, yoksa en altta.
+  const sesli = TURLER.filter((x) => !x.kamera);
+  const kamerali = TURLER.filter((x) => x.kamera);
+  const sirali = $derived(profilVar() ? [...sesli, ...kamerali] : [...kamerali, ...sesli]);
 </script>
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("oku")}>
@@ -78,6 +86,19 @@
           <Simge ad="devam" boyut={22} />
         </button>
         <button class="ikon-dugme kapat" onclick={devamiBirak} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+      </div>
+    {:else if son}
+      {const renk = $derived(vurguRenkleri(son.tur.renk, gece))}
+      <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
+        <button class="devam-dugme" onclick={() => defterdenDevam(son.id)}>
+          <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={son.tur.simge} boyut={22} /></span>
+          <span class="dolgu">
+            <b>{t("Pick up your last reading")}</b>
+            <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
+          </span>
+          <Simge ad="devam" boyut={22} />
+        </button>
+        <button class="ikon-dugme kapat" onclick={() => sonOkumayiGizle(son.id)} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
       </div>
     {/if}
 

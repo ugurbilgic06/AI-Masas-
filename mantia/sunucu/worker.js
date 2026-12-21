@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.2";
+const SURUM = "0.3.0";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -55,6 +55,9 @@ const VARSAYILAN = {
   inceleme_kod: "",
   inceleme_dk: 60, // inceleme erişimli cihaz başına günlük canlı okuma dakikası (her UTC günü yenilenir)
   inceleme_toplam_dk: 120, // bütün inceleme cihazlarının günlük toplamı (kod sızarsa maliyet sigortası)
+  // İnceleme cihazında bölge kapıları (Play: erişim konumdan bağımsız olmalı): "ucretli" yalnız ücretli bölümün kapalı olduğu
+  // yerleri açar (ücret alınmaz), "hepsi" kapalı ülkeleri de, "yok" hiçbirini.
+  inceleme_bolge: "ucretli",
 };
 
 const TURLER = {
@@ -274,7 +277,23 @@ const OKUMALAR = {
 - If they turn on the camera to show you something, you may look, but stay with the conversation.`,
   },
 };
+OKUMALAR.sayi = {
+  giris: "The person wants a voice numerology reading (Pythagorean numerology) about their own numbers. The camera is usually off.",
+  ilk: "Then ask what they'd like to explore: their core numbers, this year's theme, love, work or a decision.",
+  yakin: "The person sent you a close-up photo. Look at it and respond briefly within the conversation.",
+  yontem: () => `Numerology reading:
+- Use only the numbers in the notes below; the app calculated them. Never recalculate or invent a number, and don't do letter arithmetic out loud.
+- Life Path is the main road and the lessons of a life; Birthday a natural gift; Expression (from the full birth name) talents and how they show up; Soul Urge what the heart wants; Personality the first impression. Master numbers 11, 22 and 33 are intensified versions of 2, 4 and 6: treat them with respect, not as superiority.
+- Personal year, month and day show the current season: 1 beginnings, 2 patience and partnership, 3 expression, 4 building, 5 change, 6 care and home, 7 reflection, 8 effort and reward, 9 completion and letting go. Present them as themes to work with, never as events that will happen.
+- Bring in one or two numbers at a time and connect them to what the person asks about. Let them react before you add more.
+- If the name numbers are missing, the full birth name isn't saved; mention once that they can add it in the app (You > Edit birth details) for Expression, Soul Urge and Personality.
+- When it enriches the answer, you may connect a number to their chart or Chinese year in one sentence and say which tradition it comes from.`,
+};
 const okumaKodu = (x) => (Object.prototype.hasOwnProperty.call(OKUMALAR, String(x || "")) ? String(x) : "harita");
+
+// Ara süre yazısı (dk): kaldığı yerden devam eden okumada rehber ne kadar önce kaldıklarını bilsin.
+const araYazisi = (dk) =>
+  dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk < 60 ? `${dk} minutes` : dk < 120 ? "an hour" : dk < 48 * 60 ? `${Math.round(dk / 60)} hours` : `${Math.round(dk / 1440)} days`;
 
 function talimat(o, devam, ek = {}) {
   const r = REHBERLER[o.rehber] || REHBERLER.selene;
@@ -282,8 +301,10 @@ function talimat(o, devam, ek = {}) {
   const dil = o.dil !== "en" && DILLER[o.dil] ? DILLER[o.dil] : "";
   let son = "";
   if (devam && ek.uyandi) son = `The person put you on hold for the "${ek.uyandi}" timer and it has just ended. Don't greet them: say in one sentence that it's time and carry on (for example, ask them to show the cup).`;
+  else if (devam && Number.isFinite(ek.dondu) && ek.dondu > 60)
+    son = `The person is coming back to a reading from ${araYazisi(ek.dondu)} ago to continue it (from their journal). Don't start over: welcome them back warmly in one or two sentences, recall one concrete thing from that reading, ask what has happened since or what they'd like to look at now, and carry on in the same style. Their cup, leaves, cards or coins from then are probably gone: work from what was found then, and if they show something new, read it fresh as part of this follow-up. When you call finish_reading, summarize the whole reading, the earlier part and today's.`;
   else if (devam && Number.isFinite(ek.dondu))
-    son = `The person stepped away from this reading ${ek.dondu < 1 ? "a moment" : ek.dondu === 1 ? "a minute" : `${ek.dondu} minutes`} ago and has come back to continue it. Don't introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you were, and carry on.`;
+    son = `The person stepped away from this reading ${araYazisi(ek.dondu)} ago and has come back to continue it. Don't introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you were, and carry on.`;
   else if (devam && ek.yenileme) son = "The connection was refreshed in the background; the person didn't notice and the reading continues. Don't greet, introduce yourself or summarize; carry on naturally when they speak.";
   else if (devam) son = "This session continues after a short pause or a reconnection. Don't greet them; carry on from where you were when they speak.";
   if (devam && o.bitti) son += " You already saved this reading with finish_reading; answer follow-up questions briefly and only call finish_reading again if the reading changed a lot.";
@@ -329,6 +350,7 @@ Ending:
 
 About the person and today (from the app; use naturally, never read it out):
 ${o.baglam || "No birth details shared."}
+${o.hafiza ? `\nWhat you remember from this person's earlier readings (their journal, kept on their phone; newest first):\n${o.hafiza}\nUse it the way a friend who remembers would: when it fits, bring back one concrete thing (a symbol, a card, what they hoped for) or ask how something they mentioned turned out. Don't list or replay old readings, never invent memories beyond these notes, and let them raise anything sensitive themselves.\n` : ""}
 ${o.niyet ? `Their question or intention: "${o.niyet}"` : "They didn't share a question; you may ask if they have one, or read for general guidance."}
 ${zaman ? `Running timers: ${zaman}.\n` : ""}${son}`;
 }
@@ -602,16 +624,17 @@ async function durum(req, env, url, ctx) {
   if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   const m = merkez(env);
   const ayar = await m.ayarlar();
-  const bolge = bolgeBul(req, ayar, url);
+  const yer = bolgeBul(req, ayar, url);
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && ayar.satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
   const { plan_gecti, ...d } = await m.cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  // Ücretli bölümün kapalı olduğu yerde satış kapalı (uygulama canlı okumayı ve kişisel yorumları da kapatır).
-  if (bolge.kapali || bolge.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
-  return json({ ok: true, surum: SURUM, ...d, bolge });
+  // Ücretli bölümün kapalı olduğu yerde satış kapalı (uygulama canlı okumayı ve kişisel yorumları da kapatır; inceleme
+  // cihazında açılır ama satış yine kapalıdır).
+  if (yer.kapali || yer.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
+  return json({ ok: true, surum: SURUM, ...d, bolge: await incelemeBolgesi(env, ayar, cihaz, yer) });
 }
 
 // "Rehberi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -648,10 +671,20 @@ async function verileriSil(req, env) {
 
 // ---------- mağaza incelemesi ----------
 // Google Play incelemecisi Play Console'daki inceleme notundaki kodu girer; o cihaz abonelik olmadan Pro gibi açılır
-// (günde inceleme_dk, bütün inceleme cihazlarına birden inceleme_toplam_dk). Bölge kapıları aynen geçerlidir. Deneme sayısı
-// ağ ve cihaz başına günlük sınırlıdır; kod en az 8 harf ya da rakamdır (Mantia'nınki 20).
+// (günde inceleme_dk, bütün inceleme cihazlarına birden inceleme_toplam_dk). Play erişimin konumdan bağımsız olmasını ister:
+// inceleme cihazında bölge kapıları inceleme_bolge ayarına göre açılır (incelemeBolgesi); satış o yerlerde yine kapalıdır.
+// Deneme sayısı ağ ve cihaz başına günlük sınırlıdır; kod en az 8 harf ya da rakamdır (Mantia'nınki 16).
 const incelemeAcik = (a) => /^[0-9a-f]{64}$/.test(String(a.inceleme_kod || "").toLowerCase());
 const incelemeKodu = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 64);
+
+/** İnceleme cihazının bölgesi: ücretli bölümün kapalı olduğu yer (ve "hepsi" ise kapalı ülke) bu cihaz için açılır. */
+async function incelemeBolgesi(env, ayar, cihaz, bolge) {
+  const mod = String(ayar.inceleme_bolge || "ucretli");
+  if (!(bolge.kapali || bolge.ucretli_kapali) || mod === "yok" || !incelemeAcik(ayar) || !cihazMi(cihaz)) return bolge;
+  if (bolge.kapali && mod !== "hepsi") return bolge;
+  const var_ = await env.DB.prepare("SELECT 1 AS v FROM inceleme WHERE cihaz = ?").bind(cihaz).first();
+  return var_ ? { ...bolge, kapali: false, ucretli_kapali: false, inceleme: true } : bolge;
+}
 async function incelemeIstek(req, env, url) {
   if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Mantia works in the phone app." }, 403);
   const g = await req.json().catch(() => ({}));
@@ -673,9 +706,9 @@ async function incelemeIstek(req, env, url) {
   ]);
   await kaydet(env, "inceleme", { cihaz: cihaz.slice(0, 6), platform, ulke: req.headers.get("CF-IPCountry") || null });
   const d = await m.cihazDurumu(cihaz);
-  const bolge = bolgeBul(req, ayar, url);
-  if (bolge.kapali || bolge.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
-  return json({ ok: true, ...d, bolge });
+  const yer = bolgeBul(req, ayar, url);
+  if (yer.kapali || yer.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
+  return json({ ok: true, ...d, bolge: await incelemeBolgesi(env, ayar, cihaz, yer) });
 }
 
 // ---------- günlük burç, kişisel günlük yorum ve uyum yorumu ----------
@@ -832,7 +865,7 @@ async function yorumIstek(req, env, ctx, url, tur) {
   const dil = dilKodu(g.dil);
   const m = merkez(env);
   const ayar = await m.ayarlar();
-  const bolge = bolgeBul(req, ayar, url);
+  const bolge = await incelemeBolgesi(env, ayar, cihaz, bolgeBul(req, ayar, url));
   if (bolge.kapali || bolge.ucretli_kapali) return json({ ok: false, kod: "bolge", neden: "Personal readings aren't available where you are." }, 403);
   if (!ayar.yorum_acik) return json({ ok: false, kod: "kapali", neden: "Personal readings are paused right now. Please try again later." }, 503);
   const d = await m.cihazDurumu(cihaz);
@@ -1210,7 +1243,8 @@ function canliReddet(kod, neden) {
 async function canliBaglan(req, env, url) {
   if (req.headers.get("Upgrade") !== "websocket") return json({ ok: false, hata: "WebSocket expected" }, 426);
   if (!uygulamadanMi(req, url)) return json({ ok: false, hata: "Mantia works in the phone app." }, 403);
-  const bolge = bolgeBul(req, await merkez(env).ayarlar(), url);
+  const ayar = await merkez(env).ayarlar();
+  const bolge = await incelemeBolgesi(env, ayar, url.searchParams.get("cihaz") || "", bolgeBul(req, ayar, url));
   if (bolge.kapali || bolge.ucretli_kapali) return canliReddet("bolge", "Live readings aren't available where you are.");
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
@@ -1461,7 +1495,10 @@ export class Oturum extends DurableObject {
       semboller: tekSatir(q.get("semboller"), 400),
       // Yeniden bağlanan ya da kaldığı yerden devam eden okumanın kısa izi (rehberin sözleri ve olaylar; telefondan gelir, saklanmaz).
       ozet: q.get("devam") === "1" ? kes(q.get("ozet"), 2000) : "",
-      dondu: q.get("devam") === "1" && /^\d{1,3}$/.test(q.get("dondu") || "") ? Math.min(60, Number(q.get("dondu"))) : null,
+      // Kaldığı yerden devam: dakika cinsinden ara (60'a kadar kısa mola; daha uzunu defterdeki eski okumaya dönüş, en çok bir yıl).
+      dondu: q.get("devam") === "1" && /^\d{1,6}$/.test(q.get("dondu") || "") ? Math.min(525600, Number(q.get("dondu"))) : null,
+      // Rehberin hafızası: telefondaki defterden önceki okumaların kısa özeti (her bağlantıda gelir, saklanmaz).
+      hafiza: kes(q.get("hafiza"), 2400),
       bitti: q.get("bitti") === "1",
       uyandi: temizEtiket(q.get("uyandi"), 40),
       zaman: temizEtiket(q.get("zaman"), 200),
@@ -1627,8 +1664,11 @@ export class Oturum extends DurableObject {
       gonder({ type: "mantia.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
       if (!o.devam) {
         const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : T.ilk;
-        yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
+        if (o.hafiza) yanitIste(`Greet the person warmly in one short sentence as ${R.ad}, their Mantia AI guide, like someone you've read for before (no long introduction). If it fits, mention one small thing you remember from an earlier reading. ${ilk}`);
+        else yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
       } else if (o.uyandi) yanitIste(`The "${o.uyandi}" timer has ended. Tell the person in one sentence and carry on with the reading.`);
+      else if (o.dondu != null && o.dondu > 60)
+        yanitIste(`The person has come back to continue a reading from ${araYazisi(o.dondu)} ago. Welcome them back warmly in one or two sentences as ${R.ad}, their Mantia AI guide, recall one concrete thing from that reading, and ask what has happened since or what they'd like to look at now.`);
       else if (o.dondu != null) yanitIste("The person has come back to continue this reading. Welcome them back in one short sentence without introducing yourself, recall in a few words where you left off, and carry on.");
     };
 
@@ -2680,7 +2720,7 @@ ${monitorHtml(mon, kod)}
 <h3>Canlı okuma</h3>
 ${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan, herkes (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
 <h3>Abonelik ve mağaza</h3>
-${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}${alan("inceleme_kod", "Play inceleme kodunun SHA-256 özeti ('-' kapalı)")}${alan("inceleme_dk", "İnceleme: cihaz başına günlük dakika")}${alan("inceleme_toplam_dk", "İnceleme: bütün cihazlara günlük toplam dakika")}
+${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}${alan("inceleme_kod", "Play inceleme kodunun SHA-256 özeti ('-' kapalı)")}${alan("inceleme_dk", "İnceleme: cihaz başına günlük dakika")}${alan("inceleme_toplam_dk", "İnceleme: bütün cihazlara günlük toplam dakika")}${alan("inceleme_bolge", "İnceleme cihazında açılan yerler (ucretli / hepsi / yok)")}
 <h3>Davet</h3>
 ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce okuyacağı süre (sn)")}${alan("davet_gun", "Davet kodu ilk okumadan sonra kaç gün girilebilir")}
 <h3>Yazılı yorumlar</h3>

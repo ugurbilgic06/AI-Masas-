@@ -166,6 +166,10 @@
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
+   "k": "A voice reading of your life path, name numbers and this year's cycle.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "A warm, expressive Moon. Play, create and let yourself be seen.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
@@ -223,7 +227,7 @@
   },
   {
    "k": "Add your birth details",
-   "n": "ekran: ekranlar/Oku.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Add your birth details first, then add the people in your life to compare charts.",
@@ -368,6 +372,10 @@
   {
    "k": "Ask about any card, or what they say together.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Ask about this year, love, work or a decision, or just let your guide walk you through your core numbers.",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Ask anything about your chart, a relationship, timing or today's sky.",
@@ -738,6 +746,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Continue this reading",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
    "k": "Continue where you left off",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -748,6 +760,10 @@
   {
    "k": "Continue your reading",
    "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
+   "k": "Continued {0}",
+   "n": "{0} = sonZaman(k.son) · ekran: ekranlar/Kayit.svelte"
   },
   {
    "k": "Corn",
@@ -1050,6 +1066,10 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "Find a quiet place. This one is voice only.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "Find a quiet place. This one is voice only; you can turn the camera on anytime.",
    "n": "ekran: okuma/turler.ts"
   },
@@ -1284,6 +1304,10 @@
   {
    "k": "Guidance",
    "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
+  },
+  {
+   "k": "Guide remembers your readings",
+   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "Guides",
@@ -1786,6 +1810,10 @@
    "n": "ekran: ekranlar/Kurulum.svelte"
   },
   {
+   "k": "Mantia calculates your numbers from your birth date and full birth name. Your guide reads them with you.",
+   "n": "ekran: okuma/turler.ts"
+  },
+  {
    "k": "Mantia drew your cards. Your guide will turn them over with you.",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -2091,7 +2119,7 @@
   },
   {
    "k": "Numerology",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Harita.svelte, okuma/turler.ts"
   },
   {
    "k": "Nurturing, adaptable and practical.",
@@ -2274,6 +2302,10 @@
    "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
+   "k": "Pick up your last reading",
+   "n": "ekran: ekranlar/Oku.svelte"
+  },
+  {
    "k": "Pig",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -2368,6 +2400,10 @@
   {
    "k": "Pushing Upward",
    "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Pythagorean numerology",
+   "n": "ekran: okuma/turler.ts"
   },
   {
    "k": "Queen",
@@ -2508,6 +2544,10 @@
   {
    "k": "Review access",
    "n": "ekran: ekranlar/Sen.svelte, paneller/IncelemePaneli.svelte"
+  },
+  {
+   "k": "Review access is on, but Mantia stays closed in this region.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "Review access is on. Mantia Pro is unlocked on this phone.",
@@ -2678,6 +2718,10 @@
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
+   "k": "Short notes from your recent readings go to your guide during a reading. They stay in your journal on this phone.",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "Show",
    "n": "ekran: ekranlar/Defter.svelte"
   },
@@ -2836,6 +2880,10 @@
   {
    "k": "Step 2 of 2",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Store review access",
+   "n": "ekran: App.svelte"
   },
   {
    "k": "Strawberry",
@@ -3962,6 +4010,10 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "Your guide remembers this reading and picks up where you left off.",
+   "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
    "k": "Your guide speaks the language you choose here.",
    "n": "ekran: paneller/DilPaneli.svelte"
   },
@@ -4000,6 +4052,10 @@
   {
    "k": "Your note",
    "n": "ekran: ekranlar/Kayit.svelte"
+  },
+  {
+   "k": "Your numbers come from your birth date and full birth name.",
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Your numbers today",
@@ -4602,6 +4658,10 @@
    "n": "{0} = rehber.ad · ekran: ekranlar/OkumaSonu.svelte"
   },
   {
+   "k": "{0} remembers your earlier readings from your journal.",
+   "n": "{0} = rehber.ad · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "{0} retrograde",
    "n": "{0} = t(bas(c)) · ekran: ekranlar/Oku.svelte"
   },
@@ -4635,7 +4695,7 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "{0} · {1} min",

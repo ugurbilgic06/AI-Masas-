@@ -6,7 +6,7 @@
 <p>You don't need an account to use Mantia. We don't ask for your email address or phone number, and the app contains no advertising network and no advertising ID.</p>
 
 <h2>What stays on your phone</h2>
-<p>Your birth details (date, time and place), the people you add for compatibility, your journal (readings, symbols, cards, notes and photos), your settings, the date you accepted these terms and a randomly generated device ID are stored only on your phone. Your birth chart, Vedic and Chinese charts, numerology and daily transits are calculated on your phone. If you turn on the daily reminder, your phone's own notification system schedules it; nothing is sent to us for this. All of this is deleted when you use "Delete my data" or uninstall the app.</p>
+<p>Your birth details (date, time and place), the people you add for compatibility, your journal (readings, symbols, cards, notes, photos and a short summary of each recent reading's conversation), your settings, the date you accepted these terms and a randomly generated device ID are stored only on your phone. Your birth chart, Vedic and Chinese charts, numerology and daily transits are calculated on your phone. If you turn on the daily reminder, your phone's own notification system schedules it; nothing is sent to us for this. All of this is deleted when you use "Delete my data" or uninstall the app.</p>
 
 <h2>Live readings: camera, microphone and your chart</h2>
 <p>A live reading runs only when you start it and only while it lasts. During the reading, frames taken from the camera every few seconds, close-up photos taken when the guide asks for one, and your voice are sent in real time to an AI service so the guide can see your cup, cards or coins and answer by voice:</p>
@@ -16,7 +16,8 @@
 </ul>
 <p>So the guide can personalise the reading, the app also sends: the kind of reading and the guide you chose, the question or intention you typed (if any), the tarot cards or I Ching lines the app drew for you, and, if you added your birth details, a short chart summary calculated on your phone. The chart summary contains the first name you entered (if any), your birth year and the calculated chart factors (planet positions, aspects, Vedic, Chinese and numerology results) and today's transits. It does not contain your exact birth date, time or place.</p>
 <p>Your video, audio and chart summary are <b>not stored</b> on our servers; the stream ends when the reading ends. Training models on the data we send is switched off on the OpenRouter account Mantia uses. These services may process data briefly under their own terms for security and abuse prevention.</p>
-<p>In long readings the guide's connection is refreshed in the background every few minutes, and a reading that was paused or interrupted can be continued. So the guide can carry on, it receives a short summary of what the guide has said and what the app has saved (symbols, cards, lines, timers). Your own speech is not transcribed and is not part of this summary. On our server it is held only in memory during the reading and deleted when the reading ends. On your phone it can be used for 30 minutes after a reading stops, so you can continue where you left off; after that it is deleted the next time you open the app.</p>
+<p>In long readings the guide's connection is refreshed in the background every few minutes, and a reading that was paused or interrupted can be continued. So the guide can carry on, it receives a short summary of what the guide has said and what the app has saved (symbols, cards, lines, timers). Your own speech is not transcribed and is not part of this summary. On our server it is held only in memory during the reading and deleted when the reading ends. On your phone it is kept with the reading in your journal (for your 40 most recent readings), so you can continue a reading later from the journal; it is deleted when you delete that journal entry or use "Delete my data".</p>
+<p><b>Your guide's memory.</b> So your guide can remember you, each reading also sends short notes about up to six of your recent readings from the last 180 days: the kind of reading and when it was, your question, the cards, hexagram and symbols, the guide's summary and any note you added afterwards. These notes come from the journal on your phone, are used only during that reading and are not stored on our servers. You can turn this off anytime in <b>You → Settings → Guide remembers your readings</b>.</p>
 <p>Show your cup, cards or coins, not your face. Mantia doesn't read palms or faces and the guide doesn't comment on your appearance, home or belongings. Make sure other people are not in view.</p>
 
 <h2>Personal daily reading and compatibility (Mantia Plus and Pro)</h2>
@@ -28,11 +29,12 @@
 
 <h2>What is processed on our server</h2>
 <ul>
-<li><b>Random device ID</b> and the <b>live reading minutes</b> used with it: to calculate your free minutes, subscription minutes and minute packs.</li>
+<li><b>Random device ID</b> and the <b>live reading minutes</b> used with it (per reading, per day and per subscription period): to calculate your free minutes, subscription minutes and minute packs.</li>
 <li><b>Subscription status</b>: when you buy a subscription or minute pack, the app store (Apple or Google) processes the payment and our subscription provider <b>RevenueCat, Inc.</b> (USA) tells us which plan or pack is active for your device ID. We record purchase events (product, price, currency, store, country, transaction IDs) for accounting. Your card details never reach us.</li>
 <li><b>Reading records</b>: start time and duration, the kind of reading and guide, your app language and platform, the number of frames and close-ups sent, how many symbols, cards or lines were saved, the AI model and its usage and cost, how the reading ended, and the country your connection came from. Video, audio, your question and your chart summary are not part of these records.</li>
 <li><b>Where you connect from</b>: Mantia and its paid features are not available in some countries and places. Our hosting provider tells our server the country, region and city of each connection from its IP address; we use this only to decide availability at that moment. Only the country is kept, in reading records.</li>
 <li><b>Abuse prevention</b>: so that unlimited free time can't be taken from the same network, an irreversible daily digest of your IP address is made with a secret key and used in a daily counter. The IP address itself is not stored. Daily counters of personal readings per device protect against misuse.</li>
+<li><b>Store review access</b>: if an app store reviewer unlocks Mantia with a review code, we keep that device ID, the time and the platform so the reviewer's daily minutes can be counted.</li>
 <li><b>Reports</b>: if you use "Report a problem", we receive the reason you chose, your note, the guide's last on-screen notes, the kind of reading and your device ID.</li>
 <li><b>Server logs</b>: requests pass through Cloudflare's infrastructure; technical logs are kept for up to 30 days.</li>
 </ul>
@@ -49,12 +51,13 @@
 <h2>Retention</h2>
 <ul>
 <li>Video, audio, your typed question and chart summaries: not stored.</li>
-<li>The guide's connection summary: held in memory during the reading only.</li>
+<li>The guide's connection summary and your guide's memory notes: held in memory during the reading only.</li>
 <li>Personal daily reading: 2 days. Compatibility reading: 30 days. "Delete my data" removes them immediately.</li>
 <li>Reports: 30 days.</li>
 <li>Reading records: 180 days.</li>
 <li>Device ID and total minutes used: 365 days after last use (for subscribers, while the subscription lasts).</li>
 <li>Daily network and personal reading counters: at most 2 days.</li>
+<li>Store review access: 400 days after the code was entered. "Delete my data" removes it immediately.</li>
 <li>Purchase records: as long as accounting and tax law requires.</li>
 </ul>
 

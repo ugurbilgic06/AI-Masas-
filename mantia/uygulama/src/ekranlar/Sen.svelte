@@ -144,6 +144,11 @@
           </div>
         </div>
         <div class="satir ic">
+          <span class="glif" aria-hidden="true"><Simge ad="defter" boyut={16} /></span>
+          <span class="dolgu">{t("Guide remembers your readings")}<small>{t("Short notes from your recent readings go to your guide during a reading. They stay in your journal on this phone.")}</small></span>
+          <button class={["anahtar", { acik: kayit.ayar.hafiza !== false }]} role="switch" aria-checked={kayit.ayar.hafiza !== false} aria-label={t("Guide remembers your readings")} onclick={() => ayarYaz("hafiza", kayit.ayar.hafiza === false)}><i></i></button>
+        </div>
+        <div class="satir ic">
           <span class="glif" aria-hidden="true"><Simge ad="kulak" boyut={16} /></span>
           <span class="dolgu">{t("I use headphones")}<small>{t("Your guide keeps listening while it speaks, so you can interrupt it.")}</small></span>
           <button class={["anahtar", { acik: kayit.ayar.kulaklik }]} role="switch" aria-checked={kayit.ayar.kulaklik} aria-label={t("I use headphones")} onclick={() => ayarYaz("kulaklik", !kayit.ayar.kulaklik)}><i></i></button>

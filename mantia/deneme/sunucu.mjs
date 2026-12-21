@@ -254,6 +254,44 @@ try {
   kontrol("devam yokken iz ve dönüş yok sayılır (olağan selam)", /introduce yourself as/.test(dzSelam), dzSelam);
   await dz.kapat();
 
+  console.log("Rehberin hafızası ve defterden devam (Mirac 21 Ara)");
+  const HAFIZA = '- 2 days ago: Tarot reading (they asked: "Will I get the new job?"); cards The Star (present); summary "Hope returning after a hard stretch."\n- 3 weeks ago: Coffee cup reading; symbols Bird, Key';
+  const hf = await canli({ cihaz: `deneme-hafiza-${kok}`, tur: "kahve", rehber: "selene", hafiza: HAFIZA });
+  kontrol("hafızalı okuma açıldı", !!(await hf.bekleHazir()));
+  kontrol("hafızalı rehber selamladı", await hf.bekleYanit(1));
+  const hfGunluk = await modelGunlugu();
+  const hfNot = hfGunluk.filter((x) => x.includes("hafiza-notu")).at(-1) || "";
+  kontrol("talimat: hafıza (2 okuma, tarot)", /satir=2/.test(hfNot) && /tarot=true/.test(hfNot), hfNot);
+  const hfSelam = hfGunluk.filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("selam: tanıdık rehber, uzun tanıtım yok", /read for before/.test(hfSelam) && !/introduce yourself as/.test(hfSelam), hfSelam);
+  await hf.kapat();
+  const ud = await canli({
+    cihaz: `deneme-uzun-${kok}`, tur: "tarot", rehber: "selene", devam: "1", dondu: "4320", kartlar: "star:0:present",
+    ozet: '- Guide: "The Star sits at the heart of your spread."\n- The summary saved at the end of that reading: "Hope returning after a hard stretch."',
+  });
+  kontrol("defterden devam açıldı (3 gün sonra)", !!(await ud.bekleHazir()));
+  kontrol("rehber geri dönene önce konuşur (3 gün)", await ud.bekleYanit(1));
+  const udGunluk = await modelGunlugu();
+  const udNot = udGunluk.filter((x) => x.includes("uzun-donus")).at(-1) || "";
+  kontrol("talimat: 3 gün sonra dönüş, özet var, okuma bitmiş sayılmaz", /sure=3 days/.test(udNot) && /ozet=true/.test(udNot) && /bitti=false/.test(udNot), udNot);
+  const udSelam = udGunluk.filter((x) => x.includes("response.create")).at(-1) || "";
+  kontrol("selam: 3 gün önceki okumaya hoş geldin", /from 3 days ago/.test(udSelam), udSelam);
+  await ud.kapat();
+  const yil = await canli({ cihaz: `deneme-yil-${kok}`, tur: "kahve", devam: "1", dondu: "9999999", ozet: '- Guide: "x"' });
+  await yil.bekleHazir();
+  await bekle(1200);
+  const yilNot = (await modelGunlugu()).filter((x) => x.includes("uzun-donus") && x.includes("baglanti=")).at(-1) || "";
+  kontrol("7 haneli ara yok sayılır (uzun dönüş notu yok)", yilNot === udNot, yilNot);
+  await yil.kapat();
+
+  console.log("Sesli numeroloji (Mirac 21 Ara)");
+  const sy = await canli({ cihaz: `deneme-sayi-${kok}`, tur: "sayi", rehber: "orion", baglam: "Numbers (calculated by the app):\nLife Path 7, Birthday 3. Name numbers: missing, the full birth name isn't saved.\nPersonal year 9 (2026), personal month 3, personal day 5 (today)." });
+  kontrol("numeroloji okuması açıldı", !!(await sy.bekleHazir()));
+  kontrol("numerolojide rehber selamladı", await sy.bekleYanit(1));
+  const syNot = (await modelGunlugu()).filter((x) => x.includes("sayi-notu")).at(-1) || "";
+  kontrol("talimat: numeroloji yöntemi ve sayılar", /yasam=true/.test(syNot) && /yontem=true/.test(syNot), syNot);
+  await sy.kapat();
+
   console.log("Bölge kapısı ve oturum kuralları");
   const bk = await canli({ cihaz: `deneme-bolge-${kok}`, tur: "kahve", _ulke: "TR" });
   await bk.bekleHazir(4000);
@@ -268,6 +306,8 @@ try {
 
   console.log("Mağaza incelemesi (Google Play inceleme kodu)");
   d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'inceleme:%'");
+  // Aynı gün ikinci çalıştırmada önceki inceleme cihazları toplam tavana sayılmasın (yalnız yerel deneme veritabanı).
+  d1("DELETE FROM inceleme");
   const incC = `deneme-inceleme-${kok}`;
   const incKod = "MNTA-TEST-7Q2K-9XWD";
   await ayarla({ inceleme_kod: "-" });
@@ -296,6 +336,26 @@ try {
   await gonder("/api/sil", { cihaz: incC2 });
   const incSilindi = await al(`/api/durum?cihaz=${incC2}`);
   kontrol("veri silme inceleme erişimini kaldırır", incSilindi.j?.plan === "ucretsiz" && !incSilindi.j.inceleme, JSON.stringify(incSilindi.j).slice(0, 160));
+  // Play erişimi konumdan bağımsız ister: inceleme cihazında ücretli bölümün kapalı olduğu yer açılır, satış yine kapalı.
+  await ayarla({ inceleme_toplam_dk: "120" });
+  const incC4 = `deneme-inceleme4-${kok}`;
+  const incPa = await gonder("/api/inceleme?_ulke=US&_eyalet=PA", { cihaz: incC4, kod: incKod, platform: "android" });
+  kontrol("Pennsylvania'da inceleme kodu açılır, satış kapalı", incPa.j?.ok && incPa.j.bolge?.ucretli_kapali === false && incPa.j.bolge?.inceleme === true && incPa.j.satis === false, JSON.stringify(incPa.j?.bolge));
+  const incPaCanli = await canli({ cihaz: incC4, tur: "kahve", _ulke: "US", _eyalet: "PA" });
+  kontrol("Pennsylvania'da inceleme cihazı canlı okumaya girer", !!(await incPaCanli.bekleHazir()), JSON.stringify(incPaCanli.durdu));
+  await incPaCanli.kapat();
+  const digerPa = await canli({ cihaz: `deneme-pa-${kok}`, tur: "kahve", _ulke: "US", _eyalet: "PA" });
+  await digerPa.bekleHazir(4000);
+  kontrol("Pennsylvania'da başka cihaz yine kapalı", digerPa.durdu?.kod === "bolge", JSON.stringify(digerPa.durdu));
+  await digerPa.kapat();
+  const incTr = await al(`/api/durum?cihaz=${incC4}&_ulke=TR`);
+  kontrol("kapalı ülkede inceleme cihazı varsayılanla kapalı kalır", incTr.j?.bolge?.kapali === true, JSON.stringify(incTr.j?.bolge));
+  await ayarla({ inceleme_bolge: "hepsi" });
+  const incTr2 = await al(`/api/durum?cihaz=${incC4}&_ulke=TR`);
+  const incTrCanli = await canli({ cihaz: incC4, tur: "kahve", _ulke: "TR" });
+  kontrol("inceleme_bolge=hepsi: kapalı ülkede yalnız inceleme cihazı açılır", incTr2.j?.bolge?.kapali === false && incTr2.j.satis === false && !!(await incTrCanli.bekleHazir()), JSON.stringify(incTr2.j?.bolge));
+  await incTrCanli.kapat();
+  await ayarla({ inceleme_bolge: "ucretli" });
   const incC3 = `deneme-inceleme3-${kok}`;
   let incSon = null;
   for (let i = 0; i < 11; i++) incSon = await gonder("/api/inceleme", { cihaz: incC3, kod: `MNTA-YANLIS-${i}0000`, platform: "android" });

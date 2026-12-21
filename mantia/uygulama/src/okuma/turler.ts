@@ -1,5 +1,5 @@
-// Okuma türleri: kamerayla bakılanlar (kahve, çay yaprağı, kendi tarot destesi, I Ching paraları) ve sesli
-// harita sohbeti. Her tür sunucudaki aynı kimlikli talimatla eşleşir (?tur=). Metinler İngilizce kaynak, t().
+// Okuma türleri: kamerayla bakılanlar (kahve, çay yaprağı, kendi tarot destesi, I Ching paraları), sesli
+// harita sohbeti ve sesli numeroloji. Her tür sunucudaki aynı kimlikli talimatla eşleşir (?tur=). Metinler İngilizce kaynak, t().
 
 import { t } from "../dil/dil";
 import type { OkumaTuru } from "../cekirdek/depo";
@@ -101,6 +101,21 @@ export const TURLER: readonly TurBilgisi[] = [
     ],
     renk: "#7799CA",
     simge: "sohbet",
+  },
+  {
+    id: "sayi",
+    ad: () => t("Numerology"),
+    kisa: () => t("A voice reading of your life path, name numbers and this year's cycle."),
+    gelenek: () => t("Pythagorean numerology"),
+    kamera: false,
+    dk: 8,
+    hazirlik: () => [
+      t("Find a quiet place. This one is voice only."),
+      t("Mantia calculates your numbers from your birth date and full birth name. Your guide reads them with you."),
+      t("Ask about this year, love, work or a decision, or just let your guide walk you through your core numbers."),
+    ],
+    renk: "#C98AB0",
+    simge: "sayi",
   },
 ];
 

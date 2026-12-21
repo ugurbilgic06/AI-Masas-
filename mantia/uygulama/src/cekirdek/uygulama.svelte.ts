@@ -10,10 +10,13 @@ import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, m
 import { bekle, rastgeleId } from "./yardimci";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
-import type { Cizgi } from "../okuma/iching";
+import { rehberBul } from "../okuma/rehberler";
+import { kartAdiEn } from "../okuma/tarot";
+import { altigram, type Cizgi } from "../okuma/iching";
 import { haritaOzeti, kisiHesapla, type KisiHaritasi } from "../gok/kisi";
 import { ayDurumu, gokOzeti, transitOzeti } from "../gok/gunluk";
-import { isoTarih } from "../gok/zaman";
+import { isoTarih, tarihCoz } from "../gok/zaman";
+import { kisiselDongu } from "../gok/sayi";
 import { ISARETLER } from "../gok/temel";
 import { dil, t } from "../dil/dil";
 
@@ -225,12 +228,27 @@ export function hazirlikAc(tur: OkumaTuru) {
   git("hazirlik");
 }
 
-/** Rehberin bildiği kişisel bağlam: harita, bugünün transitleri ve gökyüzü. */
-function okumaBaglami(): string {
+/** Rehberin bildiği kişisel bağlam: harita, bugünün transitleri ve gökyüzü (numerolojide önce sayılar). */
+function okumaBaglami(tur?: OkumaTuru): string {
   const k = benimHaritam();
   const simdi = new Date();
   const parcalar = [k ? haritaOzeti(k, kayit.profil?.ad) : "No birth details shared.", k ? `Today's transits:\n${transitOzeti(k.harita, simdi)}` : "", `Sky now:\n${gokOzeti(simdi)}`];
+  if (tur === "sayi") parcalar.unshift(sayiBaglami(k, simdi));
   return parcalar.filter(Boolean).join("\n");
+}
+
+/** Numeroloji okumasının sayıları (uygulama hesaplar; rehber yeniden hesaplamaz). */
+function sayiBaglami(k: KisiHaritasi | null, simdi: Date): string {
+  const d = kayit.profil?.dogum ? tarihCoz(kayit.profil.dogum.tarih) : null;
+  if (!k || !d) return "Numbers: no birth date saved, so no numbers are available.";
+  const n = k.sayilar;
+  const dongu = kisiselDongu(d.ay, d.gun, { yil: simdi.getFullYear(), ay: simdi.getMonth() + 1, gun: simdi.getDate() });
+  const ad = n.ad
+    ? `Expression ${n.ad.ifade}, Soul Urge ${n.ad.ruh}, Personality ${n.ad.kisilik} (from their full birth name).`
+    : kayit.profil?.dogumAdi
+      ? "Name numbers: not calculated, because the birth name isn't in Latin letters."
+      : "Name numbers: missing, the full birth name isn't saved.";
+  return `Numbers (calculated by the app):\nLife Path ${n.yasamYolu}, Birthday ${n.dogumGunu}. ${ad}\nPersonal year ${dongu.yil} (${simdi.getFullYear()}), personal month ${dongu.ay}, personal day ${dongu.gun} (today).`;
 }
 
 export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: Kart[]; atilan?: Cizgi[]; devam?: DevamKaydi };
@@ -239,7 +257,7 @@ export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: 
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   if (okuma.etkin) return;
   if (durum.kalan_sn != null && durum.kalan_sn < 15) {
-    okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [] };
+    okuma.sonuc = { kod: "kota", neden: null, sureDk: 0, kare: null, sonNot: null, ozet: null, semboller: [], kartlar: [], cizgiler: [], iz: [] };
     // Devam denemesiyse dakika alınınca aynı okuma sürdürülebilsin.
     okuma.kimlik = s.devam?.kimlik ?? null;
     okuma.rehberId = s.devam?.rehber ?? null;
@@ -257,7 +275,9 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     ayar: kayit.ayar,
     kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 180,
     niyet: s.niyet,
-    baglam: okumaBaglami(),
+    baglam: okumaBaglami(tur.id),
+    // Devam edilen okumanın kendisi hafızaya ayrıca girmez (izi zaten gider).
+    hafiza: hafizaMetni(d?.defterId),
     acilim: s.acilim,
     cekilen: s.cekilen,
     atilan: s.atilan,
@@ -291,7 +311,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     },
     kaydet,
     bitti: (sonuc) => {
-      defterId = okumaBitti(sonuc, defterId);
+      defterId = okumaBitti(sonuc, defterId, { niyet: s.niyet, rehber: o.rehberId });
       if (kayit.devam?.kimlik === kimlik && defterId) {
         kayit.devam.defterId = defterId;
         kaydet();
@@ -313,7 +333,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
 }
 
 /** Okuma bitti: deftere yazılır (devam eden okumada önceki kayıt güncellenir). Defter kaydının kimliğini döndürür. */
-function okumaBitti(s: Sonuc, oncekiKayit?: string): string | undefined {
+function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: string; rehber: string }): string | undefined {
   const tur = okuma.etkin?.tur ?? ui.tur;
   const o = okuma.etkin;
   if (s.kod === "kota") durum.kalan_sn = 0;
@@ -321,7 +341,7 @@ function okumaBitti(s: Sonuc, oncekiKayit?: string): string | undefined {
   okuma.etkin = null;
   const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.sureDk >= 2);
   if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
-  else okuma.defterId = tur && icerik ? defterEkle(tur.id, s) : null;
+  else okuma.defterId = tur && icerik ? defterEkle(tur.id, s, ek.niyet, ek.rehber) : null;
   okuma.sonuc = s;
   git("son");
   window.setTimeout(() => void durumYenile(), 1500);
@@ -357,16 +377,156 @@ export function devamiBirak() {
   kaydet();
 }
 
+// ---------- rehberin hafızası ve defterden devam ----------
+// Mirac 21 Ara: kişi kaldığı yerden devam edebilmeli, rehber önceki okumaları hatırlamalı. Hafıza telefondaki
+// defterden kurulur ve her okumada kısa notlar hâlinde rehbere gider; sunucuda saklanmaz. Ayardan kapatılabilir.
+
+/** Rehbere giden okuma adları (talimat İngilizce). */
+const TUR_ADI_EN: Record<OkumaTuru, string> = {
+  kahve: "Coffee cup reading",
+  cay: "Tea leaf reading",
+  tarot: "Tarot reading",
+  iching: "I Ching reading",
+  harita: "Birth chart conversation",
+  sayi: "Numerology reading",
+};
+const okumaKaydiMi = (k: DefterKaydi) => Object.prototype.hasOwnProperty.call(TUR_ADI_EN, k.tur);
+/** Kaydın son etkinliği: sonradan devam edildiyse o an. */
+const sonEtkinlik = (k: DefterKaydi) => k.son ?? k.zaman;
+
+/** Hafızaya en yeni bu kadar okuma girer, bu kadar günden eskisi girmez. */
+const HAFIZA_KAYIT = 6;
+const HAFIZA_GUN = 180;
+/** Hafıza adreste (URL kodlu) bu kadar baytı geçmez; sunucu da 2400 harfte keser. */
+const HAFIZA_ADRES_BOYU = 3000;
+const HAFIZA_HARF = 2400;
+
+/** Tek satır, tırnaksız, en çok n harf. */
+function tekSatir(s: string, n: number): string {
+  const m = s.replace(/\s+/g, " ").replace(/"/g, "'").trim();
+  return m.length > n ? `${m.slice(0, n - 1).trimEnd()}…` : m;
+}
+
+/** Kaç gün önce (rehbere giden İngilizce yazı; takvim gününe göre). */
+function onceYazisi(ms: number, simdi: number): string {
+  const gun = (x: number) => new Date(new Date(x).getFullYear(), new Date(x).getMonth(), new Date(x).getDate()).getTime();
+  const fark = Math.round((gun(simdi) - gun(ms)) / 86_400_000);
+  if (fark <= 0) return "Earlier today";
+  if (fark === 1) return "Yesterday";
+  if (fark < 14) return `${fark} days ago`;
+  if (fark < 60) return `${Math.round(fark / 7)} weeks ago`;
+  return `${Math.round(fark / 30)} months ago`;
+}
+
+/** Bir okumanın hafıza satırı. kisa: yalnız tür, tarih ve bulunanlar (uzun satır sığmazsa). */
+function hafizaSatiri(k: DefterKaydi, simdi: number, kisa = false): string {
+  let bas = `- ${onceYazisi(k.zaman, simdi)}: ${TUR_ADI_EN[k.tur as OkumaTuru]}`;
+  if (k.niyet && !kisa) bas += ` (they asked: "${tekSatir(k.niyet, 140)}")`;
+  const p = [bas];
+  if (k.kartlar?.length) p.push(`cards ${k.kartlar.slice(0, 6).map((c) => `${kartAdiEn(c.kart)}${c.ters ? " reversed" : ""}${c.pozisyon ? ` (${c.pozisyon})` : ""}`).join(", ")}`);
+  if (k.cizgiler?.length === 6) {
+    const ag = altigram(k.cizgiler as Cizgi[]);
+    p.push(`hexagram ${ag.no} ${ag.ad}${ag.donusen ? `, changing to ${ag.donusen.no} ${ag.donusen.ad}` : ""}`);
+  }
+  if (k.semboller?.length) p.push(`symbols ${k.semboller.slice(0, 6).map((x) => tekSatir(x.ad, 40)).join(", ")}`);
+  if (k.ozet && !kisa) p.push(`summary "${tekSatir(k.ozet, 260)}"`);
+  if (k.not && !kisa) p.push(`their note afterwards "${tekSatir(k.not, 160)}"`);
+  if (k.son && !kisa) p.push(`continued ${onceYazisi(k.son, simdi).toLowerCase()}`);
+  return p.join("; ");
+}
+
+/** Rehberin hafızası: defterdeki son okumaların kısa notları, en yeni başta. haric: devam edilen okuma. */
+export function hafizaMetni(haric?: string): string {
+  if (kayit.ayar.hafiza === false) return "";
+  const simdi = Date.now();
+  const adaylar = defter()
+    .filter((k) => okumaKaydiMi(k) && k.id !== haric && simdi - sonEtkinlik(k) <= HAFIZA_GUN * 86_400_000)
+    .sort((a, b) => sonEtkinlik(b) - sonEtkinlik(a))
+    .slice(0, HAFIZA_KAYIT);
+  const satirlar: string[] = [];
+  let bayt = 0;
+  let harf = 0;
+  for (const k of adaylar) {
+    const sigar = (x: string) => bayt + encodeURIComponent(x).length + 3 <= HAFIZA_ADRES_BOYU && harf + x.length + 1 <= HAFIZA_HARF;
+    let s = hafizaSatiri(k, simdi);
+    if (!sigar(s)) s = hafizaSatiri(k, simdi, true);
+    if (!sigar(s)) break;
+    satirlar.push(s);
+    bayt += encodeURIComponent(s).length + 3;
+    harf += s.length + 1;
+  }
+  return satirlar.join("\n");
+}
+
+/** Rehber önceki okumaları hatırlıyor mu (ayar açık ve defterde okuma var). */
+export const hafizaVar = () => kayit.ayar.hafiza !== false && defter().some(okumaKaydiMi);
+
+/** Defterdeki okumaya devam edilebilir mi. */
+export const devamEdilebilir = (k: DefterKaydi | null) => !!k && okumaKaydiMi(k);
+
+/**
+ * Defterdeki bir okumaya sonradan devam (süre sınırı yok): rehber o okumanın izini, bulunanlarını ve özetini
+ * bilerek sürdürür; aynı defter kaydı güncellenir. Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar).
+ */
+export function defterdenDevam(id: string) {
+  const k = defter().find((x) => x.id === id);
+  if (!k || !okumaKaydiMi(k)) return;
+  // 30 dakikalık yarım okuma bu kayda aitse o (zamanlayıcılarıyla birlikte) sürer.
+  if (devamKaydi()?.defterId === id) return okumayaDevam();
+  const iz = (k.iz ?? []).slice(-12);
+  if (k.ozet) iz.push(`- The summary saved at the end of that reading: "${tekSatir(k.ozet, 500)}"`);
+  if (k.not) iz.push(`- The person's note about it afterwards: "${tekSatir(k.not, 200)}"`);
+  const tohum: DevamKaydi = {
+    kimlik: rastgeleId(),
+    tur: k.tur as OkumaTuru,
+    rehber: rehberBul(k.rehber ?? kayit.ayar.rehber).id,
+    niyet: k.niyet ?? "",
+    semboller: k.semboller ?? [],
+    kartlar: k.kartlar ?? [],
+    cizgiler: k.cizgiler ?? [],
+    // Özet ize girdi: rehber okumayı yeniden özetleyebilsin diye "bitti" sayılmaz.
+    ozet: null,
+    iz,
+    zaman: [],
+    dk: k.dk ?? 0,
+    defterId: k.id,
+    t: sonEtkinlik(k),
+    bitti: true,
+  };
+  okumaBaslat(turBul(k.tur), { niyet: tohum.niyet, devam: tohum });
+}
+
+/** Ana sayfadaki "son okumana devam et" kartı: son 7 günün en yeni okuması (30 dk'lık yarım okuma yoksa, kapatılmadıysa). */
+export function sonOkuma(): DefterKaydi | null {
+  if (okuma.etkin || devamKaydi()) return null;
+  const simdi = Date.now();
+  let en: DefterKaydi | null = null;
+  for (const k of defter()) {
+    if (!okumaKaydiMi(k) || simdi - sonEtkinlik(k) > 7 * 86_400_000) continue;
+    if (!en || sonEtkinlik(k) > sonEtkinlik(en)) en = k;
+  }
+  return en && en.id !== kayit.sonGizli ? en : null;
+}
+
+export function sonOkumayiGizle(id: string) {
+  kayit.sonGizli = id;
+  kaydet();
+}
+
 // ---------- defter ----------
 export const defter = (): DefterKaydi[] => kayit.defter ?? [];
 const EN_COK_KAYIT = 300;
+/** Konuşma izini taşıyan en yeni kayıt sayısı. */
+const IZ_KAYIT = 40;
 
 /** Devam eden okumanın defter kaydı: bulunanlar ve süre yenilenir, yeni özet ve fotoğraf eskisinin yerine geçer. */
 function defterGuncelle(id: string, s: Sonuc): string {
   const k = defter().find((x) => x.id === id);
   if (!k) return id;
   k.dk = Math.max(k.dk ?? 0, s.sureDk);
+  k.son = Date.now();
   if (s.ozet) k.ozet = s.ozet;
+  if (s.iz.length) k.iz = s.iz;
   if (s.semboller.length) k.semboller = s.semboller;
   if (s.kartlar.length) k.kartlar = s.kartlar;
   if (s.cizgiler.length) k.cizgiler = s.cizgiler;
@@ -378,14 +538,16 @@ function defterGuncelle(id: string, s: Sonuc): string {
   return id;
 }
 
-export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string): string {
+export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: string): string {
   const k: DefterKaydi = {
     id: rastgeleId(),
     tur,
     zaman: Date.now(),
     dk: s.sureDk,
     ...(s.ozet ? { ozet: s.ozet } : {}),
-    ...(niyet ? { niyet } : {}),
+    ...(niyet?.trim() ? { niyet: niyet.trim().slice(0, 300) } : {}),
+    ...(rehber ? { rehber } : {}),
+    ...(s.iz.length ? { iz: s.iz } : {}),
     ...(s.semboller.length ? { semboller: s.semboller } : {}),
     ...(s.kartlar.length ? { kartlar: s.kartlar } : {}),
     ...(s.cizgiler.length ? { cizgiler: s.cizgiler } : {}),
@@ -393,6 +555,8 @@ export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string): string {
   };
   if (s.kare) kareYaz(k.id, s.kare);
   kayit.defter = [k, ...defter()].slice(0, EN_COK_KAYIT);
+  // Konuşma izi yalnız en yeni okumalarda durur (telefonun deposu dolmasın); eskilerde özet ve bulunanlar kalır.
+  for (const x of kayit.defter.slice(IZ_KAYIT)) delete x.iz;
   kaydet();
   return k.id;
 }
@@ -525,6 +689,8 @@ export async function abonelikYonet() {
 // ---------- mağaza incelemesi ----------
 /** Google Play incelemecisinin kod girişi: Android'de (ve yerel denemede); iPhone'da yok (Apple 3.1.1). */
 export const incelemeGirisi = () => PLATFORM !== "ios" && !bolgeKapali();
+/** Kapalı bölge ekranında da inceleme kodu girilebilir (Android; Play erişimi konumdan bağımsız ister, sunucu ayarı karar verir). */
+export const kapaliIncelemeGirisi = () => PLATFORM === "android";
 
 export async function incelemeKoduGir(kod: string): Promise<{ ok: boolean; neden?: string }> {
   const r = await incelemeKoduGonder(kayit.cihaz, kod);
@@ -538,7 +704,7 @@ export async function incelemeKoduGir(kod: string): Promise<{ ok: boolean; neden
   }
   const { ok: _ok, kod: _kod, neden: _neden, ...d } = r;
   Object.assign(durum, d);
-  bildir(t("Review access is on. Mantia Pro is unlocked on this phone."), 5000);
+  bildir(bolgeKapali() ? t("Review access is on, but Mantia stays closed in this region.") : t("Review access is on. Mantia Pro is unlocked on this phone."), 5000);
   return { ok: true };
 }
 

@@ -11,7 +11,7 @@ export type Dogum = { tarih: string; saat: string | null; yer: Yer };
 /** Uyum için eklenen kişi. */
 export type Kisi = { id: string; ad: string; dogum: Dogum; iliski?: "partner" | "crush" | "friend" | "family" | "other" };
 
-export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "harita";
+export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "harita" | "sayi";
 
 /** Defterdeki bir okuma ya da not. Fotoğraf (okumanın son karesi) ayrı durur (kareAl). */
 export type DefterKaydi = {
@@ -29,6 +29,12 @@ export type DefterKaydi = {
   foto?: boolean;
   /** Kullanıcının sonradan eklediği not. */
   not?: string;
+  /** Okumanın rehberi (devam edilince aynı rehber sürer). */
+  rehber?: string;
+  /** Konuşma izi: rehberin sözleri ve olaylar (en çok 14 satır). Yalnız son okumalarda durur; "bu okumaya devam et" için. */
+  iz?: string[];
+  /** Okumaya sonradan devam edildiyse son devamın anı (ms). */
+  son?: number;
 };
 
 export type Ayar = {
@@ -41,6 +47,8 @@ export type Ayar = {
   evSistemi?: "placidus" | "whole";
   /** BaZi'de yerel gerçek güneş saati (geleneksel). Varsayılan açık. */
   gunesSaati?: boolean;
+  /** Rehberin hafızası: önceki okumaların kısa notları okuma sırasında rehbere gider (sunucuda saklanmaz). Varsayılan açık. */
+  hafiza?: boolean;
 };
 
 /**
@@ -91,6 +99,8 @@ export type Kayit = {
   son_tur?: OkumaTuru;
   /** Yarıda kalan okuma: 30 dk içinde kaldığı yerden sürdürülebilir. */
   devam?: DevamKaydi;
+  /** Ana sayfadaki "son okumana devam et" kartı kapatıldıysa o defter kaydının kimliği. */
+  sonGizli?: string;
 };
 
 const ANAHTAR = "mantia";

@@ -2,7 +2,7 @@
   // Okuma öncesi hazırlık: adımlar, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim için at",
   // rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
   import { t } from "../dil/dil";
-  import { durum, geri, git, kayit, okumaBaslat, panelAc, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { durum, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { geceMi } from "../cekirdek/uygulama.svelte";
   import { vurguRenkleri } from "../cekirdek/yardimci";
   import { rehberBul } from "../okuma/rehberler";
@@ -17,6 +17,8 @@
   const renk = $derived(vurguRenkleri(tur.renk, geceMi()));
   const mesaj = $derived(servisMesaji());
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
+  // Numeroloji doğum tarihinden hesaplanır: profil yoksa önce doğum bilgisi istenir.
+  const profilGerek = $derived(tur.id === "sayi" && !profilVar());
 
   let niyet = $state("");
   let acilim = $state<"tek" | "uclu">("uclu");
@@ -85,7 +87,7 @@
       {/if}
 
       <section class="bolum">
-        <label class="h3 niyet-baslik" for="hz-niyet">{tur.id === "harita" ? t("What would you like to talk about?") : t("Your question or intention")}</label>
+        <label class="h3 niyet-baslik" for="hz-niyet">{tur.kamera ? t("Your question or intention") : t("What would you like to talk about?")}</label>
         <textarea id="hz-niyet" class="alan" rows="3" maxlength="300" placeholder={t("Optional. You can also just say it out loud.")} bind:value={niyet}></textarea>
         <div class="oneriler">
           {#each ONERILER as o, i (i)}
@@ -105,6 +107,9 @@
       </section>
 
       <p class="dil-ipucu"><Simge ad="dunya" boyut={18} />{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
+      {#if hafizaVar()}
+        <p class="dil-ipucu"><Simge ad="defter" boyut={18} />{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
+      {/if}
     </div>
   </div>
 
@@ -112,6 +117,13 @@
     {#if mesaj}
       <p class="servis" role="status">{mesaj}</p>
     {/if}
+    {#if profilGerek}
+      <button class="dugme" onclick={() => git("kurulum")}>
+        <Simge ad="harita" boyut={22} />
+        {t("Add your birth details")}
+      </button>
+      <small>{t("Your numbers come from your birth date and full birth name.")}</small>
+    {:else}
     <button class="dugme" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={basla}>
       <Simge ad={tur.kamera ? "kamera" : "mik"} boyut={22} />
       {tur.kamera ? t("Start live reading") : t("Start conversation")}
@@ -126,6 +138,7 @@
         <button class="bag" onclick={() => git("abonelik")}>{t("Get minutes")}</button>
       {/if}
     </small>
+    {/if}
   </div>
 </div>
 

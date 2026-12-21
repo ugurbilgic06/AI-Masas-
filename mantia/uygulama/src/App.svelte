@@ -25,7 +25,7 @@
   import DakikaPaneli from "./paneller/DakikaPaneli.svelte";
   import DilPaneli from "./paneller/DilPaneli.svelte";
   import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
-  import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kayit, okuma, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
+  import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
@@ -59,6 +59,9 @@
         <Marka boyut={38} />
         <h1 class="h2">{t("Mantia isn't available in your region")}</h1>
         <p>{t("Local rules about fortune telling and astrology services mean we can't offer Mantia where you are. We're sorry.")}</p>
+        {#if kapaliIncelemeGirisi()}
+          <button class="bag inceleme-bag" onclick={() => panelAc("inceleme")}>{t("Store review access")}</button>
+        {/if}
       </div>
     </div>
   {:else if ekran === "kurulum"}
@@ -138,6 +141,12 @@
   font-size: 1rem;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+.inceleme-bag {
+  margin-top: 2rem;
+  color: var(--ikincil);
+  font-size: 0.875rem;
 }
 
 .bildirim {

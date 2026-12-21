@@ -2,9 +2,9 @@
   // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti, kartlar, altıgram, semboller ve kişinin notu.
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
   import { t, yerel } from "../dil/dil";
-  import { defter, defterSil, geri, hazirlikAc, kayitNotu, metniPaylas, ui } from "../cekirdek/uygulama.svelte";
+  import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, metniPaylas, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { kareAl, type OkumaTuru } from "../cekirdek/depo";
-  import { saatDakika } from "../cekirdek/yardimci";
+  import { saatDakika, sonZaman } from "../cekirdek/yardimci";
   import { turBul } from "../okuma/turler";
   import { kartAdi } from "../okuma/tarot";
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
@@ -15,7 +15,8 @@
   const k = $derived(defter().find((x) => x.id === ui.kayitId) ?? null);
   const foto = $derived(k?.foto ? kareAl(k.id) : null);
   const ag = $derived(k?.cizgiler?.length === 6 ? altigram(k.cizgiler as Cizgi[]) : null);
-  const okumaMi = $derived(!!k && k.tur !== "not" && k.tur !== "gunluk");
+  const okumaMi = $derived(devamEdilebilir(k));
+  const mesaj = $derived(servisMesaji());
   const baslik = $derived(!k ? "" : k.tur === "not" ? t("Note") : k.tur === "gunluk" ? t("Daily reading") : turBul(k.tur).ad());
 
   let not = $state("");
@@ -29,6 +30,13 @@
 
   function notuKaydet() {
     if (k && not.trim() !== (k.not ?? "")) kayitNotu(k.id, not);
+  }
+
+  /** Rehber bu okumayı hatırlayarak kaldığı yerden sürdürür (aynı defter kaydı güncellenir). */
+  function devamEt() {
+    if (!k) return;
+    notuKaydet();
+    defterdenDevam(k.id);
   }
 
   function sil() {
@@ -68,6 +76,7 @@
       <p class="kucuk-not">{t("This entry was deleted.")}</p>
     {:else}
       <p class="ust-yazi zaman">{zaman}{k.dk ? ` · ${t("{0} min", k.dk)}` : ""}</p>
+      {#if k.son}<p class="ust-yazi devam-zaman">{t("Continued {0}", sonZaman(k.son))}</p>{/if}
 
       {#if foto}<img src={foto} alt={t("Photo from your reading")} class="foto" />{/if}
 
@@ -120,7 +129,9 @@
 
       <div class="eylemler">
         {#if okumaMi}
-          <button class="dugme" onclick={() => hazirlikAc(k.tur as OkumaTuru)}><Simge ad="yenile" boyut={18} />{t("New reading")}</button>
+          <button class="dugme" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={devamEt}><Simge ad="devam" boyut={18} />{t("Continue this reading")}</button>
+          <small class="devam-notu">{t("Your guide remembers this reading and picks up where you left off.")}</small>
+          <button class="bag" onclick={() => hazirlikAc(k.tur as OkumaTuru)}><Simge ad="yenile" boyut={17} />{t("New reading")}</button>
         {/if}
         <button class={["bag", "sil", { onay: silOnay }]} onclick={sil}><Simge ad="sil" boyut={17} />{silOnay ? t("Tap again to delete") : t("Delete")}</button>
       </div>
@@ -138,6 +149,23 @@
   color: var(--ikincil);
   font-size: 0.8125rem;
   letter-spacing: 0.075em;
+}
+
+.devam-zaman {
+  margin-top: 0.25rem;
+  color: var(--ikincil);
+  font-size: 0.8125rem;
+  letter-spacing: 0.075em;
+}
+
+.devam-notu {
+  max-width: 22rem;
+  margin-top: -0.25rem;
+  color: var(--ikincil);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
 }
 
 .foto {
