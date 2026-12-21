@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.3";
+const SURUM = "0.13.4";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -2960,7 +2960,11 @@ async function ozTest(env, istek) {
       sonuc.hatalar.push(x.error);
     }
   });
-  ws.send(JSON.stringify(oturumAyari(proje, adim, true, ayar)));
+  // 2.0.1: istek.goster ile hocaya goster aracı ve öğretme yöntemi verilir (aracın gerçek modelde denemesi); dil en-US / en-GB olabilir.
+  const dil = dilAl(istek.dil || "");
+  const gosterim = istek.goster ? await gosterimBul(env, "orgu", proje.id).catch(() => null) : null;
+  if (gosterim) sonuc.gosterim = gosterim.liste.length;
+  ws.send(JSON.stringify(oturumAyari(proje, adim, true, ayar, "", ORGU_HOCA, dil, null, null, gosterim)));
   await new Promise((c) => setTimeout(c, 800));
   if (kare) ws.send(JSON.stringify({ type: "input_video_buffer.append", video: b64(kare) }));
   if (istek.yakin && kare) ws.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + b64(kare) }] } }));
