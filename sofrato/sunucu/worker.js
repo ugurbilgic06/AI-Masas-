@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.14.0";
+const SURUM = "0.14.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -2659,6 +2659,8 @@ export class Oturum extends DurableObject {
       // Şefin hafızası: telefonda tutulan notlar ve pişirme defterinin özeti. Sunucuda saklanmaz, kayda yazılmaz.
       hafiza: temizMetin(q.get("hafiza"), 1500),
       hatirla: q.get("hatirla") === "1",
+      // Uygulama şefin açtırdığı gösterim fotoğrafını kendisi büyütüyor mu (0.14 ve sonrası); eskide fotoğraf küçük kalır.
+      gosterim: q.get("gosterim") === "1",
       platform: (q.get("platform") || "web").slice(0, 20),
       kisi: Math.max(0, Math.min(12, parseInt(q.get("kisi") || "0", 10) || 0)),
       uyandi: (q.get("uyandi") || "").replace(/[\u0000-\u001f"]/g, " ").slice(0, 40),
@@ -2983,10 +2985,14 @@ export class Oturum extends DurableObject {
             gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
             cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
           } else if (x.name === "gosterimi_ac") {
-            if (tarif.adimlar[o.adim]?.foto) {
+            if (tarif.adimlar[o.adim]?.foto && o.gosterim) {
               gecmisEkle("uyg", `${o.adim + 1}. adımın gösterim fotoğrafı ekranda açıldı.`);
               gonder({ type: "sofrato.arac", ad: "gosterim", n: o.adim });
               cikti = { durum: "gösterildi", mesaj: "Fotoğraf kullanıcının ekranında büyük açıldı. Ekrana bakmasını söyle, fotoğraftaki tutuşu ya da hareketi tek cümleyle anlat, sonra birlikte yapın." };
+            } else if (tarif.adimlar[o.adim]?.foto) {
+              // Eski uygulama fotoğrafı kendisi büyütemez: adım kartının yanındaki küçük fotoğraf dokununca büyür.
+              gecmisEkle("uyg", `${o.adim + 1}. adımın gösterim fotoğrafı ekranda küçük duruyor.`);
+              cikti = { durum: "küçük", mesaj: "Bu adımın gösterim fotoğrafı ekranda, adım yazısının yanında küçük duruyor. Kullanıcıya o fotoğrafa dokunup büyütmesini söyle, sonra fotoğraftaki tutuşu ya da hareketi tek cümleyle anlat ve birlikte yapın." };
             } else cikti = { durum: "yok", mesaj: "Bu adımın gösterim fotoğrafı yok. Ekranda bir şey gösterdiğini söyleme; hareketi sesle yavaş ve somut anlat: el nerede, bıçak ya da kaşık nasıl duruyor, ne kadar." };
           } else if (x.name === "zamanlayici_kur") {
             const dk = Math.max(0.5, Math.min(240, Number(arg.dakika) || 0));

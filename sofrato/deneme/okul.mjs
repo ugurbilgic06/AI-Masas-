@@ -269,6 +269,42 @@ await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
 await bekle(500);
 await ctx.close();
 
+// 5c) Eski uygulama (gosterim=1 göndermez): şef fotoğrafı açamaz, küçük fotoğrafa dokunmayı söyletir
+console.log("Önce göster, eski uygulama");
+await fetch(`${MODEL}/ayar?goster=1`);
+({ ctx, page, hatalar } = await sayfaAc());
+await page.addInitScript(() => {
+  const W = window.WebSocket;
+  window.WebSocket = class extends W {
+    constructor(u, p) {
+      super(String(u).replace("&gosterim=1", ""), p);
+    }
+  };
+});
+await page.reload();
+await page.waitForFunction(() => !!window.__sofrato?.tarifBul, null, { timeout: 15000 });
+await page.evaluate(() => window.__sofrato.git("tarif", window.__sofrato.tarifBul("sogan-dograma")));
+await page.getByRole("button", { name: /Derse başla|Şefle pişir|adımdan devam et/ }).first().click();
+await page.waitForFunction(() => { const x = window.__sofrato; return x?.ui?.ekran === "hazirlik" || !!x?.ders?.etkin; }, null, { timeout: 10000 });
+if ((await page.evaluate(() => window.__sofrato.ui.ekran)) === "hazirlik") await page.getByRole("button", { name: /Pişirmeye başla/ }).click();
+await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).waitFor({ timeout: 10000 });
+await bekle(800);
+await gunlukIsaretle();
+await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).first().click();
+d = await bekleDurum(page, (x) => x.hal === "canli", 20000, "canli-eski");
+kontrol("şef bağlandı (eski uygulama)", d.hal === "canli", JSON.stringify(d));
+let ge = [];
+for (let i = 0; i < 60 && !ge.some((s) => /arac_cikti/.test(s)); i++) {
+  await bekle(500);
+  ge = await yeniGunluk();
+}
+kontrol("eski uygulamada şefe 'küçük' sonucu gitti", ge.some((s) => /arac_cikti.*küçük/.test(s)), ge.filter((s) => /arac/.test(s)).join(" | "));
+kontrol("eski uygulamada fotoğraf kendiliğinden açılmadı", (await page.locator("dialog[data-foto-pencere]").count()) === 0);
+kontrol("sayfa hatası yok (eski)", hatalar.length === 0, hatalar.join(" | "));
+await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+await bekle(500);
+await ctx.close();
+
 // 6) Mezuniyet
 console.log("Mezuniyet");
 const defter = DERSLER.map((id, i) => ({ id: `m${i}`, tarif: id, baslik: id, raflar: ["okul"], zaman: t0 - (10 - i) * 86400e3, dk: 9 }));

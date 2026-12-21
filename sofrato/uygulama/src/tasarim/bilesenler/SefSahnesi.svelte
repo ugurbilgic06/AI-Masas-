@@ -111,11 +111,13 @@
   }
 
   .sef-adi {
+    flex: none;
     font-size: 15px;
     font-weight: 650;
     line-height: 1.3;
     letter-spacing: 0.01em;
-    overflow-wrap: anywhere;
+    /* anywhere kısa adı (Ada) daralınca harf harf alt alta yazdırıyordu (iPhone SE, 21 Ara). */
+    overflow-wrap: break-word;
   }
 
   h2 {

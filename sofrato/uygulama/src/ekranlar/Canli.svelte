@@ -746,6 +746,7 @@
 
   .plakalar {
     min-inline-size: 0;
+    gap: 8px;
   }
 
   .kamera-dugmeleri {
@@ -773,11 +774,13 @@
 
   .serbest-plakasi {
     min-inline-size: 0;
+    padding-inline: 9px;
     font-size: 15px;
     font-weight: 750;
     line-height: 1.15;
     text-align: center;
-    overflow-wrap: anywhere;
+    /* anywhere "Emergency chef" yazısını kelimenin ortasından bölüyordu (iPhone 17, İngilizce). */
+    overflow-wrap: break-word;
   }
 
   .adim-halkasi {

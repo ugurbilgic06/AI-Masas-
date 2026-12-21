@@ -319,6 +319,8 @@ export class Ders {
       dil: dil(),
       olcu: olcuSistemi(),
       sef: sefBul(this.b.ayar.sef).id,
+      // Bu sürüm şefin açtırdığı gösterim fotoğrafını kendisi büyütür; eski sürümde şef küçük fotoğrafa dokunmayı söyler.
+      gosterim: "1",
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
     if (this.tarif.acil) q.set("sorun", this.tarif.acil);
