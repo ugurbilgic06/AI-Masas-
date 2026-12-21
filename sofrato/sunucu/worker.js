@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.10.0";
+const SURUM = "0.11.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -244,6 +244,7 @@ function adimMetni(tarif, i) {
   if (!a) return "Tarif bitti.";
   return [
     `${i + 1}. adım: ${a.baslik}. Anlatım: ${a.anlatim}`,
+    a.saat ? `Planlanan başlama: ${a.saat}.` : "",
     a.kontrol ? `Kontrol et: ${a.kontrol}` : "",
     a.hedef ? `Hedef: ${a.hedef}.` : "",
     a.bekle_dk ? `Bu adımda yaklaşık ${a.bekle_dk} dakika beklenir: zamanlayici_kur ile zamanlayıcı kur.` : "",
@@ -397,7 +398,7 @@ Pişirme düzeni:
 - Malzeme eksikse makul bir ikame öner ve tadı nasıl değiştireceğini söyle.
 - Yemek dışındaki konulara girme; nazikçe pişirmeye dön.
 
-${tarif.acil ? acilMetni(tarif.acil) : serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
+${tarif.acil ? acilMetni(tarif.acil) : tarif.sofra ? sofraMetni(tarif, adim, ek) : serbest ? "Bu serbest pişirme: kullanıcı kendi yemeğini yapıyor. Önce ne pişirdiğini, elinde neler olduğunu ve nerede takıldığını öğren; sonra kısa adımlarla yönlendir. adimi_tamamla aracını kullanma.\n" : `Tarif: ${tarif.baslik}${tarif.seviye ? ` (${tarif.seviye})` : ""}
 ${porsiyon}Malzemeler: ${malzemeler}
 ${tarif.ekipman?.length ? `Ekipman: ${tarif.ekipman.join(", ")}\n` : ""}${tarif.alerjen?.length ? `Alerjenler: ${tarif.alerjen.join(", ")}\n` : ""}${tarif.guvenlik?.length ? `Güvenlik notları: ${tarif.guvenlik.join(" ")}\n` : ""}Adımlar:
 ${liste}
@@ -412,6 +413,74 @@ ${liste}
 // kısa tutulur (SOR_MAX_SN); süre canlı şef süresinden düşer.
 const SOR = "sor";
 const SOR_MAX_SN = 360;
+
+// ---------- Sofra: 2-4 yemek tek planda ----------
+// Uygulama planı servis saatinden geriye tek aşçıya göre kurar (uygulama/src/icerik/sofra.ts) ve "kimlik.adım.dk"
+// listesi olarak gönderir (dk: adım servisten kaç dakika önce başlar). Şef bütün yemeklerin adımlarını bu sırayla
+// tek canlı oturumda yönetir; bir yemek beklerken ötekine geçer.
+const SOFRA = "sofra";
+function sofraPlaniOku(v) {
+  const plan = [];
+  for (const parca of String(v || "").split(",").slice(0, 80)) {
+    const m = /^([a-z0-9-]{1,60})\.(\d{1,2})\.(\d{1,4})$/.exec(parca.trim());
+    if (m) plan.push({ tarif: m[1], adim: +m[2], dk: Math.min(2880, +m[3]) });
+  }
+  const n = new Set(plan.map((x) => x.tarif)).size;
+  return n >= 2 && n <= 4 ? plan : null;
+}
+const saatYazisi = (dk) => `${String(Math.floor(dk / 60)).padStart(2, "0")}.${String(dk % 60).padStart(2, "0")}`;
+/** Plandaki yemeklerden tek oturumluk tarif: adımlar plan sırasıyla, başlıkta yemeğin adı ve planlanan saat. */
+async function sofraTarifi(env, liste, o) {
+  if (!o.sofra) return null;
+  const k = o.dil !== "tr" ? await dilKatalogu(env, o.dil).catch(() => null) : null;
+  const yemekler = new Map();
+  for (const x of o.sofra) {
+    if (yemekler.has(x.tarif)) continue;
+    const p = liste.find((q) => q.id === x.tarif);
+    if (p && p.id !== "serbest" && p.adimlar?.length) yemekler.set(x.tarif, k ? dilUygula(p, k.tarifler.get(p.id)) : p);
+  }
+  const plan = o.sofra.filter((x) => yemekler.get(x.tarif)?.adimlar[x.adim]);
+  if (new Set(plan.map((x) => x.tarif)).size < 2) return null;
+  const servis = o.servis ? parseInt(o.servis.slice(0, 2), 10) * 60 + parseInt(o.servis.slice(2), 10) : null;
+  const ys = [...yemekler.values()].filter((p) => plan.some((x) => x.tarif === p.id));
+  return {
+    id: SOFRA,
+    baslik: ys.map((p) => p.baslik).join(", "),
+    sofra: { yemekler: ys, servis: servis == null ? "" : saatYazisi(servis) },
+    alerjen: [...new Set(ys.flatMap((p) => p.alerjen || []))],
+    malzemeler: [],
+    adimlar: plan.map((x) => {
+      const p = yemekler.get(x.tarif);
+      const a = p.adimlar[x.adim];
+      return { ...a, baslik: `${p.baslik}: ${a.baslik}`, saat: servis == null ? "" : saatYazisi((((servis - x.dk) % 1440) + 1440) % 1440) };
+    }),
+  };
+}
+function sofraMetni(tarif, adim, ek) {
+  const ys = tarif.sofra.yemekler;
+  const kisi = ek.kisi > 0 ? ek.kisi : 0;
+  const yemek = (p) => {
+    const r = p.kisi && kisi ? kisi / p.kisi : 1;
+    return `- ${p.baslik}${p.seviye ? ` (${p.seviye})` : ""}: ${(p.malzemeler || []).map((m) => malzemeMetni(m, r)).join(", ")}${p.ekipman?.length ? `. Ekipman: ${p.ekipman.join(", ")}` : ""}${p.alerjen?.length ? `. Alerjenler: ${p.alerjen.join(", ")}` : ""}${p.guvenlik?.length ? `. Güvenlik: ${p.guvenlik.join(" ")}` : ""}`;
+  };
+  const plan = tarif.adimlar.map((a, i) => `${i + 1}. ${a.saat ? `[${a.saat}] ` : ""}${a.baslik}${a.hedef ? ` (hedef: ${a.hedef})` : ""}${a.bekle_dk ? ` [${a.bekle_dk} dk bekleme]` : ""}`).join("\n");
+  return `Bu bir SOFRA oturumu: kullanıcı ${ys.length} yemeği aynı sofraya yetiştiriyor ve bütün sofrayı sen yönetiyorsun.${tarif.sofra.servis ? ` Servis saati ${tarif.sofra.servis}.` : ""}${kisi ? ` ${kisi} kişilik; miktarlar buna göre hesaplandı, pişirme süreleri çoğunlukla aynı kalır.` : ""}
+Yemekler ve malzemeleri:
+${ys.map(yemek).join("\n")}
+
+Plan (uygulama servis saatinden geriye, tek aşçıya göre kurdu; köşeli parantezde planlanan başlama saati; adım numaraları bu sırayla):
+${plan}
+
+Sofra kuralları (bu oturumda genel pişirme düzeninden önce gelir):
+- Adımları plandaki sırayla yönet. Her adımda hangi yemekte olduğunuzu söyle ("Şimdi çorbaya dönüyoruz" gibi); yemek değişirken tek cümleyle geçiş yap.
+- Bekleyen bir adımı (fırın, kaynama, demlenme, dinlenme, mayalanma) bekleme başlayınca tamamlanmış say: zamanlayici_kur ile yemeğin adını taşıyan bir zamanlayıcı kur ve bekle: false ver, sonra adimi_tamamla ile sıradaki işe, çoğu zaman öteki yemeğe geç. bekle: true yalnız yapılacak başka iş kalmadığında ver.
+- Bir zamanlayıcı dolunca uygulama sana söyler: o yemeğe dön, kontrol et, sonra elindeki işe devam et.
+- Kullanıcı sıradan saparsa, bir yemeği öne alırsa ya da gecikirse esnek ol; servis saatine yetişmek için sırayı ve ateşi kısaca yeniden ayarla. Plandaki saatler yol göstericidir, kesin değildir.
+- Sıcak servis edilecekleri son dakikaya bırak; servise doğru tabaklama ve servis sırasını kısaca söyle.
+
+Şu an: ${adimMetni(tarif, adim)}
+`;
+}
 
 // ---------- Acil şef: tarifsiz kısa kurtarma ----------
 // Pişirirken bir şey ters gidince tek dokunuşla açılan kısa canlı yardım (ACIL_MAX_SN). Kamera açık; şef önce
@@ -2569,6 +2638,9 @@ export class Oturum extends DurableObject {
       saat: q.get("tarif") === SOR && /^\d{1,2}$/.test(q.get("saat") || "") ? Math.min(23, parseInt(q.get("saat"), 10)) : null,
       // Acil şef: kullanıcının seçtiği sorun (sözlükteki kimliklerden biri; değilse "diger").
       sorun: q.get("tarif") === ACIL ? String(q.get("sorun") || "diger").slice(0, 12) : "",
+      // Sofra: uygulamanın kurduğu plan ("kimlik.adım.dk" listesi) ve servis saati (SSDD); kişi sayısı kisi'de.
+      sofra: q.get("tarif") === SOFRA ? sofraPlaniOku(q.get("sofra")) : null,
+      servis: q.get("tarif") === SOFRA && /^([01]\d|2[0-3])[0-5]\d$/.test(q.get("servis") || "") ? q.get("servis") : "",
       // Yalnız sunucu içi uzun deneme kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -2683,9 +2755,10 @@ export class Oturum extends DurableObject {
       }
     } else if (o.tarif === SOR) tarif = await sorTarifi(env, liste, o.dil);
     else if (o.tarif === ACIL) tarif = acilTarifi(o.sorun);
+    else if (o.tarif === SOFRA) tarif = (await sofraTarifi(env, liste, o)) || liste.find((p) => p.id === "serbest") || liste[0];
     else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
     // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
-    if (!tarif.desen && !tarif.sor && !tarif.acil && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
+    if (!tarif.desen && !tarif.sor && !tarif.acil && !tarif.sofra && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
     o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -2756,6 +2829,8 @@ export class Oturum extends DurableObject {
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün canının ne çektiğini sor."
         : tarif.acil
         ? `Tek kısa cümleyle sakinleştir (sorunu biliyorsun: ${ACIL_SORUNLARI[tarif.acil]}), telefonu tencereyi görecek şekilde tutmasını iste ve ne pişirdiğini sor. Selamlamayı uzatma.`
+        : tarif.sofra
+        ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. ${tarif.sofra.yemekler.length} yemeği${tarif.sofra.servis ? ` saat ${tarif.sofra.servis} servisine` : ""} birlikte yetiştireceğinizi söyle, telefonu tezgâhı ve ocağı görecek şekilde yerleştirmesini iste, sonra ilk adımı kısaca anlat.`
         : tarif.id === "serbest"
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? `, kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + " ve bugün ne pişirdiğini sor."
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.") + dilde;
@@ -2852,7 +2927,7 @@ export class Oturum extends DurableObject {
           if (x.name === "adimi_tamamla") {
             const yeni = o.adim + 1;
             if (yeni >= tarif.adimlar.length) {
-              cikti = { durum: "tarif_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
+              cikti = { durum: "tarif_bitti", mesaj: tarif.sofra ? "Sofradaki bütün yemeklerin adımları tamamlandı. Çalışan zamanlayıcı varsa onları bitir; kullanıcıyı tebrik et, servis sırası için kısa bir öneri ver ve sofrayı kameraya göstermesini iste." : "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
               o.adim = tarif.adimlar.length - 1;
               gecmisEkle("uyg", "Bütün adımlar tamamlandı.");
               gonder({ type: "sofrato.arac", ad: "tarif_bitti" });

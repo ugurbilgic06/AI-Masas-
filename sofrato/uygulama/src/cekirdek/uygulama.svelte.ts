@@ -14,6 +14,8 @@ import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { ACIL, adimsizMi, desenMi, SERBEST, type AcilSorun, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { defterOzeti, defterTemizle, EN_COK_KAYIT, yeniRozetler, type DefterKaydi } from "../icerik/defter";
 import { planTemizle, plandaMi } from "../icerik/plan";
+import { SOFRA } from "../icerik/sofra";
+import { sofraTarifi } from "./sofra.svelte";
 import { cihazOlcusu } from "./cihazYereli";
 import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
@@ -23,7 +25,7 @@ import { hafizaMetni, notuEkle } from "../icerik/hafiza";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
-export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor";
+export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "hazirlik" | "ders" | "son" | "abonelik" | "desen" | "defter" | "sor" | "sofra";
 export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | "sefSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
@@ -146,7 +148,11 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 }
 
 // ---------- gezinti ----------
+/** Tarif sofra ekranından açıldıysa geri tuşu oraya döner. */
+let tarifDonusu: Ekran | null = null;
+
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif) {
+  if (ekran === "tarif" && (ui.ekran === "sofra" || sekmeMi(ui.ekran))) tarifDonusu = ui.ekran === "sofra" ? "sofra" : null;
   ui.panel = null;
   ui.tarif = tarif;
   ui.ekran = ekran;
@@ -220,7 +226,8 @@ export function geri() {
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
-  if (ui.ekran === "tarif") return git(ui.sekme, null);
+  if (ui.ekran === "tarif") return git(tarifDonusu ?? ui.sekme, null);
+  if (ui.ekran === "sofra") return git(ui.sekme, null);
   if (ui.ekran === "hazirlik") return git("tarif");
   if (ui.ekran === "defter") return git("hesap");
   if (ui.ekran !== "mutfak") return git("mutfak");
@@ -396,7 +403,8 @@ export function onayVer() {
 }
 
 // ---------- ders ----------
-export function tarifBul(id?: string | null) {
+export function tarifBul(id?: string | null): Tarif | null {
+  if (id === SOFRA) return sofraTarifi();
   return icerik.tarifler.find((p) => p.id === id) ?? desenler().find((p) => p.id === id) ?? null;
 }
 
@@ -537,7 +545,12 @@ function dersBitti(s: Sonuc) {
   else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
   // Serbest pişirme duraklatılınca (uygulamadan çıkma) deftere yazılmaz: dönüşte aynı yemek sürer.
-  ders.defter = p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3 && s.kod !== "arka_plan")) ? defterEkle(p, s.sureDk, s.kare) : null;
+  ders.defter =
+    p?.sofra && s.tarifBitti
+      ? sofraDefteri(p, s.sureDk, s.kare)
+      : p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3 && s.kod !== "arka_plan"))
+        ? defterEkle(p, s.sureDk, s.kare)
+        : null;
   ders.sonuc = s;
   git("son", p);
   if (kayit.hatirlatma) void hatirlatmaGuncelle(p);
@@ -611,6 +624,16 @@ export function hafizayiSil() {
 export const defter = (): DefterKaydi[] => kayit.defter ?? [];
 
 /** Biten pişirmeyi deftere yazar (şefle ya da şefsiz). Fotoğraf varsa telefonda ayrı saklanır. Yeni rozetleri döner. */
+/** Biten sofra: her yemek deftere ayrı düşer (süre paylaştırılır, fotoğraf ilk yemekte). Rozetler hepsi için bir kez. */
+function sofraDefteri(p: Tarif, dk: number, kare: string | null): { id: string; yeni: string[] } | null {
+  const yemekler = (p.sofra?.tarifler ?? []).map((id) => icerik.tarifler.find((q) => q.id === id)).filter((q): q is Tarif => !!q);
+  if (!yemekler.length) return null;
+  const once = defterOzeti(defter());
+  const ilk = defterEkle(yemekler[0], dk / yemekler.length, kare);
+  for (const q of yemekler.slice(1)) defterEkle(q, dk / yemekler.length);
+  return { id: ilk.id, yeni: yeniRozetler(once, defterOzeti(defter())).map((r) => r.id) };
+}
+
 export function defterEkle(p: Tarif, dk: number, kare: string | null = null): { id: string; yeni: string[] } {
   const once = defterOzeti(defter());
   const kaynak = plandaMi(planTemizle(kayit.plan), p.id) ? "plan" : p.dolap ? "dolap" : desenMi(p) ? "desen" : undefined;

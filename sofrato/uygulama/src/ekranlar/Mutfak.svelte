@@ -1,6 +1,7 @@
 <script lang="ts">
   import SefSahnesi from "../tasarim/bilesenler/SefSahnesi.svelte";
   import AcilSef from "../tasarim/bilesenler/AcilSef.svelte";
+  import { sofraOzeti, sofrayaGit } from "../cekirdek/sofra.svelte";
   import { sorBaslat } from "../cekirdek/sohbet.svelte";
   import { sefBul } from "../icerik/sefler";
   import { t } from "../dil/dil";
@@ -330,6 +331,15 @@
         <Simge ad="sag" boyut={20} kalinlik={2} />
       </button>
     {/if}
+
+    <button class="dolap-kart sofra-kart" onclick={sofrayaGit}>
+      <span class="dolap-ikon" aria-hidden="true"><Simge ad="tabak" boyut={27} kalinlik={1.6} /></span>
+      <span class="dolap-metin">
+        <span class="dolap-baslik">{t("Sofra kur")}</span>
+        <span class="dolap-alt">{sofraOzeti()}</span>
+      </span>
+      <Simge ad="sag" boyut={20} kalinlik={2} />
+    </button>
 
     <button class="dolap-kart" onclick={() => git("dolap", null)}>
       <span class="dolap-ikon" aria-hidden="true"><Simge ad="dolap" boyut={27} kalinlik={1.6} /></span>

@@ -4,6 +4,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
   import { git, kaydirmaYeri } from "../cekirdek/uygulama.svelte";
+  import { sofraOzeti, sofrayaGit } from "../cekirdek/sofra.svelte";
   import {
     SAATLER,
     alinanlariDolabaKoy,
@@ -151,6 +152,17 @@
           </li>
         {/each}
       </ol>
+
+      <section class="sofra-kur grup">
+        <button class="satir" onclick={sofrayaGit}>
+          <Simge ad="tabak" boyut={22} />
+          <span class="dolgu">
+            {t("Sofra kur")}
+            <small>{sofraOzeti()}</small>
+          </span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      </section>
 
       {#if bildirimMumkun()}
         <section class="hatirlatma grup">
@@ -408,8 +420,24 @@
     color: var(--ikincil);
   }
 
-  .hatirlatma {
-    margin-top: 26px;
+  .hatirlatma,
+  .sofra-kur {
+    margin-block-start: 26px;
+  }
+
+  .sofra-kur .satir {
+    min-block-size: 64px;
+    padding: 14px 16px;
+    border-block-end: 0;
+  }
+
+  .sofra-kur .satir > :global(svg) {
+    flex: none;
+    color: var(--ikincil);
+  }
+
+  .sofra-kur .satir > :global(svg:first-child) {
+    color: var(--vurgu-yazi);
   }
 
   .hatirlatma .satir {

@@ -6,6 +6,14 @@
    "n": "ekran: paneller/AdimlarPaneli.svelte"
   },
   {
+   "k": "15 dakika erken",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "15 dakika geç",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
@@ -131,11 +139,15 @@
   },
   {
    "k": "Alışveriş listesi",
-   "n": "ekran: ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Ana menü",
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Ana yemekler",
+   "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
    "k": "Ara verdin",
@@ -319,7 +331,7 @@
   },
   {
    "k": "Bir yemek daha",
-   "n": "ekran: ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Bir şey söyle",
@@ -446,6 +458,10 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
+   "k": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -474,8 +490,12 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "Bu yemekler için her şey dolabında.",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Bugün",
-   "n": "ekran: cekirdek/yardimci.ts, ekranlar/Plan.svelte, paneller/GunSecPaneli.svelte"
+   "n": "ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Plan.svelte"
   },
   {
    "k": "Bugün menüde",
@@ -839,7 +859,7 @@
   },
   {
    "k": "Emin misin?",
-   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Emin misin? Tekrar dokun, her şey silinir",
@@ -856,6 +876,14 @@
   {
    "k": "Emin olmadığım yerler",
    "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "En az 2 yemek seç.",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "En çok 4 yemek.",
+   "n": "ekran: cekirdek/sofra.svelte.ts, ekranlar/Sofra.svelte"
   },
   {
    "k": "En çok {0} fotoğraf ekleyebilirsin.",
@@ -1114,6 +1142,10 @@
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
+   "k": "Hazırlığa başla",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Hedef:",
    "n": "ekran: paneller/AdimlarPaneli.svelte"
   },
@@ -1270,6 +1302,10 @@
    "n": "ekran: ekranlar/Desen.svelte, tasarim/bilesenler/KaynakKarti.svelte"
   },
   {
+   "k": "Kaç kişi?",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Kaçındığım malzemeler",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1300,6 +1336,14 @@
   {
    "k": "Kiler",
    "n": "ekran: icerik/malzemeler.ts"
+  },
+  {
+   "k": "Kişi sayısını artır",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Kişi sayısını azalt",
+   "n": "ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
@@ -1379,11 +1423,11 @@
   },
   {
    "k": "Liste kopyalandı.",
-   "n": "ekran: cekirdek/plan.svelte.ts"
+   "n": "ekran: cekirdek/plan.svelte.ts, cekirdek/sofra.svelte.ts"
   },
   {
    "k": "Listede alınacak bir şey kalmadı.",
-   "n": "ekran: cekirdek/plan.svelte.ts"
+   "n": "ekran: cekirdek/plan.svelte.ts, cekirdek/sofra.svelte.ts"
   },
   {
    "k": "Listeden sil: {0}",
@@ -1399,7 +1443,7 @@
   },
   {
    "k": "Listeyi paylaş",
-   "n": "ekran: ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Malzeme ekle",
@@ -1496,6 +1540,14 @@
   {
    "k": "Mikrofonun kapalı",
    "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte"
+  },
+  {
+   "k": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Misafir, yılbaşı, bayram: 2-4 yemek tek planda.",
+   "n": "ekran: cekirdek/sofra.svelte.ts"
   },
   {
    "k": "Misafirlik",
@@ -1678,6 +1730,10 @@
    "n": "ekran: ekranlar/Plan.svelte"
   },
   {
+   "k": "Plan: {0}",
+   "n": "{0} = adim.sofra.saat · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Plana sadık",
    "n": "ekran: icerik/defter.ts"
   },
@@ -1766,6 +1822,18 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Servis",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Servis günü",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Servis saati",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Sesin geliyor",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -1794,12 +1862,28 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Sofra",
+   "n": "ekran: cekirdek/sofra.svelte.ts"
+  },
+  {
+   "k": "Sofra kur",
+   "n": "ekran: ekranlar/Mutfak.svelte, ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Sofradan çıkar: {0}",
+   "n": "{0} = p.baslik · ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Sofrato alışveriş listesi",
    "n": "ekran: cekirdek/plan.svelte.ts"
   },
   {
    "k": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Sofrato sofra listesi",
+   "n": "ekran: cekirdek/sofra.svelte.ts"
   },
   {
    "k": "Sofrato yalnız telefon uygulamasında çalışır.",
@@ -1820,6 +1904,14 @@
   {
    "k": "Sofrato'da · {0}/{1} adım",
    "n": "{0} = tamam; {1} = toplam · ekran: tasarim/paylasimKarti.ts"
+  },
+  {
+   "k": "Sofraya ekle: {0}",
+   "n": "{0} = p.baslik · ekran: ekranlar/Sofra.svelte"
+  },
+  {
+   "k": "Sofraya yemek ekle",
+   "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
    "k": "Sohbet bitti",
@@ -2066,6 +2158,10 @@
    "n": "ekran: icerik/malzemeler.ts"
   },
   {
+   "k": "Tatlılar",
+   "n": "ekran: paneller/TarifSecPaneli.svelte"
+  },
+  {
    "k": "Teknik sorun",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
@@ -2099,7 +2195,7 @@
   },
   {
    "k": "Temizle",
-   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Tencere ve ellerin görünsün",
@@ -2144,6 +2240,10 @@
   {
    "k": "Toplam süre",
    "n": "ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "Toplam {0}",
+   "n": "{0} = sureYazi(toplamSure) · ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Tuz, baharatlar, yağ, un, şeker, salça",
@@ -2267,7 +2367,7 @@
   },
   {
    "k": "Yarın",
-   "n": "ekran: cekirdek/yardimci.ts, paneller/GunSecPaneli.svelte"
+   "n": "ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Sofra.svelte"
   },
   {
    "k": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
@@ -2287,7 +2387,7 @@
   },
   {
    "k": "Yemek ekle",
-   "n": "ekran: ekranlar/Plan.svelte"
+   "n": "ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "Yemek kitabındaki, defterindeki ya da ekran görüntüsündeki tarifin fotoğrafını çek.",
@@ -2308,6 +2408,10 @@
   {
    "k": "Yemek tercihin",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "Yemekler",
+   "n": "ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Yemeğin adı ya da notun (isteğe bağlı)",
@@ -2360,6 +2464,10 @@
   {
    "k": "Yirmi beş yemek pişir.",
    "n": "ekran: icerik/defter.ts"
+  },
+  {
+   "k": "Zaman çizelgesi",
+   "n": "ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Zamanlayıcı",
@@ -2527,11 +2635,15 @@
   },
   {
    "k": "{0} dk",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/DersSonu.svelte"
+   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "{0} dk bekleme",
    "n": "{0} = adim.bekle_dk · ekran: ekranlar/Tarif.svelte"
+  },
+  {
+   "k": "{0} dk bekler",
+   "n": "{0} = bekleDk · ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "{0} dk bu ay",
@@ -2571,11 +2683,15 @@
   },
   {
    "k": "{0} kalem",
-   "n": "{0} = kalanSayisi · ekran: ekranlar/Plan.svelte"
+   "n": "{0} = kalanSayisi | {0} = liste.length · ekran: ekranlar/Plan.svelte, ekranlar/Sofra.svelte"
   },
   {
    "k": "{0} kg",
    "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} kişi",
+   "n": "{0} = kisiSayisi · ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "{0} kişilik",
@@ -2632,6 +2748,14 @@
   {
    "k": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
    "n": "{0} = p.baslik; {1} = adres · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "{0} sa",
+   "n": "{0} = sa · ekran: cekirdek/sofra.svelte.ts"
+  },
+  {
+   "k": "{0} sa {1} dk",
+   "n": "{0} = sa; {1} = kalan · ekran: cekirdek/sofra.svelte.ts"
   },
   {
    "k": "{0} seni bekliyor.",
@@ -2692,6 +2816,10 @@
   {
    "k": "{0} yemek kaşığı",
    "n": "ekran: icerik/olcu.ts"
+  },
+  {
+   "k": "{0} yemek, servis {1}",
+   "n": "{0} = n; {1} = servisYazisi() · ekran: cekirdek/sofra.svelte.ts"
   },
   {
    "k": "{0} yıldız",
@@ -2774,6 +2902,10 @@
    "n": "{0} = p.adimlar.filter((_, i) => ilerleme.tama; {1} = p.adimlar.length · ekran: ekranlar/Tarif.svelte"
   },
   {
+   "k": "{0}/{1} yemek seçildi",
+   "n": "{0} = sofraSayisi; {1} = SOFRA_EN_COK · ekran: paneller/TarifSecPaneli.svelte"
+  },
+  {
    "k": "{0}: sesi durdur",
    "n": "{0} = s.ad · ekran: paneller/SefSecPaneli.svelte"
   },
@@ -2830,12 +2962,20 @@
    "n": "ekran: ekranlar/Hesap.svelte"
   },
   {
+   "k": "Öneriler",
+   "n": "ekran: ekranlar/Sofra.svelte"
+  },
+  {
    "k": "Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.",
    "n": "ekran: ekranlar/Dolap.svelte"
   },
   {
    "k": "Örneğin: Antakya'da yediğim künefe",
    "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Özel gün sofrası",
+   "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
    "k": "Öğlene ne pişirelim?",
@@ -2940,6 +3080,10 @@
   {
    "k": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
    "n": "ekran: cekirdek/uygulama.svelte.ts, tasarim/bilesenler/AcilSef.svelte"
+  },
+  {
+   "k": "Şef adımları bu sıraya göre söyler, zamanlayıcıları kurar.",
+   "n": "ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Şef anlatımını buna göre ayarlar.",
@@ -3180,6 +3324,10 @@
   {
    "k": "Şefle pişirmeye devam et",
    "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Şefle sofrayı yönet",
+   "n": "ekran: ekranlar/Sofra.svelte"
   },
   {
    "k": "Şefle sohbet",

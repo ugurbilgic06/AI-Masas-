@@ -74,5 +74,11 @@ export const tarifVideo = (p: Pick<Tarif, "id">): string | null =>
   VIDEOLU.has(p.id) ? `${API}/tarifler/video/${encodeURIComponent(p.id)}.mp4` : null;
 
 /** Adımın örnek fotoğrafı (sunucuda, adımda foto: true varsa). i adımın sırası, 0'dan başlar. */
-export const adimFoto = (p: Pick<Tarif, "id" | "adimlar">, i: number): string | null =>
-  p.adimlar[i]?.foto ? `${API}/tarifler/adim/${encodeURIComponent(p.id)}-${i + 1}.jpg` : null;
+export const adimFoto = (p: Pick<Tarif, "id" | "adimlar">, i: number): string | null => {
+  const a = p.adimlar[i];
+  if (!a?.foto) return null;
+  // Sofra adımı kendi yemeğinin fotoğrafını kullanır.
+  const id = a.sofra?.tarif ?? p.id;
+  const sira = a.sofra ? a.sofra.adim : i;
+  return `${API}/tarifler/adim/${encodeURIComponent(id)}-${sira + 1}.jpg`;
+};

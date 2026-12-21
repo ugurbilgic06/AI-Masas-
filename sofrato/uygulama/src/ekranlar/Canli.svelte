@@ -492,6 +492,14 @@
               class="adim-karti"
               transition:fade={{ duration: gecis }}
             >
+              {#if adim?.sofra}
+                <!-- Sofra: adımın yemeği ve planlanan saati -->
+                <p class="sofra-yemegi" style:--tarif={adim.sofra.renk || "var(--vurgu)"}>
+                  <span class="sofra-noktasi" aria-hidden="true"></span>
+                  <span class="sofra-adi">{adim.sofra.ad}</span>
+                  <span class="mono sofra-saati">{t("Plan: {0}", adim.sofra.saat)}</span>
+                </p>
+              {/if}
               <div class="ders-baslik-grubu">
                 <h1 class="ders-baslik">
                   {d.acil
@@ -1364,6 +1372,35 @@
     border-radius: 22px;
     background: var(--beyaz);
     color: var(--murekkep);
+  }
+
+  .sofra-yemegi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-block: 0 6px;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .sofra-noktasi {
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    background: var(--tarif);
+  }
+
+  .sofra-adi {
+    color: var(--murekkep);
+    overflow-wrap: anywhere;
+  }
+
+  .sofra-saati {
+    font-weight: 560;
   }
 
   .ders-baslik-grubu {

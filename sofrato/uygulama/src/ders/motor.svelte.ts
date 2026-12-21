@@ -319,6 +319,12 @@ export class Ders {
     });
     if (this.b.kisi > 0) q.set("kisi", String(this.b.kisi));
     if (this.tarif.acil) q.set("sorun", this.tarif.acil);
+    if (this.tarif.sofra) {
+      // Sofra: sunucu adımları bu plandan kurar (sıra iki yanda aynı), servis saatini ve kişi sayısını şefe söyler.
+      q.set("sofra", this.tarif.sofra.plan);
+      q.set("servis", this.tarif.sofra.servis);
+      q.set("kisi", String(this.tarif.sofra.kisi));
+    }
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     this.uyandiran = null;

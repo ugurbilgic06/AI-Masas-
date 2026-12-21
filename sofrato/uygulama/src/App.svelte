@@ -17,6 +17,7 @@
   import Plan from "./ekranlar/Plan.svelte";
   import Defter from "./ekranlar/Defter.svelte";
   import Sor from "./ekranlar/Sor.svelte";
+  import Sofra from "./ekranlar/Sofra.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
@@ -27,6 +28,7 @@
   import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
   import SefSecPaneli from "./paneller/SefSecPaneli.svelte";
   import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
+  import { sofraUi } from "./cekirdek/sofra.svelte";
   import { defterUi } from "./cekirdek/defter.svelte";
   import { ONAY_SURUM, baslat, davet, ders, geceMi, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GUNDUZ_ZEMIN, KAMERA_CUBUK, VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
@@ -79,6 +81,8 @@
     <Sor />
   {:else if ekran === "defter"}
     <Defter />
+  {:else if ekran === "sofra"}
+    <Sofra />
   {/if}
 
   {#if sekme}
@@ -93,8 +97,8 @@
     {#key paylasim.tarif}<PaylasPaneli />{/key}
   {:else if ui.panel === "davet" && davet.acik}
     <DavetPaneli />
-  {:else if ui.panel === "tarifSec" && planUi.secilenGun}
-    {#key planUi.secilenGun}<TarifSecPaneli />{/key}
+  {:else if ui.panel === "tarifSec" && (sofraUi.secim || planUi.secilenGun)}
+    {#key sofraUi.secim ? "sofra" : planUi.secilenGun}<TarifSecPaneli />{/key}
   {:else if ui.panel === "defterKaydi" && defterUi.acik}
     {#key defterUi.acik}<DefterKaydiPaneli />{/key}
   {:else if ui.panel === "gunSec" && ui.tarif}

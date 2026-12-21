@@ -29,6 +29,8 @@ export type Adim = {
   kurtarma?: string[];
   /** Sunucuda bu adımın örnek fotoğrafı var (/tarifler/adim/<tarif>-<sıra>.jpg, sıra 1'den başlar). */
   foto?: boolean;
+  /** Sofra oturumunda: adımın yemeği, o yemekteki sırası, adı, rengi ve planlanan başlama saati. */
+  sofra?: { tarif: string; adim: number; ad: string; renk?: string; saat: string };
 };
 
 /** Raf: ana sayfadaki kategori. */
@@ -68,6 +70,8 @@ export type Tarif = {
   gor?: string;
   /** Acil şef: kullanıcının seçtiği sorun (yalnız uygulamanın kurduğu acil şef tarifinde). */
   acil?: AcilSorun;
+  /** Sofra: sunucuya giden plan ("tarif.adım.dakika"), servis saati (SSDD), kişi ve yemekler (yalnız sofra tarifinde). */
+  sofra?: { plan: string; servis: string; kisi: number; tarifler: string[] };
   /** Kaynağın adresi, başlığı ve hesabı (tarif sayfasında "Kaynak" olarak gösterilir). */
   kaynak?: TarifKaynagi;
 };

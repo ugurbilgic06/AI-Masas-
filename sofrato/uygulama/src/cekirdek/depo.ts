@@ -8,6 +8,7 @@ import type { Profil } from "../icerik/profil";
 import type { DefterKaydi } from "../icerik/defter";
 import type { PlanGunleri } from "../icerik/plan";
 import type { ElleKalem } from "../icerik/alisveris";
+import type { SofraKaydi } from "../icerik/sofra";
 
 /** Kaldığı yerden devam için telefonda tutulan zamanlayıcı (bitis: ms). */
 export type KayitliZaman = { id: number; etiket: string; bitis: number };
@@ -73,6 +74,8 @@ export type Kayit = {
   alisveris?: { alinan: string[]; elle: ElleKalem[] };
   /** "Bugün ne pişirsem?" bildirimi: açık mı, saat (gece yarısından dakika). */
   plan_bildirim?: { acik: boolean; dk: number };
+  /** Sofra kur: misafir sofrası için seçilen yemekler, servis, kişi ve alışveriş işaretleri. */
+  sofra?: SofraKaydi;
   /** Favori tarifler (kimlik; en son eklenen başta). Yalnız bu telefonda durur. */
   favoriler?: string[];
   /** Şefin aldığı notlar (en yenisi başta, en çok 20). Yalnız bu telefonda durur; şefle konuşurken bağlam olarak gider. */

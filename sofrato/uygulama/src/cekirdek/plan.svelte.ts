@@ -6,6 +6,7 @@ import { bildirimIzni, bildirimVar, metinPaylas, planBildirimleriIptal, planBild
 import { saatDakika } from "./yardimci";
 import { cihazIlkGunu } from "./cihazYereli";
 import { gunAnahtari } from "../icerik/defter";
+import { sofraUi } from "./sofra.svelte";
 import { EN_COK_GUNLUK, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, type PlanGunleri } from "../icerik/plan";
 import { alisverisListesi, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
 import { malzemeAdi, malzemeKalemi } from "../icerik/malzemeler";
@@ -45,6 +46,7 @@ function yaz(plan: PlanGunleri) {
 
 /** Tarif seçme panelini bir gün için açar. */
 export function tarifSec(gun: string) {
+  sofraUi.secim = false;
   planUi.secilenGun = gun;
   panelAc("tarifSec");
 }
