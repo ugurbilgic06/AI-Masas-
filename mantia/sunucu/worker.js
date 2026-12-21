@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.4.1";
+const SURUM = "0.4.2";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -60,6 +60,8 @@ const VARSAYILAN = {
   // İnceleme cihazında bölge kapıları (Play: erişim konumdan bağımsız olmalı): "ucretli" yalnız ücretli bölümün kapalı olduğu
   // yerleri açar (ücret alınmaz), "hepsi" kapalı ülkeleri de, "yok" hiçbirini.
   inceleme_bolge: "ucretli",
+  // Vardan paneli: /api/panel-ozet'i yalnız bu IPv4 adres(ler)i okur (virgülle; "-" kapalı). Başka her yere 404.
+  panel_ip: "178.105.28.169",
 };
 
 const TURLER = {
@@ -466,6 +468,7 @@ const ana = {
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
+      if (yol === "/api/panel-ozet" && req.method === "GET") return await panelOzet(req, env, url);
       if (yol.startsWith("/ceviri/")) { const c = await ceviriUclari(env, yol, url); if (c) return c; }
       if (TANITIM_YOLU(yol) && bolgeBul(req, await merkez(env).ayarlar(), url).kapali) return bolgeKapaliSayfa();
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
@@ -499,8 +502,11 @@ const ana = {
           env.DB.prepare("DELETE FROM yorum WHERE (tur = 'gun' AND zaman < ?) OR zaman < ?").bind(simdi - 2 * 86400e3, simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM metin_sayac WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM inceleme WHERE zaman < ?").bind(simdi - 400 * 86400e3),
+          env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(trGun(simdi - 400 * 86400e3)),
         ])
       );
+      // Vardan paneli: biten günlerin kullanım sayıları (yalnız toplamlar) saklanır.
+      ctx.waitUntil(panelGunSakla(env, olay.scheduledTime).catch((e) => console.log("panel", String((e && e.stack) || e))));
     }
     // Bugünün ve yarının İngilizce günlük burcu önceden yazılır (saatte bir yoklanır; varsa bir şey yapmaz).
     if (new Date(olay.scheduledTime).getUTCMinutes() === 17)
@@ -649,6 +655,87 @@ async function durum(req, env, url, ctx) {
   // cihazında açılır ama satış yine kapalıdır).
   if (yer.kapali || yer.ucretli_kapali) Object.assign(d, { satis: false, rc: null, paketler: null });
   return json({ ok: true, surum: SURUM, ...d, bolge: await incelemeBolgesi(env, ayar, cihaz, yer) });
+}
+
+// ---------- Vardan paneli: günlük kullanım özeti ----------
+// Yalnız toplu sayılar (cihaz kimliği, IP, ad ya da metin yok); yalnız panel_ip okur, başkasına 404. Kaynaklar: okuma kayıtları
+// (oturum, 180 gün) ve kişisel yorum günlüğü (kayit 'yorum', 30 gün). Biten günler panel_gun'a sayı olarak yazılır. Uygulamanın
+// açılması sunucuda kaydedilmez (gizlilik metni), bu yüzden aktif ve yeni ölçülmez (null); hesap yok, kayit alanı yok.
+// Ekip denemeleri ayrılamıyor: ekip_dahil true.
+const PANEL_BAS = "2026-12-21"; // sunucunun ilk günü (Türkiye günü)
+const PANEL_CANLI = [["kahve", "kahve", "Kahve falı"], ["cay", "cay", "Çay yaprağı falı"], ["tarot", "tarot", "Tarot"], ["iching", "iching", "I Ching"], ["el", "el_fali", "El falı"], ["harita", "dogum_haritasi", "Doğum haritası"], ["sayi", "numeroloji", "Numeroloji"]];
+const PANEL_YAZILI = [["gun", "kisisel_gunluk", "Kişisel günlük yorum"], ["uyum", "uyum", "Uyum yorumu"]];
+const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü (UTC+3, yaz saati yok)
+const trGunBasi = (g) => Date.parse(`${g}T00:00:00+03:00`);
+
+// [ilk, son] Türkiye günleri için bölüm başına { kisi, adet, dakika }. 0 ölçülmüş sıfırdır; ölçülemeyen null.
+async function panelHesapla(env, ilk, son, simdi = Date.now()) {
+  const bas = trGunBasi(ilk), bit = trGunBasi(son) + 86400e3;
+  const [canli, yazili] = await env.DB.batch([
+    env.DB.prepare(
+      "SELECT date(basla / 1000 + 10800, 'unixepoch') AS gun, okuma, COUNT(*) AS adet, COUNT(DISTINCT cihaz) AS kisi, SUM(sure_sn) AS sn FROM oturum WHERE basla >= ? AND basla < ? AND sure_sn > 0 GROUP BY 1, 2"
+    ).bind(bas, bit),
+    env.DB.prepare(
+      "SELECT date(zaman / 1000 + 10800, 'unixepoch') AS gun, json_extract(veri, '$.tur') AS tur, COUNT(*) AS adet, COUNT(DISTINCT json_extract(veri, '$.cihaz')) AS kisi FROM kayit WHERE tur = 'yorum' AND zaman >= ? AND zaman < ? AND json_extract(veri, '$.ok') = 1 GROUP BY 1, 2"
+    ).bind(bas, bit),
+  ]);
+  const bul = (sonuc, a, b) => (sonuc.results || []).find((r) => r.gun === a && (r.okuma ?? r.tur) === b);
+  const cikti = new Map();
+  for (let t = bas; t < bit; t += 86400e3) {
+    const g = trGun(t);
+    const k = {};
+    for (const [kod, anahtar] of PANEL_CANLI) {
+      const r = bul(canli, g, kod);
+      k[anahtar] = { kisi: r ? r.kisi : 0, adet: r ? r.adet : 0, dakika: r ? Math.round((r.sn || 0) / 6) / 10 : 0 };
+    }
+    // Kişisel yorum günlüğü 30 gün tutulur: daha eski bir günün sayısı silinmiş olabilir, ölçülmemiş (null) sayılır.
+    const yaziliVar = trGunBasi(g) + 86400e3 > simdi - 29 * 86400e3;
+    for (const [tur, anahtar] of PANEL_YAZILI) {
+      const r = bul(yazili, g, tur);
+      k[anahtar] = yaziliVar ? { kisi: r ? r.kisi : 0, adet: r ? r.adet : 0, dakika: null } : null;
+    }
+    cikti.set(g, k);
+  }
+  return cikti;
+}
+
+// Saatlik: son üç günden kaydı olmayanları sayı olarak saklar. Dün, gece yarısını en uzun oturum (30 dk) geçtikten sonra yazılır.
+async function panelGunSakla(env, simdi = Date.now()) {
+  const gunler = [1, 2, 3].map((n) => trGun(simdi - n * 86400e3)).filter((g) => g >= PANEL_BAS && simdi >= trGunBasi(g) + 86400e3 + 3600e3);
+  if (!gunler.length) return null;
+  const var_ = new Set(((await env.DB.prepare(`SELECT gun FROM panel_gun WHERE gun IN (${gunler.map(() => "?").join(",")})`).bind(...gunler).all()).results || []).map((r) => r.gun));
+  const eksik = gunler.filter((g) => !var_.has(g)).sort();
+  if (!eksik.length) return null;
+  const k = await panelHesapla(env, eksik[0], eksik[eksik.length - 1], simdi);
+  await env.DB.batch(eksik.map((g) => env.DB.prepare("INSERT OR IGNORE INTO panel_gun (gun, veri, zaman) VALUES (?, ?, ?)").bind(g, JSON.stringify(k.get(g)), simdi)));
+  return { gunler: eksik };
+}
+
+async function panelOzet(req, env, url) {
+  const ayar = await merkez(env).ayarlar();
+  const izinli = String(ayar.panel_ip || "").split(",").map((s) => s.trim()).filter((s) => /^\d{1,3}(\.\d{1,3}){3}$/.test(s));
+  // Yerel denemede istemci adresi ?_ip= ile taklit edilir (yalnız 127.0.0.1).
+  const ip = yerelMi(url) && url.searchParams.has("_ip") ? url.searchParams.get("_ip") : req.headers.get("CF-Connecting-IP") || "";
+  if (!izinli.includes(ip)) return new Response("Not found", { status: 404 });
+  const simdi = Date.now();
+  const bugun = trGun(simdi);
+  const ilk = [trGun(simdi - 34 * 86400e3), PANEL_BAS].sort()[1];
+  const sakli = new Map();
+  for (const r of (await env.DB.prepare("SELECT gun, veri FROM panel_gun WHERE gun >= ?").bind(ilk).all()).results || []) {
+    try { sakli.set(r.gun, JSON.parse(r.veri)); } catch {}
+  }
+  const gunler = [];
+  for (let t = trGunBasi(ilk); trGun(t) <= bugun; t += 86400e3) gunler.push(trGun(t));
+  const eksik = gunler.filter((g) => !sakli.has(g));
+  const canli = eksik.length ? await panelHesapla(env, eksik[0], eksik[eksik.length - 1], simdi) : new Map();
+  return json({
+    v: 2,
+    olcum_ts: simdi,
+    olcum_bas: PANEL_BAS,
+    ekip_dahil: true,
+    gunler: gunler.map((g) => ({ gun: g, aktif: null, yeni: null, kullanim: sakli.get(g) || canli.get(g) })),
+    adlar: Object.fromEntries([...PANEL_CANLI, ...PANEL_YAZILI].map(([, anahtar, ad]) => [anahtar, ad])),
+  });
 }
 
 // "Rehberi bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
@@ -2749,7 +2836,7 @@ ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max"
 <h3>Yazılı yorumlar</h3>
 ${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
 <h3>Bölgeler ve anahtar</h3>
-${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}
+${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Okuma</th><th>Rehberin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Okuma</th><th>Rehber</th><th>Süre</th><th>Kare/yakın</th><th>Yanıt</th><th>Kapanış</th><th>Platform</th><th>Ülke</th></tr>${satirlar}</table>`

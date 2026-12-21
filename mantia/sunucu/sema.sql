@@ -34,3 +34,5 @@ CREATE TABLE IF NOT EXISTS ceviri_parca (anahtar TEXT PRIMARY KEY, veri TEXT, za
 CREATE TABLE IF NOT EXISTS ceviri_cikti (yol TEXT PRIMARY KEY, veri TEXT, zaman INTEGER);
 -- Mağaza incelemesi: Google Play incelemecisinin kodu girdiği cihazlar (Pro gibi açık, dakikalar her gün yenilenir).
 CREATE TABLE IF NOT EXISTS inceleme (cihaz TEXT PRIMARY KEY, zaman INTEGER NOT NULL, platform TEXT);
+-- Vardan paneli: biten Türkiye günlerinin kullanım toplamları (JSON: bölüm başına kisi, adet, dakika; cihaz kimliği yok), 400 gün.
+CREATE TABLE IF NOT EXISTS panel_gun (gun TEXT PRIMARY KEY, veri TEXT NOT NULL, zaman INTEGER);

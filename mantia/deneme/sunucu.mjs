@@ -417,6 +417,50 @@ try {
   kontrol("açık ülkeden tanıtım sayfası", tanitimDe.status === 200 && (await tanitimDe.text()).includes("Mantia"), String(tanitimDe.status));
   const gizlilikTr = await fetch(`${SUNUCU}/privacy?_ulke=TR`);
   kontrol("gizlilik sayfası kapalı ülkeden de okunur", gizlilikTr.status === 200, String(gizlilikTr.status));
+
+  // Vardan paneli: günlük kullanım özeti (yalnız izinli IPv4; yalnız toplu sayılar, Türkiye günü).
+  const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+  const panelYok = await fetch(`${SUNUCU}/api/panel-ozet`);
+  kontrol("panel özeti: izinsiz adrese 404", panelYok.status === 404, String(panelYok.status));
+  const panelBaska = await fetch(`${SUNUCU}/api/panel-ozet?_ip=1.2.3.4`);
+  kontrol("panel özeti: başka IP'ye 404", panelBaska.status === 404, String(panelBaska.status));
+  const panel = await al("/api/panel-ozet?_ip=178.105.28.169");
+  const pj = panel.j || {};
+  const bugunTr = trGun();
+  const pg = pj.gunler || [];
+  const pb = pg.find((g) => g.gun === bugunTr);
+  const bolumler = Object.keys(pj.adlar || {});
+  kontrol(
+    "panel özeti: biçim (v2, ölçüm başı, günler eskiden yeniye ve bugün sonda, aktif/yeni ölçülmüyor, hesap alanı yok, ekip dahil)",
+    panel.http === 200 && pj.v === 2 && pj.olcum_bas === "2026-12-21" && pj.ekip_dahil === true && Number.isFinite(pj.olcum_ts) && pg.length >= 1 && pg.length <= 35 &&
+      pg.at(-1).gun === bugunTr && pg.every((g, i) => i === 0 || pg[i - 1].gun < g.gun) && pg.every((g) => g.aktif === null && g.yeni === null && !("kayit" in g)),
+    JSON.stringify(pj).slice(0, 240)
+  );
+  kontrol(
+    "panel özeti: bölüm anahtarları ve Türkçe adları",
+    bolumler.length >= 7 && bolumler.length <= 12 && bolumler.every((a) => /^[a-z0-9_]{2,30}$/.test(a) && pj.adlar[a].length <= 30) && !!pb && bolumler.every((a) => a in pb.kullanim),
+    bolumler.join(",")
+  );
+  const pk = pb?.kullanim || {};
+  kontrol(
+    "panel özeti: bugünkü kahve, tarot, I Ching, numeroloji, el falı ve kişisel yorumlar sayıldı",
+    pk.kahve?.adet >= 1 && pk.kahve.kisi >= 1 && pk.kahve.dakika > 0 && pk.tarot?.adet >= 1 && pk.iching?.adet >= 1 && pk.numeroloji?.adet >= 1 && pk.el_fali?.adet >= 1 &&
+      pk.kisisel_gunluk?.adet >= 1 && pk.kisisel_gunluk.dakika === null && pk.uyum?.adet >= 1,
+    JSON.stringify(pk).slice(0, 300)
+  );
+  const panelMetin = JSON.stringify(pj);
+  kontrol("panel özeti: cihaz kimliği ya da IP yok", !panelMetin.includes(`-${kok}`) && !panelMetin.includes("deneme-") && !panelMetin.includes("178.105"), panelMetin.slice(0, 120));
+  // Saatlik iş biten günleri sayı olarak saklar: üç gün sonrasının 02.07'si (TR) taklit edilir; bugünün kaydı canlı hesapla aynı olmalı.
+  const sonraki = Date.parse(`${bugunTr}T02:07:00+03:00`) + 3 * 86400e3;
+  await fetch(`${SUNUCU}/cdn-cgi/handler/scheduled?cron=*+*+*+*+*&time=${sonraki}`);
+  await bekle(2000);
+  const saklanan = d1(`SELECT gun, veri FROM panel_gun WHERE gun >= '${bugunTr}' ORDER BY gun`);
+  d1(`DELETE FROM panel_gun WHERE gun >= '${bugunTr}'`);
+  kontrol(
+    "panel özeti: biten günlerin sayıları saklanır (bugünün kaydı canlı hesapla aynı)",
+    saklanan.length === 3 && saklanan[0].gun === bugunTr && saklanan[0].veri === JSON.stringify(pk),
+    JSON.stringify(saklanan.map((r) => r.gun))
+  );
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
   await ayarla({ satis_acik: "0", inceleme_kod: "-" }).catch(() => {});
