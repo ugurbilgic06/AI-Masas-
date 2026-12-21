@@ -72,13 +72,16 @@ const M = {
     izin_yas: "18 yaşından büyüğüm.",
     izin_riza: "Yüz görüntümün ve sesimin, biyometrik veri sayılabilecek bilgiler dahil, yukarıda yazan amaçla ve süreyle işlenmesine ve yurt dışındaki bu hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.",
     izin_hafiza: "Koç bir sonraki provada seni hatırlasın mı?",
-    izin_hafiza_alt: "Evet dersen karnelerin ve provada söylediğin hedef 180 gün sunucumuzda saklanır (en çok son 10 prova). Görüntün ve sesin saklanmaz. Gelişimin ekranından istediğin an kapatıp silebilirsin.",
+    izin_hafiza_evetse: "Evet dersen karnelerin ve provada söylediğin hedef 180 gün sunucumuzda saklanır (en çok son 10 prova) ve her provanın başında yukarıdaki hizmet sağlayıcılara iletilir.",
+    izin_hafiza_hayirsa: "Hayır dersen koç yine çalışır; karnelerin saklanmaz, yarım kalan provaya da dönemezsin.",
+    izin_hafiza_genel: "Görüntün ve sesin iki durumda da saklanmaz. Seçimini Gelişimin ekranından istediğin an değiştirip kayıtlarını silebilirsin.",
     izin_hafiza_evet: "Evet, hatırlasın.",
-    izin_hafiza_hayir: "Hayır, saklama. Yarım kalan provaya da dönemem.",
+    izin_hafiza_hayir: "Hayır, hatırlamasın.",
+    izin_kalan: "Son soru: koç seni hatırlasın mı?",
     izin_dugme: "Kabul et ve başla",
     geri: "Geri",
     gelisim: "Gelişimin",
-    gelisim_alt: "Son provalarının karneleri, en yenisi en üstte.",
+    gelisim_ritim: "Eskiden yeniye prova sürelerin",
     gelisim_bos: "Henüz karnen yok. Bir provayı Bitir düğmesiyle tamamlayınca karnen burada görünür.",
     gelisim_kapali: "Koçun hafızası kapalı. Açarsan yeni karnelerin burada toplanır.",
     gelisim_sor: "Koçun hafızası henüz açık değil. Açarsan karnelerin burada toplanır ve koç seni hatırlar.",
@@ -87,6 +90,7 @@ const M = {
     gelisim_karneler: "Karnelerin",
     gelisim_yok: "Karnelerin şu an açılamadı. İnternetini kontrol edip tekrar dene.",
     gelisim_sayi: (n, dk) => `${n} prova · ${dk} dk`,
+    dk: (n) => `${n} dk`,
     gk_sira: (m) => `Sıradaki alıştırman: ${m}`,
     gk_bos: "Provanı bitirince karnen burada durur.",
     gk_kapali: "Koçun hafızası kapalı.",
@@ -109,7 +113,7 @@ const M = {
     hafiza_acildi: "Hafıza açıldı. Koç bundan sonraki provalarını hatırlar.",
     hafiza_hata: "Şu an olmadı. İnternetini kontrol edip tekrar dene.",
     yarim_baslik: "Yarım kalan provan var",
-    yarim_metin: (ad, dk) => `${ad}, ${dk < 1 ? "az önce" : `${dk} dk önce`}. Koç kaldığınız yerden sürer.`,
+    yarim_metin: (ad, dk) => `${ad} · ${dk < 1 ? "az önce" : `${dk} dk önce`}`,
     yarim_dugme: "Kaldığın yerden devam et",
     durum: { baglaniyor: "Bağlanıyor…", dinliyor: "Seni dinliyorum", sessiz: "Mikrofon kapalı", konusuyor: "Koç konuşuyor", dusunuyor: "Koç bakıyor…", kapali: "Bağlantı yok" },
     ai_etiket: "Yapay zekâ koç · yanılabilir",
@@ -129,8 +133,10 @@ const M = {
     mesaj_baslik: "Prova durdu",
     izin_yok: "Kamera ve mikrofon izni olmadan prova başlamaz. Tarayıcı ayarlarından bu siteye kamera ve mikrofon izni verip tekrar dene.",
     izin_yok_uyg: "Kamera ve mikrofon izni olmadan prova başlamaz. Telefonunun Ayarlar bölümünden bu uygulamaya kamera ve mikrofon izni verip tekrar dene.",
-    arka_plan_uyg: "Uygulamadan ayrıldın; dakikaların boşa gitmesin diye provayı kapattık. Hazır olunca yeniden başlayabilirsin.",
-    arka_plan: "Sayfadan ayrıldın; süren boşa gitmesin diye provayı kapattık. Hazır olunca yeniden başlayabilirsin.",
+    arka_plan_uyg: "Uygulamadan ayrıldın; dakikaların boşa gitmesin diye provayı kapattık.",
+    arka_plan: "Sayfadan ayrıldın; süren boşa gitmesin diye provayı kapattık.",
+    mesaj_yeniden: "Hazır olunca yeniden başlayabilirsin.",
+    mesaj_surer: "Hazır olunca kaldığın yerden devam edebilirsin.",
     baglanti_yok: "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
     karne_yok: "Bu prova için karne çıkmadı. Biraz daha uzun bir prova dene.",
     sessiz_uyari: "Sessiz kaldın. Bir şey söylemezsen prova 30 saniye içinde duracak.",
@@ -190,13 +196,16 @@ const M = {
     izin_yas: "I am 18 or older.",
     izin_riza: "I explicitly consent to my face image and voice, including information that may count as biometric data, being processed for the purpose and period described above and sent to these providers.",
     izin_hafiza: "Should the coach remember you next time?",
-    izin_hafiza_alt: "If you say yes, your reports and any goal you mention during practice are kept on our server for 180 days (the last 10 practices at most). Your video and voice are not saved. You can turn this off and delete everything from the Your progress screen at any time.",
+    izin_hafiza_evetse: "If you say yes, your reports and any goal you mention during practice are kept on our server for 180 days (the last 10 practices at most) and sent to the providers above at the start of each practice.",
+    izin_hafiza_hayirsa: "If you say no, the coach still works; your reports aren't saved and you can't return to an unfinished practice.",
+    izin_hafiza_genel: "Your video and voice are not saved either way. You can change your choice and delete your records from the Your progress screen at any time.",
     izin_hafiza_evet: "Yes, remember me.",
-    izin_hafiza_hayir: "No, don't save anything. I also can't return to an unfinished practice.",
+    izin_hafiza_hayir: "No, don't remember me.",
+    izin_kalan: "One last question: should the coach remember you?",
     izin_dugme: "Accept and start",
     geri: "Back",
     gelisim: "Your progress",
-    gelisim_alt: "Reports from your recent practices, newest first.",
+    gelisim_ritim: "Practice time, oldest to newest",
     gelisim_bos: "No reports yet. Complete a practice with the Finish button and your report will appear here.",
     gelisim_kapali: "The coach's memory is off. Turn it on and your new reports will collect here.",
     gelisim_sor: "The coach's memory isn't on yet. Turn it on to collect your reports here and have the coach remember you.",
@@ -205,6 +214,7 @@ const M = {
     gelisim_karneler: "Your reports",
     gelisim_yok: "Couldn't open your reports right now. Check your internet and try again.",
     gelisim_sayi: (n, dk) => `${n} practice${n === 1 ? "" : "s"} · ${dk} min`,
+    dk: (n) => `${n} min`,
     gk_sira: (m) => `Your next exercise: ${m}`,
     gk_bos: "Finish a practice and your report stays here.",
     gk_kapali: "The coach's memory is off.",
@@ -227,7 +237,7 @@ const M = {
     hafiza_acildi: "Memory is on. The coach will remember your practices from now on.",
     hafiza_hata: "That didn't work. Check your internet and try again.",
     yarim_baslik: "You have an unfinished practice",
-    yarim_metin: (ad, dk) => `${ad}, ${dk < 1 ? "just now" : `${dk} min ago`}. The coach picks up where you left off.`,
+    yarim_metin: (ad, dk) => `${ad} · ${dk < 1 ? "just now" : `${dk} min ago`}`,
     yarim_dugme: "Continue where you left off",
     durum: { baglaniyor: "Connecting…", dinliyor: "Listening", sessiz: "Mic off", konusuyor: "Coach speaking", dusunuyor: "Coach is looking…", kapali: "No connection" },
     ai_etiket: "AI coach · can be wrong",
@@ -247,8 +257,10 @@ const M = {
     mesaj_baslik: "Practice stopped",
     izin_yok: "Practice can't start without camera and microphone access. Allow both for this site in your browser settings and try again.",
     izin_yok_uyg: "Practice can't start without camera and microphone access. Allow both for this app in your phone's Settings and try again.",
-    arka_plan_uyg: "You left the app, so we closed the practice to save your minutes. Start again whenever you're ready.",
-    arka_plan: "You left the page, so we closed the practice to save your time. Start again whenever you're ready.",
+    arka_plan_uyg: "You left the app, so we closed the practice to save your minutes.",
+    arka_plan: "You left the page, so we closed the practice to save your time.",
+    mesaj_yeniden: "Start again whenever you're ready.",
+    mesaj_surer: "When you're ready, continue where you left off.",
     baglanti_yok: "Couldn't connect. Check your internet and try again.",
     karne_yok: "No report for this practice. Try a slightly longer one.",
     sessiz_uyari: "You've been quiet. If you don't say something, practice stops in 30 seconds.",
@@ -603,8 +615,10 @@ function girisCiz() {
   $("#yarim-not").hidden = !y;
   if (y) $("#yarim-metin").textContent = t("yarim_metin")(t("senaryolar")[y.senaryo][0], y.dk);
   baslaYaz();
-  $("#gelisim-ac").hidden = !gelisimVar();
-  if (!gelisimVar()) return;
+  const g = gelisimVar();
+  $("#gelisim-ac").hidden = !g;
+  $("#ekran-giris").classList.toggle("dolu", !!y || g); // geri gelen kullanıcıda küre küçülür
+  if (!g) return;
   const son = HAFIZA.provalar[0];
   $("#gk-metin").textContent = son ? (son.karne.alistirma ? t("gk_sira")(son.karne.alistirma) : son.karne.ozet) : HAFIZA.kapali ? t("gk_kapali") : t("gk_bos");
 }
@@ -623,7 +637,37 @@ function oge(ad, sinif, metin) {
   if (metin) e.textContent = metin;
   return e;
 }
-function kayitCiz(x, acik) {
+// Son provaların süreleri, eskiden yeniye. Süreler karne listesinde de yazdığı için ekran okuyucuya kapalıdır.
+function ritimCiz(provalar) {
+  const kap = $("#gelisim-ritim");
+  const p = provalar.filter((x) => x.sure_sn > 0).slice(0, 10).reverse();
+  kap.hidden = p.length < 2; // tek provada karşılaştıracak bir şey yok
+  const imza = D.dil + p.map((x) => x.zaman + ":" + x.sure_sn).join();
+  if (kap.dataset.imza === imza) return;
+  kap.dataset.imza = imza;
+  kap.textContent = "";
+  const tavan = Math.max(300, ...p.map((x) => x.sure_sn)); // sütunlar sıfırdan başlar; kısa provalar kutuyu doldurmaz
+  const alan = oge("div", "ritim-alan");
+  p.forEach((x, i) => {
+    const son = i === p.length - 1;
+    const s = oge("div", son ? "ritim-prova son" : "ritim-prova");
+    s.dataset.senaryo = x.senaryo;
+    s.style.setProperty("--oran", (x.sure_sn / tavan).toFixed(3));
+    s.style.setProperty("--sira", i);
+    if (son) s.append(oge("span", "ritim-deger", t("dk")(provaDk(x.sure_sn))));
+    s.append(oge("span", "ritim-isik"), oge("span", "ritim-boncuk"));
+    s.addEventListener("click", () => {
+      const k = $(`.kayit[data-zaman="${x.zaman}"]`);
+      if (!k) return;
+      k.open = true;
+      k.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    alan.append(s);
+  });
+  kap.append(alan, oge("p", "ritim-aciklama", t("gelisim_ritim")));
+}
+// alistirmasiz: en yeni karnenin alıştırması ekranın başında ayrıca durduğu için kartında yinelenmez.
+function kayitCiz(x, acik, alistirmasiz) {
   const k = x.karne;
   const d = oge("details", "kayit");
   d.dataset.senaryo = x.senaryo;
@@ -640,7 +684,7 @@ function kayitCiz(x, acik) {
     liste.forEach((m) => ul.append(oge("li", "", m)));
     g.append(oge("h3", ad, t(ad)), ul);
   }
-  if (k.alistirma) g.append(oge("h3", "alistirma-baslik", t("alistirma")), oge("p", "kayit-alistirma", k.alistirma));
+  if (k.alistirma && !alistirmasiz) g.append(oge("h3", "alistirma-baslik", t("alistirma")), oge("p", "kayit-alistirma", k.alistirma));
   d.append(s, g);
   return d;
 }
@@ -650,7 +694,9 @@ function gelisimCiz() {
   const hedef = (p.find((x) => x.hedef) || {}).hedef;
   $("#gelisim-meta").hidden = !p.length;
   $("#gelisim-meta").textContent = t("gelisim_sayi")(p.length, p.reduce((a, x) => a + provaDk(x.sure_sn), 0));
-  $("#gelisim-alt").textContent = !HAFIZA ? t("gelisim_yok") : p.length ? t("gelisim_alt") : HAFIZA.kapali ? t("gelisim_kapali") : hafizaAcik() ? t("gelisim_bos") : t("gelisim_sor");
+  $("#gelisim-alt").hidden = p.length > 0;
+  $("#gelisim-alt").textContent = !HAFIZA ? t("gelisim_yok") : HAFIZA.kapali ? t("gelisim_kapali") : hafizaAcik() ? t("gelisim_bos") : t("gelisim_sor");
+  ritimCiz(p);
   $("#gelisim-alistirma-blok").hidden = !(son && son.karne.alistirma);
   $("#gelisim-alistirma").textContent = (son && son.karne.alistirma) || "";
   $("#gelisim-hedef-blok").hidden = !hedef;
@@ -661,7 +707,7 @@ function gelisimCiz() {
   const ilk = !liste.childElementCount;
   liste.textContent = "";
   p.forEach((x, i) => {
-    const d = kayitCiz(x, ilk ? i === 0 : acikKalan.has(String(x.zaman)));
+    const d = kayitCiz(x, ilk ? i === 0 : acikKalan.has(String(x.zaman)), i === 0);
     d.dataset.zaman = x.zaman;
     liste.append(d);
   });
@@ -1066,7 +1112,7 @@ class Prova {
     const dk = Math.max(1, Math.round((Date.now() - this.basla) / 60000));
     if (this.karne) karneGoster(this.karne, this.senaryo, dk);
     else if (UYGULAMA && HAK_KODLARI.has(kod)) hakKontrol();
-    else if (neden) mesajGoster(neden);
+    else if (neden) mesajGoster(neden, kod);
     else yenile();
     if (this.karne || neden) setTimeout(() => (tazeKalan(), hafizaOku()), 1500);
   }
@@ -1111,10 +1157,12 @@ function karneGoster(k, senaryo, dk) {
   $("#karne-alistirma-blok").hidden = !k.alistirma;
   goster("karne");
 }
-function mesajGoster(metin) {
-  $("#mesaj-metin").textContent = metin;
-  // Prova yarım kaldıysa ilk düğme kaldığı yerden sürdürür.
+function mesajGoster(metin, kod) {
+  // Prova yarım kaldıysa ilk düğme kaldığı yerden sürdürür; söz ve işaret de onu söyler.
   const y = yarimAl();
+  const ek = y ? t("mesaj_surer") : kod === "arka_plan" ? t("mesaj_yeniden") : "";
+  $("#mesaj-metin").textContent = ek ? `${metin} ${ek}` : metin;
+  $("#ekran-mesaj").classList.toggle("duraklatildi", !!y);
   $("#mesaj-devam").hidden = !y;
   $("#mesaj-basa").className = y ? "ikincil genis" : "birincil genis";
   $("#mesaj-donus").hidden = !!y || !UYGULAMA || (!KABUK && !window.IOCanli);
@@ -1178,7 +1226,11 @@ $("#basla").addEventListener("click", () => {
   provaBaslat();
 });
 const hafizaSecimi = () => ($("input[name=hafiza]:checked") || {}).value || "";
-const izinDurum = () => ($("#izin-kabul").disabled = !($("#onay-yas").checked && $("#onay-riza").checked && hafizaSecimi()));
+const izinDurum = () => {
+  const onay = $("#onay-yas").checked && $("#onay-riza").checked;
+  $("#izin-kabul").disabled = !(onay && hafizaSecimi());
+  $("#izin-kalan").hidden = !onay || !!hafizaSecimi(); // düğmenin neden kapalı olduğu görünsün
+};
 $("#onay-yas").addEventListener("change", izinDurum);
 $("#onay-riza").addEventListener("change", izinDurum);
 $$("input[name=hafiza]").forEach((r) => r.addEventListener("change", izinDurum));
@@ -1192,6 +1244,15 @@ $("#izin-kabul").addEventListener("click", () => {
   kaydet();
   HAFIZA_YAZ = hafizaSecimiYaz().catch(() => {});
   provaBaslat();
+});
+$("#yarim-not").addEventListener("click", () => {
+  const y = yarimAl();
+  if (!y) return girisCiz();
+  D.senaryo = y.senaryo;
+  kaydet();
+  senaryolariCiz();
+  baslaYaz();
+  $("#basla").click();
 });
 $$("[data-gelisim]").forEach((b) => b.addEventListener("click", () => gelisimAc((b.closest(".ekran").id || "").replace("ekran-", "") || "giris")));
 $("[data-gelisim-geri]").addEventListener("click", () => {

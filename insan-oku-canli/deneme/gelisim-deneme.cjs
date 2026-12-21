@@ -81,14 +81,15 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     let page = await o.sayfa();
     await ekran(page, "giris");
     await page.waitForTimeout(500);
-    yaz("A yeni kullanıcıda Gelişimin kartı ve yarım not yok", (await page.isHidden("#gelisim-ac")) && (await page.isHidden("#yarim-not")));
+    yaz("A yeni kullanıcıda Gelişimin kartı ve yarım not yok, küre büyük", (await page.isHidden("#gelisim-ac")) && (await page.isHidden("#yarim-not")) && !(await page.$eval("#ekran-giris", (e) => e.classList.contains("dolu"))));
     yaz("A düğme: Provayı başlat", (await yazi(page, "#basla")) === "Provayı başlat");
     await page.click("#basla");
     await izinVer(page, null);
-    yaz("A hafıza sorusu boş geliyor, yanıtsız başlanmıyor", (await page.isDisabled("#izin-kabul")) && (await page.$$eval("input[name=hafiza]", (r) => r.every((x) => !x.checked))));
+    yaz("A hafıza sorusu boş geliyor, yanıtsız başlanmıyor, eksik olan söyleniyor", (await page.isDisabled("#izin-kabul")) && (await page.$$eval("input[name=hafiza]", (r) => r.every((x) => !x.checked))) && (await page.isVisible("#izin-kalan")));
+    yaz("A iki yanıt aynı görünüyor", await page.$$eval(".hafiza-soru .onay", (x) => { const s = x.map((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.borderColor, c.fontWeight, c.fontSize, e.offsetHeight].join(); }); return s.length === 2 && s[0] === s[1]; }));
     await cek(page, "g01-izin", true);
     await page.check("input[name=hafiza][value=evet]");
-    yaz("A yanıt verilince başlanabiliyor", await page.isEnabled("#izin-kabul"));
+    yaz("A yanıt verilince başlanabiliyor", (await page.isEnabled("#izin-kabul")) && (await page.isHidden("#izin-kalan")));
     await page.click("#izin-kabul");
     let t0 = Date.now();
     await canli(page);
@@ -103,6 +104,7 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     await page.click("#ekran-karne [data-gelisim]");
     await ekran(page, "gelisim");
     yaz("A Gelişimin: bir karne, hedef ve sıradaki alıştırma", (await page.$$eval(".kayit", (x) => x.length)) === 1 && (await yazi(page, "#gelisim-hedef")).length > 5 && (await yazi(page, "#gelisim-alistirma")).length > 5, `${await yazi(page, "#gelisim-meta")} | ${await yazi(page, "#gelisim-hedef")}`);
+    yaz("A tek provada ritim çizilmiyor, alıştırma kartta yinelenmiyor", (await page.isHidden("#gelisim-ritim")) && (await page.$$eval(".kayit-alistirma", (x) => x.length)) === 0);
     yaz("A hafıza anahtarı açık", (await page.getAttribute("#hafiza-anahtar", "aria-checked")) === "true");
     await page.click("[data-gelisim-geri]");
     yaz("A geri: karneye dönüyor", await page.isVisible("#ekran-karne"));
@@ -119,7 +121,7 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     await page.waitForTimeout(Math.max(0, 22500 - (Date.now() - t0)));
     await arkaPlan(page);
     await ekran(page, "mesaj");
-    yaz("A mesaj ekranında kaldığın yerden devam", (await page.isVisible("#mesaj-devam")) && (await yazi(page, "#mesaj-devam")) === "Kaldığın yerden devam et" && (await page.isVisible("#mesaj-basa")));
+    yaz("A mesaj ekranında kaldığın yerden devam", (await page.isVisible("#mesaj-devam")) && (await yazi(page, "#mesaj-devam")) === "Kaldığın yerden devam et" && (await page.isVisible("#mesaj-basa")) && /kaldığın yerden devam edebilirsin\.$/.test(await yazi(page, "#mesaj-metin")) && (await page.$eval("#ekran-mesaj", (e) => e.classList.contains("duraklatildi"))), await yazi(page, "#mesaj-metin"));
     await cek(page, "g04-mesaj");
     await page.waitForTimeout(1800);
     await page.click("#mesaj-devam");
@@ -207,13 +209,15 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     const simdi = Date.now();
     d1(ornek.map(([s, g, sn, k, h]) => `INSERT INTO hafiza (kim, zaman, son, parca, dil, senaryo, sure_sn, karne, hedef) VALUES ('${K}', ${Math.round(simdi - g * gun)}, ${Math.round(simdi - g * gun)}, 0, 'tr', '${s}', ${sn}, '${JSON.stringify(k).replace(/'/g, "''")}', ${h ? `'${h}'` : "NULL"})`).join(";") + `;INSERT INTO hafiza_izin (kim, zaman, kaynak) VALUES ('${K}', ${Math.round(simdi - 9 * gun)}, 'ses')`);
     // 1.2.0'dan gelen kullanıcı: izin 2 ile verilmiş, hafızaya sesli "evet" denmiş
-    const o = await ortam({ init: kopru, depo: { cihaz, dil: "tr", senaryo: "gorusme", izin: 2 } });
+    const o = await ortam({ init: kopru, depo: { cihaz, dil: "tr", senaryo: "gorusme", izin: 2, yarim: { senaryo: "zor", zaman: simdi - 5 * 60000 } } });
     let page = await o.sayfa();
     await ekran(page, "giris");
     await page.waitForSelector("#gelisim-ac:not([hidden])");
     await cek(page, "g09-giris-dolu");
-    await page.click("#basla");
+    yaz("C yarım prova başka senaryodaysa düğme olağan, kart onu söylüyor", (await yazi(page, "#basla")) === "Provayı başlat" && (await yazi(page, "#yarim-metin")) === "Zor konuşma · 5 dk önce", await yazi(page, "#yarim-metin"));
+    await page.click("#yarim-not");
     await ekran(page, "izin");
+    yaz("C yarım prova kartı o senaryoyu seçip başlatıyor", (await depoOku(page)).senaryo === "zor" && (await page.getAttribute('.senaryo[data-senaryo="zor"]', "aria-pressed")) === "true");
     yaz("C 1.2.0'dan gelene izin yeniden soruluyor, sesli evet seçili geliyor", (await page.isChecked("input[name=hafiza][value=evet]")) && (await page.isDisabled("#izin-kabul")));
     await page.click("#ekran-izin [data-geri]");
     await page.click("#gelisim-ac");
@@ -221,7 +225,13 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     const n = await page.$$eval(".kayit", (x) => x.map((e) => [e.dataset.senaryo, e.open, e.querySelector(".kayit-ust span").textContent]));
     yaz("C dört karne, en yenisi açık", n.length === 4 && n[0][1] && !n[1][1] && n[0][0] === "sunum" && n[0][2] === "Bugün · 4 dk" && n[1][2] === "Dün · 6 dk", JSON.stringify(n));
     yaz("C hedef eski provadan da görünüyor", (await yazi(page, "#gelisim-hedef")) === "Ocak başında iş görüşmem var");
+    const r = await page.$$eval(".ritim-prova", (x) => x.map((e) => [e.dataset.senaryo, Math.round(e.querySelector(".ritim-isik").offsetHeight)]));
+    yaz("C ritim eskiden yeniye, sütun boyu süreyle orantılı", r.map((x) => x[0]).join() === "tanisma,zor,gorusme,sunum" && [126, 188, 341, 252].every((sn, i) => Math.abs(r[i][1] - (60 * sn) / 341) <= 1) && (await yazi(page, ".ritim-prova.son .ritim-deger")) === "4 dk", JSON.stringify(r));
+    yaz("C en yeni alıştırma yalnız başta, eskiler kartlarında", (await page.$$eval(".kayit", (x) => x.map((e) => e.querySelectorAll(".kayit-alistirma").length).join())) === "0,1,1,1");
     await cek(page, "g10-gelisim");
+    await page.click(".ritim-prova:nth-child(2)");
+    yaz("C sütuna dokununca o karne açılıyor", await page.$eval(".kayit:nth-child(3)", (e) => e.open && e.dataset.senaryo === "zor"));
+    await page.click(".kayit:nth-child(3) summary");
     await page.click(".kayit:nth-child(2) summary");
     yaz("C karne metni düz yazı (HTML çalışmıyor)", (await page.$$eval(".kayit img", (x) => x.length)) === 0 && !(await page.evaluate(() => window.XSS)) && /<img src=x/.test(await yazi(page, ".kayit:nth-child(2) .kayit-ozet")));
     await cek(page, "g11-gelisim-tam", true);

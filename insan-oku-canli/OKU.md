@@ -99,6 +99,26 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
 - Deneme: `NODE_PATH=<ws> WRANGLER=<wrangler> node hafiza-deneme.cjs` (65 kontrol).
 - Gizlilik: `web/gizlilik.html` "Koçun hafızası" maddesi (koç sorar, evet dersen saklanır); insanoku.com gizlilik
   sayfasına kısa cümleler.
+- Sayfa tarafı (web 0.4.0, İnsan Oku 1.2.1; canlıya alınması izin metninin onayına bağlı):
+  - İzin ekranının sonunda hafıza sorusu (evet / hayır; hiçbiri seçili gelmez, daha önce yanıt verildiyse o seçilidir).
+    İki yanıt aynı görünür, sonuçları sorunun altında yazar; yalnız bu soru kaldıysa düğmenin üstünde söylenir.
+    `IZIN_SURUM` 3: eski onaylılar bir kez yeniden onaylar. Seçim `POST /api/hafiza ac|kapat` ile yazılır; prova bu
+    yazımı en çok 2,5 sn bekler. Yazılamazsa `io-canli.hafizaBekler` kalır, sonraki açılışta yeniden denenir. Sayfa
+    `izin=3`'ü yalnız yanıt "evet" ise gönderir.
+  - "Gelişimin" ekranı: son 10 karne, söylenen hedef, sıradaki alıştırma, hafıza anahtarı, "Hafızamı sil". Kapatmak
+    siler ve yeni karne saklanmaz; silmek hafızayı açık bırakır. Puan yoktur, ekranda da puan izlenimi verilmez.
+    Prova ritmi (`ritimCiz`, en az iki prova): her sütun bir prova, boyu süresi, altında senaryo simgesi; sütuna
+    dokununca o karne açılır. Sütunlar tek renktir, çünkü ölçü tektir; senaryo renkleri renk körlüğünde ayrılmaz,
+    o yüzden provayı renk değil simge söyler.
+  - Yarım kalan prova: 20 sn'yi geçen prova telefonda `io-canli.yarim` ({senaryo, zaman}) olarak işaretlenir, 28 dk
+    geçerlidir (sunucudaki iz 30 dk). Girişte ve "Prova durdu" ekranında ana düğme "Kaldığın yerden devam et" olur;
+    girişteki mavi kart başka senaryo seçiliyken de o provayı açar.
+  - Girişte küre, hafızası ya da yarım provası olan kullanıcıda küçülür (`#ekran-giris.dolu`): senaryolar ilk bakışta
+    görünür. İlk kez gelen büyük küreyi görür.
+  - Uygulama `&ekran=gelisim` ile bu ekranı doğrudan açabilir; geri tuşu `donus` adresine döner.
+  - Uygulamada sosyal veriler silinirken uygulama da `POST /api/hafiza sil` çağırır ve `io-canli` içinden `izin`,
+    `izinT`, `hafiza`, `hafizaBekler`, `yarim` alanlarını siler; `cihaz` kalır (ücretsiz dakika ona bağlı).
+  - Deneme: `node gelisim-deneme.cjs [A B C D]` (48 kontrol; `CIKTI=<klasör>` ekran görüntüsü yazar).
 
 ## Uygulama sayfası ve köprü (web 0.2.1, 0.2.2 eklemeleri)
 
@@ -107,7 +127,7 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
   `https://canli.insanoku.com`'a gider, dil düğmesi gizlenir (dil uygulamadan gelir), gizlilik bağlantısı
   sunucudaki `/gizlilik` olur; İngilizcede `/gizlilik#en` (sayfanın İngilizce bölümü, web 0.3.3). Sitede aynı ekran
   `?uygulama=1` ile denenir.
-- Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&satis=0][&donus=<ana sayfa>]`.
+- Açılış adresi: `canli/index.html?uye=<üyelik kimliği>&dil=tr|en[&yokla=1][&satis=0][&donus=<ana sayfa>][&ekran=gelisim]`.
   `uye` İnsan Oku'nun RevenueCat appUserID'sidir (yoksa verilmez; cihaz kimliği sayfada üretilir ve
   `localStorage`'da kalır). `donus` verilmezse `../index.html`; göreli adres ve sorgu kabul edilir
   (ör. `../index.html?acilis=0`, URL kodlanmış verilir), `//alan` ya da şemalı adres kabul edilmez.

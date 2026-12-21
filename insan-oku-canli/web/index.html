@@ -96,12 +96,14 @@
       </p>
       <h1 data-m="baslik"></h1>
       <p class="alt" data-m="alt"></p>
-      <div id="yarim-not" class="yarim-not" hidden>
-        <strong data-m="yarim_baslik"></strong>
-        <span id="yarim-metin"></span>
-      </div>
-      <button id="gelisim-ac" class="gelisim-karti" type="button" data-gelisim hidden>
-        <span class="gk-yazi">
+      <button id="yarim-not" class="kapi yarim-not" type="button" hidden>
+        <span class="kapi-yazi">
+          <strong data-m="yarim_baslik"></strong>
+          <span id="yarim-metin"></span>
+        </span>
+      </button>
+      <button id="gelisim-ac" class="kapi" type="button" data-gelisim hidden>
+        <span class="kapi-yazi">
           <strong data-m="gelisim"></strong>
           <span id="gk-metin"></span>
         </span>
@@ -188,7 +190,9 @@
       </label>
       <fieldset class="hafiza-soru">
         <legend data-m="izin_hafiza"></legend>
-        <p data-m="izin_hafiza_alt"></p>
+        <p data-m="izin_hafiza_evetse"></p>
+        <p data-m="izin_hafiza_hayirsa"></p>
+        <p data-m="izin_hafiza_genel"></p>
         <label class="onay">
           <input type="radio" name="hafiza" value="evet">
           <span data-m="izin_hafiza_evet"></span>
@@ -201,6 +205,7 @@
       <a class="kucuk-bag" href="gizlilik" target="_blank" rel="noopener" data-gizlilik data-m="gizlilik"></a>
     </div>
     <footer class="alt-cubuk">
+      <p id="izin-kalan" class="cubuk-not" role="status" data-m="izin_kalan" hidden></p>
       <button id="izin-kabul" class="birincil genis" type="button" data-m="izin_dugme" disabled></button>
     </footer>
   </section>
@@ -315,9 +320,10 @@
       </div>
     </header>
     <div class="icerik dar">
-      <p class="rozet" id="gelisim-meta" hidden></p>
       <h1 data-m="gelisim"></h1>
+      <p id="gelisim-meta" hidden></p>
       <p class="alt" id="gelisim-alt"></p>
+      <div id="gelisim-ritim" class="ritim" aria-hidden="true" hidden></div>
       <div class="alistirma" id="gelisim-alistirma-blok" hidden>
         <h2 data-m="gelisim_sira"></h2>
         <p id="gelisim-alistirma"></p>
