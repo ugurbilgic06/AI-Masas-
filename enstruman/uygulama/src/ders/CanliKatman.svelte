@@ -5,6 +5,7 @@
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import BildirPaneli from "./BildirPaneli.svelte";
 
   let { hoca, cagir, kapat, video = $bindable() }: { hoca: CanliHoca; cagir: () => void; kapat: () => void; video?: HTMLVideoElement } = $props();
 
@@ -28,6 +29,7 @@
                 : t("Hoca dinliyor"),
   );
   const dakika = $derived(Math.max(0, Math.ceil(hoca.kalan / 60)));
+  let bildir = $state<{ ders: string; adim: number; sozler: string[] } | null>(null);
 </script>
 
 <section class="sahne" aria-label={t("Canlı hoca")}>
@@ -38,6 +40,7 @@
     </span>
     {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<span class="kalan sayi"><Simge ad="saat" boyut={16} />{t("{0} dk", dakika)}</span>{/if}
     <span class="bosluk"></span>
+    {#if hoca.hal === "canli" || hoca.hal === "bekliyor"}<button type="button" class="ikon" aria-label={t("Hocayı bildir")} onclick={() => (bildir = hoca.bildirimBilgisi())}><Simge ad="bayrak" boyut={19} /></button>{/if}
     <button type="button" class="ikon bitir" aria-label={t("Canlı hocayı bitir")} onclick={kapat}><Simge ad="kapat" boyut={20} /></button>
   </div>
 
@@ -84,6 +87,10 @@
     </div>
   {/if}
 </section>
+
+{#if bildir}
+  <BildirPaneli kapat={() => (bildir = null)} ders={bildir.ders} adim={bildir.adim} sozler={bildir.sozler} />
+{/if}
 
 <style>
   .sahne {

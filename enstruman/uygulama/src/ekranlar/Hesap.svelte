@@ -14,9 +14,14 @@
   import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import BildirPaneli from "../ders/BildirPaneli.svelte";
 
   const ayar = $derived(ui.kayit.ayar);
   let silPaneli = $state(false);
+  let bildirPaneli = $state(false);
+  // Ayarlar'dan bildirimde son canlı dersin izi gider (varsa).
+  const sonDers = $derived(ui.kayit.son_ders ?? null);
+  const sonIz = $derived(sonDers ? (ui.kayit.ilerleme[sonDers]?.iz ?? []) : []);
   let siliniyor = $state(false);
   let geriYukleniyor = $state(false);
   const ekDk = $derived(Math.max(0, Math.floor((ui.durum.paket_sn ?? 0) / 60)));
@@ -180,6 +185,10 @@
           <span class="dolgu">{t("Destek")}</span>
           <Simge ad="disari" boyut={18} />
         </button>
+        <button type="button" class="satir" onclick={() => (bildirPaneli = true)}>
+          <Simge ad="bayrak" />
+          <span class="dolgu">{t("Hocayı bildir")}<small>{t("Hocanın uygunsuz, yanlış ya da tehlikeli bir sözünü bildir.")}</small></span>
+        </button>
         <button type="button" class="satir tehlike" onclick={() => (silPaneli = true)}>
           <Simge ad="sil" />
           <span class="dolgu">{t("Verilerimi sil")}</span>
@@ -190,6 +199,10 @@
     </section>
   </div>
 </main>
+
+{#if bildirPaneli}
+  <BildirPaneli kapat={() => (bildirPaneli = false)} ders={sonDers} adim={null} sozler={sonIz} />
+{/if}
 
 {#if silPaneli}
   <Panel baslik={t("Verilerimi sil")} kapat={() => (silPaneli = false)}>

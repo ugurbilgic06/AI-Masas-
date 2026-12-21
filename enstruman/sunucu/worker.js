@@ -460,8 +460,8 @@ function tanitimSayfasi(yasal) {
 }
 function destekSayfasi(en, yasal) {
   return en
-    ? siteSayfasi(`${URUN_EN} support`, `<h1>Support</h1><p>Questions, feedback and data deletion requests: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>You can delete your lesson data in the app: Account → Delete my data. Subscriptions are managed and cancelled in your App Store or Google Play subscription settings.</p>${yasal ? `<p class="kucuk"><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a></p>` : ""}`, "en")
-    : siteSayfasi(`${URUN} destek`, `<h1>Destek</h1><p>Soru, öneri ve veri silme istekleri için: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>Ders verilerini uygulamada Hesap → Verilerimi sil ile silebilirsin. Abonelik, App Store ya da Google Play abonelik ayarlarından yönetilir ve iptal edilir.</p>${yasal ? `<p class="kucuk"><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a> · <a href="/kosullar">Kullanım koşulları</a></p>` : ""}`);
+    ? siteSayfasi(`${URUN_EN} support`, `<h1>Support</h1><p>Questions, feedback and data deletion requests: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>You can delete your lesson data in the app: Settings → Delete my data. Subscriptions are managed and cancelled in your App Store or Google Play subscription settings.</p>${yasal ? `<p class="kucuk"><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a></p>` : ""}`, "en")
+    : siteSayfasi(`${URUN} destek`, `<h1>Destek</h1><p>Soru, öneri ve veri silme istekleri için: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>Ders verilerini uygulamada Ayarlar → Verilerimi sil ile silebilirsin. Abonelik, App Store ya da Google Play abonelik ayarlarından yönetilir ve iptal edilir.</p>${yasal ? `<p class="kucuk"><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a> · <a href="/kosullar">Kullanım koşulları</a></p>` : ""}`);
 }
 // Yasal sayfalar daldaki web/yasal/*.html dosyalarıdır; yalnız yasal_acik=1 iken yayında (MK-019).
 const YASAL = { "/gizlilik": "gizlilik", "/privacy": "privacy", "/kosullar": "kosullar", "/terms": "terms" };

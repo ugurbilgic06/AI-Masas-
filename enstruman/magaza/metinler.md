@@ -93,7 +93,7 @@ Privacy Policy: https://enstruman.vardan.systems/privacy
 
 ## App Review notu (EN)
 
-No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with teacher"; every install gets a one-time 10 free minutes, so no purchase is needed to review it. The teacher is a Google Gemini model reached through our server; audio and occasional camera frames are sent only during a live lesson and are not stored by us. The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. Restore Purchases is in Account and on the paywall.
+No sign-in is required. Open the app, choose an instrument (for example Guitar) and start Lesson 1: the phone listens to the instrument on-device. To try the live AI teacher, tap "Play with teacher"; every install gets a one-time 10 free minutes, so no purchase is needed to review it. The teacher is a Google Gemini model reached through our server; audio and occasional camera frames are sent only during a live lesson and are not stored by us. The live teacher is limited to users 18+ (Apple Declared Age Range is checked where required). Subscriptions: Teacher monthly, Master monthly, Teacher yearly; consumable extra minute packs of 10 and 30 minutes. Restore Purchases is in Settings and on the paywall.
 
 ## Veri gizliliği beyanı (App Privacy / Data safety), taslak
 

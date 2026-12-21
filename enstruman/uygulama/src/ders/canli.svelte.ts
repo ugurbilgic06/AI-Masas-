@@ -95,6 +95,13 @@ export class CanliHoca {
   readonly kamera = new Kamera();
   private readonly b: CanliBaglam;
 
+  /** "Hocayı bildir" için ders, adım ve hocanın son sözleri (iz satırları ve ekrandaki altyazı ya da not). */
+  bildirimBilgisi(): { ders: string; adim: number; sozler: string[] } {
+    const sozler = [...(this.b.ilerleme.iz ?? [])];
+    for (const s of [this.altyazi, this.not]) if (s && !sozler.includes(s)) sozler.push(s);
+    return { ders: this.b.ders, adim: this.b.adim(), sozler };
+  }
+
   hal = $state<CanliHal>("hazirlik");
   alt = $state<CanliAlt>("dinliyor");
   altyazi = $state("");
