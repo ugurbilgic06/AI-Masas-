@@ -55,7 +55,7 @@ const VARSAYILAN = {
   // Harita ekranındaki yazılı portre: harita ve dil başına bir kez yazılır; ücretsiz kısmı başlık, açılış ve imza.
   portre_acik: 1,
   portre_model: "google/gemini-helium",
-  portre_efor: "low",
+  portre_efor: "minimal",
   portre_cihaz_gunluk: 5, // bir cihazın günlük portre üretimi (yeni harita ya da dil)
   portre_ag_gunluk: 15, // aynı ağdan günlük portre üretimi (cihaz kimliği değiştirilerek kötüye kullanılmasın)
   portre_toplam_gunluk: 1000, // tüm cihazlarda günlük portre (maliyet sigortası; istek başı ~0,015 $)
@@ -929,18 +929,22 @@ const karistir = (liste, n) => {
   }
   return d.slice(0, n);
 };
+/** Dile özgü anlatım notu (modelin o dilde düştüğü çeviri kokusuna karşı). */
+const DIL_NOTU = {
+  Turkish: `\n- In Turkish: tell their habits in the -iyor present ("siliyorsun", "hatırlıyorsun"), not in the aorist ("silersin"). Only expressions a Turkish speaker really says over tea; never carry an English idiom over word by word. Don't lean on "o" before nouns ("o sessiz gülüş") or on "bir yandan … bir yandan".`,
+};
 /** Bütün yorumların sesi (rehberin anlattığı okumalar ve yazılı metinler). ornek: iki özelliği birleştiren iddia örneği;
  *  ton: başka kişiler için yazılmış iki örnek (hepsi İngilizce; metin kişinin dilinde yazılır). */
 const USLUP = (dil, ornek, ton, ek = "") => `How it sounds:
 - Like an old friend who sees through people, likes them a lot and has a sense of humour. Every part holds something to be pleased about and something that makes them laugh because it's true. Never scold, pity, warn or diagnose.
-- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ..."). "sahne" in the input lists a few everyday situations: take one or two, only where they fit without pushing, and invent the rest. Never the same kind of scene twice.
+- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ..."). "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest. Never the same kind of scene twice.
 - The tone, from texts for other people (never reuse or translate them):
 ${ton.map((x) => `  «${x}»`).join("\n")}
 - Join two features in every claim (${ornek}). Never explain a term, never write a sentence the person next door could also nod at.
 - Beware of the reading everybody gets: guarded but warm, high standards, few but real friends, keeps a distance, quietly shuts the door on people, strong outside and soft inside, works hard without being seen, decides who gets in, calm on the surface while planning and checking everything underneath. If your draft says that, throw it away and start from what is odd about this one.
 - Don't build the text on "one side of you wants this, the other side wants that"; use that figure once at most.${ek}
 - Say it plainly, as what the tradition reads: no "may", "perhaps", "sometimes a little". No exclamation marks. A part ends on an observation, never on advice, a moral or praise.
-- Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person informally where that is natural, and the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.
+- Modern, spoken ${dil}, the way a witty columnist writes it today, never translated. Short sentences next to longer ones, everyday words. Address the person informally where that is natural, and the same way in every line. You don't know their gender, whatever the name suggests: never call them a man, woman, guy or girl, and where the language marks gender, word it so that it doesn't show.${DIL_NOTU[dil] || ""}
 - Leave out the vocabulary of horoscopes and self-help (deep, intense, mysterious, passionate, sensitive, intuitive, energy, universe, journey, balance, harmony, potential, transformation, boundaries, vulnerability) and worn-out images (walls, doors, keys, masks, armour, storms, oceans, volcanoes, whispers), and whatever they become in ${dil}.`;
 const SINIR = `Limits: this is for reflection and entertainment. Character and patterns, never events that will happen. Nothing about lifespan, death, illness, accidents, pregnancy, the number of children or marriages, infidelity, windfalls or disasters; no medical, mental health, legal or financial advice; nothing about real other people as fact.`;
 const AY_ISIGI = `A day, month or season ahead is a light on a habit they already have: say what in them gets louder, easier or funnier then, and show them doing it. Nothing arrives from outside: no offers, news, meetings, promotions or money, no "good time for a fresh start", no clock times and no house numbers.`;
@@ -1001,9 +1005,11 @@ const PORTRE_TALIMAT = (dil) => `You write birth chart portraits for Mantia, an 
 
 Input: {"harita": "<the person's chart, calculated by the app>", "sahne": ["..."]}
 Output: ONLY one JSON object:
-{"baslik": "2 to 5 words, the title of this person's story", "acilis": "75 to 100 words", "bolumler": [{"id": "ic", "baslik": "...", "metin": "...", "dayanak": ["...", "..."]}, ...exactly five, in this order: ${PORTRE_BOLUM.map((x) => `"${x}"`).join(", ")}], "imza": "..."}
+{"baslik": "2 to 5 words, the title of this person's story", "acilis": "60 to 85 words", "bolumler": [{"id": "ic", "baslik": "...", "metin": "...", "dayanak": ["...", "..."]}, ...exactly five, in this order: ${PORTRE_BOLUM.map((x) => `"${x}"`).join(", ")}], "imza": "..."}
 - "ic": what they rarely show (Moon and what touches it, the ruler of house 4). "ask": love and closeness (Venus, Mars, Moon, the ruler of house 7). "is": work, money, ambition (Midheaven and the ruler of house 10, Saturn, Sun, the ruler of house 2). "dugum": the knot, meaning the hardest aspect, the habit it creates and what that habit does well for them. "yetenek": the gift they take for granted.
-- metin: 60 to 85 words. baslik: 2 to 5 fresh words about this person, never a label like "Love life".
+- acilis: the scene that gives this person away, told so exactly that they laugh and read on.
+- metin: 45 to 65 words: one scene told properly, from its first second to its unexpected detail, then a single sentence on what it gives away. Nothing else: no list of qualities before or after, no summary of who they are.
+- baslik: 2 to 5 fresh words taken from the scene, never a label like "Love life".
 - dayanak: the two or three chart factors this section really rests on, copied from the input in English: a point ("Moon", "Ascendant") or an aspect exactly as listed, without the degrees ("Sun square Saturn"). Never invent one.
 - imza: one sentence of at most 14 words in the first person, dry and funny, that this person would put under their own photo. Never a wound, a warning or a motto.
 
@@ -1013,7 +1019,7 @@ ${USLUP(dil, '"that Moon with this Saturn"', [
   "You say 'I don't mind, you pick', and ten minutes later the whole table is sitting in the place you had in mind from the start, the politest steamroller anyone has ever met. People work it out on the way home, and they've had a lovely evening.",
   "You keep receipts. Not for the money: for the date. Somewhere there's a drawer with a cinema ticket from 2011, and if anyone asks, it's for tax reasons.",
 ])}
-- Astrological terms belong in dayanak; in the texts at most two, where one makes the line better. Use their name once at most.
+- No astrology in the texts: no signs, planets, houses or aspects. The app shows dayanak under each section; the reader wants to read about themselves. Use their name once at most.
 
 ${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.`;
 
@@ -1918,8 +1924,8 @@ const NOT_GIRDI = `"soru": "<what they want to know; may be empty>", "soylenen":
 const NOT_SATIRLAR = (parca, ek) => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
 ${ek}
 (four BEAT lines that build one story from FIRST; only two when "kisa" is true)
-ASK: a question the guide can ask: a sharp guess about something concrete that they can confirm with a story, at most 18 words
-ASK: a second one, about something else
+ASK: a playful question the guide asks after the second beat: it picks up something just told and asks for the story behind it ("So who got the last coffee?"), never a yes or no question, at most 16 words
+ASK: another one for after the last beat, about something told there
 EXTRA: one more sharp observation for later, one sentence
 EXTRA: another
 EXTRA: another
@@ -2029,7 +2035,7 @@ const NOTLU = { harita: { zaman: "bas", istem: NOT_HARITA }, sayi: { zaman: "bas
 function notIletileri(okuma, dil, n) {
   const girdi = {
     ...(okuma === "el" ? { el: n.el || "", onceki_el: n.onceki_el || "" } : { notlar: n.notlar || "" }),
-    soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 3),
+    soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 2),
   };
   return [
     { role: "system", content: NOTLU[okuma].istem(DILLER[dil] || "English") },
