@@ -14,6 +14,7 @@ import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { desenMi, SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
 import { defterOzeti, defterTemizle, EN_COK_KAYIT, yeniRozetler, type DefterKaydi } from "../icerik/defter";
 import { planTemizle, plandaMi } from "../icerik/plan";
+import { cihazOlcusu } from "./cihazYereli";
 import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
@@ -30,7 +31,7 @@ export type Sekme = (typeof SEKMELER)[number];
 export const sekmeMi = (e: Ekran): e is Sekme => (SEKMELER as readonly string[]).includes(e);
 
 export const kayit: Kayit = $state(kayitYukle());
-olcuKur(turkceMi() ? "tr" : (kayit.ayar.olcu ?? varsayilanOlcu(typeof navigator !== "undefined" ? [navigator.language, ...(navigator.languages ?? [])] : [])));
+olcuKur(turkceMi() ? "tr" : (kayit.ayar.olcu ?? cihazOlcusu() ?? varsayilanOlcu(typeof navigator !== "undefined" ? [navigator.language, ...(navigator.languages ?? [])] : [])));
 export const durum: Durum = $state(ilkDurum());
 export const icerik = $state({ tarifler: [] as Tarif[], raflar: [] as Raf[] });
 export const ui = $state({

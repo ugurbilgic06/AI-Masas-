@@ -4,6 +4,7 @@ import { bildir, defter, git, icerik, kaydet, kayit, kisiOku, panelAc, profil, t
 import { malzemeEkle, malzemeler, temelVar } from "./dolap.svelte";
 import { bildirimIzni, bildirimVar, metinPaylas, planBildirimleriIptal, planBildirimleriKur, titres, type PlanBildirimi } from "./platform";
 import { saatDakika } from "./yardimci";
+import { cihazIlkGunu } from "./cihazYereli";
 import { gunAnahtari } from "../icerik/defter";
 import { EN_COK_GUNLUK, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, type PlanGunleri } from "../icerik/plan";
 import { alisverisListesi, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
@@ -19,7 +20,8 @@ export const planUi = $state({ hafta: 0, bolum: "menu" as "menu" | "liste", seci
 
 export const planGunleri = (): PlanGunleri => kayit.plan ?? {};
 
-const ilkGun = () => haftaninIlkGunu(yerel());
+// iPhone'da telefonun ayarı (dil etiketi bölgeyi taşımaz), yoksa dil ve bölgenin alışkanlığı.
+const ilkGun = () => cihazIlkGunu() ?? haftaninIlkGunu(yerel());
 
 /** Görünen haftanın günleri (öğlen 12.00). */
 export function gunler(hafta = planUi.hafta): Date[] {
