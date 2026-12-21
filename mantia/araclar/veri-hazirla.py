@@ -57,17 +57,32 @@ def yildizlar(klasor, kadir=5.2):
             bv = 0.6
         liste.append([round(ra % 360, 3), round(dec, 3), round(mag, 2), bv, ad if mag <= 2.6 else ""])
     liste.sort(key=lambda s: s[2])
+    gorulen = set()
+    for s in liste:  # bir ad iki yıldızda olmasın (Alnair: α Gru ve ζ Cen); parlak olan kalır, harita etiketleri ada göre anahtarlanır
+        if s[4] in gorulen:
+            s[4] = ""
+        elif s[4]:
+            gorulen.add(s[4])
     hatlar = json.load(open(os.path.join(klasor, "constellations.lines.json"), encoding="utf-8"))
     tk = json.load(open(os.path.join(klasor, "constellations.json"), encoding="utf-8"))
-    isimler = {f["id"]: f["properties"] for f in tk["features"]}
-    konum = {f["id"]: f["geometry"]["coordinates"] for f in tk["features"]}
+    # Serpens iki parça: iki dosyada da iki "Ser" kaydı var (önce Caput, sonra Cauda). Sırayla eşlenir ve kimlik tekil
+    # yapılır (Ser1, Ser2); haritadaki döngüler kimliğe göre anahtarlanır, aynı kimlik ekranı düşürür.
+    isimler, konum = {}, {}
+    for f in tk["features"]:
+        isimler.setdefault(f["id"], []).append(f["properties"])
+        konum.setdefault(f["id"], []).append(f["geometry"]["coordinates"])
+    sira = {}
     tak = []
     for f in hatlar["features"]:
         cid = f["id"]
+        n = sira[cid] = sira.get(cid, -1) + 1
         cizgiler = [[[round(p[0] % 360, 2), round(p[1], 2)] for p in hat] for hat in f["geometry"]["coordinates"]]
-        p = isimler.get(cid, {})
-        k = konum.get(cid, [0, 0])
-        tak.append({"id": cid, "ad": p.get("name", cid), "k": [round(k[0] % 360, 2), round(k[1], 2)], "h": cizgiler})
+        adlar = isimler.get(cid, [{}])
+        konumlar = konum.get(cid, [[0, 0]])
+        p = adlar[min(n, len(adlar) - 1)]
+        k = konumlar[min(n, len(konumlar) - 1)]
+        tekil = f"{cid}{n + 1}" if len(adlar) > 1 else cid
+        tak.append({"id": tekil, "ad": p.get("name", cid), "k": [round(k[0] % 360, 2), round(k[1], 2)], "h": cizgiler})
     json.dump({"kaynak": "d3-celestial 0.7.35 (BSD-3-Clause, (c) 2015 Olaf Frohn); Hipparcos", "y": liste}, open(os.path.join(CIKTI, "yildizlar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump({"kaynak": "d3-celestial 0.7.35 (BSD-3-Clause, (c) 2015 Olaf Frohn)", "t": tak}, open(os.path.join(CIKTI, "takimyildizlar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return len(liste), len(tak)

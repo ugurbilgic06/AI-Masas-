@@ -895,6 +895,22 @@ textarea.alan {
   resize: none;
 }
 
+/* iPhone (WebKit) tarih ve saat kutusuna kendi genişliğini verir, width: 100% işlemez ve kutu ekranın sağından taşar.
+   Görünüm sıfırlanınca kutu satıra sığar; değer yazısı ortadan değil baştan başlar. */
+input.alan[type="date"],
+input.alan[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+input.alan[type="date"]::-webkit-date-and-time-value,
+input.alan[type="time"]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: start;
+}
+
 input.alan::placeholder,
 textarea.alan::placeholder {
   color: var(--soluk);

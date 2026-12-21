@@ -309,6 +309,9 @@
 }
 
 .saat {
+  /* iPhone'da saat kutusu görünüm sıfırlanmadan kendi genişliğini alır (temel.css'teki tarih kutusu notu). */
+  -webkit-appearance: none;
+  appearance: none;
   min-width: 0;
   max-width: 50%;
   min-height: 44px;
