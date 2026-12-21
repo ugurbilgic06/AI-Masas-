@@ -1172,7 +1172,8 @@ export class Merkez extends DurableObject {
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     if (((g && g.sn) || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
-    if (d.plan === "ucretsiz") {
+    // Sunucu içi denemeler (_ip "oztest", dışarıdan gelemez) ağ tavanına takılmaz; günlük toplam tavan yine geçerli.
+    if (d.plan === "ucretsiz" && ip !== "oztest") {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
       if (((ipg && ipg.sn) || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }

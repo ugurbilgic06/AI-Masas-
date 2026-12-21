@@ -54,7 +54,7 @@
   </div>
   <p class="aciklama">
     {#each kullanilan as h (h)}
-      <span class="anahtar"><i class={["vurus", "mini", `v-${h}`]} aria-hidden="true"></i>{h} = {vurusAdi(h, enstId)}</span>
+      <span class="lejant"><i class={["vurus", "mini", `v-${h}`]} aria-hidden="true"></i>{h} = {vurusAdi(h, enstId)}</span>
     {/each}
   </p>
   {#if ipucu}<p class="ipucu-satir">{ipucu}</p>{/if}
@@ -218,7 +218,7 @@
     font-size: 13px;
   }
 
-  .anahtar {
+  .lejant {
     display: inline-flex;
     align-items: center;
     gap: 6px;
