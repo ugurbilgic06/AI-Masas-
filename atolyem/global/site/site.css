@@ -169,6 +169,30 @@ h3 {
   font-size: 19px;
   line-height: 1.45;
 }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 380px;
+  min-height: 58px;
+  margin-top: 28px;
+  padding: 0 20px 0 22px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button::after {
+  content: "→";
+  font-family: var(--mono);
+}
+.button + .soon {
+  margin-top: 18px;
+}
+
 .soon {
   margin-top: 26px;
   padding-top: 12px;
