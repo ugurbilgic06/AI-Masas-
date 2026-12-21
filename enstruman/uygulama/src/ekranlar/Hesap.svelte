@@ -27,7 +27,16 @@
   const ekDk = $derived(Math.max(0, Math.floor((ui.durum.paket_sn ?? 0) / 60)));
   const kalanDk = $derived(ui.durum.kalan_sn != null ? Math.max(0, Math.floor(ui.durum.kalan_sn / 60)) : null);
   // Aylık plan dakikası ve bu ay kalan plan dakikası (ek paketler hariç): pembe karttaki çubuk.
-  const planDk = $derived(ui.aboneMi ? (ui.durum.plan === "usta" ? (ui.durum.planlar?.usta_dk ?? 65) : (ui.durum.planlar?.hoca_dk ?? 45)) : null);
+  // Sunucu abonelikte aylık hakkı mağaza bölgesine göre hesaplar (hak_sn); eski sunucuda planlardan.
+  const planDk = $derived(
+    ui.aboneMi
+      ? ui.durum.donem === "abonelik" && ui.durum.hak_sn > 0
+        ? Math.round(ui.durum.hak_sn / 60)
+        : ui.durum.plan === "usta"
+          ? (ui.durum.bolge === "dis" ? ui.durum.planlar?.usta_dk_dis : ui.durum.planlar?.usta_dk) ?? 65
+          : (ui.durum.bolge === "dis" ? ui.durum.planlar?.hoca_dk_dis : ui.durum.planlar?.hoca_dk) ?? 45
+      : null,
+  );
   const tabanDk = $derived(ui.durum.taban_kalan_sn != null ? Math.max(0, Math.floor(ui.durum.taban_kalan_sn / 60)) : kalanDk);
 
   async function geriYukle() {

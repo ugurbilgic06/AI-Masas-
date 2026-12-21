@@ -11,6 +11,8 @@ export type Durum = {
   servis: boolean;
   servis_neden?: "kurulum" | "yogun" | null;
   plan?: string;
+  /** "abonelik" ya da ücretsiz sürenin dönemi ("toplam", "ay", "gun"). */
+  donem?: string;
   satis?: boolean;
   /** Abonelikte bu ay kalan plan dakikası (sn); ek paketler hariç. */
   taban_kalan_sn?: number;
@@ -19,7 +21,9 @@ export type Durum = {
   yenilenme?: number | null;
   /** Abonelik son 7 günde bitti (mağazada yenilenmiş olabilir). */
   plan_gecti?: boolean;
-  planlar?: { hoca_dk?: number; usta_dk?: number };
+  planlar?: { hoca_dk?: number; usta_dk?: number; hoca_dk_dis?: number; usta_dk_dis?: number };
+  /** Abonenin mağaza bölgesi: Türkiye (TL) ya da dışarısı; dakika buna göre. */
+  bolge?: "tr" | "dis";
   /** RevenueCat genel SDK anahtarları (yalnız satış açıkken). */
   rc?: { ios?: string; android?: string } | null;
   /** Ek dakika bakiyesi (sn) ve ürün → dakika haritası. */

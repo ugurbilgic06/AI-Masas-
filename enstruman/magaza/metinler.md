@@ -42,7 +42,7 @@ Akort (bağlama düzenleri dahil) ve metronom her zaman ücretsiz.
 Akort, metronom, telefonun dinlediği dersler, tüm enstrüman sayfaları ve bir kez 10 dakika canlı hoca.
 
 ABONELİK
-Hoca (aylık, her ay 45 dakika canlı ders), Usta (aylık, her ay 65 dakika) ve Hoca yıllık (her ay 45 dakika). Süren bitince tek seferlik ek dakika alabilirsin; ek dakikaların süresi dolmaz. Ödeme, satın almayı onayladığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. Aboneliğini App Store hesap ayarlarından yönetebilir ve iptal edebilirsin.
+Hoca (aylık, her ay 45 dakika canlı ders), Usta (aylık, her ay 65 dakika) ve Hoca yıllık (her ay 45 dakika); Türkiye dışındaki mağazalarda her ay 60, 150 ve 60 dakika. Süren bitince tek seferlik ek dakika alabilirsin; ek dakikaların süresi dolmaz. Ödeme, satın almayı onayladığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. Aboneliğini App Store hesap ayarlarından yönetebilir ve iptal edebilirsin.
 
 Hesap açmak gerekmez. Canlı hoca 18 yaş ve üstü içindir.
 
@@ -78,7 +78,7 @@ WHAT'S FREE
 Tuner, metronome, phone-assessed lessons, every instrument page and a one-time 10 minutes with the live teacher.
 
 SUBSCRIPTION
-Teacher (monthly, 45 live minutes every month), Master (monthly, 65 minutes every month) and Teacher yearly (45 minutes every month). When your time runs out you can buy one-time extra minutes that never expire. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
+Teacher (monthly, 60 live minutes every month), Master (monthly, 150 minutes every month) and Teacher yearly (60 minutes every month); in Turkey the plans include 45, 65 and 45 minutes. When your time runs out you can buy one-time extra minutes that never expire. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 
 No account needed. The live teacher is for ages 18 and up.
 

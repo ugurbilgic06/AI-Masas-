@@ -148,6 +148,46 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   d.ws.close();
 }
 
+// 7) Abonelik dakikası mağaza bölgesine göre: TL ödeme Türkiye dakikası (Hoca 45), dolar ödeme dış dakika (Usta 150).
+//    Sahte RevenueCat'e iki abone yazılır, sunucuya iki doğrulanmış bildirim gider, sonra durum okunur.
+{
+  const fs = await import("node:fs");
+  const RC = D + "/kayit/rc-durum.json";
+  const ayar = (alanlar) =>
+    fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme" });
+  const simdi = Date.now();
+  const iso = (ms) => new Date(ms).toISOString();
+  const abone = (plan, urun) => ({
+    entitlements: { [plan]: { expires_date: iso(simdi + 30 * 86400e3), purchase_date: iso(simdi - 60e3), product_identifier: urun } },
+    subscriptions: { [urun]: { expires_date: iso(simdi + 30 * 86400e3), purchase_date: iso(simdi - 60e3), store: "app_store", is_sandbox: true } },
+    non_subscriptions: {},
+  });
+  const tr = rastgeleCihaz(), abd = rastgeleCihaz();
+  let eski = {};
+  try { eski = JSON.parse(fs.readFileSync(RC, "utf8")); } catch {}
+  fs.writeFileSync(RC, JSON.stringify({ ...eski, [tr]: abone("hoca", "enstruman_hoca_aylik"), [abd]: abone("usta", "enstruman_usta_aylik") }));
+  const durumAl = (c, yokla = false) => fetch(`${YEREL}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`).then((r) => r.json());
+  await durumAl(tr, true);
+  await durumAl(abd, true);
+  const bildir = (c, urun, para, ulke, fiyat) =>
+    fetch(`${YEREL}/api/odeme/revenuecat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event: { id: "olay-" + c, type: "INITIAL_PURCHASE", app_user_id: c, product_id: urun, currency: para, country_code: ulke, price_in_purchased_currency: fiyat, price: fiyat, store: "APP_STORE", environment: "SANDBOX", event_timestamp_ms: Date.now() } }),
+    }).then((r) => r.status);
+  await bekle(3200); // RC_ARALIK_MS: aynı cihaz için RevenueCat'e 3 sn'de bir sorulur
+  const b1 = await bildir(tr, "enstruman_hoca_aylik", "TRY", "TR", 349.99);
+  const b2 = await bildir(abd, "enstruman_usta_aylik", "USD", "US", 19.99);
+  const d1 = await durumAl(tr);
+  const d2 = await durumAl(abd);
+  not("Türkiye aboneliği 45 dk", b1 === 200 && d1.plan === "hoca" && d1.bolge === "tr" && d1.hak_sn === 45 * 60, `bildirim ${b1}, ${d1.plan}, ${d1.bolge}, ${d1.hak_sn} sn`);
+  not("Türkiye dışı Usta 150 dk", b2 === 200 && d2.plan === "usta" && d2.bolge === "dis" && d2.hak_sn === 150 * 60, `bildirim ${b2}, ${d2.plan}, ${d2.bolge}, ${d2.hak_sn} sn`);
+  const pl = d2.planlar || {};
+  not("planlar iki bölgeyi taşır", pl.hoca_dk === 45 && pl.usta_dk === 65 && pl.hoca_dk_dis === 60 && pl.usta_dk_dis === 150, JSON.stringify(pl));
+  await ayar({ satis_acik: "0" });
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);

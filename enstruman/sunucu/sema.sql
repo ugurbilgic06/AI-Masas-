@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS kayit (zaman INTEGER, tur TEXT, veri TEXT);
 CREATE INDEX IF NOT EXISTS kayit_tur ON kayit (tur, zaman);
 CREATE TABLE IF NOT EXISTS odeme (id TEXT PRIMARY KEY, zaman INTEGER, cihaz TEXT, tur TEXT, urun TEXT, magaza TEXT, fiyat REAL, para TEXT, fiyat_usd REAL, ham TEXT, ortam TEXT);
 CREATE INDEX IF NOT EXISTS odeme_zaman ON odeme (zaman);
+CREATE INDEX IF NOT EXISTS odeme_cihaz ON odeme (cihaz, zaman);
 -- Ek dakika paketleri (süresiz: bitis NULL).
 CREATE TABLE IF NOT EXISTS paket (id TEXT PRIMARY KEY, cihaz TEXT NOT NULL, urun TEXT, sn INTEGER NOT NULL, harcanan INTEGER NOT NULL DEFAULT 0, zaman INTEGER NOT NULL, bitis INTEGER, ortam TEXT);
 CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);

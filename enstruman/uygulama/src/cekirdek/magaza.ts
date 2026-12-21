@@ -39,14 +39,16 @@ export function hazirla(anahtar: string | undefined | null, cihaz: string): Prom
   return hazir;
 }
 
-export type Planlar = { hoca_dk?: number; usta_dk?: number };
+export type Planlar = { hoca_dk?: number; usta_dk?: number; hoca_dk_dis?: number; usta_dk_dis?: number };
 export type PlanBilgi = { plan: "hoca" | "usta"; dkAy: number; yillik: boolean; sira: number };
 
 export function paketBilgi(p: Paket, planlar?: Planlar): PlanBilgi {
   const id = (p.product?.identifier || p.identifier || "").toLowerCase();
   const yillik = p.packageType === "ANNUAL" || id.includes("yillik") || p.product?.subscriptionPeriod === "P1Y";
   const usta = id.includes("usta");
-  const dkAy = (usta ? planlar?.usta_dk : planlar?.hoca_dk) || (usta ? 65 : 45);
+  // Dakika mağaza bölgesine göre: Türkiye mağazası TL ile satar (Hoca 45, Usta 65), diğerleri dış dakika (60, 150).
+  const tr = (p.product?.currencyCode || "").toUpperCase() === "TRY";
+  const dkAy = (usta ? (tr ? planlar?.usta_dk : planlar?.usta_dk_dis) : tr ? planlar?.hoca_dk : planlar?.hoca_dk_dis) || (usta ? (tr ? 65 : 150) : tr ? 45 : 60);
   return { plan: usta ? "usta" : "hoca", dkAy, yillik, sira: usta ? 2 : yillik ? 3 : 1 };
 }
 

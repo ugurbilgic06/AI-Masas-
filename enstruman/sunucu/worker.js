@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.2.1";
+const SURUM = "0.2.2";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -29,8 +29,12 @@ const VARSAYILAN = {
   ses: "", // boşsa modelin varsayılan sesi
   usd_tl: 51.3,
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
-  hoca_dk: 45, // Hoca aboneliği: abonelik ayı başına canlı hoca dakikası (fiyat kararı ayrıca)
-  usta_dk: 65, // Usta aboneliği
+  // Abonelik ayı başına canlı hoca dakikası, mağaza bölgesine göre (Mirac 21 Ara 17.11 UTC fiyat kararı):
+  // Türkiye (TL) mağazası 349,99 / 499,99 TL, yıllık 2.999,99 TL; dışarısı 12,99 / 19,99 $, yıllık 99,99 $.
+  hoca_dk: 45, // Hoca, Türkiye
+  usta_dk: 65, // Usta, Türkiye
+  hoca_dk_dis: 60, // Hoca, Türkiye dışı
+  usta_dk_dis: 150, // Usta, Türkiye dışı
   paket_urun: "enstruman_ek_10=600,enstruman_ek_30=1800", // ek dakika paketi (tüketilebilir ürün) = saniye
   paket_gun: 0, // ek paketin geçerlilik günü; 0 süresiz (Apple 3.1.1)
   urun_plan: "enstruman_hoca_aylik=hoca,enstruman_usta_aylik=usta,enstruman_hoca_yillik=hoca",
@@ -496,7 +500,7 @@ async function durum(req, env, url, ctx) {
   if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
-  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
+  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "");
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   return json({ ok: true, surum: SURUM, ...d });
 }
@@ -544,6 +548,27 @@ function ayBasi(bas, simdi, ileri = 0) {
   let k = (s.getUTCFullYear() - b.getUTCFullYear()) * 12 + s.getUTCMonth() - b.getUTCMonth();
   if (ekle(k) > simdi) k--;
   return ekle(Math.max(0, k) + ileri);
+}
+
+// Abonelik dakikası mağaza bölgesine göre: Türkiye (TL) mağazası "tr", diğerleri "dis". Kaynak, RevenueCat bildiriminin
+// para birimi ve mağaza ülkesi (sunucu satın almayı RevenueCat'ten doğruladıktan sonra odeme tablosuna yazar). Bildirim
+// henüz gelmediyse isteğin geldiği ülke, o da bilinmiyorsa Türkiye sayılır.
+async function bolgeBul(env, cihaz, ulke) {
+  const s = await env.DB.prepare("SELECT para, ham FROM odeme WHERE cihaz = ? AND para IS NOT NULL ORDER BY zaman DESC LIMIT 1").bind(cihaz).first().catch(() => null);
+  if (s) {
+    let kod = null;
+    try {
+      kod = JSON.parse(s.ham || "{}").country_code || null;
+    } catch {}
+    return s.para === "TRY" || kod === "TR" ? "tr" : "dis";
+  }
+  const u = String(ulke || "").toUpperCase();
+  if (/^[A-Z]{2}$/.test(u) && u !== "XX" && u !== "T1") return u === "TR" ? "tr" : "dis";
+  return "tr";
+}
+function planDakika(a, plan, bolge) {
+  const dis = bolge === "dis";
+  return +(plan === "usta" ? (dis ? a.usta_dk_dis : a.usta_dk) : dis ? a.hoca_dk_dis : a.hoca_dk) || 0;
 }
 
 async function rcMusteri(ayar, cihaz) {
@@ -722,6 +747,7 @@ async function canliBaglan(req, env, url) {
   const id = env.OTURUM.newUniqueId();
   const u = new URL(req.url);
   u.searchParams.set("_ip", await ipKimligi(req, env));
+  u.searchParams.set("_ulke", String((req.cf && req.cf.country) || "").slice(0, 2));
   u.searchParams.set("_id", id.toString());
   return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
 }
@@ -797,14 +823,14 @@ export class Merkez extends DurableObject {
       kullanim: d.usage, gunluk: d.usage_daily, baglanti: await this.ctx.storage.get("or_baglanti"),
     };
   }
-  async cihazDurumu(cihaz) {
+  async cihazDurumu(cihaz, ulke = "") {
     const a = await this.ayarlar();
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
     const simdi = Date.now();
     const pk = await paketBakiye(this.env, cihaz, simdi);
     const paketler = a.satis_acik ? Object.fromEntries([...paketHaritasi(a)].map(([u, sn]) => [u, Math.round(sn / 60)])) : null;
     const ortak = {
-      satis: !!a.satis_acik, planlar: { hoca_dk: a.hoca_dk, usta_dk: a.usta_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
+      satis: !!a.satis_acik, planlar: { hoca_dk: a.hoca_dk, usta_dk: a.usta_dk, hoca_dk_dis: a.hoca_dk_dis, usta_dk_dis: a.usta_dk_dis }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
       paket_sn: pk.sn, paket_bitis: pk.bitis, paketler, paket_gun: +a.paket_gun || 0,
     };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
@@ -815,9 +841,10 @@ export class Merkez extends DurableObject {
         sn0 = c.kullanilan_sn || 0;
         await this.env.DB.prepare("UPDATE cihaz SET donem_bas = ?, donem_sn0 = ? WHERE id = ?").bind(bas, sn0, cihaz).run();
       }
-      const hak = (c.plan === "usta" ? a.usta_dk : a.hoca_dk) * 60;
+      const bolge = await bolgeBul(this.env, cihaz, ulke);
+      const hak = planDakika(a, c.plan, bolge) * 60;
       const taban = Math.max(0, hak - Math.max(0, (c.kullanilan_sn || 0) - sn0));
-      return { kalan_sn: taban + pk.sn, taban_kalan_sn: taban, hak_sn: hak, donem: "abonelik", plan: c.plan, plan_bitis: c.plan_bitis, yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1), ...(await this.servisDurumu(a, g)), ...ortak };
+      return { kalan_sn: taban + pk.sn, taban_kalan_sn: taban, hak_sn: hak, donem: "abonelik", plan: c.plan, bolge, plan_bitis: c.plan_bitis, yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1), ...(await this.servisDurumu(a, g)), ...ortak };
     }
     let kullanilan = (c && c.kullanilan_sn) || 0;
     if (a.ucretsiz_donem === "ay" || a.ucretsiz_donem === "gun") {
@@ -839,13 +866,13 @@ export class Merkez extends DurableObject {
     if (((g && g.sn) || 0) >= a.gunluk_tavan_sn) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
-  async oturumBasla(cihaz, ip, oturum) {
+  async oturumBasla(cihaz, ip, oturum, ulke = "") {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
     const eski = this.aktif.get(cihaz);
     if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000 && Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
-    const d = await this.cihazDurumu(cihaz);
+    const d = await this.cihazDurumu(cihaz, ulke);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const g = await this.env.DB.prepare("SELECT sn FROM gunluk WHERE gun = ?").bind(gun()).first();
     if (((g && g.sn) || 0) >= a.gunluk_tavan_sn) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
@@ -883,6 +910,7 @@ export class Oturum extends DurableObject {
     this.baslat(sunucu, {
       cihaz,
       ip: q.get("_ip") || "",
+      ulke: (q.get("_ulke") || "").slice(0, 2),
       id: q.get("_id") || "",
       enstruman: (q.get("enstruman") || "").slice(0, 40),
       ders: (q.get("ders") || "").slice(0, 60),
@@ -968,7 +996,7 @@ export class Oturum extends DurableObject {
       }
     };
 
-    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id);
+    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.ulke);
     if (!izin.ok) {
       gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
@@ -1804,7 +1832,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
