@@ -19,6 +19,8 @@
   import { rehberBul } from "../okuma/rehberler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import HaritaCarki from "../tasarim/bilesenler/HaritaCarki.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { haritaPaylasimi } from "../paylasim/icerik";
 
   type Bolum = "bati" | "vedik" | "cin" | "diger";
   const BOLUMLER: { id: Bolum; ad: string }[] = [
@@ -68,6 +70,20 @@
   });
 
   const acilar = $derived(k ? k.harita.acilar.slice(0, 12) : []);
+
+  // Paylaşım: büyük üçlü, yaşam yolu ve Çin burcu (doğum tarihi, saati ve yeri karta yazılmaz).
+  function kartHazirla() {
+    if (!k) return Promise.resolve(null);
+    const u = buyukUclu(k);
+    return haritaPaylasimi({
+      gunes: isaretAdi(u.gunes),
+      ay: isaretAdi(u.ay),
+      yukselen: u.yukselen ? isaretAdi(u.yukselen) : null,
+      yasamYolu: k.sayilar.yasamYolu,
+      yasamAnlami: sayiAnlami(k.sayilar.yasamYolu),
+      cin: t("Chinese zodiac: {0}", t(bas(k.cin.sutun.hayvan))),
+    });
+  }
 
   // Vedik: daşa zaman çizelgesi (doğumdan sonraki dokuz büyük dönem).
   const dasaListesi = $derived(k ? dasalar(k.an, yildizsal(k.harita.cisimler.moon.boylam, k.an), 9) : []);
@@ -367,6 +383,8 @@
           </ul>
         </section>
       {/if}
+
+      {#key dogumYazisi}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your chart")} />{/key}
 
       <section class="bolum">
         <button class="cagri yuzey vurgu-cagri" onclick={() => hazirlikAc("harita")}>

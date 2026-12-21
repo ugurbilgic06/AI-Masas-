@@ -591,7 +591,7 @@
   },
   {
    "k": "Changing to {0}. {1}",
-   "n": "{0} = ag.donusen.no; {1} = t(ag.donusen.ad) · ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "{0} = ag.donusen.no; {1} = t(ag.donusen.ad) · ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte, paylasim/icerik.ts"
   },
   {
    "k": "Chart",
@@ -634,6 +634,10 @@
    "n": "{0} = k.cin.yil · ekran: ekranlar/Harita.svelte"
   },
   {
+   "k": "Chinese zodiac: {0}",
+   "n": "{0} = t(bas(k.cin.sutun.hayvan)) · ekran: ekranlar/Harita.svelte"
+  },
+  {
    "k": "Chinese zodiac: {0} and {1}",
    "n": "{0} = t(bas(ben.cin.sutun.hayvan)); {1} = t(bas(o.cin.sutun.hayvan)) · ekran: ekranlar/Uyum.svelte"
   },
@@ -660,6 +664,10 @@
   {
    "k": "Choose your plan",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Choose {0} in the share menu.",
+   "n": "{0} = ad · ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "Chuwen · Monkey",
@@ -719,7 +727,7 @@
   },
   {
    "k": "Compatibility",
-   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Uyum.svelte, paylasim/icerik.ts"
   },
   {
    "k": "Confident, ambitious and lucky.",
@@ -766,6 +774,10 @@
    "n": "{0} = sonZaman(k.son) · ekran: ekranlar/Kayit.svelte"
   },
   {
+   "k": "Copied. Paste it anywhere you like.",
+   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
+  },
+  {
    "k": "Corn",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -782,12 +794,20 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Couldn't prepare the image. Please try again.",
+   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
+  },
+  {
    "k": "Couldn't restore purchases. Please try again in a moment.",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Couldn't send it. You can write to support@vardan.systems.",
    "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Couldn't share. Please try again.",
+   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "Couldn't share. Try again?",
@@ -1134,6 +1154,10 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "For entertainment and self-reflection.",
+   "n": "ekran: paylasim/kart.ts"
+  },
+  {
    "k": "For entertainment and self-reflection. Your guide is an AI and can be wrong.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -1180,10 +1204,6 @@
   {
    "k": "From Turkish, Greek, Armenian and Arab coffee traditions",
    "n": "ekran: okuma/turler.ts"
-  },
-  {
-   "k": "From my Mantia journal",
-   "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
    "k": "From the 260-day Tzolk'in calendar.",
@@ -1446,6 +1466,10 @@
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
+   "k": "Image saved. Share it from your photos.",
+   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
+  },
+  {
    "k": "Imagination and connection.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -1652,6 +1676,10 @@
   {
    "k": "Life Path",
    "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "Life Path {0}",
+   "n": "{0} = o.yasamYolu · ekran: paylasim/icerik.ts"
   },
   {
    "k": "Life Paths {0} and {1}",
@@ -1871,7 +1899,7 @@
   },
   {
    "k": "Me",
-   "n": "ekran: ekranlar/Gokyuzu.svelte"
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Men · Eagle",
@@ -1971,7 +1999,7 @@
   },
   {
    "k": "More",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Harita.svelte, tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "Morning reading reminder",
@@ -1992,6 +2020,22 @@
   {
    "k": "Mutable",
    "n": "sabit değer · ekran: icerik/adlar.ts"
+  },
+  {
+   "k": "My birth chart",
+   "n": "ekran: paylasim/icerik.ts"
+  },
+  {
+   "k": "My birth chart on Mantia.",
+   "n": "ekran: paylasim/icerik.ts"
+  },
+  {
+   "k": "My daily reading",
+   "n": "ekran: paylasim/icerik.ts"
+  },
+  {
+   "k": "My daily reading on Mantia.",
+   "n": "ekran: paylasim/icerik.ts"
   },
   {
    "k": "N",
@@ -2194,6 +2238,10 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "Our compatibility on Mantia.",
+   "n": "ekran: paylasim/icerik.ts"
+  },
+  {
    "k": "Ox",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -2228,10 +2276,6 @@
   {
    "k": "Paused",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Paylaş",
-   "n": "ekran: cekirdek/platform.ts"
   },
   {
    "k": "Payment is charged to your {0} account when you confirm the purchase. Minute packs are a one-time purchase, not a subscription, and they never expire.",
@@ -2370,10 +2414,6 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
-   "k": "Preparing…",
-   "n": "ekran: ekranlar/Gokyuzu.svelte"
-  },
-  {
    "k": "Present",
    "n": "ekran: tasarim/bilesenler/TarotKarti.svelte"
   },
@@ -2434,8 +2474,12 @@
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
   },
   {
-   "k": "Read with Mantia · for reflection, not prediction",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "k": "Read live with my AI guide on Mantia.",
+   "n": "ekran: paylasim/icerik.ts"
+  },
+  {
+   "k": "Read live with your AI guide",
+   "n": "ekran: paylasim/kart.ts"
   },
   {
    "k": "Reading ended.",
@@ -2707,15 +2751,31 @@
   },
   {
    "k": "Share",
-   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "ekran: cekirdek/platform.ts, ekranlar/Gokyuzu.svelte, tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
-   "k": "Share as image",
-   "n": "ekran: ekranlar/Gokyuzu.svelte"
+   "k": "Share today's reading",
+   "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
    "k": "Share what you've learned, and say thank you.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
+   "k": "Share your chart",
+   "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "Share your match",
+   "n": "ekran: ekranlar/Uyum.svelte"
+  },
+  {
+   "k": "Share your reading",
+   "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "Share your star map",
+   "n": "ekran: ekranlar/Gokyuzu.svelte"
   },
   {
    "k": "Short notes from your recent readings go to your guide during a reading. They stay in your journal on this phone.",
@@ -3388,6 +3448,10 @@
   {
    "k": "The sky the night you were born",
    "n": "ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "The sky the night {0} was born, from Mantia.",
+   "n": "{0} = kim?.ad ?? \"\" · ekran: ekranlar/Gokyuzu.svelte"
   },
   {
    "k": "The sky this month",
@@ -4431,7 +4495,7 @@
   },
   {
    "k": "reversed",
-   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte, okuma/motor.svelte.ts"
+   "n": "ekran: ekranlar/Defter.svelte, okuma/motor.svelte.ts, paylasim/icerik.ts"
   },
   {
    "k": "self and appearance",
@@ -4527,7 +4591,15 @@
   },
   {
    "k": "{0} Moon",
-   "n": "{0} = t(bas(e.ad === \"hunters\" ? \"hunter's\" :  · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = t(bas(e.ad === \"hunters\" ? \"hunter's\" :  | {0} = o.ay · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
+  },
+  {
+   "k": "{0} Rising",
+   "n": "{0} = o.yukselen · ekran: paylasim/icerik.ts"
+  },
+  {
+   "k": "{0} Sun",
+   "n": "{0} = o.gunes · ekran: paylasim/icerik.ts"
   },
   {
    "k": "{0} a month, billed yearly",
@@ -4588,6 +4660,10 @@
   {
    "k": "{0} is waiting and your minutes are paused. {0} comes back when the timer ends, or just speak.",
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} isn't installed on this phone. Tap More to share another way.",
+   "n": "{0} = ad · ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "{0} live minutes a month",
@@ -4675,7 +4751,7 @@
   },
   {
    "k": "{0} today",
-   "n": "{0} = isaretAdi(isaret) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = isaretAdi(isaret) | {0} = o.isaretAd · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
   },
   {
    "k": "{0} turns direct",
@@ -4695,7 +4771,7 @@
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "{0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte, paylasim/icerik.ts"
   },
   {
    "k": "{0} · {1} min",
@@ -4724,6 +4800,10 @@
   {
    "k": "{0}, {1} left. Tap to cancel",
    "n": "{0} = z.etiket; {1} = sure(sn) · ekran: tasarim/bilesenler/Zamanlayicilar.svelte"
+  },
+  {
+   "k": "{0}: {1}",
+   "n": "{0} = o.turAd; {1} = baslik | {0} = t(\"{0} today\", o.isaretAd); {1} = baslik | {0} = baslik; {1} = o.ton · ekran: paylasim/icerik.ts"
   }
  ]
 }

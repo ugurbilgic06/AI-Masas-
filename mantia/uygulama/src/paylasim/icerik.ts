@@ -1,0 +1,108 @@
+// Ekranların paylaşım içeriği: okuma (okuma sonu ve defter), günün yorumu, uyum ve doğum haritası. Her biri hikâye
+// kartını çizer ve kısa bir metin hazırlar (adres hedefePaylas'ta eklenir). Kişinin sorusu (niyet) karta yazılmaz:
+// okumanın kendisi paylaşılır, kişinin özel sorusu değil.
+
+import { t, yerel } from "../dil/dil";
+import { altigram, type Cizgi } from "../okuma/iching";
+import { kartAdi } from "../okuma/tarot";
+import { hikayeKarti, type KartIcerigi } from "./kart";
+import type { Paylasim } from "./paylas";
+
+const gunAy = (z: number) => new Date(z).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
+
+async function hazirla(icerik: KartIcerigi, ad: string, metin: string): Promise<Paylasim> {
+  // Kart çizilemezse (eski WebView, bellek) yalnız metin paylaşılır.
+  const gorsel = await hikayeKarti(icerik).catch(() => null);
+  return { gorsel, ad: `mantia-${ad}-${Date.now().toString(36)}.jpg`, metin };
+}
+
+export type OkumaOzu = {
+  /** Dosya adı için tür kimliği (kahve, tarot...). */
+  tur: string;
+  turAd: string;
+  zaman: number;
+  ozet?: string | null;
+  kartlar?: { kart: string; ters: boolean }[];
+  cizgiler?: number[];
+  semboller?: { ad: string }[];
+  /** Okumanın son karesi (data: adresi); yalnız kameralı okumalarda. */
+  foto?: string | null;
+};
+
+/** Okuma kartı: kartlar, altıgram ya da sembollerin adı başlıkta, rehberin özeti gövdede. */
+export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
+  const ag = o.cizgiler?.length === 6 ? altigram(o.cizgiler as Cizgi[]) : null;
+  const kartlar = (o.kartlar ?? []).map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : ""));
+  const semboller = (o.semboller ?? []).map((s) => s.ad.trim()).filter(Boolean);
+  let baslik = o.turAd;
+  let alt: string | undefined;
+  let etiketler: string[] = [];
+  if (kartlar.length) {
+    baslik = kartlar.join(" · ");
+    etiketler = semboller;
+  } else if (ag) {
+    baslik = `${ag.no}. ${t(ag.ad)}`;
+    if (ag.donusen) alt = t("Changing to {0}. {1}", ag.donusen.no, t(ag.donusen.ad));
+    etiketler = semboller;
+  } else if (semboller.length) {
+    baslik = semboller.slice(0, 3).join(" · ");
+    etiketler = semboller.slice(3);
+  }
+  const ilk = baslik === o.turAd ? o.turAd : t("{0}: {1}", o.turAd, baslik);
+  return hazirla(
+    {
+      ust: t("{0} · {1}", o.turAd, gunAy(o.zaman)),
+      baslik,
+      alt,
+      metin: o.ozet?.trim() || undefined,
+      etiketler,
+      // Altıgramda çizgiler fotoğraftan (paralar) daha çok şey söyler.
+      foto: ag ? null : o.foto,
+      cizgiler: ag ? o.cizgiler : undefined,
+    },
+    o.tur,
+    `${ilk}\n${t("Read live with my AI guide on Mantia.")}`,
+  );
+}
+
+/** Günün yorumu: burç ve tarih üstte, yorumun başlığı ve metni, Ay'ın evresi ve burcu etiketlerde. */
+export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: string; kisisel: boolean; evre: string; ay: string }): Promise<Paylasim> {
+  const baslik = o.baslik?.trim() || t("{0} today", o.isaretAd);
+  return hazirla(
+    {
+      ust: t("{0} · {1}", o.kisisel ? t("My daily reading") : o.isaretAd, gunAy(Date.now())),
+      baslik,
+      alt: o.kisisel ? o.isaretAd : undefined,
+      metin: o.metin,
+      etiketler: [o.evre, o.ay],
+    },
+    "today",
+    `${t("{0}: {1}", t("{0} today", o.isaretAd), baslik)}\n${t("My daily reading on Mantia.")}`,
+  );
+}
+
+/** Uyum kartı: iki ad, uyumun tonu, yorum (abonelerde uzun yorum) ve burç etiketleri. */
+export function uyumPaylasimi(o: { ben: string; o: string; ton: string; metin: string; etiketler: string[] }): Promise<Paylasim> {
+  const baslik = `${o.ben} & ${o.o}`;
+  return hazirla(
+    { ust: t("Compatibility"), baslik, alt: o.ton, metin: o.metin, etiketler: o.etiketler },
+    "compatibility",
+    `${t("{0}: {1}", baslik, o.ton)}\n${t("Our compatibility on Mantia.")}`,
+  );
+}
+
+/** Doğum haritası kartı: Güneş, Ay ve yükselen; yaşam yolu ve Çin burcu etiketlerde. */
+export function haritaPaylasimi(o: { gunes: string; ay: string; yukselen: string | null; yasamYolu: number; yasamAnlami: string; cin: string }): Promise<Paylasim> {
+  const uclu = [t("{0} Sun", o.gunes), t("{0} Moon", o.ay), ...(o.yukselen ? [t("{0} Rising", o.yukselen)] : [])];
+  return hazirla(
+    {
+      ust: t("My birth chart"),
+      baslik: uclu.join(" · "),
+      alt: t("Life Path {0}", o.yasamYolu),
+      metin: o.yasamAnlami,
+      etiketler: [o.cin],
+    },
+    "chart",
+    `${uclu.join(" · ")}\n${t("My birth chart on Mantia.")}`,
+  );
+}

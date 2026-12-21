@@ -10,6 +10,8 @@
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
   import { sayiAnlami } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { uyumPaylasimi } from "../paylasim/icerik";
 
   const ben = $derived(benimHaritam());
   const liste = $derived(kisiler());
@@ -87,6 +89,24 @@
       yorumKisi = secili?.id ?? "";
     }
   });
+  // Paylaşım: iki ad, uyumun tonu, yorum (varsa uzun yorum) ve burç, Ay ve yaşam yolu etiketleri.
+  function kartHazirla() {
+    if (!ben || !o || !secili) return Promise.resolve(null);
+    const a = buyukUclu(ben);
+    const b = buyukUclu(o);
+    return uyumPaylasimi({
+      ben: kayit.profil?.ad || t("Me"),
+      o: secili.ad,
+      ton: tonYazisi.baslik,
+      metin: yorum?.metin ?? tonYazisi.metin,
+      etiketler: [
+        t("Suns: {0} and {1}", isaretAdi(a.gunes), isaretAdi(b.gunes)),
+        t("Moons: {0} and {1}", isaretAdi(a.ay), isaretAdi(b.ay)),
+        t("Life Paths {0} and {1}", ben.sayilar.yasamYolu, o.sayilar.yasamYolu),
+      ],
+    });
+  }
+
   async function derinYorum() {
     if (!secili || yorumYukleniyor) return;
     yorumYukleniyor = true;
@@ -214,6 +234,7 @@
           </button>
         {/if}
       </section>
+      {#key `${secili.id}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your match")} />{/key}
       <p class="eglence-notu">{t("For reflection and fun. No chart decides a relationship; the two of you do.")}</p>
     {:else}
       <h1 class="h1 baslik">{t("Compatibility")}</h1>

@@ -12,6 +12,8 @@
   import { ayBurcuAnlami, cisimAdi, evreAdi, evreAnlami, geriAnlami, kisiselGunAnlami, melekAnlami, transitCumlesi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { gunlukPaylasimi } from "../paylasim/icerik";
 
   const simdi = new Date();
   const ay = ayDurumu(simdi);
@@ -96,6 +98,17 @@
   // Yerel yedek yorum: Ay evresi + Ay burcu + kişisel gün.
   const yedek = $derived([evreAnlami(ay.evre), ayBurcuAnlami(ay.isaret), dongu ? kisiselGunAnlami(dongu.gun) : ""].filter(Boolean).join(" "));
 
+  // Paylaşım: günün yorumu (yoksa telefondaki kısa yorum), burç, Ay'ın evresi ve burcu.
+  const kartHazirla = () =>
+    gunlukPaylasimi({
+      isaretAd: isaretAdi(isaret),
+      baslik: yorum?.baslik,
+      metin: yorum?.metin ?? yedek,
+      kisisel: !!yorum?.kisisel,
+      evre: evreAdi(ay.evre),
+      ay: t("Moon in {0}", isaretAdi(ay.isaret)),
+    });
+
   const evreYazi = (e: AnaEvre) =>
     e.tur === "full"
       ? e.ad
@@ -162,6 +175,10 @@
         {/if}
         {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
       </article>
+
+      {#if !yorumYukleniyor}
+        {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
+      {/if}
 
       {#if !yorum?.kisisel}
         {#if !k}

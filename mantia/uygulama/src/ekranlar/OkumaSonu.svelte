@@ -1,17 +1,18 @@
 <script lang="ts">
   // Okuma sonu: rehberin özeti, bulunan semboller, kartlar ya da altıgram; deftere not; süre bittiyse plan teklifi.
   import { t } from "../dil/dil";
-  import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, metniPaylas, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
   import { saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import type { Sonuc } from "../okuma/motor.svelte";
   import { rehberBul } from "../okuma/rehberler";
   import { kayit } from "../cekirdek/uygulama.svelte";
   import { altigram, altigramSimgesi } from "../okuma/iching";
-  import { kartAdiEn } from "../okuma/tarot";
+  import { okumaPaylasimi } from "../paylasim/icerik";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
 
   const s = okuma.sonuc as Sonuc;
   const tur = ui.tur;
@@ -62,15 +63,20 @@
     notKaydedildi = true;
   }
 
-  function paylasMetni() {
-    const parcalar = [tur ? tur.ad() : "Mantia"];
-    if (s.kartlar.length) parcalar.push(s.kartlar.map((k) => kartAdiEn(k.kart) + (k.ters ? " (reversed)" : "")).join(" · "));
-    if (ag) parcalar.push(`${ag.no}. ${ag.ad}`);
-    if (s.semboller.length) parcalar.push(s.semboller.map((x) => x.ad).join(", "));
-    if (s.ozet) parcalar.push(s.ozet);
-    parcalar.push(t("Read with Mantia · for reflection, not prediction"));
-    return parcalar.join("\n\n");
-  }
+  // Paylaşım: rehberin özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın son karesi.
+  const paylasilir = !engel && !!(s.ozet || s.sonNot || s.kartlar.length || s.semboller.length || ag);
+  const bitisAni = Date.now();
+  const kartHazirla = () =>
+    okumaPaylasimi({
+      tur: tur?.id ?? "reading",
+      turAd: tur ? tur.ad() : "Mantia",
+      zaman: bitisAni,
+      ozet: s.ozet ?? s.sonNot,
+      kartlar: s.kartlar,
+      cizgiler: s.cizgiler,
+      semboller: s.semboller,
+      foto: tur?.kamera ? s.kare : null,
+    });
 </script>
 
 <div class="ekran son">
@@ -78,9 +84,6 @@
     <button class="ikon-dugme" onclick={() => git("oku")} aria-label={t("Back to readings")}><Simge ad="kapat" /></button>
     <span class="sag">
       <span class="etiket">{tur ? t("{0} · {1}", tur.ad(), saatYazi) : saatYazi}</span>
-      {#if !engel && (s.ozet || s.kartlar.length || s.semboller.length || ag)}
-        <button class="ikon-dugme" onclick={() => metniPaylas(paylasMetni())} aria-label={t("Share")}><Simge ad="paylas" /></button>
-      {/if}
     </span>
   </header>
 
@@ -135,6 +138,10 @@
           {/each}
         </ul>
       </section>
+    {/if}
+
+    {#if paylasilir}
+      <PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your reading")} />
     {/if}
 
     {#if teklif}

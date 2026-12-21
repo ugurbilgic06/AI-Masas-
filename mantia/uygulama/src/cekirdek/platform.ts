@@ -1,7 +1,7 @@
 // Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması, dış bağlantı,
 // görsel ve metin paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
-import { eklenti } from "./ortam";
+import { eklenti, PLATFORM } from "./ortam";
 
 import { t } from "../dil/dil";
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
@@ -100,7 +100,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: metin, files: [uri], dialogTitle: t("Paylaş") });
+      await sh.share({ text: metin, files: [uri], dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -126,12 +126,39 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   return "indirildi";
 }
 
+type Hedefli = { paylas(o: { paket: string; metin?: string; dosya?: string; tur?: string }): Promise<unknown> };
+
+/**
+ * Android: görseli ve metni paylaşım menüsü açmadan doğrudan bir uygulamaya gönderir (MainActivity'deki HedefliPaylasim).
+ * Paketlerden ilk yüklü olan açılır; hiçbiri yoksa ya da iPhone ve tarayıcıda "yok" döner.
+ */
+export async function uygulamayaPaylas(paketler: string[], metin: string, gorsel: Blob | null, ad: string): Promise<"paylasildi" | "yok" | "olmadi"> {
+  const he = PLATFORM === "android" ? eklenti<Hedefli>("HedefliPaylasim") : undefined;
+  const fs = eklenti<Dosyalar>("Filesystem");
+  if (!he || (gorsel && !fs)) return "yok";
+  let dosya: string | undefined;
+  try {
+    if (gorsel && fs) dosya = (await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" })).uri;
+  } catch {
+    return "olmadi";
+  }
+  for (const paket of paketler) {
+    try {
+      await he.paylas({ paket, metin, ...(dosya ? { dosya, tur: gorsel?.type || "image/jpeg" } : {}) });
+      return "paylasildi";
+    } catch (e) {
+      if (!/yok/i.test(String((e as { message?: string })?.message ?? e))) return "olmadi";
+    }
+  }
+  return "yok";
+}
+
 /** Metni paylaşım menüsüyle paylaşır (davet kodu). Menü yoksa panoya kopyalar. */
 export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopyalandi"> {
   const sh = eklenti<Paylasim>("Share");
   if (sh) {
     try {
-      await sh.share({ text: metin, dialogTitle: t("Paylaş") });
+      await sh.share({ text: metin, dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";

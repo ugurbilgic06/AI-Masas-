@@ -12,6 +12,8 @@
   import { etiketAdaylari, etiketleriYerlestir, type EtiketOlcusu } from "../gok/etiketler";
   import { cisimAdi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import type { Paylasim } from "../paylasim/paylas";
 
   type Secenek = { id: string; ad: string; dogum: Dogum };
   const secenekler = $derived<Secenek[]>([
@@ -163,12 +165,20 @@
     return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
   }
 
+  const posterMetni = () => (secili === "ben" ? t("The sky the night I was born, from Mantia.") : t("The sky the night {0} was born, from Mantia.", kim?.ad ?? ""));
+
+  /** Paylaşım düğmeleri için poster (çizilemezse yalnız metin). */
+  async function posterHazirla(): Promise<Paylasim | null> {
+    if (!gok) return null;
+    return { gorsel: await posterCiz(gok), ad: "mantia-star-map.png", metin: posterMetni() };
+  }
+
   async function paylas() {
     if (!gok || paylasiliyor) return;
     paylasiliyor = true;
     try {
       const b = await posterCiz(gok);
-      if (b) await kartPaylas(b, "mantia-star-map.png", t("The sky the night I was born, from Mantia."));
+      if (b) await kartPaylas(b, "mantia-star-map.png", posterMetni());
     } finally {
       paylasiliyor = false;
     }
@@ -254,9 +264,9 @@
         <button class={["cip", { sec: cizgiler }]} aria-pressed={cizgiler} onclick={() => (cizgiler = !cizgiler)}>{t("Constellation lines")}</button>
         <button class={["cip", { sec: adlar }]} aria-pressed={adlar} onclick={() => (adlar = !adlar)}>{t("Names")}</button>
       </div>
-      <button class="dugme paylas" onclick={paylas} disabled={!gok || paylasiliyor}>
-        <Simge ad="paylas" boyut={19} />{paylasiliyor ? t("Preparing…") : t("Share as image")}
-      </button>
+      {#if gok}
+        {#key `${secili}:${cizgiler}:${adlar}`}<PaylasimSatiri hazirla={posterHazirla} baslik={t("Share your star map")} />{/key}
+      {/if}
       <p class="kaynak">{t("Looking straight up: north at the top, east on the left. Star data: Hipparcos via d3-celestial (BSD-3-Clause).")}</p>
     {/if}
   </div>
@@ -274,6 +284,7 @@
   --odak: var(--gok-altin);
   --pasif: var(--gok-yuzey);
   --pasif-yazi: var(--gok-soluk);
+  --marka-siyah-sinir: var(--gok-cizgi);
 }
 
 .icerik {
@@ -438,10 +449,6 @@ figcaption .h2 {
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.375rem;
-}
-
-.paylas {
-  margin-top: 1.125rem;
 }
 
 .kaynak {

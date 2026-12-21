@@ -2,15 +2,16 @@
   // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti, kartlar, altıgram, semboller ve kişinin notu.
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
   import { t, yerel } from "../dil/dil";
-  import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, metniPaylas, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { kareAl, type OkumaTuru } from "../cekirdek/depo";
   import { saatDakika, sonZaman } from "../cekirdek/yardimci";
   import { turBul } from "../okuma/turler";
-  import { kartAdi } from "../okuma/tarot";
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
+  import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { okumaPaylasimi } from "../paylasim/icerik";
 
   const k = $derived(defter().find((x) => x.id === ui.kayitId) ?? null);
   const foto = $derived(k?.foto ? kareAl(k.id) : null);
@@ -51,16 +52,20 @@
     geri();
   }
 
-  function paylas() {
-    if (!k) return;
-    const satirlar = [`${baslik} · ${new Date(k.zaman).toLocaleDateString(yerel(), { day: "numeric", month: "long" })}`];
-    if (k.niyet) satirlar.push(`“${k.niyet}”`);
-    if (k.kartlar?.length) satirlar.push(k.kartlar.map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : "")).join(" · "));
-    if (ag) satirlar.push(`${altigramSimgesi(ag.no)} ${ag.no}. ${t(ag.ad)}`);
-    if (k.ozet) satirlar.push(k.ozet);
-    if (k.semboller?.length) satirlar.push(k.semboller.map((s) => s.ad).join(" · "));
-    satirlar.push(t("From my Mantia journal"));
-    void metniPaylas(satirlar.join("\n\n"));
+  // Paylaşım kartı: okumanın özü (kartlar, altıgram, semboller, özet, son kare). Kişinin kendi notları paylaşılmaz.
+  const paylasilir = $derived(!!k && k.tur !== "not" && !!(k.ozet || k.kartlar?.length || k.semboller?.length || ag));
+  function kartHazirla() {
+    if (!k) return Promise.resolve(null);
+    return okumaPaylasimi({
+      tur: k.tur,
+      turAd: baslik,
+      zaman: k.zaman,
+      ozet: k.ozet,
+      kartlar: k.kartlar,
+      cizgiler: k.cizgiler,
+      semboller: k.semboller,
+      foto,
+    });
   }
 </script>
 
@@ -68,7 +73,7 @@
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={() => (notuKaydet(), geri())}><Simge ad="geri" /></button>
     <span class="ust-baslik">{baslik}</span>
-    {#if k}<button class="ikon-dugme" aria-label={t("Share")} onclick={paylas}><Simge ad="paylas" /></button>{/if}
+    <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
   <div class="icerik">
@@ -118,6 +123,10 @@
             {/each}
           </ul>
         </section>
+      {/if}
+
+      {#if paylasilir}
+        {#key k.id}<PaylasimSatiri hazirla={kartHazirla} />{/key}
       {/if}
 
       {#if k.tur !== "not"}

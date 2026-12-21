@@ -47,6 +47,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Paylaşım düğmeleri: görseli doğrudan WhatsApp, Instagram, TikTok, Facebook ya da X'e gönderir.
+        registerPlugin(HedefliPaylasim.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Canlı derste eller iş başındayken ekran kararmasın.

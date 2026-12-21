@@ -154,6 +154,14 @@
   --tarot-golge: 0 4px 10px rgb(4 9 21 / 16%),
     inset 0 0 0 1px rgb(235 204 148 / 65%);
 
+  /* Paylaşım düğmeleri: markaların kendi renkleri (iki görünümde aynı), simge beyaz. */
+  --whatsapp: #25d366;
+  --facebook: #0866ff;
+  --instagram: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  --marka-siyah: #000000;
+  --marka-siyah-sinir: #000000;
+  --marka-glif: #ffffff;
+
   --baslik: 'Fraunces Variable', Georgia, serif;
   --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: var(--govde);
@@ -170,6 +178,7 @@
 }
 
 :root[data-gorunum="koyu"] {
+  --marka-siyah-sinir: #5d6479;
   color-scheme: dark;
 
   --kagit: #101421;
