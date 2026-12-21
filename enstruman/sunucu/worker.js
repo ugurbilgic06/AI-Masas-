@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.0";
+const SURUM = "0.3.1";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -129,6 +129,57 @@ function temizMetin(x, n) {
     .replace(/\n{2,}/g, "\n")
     .trim()
     .slice(0, n);
+}
+
+// ---------- hocanın sözü: sahne notu ve yazıyla yazılmış araç çağrısı ----------
+// Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...).
+// Bunlar öğrencinin ekranına ve konuşma geçmişine (yenilemede modelin kendini taklit etmesine) gitmesin.
+const ARAC_ADI = /\b(ornek_cal|birlikte_cal|adimi_tamamla|ekrana_yaz|yakin_cekim_iste|metronom|hatirla)\b/;
+const SAHNE = /çağır|araç|arac[ıi]|\btool|function|invoke|sessizce|silently|\bcalls?\b|\bcalling\b/i;
+/** Hocanın konuşma metnini ekran ve geçmiş için temizler. Akışta (son=false) kapanmamış yapı tutulur; yanıt bitince atılır. */
+function konusmaTemizle(t, son = false) {
+  let x = String(t || "")
+    .replace(/<(invoke_call|tool_call|function_call|invoke|tool_code|function_calls)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\{[^{}]*"[^"{}]+"\s*:[^{}]*\}/g, " ")
+    .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) ? " " : m))
+    .replace(/<\/?[A-Za-z_][^<>\n]{0,200}>/g, " ")
+    .replace(/\b(ornek_cal|birlikte_cal|adimi_tamamla|ekrana_yaz|yakin_cekim_iste)\b/g, " ");
+  const acik = x.search(/<[A-Za-z_/][^<>]*$|<$|`+[^`]*$|\{[^{}]*$|\*?\([^()\n]*$|\*$/);
+  if (acik >= 0) {
+    const kuyruk = x.slice(acik);
+    // Yanıt bitti: kapanmamış parantez sahne notu değilse metne döner; etiket, kod, JSON ve tek yıldız atılır.
+    x = x.slice(0, acik) + (son && /^\*?\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
+  }
+  return x.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+}
+/** Model çalma aracını işlev çağrısı yerine yazıyla "çağırdıysa" hangi araç olduğunu bulur (yoksa null). */
+function yaziliArac(t) {
+  t = String(t || "");
+  if (!t) return null;
+  let ad = null;
+  const m = t.match(/\b(ornek_cal|birlikte_cal)\b/) || t.match(/<[^<>]*>\s*(dinle)\s*<|"(dinle)"|tool_name\W{0,4}(dinle)\b/i);
+  if (m) ad = m[1] || m[2] || m[3];
+  if (!ad) {
+    // Sahne notu ("aracı çağırır"): hangi araç olduğu hemen önceki sözden çıkar.
+    const notlar = t.match(/\(([^()\n]{0,160})\)/g) || [];
+    const n = notlar.find((p) => SAHNE.test(p));
+    if (!n) return null;
+    const once = t.slice(Math.max(0, t.indexOf(n) - 200), t.indexOf(n)).toLocaleLowerCase("tr");
+    if (/birlikte|together/.test(once)) ad = "birlikte_cal";
+    else if (/tek başına|sıra sende|şimdi sen|your turn|on your own|by yourself/.test(once)) ad = "dinle";
+    else if (/önce ben|ben çal|izle|takip et|watch|let me play|i'll play|listen first/.test(once)) ad = "ornek_cal";
+    else return null;
+  }
+  let arg = {};
+  const j = t.match(/\{[^{}]*\}/);
+  if (j) {
+    try {
+      const a = JSON.parse(j[0]);
+      if (a && typeof a === "object" && !Array.isArray(a)) arg = a;
+    } catch {}
+  }
+  return { ad: ad.toLowerCase(), arg };
 }
 
 // ---------- içerik: enstrümanlar ve dersler (daldaki web/ klasöründen) ----------
@@ -526,9 +577,9 @@ function talimat(ders, enst, adim, devam, ek = {}) {
 
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
-- Çalma bitince telefon "(Telefon raporu)" ile başlayan bir ölçüm gönderir. Nota, perde, akor, akort, tempo ve zamanlama hakkındaki her yorumun YALNIZ bu rapora dayanmalı. Raporda olmayan bir hatayı ya da başarıyı uydurma; duymuş gibi konuşma ("güzel duyuldu" deme), "telefonun ölçümüne göre" ya da "rapora göre" de.
+- Çalma bitince telefonun ölçümü "(Telefon raporu)" ile başlar; dinle aracının sonucu olarak ya da ayrı bir mesaj olarak gelir. Nota, perde, akor, akort, tempo ve zamanlama hakkındaki her yorumun YALNIZ bu rapora dayanmalı. Raporda olmayan bir hatayı ya da başarıyı uydurma; duymuş gibi konuşma ("güzel duyuldu" deme), "telefonun ölçümüne göre" ya da "rapora göre" de.
 - Raporu parça parça oku ve her notayı, teli ya da akoru rapordaki adıyla eşle. Yalnız "doğru" yazanları öv; "pes", "tiz", "eksik", "boğuk", "geç", "erken" ya da "bulunamadı" yazanları adıyla söyleyip nasıl düzeleceğini anlat. Hangi parçanın neyi söylediğinden emin değilsen raporun cümlesini olduğu gibi aktar.
-- "Duydum", "duyduk", "duymakta zorlandım", "ben dinleyeyim" deme; "telefon dinlesin", "telefon ölçtü", "rapora göre" ya da "telefonun ölçümüne göre" de.
+- "Duydum", "duyduk", "seni duyuyorum", "duymakta zorlandım", "ben dinleyeyim" deme; "telefon dinlesin", "telefon ölçtü", "rapora göre" ya da "telefonun ölçümüne göre" de.
 - Rapor "ses algılanmadı" ya da "çok az nota" derse öğrenciden telefona yaklaşmasını, ortamı sessizleştirmesini ya da biraz daha güçlü çalmasını iste.
 - Örneği yalnız ornek_cal çalar. Onu çağırmadan "dinle", "duydun mu" deme; çağırdıysan sonucu gelene kadar sus. Sonuç "calinamadi" derse çalınmış gibi davranma.
 - Birlikte çalarken telefon ölçmez: o tur için nota, perde ya da zamanlama yorumu yapma.
@@ -536,6 +587,7 @@ Duyma sınırın (en önemli kural):
 
 Gözlerin:
 - Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
+- "Kameradan izliyorum", "elini takip ediyorum" gibi sözleri yalnız son karelerde elini gerçekten görüyorsan söyle.
 - El, parmak, başparmak ya da bilek karede yoksa ya da seçilmiyorsa onları görmüş gibi konuşma; ne övgü ne düzeltme. "Elini göremiyorum" de ve yakin_cekim_iste ile göstermesini iste.
 - İki istekten sonra hâlâ göremiyorsan "Bunu görüntüden doğrulayamıyorum" de; öğrenci hazır olduğunu söylerse ya da hazır mısın sorusuna evet derse adımı tamamla. Görmediğin bir şeyi doğru sayıp geçme.
 - Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.
@@ -544,7 +596,7 @@ Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştı
 1) Anlat: alıştırmayı en çok iki kısa cümleyle anlat (ne çalacağız, el ya da parmak nerede).
 2) Göster: "Önce ben çalayım, ekrandan izle" de ve ornek_cal aracını çağır. Uygulama doğrusunu çalar, ekranda imleç notaları ya da vuruşları tek tek gösterir. Çalma bitene kadar sus; sonucu gelince devam et.
 3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar; bu sırada kamerada eline bak. Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle.
-4) Sen çal: "Şimdi tek başına" de ve dinle aracını çağır; çağırdıktan sonra sus ve raporu bekle.
+4) Sen çal: "Şimdi tek başına" de ve dinle aracını çağır, sonra sus: uygulama sayar, öğrenci çalar, telefonun ölçümü aracın sonucu olarak gelir. Bu arada "başla", "seni dinliyorum" gibi bir şey söyleme.
 5) Düzelt: rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Zorlanılan yeri gerekirse yeniden göster ya da yavaş tempoda birlikte çalın, sonra yeniden dinle.
 6) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu da aynı düzenle anlat ve göster.
 7) Üç denemede olmazsa alıştırmayı küçük parçaya böl (araçlara yalnız o parçanın notalarını ya da desenini ver) ya da tempoyu düşür. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
@@ -554,7 +606,7 @@ Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştı
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
 - ${notaDili}
-- Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme ya da yazma. Akor adı, parmak numarası, tempo gibi şeyleri ekrana_yaz ile de göster.
+- Araçları yalnız işlev çağrısıyla kullan. Söylediğin her söz öğrencinin kulağına ve ekranına gider: araç adı, parametre, parantez içinde sahne notu ("aracı çağırır" gibi), açılı ayraç, XML ya da JSON asla söyleme ve yazma; yazıyla yazılan çağrı hiçbir şey çaldırmaz. Akor adı, parmak numarası, tempo gibi şeyleri ekrana_yaz ile göster.
 - Öğrencinin seviyesi: ${seviye}. ${seviye === "Çırak" ? "Yeni başlıyor: sabırlı ol, her başarıyı kısa ve içten öv." : seviye === "Kalfa" ? "Temeli var: daha az açıklama, daha çok pratik." : "İleri seviye: ince ayrıntılara (ton, dinamik, ifade) odaklan."}
 - Sağlık: başlangıçta parmak uçlarında hafif sızı normaldir; keskin ağrı, uyuşma ya da bilek ağrısında hemen durdur ve dinlenmeyi öner. Uzun çalışmada kısa molalar öner. Tıbbi, hukuki ya da mali tavsiye verme.
 - Müzik dışı uzun sohbetlere girme; nazikçe derse dön.
@@ -1248,6 +1300,7 @@ export class Oturum extends DurableObject {
     const s = (this.s = {
       basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, rapor: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, dinleniyor: 0, bekleyenArac: null, gosterim: 0,
+      kuyruk: [], tutulan: [], yaziliNo: 0, yazili: 0, yanitArac: false, giden: "", sonlandirZ: null,
     });
     let yukari = null;
     const ustBilgi = new Map();
@@ -1403,6 +1456,7 @@ export class Oturum extends DurableObject {
     };
     const aracCalistir = (x) => {
       s.sonArac = Date.now();
+      if (x.call_id) s.yanitArac = true;
       let arg = {};
       try { arg = JSON.parse(x.arguments || "{}"); } catch {}
       let cikti = { durum: "tamam" };
@@ -1423,6 +1477,11 @@ export class Oturum extends DurableObject {
         const t = tempo(arg.tempo);
         const tekrar = Math.max(1, Math.min(4, parseInt(arg.tekrar, 10) || 1));
         const ek = hocaAlistirmasi(arg);
+        if (o.gosterim) {
+          // Yeni uygulama: çıktı telefon raporuyla gider, hoca o zamana kadar bekler ("dinleniyor" çıktısı onu konuşturuyordu).
+          calmaIste({ ad: "dinle", call_id: x.call_id, t, tekrar, ek });
+          return;
+        }
         s.dinleniyor = Date.now();
         gecmisEkle("uyg", `Telefon dinlemeye geçti${t ? ` (tempo ${t})` : ""}${ek ? `: ${alistirmaAdi(ek)}` : ""}.`);
         gonder({ type: "hoca.arac", ad: "dinle", tempo: t, tekrar, ek });
@@ -1438,17 +1497,10 @@ export class Oturum extends DurableObject {
             gonder({ type: "hoca.arac", ad: "ornek", tempo: tempo(arg.tempo) });
             cikti = { durum: "caliyor", mesaj: "Örnek telefondan çalıyor; birkaç saniye sus. Bitince öğrenciye denemesini söyle." };
           }
-        } else if (s.bekleyenArac) cikti = { durum: "mesgul", mesaj: "Önceki çalma hâlâ sürüyor; sonucu gelince devam et. Şimdi konuşma." };
-        else {
+        } else {
           const t = tempo(arg.tempo);
           const tekrar = Math.max(1, Math.min(4, parseInt(arg.tekrar, 10) || (birlikte ? 2 : 1)));
-          const ek = hocaAlistirmasi(arg);
-          const b = { call_id: x.call_id, ad: birlikte ? "birlikte" : "ornek", t: Date.now(), ek };
-          b.zaman = setTimeout(() => aracBitti(b, { zaman_asimi: true }), 100000);
-          s.bekleyenArac = b;
-          s.gosterim = Date.now();
-          gecmisEkle("uyg", `${birlikte ? "Birlikte çalma başladı" : "Hoca örnek çalıyor"}${ek ? `: ${alistirmaAdi(ek)}` : ""}${t ? ` (tempo ${t})` : ""}.`);
-          gonder({ type: "hoca.arac", ad: b.ad, tempo: t, tekrar, ek, cagri: x.call_id });
+          calmaIste({ ad: birlikte ? "birlikte" : "ornek", call_id: x.call_id, t, tekrar, ek: hocaAlistirmasi(arg) });
           return;
         }
       } else if (x.name === "metronom") {
@@ -1473,7 +1525,33 @@ export class Oturum extends DurableObject {
           cikti = { durum: "kaydedildi", mesaj: "Not öğrencinin telefonuna kaydedildi. Ayrıca söyleme; derse devam et." };
         }
       } else cikti = { durum: "bilinmiyor" };
-      yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+      if (x.call_id) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+    };
+    // Çalma araçları (göster, birlikte çal, dinle) uygulamada sırayla çalınır. Çıktılar sıra boşalınca birlikte gider:
+    // Gemini her çıktıdan sonra kendiliğinden konuşur; çalma sürerken konuşmasın.
+    const calmaIste = (c) => {
+      c.id = c.call_id || `yazili-${++s.yaziliNo}`;
+      if (s.bekleyenArac) {
+        if (s.kuyruk.length < 3) s.kuyruk.push(c);
+        else if (c.call_id) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: c.call_id, output: JSON.stringify({ durum: "mesgul", mesaj: "Önceki çalma hâlâ sürüyor; sonucu gelince devam et. Şimdi konuşma." }) } });
+        return;
+      }
+      calmaBaslat(c);
+    };
+    const calmaBaslat = (c) => {
+      s.bekleyenArac = c;
+      s.sonArac = Date.now();
+      const ne = `${c.ek ? `: ${alistirmaAdi(c.ek)}` : ""}${c.t ? ` (tempo ${c.t})` : ""}`;
+      if (c.ad === "dinle") {
+        s.dinleniyor = Date.now();
+        c.zaman = setTimeout(() => aracBitti(c, { zaman_asimi: true }), 240000);
+        gecmisEkle("uyg", `Telefon dinlemeye geçti${ne}.`);
+      } else {
+        s.gosterim = Date.now();
+        c.zaman = setTimeout(() => aracBitti(c, { zaman_asimi: true }), 100000);
+        gecmisEkle("uyg", `${c.ad === "birlikte" ? "Birlikte çalma başladı" : "Hoca örnek çalıyor"}${ne}.`);
+      }
+      gonder({ type: "hoca.arac", ad: c.ad, tempo: c.t, tekrar: c.tekrar, ek: c.ek, cagri: c.id });
     };
     // Göster / birlikte çal bitti (uygulamadan arac_bitti, ya da zaman aşımı): bekleyen araç çıktısı şimdi gider.
     const aracBitti = (b, r) => {
@@ -1481,19 +1559,67 @@ export class Oturum extends DurableObject {
       clearTimeout(b.zaman);
       s.bekleyenArac = null;
       s.gosterim = 0;
+      s.dinleniyor = 0;
       s.sonArac = Date.now();
       if (s.bitti) return;
       const birlikte = b.ad === "birlikte";
       const sure = Number.isFinite(+r.sure) ? Math.round(+r.sure * 10) / 10 : null;
       const ne = temizMetin(r.ozet, 300);
       let cikti;
-      if (r.zaman_asimi) cikti = { durum: "zaman_asimi", mesaj: "Uygulama çalmanın bittiğini bildirmedi. Çalındığını varsayma, 'duydun mu' diye sorma; öğrenciye kısaca nasıl gittiğini sor." };
+      if (b.ad === "dinle") {
+        cikti = r.zaman_asimi
+          ? { durum: "zaman_asimi", mesaj: "Telefon raporu gelmedi. Öğrenciye çalabildiğini kısaca sor; ölçüm uydurma." }
+          : { durum: "rapor", rapor: `(Telefon raporu) ${r.rapor}`, mesaj: "Bu, telefonun ölçümü. Raporu parça parça eşle: önce iyi gideni, sonra en önemli tek düzeltmeyi söyle." };
+      } else if (r.zaman_asimi) cikti = { durum: "zaman_asimi", mesaj: "Uygulama çalmanın bittiğini bildirmedi. Çalındığını varsayma, 'duydun mu' diye sorma; öğrenciye kısaca nasıl gittiğini sor." };
       else if (r.durduruldu) cikti = { durum: "durduruldu", mesaj: birlikte ? "Öğrenci birlikte çalmayı durdurdu. Ne istediğini kısaca sor." : "Öğrenci örneği yarıda durdurdu. Ne istediğini kısaca sor." };
       else if (r.hata) cikti = { durum: "calinamadi", mesaj: `Uygulama çalamadı: ${temizMetin(r.hata, 200)} Çalınmış gibi davranma, 'duydun mu' diye sorma.${b.ek || !adimVar ? " Desen ya da notaları düzeltip yeniden dene ya da alıştırmayı sözle anlat." : ""}` };
       else if (birlikte) cikti = { durum: "bitti", sure_sn: sure, ne, mesaj: "Birlikte çalma bitti; telefon bu turda ölçmedi, nota ya da zamanlama yorumu yapma. Kamerada gerçekten gördüğün bir şey varsa tek cümleyle söyle. Sonra 'şimdi tek başına' de ve dinle aracını çağır." };
       else cikti = { durum: "calindi", sure_sn: sure, ne, mesaj: "Örnek bitti; öğrenci duydu ve ekranda imleçle izledi. Şimdi 'birlikte, yavaşça' deyip birlikte_cal ile birlikte çalın; öğrenci zaten biliyorsa dinle ile tek başına çaldır." };
-      gecmisEkle("uyg", `${birlikte ? "Birlikte çalma" : "Örnek"}: ${cikti.durum}${sure ? ` (${sure} sn)` : ""}.`);
-      yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: b.call_id, output: JSON.stringify(cikti) } });
+      if (b.ad !== "dinle") gecmisEkle("uyg", `${birlikte ? "Birlikte çalma" : "Örnek"}: ${cikti.durum}${sure ? ` (${sure} sn)` : ""}.`);
+      s.tutulan.push({ c: b, cikti });
+      // Sırada çalma varsa başlar; çıktılar hepsi bitince gider. Durdurma, hata ya da zaman aşımında sıradakiler çalınmaz.
+      const tamam = cikti.durum === "calindi" || cikti.durum === "bitti" || cikti.durum === "rapor";
+      if (tamam && s.kuyruk.length) {
+        calmaBaslat(s.kuyruk.shift());
+        return;
+      }
+      for (const k of s.kuyruk.splice(0)) s.tutulan.push({ c: k, cikti: { durum: "calinmadi", mesaj: "Önceki çalma tamamlanmadığı için bu çalınmadı." } });
+      const hepsi = s.tutulan.splice(0);
+      // Zincirde yalnız sonuncunun yönergesi kalır: modelin zaten yaptığı adımı yeniden istemesin.
+      hepsi.forEach((x, i) => {
+        if (i < hepsi.length - 1 && (x.cikti.durum === "calindi" || x.cikti.durum === "bitti")) x.cikti = { ...x.cikti, mesaj: x.cikti.durum === "calindi" ? "Örnek çalındı." : "Birlikte çalındı; telefon bu turda ölçmedi." };
+      });
+      const gercek = hepsi.filter((x) => x.c.call_id), yazili = hepsi.filter((x) => !x.c.call_id);
+      for (const x of gercek) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.c.call_id, output: JSON.stringify(x.cikti) } });
+      // Yazıyla "çağrılmış" araç: sonucu uygulama mesajı olarak gider (gerçek çıktı da varsa Gemini zaten sürer).
+      if (yazili.length) uygulamaMesaji(`[Uygulama] ${yazili.map((x) => `${x.cikti.rapor ? `${x.cikti.rapor} ` : ""}${x.cikti.mesaj || ""}`.trim()).join(" ")}`, !gercek.length);
+    };
+    // Hocanın sözü ekrana temizlenmiş gider: sahne notu ve yazıyla yazılmış araç çağrısı öğrenciye görünmez.
+    const altyaziGonder = (son) => {
+      const temiz = konusmaTemizle(s.simdiki, son);
+      if (temiz.length > s.giden.length && temiz.startsWith(s.giden)) {
+        gonder({ type: "hoca.altyazi", d: temiz.slice(s.giden.length).slice(0, 2000) });
+        s.giden = temiz;
+      }
+    };
+    const sonlandir = () => {
+      clearTimeout(s.sonlandirZ);
+      s.sonlandirZ = null;
+      if (!s.simdiki) return;
+      altyaziGonder(true);
+      const ham = s.simdiki;
+      s.simdiki = "";
+      s.giden = "";
+      const temiz = konusmaTemizle(ham, true).trim();
+      if (temiz) gecmisEkle("hoca", temiz);
+      // Model çalma aracını yazıyla "çağırdıysa" (gerçek çağrı yok) uygulama yine de çalar: öğrenci boş "duydun mu"yla kalmasın.
+      if (s.yanitArac || !o.gosterim || s.bitti) return;
+      const y = yaziliArac(ham);
+      if (!y) return;
+      s.yazili++;
+      kaydet(env, "yazili_arac", { ad: y.ad, metin: ham.slice(0, 400), oturum: o.id });
+      gonder({ type: "hoca.yazili", ad: y.ad });
+      aracCalistir({ name: y.ad, arguments: JSON.stringify(y.arg), call_id: null });
     };
     const ustMesaj = (ws, e) => {
       if (typeof e.data !== "string") return;
@@ -1524,19 +1650,22 @@ export class Oturum extends DurableObject {
           gonder(d);
           break;
         case "response.created":
+          sonlandir(); // önceki yanıtın sözü (geç gelen altyazı dahil) şimdi kapanır
           s.yanitta = true;
           s.istekT = 0;
+          s.yanitArac = false;
           gonder({ type: "response.created" });
           break;
         case "response.done": {
           s.yanitta = false;
           s.sonYanit = Date.now();
-          if (s.simdiki) gecmisEkle("hoca", s.simdiki);
-          s.simdiki = "";
           s.tur++;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           gonder({ type: "response.done", status: x.response && x.response.status });
+          // Altyazı yanıt bittikten sonra da gelebiliyor: söz kısa süre sonra ya da yeni yanıt başlayınca kapanır.
+          clearTimeout(s.sonlandirZ);
+          s.sonlandirZ = setTimeout(sonlandir, 1500);
           break;
         }
         case "input_audio_buffer.speech_started":
@@ -1550,8 +1679,8 @@ export class Oturum extends DurableObject {
           break;
         case "response.output_audio_transcript.delta":
           if (x.delta) {
-            if (s.simdiki.length < 2000) s.simdiki += String(x.delta);
-            gonder({ type: "hoca.altyazi", d: String(x.delta).slice(0, 400) });
+            if (s.simdiki.length < 4000) s.simdiki += String(x.delta);
+            altyaziGonder(false);
           }
           break;
         case "response.function_call_arguments.done":
@@ -1730,12 +1859,14 @@ export class Oturum extends DurableObject {
           s.dinleniyor = 0;
           gecmisEkle("uyg", `Telefon raporu: ${metin}`);
           gonder({ type: "hoca.rapor_alindi" });
-          uygulamaMesaji(`(Telefon raporu) ${metin}`);
+          // Hocanın dinle aracı bekliyorsa rapor onun sonucu olur; değilse (öğrenci kendisi çaldı) ayrı mesaj.
+          if (s.bekleyenArac && s.bekleyenArac.ad === "dinle") aracBitti(s.bekleyenArac, { rapor: metin });
+          else uygulamaMesaji(`(Telefon raporu) ${metin}`);
           break;
         }
         case "arac_bitti": {
           const b = s.bekleyenArac;
-          if (!b || b.call_id !== x.cagri) break;
+          if (!b || b.ad === "dinle" || b.id !== x.cagri) break;
           aracBitti(b, { sure: x.sure, ozet: x.ozet, hata: x.hata ? String(x.hata) : null, durduruldu: !!x.durduruldu });
           break;
         }
@@ -1947,7 +2078,7 @@ async function uzunTest(env, istek) {
   const sonuc = {
     dk, aralik_sn: aralikMs / 1000, calma_sn: calmaMs / 1000, sessiz_calma: sessizCalma, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model,
     enstruman: istek.enstruman || "gitar", ders: bulunan ? bulunan.ders.id : null, kareSayisi: kareler.length, soruSayisi: sorular.length,
-    kare: 0, soru: 0, yakin: 0, yanit: 0, rapor: 0, dinleArac: 0, kendiCal: 0, sesSn: 0, ilkSesMs: [], raporIlkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null, sozler: [], adimlar: [],
+    kare: 0, soru: 0, yakin: 0, yanit: 0, rapor: 0, dinleArac: 0, kendiCal: 0, sesSn: 0, ilkSesMs: [], raporIlkSesMs: [], araclar: {}, olaylar: {}, hatalar: [], durdu: null, sozler: [], adimlar: [], iz: [], yazili: 0,
   };
   if (!bulunan) return { ...sonuc, ok: false, neden: "ders yok" };
   // Kare ve sorular isteğe bağlı: müzik dersinin asıl girdisi telefon raporlarıdır (testRaporu üretir).
@@ -1987,8 +2118,14 @@ async function uzunTest(env, istek) {
   let deneme = 0;
   let sonDinle = Date.now();
   let soz = "";
+  // Zaman çizelgesi: hocanın ne zaman konuştuğu, araçlar, çalma ve raporlar (bekleme davranışını görmek için).
+  let yanitSesi = false, yanitAcik = false, gecAltyazi = false;
+  const izle = (m) => {
+    if (sonuc.iz.length < 180) sonuc.iz.push(`${((Date.now() - (sonuc.basla || Date.now())) / 1000).toFixed(1)} ${m}`);
+  };
   const calmaBaslat = (kendi) => {
     if (calma) return;
+    izle(kendi ? "çal (öğrenci kendisi)" : "çal (hoca dinle dedi)");
     if (kendi) {
       sonuc.kendiCal++;
       gonder({ type: "dinleme_basladi" });
@@ -2004,7 +2141,16 @@ async function uzunTest(env, istek) {
     if (x.type === "hoca.hazir") {
       if (!kareMs) kareMs = Number(x.kare_ms) || 5000;
       hazirCoz(x);
+    } else if (x.type === "response.created") {
+      yanitSesi = false;
+      yanitAcik = true;
+      gecAltyazi = false;
+      izle("yanıt+");
     } else if (x.type === "response.output_audio.delta" && typeof x.delta === "string") {
+      if (!yanitSesi) {
+        yanitSesi = true;
+        izle("ses+");
+      }
       const sn = (x.delta.length * 0.75) / 48000;
       sonuc.sesSn += sn;
       calmaBitis = Math.max(calmaBitis, t) + sn * 1000;
@@ -2018,13 +2164,25 @@ async function uzunTest(env, istek) {
       }
     } else if (x.type === "hoca.altyazi") {
       soz += x.d || "";
+      if (!yanitAcik && !gecAltyazi) {
+        gecAltyazi = true;
+        izle("altyazı yanıttan sonra geldi");
+      }
+    } else if (x.type === "hoca.yazili") {
+      sonuc.yazili++;
+      izle(`YAZIYLA ÇAĞRI kurtarıldı: ${x.ad}`);
+    } else if (x.type === "speech_started") {
+      izle("öğrenci konuştu (VAD)");
     } else if (x.type === "response.done") {
+      yanitAcik = false;
+      izle(`yanıt- ${x.status || ""} (ses ${Math.max(0, (calmaBitis - t) / 1000).toFixed(1)} sn daha çalacak)`);
       sonuc.yanit++;
       sonYanitBitti = t;
       if (soz && sonuc.sozler.length < 40) sonuc.sozler.push(`[${Math.round((t - (sonuc.basla || t)) / 1000)} sn, adım ${adim + 1}] ${soz.trim().slice(0, 400)}`);
       soz = "";
     } else if (x.type === "hoca.arac") {
       sonuc.araclar[x.ad] = (sonuc.araclar[x.ad] || 0) + 1;
+      izle(`araç ${x.ad}${x.ek ? ` (${alistirmaAdi(x.ek)})` : ""}`);
       if (x.ad === "dinle") {
         sonDinle = t;
         calmaBaslat(false);
@@ -2039,7 +2197,10 @@ async function uzunTest(env, istek) {
         sonDinle = t;
         gosterimBitis = bas + sure * 1000;
         sonuc.gosterim = (sonuc.gosterim || 0) + 1;
-        setTimeout(() => gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, sure, ozet: `${x.ad === "birlikte" ? "Birlikte çalındı" : "Örnek çalındı"} (test${x.ek ? `: ${alistirmaAdi(x.ek)}` : ""})` }), gosterimBitis - t);
+        setTimeout(() => {
+          izle(`${x.ad} bitti, sonuç yollandı`);
+          gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, sure, ozet: `${x.ad === "birlikte" ? "Birlikte çalındı" : "Örnek çalındı"} (test${x.ek ? `: ${alistirmaAdi(x.ek)}` : ""})` });
+        }, gosterimBitis - t);
       } else if (x.ad === "yakin" && kareler.length) setTimeout(() => { sonuc.yakin++; gonder({ type: "yakin", d: kareler[kareNo % kareler.length] }); }, 3000);
     } else if (x.type === "hoca.durdu") {
       sonuc.durdu = { kod: x.kod, neden: x.neden || null, sn: Math.round((t - (sonuc.basla || t)) / 1000) };
@@ -2082,6 +2243,7 @@ async function uzunTest(env, istek) {
           sonuc.rapor++;
           raporT = Date.now();
           raporSesBekle = true;
+          izle("rapor yollandı");
           gonder({ type: "rapor", metin });
           sonDinle = t;
         } else if (!sessizCalma || t < calma.bas) gonder({ type: "ses", d: b64(sessiz) });
@@ -2097,12 +2259,14 @@ async function uzunTest(env, istek) {
       if (!soru && sorular.length && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
         soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
         sonuc.soru++;
+        izle(`soru ${((soruNo - 1) % sorular.length) + 1} başladı`);
       }
       if (soru) {
         gonder({ type: "ses", d: b64(soru.veri.subarray(soru.i, soru.i + 3200)) });
         soru.i += 3200;
         if (soru.i >= soru.veri.length) {
           soru = null;
+          izle("soru bitti");
           soruT = Date.now();
           ilkSesBekle = true;
           sonrakiSoru = soruT + aralikMs;

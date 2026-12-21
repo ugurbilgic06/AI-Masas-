@@ -62,6 +62,8 @@ srv.on("upgrade", (req, sock, head) => {
 let baglantiNo = 0;
 function baglanti(ws) {
   let ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, sonMetin = "";
+  // "Duruşuma bak" denemeleri: 1. istek yazıyla araç "çağırır" (gerçek çağrı yok), 2. istek üç çalma aracını birden çağırır.
+  let kontrolSay = 0, ciktiZ = null, sonCikti = null;
   // Talimat "Yalnız English konuş" diyorsa hoca İngilizce konuşur (mağaza görselleri ve İngilizce deneme için).
   let en = false;
   // Tanışma dersi ve vurmalı enstrüman: hoca deseni gösterir (ornek_cal), birlikte çalar (birlikte_cal), sonra dinler.
@@ -69,14 +71,17 @@ function baglanti(ws) {
   const s = (tr, ing) => (en ? ing : tr);
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
-  async function yanit(neden, cumle, araclar = []) {
+  async function yanit(neden, cumle, araclar = [], gec = 0) {
     if (yanitta) return;
     yanitta = true; tur++;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","), JSON.stringify(cumle.slice(0, 70)));
     gonder({ type: "response.created", response: { id: rid } });
     const ses = tonPcm(1200, 200 + 40 * (tur % 5));
-    const kelimeler = cumle.match(/\S+\s*/g);
+    const hepsi = cumle.match(/\S+\s*/g);
+    // Gerçek model gibi: son "gec" sözcüğün altyazısı yanıt bittikten sonra gelir.
+    const kelimeler = gec ? hepsi.slice(0, -gec) : hepsi;
+    const gecKalan = gec ? hepsi.slice(-gec) : [];
     const parca = Math.ceil(ses.length / 4800);
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
@@ -93,6 +98,7 @@ function baglanti(ws) {
     maliyet = +(maliyet + 0.002).toFixed(4);
     gonder({ type: "openrouter.session.cost", cost: maliyet });
     yanitta = false; sonCevap = Date.now();
+    if (gecKalan.length) setTimeout(() => gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: gecKalan.join("") }), 300);
   }
   function karar() {
     const t = sonMetin;
@@ -101,6 +107,12 @@ function baglanti(ws) {
       return iyi
         ? yanit("rapor-iyi", s("Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", "Your phone says every note was right and your timing was steady. Great, let's move on."), [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
         : yanit("rapor-hata", s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger closer to the fret and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
+    }
+    if (t.includes("duruşuna ve eline bakmanı istedi")) {
+      kontrolSay++;
+      // Gemini'nin gerçek denemede yaptığı gibi: aracı yazıyla "çağırır", altyazının sonu yanıttan sonra gelir.
+      if (kontrolSay === 1) return yanit("yazili-cagri", "Tabii. Önce ben çalayım, ekrandan izle.\n\n*(Sessizce aracı çağırır)*\n\n<invoke_call>\n  <tool_name>ornek_cal</tool_name>\n  <parameters>\n    {\"tempo\": 70, \"baslik\": \"Yazılı\"}\n  </parameters>\n</invoke_call>", [], 4);
+      if (kontrolSay === 2) return yanit("uclu-cagri", s("Önce ben çalayım, sonra birlikte, sonra sen.", "Me first, then together, then you."), [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "birlikte_cal", arg: { tempo: 50 } }, { ad: "dinle", arg: { tempo: 60 } }]);
     }
     if (t.startsWith("[Uygulama] Tanışma dersi başladı") && tanisVurmali)
       return yanit("tanis-goster", s("Merhaba, ben yapay zekâ hocanım. İlk ritmimiz maksum: önce ben çalayım, ekrandan izle.", "Hi, I'm your AI teacher. Our first rhythm is maqsum: let me play it first, watch the screen."), [{ ad: "ornek_cal", arg: { desen: tanisDeseni, tempo: 90, tekrar: 1 } }]);
@@ -136,8 +148,19 @@ function baglanti(ws) {
           // Gerçek model araç çıktısından sonra kendiliğinden sürer: göster → birlikte → sen çal.
           let c = {};
           try { c = JSON.parse(x.item.output); } catch {}
-          if (c.durum === "calindi") setTimeout(() => yanit("ornek-bitti", s("Şimdi birlikte, yavaşça.", "Now together, slowly."), [{ ad: "birlikte_cal", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 50, tekrar: 1 } }]), 200);
-          else if (c.durum === "bitti") setTimeout(() => yanit("birlikte-bitti", s("Güzel. Şimdi tek başına.", "Nice. Now on your own."), [{ ad: "dinle", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 60, tekrar: 1 } }]), 200);
+          // Art arda gelen çıktılardan yalnız sonuncusuna yanıt verir (gerçek model de toplu çıktıdan sonra bir kez konuşur).
+          sonCikti = c;
+          clearTimeout(ciktiZ);
+          ciktiZ = setTimeout(() => {
+            const c = sonCikti;
+            if (c.durum === "calindi") yanit("ornek-bitti", s("Şimdi birlikte, yavaşça.", "Now together, slowly."), [{ ad: "birlikte_cal", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 50, tekrar: 1 } }]);
+            else if (c.durum === "bitti") yanit("birlikte-bitti", s("Güzel. Şimdi tek başına.", "Nice. Now on your own."), [{ ad: "dinle", arg: tanisVurmali ? { desen: tanisDeseni, tempo: 90, tekrar: 1 } : { tempo: 60, tekrar: 1 } }]);
+            // Yeni uygulamada telefon raporu dinle aracının sonucu olarak gelir.
+            else if (c.durum === "rapor" && c.rapor) {
+              sonMetin = c.rapor;
+              karar();
+            }
+          }, 200);
         }
         else {
           const metin = (x.item.content || []).filter((c) => c.type === "input_text").map((c) => c.text).join(" ");

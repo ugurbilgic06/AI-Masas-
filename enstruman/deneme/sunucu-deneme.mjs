@@ -188,6 +188,78 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   await ayar({ satis_acik: "0" });
 }
 
+// 8) Yeni uygulama (gosterim=1): dinle aracının sonucu telefon raporuyla gider; yazıyla "çağrılan" örnek yine çalar ve
+//    ekrana sahne notu ya da etiket gitmez; art arda çağrılan üç çalma sırayla çalınır, çıktılar hepsi bitince birlikte gider.
+{
+  const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
+  const g0 = (await gunluk()).length;
+  const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil: "tr", gosterim: "1" });
+  await d.acildi;
+  try {
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır");
+    await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 10000, "dinle");
+    await bekle(1500);
+    const erken = (await gunluk()).slice(g0).filter((l) => / arac_cikti /.test(l));
+    not("yeni: dinle çıktısı rapordan önce gitmez", erken.length === 0, erken.join(" | ").slice(0, 160));
+    d.temizle();
+    d.gonder({ type: "rapor", metin: "Hedef 6 nota, tempo 60. Mi2 doğru; La2 yerine yarım ses pes çalındı (−96 sent); Re3 doğru; Sol3 doğru; Si3 doğru; Mi4 doğru. Doğruluk 5/6." });
+    const dn2 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 8000, "rapordan sonra yeniden dinle").catch(() => null);
+    const raporCikti = (await gunluk()).slice(g0).find((l) => / arac_cikti /.test(l) && /"durum":"rapor"/.test(l));
+    not("yeni: rapor dinle aracının sonucu olarak gitti", !!raporCikti && !!dn2, (raporCikti || "yok").slice(0, 140));
+    d.gonder({ type: "rapor", metin: "Hedef 6 nota, tempo 60. Mi2 doğru; La2 doğru; Re3 doğru; Sol3 doğru; Si3 doğru; Mi4 doğru. Doğruluk 6/6." });
+    const ad = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "adim", 8000, "sonraki alıştırma").catch(() => null);
+    not("yeni: iyi raporda sonraki alıştırma", ad && ad.n === 4, ad ? `n=${ad.n}` : "gelmedi");
+    await bekle(600);
+
+    // Yazıyla çağrı: sahte model "Duruşuma bak"a aracı yazıyla "çağırarak" yanıt verir (gerçek çağrı yok).
+    d.temizle();
+    d.gonder({ type: "kontrol" });
+    const yz = await d.bekleOlay((x) => x.type === "hoca.yazili", 8000, "yazılı çağrı").catch(() => null);
+    const orn = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "ornek", 4000, "kurtarılan örnek").catch(() => null);
+    not("yeni: yazıyla çağrılan örnek yine çalar", yz && yz.ad === "ornek_cal" && orn && /^yazili-/.test(orn.cagri || "") && orn.tempo === 70, orn ? `tempo ${orn.tempo}, ${orn.cagri}` : "gelmedi");
+    const alt = d.gelen.filter((x) => x.type === "hoca.altyazi").map((x) => x.d).join("");
+    not("yeni: ekrana sahne notu ve etiket gitmez", /Önce ben çalayım/.test(alt) && !/[<>*{}]|invoke|tool_name|Sessizce|ornek_cal/.test(alt), JSON.stringify(alt).slice(0, 120));
+    const izHoca = d.gelen.filter((x) => x.type === "hoca.iz" && /^Hoca:/.test(x.satir || "")).map((x) => x.satir).join(" ");
+    not("yeni: konuşma geçmişine de girmez", !/[<>{}]|invoke|Sessizce/.test(izHoca), izHoca.slice(0, 120));
+    d.temizle();
+    d.gonder({ type: "arac_bitti", ad: "ornek", cagri: orn && orn.cagri, sure: 3, ozet: "deneme örneği" });
+    const sonra = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 8000, "örnekten sonra dinle").catch(() => null);
+    const uygMesaj = (await gunluk()).slice(-40).find((l) => / oge message /.test(l) && /\[Uygulama\] Örnek bitti/.test(l));
+    not("yeni: kurtarılan örneğin sonucu hocaya uygulama mesajıyla gider", !!uygMesaj && !!sonra, (uygMesaj || "yok").slice(0, 140));
+    d.gonder({ type: "rapor", metin: "Hedef 6 nota, tempo 60. Hepsi doğru. Doğruluk 6/6." });
+    await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "adim", 8000, "adım").catch(() => null);
+    await bekle(600);
+
+    // Üç çalma birden: sahte model ornek_cal + birlikte_cal + dinle'yi tek yanıtta çağırır.
+    d.temizle();
+    const g1 = (await gunluk()).length;
+    d.gonder({ type: "kontrol" });
+    const o1 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "ornek", 8000, "sıradaki örnek").catch(() => null);
+    await bekle(800);
+    const erkenB = d.gelen.find((x) => x.type === "hoca.arac" && x.ad !== "ornek");
+    not("sıra: önce yalnız örnek çalar", !!o1 && !erkenB, erkenB ? `erken ${erkenB.ad}` : "");
+    d.gonder({ type: "arac_bitti", ad: "ornek", cagri: o1 && o1.cagri, sure: 2, ozet: "örnek" });
+    const b1 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "birlikte", 5000, "sıradaki birlikte").catch(() => null);
+    d.gonder({ type: "arac_bitti", ad: "birlikte", cagri: b1 && b1.cagri, sure: 6, ozet: "birlikte" });
+    const dl = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 5000, "sıradaki dinle").catch(() => null);
+    const araCikti = (await gunluk()).slice(g1).filter((l) => / arac_cikti /.test(l));
+    const yanitAra = d.gelen.filter((x) => x.type === "response.created").length;
+    not("sıra: örnek → birlikte → dinle, arada çıktı ve konuşma yok", !!b1 && !!dl && araCikti.length === 0 && yanitAra === 1, `çıktı ${araCikti.length}, yanıt ${yanitAra}`);
+    d.gonder({ type: "rapor", metin: "Hedef 6 nota, tempo 60. Hepsi doğru. Doğruluk 6/6." });
+    await bekle(1200);
+    // İlk üç çıktı aynı anda gider (sonra gelen, hocanın rapora verdiği yanıtın kendi aracıdır).
+    const toplu = (await gunluk()).slice(g1).filter((l) => / arac_cikti /.test(l)).slice(0, 3);
+    const ms = toplu.map((l) => { const [h, m, sn] = l.slice(0, 12).split(":"); return (+h * 3600 + +m * 60 + +sn) * 1000; });
+    const ayni = ms.length === 3 && Math.max(...ms) - Math.min(...ms) < 150;
+    not("sıra: üç çıktı rapordan sonra birlikte gider", ayni && /"durum":"calindi".*Örnek çalındı\./.test(toplu[0]) && /"durum":"bitti"/.test(toplu[1]) && /"durum":"rapor"/.test(toplu[2]), toplu.map((l) => l.slice(0, 12) + " " + l.slice(l.indexOf("{"), l.indexOf("{") + 40)).join(" | "));
+    d.gonder({ type: "bitir" });
+    await bekle(800);
+  } catch (e) {
+    not("yeni uygulama", false, e.message);
+  }
+  d.ws.close();
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);
