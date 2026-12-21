@@ -21,15 +21,17 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 
 ## Dene
 
-    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (55 kontrol, ~1 dk)
+    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (59 kontrol, ~1 dk)
     node mantia/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]   # model bağlantısının arka planda yenilenmesi (10 kontrol)
     node mantia/deneme/paket.mjs           # dakika paketleri ve abonelik dakikaları (12 kontrol, ~2,5 dk)
     node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı]   # ekran görüntüleri (Playwright)
+    node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri]   # canlı okuma uç durumları (15 kontrol, ~5 dk)
 
 - `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
 - `yenileme.mjs`: oturum kopmadan model bağlantısı yenilenir; yeni bağlantıya özet gider, selamlama tekrarlanmaz, maliyet bağlantıların toplamıdır.
 - `paket.mjs`: `mantia_dk_15` ve `mantia_dk_45` paketleri bir kez yazılır; önce ücretsiz ya da plan süresi, sonra paket harcanır; geri yüklemede paket yeni cihaza geçer.
-- `ekran.mjs`: Oku, Bugün, Harita (dört sekme), Gökyüzü, Defter, Uyum, Abonelik ve Sen ekranları; örnek profil, kişi ve defter kayıtlarıyla. Sayfa içi kaydırma alanı olduğundan görüntü ekran boyundadır.
+- `ekran.mjs`: Oku, Bugün, Harita (dört sekme), Gökyüzü, Defter, Uyum, Abonelik ve Sen ekranları; örnek profil, kişi ve defter kayıtlarıyla. Sayfa içi kaydırma alanı olduğundan görüntü ekran boyundadır. `teklif` satışı yerel sunucuda geçici açar ve mağazayı sahte fiyatlarla taklit eder (aylık, yıllık, alt yazı).
+- `uc.mjs`: kamera izni yok (açıklamalı bitiş, "Try again"), bağlantı kopması (tek kopmada kendiliğinden yeniden bağlanır; kalıcı kopmada 3 denemeden sonra bitiş), arka plan (kısa süre sorun değil, 45 sn'de okuma biter), ücretsiz süre bitişi (son 30 sn uyarısı, bitiş, Oku'da "Get minutes"), Android geri tuşu (okuma öncesi, panel, Sen, canlı okuma, Oku'da küçültme). Deneme boyunca ağ sınırı kalkar, sonunda varsayılana döner.
 - Tarayıcıda uç durum denemesi (kamera izni reddi, kopma, arka plan, Android geri tuşu) tasarım turundan sonra yeni ekranlara göre yazılacak.
 
 Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.

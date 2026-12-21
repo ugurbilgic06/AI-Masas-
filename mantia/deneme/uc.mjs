@@ -1,0 +1,312 @@
+// Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, arka plana geçiş, ücretsiz süre
+// bitişi, Android geri tuşu. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+// Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
+import { createRequire } from "node:module";
+import { mkdirSync } from "node:fs";
+const require = createRequire("/opt/");
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = await import("playwright")); }
+
+const ADRES = process.env.EKRAN_ADRES || "http://127.0.0.1:5173/";
+const YEREL = "http://127.0.0.1:8787";
+const KOD = "yerel-test-kodu-1234";
+const MODEL = "http://127.0.0.1:8790";
+const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme"; // baslat.sh ile aynı klasör
+const CIKTI = `${D}/uc`;
+mkdirSync(CIKTI, { recursive: true });
+const sadece = process.argv[2] ? process.argv[2].split(",") : null;
+const calis = (ad) => !sadece || sadece.includes(ad);
+const VARSAYILAN = { ucretsiz_sn: "180", ip_gunluk_sn: "900" }; // sunucu/worker.js AYAR_VARSAYILAN ile aynı
+
+const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+const sonuc = [];
+const not = (ad, ok, ek = "") => {
+  sonuc.push({ ad, ok, ek });
+  console.log(ok ? "GEÇTİ" : "KALDI", "·", ad, ek ? `· ${ek}` : "");
+};
+
+async function ayar(alanlar) {
+  const r = await fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  return r.status;
+}
+async function tarayiciAc(izinli) {
+  const args = ["--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"];
+  if (izinli) args.unshift("--use-fake-ui-for-media-stream");
+  return chromium.launch({ args });
+}
+/** Her senaryo yeni bir cihazdır (kendi ücretsiz süresi); ilk açılış ve profil hazır gelir. */
+async function sayfa(tarayici, izinli, onceki) {
+  const ctx = await tarayici.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+    locale: "en-US",
+    timezoneId: "Europe/London",
+    permissions: izinli ? ["camera", "microphone"] : [],
+  });
+  await ctx.addInitScript((t) => {
+    if (localStorage.getItem("mantia")) return;
+    localStorage.setItem("mantia", JSON.stringify({
+      cihaz: "uc-deneme-" + t + "-" + Math.random().toString(36).slice(2, 8),
+      ayar: { kamera: "environment", kulaklik: false, rehber: "selene" },
+      onay: { t, surum: 1 },
+      profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } },
+    }));
+  }, Date.now());
+  if (onceki) await ctx.addInitScript(onceki);
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => console.log("  SAYFA HATASI:", e.message));
+  page.on("console", (m) => m.type() === "error" && !/WebSocket|ERR_|404|NotAllowedError|Permission/.test(m.text()) && console.log("  KONSOL:", m.text().slice(0, 200)));
+  await page.goto(ADRES);
+  await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+  return { ctx, page };
+}
+const ekranAdi = (page) => page.evaluate(() => window.__mantia?.ui?.ekran);
+const hal = (page) => page.evaluate(() => window.__mantia?.okuma?.etkin?.hal ?? null);
+const canliBekle = (page, ms) => page.waitForFunction(() => window.__mantia?.okuma?.etkin?.hal === "canli", null, { timeout: ms });
+const ekran = (page, ad) => page.screenshot({ path: `${CIKTI}/${ad}.png` });
+
+/** Oku → Kahve fincanı kartı → hazırlık ekranı. */
+async function kahveHazirlik(page) {
+  await page.getByRole("button", { name: /Coffee cup/ }).first().click();
+  await page.waitForFunction(() => window.__mantia?.ui?.ekran === "hazirlik", null, { timeout: 8000 });
+}
+/** Hazırlıktan canlı ekrana geçer (kamera açılır, rehber henüz çağrılmadı). */
+async function okumayaGir(page) {
+  await kahveHazirlik(page);
+  await page.locator(".alt-alan button.dugme").click();
+  await page.waitForFunction(() => window.__mantia?.ui?.ekran === "okuma" || window.__mantia?.ui?.ekran === "son", null, { timeout: 10000 });
+}
+async function rehberiCagir(page) {
+  const d = page.getByRole("button", { name: "Call Selene" });
+  await d.waitFor({ timeout: 20000 });
+  await bekle(1200);
+  await d.click();
+  await canliBekle(page, 20000);
+}
+const gizle = (page, g) =>
+  page.evaluate((g) => {
+    Object.defineProperty(document, "hidden", { configurable: true, get: () => g });
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (g ? "hidden" : "visible") });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, g);
+
+console.log("  ayar:", await ayar({ ucretsiz_sn: "600", ip_gunluk_sn: "100000" }));
+// Sahte model her 3. konuşmada bekleme zamanlayıcısı kurar; bekleme hâlinde süre işlemez ve bağlantı kapanır.
+// Bu denemeler canlı hâli ölçtüğü için bekleme kapatılır (bekleme hâli ekran.mjs'de çekilir).
+await fetch(`${MODEL}/ayar?bekle=0`).catch(() => {});
+
+try {
+  // 1) Kamera izni verilmezse
+  if (calis("izin")) {
+    const t = await tarayiciAc(false);
+    const { ctx, page } = await sayfa(t, false);
+    try {
+      await okumayaGir(page);
+      await page.getByText("Mantia needs camera and microphone access.").waitFor({ timeout: 15000 });
+      const tekrar = await page.getByRole("button", { name: "Try again" }).isVisible();
+      const aciklama = await page.getByText(/Allow both for Mantia in your phone's settings/).isVisible();
+      not("izin yok → açıklamalı bitiş ekranı, \"Try again\"", tekrar && aciklama);
+      await ekran(page, "1-izin");
+      await page.getByRole("button", { name: "Try again" }).click();
+      await bekle(600);
+      not("\"Try again\" okuma öncesine döner", (await ekranAdi(page)) === "hazirlik");
+    } catch (e) {
+      not("izin reddi akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "1-hata");
+    }
+    await ctx.close();
+    await t.close();
+  }
+
+  const t = await tarayiciAc(true);
+
+  // 2) Bağlantı kopması
+  if (calis("kopma")) {
+    const { ctx, page } = await sayfa(t, true);
+    const kanallar = [];
+    let reddet = false;
+    await page.routeWebSocket(/\/api\/canli/, (ws) => {
+      if (reddet) {
+        kanallar.push({ ws, red: true });
+        ws.close();
+        return;
+      }
+      kanallar.push({ ws, server: ws.connectToServer() });
+    });
+    try {
+      // WebSocket yönlendirmesi sayfa açılırken yerleşir: yönlendirme kurulduktan sonra sayfa yeniden yüklenir.
+      await page.reload();
+      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
+      // 2a: tek kopma
+      const once = kanallar.length;
+      const son = kanallar.at(-1);
+      await son.ws.close();
+      son.server?.close();
+      const t0 = Date.now();
+      let goruldu = false;
+      try {
+        await page.getByText("Reconnecting").first().waitFor({ timeout: 3000 });
+        goruldu = true;
+        await ekran(page, "2-yeniden-baglaniyor");
+      } catch {}
+      await canliBekle(page, 20000).catch(() => {});
+      const surdu = (await hal(page)) === "canli";
+      not("tek kopma → kendiliğinden yeniden bağlandı", surdu && kanallar.length > once, `${Date.now() - t0} ms, ${kanallar.length - once} yeni kanal, "Reconnecting" görüldü: ${goruldu}`);
+      try {
+        await page.getByText("Selene is speaking").first().waitFor({ timeout: 25000 });
+        not("yeniden bağlanınca rehber konuşmaya devam ediyor", true);
+      } catch {
+        not("yeniden bağlanınca rehber konuşmaya devam ediyor", false);
+      }
+      // 2b: kalıcı kopma
+      reddet = true;
+      const son2 = kanallar.at(-1);
+      const t1 = Date.now();
+      await son2.ws.close();
+      son2.server?.close();
+      await page.getByText("The connection dropped.").waitFor({ timeout: 25000 });
+      const redler = kanallar.filter((k) => k.red).length;
+      not("kalıcı kopma → 3 denemeden sonra bitiş ekranı", redler === 3, `${redler} deneme, ${Date.now() - t1} ms`);
+      await ekran(page, "3-kopma-bitis");
+      // 2c: "Try again" okuma öncesine, oradan yeni okuma bağlanır
+      reddet = false;
+      await page.getByRole("button", { name: "Try again" }).click();
+      await bekle(600);
+      const hazirlik = (await ekranAdi(page)) === "hazirlik";
+      await page.locator(".alt-alan button.dugme").click();
+      await rehberiCagir(page).catch(() => {});
+      const canli = (await hal(page)) === "canli";
+      not("\"Try again\" ile yeni okuma bağlanıyor", hazirlik && canli, `hazırlık: ${hazirlik}, canlı: ${canli}`);
+      await ekran(page, "4-tekrar");
+    } catch (e) {
+      not("bağlantı kopması akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "2-hata");
+    }
+    await ctx.close();
+  }
+
+  // 3) Arka plana geçiş: kısa süre sorun değil, 45 sn'den uzun kalınca okuma biter
+  if (calis("arka")) {
+    const { ctx, page } = await sayfa(t, true);
+    try {
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      await bekle(2000);
+      await gizle(page, true);
+      await bekle(5000);
+      await gizle(page, false);
+      await bekle(46000);
+      const h = await hal(page);
+      not("kısa süre arka planda kalınca okuma sürüyor", h === "canli" || h === "bekliyor", `hâl: ${h}`);
+      await gizle(page, true);
+      const t0 = Date.now();
+      await page.getByText("The reading ended while you were away.").waitFor({ timeout: 55000 });
+      not("45 sn arka planda kalınca okuma biter", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
+      await gizle(page, false);
+      await ekran(page, "5-arka-plan");
+    } catch (e) {
+      not("arka plan akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "5-hata");
+    }
+    await ctx.close();
+  }
+
+  // 4) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner)
+  if (calis("kota")) {
+    console.log("  ayar:", await ayar({ ucretsiz_sn: "45" }));
+    const { ctx, page } = await sayfa(t, true);
+    try {
+      await page.reload();
+      await page.locator(".gok-seridi").waitFor();
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      const t0 = Date.now();
+      let uyari = null;
+      page.locator(".uyari").first().waitFor({ timeout: 60000 }).then(async () => {
+        uyari = await page.locator(".uyari").first().innerText().catch(() => null);
+        await ekran(page, "6-kota-uyari");
+      }).catch(() => {});
+      await page.getByText("Your free minutes are used up.").waitFor({ timeout: 90000 });
+      not("süre bitince bitiş ekranı", true, `${Math.round((Date.now() - t0) / 1000)} sn, uyarı: ${uyari ? JSON.stringify(uyari.slice(0, 90)) : "yok"}`);
+      await ekran(page, "7-kota-bitis");
+      await page.getByRole("button", { name: "Back to readings" }).first().click();
+      await bekle(300);
+      const hemen = await page.locator("button.cip.dakika").innerText();
+      await bekle(2500);
+      const sonra = await page.locator("button.cip.dakika").innerText();
+      not("Oku'da hemen \"Get minutes\" yazıyor", /Get minutes/.test(hemen) && /Get minutes/.test(sonra), `hemen: ${JSON.stringify(hemen.trim())}, 2,5 sn sonra: ${JSON.stringify(sonra.trim())}`);
+      await ekran(page, "8-kota-oku");
+    } catch (e) {
+      not("süre bitişi akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "7-hata");
+    }
+    console.log("  ayar:", await ayar({ ucretsiz_sn: "600" }));
+    await ctx.close();
+  }
+
+  // 5) Android geri tuşu (Capacitor App eklentisi taklidi)
+  if (calis("geri")) {
+    const { ctx, page } = await sayfa(t, true, () => {
+      window.__geri = [];
+      window.__kucuk = 0;
+      window.Capacitor = {
+        getPlatform: () => "android",
+        Plugins: {
+          App: {
+            addListener: (ad, f) => {
+              if (ad === "backButton") window.__geri.push(f);
+              return Promise.resolve({ remove() {} });
+            },
+            minimizeApp: async () => {
+              window.__kucuk++;
+            },
+          },
+        },
+      };
+    });
+    const bas = async () => {
+      await page.evaluate(() => window.__geri.forEach((f) => f()));
+      await bekle(600);
+    };
+    try {
+      await kahveHazirlik(page);
+      await bas();
+      not("geri tuşu: okuma öncesi → Oku", (await ekranAdi(page)) === "oku");
+      await page.locator("nav").getByRole("button", { name: /You/ }).click();
+      await page.getByRole("button", { name: /Report a problem/ }).click();
+      await page.getByRole("dialog").waitFor();
+      await bas();
+      not("geri tuşu: panel kapanır, ekran yerinde", !(await page.getByRole("dialog").isVisible().catch(() => false)) && (await ekranAdi(page)) === "sen");
+      await bas();
+      not("geri tuşu: Sen → Oku", (await ekranAdi(page)) === "oku");
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      await bas();
+      await page.waitForFunction(() => window.__mantia?.ui?.ekran === "son", null, { timeout: 8000 });
+      not("geri tuşu: canlı okumada → okuma sonu", true);
+      await ekran(page, "9-geri-okuma-sonu");
+      await bas();
+      const okuda = (await ekranAdi(page)) === "oku";
+      await bas();
+      const kucuk = await page.evaluate(() => window.__kucuk);
+      not("geri tuşu: okuma sonu → Oku, Oku'da uygulamayı küçültür", okuda && kucuk === 1, `Oku: ${okuda}, küçültme: ${kucuk}`);
+    } catch (e) {
+      not("geri tuşu akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "9-hata");
+    }
+    await ctx.close();
+  }
+
+  await t.close();
+} finally {
+  console.log("  ayar geri:", await ayar(VARSAYILAN));
+  await fetch(`${MODEL}/ayar?bekle=1`).catch(() => {});
+}
+console.log("\nÖZET:", sonuc.filter((s) => s.ok).length, "/", sonuc.length, "geçti");
+process.exit(sonuc.every((s) => s.ok) ? 0 : 1);

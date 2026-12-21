@@ -29,7 +29,7 @@
     if (kota) return aboneMi() ? t("This month's live minutes are used up.") : t("Your free minutes are used up.");
     if (s.kod === "izin") return t("Mantia needs camera and microphone access.");
     if (s.kod === "baglanti") return t("The connection dropped.");
-    if (s.kod === "arka_plan") return t("Reading paused.");
+    if (s.kod === "arka_plan") return t("The reading ended while you were away.");
     if (engel) return t("The reading stopped.");
     if (s.ozet) return t("Your reading");
     if (s.sureDk === 1) return t("1 minute with {0}", rehber.ad);
