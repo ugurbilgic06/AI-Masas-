@@ -503,7 +503,7 @@
     flex: none;
     box-sizing: border-box;
     place-items: center;
-    border: 1.6px solid var(--soluk);
+    border: 1.6px solid var(--kontrol-cizgi);
     border-radius: 7px;
     background: var(--beyaz);
     color: var(--ters);

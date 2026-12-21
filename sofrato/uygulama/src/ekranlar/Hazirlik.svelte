@@ -586,7 +586,7 @@
     box-sizing: border-box;
     inline-size: 27px;
     block-size: 27px;
-    border: 1.5px solid var(--soluk);
+    border: 1.5px solid var(--kontrol-cizgi);
     border-radius: 8px;
     background: var(--beyaz);
     color: var(--ters);
@@ -692,7 +692,7 @@
     box-sizing: border-box;
     inline-size: 17px;
     block-size: 17px;
-    border: 1.5px solid var(--soluk);
+    border: 1.5px solid var(--kontrol-cizgi);
     border-radius: 50%;
     color: var(--basari);
     transition: border-color var(--hizli) var(--egri);

@@ -153,7 +153,7 @@
 
   .genis {
     inline-size: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--adim-foto-oran, 4 / 3);
     margin-block-end: var(--adim-foto-sonra, 0px);
     border-radius: var(--adim-foto-genis-yuvarlak, 16px);
   }

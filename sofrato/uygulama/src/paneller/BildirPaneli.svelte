@@ -59,7 +59,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    border: 1.5px solid var(--soluk);
+    border: 1.5px solid var(--kontrol-cizgi);
     transition: border var(--hizli) var(--egri);
   }
   .yuv.sec {

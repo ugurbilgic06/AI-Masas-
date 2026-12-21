@@ -246,7 +246,7 @@
     inline-size: 26px;
     block-size: 26px;
     margin-block-start: 2px;
-    border: 1.5px solid var(--soluk);
+    border: 1.5px solid var(--kontrol-cizgi);
     border-radius: 50%;
     background: var(--beyaz);
     color: var(--ters);

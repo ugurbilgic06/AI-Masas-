@@ -130,6 +130,8 @@
 <style>
   .simdiki {
     --adim-foto-genis-yuvarlak: 14px;
+    /* Yaprakta adım listesi de görünsün diye fotoğraf daha basık; dokununca tam hâli açılır. */
+    --adim-foto-oran: 2 / 1;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);

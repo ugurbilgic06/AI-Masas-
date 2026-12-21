@@ -7,6 +7,8 @@
   --ikincil: #706458;
   --cizgi: #e5dcd0;
   --soluk: #b9aa99;
+  /* İşaretlenmemiş kutu ve seçim halkası: zeminde en az 3:1 (WCAG 1.4.11). */
+  --kontrol-cizgi: #8f8172;
   --keten: #f2ebe0;
   --porselen: #fff5df;
 
@@ -65,6 +67,7 @@
   --ikincil: #b9ab9b;
   --cizgi: #3a3029;
   --soluk: #7a6c5f;
+  --kontrol-cizgi: #8a7b6d;
   --keten: #2a231d;
   --porselen: #2e251e;
 
@@ -76,7 +79,7 @@
   --sofra-cizgi: #6a3726;
 
   --basari: #4f9a64;
-  --basari-zemin: #1c2b20;
+  --basari-zemin: #172419;
   --uyari: #d9a24a;
   --uyari-zemin: #33280f;
   --tehlike: #e5675a;

@@ -76,33 +76,50 @@ export function karsitlik(a: string, b: string): number {
   return (x + 0.05) / (y + 0.05);
 }
 
-/**
- * Tarifin ip rengini arayüze uygun hâle getirir: yazı için beyaz zeminde en az 4,6:1 karşıtlık
- * sağlayana dek koyulaştırılmış hâli ve çok açık bir zemin tonu.
- */
+/** Varsayılan vurgu (marka tuğlası). */
 export const VARSAYILAN_VURGU = "#B93E29";
 
 /** Gece modunda sayfa zemini (temel.css --kagit ile aynı). */
 export const GECE_ZEMIN = "#16120E";
+/** Gece modunda kart zemini (temel.css koyu --beyaz ile aynı). */
+const GECE_KART = "#211B16";
 /** Gündüz sayfa zemini ve canlı derste üst çubuk (kamera) rengi. */
 export const GUNDUZ_ZEMIN = "#FBF7F0";
+/** Gündüz kart zemini; vurgu dolgusu üstündeki yazı da bu renktir (temel.css --beyaz, --ters). */
+const GUNDUZ_KART = "#FFFDF9";
 export const KAMERA_CUBUK = "#000000";
 
+/** Vurgu yazısının ve dolgu üstündeki yazının ulaşması gereken en düşük karşıtlık (WCAG AA 4,5:1 + pay). */
+const HEDEF = 4.6;
+
+/**
+ * Tarifin rengini arayüze uygun hâle getirir. İki görünümde de:
+ * - vurgu: dolgu (ana düğme, işaretli kutu, ilerleme). Üstündeki açık yazı en az 4,6:1 okunsun diye
+ *   gerekirse koyulaştırılır; sarı ve bej tarifler karamel tonuna iner.
+ * - zemin: vurgunun çok hafif tonu (etiket, seçili satır).
+ * - yazi: vurgu renginde yazı; sayfa, kart ve vurgu zemini üzerinde en az 4,6:1.
+ */
 export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi: string; zemin: string } {
   const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : VARSAYILAN_VURGU;
   const [r, g, b] = rgb(temel);
-  let yazi = temel;
-  for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
+  const yeter = (renk: string, zeminler: string[]) => Math.min(...zeminler.map((z) => karsitlik(renk, z))) >= HEDEF;
+  const koyulas = (zeminler: string[]) => {
+    let x = temel;
+    for (let k = 0.96; k > 0.3 && !yeter(x, zeminler); k -= 0.04) x = hexle(r * k, g * k, b * k);
+    return x;
+  };
+  const vurgu = koyulas([GUNDUZ_KART]);
   if (koyu) {
-    // Gece: dolgu açık yazıyı taşısın diye koyulaştırılmış ton; yazı koyu zeminde okunsun diye açılmış ton.
-    let acik = temel;
-    for (let k = 0.04; k < 0.9 && karsitlik(acik, GECE_ZEMIN) < 4.6; k += 0.04) acik = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
     const [zr, zg, zb] = rgb(GECE_ZEMIN);
     const zemin = hexle(zr + (r - zr) * 0.2, zg + (g - zg) * 0.2, zb + (b - zb) * 0.2);
-    return { vurgu: yazi, yazi: acik, zemin };
+    // Gece: yazı koyu sayfa, kart ve vurgu zemini üzerinde okunsun diye açılmış ton.
+    const zeminler = [GECE_ZEMIN, GECE_KART, zemin];
+    let yazi = temel;
+    for (let k = 0.04; k < 0.97 && !yeter(yazi, zeminler); k += 0.04) yazi = hexle(r + (255 - r) * k, g + (255 - g) * k, b + (255 - b) * k);
+    return { vurgu, yazi, zemin };
   }
   const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
-  return { vurgu: hexle(r, g, b), yazi, zemin };
+  return { vurgu, yazi: koyulas(["#FFFFFF", GUNDUZ_ZEMIN, GUNDUZ_KART, zemin]), zemin };
 }
 
 /** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). Türkçe klavyedeki i/ı da I olur. */
