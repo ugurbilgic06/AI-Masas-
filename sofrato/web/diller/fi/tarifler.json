@@ -139,7 +139,8 @@
      "baslik": "Pilko paprika ja tomaatti",
      "anlatim": "Leikkaa paprikat ohuiksi renkaiksi. Kuutioi tomaatit pieniksi tai raasta ne, ja poista kuoret.",
      "kontrol": "Ovatko paprikarenkaat ohuita ja tomaattipalat pieniä?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Kuullota paprikat",
@@ -175,7 +176,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Ota pannu liedeltä, ripottele päälle chilirouhetta ja tarjoile kuumana.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ]
   },
@@ -292,7 +294,8 @@
      "bak": true,
      "kurtarma": [
       "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paahda jauho ja tahna",
@@ -451,7 +454,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Purista päälle sitruunamehua ja tarjoile rucolan sekä punasipulin kanssa.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -573,7 +577,8 @@
      "kurtarma": [
       "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
       "Çevirirken dağılıyorsa biraz daha bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Paista toinen puoli",
@@ -584,7 +589,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Tarjoile hunajan tai hedelmien ja marjojen kanssa.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ]
   },
@@ -952,7 +958,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Ripottele päälle loput juustosta ja mustapippuria, tarjoile heti.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1234,7 +1241,8 @@
      "baslik": "Ota kynsipito",
      "anlatim": "Käyristä toisen käden sormenpäät sisäänpäin kynsimäiseen asentoon; anna rystysten ohjata veitsen terää. Pidä peukalo muiden sormien takana turvassa.",
      "kontrol": "Ovatko sormenpäät käännettyinä sisäänpäin?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Tee pystyviillot",
@@ -1465,7 +1473,8 @@
      "anlatim": "Kaada ganache vanukkaan päälle ja levitä heiluttelemalla varovasti vuokaa. Anna jäähtyä huoneenlämpöiseksi ja nosta sitten jääkaappiin. Anna tekeytyä vähintään 3 tuntia ja tarjoile suoraan lusikalla.",
      "kontrol": "Peittääkö ganache koko pinnan? Näytä vuokaa kameralle.",
      "hedef": "vähintään 3 t jääkaapissa",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1621,7 +1630,8 @@
     {
      "baslik": "Viimeistele seesaminsiemenillä ja tarjoile",
      "anlatim": "Ripottele päälle seesaminsiemenet ja lisää ohueksi viipaloitu kevätsipuli. Tarjoile heti riisin tai nuudeleiden kera.",
-     "kontrol": "Näytä valmista annosta kameralle."
+     "kontrol": "Näytä valmista annosta kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2064,7 +2074,8 @@
      "anlatim": "Ota kattila liedeltä ja anna vetäytyä kannen alla 10 minuuttia. Tarjoile riisipilafin ja pikkelssin kera.",
      "kontrol": "Näytä annosta kameralle.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2474,7 +2485,7 @@
   {
    "id": "pisi",
    "baslik": "Pişi",
-   "alt": "Mayalı, kabarık, kahvaltının yıldızı",
+   "alt": "Hiivainen, kuohkea, aamiaisen tähti",
    "raf": "kahvalti",
    "raflar": [
     "hamur",
@@ -2488,10 +2499,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş kase",
-    "Derin tava",
-    "Kevgir",
-    "Kâğıt havlu"
+    "Tilava kulho",
+    "Syvä paistinpannu",
+    "Reikäkauha",
+    "Talouspaperi"
    ],
    "alerjen": [
     "gluten",
@@ -2502,55 +2513,63 @@
    ],
    "malzemeler": [
     {
-     "ad": "un",
+     "ad": "vehnäjauho",
      "miktar": 3.5,
      "birim": "su bardağı",
-     "not": "yaklaşık 450 g"
+     "not": "noin 450 g",
+     "ad_tr": "un"
     },
     {
-     "ad": "ılık su",
+     "ad": "kädenlämpöinen vesi",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
     },
     {
-     "ad": "ılık süt",
+     "ad": "kädenlämpöinen maito",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
     },
     {
-     "ad": "kuru maya",
+     "ad": "kuivahiiva",
      "miktar": 1,
      "birim": "paket",
-     "not": "10 g"
+     "not": "10 g",
+     "ad_tr": "kuru maya"
     },
     {
-     "ad": "toz şeker",
+     "ad": "hienosokeri",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "tuz",
+     "ad": "suola",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "kasviöljy",
      "miktar": 1,
      "birim": "yemek kaşığı",
-     "not": "hamura"
+     "not": "taikinaan",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "kızartmalık sıvı yağ",
-     "not": "tavada 2 cm",
-     "olcekleme": false
+     "ad": "paistoöljy",
+     "not": "pannulle 2 cm",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Mayayı uyandır",
-     "anlatim": "Ilık su ve süte maya ile şekeri karıştır, 5 dakika beklet.",
-     "kontrol": "Yüzeyde köpük oluştu mu?",
-     "hedef": "5 dk, köpük",
+     "baslik": "Herätä hiiva",
+     "anlatim": "Sekoita hiiva ja sokeri kädenlämpöiseen veteen ja maitoon, anna seistä 5 minuuttia.",
+     "kontrol": "Muodostuiko pinnalle vaahtoa?",
+     "hedef": "5 min, vaahto",
      "bekle_dk": 5,
      "bak": true,
      "kurtarma": [
@@ -2558,34 +2577,34 @@
      ]
     },
     {
-     "baslik": "Hamuru yoğur",
-     "anlatim": "Un, tuz ve yağı ekle. 5-6 dakika, kulak memesi yumuşaklığında ve hafif yapışkan bir hamur olana kadar yoğur.",
-     "kontrol": "Hamur pürüzsüz ve yumuşak mı?",
+     "baslik": "Vaivaa taikina",
+     "anlatim": "Lisää jauhot, suola ja öljy. Vaivaa 5–6 minuuttia, kunnes taikina on pehmeää kuin korvannipukka ja hieman tahmeaa.",
+     "kontrol": "Onko taikina tasaista ja pehmeää?",
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
      ]
     },
     {
-     "baslik": "Mayalandır",
-     "anlatim": "Kasenin üstünü kapat, ılık bir yerde hamur iki katına çıkana kadar 45-60 dakika beklet.",
-     "kontrol": "Hamur iki katına çıktı mı?",
-     "hedef": "iki katı, 45-60 dk",
+     "baslik": "Kohota",
+     "anlatim": "Peitä kulho ja anna kohota lämpimässä paikassa 45–60 minuuttia, kunnes taikina on kaksinkertaistunut.",
+     "kontrol": "Onko taikina kohonnut kaksinkertaiseksi?",
+     "hedef": "kaksinkertainen, 45–60 min",
      "bekle_dk": 45,
      "bak": true
     },
     {
-     "baslik": "Bezele",
-     "anlatim": "Yağlı ellerle hamuru ceviz büyüklüğünde, yaklaşık 12 parçaya ayır. Yağlanmış tezgâhta 10 dakika dinlendir.",
-     "kontrol": "Bezeler aynı boyda mı?",
-     "hedef": "10 dk",
+     "baslik": "Pyörittele palloiksi",
+     "anlatim": "Jaa taikina öljytyin käsin saksanpähkinän kokoisiin paloihin, noin 12 osaan. Anna levätä öljytyllä alustalla 10 minuuttia.",
+     "kontrol": "Ovatko taikinapallot saman kokoisia?",
+     "hedef": "10 min",
      "bekle_dk": 10,
      "bak": true
     },
     {
-     "baslik": "Yağı ısıt",
-     "anlatim": "Tavaya 2 cm yağ koy, orta ateşte ısıt. Küçük bir hamur parçası atınca hemen kabarıp yüzeye çıkmalı.",
-     "kontrol": "Deneme hamuru hemen yüzeye çıktı mı?",
+     "baslik": "Kuumenna öljy",
+     "anlatim": "Kaada pannulle 2 cm öljyä ja kuumenna keskilämmöllä. Kun pudotat pienen taikinanpalan, sen pitäisi heti kohota pinnalle.",
+     "kontrol": "Nousiko koepala heti pintaan?",
      "bak": true,
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
@@ -2593,31 +2612,32 @@
      ]
     },
     {
-     "baslik": "Aç ve kızart",
-     "anlatim": "Bezeyi yağlı parmaklarla avuç içi büyüklüğünde incelt, ortasına küçük bir delik aç. Yağa bırak, her yüzü 1-1,5 dakika altın rengi olana kadar kızart.",
-     "kontrol": "Pişi kabardı mı, iki yüzü altın rengi mi?",
-     "hedef": "her yüzü 1-1,5 dk",
+     "baslik": "Muotoile ja paista",
+     "anlatim": "Ohenna pallo öljytyin sormin kämmenen kokoiseksi ja tee keskelle pieni reikä. Laske öljyyn ja paista kummaltakin puolelta 1–1,5 minuuttia kauniin kullanruskeaksi.",
+     "kontrol": "Kohosiko pişi, onko molemmat puolet kullanruskeita?",
+     "hedef": "kummaltakin puolelta 1–1,5 min",
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
      ]
     },
     {
-     "baslik": "Süzdür ve servis et",
-     "anlatim": "Pişileri kâğıt havluya al, sıcak servis et.",
-     "kontrol": "Bir pişiyi ikiye böl, içini kameraya göster.",
-     "bak": true
+     "baslik": "Valuta ja tarjoile",
+     "anlatim": "Nosta pişit talouspaperin päälle ja tarjoile kuumina.",
+     "kontrol": "Halkaise yksi pişi ja näytä sisus kameralle.",
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Hamuru kızgın yağa kendinden uzağa doğru bırak.",
-    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+    "Laske taikina kuumaan öljyyn itsestäsi poispäin.",
+    "Jos kuuma öljy syttyy tuleen, älä kaada vettä: laita kansi päälle ja sammuta liesi."
    ]
   },
   {
    "id": "irmik-helvasi",
    "baslik": "İrmik helvası",
-   "alt": "Tereyağında kavrulmuş, sütlü, fıstıklı",
+   "alt": "Voissa paahdettu, maitoinen, pinjansiemenillä",
    "raf": "tatli",
    "raflar": [
     "turk",
@@ -2631,9 +2651,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tencere",
-    "Küçük tencere",
-    "Tahta kaşık"
+    "Laakea kattila",
+    "Pieni kattila",
+    "Puulusikka"
    ],
    "alerjen": [
     "gluten",
@@ -2645,58 +2665,65 @@
    ],
    "malzemeler": [
     {
-     "ad": "irmik",
+     "ad": "mannasuurimot",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
     },
     {
-     "ad": "tereyağı",
+     "ad": "voi",
      "miktar": 125,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "çam fıstığı ya da dolmalık fıstık",
+     "ad": "pinjansiemenet",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
     },
     {
-     "ad": "süt",
+     "ad": "maito",
      "miktar": 1.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "süt"
     },
     {
-     "ad": "su",
+     "ad": "vesi",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "su"
     },
     {
-     "ad": "toz şeker",
+     "ad": "hienosokeri",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "dondurma ya da tarçın",
-     "not": "servis için, isteğe bağlı",
-     "olcekleme": false
+     "ad": "jäätelö tai kaneli",
+     "not": "tarjoiluun, valinnainen",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Şerbeti ısıt",
-     "anlatim": "Küçük tencerede süt, su ve şekeri şeker eriyene kadar ısıt. Kaynayınca ateşi en kısığa al, sıcak beklesin.",
-     "kontrol": "Şeker eridi mi, şerbet sıcak mı?"
+     "baslik": "Kuumenna sokeriliemi",
+     "anlatim": "Kuumenna maito, vesi ja sokeri pienessä kattilassa, kunnes sokeri sulaa. Kun seos kiehahtaa, laske lämpö pienimmälle ja pidä lämpimänä.",
+     "kontrol": "Onko sokeri sulanut, onko liemi kuumaa?"
     },
     {
-     "baslik": "Fıstığı kavur",
-     "anlatim": "Geniş tencerede tereyağını erit, fıstığı 1-2 dakika pembeleşene kadar kavur.",
-     "kontrol": "Fıstık pembeleşti mi, kararmadı mı?",
+     "baslik": "Paahda pinjansiemenet",
+     "anlatim": "Sulata voi laakeassa kattilassa ja paahda pinjansiemeniä 1–2 minuuttia, kunnes ne saavat hieman väriä.",
+     "kontrol": "Saimatko siemenet vähän väriä palamatta?",
      "bak": true
     },
     {
-     "baslik": "İrmiği kavur",
-     "anlatim": "İrmiği ekle. Kısık-orta ateşte, hiç bırakmadan karıştırarak 15-20 dakika, rengi açık kahveye dönüp mis gibi kokana kadar kavur.",
-     "kontrol": "İrmiğin rengi açık kahve mi, her yeri eşit kavruluyor mu?",
-     "hedef": "15-20 dk, açık kahve",
+     "baslik": "Paahda mannasuurimot",
+     "anlatim": "Lisää mannasuurimot. Paahda miedolla tai keskilämmöllä koko ajan sekoittaen 15–20 minuuttia, kunnes väri muuttuu vaaleanruskeaksi ja tuoksu on herkullinen.",
+     "kontrol": "Onko mannan väri vaaleanruskea, paahtuuko se tasaisesti?",
+     "hedef": "15–20 min, vaaleanruskea",
      "bak": true,
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
@@ -2704,37 +2731,37 @@
      ]
     },
     {
-     "baslik": "Şerbeti dök",
-     "anlatim": "Ateş kısık kalsın. Sıcak şerbeti uzak durarak azar azar dök; çok köpürür ve buhar çıkar. Karıştır.",
-     "kontrol": "Şerbetin hepsi eklendi mi, topak var mı?",
+     "baslik": "Kaada sokeriliemi",
+     "anlatim": "Pidä lämpö pienenä. Pysy loitolla ja kaada kuuma liemi vähitellen joukkoon; se kuohuu voimakkaasti ja höyryää. Sekoita.",
+     "kontrol": "Onko kaikki liemi lisätty, onko seoksessa paakkuja?",
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
      ]
     },
     {
-     "baslik": "Suyunu çektir",
-     "anlatim": "Karıştırarak 2-3 dakika, helva şerbeti çekip tencerenin kenarından ayrılana kadar pişir. Ocağı kapat.",
-     "kontrol": "Helva tencerenin kenarından ayrılıyor mu?",
+     "baslik": "Anna nesteen imeytyä",
+     "anlatim": "Keitä sekoittaen 2–3 minuuttia, kunnes halva imee liemen ja irtoaa kattilan reunoista. Sammuta liesi.",
+     "kontrol": "Irtoaako halva kattilan reunoista?",
      "bak": true
     },
     {
-     "baslik": "Demlendir",
-     "anlatim": "Tencerenin ağzına kâğıt havlu, üstüne kapak koy. 10-15 dakika demlendir, sonra karıştırıp tane tane servis et.",
-     "kontrol": "Helva tane tane mi? Kameraya göster.",
-     "hedef": "10-15 dk",
+     "baslik": "Anna vetäytyä",
+     "anlatim": "Aseta kattilan päälle talouspaperi ja laita kansi päälle. Anna vetäytyä 10–15 minuuttia, sekoita sitten ilmavaksi ja tarjoile.",
+     "kontrol": "Onko halva kuohkeaa ja irtonaista? Näytä kameralle.",
+     "hedef": "10–15 min",
      "bekle_dk": 10,
      "bak": true
     }
    ],
    "guvenlik": [
-    "Kızgın irmiğe şerbet eklerken elini ve yüzünü tencerenin üstünden çek; buhar ve sıçrama yakar."
+    "Kun lisäät sokerilientä kuumaan mannasuureen, vedä kätesi ja kasvosi pois kattilan päältä; höyry ja roiskeet polttavat."
    ]
   },
   {
    "id": "san-sebastian-cheesecake",
-   "baslik": "San Sebastian cheesecake",
-   "alt": "Üstü yanık, içi kremamsı, tabansız",
+   "baslik": "San Sebastian -juustokakku",
+   "alt": "Pinnalta paahdettu, sisältä kermainen, pohjaton",
    "raf": "tatli",
    "raflar": [
     "ozel"
@@ -2747,10 +2774,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "20-22 cm kelepçeli kalıp",
-    "Yağlı kâğıt",
-    "Mikser ya da çırpma teli"
+    "Uuni",
+    "20–22 cm irtopohjavuoka",
+    "Leivinpaperi",
+    "Sähkövatkain tai vispilä"
    ],
    "alerjen": [
     "süt",
@@ -2762,77 +2789,84 @@
    ],
    "malzemeler": [
     {
-     "ad": "krem peynir",
+     "ad": "tuorejuusto",
      "miktar": 600,
      "birim": "g",
-     "not": "oda sıcaklığında"
+     "not": "huoneenlämpöisenä",
+     "ad_tr": "krem peynir"
     },
     {
-     "ad": "toz şeker",
+     "ad": "hienosokeri",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "yaklaşık 200 g"
+     "not": "noin 200 g",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "yumurta",
+     "ad": "kananmuna",
      "miktar": 4,
      "birim": "adet",
-     "not": "oda sıcaklığında"
+     "not": "huoneenlämpöisenä",
+     "ad_tr": "yumurta"
     },
     {
-     "ad": "sıvı krema",
+     "ad": "vispikerma",
      "miktar": 300,
-     "birim": "ml"
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
     },
     {
-     "ad": "un",
+     "ad": "vehnäjauho",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
     },
     {
-     "ad": "vanilin",
+     "ad": "vanilliinisokeri",
      "miktar": 1,
-     "birim": "paket"
+     "birim": "paket",
+     "ad_tr": "vanilin"
     },
     {
-     "ad": "tuz",
-     "not": "bir tutam",
-     "olcekleme": false
+     "ad": "suola",
+     "not": "ripaus",
+     "olcekleme": false,
+     "ad_tr": "tuz"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Kalıbı hazırla",
-     "anlatim": "Fırını 220 °C'ye ısıt, alt-üst ayarında. Yağlı kâğıdı ıslatıp sık, buruşuk hâliyle kalıba yerleştir; kenarlardan 5 cm taşsın.",
-     "kontrol": "Kâğıt kalıbın tabanını ve kenarlarını tamamen sardı mı?",
+     "baslik": "Valmistele vuoka",
+     "anlatim": "Kuumenna uuni 220 °C:seen ylä- ja alalämmölle. Kastele leivinpaperi ja purista kuivaksi, asettele se rypistyneenä vuokaan niin, että reunojen yli jää 5 cm.",
+     "kontrol": "Peittääkö paperi vuoan pohjan ja reunat kokonaan?",
      "bak": true
     },
     {
-     "baslik": "Peynir ve şekeri karıştır",
-     "anlatim": "Krem peyniri, şekeri ve tuzu düşük hızda 1-2 dakika, pürüzsüz olana kadar karıştır.",
-     "kontrol": "Peynir pürüzsüz mü, topak kaldı mı?",
+     "baslik": "Sekoita tuorejuusto ja sokeri",
+     "anlatim": "Sekoita tuorejuustoa, sokeria ja suolaa matalalla teholla 1–2 minuuttia, kunnes seos on tasaista.",
+     "kontrol": "Onko tuorejuusto tasaista, jäikö paakkuja?",
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
      ]
     },
     {
-     "baslik": "Yumurtaları tek tek ekle",
-     "anlatim": "Yumurtaları birer birer ekle; her birinden sonra yalnız karışana kadar karıştır. Köpürtme.",
-     "kontrol": "Karışım pürüzsüz mü, köpüklü değil mi?",
+     "baslik": "Lisää munat yksitellen",
+     "anlatim": "Lisää munat yksi kerrallaan; sekoita jokaisen jälkeen vain sen verran, että muna sekoittuu joukkoon. Älä vaahdota.",
+     "kontrol": "Onko seos tasaista eikä vaahtoavaa?",
      "bak": true
     },
     {
-     "baslik": "Krema ve unu ekle",
-     "anlatim": "Kremayı ekle. Unu ve vanilini eleyerek ekle, düşük hızda karıştır. Harç akışkan olacak.",
-     "kontrol": "Harç akışkan ve pürüzsüz mü?",
+     "baslik": "Lisää kerma ja jauhot",
+     "anlatim": "Lisää kerma. Siivilöi jauhot ja vanilliinisokeri joukkoon, sekoita matalalla teholla. Taikinasta tulee juoksevaa.",
+     "kontrol": "Onko taikina juoksevaa ja tasaista?",
      "bak": true
     },
     {
-     "baslik": "Pişir",
-     "anlatim": "Harcı kalıba dök. 220 °C'de 35-40 dakika, üstü koyu kahverengi olana kadar pişir. Kalıbı hafifçe sallayınca kenarlar sabit, ortası jöle gibi titremeli.",
-     "kontrol": "Üstü koyu kahve mi? Ortası titriyor mu?",
-     "hedef": "35-40 dk, ortası titresin",
+     "baslik": "Paista",
+     "anlatim": "Kaada taikina vuokaan. Paista 220 °C:ssa 35–40 minuuttia, kunnes pinta on tummanruskea. Kun heilautat vuokaa kevyesti, reunojen tulisi olla kiinteät ja keskustan hyllyä kuin hyytelö.",
+     "kontrol": "Onko pinta tummanruskea? Hyllyykö keskusta?",
+     "hedef": "35–40 min, keskusta hyllyy",
      "bekle_dk": 35,
      "bak": true,
      "kurtarma": [
@@ -2841,15 +2875,15 @@
      ]
     },
     {
-     "baslik": "Soğut ve dinlendir",
-     "anlatim": "Fırından al, kalıpta oda sıcaklığına kadar soğut; ortası biraz çöker, bu normal. Sonra en az 4 saat buzdolabında beklet.",
-     "kontrol": "Kek oda sıcaklığına geldi mi? Kameraya göster.",
-     "hedef": "1-2 saat oda, 4 saat dolap",
+     "baslik": "Jäähdytä ja anna vetäytyä",
+     "anlatim": "Ota uunista ja anna jäähtyä vuoassa huoneenlämpöiseksi; keskusta laskee hieman, mikä on normaalia. Anna sen jälkeen vetäytyä jääkaapissa vähintään 4 tuntia.",
+     "kontrol": "Onko kakku huoneenlämpöinen? Näytä kameralle.",
+     "hedef": "1–2 t huoneenlämmössä, 4 t jääkaapissa",
      "bak": true
     }
    ],
    "guvenlik": [
-    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan."
+    "Uuni on 220 °C: käytä uunikintaita, kun otat vuoan pois."
    ]
   },
   {
@@ -3308,7 +3342,8 @@
      "baslik": "Kokoa annos",
      "anlatim": "Levitä munakoisopyree lautaselle ja tee sen keskelle syvennys. Nosta mureaa lihaa kastikkeineen keskelle ja koristele lehtipersiljalla.",
      "kontrol": "Näytä annosta kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3477,7 +3512,8 @@
      "baslik": "Viimeistele kastikkeilla ja tarjoile",
      "anlatim": "Sekoita jugurtti ja murskattu valkosipuli keskenään. Sulata voi, lisää tomaattipyree sekä pul biber ja kuullota 30 sekuntia. Nosta valutettu manti lautasille, lusikoi päälle jugurttia sekä voikastiketta ja ripottele pinnalle minttua sekä sumakkia.",
      "kontrol": "Näytä annosta kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3630,7 +3666,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Asettele köftet salaatinlehtien päälle ja tarjoile sitruunalohkojen kera.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ]
   },
@@ -3779,7 +3816,8 @@
      "baslik": "Viimeistele voilla ja parmesaanilla",
      "anlatim": "Ota pannu pois liedeltä. Lisää kylmä voi ja parmesaani ja vatkaa rivakasti sekaisin. Kääntele sienet joukkoon ja anna levätä kannen alla 1 minuutti. Tarkista suola ja mustapippuri, ja tarjoile heti.",
      "kontrol": "Onko risotto kiiltävää ja kermaisen täyteläistä? Näytä annosta kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -3935,7 +3973,8 @@
     {
      "baslik": "Tarjoile iduilla ja pähkinöillä",
      "anlatim": "Lisää idut ja pilkottu kevätsipuli, kääntele pannulla 30 sekuntia. Nosta lautaselle ja tarjoile rouhittujen pähkinöiden sekä limettilohkon kera.",
-     "kontrol": "Näytä annos kameralle."
+     "kontrol": "Näytä annos kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4118,7 +4157,8 @@
     {
      "baslik": "Viimeistele ja tarjoile",
      "anlatim": "Ripottele päälle korianteria ja tarjoile riisin kanssa.",
-     "kontrol": "Näytä annos kameralle."
+     "kontrol": "Näytä annos kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4268,7 +4308,8 @@
      "baslik": "Kokoa annos",
      "anlatim": "Levitä kastiketta lautaselle. Aseta kala päälle nahkapuoli ylöspäin, jotta rapeus säilyy. Viimeistele ruohosipulilla.",
      "kontrol": "Näyttääkö nahka rapealta? Näytä annos kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4403,7 +4444,8 @@
      "baslik": "Viipaloi ja asettele lautaselle",
      "anlatim": "Leikkaa ankanrinta viistosti 1 cm paksuisiksi viipaleiksi. Levitä kastiketta lautaselle ja asettele viipaleet kauniisti viuhkamaiseksi.",
      "kontrol": "Onko leikkauspinta tasaisen punertava? Näytä annos kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5165,7 +5207,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Lisää hienonnettu persilja, pirskota päälle hieman tuoretta oliiviöljyä ja tarjoile heti.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ]
   },
@@ -5291,7 +5334,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Tarjoile riisin tai bulgurpilahvin kera.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5413,7 +5457,8 @@
     {
      "baslik": "Yhdistä ja tarjoile",
      "anlatim": "Sekoita kurkut kastikkeen joukkoon. Ripottele päälle seesaminsiemeniä ja hienonnettua kevätsipulia. Tarjoile heti tai anna maustua jääkaapissa 10 minuuttia.",
-     "kontrol": "Näytä salaattia kameralle."
+     "kontrol": "Näytä salaattia kameralle.",
+     "foto": true
     }
    ]
   },
@@ -5563,7 +5608,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Tarjoile lehtisalaatin lehdiltä. Maku tekeytyy entistä paremmaksi, jos annat sen levätä jääkaapissa 15 minuuttia.",
-     "kontrol": "Näytä annosta kameralle."
+     "kontrol": "Näytä annosta kameralle.",
+     "foto": true
     }
    ]
   },
@@ -5722,7 +5768,8 @@
     {
      "baslik": "Tarjoile",
      "anlatim": "Nosta kasvikset lautaselle, valuta päälle kastiketta ja ripottele pinnalle hienonnettua persiljaa.",
-     "kontrol": "Näytä annos kameralle."
+     "kontrol": "Näytä annos kameralle.",
+     "foto": true
     }
    ]
   },
@@ -6865,7 +6912,8 @@
      "baslik": "Tarjoile",
      "anlatim": "Sivele pinnalle hieman voita ja ripottele päälle ruohosipulia. Sisuksen kuuluu olla leikattaessa kermainen.",
      "kontrol": "Leikkaa munakas auki ja näytä sisus kameralle.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [

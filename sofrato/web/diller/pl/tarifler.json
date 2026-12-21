@@ -139,7 +139,8 @@
      "baslik": "Pokrój paprykę i pomidory",
      "anlatim": "Pokrój paprykę w cienkie plasterki. Pomidory pokrój w małą kostkę lub zetrzyj na tarce, usuwając skórkę.",
      "kontrol": "Czy plasterki papryki są cienkie, a kawałki pomidorów drobne?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Podduś paprykę",
@@ -175,7 +176,8 @@
     {
      "baslik": "Podaj danie",
      "anlatim": "Zdejmij z ognia, posyp płatkami chili i podawaj na gorąco.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -292,7 +294,8 @@
      "bak": true,
      "kurtarma": [
       "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Podsmaż mąkę i koncentrat",
@@ -451,7 +454,8 @@
     {
      "baslik": "Podaj danie",
      "anlatim": "Skrop rybę sokiem z cytryny i podawaj ze świeżą rukolą oraz czerwoną cebulą.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -573,7 +577,8 @@
      "kurtarma": [
       "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
       "Çevirirken dağılıyorsa biraz daha bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Usmaż drugą stronę",
@@ -584,7 +589,8 @@
     {
      "baslik": "Podaj",
      "anlatim": "Podawaj z miodem lub owocami.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -842,8 +848,8 @@
   },
   {
    "id": "carbonara",
-   "baslik": "Spagetti carbonara",
-   "alt": "Kremasız, yumurtalı, ipeksi sos",
+   "baslik": "Spaghetti carbonara",
+   "alt": "Aksamitny sos jajeczny bez śmietanki",
    "raf": "dunya",
    "raflar": [
     "hizli"
@@ -855,10 +861,10 @@
    "renk": "#B07A2E",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Büyük tencere",
-    "Geniş tava",
-    "Kase",
-    "Maşa"
+    "Duży garnek",
+    "Szeroka patelnia",
+    "Miska",
+    "Szczypce kuchenne"
    ],
    "alerjen": [
     "gluten",
@@ -868,74 +874,81 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "spagetti",
+     "ad": "spaghetti",
      "miktar": 200,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "spagetti"
     },
     {
-     "ad": "dana füme ya da pastırma",
+     "ad": "wędzonka wołowa lub boczek",
      "miktar": 100,
      "birim": "g",
-     "not": "orijinali guanciale"
+     "not": "w oryginale guanciale",
+     "ad_tr": "dana füme ya da pastırma"
     },
     {
-     "ad": "yumurta sarısı",
+     "ad": "żółtko",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "yumurta sarısı"
     },
     {
-     "ad": "bütün yumurta",
+     "ad": "całe jajko",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "bütün yumurta"
     },
     {
-     "ad": "rendelenmiş pecorino ya da parmesan",
+     "ad": "tarty parmezan lub pecorino",
      "miktar": 50,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "rendelenmiş pecorino ya da parmesan"
     },
     {
-     "ad": "taze çekilmiş karabiber",
-     "not": "bol",
-     "olcekleme": false
+     "ad": "świeżo mielony czarny pieprz",
+     "not": "dużo",
+     "olcekleme": false,
+     "ad_tr": "taze çekilmiş karabiber"
     },
     {
-     "ad": "tuz",
-     "not": "makarna suyu için",
-     "olcekleme": false
+     "ad": "sól",
+     "not": "do wody na makaron",
+     "olcekleme": false,
+     "ad_tr": "tuz"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Suyu kaynat",
-     "anlatim": "Büyük tencerede suyu kaynat ve tuzla.",
-     "kontrol": "Su fokur fokur kaynıyor mu?",
+     "baslik": "Zagotuj wodę",
+     "anlatim": "Zagotuj wodę w dużym garnku i posól ją.",
+     "kontrol": "Czy woda mocno wrze?",
      "bak": true
     },
     {
-     "baslik": "Sosu çırp",
-     "anlatim": "Kasede yumurta sarılarını, bütün yumurtayı ve peynirin çoğunu çırp. Bol karabiber ekle.",
-     "kontrol": "Koyu ve pürüzsüz bir krema gibi mi?",
+     "baslik": "Ubij sos",
+     "anlatim": "W misce roztrzep żółtka, całe jajko i większość sera. Dodaj sporą ilość pieprzu.",
+     "kontrol": "Czy masa przypomina gęsty, gładki krem?",
      "bak": true
     },
     {
-     "baslik": "Fümeyi kızart",
-     "anlatim": "Fümeyi şerit doğra. Soğuk tavaya koy, orta ateşte yağı çıkıp kenarları kıtırlaşana kadar 4-5 dakika pişir. Ocağı kapat.",
-     "kontrol": "Kenarlar kıtır mı, yanmıyor mu?",
-     "hedef": "4-5 dk",
+     "baslik": "Podsmaż wędzonkę",
+     "anlatim": "Pokrój wędzonkę w paski. Połóż na zimną patelnię i smaż na średnim ogniu przez 4-5 minut, aż wytopi się tłuszcz, a brzegi staną się chrupiące. Wyłącz palnik.",
+     "kontrol": "Czy brzegi są chrupiące i nic się nie przypala?",
+     "hedef": "4-5 min",
      "bak": true
     },
     {
-     "baslik": "Makarnayı haşla",
-     "anlatim": "Spagettiyi paketteki süreden 1 dakika eksik haşla. Süzmeden önce 1 su bardağı makarna suyu ayır.",
-     "kontrol": "Makarna suyunu ayırdın mı?",
-     "hedef": "paket süresi - 1 dk",
+     "baslik": "Ugotuj makaron",
+     "anlatim": "Gotuj spaghetti o 1 minutę krócej, niż podano na opakowaniu. Przed odcedzeniem odlej 1 szklankę wody z gotowania.",
+     "kontrol": "Czy pamiętasz o odlaniu wody z makaronu?",
+     "hedef": "czas z opakowania - 1 min",
      "bekle_dk": 8
     },
     {
-     "baslik": "Sosu bağla",
-     "anlatim": "Makarnayı tavaya al, ocak kapalı. 2-3 kaşık makarna suyu ekleyip karıştır. 30 saniye bekle, yumurtalı karışımı dök ve hızla karıştır. Gerekirse makarna suyuyla kremamsı kıvama getir.",
-     "kontrol": "Sos kremamsı mı? Yumurta pıhtılaşmadı mı?",
-     "hedef": "kremamsı, pütürsüz",
+     "baslik": "Połącz sos z makaronem",
+     "anlatim": "Przełóż makaron na patelnię przy wyłączonym palniku. Dodaj 2-3 łyżki wody z makaronu i wymieszaj. Odczekaj 30 sekund, wlej masę jajeczną i energicznie mieszaj. W razie potrzeby dolej więcej wody z makaronu, by uzyskać kremową konsystencję.",
+     "kontrol": "Czy sos jest kremowy? Czy jajka się nie ścięły?",
+     "hedef": "kremowy, gładki",
      "bak": true,
      "kurtarma": [
       "Yumurta pıhtılaşmaya başladıysa hemen 2-3 kaşık makarna suyu ekleyip hızlı karıştır.",
@@ -943,19 +956,20 @@
      ]
     },
     {
-     "baslik": "Servis et",
-     "anlatim": "Kalan peyniri ve karabiberi serp, hemen servis et.",
-     "kontrol": "Tabağı kameraya göster."
+     "baslik": "Podaj",
+     "anlatim": "Posyp resztą sera oraz pieprzem i natychmiast podawaj.",
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir."
+    "Jajka w sosie nie są poddawane pełnej obróbce termicznej. Kobietom w ciąży oraz osobom z osłabioną odpornością zaleca się spożywanie jajek ściętych do końca."
    ]
   },
   {
    "id": "tereyagli-antrikot",
-   "baslik": "Tereyağlı antrikot",
-   "alt": "Mühürlenmiş kabuk, istediğin pişme derecesi",
+   "baslik": "Antrykot na maśle",
+   "alt": "Chrupiąca skórka, idealny stopień wysmażenia",
    "raf": "fine",
    "raflar": [],
    "seviye": "Usta",
@@ -965,10 +979,10 @@
    "renk": "#7A2E2A",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Döküm ya da kalın tabanlı tava",
-    "Maşa",
-    "Et termometresi",
-    "Kaşık"
+    "Patelnia żeliwna lub z grubym dnem",
+    "Szczypce kuchenne",
+    "Termometr do mięsa",
+    "Łyżka"
    ],
    "alerjen": [
     "süt"
@@ -976,58 +990,64 @@
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "antrikot",
+     "ad": "antrykot",
      "miktar": 2,
      "birim": "adet",
-     "not": "2,5-3 cm kalınlıkta"
+     "not": "grubość 2,5-3 cm",
+     "ad_tr": "antrikot"
     },
     {
-     "ad": "ayçiçek ya da kanola yağı",
+     "ad": "olej słonecznikowy lub rzepakowy",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "ayçiçek ya da kanola yağı"
     },
     {
-     "ad": "tereyağı",
+     "ad": "masło",
      "miktar": 30,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "sarımsak",
+     "ad": "czosnek",
      "miktar": 2,
      "birim": "diş",
-     "not": "ezilmiş"
+     "not": "zmiażdżony",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "biberiye ya da kekik",
+     "ad": "rozmaryn lub tymianek",
      "miktar": 2,
-     "birim": "dal"
+     "birim": "dal",
+     "ad_tr": "biberiye ya da kekik"
     },
     {
-     "ad": "iri tuz ve karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "gruboziarnista sól i pieprz",
+     "not": "według uznania",
+     "olcekleme": false,
+     "ad_tr": "iri tuz ve karabiber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Eti hazırla",
-     "anlatim": "Etleri pişirmeden en az 20 dakika önce dolaptan çıkar. Kâğıt havluyla iyice kurula, iki yüzünü bol tuzla.",
-     "kontrol": "Etlerin yüzeyi kuru mu?",
-     "hedef": "en az 20 dk",
+     "baslik": "Przygotuj mięso",
+     "anlatim": "Wyjmij mięso z lodówki co najmniej 20 minut przed smażeniem. Osusz je dokładnie ręcznikiem papierowym i obficie posól z obu stron.",
+     "kontrol": "Czy powierzchnia mięsa jest sucha?",
+     "hedef": "co najmniej 20 min",
      "bekle_dk": 20,
      "bak": true
     },
     {
-     "baslik": "Tavayı kızdır",
-     "anlatim": "Tavayı yüksek ateşte iyice ısıt, yağı ekle. Yağ dalgalanıp ince duman çıkınca hazır.",
-     "kontrol": "Yağ dalgalanıyor mu, ince duman var mı?",
+     "baslik": "Rozgrzej patelnię",
+     "anlatim": "Rozgrzej mocno patelnię na dużym ogniu i wlej olej. Gdy tłuszcz zacznie lekko falować i delikatnie dymić, patelnia jest gotowa.",
+     "kontrol": "Czy olej faluje i delikatnie dymi?",
      "bak": true
     },
     {
-     "baslik": "Eti mühürle",
-     "anlatim": "Etleri tavaya koy ve 2-3 dakika hiç oynatma. Altı koyu kahverengi kabuk bağlayınca çevir, diğer yüzünü 2 dakika pişir.",
-     "kontrol": "Kabuk koyu ve eşit mi?",
-     "hedef": "koyu kabuk",
+     "baslik": "Obsmaż mięso",
+     "anlatim": "Połóż steki na patelni i nie ruszaj ich przez 2-3 minuty. Gdy od spodu utworzy się ciemnobrązowa skórka, przewróć na drugą stronę i smaż przez 2 minuty.",
+     "kontrol": "Czy skórka jest ciemna i równomierna?",
+     "hedef": "ciemnobrązowa skórka",
      "bak": true,
      "kurtarma": [
       "Kabuk yanıyor ve acı duman çıkıyorsa ateşi orta seviyeye indir.",
@@ -1035,36 +1055,36 @@
      ]
     },
     {
-     "baslik": "Tereyağıyla ıslat",
-     "anlatim": "Ateşi orta seviyeye al. Tereyağı, sarımsak ve biberiyeyi ekle. Tavayı hafif eğ, köpüren tereyağını kaşıkla 1-2 dakika etin üstüne dök.",
-     "kontrol": "Tereyağı köpürüyor ama yanmıyor mu?",
+     "baslik": "Bastuj masłem",
+     "anlatim": "Zmniejsz ogień do średniego. Dodaj masło, czosnek oraz rozmaryn. Przechyl lekko patelnię i przez 1-2 minuty polewaj mięso łyżką pieniącego się masła.",
+     "kontrol": "Czy masło się pieni, ale nie przypala?",
      "bak": true
     },
     {
-     "baslik": "Derecesini ölç",
-     "anlatim": "Termometreyi etin en kalın yerine yandan sok. Orta az pişmiş 52-55 °C, orta pişmiş 57-60 °C, tam pişmiş 63 °C ve üstü. İstediğin dereceye gelince tavadan al.",
-     "kontrol": "Termometre kaç gösteriyor?",
-     "hedef": "istenen °C",
+     "baslik": "Zmierz temperaturę",
+     "anlatim": "Wbij termometr od boku w najgrubsze miejsce mięsa. Medium rare: 52-55 °C, medium: 57-60 °C, dobrze wysmażone: 63 °C i więcej. Zdejmij z patelni po osiągnięciu pożądanego stopnia.",
+     "kontrol": "Ile wskazuje termometr?",
+     "hedef": "pożądana temperatura w °C",
      "bak": true
     },
     {
-     "baslik": "Dinlendir ve dilimle",
-     "anlatim": "Etleri tabağa al, 5 dakika dinlendir. Sonra liflerine dik dilimle.",
-     "kontrol": "Kesiti kameraya göster.",
-     "hedef": "5 dk",
+     "baslik": "Odpocznij i pokrój",
+     "anlatim": "Przełóż steki na talerz i odstaw na 5 minut, aby odpoczęły. Następnie pokrój je w poprzek włókien.",
+     "kontrol": "Pokaż przekrój do kamery.",
+     "hedef": "5 min",
      "bekle_dk": 5,
      "bak": true
     }
    ],
    "guvenlik": [
-    "Pişme derecesi görüntüden tahmin edilmez; termometre kullanılır. Güvenli öneri en az 63 °C'dir.",
-    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+    "Stopnia wysmażenia nie da się ocenić na oko – użyj termometru. Bezpieczna minimalna temperatura to 63 °C.",
+    "Jeśli rozgrzany tłuszcz się zapali, nigdy nie gaś go wodą: nałóż pokrywkę i wyłącz palnik."
    ]
   },
   {
    "id": "tiramisu-bardak",
-   "baslik": "Bardakta tiramisu",
-   "alt": "Yumurtasız, mascarponeli, 4 bardak",
+   "baslik": "Tiramisu w pucharkach",
+   "alt": "Bez jajek, z mascarpone, 4 porcje",
    "raf": "tatli",
    "raflar": [
     "viral",
@@ -1078,10 +1098,10 @@
    "eklendi": "2026-12-20",
    "ekipman": [
     "Mikser",
-    "İki kase",
-    "Spatula",
-    "4 bardak ya da kâse",
-    "İnce elek"
+    "Dwie miski",
+    "Szpatułka",
+    "4 szklanki lub pucharki",
+    "Gęste sitko"
    ],
    "alerjen": [
     "süt",
@@ -1095,76 +1115,82 @@
     {
      "ad": "mascarpone",
      "miktar": 250,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "mascarpone"
     },
     {
-     "ad": "soğuk sıvı krema",
+     "ad": "zimna śmietanka 30% lub 36%",
      "miktar": 200,
-     "birim": "ml"
+     "birim": "ml",
+     "ad_tr": "soğuk sıvı krema"
     },
     {
-     "ad": "pudra şekeri",
+     "ad": "cukier puder",
      "miktar": 3,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "pudra şekeri"
     },
     {
-     "ad": "demli espresso ya da sert kahve",
+     "ad": "mocne espresso lub mocna kawa",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "soğumuş"
+     "not": "ostudzona",
+     "ad_tr": "demli espresso ya da sert kahve"
     },
     {
-     "ad": "kedi dili bisküvi",
+     "ad": "biszkopty podłużne",
      "miktar": 12,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kedi dili bisküvi"
     },
     {
      "ad": "kakao",
-     "not": "servis için",
-     "olcekleme": false
+     "not": "do posypania",
+     "olcekleme": false,
+     "ad_tr": "kakao"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Kahveyi soğut",
-     "anlatim": "Kahveyi hazırla ve tamamen soğut. Sıcak kahve bisküviyi dağıtır.",
-     "kontrol": "Kahve soğudu mu?"
+     "baslik": "Ostudź kawę",
+     "anlatim": "Zaparz kawę i całkowicie ją ostudź. Gorąca kawa sprawi, że biszkopty się rozpadną.",
+     "kontrol": "Czy kawa ostygła?"
     },
     {
-     "baslik": "Kremayı çırp",
-     "anlatim": "Soğuk kremayı mikserle yumuşak tepe oluşana kadar çırp.",
-     "kontrol": "Teli kaldırınca tepenin ucu hafif eğiliyor mu?",
-     "hedef": "yumuşak tepe",
+     "baslik": "Ubij śmietankę",
+     "anlatim": "Ubij zimną śmietankę mikserem, aż powstaną miękkie wierzchołki.",
+     "kontrol": "Czy czubek piany lekko opada po uniesieniu końcówki miksera?",
+     "hedef": "miękkie wierzchołki",
      "bak": true,
      "kurtarma": [
       "Tanecikli görünüp kesilmeye başladıysa çırpmayı bırak, 2 kaşık sıvı krema ekleyip spatulayla karıştır."
      ]
     },
     {
-     "baslik": "Mascarponeyi kat",
-     "anlatim": "Başka bir kasede mascarpone ve pudra şekerini spatulayla pürüzsüz olana kadar karıştır. Çırpılmış kremayı iki seferde, söndürmeden kat.",
-     "kontrol": "Karışım pürüzsüz ve hafif mi?",
+     "baslik": "Dodaj mascarpone",
+     "anlatim": "W drugiej misce wymieszaj szpatułką mascarpone z cukrem pudrem na gładką masę. W dwóch partiach delikatnie wmieszaj ubitą śmietankę, uważając, by nie straciła puszystości.",
+     "kontrol": "Czy krem jest gładki i puszysty?",
      "bak": true
     },
     {
-     "baslik": "Bisküvileri ıslat",
-     "anlatim": "Bisküvileri kahveye 1-2 saniye batır, hemen çıkar. Bardakların dibine diz.",
-     "kontrol": "Bisküviler sırılsıklam olmadı mı?",
+     "baslik": "Nasącz biszkopty",
+     "anlatim": "Zanurz biszkopty w kawie na 1-2 sekundy i natychmiast wyjmij. Ułóż je na dnie pucharków.",
+     "kontrol": "Czy biszkopty nie nasiąkły zbyt mocno?",
      "bak": true,
      "kurtarma": [
       "Çok ıslandıysa sonrakileri daha kısa batır."
      ]
     },
     {
-     "baslik": "Katları kur",
-     "anlatim": "Üstüne krema koy, bir kat daha bisküvi ve krema ile bitir.",
-     "kontrol": "Katlar düzgün mü?",
+     "baslik": "Ułóż warstwy",
+     "anlatim": "Wyłóż porcję kremu, przykryj kolejną warstwą biszkoptów i zakończ kremem.",
+     "kontrol": "Czy warstwy układają się równo?",
      "bak": true
     },
     {
-     "baslik": "Dinlendir",
-     "anlatim": "Buzdolabında en az 4 saat dinlendir. Servisten önce kakaoyu elekten serp.",
-     "kontrol": "Bardakları kameraya göster."
+     "baslik": "Schłódź",
+     "anlatim": "Wstaw do lodówki na co najmniej 4 godziny. Przed podaniem oprósz kakao przez sitko.",
+     "kontrol": "Pokaż pucharki do kamery."
     }
    ]
   },
@@ -1215,7 +1241,8 @@
      "baslik": "Chwyt kociołkowy (szpon)",
      "anlatim": "Podwiń opuszki palców dłoni trzymającej cebulę do środka, tworząc „szpon”. Kostki palców powinny prowadzić płaszczyznę noża. Kciuk trzymaj schowany z tyłu.",
      "kontrol": "Czy opuszki palców są podwinięte do środka?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Pionowe nacięcia",
@@ -1446,7 +1473,8 @@
      "anlatim": "Wylej ganache na warstwę budyniu, poruszając delikatnie formą, aby równo się rozszedł. Po ostudzeniu do temperatury pokojowej wstaw do lodówki. Podawaj łyżką po co najmniej 3 godzinach chłodzenia.",
      "kontrol": "Czy ganache przykrył całą powierzchnię? Pokaż formę do kamery.",
      "hedef": "min. 3 godz. w lodówce",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1602,7 +1630,8 @@
     {
      "baslik": "Posyp sezamem i podawaj",
      "anlatim": "Posyp danie sezamem i drobno posiekaną dymką. Podawaj od razu z ryżem lub makaronem.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2045,7 +2074,8 @@
      "anlatim": "Zdejmij garnek z ognia i odstaw potrawę na 10 minut, aby smaki się przegryzły. Podawaj z ryżem pilaw i kiszonkami.",
      "kontrol": "Pokaż talerz do kamery.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2455,7 +2485,7 @@
   {
    "id": "pisi",
    "baslik": "Pişi",
-   "alt": "Mayalı, kabarık, kahvaltının yıldızı",
+   "alt": "Drożdżowe, puszyste, gwiazda śniadania",
    "raf": "kahvalti",
    "raflar": [
     "hamur",
@@ -2469,10 +2499,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş kase",
-    "Derin tava",
-    "Kevgir",
-    "Kâğıt havlu"
+    "Duża miska",
+    "Głęboka patelnia",
+    "Łyżka cedzakowa",
+    "Ręcznik papierowy"
    ],
    "alerjen": [
     "gluten",
@@ -2483,55 +2513,63 @@
    ],
    "malzemeler": [
     {
-     "ad": "un",
+     "ad": "mąka pszenna",
      "miktar": 3.5,
      "birim": "su bardağı",
-     "not": "yaklaşık 450 g"
+     "not": "około 450 g",
+     "ad_tr": "un"
     },
     {
-     "ad": "ılık su",
+     "ad": "ciepła woda",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ılık su"
     },
     {
-     "ad": "ılık süt",
+     "ad": "ciepłe mleko",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "ılık süt"
     },
     {
-     "ad": "kuru maya",
+     "ad": "suche drożdże",
      "miktar": 1,
      "birim": "paket",
-     "not": "10 g"
+     "not": "10 g",
+     "ad_tr": "kuru maya"
     },
     {
-     "ad": "toz şeker",
+     "ad": "cukier",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "tuz",
+     "ad": "sól",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sıvı yağ",
+     "ad": "olej roślinny",
      "miktar": 1,
      "birim": "yemek kaşığı",
-     "not": "hamura"
+     "not": "do ciasta",
+     "ad_tr": "sıvı yağ"
     },
     {
-     "ad": "kızartmalık sıvı yağ",
-     "not": "tavada 2 cm",
-     "olcekleme": false
+     "ad": "olej do smażenia",
+     "not": "2 cm na patelni",
+     "olcekleme": false,
+     "ad_tr": "kızartmalık sıvı yağ"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Mayayı uyandır",
-     "anlatim": "Ilık su ve süte maya ile şekeri karıştır, 5 dakika beklet.",
-     "kontrol": "Yüzeyde köpük oluştu mu?",
-     "hedef": "5 dk, köpük",
+     "baslik": "Aktywuj drożdże",
+     "anlatim": "Wymieszaj drożdże i cukier z ciepłą wodą i mlekiem, odstaw na 5 minut.",
+     "kontrol": "Czy na powierzchni pojawiła się piana?",
+     "hedef": "5 min, piana",
      "bekle_dk": 5,
      "bak": true,
      "kurtarma": [
@@ -2539,34 +2577,34 @@
      ]
     },
     {
-     "baslik": "Hamuru yoğur",
-     "anlatim": "Un, tuz ve yağı ekle. 5-6 dakika, kulak memesi yumuşaklığında ve hafif yapışkan bir hamur olana kadar yoğur.",
-     "kontrol": "Hamur pürüzsüz ve yumuşak mı?",
+     "baslik": "Zagnieć ciasto",
+     "anlatim": "Dodaj mąkę, sól i olej. Wyrabiaj przez 5–6 minut, aż ciasto będzie miękkie jak płatek ucha i lekko lepkie.",
+     "kontrol": "Czy ciasto jest gładkie i miękkie?",
      "bak": true,
      "kurtarma": [
       "Çok yapışıyorsa ellerini yağla; un eklemeyi abartma, pişi sertleşir."
      ]
     },
     {
-     "baslik": "Mayalandır",
-     "anlatim": "Kasenin üstünü kapat, ılık bir yerde hamur iki katına çıkana kadar 45-60 dakika beklet.",
-     "kontrol": "Hamur iki katına çıktı mı?",
-     "hedef": "iki katı, 45-60 dk",
+     "baslik": "Odstaw do wyrośnięcia",
+     "anlatim": "Przykryj miskę i odstaw w ciepłe miejsce na 45–60 minut, aż ciasto podwoi swoją objętość.",
+     "kontrol": "Czy ciasto podwoiło objętość?",
+     "hedef": "podwojona objętość, 45-60 min",
      "bekle_dk": 45,
      "bak": true
     },
     {
-     "baslik": "Bezele",
-     "anlatim": "Yağlı ellerle hamuru ceviz büyüklüğünde, yaklaşık 12 parçaya ayır. Yağlanmış tezgâhta 10 dakika dinlendir.",
-     "kontrol": "Bezeler aynı boyda mı?",
-     "hedef": "10 dk",
+     "baslik": "Uformuj kulki",
+     "anlatim": "Naoliwionymi dłońmi podziel ciasto na około 12 kawałków wielkości orzecha włoskiego. Odstaw na natłuszczony blat na 10 minut.",
+     "kontrol": "Czy kulki są równej wielkości?",
+     "hedef": "10 min",
      "bekle_dk": 10,
      "bak": true
     },
     {
-     "baslik": "Yağı ısıt",
-     "anlatim": "Tavaya 2 cm yağ koy, orta ateşte ısıt. Küçük bir hamur parçası atınca hemen kabarıp yüzeye çıkmalı.",
-     "kontrol": "Deneme hamuru hemen yüzeye çıktı mı?",
+     "baslik": "Rozgrzej olej",
+     "anlatim": "Wlej na patelnię 2 cm oleju i rozgrzej go na średnim ogniu. Po wrzuceniu małego kawałka ciasta powinien od razu urosnąć i wypłynąć na powierzchnię.",
+     "kontrol": "Czy kawałek próbny od razu wypłynął na powierzchnię?",
      "bak": true,
      "kurtarma": [
       "Hamur dipte bekliyorsa yağ henüz soğuk; biraz bekle.",
@@ -2574,31 +2612,32 @@
      ]
     },
     {
-     "baslik": "Aç ve kızart",
-     "anlatim": "Bezeyi yağlı parmaklarla avuç içi büyüklüğünde incelt, ortasına küçük bir delik aç. Yağa bırak, her yüzü 1-1,5 dakika altın rengi olana kadar kızart.",
-     "kontrol": "Pişi kabardı mı, iki yüzü altın rengi mi?",
-     "hedef": "her yüzü 1-1,5 dk",
+     "baslik": "Rozciągnij i usmaż",
+     "anlatim": "Rozpłaszcz kulkę naoliwionymi palcami na wielkość dłoni i zrób na środku małą dziurkę. Włóż do oleju i smaż przez 1–1,5 minuty z każdej strony na złoty kolor.",
+     "kontrol": "Czy pişi urosło i ma złoty kolor z obu stron?",
+     "hedef": "1-1,5 min z każdej strony",
      "bak": true,
      "kurtarma": [
       "Dışı kızarıp içi hamur kalıyorsa ateşi kıs, pişileri biraz daha ince aç."
      ]
     },
     {
-     "baslik": "Süzdür ve servis et",
-     "anlatim": "Pişileri kâğıt havluya al, sıcak servis et.",
-     "kontrol": "Bir pişiyi ikiye böl, içini kameraya göster.",
-     "bak": true
+     "baslik": "Odsącz i podawaj",
+     "anlatim": "Przełóż pişi na ręcznik papierowy, podawaj na gorąco.",
+     "kontrol": "Przełam jedno pişi na pół i pokaż środek do kamery.",
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
-    "Hamuru kızgın yağa kendinden uzağa doğru bırak.",
-    "Kızgın yağ alev alırsa su dökülmez: kapak kapatılır, ocak kapatılır."
+    "Wrzucaj ciasto do gorącego oleju w kierunku od siebie.",
+    "Jeśli gorący olej się zapali, nie gaś go wodą: przykryj pokrywką i wyłącz palnik."
    ]
   },
   {
    "id": "irmik-helvasi",
    "baslik": "İrmik helvası",
-   "alt": "Tereyağında kavrulmuş, sütlü, fıstıklı",
+   "alt": "Prażona na maśle, na mleku, z orzeszkami piniowymi",
    "raf": "tatli",
    "raflar": [
     "turk",
@@ -2612,9 +2651,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tencere",
-    "Küçük tencere",
-    "Tahta kaşık"
+    "Szeroki garnek",
+    "Mały garnek",
+    "Drewniana łyżka"
    ],
    "alerjen": [
     "gluten",
@@ -2626,58 +2665,65 @@
    ],
    "malzemeler": [
     {
-     "ad": "irmik",
+     "ad": "kasza manna",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "irmik"
     },
     {
-     "ad": "tereyağı",
+     "ad": "masło",
      "miktar": 125,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "çam fıstığı ya da dolmalık fıstık",
+     "ad": "orzeszki piniowe",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "çam fıstığı ya da dolmalık fıstık"
     },
     {
-     "ad": "süt",
+     "ad": "mleko",
      "miktar": 1.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "süt"
     },
     {
-     "ad": "su",
+     "ad": "woda",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "su"
     },
     {
-     "ad": "toz şeker",
+     "ad": "cukier",
      "miktar": 1,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "dondurma ya da tarçın",
-     "not": "servis için, isteğe bağlı",
-     "olcekleme": false
+     "ad": "lody lub cynamon",
+     "not": "do podania, opcjonalnie",
+     "olcekleme": false,
+     "ad_tr": "dondurma ya da tarçın"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Şerbeti ısıt",
-     "anlatim": "Küçük tencerede süt, su ve şekeri şeker eriyene kadar ısıt. Kaynayınca ateşi en kısığa al, sıcak beklesin.",
-     "kontrol": "Şeker eridi mi, şerbet sıcak mı?"
+     "baslik": "Podgrzej syrop",
+     "anlatim": "W małym garnku podgrzewaj mleko, wodę i cukier, aż cukier się rozpuści. Gdy zawrze, zmniejsz ogień do minimum, aby syrop pozostał gorący.",
+     "kontrol": "Czy cukier się rozpuścił i syrop jest gorący?"
     },
     {
-     "baslik": "Fıstığı kavur",
-     "anlatim": "Geniş tencerede tereyağını erit, fıstığı 1-2 dakika pembeleşene kadar kavur.",
-     "kontrol": "Fıstık pembeleşti mi, kararmadı mı?",
+     "baslik": "Podsmaż orzeszki piniowe",
+     "anlatim": "W szerokim garnku rozpuść masło i smaż orzeszki piniowe przez 1–2 minuty, aż lekko się zaróżowią.",
+     "kontrol": "Czy orzeszki lekko się zaróżowiły i nie przypaliły?",
      "bak": true
     },
     {
-     "baslik": "İrmiği kavur",
-     "anlatim": "İrmiği ekle. Kısık-orta ateşte, hiç bırakmadan karıştırarak 15-20 dakika, rengi açık kahveye dönüp mis gibi kokana kadar kavur.",
-     "kontrol": "İrmiğin rengi açık kahve mi, her yeri eşit kavruluyor mu?",
-     "hedef": "15-20 dk, açık kahve",
+     "baslik": "Upraż kaszę manną",
+     "anlatim": "Dodaj kaszę manną. Praż na małym lub średnim ogniu, nieustannie mieszając, przez 15–20 minut, aż nabierze jasnobrązowego koloru i zacznie pięknie pachnieć.",
+     "kontrol": "Czy kasza manna ma jasnobrązowy kolor i praży się równomiernie?",
+     "hedef": "15–20 min, jasnobrązowy kolor",
      "bak": true,
      "kurtarma": [
       "Kenarlar koyulaşıp yanmaya başladıysa ateşi kıs ve tencerenin dibini sürekli kazı.",
@@ -2685,37 +2731,37 @@
      ]
     },
     {
-     "baslik": "Şerbeti dök",
-     "anlatim": "Ateş kısık kalsın. Sıcak şerbeti uzak durarak azar azar dök; çok köpürür ve buhar çıkar. Karıştır.",
-     "kontrol": "Şerbetin hepsi eklendi mi, topak var mı?",
+     "baslik": "Wlej syrop",
+     "anlatim": "Trzymaj garnek na małym ogniu. Zachowując bezpieczną odległość, stopniowo wlewaj gorący syrop; całość mocno się spieni i zacznie intensywnie parować. Wymieszaj.",
+     "kontrol": "Czy cały syrop został dodany i nie ma grudek?",
      "bak": true,
      "kurtarma": [
       "Topak olduysa kaşıkla tencerenin kenarına bastırıp ez."
      ]
     },
     {
-     "baslik": "Suyunu çektir",
-     "anlatim": "Karıştırarak 2-3 dakika, helva şerbeti çekip tencerenin kenarından ayrılana kadar pişir. Ocağı kapat.",
-     "kontrol": "Helva tencerenin kenarından ayrılıyor mu?",
+     "baslik": "Odparuj płyn",
+     "anlatim": "Gotuj, ciągle mieszając, przez 2–3 minuty, aż chałwa wchłonie syrop i zacznie odklejać się od ścianek garnka. Wyłącz palnik.",
+     "kontrol": "Czy chałwa odkleja się od ścianek garnka?",
      "bak": true
     },
     {
-     "baslik": "Demlendir",
-     "anlatim": "Tencerenin ağzına kâğıt havlu, üstüne kapak koy. 10-15 dakika demlendir, sonra karıştırıp tane tane servis et.",
-     "kontrol": "Helva tane tane mi? Kameraya göster.",
-     "hedef": "10-15 dk",
+     "baslik": "Odstaw do zaparzenia",
+     "anlatim": "Przykryj garnek ręcznikiem papierowym i nałóż pokrywkę. Odstaw na 10–15 minut do zaparzenia, a następnie przemieszaj i podawaj, aż ziarenka będą sypkie.",
+     "kontrol": "Czy chałwa jest sypka? Pokaż do kamery.",
+     "hedef": "10–15 min",
      "bekle_dk": 10,
      "bak": true
     }
    ],
    "guvenlik": [
-    "Kızgın irmiğe şerbet eklerken elini ve yüzünü tencerenin üstünden çek; buhar ve sıçrama yakar."
+    "Wlewając syrop do gorącej kaszy manny, odsuń dłonie i twarz znad garnka; para i pryskający płyn mogą poparzyć."
    ]
   },
   {
    "id": "san-sebastian-cheesecake",
-   "baslik": "San Sebastian cheesecake",
-   "alt": "Üstü yanık, içi kremamsı, tabansız",
+   "baslik": "Sernik baskijski (San Sebastian)",
+   "alt": "Przypieczony z wierzchu, kremowy w środku, bez spodu",
    "raf": "tatli",
    "raflar": [
     "ozel"
@@ -2728,10 +2774,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "20-22 cm kelepçeli kalıp",
-    "Yağlı kâğıt",
-    "Mikser ya da çırpma teli"
+    "Piekarnik",
+    "Tortownica 20-22 cm",
+    "Papier do pieczenia",
+    "Mikser lub trzepaczka"
    ],
    "alerjen": [
     "süt",
@@ -2743,77 +2789,84 @@
    ],
    "malzemeler": [
     {
-     "ad": "krem peynir",
+     "ad": "serek śmietankowy (typu Philadelphia)",
      "miktar": 600,
      "birim": "g",
-     "not": "oda sıcaklığında"
+     "not": "w temperaturze pokojowej",
+     "ad_tr": "krem peynir"
     },
     {
-     "ad": "toz şeker",
+     "ad": "cukier",
      "miktar": 1,
      "birim": "su bardağı",
-     "not": "yaklaşık 200 g"
+     "not": "około 200 g",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "yumurta",
+     "ad": "jajka",
      "miktar": 4,
      "birim": "adet",
-     "not": "oda sıcaklığında"
+     "not": "w temperaturze pokojowej",
+     "ad_tr": "yumurta"
     },
     {
-     "ad": "sıvı krema",
+     "ad": "śmietanka kremówka",
      "miktar": 300,
-     "birim": "ml"
+     "birim": "ml",
+     "ad_tr": "sıvı krema"
     },
     {
-     "ad": "un",
+     "ad": "mąka pszenna",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "un"
     },
     {
-     "ad": "vanilin",
+     "ad": "cukier wanilinowy",
      "miktar": 1,
-     "birim": "paket"
+     "birim": "paket",
+     "ad_tr": "vanilin"
     },
     {
-     "ad": "tuz",
-     "not": "bir tutam",
-     "olcekleme": false
+     "ad": "sól",
+     "not": "szczypta",
+     "olcekleme": false,
+     "ad_tr": "tuz"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Kalıbı hazırla",
-     "anlatim": "Fırını 220 °C'ye ısıt, alt-üst ayarında. Yağlı kâğıdı ıslatıp sık, buruşuk hâliyle kalıba yerleştir; kenarlardan 5 cm taşsın.",
-     "kontrol": "Kâğıt kalıbın tabanını ve kenarlarını tamamen sardı mı?",
+     "baslik": "Przygotuj formę",
+     "anlatim": "Rozgrzej piekarnik do 220°C w trybie góra-dół. Zmocz papier do pieczenia, odciśnij z wody i pognieciony wyłóż do tortownicy tak, aby wystawał około 5 cm ponad brzegi.",
+     "kontrol": "Czy papier dokładnie pokrywa dno i boki formy?",
      "bak": true
     },
     {
-     "baslik": "Peynir ve şekeri karıştır",
-     "anlatim": "Krem peyniri, şekeri ve tuzu düşük hızda 1-2 dakika, pürüzsüz olana kadar karıştır.",
-     "kontrol": "Peynir pürüzsüz mü, topak kaldı mı?",
+     "baslik": "Wymieszaj ser z cukrem",
+     "anlatim": "Miksuj serek śmietankowy z cukrem i solą na niskich obrotach przez 1-2 minuty, aż masa będzie idealnie gładka.",
+     "kontrol": "Czy masa serowa jest gładka i nie ma grudek?",
      "bak": true,
      "kurtarma": [
       "Topak kaldıysa peynir soğuktur; kaseyi 10 dakika ılık bir yerde beklet, sonra yeniden karıştır."
      ]
     },
     {
-     "baslik": "Yumurtaları tek tek ekle",
-     "anlatim": "Yumurtaları birer birer ekle; her birinden sonra yalnız karışana kadar karıştır. Köpürtme.",
-     "kontrol": "Karışım pürüzsüz mü, köpüklü değil mi?",
+     "baslik": "Dodawaj jajka pojedynczo",
+     "anlatim": "Dodawaj jajka po jednym, miksując po każdym tylko do połączenia składników. Nie napowietrzaj masy.",
+     "kontrol": "Czy masa jest jednolita i niezbyt spieniona?",
      "bak": true
     },
     {
-     "baslik": "Krema ve unu ekle",
-     "anlatim": "Kremayı ekle. Unu ve vanilini eleyerek ekle, düşük hızda karıştır. Harç akışkan olacak.",
-     "kontrol": "Harç akışkan ve pürüzsüz mü?",
+     "baslik": "Dodaj śmietankę i mąkę",
+     "anlatim": "Wlej śmietankę. Przesiej mąkę oraz cukier wanilinowy i wymieszaj na niskich obrotach. Masa powinna być dość płynna.",
+     "kontrol": "Czy masa jest płynna i aksamitnie gładka?",
      "bak": true
     },
     {
-     "baslik": "Pişir",
-     "anlatim": "Harcı kalıba dök. 220 °C'de 35-40 dakika, üstü koyu kahverengi olana kadar pişir. Kalıbı hafifçe sallayınca kenarlar sabit, ortası jöle gibi titremeli.",
-     "kontrol": "Üstü koyu kahve mi? Ortası titriyor mu?",
-     "hedef": "35-40 dk, ortası titresin",
+     "baslik": "Upiecz",
+     "anlatim": "Przelej masę do formy. Piecz w 220°C przez 35-40 minut, aż wierzch mocno się skarmelizuje i ściemnieje. Po lekkim poruszeniu formą brzegi powinny być zwarte, a środek galaretowato drżący.",
+     "kontrol": "Czy wierzch jest ciemnobrązowy, a środek lekko się trzęsie?",
+     "hedef": "35-40 min, środek powinien lekko drżeć",
      "bekle_dk": 35,
      "bak": true,
      "kurtarma": [
@@ -2822,15 +2875,15 @@
      ]
     },
     {
-     "baslik": "Soğut ve dinlendir",
-     "anlatim": "Fırından al, kalıpta oda sıcaklığına kadar soğut; ortası biraz çöker, bu normal. Sonra en az 4 saat buzdolabında beklet.",
-     "kontrol": "Kek oda sıcaklığına geldi mi? Kameraya göster.",
-     "hedef": "1-2 saat oda, 4 saat dolap",
+     "baslik": "Ostudź i schłodź",
+     "anlatim": "Wyjmij z piekarnika i ostudź w formie do temperatury pokojowej; środek nieco opadnie, to zupełnie normalne. Następnie wstaw do lodówki na co najmniej 4 godziny.",
+     "kontrol": "Czy ciasto osiągnęło temperaturę pokojową? Pokaż do kamery.",
+     "hedef": "1-2 godz. w temperaturze pokojowej, 4 godz. w lodówce",
      "bak": true
     }
    ],
    "guvenlik": [
-    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan."
+    "Piekarnik rozgrzany do 220°C: wyjmując formę, koniecznie użyj rękawic kuchennych."
    ]
   },
   {
@@ -3289,7 +3342,8 @@
      "baslik": "Wyłóż na talerz",
      "anlatim": "Rozsmaruj purée na talerzu, robiąc na środku małe wgłębienie. Wyłóż mięso wraz z sosem na środek i udekoruj natką pietruszki.",
      "kontrol": "Pokaż talerz do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3458,7 +3512,8 @@
      "baslik": "Podaj z sosem",
      "anlatim": "Rozmieszaj jogurt z przeciśniętym przez praskę czosnkiem. Rozpuść masło, dodaj koncentrat pomidorowy oraz pul biber i podsmażaj przez 30 sekund. Odcedzone mantı wyłóż na talerze, polej jogurtem i sosem maślanym, a na koniec posyp miętą oraz sumakiem.",
      "kontrol": "Pokaż talerz do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3611,7 +3666,8 @@
     {
      "baslik": "Podaj",
      "anlatim": "Ułóż köfte na liściach sałaty i podawaj z cząstkami cytryny.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -3760,7 +3816,8 @@
      "baslik": "Zahartuj masłem i parmezanem",
      "anlatim": "Wyłącz palnik. Dodaj zimne masło oraz parmezan i energicznie wymieszaj. Dorzuć grzyby, przykryj pokrywką i odstaw na 1 minutę. Dopraw solą i pieprzem, po czym natychmiast podawaj.",
      "kontrol": "Czy risotto jest lśniące i kremowe? Pokaż talerz do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -3916,7 +3973,8 @@
     {
      "baslik": "Podaj z kiełkami i orzeszkami",
      "anlatim": "Dodaj kiełki fasoli oraz posiekaną dymkę i podsmażaj przez 30 sekund. Przełóż na talerz, podawaj z posiekanymi orzeszkami i cząstką limonki.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4099,7 +4157,8 @@
     {
      "baslik": "Podaj danie",
      "anlatim": "Posyp świeżą kolendrą i podawaj z ryżem.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4249,7 +4308,8 @@
      "baslik": "Wyłóż na talerz",
      "anlatim": "Rozprowadź sos na talerzu. Połóż rybę skórą do góry, aby pozostała chrupiąca. Posyp posiekanym szczypiorkiem.",
      "kontrol": "Czy skórka wygląda na chrupiącą? Pokaż talerz do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4384,7 +4444,8 @@
      "baslik": "Pokrój i podaj",
      "anlatim": "Pokrój kaczkę po skosie na plastry o grubości 1 cm. Rozprowadź sos na talerzu i ułóż na nim plastry w wachlarz.",
      "kontrol": "Czy przekrój jest równomiernie różowy? Pokaż talerz do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5146,7 +5207,8 @@
     {
      "baslik": "Podaj",
      "anlatim": "Dodaj posiekaną natkę pietruszki, skrop odrobiną świeżej oliwy i natychmiast podawaj.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -5272,7 +5334,8 @@
     {
      "baslik": "Podaj danie",
      "anlatim": "Podawaj z klasycznym ryżem lub pilawem z bulguru.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5394,7 +5457,8 @@
     {
      "baslik": "Połącz i podaj",
      "anlatim": "Wymieszaj ogórki z sosem. Posyp sezamem i posiekaną dymką. Podawaj od razu lub po 10 minutach schłodzenia w lodówce.",
-     "kontrol": "Pokaż sałatkę do kamery."
+     "kontrol": "Pokaż sałatkę do kamery.",
+     "foto": true
     }
    ]
   },
@@ -5544,7 +5608,8 @@
     {
      "baslik": "Podaj danie",
      "anlatim": "Podawaj na liściach sałaty. Smaki przegryzą się idealnie po 15 minutach w lodówce.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -5703,7 +5768,8 @@
     {
      "baslik": "Podaj",
      "anlatim": "Wyłóż warzywa na talerz, polej sosem i posyp posiekaną natką pietruszki.",
-     "kontrol": "Pokaż talerz do kamery."
+     "kontrol": "Pokaż talerz do kamery.",
+     "foto": true
     }
    ]
   },
@@ -6846,7 +6912,8 @@
      "baslik": "Podawaj",
      "anlatim": "Posmaruj wierzch odrobiną masła i posyp szczypiorkiem. Po przekrojeniu wnętrze powinno być delikatne i kremowe.",
      "kontrol": "Przekrój omlet i pokaż wnętrze do kamery.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [

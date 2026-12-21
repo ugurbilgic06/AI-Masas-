@@ -139,7 +139,8 @@
      "baslik": "Kutt paprika og tomat",
      "anlatim": "Skjær paprikaen i tynne ringer. Skjær tomatene i små terninger eller riv dem på et rivjern, fjern skallet.",
      "kontrol": "Er paprikaringene tynne og tomatbitene små?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Fres paprikaen",
@@ -175,7 +176,8 @@
     {
      "baslik": "Servering",
      "anlatim": "Ta pannen av varmen, dryss over litt pul biber og server rykende varm.",
-     "kontrol": "Vis retten til kameraet."
+     "kontrol": "Vis retten til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -292,7 +294,8 @@
      "bak": true,
      "kurtarma": [
       "Soğan kızarmaya başladıysa ateşi kıs, bir kaşık su ekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Brun mel og puré",
@@ -451,7 +454,8 @@
     {
      "baslik": "Servering",
      "anlatim": "Press over fersk sitronsaft og server med frisk rukkola og skivet rødløk.",
-     "kontrol": "Vis retten til kameraet."
+     "kontrol": "Vis retten til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -573,7 +577,8 @@
      "kurtarma": [
       "Alt yüz çok koyulaştıysa ateş yüksek, biraz kıs.",
       "Çevirirken dağılıyorsa biraz daha bekle."
-     ]
+     ],
+     "foto": true
     },
     {
      "baslik": "Stek den andre siden",
@@ -584,7 +589,8 @@
     {
      "baslik": "Server",
      "anlatim": "Server med honning eller bær og frukt.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -952,7 +958,8 @@
     {
      "baslik": "Server",
      "anlatim": "Dryss over resten av osten og litt nykvernet pepper, og server straks.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1234,7 +1241,8 @@
      "baslik": "Klogrepet",
      "anlatim": "Bøy fingertuppene på den andre hånden innover som en klo, slik at knokene styrer knivbladet. Hold tommelen trygt bak de andre fingrene.",
      "kontrol": "Er fingertuppene bøyd godt innover?",
-     "bak": true
+     "bak": true,
+     "foto": true
     },
     {
      "baslik": "Vertikale kutt",
@@ -1465,7 +1473,8 @@
      "anlatim": "Hell ganachen over puddingen, og rist lett på formen så den fordeler seg jevnt. La den nå romtemperatur før du setter den i kjøleskapet. La den hvile i minst 3 timer før du serverer med skje.",
      "kontrol": "Dekker ganachen hele overflaten? Vis formen til kameraet.",
      "hedef": "minst 3 timer i kjøleskap",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -1621,7 +1630,8 @@
     {
      "baslik": "Pynt med sesam og servér",
      "anlatim": "Dryss over sesamfrø, og topp med finkuttet vårløk. Servér med en gang sammen med ris eller nudler.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2064,7 +2074,8 @@
      "anlatim": "Ta kjelen av varmen, og la retten hvile og sette seg i 10 minutter. Server med tyrkisk rispilaff og syltede grønnsaker (turşu).",
      "kontrol": "Vis tallerkenen til kameraet.",
      "hedef": "10 min",
-     "bekle_dk": 10
+     "bekle_dk": 10,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -2074,7 +2085,7 @@
   {
    "id": "zeytinyagli-taze-fasulye",
    "baslik": "Zeytinyağlı taze fasulye",
-   "alt": "Domatesli, kendi suyunda, soğuk servis",
+   "alt": "Med tomater, i egen kraft, serveres kald",
    "raf": "ev",
    "raflar": [
     "turk",
@@ -2088,9 +2099,9 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş tencere",
-    "Bıçak",
-    "Kesme tahtası"
+    "Bred kasserolle",
+    "Kniv",
+    "Skjærebrett"
    ],
    "alerjen": [],
    "diyet": [
@@ -2098,91 +2109,98 @@
    ],
    "malzemeler": [
     {
-     "ad": "taze fasulye",
+     "ad": "brekkbønner",
      "miktar": 500,
-     "birim": "g"
+     "birim": "g",
+     "ad_tr": "taze fasulye"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "gul løk",
      "miktar": 1,
      "birim": "adet",
-     "not": "büyük boy"
+     "not": "stor",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "olgun domates",
+     "ad": "modne tomater",
      "miktar": 2,
      "birim": "adet",
-     "not": "rendelenmiş"
+     "not": "revet",
+     "ad_tr": "olgun domates"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "olivenolje",
      "miktar": 0.33,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "toz şeker",
+     "ad": "sukker",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz şeker"
     },
     {
-     "ad": "tuz",
+     "ad": "salt",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sıcak su",
+     "ad": "varmt vann",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Fasulyeyi ayıkla",
-     "anlatim": "Uçlarını kes, kılçığı varsa çek. 2-3 parçaya böl ya da boyuna ikiye kes, yıka.",
-     "kontrol": "Uçlar ve kılçıklar temizlendi mi?",
+     "baslik": "Rens bønnene",
+     "anlatim": "Skjær av tuppene, og trekk av eventuelle strenger. Del i 2–3 biter eller splitt på langs, og skyll.",
+     "kontrol": "Er tupper og strenger fjernet?",
      "bak": true
     },
     {
-     "baslik": "Soğanı yumuşat",
-     "anlatim": "Tencerede zeytinyağında yarım ay doğranmış soğanı 3-4 dakika, renk almadan yumuşat.",
-     "kontrol": "Soğan yumuşadı mı, kızarmadı mı?",
-     "hedef": "3-4 dk",
+     "baslik": "Myk opp løken",
+     "anlatim": "Surr løk skåret i halvmåner i olivenolje i kasserollen i 3–4 minutter uten at den tar farge, til den er myk.",
+     "kontrol": "Er løken myk uten å ha blitt brunet?",
+     "hedef": "3–4 min",
      "bak": true
     },
     {
-     "baslik": "Fasulyeyi çevir",
-     "anlatim": "Fasulyeyi ekle, 3-4 dakika çevir; rengi canlı yeşile dönsün.",
-     "kontrol": "Fasulyenin rengi canlandı mı?",
+     "baslik": "Vend inn bønnene",
+     "anlatim": "Ha i bønnene og vend rundt i 3–4 minutter, til de får en frisk og klar grønnfarge.",
+     "kontrol": "Har bønnene fått en friskere farge?",
      "bak": true
     },
     {
-     "baslik": "Domatesi ekle",
-     "anlatim": "Rendelenmiş domatesi, şekeri, tuzu ve sıcak suyu ekle. Su fasulyeyi yarı yarıya örtmeli, fazlası gerekmez.",
-     "kontrol": "Su fasulyenin yarısına geliyor mu?",
+     "baslik": "Tilsett tomatene",
+     "anlatim": "Tilsett revet tomat, sukker, salt og varmt vann. Vannet skal dekke bønnene halvveis, mer trengs ikke.",
+     "kontrol": "Når vannet halvveis opp på bønnene?",
      "bak": true
     },
     {
-     "baslik": "Kısık ateşte pişir",
-     "anlatim": "Kapağı kapat, kısık ateşte fasulye yumuşayana kadar 35-40 dakika pişir. Karıştırma; arada tencereyi salla.",
-     "kontrol": "Ateş kısık mı?",
-     "hedef": "35-40 dk",
+     "baslik": "La det småkoke på lav varme",
+     "anlatim": "Sett på lokk og la det småkoke på lav varme i 35–40 minutter til bønnene er møre. Ikke rør; rist heller litt på kasserollen underveis.",
+     "kontrol": "Er varmen lav nok?",
+     "hedef": "35–40 min",
      "bekle_dk": 35,
      "kurtarma": [
       "Suyunu tamamen çektiyse 2-3 kaşık sıcak su ekle."
      ]
     },
     {
-     "baslik": "Soğumaya bırak",
-     "anlatim": "Fasulye yumuşayınca ocağı kapat. Kapağı kapalı tencerede oda sıcaklığına kadar soğut. Zeytinyağlılar ılık ya da soğuk yenir.",
-     "kontrol": "Fasulye yumuşak ama dağılmamış mı? Kameraya göster.",
+     "baslik": "Avkjøl",
+     "anlatim": "Skru av varmen når bønnene er møre. La retten avkjøles til romtemperatur i kasserollen med lokket på. Olivenoljeretter nytes lunkne eller kalde.",
+     "kontrol": "Er bønnene møre uten å falle fra hverandre? Vis til kameraet.",
      "bak": true
     }
    ]
   },
   {
    "id": "firinda-tavuk-patates",
-   "baslik": "Fırında tavuk baget ve patates",
-   "alt": "Tek tepside, baharatlı, kenarları kıtır",
+   "baslik": "Kyllingklubber og poteter i ovn",
+   "alt": "Alt på ett brett, godt krydret, sprø kanter",
    "raf": "ev",
    "raflar": [],
    "seviye": "Çırak",
@@ -2193,118 +2211,130 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Fırın",
-    "Büyük fırın tepsisi",
-    "Geniş kase",
-    "Et termometresi (önerilir)"
+    "Ovn",
+    "Stor stekeplate",
+    "Stor bolle",
+    "Steketermometer (anbefales)"
    ],
    "alerjen": [],
    "diyet": [],
    "malzemeler": [
     {
-     "ad": "tavuk baget",
+     "ad": "kyllingklubber",
      "miktar": 8,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "tavuk baget"
     },
     {
-     "ad": "patates",
+     "ad": "poteter",
      "miktar": 4,
      "birim": "adet",
-     "not": "orta boy"
+     "not": "mellomstore",
+     "ad_tr": "patates"
     },
     {
-     "ad": "kuru soğan",
+     "ad": "gul løk",
      "miktar": 1,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kuru soğan"
     },
     {
-     "ad": "kapya biber",
+     "ad": "spissbritzpaprika",
      "miktar": 2,
-     "birim": "adet"
+     "birim": "adet",
+     "ad_tr": "kapya biber"
     },
     {
-     "ad": "zeytinyağı",
+     "ad": "olivenolje",
      "miktar": 4,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "zeytinyağı"
     },
     {
-     "ad": "domates salçası",
+     "ad": "tomatpuré",
      "miktar": 1,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "domates salçası"
     },
     {
-     "ad": "sarımsak",
+     "ad": "hvitløk",
      "miktar": 2,
      "birim": "diş",
-     "not": "ezilmiş"
+     "not": "presset",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "toz kırmızı biber",
+     "ad": "paprikapulver",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "toz kırmızı biber"
     },
     {
-     "ad": "kekik",
+     "ad": "timian",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "kekik"
     },
     {
-     "ad": "tuz",
+     "ad": "salt",
      "miktar": 1.5,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "tuz"
     },
     {
-     "ad": "sıcak su",
+     "ad": "varmt vann",
      "miktar": 0.5,
-     "birim": "su bardağı"
+     "birim": "su bardağı",
+     "ad_tr": "sıcak su"
     },
     {
-     "ad": "karabiber",
-     "not": "göz kararı",
-     "olcekleme": false
+     "ad": "svart pepper",
+     "not": "etter ønske",
+     "olcekleme": false,
+     "ad_tr": "karabiber"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Sosu hazırla",
-     "anlatim": "Fırını 200 °C'ye ısıt. Geniş kasede zeytinyağı, salça, sarımsak, baharatlar ve tuzu karıştır.",
-     "kontrol": "Sos pürüzsüz mü?"
+     "baslik": "Lag marinaden",
+     "anlatim": "Forvarm ovnen til 200 °C. Bland olivenolje, tomatpuré, hvitløk, krydder og salt i en stor bolle.",
+     "kontrol": "Er marinaden jevn og klumpfri?"
     },
     {
-     "baslik": "Tavuğu sosa bula",
-     "anlatim": "Bagetleri kâğıt havluyla kurula, sosun yarısına bula.",
-     "kontrol": "Her baget sosla kaplandı mı?",
+     "baslik": "Vend kyllingen i marinaden",
+     "anlatim": "Tørk kyllingklubbene med tørkepapir, og vend dem i halvparten av marinaden.",
+     "kontrol": "Er hver kyllingklubbe godt dekket av marinade?",
      "bak": true
     },
     {
-     "baslik": "Sebzeleri doğra",
-     "anlatim": "Patatesleri elma dilim, soğanı ve biberi iri doğra. Kalan sosla karıştır.",
-     "kontrol": "Patates dilimleri aynı kalınlıkta mı?",
+     "baslik": "Kutt grønnsakene",
+     "anlatim": "Skjær potetene i båter, og kutt løk og paprika i grove biter. Bland med resten av marinaden.",
+     "kontrol": "Er potetbåtene jevnt tykke?",
      "bak": true
     },
     {
-     "baslik": "Tepsiye diz",
-     "anlatim": "Sebzeleri tepsiye tek kat yay, bagetleri üstlerine aralıklı diz. Suyu tepsinin kenarından dök.",
-     "kontrol": "Parçalar tek kat mı, tepsi kalabalık değil mi?",
+     "baslik": "Fordel på stekeplaten",
+     "anlatim": "Fordel grønnsakene i ett lag på stekeplaten, og legg kyllingklubbene oppå med litt mellomrom. Hell vannet forsiktig i kanten av platen.",
+     "kontrol": "Ligger alt i ett lag uten at det er for trangt på platen?",
      "bak": true,
      "kurtarma": [
       "Tepsi taşıyorsa iki tepsiye böl; üst üste binen patates kızarmaz, haşlanır."
      ]
     },
     {
-     "baslik": "Fırınla",
-     "anlatim": "200 °C'de 45-50 dakika pişir. 25. dakikada bagetleri çevir.",
-     "kontrol": "Bagetler iki yüzünden de kızarıyor mu?",
-     "hedef": "45-50 dk, yarıda çevir",
+     "baslik": "Stek i ovnen",
+     "anlatim": "Stek ved 200 °C i 45–50 minutter. Snu kyllingklubbene etter 25 minutter.",
+     "kontrol": "Får kyllingklubbene fin farge på begge sider?",
+     "hedef": "45–50 min, snu halvveis",
      "bekle_dk": 25,
      "kurtarma": [
       "Üstü çok koyulaşıyorsa tepsinin üstünü yağlı kâğıtla ört."
      ]
     },
     {
-     "baslik": "Pişmeyi kontrol et",
-     "anlatim": "Termometreyi bagetin kemiğe yakın en kalın yerine sok: 74 °C olmalı, suyu berrak akmalı. Patatesler bıçakla kolay delinmeli.",
-     "kontrol": "Termometre kaç gösteriyor? Kemik yanında pembe var mı?",
+     "baslik": "Sjekk om det er gjennomstekt",
+     "anlatim": "Stikk termometeret inn i den tykkeste delen av kyllingen nær beinet: den skal vise 74 °C, og stekesjyen skal være klar. Potetene skal være lette å stikke igjennom med en kniv.",
+     "kontrol": "Hva viser termometeret? Er kjøttet ved beinet fritt for rosa farge?",
      "hedef": "74 °C",
      "bak": true,
      "kurtarma": [
@@ -2313,14 +2343,14 @@
     }
    ],
    "guvenlik": [
-    "Tavuk en kalın yerinde 74 °C olmalı; kemik yanında pembe kalmamalı.",
-    "Çiğ tavuğa değen kapları ve ellerini sabunla yıka."
+    "Kyllingen må nå 74 °C på det tykkeste; kjøttet ved beinet skal ikke være rosa.",
+    "Vask hender og redskaper som har vært i kontakt med rå kylling, grundig med såpe."
    ]
   },
   {
    "id": "cilbir",
    "baslik": "Çılbır",
-   "alt": "Sarımsaklı yoğurt üstünde poşe yumurta, kızgın tereyağı",
+   "alt": "Posjert egg på hvitløksyoghurt med varmt chpasmør",
    "raf": "kahvalti",
    "raflar": [
     "turk",
@@ -2334,10 +2364,10 @@
    "foto": true,
    "eklendi": "2026-12-21",
    "ekipman": [
-    "Geniş ve derin tencere",
-    "Küçük kâseler",
-    "Kevgir",
-    "Küçük tava"
+    "Bred og dyp kasserolle",
+    "Små skåler",
+    "Hullsleiv",
+    "Liten stekepanne"
    ],
    "alerjen": [
     "yumurta",
@@ -2348,76 +2378,84 @@
    ],
    "malzemeler": [
     {
-     "ad": "yumurta",
+     "ad": "egg",
      "miktar": 4,
      "birim": "adet",
-     "not": "çok taze"
+     "not": "helt ferske",
+     "ad_tr": "yumurta"
     },
     {
-     "ad": "süzme yoğurt",
+     "ad": "gresk yoghurt",
      "miktar": 1.5,
      "birim": "su bardağı",
-     "not": "oda sıcaklığında"
+     "not": "romtemperert",
+     "ad_tr": "süzme yoğurt"
     },
     {
-     "ad": "sarımsak",
+     "ad": "hvitløk",
      "miktar": 1,
-     "birim": "diş"
+     "birim": "diş",
+     "ad_tr": "sarımsak"
     },
     {
-     "ad": "sirke",
+     "ad": "eddik",
      "miktar": 1,
      "birim": "yemek kaşığı",
-     "not": "haşlama suyu için"
+     "not": "til kokevannet",
+     "ad_tr": "sirke"
     },
     {
-     "ad": "tereyağı",
+     "ad": "smør",
      "miktar": 2,
-     "birim": "yemek kaşığı"
+     "birim": "yemek kaşığı",
+     "ad_tr": "tereyağı"
     },
     {
-     "ad": "pul biber",
+     "ad": "pul biber (chili-flak)",
      "miktar": 1,
-     "birim": "tatlı kaşığı"
+     "birim": "tatlı kaşığı",
+     "ad_tr": "pul biber"
     },
     {
-     "ad": "tuz",
-     "not": "bir tutam",
-     "olcekleme": false
+     "ad": "salt",
+     "not": "en klype",
+     "olcekleme": false,
+     "ad_tr": "tuz"
     },
     {
-     "ad": "dereotu ya da kuru nane",
-     "not": "isteğe bağlı",
-     "olcekleme": false
+     "ad": "dill eller tørket mynte",
+     "not": "valgfritt",
+     "olcekleme": false,
+     "ad_tr": "dereotu ya da kuru nane"
     }
    ],
    "adimlar": [
     {
-     "baslik": "Yoğurdu hazırla",
-     "anlatim": "Yoğurdu ezilmiş sarımsak ve bir tutam tuzla çırp, iki tabağa yay. Yoğurt buz gibi olmasın; oda sıcaklığında olsun.",
-     "kontrol": "Yoğurt pürüzsüz mü, tabaklara yayıldı mı?"
+     "baslik": "Gjør klar yoghurten",
+     "anlatim": "Pisk yoghurten sammen med presset hvitløk og en klype salt, og fordel på to tallerkener. Yoghurten må ikke være iskald; den bør være romtemperert.",
+     "kontrol": "Er yoghurten jevn og pent fordelt på tallerkenene?"
     },
     {
-     "baslik": "Suyu hazırla",
-     "anlatim": "Geniş tencerede 8-10 cm suyu kaynat, sirkeyi ekle. Ateşi kıs: su hafifçe titresin, fokurdamasın.",
-     "kontrol": "Su hafif titriyor mu, fokurdamıyor mu?",
-     "hedef": "fokurdamadan",
+     "baslik": "Gjør klar vannet",
+     "anlatim": "Kok opp 8–10 cm vann i en bred kasserolle, og tilsett eddiken. Skru ned varmen: vannet skal bare sitre lett, ikke fosskoke.",
+     "kontrol": "Sitrer vannet lett uten å fosskoke?",
+     "hedef": "uten fosskoking",
      "bak": true,
      "kurtarma": [
       "Su fokur fokur kaynıyorsa ateşi kıs, 30 saniye bekle; kaynayan su yumurtayı dağıtır."
      ]
     },
     {
-     "baslik": "Yumurtaları kâseye kır",
-     "anlatim": "Her yumurtayı ayrı küçük bir kâseye kır. İnce süzgeçten geçirirsen sulu beyazı ayrılır, yumurta toplu kalır.",
-     "kontrol": "Sarı bütün mü, kabuk parçası var mı?",
+     "baslik": "Knekk eggene i skåler",
+     "anlatim": "Knekk hvert egg i en egen liten skål. Lar du egget renne kjapt av i en finmasket sil først, skilles den tynneste hviten fra, og egget holder fasongen bedre.",
+     "kontrol": "Er eggeplommen hel, og er det fritt for skallbiter?",
      "bak": true
     },
     {
-     "baslik": "Yumurtaları haşla",
-     "anlatim": "Kaşıkla suyu yavaşça çevirip girdap yap, yumurtayı ortasına bırak. 3 dakika pişir: beyaz tutsun, sarı akışkan kalsın. Bir seferde en çok 2 yumurta pişir.",
-     "kontrol": "Beyaz tamamen tuttu mu, sarı yumuşak mı?",
-     "hedef": "3 dk",
+     "baslik": "Posjer eggene",
+     "anlatim": "Rør forsiktig i vannet med en skje for å lage en virvel, og la egget gli ned i midten. La det trekke i 3 minutter: hviten skal stivne, men plommen skal forbli rennende. Posjer maks 2 egg om gangen.",
+     "kontrol": "Har hviten stivnet helt mens plommen fremdeles er myk?",
+     "hedef": "3 min",
      "bak": true,
      "kurtarma": [
       "Beyaz dağıldıysa sonraki yumurtada suyu kıs ve yumurtayı süzgeçten geçir.",
@@ -2425,15 +2463,15 @@
      ]
     },
     {
-     "baslik": "Süzdür ve yerleştir",
-     "anlatim": "Yumurtayı kevgirle al, bir saniye kâğıt havluya değdirip suyunu al. Yoğurdun üstüne koy.",
-     "kontrol": "Yumurtanın suyu tabağa akmadı mı?",
+     "baslik": "La renne av og anrett",
+     "anlatim": "Løft egget opp med en hullsleiv, og la det hvile et sekund på tørkepapir for å fjerne overflødig vann. Legg det oppå yoghurten.",
+     "kontrol": "Kom det ikke vann fra egget utover tallerkenen?",
      "bak": true
     },
     {
-     "baslik": "Tereyağını kızdır",
-     "anlatim": "Tereyağını küçük tavada erit. Köpürünce ocaktan al, pul biberi ekle. Yumurtaların üstüne gezdir, dereotu serp, hemen servis et.",
-     "kontrol": "Tereyağı kızıl renkte mi, yanık kokusu var mı?",
+     "baslik": "Brun smøret",
+     "anlatim": "Smelt smøret i en liten stekepanne. Ta pannen av varmen når smøret skummer, og rør inn pul biber. Ringle over eggene, dryss over dill, og server straks.",
+     "kontrol": "Har smøret fått en dyp rød farge uten brent lukt?",
      "bak": true,
      "kurtarma": [
       "Pul biber karardıysa yeni tereyağıyla yeniden yap; yanık tat bütün tabağa geçer."
@@ -2441,7 +2479,7 @@
     }
    ],
    "guvenlik": [
-    "Sarısı akışkan yumurta tam pişmemiştir. Hamileler, bebekler ve bağışıklığı zayıf olanlar için sarı katılaşana kadar 4-5 dakika pişir."
+    "Eggeplomme som er rennende, er ikke fullstendig varmebehandlet. For gravide, spedbarn og personer med nedsatt immunforsvar bør egget kokes i 4–5 minutter til plommen har stivnet."
    ]
   },
   {
@@ -2587,7 +2625,8 @@
      "baslik": "La renne av og server",
      "anlatim": "Legg pişiene over på tørkepapir, og server dem varme.",
      "kontrol": "Del en pişi i to, og vis innsiden til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3303,7 +3342,8 @@
      "baslik": "Anrett",
      "anlatim": "Fordel auberginekremen på et fat med en fordypning i midten. Legg kjøttet med sausen i midten, og pynt med litt persille.",
      "kontrol": "Vis fatet til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3472,7 +3512,8 @@
      "baslik": "Server med saus",
      "anlatim": "Pisk sammen yoghurt og knust hvitløk. Smelt smøret, tilsett tomatpuré og pul biber, og fres i 30 sekunder. Løft den avsilte mantıen over på tallerkener, fordel hvitløksyoghurt og smørsaus over, og dryss med mynte og sumak.",
      "kontrol": "Vis tallerkenen til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -3625,7 +3666,8 @@
     {
      "baslik": "Server",
      "anlatim": "Legg köftene på sprø salatblader, og server med friske sitronbåter.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -3774,7 +3816,8 @@
      "baslik": "Pisk inn smør og parmesan",
      "anlatim": "Ta pannen av platen. Rør inn det kalde smøret og parmesanen kraftig. Vend inn den stekte soppen, og la hvile under lokk i 1 minutt. Juster med salt og pepper, og server umiddelbart.",
      "kontrol": "Er risottoen glansfull og silkemyk? Vis tallerkenen til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ]
   },
@@ -3930,7 +3973,8 @@
     {
      "baslik": "Server med spirer og peanøtter",
      "anlatim": "Tilsett bønnespirer og hakket vårløk, og vend rundt i 30 sekunder. Legg over på en tallerken, og server med grovhakkede peanøtter og en båt lime.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4113,7 +4157,8 @@
     {
      "baslik": "Server",
      "anlatim": "Dryss over frisk koriander, og server med ris.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4263,7 +4308,8 @@
      "baslik": "Anrett",
      "anlatim": "Fordel sausen på tallerkenen. Legg fisken oppå med skinnsiden opp slik at skinnet holder seg sprøtt. Dryss over frisk gressløk.",
      "kontrol": "Ser skinnet sprøtt ut? Vis tallerkenen til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -4398,7 +4444,8 @@
      "baslik": "Skjær opp og anrett",
      "anlatim": "Skjær andebrystet på skrå i skiver på 1 cm tykkelse. Fordel sausen på tallerkenen og legg skivene oppå i vifteform.",
      "kontrol": "Er snittflaten jevnt rosa? Vis tallerkenen til kameraet.",
-     "bak": true
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5160,7 +5207,8 @@
     {
      "baslik": "Server",
      "anlatim": "Vend inn hakket persille, drypp over litt rå olivenolje og server umiddelbart.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -5286,7 +5334,8 @@
     {
      "baslik": "Server",
      "anlatim": "Server med ris eller bulgurpilaff.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ],
    "guvenlik": [
@@ -5408,7 +5457,8 @@
     {
      "baslik": "Bland og server",
      "anlatim": "Vend agurkbitene i dressingen. Dryss over sesamfrø og finsnittet vårløk. Server med en gang, eller la den stå 10 minutter i kjøleskapet først.",
-     "kontrol": "Vis salaten til kameraet."
+     "kontrol": "Vis salaten til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -5558,7 +5608,8 @@
     {
      "baslik": "Server",
      "anlatim": "Server med salatblader. Smakene setter seg ekstra godt om den får hvile 15 minutter i kjøleskapet.",
-     "kontrol": "Vis tallerkenen til kameraet."
+     "kontrol": "Vis tallerkenen til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -5717,7 +5768,8 @@
     {
      "baslik": "Servering",
      "anlatim": "Ha grønnsakene over på et fat, ringle over sausen og dryss med finhakket persille.",
-     "kontrol": "Vis fatet til kameraet."
+     "kontrol": "Vis fatet til kameraet.",
+     "foto": true
     }
    ]
   },
@@ -6762,7 +6814,7 @@
   {
    "id": "fransiz-omleti",
    "baslik": "Fransk omelett",
-   "alt": "Kokkeskolen: lys overflate, kremet kjerne, rulles sammen",
+   "alt": "Kokkeskole-metoden: lys overflate, kremet kjerne, rullet form",
    "raf": "okul",
    "raflar": [
     "kahvalti"
@@ -6776,7 +6828,7 @@
    "eklendi": "2026-12-21",
    "ekipman": [
     "20 cm teflonpanne",
-    "Silikonslikkepott eller gaffel",
+    "Slikkepott i silikon eller gaffel",
     "Bolle"
    ],
    "alerjen": [
@@ -6821,14 +6873,14 @@
    "adimlar": [
     {
      "baslik": "Pisk eggene",
-     "anlatim": "Pisk eggene sammen med en klype salt med en gaffel i 30–40 sekunder, til plommer og hviter er helt blandet og har en jevn farge. Ikke pisk inn for mye luft.",
-     "kontrol": "Er det ingen hvite tråder igjen og fargen helt jevn?",
+     "anlatim": "Pisk eggene med en klype salt med en gaffel i 30-40 sekunder, til plommer og hviter er helt blandet til en jevn farge. Ikke pisk så det skummer.",
+     "kontrol": "Er det ingen synlige striper av eggehvite igjen, og fargen helt jevn?",
      "bak": true
     },
     {
-     "baslik": "Varm pannen",
-     "anlatim": "Varm pannen over middels lav varme, og ha i smøret. Når smøret har skummet opp og skummet begynner å legge seg uten å ta farge, er det klart.",
-     "kontrol": "Skummer smøret uten å bli brunt?",
+     "baslik": "Varm opp pannen",
+     "anlatim": "Varm pannen over middels lav varme og tilsett smøret. Når smøret har skummet opp og skummet begynner å legge seg uten å ha tatt farge, er det klart.",
+     "kontrol": "Skummer smøret uten å ta farge?",
      "bak": true,
      "kurtarma": [
       "Tereyağı kahverengileşiyorsa tava çok sıcak: tavayı ocaktan kaldır, 20 saniye bekle."
@@ -6836,21 +6888,21 @@
     },
     {
      "baslik": "Stek under omrøring",
-     "anlatim": "Hell i eggene. Rør raskt i små sirkler med slikkepotten mens du rister på pannen. La det dannes bittesmå, kremete eggebiter.",
-     "kontrol": "Har det dannet seg små, myke klumper mens overflaten fortsatt er fuktig?",
-     "hedef": "30–45 sek",
+     "anlatim": "Hell i eggene. Rør raskt i små sirkler med slikkepotten samtidig som du rister på pannen. Det skal dannes bittesmå, kremede eggebiter.",
+     "kontrol": "Har det dannet seg små, myke biter, og er overflaten fortsatt fuktig?",
+     "hedef": "30-45 sek",
      "bak": true
     },
     {
-     "baslik": "Jevn ut og sett",
-     "anlatim": "Stopp røringen mens overflaten fortsatt er litt fuktig. Fordel eggeblandingen jevnt utover i pannen, og la undersiden sette seg i 10–15 sekunder. Bunnen skal ikke ta farge.",
+     "baslik": "Jevn ut og la sette seg",
+     "anlatim": "Slutt å røre mens overflaten fortsatt er litt fuktig. Jevn eggeblandingen flatt ut i pannen og la undersiden sette seg i 10-15 sekunder. Bunnen skal ikke få farge.",
      "kontrol": "Har undersiden satt seg uten å ta farge?",
      "bak": true
     },
     {
      "baslik": "Rull sammen",
-     "anlatim": "Vipp pannen mot deg, og brett en tredjedel av omeletten inn mot midten med slikkepotten. Hell pannen over mot tallerkenen og la omeletten rulle over seg selv, slik at skjøten havner på undersiden.",
-     "kontrol": "Er omeletten rullet sammen med skjøten ned?",
+     "anlatim": "Vipp pannen litt mot deg, og brett en tredjedel av omeletten inn mot midten med slikkepotten. Hell pannen over mot tallerkenen og la omeletten gli ut slik at den ruller seg over resten; skjøten skal ligge ned.",
+     "kontrol": "Er omeletten rullet sammen med skjøten på undersiden?",
      "bak": true,
      "kurtarma": [
       "Yırtıldıysa dert etme: tabakta kâğıt havluyla şekil ver, sonrakinde ateşi kıs."
@@ -6858,19 +6910,20 @@
     },
     {
      "baslik": "Server",
-     "anlatim": "Pensle litt smør på toppen, og dryss over finkuttet gressløk. Når du skjærer i den, skal innsiden være kremet.",
-     "kontrol": "Skjær i omeletten, og vis innsiden til kameraet.",
-     "bak": true
+     "anlatim": "Stryk litt smør over toppen og dryss over gressløk. Når du skjærer i den, skal innsiden være herlig kremet.",
+     "kontrol": "Skjær omeletten over og vis innsiden til kameraet.",
+     "bak": true,
+     "foto": true
     }
    ],
    "guvenlik": [
-    "En omelett med kremet kjerne inneholder egg som ikke er helt gjennomstekt; gravide og personer med nedsatt immunforsvar bør spise den helt gjennomstekt."
+    "En omelett med kremet kjerne inneholder egg som ikke er helt gjennomstekt; til gravide og personer med nedsatt immunforsvar bør den gjennomstekes helt."
    ]
   },
   {
    "id": "yumurta-haslama",
    "baslik": "Koke egg",
-   "alt": "Kokkeskolen: bløtkokt, smilende, hardkokt og enkelt å skrelle",
+   "alt": "Kokkeskole: bløtkokt, smilende, hardkokt og lett å skrelle",
    "raf": "okul",
    "raflar": [
     "kahvalti"
@@ -6916,14 +6969,14 @@
    ],
    "adimlar": [
     {
-     "baslik": "Kok opp vannet",
-     "anlatim": "Kok opp rikelig med vann i en liten kjele, slik at eggene dekkes godt. Skru ned varmen litt så vannet bare småkoker forsiktig.",
-     "kontrol": "Småkoker vannet?",
+     "baslik": "Kok opp vann",
+     "anlatim": "Kok opp nok vann i en liten kjele til at det dekker eggene godt. Skru deretter ned varmen litt, så vannet bare småkoker.",
+     "kontrol": "Koker vannet?",
      "bak": true
     },
     {
      "baslik": "Legg i eggene",
-     "anlatim": "Senk de kjøleskapskalde eggene forsiktig ned i vannet med en skje, ett om gangen, så de ikke sprekker. Start tidsuret med en gang.",
+     "anlatim": "Bruk en skje og senk de kalde eggene forsiktig ned i vannet ett om gangen, så de ikke sprekker. Start tidsuret med én gang.",
      "kontrol": "Kom eggene i vannet uten å sprekke?",
      "bak": true,
      "kurtarma": [
@@ -6932,28 +6985,28 @@
     },
     {
      "baslik": "Velg koketid",
-     "anlatim": "For bløtkokt, 6 minutter: fast hvit og rennende plomme. For smilende, 8 minutter: myk og kremet kjerne. For hardkokt, 10–11 minutter: helt fast plomme, men uten grønn rand.",
-     "kontrol": "Hvilken konsistens ønsker du? Er tidsuret i gang?",
-     "hedef": "6, 8 ya da 10-11 dk",
+     "anlatim": "For bløtkokt: 6 minutter (stivnet hvite, rennende plomme). For smilende: 8 minutter (myk og kremet plomme). For hardkokt: 10–11 minutter (helt fast plomme, men uten grågrønn ring).",
+     "kontrol": "Hvilken konsistens vil du ha? Har du startet tidsuret?",
+     "hedef": "6, 8 eller 10–11 min",
      "bekle_dk": 8
     },
     {
      "baslik": "Avkjøl i isvann",
-     "anlatim": "Når tiden er ute, flytter du eggene over i isvannet med én gang og lar dem ligge i 2–3 minutter. Da stopper kokingen, og eggene blir lettere å skrelle.",
+     "anlatim": "Når tiden er ute, flytter du eggene rett over i isvann og lar dem ligge i 2–3 minutter. Da stopper kokeprosessen, og eggene blir lettere å skrelle.",
      "kontrol": "Ligger eggene i isvannet?",
      "hedef": "2–3 min",
      "bekle_dk": 2
     },
     {
      "baslik": "Skrell",
-     "anlatim": "Slå den brede enden av egget forsiktig mot kjøkkenbenken, og rull det lett i håndflaten for å knuse skallet. Skrell under rennende vann, og pass på å få tak under hinnen.",
+     "anlatim": "Slå den butte enden av egget lett mot benken for å lage en sprekk, og rull det forsiktig i håndflaten for å knuse skallet. Skrell under rennende vann, fra undersiden av hinnen.",
      "kontrol": "Løsner skallet lett sammen med hinnen?",
      "bak": true
     },
     {
-     "baslik": "Sjekk resultatet",
-     "anlatim": "Del et egg i to og se på konsistensen.",
-     "kontrol": "Ble plommen akkurat slik du ville ha den? Er den fri for grønn rand?",
+     "baslik": "Sjekk konsistensen",
+     "anlatim": "Del et egg i to og sjekk konsistensen.",
+     "kontrol": "Har plommen riktig konsistens? Er det noen grønn ring?",
      "bak": true,
      "kurtarma": [
       "Sarının çevresinde yeşil halka varsa fazla pişmiştir; sonrakinde 1 dakika eksik pişir, hemen buzlu suya al."
@@ -6961,13 +7014,13 @@
     }
    ],
    "guvenlik": [
-    "Egg med rennende plomme er ikke fullt varmebehandlet; gravide, spedbarn og personer med nedsatt immunforsvar bør spise eggene hardkokte."
+    "Egg med rennende plomme er ikke gjennomkokt; gravide, små barn og personer med nedsatt immunforsvar bør spise hardkokte egg."
    ]
   },
   {
    "id": "serbest",
-   "baslik": "Egen rett",
-   "alt": "Fortell hva du lager, så er kokken med deg",
+   "baslik": "Din egen rett",
+   "alt": "Fortell hva du lager, så er kokken ved din side",
    "raf": "",
    "raflar": [],
    "seviye": "Her seviye",
@@ -6977,14 +7030,14 @@
    "malzemeler": [],
    "adimlar": [
     {
-     "baslik": "Beskriv retten din",
-     "anlatim": "Fortell kokken hva du lager, hvilke råvarer du har for hånden og hvor du står fast. Vis kjøkkenbenken eller kjelen til kameraet.",
-     "kontrol": "Forstå hva brukeren lager og hva spørsmålet er. Be om et nærbilde av kjelen eller ingrediensene hvis det trengs."
+     "baslik": "Fortell om retten din",
+     "anlatim": "Fortell kokken hva du lager, hvilke ingredienser du har, og hvor du står fast. Vis kjøkkenbenken eller gryten til kameraet.",
+     "kontrol": "Forstå hva brukeren lager og hva spørsmålet er. Be om et nærbilde av gryten eller ingrediensene om nødvendig."
     },
     {
-     "baslik": "Lag maten sammen",
-     "anlatim": "La kokken veilede deg trinn for trinn. Hold kameraet nærmere eller trykk på Se-knappen når du vil at kokken skal ta en titt.",
-     "kontrol": "Veiled brukeren trinn for trinn. Still inn tidsur der det er behov for venting."
+     "baslik": "Lag mat sammen",
+     "anlatim": "La kokken veilede deg steg for steg. Hold kameraet nærmere eller trykk på Se-knappen når du vil at kokken skal ta en titt.",
+     "kontrol": "Følg brukeren steg for steg. Start en nedtelling der det trengs ventetid."
     }
    ]
   }
