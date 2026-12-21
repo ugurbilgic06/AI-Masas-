@@ -260,6 +260,63 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   d.ws.close();
 }
 
+// 8b) Darbukada aracın yalnız parametresi söze karışınca ("{vurus:D}"): ekrana yazılmaz, vuruşlar sırayla resimle gösterilir.
+{
+  const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
+  const d = ders({ cihaz: rastgeleCihaz(), enstruman: "darbuka", ders: "tanis-darbuka", adim: "0", platform: "android", dil: "tr", gosterim: "1", rehber: "1" });
+  await d.acildi;
+  try {
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır");
+    // Hocanın kendi açılışı (vuruş, örnek, birlikte, dinle) bitsin: sırada bekleyen çalma kalmasın.
+    let son = Date.now();
+    const gorulen = new Set();
+    while (Date.now() - son < 2500) {
+      for (const x of d.gelen.filter((x) => x.type === "hoca.arac" && !gorulen.has(x))) {
+        gorulen.add(x);
+        son = Date.now();
+        if (["vurus", "ornek", "birlikte"].includes(x.ad)) d.gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, sure: 2, ozet: x.ad });
+        if (x.ad === "dinle") d.gonder({ type: "rapor", metin: "Desen maksum. Hepsi doğru. Doğruluk 5/5." });
+      }
+      await bekle(100);
+    }
+    d.temizle();
+    d.gonder({ type: "kontrol" });
+    const v1 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "vurus", 8000, "ayraçla yazılan düm").catch(() => null);
+    not("ayraç: yazılan ilk vuruş gösterilir", v1 && v1.vurus === "D" && /^yazili-/.test(v1.cagri || ""), v1 ? `${v1.vurus} ${v1.cagri}` : "gelmedi");
+    d.gonder({ type: "arac_bitti", ad: "vurus", cagri: v1 && v1.cagri, sure: 2, ozet: "düm gösterildi" });
+    const v2 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "vurus" && x.vurus === "T", 6000, "ayraçla yazılan tek").catch(() => null);
+    not("ayraç: ikinci vuruş da sırayla gösterilir", !!v2, v2 ? v2.cagri : "gelmedi");
+    const alt = d.gelen.filter((x) => x.type === "hoca.altyazi").map((x) => x.d).join("");
+    not("ayraç: ekrana parametre gitmez", /Güzel gidiyor\./.test(alt) && /tek vuruşuna bak/.test(alt) && !/[{}]|vurus|metin|Dwm/.test(alt), JSON.stringify(alt).slice(0, 140));
+    const g = (await gunluk()).length;
+    d.gonder({ type: "arac_bitti", ad: "vurus", cagri: v2 && v2.cagri, sure: 2, ozet: "tek gösterildi" });
+    await bekle(1200);
+    const uyg = (await gunluk()).slice(g).find((l) => / oge message /.test(l) && /\[Uygulama\]/.test(l));
+    not("ayraç: sonuç hocaya uygulama mesajıyla gider", !!uyg, (uyg || "yok").slice(0, 160));
+    d.gonder({ type: "bitir" });
+    await bekle(500);
+  } catch (e) {
+    not("ayraçlı çağrı", false, e.message);
+  }
+  d.ws.close();
+}
+
+// 8c) Telli çalgıda uygulama sap resmini bildirir: hocanın talimatına girer; bildirmeyen eski sürümde girmez.
+{
+  const sapli = async (ek) => {
+    const once = (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").length;
+    const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil: "tr", gosterim: "1", ...ek });
+    await d.acildi;
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır").catch(() => null);
+    d.gonder({ type: "bitir" });
+    await bekle(400);
+    d.ws.close();
+    return (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").slice(once - 1).some((l) => / session\.update /.test(l) && /sapın resmi var/.test(l));
+  };
+  not("sap resmi: yeni uygulamada talimata girer", await sapli({ sap: "1" }));
+  not("sap resmi: eski uygulamada girmez", !(await sapli({})));
+}
+
 // 9) Dile göre nota adları ve marka (0.3.2): solfej dillerinde Do-Re-Mi, Almancada H, öğrencinin ayarı (adl) önce gelir.
 {
   const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");

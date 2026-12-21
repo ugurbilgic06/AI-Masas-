@@ -166,7 +166,7 @@
   }
 
   .vuruslar span.ilk {
-    border-color: var(--vurgu-ustu);
+    border-color: var(--murekkep);
   }
 
   .vuruslar span.yanik {

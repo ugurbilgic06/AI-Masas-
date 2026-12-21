@@ -127,7 +127,7 @@
           <button type="button" class="dugme" onclick={() => derseGir(siradaki.id)}>{basladi ? t("Derse devam et") : t("1. derse başla")}<Simge ad="ileri" boyut={20} /></button>
           <button type="button" class="dugme hoca-dugme ikinci-hoca" onclick={hoca}>
             <Simge ad="hoca" boyut={20} />
-            {kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<span class="sayi"> · {t("{0} dk kaldı", kalanDk)}</span>{/if}
+            <span class="hoca-yazi">{kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
           </button>
         {:else}
           <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
@@ -345,6 +345,17 @@
     min-height: 50px;
     box-shadow: none;
     font-size: 15px;
+  }
+
+  .hoca-yazi {
+    line-height: 1.2;
+  }
+
+  .hoca-yazi small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
   .hoca-not {

@@ -112,6 +112,8 @@
 
   --golge-kart: none;
   --golge-sayfa: 0 -16px 48px rgb(0 0 0 / 27%);
+  --golge-dugme: 0 3px 0 #050c0b;
+  --golge-basili: 0 1px 0 #050c0b;
 }
 
 *,
@@ -443,10 +445,6 @@ hr {
   line-height: 1.3;
   letter-spacing: -0.015em;
   text-align: center;
-}
-
-:root[data-gorunum="koyu"] .dugme {
-  box-shadow: 0 3px 0 #050c0b;
 }
 
 .dugme:not(:disabled):active {

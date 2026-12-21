@@ -476,6 +476,7 @@
           return { sure: Math.round(sure), ozet: alistirmaOzeti(tempo, tekrar ?? 2) };
         },
         vurusGoster: vurmali ? vurusGoster : undefined,
+        sapVar: !!sapTuru(e),
         metronom: (acik, tempo) => {
           if (tempo) metronom.degistir(tempo);
           else if (alistirma.tempo || h.tempo) metronom.degistir(alistirma.gecerliTempo);
@@ -816,16 +817,14 @@
 {#if onayPaneli}
   <Panel baslik={t("Canlı hoca")} kapat={() => (onayPaneli = false)}>
     <div class="onay">
-      <div class="onay-ust">
-        <span class="onay-simge" aria-hidden="true"><Simge ad="hoca" boyut={26} /></span>
-        <span class="rozet yas">18+</span>
-      </div>
       <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
       <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>{t("Gizlilik politikası")}</button>
-      <p class="yas-satir"><b>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</b></p>
+      <p class="yas-satir"><span class="rozet yas">18+</span><b>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</b></p>
+    </div>
+    {#snippet ayak()}
       <button type="button" class="dugme" onclick={yasOnayla}>{t("18 yaşından büyüğüm, kabul ediyorum")}</button>
       <button type="button" class="dugme ince" onclick={() => (onayPaneli = false)}>{t("Vazgeç")}</button>
-    </div>
+    {/snippet}
   </Panel>
 {/if}
 
@@ -1305,7 +1304,7 @@
     left: 7px;
     font-size: 11px;
     font-weight: 800;
-    opacity: 0.55;
+    opacity: 0.78;
   }
   .yol-alt {
     display: flex;
@@ -1344,29 +1343,17 @@
     line-height: 1.5;
   }
 
-  .onay-ust {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .onay-simge {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
-    background: var(--hoca);
-    color: #102e28;
-  }
-
   .rozet.yas {
+    flex: none;
     background: var(--murekkep);
     color: var(--kagit);
     font-size: 14px;
   }
 
   .yas-satir {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 10px 12px;
     border-radius: 14px;
     background: var(--keten);

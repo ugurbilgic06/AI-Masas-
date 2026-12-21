@@ -1,6 +1,7 @@
 // Sürekli dinleme: akort göstergesi ve "notayı bul" alıştırması. Mikrofon açıkken her 16 ms'lik karede perde
 // ölçülür; son karelerin ortancası gösterilir (tek tük yanlış kare ibreyi oynatmasın).
 
+import { OktavKilidi } from "../muzik/akort";
 import { ortanca } from "../muzik/olaylar";
 import { Cozumleyici, enstrumanAyari } from "../muzik/ozellik";
 import { frekMidi } from "../muzik/nota";
@@ -13,23 +14,26 @@ export class Dinleme {
   duzey = $state(0);
   acik = $state(false);
   izinYok = $state(false);
-  /** Aynı yarım ses çevresinde (±35 sent) kesintisiz duyulan süre (sn). */
+  /** Perde yerinde dururken (±35 sent) kesintisiz duyulan süre (sn); nota adından bağımsız, akortsuz telde de işler. */
   sabit = $state(0);
 
   private c: Cozumleyici | null = null;
   private son: number[] = [];
   private sessiz = 0;
   private gurultu = 0.002;
-  private sabitNota: number | null = null;
+  private sabitPerde: number | null = null;
   private sabitBas = 0;
   private readonly alt: number;
   private readonly ust: number;
   private readonly guvenEsik: number;
+  private readonly kilit: OktavKilidi | null;
 
-  constructor(alt: number, ust: number, guvenEsik = 0.75) {
+  /** oktavKilidi: çalınıp sönen telin oktavı ses bitene dek sabit kalır (akort aleti). */
+  constructor(alt: number, ust: number, guvenEsik = 0.75, oktavKilidi = false) {
     this.alt = alt;
     this.ust = ust;
     this.guvenEsik = guvenEsik;
+    this.kilit = oktavKilidi ? new OktavKilidi() : null;
   }
 
   async ac(): Promise<boolean> {
@@ -59,22 +63,23 @@ export class Dinleme {
     const sesli = f0 > 0 && guven >= this.guvenEsik && rms > Math.max(0.0035, 2.5 * this.gurultu);
     if (sesli) {
       this.sessiz = 0;
-      this.son.push(frekMidi(f0));
+      const okunan = frekMidi(f0);
+      this.son.push(this.kilit ? this.kilit.ekle(okunan, rms) : okunan);
       if (this.son.length > 5) this.son.shift();
       const m = ortanca(this.son);
       this.midi = m;
-      const yuvarlak = Math.round(m);
-      if (this.sabitNota === yuvarlak && Math.abs(m - yuvarlak) <= 0.35) this.sabit = t - this.sabitBas;
+      if (this.sabitPerde != null && Math.abs(m - this.sabitPerde) <= 0.35) this.sabit = t - this.sabitBas;
       else {
-        this.sabitNota = Math.abs(m - yuvarlak) <= 0.35 ? yuvarlak : null;
+        this.sabitPerde = m;
         this.sabitBas = t;
         this.sabit = 0;
       }
     } else if (++this.sessiz > 9) {
       // ~150 ms sessizlik: ibre bırakılır.
+      this.kilit?.sifirla();
       this.son = [];
       this.midi = null;
-      this.sabitNota = null;
+      this.sabitPerde = null;
       this.sabit = 0;
     }
   }

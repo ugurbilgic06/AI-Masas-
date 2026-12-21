@@ -7,6 +7,9 @@ import { join } from "node:path";
 import { yin } from "../../src/muzik/yin";
 import { kromaHesapla, akorKarari, notaVarligi } from "../../src/muzik/kroma";
 import { frekMidi, akorCoz, notaMidi } from "../../src/muzik/nota";
+import { GEVSEK_PAY, OktavKilidi, telBul } from "../../src/muzik/akort";
+import { ortanca } from "../../src/muzik/olaylar";
+import { ADIM, Cozumleyici, enstrumanAyari } from "../../src/muzik/ozellik";
 
 const VERI = process.env.NSYNTH || "/home/user/muzik-test/veri/nsynth-test";
 const calis = process.env.OLCUM === "1" && existsSync(join(VERI, "examples.json"));
@@ -71,6 +74,48 @@ describe.skipIf(!calis)("NSynth ölçümü", () => {
     return kaydir(wav(k), hedef - p);
   };
   const sonuc: Record<string, unknown> = {};
+
+  // Akort aletinin uygulamadaki zinciri: her tel en kalından beş yarım ses pes, en inceden üç yarım ses tize kadar gevşek
+  // ya da gergin sayılır; seçilen tel gerçekten en yakın tel mi, uzak tele "akortlu" deniyor mu?
+  it("akort aleti: gevşek ve gergin teller", () => {
+    const calgilar: [string, string, string, string][] = [
+      ["gitar akustik", "guitar", "acoustic", "E2 A2 D3 G3 B3 E4"],
+      ["bas elektro", "bass", "electronic", "E1 A1 D2 G2"],
+      ["keman", "string", "acoustic", "G3 D4 A4 E5"],
+    ];
+    const cikti: Record<string, string> = {};
+    for (const [ad, aile, kaynak, akort] of calgilar) {
+      const teller = akort.split(" ").map((n) => notaMidi(n)!);
+      const ayar = enstrumanAyari(teller[0] - GEVSEK_PAY, teller[teller.length - 1] + 20);
+      let kare = 0;
+      let yanlisTel = 0;
+      let yanlisAkortlu = 0;
+      for (const [k, v] of Object.entries(ornekler)) {
+        if (v.instrument_family_str !== aile || v.instrument_source_str !== kaynak || ![75, 100, 127].includes(v.velocity)) continue;
+        if (v.pitch < teller[0] - 5 || v.pitch > teller[teller.length - 1] + 3) continue;
+        const uzaklik = teller.map((t) => Math.abs(v.pitch - t));
+        const y = wav(k).slice(0, SR * 3);
+        const c = new Cozumleyici(ayar);
+        const kilit = new OktavKilidi();
+        const son: number[] = [];
+        for (let i = 0; i + ADIM <= y.length; i += ADIM) {
+          c.ekle(y.subarray(i, i + ADIM), i / SR);
+          const { f0, guven, rms } = c.canli;
+          if (!(f0 > 0 && guven >= 0.8 && rms > 0.0035)) continue;
+          son.push(kilit.ekle(frekMidi(f0), rms));
+          if (son.length > 5) son.shift();
+          const r = telBul(ortanca(son), teller)!;
+          kare++;
+          if (uzaklik[r.tel] > Math.min(...uzaklik) + 0.01) yanlisTel++;
+          if (Math.abs(r.fark) <= 0.05 && uzaklik[r.tel] >= 1) yanlisAkortlu++;
+        }
+      }
+      cikti[ad] = `${kare} karede yanlış tel %${((100 * yanlisTel) / kare).toFixed(2)}, yanlış "akortlu" %${((100 * yanlisAkortlu) / kare).toFixed(2)}`;
+      expect(yanlisTel / kare, ad).toBeLessThan(0.01);
+      expect(yanlisAkortlu / kare, ad).toBeLessThan(0.002);
+    }
+    sonuc["akort aleti"] = cikti;
+  }, 600_000);
 
   it("tek nota (YIN)", () => {
     const aileler: [string, string, string, number, number][] = [

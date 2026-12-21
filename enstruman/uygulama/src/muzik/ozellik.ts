@@ -29,12 +29,17 @@ export type CozumleyiciAyar = {
   pencere: number;
   fmin: number;
   fmax: number;
+  /** YIN'in kısa periyot payı (bkz. yin.ts). */
+  pay: number;
 };
 
 export function enstrumanAyari(enAltMidi: number, enUstMidi: number): CozumleyiciAyar {
   const fmin = Math.max(28, 440 * 2 ** ((enAltMidi - 69 - 3) / 12));
   const fmax = Math.min(2400, 440 * 2 ** ((enUstMidi - 69 + 5) / 12));
-  return { pencere: fmin < 60 ? 2048 : 1024, fmin, fmax };
+  // Bas ve çelloda ikinci doğuşkan temel sesten güçlü olabilir: dar pay oktav tiz hatasını azaltır (basta %4,6'dan
+  // %0,8'e, NSynth, telefon mikrofonu benzetimi). Uzun pencerede oktav pes hatası artmıyor.
+  const uzun = fmin < 60;
+  return { pencere: uzun ? 2048 : 1024, fmin, fmax, pay: uzun ? 0.05 : 0.1 };
 }
 
 function bos(): Kareler {
@@ -179,7 +184,7 @@ export class Cozumleyici {
     let e = 0;
     for (let i = a0; i < bitis; i++) e += this.suzulmus[i] * this.suzulmus[i];
     const r = Math.sqrt(e / AKI_N);
-    const p = r > 0.0015 ? yin(this.pencereBuf, SR, this.ayar.fmin, this.ayar.fmax, 0.1, this.yinCalisma) : { f0: 0, guven: 0 };
+    const p = r > 0.0015 ? yin(this.pencereBuf, SR, this.ayar.fmin, this.ayar.fmax, this.ayar.pay, this.yinCalisma) : { f0: 0, guven: 0 };
     genlikSpektrumu(this.son, a0, AKI_N, this.sp, this.re, this.im);
     let aki = 0;
     let tik = 0;

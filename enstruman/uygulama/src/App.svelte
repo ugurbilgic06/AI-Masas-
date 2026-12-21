@@ -68,7 +68,7 @@
 {/if}
 
 {#if ui.bildirim}
-  <div class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</div>
+  <div class={["bildirim", { ustte: ui.ekran.ad === "karsilama" }]} role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</div>
 {/if}
 
 <style>
@@ -97,5 +97,11 @@
     font-weight: 560;
     transform: translateX(-50%);
     box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  }
+
+  /* Karşılamada altta "Başla" var: bildirim onu örtmesin. */
+  .bildirim.ustte {
+    top: calc(var(--ust) + 72px);
+    bottom: auto;
   }
 </style>

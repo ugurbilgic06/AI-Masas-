@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.5";
+const SURUM = "0.3.6";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -144,7 +144,8 @@ function temizMetin(x, n) {
 }
 
 // ---------- hocanın sözü: sahne notu ve yazıyla yazılmış araç çağrısı ----------
-// Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...).
+// Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...,
+// ya da yalnız parametresi: {vurus:D}, {metin:Düm vuruşu}).
 // Bunlar öğrencinin ekranına ve konuşma geçmişine (yenilemede modelin kendini taklit etmesine) gitmesin.
 const ARAC_ADI = /\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste|metronom|hatirla)\b/;
 const SAHNE = /çağır|araç|arac[ıi]|\btool|function|invoke|sessizce|silently|\bcalls?\b|\bcalling\b/i;
@@ -153,7 +154,8 @@ function konusmaTemizle(t, son = false) {
   let x = String(t || "")
     .replace(/<(invoke_call|tool_call|function_call|invoke|tool_code|function_calls)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
     .replace(/```[\s\S]*?```/g, " ")
-    .replace(/\{[^{}]*"[^"{}]+"\s*:[^{}]*\}/g, " ")
+    .replace(/\{[^{}]{0,400}\}/g, " ")
+    .replace(/\{[^{}]{0,400}\}/g, " ") // iç içe JSON: içteki silinince dıştaki de kapanır
     .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) ? " " : m))
     .replace(/<\/?[A-Za-z_][^<>\n]{0,200}>/g, " ")
     .replace(/\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste)\b/g, " ");
@@ -165,9 +167,20 @@ function konusmaTemizle(t, son = false) {
   }
   return x.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n");
 }
-/** Model çalma aracını işlev çağrısı yerine yazıyla "çağırdıysa" hangi araç olduğunu bulur (yoksa null). */
-function yaziliArac(t) {
+/** Model aracı işlev çağrısı yerine yazıyla "çağırdıysa" hangi araçlar olduğunu bulur (yoksa boş dizi). */
+function yaziliAraclar(t) {
   t = String(t || "");
+  // Yalnız parametre yazılmış: araç alan adından belli. Vuruş gösterilecekse adı rehberde zaten yazar, metin gerekmez.
+  const alan = (ad) => [...t.matchAll(new RegExp(`\\{\\s*"?${ad}"?\\s*:\\s*"?([^{}",]{1,80})"?[^{}]*\\}`, "gi"))];
+  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].trim().toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
+  if (vuruslar.length) return vuruslar.slice(0, 3).map((v) => ({ ad: "vurus_goster", arg: { vurus: v.harf, ...(v.tekrar ? { tekrar: +v.tekrar } : {}) } }));
+  const calma = yaziliCalma(t);
+  if (calma) return [calma];
+  const metin = alan("metin")[0];
+  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1].trim() } }] : [];
+}
+/** Yazıyla "çağrılmış" çalma aracı (örnek, birlikte, dinle) ya da null. */
+function yaziliCalma(t) {
   if (!t) return null;
   let ad = null;
   const m = t.match(/\b(ornek_cal|birlikte_cal)\b/) || t.match(/<[^<>]*>\s*(dinle)\s*<|"(dinle)"|tool_name\W{0,4}(dinle)\b/i);
@@ -553,7 +566,7 @@ function vurmaliBilgisi(enst, ek = {}) {
     : k === "hint" ? "D pes (büyük davul), T tiz (küçük davul), K tiz (öbür el)"
     : "D düm (bas, derinin ortası, güçlü el), T tek (tiz, kenar, güçlü el), K ka (tiz, kenar, zayıf el), S şak (slap)" + (["def", "riq", "daf"].includes(enst.id) ? ", H zil" : "");
   const rehber = ek.rehber
-    ? `Ekranda resimli vuruş rehberi var: enstrümanın çizimi üstünde her vuruşun yeri, hangi el ve elin neresi (düz parmaklar, yüzük parmağı, avuç) görünür; örnek ve birlikte çalarken her vuruşta çizimdeki el o yere gider ve yer yanar. Bir vuruşu ilk kez öğretirken, öğrenci "nereye", "hangi elle", "nasıl vuruyorum" diye sorduğunda ya da raporda bir vuruşun tınısı yanlış çıktığında vurus_goster aracını çağır (vurus: D, T, K, S ya da H). Vuruşun yerini ve elini asla yalnız sözle anlatma ("elinin ortası", "sağ taraf" gibi sözler tek başına anlaşılmıyor); önce resmi göster, sonuç gelince en çok bir kısa cümle ekle. Sıra: tek tek vuruşları resimle göster → deseni ornek_cal ile çal → birlikte_cal → dinle.\n`
+    ? `Ekranda resimli vuruş rehberi var: enstrümanın çizimi üstünde her vuruşun yeri, hangi el ve elin neresi (düz parmaklar, yüzük parmağı, avuç) görünür; örnek ve birlikte çalarken her vuruşta çizimdeki el o yere gider ve yer yanar. Bir vuruşu ilk kez öğretirken, öğrenci "nereye", "hangi elle", "nasıl vuruyorum" diye sorduğunda ya da raporda bir vuruşun tınısı yanlış çıktığında vurus_goster aracını işlev çağrısıyla çağır (parametre vurus: D, T, K, S ya da H); bu harfi söze karıştırma. Vuruşun yerini ve elini asla yalnız sözle anlatma ("elinin ortası", "sağ taraf" gibi sözler tek başına anlaşılmıyor); önce resmi göster, sonuç gelince en çok bir kısa cümle ekle. Sıra: tek tek vuruşları resimle göster → deseni ornek_cal ile çal → birlikte_cal → dinle.\n`
     : "";
   return `Bu bir vurmalı enstrüman. Desenler harflerle yazılır: ${adlar}; "-" sus. Varsayılan olarak her harf bir sekizlik (bolum 2); onaltılık için bolum 4. Hazır ritimler (desen alanına adını yazman yeter): ${HAZIR_RITIMLER}. Başlangıç sırası: düm ve tek sesini ayrı ayrı çıkarmak (dum, dum-tek) → tek-ka → maksum → öbür ritimler. Telefon vuruşların zamanını ve tınısını (pes ya da tiz) ölçer. Enstrüman elinde değilse öğrenci deseni masaya ya da dizine vurarak deneyebilir: telefon o zaman yalnız zamanlamayı ölçer, tını satırlarını yok say.\n${rehber}`;
 }
@@ -613,6 +626,9 @@ function talimat(ders, enst, adim, devam, ek = {}) {
       ? vurmaliBilgisi(enst, ek)
       : `Ezgili alıştırmada notaları bilimsel adla ver (C4 D4 E4, sus için -), duyulan (konser) perdesiyle: transpoze eden enstrümanlarda (Si bemol saksafon, klarnet, trompet gibi) yazılı notayı değil duyulan sesi yaz. Başlangıç için enstrümanın rahat aralığında 3-6 notalık basit bir dizi seç.${teller ? ` Boş teller (kalından inceye): ${teller}.` : ""}\n`;
   const ekrandaYok = "Ekranda hazır alıştırma yok: ornek_cal, birlikte_cal ve dinle araçlarına desen (vurmalıda) ya da notalar vererek alıştırmayı sen kur; uygulama onu ekranda gösterir ve aynı alıştırmayı ölçer. Aynı alıştırmada kalırken aynı deseni ya da notaları yeniden ver.\n";
+  const sapResmi = ek.sap
+    ? `\nEkranda sapın resmi var: basılacak tel ve perde daireyle, hangi parmak olduğu (varsa) üstündeki sayıyla görünür; örnek ve birlikte çalarken sırası gelen yer yanar. Öğrenci yeri ya da parmağı sorduğunda önce ekrandaki resimde işaretli yere baktır, sonra teli, perdeyi ve parmağı tek kısa cümleyle söyle.\n`
+    : "";
   const dersBolumu = tanis
     ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
     : serbest
@@ -652,12 +668,12 @@ Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştı
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
 - ${notaDili}
-- Araçları yalnız işlev çağrısıyla kullan. Söylediğin her söz öğrencinin kulağına ve ekranına gider: araç adı, parametre, parantez içinde sahne notu ("aracı çağırır" gibi), açılı ayraç, XML ya da JSON asla söyleme ve yazma; yazıyla yazılan çağrı hiçbir şey çaldırmaz. Akor adı, parmak numarası, tempo gibi şeyleri ekrana_yaz ile göster.
+- Araçları yalnız işlev çağrısıyla kullan. Söylediğin her söz öğrencinin kulağına ve ekranına gider: araç adı, parametre, parantez içinde sahne notu ("aracı çağırır" gibi), süslü ya da açılı ayraç, XML ya da JSON asla söyleme ve yazma; yazıyla yazılan çağrı hiçbir şey çaldırmaz. Akor adı, parmak numarası, tempo gibi şeyleri ekrana_yaz ile göster.
 - Öğrencinin seviyesi: ${seviye}. ${seviye === "Çırak" ? "Yeni başlıyor: sabırlı ol, her başarıyı kısa ve içten öv." : seviye === "Kalfa" ? "Temeli var: daha az açıklama, daha çok pratik." : "İleri seviye: ince ayrıntılara (ton, dinamik, ifade) odaklan."}
 - Sağlık: başlangıçta parmak uçlarında hafif sızı normaldir; keskin ağrı, uyuşma ya da bilek ağrısında hemen durdur ve dinlenmeyi öner. Uzun çalışmada kısa molalar öner. Tıbbi, hukuki ya da mali tavsiye verme.
 - Müzik dışı uzun sohbetlere girme; nazikçe derse dön.
 ${solak}${kulaklik}
-${dersBolumu}${hafiza}${son}`;
+${dersBolumu}${sapResmi}${hafiza}${son}`;
 }
 
 const ALISTIRMA_ALANLARI = {
@@ -858,7 +874,7 @@ const SITE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self';
 function siteSayfasi(baslik, govde, dil = "tr") {
   return new Response(
     `<!doctype html><html lang="${dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${kacis(baslik)}</title>
-<style>body{font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:0 auto;padding:40px 22px;background:#F7F3EC;color:#1F1B16}h1{font-size:30px;line-height:1.2;margin:0 0 12px}p{margin:0 0 14px}a{color:#8A3B12}.kucuk{color:#6B6157;font-size:14px}</style></head><body>${govde}</body></html>`,
+<style>body{font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:0 auto;padding:40px 22px;background:#FFFEF9;color:#102E28}h1{font-size:30px;line-height:1.2;margin:0 0 12px}p{margin:0 0 14px}a{color:#216136}.kucuk{color:#596C65;font-size:14px}</style></head><body>${govde}</body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } }
   );
 }
@@ -1434,6 +1450,8 @@ export class Oturum extends DurableObject {
       gosterim: q.get("gosterim") === "1",
       // Uygulama 1.0.0 (17) ve sonrası: resimli vuruş rehberi var (vurus_goster aracı yalnız vurmalıda verilir).
       rehber: q.get("rehber") === "1" && q.get("gosterim") === "1",
+      // Uygulama 1.0.0 (23) ve sonrası: telli çalgıda ekranda sapın resmi var (basılacak yer ve parmak).
+      sap: q.get("sap") === "1",
       // Yalnız sunucu içi denemeler kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -1785,14 +1803,15 @@ export class Oturum extends DurableObject {
       s.giden = "";
       const temiz = konusmaTemizle(ham, true).trim();
       if (temiz) gecmisEkle("hoca", temiz);
-      // Model çalma aracını yazıyla "çağırdıysa" (gerçek çağrı yok) uygulama yine de çalar: öğrenci boş "duydun mu"yla kalmasın.
+      // Model aracı yazıyla "çağırdıysa" (gerçek çağrı yok) uygulama yine de çalar: öğrenci boş "duydun mu"yla kalmasın.
       if (s.yanitArac || !o.gosterim || s.bitti) return;
-      const y = yaziliArac(ham);
-      if (!y) return;
-      s.yazili++;
-      kaydet(env, "yazili_arac", { ad: y.ad, metin: ham.slice(0, 400), oturum: o.id });
-      gonder({ type: "hoca.yazili", ad: y.ad });
-      aracCalistir({ name: y.ad, arguments: JSON.stringify(y.arg), call_id: null });
+      const yazilar = yaziliAraclar(ham);
+      if (yazilar.length) kaydet(env, "yazili_arac", { ad: yazilar.map((y) => y.ad).join(","), metin: ham.slice(0, 400), oturum: o.id });
+      for (const y of yazilar) {
+        s.yazili++;
+        gonder({ type: "hoca.yazili", ad: y.ad });
+        aracCalistir({ name: y.ad, arguments: JSON.stringify(y.arg), call_id: null });
+      }
     };
     const ustMesaj = (ws, e) => {
       if (typeof e.data !== "string") return;
@@ -1907,7 +1926,7 @@ export class Oturum extends DurableObject {
       ws.addEventListener("error", () => ustKapandi(ws, null));
       return { ws };
     };
-    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber });
+    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber, sap: o.sap });
 
     // ---- Arka plan yenilemesi (Gemini Live her yanıtta bütün geçmişi yeniden sayar; uzun derste maliyet büyür) ----
     const sakin = () => {

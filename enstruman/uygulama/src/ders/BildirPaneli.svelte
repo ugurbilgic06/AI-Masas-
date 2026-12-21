@@ -54,7 +54,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 4px var(--kenar) 8px;
   }
 
   .aciklama {
@@ -77,13 +76,14 @@
     align-items: center;
     gap: 12px;
     min-height: 52px;
-    padding: 0 16px;
+    padding: 8px 16px;
     border: 0;
     border-bottom: 1px solid var(--cizgi);
     background: var(--kagit);
     color: var(--murekkep);
     font: inherit;
     font-size: 16px;
+    line-height: 1.3;
     text-align: start;
   }
 

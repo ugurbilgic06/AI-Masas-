@@ -7,7 +7,8 @@
   import { ui } from "../cekirdek/uygulama.svelte";
   import type { Enstruman } from "../icerik/tipler";
   import { secenekAdi, sesAraligi, telAdi as ozelTelAdi } from "../icerik/katalog";
-  import { adCevir, notaAdi, notaMidi, sinifFarki } from "../muzik/nota";
+  import { GEVSEK_PAY, telBul } from "../muzik/akort";
+  import { adCevir, notaAdi, notaMidi } from "../muzik/nota";
   import { akortRaporu, type TelOlcumu } from "../muzik/degerlendir";
   import { notaSesi, tiniBul } from "../muzik/sentez";
   import Gosterge from "../tasarim/bilesenler/Gosterge.svelte";
@@ -25,10 +26,12 @@
   const akort = $derived(enst.akortlar?.[secim] ?? enst.akortlar?.[0]);
   const teller = $derived((akort?.teller ?? []).map((n) => notaMidi(n) ?? 60));
   const oktavsiz = $derived(!!akort?.oktavsiz);
-  // Panel enstrümanla anahtarlıdır (çağıran {#key} kullanır): aralık bir kez hesaplanır.
+  // Panel enstrümanla anahtarlıdır (çağıran {#key} kullanır): aralık bir kez hesaplanır, bütün akort düzenlerini kapsar.
   // svelte-ignore state_referenced_locally
   const [alt, ust] = sesAraligi(enst);
-  const dinleme = new Dinleme(alt, ust, 0.8);
+  // svelte-ignore state_referenced_locally
+  const enKalin = Math.min(alt, ...(enst.akortlar ?? []).flatMap((a) => a.teller.map((n) => notaMidi(n) ?? alt)));
+  const dinleme = new Dinleme(enKalin - GEVSEK_PAY, ust, 0.8, true);
 
   onMount(() => {
     void dinleme.ac();
@@ -40,37 +43,18 @@
     elle = null;
   });
 
-  /** Duyulan perdenin tele uzaklığı (yarım ses); oktavsızda yalnız nota sınıfı, değilse oktav hatası katlanır. */
-  function fark(m: number, tel: number): number {
-    if (oktavsiz) return sinifFarki(m, tel);
-    const d = m - tel;
-    return Math.abs(d) > 9 ? d - 12 * Math.round(d / 12) : d;
-  }
-
-  const hedef = $derived.by(() => {
-    if (elle != null) return elle;
-    const m = dinleme.midi;
-    if (m == null || !teller.length) return null;
-    let en = 0;
-    let enD = Infinity;
-    teller.forEach((tel, i) => {
-      const d = Math.abs(m - tel) > 9 && !oktavsiz ? Math.abs(fark(m, tel)) + 0.8 : Math.abs(fark(m, tel));
-      if (d < enD) {
-        enD = d;
-        en = i;
-      }
-    });
-    return en;
-  });
-
-  const sent = $derived(dinleme.midi != null && hedef != null ? fark(dinleme.midi, teller[hedef]) * 100 : null);
+  const karar = $derived(dinleme.midi != null ? telBul(dinleme.midi, teller, { oktavsiz, tel: elle }) : null);
+  const hedef = $derived(elle ?? karar?.tel ?? null);
+  const sent = $derived(karar ? karar.fark * 100 : null);
   const hz = $derived(dinleme.midi != null ? 440 * Math.pow(2, (dinleme.midi - 69) / 12) : null);
   const tamam = $derived(sent != null && Math.abs(sent) <= 5);
 
-  // Aynı nota yarım saniye tutulunca o telin ölçümü yazılır.
+  // Ses yarım saniye yerinde durunca o telin ölçümü yazılır. Tel kendiliğinden bulunduysa bir buçuk yarım sesten uzak
+  // ölçüm yazılmaz: çok gevşek bir tel komşusu sanılmış olabilir (öğrenci tele dokununca kesinleşir).
   $effect(() => {
-    if (hedef != null && sent != null && dinleme.sabit >= 0.45 && Math.abs(sent) < 150) olcum[hedef] = Math.round(sent);
+    if (hedef != null && sent != null && dinleme.sabit >= 0.45 && Math.abs(sent) < (elle != null ? 1200 : 150)) olcum[hedef] = Math.round(sent);
   });
+  const uzak = $derived(elle == null && sent != null && Math.abs(sent) >= 100);
 
   const durumYazisi = $derived(
     sent == null ? (dinleme.izinYok ? t("Mikrofon izni gerekiyor") : t("Bir teli çal")) : Math.abs(sent) <= 5 ? t("Tamam, bu tel akortlu") : sent < -50 ? t("Çok pes: teli sık") : sent < 0 ? t("Teli biraz sık") : sent > 50 ? t("Çok tiz: teli gevşet") : t("Teli biraz gevşet"),
@@ -133,7 +117,7 @@
       </button>
     {/each}
   </div>
-  <p class="kucuk soluk-yazi ipucu">{elle != null ? t("{0} seçili. Otomatik bulma için tekrar dokun.", telAdi(elle)) : t("Telefon hangi teli çaldığını kendisi bulur. Bir tele dokunursan yalnız onu dinler.")}</p>
+  <p class="kucuk soluk-yazi ipucu">{elle != null ? t("{0} seçili. Otomatik bulma için tekrar dokun.", telAdi(elle)) : uzak ? t("Başka bir tel çalıyorsan ona dokun: telefon yalnız onu dinler.") : t("Telefon hangi teli çaldığını kendisi bulur. Bir tele dokunursan yalnız onu dinler.")}</p>
 
   <div class="dugmeler">
     <button type="button" class="dugme ikincil" onclick={() => dinlet(hedef ?? 0)}><Simge ad="hoparlor" /> {t("Telin sesini dinle")}</button>

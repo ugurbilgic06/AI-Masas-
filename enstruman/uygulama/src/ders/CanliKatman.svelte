@@ -92,7 +92,7 @@
   {#if hoca.hal === "canli"}
     <div class="eylemler">
       <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
-      <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="dur" boyut={20} /></button>
+      <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="duraklat" boyut={20} kalinlik={2.6} /></button>
       {#if hoca.alt === "konusuyor"}
         <button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>
       {:else}
@@ -131,10 +131,10 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-width: 0;
+    min-width: min-content;
     min-height: 34px;
-    padding: 0 12px;
-    border-radius: 99px;
+    padding: 4px 12px;
+    border-radius: 18px;
     background: rgb(16 46 40 / 96%);
     color: #fff;
   }
@@ -176,12 +176,11 @@
     }
   }
 
+  /* Dar ekranda kesilmesin: sığmayan durum ikinci satıra iner. */
   .durum {
-    overflow: hidden;
     font-size: 14px;
     font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.12;
   }
 
   .kalan {
@@ -198,7 +197,23 @@
   }
 
   .bosluk {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    margin-inline: -4px;
+  }
+
+  @media (max-width: 420px) {
+    .durum-hap {
+      gap: 6px;
+      padding-inline: 10px;
+    }
+
+    .durum {
+      font-size: 13px;
+    }
+
+    .kalan :global(svg) {
+      display: none;
+    }
   }
 
   .ikon {

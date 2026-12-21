@@ -106,7 +106,7 @@
       <h2 class="h2 bas">{t("Canlı hoca")}</h2>
       <div class="grup">
         <button type="button" class="satir" role="switch" aria-checked={ayar.hafiza !== false} onclick={() => degistir("hafiza", ayar.hafiza === false)}>
-          <span class="dolgu">{t("Hocanın hafızası")}<small>{t("Hoca seni hatırlasın diye kısa notlar alır. Notlar yalnız bu telefonda durur.")}</small></span>
+          <span class="dolgu">{t("Hocanın hafızası")}<small>{t("Hoca seni hatırlasın diye kısa notlar alır. Notlar bu telefonda durur, canlı derste hocaya gönderilir.")}</small></span>
           <span class={["anahtar", { acik: ayar.hafiza !== false }]}><i></i></span>
         </button>
         {#if ui.kayit.hafiza?.length}
@@ -217,7 +217,7 @@
   <Panel baslik={t("Verilerimi sil")} kapat={() => (silPaneli = false)}>
     <div class="sil">
       <p>{t("İlerlemen, hocanın notları ve ayarların bu telefondan, canlı hoca kullanım kayıtların sunucudan silinir. Bu geri alınamaz.")}</p>
-      <button type="button" class="dugme tehlike-dugme" disabled={siliniyor} onclick={hepsiniSil}>{siliniyor ? t("Siliniyor…") : t("Evet, hepsini sil")}</button>
+      <button type="button" class="dugme tehlikeli" disabled={siliniyor} onclick={hepsiniSil}>{siliniyor ? t("Siliniyor…") : t("Evet, hepsini sil")}</button>
       <button type="button" class="dugme ince" onclick={() => (silPaneli = false)}>{t("Vazgeç")}</button>
     </div>
   </Panel>
@@ -361,10 +361,5 @@
     display: grid;
     gap: 12px;
     padding-bottom: 8px;
-  }
-
-  .tehlike-dugme {
-    border-color: var(--tehlike);
-    background: var(--tehlike);
   }
 </style>

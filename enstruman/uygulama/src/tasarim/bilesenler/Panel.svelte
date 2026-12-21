@@ -1,11 +1,12 @@
 <script lang="ts">
-  // Alttan açılan panel: arka plana dokununca ya da Kapat'la kapanır.
+  // Alttan açılan panel: arka plana dokununca ya da Kapat'la kapanır. `ayak`: küçük ekranda da görünür kalan düğmeler
+  // (metin kaydırılır, düğmeler yerinde durur).
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { t } from "../../dil/dil";
   import Simge from "./Simge.svelte";
 
-  let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
+  let { baslik, kapat, children, ayak }: { baslik: string; kapat: () => void; children: Snippet; ayak?: Snippet } = $props();
 </script>
 
 <div class="perde" role="presentation" onclick={kapat} transition:fade={{ duration: 140 }}></div>
@@ -16,6 +17,7 @@
     <button type="button" class="ikon-dugme" aria-label={t("Kapat")} onclick={kapat}><Simge ad="kapat" /></button>
   </div>
   <div class="govde">{@render children()}</div>
+  {#if ayak}<div class="ayak">{@render ayak()}</div>{/if}
 </div>
 
 <style>
@@ -33,7 +35,7 @@
     display: flex;
     flex-direction: column;
     max-width: 640px;
-    max-height: 86%;
+    max-height: min(92%, calc(100% - var(--ust) - 20px));
     margin-inline: auto;
     padding-bottom: calc(16px + var(--alt));
     border-radius: var(--r-sayfa) var(--r-sayfa) 0 0;
@@ -59,7 +61,17 @@
   }
 
   .govde {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     padding: 4px var(--kenar) 8px;
+  }
+
+  .ayak {
+    display: grid;
+    flex: none;
+    gap: 8px;
+    padding: 12px var(--kenar) 0;
+    border-top: 1px solid var(--cizgi);
   }
 </style>

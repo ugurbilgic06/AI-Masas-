@@ -110,6 +110,8 @@ function baglanti(ws) {
     }
     if (t.includes("duruşuna ve eline bakmanı istedi")) {
       kontrolSay++;
+      // Gerçek denemede görüldü (0.3.5): darbukada aracın yalnız parametresi söze karıştı, ikinci vuruş hiç gösterilmedi.
+      if (kontrolSay === 1 && rehberli) return yanit("ayracli-cagri", "Güzel gidiyor. {metin:Dwm vuruşu} {vurus:D} Bir de tek vuruşuna bak. {vurus:T}");
       // Gemini'nin gerçek denemede yaptığı gibi: aracı yazıyla "çağırır", altyazının sonu yanıttan sonra gelir.
       if (kontrolSay === 1) return yanit("yazili-cagri", "Tabii. Önce ben çalayım, ekrandan izle.\n\n*(Sessizce aracı çağırır)*\n\n<invoke_call>\n  <tool_name>ornek_cal</tool_name>\n  <parameters>\n    {\"tempo\": 70, \"baslik\": \"Yazılı\"}\n  </parameters>\n</invoke_call>", [], 4);
       if (kontrolSay === 2) return yanit("uclu-cagri", s("Önce ben çalayım, sonra birlikte, sonra sen.", "Me first, then together, then you."), [{ ad: "ornek_cal", arg: { tempo: 60 } }, { ad: "birlikte_cal", arg: { tempo: 50 } }, { ad: "dinle", arg: { tempo: 60 } }]);
@@ -131,7 +133,7 @@ function baglanti(ws) {
       en = t.includes("Yalnız English konuş");
       tanisVurmali = t.includes("Bu bir tanışma dersi") && t.includes("Bu bir vurmalı enstrüman");
       rehberli = (x.session.tools || []).some((a) => a.name === "vurus_goster");
-      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık"].filter((k) => t.includes(k));
+      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 400)));

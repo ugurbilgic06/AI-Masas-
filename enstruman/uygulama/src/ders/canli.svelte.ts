@@ -56,6 +56,8 @@ export type CanliBaglam = {
   birlikte(tempo: number | null, tekrar: number | null, ek: HocaAlistirmasi | null): Promise<AracSonucu>;
   /** Vuruş göster: resimli rehberde vuruşun yeri ve eli yanar, ses birkaç kez çalar (yalnız vurmalıda). */
   vurusGoster?(vurus: string, tekrar: number | null): Promise<AracSonucu>;
+  /** Telli çalgı: ekranda sapın resmi var, hoca yeri anlatırken ona baktırır. */
+  sapVar?: boolean;
   metronom(acik: boolean, tempo: number | null): void;
   /** Öğrenci çalıyor mu (sayım dahil): mikrofon hocaya gitmez. */
   caliyorMu(): boolean;
@@ -106,6 +108,11 @@ export function altyaziKirp(metin: string, n = ALTYAZI_UZUNLUK): string {
   if (cumle >= 0 && cumle < n * 0.6) return son.slice(cumle + 1).trim();
   const bosluk = son.indexOf(" ");
   return "…" + (bosluk >= 0 ? son.slice(bosluk + 1) : son);
+}
+
+/** Model bir aracı işlev çağrısı yerine yazıyla "çağırınca" ayraçlı parça ({vurus:D}) söze karışıyor: ekrana yazılmaz. */
+export function sozTemizle(metin: string): string {
+  return metin.replace(/\{[^{}]*\}/g, " ").replace(/\{[^{}]*$/, "").replace(/ {2,}/g, " ");
 }
 
 export class CanliHoca {
@@ -258,6 +265,7 @@ export class CanliHoca {
     q.set("gosterim", "1");
     // Resimli vuruş rehberi var: hoca vuruşu resimle gösterebilir (vurus_goster aracı).
     if (this.b.vurusGoster) q.set("rehber", "1");
+    if (this.b.sapVar) q.set("sap", "1");
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
     ws.onmessage = (e) => {
@@ -639,7 +647,7 @@ export class CanliHoca {
       this.yeniYanit = false;
     }
     this.tamAltyazi += d;
-    this.altyazi = altyaziKirp(this.tamAltyazi);
+    this.altyazi = altyaziKirp(sozTemizle(this.tamAltyazi));
   }
 
   private altyaziSil(ms: number) {

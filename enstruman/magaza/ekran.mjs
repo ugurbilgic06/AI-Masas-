@@ -134,6 +134,11 @@ for (const e of EKRANLAR) {
     // Cümle tamamlanınca hemen çekilir: hoca susunca yeniden "dinle" sayımı başlar.
     const son = DIL === "en" ? "play it once more." : "bir kez daha çal.";
     await p.waitForFunction((m) => (document.querySelector(".sahne")?.textContent || "").includes(m), son, { timeout: 45000, polling: "raf" });
+    // Sap resmi hoca şeridinin hemen altından başlasın (üstündeki cümle yarım görünmesin).
+    await p.evaluate(() => {
+      const ek = document.querySelector(".ekran"), r = document.querySelector(".ekran .sap"), h = document.querySelector(".sahne");
+      if (ek && r && h) ek.scrollBy({ top: r.getBoundingClientRect().top - h.getBoundingClientRect().bottom - 14, behavior: "instant" });
+    });
     await p.waitForTimeout(120);
   }
   if (e.bul) {

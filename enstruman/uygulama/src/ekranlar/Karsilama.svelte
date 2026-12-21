@@ -18,27 +18,27 @@
 
 {#if adim === 1}
   <main class="ekran karsilama giris">
-    <div class="afis" aria-hidden="true">
-      <svg class="afis-zemin" viewBox="0 0 390 430" preserveAspectRatio="none"><path fill="#bef544" d="M0 0H390V369Q315 433 191 397T0 410Z" /></svg>
-      <svg class="afis-resim" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax meet">
-        <circle cx="296" cy="244" r="87" fill="#ffda57" />
-        <svg x="-30" y="174" width="221" height="221" viewBox="0 0 100 100" color="#ffafd4">{@html PATLAMA}</svg>
-        <path d="M-7 153q31-34 49 0t49 0M320 325l22-19 10 17 25-23" fill="none" stroke="#fffef9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M293 120l5-16m13 26 15-8M28 274l-13 5" fill="none" stroke="#102e28" stroke-width="5" stroke-linecap="round" />
-        <circle cx="347" cy="189" r="7" fill="#102e28" />
-        <circle cx="56" cy="365" r="5" fill="#102e28" />
-        <circle cx="233" cy="352" r="7" fill="#fffef9" />
-        <svg x="48" y="103" width="294" height="294" viewBox="0 0 512 512" color="#102e28">{@html ISARET}</svg>
-        <path d="M307 336q7 23 27 29-22 4-27 24-6-19-24-24 18-6 24-29Z" fill="#fffef9" />
-      </svg>
-    </div>
+    <div class="sahne">
+      <div class="afis" aria-hidden="true">
+        <svg class="afis-zemin" viewBox="0 0 390 430" preserveAspectRatio="none"><path fill="#bef544" d="M0 0H390V369Q315 433 191 397T0 410Z" /></svg>
+        <svg class="afis-resim" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax meet">
+          <circle cx="296" cy="244" r="87" fill="#ffda57" />
+          <svg x="-30" y="174" width="221" height="221" viewBox="0 0 100 100" color="#ffafd4">{@html PATLAMA}</svg>
+          <path d="M-7 153q31-34 49 0t49 0M320 325l22-19 10 17 25-23" fill="none" stroke="#fffef9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M293 120l5-16m13 26 15-8M28 274l-13 5" fill="none" stroke="#102e28" stroke-width="5" stroke-linecap="round" />
+          <circle cx="347" cy="189" r="7" fill="#102e28" />
+          <circle cx="56" cy="365" r="5" fill="#102e28" />
+          <circle cx="233" cy="352" r="7" fill="#fffef9" />
+          <svg x="48" y="103" width="294" height="294" viewBox="0 0 512 512" color="#102e28">{@html ISARET}</svg>
+          <path d="M307 336q7 23 27 29-22 4-27 24-6-19-24-24 18-6 24-29Z" fill="#fffef9" />
+        </svg>
+      </div>
 
-    <div class="sayfa ust">
-      <span class="kelime">{t("Müzik Hocam")}</span>
-      <DilDugmesi afis />
+      <div class="sayfa ust">
+        <span class="kelime">{t("Müzik Hocam")}</span>
+        <DilDugmesi afis />
+      </div>
     </div>
-
-    <div class="bosluk"></div>
 
     <div class="sayfa metin">
       <h1 class="gosteri">{t("Sen çal.")}<br />{t("Ben dinlerim.")}</h1>
@@ -86,19 +86,27 @@
 <style>
   /* ---------- 1. adım: afiş ---------- */
   .giris {
-    --afis: min(118vw, 58svh, 600px);
-
+    /* Durum çubuğunun payı sahnededir: afiş onun da altına uzanır. */
     display: flex;
     flex-direction: column;
+    padding-top: 0;
     isolation: isolate;
     background: var(--kagit);
+  }
+
+  /* Yazı ve düğme önce yerini alır, kalan yer afişindir: küçük telefonda da "Başla" ekranda kalır. */
+  .sahne {
+    position: relative;
+    flex: 1 1 0;
+    min-height: calc(var(--ust) + 230px);
+    padding-top: var(--ust);
   }
 
   .afis {
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
-    height: calc(var(--ust) + var(--afis));
+    height: min(100%, calc(var(--ust) + min(118vw, 58svh, 600px)));
   }
 
   .afis > svg {
@@ -115,7 +123,7 @@
 
   .afis-resim {
     inset-block-end: 0;
-    height: var(--afis);
+    height: calc(100% - var(--ust));
   }
 
   .ust {
@@ -138,13 +146,9 @@
     letter-spacing: -0.044em;
   }
 
-  .bosluk {
-    flex: 1 0 auto;
-    min-height: calc(var(--afis) - 52px);
-  }
-
   .metin {
-    padding-block: 6px calc(14px + var(--alt));
+    flex: none;
+    padding-block: 12px calc(14px + var(--alt));
     text-align: center;
   }
 
@@ -166,6 +170,29 @@
 
   .alt-not {
     margin-top: 16px;
+  }
+
+  @media (max-height: 700px) {
+    .metin {
+      padding-top: 4px;
+    }
+
+    .metin .gosteri {
+      font-size: clamp(34px, 10.6vw, 42px);
+    }
+
+    .metin .vaat {
+      margin-block: 10px 14px;
+      line-height: 1.4;
+    }
+
+    .basla {
+      min-height: 56px;
+    }
+
+    .alt-not {
+      margin-top: 12px;
+    }
   }
 
   /* ---------- 2. adım: seçim ---------- */
