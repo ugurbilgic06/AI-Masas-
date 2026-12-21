@@ -12,8 +12,12 @@
     paylasimAc,
     servisMesaji,
     ui,
-    profil
+    profil,
+    panelAc
   } from "../cekirdek/uygulama.svelte";
+  import { pisirdim } from "../cekirdek/defter.svelte";
+  import { planGunleri, bugun } from "../cekirdek/plan.svelte";
+  import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
   import { etiketAdi } from "../icerik/tipler";
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
@@ -31,6 +35,17 @@
   let kare = $derived(p.desen ? kareAl(p.id) : null);
   // Mutfak profiline uymuyorsa (kaçınılan malzeme ya da diyet) başlığın altında kısa uyarı.
   let profilUyarisi = $derived(p.id === "serbest" ? "" : uyumsuzlukMetni(uyumsuzluk(p, profil())));
+  // Haftalık menüde bu tarifin en yakın günü (bugün ya da sonrası).
+  let menuGunu = $derived.by(() => {
+    const plan = planGunleri();
+    const b = bugun();
+    const gun = Object.keys(plan)
+      .filter((g) => g >= b && plan[g].includes(p.id))
+      .sort()[0];
+    if (!gun) return "";
+    const [y, a, d] = gun.split("-").map(Number);
+    return gunAdi(new Date(y, a - 1, d, 12), new Date());
+  });
   let kisi = $derived(kisiOku(p));
   let olcek = $derived(oran(p, kisi));
   let ilerleme = $derived(ilerlemeOku(p.id));
@@ -138,6 +153,19 @@
             </div>
           {/each}
         </dl>
+      {/if}
+
+      {#if p.id !== "serbest"}
+        <div class="hizli">
+          <button class={["hap", { secili: !!menuGunu }]} onclick={() => panelAc("gunSec")}>
+            <Simge ad={menuGunu ? "tamam" : "plan"} boyut={17} kalinlik={2} />
+            {menuGunu ? t("Menüde: {0}", menuGunu) : t("Menüye ekle")}
+          </button>
+          <button class="hap" onclick={() => pisirdim(p)}>
+            <Simge ad="defter" boyut={17} kalinlik={2} />
+            {t("Pişirdim")}
+          </button>
+        </div>
       {/if}
 
       {#if p.malzemeler.length || p.kisi}
@@ -599,6 +627,38 @@
   .diyet li {
     background: var(--basari-zemin);
     color: var(--basari);
+  }
+
+  .hizli {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .hap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    font-size: 14px;
+    font-weight: 650;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .hap:active {
+    background: var(--keten);
+  }
+
+  .hap.secili {
+    border-color: transparent;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
   }
 
   .profil-uyari {

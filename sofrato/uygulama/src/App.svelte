@@ -13,15 +13,22 @@
   import Hesap from "./ekranlar/Hesap.svelte";
   import Kesfet from "./ekranlar/Kesfet.svelte";
   import Dolap from "./ekranlar/Dolap.svelte";
+  import Plan from "./ekranlar/Plan.svelte";
+  import Defter from "./ekranlar/Defter.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
   import DavetPaneli from "./paneller/DavetPaneli.svelte";
+  import TarifSecPaneli from "./paneller/TarifSecPaneli.svelte";
+  import DefterKaydiPaneli from "./paneller/DefterKaydiPaneli.svelte";
+  import GunSecPaneli from "./paneller/GunSecPaneli.svelte";
+  import { bildirimleriKur, planUi } from "./cekirdek/plan.svelte";
+  import { defterUi } from "./cekirdek/defter.svelte";
   import { baslat, davet, ders, kayit, paylasim, sekmeMi, tarifBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
-  onMount(() => void baslat());
+  onMount(() => void baslat().then(() => bildirimleriKur()));
 
   const vurguTarif = $derived(ui.tarif ?? ders.tarif ?? tarifBul(kayit.son_tarif));
   const renk = $derived(vurguRenkleri(vurguTarif?.renk ?? VARSAYILAN_VURGU));
@@ -53,6 +60,10 @@
     <Kesfet />
   {:else if ekran === "dolap"}
     <Dolap />
+  {:else if ekran === "plan"}
+    <Plan />
+  {:else if ekran === "defter"}
+    <Defter />
   {/if}
 
   {#if sekme}
@@ -67,6 +78,12 @@
     {#key paylasim.tarif}<PaylasPaneli />{/key}
   {:else if ui.panel === "davet" && davet.acik}
     <DavetPaneli />
+  {:else if ui.panel === "tarifSec" && planUi.secilenGun}
+    {#key planUi.secilenGun}<TarifSecPaneli />{/key}
+  {:else if ui.panel === "defterKaydi" && defterUi.acik}
+    {#key defterUi.acik}<DefterKaydiPaneli />{/key}
+  {:else if ui.panel === "gunSec" && ui.tarif}
+    <GunSecPaneli />
   {/if}
 
   {#if ui.bildirim}

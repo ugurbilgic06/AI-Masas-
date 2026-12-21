@@ -28,6 +28,8 @@
   import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
+  import { bugunkuTarifler, planaGit, planGunleri, gunler } from "../cekirdek/plan.svelte";
+  import { gunAnahtari } from "../icerik/defter";
 
   let simdi = $state(Date.now());
 
@@ -49,6 +51,17 @@
   });
 
   let abone = $derived(aboneMi());
+
+  // Haftalık menü: bugün planlı yemek varsa ilki öne çıkar; yoksa bu hafta planı var mı ona bakılır.
+  let bugunku = $derived.by(() => {
+    void simdi;
+    return bugunkuTarifler();
+  });
+  let haftaPlanli = $derived.by(() => {
+    void simdi;
+    const plan = planGunleri();
+    return gunler(0).some((g) => (plan[gunAnahtari(g.getTime())] ?? []).length > 0);
+  });
   let serbest = $derived(tarifBul(SERBEST));
 
   let dakika = $derived.by(() => {
@@ -242,6 +255,35 @@
           </g>
           <path class="taban" d="M24 132C48 137 92 137 114 130" />
         </svg>
+      </button>
+    {/if}
+
+    {#if bugunku.length}
+      {const p = $derived(bugunku[0])}
+      <div class="menu-kart">
+        <button class="menu-ana" onclick={() => git("tarif", p)}>
+          <span class="menu-gorsel" aria-hidden="true"><TarifGorsel tarif={p} /></span>
+          <span class="dolap-metin">
+            <span class="menu-etiket">{t("Bugün menüde")}</span>
+            <span class="dolap-baslik">{p.baslik}</span>
+            {#if bugunku.length > 1}
+              <span class="dolap-alt">{t("ve {0} yemek daha", bugunku.length - 1)}</span>
+            {/if}
+          </span>
+          <Simge ad="sag" boyut={20} kalinlik={2} />
+        </button>
+        <button class="menu-alt" onclick={() => planaGit("menu")}>
+          <Simge ad="plan" boyut={17} /> {t("Haftalık menüyü aç")}
+        </button>
+      </div>
+    {:else}
+      <button class="dolap-kart" onclick={() => planaGit("menu")}>
+        <span class="dolap-ikon" aria-hidden="true"><Simge ad="plan" boyut={26} kalinlik={1.6} /></span>
+        <span class="dolap-metin">
+          <span class="dolap-baslik">{haftaPlanli ? t("Bugün plan boş") : t("Haftanı planla")}</span>
+          <span class="dolap-alt">{haftaPlanli ? t("Menüne bir yemek ekle ya da şefe sor.") : t("Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.")}</span>
+        </span>
+        <Simge ad="sag" boyut={20} kalinlik={2} />
       </button>
     {/if}
 
@@ -753,6 +795,58 @@
     border-radius: 16px;
     background: var(--beyaz);
     color: var(--murekkep);
+  }
+
+  .menu-kart {
+    overflow: hidden;
+    border: 1px solid var(--cizgi);
+    border-radius: 16px;
+    background: var(--beyaz);
+  }
+
+  .menu-ana {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 16px 12px 12px;
+    color: var(--murekkep);
+    text-align: start;
+  }
+
+  .menu-ana > :global(svg) {
+    flex: none;
+    color: var(--ikincil);
+  }
+
+  .menu-gorsel {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--keten);
+  }
+
+  .menu-etiket {
+    color: var(--vurgu-yazi);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .menu-alt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border-top: 1px solid var(--cizgi);
+    color: var(--vurgu-yazi);
+    font-size: 14px;
+    font-weight: 650;
   }
 
   .dolap-ikon {

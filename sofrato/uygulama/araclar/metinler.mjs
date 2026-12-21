@@ -121,7 +121,7 @@ function anahtarlar() {
   const tara = (kod, yer, bas = 0) => {
     const kaynak = ts.createSourceFile("x.ts", kod, ts.ScriptTarget.ES2022, true);
     const gez = (n) => {
-      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["t", "tb", "m"].includes(n.expression.text) && n.arguments.length && ts.isStringLiteralLike(n.arguments[0])) {
+      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["t", "tb", "m", "tn"].includes(n.expression.text) && n.arguments.length && ts.isStringLiteralLike(n.arguments[0])) {
         const ipucu = n.arguments.slice(1).map((a, i) => `{${i}} = ${a.getText(kaynak).replace(/\s+/g, " ").slice(0, 40)}`).join("; ");
         ekle(n.arguments[0].text, ipucu, yer);
       }
@@ -140,7 +140,7 @@ function anahtarlar() {
         if (!n || typeof n !== "object") return;
         if (Array.isArray(n)) return n.forEach(gez);
         const a0 = n.arguments?.[0];
-        if (n.type === "CallExpression" && n.callee?.type === "Identifier" && ["t", "tb", "m"].includes(n.callee.name) && a0?.type === "Literal" && typeof a0.value === "string") {
+        if (n.type === "CallExpression" && n.callee?.type === "Identifier" && ["t", "tb", "m", "tn"].includes(n.callee.name) && a0?.type === "Literal" && typeof a0.value === "string") {
           const ipucu = n.arguments.slice(1).map((a, i) => `{${i}} = ${kod.slice(a.start, a.end).replace(/\s+/g, " ").slice(0, 40)}`).join("; ");
           ekle(a0.value, ipucu, yer);
         }

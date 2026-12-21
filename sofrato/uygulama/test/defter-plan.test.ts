@@ -1,0 +1,137 @@
+import { describe, expect, it } from "vitest";
+import veri from "../../web/tarifler.json";
+import { aylaraBol, defterOzeti, defterTemizle, gunAnahtari, rozetDurumlari, unvan, yeniRozetler, type DefterKaydi } from "../src/icerik/defter";
+import { anaYemekMi, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, plandaMi } from "../src/icerik/plan";
+import { alisverisListesi, listeMetni } from "../src/icerik/alisveris";
+import { olcuKur } from "../src/icerik/olcu";
+import type { Tarif } from "../src/icerik/tipler";
+
+const tarifler = veri.tarifler as unknown as Tarif[];
+const tarif = (id: string) => tarifler.find((p) => p.id === id)!;
+const gun = (y: number, a: number, g: number, s = 19) => new Date(y, a - 1, g, s).getTime();
+
+let no = 0;
+const kayit = (tarifId: string, zaman: number, ek: Partial<DefterKaydi> = {}): DefterKaydi => {
+  const p = tarif(tarifId);
+  return { id: `k${no++}`, tarif: tarifId, baslik: p?.baslik ?? tarifId, raflar: p ? [p.raf!, ...(p.raflar ?? [])] : [], zaman, dk: 20, ...ek };
+};
+
+describe("defter", () => {
+  it("seriyi, rafları ve süreyi sayar", () => {
+    const k = [kayit("menemen", gun(2026, 12, 18)), kayit("sutlac", gun(2026, 12, 19)), kayit("carbonara", gun(2026, 12, 20)), kayit("menemen", gun(2026, 12, 20, 9))];
+    const o = defterOzeti(k, gun(2026, 12, 21, 10));
+    expect(o.tabak).toBe(4);
+    expect(o.farkli).toBe(3);
+    expect(o.dk).toBe(80);
+    expect(o.seri).toBe(3); // bugün henüz pişirmedi: dünden geriye
+    expect(o.enUzunSeri).toBe(3);
+    expect(o.raf.kahvalti).toBe(2);
+    expect(o.raf.tatli).toBe(1);
+    expect(defterOzeti(k, gun(2026, 12, 23, 10)).seri).toBe(0);
+  });
+
+  it("ay sınırında seriyi kırmaz", () => {
+    const k = [kayit("menemen", gun(2026, 11, 30)), kayit("menemen", gun(2026, 12, 1))];
+    expect(defterOzeti(k, gun(2026, 12, 1, 21)).seri).toBe(2);
+  });
+
+  it("unvan ve ilerleme", () => {
+    const bos = defterOzeti([]);
+    expect(unvan(bos)).toMatchObject({ ad: "Çırak", sonraki: "Kalfa", oran: 0 });
+    expect(unvan(bos).kalan).toBe("Kalfa olmana 5 tabak kaldı.");
+    const bes = defterOzeti(Array.from({ length: 5 }, (_, i) => kayit("menemen", gun(2026, 12, 1 + i))));
+    expect(unvan(bes).ad).toBe("Kalfa");
+    const yirmi = defterOzeti(Array.from({ length: 20 }, (_, i) => kayit("menemen", gun(2026, 11, 1 + i))));
+    expect(unvan(yirmi).ad).toBe("Kalfa"); // tek kategori: usta için çeşit gerekir
+    expect(unvan(yirmi).kalan).toContain("kategori");
+    const cesitli = defterOzeti(["menemen", "sutlac", "carbonara", "lahmacun", "kisir"].flatMap((id, j) => Array.from({ length: 4 }, (_, i) => kayit(id, gun(2026, 10, 1 + j * 4 + i)))));
+    expect(unvan(cesitli).ad).toBe("Usta");
+  });
+
+  it("yeni rozetleri bulur", () => {
+    const once = defterOzeti([]);
+    const sonra = defterOzeti([kayit("tereyagli-antrikot", gun(2026, 12, 20), { kaynak: "dolap" })]);
+    expect(yeniRozetler(once, sonra).map((r) => r.id).sort()).toEqual(["dolap", "fine", "ilk"]);
+    expect(yeniRozetler(sonra, sonra)).toEqual([]);
+    const d = rozetDurumlari(sonra).find((r) => r.rozet.id === "bes")!;
+    expect(d.deger).toBe(1);
+    expect(d.oran).toBeCloseTo(0.2);
+  });
+
+  it("aya göre gruplar ve bozuk kaydı atar", () => {
+    const g = aylaraBol([kayit("menemen", gun(2026, 11, 3)), kayit("sutlac", gun(2026, 12, 3)), kayit("kisir", gun(2026, 12, 9))]);
+    expect(g.map((x) => [x.ay, x.kayitlar.length])).toEqual([["2026-12", 2], ["2026-11", 1]]);
+    expect(defterTemizle([{ id: "a", tarif: "menemen", zaman: 5, puan: 9, not: " " }, { id: 3 }, null])).toEqual([{ id: "a", tarif: "menemen", baslik: "", raflar: [], zaman: 5, dk: 0 }]);
+  });
+});
+
+describe("haftalık menü", () => {
+  it("haftanın ilk gününe göre günleri verir", () => {
+    const pazartesi = haftaGunleri(new Date(2026, 11, 24, 15), 1); // 24 Aralık 2026 perşembe
+    expect(gunAnahtari(pazartesi[0])).toBe("2026-12-21");
+    expect(gunAnahtari(pazartesi[6])).toBe("2026-12-27");
+    const pazar = haftaGunleri(new Date(2026, 11, 24, 15), 7);
+    expect(gunAnahtari(pazar[0])).toBe("2026-12-20");
+    expect(haftaninIlkGunu("en-US")).toBe(7);
+    expect(haftaninIlkGunu("tr-TR")).toBe(1);
+  });
+
+  it("ana yemekleri seçer", () => {
+    expect(anaYemekMi(tarif("karniyarik"))).toBe(true);
+    expect(anaYemekMi(tarif("sutlac"))).toBe(false);
+    expect(anaYemekMi(tarif("pirinc-pilavi"))).toBe(false);
+    expect(anaYemekMi(tarif("tepsi-ekmegi"))).toBe(false);
+    expect(anaYemekMi(tarif("lahmacun"))).toBe(true);
+  });
+
+  it("boş günleri tekrarsız doldurur, dolu güne dokunmaz, profili gözetir", () => {
+    const gunler = haftaGunleri(new Date(2026, 11, 21, 12), 1);
+    let i = 0;
+    const rastgele = () => ((i = (i * 9301 + 49297) % 233280) / 233280);
+    const plan = { [gunAnahtari(gunler[2])]: ["karniyarik"] };
+    const yeni = haftayiDoldur(tarifler, gunler, plan, { elde: ["domates", "biber"], temel: true, son: new Set(["kisir"]), rastgele });
+    expect(Object.keys(yeni)).toHaveLength(6);
+    expect(yeni[gunAnahtari(gunler[2])]).toBeUndefined();
+    const secilen = Object.values(yeni).flat();
+    expect(new Set(secilen).size).toBe(6);
+    expect(secilen).not.toContain("karniyarik");
+    expect(secilen.every((id) => anaYemekMi(tarif(id)))).toBe(true);
+    // Hafta içi (pazartesi-perşembe) kısa tarifler öne çıkar.
+    const haftaIci = [0, 1, 3].map((g) => tarif(yeni[gunAnahtari(gunler[g])][0]).sure_dk ?? 0);
+    expect(Math.max(...haftaIci)).toBeLessThanOrEqual(75);
+    const vegan = haftayiDoldur(tarifler, gunler, {}, { profil: { diyet: "vegan" }, elde: [], temel: true, son: new Set(), rastgele });
+    expect(Object.values(vegan).flat().every((id) => tarif(id).diyet?.includes("vegan"))).toBe(true);
+  });
+
+  it("eski günleri temizler ve plandaki tarifi tanır", () => {
+    const simdi = new Date(2026, 11, 21, 18);
+    const p = planTemizle({ "2026-12-21": ["menemen", "menemen", 4], "2026-10-01": ["sutlac"], kotu: ["x"] }, simdi);
+    expect(p).toEqual({ "2026-12-21": ["menemen"] });
+    expect(plandaMi(p, "menemen", simdi)).toBe(true);
+    expect(plandaMi(p, "menemen", new Date(2026, 11, 22, 10))).toBe(true);
+    expect(plandaMi(p, "menemen", new Date(2026, 11, 24, 10))).toBe(false);
+  });
+});
+
+describe("alışveriş listesi", () => {
+  it("dolapta olmayanları birleştirir, miktarları toplar, reyona göre dizer", () => {
+    olcuKur("tr");
+    const liste = alisverisListesi(
+      [
+        { tarif: tarif("menemen"), r: 1 },
+        { tarif: tarif("karniyarik"), r: 1 },
+      ],
+      ["yumurta"],
+      true,
+    );
+    const ad = liste.map((k) => k.ad);
+    expect(ad.some((a) => a.includes("yumurta"))).toBe(false);
+    const domates = liste.filter((k) => k.anahtar === "domates");
+    expect(domates).toHaveLength(1);
+    expect(domates[0].tarifler.length).toBe(2);
+    expect(liste.findIndex((k) => k.reyon === "sebze")).toBeLessThan(liste.findIndex((k) => k.reyon === "et"));
+    const metin = listeMetni(liste, "Alışveriş listesi");
+    expect(metin.split("\n")[0]).toBe("Alışveriş listesi");
+    expect(metin).toContain("• ");
+  });
+});

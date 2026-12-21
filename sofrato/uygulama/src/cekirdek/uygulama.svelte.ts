@@ -6,10 +6,13 @@ import { davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, ilkDu
 import { jpegHazirla } from "./gorsel";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
-import { bekle, hatirlatmaZamani } from "./yardimci";
+import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, planBildirimleriIptal, titres } from "./platform";
+import { fotolariSil, fotoYaz } from "./fotolar";
+import { bekle, hatirlatmaZamani, rastgeleId } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
-import { SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
+import { desenMi, SERBEST, type Katalog, type Raf, type Tarif } from "../icerik/tipler";
+import { defterOzeti, defterTemizle, EN_COK_KAYIT, yeniRozetler, type DefterKaydi } from "../icerik/defter";
+import { planTemizle, plandaMi } from "../icerik/plan";
 import { KISI_EN_AZ, KISI_EN_COK, olcuKur, olcuSistemi, sicaklikCevir, varsayilanOlcu } from "../icerik/olcu";
 import { bosSecim, type Secim } from "../icerik/kesfet";
 import { profilTemizle, uyuyorMu, type Profil } from "../icerik/profil";
@@ -17,10 +20,10 @@ import { malzemeSozluguKur, type DilSozlugu } from "../icerik/malzemeler";
 import yedek from "../../../web/tarifler.json";
 
 import { dil, t, turkceMi } from "../dil/dil";
-export type Ekran = "mutfak" | "kesfet" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen";
-export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | null;
+export type Ekran = "mutfak" | "kesfet" | "plan" | "dolap" | "hesap" | "tarif" | "ders" | "son" | "abonelik" | "desen" | "defter";
+export type Panel = "bildir" | "adimlar" | "paylas" | "davet" | "tarifSec" | "defterKaydi" | "gunSec" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
-export const SEKMELER = ["mutfak", "kesfet", "dolap", "hesap"] as const;
+export const SEKMELER = ["mutfak", "kesfet", "plan", "dolap", "hesap"] as const;
 export type Sekme = (typeof SEKMELER)[number];
 export const sekmeMi = (e: Ekran): e is Sekme => (SEKMELER as readonly string[]).includes(e);
 
@@ -41,7 +44,13 @@ export const ui = $state({
 export const kesfet: Secim = $state(bosSecim());
 /** Keşfet'te "Profilime uygun" süzgeci: mutfak profilinde diyet ya da kaçınılan malzeme varsa açık başlar. */
 export const kesfetProfil = $state({ acik: true });
-export const ders = $state({ etkin: null as Ders | null, sonuc: null as Sonuc | null, tarif: null as Tarif | null });
+export const ders = $state({
+  etkin: null as Ders | null,
+  sonuc: null as Sonuc | null,
+  tarif: null as Tarif | null,
+  /** Bu pişirmenin deftere yazılan kaydı ve kazandırdığı rozetler (pişirme sonu ekranı için). */
+  defter: null as { id: string; yeni: string[] } | null,
+});
 /** Arkadaş daveti (sunucu kapalıysa acik: false ve hiçbir yerde görünmez). */
 export const davet: Davet = $state({ acik: false });
 /** Paylaşım kartı açıkken hangi tarif ve hangi fotoğraf (dersin son karesi) */
@@ -142,6 +151,7 @@ export function geri() {
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
   if (ui.ekran === "tarif") return git(ui.sekme, null);
+  if (ui.ekran === "defter") return git("hesap");
   if (ui.ekran !== "mutfak") return git("mutfak");
   kucult();
 }
@@ -274,6 +284,11 @@ export async function baslat() {
   icerik.tarifler = yerel.tarifler;
   icerik.raflar = yerel.raflar;
   geriTusu(geri);
+  bildirimDokunusu((ek) => {
+    const p = ek.tarif ? tarifBul(ek.tarif) : null;
+    if (p) git("tarif", p);
+    else if (ek.ekran === "dolap" || ek.ekran === "plan") git(ek.ekran, null);
+  });
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
   const [k] = await Promise.all([katalogGetir(dil()), durumYenile(), davetYenile()]);
   if (k) {
@@ -387,6 +402,7 @@ export function dersBaslat(p: Tarif) {
   });
   d.sesiAc();
   ders.sonuc = null;
+  ders.defter = null;
   ders.etkin = d;
   git("ders", p);
 }
@@ -399,6 +415,7 @@ function dersBitti(s: Sonuc) {
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (d && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(d.kalan));
   ders.etkin = null;
+  ders.defter = p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3)) ? defterEkle(p, s.sureDk, s.kare) : null;
   ders.sonuc = s;
   git("son", p);
   if (kayit.hatirlatma) void hatirlatmaGuncelle(p);
@@ -407,6 +424,35 @@ function dersBitti(s: Sonuc) {
     // Davetli eşiği bu derste geçtiyse ödül sunucuda verilmiştir.
     if (davet.girdigi === "bekliyor") void davetYenile();
   }, 1500);
+}
+
+// ---------- pişirme defteri ----------
+export const defter = (): DefterKaydi[] => kayit.defter ?? [];
+
+/** Biten pişirmeyi deftere yazar (şefle ya da şefsiz). Fotoğraf varsa telefonda ayrı saklanır. Yeni rozetleri döner. */
+export function defterEkle(p: Tarif, dk: number, kare: string | null = null): { id: string; yeni: string[] } {
+  const once = defterOzeti(defter());
+  const kaynak = plandaMi(planTemizle(kayit.plan), p.id) ? "plan" : p.dolap ? "dolap" : desenMi(p) ? "desen" : undefined;
+  const k: DefterKaydi = {
+    id: rastgeleId(),
+    tarif: p.id,
+    baslik: p.baslik,
+    raflar: [p.raf, ...(p.raflar ?? [])].filter((r): r is string => !!r),
+    zaman: Date.now(),
+    dk: Math.max(0, Math.round(dk)),
+    ...(kaynak ? { kaynak } : {}),
+    ...(kare ? { foto: true } : {}),
+  };
+  kayit.defter = [k, ...defter()].slice(0, EN_COK_KAYIT);
+  kaydet();
+  if (kare)
+    void fotoYaz(k.id, kare).then((ok) => {
+      if (ok) return;
+      const x = kayit.defter?.find((y) => y.id === k.id);
+      if (x) delete x.foto;
+      kaydet();
+    });
+  return { id: k.id, yeni: yeniRozetler(once, defterOzeti(kayit.defter)).map((r) => r.id) };
 }
 
 // ---------- hatırlatma ----------
@@ -494,12 +540,11 @@ export async function verileriSil() {
   const desenVardi = desenler().length > 0;
   await sunucudaSil(kayit.cihaz);
   const yeni = yereliSil(kayit.cihaz);
-  delete kayit.onay;
-  delete kayit.son_tarif;
-  delete kayit.hatirlatma;
-  delete kayit.desenler;
-  delete kayit.desen_onay;
+  // Cihaz kimliği, boş ilerleme ve ilk ayarlar dışında her şey gider (dolap, profil, defter, menü dahil).
+  for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void hatirlatmaIptal();
+  void planBildirimleriIptal();
+  void fotolariSil();
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   git("mutfak", null);

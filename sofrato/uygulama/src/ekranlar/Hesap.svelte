@@ -10,6 +10,7 @@
   import { disAc } from "../cekirdek/platform";
   import { tarihYaz } from "../cekirdek/yardimci";
   import { olcuSistemi } from "../icerik/olcu";
+  import { ozet, rozetler, unvanDurumu } from "../cekirdek/defter.svelte";
 
   const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
   const altMetin = $derived(
@@ -21,6 +22,14 @@
           ? t("Ücretsiz süren her gün yenilenir.")
           : t("Bu cihaza bir kerelik ücretsiz canlı şef süresi."),
   );
+
+  // Pişirme defteri kartı: unvan, tabak sayısı ve görülmemiş rozet işareti.
+  const defterOzet = $derived(ozet());
+  const unvanD = $derived(unvanDurumu());
+  const yeniRozet = $derived.by(() => {
+    const gorulen = new Set(kayit.rozet_gorulen ?? []);
+    return rozetler().some((r) => r.kazanildi && !gorulen.has(r.rozet.id));
+  });
 
   let silOnay = $state(false);
   let silZ = 0;
@@ -103,6 +112,24 @@
       </button>
     {/if}
   </section>
+
+  <button class="defter-kart" onclick={() => git("defter")}>
+    <span class="defter-ikon" aria-hidden="true"><Simge ad="defter" boyut={22} /></span>
+    <span class="dolgu">
+      <b>{t("Pişirme defteri")}</b>
+      <small>
+        {#if defterOzet.tabak}
+          {t(unvanD.ad)} · {t("{0} tabak", defterOzet.tabak)}
+        {:else}
+          {t("Pişirdiğin her yemek, notun ve fotoğrafın burada.")}
+        {/if}
+      </small>
+    </span>
+    {#if yeniRozet}
+      <span class="nokta" role="img" aria-label={t("Yeni rozet")}></span>
+    {/if}
+    <Simge ad="sag" boyut={18} />
+  </button>
 
   {#if davet.acik}
     <div class="grup davet">
@@ -395,6 +422,56 @@
 
   .davet {
     margin-top: 14px;
+  }
+
+  .defter-kart {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 68px;
+    margin-top: 14px;
+    padding: 14px 15px;
+    box-sizing: border-box;
+    border: 1px solid var(--cizgi);
+    border-radius: 19px;
+    background: var(--beyaz);
+    color: var(--murekkep);
+    text-align: start;
+    transition: background-color var(--hizli) var(--egri);
+  }
+
+  .defter-kart:active {
+    background: var(--keten);
+  }
+
+  .defter-kart b {
+    font-size: 15px;
+    font-weight: 680;
+  }
+
+  .defter-kart > :global(svg) {
+    flex: none;
+    color: var(--ikincil);
+  }
+
+  .defter-ikon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--vurgu-zemin);
+    color: var(--vurgu-yazi);
+  }
+
+  .nokta {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--vurgu);
   }
 
   .grup > .satir:first-child {

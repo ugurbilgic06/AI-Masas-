@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.0";
+const SURUM = "0.5.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -2618,7 +2618,9 @@ const ceviriGovde = (tur, dil, parca) => ({
   ],
   response_format: { type: "json_object" },
   reasoning: { effort: "low" },
-  max_tokens: 30000,
+  // Toplu istekte OpenRouter tahmini max_tokens üzerinden yapar; tavan gerçek çıktının ~2 katı tutulur
+  // (3 tarifin en uzun dili ~7 bin jeton), yoksa anahtar sınırı yüzünden toplu istek reddedilir.
+  max_tokens: tur === "tarif" ? 12000 : 16000,
 });
 const orBaslik = (anahtar) => ({ Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Sofrato" });
 

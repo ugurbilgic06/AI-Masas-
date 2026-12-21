@@ -5,6 +5,9 @@ import { rastgeleId } from "./yardimci";
 import type { Katalog, Tarif } from "../icerik/tipler";
 import type { DolapOneri } from "./api";
 import type { Profil } from "../icerik/profil";
+import type { DefterKaydi } from "../icerik/defter";
+import type { PlanGunleri } from "../icerik/plan";
+import type { ElleKalem } from "../icerik/alisveris";
 
 export type Ilerleme = { adim: number; tamam: number[]; son?: number };
 export type Ayar = {
@@ -14,6 +17,10 @@ export type Ayar = {
   dil?: string;
   /** Türkçe dışında ölçü sistemi (yoksa cihaz bölgesine göre). */
   olcu?: "metrik" | "abd";
+  /** Görünüm: sistem (varsayılan), açık ya da koyu. */
+  gorunum?: "sistem" | "acik" | "koyu";
+  /** Şef karakteri (ses ve yüz). */
+  sef?: string;
 };
 export type Kayit = {
   cihaz: string;
@@ -36,6 +43,16 @@ export type Kayit = {
   dolap?: { malzemeler: string[]; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
   /** Mutfak profili: diyet, kaçınılan malzemeler, seviye. Yalnız bu telefonda durur; şefe istekle birlikte gider. */
   profil?: Profil;
+  /** Pişirme defteri (en yenisi başta). Fotoğraflar ayrı durur (fotolar.ts). */
+  defter?: DefterKaydi[];
+  /** Duyurulmuş rozetler (her rozet bir kez kutlanır). */
+  rozet_gorulen?: string[];
+  /** Haftalık menü: gün → tarif kimlikleri. */
+  plan?: PlanGunleri;
+  /** Alışveriş listesi: alındı işaretleri (kalem anahtarı) ve elle eklenenler. */
+  alisveris?: { alinan: string[]; elle: ElleKalem[] };
+  /** "Bugün ne pişirsem?" bildirimi: açık mı, saat (gece yarısından dakika). */
+  plan_bildirim?: { acik: boolean; dk: number };
 };
 
 const ANAHTAR = "sofrato";

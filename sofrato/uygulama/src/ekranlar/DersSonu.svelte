@@ -8,6 +8,8 @@
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
+  import { kayitAc, kayitBul, puanVer, rozetBul, unvanDurumu } from "../cekirdek/defter.svelte";
+  import { kaydet, kayit } from "../cekirdek/uygulama.svelte";
 
   const s = ders.sonuc as Sonuc;
   const p = ders.tarif;
@@ -50,17 +52,26 @@
   });
 
   const istatistik = $derived.by(() => {
-    const parca: string[] = [];
-    if (s.sureDk) parca.push(t("{0} dk", s.sureDk));
-    if (!serbest && il) parca.push(t("{0}/{1} adım", il.tamam.length, n));
-    return parca.join(" · ");
+    const parca: { simge: "saat" | "tamam"; yazi: string }[] = [];
+    if (s.sureDk) parca.push({ simge: "saat", yazi: t("{0} dk", s.sureDk) });
+    if (!serbest && il) parca.push({ simge: "tamam", yazi: t("{0}/{1} adım", il.tamam.length, n) });
+    return parca;
   });
   const sirada = $derived(!serbest && p && il && !s.tarifBitti ? p.adimlar[il.adim]?.baslik : null);
 
   const paylasilir = !!(p && s.kare && !engel && !s.tarifBitti);
 
+  // Pişirme defterine düşen kayıt ve bu pişirmeyle kazanılan rozetler (bir kez kutlanır).
+  const defterKaydi = ders.defter;
+  const yeniRozetler = (defterKaydi?.yeni ?? []).map((id) => rozetBul(id)).filter((r) => !!r);
+  const kayitPuani = $derived(defterKaydi ? (kayitBul(defterKaydi.id)?.puan ?? 0) : 0);
+  if (yeniRozetler.length) {
+    kayit.rozet_gorulen = [...new Set([...(kayit.rozet_gorulen ?? []), ...yeniRozetler.map((r) => r.id)])];
+    kaydet();
+  }
+
   const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : t("Pişirmeye dön"));
-  const kutlama = $derived(s.tarifBitti && baslik === "Afiyet olsun!");
+  const kutlama = $derived(s.tarifBitti && baslik === t("Afiyet olsun!"));
 
   // Yarım kalan tarif için hatırlatma yalnızca bir kez sorulur.
   const hatirlatSor = !engel && !s.tarifBitti && s.sureDk > 0 && hatirlatmaSor(p);
@@ -124,16 +135,16 @@
           </svg>
         {/if}
         <h1 class="h1">{baslik}</h1>
-        {#if istatistik}
+        {#if istatistik.length}
           <div class="istatistik">
-            {#each istatistik.split(" · ") as parca}
+            {#each istatistik as parca}
               <span class="stat">
-                {#if parca.endsWith("dk")}
+                {#if parca.simge === "saat"}
                   <Simge ad="saat" boyut={16} />
                 {:else}
                   <Simge ad="tamam" boyut={16} kalinlik={2.3} />
                 {/if}
-                {parca}
+                {parca.yazi}
               </span>
             {/each}
           </div>
@@ -158,6 +169,39 @@
       <section class="not">
         <h3><Simge ad="sef" boyut={19} />{t("Şefin son notu")}</h3>
         <p>{s.sonNot}</p>
+      </section>
+    {/if}
+
+    {#if defterKaydi}
+      <section class="defter" aria-labelledby="defter-baslik">
+        <h3 class="h3" id="defter-baslik"><Simge ad="defter" boyut={19} />{t("Defterine eklendi")}</h3>
+        {#if yeniRozetler.length}
+          <ul class="rozetler">
+            {#each yeniRozetler as r (r.id)}
+              <li>
+                <span class="rozet-ikon" aria-hidden="true"><Simge ad={r.simge} boyut={20} /></span>
+                <span><b>{t("Yeni rozet: {0}", t(r.ad))}</b><small>{t(r.aciklama)}</small></span>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p>{t("Unvanın: {0}.", t(unvanDurumu().ad))} {unvanDurumu().kalan}</p>
+        {/if}
+        <div class="puan" role="radiogroup" aria-label={t("Nasıl oldu?")}>
+          <span>{t("Nasıl oldu?")}</span>
+          {#each [1, 2, 3, 4, 5] as y (y)}
+            <button
+              role="radio"
+              aria-checked={kayitPuani === y}
+              aria-label={t("{0} yıldız", y)}
+              class={{ dolu: kayitPuani >= y }}
+              onclick={() => defterKaydi && puanVer(defterKaydi.id, y)}
+            ><Simge ad="yildiz" boyut={24} /></button>
+          {/each}
+        </div>
+        <button class="dugme ince" onclick={() => defterKaydi && kayitAc(defterKaydi.id)}>
+          <Simge ad="kalem" boyut={17} />{t("Not ve fotoğraf ekle")}
+        </button>
       </section>
     {/if}
 
@@ -397,6 +441,7 @@
 
   .sirada,
   .not,
+  .defter,
   .hatirlat {
     border: 1px solid var(--cizgi);
     border-radius: 19px;
@@ -466,6 +511,101 @@
     letter-spacing: -0.015em;
     line-height: 1.45;
     white-space: pre-line;
+  }
+
+  .defter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .defter h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--vurgu-yazi);
+  }
+
+  .defter > p {
+    margin: 0;
+    color: var(--ikincil);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .rozetler {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rozetler li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rozetler b {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .rozetler small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ikincil);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .rozet-ikon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--vurgu);
+    color: var(--beyaz);
+  }
+
+  .puan {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .puan > span {
+    margin-inline-end: auto;
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .puan button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--soluk);
+  }
+
+  .puan button.dolu {
+    color: var(--uyari);
+  }
+
+  .puan button.dolu :global(path) {
+    fill: currentColor;
+  }
+
+  .defter .dugme {
+    align-self: flex-start;
   }
 
   .hatirlat {

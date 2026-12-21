@@ -14,6 +14,7 @@
   const adlar: Record<Sekme, string> = {
     mutfak: t("Mutfak"),
     kesfet: t("Keşfet"),
+    plan: t("Plan"),
     dolap: t("Dolap"),
     hesap: t("Hesap")
   };
@@ -74,7 +75,7 @@
 
   .menu-icerik {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     width: 100%;
     max-width: 560px;
     height: 100%;
@@ -129,7 +130,12 @@
   }
 
   .sekme-adi {
+    max-width: 100%;
+    overflow: hidden;
+    padding-inline: 2px;
     font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-weight: 650;
     line-height: 16px;
   }

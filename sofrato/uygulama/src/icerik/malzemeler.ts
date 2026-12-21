@@ -181,6 +181,14 @@ function kalemleriBul(sade: string): Kalem[] {
   });
 }
 
+/** Tarif malzemesinin sözlükteki kalemi (ilk seçeneğe göre): alışveriş listesinde birleştirme ve reyon için. */
+export function malzemeKalemi(ad: string): { anahtar: string; ad: string; grup: Grup; temel: boolean } | null {
+  const sade = sadelestir(ad);
+  if (!sade) return null;
+  const k = kalemleriBul(secenekler(sade)[0] ?? sade)[0];
+  return k ? { anahtar: k.anahtar, ad: k.ad, grup: k.grup, temel: k.temel } : null;
+}
+
 /** Kullanıcının yazdığı malzemenin kaydedilecek adı. Yazı tek bir sözlük kelimesiyse (ekiyle) o kelimenin düzgün
  *  yazılışı ("Domatesler" → "domates", "somon" → "somon"); değilse yazdığı, küçük harfle ve kısaltılmış. */
 export function malzemeAdi(yazi: string): string {

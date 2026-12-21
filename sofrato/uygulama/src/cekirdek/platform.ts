@@ -15,9 +15,10 @@ type Bildirimler = {
   checkPermissions(): Promise<Izin>;
   requestPermissions(): Promise<Izin>;
   schedule(o: {
-    notifications: { id: number; title: string; body: string; schedule: { at: Date; allowWhileIdle?: boolean }; isExactNotification?: boolean }[];
+    notifications: { id: number; title: string; body: string; schedule: { at: Date; allowWhileIdle?: boolean }; isExactNotification?: boolean; extra?: Record<string, string> }[];
   }): Promise<unknown>;
   cancel(o: { notifications: { id: number }[] }): Promise<void>;
+  addListener?(olay: "localNotificationActionPerformed", f: (e: { notification?: { extra?: Record<string, string> } }) => void): Promise<unknown>;
 };
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
@@ -208,4 +209,38 @@ export async function zamanBildirimiKur(no: number, zaman: Date, baslik: string,
 
 export async function zamanBildirimiIptal(no: number) {
   await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: [{ id: ZAMAN_ID + (no % 100) }] }));
+}
+
+// ---------- haftalık menü bildirimi ("bugün ne pişirsem?") ----------
+// Önümüzdeki günler için ayrı ayrı kurulur (bildirim telefonda hesaplanamaz): planlı günde yemeğin adı yazar.
+const PLAN_ID = 6100;
+const PLAN_GUN = 7;
+
+export type PlanBildirimi = { zaman: Date; baslik: string; metin: string; ek: Record<string, string> };
+
+export async function planBildirimleriKur(liste: PlanBildirimi[]): Promise<boolean> {
+  const b = eklenti<Bildirimler>("LocalNotifications");
+  if (!b) return false;
+  try {
+    if ((await b.checkPermissions()).display !== "granted") return false;
+    await b.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }).catch(() => {});
+    const simdi = Date.now();
+    const kurulacak = liste.filter((x) => x.zaman.getTime() > simdi + 60_000).slice(0, PLAN_GUN);
+    if (kurulacak.length)
+      await b.schedule({
+        notifications: kurulacak.map((x, i) => ({ id: PLAN_ID + i, title: x.baslik, body: x.metin, extra: x.ek, schedule: { at: x.zaman, allowWhileIdle: true }, isExactNotification: false })),
+      });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function planBildirimleriIptal() {
+  await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }));
+}
+
+/** Bildirime dokununca ne açılacağı (ek bilgiyle: tarif ya da ekran). */
+export function bildirimDokunusu(f: (ek: Record<string, string>) => void) {
+  void sessiz(eklenti<Bildirimler>("LocalNotifications")?.addListener?.("localNotificationActionPerformed", (e) => f(e.notification?.extra ?? {})));
 }
