@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müzik Hocam — Dünya Atlası · 14 ekran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap" rel="stylesheet">
+<style>
+/* THEME TOKENS — copy of the app's semantic contract */
+:root{
+ --kagit:#F4F8F7;--beyaz:#fff;--murekkep:#102D29;--ikincil:#48635E;
+ --cizgi:#D7E4E0;--soluk:#586E69;--kontrol-cizgi:#69817C;--keten:#E9F1EF;
+ --vurgu:#00574B;--vurgu-yazi:#00574B;--vurgu-ustu:#fff;--vurgu-zemin:#D5F5E9;
+ --basari:#16633F;--basari-zemin:#DEF5E6;--uyari:#814300;--uyari-zemin:#FFF0CF;
+ --tehlike:#A92845;--tehlike-zemin:#FFE7EC;--odak:#00574B;--perde:#102D2970;
+ --malakit:#00574B;--filiz:#E1F686;--kayisi:#FFB36D;--sabit:#102D29;
+ --aile-telli:#FFD6A3;--aile-yayli:#FFC8C1;--aile-klavyeli:#BFDDD9;
+ --aile-kamisli:#F5C5D7;--aile-tahta:#CDE5A6;--aile-bakir:#FFE388;
+ --aile-davul:#FFBFA1;--aile-ezgili:#BBDFEF;--aile-ses:#DFD3F9;
+ --baslik:"Bricolage Grotesque",system-ui,sans-serif;
+ --govde:"Inter",system-ui,sans-serif;
+ --shadow:0 3px 12px #102D2907;
+}
+[data-gorunum="koyu"]{
+ color-scheme:dark;
+ --kagit:#0C1F1C;--beyaz:#17312C;--murekkep:#EDF8F3;--ikincil:#B3CDC5;
+ --cizgi:#34514A;--soluk:#A1B9B3;--kontrol-cizgi:#85A59D;--keten:#213D37;
+ --vurgu:#7BE8C5;--vurgu-yazi:#7BE8C5;--vurgu-ustu:#102D29;--vurgu-zemin:#18493D;
+ --basari:#83E6AF;--basari-zemin:#164331;--uyari:#FFD092;--uyari-zemin:#50381D;
+ --tehlike:#FFB6C5;--tehlike-zemin:#552634;--odak:#7BE8C5;--perde:#000000A6;
+ --shadow:0 3px 12px #00000012;
+}
+
+/* DESIGN BOARD — not part of app */
+*{box-sizing:border-box}
+body{margin:0;background:#DDE7E3;color:#102D29;font:450 16px/1.5 var(--govde);-webkit-font-smoothing:antialiased}
+.board-head{display:flex;align-items:center;gap:15px;max-width:1720px;margin:0 auto;padding:35px 32px 8px}
+.board-head b{font:750 28px/1.1 var(--baslik);letter-spacing:-1px}
+.board-head p{font-size:13px;color:#48635e;margin:4px 0 0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,390px);justify-content:center;gap:38px 30px;padding:24px 20px 65px}
+figure{margin:0;width:390px}
+figcaption{font:650 12px/20px var(--govde);letter-spacing:.04em;color:#37564f;margin:0 0 10px 7px;display:flex;gap:9px}
+figcaption span{color:#00574B;font-weight:800}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:429px){
+ .board{justify-content:start;padding-inline:10px}
+ .board-head{padding-inline:15px}
+}
+
+/* PHONE SHELL */
+.phone{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;
+ inline-size:390px;block-size:844px;overflow:hidden;border-radius:38px;
+ background:var(--kagit);color:var(--murekkep);padding-block-end:34px;
+ box-shadow:0 15px 40px #153B3320,0 0 0 1px #102D2914;
+ font:450 16px/1.45 var(--govde);font-synthesis:none;
+}
+.phone:after{content:"";position:absolute;z-index:10;inset-block-end:9px;inset-inline-start:50%;transform:translateX(-50%);width:134px;height:5px;background:currentColor;border-radius:8px;pointer-events:none}
+.sys{height:47px;width:100%;flex:none;position:relative;z-index:3;color:var(--murekkep)}
+.page{flex:1;min-height:0;overflow:auto;padding:8px 20px 20px;scrollbar-width:none;overscroll-behavior:contain}
+.page::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.page.flush{padding:0}
+.bottom{flex:none;padding:12px 20px 8px;background:var(--kagit)}
+.bottom.line{border-block-start:1px solid var(--cizgi);background:var(--beyaz)}
+.phone:has(.tabs),.phone:has(.bottom.line){box-shadow:0 15px 40px #153B3320,0 0 0 1px #102D2914}
+.phone:has(.tabs):before,.phone:has(.bottom.line):before{content:"";position:absolute;inset:auto 0 0;height:35px;background:var(--beyaz);z-index:-1}
+
+/* Shared typography */
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--baslik);font-optical-sizing:auto}
+h1{font-size:34px;line-height:37px;letter-spacing:-1.25px;font-weight:700}
+h2{font-size:23px;line-height:27px;letter-spacing:-.6px;font-weight:700}
+h3{font-size:20px;line-height:24px;letter-spacing:-.45px;font-weight:700}
+h4{font-size:17px;line-height:21px;font-weight:700;letter-spacing:-.2px}
+p{line-height:1.5}
+b,strong{font-weight:700}
+small,.meta{font-size:12px;line-height:17px;font-weight:500}
+.small{font-size:14px;line-height:20px}
+.label{font-size:13px;line-height:18px;font-weight:650}
+.over{font:700 11px/15px var(--govde);letter-spacing:.085em}
+.muted{color:var(--ikincil)}
+.accent{color:var(--vurgu-yazi)}
+.num,.money,time{font-variant-numeric:tabular-nums lining-nums}
+.display{font:700 32px/36px var(--baslik);letter-spacing:-1.1px}
+.center{text-align:center}
+.nowrap{white-space:nowrap}
+.grow{flex:1;min-width:0}
+.row,.between,.middle{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.middle{justify-content:center}
+.wrap{flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}
+.mt4{margin-block-start:4px}.mt6{margin-block-start:6px}.mt8{margin-block-start:8px}
+.mt10{margin-block-start:10px}.mt12{margin-block-start:12px}.mt16{margin-block-start:16px}
+.mt20{margin-block-start:20px}.mt24{margin-block-start:24px}.mt28{margin-block-start:28px}
+.mb8{margin-block-end:8px}.mb12{margin-block-end:12px}
+.pad{padding:16px}.pad12{padding:12px}
+.wide{width:100%}
+.divider{height:1px;background:var(--cizgi);border:0;margin:0}
+a{color:var(--vurgu-yazi);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;min-height:44px;min-width:44px;text-align:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
+button:active{transform:scale(.985)}
+svg{display:block;flex-shrink:0}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.i16{width:16px;height:16px}.i18{width:18px;height:18px}.i20{width:20px;height:20px}.i28{width:28px;height:28px}.i32{width:32px;height:32px}
+:dir(rtl) .dir{transform:scaleX(-1)}
+.brand{width:40px;height:40px;color:var(--malakit)}
+.brand-sm{width:30px;height:30px}
+.brand-lg{width:58px;height:58px}
+.word{font:750 24px/28px var(--baslik);letter-spacing:-1px;white-space:nowrap}
+.top{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon-btn.white{background:var(--beyaz)}
+.icon-btn.start{margin-inline-start:-10px}
+.icon-btn.end{margin-inline-end:-8px}
+.top-title{font-size:15px;font-weight:650;line-height:20px}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:12px 18px;font:650 16px/21px var(--govde);background:var(--vurgu);color:var(--vurgu-ustu);border-radius:16px;text-align:center;letter-spacing:-.15px}
+.btn.lime{background:var(--filiz);color:var(--sabit)}
+.btn.soft{background:var(--vurgu-zemin);color:var(--vurgu-yazi)}
+.btn.secondary{background:var(--beyaz);color:var(--vurgu-yazi);border:1px solid var(--kontrol-cizgi)}
+.btn.compact{min-height:44px;font-size:14px;padding:10px 14px;border-radius:13px}
+.text-btn{min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:6px;font-weight:650;font-size:14px;color:var(--vurgu-yazi);text-align:center}
+.chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--kontrol-cizgi);border-radius:999px;padding:0 14px;background:var(--beyaz);white-space:nowrap;font-size:13px;font-weight:600;flex:none}
+.chip.on{color:var(--vurgu-yazi);background:var(--vurgu-zemin);border-color:var(--vurgu);box-shadow:inset 0 0 0 1px var(--vurgu)}
+.chip.clean{border:0;background:var(--keten)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:25px;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;line-height:15px;white-space:nowrap;background:var(--keten);color:var(--ikincil)}
+.badge.full{background:var(--vurgu-zemin);color:var(--vurgu-yazi)}
+.badge.soon,.warn{background:var(--uyari-zemin);color:var(--uyari)}
+.badge.ok{background:var(--basari-zemin);color:var(--basari)}
+.badge.dark{background:var(--malakit);color:white}
+.badge.light{background:#FFFFFFE8;color:var(--sabit)}
+.card{background:var(--beyaz);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--vurgu-zemin);color:var(--vurgu-yazi);flex:none}
+.square{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--vurgu-zemin);color:var(--vurgu-yazi);flex:none}
+.number{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;flex:none;background:var(--keten);color:var(--ikincil);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.number.current{background:var(--vurgu);color:var(--vurgu-ustu)}
+.number.done{background:var(--basari-zemin);color:var(--basari)}
+.pair{display:flex;align-items:center;gap:6px}
+.radio{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--kontrol-cizgi);display:grid;place-items:center;color:var(--vurgu-ustu)}
+.chosen{box-shadow:inset 0 0 0 2px var(--vurgu);background:var(--vurgu-zemin)}
+.chosen .radio{border-color:var(--vurgu);background:var(--vurgu)}
+.rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;scroll-snap-type:inline proximity;margin-inline:-20px;padding-inline:20px}
+.rail>*{flex:none;scroll-snap-align:start}
+.rail.tight{gap:8px}
+.segment{display:flex;align-items:stretch;gap:4px;background:var(--keten);border-radius:16px;padding:4px}
+.segment button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:650;color:var(--ikincil);border-radius:12px;padding:0 12px}
+.segment button.on{background:var(--beyaz);color:var(--vurgu-yazi);box-shadow:0 2px 6px #102D2910}
+.progress{height:6px;border-radius:10px;background:var(--keten);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--vurgu);border-radius:10px}
+.steps{display:flex;align-items:center;gap:6px}
+.steps i{display:block;height:6px;flex:1;border-radius:6px;background:var(--cizgi)}
+.steps i.done{background:var(--vurgu)}
+.steps i.here{background:var(--vurgu);box-shadow:0 0 0 3px var(--vurgu-zemin)}
+.list-row{display:flex;align-items:center;gap:12px;min-height:53px;padding:8px 14px;width:100%;text-align:start}
+.list-row+.list-row{border-block-start:1px solid var(--cizgi)}
+.list-row .go{margin-inline-start:auto;color:var(--ikincil);width:18px;height:18px}
+.list-row .row-text{flex:1;font-size:14px;font-weight:600;line-height:19px;min-width:0}
+.list-row .row-text small{display:block;color:var(--ikincil);font-weight:500}
+.tabs{height:66px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--beyaz);border-block-start:1px solid var(--cizgi);padding:6px 6px 3px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:11px;line-height:15px;font-weight:600;color:var(--ikincil)}
+.tabs button span{width:46px;height:32px;border-radius:22px;display:grid;place-items:center}
+.tabs button[aria-current]{color:var(--vurgu-yazi);font-weight:700}
+.tabs button[aria-current] span{background:var(--vurgu-zemin)}
+
+/* Printed instrument plates */
+.telli{--plate:var(--aile-telli)}.yayli{--plate:var(--aile-yayli)}
+.klavye{--plate:var(--aile-klavyeli)}.kamis{--plate:var(--aile-kamisli)}
+.tahta{--plate:var(--aile-tahta)}.bakir{--plate:var(--aile-bakir)}
+.davul{--plate:var(--aile-davul)}.ezgi{--plate:var(--aile-ezgili)}
+.ses{--plate:var(--aile-ses)}
+.plate{position:relative;isolation:isolate;overflow:hidden;background:var(--plate,#D5F5E9);color:var(--sabit);display:grid;place-items:center}
+.plate:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(circle at 71% 45%,transparent 0 16px,#102D291A 16.5px 17.5px,transparent 18px 23px);mask-image:linear-gradient(105deg,transparent,#000);pointer-events:none}
+.plate:after{content:"";width:42px;height:42px;position:absolute;z-index:-1;inset-inline-start:12%;inset-block-start:13%;background:#FFFFFF43;border-radius:50%}
+.art{display:block;position:relative;width:100%;height:100%;min-height:0;max-width:100%}
+.plate .family-icon{width:38px;height:38px;position:absolute;inset-inline-end:12px;inset-block-end:10px}
+.plate .initial{font:700 58px/1 var(--baslik);letter-spacing:-3px;position:relative;transform:translate(-12px,-5px)}
+.plate.mini{width:86px;height:90px;border-radius:14px;flex:none}
+.plate.mini .art{width:120%;max-width:120%}
+.plate.mini .initial{font-size:44px}
+.plate.mini .family-icon{width:25px;height:25px;inset-inline-end:7px;inset-block-end:7px}
+.catalogue{width:169px;text-align:start;display:flex;flex-direction:column;align-items:stretch}
+.catalogue .plate{height:112px}
+.catalogue .description{padding:10px 11px 12px}
+.catalogue .description h3{font-size:19px;line-height:22px}
+.catalogue .meta{font-size:11px;line-height:16px}
+.catalogue .badge{font-size:10.5px;padding-inline:7px}
+.instrument-row{display:flex;gap:13px;padding:11px;align-items:center;text-align:start;width:100%}
+.instrument-row h3{font-size:20px}
+.instrument-row .meta{font-size:12px}
+.instrument-row .badge{font-size:11px}
+.instrument-row .details{min-width:0;flex:1}
+.instrument-row .i16{color:var(--vurgu-yazi)}
+
+/* Welcome */
+.welcome{background:#D5F5E9}
+.welcome .page{display:flex;flex-direction:column;background:var(--kagit)}
+.welcome-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 20px 6px;background:#D5F5E9;color:#00574B}
+.welcome-head .brand{width:36px;height:36px}
+.language{display:flex;gap:6px;align-items:center;justify-content:center;height:44px;background:#FFFFFFD9;padding-inline:13px;font-weight:650;font-size:13px;color:#00574B;border-radius:99px}
+.cover{display:block;width:100%;height:316px;background:#D5F5E9}
+.welcome-copy{padding:24px 24px 12px;flex:1;display:flex;flex-direction:column}
+.welcome-copy h1{font:750 46px/47px var(--baslik);letter-spacing:-2.1px}
+.welcome-copy h1 span{color:var(--vurgu-yazi)}
+.welcome-copy p{font-size:16px;line-height:24px;color:var(--ikincil);margin-block-start:14px}
+.welcome-copy .action{margin-block-start:auto;padding-block-start:18px}
+.welcome-copy .btn{min-height:56px}
+.welcome:before{content:"";position:absolute;inset:auto 0 0;height:35px;background:var(--kagit);z-index:-1}
+
+/* Onboarding and quiz */
+.pick{overflow:hidden;text-align:start;display:block}
+.pick .plate{height:88px}
+.pick .art{height:88px}
+.pick .pick-name{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font:700 17px/22px var(--baslik)}
+.quiz-call{background:var(--malakit);border-radius:20px;display:flex;align-items:center;gap:12px;color:#fff;padding:15px 16px;position:relative;isolation:isolate;overflow:hidden;text-align:start}
+.quiz-call:before,.poster:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(circle at 95% 0%,transparent 0 16px,#FFFFFF1D 17px 18px,transparent 19px 24px);mask-image:linear-gradient(90deg,transparent 32%,#000)}
+.quiz-call .round{background:var(--filiz);color:var(--sabit)}
+.quiz-call small{color:#D5F5E9}
+.quiz-call h3{font-size:19px;line-height:22px}
+.answer{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:start}
+.answer .square{background:var(--plate);color:var(--sabit);width:50px;height:50px}
+.answer .radio{margin-inline-start:auto}
+.answer b{font-size:16px;font-weight:600}
+.top-match .plate{height:172px}
+.top-match .art{height:172px}
+.match-rank{position:absolute;inset-block-start:14px;inset-inline-start:14px;z-index:2}
+.match .plate{height:86px;width:100px;flex:none;border-radius:14px}
+.match{padding:10px;display:flex;align-items:center;gap:14px;text-align:start;width:100%}
+.match .art{width:115%;max-width:115%}
+
+/* Practice */
+.practice{padding-block-start:6px}
+.greeting{height:54px}
+.greeting h1{font-size:33px}
+.switcher{display:flex;align-items:center;gap:7px;background:var(--beyaz);border-radius:99px;min-height:44px;padding-inline:13px;color:var(--vurgu-yazi);font-size:14px;font-weight:650}
+.poster{background:var(--malakit);color:white;border-radius:24px;isolation:isolate;overflow:hidden;position:relative;padding:17px 18px 16px}
+.poster .poster-art{width:162px;height:132px;position:absolute;inset-inline-end:-12px;inset-block-start:1px;z-index:-1}
+.poster .over{color:#D5F5E9}
+.poster .post-title{font:700 27px/29px var(--baslik);letter-spacing:-.65px;max-width:222px}
+.poster .meta{color:#D5F5E9}
+.poster .progress{height:4px;background:#FFFFFF3B;max-width:157px}
+.poster .progress i{background:var(--filiz)}
+.poster .btn{min-height:46px;font-size:15px;margin-block-start:15px;justify-content:space-between}
+.teacher{display:flex;align-items:center;gap:12px;padding:13px 15px;text-align:start;width:100%;background:var(--vurgu-zemin);border-radius:19px}
+.teacher .round{width:46px;height:46px;background:var(--malakit);color:white}
+.teacher h3{font-size:18px;line-height:22px}
+.teacher small{display:block;color:var(--ikincil)}
+.teacher>.i{margin-inline-start:auto;color:var(--vurgu-yazi)}
+.habit{display:grid;grid-template-columns:1.12fr 1fr;padding:12px 14px;gap:12px}
+.habit>div+div{border-inline-start:1px solid var(--cizgi);padding-inline-start:14px}
+.habit b{font-size:15px;line-height:20px}
+.habit small{display:block;color:var(--ikincil);font-size:11px;line-height:15px}
+.habit-ring{width:40px;height:40px}
+.habit-ring .base{stroke:var(--keten)}
+.habit-ring .value{stroke:var(--vurgu)}
+.sun{color:var(--uyari);background:var(--uyari-zemin);width:38px;height:38px}
+.path .list-row{min-height:45px;padding:7px 13px;gap:10px}
+.path .row-text{font-size:13px;line-height:17px}
+.path .meta{font-size:11px}
+.path .number{width:28px;height:28px}
+.tools-short button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;background:var(--beyaz);min-height:48px;color:var(--vurgu-yazi);font-size:14px;font-weight:650}
+.section-title{min-height:29px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-title .text-btn{min-height:44px;font-size:12px;margin-block:-7px}
+
+/* Explore */
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--kontrol-cizgi);border-radius:15px;background:var(--beyaz);padding:0 14px;height:52px;color:var(--ikincil)}
+.search input{border:0;padding:0;outline:0;min-width:0;flex:1;background:transparent;font-size:15px}
+.search input::placeholder{color:var(--ikincil);opacity:1}
+.search:focus-within{outline:3px solid var(--odak);outline-offset:3px}
+.region{display:flex;align-items:flex-end;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;width:157px;min-height:122px;background:var(--plate);color:var(--sabit);padding:13px;text-align:start;border-radius:19px}
+.region:before,.region-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 90% 0%,transparent 0 9px,#102D2930 10px 11px,transparent 12px 18px);mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.region:nth-child(3n+2):before{background:repeating-linear-gradient(125deg,transparent 0 10px,#102D2930 11px 12px,transparent 13px 19px)}
+.region:nth-child(3n):before{background:repeating-radial-gradient(circle at 50% 0%,transparent 0 7px,#102D2935 8px 9px,transparent 10px 16px)}
+.region h3{font-size:17px;line-height:20px;max-width:135px}
+.region .i{position:absolute;inset-inline-start:14px;inset-block-start:13px}
+.family-tile{display:flex;align-items:center;gap:10px;min-height:77px;padding:10px;text-align:start;background:var(--beyaz);border-radius:16px}
+.family-tile .square{width:40px;height:44px;background:var(--plate);color:var(--sabit);border-radius:12px}
+.family-tile b{font-size:12px;line-height:16px;display:block}
+.family-tile small{color:var(--ikincil);font-size:11px}
+.goal{display:flex;align-items:center;gap:10px;padding:13px;min-height:65px;text-align:start;background:var(--vurgu-zemin);color:var(--vurgu-yazi);border-radius:16px;font-size:13px;font-weight:650}
+.region-hero{background:var(--aile-telli);color:var(--sabit);border-radius:23px;padding:20px;position:relative;isolation:isolate;overflow:hidden}
+.region-hero .art{width:155px;height:105px;position:absolute;inset-inline-end:-10px;inset-block-start:0;z-index:-1}
+.region-hero h1{max-width:245px;font-size:31px;line-height:33px}
+.region-hero p{font-size:13px;font-weight:550;line-height:18px;max-width:240px;margin-block-start:13px}
+.instrument-hero{height:178px;border-radius:24px}
+.instrument-hero .art{height:178px;width:90%}
+.instrument-hero .badge{position:absolute;inset-inline-start:13px;inset-block-start:13px}
+.tuning-row{padding:12px 14px;min-height:61px;display:flex;align-items:center;gap:12px;text-align:start;width:100%}
+.tuning-row+.tuning-row{border-block-start:1px solid var(--cizgi)}
+.tuning-row small{display:block;color:var(--ikincil);font-size:12px}
+
+/* Lesson */
+.chord-card{padding:15px 16px 11px}
+.chord-card .chord{width:100%;height:209px;max-width:300px;margin:0 auto}
+.chord .neck{stroke:var(--kontrol-cizgi)}
+.chord .strings{stroke:var(--murekkep)}
+.chord .nut{stroke:var(--murekkep)}
+.chord text{font-family:var(--govde);fill:var(--ikincil);font-size:12px;font-weight:600;text-anchor:middle}
+.chord .dot{fill:var(--vurgu)}
+.chord .finger{fill:var(--vurgu-ustu);font-size:16px;font-weight:700}
+.chord .open{stroke:var(--vurgu-yazi);fill:none;stroke-width:2}
+.feedback{padding:15px 16px;border-radius:18px;background:var(--uyari-zemin);color:var(--uyari)}
+.feedback h4{font:700 16px/22px var(--govde)}
+.strings{display:flex;gap:6px;justify-content:center}
+.strings span{flex:1;min-width:0;min-height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:3px;background:var(--keten);font-size:12px;font-weight:650;color:var(--ikincil)}
+.strings span.ok{background:var(--basari-zemin);color:var(--basari)}
+.strings span.bad{background:var(--uyari-zemin);color:var(--uyari)}
+
+/* Live camera */
+.live{background:#B7C5C0;color:#fff}
+.camera-art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.live .sys{color:white;background:linear-gradient(#102D29A6,transparent)}
+.live .page{display:flex;flex-direction:column;overflow:hidden;padding:8px 20px 12px}
+.live-pill{background:#102D29;color:white;border-radius:99px;display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:13px;font-weight:650;min-height:44px}
+.live-pill .signal{width:9px;height:9px;border-radius:50%;background:var(--filiz)}
+.live .caption{background:#102D29;color:white;border-radius:22px;padding:18px 19px;box-shadow:0 8px 26px #102D2920}
+.live .caption p{font-size:19px;line-height:27px;font-weight:550;letter-spacing:-.2px}
+.live .caption .over{color:var(--filiz)}
+.live .turn{background:var(--filiz);color:var(--sabit);padding:13px 16px;border-radius:17px}
+.beats{display:flex;gap:5px}
+.beats b{display:grid;place-items:center;border:1.5px solid #00574B;border-radius:50%;width:25px;height:25px;font-size:12px;line-height:1}
+.beats b:first-child{background:#00574B;color:white}
+.live .end-call{background:#A92845;color:white;min-height:56px;border:2px solid white}
+.live:before{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#102D2975);z-index:-1}
+.frame-guide{width:230px;height:255px;border:1.5px solid #FFFFFF80;border-radius:48% 48% 35% 35%;margin:auto;opacity:.7}
+
+/* Tuner */
+.tuner-display{text-align:center;padding:17px 13px 18px}
+.note{font:750 86px/90px var(--baslik);letter-spacing:-4px;color:var(--murekkep)}
+.note sub{font-size:40px;vertical-align:baseline;letter-spacing:-1px;color:var(--ikincil)}
+.meter{width:100%;height:103px}
+.meter text{fill:var(--ikincil);font:600 12px var(--govde);text-anchor:middle}
+.meter .ticks{stroke:var(--kontrol-cizgi)}
+.meter .needle{fill:var(--uyari);stroke:var(--uyari)}
+.meter .centre{stroke:var(--vurgu)}
+.string-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:ltr}
+.string-picker button{min-height:67px;border-radius:14px;background:var(--beyaz);border:1px solid var(--kontrol-cizgi);text-align:center}
+.string-picker button.on{background:var(--vurgu);color:var(--vurgu-ustu);border-color:var(--vurgu)}
+.string-picker b{display:block;font-size:16px}
+.string-picker small{display:block;font-size:11px;color:var(--ikincil)}
+.string-picker button.on small{color:inherit}
+
+/* Commerce / account */
+.plan{display:flex;align-items:center;width:100%;gap:10px;padding:12px 13px;border-radius:17px;text-align:start;min-height:70px}
+.plan h3{font:700 16px/21px var(--govde)}
+.plan .money{display:block;font-size:17px;font-weight:700;line-height:22px;letter-spacing:-.4px;white-space:nowrap}
+.plan .price{text-align:end;font-variant-numeric:tabular-nums;flex:none}
+.plan small{color:var(--ikincil);display:block;font-size:12px}
+.plan .badge{font-size:10px;min-height:21px;padding:3px 7px}
+.plan .saving{color:var(--vurgu-yazi);font-weight:650;font-size:11px;margin-block-start:2px}
+.legal{font-size:12px;line-height:17px;color:var(--ikincil)}
+.legal-links{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.legal-links a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;font-size:12px;font-weight:600}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.packs button{display:flex;align-items:center;justify-content:space-between;background:var(--beyaz);padding:12px 14px;border:1px solid var(--kontrol-cizgi);border-radius:14px;font-size:15px;font-weight:650}
+.account-plan{padding:19px;background:var(--malakit);color:white;border-radius:24px;position:relative;isolation:isolate;overflow:hidden}
+.account-plan .over,.account-plan small{color:#D5F5E9}
+.account-plan .minutes{font:700 33px/37px var(--baslik);letter-spacing:-1px}
+.account-plan .progress{background:#ffffff40}
+.account-plan .progress i{background:var(--filiz)}
+.account-plan .text-btn{color:var(--filiz);font-size:13px;min-height:44px}
+.setting .list-row{min-height:58px}
+.setting .list-row>.i:first-child{color:var(--vurgu-yazi);width:22px;height:22px}
+.tiny-segment{padding:3px;gap:2px;background:var(--keten);border-radius:13px;display:flex}
+.tiny-segment button{padding:0 13px;font-size:13px;font-weight:600;min-height:44px;border-radius:10px;color:var(--ikincil)}
+.tiny-segment .on{background:var(--beyaz);color:var(--vurgu-yazi);box-shadow:0 1px 4px #102D291A}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Single inline asset library. Icons inherit stroke from .i. -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="brand" viewBox="0 0 512 512">
+  <g fill="none" stroke="currentColor" stroke-width="60" stroke-linecap="round">
+   <path d="M72 190v70a184 184 0 0 0 368 0v-70"/>
+   <path d="M164 96v164a92 92 0 0 0 184 0V96"/>
+  </g>
+  <circle cx="256" cy="216" r="42" fill="#E78439"/>
+ </symbol>
+ <symbol id="brand-inverse" viewBox="0 0 512 512">
+  <g fill="none" stroke="#fff" stroke-width="60" stroke-linecap="round">
+   <path d="M72 190v70a184 184 0 0 0 368 0v-70"/>
+   <path d="M164 96v164a92 92 0 0 0 184 0V96"/>
+  </g>
+  <circle cx="256" cy="216" r="42" fill="#E1F686"/>
+ </symbol>
+ <symbol id="status" viewBox="0 0 390 47">
+  <text x="29" y="30" fill="currentColor" font-family="Inter,sans-serif" font-size="15" font-weight="700">9:41</text>
+  <g fill="currentColor">
+   <path d="M285 28v-3h3v3zm5 0v-6h3v6zm5 0v-9h3v9zm5 0V16h3v12z"/>
+   <path d="M309 20q8-7 16 0l-2 2q-6-5-12 0zm3 4q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/>
+   <rect x="332" y="17" width="24" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+   <rect x="334" y="19" width="19" height="8" rx="1.5"/>
+   <path d="M358 20q4 3 0 6z"/>
+  </g>
+ </symbol>
+
+ <!-- General 24 × 24 UI icons -->
+ <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.2" ry="9.3"/><path d="M3 12h18M5 6.2q7 3 14 0M5 17.8q7-3 14 0"/></symbol>
+ <symbol id="practice" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-16v18m5-14v10m4-7v4"/></symbol>
+ <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m16.5 7.5-2.6 6.4-6.4 2.6 2.6-6.4z"/></symbol>
+ <symbol id="fork" viewBox="0 0 24 24"><path d="M7 3v8a5 5 0 0 0 10 0V3m-5 13v5M5 3h4m6 0h4"/></symbol>
+ <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="metro" viewBox="0 0 24 24"><path d="M9 3h6l5 18H4zM6 16h12M12 16l6-11m-3 3 3 2"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+ <symbol id="sort" viewBox="0 0 24 24"><path d="M7 3v18m-4-4 4 4 4-4m6 4V3m-4 4 4-4 4 4"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-3 0h6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+ <symbol id="end" viewBox="0 0 24 24"><path d="M3 15.5 2 12Q12 3 22 12l-1 3.5-5-1V11a13 13 0 0 0-8 0v3.5z"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01"/></symbol>
+ <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h5"/></symbol>
+ <symbol id="restore" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2z"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2zM12 6v15"/></symbol>
+ <symbol id="rise" viewBox="0 0 24 24"><path d="m3 18 6-6 4 3 8-9m-7 0h7v7"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+
+ <!-- Nine family pictograms: bodies are paths, not icon-font glyphs -->
+ <symbol id="plucked" viewBox="0 0 24 24">
+  <path d="M13 5 19 2l3 3-4 3-3-1-4 5q2 4-1 7-5 5-8 1-3-4 1-8 2-2 5-1zM9 14l7-8M17 4l3 3"/>
+  <circle cx="7" cy="16" r="1.8"/>
+ </symbol>
+ <symbol id="bowed" viewBox="0 0 24 24">
+  <path d="M9 3h4l-1 4q4 0 3 4l-2 2q4 4 0 7-2 2-5 0-4-3 0-7l-2-2q-1-4 3-4zM11 5v13M8 16h6M19 3l2 1-3 17"/>
+ </symbol>
+ <symbol id="keys" viewBox="0 0 24 24">
+  <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+  <path d="M7 6v12m5-12v12m5-12v12M6 6v6h2V6m8 0v6h2V6"/>
+ </symbol>
+ <symbol id="reed" viewBox="0 0 24 24">
+  <path d="M3 5h4v14H3zm14 0h4v14h-4zM7 6l2-2 3 2 3-2 2 2M7 18l2 2 3-2 3 2 2-2M9 5v14m3-13v12m3-13v14M4 9h2m-2 3h2m-2 3h2"/>
+ </symbol>
+ <symbol id="wind" viewBox="0 0 24 24">
+  <path d="m4 18 14-15 3 3L6 21l-3 1zM15 6l3 3M5 17l3 3M11 12l.5.5M14 9l.5.5M8 15l.5.5"/>
+ </symbol>
+ <symbol id="horn" viewBox="0 0 24 24">
+  <path d="M3 10h12q4 0 6-5v14q-2-5-6-5H6q-3 0-3-4zM7 14v3q0 4 4 4t4-4v-3M7 7h2v3m3-3h2v3M2 8v4"/>
+ </symbol>
+ <symbol id="drum" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="9" rx="9" ry="3.5"/>
+  <path d="M3 9v9q9 6 18 0V9M4 11l4 9 4-7 4 7 4-9M5 2l7 7M18 2l-4 5"/>
+ </symbol>
+ <symbol id="melodic" viewBox="0 0 24 24">
+  <path d="M4 5q8-4 16 0l-1 15q-7 3-14 0zM7 6v7m3-8v11m4-11v11m3-10v7M6 9h12M11 19h2"/>
+ </symbol>
+ <symbol id="voice" viewBox="0 0 24 24">
+  <path d="M4 6q5-6 9 0l1 4 3 2-3 2v3q-1 3-6 2v3M6 9h3M17 7q5 5 0 10m3-13q7 8 0 16"/>
+ </symbol>
+
+ <!-- Instrument library, landscape 200 × 120 plates -->
+ <symbol id="guitar" viewBox="0 0 200 120">
+  <g transform="translate(65 78) rotate(53) scale(.91)">
+   <path d="M-11-37Q-34-37-30-13Q-27-3-35 5C-59 37-21 51 0 48C31 51 54 30 35 5Q27-3 30-13Q34-37 11-37Z" fill="#153D34" opacity=".25" transform="translate(4 5)"/>
+   <path d="M-11-37Q-34-37-30-13Q-27-3-35 5C-59 37-21 51 0 48C31 51 54 30 35 5Q27-3 30-13Q34-37 11-37Z" fill="#A54D25" transform="translate(0 3)"/>
+   <path d="M-11-37Q-34-37-30-13Q-27-3-35 5C-59 37-21 51 0 48C31 51 54 30 35 5Q27-3 30-13Q34-37 11-37Z" fill="#F3A348" stroke="#653A25" stroke-width="1.5"/>
+   <path d="M-10-33Q-30-33-26-14Q-23-3-31 7C-49 32-21 44 0 44C28 45 47 28 31 7Q23-3 26-14Q30-33 10-33" fill="none" stroke="#FFDE91" stroke-width="2"/>
+   <path d="M0-33V44M-22 6Q-36 28-13 36M22 6Q36 28 13 36" fill="none" stroke="#B96D29" stroke-width="1" opacity=".55"/>
+   <path d="M-7-118H7L8-12H-8Z" fill="#3A3025" stroke="#7A4229" stroke-width="1.4"/>
+   <path d="M-7-108H7M-7-99H7M-7-90H7M-7-81H7M-7-73H7M-7-65H7M-7-57H7M-7-50H7M-7-43H7M-7-36H7M-7-29H7M-7-22H7" stroke="#E6C69D" stroke-width="1"/>
+   <path d="M-7-112-10-130-7-136H7L10-130 7-112Z" fill="#A65A2E" stroke="#513723" stroke-width="1.5"/>
+   <path d="M-12-130h4m16 0h4m-24 7h4m16 0h4m-24 7h4m16 0h4" stroke="#E1D8A7" stroke-width="3" stroke-linecap="round"/>
+   <circle cy="2" r="13" fill="#5F3826" stroke="#FFE0A2" stroke-width="2.5"/>
+   <circle cy="2" r="9.5" fill="#132D28"/>
+   <path d="M13 0Q23-2 22 12L15 21Q10 14 13 0" fill="#783B27"/>
+   <rect x="-15" y="23" width="30" height="6" rx="2" fill="#342D25"/>
+   <path d="M-5-116-6 25M-3-116-3.5 25M-1-116-1 25M1-116 1 25M3-116 3.5 25M5-116 6 25" stroke="#FFF2CE" stroke-width=".62"/>
+  </g>
+ </symbol>
+ <symbol id="saz" viewBox="0 0 200 120">
+  <g transform="translate(54 82) rotate(57) scale(.86)">
+   <path d="M0-44C-12-30-35 2-33 18Q-30 44 0 45Q30 44 33 18C35 2 12-30 0-44" fill="#173F35" opacity=".24" transform="translate(5 6)"/>
+   <path d="M0-44C-12-30-35 2-33 18Q-30 44 0 45Q30 44 33 18C35 2 12-30 0-44" fill="#88401E" transform="translate(0 4)"/>
+   <path d="M0-44C-12-30-35 2-33 18Q-30 44 0 45Q30 44 33 18C35 2 12-30 0-44" fill="#E9A94F" stroke="#693916" stroke-width="1.8"/>
+   <path d="M0-39Q-31 1-28 20Q-24 40 0 41Q24 40 28 20Q31 1 0-39Z" fill="#FFD78F" stroke="#8F5527" stroke-width="1"/>
+   <path d="M0-28Q-24 12-13 34M0-28Q24 12 13 34M-15 17Q0 7 15 17" fill="none" stroke="#C48841" stroke-width="1.1"/>
+   <path d="M-5-150H5L6-29H-6Z" fill="#985C32" stroke="#563420" stroke-width="1.5"/>
+   <path d="M-5-143H5M-5-136H5M-5-130H5M-5-125H5M-5-115H5M-5-109H5M-5-104H5M-5-98H5M-5-89H5M-5-83H5M-5-75H5M-5-69H5M-5-63H5M-5-58H5M-5-53H5M-5-47H5M-5-42H5M-5-37H5" stroke="#F3DAA7" stroke-width="1"/>
+   <path d="M-5-146-9-164-4-171 4-167 5-146Z" fill="#784527"/>
+   <path d="M-12-164h7m-7 7h7m-7 7h7M4-160h6m-6 7h6m-6 7h6" stroke="#5D361F" stroke-linecap="round" stroke-width="3"/>
+   <path d="M-12 20h24M-7 38H7" stroke="#613821" stroke-width="3" stroke-linecap="round"/>
+   <path d="M-3-153-4 37M0-153V37M3-153 4 37" stroke="#FFF3CE" stroke-width="1"/>
+   <path d="m-18 25 4 4-4 4-4-4zm36 0 4 4-4 4-4-4z" fill="#92552A"/>
+  </g>
+ </symbol>
+ <symbol id="ukulele" viewBox="0 0 200 120">
+  <g transform="translate(73 73) rotate(49) scale(.94)">
+   <path d="M-8-31Q-30-28-24-8Q-20 0-28 10C-46 42 46 42 28 10Q20 0 24-8Q30-28 8-31Z" fill="#173F35" opacity=".2" transform="translate(4 6)"/>
+   <path d="M-8-31Q-30-28-24-8Q-20 0-28 10C-46 42 46 42 28 10Q20 0 24-8Q30-28 8-31Z" fill="#BF6334" stroke="#713D25" stroke-width="2"/>
+   <path d="M-7-27Q-26-25-20-7Q-16 0-24 12C-39 36 39 36 24 12Q16 0 20-7Q26-25 7-27Z" fill="#DE884F" stroke="#FFD9A3" stroke-width="1.5"/>
+   <path d="M-6-88H6V-12H-6Z" fill="#4C3429"/>
+   <path d="M-6-80H6M-6-72H6M-6-65H6M-6-58H6M-6-51H6M-6-44H6M-6-37H6M-6-30H6" stroke="#DFB783"/>
+   <path d="M-6-84-9-104 0-108 9-104 6-84Z" fill="#91492C"/>
+   <path d="M-11-100h5m12 0h5m-22 8h5m12 0h5" stroke="#FFF0C8" stroke-width="3" stroke-linecap="round"/>
+   <circle cy="0" r="10" fill="#27372A" stroke="#FFCF82" stroke-width="3"/>
+   <rect x="-12" y="17" width="24" height="5" rx="2" fill="#443329"/>
+   <path d="M-4-93V19M-1.3-93V19M1.3-93V19M4-93V19" stroke="#FFF3D7" stroke-width=".8"/>
+  </g>
+ </symbol>
+ <symbol id="bass" viewBox="0 0 200 120">
+  <g transform="translate(55 82) rotate(56) scale(.86)">
+   <path d="M-7-38Q-27-62-24-28L-38-2Q-46 30-12 36Q22 44 32 18Q38 0 24-10L27-31Q24-47 10-31L7-12H-7Z" fill="#173F35" opacity=".2" transform="translate(5 6)"/>
+   <path d="M-7-38Q-27-62-24-28L-38-2Q-46 30-12 36Q22 44 32 18Q38 0 24-10L27-31Q24-47 10-31L7-12H-7Z" fill="#136754" stroke="#133D36" stroke-width="2"/>
+   <path d="M-8-32Q-23-22-23-5Q-24 17 0 19Q25 6 13-24L8-12H-8Z" fill="#F4E4B6"/>
+   <path d="M-5-145H5L7-13H-7Z" fill="#A56F3E" stroke="#573A24" stroke-width="1.5"/>
+   <path d="M-6-134H6M-6-123H6M-6-112H6M-6-102H6M-6-92H6M-6-82H6M-6-72H6M-6-62H6M-6-52H6M-6-42H6M-6-32H6M-6-22H6" stroke="#E8CE99" stroke-width="1.1"/>
+   <path d="M-5-140-9-164Q-2-175 5-166L7-140Z" fill="#DF9C5D"/>
+   <path d="M-12-163h5m-5 7h5m-5 7h5m-5 7h5" stroke="#7F693F" stroke-width="3" stroke-linecap="round"/>
+   <path d="M-12-4h24M-12 5h24M-10 19h20" stroke="#263D35" stroke-width="5"/>
+   <path d="M-4-147V20M-1.3-147V20M1.3-147V20M4-147V20" stroke="#FFF4D0" stroke-width=".9"/>
+   <circle cx="20" cy="11" r="3" fill="#E9C983"/><circle cx="18" cy="22" r="3" fill="#E9C983"/>
+  </g>
+ </symbol>
+ <symbol id="violin" viewBox="0 0 200 120">
+  <g transform="translate(65 78) rotate(52) scale(.87)">
+   <path d="M-7-43Q-32-43-25-22C-10-14-13-4-26 1Q-40 27-14 38Q0 44 14 38Q40 27 26 1C13-4 10-14 25-22Q32-43 7-43Z" fill="#A44829" stroke="#6D331F" stroke-width="2"/>
+   <path d="M-6-39Q-27-40-21-23Q-7-11-22 3Q-34 25-12 34Q0 39 12 34Q34 25 22 3Q7-11 21-23Q27-40 6-39Z" fill="#D97D37" stroke="#FFD593" stroke-width="1.2"/>
+   <path d="M-5-111H5L7-5H-7Z" fill="#3D3026"/>
+   <path d="M-4-108Q-15-130 2-134Q16-133 9-120L5-107Z" fill="#A14C26" stroke="#64331E" stroke-width="1.4"/>
+   <path d="M-11-119h7m9 6h7m-23 7h7M5-125h7" stroke="#523829" stroke-width="3" stroke-linecap="round"/>
+   <path d="M-12-14Q-19-13-14-5T-16 8m28-22Q19-13 14-5T16 8" fill="none" stroke="#64331E" stroke-width="2.5"/>
+   <path d="M-11 7h22M-6 32 0 10 6 32Z" stroke="#463426" fill="#463426" stroke-width="2"/>
+   <path d="M-3-116-4 29M-1-116-1 29M1-116 1 29M3-116 4 29" stroke="#FFE8B9" stroke-width=".7"/>
+   <path d="M-22 22q20-4 14 14-19 0-14-14" fill="#4B3527"/>
+  </g>
+  <path d="M79 111 183 42" stroke="#674228" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M83 111 183 45" stroke="#FFF0C6" stroke-width="1.4"/>
+  <path d="m79 111 10-7" stroke="#1B3930" stroke-width="5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="piano" viewBox="0 0 200 120">
+  <g transform="translate(100 62) rotate(-10)">
+   <path d="M-73-32H69L80 34H-65Z" fill="#163F35" opacity=".22" transform="translate(2 7)"/>
+   <path d="M-76-35H76V30Q76 36 70 36H-70Q-76 36-76 30Z" fill="#133D35"/>
+   <rect x="-72" y="-31" width="144" height="62" rx="4" fill="#25574B"/>
+   <rect x="-65" y="-15" width="130" height="41" rx="1" fill="#FFF9E7"/>
+   <path d="M-55-15v41m10-41v41m10-41v41m10-41v41m10-41v41m10-41v41M5-15v41m10-41v41m10-41v41m10-41v41m10-41v41m10-41v41" stroke="#66867C"/>
+   <path d="M-58-15h6V9h-6zm10 0h6V9h-6zm20 0h6V9h-6zm10 0h6V9h-6zm10 0h6V9h-6zm20 0h6V9h-6zm10 0h6V9h-6zm20 0h6V9h-6zm10 0h6V9h-6z" fill="#102D29"/>
+   <rect x="-17" y="-28" width="34" height="8" rx="2" fill="#9ED4B5"/>
+   <circle cx="-60" cy="-24" r="3" fill="#FFB36D"/>
+   <circle cx="-50" cy="-24" r="3" fill="#D5F5E9"/>
+   <path d="M35-25h25m-25 4h25" stroke="#75A698" stroke-width="1.5"/>
+  </g>
+ </symbol>
+</defs>
+</svg>
+
+<header class="board-head">
+ <svg class="brand brand-lg"><use href="#brand"/></svg>
+ <div><b>Müzik Hocam</b><p>Dünya Atlası · 14 ekran · 390 × 844 · Türkçe</p></div>
+</header>
+
+<main class="board">
+
+<!-- 01 WELCOME -->
+<figure>
+<figcaption><span>01</span> Karşılama</figcaption>
+<section class="phone welcome" aria-label="Karşılama">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page flush">
+  <div class="welcome-head">
+   <div class="row g6">
+    <svg class="brand"><use href="#brand"/></svg>
+    <div class="word">Müzik Hocam</div>
+   </div>
+   <button class="language"><svg class="i i18"><use href="#globe"/></svg>Türkçe<svg class="i i16"><use href="#down"/></svg></button>
+  </div>
+
+  <!-- Original full-bleed atlas cover, not an image placeholder -->
+  <svg class="cover" viewBox="0 0 390 316" aria-hidden="true">
+   <defs>
+    <clipPath id="cover-clip"><rect width="390" height="316"/></clipPath>
+    <pattern id="staff" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+     <path d="M0 0v15" stroke="#00574B" stroke-opacity=".17" stroke-width="2"/>
+    </pattern>
+   </defs>
+   <g clip-path="url(#cover-clip)">
+    <rect width="390" height="316" fill="#D5F5E9"/>
+    <circle cx="210" cy="162" r="143" fill="#E1F686"/>
+    <circle cx="325" cy="78" r="56" fill="#FFB36D"/>
+    <circle cx="65" cy="89" r="48" fill="url(#staff)"/>
+    <g fill="none" stroke="#00574B" stroke-width="1.2" opacity=".4">
+     <ellipse cx="194" cy="164" rx="187" ry="70" transform="rotate(-24 194 164)"/>
+     <ellipse cx="194" cy="164" rx="187" ry="82" transform="rotate(-24 194 164)"/>
+     <ellipse cx="194" cy="164" rx="187" ry="94" transform="rotate(-24 194 164)"/>
+    </g>
+    <path d="M-20 221Q52 199 104 245T224 262Q316 210 410 246V335H-20Z" fill="#00574B"/>
+    <g fill="none" stroke="#80CFAD" stroke-width="1.4" opacity=".7">
+     <path d="M-20 236Q52 214 104 260T224 277Q316 225 410 261"/>
+     <path d="M-20 247Q52 225 104 271T224 288Q316 236 410 272"/>
+     <path d="M-20 258Q52 236 104 282T224 299Q316 247 410 283"/>
+     <path d="M-20 269Q52 247 104 293T224 310Q316 258 410 294"/>
+    </g>
+    <g transform="translate(311 199) rotate(26)">
+     <rect x="-3" y="-4" width="119" height="98" rx="5" fill="#102D29"/>
+     <rect width="111" height="85" fill="#FFFDF0"/>
+     <path d="M16 0v85M32 0v85M48 0v85M64 0v85M80 0v85M96 0v85" stroke="#00574B"/>
+     <path d="M11 0h10v46H11zm16 0h10v46H27zm32 0h10v46H59zm16 0h10v46H75zm16 0h10v46H91z" fill="#102D29"/>
+    </g>
+    <g transform="translate(-18 17) scale(2.13)">
+     <use href="#guitar" width="200" height="120"/>
+    </g>
+    <circle cx="49" cy="136" r="7" fill="#00574B"/>
+    <circle cx="328" cy="160" r="6" fill="#00574B"/>
+    <path d="M111 22v28M97 36h28M331 107v19m-9-10h18" stroke="#00574B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="240" cy="258" r="6" fill="#E1F686"/>
+    <path d="M0 301Q101 279 188 298T390 302V316H0Z" fill="#F4F8F7"/>
+   </g>
+  </svg>
+
+  <div class="welcome-copy">
+   <h1>Sen çal.<br><span>Hocan yanında.</span></h1>
+   <p>Telefonun çaldığın notaları dinler. Canlı yapay zekâ hocan seni görür, Türkçe konuşur ve adım adım yol gösterir.</p>
+   <div class="action">
+    <button class="btn wide">Başla <svg class="i dir"><use href="#right"/></svg></button>
+    <div class="middle g6 mt12 meta muted">
+     <svg class="i i16 accent"><use href="#check"/></svg>
+     İlk 10 dakika ücretsiz · Hesap gerekmez
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</figure>
+
+<!-- 02 PICK AN INSTRUMENT -->
+<figure>
+<figcaption><span>02</span> Enstrüman seçimi</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Geri"><svg class="i dir"><use href="#back"/></svg></button>
+   <svg class="brand brand-sm"><use href="#brand"/></svg>
+  </div>
+  <h1 class="mt12">Ne çalmak<br>istiyorsun?</h1>
+  <p class="small muted mt8">Bu altı enstrümanda dersler hazır.</p>
+  <div class="grid2 mt20">
+   <button class="card pick">
+    <div class="plate telli"><svg class="art"><use href="#guitar"/></svg></div>
+    <div class="pick-name">Gitar<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+   <button class="card pick">
+    <div class="plate telli"><svg class="art"><use href="#saz"/></svg></div>
+    <div class="pick-name">Bağlama<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+   <button class="card pick">
+    <div class="plate klavye"><svg class="art"><use href="#piano"/></svg></div>
+    <div class="pick-name">Piyano<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+   <button class="card pick">
+    <div class="plate yayli"><svg class="art"><use href="#violin"/></svg></div>
+    <div class="pick-name">Keman<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+   <button class="card pick">
+    <div class="plate telli"><svg class="art"><use href="#ukulele"/></svg></div>
+    <div class="pick-name">Ukulele<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+   <button class="card pick">
+    <div class="plate telli"><svg class="art"><use href="#bass"/></svg></div>
+    <div class="pick-name">Bas gitar<svg class="i i18 dir"><use href="#next"/></svg></div>
+   </button>
+  </div>
+  <button class="quiz-call wide mt16">
+   <span class="round"><svg class="i"><use href="#compass"/></svg></span>
+   <div class="grow"><h3>Bana uygun olanı bul</h3><small>6 soru · Yaklaşık 1 dakika</small></div>
+   <svg class="i i20 dir"><use href="#right"/></svg>
+  </button>
+  <button class="text-btn wide mt8">
+   <svg class="i i20"><use href="#globe"/></svg>Dünyanın 130 enstrümanına bak
+  </button>
+ </div>
+</section>
+</figure>
+
+<!-- 03 QUIZ -->
+<figure>
+<figcaption><span>03</span> Enstrüman testi · Soru 3/6</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Geri"><svg class="i dir"><use href="#back"/></svg></button>
+   <span class="top-title">Enstrümanını bul</span>
+   <button class="icon-btn end" aria-label="Kapat"><svg class="i"><use href="#x"/></svg></button>
+  </div>
+  <div class="between mt12">
+   <div class="steps grow" aria-label="6 sorudan 3. soru">
+    <i class="done"></i><i class="done"></i><i class="here"></i><i></i><i></i><i></i>
+   </div>
+   <b class="label num accent">3 / 6</b>
+  </div>
+  <h1 class="display mt28">Ellerinle ne yapmayı seversin?</h1>
+  <p class="small muted mt8">En çok hoşuna gideni seç.</p>
+  <div class="col mt20" role="radiogroup" aria-label="Çalma biçimi">
+   <button class="card answer chosen telli" role="radio" aria-checked="true">
+    <span class="square"><svg class="i i28"><use href="#plucked"/></svg></span>
+    <b>Tellere dokunmak</b>
+    <span class="radio"><svg class="i i16"><use href="#check"/></svg></span>
+   </button>
+   <button class="card answer yayli" role="radio" aria-checked="false">
+    <span class="square"><svg class="i i28"><use href="#bowed"/></svg></span>
+    <b>Yay çekmek</b><span class="radio"></span>
+   </button>
+   <button class="card answer klavye" role="radio" aria-checked="false">
+    <span class="square"><svg class="i i28"><use href="#keys"/></svg></span>
+    <b>Tuşlara basmak</b><span class="radio"></span>
+   </button>
+   <button class="card answer tahta" role="radio" aria-checked="false">
+    <span class="square"><svg class="i i28"><use href="#wind"/></svg></span>
+    <b>Üflemek</b><span class="radio"></span>
+   </button>
+   <button class="card answer davul" role="radio" aria-checked="false">
+    <span class="square"><svg class="i i28"><use href="#drum"/></svg></span>
+    <b>Vurmak</b><span class="radio"></span>
+   </button>
+  </div>
+ </div>
+ <div class="bottom">
+  <button class="btn wide">Devam et<svg class="i i20 dir"><use href="#right"/></svg></button>
+ </div>
+</section>
+</figure>
+
+<!-- 04 RESULTS -->
+<figure>
+<figcaption><span>04</span> Test sonucu</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Geri"><svg class="i dir"><use href="#back"/></svg></button>
+   <button class="text-btn">Tekrar çöz</button>
+  </div>
+  <p class="over accent mt8">CEVAPLARINA GÖRE</p>
+  <h1 class="mt6">Sana en uygun<br>üç enstrüman</h1>
+  <div class="card top-match mt20">
+   <div class="plate telli">
+    <span class="badge dark match-rank">İlk önerimiz</span>
+    <svg class="art"><use href="#ukulele"/></svg>
+   </div>
+   <div class="pad">
+    <div class="between"><h2>Ukulele</h2><span class="badge full">Tam okul · 6 ders</span></div>
+    <p class="small muted mt6">Dört teliyle ilk akorlarını öğrenmek kolay. Üstelik yanında taşıyabilirsin.</p>
+    <div class="row wrap g6 mt12">
+     <span class="badge full">Taşınabilir</span>
+     <span class="badge full">Düşük bütçe</span>
+     <span class="badge full">Eşlik</span>
+    </div>
+    <button class="btn wide mt16">Bununla başla<svg class="i i20 dir"><use href="#right"/></svg></button>
+   </div>
+  </div>
+  <h3 class="mt20 mb12">Diğer iki önerimiz</h3>
+  <button class="card match">
+   <div class="plate telli"><svg class="art"><use href="#guitar"/></svg></div>
+   <div class="grow"><h3>Gitar</h3><div class="row g4 wrap mt6"><span class="badge">Şarkılara eşlik</span><span class="badge">Telli</span></div></div>
+   <svg class="i i18 dir"><use href="#next"/></svg>
+  </button>
+  <button class="card match mt12">
+   <div class="plate telli"><svg class="art"><use href="#saz"/></svg></div>
+   <div class="grow"><h3>Bağlama</h3><div class="row g4 wrap mt6"><span class="badge">Halk müziği</span><span class="badge">Telli</span></div></div>
+   <svg class="i i18 dir"><use href="#next"/></svg>
+  </button>
+ </div>
+</section>
+</figure>
+
+<!-- 05 PRACTICE -->
+<figure>
+<figcaption><span>05</span> Çalış · Açık görünüm</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page practice">
+  <div class="between greeting">
+   <h1>Merhaba!</h1>
+   <button class="switcher"><svg class="i i20"><use href="#plucked"/></svg>Gitar<svg class="i i16"><use href="#down"/></svg></button>
+  </div>
+  <div class="poster mt12">
+   <svg class="poster-art"><use href="#guitar"/></svg>
+   <div class="over">KALDIĞIN YERDEN DEVAM</div>
+   <div class="label mt10" style="color:#E1F686">Gitar · Ders 3</div>
+   <h2 class="post-title mt4">La minör ve<br>ilk geçiş</h2>
+   <div class="row g8 mt10"><div class="progress grow"><i style="width:50%"></i></div><span class="meta num">Adım 2/4</span></div>
+   <button class="btn lime wide"><span>Derse devam et</span><svg class="i i20"><use href="#play"/></svg></button>
+  </div>
+  <button class="teacher mt12">
+   <span class="round"><svg class="brand brand-sm"><use href="#brand-inverse"/></svg></span>
+   <div class="grow"><h3>Canlı hocayla çalış</h3><small>42 dk kaldı · Hoca planı</small></div>
+   <svg class="i i20 dir"><use href="#right"/></svg>
+  </button>
+  <div class="card habit mt12">
+   <div class="row g8">
+    <svg class="habit-ring" viewBox="0 0 44 44" aria-label="Günlük hedefin yüzde 80'i">
+     <circle class="base" cx="22" cy="22" r="17" fill="none" stroke-width="4"/>
+     <circle class="value" cx="22" cy="22" r="17" fill="none" stroke-width="4" stroke-dasharray="85.45 106.8" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+     <path d="m17 22 3 3 7-7" fill="none" stroke="var(--vurgu)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><b class="num">8 / 10 dk</b><small>Günlük hedef</small></div>
+   </div>
+   <div class="row g8">
+    <span class="round sun"><svg class="i i20"><use href="#sun"/></svg></span>
+    <div><b>4 gün</b><small>Üst üste</small></div>
+   </div>
+  </div>
+  <div class="section-title mt16"><h2>Sıradaki dersler</h2><button class="text-btn">Tümü · 6</button></div>
+  <div class="card path mt8">
+   <button class="list-row"><span class="number">4</span><span class="row-text">Do (C) ve Sol (G) majör</span><span class="meta muted">10 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">5</span><span class="row-text">İlk ritim kalıbın</span><span class="meta muted">8 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">6</span><span class="row-text">Akorlarla serbest çal</span><span class="meta muted">12 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+  </div>
+  <div class="grid2 tools-short mt12">
+   <button><svg class="i i20"><use href="#fork"/></svg>Akort</button>
+   <button><svg class="i i20"><use href="#metro"/></svg>Metronom</button>
+  </div>
+ </div>
+ <nav class="tabs" aria-label="Ana menü">
+  <button aria-current="page"><span><svg class="i"><use href="#practice"/></svg></span>Çalış</button>
+  <button><span><svg class="i"><use href="#compass"/></svg></span>Keşfet</button>
+  <button><span><svg class="i"><use href="#fork"/></svg></span>Araçlar</button>
+  <button><span><svg class="i"><use href="#person"/></svg></span>Hesap</button>
+ </nav>
+</section>
+</figure>
+
+<!-- 06 EXPLORE: all shelves are inside this scrolling frame -->
+<figure>
+<figcaption><span>06</span> Keşfet · Aşağı ve yana kaydır</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="between">
+   <h1>Keşfet</h1>
+   <span class="badge full"><svg class="i i16"><use href="#globe"/></svg>130 enstrüman</span>
+  </div>
+  <label class="search mt16">
+   <svg class="i i20"><use href="#search"/></svg>
+   <input type="search" placeholder="130 enstrüman içinde ara" aria-label="Enstrüman ara">
+  </label>
+  <button class="quiz-call wide mt12">
+   <span class="round"><svg class="i"><use href="#compass"/></svg></span>
+   <div class="grow"><h3>Sana uygun enstrümanı bul</h3><small>6 soru · 1 dakika</small></div>
+   <svg class="i i20 dir"><use href="#right"/></svg>
+  </button>
+  <div class="rail tight mt12">
+   <button class="chip"><svg class="i i16"><use href="#book"/></svg>Tam okul</button>
+   <button class="chip">Kolay başlangıç</button>
+   <button class="chip">Uygun bütçe</button>
+   <button class="chip">Sessiz çalışma</button>
+   <button class="chip"><svg class="i i16"><use href="#rise"/></svg>Yükselen</button>
+  </div>
+  <div class="section-title mt20">
+   <h2>Hocayla baştan sona</h2><button class="text-btn">6 okul<svg class="i i16 dir"><use href="#next"/></svg></button>
+  </div>
+  <div class="rail mt12">
+   <button class="card catalogue">
+    <div class="plate telli"><svg class="art"><use href="#guitar"/></svg></div>
+    <div class="description">
+     <div class="between"><h3>Gitar</h3><svg class="i i16 accent" aria-label="Akorları algılar"><use href="#mic"/></svg></div>
+     <div class="meta muted mt4">İspanya · Telli</div>
+     <div class="row between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Orta</span></div>
+    </div>
+   </button>
+   <button class="card catalogue">
+    <div class="plate telli"><svg class="art"><use href="#saz"/></svg></div>
+    <div class="description">
+     <div class="between"><h3>Bağlama</h3><svg class="i i16 accent" aria-label="Tek notaları algılar"><use href="#mic"/></svg></div>
+     <div class="meta muted mt4">Türkiye · Telli</div>
+     <div class="between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Orta</span></div>
+    </div>
+   </button>
+   <button class="card catalogue">
+    <div class="plate klavye"><svg class="art"><use href="#piano"/></svg></div>
+    <div class="description"><div class="between"><h3>Piyano</h3><svg class="i i16 accent"><use href="#mic"/></svg></div><div class="meta muted mt4">İtalya · Klavyeli</div><div class="between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Kolay</span></div></div>
+   </button>
+   <button class="card catalogue">
+    <div class="plate yayli"><svg class="art"><use href="#violin"/></svg></div>
+    <div class="description"><div class="between"><h3>Keman</h3><svg class="i i16 accent"><use href="#mic"/></svg></div><div class="meta muted mt4">İtalya · Yaylı</div><div class="between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Zor</span></div></div>
+   </button>
+   <button class="card catalogue">
+    <div class="plate telli"><svg class="art"><use href="#ukulele"/></svg></div>
+    <div class="description"><div class="between"><h3>Ukulele</h3><svg class="i i16 accent"><use href="#mic"/></svg></div><div class="meta muted mt4">Hawaii · Telli</div><div class="between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Kolay</span></div></div>
+   </button>
+   <button class="card catalogue">
+    <div class="plate telli"><svg class="art"><use href="#bass"/></svg></div>
+    <div class="description"><div class="between"><h3>Bas gitar</h3><svg class="i i16 accent"><use href="#mic"/></svg></div><div class="meta muted mt4">ABD · Telli</div><div class="between g4 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Orta</span></div></div>
+   </button>
+  </div>
+
+  <div class="section-title mt24"><h2>Dünyayı dolaş</h2><span class="meta muted">11 bölge</span></div>
+  <div class="rail mt12">
+   <button class="region telli"><svg class="i i28"><use href="#plucked"/></svg><h3>Anadolu ve Kafkasya</h3></button>
+   <button class="region yayli"><svg class="i i28"><use href="#plucked"/></svg><h3>Arap dünyası ve Kuzey Afrika</h3></button>
+   <button class="region tahta"><svg class="i i28"><use href="#bowed"/></svg><h3>İran ve Orta Asya</h3></button>
+   <button class="region davul"><svg class="i i28"><use href="#drum"/></svg><h3>Güney Asya</h3></button>
+   <button class="region kamis"><svg class="i i28"><use href="#plucked"/></svg><h3>Çin</h3></button>
+   <button class="region ses"><svg class="i i28"><use href="#wind"/></svg><h3>Japonya ve Kore</h3></button>
+   <button class="region bakir"><svg class="i i28"><use href="#melodic"/></svg><h3>Güneydoğu Asya</h3></button>
+   <button class="region klavye"><svg class="i i28"><use href="#keys"/></svg><h3>Avrupa</h3></button>
+   <button class="region davul"><svg class="i i28"><use href="#drum"/></svg><h3>Latin Amerika ve Karayipler</h3></button>
+   <button class="region tahta"><svg class="i i28"><use href="#melodic"/></svg><h3>Afrika</h3></button>
+   <button class="region ezgi"><svg class="i i28"><use href="#plucked"/></svg><h3>Kuzey Amerika ve Okyanusya</h3></button>
+  </div>
+
+  <div class="section-title mt24"><h2>Ailelerine göre</h2><span class="meta muted">9 aile</span></div>
+  <!-- Counts below illustrate layout, not a supplied catalogue audit. -->
+  <div class="grid2 mt12">
+   <button class="family-tile telli"><span class="square"><svg class="i"><use href="#plucked"/></svg></span><div><b>Telliler</b><small>32 enstrüman</small></div></button>
+   <button class="family-tile yayli"><span class="square"><svg class="i"><use href="#bowed"/></svg></span><div><b>Yaylılar</b><small>12 enstrüman</small></div></button>
+   <button class="family-tile klavye"><span class="square"><svg class="i"><use href="#keys"/></svg></span><div><b>Klavyeliler</b><small>7 enstrüman</small></div></button>
+   <button class="family-tile kamis"><span class="square"><svg class="i"><use href="#reed"/></svg></span><div><b>Serbest kamışlılar</b><small>6 enstrüman</small></div></button>
+   <button class="family-tile tahta"><span class="square"><svg class="i"><use href="#wind"/></svg></span><div><b>Üflemeli tahtalar ve flütler</b><small>25 enstrüman</small></div></button>
+   <button class="family-tile bakir"><span class="square"><svg class="i"><use href="#horn"/></svg></span><div><b>Üflemeli bakırlar</b><small>9 enstrüman</small></div></button>
+   <button class="family-tile davul"><span class="square"><svg class="i"><use href="#drum"/></svg></span><div><b>Davullar ve vurmalılar</b><small>23 enstrüman</small></div></button>
+   <button class="family-tile ezgi"><span class="square"><svg class="i"><use href="#melodic"/></svg></span><div><b>Ezgili vurmalılar</b><small>15 enstrüman</small></div></button>
+   <button class="family-tile ses"><span class="square"><svg class="i"><use href="#voice"/></svg></span><div><b>Ses</b><small>1 enstrüman</small></div></button>
+  </div>
+
+  <div class="section-title mt24"><h2>Yükselenler</h2><svg class="i accent"><use href="#rise"/></svg></div>
+  <div class="rail mt12">
+   <button class="region ezgi"><svg class="i i32"><use href="#melodic"/></svg><h3>Handpan</h3></button>
+   <button class="region tahta"><svg class="i i32"><use href="#wind"/></svg><h3>Ocarina</h3></button>
+   <button class="region yayli"><svg class="i i32"><use href="#bowed"/></svg><h3>Erhu</h3></button>
+   <button class="region telli"><svg class="i i32"><use href="#plucked"/></svg><h3>Bas gitar</h3></button>
+   <button class="region ezgi"><svg class="i i32"><use href="#melodic"/></svg><h3>Kalimba</h3></button>
+   <button class="region davul"><svg class="i i32"><use href="#drum"/></svg><h3>Tabla</h3></button>
+   <button class="region telli"><svg class="i i32"><use href="#plucked"/></svg><h3>Guzheng</h3></button>
+   <button class="region davul"><svg class="i i32"><use href="#drum"/></svg><h3>Djembe</h3></button>
+   <button class="region telli"><svg class="i i32"><use href="#plucked"/></svg><h3>Sitar</h3></button>
+  </div>
+
+  <h2 class="mt24">Hedefine göre</h2>
+  <div class="grid2 mt12">
+   <button class="goal"><svg class="i"><use href="#note"/></svg>Şarkılara eşlik</button>
+   <button class="goal"><svg class="i"><use href="#mic"/></svg>Grup ve sahne</button>
+   <button class="goal"><svg class="i"><use href="#bowed"/></svg>Klasik müzik</button>
+   <button class="goal"><svg class="i"><use href="#plucked"/></svg>Halk ve gelenek</button>
+   <button class="goal"><svg class="i"><use href="#horn"/></svg>Caz ve doğaçlama</button>
+   <button class="goal"><svg class="i"><use href="#heart"/></svg>Rahatlamak için</button>
+   <button class="goal"><svg class="i"><use href="#drum"/></svg>Ritim tutmak</button>
+  </div>
+
+  <div class="section-title mt24"><h2>Tüm enstrümanlar</h2><span class="meta muted">130</span></div>
+  <div class="between mt8">
+   <button class="chip"><svg class="i i18"><use href="#filter"/></svg>Filtrele</button>
+   <button class="text-btn"><svg class="i i18"><use href="#sort"/></svg>A–Z</button>
+  </div>
+  <div class="card mt12">
+   <button class="list-row"><svg class="i accent"><use href="#reed"/></svg><span class="row-text">Akordeon<small>Avrupa · Serbest kamışlı</small></span><span class="badge soon">Yakında</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#melodic"/></svg><span class="row-text">Angklung<small>Endonezya · Ezgili vurmalı</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#plucked"/></svg><span class="row-text">Arp<small>Avrupa · Telli</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#plucked"/></svg><span class="row-text">Bağlama<small>Türkiye · Telli</small></span><span class="badge full">Tam okul</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#melodic"/></svg><span class="row-text">Balafon<small>Batı Afrika · Ezgili vurmalı</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#reed"/></svg><span class="row-text">Bandoneon<small>Latin Amerika · Serbest kamışlı</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#plucked"/></svg><span class="row-text">Banjo<small>Kuzey Amerika · Telli</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#wind"/></svg><span class="row-text">Bansuri<small>Hindistan · Üflemeli tahta</small></span><span class="badge">Tanış</span></button>
+   <button class="list-row"><svg class="i accent"><use href="#plucked"/></svg><span class="row-text">Bas gitar<small>ABD · Telli</small></span><span class="badge full">Tam okul</span></button>
+  </div>
+ </div>
+ <nav class="tabs" aria-label="Ana menü">
+  <button><span><svg class="i"><use href="#practice"/></svg></span>Çalış</button>
+  <button aria-current="page"><span><svg class="i"><use href="#compass"/></svg></span>Keşfet</button>
+  <button><span><svg class="i"><use href="#fork"/></svg></span>Araçlar</button>
+  <button><span><svg class="i"><use href="#person"/></svg></span>Hesap</button>
+ </nav>
+</section>
+</figure>
+
+<!-- 07 COLLECTION -->
+<figure>
+<figcaption><span>07</span> Koleksiyon · Anadolu ve Kafkasya</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Keşfet'e dön"><svg class="i dir"><use href="#back"/></svg></button>
+   <span class="top-title">Dünyayı dolaş</span>
+   <button class="icon-btn end" aria-label="Ara"><svg class="i"><use href="#search"/></svg></button>
+  </div>
+  <div class="region-hero mt12">
+   <svg class="art"><use href="#saz"/></svg>
+   <div class="over mb8">BÖLGE · 01 / 11</div>
+   <h1>Anadolu ve<br>Kafkasya</h1>
+   <p>Bağlamanın tellerinden neyin nefesine.</p>
+  </div>
+  <div class="rail tight mt16">
+   <button class="chip on">Anadolu ve Kafkasya<svg class="i i16"><use href="#x"/></svg></button>
+   <button class="chip"><svg class="i i18"><use href="#filter"/></svg>Filtrele</button>
+  </div>
+  <div class="between mt8">
+   <span class="label muted">Enstrümanlar</span>
+   <button class="text-btn"><svg class="i i18"><use href="#sort"/></svg>Önerilen</button>
+  </div>
+  <div class="col mt4">
+   <button class="card instrument-row">
+    <div class="plate mini telli"><svg class="art"><use href="#saz"/></svg></div>
+    <div class="details"><div class="between"><h3>Bağlama</h3><svg class="i i16"><use href="#mic"/></svg></div>
+     <div class="meta muted mt4">Türkiye · Telli</div>
+     <div class="row g8 mt8"><span class="badge full">Tam okul · 6 ders</span><span class="meta muted">Orta</span></div>
+    </div><svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini tahta"><span class="initial">N</span><svg class="i family-icon"><use href="#wind"/></svg></div>
+    <div class="details"><div class="between"><h3>Ney</h3><svg class="i i16"><use href="#mic"/></svg></div>
+     <div class="meta muted mt4">Türkiye · Üflemeli tahta</div>
+     <div class="row g8 mt8"><span class="badge">Tanış</span><span class="meta muted">Zor</span></div>
+    </div><svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini davul"><span class="initial">D</span><svg class="i family-icon"><use href="#drum"/></svg></div>
+    <div class="details"><div class="between"><h3>Darbuka</h3><svg class="i i16"><use href="#mic"/></svg></div>
+     <div class="meta muted mt4">Türkiye · Vurmalı</div>
+     <div class="row g6 mt8"><span class="badge soon">Başlangıç · yakında</span><span class="meta muted">Kolay</span></div>
+    </div><svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini telli"><span class="initial">K</span><svg class="i family-icon"><use href="#plucked"/></svg></div>
+    <div class="details"><h3>Kanun</h3><div class="meta muted mt4">Türkiye · Telli</div>
+     <div class="row g8 mt8"><span class="badge">Tanış</span><span class="meta muted">Zor</span></div>
+    </div><svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini tahta"><span class="initial">K</span><svg class="i family-icon"><use href="#wind"/></svg></div>
+    <div class="details"><h3>Kaval</h3><div class="meta muted mt4">Anadolu · Üflemeli tahta</div><div class="row g8 mt8"><span class="badge">Tanış</span><span class="meta muted">Orta</span></div></div>
+    <svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini tahta"><span class="initial">D</span><svg class="i family-icon"><use href="#wind"/></svg></div>
+    <div class="details"><h3>Duduk</h3><div class="meta muted mt4">Ermenistan · Üflemeli tahta</div><div class="row g8 mt8"><span class="badge">Tanış</span><span class="meta muted">Zor</span></div></div>
+    <svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="card instrument-row">
+    <div class="plate mini yayli"><span class="initial">K</span><svg class="i family-icon"><use href="#bowed"/></svg></div>
+    <div class="details"><h3>Kemençe</h3><div class="meta muted mt4">Karadeniz · Yaylı</div><div class="row g8 mt8"><span class="badge">Tanış</span><span class="meta muted">Zor</span></div></div>
+    <svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+  </div>
+ </div>
+</section>
+</figure>
+
+<!-- 08 INSTRUMENT -->
+<figure>
+<figcaption><span>08</span> Enstrüman · Bağlama</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Geri"><svg class="i dir"><use href="#back"/></svg></button>
+   <span class="top-title">Anadolu ve Kafkasya</span>
+   <button class="icon-btn end accent" aria-label="Akort et"><svg class="i"><use href="#fork"/></svg></button>
+  </div>
+  <div class="plate instrument-hero telli mt10">
+   <span class="badge dark">Tam okul · 6 ders</span>
+   <svg class="art"><use href="#saz"/></svg>
+  </div>
+  <div class="between mt16">
+   <h1>Bağlama</h1>
+   <span class="badge full"><svg class="i i16"><use href="#mic"/></svg>Tek nota</span>
+  </div>
+  <div class="label muted mt4">Türkiye · Telli · Makam</div>
+  <p class="small mt12">Anadolu türkülerinin uzun saplı sazı. Tezeneyle ya da parmaklarınla çalabilir, ince koma perdelerini keşfedebilirsin.</p>
+  <h2 class="mt20">Akort düzenleri</h2>
+  <div class="card mt10">
+   <button class="tuning-row">
+    <svg class="i accent"><use href="#fork"/></svg>
+    <div class="grow"><b class="small">Bağlama düzeni</b><small>Alt La · Orta Re · Üst Mi</small></div>
+    <svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+   <button class="tuning-row">
+    <svg class="i accent"><use href="#fork"/></svg>
+    <div class="grow"><b class="small">Bozuk düzen</b><small>Alt La · Orta Re · Üst Sol</small></div>
+    <svg class="i i18 dir muted"><use href="#next"/></svg>
+   </button>
+  </div>
+  <div class="section-title mt20"><h2>Dersler · Çırak</h2><span class="label accent num">1 / 6</span></div>
+  <div class="progress mt10"><i style="width:16.6667%"></i></div>
+  <div class="card mt12">
+   <button class="list-row"><span class="number done"><svg class="i i16"><use href="#check"/></svg></span><span class="row-text">Bağlamanı tanı<small>Tamamlandı · 8 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row" style="background:var(--vurgu-zemin)"><span class="number current">2</span><span class="row-text">İlk akort ve boş teller<small>Devam et · 10 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">3</span><span class="row-text">Tezeneyi kullan<small>8 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">4</span><span class="row-text">İlk perdeler<small>10 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">5</span><span class="row-text">Ritmi takip et<small>8 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">6</span><span class="row-text">Serbest çal<small>12 dk</small></span><svg class="i go dir"><use href="#next"/></svg></button>
+  </div>
+ </div>
+ <div class="bottom line">
+  <button class="btn wide"><svg class="brand brand-sm"><use href="#brand-inverse"/></svg>Canlı hocayla başla</button>
+ </div>
+</section>
+</figure>
+
+<!-- 09 LESSON STEP -->
+<figure>
+<figcaption><span>09</span> Ders · Akor dinleme</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <button class="icon-btn start" aria-label="Derslere dön"><svg class="i dir"><use href="#back"/></svg></button>
+   <span class="top-title">Gitar · Ders 2</span>
+   <button class="icon-btn end" aria-label="Yardım"><svg class="i"><use href="#help"/></svg></button>
+  </div>
+  <div class="between mt12">
+   <div class="steps grow"><i class="done"></i><i class="done"></i><i class="here"></i><i></i><i></i></div>
+   <span class="label accent num">3 / 5</span>
+  </div>
+  <div class="over accent mt20">AKOR</div>
+  <h1 class="mt6" style="font-size:31px;line-height:34px">İlk akor:<br>Mi minör (Em)</h1>
+  <p class="small muted mt8">2. ve 3. parmaklarını ikinci perdeye yerleştir. Altı teli de yavaşça çal.</p>
+  <div class="card chord-card mt16">
+   <div class="between">
+    <h2>Em</h2>
+    <button class="text-btn" style="min-height:44px;margin-block:-8px"><svg class="i i18"><use href="#sound"/></svg>Örneği dinle</button>
+   </div>
+   <svg class="chord" viewBox="0 0 288 208" role="img" aria-label="Mi minör: altıncı tel açık, beşinci tel ikinci perde ikinci parmak, dördüncü tel ikinci perde üçüncü parmak; üçüncü, ikinci ve birinci teller açık.">
+    <g class="open">
+     <circle cx="34" cy="18" r="5"/><circle cx="166" cy="18" r="5"/><circle cx="210" cy="18" r="5"/><circle cx="254" cy="18" r="5"/>
+    </g>
+    <path class="neck" d="M34 73H254M34 111H254M34 149H254M34 187H254" fill="none" stroke-width="1.5"/>
+    <path class="nut" d="M34 35H254" fill="none" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="var(--murekkep)">
+     <path d="M34 35v152" stroke-width="3.2"/>
+     <path d="M78 35v152" stroke-width="2.6"/>
+     <path d="M122 35v152" stroke-width="2.3"/>
+     <path d="M166 35v152" stroke-width="2"/>
+     <path d="M210 35v152" stroke-width="1.7"/>
+     <path d="M254 35v152" stroke-width="1.5"/>
+    </g>
+    <circle class="dot" cx="78" cy="92" r="16"/>
+    <circle class="dot" cx="122" cy="92" r="16"/>
+    <text class="finger" x="78" y="98">2</text><text class="finger" x="122" y="98">3</text>
+    <text x="12" y="58">1</text><text x="12" y="96">2</text><text x="12" y="134">3</text><text x="12" y="172">4</text>
+    <text x="34" y="203">6</text><text x="78" y="203">5</text><text x="122" y="203">4</text>
+    <text x="166" y="203">3</text><text x="210" y="203">2</text><text x="254" y="203">1</text>
+   </svg>
+   <div class="strings mt6" aria-label="Altıncı tel henüz algılanmadı, üçüncü tel boğuk, diğer dört tel temiz">
+    <span>6 —</span><span class="ok">5 ✓</span><span class="ok">4 ✓</span><span class="bad">3 !</span><span class="ok">2 ✓</span><span class="ok">1 ✓</span>
+   </div>
+  </div>
+  <div class="pair accent label mt16"><svg class="i i18"><use href="#mic"/></svg>Telefonun dinliyor</div>
+  <div class="feedback mt8" aria-live="polite">
+   <h4>5 telden 4'ü temiz. 3. tel boğuk.</h4>
+   <p class="small mt4">Yüzük parmağını biraz dikleştir ve tekrar çal.</p>
+  </div>
+ </div>
+ <div class="bottom">
+  <button class="btn wide soft"><svg class="i i20"><use href="#practice"/></svg>Canlı hocaya sor</button>
+  <button class="text-btn wide mt4">Bu adımı geç</button>
+ </div>
+</section>
+</figure>
+
+<!-- 10 LIVE TEACHER -->
+<figure>
+<figcaption><span>10</span> Canlı hoca · Kamera</figcaption>
+<section class="phone live">
+ <svg class="camera-art" viewBox="0 0 390 844" aria-hidden="true">
+  <defs>
+   <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1">
+    <stop stop-color="#B8C7C5"/><stop offset="1" stop-color="#E3DCD0"/>
+   </linearGradient>
+  </defs>
+  <rect width="390" height="844" fill="url(#wall)"/>
+  <path d="M0 0h92v490H0z" fill="#C9D4D2"/>
+  <path d="M29 0v489M61 0v489" stroke="#9EB3AE" stroke-width="3" opacity=".6"/>
+  <path d="M316 0h74v530h-74z" fill="#D6D5C8"/>
+  <path d="M335 0v530m32-530v530" stroke="#B6BCB1" stroke-width="3"/>
+  <rect x="0" y="452" width="390" height="392" fill="#96AAA2"/>
+  <path d="M85 426Q95 311 191 311Q290 311 314 425L337 690H54Z" fill="#648A80"/>
+  <path d="M167 282h60v67q-30 16-60 0z" fill="#A5B5AE"/>
+  <ellipse cx="195" cy="232" rx="69" ry="90" fill="#AABAB4"/>
+  <path d="M125 240Q104 141 190 131Q269 131 266 226L252 192Q185 210 146 173Z" fill="#61796F"/>
+  <path d="M104 396Q57 427 41 501L56 600H129L126 465Z" fill="#A5B6AF"/>
+  <path d="M273 391Q338 406 353 493L330 559H261Z" fill="#A5B6AF"/>
+  <ellipse cx="127" cy="561" rx="129" ry="115" fill="#A98D6E"/>
+  <ellipse cx="160" cy="549" rx="39" ry="39" fill="#47615A"/>
+  <path d="M144 536 385 380 399 407 171 569Z" fill="#675C47"/>
+  <path d="M157 539 385 388M161 544 388 393M165 550 392 398" stroke="#DFDBC3" stroke-width="2"/>
+  <path d="M274 432q22-25 46-5t-6 41l-31 6q-34-6-9-42M65 483q18-10 36 3l34 29q15 24-8 30l-52-18q-31-17-10-44" fill="#B9C7BD"/>
+ </svg>
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="between">
+   <div class="live-pill"><span class="signal"></span>Seni dinliyorum</div>
+   <div class="live-pill num"><svg class="i i18"><use href="#clock"/></svg>42 dk kaldı</div>
+  </div>
+  <div class="frame-guide" aria-hidden="true"></div>
+  <div class="caption">
+   <div class="pair over"><svg class="brand brand-sm"><use href="#brand-inverse"/></svg>CANLI HOCA · YAPAY ZEKÂ</div>
+   <p class="mt8">Çok iyi! Şimdi omzunu biraz rahat bırak. Aynı akoru dört vuruş boyunca çalalım.</p>
+  </div>
+  <div class="turn between mt12">
+   <div class="label">Sıra sende:<br>4 vuruş say</div>
+   <div class="beats" aria-label="Dört vuruş"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+  </div>
+  <button class="btn end-call wide mt16"><svg class="i"><use href="#end"/></svg>Görüşmeyi bitir</button>
+ </div>
+</section>
+</figure>
+
+<!-- 11 TUNER -->
+<figure>
+<figcaption><span>11</span> Araçlar · Akort</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="between">
+   <h1>Araçlar</h1>
+   <span class="badge full"><svg class="i i16"><use href="#mic"/></svg>Dinliyor</span>
+  </div>
+  <div class="segment mt16" role="tablist" aria-label="Araç seç">
+   <button class="on" role="tab" aria-selected="true"><svg class="i i20"><use href="#fork"/></svg>Akort</button>
+   <button role="tab" aria-selected="false"><svg class="i i20"><use href="#metro"/></svg>Metronom</button>
+  </div>
+  <div class="between mt16">
+   <button class="chip"><svg class="i i18"><use href="#plucked"/></svg>Gitar<svg class="i i16"><use href="#down"/></svg></button>
+   <button class="chip">Standart akort<svg class="i i16"><use href="#down"/></svg></button>
+  </div>
+  <div class="card tuner-display mt16">
+   <div class="over muted">5. TEL · LA</div>
+   <div class="note num mt4">La<sub>2</sub></div>
+   <div class="middle mt4 g8">
+    <span class="badge soon num" style="font-size:16px;min-height:32px;padding-inline:13px">+12 cent</span>
+    <span class="meta muted num">110,8 Hz</span>
+   </div>
+   <svg class="meter mt8" viewBox="0 0 320 103" role="img" aria-label="Artı 12 cent, biraz tiz">
+    <rect x="145" y="21" width="30" height="50" rx="7" fill="var(--basari-zemin)"/>
+    <path d="M16 54H304" stroke="var(--kontrol-cizgi)" stroke-width="1.5"/>
+    <g class="ticks" fill="none" stroke-linecap="round">
+     <path d="M16 32v37M88 32v37M232 32v37M304 32v37" stroke-width="2"/>
+     <path d="M30.4 40v23M44.8 40v23M59.2 40v23M73.6 40v23M102.4 40v23M116.8 40v23M131.2 40v23M145.6 40v23M174.4 40v23M188.8 40v23M203.2 40v23M217.6 40v23M246.4 40v23M260.8 40v23M275.2 40v23M289.6 40v23" stroke-width="1.5"/>
+    </g>
+    <path class="centre" d="M160 23v47" stroke-width="3" stroke-linecap="round"/>
+    <g class="needle" transform="translate(194.56 0)">
+     <path d="M-7 13H7L0 23Z" stroke-linejoin="round"/>
+     <path d="M0 23v49" stroke-width="4" stroke-linecap="round"/>
+     <circle cy="54" r="5"/>
+    </g>
+    <text x="16" y="93">−50</text><text x="88" y="93">−25</text>
+    <text x="160" y="93">0</text><text x="232" y="93">+25</text><text x="304" y="93">+50</text>
+   </svg>
+   <div class="warn" style="border-radius:13px;padding:12px">
+    <b class="small">Biraz tiz. Teli hafifçe gevşet.</b>
+   </div>
+  </div>
+  <div class="between mt16 mb8">
+   <h3>Tel seç</h3>
+   <span class="meta muted">Kalından inceye</span>
+  </div>
+  <div class="string-picker">
+   <button><b>Mi2</b><small>6. tel</small></button>
+   <button class="on" aria-pressed="true"><b>La2</b><small>5. tel</small></button>
+   <button><b>Re3</b><small>4. tel</small></button>
+   <button><b>Sol3</b><small>3. tel</small></button>
+   <button><b>Si3</b><small>2. tel</small></button>
+   <button><b>Mi4</b><small>1. tel</small></button>
+  </div>
+  <button class="btn secondary wide mt16"><svg class="i i20"><use href="#sound"/></svg>Telin sesini dinle</button>
+ </div>
+ <nav class="tabs" aria-label="Ana menü">
+  <button><span><svg class="i"><use href="#practice"/></svg></span>Çalış</button>
+  <button><span><svg class="i"><use href="#compass"/></svg></span>Keşfet</button>
+  <button aria-current="page"><span><svg class="i"><use href="#fork"/></svg></span>Araçlar</button>
+  <button><span><svg class="i"><use href="#person"/></svg></span>Hesap</button>
+ </nav>
+</section>
+</figure>
+
+<!-- 12 PAYWALL -->
+<figure>
+<figcaption><span>12</span> Abonelik · Türkiye mağazası</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="top">
+   <div class="row g8"><svg class="brand"><use href="#brand"/></svg><b class="label accent">CANLI HOCA</b></div>
+   <button class="icon-btn end" aria-label="Kapat"><svg class="i"><use href="#x"/></svg></button>
+  </div>
+  <h1 class="mt8" style="font-size:32px;line-height:35px">Hocanla daha çok çalış</h1>
+  <p class="small muted mt8">Kendi dilinde konuş, anında geri bildirim al. Ücretsiz dersler ve araçlar her zaman senin.</p>
+  <div class="col mt16" style="gap:9px" role="radiogroup" aria-label="Abonelik planı">
+   <button class="card plan" role="radio" aria-checked="false">
+    <span class="radio"></span>
+    <div class="grow"><h3>Hoca · Aylık</h3><small>Her ay 45 canlı dk</small></div>
+    <div class="price"><span class="money">349,99 TL</span><small>/ ay</small></div>
+   </button>
+   <button class="card plan" role="radio" aria-checked="false">
+    <span class="radio"></span>
+    <div class="grow"><h3>Usta · Aylık</h3><small>Her ay 65 canlı dk</small></div>
+    <div class="price"><span class="money">499,99 TL</span><small>/ ay</small></div>
+   </button>
+   <button class="card plan chosen" role="radio" aria-checked="true">
+    <span class="radio"><svg class="i i16"><use href="#check"/></svg></span>
+    <div class="grow"><h3>Hoca · Yıllık</h3><small>Her ay 45 canlı dk</small><small class="saving">Yaklaşık %29 tasarruf</small></div>
+    <div class="price"><span class="money">2.999,99 TL</span><small>/ yıl</small></div>
+   </button>
+  </div>
+  <button class="btn wide mt12" style="font-size:15px">Yıllık abone ol · 2.999,99 TL</button>
+  <p class="legal mt12">Abonelik, iptal etmediğin sürece aynı dönem için otomatik yenilenir. Ücret mağaza hesabından alınır. Yenilemeyi mağaza ayarlarından istediğin zaman, sonraki dönemden en az 24 saat önce kapatabilirsin.</p>
+  <div class="divider mt16"></div>
+  <div class="between mt12">
+   <h3>Ek dakika paketleri</h3>
+   <span class="badge">Tek seferlik</span>
+  </div>
+  <p class="small muted mt4">Süresi dolmaz. Abonelik gerekmez.</p>
+  <div class="packs mt10">
+   <button aria-label="10 dakikalık paketin fiyatını gör">10 dakika<svg class="i i18 dir"><use href="#next"/></svg></button>
+   <button aria-label="30 dakikalık paketin fiyatını gör">30 dakika<svg class="i i18 dir"><use href="#next"/></svg></button>
+  </div>
+  <button class="text-btn wide mt8"><svg class="i i18"><use href="#restore"/></svg>Satın alımları geri yükle</button>
+  <div class="legal-links">
+   <a href="/tr/kullanim-kosullari">Kullanım Koşulları</a>
+   <a href="/tr/gizlilik">Gizlilik Politikası</a>
+  </div>
+  <p class="legal center">Derslere ücretsiz devam edebilirsin.</p>
+ </div>
+</section>
+</figure>
+
+<!-- 13 ACCOUNT -->
+<figure>
+<figcaption><span>13</span> Hesap · Plan ve tercihler</figcaption>
+<section class="phone">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page">
+  <div class="between">
+   <h1>Hesap</h1>
+   <svg class="brand"><use href="#brand"/></svg>
+  </div>
+  <div class="account-plan mt16">
+   <div class="between">
+    <div class="over">HOCA · AYLIK</div>
+    <svg class="brand brand-sm"><use href="#brand-inverse"/></svg>
+   </div>
+   <div class="minutes num mt4">42 dk kaldı</div>
+   <small>Aylık 45 dakikalık canlı hoca hakkın</small>
+   <div class="progress mt12"><i style="width:93.333%"></i></div>
+   <div class="between mt8">
+    <small class="num">3 dk kullanıldı</small>
+    <button class="text-btn">Planı yönet<svg class="i i16 dir"><use href="#next"/></svg></button>
+   </div>
+  </div>
+  <button class="card list-row mt12" style="min-height:68px">
+   <span class="square"><svg class="i"><use href="#clock"/></svg></span>
+   <span class="row-text">Ek dakikalar<small>0 dk · Süresi dolmaz</small></span>
+   <span class="label accent">Paket al</span>
+   <svg class="i i18 dir accent"><use href="#next"/></svg>
+  </button>
+  <div class="over muted mt20 mb8">TERCİHLER</div>
+  <div class="card setting">
+   <button class="list-row"><svg class="i"><use href="#globe"/></svg><span class="row-text">Dil</span><span class="small muted">Türkçe</span><svg class="i go dir" style="margin-inline-start:0"><use href="#next"/></svg></button>
+   <div class="list-row">
+    <svg class="i"><use href="#sun"/></svg>
+    <span class="row-text">Görünüm</span>
+    <div class="tiny-segment" role="group" aria-label="Görünüm">
+     <button class="on" aria-pressed="true">Açık</button><button aria-pressed="false">Koyu</button>
+    </div>
+   </div>
+  </div>
+  <div class="over muted mt20 mb8">YARDIM VE GİZLİLİK</div>
+  <div class="card setting">
+   <button class="list-row"><svg class="i"><use href="#shield"/></svg><span class="row-text">Gizlilik</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><svg class="i"><use href="#help"/></svg><span class="row-text">Destek</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><svg class="i"><use href="#doc"/></svg><span class="row-text">Yasal</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><svg class="i"><use href="#restore"/></svg><span class="row-text">Satın alımları geri yükle</span><svg class="i go dir"><use href="#next"/></svg></button>
+  </div>
+  <div class="center muted meta mt20">
+   <p>İlerlemen bu telefonda saklanır.</p>
+   <p class="mt4">Müzik Hocam · Sürüm 1.0.0</p>
+  </div>
+ </div>
+ <nav class="tabs" aria-label="Ana menü">
+  <button><span><svg class="i"><use href="#practice"/></svg></span>Çalış</button>
+  <button><span><svg class="i"><use href="#compass"/></svg></span>Keşfet</button>
+  <button><span><svg class="i"><use href="#fork"/></svg></span>Araçlar</button>
+  <button aria-current="page"><span><svg class="i"><use href="#person"/></svg></span>Hesap</button>
+ </nav>
+</section>
+</figure>
+
+<!-- 14 DARK PRACTICE — identical layout, explicit dark token scope -->
+<figure>
+<figcaption><span>14</span> Çalış · İsteğe bağlı koyu görünüm</figcaption>
+<section class="phone" data-gorunum="koyu">
+ <svg class="sys"><use href="#status"/></svg>
+ <div class="page practice">
+  <div class="between greeting">
+   <h1>Merhaba!</h1>
+   <button class="switcher"><svg class="i i20"><use href="#plucked"/></svg>Gitar<svg class="i i16"><use href="#down"/></svg></button>
+  </div>
+  <div class="poster mt12">
+   <svg class="poster-art"><use href="#guitar"/></svg>
+   <div class="over">KALDIĞIN YERDEN DEVAM</div>
+   <div class="label mt10" style="color:#E1F686">Gitar · Ders 3</div>
+   <h2 class="post-title mt4">La minör ve<br>ilk geçiş</h2>
+   <div class="row g8 mt10"><div class="progress grow"><i style="width:50%"></i></div><span class="meta num">Adım 2/4</span></div>
+   <button class="btn lime wide"><span>Derse devam et</span><svg class="i i20"><use href="#play"/></svg></button>
+  </div>
+  <button class="teacher mt12">
+   <span class="round"><svg class="brand brand-sm"><use href="#brand-inverse"/></svg></span>
+   <div class="grow"><h3>Canlı hocayla çalış</h3><small>42 dk kaldı · Hoca planı</small></div>
+   <svg class="i i20 dir"><use href="#right"/></svg>
+  </button>
+  <div class="card habit mt12">
+   <div class="row g8">
+    <svg class="habit-ring" viewBox="0 0 44 44" aria-label="Günlük hedefin yüzde 80'i">
+     <circle class="base" cx="22" cy="22" r="17" fill="none" stroke-width="4"/>
+     <circle class="value" cx="22" cy="22" r="17" fill="none" stroke-width="4" stroke-dasharray="85.45 106.8" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+     <path d="m17 22 3 3 7-7" fill="none" stroke="var(--vurgu)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><b class="num">8 / 10 dk</b><small>Günlük hedef</small></div>
+   </div>
+   <div class="row g8">
+    <span class="round sun"><svg class="i i20"><use href="#sun"/></svg></span>
+    <div><b>4 gün</b><small>Üst üste</small></div>
+   </div>
+  </div>
+  <div class="section-title mt16"><h2>Sıradaki dersler</h2><button class="text-btn">Tümü · 6</button></div>
+  <div class="card path mt8">
+   <button class="list-row"><span class="number">4</span><span class="row-text">Do (C) ve Sol (G) majör</span><span class="meta muted">10 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">5</span><span class="row-text">İlk ritim kalıbın</span><span class="meta muted">8 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+   <button class="list-row"><span class="number">6</span><span class="row-text">Akorlarla serbest çal</span><span class="meta muted">12 dk</span><svg class="i go dir"><use href="#next"/></svg></button>
+  </div>
+  <div class="grid2 tools-short mt12">
+   <button><svg class="i i20"><use href="#fork"/></svg>Akort</button>
+   <button><svg class="i i20"><use href="#metro"/></svg>Metronom</button>
+  </div>
+ </div>
+ <nav class="tabs" aria-label="Ana menü">
+  <button aria-current="page"><span><svg class="i"><use href="#practice"/></svg></span>Çalış</button>
+  <button><span><svg class="i"><use href="#compass"/></svg></span>Keşfet</button>
+  <button><span><svg class="i"><use href="#fork"/></svg></span>Araçlar</button>
+  <button><span><svg class="i"><use href="#person"/></svg></span>Hesap</button>
+ </nav>
+</section>
+</figure>
+
+</main>
+</body>
+</html>
