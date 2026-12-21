@@ -2,7 +2,7 @@
   "name": "enstruman-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Enstrüman iOS ve Android uygulaması (enstruman/uygulama arayüzünün Capacitor kabuğu). Kod adı; marka adı sonra.",
+  "description": "Müzik Hocam / My Music Teacher iOS ve Android uygulaması (enstruman/uygulama arayüzünün Capacitor kabuğu).",
   "scripts": {
     "web": "bash scripts/web-kopyala.sh",
     "sync": "bash scripts/web-kopyala.sh && npx cap sync",
@@ -17,7 +17,8 @@
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.0",
     "@capacitor/splash-screen": "^9.0.2",
-    "@capacitor/status-bar": "^9.0.2"
+    "@capacitor/status-bar": "^9.0.2",
+    "@revenuecat/purchases-capacitor": "^15.4.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",

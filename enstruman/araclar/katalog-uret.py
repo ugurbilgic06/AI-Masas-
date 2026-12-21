@@ -7,15 +7,15 @@
 import json, pathlib
 
 AILELER = [
-    ("telli", "Telliler (mızraplı ve parmaklı)", "Plucked strings"),
+    ("telli", "Telliler", "Plucked strings"),
     ("yayli", "Yaylılar", "Bowed strings"),
     ("klavyeli", "Klavyeliler", "Keyboards"),
-    ("kamisli", "Serbest kamışlılar (mızıka, akordeon)", "Free reeds"),
-    ("tahta", "Üflemeli tahtalar ve flütler", "Woodwinds and flutes"),
-    ("bakir", "Üflemeli bakırlar", "Brass"),
+    ("kamisli", "Mızıka ve akordeon", "Harmonica and accordion"),
+    ("tahta", "Flütler ve nefesliler", "Flutes and woodwinds"),
+    ("bakir", "Bakır nefesliler", "Brass"),
     ("davul", "Davullar ve vurmalılar", "Drums and percussion"),
     ("ezgili", "Ezgili vurmalılar", "Melodic percussion"),
-    ("ses", "Ses (şan)", "Voice"),
+    ("ses", "Ses ve şan", "Voice and singing"),
 ]
 BOLGELER = [
     ("anadolu", "Anadolu ve Kafkasya", "Anatolia and the Caucasus"),
@@ -187,6 +187,187 @@ ranat|Ranat ek|Ranat ek|ezgili|guneydogu-asya||tanis|tek||TH|Tayland'ın kayık 
 san|Şan (ses)|Voice (singing)|ses||bati|baslangic|ses|dunya||Kendi sesin: nefes, perde ve şarkı söyleme.|Your own voice: breath, pitch and singing.|İnsan sesi; doğru nefes, rahat gırtlak ve perde kontrolüyle her yaşta geliştirilebilir.
 """
 
+# Keşif için ek özellikler (21 Ara tasarım revizyonu). Satır: id | hedefler | zorluk | bütçe | sessiz | taşınır
+# hedef: eslik (şarkılara eşlik), grup (grup ve sahne), klasik, halk (halk ve gelenek), caz (caz ve doğaçlama), rahat (rahatlamak), ritim
+# zorluk: başlamanın zorluğu 1 kolay, 2 orta, 3 zor. bütçe: başlangıç çalgısı 1 uygun (~100 $ altı), 2 orta, 3 yüksek.
+# sessiz: apartmanda komşuyu rahatsız etmeden çalışılabilir (kulaklıkla elektrikli/dijital dahil). taşınır: çantada taşınır.
+HEDEFLER = [
+    ("eslik", "Şarkılara eşlik", "Accompany songs"),
+    ("grup", "Grup ve sahne", "Band and stage"),
+    ("klasik", "Klasik müzik", "Classical music"),
+    ("halk", "Halk ve gelenek", "Folk and tradition"),
+    ("caz", "Caz ve doğaçlama", "Jazz and improvisation"),
+    ("rahat", "Rahatlamak için", "To relax"),
+    ("ritim", "Ritim tutmak", "Keep the beat"),
+]
+OZ = r"""
+gitar|eslik,grup,klasik,caz|2|1|1|1
+bas-gitar|grup,caz,ritim|1|2|1|1
+ukulele|eslik,rahat|1|1|1|1
+baglama|halk,eslik|2|1|1|1
+ud|halk,klasik|3|2|1|1
+kanun|klasik,halk|3|3|1|0
+tanbur|klasik|3|2|1|1
+cura|halk|2|1|1|1
+tar|halk,klasik|3|2|1|1
+setar|klasik,rahat|2|2|1|1
+dutar|halk|2|1|1|1
+dombra|halk|2|1|1|1
+komuz|halk|2|1|1|1
+rubab|halk|3|2|1|1
+santur|klasik,rahat|2|2|0|0
+gimbri|halk,ritim|2|2|1|1
+sitar|klasik,rahat|3|2|1|0
+sarod|klasik|3|3|0|0
+veena|klasik|3|3|1|0
+tanpura|rahat,klasik|1|2|1|0
+guzheng|klasik,rahat|2|2|1|0
+pipa|klasik|3|2|1|1
+guqin|rahat,klasik|3|2|1|0
+yangqin|halk|2|3|0|0
+shamisen|halk|3|2|0|1
+koto|klasik,rahat|2|3|1|0
+biwa|halk|3|3|1|1
+gayageum|halk,rahat|2|3|1|0
+dan-bau|halk|3|2|1|1
+sasando|halk,rahat|2|2|1|1
+arp|klasik,rahat|2|3|1|0
+mandolin|halk,eslik|2|1|1|1
+buzuki|halk|2|2|1|1
+balalayka|halk|2|1|1|1
+kantele|halk,rahat|1|2|1|1
+cimbalom|halk|3|3|0|0
+charango|halk|2|2|1|1
+cuatro|eslik,halk|2|2|1|1
+cavaquinho|eslik,halk|2|1|1|1
+tres|halk|2|2|1|1
+berimbau|ritim,halk|2|1|1|1
+kora|halk,rahat|2|2|1|0
+ngoni|halk|2|2|1|1
+krar|halk|2|1|1|1
+banjo|halk,eslik|2|2|0|1
+keman|klasik,halk|3|2|0|1
+viyola|klasik|3|2|0|1
+cello|klasik|3|2|0|0
+kontrbas|klasik,caz|3|3|0|0
+kemence|halk|3|2|1|1
+klasik-kemence|klasik|3|2|1|1
+kabak-kemane|halk|2|1|1|1
+kamancheh|halk,klasik|3|2|1|1
+rebap|halk|3|2|1|1
+sarangi|klasik|3|2|1|1
+erhu|halk,klasik|3|1|0|1
+haegeum|halk|3|2|0|1
+masenqo|halk|2|1|1|1
+piyano|klasik,eslik,caz,grup|1|2|1|0
+org|klasik|2|3|0|0
+klavsen|klasik|2|3|1|0
+akordeon|halk,eslik|2|2|0|1
+armonyum|eslik|2|2|0|0
+bandoneon|halk|3|3|0|1
+mizika|caz,eslik|1|1|1|1
+hulusi|rahat|1|1|1|1
+khaen|halk|2|1|0|1
+flut|klasik,caz|2|2|0|1
+blok-flut|klasik|1|1|1|1
+klarnet|klasik,caz,halk|2|2|0|1
+saksafon|caz,grup|2|2|0|1
+obua|klasik|3|3|0|1
+fagot|klasik|3|3|0|0
+ney|klasik,rahat|3|1|1|1
+kaval|halk,rahat|3|1|1|1
+zurna|halk|3|1|0|1
+tulum|halk|3|2|0|1
+duduk|halk,rahat|3|1|1|1
+mizmar|halk|3|1|0|1
+bansuri|klasik,rahat|2|1|1|1
+shehnai|klasik|3|1|0|1
+dizi|halk|2|1|0|1
+suona|halk|3|1|0|1
+shakuhachi|rahat|3|2|1|1
+daegeum|halk|3|2|1|1
+gayda|halk|3|3|0|1
+tin-whistle|halk|1|1|0|1
+quena|halk|3|1|1|1
+zampona|halk|2|1|1|1
+okarina|rahat|1|1|1|1
+didgeridoo|rahat,ritim|2|1|0|1
+yerli-flutu|rahat|1|1|1|1
+trompet|caz,grup,klasik|2|2|0|1
+trombon|caz,klasik|2|2|0|1
+korno|klasik|3|3|0|1
+tuba|klasik|2|3|0|0
+bateri|grup,ritim|2|3|0|0
+darbuka|ritim,halk|1|1|0|1
+davul|ritim,halk|2|2|0|1
+bendir|ritim,rahat|1|1|0|1
+kudum|ritim,klasik|2|2|0|1
+def|ritim,halk|1|1|0|1
+riq|ritim|2|2|0|1
+daf|ritim,halk|2|2|0|1
+tombak|ritim|2|2|0|1
+tabla|ritim,klasik|3|2|0|1
+mridangam|ritim,klasik|3|2|0|1
+dholak|ritim,halk|2|1|0|1
+taiko|ritim|2|3|0|0
+janggu|ritim,halk|2|2|0|1
+djembe|ritim|1|1|0|1
+konusan-davul|ritim|2|1|0|1
+udu|ritim,rahat|2|2|1|1
+bodhran|ritim,halk|2|1|0|1
+cajon|ritim,grup|1|1|0|1
+bongo|ritim|1|1|0|1
+konga|ritim|1|2|0|0
+kalimba|rahat|1|1|1|1
+mbira|rahat,halk|2|2|1|1
+balafon|halk,ritim|2|2|0|0
+marimba|klasik,halk|2|3|0|0
+ksilofon|klasik|1|2|0|0
+steelpan|halk|2|3|0|0
+handpan|rahat|1|3|0|1
+celik-dil-davulu|rahat|1|1|1|1
+gamelan|halk|2|3|0|0
+angklung|halk|1|1|0|1
+kulintang|halk|2|3|0|0
+ranat|halk|2|3|0|0
+san|grup,klasik,halk|2|1|0|1
+"""
+
+# Keşif kartları ve koleksiyon başlıkları için kısa adlar ve tek satırlık açıklamalar (tr, en).
+AILE_EK = {
+    "telli": ("Telli", "Plucked", "Parmakla ya da mızrapla çekilen teller: gitardan bağlamaya.", "Strings you pluck or strum: from guitar to bağlama."),
+    "yayli": ("Yaylı", "Bowed", "Yayla çalınan teller: kemandan erhuya.", "Strings played with a bow: from violin to erhu."),
+    "klavyeli": ("Klavyeli", "Keys", "Tuşlarla çalınanlar: piyano, org ve klavsen.", "Played with keys: piano, organ and harpsichord."),
+    "kamisli": ("Kamışlı", "Free reed", "Nefesle ya da körükle titreşen kamışlar: mızıka ve akordeon.", "Reeds moved by breath or bellows: harmonica and accordion."),
+    "tahta": ("Üflemeli", "Wind", "Nefesin şarkısı: flüt, ney, klarnet ve saksafon.", "The song of the breath: flute, ney, clarinet and saxophone."),
+    "bakir": ("Bakır", "Brass", "Dudakla titreşen parlak sesler: trompet, trombon ve tuba.", "Bright sounds buzzed by the lips: trumpet, trombone and tuba."),
+    "davul": ("Vurmalı", "Drums", "Elle ya da tokmakla ritim: darbukadan bateriye.", "Rhythm by hand or stick: from darbuka to drum kit."),
+    "ezgili": ("Ezgili vurmalı", "Melodic percussion", "Ezgi çalan vurmalılar: kalimba, handpan ve marimba.", "Percussion that plays melodies: kalimba, handpan and marimba."),
+    "ses": ("Ses", "Voice", "Kendi sesin: nefes, perde ve şarkı.", "Your own voice: breath, pitch and song."),
+}
+BOLGE_EK = {
+    "anadolu": ("Anadolu", "Anatolia", "Sazın, neyin ve darbukanın toprakları; makamlar ve türküler.", "Land of the saz, ney and darbuka; maqams and folk songs."),
+    "arap": ("Arap dünyası", "Arab world", "Udun ve kanunun dünyası; çeyrek sesli makamlar.", "The world of the oud and qanun; quarter-tone maqams."),
+    "iran": ("İran ve Orta Asya", "Iran and Central Asia", "Tar, setar, santur ve bozkırın iki telli sazları.", "Tar, setar, santur and the two-string lutes of the steppe."),
+    "guney-asya": ("Güney Asya", "South Asia", "Sitar, tabla ve bansuri; ragaların incelikli dünyası.", "Sitar, tabla and bansuri; the subtle world of ragas."),
+    "cin": ("Çin", "China", "Guzheng, erhu ve pipa; beş sesli ezgilerin binlerce yılı.", "Guzheng, erhu and pipa; thousands of years of five-note melodies."),
+    "japonya-kore": ("Japonya ve Kore", "Japan and Korea", "Koto, shamisen, shakuhachi ve taikonun sade gücü.", "The quiet power of koto, shamisen, shakuhachi and taiko."),
+    "guneydogu-asya": ("Güneydoğu Asya", "Southeast Asia", "Gamelan gongları, bambu angklung ve tek telli đàn bầu.", "Gamelan gongs, bamboo angklung and the one-string đàn bầu."),
+    "avrupa": ("Avrupa", "Europe", "Gitar, piyano ve kemandan handpana; dünyanın en çok çalınanları.", "From guitar, piano and violin to handpan; the world's most played."),
+    "latin": ("Latin Amerika", "Latin America", "Charango, cajón, konga ve steelpan; ritmin ve neşenin sesi.", "Charango, cajón, conga and steelpan; the sound of rhythm and joy."),
+    "afrika": ("Afrika", "Africa", "Kora, djembe, kalimba ve balafon; müziğin ilk ritimleri.", "Kora, djembe, kalimba and balafon; music's first rhythms."),
+    "kuzey-amerika": ("Kuzey Amerika", "North America", "Bas gitar, ukulele, banjo, bateri ve Avustralya'nın didgeridoosu.", "Bass guitar, ukulele, banjo, drum kit and Australia's didgeridoo."),
+}
+HEDEF_EK = {
+    "eslik": ("Akorlarla şarkı söyleyenlere eşlik et.", "Strum chords while you or your friends sing."),
+    "grup": ("Bir grupta çal, sahneye çık.", "Play in a band and get on stage."),
+    "klasik": ("Eserleri notasıyla, inceliğiyle çal.", "Play pieces from the score, with finesse."),
+    "halk": ("Türküler ve dünyanın geleneksel ezgileri.", "Folk songs and traditional melodies of the world."),
+    "caz": ("Doğaçla, kendi cümlelerini kur.", "Improvise and find your own phrases."),
+    "rahat": ("Sakinleştiren, meditatif sesler.", "Calming, meditative sounds."),
+    "ritim": ("Davul ve vurmalılarla ritmi tut.", "Keep the beat with drums and percussion."),
+}
+
 def satirlar():
     for s in T.strip().splitlines():
         p = s.split("|")
@@ -212,11 +393,24 @@ for p in satirlar():
     enst.append(x)
 for k in AKORT:
     assert k in gorulen, k
+hedef_id = {h[0] for h in HEDEFLER}
+oz = {}
+for s_ in OZ.strip().splitlines():
+    q = [x.strip() for x in s_.split("|")]
+    assert len(q) == 6 and q[0] in gorulen and q[0] not in oz, s_
+    hed = [h for h in q[1].split(",") if h]
+    assert hed and all(h in hedef_id for h in hed), s_
+    assert q[2] in "123" and q[3] in "123" and q[4] in "01" and q[5] in "01", s_
+    oz[q[0]] = {"hedef": hed, "zorluk": int(q[2]), "butce": int(q[3]), "sessiz": q[4] == "1", "tasinir": q[5] == "1"}
+assert set(oz) == gorulen, gorulen - set(oz)
+for e in enst:
+    e.update(oz[e["id"]])
 cikti = {
     "surum": 1,
-    "aileler": [{"id": a, "ad": b, "en": c} for a, b, c in AILELER],
-    "bolgeler": [{"id": a, "ad": b, "en": c} for a, b, c in BOLGELER],
+    "aileler": [{"id": a, "ad": b, "en": c, **dict(zip(("kisa", "kisa_en", "acik", "acik_en"), AILE_EK[a]))} for a, b, c in AILELER],
+    "bolgeler": [{"id": a, "ad": b, "en": c, **dict(zip(("kisa", "kisa_en", "acik", "acik_en"), BOLGE_EK[a]))} for a, b, c in BOLGELER],
     "sistemler": [{"id": a, "ad": b, "en": c} for a, b, c in SISTEMLER],
+    "hedefler": [{"id": a, "ad": b, "en": c, **dict(zip(("acik", "acik_en"), HEDEF_EK[a]))} for a, b, c in HEDEFLER],
     "katmanlar": [{"id": "tam", "ad": "Tam okul", "en": "Full school"}, {"id": "baslangic", "ad": "Başlangıç okulu (yakında)", "en": "Starter school (soon)"}, {"id": "tanis", "ad": "Tanış", "en": "Meet"}],
     "enstrumanlar": enst,
 }

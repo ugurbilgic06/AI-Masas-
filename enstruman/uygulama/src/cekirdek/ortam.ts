@@ -29,3 +29,6 @@ export function eklenti<T>(ad: string): T | undefined {
 
 /** Destek sayfası (gizlilik ve koşullar mağaza öncesi ayrı onayla yayımlanır). */
 export const destekAdresi = (tr: boolean) => `https://${SUNUCU}/${tr ? "destek" : "support"}`;
+/** Gizlilik politikası ve kullanım koşulları (yayımı Mirac'ın onayıyla açılır). */
+export const yasalAdres = (tur: "gizlilik" | "kosullar", tr: boolean) =>
+  `https://${SUNUCU}/${tur === "gizlilik" ? (tr ? "gizlilik" : "privacy") : tr ? "kosullar" : "terms"}`;

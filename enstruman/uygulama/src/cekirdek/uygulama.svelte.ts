@@ -8,6 +8,10 @@ import { dil } from "../dil/dil";
 import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
 import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
 import { dersleri } from "../icerik/katalog";
+import type { Koleksiyon } from "../icerik/kesif";
+import * as magaza from "./magaza";
+import { PLATFORM } from "./ortam";
+import { disAc } from "./platform";
 import yedekEnstruman from "../../../web/enstrumanlar.json";
 import yedekDers from "../../../web/dersler.json";
 
@@ -15,10 +19,13 @@ export type Ekran =
   | { ad: "karsilama" }
   | { ad: "calis" }
   | { ad: "kesfet" }
+  | { ad: "koleksiyon"; k: Koleksiyon }
+  | { ad: "test"; ilk?: boolean }
   | { ad: "enstruman"; id: string }
   | { ad: "ders"; id: string; adim?: number; canli?: boolean }
   | { ad: "araclar"; sekme?: "akort" | "metronom"; enst?: string }
-  | { ad: "hesap" };
+  | { ad: "hesap" }
+  | { ad: "abonelik"; ek?: boolean };
 
 export type Sekme = "calis" | "kesfet" | "araclar" | "hesap";
 
@@ -83,9 +90,9 @@ class Uygulama {
 
   get aktifSekme(): Sekme {
     const a = this.ekran.ad;
-    if (a === "kesfet" || a === "enstruman") return "kesfet";
+    if (a === "kesfet" || a === "enstruman" || a === "koleksiyon" || a === "test") return "kesfet";
     if (a === "araclar") return "araclar";
-    if (a === "hesap") return "hesap";
+    if (a === "hesap" || a === "abonelik") return "hesap";
     return "calis";
   }
 
@@ -187,6 +194,57 @@ class Uygulama {
     this.kayit.ayar.dil = kod;
     this.kaydet();
     location.reload();
+  }
+
+  // ---------- abonelik ve ek dakika ----------
+  /** Mağaza uygulamasında, sunucu satışı açtıysa ve RevenueCat anahtarı geldiyse. */
+  get satisMumkun(): boolean {
+    return !!(this.durum.satis && magaza.magazaVar() && this.durum.rc?.[PLATFORM as "ios" | "android"]);
+  }
+
+  get aboneMi(): boolean {
+    return !!this.durum.plan && this.durum.plan !== "ucretsiz";
+  }
+
+  get rcAnahtari(): string | undefined {
+    return this.durum.rc?.[PLATFORM as "ios" | "android"];
+  }
+
+  /** Satın alma ya da geri yüklemeden sonra planın sunucuya düşmesini bekler (en çok ~20 sn). */
+  async planBekle(): Promise<boolean> {
+    for (let i = 0; i < 12; i++) {
+      const d = await durumGetir(this.kayit.cihaz, true);
+      if (d) this.durum = d;
+      if (this.aboneMi) return true;
+      await new Promise((r) => setTimeout(r, 1700));
+    }
+    return false;
+  }
+
+  /** Ek dakika alındıktan sonra bakiyenin artmasını bekler. */
+  async ekBekle(onceki: number): Promise<boolean> {
+    for (let i = 0; i < 12; i++) {
+      const d = await durumGetir(this.kayit.cihaz, true);
+      if (d) this.durum = d;
+      if ((this.durum.paket_sn ?? 0) > onceki) return true;
+      await new Promise((r) => setTimeout(r, 1700));
+    }
+    return false;
+  }
+
+  async abonelikYonet() {
+    disAc(await magaza.yonetimAdresi());
+  }
+
+  // ---------- görünüm ----------
+  /** Açık tema varsayılan; koyu yalnız Hesap > Görünüm'den seçilir (cihazın gece modunu izlemez). */
+  get koyu(): boolean {
+    return this.kayit.ayar.gorunum === "koyu";
+  }
+
+  gorunumSec(g: "acik" | "koyu") {
+    this.kayit.ayar.gorunum = g;
+    this.kaydet();
   }
 
   /** İlk açılış bitti: enstrüman seçilir, Çalış ekranı açılır. */

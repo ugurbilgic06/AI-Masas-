@@ -5,11 +5,14 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.1.0";
+const SURUM = "0.2.0";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
-const URUN = "Enstrüman"; // çalışma adı; marka kararından sonra değişir
+// Marka her dilde çevrilir (Mirac 21 Ara 14.40 UTC kararı): Türkçe Müzik Hocam, İngilizce My Music Teacher.
+const URUN = "Müzik Hocam";
+const URUN_EN = "My Music Teacher";
+const urunAdi = (dil) => (dil === "tr" ? URUN : URUN_EN);
 
 // Yönetim sayfasından değiştirilebilen ayarlar.
 const VARSAYILAN = {
@@ -35,6 +38,7 @@ const VARSAYILAN = {
   rc_android: "", // RevenueCat Android genel SDK anahtarı (gizli değil)
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (Mirac 21 Ara 12.23 UTC: en çok 20 USD test)
   rapor_max: 1600, // telefon raporunun en uzun hâli (karakter)
+  yasal_acik: 0, // 1: /gizlilik, /privacy, /kosullar, /terms yayında (yayın Mirac'ın onayıyla, MK-019)
 };
 
 const TURLER = {
@@ -255,7 +259,7 @@ function talimat(ders, enst, adim, devam, ek = {}) {
     : serbest
       ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar öner. İstersen dinle aracıyla çaldırıp telefon raporuna göre yorum yap. adimi_tamamla aracını kullanma.\n`
       : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, dil, enst)}\n`;
-  return `Sen ${URUN} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}
+  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}
 
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
@@ -376,8 +380,9 @@ const ana = {
         return json({ enstrumanlar: ic.enstrumanlar, dersler: ic.dersler });
       }
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
-      if (yol === "/" || yol === "/index.html") return tanitimSayfasi();
-      if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support");
+      if (yol === "/" || yol === "/index.html") return tanitimSayfasi(!!(await merkez(env).ayarlar()).yasal_acik);
+      if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support", !!(await merkez(env).ayarlar()).yasal_acik);
+      if (YASAL[yol]) return await yasalSayfa(env, yol);
       if (yol === "/robots.txt") return new Response("User-agent: *\nDisallow: /api/\nDisallow: /yonetim\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol, yerelMi(url));
@@ -397,6 +402,9 @@ const ana = {
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ? AND tur NOT IN ('uzun_test', 'oz_test')").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
+          // Satın alma kayıtları: gizlilik metnindeki gibi en çok 10 yıl; dakikası biten paketler de.
+          env.DB.prepare("DELETE FROM odeme WHERE zaman < ?").bind(simdi - 3653 * 86400e3),
+          env.DB.prepare("DELETE FROM paket WHERE harcanan >= sn AND zaman < ?").bind(simdi - 3653 * 86400e3),
         ])
       );
     }
@@ -435,19 +443,31 @@ function siteSayfasi(baslik, govde, dil = "tr") {
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } }
   );
 }
-function tanitimSayfasi() {
+function tanitimSayfasi(yasal) {
+  const yasalBag = yasal ? ` · <a href="/gizlilik">Gizlilik</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>` : "";
   return siteSayfasi(
     `${URUN}: canlı yapay zekâ müzik hocası`,
-    `<h1>Canlı yapay zekâ müzik hocası</h1>
-<p>Gitar, bas gitar, piyano, keman, ukulele ve bağlama: telefonun notalarını dinler, hocan seni kameradan görür ve konuşarak düzeltir.</p>
-<p class="kucuk">Uygulama hazırlanıyor. Live AI music teacher, coming soon.</p>
-<p class="kucuk"><a href="/destek">Destek</a> · <a href="/support">Support</a></p>`
+    `<h1>${URUN}</h1>
+<p>Canlı yapay zekâ müzik hocası. Gitar, bas gitar, piyano, keman, ukulele ve bağlama: telefonun notalarını dinler, hocan seni kameradan görür ve konuşarak düzeltir. Dünyanın 130 enstrümanını tanı.</p>
+<p><b>${URUN_EN}</b>: a live AI music teacher. Your phone listens to every note, your teacher watches through the camera and coaches you by voice, in your language.</p>
+<p class="kucuk"><a href="/destek">Destek</a> · <a href="/support">Support</a>${yasalBag}</p>`
   );
 }
-function destekSayfasi(en) {
+function destekSayfasi(en, yasal) {
   return en
-    ? siteSayfasi(`${URUN} support`, `<h1>Support</h1><p>Questions, feedback and data deletion requests: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>You can delete your lesson data in the app: Account → Delete my data.</p>`, "en")
-    : siteSayfasi(`${URUN} destek`, `<h1>Destek</h1><p>Soru, öneri ve veri silme istekleri için: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>Ders verilerini uygulamada Hesap → Verilerimi sil ile silebilirsin.</p>`);
+    ? siteSayfasi(`${URUN_EN} support`, `<h1>Support</h1><p>Questions, feedback and data deletion requests: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>You can delete your lesson data in the app: Account → Delete my data. Subscriptions are managed and cancelled in your App Store or Google Play subscription settings.</p>${yasal ? `<p class="kucuk"><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a></p>` : ""}`, "en")
+    : siteSayfasi(`${URUN} destek`, `<h1>Destek</h1><p>Soru, öneri ve veri silme istekleri için: <a href="mailto:info@vardan.systems">info@vardan.systems</a>.</p><p>Ders verilerini uygulamada Hesap → Verilerimi sil ile silebilirsin. Abonelik, App Store ya da Google Play abonelik ayarlarından yönetilir ve iptal edilir.</p>${yasal ? `<p class="kucuk"><a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a> · <a href="/kosullar">Kullanım koşulları</a></p>` : ""}`);
+}
+// Yasal sayfalar daldaki web/yasal/*.html dosyalarıdır; yalnız yasal_acik=1 iken yayında (MK-019).
+const YASAL = { "/gizlilik": "gizlilik", "/privacy": "privacy", "/kosullar": "kosullar", "/terms": "terms" };
+async function yasalSayfa(env, yol) {
+  if (!(await merkez(env).ayarlar()).yasal_acik) return new Response("Bulunamadı", { status: 404 });
+  const r = await fetch(`${KAYNAK}/web/yasal/${YASAL[yol]}.html`, { cf: { cacheTtl: 60, cacheEverything: true } });
+  if (!r.ok) return new Response("Bulunamadı", { status: 404 });
+  return new Response(r.body, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" },
+  });
 }
 async function statik(env, yol, yerel = false) {
   if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
@@ -1195,7 +1215,7 @@ export class Oturum extends DurableObject {
       let r;
       try {
         r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
-          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN },
+          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN_EN },
         });
       } catch (e) {
         r = { status: 0, err: String(e) };
@@ -1393,7 +1413,7 @@ async function ozTest(env, istek) {
     for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
     return btoa(t);
   };
-  const r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(model)}`, { headers: { Upgrade: "websocket", Authorization: `Bearer ${anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN + " test" } });
+  const r = await fetch(`${OR}/alpha/realtime?model=${encodeURIComponent(model)}`, { headers: { Upgrade: "websocket", Authorization: `Bearer ${anahtar}`, "HTTP-Referer": ALAN, "X-Title": URUN_EN + " test" } });
   if (r.status !== 101) return { ok: false, durum: r.status, govde: (await r.text()).slice(0, 800) };
   const ws = r.webSocket;
   ws.accept();
@@ -1779,7 +1799,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Günlük tavan (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

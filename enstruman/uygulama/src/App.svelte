@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Kök: açık ekranı çizer; sekme ekranlarında alt menü. Gece modu cihazın ayarını izler.
+  // Kök: açık ekranı çizer; sekme ekranlarında alt menü. Görünüm her zaman açık; koyu yalnız Hesap'taki seçenekle.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import { ui } from "./cekirdek/uygulama.svelte";
@@ -13,23 +13,18 @@
   import Hesap from "./ekranlar/Hesap.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
 
-  let koyu = $state(false);
-
   onMount(() => {
     void ui.yukle();
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    koyu = mq.matches;
-    const f = (e: MediaQueryListEvent) => (koyu = e.matches);
-    mq.addEventListener("change", f);
     geriTusu(() => {
       if (!ui.geri()) (window as unknown as { Capacitor?: { Plugins?: { App?: { minimizeApp?: () => void } } } }).Capacitor?.Plugins?.App?.minimizeApp?.();
     });
-    return () => mq.removeEventListener("change", f);
   });
 
   $effect(() => {
+    const koyu = ui.koyu;
     document.documentElement.dataset.gorunum = koyu ? "koyu" : "acik";
-    durumCubugu(koyu, koyu ? "#121216" : "#F6F4EF");
+    const kagit = getComputedStyle(document.documentElement).getPropertyValue("--kagit").trim();
+    durumCubugu(koyu, kagit || (koyu ? "#121216" : "#F6F4EF"));
   });
 
   const sekmeli = $derived(["calis", "kesfet", "araclar", "hesap"].includes(ui.ekran.ad));

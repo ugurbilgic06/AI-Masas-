@@ -36,6 +36,8 @@ export type Ayar = {
   gecikme?: number | null;
   /** Metronom ses düzeyi (0-1). */
   metronom?: number;
+  /** Görünüm: açık (varsayılan) ya da koyu. Cihazın gece modu izlenmez. */
+  gorunum?: "acik" | "koyu";
 };
 
 export type Kayit = {

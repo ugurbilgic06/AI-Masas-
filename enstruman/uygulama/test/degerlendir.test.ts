@@ -9,6 +9,7 @@ import type { Adim, Enstruman, Katalog } from "../src/icerik/tipler";
 
 const GITAR: Enstruman = {
   id: "gitar", ad: "Gitar", en: "Guitar", aile: "telli", bolge: "avrupa", sistem: "bati", katman: "tam", dinleme: "cok", etiket: [], ulke: [], alt: "", alt_en: "", tanit: "",
+  hedef: [], zorluk: 2, butce: 1, sessiz: true, tasinir: true,
   akortlar: [{ id: "standart", ad: "Standart", en: "Standard", teller: ["E2", "A2", "D3", "G3", "B3", "E4"] }],
 };
 const PIYANO: Enstruman = { ...GITAR, id: "piyano", aile: "klavyeli", akortlar: [] };

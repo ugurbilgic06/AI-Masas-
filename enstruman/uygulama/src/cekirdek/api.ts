@@ -12,13 +12,27 @@ export type Durum = {
   servis_neden?: "kurulum" | "yogun" | null;
   plan?: string;
   satis?: boolean;
+  /** Abonelikte bu ay kalan plan dakikası (sn); ek paketler hariç. */
+  taban_kalan_sn?: number;
+  plan_bitis?: number | null;
+  /** Abonelik dakikalarının yenileneceği gün (ms). */
+  yenilenme?: number | null;
+  /** Abonelik son 7 günde bitti (mağazada yenilenmiş olabilir). */
+  plan_gecti?: boolean;
+  planlar?: { hoca_dk?: number; usta_dk?: number };
+  /** RevenueCat genel SDK anahtarları (yalnız satış açıkken). */
+  rc?: { ios?: string; android?: string } | null;
+  /** Ek dakika bakiyesi (sn) ve ürün → dakika haritası. */
+  paket_sn?: number;
+  paketler?: Record<string, number> | null;
 };
 
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
-export async function durumGetir(cihaz: string): Promise<Durum | null> {
+/** yokla: sunucu planı RevenueCat'ten hemen yeniden okur (satın alma ve geri yükleme sonrası). */
+export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {

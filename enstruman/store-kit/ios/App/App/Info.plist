@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>tr</string>
+	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Enstrüman</string>
+	<string>Music Teacher</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,9 +34,9 @@
 		<string>arm64</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Canlı hocaya duruşunu ve ellerini göstermek istersen kamera kullanılır. Görüntü kaydedilmez.</string>
+	<string>Used only if you choose to show your posture and hands to the live teacher. Frames go to the teacher during the lesson only; the app does not save them.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Akort ve alıştırmalarda çaldığın notaları telefon dinler; canlı hocayla konuşmak için de mikrofon kullanılır.</string>
+	<string>Your phone listens to the notes you play in the tuner and exercises. The microphone is also used to talk with the live teacher.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UISupportedInterfaceOrientations</key>

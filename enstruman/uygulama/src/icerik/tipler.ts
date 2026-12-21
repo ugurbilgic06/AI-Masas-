@@ -31,6 +31,16 @@ export type Enstruman = {
   tanit: string;
   tanit_en?: string;
   akortlar?: Akort[];
+  /** Keşif: hedefler (eslik, grup, klasik, halk, caz, rahat, ritim). */
+  hedef: string[];
+  /** Başlamanın zorluğu: 1 kolay, 2 orta, 3 zor. */
+  zorluk: 1 | 2 | 3;
+  /** Başlangıç çalgısının bütçesi: 1 uygun, 2 orta, 3 yüksek. */
+  butce: 1 | 2 | 3;
+  /** Apartmanda rahatsız etmeden çalışılabilir. */
+  sessiz: boolean;
+  /** Çantada taşınır. */
+  tasinir: boolean;
 };
 
 export type Hedef = {
@@ -78,7 +88,17 @@ export type Ders = {
   adimlar: Adim[];
 };
 
-export type Secenek = { id: string; ad: string; en: string };
+export type Secenek = {
+  id: string;
+  ad: string;
+  en: string;
+  /** Kartlarda kısa ad ("Telli", "Anadolu"). */
+  kisa?: string;
+  kisa_en?: string;
+  /** Koleksiyon başlığının altındaki tek satır. */
+  acik?: string;
+  acik_en?: string;
+};
 
 export type AkorSekli = { perde: string; parmak: string };
 
@@ -88,6 +108,7 @@ export type Katalog = {
   bolgeler: Secenek[];
   sistemler: Secenek[];
   katmanlar: Secenek[];
+  hedefler: Secenek[];
   dersler: Ders[];
   /** Enstrüman → akor adı → perde ve parmak dizisi (kalın telden). */
   sekiller: Record<string, Record<string, AkorSekli>>;
@@ -96,13 +117,14 @@ export type Katalog = {
 };
 
 /** Sunucunun /api/katalog yanıtı ya da paketteki iki dosya. */
-export function katalogKur(e: { enstrumanlar?: Enstruman[]; aileler?: Secenek[]; bolgeler?: Secenek[]; sistemler?: Secenek[]; katmanlar?: Secenek[] }, d: { dersler?: Ders[]; sekiller?: Katalog["sekiller"]; piyano_akor?: Record<string, string> }): Katalog {
+export function katalogKur(e: { enstrumanlar?: Enstruman[]; aileler?: Secenek[]; bolgeler?: Secenek[]; sistemler?: Secenek[]; katmanlar?: Secenek[]; hedefler?: Secenek[] }, d: { dersler?: Ders[]; sekiller?: Katalog["sekiller"]; piyano_akor?: Record<string, string> }): Katalog {
   return {
-    enstrumanlar: e.enstrumanlar ?? [],
+    enstrumanlar: (e.enstrumanlar ?? []).map((x) => ({ hedef: [], zorluk: 2, butce: 2, sessiz: false, tasinir: false, ...(x as Partial<Enstruman>) }) as Enstruman),
     aileler: e.aileler ?? [],
     bolgeler: e.bolgeler ?? [],
     sistemler: e.sistemler ?? [],
     katmanlar: e.katmanlar ?? [],
+    hedefler: e.hedefler ?? [],
     dersler: d.dersler ?? [],
     sekiller: d.sekiller ?? {},
     piyano_akor: d.piyano_akor ?? {},
