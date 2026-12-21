@@ -92,7 +92,7 @@
           </li>
           <li>
             <span class="isaret" aria-hidden="true"><Simge ad="tamam" boyut={20} /></span>
-            <span>{@html tb("Görüntün ve sesin <b>kaydedilmez</b>. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</span>
+            <span>{@html tb("Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.")}</span>
           </li>
           <li>
             <span class="isaret" aria-hidden="true"><Simge ad="yakin" boyut={20} /></span>
