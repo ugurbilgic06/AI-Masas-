@@ -26,7 +26,6 @@
  "Akşam yemekleri": "มื้อเย็น",
  "Akşam yemeklerini planla, dolabında olmayanlar alışveriş listene düşsün.": "วางแผนมื้อเย็น แล้วของที่ไม่มีในตู้เย็นจะถูกเพิ่มลงในรายการซื้อของให้เอง",
  "Akşam yemeği hatırlatması": "การแจ้งเตือนมื้อเย็น",
- "Akşama ne pişirelim?": "เย็นนี้ทำอะไรกินดี?",
  "Alerjenler": "สารก่อภูมิแพ้",
  "Alınacak:": "ต้องซื้อ:",
  "Alınanları dolaba koy ({0})": "เก็บของที่ซื้อแล้วเข้าตู้เย็น ({0})",
@@ -86,6 +85,7 @@
  "Boş gün kalmadı.": "ไม่มีวันว่างเหลือแล้ว",
  "Boşalt": "ล้างทั้งหมด",
  "Bu adla bir tarif bulamadım.": "ไม่พบสูตรอาหารในชื่อนี้",
+ "Bu akşam ne pişirelim?": "เย็นนี้ทำอะไรกินกันดี?",
  "Bu aramaya uyan tarif yok.": "ไม่พบสูตรอาหารที่ตรงกับการค้นหานี้",
  "Bu ay kalan canlı şef süren.": "เวลาคุยสดกับเชฟที่เหลือในเดือนนี้",
  "Bu ay kalan canlı şef süren.{0}": "เวลาคุยสดกับเชฟที่เหลือในเดือนนี้{0}",
@@ -143,6 +143,7 @@
  "Canlı şef sürenin son 30 saniyesi.": "เหลือเวลาคุยสดกับเชฟ 30 วินาทีสุดท้าย",
  "Canlı şef · {0}": "เชฟสด · {0}",
  "Canlı şef şu an kapalı. Biraz sonra tekrar dene.": "ขณะนี้เชฟสดปิดให้บริการ โปรดลองใหม่ภายหลัง",
+ "Canın ne çekiyor söyle, birlikte seçelim.": "บอกมาได้เลยว่าอยากกินอะไร เดี๋ยวช่วยเลือกให้",
  "Davet ettiğin kişinin kodunu kullanamazsın.": "คุณไม่สามารถใช้รหัสของคนที่คุณเป็นคนชวนได้",
  "Davet kodu": "รหัสเชิญ",
  "Davet kodu 6 karakter olmalı.": "รหัสเชิญต้องมี 6 ตัวอักษร",
@@ -182,6 +183,9 @@
  "Dolabına uyan tarifler": "สูตรที่เข้ากับตู้เย็นของคุณ",
  "Dolabına uyanlar": "เมนูที่ทำได้จากของในตู้เย็น",
  "Dolabında ne var?": "มีอะไรในตู้เย็นบ้าง?",
+ "Dolabında {0} malzeme var, ona göre önereyim.": {
+  "other": "ในตู้เย็นมีวัตถุดิบ {0} อย่าง เดี๋ยวแนะนำให้ตามนี้เลย"
+ },
  "Dolabındaki malzemeler": "วัตถุดิบในตู้เย็นของคุณ",
  "Dolabındakilere göre şef sana yemek önersin.": "ให้เชฟแนะนำเมนูจากของที่มีในตู้เย็นของคุณ",
  "Dolap": "ตู้เย็น",
@@ -315,7 +319,7 @@
  "Kendi kodunu kullanamazsın.": "คุณไม่สามารถใช้รหัสของตัวเองได้",
  "Kendi tarifin": "สูตรของคุณเอง",
  "Kendi tarifini şefle pişir.": "ทำสูตรของคุณเองไปพร้อมกับเชฟ",
- "Kendi yemeğin": "อาหารจานโปรดของคุณ",
+ "Kendi yemeğimi pişireceğim": "จะทำเมนูของตัวเอง",
  "Kendine not": "บันทึกช่วยจำ",
  "Keşfet": "สำรวจ",
  "Kiler": "ตู้กับข้าว",
@@ -360,7 +364,6 @@
  "Menüye ekle": "เพิ่มลงในเมนู",
  "Metrik": "เมตริก",
  "Meyve ve yeşillik": "ผลไม้และผักใบเขียว",
- "Mikrofon açık": "ไมโครโฟนเปิดอยู่",
  "Mikrofon izni olmadan şefle konuşulamaz. Telefonun ayarlarından Sofrato'ya mikrofon izni verip tekrar dene.": "คุยกับเชฟไม่ได้หากไม่ได้รับอนุญาตให้ใช้ไมโครโฟน โปรดอนุญาตให้ Sofrato ใช้ไมโครโฟนในการตั้งค่าโทรศัพท์ แล้วลองใหม่อีกครั้ง",
  "Mikrofon kapalı": "ปิดไมโครโฟนอยู่",
  "Mikrofon ses düzeyi": "ระดับเสียงไมโครโฟน",
@@ -375,13 +378,8 @@
  "Mutfağın ustası oldun. Afiyet olsun!": "คุณกลายเป็น Master ของครัวแล้ว ขอให้อร่อยนะ!",
  "Nasıl anlarsın?": "สังเกตอย่างไร?",
  "Nasıl oldu?": "รสชาติเป็นอย่างไรบ้าง?",
- "Ne canın çektiğini söyle, birlikte seçelim.": "บอกหน่อยว่าอยากกินอะไร เดี๋ยวช่วยเลือกให้",
- "Ne canın çektiğini söyle, birlikte seçelim. Dolabındaki {0} malzemeye de bakarım.": {
-  "other": "บอกหน่อยว่าอยากกินอะไร เดี๋ยวช่วยเลือกให้ ดูจากวัตถุดิบ {0} อย่างในตู้เย็นของคุณด้วยนะ"
- },
  "Ne canın çektiğini söyle. Örneğin: hafif bir akşam yemeği, elimde tavuk ve pirinç var ya da tatlı bir şey.": "บอกหน่อยว่าอยากกินอะไร เช่น มื้อเย็นเบาๆ, มีไก่กับข้าว หรืออยากกินของหวาน",
  "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.": "บอกว่าทำอะไรอยู่ แล้วโชว์หม้อให้ดู ให้เชฟช่วยแนะนำนะ",
- "Ne pişirdiğini söyle, şef yanında olsun.": "บอกว่าทำเมนูอะไร แล้วเชฟจะคอยช่วยอยู่ข้างๆ",
  "Neşeli genç şef": "เชฟหนุ่มสาวสุดสดใส",
  "Not ve fotoğraf ekle": "เพิ่มโน้ตและรูปภาพ",
  "Notu sil: {0}": "ลบบันทึก: {0}",
@@ -397,6 +395,7 @@
  "Pişirdim": "ทำเสร็จแล้ว",
  "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}": "ทำเมนู {0} เสร็จแล้ว กับ Sofrato เชฟ AI คู่ใจแบบสดๆ: {1}",
  "Pişirdiğin her yemek, notun ve fotoğrafın burada.": "ทุกเมนูที่คุณทำ รวมถึงโน้ตและรูปภาพของคุณจะอยู่ที่นี่",
+ "Pişirdiğin yemeğin paylaşım kartını istersen fotoğraflarına kaydetmek için.": "เพื่อบันทึกการ์ดแชร์เมนูที่คุณทำลงในรูปภาพของคุณ หากต้องการ",
  "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.": "บอกเชฟตอนทำได้เลย เชฟจะคอยดูตามสูตรของคุณ",
  "Pişirme": "การทำอาหาร",
  "Pişirme bitti · {0}": "ทำอาหารเสร็จสิ้น · {0}",
@@ -446,6 +445,7 @@
  "Silinecek. Emin misin? Tekrar dokun": "จะถูกลบออก แน่ใจไหม? แตะอีกครั้ง",
  "Sistem": "ตามระบบ",
  "Sofrato alışveriş listesi": "รายการซื้อของ Sofrato",
+ "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.": "Sofrato <b>ไม่บันทึก</b>ภาพและเสียงของคุณ โดย Google อาจเก็บไว้สูงสุด 55 วันเพื่อตรวจสอบการใช้งานในทางที่ผิด จะมีเพียงเวลาและขั้นตอนการทำอาหารเท่านั้นที่ถูกเก็บไว้ด้วยรหัสอุปกรณ์แบบสุ่ม",
  "Sofrato yalnız telefon uygulamasında çalışır.": "Sofrato ใช้งานได้บนแอปในโทรศัพท์เท่านั้น",
  "Sofrato {0} · Vardan": "Sofrato {0} · Vardan",
  "Sofrato'da": "ใน Sofrato",
@@ -696,6 +696,7 @@
  "{0} ml": {
   "other": "{0} มล."
  },
+ "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.": "ฉันได้อ่าน{0}แล้ว และ<b>ยินยอมโดยชัดแจ้ง</b>ให้ส่งภาพและเสียงของฉันไปยังบริการ AI ในต่างประเทศเพื่อวัตถุประสงค์นี้ขณะทำอาหารกับเชฟ",
  "{0} ons (oz)": {
   "other": "{0} ออนซ์ (oz)"
  },
@@ -831,6 +832,7 @@
  "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?": "ตอนนี้เชฟยังตอบไม่ได้ ลองใหม่อีกครั้งสักครู่นะ",
  "Şef şu an fotoğrafa bakamadı. Biraz sonra tekrar dener misin?": "ตอนนี้เชฟยังไม่สามารถดูรูปภาพได้ ลองใหม่อีกครั้งในภายหลังนะ",
  "Şef, yıllık": "Chef รายปี",
+ "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.": "ใช้ไมโครโฟนเพื่อให้คุณถามเชฟด้วยเสียงได้ โดย Sofrato ไม่มีการบันทึกเสียง",
  "Şefe sor": "ถามเชฟ",
  "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.": "การคุยกับเชฟมีเวลาจำกัดเพียงไม่กี่นาที คุณสามารถเลือกสูตรที่แนะนำหรือถามใหม่อีกครั้งได้นะ",
  "Şefe sor, o bir şey bulur.": "ถามเชฟสิ เดี๋ยวเชฟจัดให้",
@@ -862,6 +864,7 @@
  "Şefle dakika": "เวลานาทีที่ทำกับเชฟ",
  "Şefle pişir": "ทำอาหารกับเชฟ",
  "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.": "ขณะทำอาหารกับเชฟ <b>ภาพจากกล้องทุกสองสามวินาที</b> และ<b>เสียงของคุณ</b>จะถูกส่งไปยัง AI เพื่อประมวลผลคำตอบ: Google Gemini ผ่าน OpenRouter <b>ในต่างประเทศ</b>",
+ "Şefle pişirirken şef kameradan tencereni ve ellerini görür, adım adım yönlendirir. Sofrato görüntüyü kaydetmez.": "ขณะทำอาหาร เชฟจะมองเห็นหม้อและมือของคุณผ่านกล้องเพื่อคอยแนะนำทีละขั้นตอน โดย Sofrato ไม่มีการบันทึกภาพ",
  "Şefle sohbet": "คุยกับเชฟ",
  "Şefle toplam 60 dakika pişir.": "ทำอาหารไปพร้อมกับเชฟรวม 60 นาที",
  "Şefle {0} dakika pişirdin.": {
