@@ -265,8 +265,8 @@
         const hazirOnce = say("mantia.hazir");
         izler.length = gorunum.length = 0;
         yaz("arka plan");
-        // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur.
-        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 90), gorunum.join(", "));
+        // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur. Yüklü makinede Ayarlar'ın açılması dakikalar alabiliyor.
+        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 240), gorunum.join(", "));
         const devam = await bekle(() => dugme(/^Continue$/) || say("mantia.hazir") > hazirOnce, 15);
         sonuc("dönünce rehber bekliyordu", devam, devam?.click ? "Continue görünüyor" : "sesle kendiliğinden döndü");
         const calOnce = calinan;
@@ -288,7 +288,7 @@
         const hazirUzun = say("mantia.hazir");
         gorunum.length = 0;
         yaz("uzun cikis");
-        await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 150);
+        await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 300);
         await uyu(3000);
         sonuc("uzun çıkıştan dönünce okuma kapalı, mikrofon ve rehber kendiliğinden açılmadı", gorunum.length > 1 && !bul(".canli") && !acikIzler() && say("mantia.hazir") === hazirUzun, `${gorunum.join(", ")}; açık izler: ${acikIzler() || "yok"}; ${duz(bul(".ekran")?.innerText).slice(0, 80)}`);
         await kare("uzun-cikis");

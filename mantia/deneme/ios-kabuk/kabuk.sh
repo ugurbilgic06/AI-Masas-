@@ -100,6 +100,6 @@ P
   xcrun simctl uninstall "$U" $PAKET
 }
 ac satin satin-alma.js 100
-ac okuma okuma.js 540
+ac okuma okuma.js 900
 xcrun simctl delete "$U"
 ! grep -q '^KALDI' "$CIKTI/sonuc.txt"
