@@ -11,4 +11,7 @@ dilHazirla()
   .then(() => icerikCevirisiHazirla(dil()))
   .catch(() => undefined)
   .then(() => import("./App.svelte"))
-  .then(({ default: App }) => mount(App, { target: document.getElementById("uygulama")! }));
+  .then(({ default: App }) => {
+    mount(App, { target: document.getElementById("uygulama")! });
+    document.getElementById("acilamadi")?.remove(); // çok yavaş açılan telefonda index.html'deki uyarı kalmasın
+  });

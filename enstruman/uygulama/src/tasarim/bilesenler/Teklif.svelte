@@ -19,7 +19,8 @@
     tamam,
   }: { baslik: string; aciklama?: string; vazgec?: () => void; tur?: "abonelik" | "ek"; tamam?: () => void } = $props();
 
-  let paketler = $state<magaza.Paket[]>([]);
+  // raw: mağazanın verdiği nesneler sarılmadan durur, satın alırken telefonun yerel tarafına olduğu gibi geçer.
+  let paketler = $state.raw<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
   let yukleniyor = $state(true);
   let mesgul = $state(false);

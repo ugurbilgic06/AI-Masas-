@@ -129,7 +129,8 @@ export function yasalMetin(): string {
 
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
   try {
-    await rc()!.purchasePackage({ aPackage: p });
+    // Düz bir kopya gider: iPhone köprüsü Svelte'in sardığı nesneyi (Proxy) geçiremez ve çağrı hiç yanıt vermez.
+    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };

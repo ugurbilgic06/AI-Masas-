@@ -35,7 +35,7 @@
       <section class="bakiye">
         <p class="bakiye-etiket">{t("{0} aboneliği", planAdi(d.plan))}</p>
         <b class="bakiye-sayi sayi">{t("{0} dk", planDk)}</b>
-        <p class="kucuk">{t("Bu ay kalan canlı ders süren.")}{#if d.yenilenme} {t("{0} günü yenilenir.", tarihYaz(d.yenilenme))}{/if}</p>
+        <p class="kucuk">{t("Bu ay kalan canlı ders süren.")}{#if d.yenilenme}{" "}{t("{0} günü yenilenir.", tarihYaz(d.yenilenme))}{/if}</p>
         {#if ekDk > 0}<p class="kucuk"><b class="sayi">+{ekDk} {t("dk")}</b> {t("ek dakika, süresi dolmaz.")}</p>{/if}
       </section>
       <button type="button" class="dugme ikincil yonet" onclick={() => ui.abonelikYonet()}>{t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} /></button>

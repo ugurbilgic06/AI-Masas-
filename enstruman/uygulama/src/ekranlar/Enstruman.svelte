@@ -64,7 +64,7 @@
         <h1 class="h1">{enstrumanAdi(e)}</h1>
         <span class={["rozet", { tam: e.katman === "tam", yakinda: e.katman === "baslangic" }]}>{katmanRozeti(k, e)}</span>
       </div>
-      <p class="koken">{koken(k, e)}{#if sistem} · {sistem}{/if}</p>
+      <p class="koken">{koken(k, e)}{#if sistem}{" · "}{sistem}{/if}</p>
       <p class="tanit">{tanitMetin(e)}</p>
 
       <div class="etiketler">

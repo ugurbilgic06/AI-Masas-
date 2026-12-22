@@ -12,7 +12,7 @@ permissions:
   contents: write
 env:
   # Yayın paketinin sürüm kodu: iPhone yapı numarasıyla aynı gider, mağazaya her yeni yüklemede ikisi birden bir artar.
-  YAYIN_KODU: '1'
+  YAYIN_KODU: '2'
 concurrency:
   group: enstruman-uygulama
   cancel-in-progress: true

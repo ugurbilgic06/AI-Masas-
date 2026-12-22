@@ -204,6 +204,7 @@ textarea {
 
 button {
   appearance: none;
+  align-items: normal; /* eski Chromium'da flex-start: ızgaralı düğmelerin içi sola yaslanıyordu */
   padding: 0;
   border: 0;
   border-radius: 0;
