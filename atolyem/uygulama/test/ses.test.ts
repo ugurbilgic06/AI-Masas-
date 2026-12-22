@@ -29,13 +29,15 @@ let baglamlar: Baglam[] = [];
 let donuk = false;
 /** donukken durdurup sürdürmek saati açar mı. */
 let surdurmeAcar = true;
+/** Sıradaki kaç yeni bağlamda addModule hiç dönmez. */
+let takilan = 0;
 class Baglam {
   state = "running";
   destination = {};
   private bas = Date.now();
   private donan: number | null = null;
   kaynaklar: { onended: (() => void) | null; start(t: number): void; stop(): void; connect(d: unknown): unknown; buffer: unknown }[] = [];
-  audioWorklet = { addModule: vi.fn(async () => {}) };
+  audioWorklet = { addModule: takilan > 0 && takilan-- ? () => new Promise(() => {}) : async () => {} };
   constructor() {
     baglamlar.push(this);
   }
@@ -110,6 +112,7 @@ beforeEach(() => {
   akislar = [];
   donuk = false;
   surdurmeAcar = izinVar = true;
+  takilan = 0;
   belge = { hidden: false, createElement: () => ({}) };
   gum.mockClear();
   vi.stubGlobal("window", Object.assign(Object.create(globalThis), { AudioContext: Baglam }));
@@ -205,6 +208,39 @@ describe("kesintiden sonra ses", () => {
     expect(ses.bozukMs).toBe(0);
   });
 
+  it("yanıtsız kalan mikrofon isteği sonraki denemeleri durdurmaz, geç gelen akış kapatılır", async () => {
+    const { ses, mik } = await ders();
+    let ver!: () => void;
+    gum.mockImplementationOnce(async () => {
+      await new Promise<void>((c) => (ver = c));
+      const a = new Akis([new Iz("audio")]);
+      akislar.push(a);
+      return a;
+    });
+    mik().stop();
+    await git(16_000);
+    expect(gum).toHaveBeenCalledTimes(3);
+    expect(mik().readyState).toBe("live");
+    ver();
+    await git(5000);
+    expect(akislar.at(-1)!.izler[0].readyState).toBe("ended");
+    expect(mik().readyState).toBe("live");
+    expect(ses.bozukMs).toBe(0);
+  });
+
+  it("yeni ses hattı takılırsa bir süre sonra yeniden kurulur", async () => {
+    const { ses } = await ders();
+    surdurmeAcar = false;
+    donuk = true;
+    void ses.ctx.currentTime;
+    takilan = 1;
+    await git(12_000);
+    expect(baglamlar).toHaveLength(2);
+    donuk = false;
+    await git(60_000);
+    expect(ses.bozukMs).toBe(0);
+  });
+
   it("arka plandaki süre bozuk sayılmaz", async () => {
     const { ses, mik } = await ders();
     izinVar = false;
@@ -280,6 +316,18 @@ describe("kesintiden sonra kamera", () => {
     expect(gum.mock.calls.length).toBeLessThan(9);
     izinVar = v.akiyor = true;
     await git(25_000);
+    expect(goz().readyState).toBe("live");
+  });
+
+  it("yanıtsız kalan kamera isteği sonraki denemeleri durdurmaz", async () => {
+    const { v, goz } = await ders();
+    gum.mockImplementationOnce(() => new Promise(() => {}));
+    v.akiyor = false;
+    goz().stop();
+    await git(12_000);
+    v.akiyor = true;
+    await git(10_000);
+    expect(gum).toHaveBeenCalledTimes(3);
     expect(goz().readyState).toBe("live");
   });
 

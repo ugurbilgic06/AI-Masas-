@@ -111,30 +111,30 @@ export class Ses {
     }
     this.toparlaniyor = true;
     this.bozukT ||= Date.now();
-    const tur = ++this.tur;
+    await enCok(this.onar(++this.tur), 15_000); // yanıtsız kalan bir adım sonraki turları durdurmasın
+    this.toparlaniyor = false;
+  }
+
+  private async onar(tur: number) {
     const birak = () => this.kapandi || document.hidden;
-    try {
-      this.uyandir();
-      if (await this.saatDurdu()) {
-        if (birak()) return;
-        // Durum "running" görünürken saat donmuş olabilir: durdurup sürdürmek çoğu kez açar.
-        await enCok(this.ctx.suspend(), 500);
-        await enCok(this.ctx.resume(), 800);
-        // Görüşme sürerken de saat durur: ses hattı ancak birkaç turdan sonra, giderek seyrek yenilenir (3., 6., 12. tur...).
-        if (!birak() && Number.isInteger(Math.log2(tur / 3)) && (await this.saatDurdu()) && !birak()) await this.yenidenKur();
-      }
+    this.uyandir();
+    const durdu = await this.saatDurdu();
+    if (durdu) {
       if (birak()) return;
-      // Biten iz hemen, susan iz 3. turda yenilenir; olmazsa 10 saniyede bir yeniden denenir (görüşme sürüyor olabilir).
-      const bitti = this.iz?.readyState !== "live";
-      if ((bitti && tur <= 3) || ((bitti || this.iz?.muted) && (tur === 3 || tur % 5 === 0))) {
-        const yeni = await this.mikrofonAc().catch(() => null);
-        if (yeni) await this.mikrofonBagla(yeni);
-      } else if (!bitti && tur % 5 === 4) {
-        await this.mikrofonBagla(this.akis); // saat işliyor, iz canlı ama parça gelmiyor
-      }
-    } catch {
-    } finally {
-      this.toparlaniyor = false;
+      // Durum "running" görünürken saat donmuş olabilir: durdurup sürdürmek çoğu kez açar.
+      await enCok(this.ctx.suspend(), 500);
+      await enCok(this.ctx.resume(), 800);
+      // Görüşme sürerken de saat durur: ses hattı ancak birkaç turdan sonra, giderek seyrek yenilenir (3., 6., 12. tur...).
+      if (!birak() && Number.isInteger(Math.log2(tur / 3)) && (await this.saatDurdu()) && !birak()) await this.yenidenKur();
+    }
+    if (birak()) return;
+    // Biten iz hemen, susan iz 3. turda yenilenir; olmazsa 10 saniyede bir yeniden denenir (görüşme sürüyor olabilir).
+    const bitti = this.iz?.readyState !== "live";
+    if ((bitti && tur <= 3) || ((bitti || this.iz?.muted) && (tur === 3 || tur % 5 === 0))) {
+      const yeni = await this.mikrofonAc().catch(() => null);
+      if (yeni) await this.mikrofonBagla(yeni);
+    } else if (!bitti && !durdu && tur % 5 === 4) {
+      await this.yenidenKur(); // saat işliyor, iz canlı ama parça gelmiyor
     }
   }
 

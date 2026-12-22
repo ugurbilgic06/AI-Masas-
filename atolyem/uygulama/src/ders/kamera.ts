@@ -9,6 +9,21 @@ const goruntu = (yon: Yon) => ({ facingMode: yon, width: { ideal: 1280 }, height
 const MIKROFON = { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 };
 const durdur = (izler?: MediaStreamTrack[]) => izler?.forEach((t) => t.stop());
 
+/** Ders sürerken kamerayı ya da mikrofonu yeniden açar. Görüşme sürerken iOS isteği yanıtsız bırakabiliyor: 8 saniyede
+ *  gelmezse vazgeçilir, geç gelen akış kapatılır. */
+const yenidenAc = (k: MediaStreamConstraints) =>
+  new Promise<MediaStream>((ver, red) => {
+    let gec = false;
+    const z = setTimeout(() => {
+      gec = true;
+      red(new Error("medya yanıt vermedi"));
+    }, 8000);
+    navigator.mediaDevices
+      .getUserMedia(k)
+      .then((a) => (gec ? durdur(a.getTracks()) : ver(a)), red)
+      .finally(() => clearTimeout(z));
+  });
+
 export class Kamera {
   akis: MediaStream | null = null;
   yon: Yon = "user";
@@ -55,7 +70,7 @@ export class Kamera {
     this.yenileniyor = true;
     try {
       durdur(izler);
-      const yeni = (await navigator.mediaDevices.getUserMedia({ video: goruntu(this.yon) })).getVideoTracks();
+      const yeni = (await yenidenAc({ video: goruntu(this.yon) })).getVideoTracks();
       // Beklerken ders kapandıysa ya da kamera çevrildiyse yenisi kullanılmaz.
       if (this.akis?.getVideoTracks()[0] !== izler[0]) return durdur(yeni);
       this.akis = new MediaStream([...yeni, ...this.akis!.getAudioTracks()]);
@@ -69,7 +84,7 @@ export class Kamera {
   /** Biten ya da susan mikrofonun yerine yenisini açar; görüntü izi aynı kalır. Ders bu arada kapandıysa null. */
   async mikrofonYenile(): Promise<MediaStream | null> {
     durdur(this.akis?.getAudioTracks());
-    const yeni = (await navigator.mediaDevices.getUserMedia({ audio: MIKROFON })).getAudioTracks();
+    const yeni = (await yenidenAc({ audio: MIKROFON })).getAudioTracks();
     if (!this.akis) {
       durdur(yeni);
       return null;
