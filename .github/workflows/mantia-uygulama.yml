@@ -63,6 +63,8 @@ jobs:
   ios:
     runs-on: macos-latest
     timeout-minutes: 40
+    continue-on-error: true # kararı ios-sonuc verir
+    outputs: { sonuc: '${{ steps.son.outputs.sonuc }}' }
     defaults:
       run:
         working-directory: mantia/store-kit
@@ -75,6 +77,22 @@ jobs:
       - name: İmzasız iOS derlemesi (derleniyor mu?)
         working-directory: mantia/store-kit/ios/App
         run: |
+          set -o pipefail
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.0 build | tail -25
+      - id: son
+        if: always()
+        run: echo "sonuc=${{ job.status }}" >> "$GITHUB_OUTPUT"
+  # GitHub boş Mac bulamadığında iş düşüyor ve hata postası gidiyordu: o durumda uyarıyla yeşil biter, derleme hatası kırmızı kalır.
+  ios-sonuc:
+    needs: ios
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          case "${{ needs.ios.outputs.sonuc }}" in
+            success) echo "iOS derlemesi geçti" ;;
+            '') echo "::warning title=iOS derlemesi denenmedi::GitHub boş Mac bulamadı" ;;
+            *) echo "iOS derlemesi kaldı"; exit 1 ;;
+          esac

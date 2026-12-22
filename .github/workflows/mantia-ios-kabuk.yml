@@ -25,6 +25,8 @@ jobs:
   derle:
     runs-on: xcode-27
     timeout-minutes: 45
+    continue-on-error: true # kararı derleme-sonuc verir
+    outputs: { sonuc: '${{ steps.son.outputs.sonuc }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,8 +37,24 @@ jobs:
           name: kabuk-uygulama
           path: ${{ runner.temp }}/cikti/App.tar.gz
           if-no-files-found: error
+      - id: son
+        if: always()
+        run: echo "sonuc=${{ job.status }}" >> "$GITHUB_OUTPUT"
+  # Derleme hatası kırmızı kalır; GitHub boş Mac bulamadığında yalnız uyarı düşer.
+  derleme-sonuc:
+    needs: derle
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          case "${{ needs.derle.outputs.sonuc }}" in
+            success) echo "derleme geçti" ;;
+            '') echo "::warning title=Deneme yapılmadı::GitHub boş Mac bulamadı" ;;
+            *) echo "derleme kaldı"; exit 1 ;;
+          esac
   kabuk:
     needs: derle
+    if: needs.derle.outputs.sonuc == 'success'
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
     continue-on-error: true # GitHub boş Mac bulamadığında da çalışma kırmızıya dönmesin
