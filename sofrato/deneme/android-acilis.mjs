@@ -8,6 +8,7 @@
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
 // YALNIZ=dokunus: yalnız A'nın açılışı ve rastgele dokunuşlar, 5 ayrı tohumla (çökme arama, ~5 dk).
+// YALNIZ=ekran: ekranın hangi sayfada açık tutulduğu, bağlanırken uygulamadan çıkış, kesinti ve kısa çıkış (~4 dk).
 // YALNIZ=izin: A'nın ilk ekranı, yarıda kalan kamera izni, fotoğraf, pano, canlı pişirme, kesinti, uygulamadan çıkış (~5 dk).
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,10 +16,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.sofrato";
 const SUNUCU = "https://sofrato.vardan.systems";
-const SURUM_KODU = process.env.SURUM_KODU || "5"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
+const SURUM_KODU = process.env.SURUM_KODU || "6"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
 const KAPI = 9333;
 const YALNIZ = process.env.YALNIZ || "";
-const DAR = YALNIZ === "izin";
+const KISA = YALNIZ === "ekran";
+const DAR = KISA || YALNIZ === "izin";
 mkdirSync(CIKTI, { recursive: true });
 
 const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -113,6 +115,15 @@ const anaEkran = () => kabuk("input", "keyevent", "3");
 const simge = () => dene(() => kabuk("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
+async function ekranAcik(istenen) {
+  for (let i = 0; i < 10; i++) {
+    const g = dene(() => kabuk("dumpsys", "power")) || "";
+    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
+    await uyu(500);
+  }
+  return false;
+}
 async function onde(re, sn = 12) {
   const son = Date.now() + sn * 1000;
   let o = "";
@@ -434,7 +445,7 @@ try {
   // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
   const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
   const GEREK = {
-    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"],
+    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], Ekran: ["acikTut"],
     YasSinyali: ["kontrol"], Clipboard: ["read"], Filesystem: ["writeFile"], Share: ["share"], LocalNotifications: ["checkPermissions", "requestPermissions", "schedule", "cancel", "addListener"],
     Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"],
   };
@@ -467,7 +478,9 @@ try {
   sonuc("B: ana ekran açıldı", !!(await bekle(MUTFAK)));
   await uyu(1500);
   kare("mutfak");
+  sonuc("B: ana ekranda ekran telefonun süresine bırakıldı", await ekranAcik(false));
 
+  if (!KISA) {
   // ---------- Gördüğünü pişir: kamera ve galeri (fotoğraf okutulmaz) ----------
   await bas(`document.querySelector(".gor-kart")`, "Cook what you see");
   await basYazi("/^Dish$/", "Dish");
@@ -565,11 +578,13 @@ try {
 
   // ---------- tarif, hazırlık, gerçek sunucuyla kısa canlı pişirme ----------
   geriTusu();
+  }
   sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
   await bas(`document.querySelector(".mutfak .kart")`, "ilk tarif kartı");
   sonuc("B: tarif açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".pisir") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
   await uyu(1000);
   kare("tarif");
+  sonuc("B: tarif okunurken ekran açık tutuluyor", await ekranAcik(true));
   await bas(`document.querySelector(".pisir")`, "Cook with the chef");
   await bas(`document.querySelector(".dugme.basla")`, "Start cooking");
   await izinVer("mikrofon", 2);
@@ -577,7 +592,17 @@ try {
   await bekle(`document.querySelector(".canli .ana-dugme:not([disabled])") ? 1 : 0`);
   await uyu(1500);
   kare("canli-hazirlik");
+  sonuc("B, masa kontrolü: ekran açık tutuluyor", await ekranAcik(true));
   await bas(`document.querySelector(".canli .ana-dugme")`, "Call the chef");
+  if (KISA) {
+    // Bağlanırken uygulamadan çıkış: Android 15 ve sonrası arka plandaki uygulamanın ağını keser, pişirme yine de bitmemeli.
+    anaEkran();
+    await uyu(15000);
+    simge();
+    await uyu(500);
+    const canliMi = await s.deger(`document.querySelector(".canli") ? 1 : 0`);
+    sonuc("B: bağlanırken çıkılınca pişirme bitmedi", !!canliMi, canliMi ? "" : await s.deger(`document.body.innerText.replace(/\\s+/g, " ").slice(0, 160)`));
+  }
   sonuc("B: canlı şef bağlandı", !!(await bekle(ws(`k.tip === "sofrato.hazir"`), 40)), await s.deger(`(document.querySelector(".canli")?.innerText || document.body.innerText).replace(/\\s+/g, " ").slice(0, 160)`));
   sonuc("B: şefin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 25)), `${await s.deger("window.__calinan")} parça`);
   await uyu(3000);
@@ -626,6 +651,7 @@ try {
   sonuc("B: 10 saniye çıkıp dönünce şef kendiliğinden sürdü", !!(await bekle(`${hazirSayisi} > ${onceki} ? 1 : 0`, 25)));
   await bekle(`${sesSayisi} > 0 && document.querySelector(".canli .durum") ? 1 : 0`, 5);
   await uyu(3000);
+  if (!KISA) {
   onceki = await hazirlar();
   await s.deger(`(() => { window.__video = document.querySelector(".canli video")?.srcObject; })()`);
   anaEkran();
@@ -665,11 +691,14 @@ try {
   sonuc("B: tek dokunuşla şef kaldığı yerden sürdü", !!(await bekle(`${hazirSayisi} > ${onceki} ? 1 : 0`, 25)) && !!(await bekle(`${canliKanal} >= 2 ? 1 : 0`, 5)));
   await uyu(4000);
   kare("uzun-cikis-devam");
+  }
+  sonuc("B, canlı pişirme: ekran açık tutuluyor", await ekranAcik(true));
 
   await basYazi("/^Finish cooking$/", "Finish cooking");
   sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1000);
   kare("ozet");
+  sonuc("B: pişirme bitince ekran telefonun süresine bırakıldı", await ekranAcik(false));
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
 
   // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------

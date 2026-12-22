@@ -3,7 +3,8 @@
 // dönüşte haber verir; internet bir süre hiç olmayabilir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü şef
 // söyler, sunucu eski oturumu kapatır ve süresi işlemeye devam etmez. Uygulamadan 45 sn'den uzun çıkılınca ise pişirme
 // duraklar: telefon uygulamayı uyutup sayaçları durdursa da dönüşte kamera ve şef kendiliğinden açılmaz.
-// Parçalar iki sırada aynı anda çalışır (yaklaşık 70 sn).
+// Bağlanırken çıkılırsa arka planda denenmez, dönünce hemen bağlanılır. Unutulan mola yarım saatte kapanır.
+// Parçalar üç sırada aynı anda çalışır (yaklaşık 100 sn).
 // Kullanım: NODE_PATH=$(npm root -g) node sofrato/deneme/baglanti.mjs
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -81,7 +82,7 @@ async function telefonSustu() {
 
 /** Uygulamada canlı şef. `baglantilar[i].olu` true olunca o bağlantı iki yönde de susar ama açık kalır; `ag.kesik` true
  *  iken telefonun interneti yok gibidir: açık bağlantı düşer, yenisi kurulamaz, sunucu bunu duymaz. */
-async function uygulama(tarayici, ad, kesik = false) {
+async function uygulama(tarayici, ad, kesik = false, cagir = true) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, locale: "tr", hasTouch: true, reducedMotion: "reduce", permissions: ["microphone", "camera"] });
   const s = await ctx.newPage();
   s.on("pageerror", (h) => sonuc(`${ad}: sayfa hatası`, false, h.message));
@@ -116,7 +117,7 @@ async function uygulama(tarayici, ad, kesik = false) {
   await s.locator(".eylem-icerik .dugme").first().click();
   await s.waitForFunction(() => window.__sofrato.ders.etkin, null, { timeout: 15000 });
   await s.waitForTimeout(1000);
-  await s.locator(".alt-eylem .ana-dugme").click();
+  if (cagir) await s.locator(".alt-eylem .ana-dugme").click();
   const gelince = async (sira, tip, sn) => {
     for (const son = Date.now() + sn * 1000; Date.now() < son; await bekle(50)) {
       const o = baglantilar[sira]?.gelen.find((x) => x.tip === tip);
@@ -178,6 +179,59 @@ async function kesinti(tarayici) {
   await u.ctx.close();
 }
 
+/** Bağlanırken uygulamadan çıkış: Android 15 ve sonrası arka plandaki uygulamanın ağını keser. */
+async function agsizCikis(tarayici) {
+  const u = await uygulama(tarayici, "agsiz", true);
+  const olay = () => document.dispatchEvent(new Event("visibilitychange"));
+  await u.s.evaluate(`window.__gizli = true; (${olay})()`);
+  await bekle(12000);
+  const [hal, denenen] = [await u.s.evaluate(() => window.__sofrato.ders.etkin?.hal), u.ag.kesilen];
+  sonuc("bağlanırken çıkış: 12 saniye sonra pişirme bitmemiş, arka planda denenmemiş", hal === "baglaniyor" && denenen <= 2, `${hal ?? "bitti"}, ${denenen} deneme`);
+  u.ag.kesik = false;
+  const t0 = Date.now();
+  await u.s.evaluate(`window.__gizli = false; (${olay})()`);
+  const hazir = await u.gelince(0, "sofrato.hazir", 10);
+  sonuc("bağlanırken çıkış: dönünce hemen bağlandı", !!hazir && hazir.t - t0 < 3000, hazir ? `${((hazir.t - t0) / 1000).toFixed(1)} sn sonra` : "kurulmadı");
+  await u.ctx.close();
+}
+
+/** Unutulan mola: yarım saat sonra kamera ve mikrofon kapanır; şefin döneceği zamanlayıcı yakınsa o beklenir. */
+async function uzunMola(tarayici) {
+  const [u, h] = await Promise.all([uygulama(tarayici, "mola"), uygulama(tarayici, "hazirlik", false, false)]);
+  const durum = (x) => x.s.evaluate(() => ({ hal: window.__sofrato.ders.etkin?.hal, kod: window.__sofrato.ders.sonuc?.kod, dk: window.__sofrato.ders.sonuc?.sureDk, acik: window.__kanallar.filter((k) => k.readyState === "live").length }));
+  const geri = (x, dk) => x.s.evaluate((m) => { window.__sofrato.ders.etkin.molaT -= m * 60000; }, dk);
+  if (!(await u.gelince(0, "sofrato.hazir", 25))) return sonuc("uzun mola: oturum açıldı", false);
+  await u.gelince(0, "response.done", 10);
+  await u.s.evaluate(() => { const d = window.__sofrato.ders.etkin; d.zamanlayiciKur(60, "Fırın", false); d.beklemeyeAl(); });
+  await geri(u, 29);
+  await bekle(1500);
+  const erken = await durum(u);
+  sonuc("uzun mola: 29. dakikada şef hâlâ bekliyor, kamera açık", erken.hal === "bekliyor" && erken.acik > 0, `${erken.hal ?? erken.kod}, ${erken.acik} açık`);
+  await geri(u, 2);
+  await bekle(1500);
+  const zamanli = await durum(u);
+  sonuc("uzun mola: yakında dolacak zamanlayıcı beklenir", zamanli.hal === "bekliyor", zamanli.hal ?? zamanli.kod);
+  await u.s.evaluate(() => { const d = window.__sofrato.ders.etkin; d.zamanlayiciSil(d.zamanlayicilar[0].id); });
+  await bekle(1500);
+  const son = await durum(u);
+  sonuc("uzun mola: yarım saat dolunca pişirme duraklatıldı, kamera ve mikrofon kapandı", son.kod === "mola" && son.acik === 0 && (await u.s.getByText("Pişirme duraklatıldı.").count()) > 0, `${son.hal ?? son.kod}, ${son.acik} açık`);
+  sonuc("uzun mola: bekleme pişirme süresine yazılmadı", son.dk === 1, `${son.dk} dk`);
+  await u.s.getByText("Kaldığın yerden devam et").first().click();
+  const hazir = await u.gelince(1, "sofrato.hazir", 15);
+  sonuc("uzun mola: tek dokunuşla şef kaldığı yerden sürdü", !!hazir && /[?&]devam=1/.test(u.baglantilar[1].adres));
+  await u.ctx.close();
+  // Şef hiç çağrılmadan açık bırakılan hazırlık.
+  const once = await durum(h);
+  await geri(h, 31);
+  await bekle(1500);
+  const acikKalan = await durum(h);
+  sonuc("açık bırakılan hazırlık: yarım saatte kapandı", once.hal === "hazirlik" && once.acik > 0 && acikKalan.kod === "mola" && acikKalan.acik === 0, `${acikKalan.hal ?? acikKalan.kod}, ${acikKalan.acik} açık`);
+  await h.s.getByText("Kaldığın yerden devam et").first().click();
+  await bekle(1500);
+  sonuc("açık bırakılan hazırlık: dönünce yine masa kontrolü açıldı, şef kendiliğinden bağlanmadı", (await durum(h)).hal === "hazirlik" && h.baglantilar.length === 0);
+  await h.ctx.close();
+}
+
 /** Uygulamadan çıkış ve dönüş. sira "zamaninda": çıkış hemen haber verilir; "gec": iOS ikisini de dönüşte haber verir;
  *  "sayac": dönüşte önce uygulamanın kendi sayacı işler, haber sonra gelir. */
 async function uzunCikis(tarayici, sira, sn, zamanlayici = false) {
@@ -226,8 +280,10 @@ const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"],
 });
 const hepsi = (l) => Promise.all(l.map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
-if (process.env.YALNIZ !== "cikis") await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
-await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
+const YALNIZ = process.env.YALNIZ; // "cikis" ya da "mola": yalnız o parça
+if (!YALNIZ) await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
+if (YALNIZ !== "cikis") await hepsi([agsizCikis(tarayici), uzunMola(tarayici)]);
+if (YALNIZ !== "mola") await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
 await tarayici.close();
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan} geçti`);
 process.exit(kalan ? 1 : 0);
