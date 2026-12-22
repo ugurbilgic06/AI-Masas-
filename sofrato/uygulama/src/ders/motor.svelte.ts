@@ -13,7 +13,8 @@
 // Kaldığı yerden devam: sunucu şefin sözlerini ve uygulama olaylarını (sofrato.iz) telefona da yollar;
 // telefon bunları tarifin ilerlemesinde saklar (iz, 24 saat). Her yeniden bağlanmada ve aynı tarife
 // dönüşte bu iz ozet olarak gider, şef konuşulanı hatırlar. Uygulama arka plana geçince şef hemen
-// beklemeye alınır (süre işlemez); 45 sn'de dönülmezse pişirme duraklatılır, dönüşte iz sürer.
+// beklemeye alınır (süre işlemez); 45 sn'de dönülmezse pişirme duraklatılır (telefon uygulamayı uyutmuşsa
+// dönüş anında), dönüşte tek dokunuşla iz sürer.
 // Şefin hafızası (notlar ve defter özeti) DersBaglami'ndan gelir; şef hatirla ile not ekler.
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
@@ -209,6 +210,11 @@ export class Ders {
   private koptu = false;
   /** Uygulamanın arka plana geçtiği an (arka plan molası). */
   private araT = 0;
+  /** Uygulamadan çıkılan an; dönünce sıfırlanır. */
+  private cikisT = 0;
+  /** Saniye sayacının son işlediği an. Telefon uygulamayı uyutunca sayaç durur: iOS çıkışı ancak dönüşte haber
+   *  verse de ne zaman çıkıldığı buradan bilinir. */
+  private saniyeT = 0;
   private izYazZ = 0;
   private izYazT = 0;
   private hatirlaZ = 0;
@@ -282,6 +288,7 @@ export class Ders {
       return;
     }
     void this.uyanik.iste();
+    this.saniyeT = Date.now();
     this.araliklar.push(
       window.setInterval(() => {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
@@ -747,8 +754,12 @@ export class Ders {
   }
 
   private saniye() {
-    this.zamanKontrol();
     const an = Date.now();
+    const onceki = this.saniyeT;
+    this.saniyeT = an;
+    // Sayaç 45 sn'den uzun durduysa telefon uygulamayı uyutmuştur; çıkış henüz haber verilmemiş olsa da pişirme duraklar.
+    if (an - onceki > ARKA_PLAN_MS) return this.duraklat(onceki);
+    this.zamanKontrol();
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > KOPUK_MS) {
       this.sustu(Math.round((an - this.sonGelen) / 60000));
       this.kapatKanal(false);
@@ -844,8 +855,14 @@ export class Ders {
   /** Arka plana geçince şef hemen bekler: bağlantı kapanır, süre ve maliyet işlemez. */
   private arkaPlanMolasi() {
     if (this.hal !== "canli") return;
-    this.araT = Date.now();
+    this.araT = this.cikisT || Date.now();
     this.beklemeyeAl(null, "arka_plan");
+  }
+
+  /** Uygulamadan uzun süre çıkıldı: kamera ve mikrofon da kapanır, dönüşte tek dokunuşla sürer. Ara, pişirme süresine
+   *  yazılmaz. */
+  private duraklat(son: number) {
+    this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür."), "arka_plan", son);
   }
 
   /** Uygulama arka plana geçti / öne geldi. */
@@ -853,21 +870,24 @@ export class Ders {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
     if (gizli) {
+      this.cikisT = this.saniyeT || Date.now();
       this.arkaPlanMolasi();
-      // 45 sn'de dönülmezse kamera ve mikrofon da kapanır; iz kayıtlı olduğu için dönüşte şef kaldığı yerden sürer.
-      this.gizliZ = window.setTimeout(
-        () => this.bitir(t("Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür."), "arka_plan"),
-        ARKA_PLAN_MS,
-      );
+      this.gizliZ = window.setTimeout(() => this.duraklat(this.cikisT), ARKA_PLAN_MS);
       return;
     }
+    const cikis = this.cikisT;
+    this.cikisT = 0;
+    // Uyutulan uygulamada yukarıdaki sayaç işlemez, süreye dönüşte de bakılır: telefonu cebine koyup çok sonra dönende
+    // kamera ve şef kendiliğinden açılmaz, dakika harcanmaz.
+    if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.duraklat(cikis);
     void this.uyanik.iste();
     // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
     if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
   }
 
-  bitir(neden: string | null, kod: string) {
+  /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). */
+  bitir(neden: string | null, kod: string, son = Date.now()) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
@@ -880,22 +900,28 @@ export class Ders {
     this.kamera.kapat();
     this.uyanik.birak();
     const il = this.ilerleme;
-    if (this.baslaT) il.son = Date.now();
+    if (this.baslaT) il.son = son;
     const tamam = il.tamam.length;
     const tarifBitti = !this.serbest && tamam >= this.tarif.adimlar.length;
     if (tarifBitti) {
       // Biten tarifte iz ve zamanlayıcı kalmaz: yeniden pişirilince şef baştan başlar.
       delete il.iz;
       delete il.izT;
-    } else if (this.zamanlayicilar.length) {
-      il.zaman = this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis }));
+    } else {
+      // Süresi dolduğu şefe henüz söylenemeyenler de kalır: dönüşte şef önce onu kontrol eder.
+      const dolan = this.uyandiran ? [this.uyandiran, ...this.bitenler] : this.bitenler;
+      const zaman = [
+        ...this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
+        ...dolan.map((etiket) => ({ id: ++this.zamanNo, etiket, bitis: son })),
+      ];
+      if (zaman.length) il.zaman = zaman;
     }
     this.b.kaydet();
     this.hal = "bitti";
     this.b.bitti({
       kod,
       neden,
-      sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
+      sureDk: this.baslaT ? Math.max(1, Math.round((son - this.baslaT) / 60000)) : 0,
       ilerlenen: Math.max(0, tamam - this.baslangicTamam),
       tarifBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,

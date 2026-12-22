@@ -269,6 +269,13 @@ if (calis("geri")) {
             window.__kucuk++;
           },
         },
+        LocalNotifications: {
+          addListener: (ad, f) => {
+            if (ad === "localNotificationActionPerformed") window.__bildirimAc = f;
+            return Promise.resolve({ remove() {} });
+          },
+          checkPermissions: async () => ({ display: "denied" }),
+        },
       },
     };
   });
@@ -290,6 +297,9 @@ if (calis("geri")) {
     not("geri tuşu: Hesap → Mutfak", (await ekranAdi(page)) === "mutfak");
     await derseGir(page);
     await sefiCagir(page);
+    await page.evaluate(() => window.__bildirimAc({ notification: { extra: { ekran: "plan" } } }));
+    await bekle(400);
+    not("bildirime dokunma: süren pişirmenin ekranından çıkılmaz", (await ekranAdi(page)) === "ders" && (await hal(page)) === "canli");
     await bas();
     await page.getByText(/Pişirme bitti|adım ilerledin|dakika pişirdin/).first().waitFor({ timeout: 8000 });
     not("geri tuşu: pişirmede → pişirme sonu", true);

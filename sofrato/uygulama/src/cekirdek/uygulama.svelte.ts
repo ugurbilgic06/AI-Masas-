@@ -383,6 +383,7 @@ export async function baslat() {
   icerik.raflar = yerel.raflar;
   geriTusu(geri);
   bildirimDokunusu((ek) => {
+    if (ders.etkin) return; // canlı pişirme sürerken (haftalık menünün bildirimi gelse de) şefin ekranından çıkılmaz
     const p = ek.tarif ? tarifBul(ek.tarif) : null;
     if (p) git("tarif", p);
     else if (ek.ekran === "dolap" || ek.ekran === "plan") git(ek.ekran, null);

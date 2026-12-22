@@ -24,6 +24,8 @@ cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
 # Yerel veritabanı şeması (sema.sql tekrar çalıştırılabilir: CREATE ... IF NOT EXISTS).
 (cd "$D/sunucu" && npx wrangler d1 execute sofrato-db --local --file "$SOFRATO/sunucu/sema.sql" > "$D/kayit/sema.log" 2>&1) \
   || { echo "sema.sql uygulanamadı, kayıt: $D/kayit/sema.log" >&2; exit 1; }
+# Bütün denemeler aynı ağdan gelir: ağın günlük ücretsiz süresi dolmuşsa ("Bu ağdan bugünkü ücretsiz süre doldu") sıfırlanır.
+(cd "$D/sunucu" && npx wrangler d1 execute sofrato-db --local --command "DELETE FROM ip_gun" >> "$D/kayit/sema.log" 2>&1) || true
 
 # Sahte kamera (Playwright) ve "son kare" görseli.
 if [ ! -f "$D/kamera.y4m" ]; then
