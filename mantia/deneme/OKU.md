@@ -21,12 +21,12 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 
 ## Dene
 
-    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (121 kontrol, ~8 dk)
+    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (125 kontrol, ~8 dk)
     node mantia/deneme/yorumlar.mjs [parçalar]   # yazılı harita portresi ve rehberin anlattığı yorum (102 kontrol, ~1,5 dk)
     node mantia/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]   # model bağlantısının arka planda yenilenmesi (10 kontrol)
     node mantia/deneme/paket.mjs           # dakika paketleri ve abonelik dakikaları (12 kontrol, ~2,5 dk)
     node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı]   # ekran görüntüleri (Playwright)
-    node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]   # canlı okuma uç durumları, iPhone'da satın alma, mağazanın yaş sinyali (40 kontrol, ~5 dk)
+    node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]   # canlı okuma uç durumları, iPhone'da satın alma, mağazanın yaş sinyali (41 kontrol, ~5 dk)
     node mantia/deneme/pencere.mjs [pencere adı]   # katlanan iPhone Duo, iPad pencereleri, tablet, küçük telefon: 13 boyda 30'ar ekran (~2 dk)
 
 - `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
@@ -44,6 +44,6 @@ Sonuçlar ve ekranlar `mantia-derleme` dalında `acilis/` altına yazılır; uyg
 
 - `mantia-android-acilis.yml` (`android-acilis.mjs`): derlenen AAB öykünücüde açılır, gerçek sunucuyla kısa canlı okuma yapılır (birkaç sent).
 - `mantia-ios-kabuk.yml` (`ios-kabuk/`): iOS kabuğu iPhone, iPad ve katlanan iPhone benzeticilerinde açılır; satın alma çağrısı, canlı okuma, kesilen mikrofon, arka plan.
-- `mantia-ios-satinalma.yml` (`ios-satinalma/`): Plus aboneliği ve 15 dakikalık paket Xcode'un sahte mağazasıyla baştan sona alınır; para geçmez, anahtar gerekmez.
+- `mantia-ios-satinalma.yml` (`ios-satinalma/`): Plus aboneliği ve 15 dakikalık paket Xcode'un sahte mağazasıyla baştan sona alınır; para geçmez, anahtar gerekmez. GitHub'ın iOS 27.2 makinesi alımda Apple hesabı istediği için orada yalnız satın alma penceresine bakılır.
 
 Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.
