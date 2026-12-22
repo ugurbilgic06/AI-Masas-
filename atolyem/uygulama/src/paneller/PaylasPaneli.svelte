@@ -6,7 +6,7 @@
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { geri, ilerlemeOku, kartPaylas, paylasim } from "../cekirdek/uygulama.svelte";
-  import { adrestenFoto, dosyadanFoto, kartCiz, kartIsaretleri, type KartFoto } from "../tasarim/paylasimKarti";
+  import { adrestenFoto, dosyadanFoto, kartCiz, kartSeridi, type KartFoto } from "../tasarim/paylasimKarti";
   import type { Proje } from "../icerik/tipler";
 
   const p = paylasim.proje as Proje;
@@ -29,7 +29,7 @@
     hazirlaniyor = true;
     hata = "";
     try {
-      const b = await kartCiz({ baslik: p.baslik, renk: p.renk, bitti, tamam, toplam, isaretler: kartIsaretleri(p), foto });
+      const b = await kartCiz({ baslik: p.baslik, renk: p.renk, bitti, tamam, toplam, serit: kartSeridi(p), foto });
       gorsel = b;
       if (onizleme) URL.revokeObjectURL(onizleme);
       onizleme = URL.createObjectURL(b);

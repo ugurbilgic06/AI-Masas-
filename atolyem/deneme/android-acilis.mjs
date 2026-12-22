@@ -106,13 +106,21 @@ const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
 const geriTusu = () => kabuk("input", "keyevent", "4");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
-/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
+/** Uygulamanın penceresi ekranı açık tutuyor mu? WindowManager'ın ekran kilidi, isteyen uygulamanın kimliğiyle yazılır.
+ *  İstenen durum için en çok 5 saniye beklenir; olmazsa kilidi ve isteyen pencereleri yazar. */
 async function ekranAcik(istenen) {
+  let kilit = "";
+  const kimlik = dene(() => kabuk("pm", "list", "packages", "-U", PAKET)).match(/uid:(\d+)/)?.[1] ?? "?";
+  const bizde = () => kilit.includes(PAKET) || new RegExp(`WorkSource\\{${kimlik}\\b`).test(kilit);
   for (let i = 0; i < 10; i++) {
     const g = dene(() => kabuk("dumpsys", "power")) || "";
-    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
+    kilit = g.match(/SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager'[^\n]*/)?.[0] ?? "";
+    if (/Wake Locks/.test(g) && bizde() === istenen) return true;
     await uyu(500);
   }
+  not(`ekran kilidi: ${kilit || "yok"} (uygulama ${kimlik})`);
+  const pencereler = dene(() => kabuk("dumpsys", "window", "windows")) || "";
+  for (const p of pencereler.split(/(?=\n\s*Window #\d+ )/)) if (/KEEP_SCREEN_ON/.test(p)) not(`ekranı açık tutan pencere: ${p.trim().split("\n")[0].slice(0, 160)}`);
   return false;
 }
 async function onde(re, sn = 12) {

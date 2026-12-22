@@ -333,6 +333,61 @@ h3 {
   color: var(--ikincil);
 }
 
+.sira.duz li {
+  grid-template-columns: 1fr;
+}
+.sira.duz p {
+  grid-column: 1;
+}
+.kosul {
+  margin-top: 10px;
+  max-width: 380px;
+  font-size: 15px;
+  color: var(--ikincil);
+}
+
+/* Atölyeler: her birinin ilk projeleri görünür, kalanı yerinde açılır */
+.atolye + .atolye {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--murekkep);
+}
+.atolye > h3 {
+  font-size: 24px;
+  font-weight: 740;
+  font-stretch: 84%;
+}
+.atolye > p {
+  color: var(--ikincil);
+  margin-bottom: 6px;
+}
+.atolye details {
+  border-top: 1px solid var(--cizgi);
+}
+.atolye summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.atolye summary::-webkit-details-marker {
+  display: none;
+}
+.atolye summary::after {
+  content: "+";
+  font: 600 20px/1 var(--mono);
+}
+.atolye details[open] summary::after {
+  content: "−";
+}
+.atolye summary:focus-visible {
+  outline: 3px solid var(--murekkep);
+  outline-offset: 3px;
+}
+
 /* Proje listesi */
 .projeler {
   list-style: none;

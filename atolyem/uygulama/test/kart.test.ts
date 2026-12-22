@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { kapak, kartEtiketi, kartIsaretleri, satirlaraBol } from "../src/tasarim/paylasimKarti";
+import { kapak, kartEtiketi, kartIsaretleri, kartSeridi, satirlaraBol } from "../src/tasarim/paylasimKarti";
 import { ISARETLER } from "../src/tasarim/simgeler";
 import type { Proje } from "../src/icerik/tipler";
 
 import veri from "../../web/projeler.json";
+import atolyeler from "../../web/atolyeler.json";
 
 const projeler = veri.projeler as Proje[];
 const olc = (s: string) => s.length * 10;
@@ -44,5 +45,16 @@ describe("paylaşım kartı", () => {
     }
     const sis = projeler.find((p) => p.id.startsWith("sis-"))!;
     expect(kartIsaretleri({ ...sis, adimlar: [] }).slice(0, 4)).toEqual(["duz", "duz", "ters", "ters"]);
+  });
+
+  it("örgü dışındaki işlerin kartında tığ ve şiş işareti çıkmaz", () => {
+    const p = projeler.find((x) => x.id === "tig-ilk-adim")!;
+    expect(kartSeridi(p)).toEqual(kartIsaretleri(p).map((i) => ISARETLER[i]));
+    const orgu = Object.values(ISARETLER).map((x) => JSON.stringify(x));
+    for (const { id } of atolyeler.atolyeler.filter((a) => a.id !== "orgu")) {
+      const s = kartSeridi({ ...p, atolye: id });
+      expect(s.length, id).toBeGreaterThan(1);
+      for (const x of s) expect(orgu, id).not.toContain(JSON.stringify(x));
+    }
   });
 });

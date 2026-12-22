@@ -1,4 +1,4 @@
-// "Bitirdim" kartı: kullanıcının kendi fotoğrafı, proje adı ve örgü şeması şeridiyle 1080×1350
+// "Bitirdim" kartı: kullanıcının kendi fotoğrafı, proje adı ve atölyenin şeridiyle (örgüde projenin şeması) 1080×1350
 // (Instagram gönderisinin 4:5 oranı; hikâyede ve WhatsApp'ta da bütün görünür) görsel.
 // Kart telefonda çizilir; fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği yere paylaşılır.
 // Renkler temel.css değişkenlerinden ve projenin ip renginden okunur.
@@ -7,7 +7,7 @@ import { INGILIZCE, MARKA, t as cevir, YEREL } from "../cekirdek/dil";
 import { ISARETLER, type Parca } from "./simgeler";
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import { semaCikar, serit, type Isaret } from "../icerik/sema";
-import type { Proje } from "../icerik/tipler";
+import { atolyesi, type Proje } from "../icerik/tipler";
 import simgeAdres from "../varliklar/simge-144.png";
 
 export const KART = { g: 1080, y: 1350 } as const;
@@ -25,7 +25,8 @@ export type KartVerisi = {
   bitti: boolean;
   tamam: number;
   toplam: number;
-  isaretler: Isaret[];
+  /** Fotoğrafın altındaki şerit (kartSeridi) */
+  serit: Parca[][];
   foto: KartFoto;
   tarih?: Date;
 };
@@ -76,6 +77,29 @@ export function kartIsaretleri(p: Proje, uzunluk = 17): Isaret[] {
   }
   const birim: Isaret[] = p.id.startsWith("sis-") ? ["duz", "duz", "ters", "ters"] : ["sik", "sik", "sik", "artir"];
   return Array.from({ length: uzunluk }, (_, k) => birim[k % birim.length]);
+}
+
+const DIKIS: Parca[] = [{ p: "M3 10h14" }];
+const PAPATYA: Parca[] = [{ c: [10, 10, 1.6] }, { e: [10, 4.4, 2.3, 3.4] }, { e: [10, 15.6, 2.3, 3.4] }, { e: [4.4, 10, 3.4, 2.3] }, { e: [15.6, 10, 3.4, 2.3] }];
+const DUGME: Parca[] = [{ c: [10, 10, 7.5] }, { c: [7.6, 7.6, 0.8] }, { c: [12.4, 7.6, 0.8] }, { c: [7.6, 12.4, 0.8] }, { c: [12.4, 12.4, 0.8] }];
+// Boncukların ipi, işaretler arasındaki 7 birimlik boşluğu da geçer.
+const BONCUK: Parca[] = [{ c: [10, 10, 7.5] }, { p: "M-3.5 10h6M17.5 10h6" }];
+const ARA_BONCUK: Parca[] = [{ c: [10, 10, 3.4] }, { p: "M-3.5 10h10.1M13.4 10h10.1" }];
+const KEMER: Parca[] = [{ p: "M3 16.5v-5.5a7 7 0 0 1 14 0v5.5zM7.4 16.5v-5.5a2.6 2.6 0 0 1 5.2 0v5.5" }];
+const YUVARLAK: Parca[] = [{ c: [10, 10, 7] }, { c: [10, 10, 2.4] }];
+const DAMLA: Parca[] = [{ p: "M10 2.8c4 3.6 6 6.4 6 9a6 6 0 0 1-12 0c0-2.6 2-5.4 6-9z" }];
+
+/** Örgü dışındaki atölyelerin şeridi: nakışta düz dikiş ve papatya, boncukta ipe dizili boncuk, kilde kesilmiş şekiller. */
+const MOTIF: Record<string, Parca[][]> = {
+  nakis: [DIKIS, DIKIS, PAPATYA],
+  dikis: [DIKIS, DIKIS, DUGME],
+  boncuk: [BONCUK, ARA_BONCUK],
+  kil: [KEMER, YUVARLAK, DAMLA],
+};
+
+/** Karttaki şerit: örgüde projenin şeması, ötekilerde atölyenin motifi. */
+export function kartSeridi(p: Proje): Parca[][] {
+  return MOTIF[atolyesi(p)] ?? kartIsaretleri(p).map((i) => ISARETLER[i]);
 }
 
 const css = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
@@ -224,13 +248,12 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.drawImage(v.foto.kaynak, k.x, k.y, k.gen, k.yuk, KENAR, fotoUst, genislik, fotoAlt - fotoUst);
   g.restore();
 
-  // Şema şeridi: bitince hepsi ipin renginde; sürerken yapılan kadarı renkli, kalanı soluk
+  // Şerit: bitince hepsi projenin renginde; sürerken yapılan kadarı renkli, kalanı soluk
   const adim = 54;
   const n = Math.floor((genislik + 14) / adim);
   const dolu = v.bitti || v.toplam === 0 ? n : Math.round((n * v.tamam) / v.toplam);
   for (let i = 0; i < n; i++) {
-    const is = v.isaretler[i % Math.max(1, v.isaretler.length)] ?? "sik";
-    isaretCiz(g, ISARETLER[is], KENAR + i * adim, 1146, 40, 2.1, i < dolu ? renk.yazi : soluk);
+    isaretCiz(g, v.serit[i % v.serit.length], KENAR + i * adim, 1146, 40, 2.1, i < dolu ? renk.yazi : soluk);
   }
 
   // Alt: uygulama simgesi, adı ve adresi
@@ -250,14 +273,14 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.fillText(MARKA, KENAR + 92, ust + 34);
   yazi(g, `500 25px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
-  g.fillText(cevir("Canlı örgü ve tığ hocası"), KENAR + 92, ust + 68);
+  g.fillText(cevir("Canlı el işi hocası"), KENAR + 92, ust + 68);
   g.textAlign = "right";
   yazi(g, `600 25px ${MONO}`, false, "0px");
   g.fillStyle = murekkep;
   g.fillText(INGILIZCE ? "myworkshop.si" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
   yazi(g, `500 22px ${MONO}`, false, "1px");
   g.fillStyle = ikincil;
-  g.fillText("APP STORE · GOOGLE PLAY", KART.g - KENAR, ust + 68);
+  g.fillText(cevir("UYGULAMAYI İNDİR"), KART.g - KENAR, ust + 68);
 
   return await new Promise<Blob>((ok, hata) => t.toBlob((b) => (b ? ok(b) : hata(new Error("kart"))), "image/jpeg", 0.9));
 }

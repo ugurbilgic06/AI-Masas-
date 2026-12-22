@@ -52,7 +52,7 @@ const VARSAYILAN = {
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
   atolye_durum: "", // 1.2 atölyeler: web/atolyeler.json'daki durumu ezer, örnek "dikis=deneme" (acik / deneme / kapali); örgü hep açık; "-" temizler
   atolye_deneme: "", // iç deneme kodları, örnek "dikis=KOD" (en az 6 karakter); kodu giren cihaz deneme durumundaki atölyeyi görür; "-" temizler
-  katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) ve siteye bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür
+  katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür, site hepsini gösterir
   goster: 1, // 2.0.1 teknik gösterimi: yetenek=goster gönderen uygulamada hocaya goster aracı (çizimli kareler) verilir; 0 aracı kapatır, öğretme yöntemi sözlü kalır
   hafiza: 1, // 2.0 hoca hafızası: uygulamanın telefonda tuttuğu ders notu (ozet, dondu, ders, sira, ilmek) derse bağlam olarak girer, sunucu saklamaz; 0 notu yok sayar (1.x göndermez)
 };
@@ -299,9 +299,9 @@ async function atolyeProjeleri(env, at, dil = "tr") {
 
 const kategorisi = (p) => (Array.isArray(p.kategori) ? p.kategori : p.kategori ? [p.kategori] : []);
 
-// 1.2 kataloğu: "katalog": 2 alanlı projeler yalnız onları tanıyan uygulamaya (k=2) gider. 1.0 ve 1.1 bu projelerin
-// görselini ve kategorisini bilmez; site de eski uygulamada açılamayacak projeye bağlantı vermesin. Ders, proje
-// kimliğiyle her zaman bulunur. Yönetim ayarı katalog_acik 2 olunca hepsi herkese açılır.
+// 1.2 kataloğu: "katalog": 2 alanlı projeler yalnız onları tanıyan uygulamaya (k=2) gider: 1.0 ve 1.1 bu projelerin
+// görselini ve kategorisini bilmez. Ders, proje kimliğiyle her zaman bulunur. Yönetim ayarı katalog_acik 2 olunca hepsi
+// herkese açılır.
 const katalogNo = (p) => (+p?.katalog > 1 ? Math.floor(+p.katalog) : 1);
 const kataloga = (liste, k) => (Array.isArray(liste) ? liste.filter((p) => p && katalogNo(p) <= k) : []);
 async function acikKatalog(env) {
@@ -1210,12 +1210,12 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
   if (en) return new Response(null, { status: 302, headers: { Location: WILLOW_SITE, "Cache-Control": "no-store" } });
-  return tanitimSayfasi({ kod, ios, android, platform, liste: kataloga(await projeler(env).catch(() => []), Math.max(1, Math.floor(+ayar.katalog_acik) || 1)) });
+  return tanitimSayfasi({ ios, android, platform, atolyeler: await siteAtolyeleri(env, ayar), ucretsizDk: Math.round((+ayar.ucretsiz_sn || 0) / 60) });
 }
 
 // ---------- site: tanıtım ve proje sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
 const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const SITE_ACIKLAMA = "Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
+const SITE_ACIKLAMA = "Örgü, nakış, boncuk ve kili canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
 // Fotoğrafı sitede (web/projeler/) olan projeler; yeni projede fotoğraf yerine ip renginde bir yüzey çıkar.
 // Fotoğrafı olan projeler: ilk yedisi bu listede, sonradan eklenenler projeler.json'da "foto": true taşır.
 const FOTOLU = new Set(["tig-ilk-adim", "amigurumi-top", "sis-ilk-orgu", "tig-bardak-alti", "tig-buyukanne-karesi", "amigurumi-cilek", "sis-lastik-orgu"]);
@@ -1232,10 +1232,20 @@ function siteRenk(hex) {
   return { vurgu: hexle(...rgb), yazi: hexle(...yazi) };
 }
 
-const projeTuru = (p) => (p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "El işi");
+const projeTuru = (p) => p.tur || (p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "El işi");
 // Listede seviye yok (telefonda tek satıra sığsın); seviye proje sayfasında yazar.
 const projeMeta = (p) => [projeTuru(p), `${p.adimlar.length} adım`, p.sure_dk ? `~${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
 const listeProjeleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
+
+/** Sitedeki atölyeler ve projeleri: açık olanların hepsi (mağazadaki uygulama 2.0'dan beri hepsini açar). Örgüde tür
+ *  kimlikten bulunur (Tığ, Şiş, Amigurumi), ötekilerde atölyenin kısa adıdır. Kataloğu alınamayan atölye atlanır. */
+async function siteAtolyeleri(env, ayar) {
+  const acik = (await atolyeler(env)).filter((at) => atolyeDurumu(at, ayar) === "acik");
+  const liste = await Promise.all(
+    acik.map(async (at) => ({ at, projeler: listeProjeleri(await atolyeProjeleri(env, at).catch(() => [])).map((p) => (at.id === "orgu" ? p : { ...p, tur: at.kisa })) }))
+  );
+  return liste.filter((x) => x.projeler.length);
+}
 
 function projeResmi(p, boyut) {
   return fotoluMu(p)
@@ -1255,7 +1265,7 @@ function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum =
 <link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${SURUM}">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
 </head><body>
-<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">Canlı örgü ve tığ dersi</span></div></header>
+<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">Canlı el işi dersi</span></div></header>
 ${govde}
 <footer class="alt-bilgi"><div class="kap"><nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></nav><span>© ${new Date().getUTCFullYear()} Vardan</span><p>Vardan Endüstriyel Üretim Yapı ve Enerji Ticaret Limited Şirketi, Konya Teknokent firmasıdır. Selçuk Üniversitesi Teknoloji Geliştirme Bölgesi TGB1 Alanı, Akademi Mah. Gürbulut Sok. No: 67, Konya Teknokent Binası A1 Blok, Ofis No: A-B01/T, Selçuklu / Konya</p></div></footer>
 </body></html>`;
@@ -1271,7 +1281,7 @@ ${govde}
   });
 }
 
-function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
+function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0 }) {
   // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
   const masaustu = platform === "masaustu";
   const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
@@ -1281,15 +1291,26 @@ function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
   ].join("");
   // Hangi mağazada olduğu her zaman yazar (ör. "App Store'da, yakında Google Play'de"); bilgisayarda bir de telefon notu.
   const not = `<p class="yakinda">${magazaYazisi(ios, android)}${masaustu && (ios || android) ? ". Atölyem telefonun kamerasıyla çalışır; telefonundan indir." : ""}</p>`;
-  const projelerHtml = listeProjeleri(liste)
-    .map((p) => `<li><a href="/p/${kacis(p.id)}">${projeResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(projeMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
+  const kosul = `<p class="kosul">${ucretsizDk > 0 ? `İlk ${ucretsizDk} dakika ücretsiz, hesap gerekmez. ` : ""}Canlı ders 18 yaş ve üzeri için.</p>`;
+  const satirlar = (liste) =>
+    `<ul class="projeler">${liste
+      .map((p) => `<li><a href="/p/${kacis(p.id)}">${projeResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(projeMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
+      .join("")}</ul>`;
+  // Her atölyeden ilk beş proje görünür, kalanı aynı yerde açılır (altıncı tek başına saklanmaz).
+  const atolyelerHtml = atolyeler
+    .map(({ at, projeler: l }) => {
+      const on = l.length > 6 ? 5 : l.length;
+      const kalan = l.slice(on);
+      return `<div class="atolye"><h3>${kacis(at.ad)}</h3>${at.aciklama ? `<p>${kacis(at.aciklama)}</p>` : ""}${satirlar(l.slice(0, on))}${kalan.length ? `<details><summary>${kalan.length} proje daha</summary>${satirlar(kalan)}</details>` : ""}</div>`;
+    })
     .join("");
+  const toplam = atolyeler.reduce((t, x) => t + x.projeler.length, 0);
   const govde = `<main>
 <section class="kahraman"><div class="kap">
 <div><span class="etiket renk">Yapay zekâ hoca · Türkçe · Sesli</span>
 <h1>Kameranı aç, usta yanında.</h1>
 <p class="giris">${kacis(SITE_ACIKLAMA)}</p>
-<div class="al"><div>${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>${masaustu && (ios || android) ? KAREKOD : ""}</div></div>
+<div class="al"><div>${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}${kosul}</div>${masaustu && (ios || android) ? KAREKOD : ""}</div></div>
 <figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca örgüye bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
 </div></section>
 <div class="devam">
@@ -1297,19 +1318,25 @@ function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
 <ol class="sira">
 <li><span class="no">01</span><h3>Telefonu yasla</h3><p>Telefonu bir bardağa daya; ellerin ve işin kamerada görünsün.</p></li>
 <li><span class="no">02</span><h3>Hocanı çağır</h3><p>Hocan seni görür ve duyar. Sesle sorarsın, sesle yanıt verir.</p></li>
-<li><span class="no">03</span><h3>Adım adım ör</h3><p>İlmek kaçınca söyler, turu sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
+<li><span class="no">03</span><h3>Adım adım yap</h3><p>Yanlışı büyümeden söyler, seninle sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
 </ol></div></section>
-${projelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>Bitirilebilir işler</h2></div><ul class="projeler">${projelerHtml}</ul></div></section>` : ""}
+<section class="bolum"><div class="kap"><div><span class="etiket">Neyi yapsam</span><h2>Beğendiğin işten başla</h2></div>
+<ul class="sira duz">
+<li><h3>Dünyada öne çıkanlar</h3><p>Keşfet'te farklı ülkelerin öne çıkan el işlerini kaynağıyla gör, dokun ve hocanla yap.</p></li>
+<li><h3>Fotoğraftan yap</h3><p>Beğendiğin bir işin fotoğrafını çek ya da ekran görüntüsünü seç; hocan tekniği ve adımları çıkarır, sonra seninle yapar.</p></li>
+<li><h3>Resimden ütü boncuğu deseni</h3><p>Sevdiğin bir resmi telefonunda desene çevir; hocan sıra sıra dizdirsin.</p></li>
+</ul></div></section>
+${atolyelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>${atolyeler.length > 1 ? `${atolyeler.length} atölye, ${toplam} proje` : "Bitirilebilir işler"}</h2></div><div class="atolyeler">${atolyelerHtml}</div></div></section>` : ""}
 ${indirSeridi(platform === "ios" ? ios : platform === "android" ? android : null, "Atölyem")}
 </div>
 </main>`;
   // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
-  return sitedenSayfa({ baslik: "Atölyem · Canlı örgü ve tığ hocası", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde, ios: !!ios });
+  return sitedenSayfa({ baslik: "Atölyem · Canlı el işi hocası", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde, ios: !!ios });
 }
 
 async function projeSayfasi(req, env, id) {
-  const liste = listeProjeleri(kataloga(await projeler(env).catch(() => []), await acikKatalog(env)));
-  const p = liste.find((x) => x.id === id);
+  const ayar = await merkez(env).ayarlar();
+  const p = (await siteAtolyeleri(env, ayar)).flatMap((x) => x.projeler).find((x) => x.id === id);
   if (!p)
     return sitedenSayfa({
       baslik: "Proje bulunamadı · Atölyem",
@@ -1318,14 +1345,13 @@ async function projeSayfasi(req, env, id) {
       durum: 404,
       govde: `<main class="proje"><div class="kap"><span class="etiket">404</span><h1>Bu proje yok.</h1><p class="alt"><a href="/">Bütün projeler</a></p></div></main>`,
     });
-  const ayar = await merkez(env).ayarlar();
   const ios = +ayar.magaza_ios, android = +ayar.magaza_android;
   // Mağazası açık olmayan telefonda indirme düğmesi çıkmaz; bilgisayarda düğmenin yanında karekod durur.
   const platform = platformu(req.headers.get("user-agent") || "");
   const indirilir = platform === "ios" ? ios : platform === "android" ? android : ios || android;
   const renk = siteRenk(p.renk);
   const iki = (i) => String(i + 1).padStart(2, "0");
-  const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
+  const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan işini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
     !indirilir ? "" : platform === "masaustu" ? KAREKOD : `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>`
   }<p class="yakinda">${magazaYazisi(ios, android)}</p></div>`;
   const foto = fotoluMu(p) ? `${ALAN}/projeler/${p.id}.jpg` : null;
@@ -1374,7 +1400,8 @@ function robots() {
 }
 
 async function siteHaritasi(env) {
-  const yollar = ["/", ...listeProjeleri(kataloga(await projeler(env).catch(() => []), await acikKatalog(env))).map((p) => `/p/${p.id}`), "/gizlilik", "/kosullar", "/destek"];
+  const projeYollari = (await siteAtolyeleri(env, await merkez(env).ayarlar())).flatMap((x) => x.projeler).map((p) => `/p/${p.id}`);
+  const yollar = ["/", ...projeYollari, "/gizlilik", "/kosullar", "/destek"];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}${y}</loc></url>`).join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

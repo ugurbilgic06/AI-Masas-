@@ -404,7 +404,8 @@ export const EN: Record<string, Karsilik> = {
   "BİTİRDİM": "I MADE IT",
   "ATÖLYEMDE · {tamam}/{toplam} ADIM": "IN PROGRESS · {tamam}/{toplam} STEPS",
   "ATÖLYEMDE": "IN PROGRESS",
-  "Canlı örgü ve tığ hocası": "Live AI crochet and knitting teacher",
+  "Canlı el işi hocası": "Live AI craft teacher",
+  "UYGULAMAYI İNDİR": "GET THE APP",
   // küçük bileşenler
   "{toplam} adımın {tamam} tanesi bitti": "{tamam} of {toplam} steps done",
   "{sayi} İLMEK": "{sayi} STITCHES",
