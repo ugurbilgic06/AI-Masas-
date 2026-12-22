@@ -115,14 +115,11 @@ const anaEkran = () => kabuk("input", "keyevent", "3");
 const simge = () => dene(() => kabuk("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
-/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok `sn` saniye beklenir. */
-async function ekranAcik(istenen, sn = 5) {
-  for (const son = Date.now() + sn * 1000; Date.now() < son; await uyu(500)) {
-    const g = dene(() => kabuk("dumpsys", "power")) || "";
-    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
-  }
-  return false;
-}
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? Okunamazsa null. */
+const ekranKilidi = () => {
+  const g = dene(() => kabuk("dumpsys", "power")) || "";
+  return /Wake Locks/.test(g) ? /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) : null;
+};
 async function onde(re, sn = 12) {
   const son = Date.now() + sn * 1000;
   let o = "";
@@ -298,6 +295,9 @@ class Denetim {
   bekleyen = new Map();
   hatalar = [];
   constructor(ws) {
+    this.dinle(ws);
+  }
+  dinle(ws) {
     this.ws = ws;
     ws.addEventListener("message", (e) => {
       const x = JSON.parse(e.data);
@@ -329,6 +329,33 @@ class Denetim {
     const r = await this.gonder("Runtime.evaluate", { expression: ifade, awaitPromise: true, returnByValue: true, userGesture: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
     return r.result.value;
+  }
+  async hazirla() {
+    await this.gonder("Runtime.enable");
+    await this.gonder("Page.enable");
+    await this.gonder("Network.enable");
+    await this.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => this.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
+    await this.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  }
+  /** WebView denetimi bağlıyken Chromium ekranı kendisi açık tutar: uygulamanın isteği ancak denetim bırakılınca görülür.
+   *  Chromium'un kilidi birkaç saniye sonra düşer; ilk düşüşün süresi ölçülür, "açık tutuluyor" denetimi ondan uzun bekler.
+   *  Sayfa yeniden yüklenmez, pişirme sürer. */
+  dususSn = 4;
+  async ekran(istenen, enCokSn = 8) {
+    this.ws.close();
+    const t = Date.now(), gecen = () => (Date.now() - t) / 1000;
+    let k = null;
+    if (istenen) {
+      await uyu((this.dususSn + 2) * 1000);
+      k = ekranKilidi();
+    } else {
+      do { await uyu(500); k = ekranKilidi(); } while (k !== false && gecen() < enCokSn);
+      if (k === false) this.dususSn = Math.min(8, Math.max(4, gecen()));
+    }
+    const sn = gecen();
+    this.dinle((await baglan()).ws);
+    await this.hazirla();
+    return { oldu: k === istenen, sn: sn.toFixed(1) };
   }
 }
 async function baglan() {
@@ -374,11 +401,7 @@ try {
   let s;
   const denetimeBagla = async () => {
     s = await baglan();
-    await s.gonder("Runtime.enable");
-    await s.gonder("Page.enable");
-    await s.gonder("Network.enable");
-    await s.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => s.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
-    await s.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+    await s.hazirla();
   };
   await denetimeBagla();
   ucak(false);
@@ -480,10 +503,10 @@ try {
   sonuc("B: ana ekran açıldı", !!(await bekle(MUTFAK)));
   await uyu(1500);
   kare("mutfak");
-  // Android oynayan video varken ekranı kapatmaz: hareketli şef yarım dakika dokunulmayınca durmalı.
-  const oynayan = `[...document.querySelectorAll("video")].filter((v) => !v.paused).map((v) => v.className + " " + v.currentSrc.split("/").pop()).join(", ") || "yok"`;
-  const anaKilit = await ekranAcik(false, 45);
-  sonuc("B: ana ekranda ekran telefonun süresine bırakıldı", anaKilit, anaKilit ? "" : `oynayan video: ${await s.deger(oynayan)}`);
+  // Büyük bir video oynarken Android ekranı kapatmaz; süs döngüleri yarım dakika dokunulmayınca durur.
+  const oynayan = () => s.deger(`[...document.querySelectorAll("video")].filter((v) => !v.paused).map((v) => v.className + " " + Math.round(v.clientWidth) + "x" + Math.round(v.clientHeight)).join(", ") || "yok"`);
+  const [onceOynayan, ana] = [await oynayan(), await s.ekran(false, 45)];
+  sonuc("B: ana ekranda ekran telefonun süresine bırakıldı", ana.oldu, `${ana.sn} sn, oynayan video önce ${onceOynayan}, sonra ${await oynayan()}`);
 
   if (!KISA) {
   // ---------- Gördüğünü pişir: kamera ve galeri (fotoğraf okutulmaz) ----------
@@ -589,7 +612,7 @@ try {
   sonuc("B: tarif açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".pisir") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
   await uyu(1000);
   kare("tarif");
-  sonuc("B: tarif okunurken ekran açık tutuluyor", await ekranAcik(true));
+  sonuc("B: tarif okunurken ekran açık tutuluyor", (await s.ekran(true)).oldu);
   await bas(`document.querySelector(".pisir")`, "Cook with the chef");
   await bas(`document.querySelector(".dugme.basla")`, "Start cooking");
   await izinVer("mikrofon", 2);
@@ -597,7 +620,7 @@ try {
   await bekle(`document.querySelector(".canli .ana-dugme:not([disabled])") ? 1 : 0`);
   await uyu(1500);
   kare("canli-hazirlik");
-  sonuc("B, masa kontrolü: ekran açık tutuluyor", await ekranAcik(true));
+  sonuc("B, masa kontrolü: ekran açık tutuluyor", (await s.ekran(true)).oldu);
   await bas(`document.querySelector(".canli .ana-dugme")`, "Call the chef");
   if (KISA) {
     // Bağlanırken uygulamadan çıkış: Android 15 ve sonrası arka plandaki uygulamanın ağını keser, pişirme yine de bitmemeli.
@@ -703,7 +726,7 @@ try {
   await uyu(4000);
   kare("uzun-cikis-devam");
   }
-  sonuc("B, canlı pişirme: ekran açık tutuluyor", await ekranAcik(true));
+  sonuc("B, canlı pişirme: ekran açık tutuluyor", (await s.ekran(true)).oldu);
 
   kare("bitirmeden");
   await s.deger("(window.__dok = []).length");
@@ -719,7 +742,8 @@ try {
   }
   await uyu(1000);
   kare("ozet");
-  sonuc("B: pişirme bitince ekran telefonun süresine bırakıldı", await ekranAcik(false, 45));
+  const ozetEkrani = await s.ekran(false, 45);
+  sonuc("B: pişirme bitince ekran telefonun süresine bırakıldı", ozetEkrani.oldu, `${ozetEkrani.sn} sn`);
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
 
   // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------
