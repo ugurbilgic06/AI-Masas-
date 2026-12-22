@@ -18,6 +18,9 @@ on:
       derleyici:
         description: Paketi derleyen makine (xcode-27 bulunamazsa macos-26; iOS 27 aygıtları yine xcode-27 ister)
         default: xcode-27
+      bolum:
+        description: Açılacak denemeler (kabuk.sh; "kisa" okumasız, ~3 dk)
+        default: satin okuma
 permissions:
   contents: write
 concurrency:
@@ -84,6 +87,7 @@ jobs:
         env:
           AYGIT: ${{ matrix.aygit }}
           KAT: ${{ matrix.kat }}
+          BOLUM: ${{ inputs.bolum }}
           HAZIR: ${{ runner.temp }}/App.tar.gz
       # Deneme kaldığında iş yeşil biter, posta gitmez: sonuç özetin başında, uyarıda ve sonuc.txt'in son satırındadır.
       - name: Özet

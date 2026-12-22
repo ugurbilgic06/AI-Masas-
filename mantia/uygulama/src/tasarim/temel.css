@@ -473,7 +473,7 @@ hr {
   background-repeat: no-repeat;
   color: var(--murekkep);
   overscroll-behavior-y: contain;
-  scroll-padding-block: 1rem calc(1.5rem + var(--alt));
+  scroll-padding-block: calc(1rem + var(--ust)) calc(1.5rem + var(--alt));
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }

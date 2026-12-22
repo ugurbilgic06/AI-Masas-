@@ -2,6 +2,7 @@
 # Gerçek iOS kabuğunda deneme (macOS, benzetici). Uygulama bir kez derlenir, aynı kabukta sırayla açılır:
 #   satin  plan ekranında "Subscribe": seçilen plan gerçek RevenueCat eklentisine ulaşıyor mu (satin-alma.js)
 #   okuma  karşılama, doğum haritası, sekmeler, gerçek sunucuyla kısa canlı tarot, kesilen mikrofon, arka plan, kamera (okuma.js)
+#   kisa   okuma.js'in okumasız bölümü: form, klavye, sekmeler, dönüşte bağlantı ölçümü (~3 dk; Türkiye'deki Mac'te de olur)
 # Kullanım: kabuk.sh çıktı-klasörü iOS-sürümü (ör. 18.6 ya da 26)
 #           kabuk.sh çıktı-klasörü derle   yalnız derler: çıktı-klasörü/App.tar.gz
 # Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak denemeler),
@@ -58,13 +59,13 @@ echo "== $R ${CIHAZ##*.}, derleme $SDK" | tee "$CIKTI/sonuc.txt"
 EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 
 cik() { xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep "$1"; xcrun simctl launch "$U" $PAKET > /dev/null; } # saniye
-ac() { # ad, sayfa betiği, en çok saniye
+ac() { # ad, sayfa betiği, en çok saniye, sayfaya eklenecek satır
   [[ $BOLUM == *$1* ]] || return 0
   cp -R "$UYG" "$T/$1.app"
   # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-  python3 - "$T/$1.app" "$BURASI/$2" "$KAT" "$CIHAZ" "$R" <<'P'
+  python3 - "$T/$1.app" "$BURASI/$2" "$KAT" "$CIHAZ" "$R" "${4:-}" <<'P'
 import plistlib, re, sys
-uyg, betik, kat, cihaz, r = sys.argv[1:]
+uyg, betik, kat, cihaz, r, ek = sys.argv[1:]
 yol = uyg + "/public/index.html"
 # kapi.py şifresiz konuşur; mağaza paketinde bu izin yok.
 bilgi = plistlib.load(open(uyg + "/Info.plist", "rb"))
@@ -73,7 +74,7 @@ plistlib.dump(bilgi, open(uyg + "/Info.plist", "wb"))
 ipad = re.search(r"iOS-(\d+)", r)[1] if "iPad" in cihaz else 0
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
-open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat}; window.__ipad = {ipad};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
+open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat}; window.__ipad = {ipad}; {ek}</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
 P
   xcrun simctl ui "$U" appearance light
   xcrun simctl install "$U" "$T/$1.app"
@@ -108,6 +109,7 @@ python3 "$BURASI/kapi.py" &
 KAPI=$!
 ac satin satin-alma.js 100
 ac okuma okuma.js 1100
+ac kisa okuma.js 420 'window.__kisa = 1;'
 kill "$KAPI"
 xcrun simctl delete "$U"
 ! grep -q '^KALDI' "$CIKTI/sonuc.txt"

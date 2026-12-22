@@ -8,6 +8,10 @@ on:
     branches: [claude/project-thread-xc7599]
     paths: ['.github/workflows/mantia-uygulama.yml', 'mantia/store-kit/**', 'mantia/uygulama/**']
   workflow_dispatch:
+    inputs:
+      ios:
+        description: iOS derlemesi de denensin mi (hayir; iPhone denemesi aynı kodu zaten derliyorsa Mac beklenmez)
+        default: evet
 permissions:
   contents: write
 concurrency:
@@ -61,6 +65,7 @@ jobs:
           git add -A && git commit -qm "Mantia Android 1.0.0 (${{ github.run_number }}) — ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" mantia-derleme
   ios:
+    if: inputs.ios != 'hayir'
     runs-on: macos-latest
     timeout-minutes: 40
     continue-on-error: true # kararı ios-sonuc verir
@@ -87,7 +92,7 @@ jobs:
   # GitHub boş Mac bulamadığında iş düşüyor ve hata postası gidiyordu: o durumda uyarıyla yeşil biter, derleme hatası kırmızı kalır.
   ios-sonuc:
     needs: ios
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.ios != 'hayir' }}
     runs-on: ubuntu-latest
     steps:
       - run: |

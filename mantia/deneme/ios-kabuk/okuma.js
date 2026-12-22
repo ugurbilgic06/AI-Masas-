@@ -4,6 +4,8 @@
 // kamera açılır ve kesilir; rehber çağrılmaz. Benzeticinin web görünümü mikrofon ve kamera yerine kendi deneme aygıtlarını
 // verir (sürekli uğultu, renk çubukları): gerçek mikrofon, hoparlör ve kamera ancak telefonda denenir.
 // Yavaş makinede (window.__kat) bekleme süreleri uzar. Açılış sayacı kirlenmesin diye /api/acilis engellenir.
+// Kısa deneme (window.__kisa): form, sekmeler, klavye ve dönüşte bağlantı ölçümü; okuma açılmaz, sunucunun durum yanıtı
+// taklittir. Mantia'nın kapalı olduğu ülkedeki Mac'te de çalışır.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -37,6 +39,21 @@
     for (const o of ["input", "change"]) e.dispatchEvent(new Event(o, { bubbles: true }));
   };
 
+  /** Alana dokunulmuş gibi klavyeyi açar: sayfa klavyenin üstünde kalan yere sığmalı, yazılan alan görünmeli. */
+  const klavyeAc = async (ad, e) => {
+    const boy = innerHeight;
+    e.focus();
+    const acildi = await bekle(() => innerHeight < boy - 150, 12);
+    await uyu(700);
+    const k = e.getBoundingClientRect();
+    sonuc(`${ad}: klavye açılınca sayfa kısaldı, alan görünüyor`, acildi && k.top >= pay("top") && k.bottom <= innerHeight && visualViewport.offsetTop < 1,
+      `sayfa ${boy} → ${innerHeight} pt, alan ${Math.round(k.top)}-${Math.round(k.bottom)}, görünen ${Math.round(visualViewport.height)}, kayma ${Math.round(visualViewport.offsetTop)}`);
+    return async () => {
+      document.activeElement?.blur();
+      sonuc(`${ad}: klavye kapanınca sayfa eski boyuna döndü`, await bekle(() => innerHeight === boy, 12), `${innerHeight} pt`);
+    };
+  };
+
   /** Sistemin kapladığı kenar (pt), CSS'in gördüğü güvenli alan payı. */
   const pay = (kenar) => {
     const d = document.createElement("i");
@@ -67,7 +84,11 @@
   addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
   addEventListener("unhandledrejection", (e) => hatalar.push("söz: " + String(e.reason?.message ?? e.reason)));
   const asil = window.fetch.bind(window);
-  window.fetch = (u, o) => (/\/api\/acilis/.test(String(u?.url ?? u)) ? Promise.resolve(new Response("{}")) : asil(u, o));
+  const taklit = { acilis: {}, ...(window.__kisa && { durum: { ok: true, surum: "deneme", kalan_sn: 180, taban_kalan_sn: 180, hak_sn: 180, donem: "toplam", plan: "ucretsiz", servis: true, servis_neden: null } }) };
+  window.fetch = (u, o) => {
+    const y = taklit[String(u?.url ?? u).match(/\/api\/(\w+)/)?.[1]];
+    return y ? Promise.resolve(new Response(JSON.stringify(y), { headers: { "content-type": "application/json" } })) : asil(u, o);
+  };
 
   // Ses bağlamı, medya izinleri, mikrofondan gelen parçalar, hoparlöre giden sesler ve okumanın iletileri izlenir.
   let ses = null;
@@ -314,9 +335,18 @@
       doldur(bul("#kurulum-ad"), "Ava");
       doldur(bul("input[type=date]"), "1994-08-21");
       doldur(bul("input[type=time]"), "07:45");
+      const klavyeKapat = await klavyeAc("şehir araması", bul(".arama input"));
       doldur(bul(".arama input"), "London");
       sonuc("şehir araması sonuç verdi", await bekle(() => bul(".sonuclar button")));
+      await uyu(500);
+      const gorunen = hepsi(".sonuclar button").filter((e) => {
+        const k = e.getBoundingClientRect();
+        return [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y)));
+      }).length;
+      sonuc("klavye açıkken şehir sonuçları görünüyor", gorunen >= 2, `${gorunen} sonuç`);
+      await kare("klavye-sehir");
       bul(".sonuclar button")?.click();
+      await klavyeKapat();
       await bekle(() => /Europe\/London/.test(bul(".secili")?.innerText));
       await kare("form");
       await bas(() => dugme(/^See my chart$/), "See my chart");
@@ -334,8 +364,22 @@
         kenarlar(ad);
         await kare(`acik-${ad.toLowerCase()}`);
       }
+      await sekme("You");
+      await bas(() => hepsi("button.satir").find((e) => duz(e.innerText) === "Report a problem"), "Report a problem");
+      await bekle(() => bul("dialog[open] textarea"));
+      await uyu(600);
+      const bildirKapat = await klavyeAc("bildirme penceresi", bul("dialog[open] textarea"));
+      await kare("klavye-bildir");
+      await bildirKapat();
+      await bas(() => dugme(/^Close$/), "Close");
+      await sekme("Read");
       const tasan = document.documentElement.scrollWidth - innerWidth;
       sonuc("yana taşma yok", tasan <= 0, `${tasan} px`);
+      if (window.__kisa) {
+        await hatOlc(6);
+        sonuc("sayfada hata yok", !hatalar.length, hatalar.join(" | ").slice(0, 400));
+        return yaz("bitti");
+      }
       // Bekleme uzun: kabuk biriken ekran çekimlerini bitirmeden görünümü değiştirmez.
       const t1 = Date.now();
       yaz("karanlik");

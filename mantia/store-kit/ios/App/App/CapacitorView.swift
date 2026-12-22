@@ -18,6 +18,13 @@ class MantiaViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
         bridge?.registerPluginInstance(EkranPlugin())
         bridge?.registerPluginInstance(KanalPlugin())
+        // Klavyeye yeri bu görünümün kısalması açar (App.swift). Web görünümü aynı payı bir de kendisi bırakıp sayfayı
+        // kaydırmasın diye klavye haberleri kesilir (Capacitor'ın Keyboard eklentisi de böyle yapar).
+        guard let webView else { return }
+        for haber in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillHideNotification,
+                      UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            NotificationCenter.default.removeObserver(webView, name: haber, object: nil)
+        }
     }
 
     override func viewIsAppearing(_ animated: Bool) {
@@ -39,7 +46,9 @@ class MantiaViewController: CAPBridgeViewController {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
         var altta: CGFloat = 0
         // iPad yan çevrilince pencere kısalır (410 x 1180 yerine 410 x 820): düğmelerin dizilişi boydan anlaşılır.
-        if #available(iOS 27.0, *) { altta = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76 }
+        // Klavye açıkken görünüm onun üstünde biter, düğmeler altında kalır.
+        let dipte = view.convert(view.bounds, to: pencere).maxY > pencere.bounds.height - 1
+        if #available(iOS 27.0, *), dipte { altta = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76 }
         let ek = UIEdgeInsets(top: max(0, 28 - pencere.safeAreaInsets.top), left: 0, bottom: max(0, altta - pencere.safeAreaInsets.bottom), right: 0)
         if additionalSafeAreaInsets != ek { additionalSafeAreaInsets = ek }
     }

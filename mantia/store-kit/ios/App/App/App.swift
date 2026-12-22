@@ -8,7 +8,7 @@ struct CapacitorApp: App {
     var body: some Scene {
         WindowGroup {
             CapacitorView()
-                .ignoresSafeArea()
+                .ignoresSafeArea(.container) // klavye açılınca sayfa kısalır, yazılan yer altında kalmaz
                 .onOpenURL { url in
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }

@@ -31,6 +31,12 @@
 
   onMount(() => void baslat());
 
+  /** iPhone'da klavye açılınca pencere kısalır (App.swift): yazılan alan görünür kalsın. Android bunu kendisi yapar. */
+  function alaniGoster() {
+    const alan = document.activeElement;
+    if (alan?.matches("input.alan, textarea.alan")) alan.scrollIntoView({ block: "nearest" });
+  }
+
   const gece = $derived(geceMi());
   const ekran = $derived.by(() => {
     if (!kayit.onay || kayit.onay.surum < ONAY_SURUM) return "onay";
@@ -53,6 +59,8 @@
     durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : sayfa, ekran === "gokyuzu" ? GOK_CUBUK : sayfa);
   });
 </script>
+
+<svelte:window onresize={alaniGoster} />
 
 <div class="kok">
   {#if ekran === "onay"}

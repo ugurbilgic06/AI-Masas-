@@ -1,5 +1,6 @@
 <script lang="ts">
   // Doğum tarihi, saati (bilinmiyorsa işaretlenir) ve yeri. Yer, şehir listesinden seçilir; saat dilimi şehirden gelir.
+  import { tick } from "svelte";
   import { t, dil } from "../../dil/dil";
   import type { Yer } from "../../cekirdek/depo";
   import { sehirAra, ulkeAdi, type Sehir } from "../../gok/sehir";
@@ -19,6 +20,7 @@
   let araniyor = $state(false);
   let aramaZ = 0;
   let aramaNo = 0;
+  let arama = $state<HTMLElement>();
 
   const bugun = new Date().toISOString().slice(0, 10);
   const yerEtiketi = (y: Yer) => [y.ad, y.eyalet, ulkeAdi(y.ulke, dil())].filter(Boolean).join(", ");
@@ -38,6 +40,9 @@
       if (no !== aramaNo) return;
       sonuclar = r;
       araniyor = false;
+      // Klavye açıkken ekranın yarısı kalır: kutu yukarı kayar, sonuçlar altında görünür.
+      await tick();
+      arama?.scrollIntoView({ block: "nearest" });
     }, 140);
   }
 
@@ -77,7 +82,7 @@
       <button type="button" class="bag" onclick={() => (yer = null)}>{t("Change")}</button>
     </div>
   {:else}
-    <div class="arama">
+    <div class="arama" bind:this={arama}>
       <input
         id={`${kimlik}-yer`}
         class="alan"

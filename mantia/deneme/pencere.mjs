@@ -69,6 +69,13 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
   return [...new Set(kotu)];
 }
 
+/** Baştan sona görünen şehir sonuçları (sayfada çalışır). */
+const gorunenSehir = () =>
+  [...document.querySelectorAll(".sonuclar button")].filter((e) => {
+    const k = e.getBoundingClientRect();
+    return [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y)));
+  }).length;
+
 const tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"] });
 
 async function pencere([ad, dil, en, boy, paylar]) {
@@ -116,7 +123,16 @@ async function pencere([ad, dil, en, boy, paylar]) {
   await ilk.bak("04-dogum-bilgisi");
   await ilk.s.locator("input[type=date]").fill("1994-08-21");
   await ilk.s.locator("input[type=time]").fill("07:45");
+  // Klavye pencereyi kısaltır; sonuçlar kalan yerde görünmeli.
+  await ilk.s.locator(".form-ekrani input[type=search]").focus();
+  await ilk.s.setViewportSize({ width: en, height: Math.round(boy - Math.min(boy * 0.45, 340)) });
   await ilk.s.locator(".form-ekrani input[type=search]").fill("London");
+  await ilk.s.waitForSelector(".sonuclar button");
+  await ilk.s.waitForTimeout(300);
+  await ilk.s.screenshot({ path: `${CIKTI}/${ad}-${dil}-04-klavye.jpg`, type: "jpeg", quality: 82 });
+  const gorunen = await ilk.s.evaluate(gorunenSehir);
+  if (gorunen < 2) bulunan.push(`04-klavye: klavye açıkken ${gorunen} şehir sonucu görünüyor`);
+  await ilk.s.setViewportSize({ width: en, height: boy });
   await ilk.s.locator(".sonuclar button").first().click();
   await ilk.s.click(".form-ekrani .alt-alan .dugme:not(:disabled)");
   await ilk.s.waitForSelector(".acilis .uclu");
