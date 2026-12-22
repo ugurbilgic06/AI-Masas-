@@ -17,7 +17,8 @@
     tamam,
   }: { baslik: string; aciklama?: string; vazgec?: () => void; tur?: "abonelik" | "ek"; tamam?: () => void } = $props();
 
-  let paketler = $state<magaza.Paket[]>([]);
+  // raw: paket mağaza eklentisine olduğu gibi gider. Svelte'in sardığı nesneyi (Proxy) iPhone'un köprüsü taşıyamaz.
+  let paketler = $state.raw<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
   let yukleniyor = $state(true);
   let mesgul = $state(false);

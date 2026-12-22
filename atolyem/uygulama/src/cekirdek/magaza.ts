@@ -100,7 +100,8 @@ export function ekYasalMetin(): string {
 
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
   try {
-    await rc()!.purchasePackage({ aPackage: p });
+    // Düz kopya: iPhone'da sarılı (Proxy) nesne yerel tarafa ulaşmaz, çağrı da hiç yanıtlanmaz (2.0.0'daki hata).
+    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };
