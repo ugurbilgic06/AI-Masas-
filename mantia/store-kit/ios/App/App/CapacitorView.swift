@@ -17,6 +17,7 @@ class MantiaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
         bridge?.registerPluginInstance(EkranPlugin())
+        bridge?.registerPluginInstance(KanalPlugin())
     }
 
     override func viewIsAppearing(_ animated: Bool) {

@@ -19,6 +19,7 @@
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		A7E1C0DE2B9A400100000012 /* YasSinyali.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE2B9A400100000011 /* YasSinyali.swift */; };
+		A7E1C0DE2B9A400100000015 /* Kanal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE2B9A400100000014 /* Kanal.swift */; };
 		D29AADFAB5C08C020B929CC1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 91988445F985CFA3936DAC1E /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
@@ -36,6 +37,7 @@
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A7E1C0DE2B9A400100000011 /* YasSinyali.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YasSinyali.swift; sourceTree = "<group>"; };
+		A7E1C0DE2B9A400100000014 /* Kanal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kanal.swift; sourceTree = "<group>"; };
 		A7E1C0DE2B9A400100000013 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		3DBE73EA57351AA72F467D30 /* az */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = az; path = az.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E20C1CEEDDA50FF7383053B2 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				A7E1C0DE2B9A400100000011 /* YasSinyali.swift */,
+				A7E1C0DE2B9A400100000014 /* Kanal.swift */,
 				A7E1C0DE2B9A400100000013 /* App.entitlements */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -259,6 +262,7 @@
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 				A7E1C0DE2B9A400100000012 /* YasSinyali.swift in Sources */,
+				A7E1C0DE2B9A400100000015 /* Kanal.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -62,9 +62,14 @@ ac() { # ad, sayfa betiği, en çok saniye
   [[ $BOLUM == *$1* ]] || return 0
   cp -R "$UYG" "$T/$1.app"
   # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" "$KAT" "$CIHAZ" "$R" <<'P'
-import re, sys
-yol, betik, kat, cihaz, r = sys.argv[1:]
+  python3 - "$T/$1.app" "$BURASI/$2" "$KAT" "$CIHAZ" "$R" <<'P'
+import plistlib, re, sys
+uyg, betik, kat, cihaz, r = sys.argv[1:]
+yol = uyg + "/public/index.html"
+# kapi.py şifresiz konuşur; mağaza paketinde bu izin yok.
+bilgi = plistlib.load(open(uyg + "/Info.plist", "rb"))
+bilgi["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
+plistlib.dump(bilgi, open(uyg + "/Info.plist", "wb"))
 ipad = re.search(r"iOS-(\d+)", r)[1] if "iPad" in cihaz else 0
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
@@ -99,7 +104,10 @@ P
   { echo "-- $1"; grep -a 'KOPRU' "$kayit" | grep -avE 'KOPRU (kare|karanlik|aydinlik)' | tr -d '\r' | sed 's/.*KOPRU //'; grep -aq 'KOPRU bitti' "$kayit" || { echo "KALDI  deneme bitmedi"; tail -15 "$kayit"; ls -t ~/Library/Logs/DiagnosticReports 2> /dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
   xcrun simctl uninstall "$U" $PAKET
 }
+python3 "$BURASI/kapi.py" &
+KAPI=$!
 ac satin satin-alma.js 100
-ac okuma okuma.js 900
+ac okuma okuma.js 1100
+kill "$KAPI"
 xcrun simctl delete "$U"
 ! grep -q '^KALDI' "$CIKTI/sonuc.txt"

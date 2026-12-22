@@ -132,30 +132,73 @@
       }
     };
   }
+  const isle = (d) => {
+    try {
+      const x = JSON.parse(d);
+      iletiler.push(x.type + (x.kod ? ":" + x.kod : x.ad === "bitti" ? ":bitti" : ""));
+    } catch {}
+  };
+  const gidiyor = (d) => {
+    try {
+      const x = JSON.parse(d);
+      giden[x.type] = (giden[x.type] || 0) + 1;
+    } catch {}
+  };
   const WS = window.WebSocket;
+  let aski = false; // açıkken yeni WebSocket'ler yanıt vermeyen kapıya gider (kabuk.sh)
+  let sonWs = null;
   window.WebSocket = class extends WS {
     constructor(u, p) {
-      super(u, p);
+      super(aski ? "wss://127.0.0.1:9777/" : u, p);
+      sonWs = this;
       const no = ++baglantiNo;
       const t = Date.now();
       let acildi = 0;
       this.addEventListener("open", () => (acildi = Date.now()));
       this.addEventListener("close", (e) => yaz(`bağlantı ${no}: ${an()}. sn'de kapandı, ${acildi ? `${acildi - t} ms'de açılmıştı` : "hiç açılmadı"}, ${((Date.now() - t) / 1000).toFixed(1)} sn sürdü, kod ${e.code}`));
-      this.addEventListener("message", (e) => {
-        try {
-          const x = JSON.parse(e.data);
-          iletiler.push(x.type + (x.kod ? ":" + x.kod : x.ad === "bitti" ? ":bitti" : ""));
-        } catch {}
-      });
+      this.addEventListener("message", (e) => isle(e.data));
       this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
     }
     send(d) {
-      try {
-        const x = JSON.parse(d);
-        giden[x.type] = (giden[x.type] || 0) + 1;
-      } catch {}
+      gidiyor(d);
       return super.send(d);
     }
+  };
+  /** Uygulamanın hattı iletileri sırayla ve eksiksiz taşıyor mu: numaralı iletiler, son iletinin ardından hemen kapanış (kapi.py). */
+  const kanaliOlc = async (k) => {
+    const t = Date.now();
+    const gelen = [];
+    let kapandi = false;
+    const dinle = await k.addListener("hat", (e) => {
+      if (e.an === "acildi") for (let i = 0; i < 60; i++) k.gonder({ no: 9001, d: `${i} ${"x".repeat(4000)}` });
+      if (e.an === "ileti") gelen.push(e.d.split(" ", 2).map(Number));
+      if (e.an === "kapandi") kapandi = true;
+    });
+    await k.ac({ no: 9001, adres: "ws://127.0.0.1:9778/" });
+    await bekle(() => kapandi, 15);
+    dinle.remove?.();
+    sonuc("uygulamanın hattı sırayı koruyor, son ileti kapanıştan önce geliyor", kapandi && gelen.length === 300 && gelen.every(([n, giden], i) => n === i && giden === 60), `gelen ${gelen.filter(([n], i) => n === i).length}/300, giden ${gelen[0]?.[1] ?? "?"}/60, ${Date.now() - t} ms, ${kapandi ? "kapandı" : "kapanmadı"}`);
+  };
+  /** Uygulamanın kendi hattı (Kanal.swift): web görünümünün WebSocket'i takılınca kullanılır. İletileri aynı listeye girer. */
+  let kanalN = 0;
+  const kanaliIzle = async () => {
+    const k = window.Capacitor?.Plugins?.Kanal;
+    if (!k) return sonuc("Kanal eklentisi yerinde", false);
+    const { ac, gonder, kapat } = k;
+    await kanaliOlc(k);
+    const acilan = {};
+    k.ac = (o) => {
+      kanalN++;
+      acilan[o.no] = Date.now();
+      return ac(o);
+    };
+    k.gonder = (o) => (gidiyor(o.d), gonder(o));
+    k.kapat = (o) => (iletiler.push("kapandı:uygulama kapattı"), kapat(o));
+    k.addListener("hat", (e) => {
+      if (e.an === "ileti") return isle(e.d);
+      if (e.an === "kapandi") iletiler.push("kapandı:uygulamanın hattı");
+      yaz(`uygulamanın hattı ${e.no}: ${an()}. sn'de ${e.an === "acildi" ? "açıldı" : "kapandı"}, istendikten ${Date.now() - acilan[e.no]} ms sonra`);
+    });
   };
   /** Rehber geri gelmediyse: düz istek geçiyor mu, yoksa takılan yalnız WebSocket mi? */
   const agYokla = async () => {
@@ -203,6 +246,7 @@
   addEventListener("load", async () => {
     try {
       ekraniIzle();
+      await kanaliIzle();
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, ekran ${innerWidth}×${innerHeight}, getUserMedia ${!!md?.getUserMedia}`);
 
       // ---------- ilk açılış ----------
@@ -309,6 +353,22 @@
         await saatIlerliyor("dönünce ses saati ilerliyor");
         sonuc("dönünce mikrofon duyuyor", await duyuyor(), `${duyulan()}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");
+
+        // iOS 26'dan beri web görünümünde dönüşten sonra yeni WebSocket "bağlanıyor"da kalabiliyor (WebKit 308073). Aynı durum
+        // yapay kurulur: hat kopar, yeni WebSocket'ler susan bir kapıya gider; uygulama kendi hattına geçmeli.
+        if (kanalN) yaz("web görünümünün hattı kendiliğinden takıldı, uygulamanın hattına geçilmişti");
+        else {
+          const hazirAski = say("mantia.hazir");
+          const calAski = calinan;
+          const t = Date.now();
+          aski = true;
+          sonWs.close();
+          sonuc("takılan bağlantı uygulamanın hattından kuruldu", await bekle(() => kanalN && say("mantia.hazir") > hazirAski, 40), `${((Date.now() - t) / 1000).toFixed(1)} sn`);
+          sonuc("o hattan rehberin sesi geldi", await bekle(() => calinan - calAski > 8, 45), `${calinan - calAski} ses`);
+        }
+        const sesOnce = giden.ses || 0;
+        sonuc("mikrofon rehbere gidiyor", await bekle(() => giden.ses - sesOnce > 8, 90), `${(giden.ses || 0) - sesOnce} parça${kanalN ? ", uygulamanın hattından" : ""}`);
+        await kare("aski");
 
         // Uzun çıkış (75 sn): iOS uygulamayı uyutur, sayaçları işlemez. Dönüşte okuma kapanmış olmalı; mikrofon ve rehber
         // kendiliğinden açılmaz, dokununca kaldığı yerden sürer.

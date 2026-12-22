@@ -18,6 +18,7 @@ import { b64, bekle, ilkBuyuk, jsonCoz } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
+import { hatAc, type Hat } from "./hat";
 import { Ses } from "./ses";
 import type { Kutu, YorumBolumu } from "./dayanak";
 import { altigram, altigramOzeti, type Altigram, type Cizgi } from "./iching";
@@ -251,7 +252,7 @@ export class Okuma {
   /** Devamın ilk bağlantısında rehbere aradan geçen dakika söylenir (selamlamadan "tekrar hoş geldin"). */
   private donusDk: number | null = null;
   private devamZ = 0;
-  private ws: WebSocket | null = null;
+  private ws: Hat | null = null;
   private hazir = false;
   private deneme = 0;
   /** Son kopuklukta sunucu modele bağlanamadığını bildirdi (yoğunluk): denemeler bitince kişiye internet değil yoğunluk söylenir. */
@@ -484,7 +485,7 @@ export class Okuma {
       .map((z) => `${z.etiket.replace(/[|;]/g, " ")}|${Math.max(0, Math.round((z.bitis - Date.now()) / 1000))}`)
       .join(";");
     if (zaman) q.set("zaman", zaman);
-    const ws = new WebSocket(`${WS}/api/canli?${q}`);
+    const ws = hatAc(`${WS}/api/canli?${q}`);
     this.ws = ws;
     this.sonGelen = Date.now();
     ws.onmessage = (e) => {
