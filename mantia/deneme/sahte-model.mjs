@@ -21,6 +21,9 @@ let beklemeAcik = true;
 let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
 let portreEksik = 0; // /ayar?portre_eksik=N: sıradaki N portre bir bölümü eksik gelir
 let kalan = 19.58; // /butce?kalan=3: anahtarda kalan bütçe
+// /ayar?dinle=1: Gemini Live gibi dinler (0: geri). Arkada biri konuştukça söze başlamaz, sürüyorsa iki sözcükte keser;
+// konuşma 0,7 sn susunca yanıtlar (gurultu.mjs).
+let dinle = false;
 let red = { kac: 0, durum: 429, govde: "" }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
@@ -44,7 +47,8 @@ const srv = http.createServer((req, res) => {
     if (q.has("portre_eksik")) portreEksik = Number(q.get("portre_eksik")) || 0;
     if (q.has("bakis_ms")) bakisMs = Number(q.get("bakis_ms")) || 0;
     if (q.has("gercek")) gercek = q.get("gercek") === "1";
-    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs);
+    if (q.has("dinle")) dinle = q.get("dinle") === "1";
+    log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs, "dinle=" + dinle);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
   }
@@ -228,6 +232,7 @@ srv.on("upgrade", (req, sock, head) => {
 let baglantiNo = 0;
 function baglanti(ws) {
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, deste = false, kesildi = false, bekleyen = null;
+  let sozBas = 0, sonSes = 0; // dinle kipi: süren konuşma
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = [], soz = "") {
@@ -242,6 +247,12 @@ function baglanti(ws) {
     yanitta = true; tur++; kesildi = false;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
+    if (dinle) {
+      // Gerçek model söze 0,5-2 sn'de başlar; biri konuşuyorsa susmasını bekler.
+      await new Promise((c) => setTimeout(c, 800));
+      while (dinle && Date.now() - sonSes < 700 && ws.readyState === 1) await new Promise((c) => setTimeout(c, 50));
+      kesildi = false;
+    }
     gonder({ type: "response.created", response: { id: rid } });
     const uzun = /\[uzun\]/.test(niyet);
     const ses = tonPcm(uzun ? 6000 : 1600, 200 + 40 * (tur % 5));
@@ -340,6 +351,24 @@ function baglanti(ws) {
         let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
         const rms = Math.sqrt(t / (b.length / 2));
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
+        if (dinle) {
+          const t = Date.now();
+          if (rms > 250) {
+            if (t - sonSes > 700) sozBas = t;
+            sonSes = t;
+            if (yanitta && !kesildi && t - sozBas > 100) {
+              kesildi = true;
+              gonder({ type: "input_audio_buffer.speech_started" });
+              log("dinle kesildi");
+            }
+          } else if (sozBas && t - sonSes > 700) {
+            const uzunSoz = sonSes - sozBas > 400;
+            sozBas = 0;
+            gonder({ type: "input_audio_buffer.speech_stopped" });
+            if (uzunSoz) { log("dinle soz bitti"); yanit("konusma"); }
+          }
+          break;
+        }
         if (rms > 250 && !konusma && (notlu || (Date.now() - sonCevap > 5000 && !yanitta))) {
           kesildi = true; // söz kesilirse süren yanıt iptal olur
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
