@@ -449,6 +449,38 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   await ayar({ satis_acik: "0", ...once, inceleme_bitis: GECMIS });
 }
 
+// 12) Tanıtım sayfası (0.3.7): "/" tarayıcının dilinde, "/<dil>" o dilde açılır; mağaza düğmesi yalnız uygulama o mağazada
+//     yayındayken görünür, değilse "Yakında". Boş gövdeli veri silme ve bildirim isteği sunucuyu düşürmez.
+{
+  const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const iste = (yol, dil = "") => fetch(YEREL + yol, { headers: { "Accept-Language": dil } }).then(async (r) => ({ durum: r.status, metin: await r.text(), ust: r.headers }));
+  const dili = (x) => (x.metin.match(/<html lang="([^"]+)"/) || [])[1];
+  const APP = 'href="https://apps.apple.com/app/id6850371817"', PLAY = 'href="https://play.google.com/store/apps/details?id=com.vardan.enstruman"';
+  await ayar({ yayin_ios: "0", yayin_android: "0" });
+  const beklenen = [["/", "tr-TR,tr;q=0.9,en;q=0.8", "tr"], ["/", "sv-SE,ja;q=0.4,fr-CA;q=0.7", "fr"], ["/", "sv-SE,sv;q=0.9", "en"], ["/", "*", "en"], ["/", "", "en"], ["/pt", "tr", "pt-BR"], ["/ko/", "tr", "ko"]];
+  const gelen = [];
+  for (const [yol, dil, b] of beklenen) gelen.push([dili(await iste(yol, dil)), b]);
+  not("tanıtım: dil seçimi", gelen.every(([a, b]) => a === b), gelen.map(([a]) => a).join(" "));
+  const sayfalar = await Promise.all(["tr", "en", "es", "pt", "de", "fr", "it", "ja", "ko", "id"].map((d) => iste("/" + d)));
+  not("tanıtım: 10 dil, mağaza öncesi düğme yok", sayfalar.every((s) => s.durum === 200 && s.metin.includes('class="yakinda"') && !s.metin.includes(APP) && !s.metin.includes(PLAY) && !s.metin.includes("apple-itunes-app") && !/<!--|\{\{|undefined/.test(s.metin)), sayfalar.map((s) => s.metin.length).join(" "));
+  const dosyalar = [...new Set(sayfalar.flatMap((s) => [...s.metin.matchAll(/(?:src="|url\(|href="|content="https:\/\/enstruman\.vardan\.systems)(\/(?:site\/[^")]+|simge\.svg))/g)].map((m) => m[1])))];
+  const kodlar = await Promise.all(dosyalar.map((y) => fetch(YEREL + y).then((r) => r.status)));
+  not("tanıtım: görsel ve yazı tipleri açılıyor", dosyalar.length >= 13 && kodlar.every((k) => k === 200), `${dosyalar.length} dosya`);
+  const kok = await iste("/", "tr");
+  not("tanıtım: başlıklar", kok.ust.get("vary") === "Accept-Language" && /font-src 'self'/.test(kok.ust.get("content-security-policy") || ""), kok.ust.get("vary") || "vary yok");
+  await ayar({ yayin_ios: "1" });
+  const i = (await iste("/tr")).metin;
+  not("tanıtım: yalnız App Store yayında", i.includes(APP) && !i.includes(PLAY) && i.includes("Google Play'de yakında") && !i.includes("Yakında App Store") && i.includes("app-id=6850371817"));
+  await ayar({ yayin_android: "1" });
+  const p = (await iste("/tr")).metin;
+  not("tanıtım: iki mağaza yayında", p.includes(APP) && p.includes(PLAY) && !p.includes('class="yakinda"'));
+  await ayar({ yayin_ios: "0", yayin_android: "0" });
+  const harita = await iste("/sitemap.xml"), robot = await iste("/robots.txt");
+  not("site haritası ve robots", harita.durum === 200 && (harita.metin.match(/<loc>/g) || []).length >= 12 && /Sitemap: https:\/\/enstruman\.vardan\.systems\/sitemap\.xml/.test(robot.metin), `${(harita.metin.match(/<loc>/g) || []).length} adres`);
+  const bos = await Promise.all(["/api/sil", "/api/bildir"].map((y) => fetch(YEREL + y, { method: "POST", body: "null", headers: { "Content-Type": "application/json", Origin: "capacitor://localhost" } }).then((r) => r.status)));
+  not("boş gövde sunucuyu düşürmez", bos.every((k) => k === 400), bos.join(" "));
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);

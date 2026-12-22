@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müzik Hocam: Canlı Müzik Dersi</title>
+<meta name="description" content="Canlı yapay zekâ hocan gösterir, seninle çalar, düzeltir. Gitar, piyano, keman.">
+<meta name="theme-color" content="#BEF544">
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<link rel="canonical" href="https://enstruman.vardan.systems/tr">
+<link rel="alternate" hreflang="tr" href="https://enstruman.vardan.systems/tr">
+<link rel="alternate" hreflang="en" href="https://enstruman.vardan.systems/en">
+<link rel="alternate" hreflang="es" href="https://enstruman.vardan.systems/es">
+<link rel="alternate" hreflang="pt-BR" href="https://enstruman.vardan.systems/pt">
+<link rel="alternate" hreflang="de" href="https://enstruman.vardan.systems/de">
+<link rel="alternate" hreflang="fr" href="https://enstruman.vardan.systems/fr">
+<link rel="alternate" hreflang="it" href="https://enstruman.vardan.systems/it">
+<link rel="alternate" hreflang="ja" href="https://enstruman.vardan.systems/ja">
+<link rel="alternate" hreflang="ko" href="https://enstruman.vardan.systems/ko">
+<link rel="alternate" hreflang="id" href="https://enstruman.vardan.systems/id">
+<link rel="alternate" hreflang="x-default" href="https://enstruman.vardan.systems/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enstruman.vardan.systems/tr">
+<meta property="og:title" content="Müzik Hocam: Canlı Müzik Dersi">
+<meta property="og:description" content="Canlı yapay zekâ hocan gösterir, seninle çalar, düzeltir. Gitar, piyano, keman.">
+<meta property="og:image" content="https://enstruman.vardan.systems/site/paylasim-tr.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<!--ios--><meta name="apple-itunes-app" content="app-id=6850371817"><!--/ios-->
+<style>@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(/site/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(/site/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFEF9;color:#102E28;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.marka,.dugme,.yakinda,.adimlar b{font-family:Bricolage,system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:-.02em}
+h1,h2{margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,12.8vw,88px);line-height:.97;letter-spacing:-.035em}
+.uzun h1{font-size:clamp(36px,9.4vw,72px);line-height:1.08}
+.uzun.ja h1{font-size:clamp(26px,8.1vw,50px);line-height:1.2}
+.ja h1,.ja h2,.ja .yakinda{word-break:auto-phrase}
+.cumle{display:inline-block}
+h2{font-size:clamp(31px,5vw,50px);line-height:1.04;letter-spacing:-.03em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid #102E28;outline-offset:3px;border-radius:8px}
+img,svg{display:block}
+.ic{position:relative;max-width:1120px;margin:0 auto;padding-inline:22px}
+.hero{position:relative;overflow:hidden;background:#BEF544}
+.patlama{position:absolute;color:#FFAFD4;width:min(118vw,780px);aspect-ratio:1;right:max(-34vw,-300px);bottom:-120px;transform:rotate(8deg)}
+.patlama.sari{color:#FFDA57;width:min(62vw,340px);left:-110px;right:auto;bottom:-70px;transform:rotate(-19deg)}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.marka{display:flex;align-items:center;gap:11px;font-size:20px;line-height:1.1;text-decoration:none}
+.marka svg{flex:none;width:40px;height:40px;padding:7px;border-radius:13px;background:#102E28;color:#BEF544}
+.dil{position:relative;z-index:3}
+.dil summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #102E28;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.dil summary::-webkit-details-marker{display:none}
+.dil summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid #102E28;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dil ul{position:absolute;right:0;top:52px;margin:0;padding:8px;list-style:none;min-width:200px;background:#FFFEF9;border:2px solid #102E28;border-radius:20px}
+.dil li a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600}
+.dil li a:hover,.dil li a[aria-current]{background:#BEF544}
+.iki{display:grid;gap:34px}
+.soz{padding-top:26px}
+.vaat{margin-top:20px;font-size:clamp(18px,2.2vw,22px);line-height:1.42;font-weight:500;max-width:34em}
+.magaza{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dugme,.yakinda{display:inline-flex;align-items:center;min-height:56px;padding:8px 25px;border-radius:999px;font-size:18px;line-height:1.15;letter-spacing:-.01em;border:2px solid #102E28}
+.yakinda{padding-inline:21px;font-size:clamp(14.5px,4.1vw,18px);text-align:center;text-wrap:balance}
+.dugme{background:#102E28;color:#BEF544;text-decoration:none}
+.dugme:hover{background:#1d4a41}
+.not{margin-top:15px;font-size:15px;max-width:32em}
+.telefon{position:relative;width:min(74vw,304px);margin-inline:auto;padding:8px;border-radius:50px;background:#102E28;box-shadow:0 22px 50px rgb(16 46 40 / 20%)}
+.telefon img{width:100%;height:auto;aspect-ratio:390/844;border-radius:42px;background:#FFFEF9}
+.hero .telefon{margin-bottom:-150px}
+.kivilcim{position:absolute;width:34px;fill:#102E28}
+section{padding-block:clamp(56px,8vw,104px)}
+section .iki{align-items:center}
+section p.metin{margin-top:16px;font-size:18px;max-width:36em}
+.adimlar{display:grid;gap:14px;margin:30px 0 0;padding:0;list-style:none;counter-reset:a}
+.adimlar li{display:flex;align-items:center;gap:15px;min-height:76px;padding:14px 20px;border:2px solid #102E28;border-radius:24px;background:#FFFEF9;counter-increment:a}
+.adimlar li::before{content:counter(a);flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#102E28;color:#FFAFD4;font:800 20px/1 Bricolage,system-ui,sans-serif}
+.adimlar b{font-size:22px;line-height:1.1}
+.pembe{background:#FFAFD4}
+.aletler{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.aletler li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 15px;border-radius:26px;font-weight:700;text-align:center}
+.aletler svg{width:min(100%,112px);height:auto}
+.sari-zemin{background:#FFDA57}
+.guven{padding:clamp(26px,4vw,46px);border:2px solid #102E28;border-radius:34px}
+.guven h2{font-size:clamp(26px,3.4vw,36px)}
+.guven .metin{font-size:16px;max-width:52em}
+.baglar{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-weight:700}
+.baglar a{display:inline-flex;align-items:center;min-height:44px}
+.son{position:relative;overflow:hidden;background:#102E28;color:#BEF544;text-align:center}
+.son .magaza{justify-content:center}
+.son .dugme{background:#BEF544;color:#102E28;border-color:#BEF544}
+.son .yakinda{border-color:#BEF544}
+.son .not{margin-inline:auto}
+footer{padding-block:34px 46px;font-size:14px;line-height:1.55;color:#4d6059}
+footer .baglar{margin:0 0 12px;font-size:15px;color:#102E28}
+@media (min-width:820px){
+.ust{min-height:96px}.marka{font-size:23px}
+.iki{grid-template-columns:1.12fr .88fr;gap:56px}
+.ters .telefon{order:-1}.ters{grid-template-columns:.88fr 1.12fr}
+.soz{padding-block:34px 110px;align-self:center}
+.telefon{width:304px}.hero .telefon{width:320px;margin-block:6px -190px}
+.patlama{right:-70px;bottom:-210px}
+.adimlar{grid-template-columns:repeat(3,1fr)}
+.aletler{grid-template-columns:repeat(6,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.hero .telefon{animation:gel .7s cubic-bezier(.2,.8,.2,1) both}@keyframes gel{from{transform:translateY(46px)}to{transform:none}}}</style>
+</head>
+<body>
+<header class="hero"><svg class="patlama " viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="m50 0 8 21L75 5l-2 23 23-5-14 19 18 8-21 8 16 17-23-2 5 23-19-14-8 18-8-21-17 16 2-23-23 5 14-19L0 50l21-8 L5 25l23 2-5-23 19 14Z"/></svg><svg class="patlama sari" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="m50 0 8 21L75 5l-2 23 23-5-14 19 18 8-21 8 16 17-23-2 5 23-19-14-8 18-8-21-17 16 2-23-23 5 14-19L0 50l21-8 L5 25l23 2-5-23 19 14Z"/></svg>
+<div class="ic">
+<div class="ust"><a class="marka" href="/tr"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><ellipse cx="116" cy="364" rx="89" ry="68" transform="rotate(-25 116 364)"/><ellipse cx="344" cy="310" rx="89" ry="68" transform="rotate(-25 344 310)"/></g><path d="M163 348V224C222 41 319 291 391 103V294" fill="none" stroke="currentColor" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 150L99 170M123 83L138 119" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round"/></svg>Müzik Hocam</a>
+<details class="dil"><summary aria-label="Dil: Türkçe">Türkçe</summary><ul><li><a href="/tr" lang="tr" hreflang="tr" aria-current="page">Türkçe</a></li><li><a href="/en" lang="en" hreflang="en">English</a></li><li><a href="/es" lang="es" hreflang="es">Español</a></li><li><a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a></li><li><a href="/de" lang="de" hreflang="de">Deutsch</a></li><li><a href="/fr" lang="fr" hreflang="fr">Français</a></li><li><a href="/it" lang="it" hreflang="it">Italiano</a></li><li><a href="/ja" lang="ja" hreflang="ja">日本語</a></li><li><a href="/ko" lang="ko" hreflang="ko">한국어</a></li><li><a href="/id" lang="id" hreflang="id">Bahasa Indonesia</a></li></ul></details></div>
+<div class="iki"><div class="soz"><h1>Sen çal.<br>Ben dinlerim.</h1>
+<p class="vaat">Telefonun her notayı dinler. Canlı yapay zekâ hocan seni görür, kendi dilinde yol gösterir.</p>
+<div class="magaza"><!--ios--><a class="dugme" href="https://apps.apple.com/app/id6850371817">App Store'dan indir</a><!--/ios--><!--ios-yakinda--><span class="yakinda">App Store'da yakında</span><!--/ios-yakinda--><!--play--><a class="dugme" href="https://play.google.com/store/apps/details?id=com.vardan.enstruman">Google Play'den al</a><!--/play--><!--play-yakinda--><span class="yakinda">Google Play'de yakında</span><!--/play-yakinda--><!--yakinda--><span class="yakinda">Yakında App Store ve Google Play'de</span><!--/yakinda--></div>
+<p class="not">Canlı hocayla ilk 10 dakika ücretsiz. Hesap açmak gerekmez. İlerlemen telefonunda kalır.</p></div>
+<div class="telefon"><img src="/site/ekran-canli-tr.jpg" width="780" height="1688" alt="Hocan önce gösterir" fetchpriority="high"></div></div>
+</div></header>
+<main>
+<section><div class="ic"><h2>Hocan önce gösterir</h2><p class="metin">Canlı hoca seninle senin dilinde konuşur. Her örneği ekranda ilerleyen imleçle sana çalar, sonra yavaş tempoda seninle birlikte çalar, en son sen tek başına çalarken dinler ve neyi düzeltmen gerektiğini söyler. İlerlemeni hatırlar, bir sonraki derste kaldığın yerden sürer.</p>
+<ol class="adimlar"><li><b>Dinle</b></li><li><b>Birlikte</b></li><li><b>Sen çal</b></li></ol></div></section>
+<section class="pembe"><div class="ic iki"><div><h2>Sen çal, telefon dinlesin</h2><p class="metin">Telefonun mikrofonu çaldığın notayı, akoru ve ritmi anında ölçer. Ölçüm telefonda yapılır; telefon dinlerken sesin hiçbir yere gönderilmez. Ön kamerayı açarsan hoca duruşuna ve ellerine de bakar.</p></div><div class="telefon"><img src="/site/ekran-bul-tr.jpg" width="780" height="1688" alt="Sen çal, telefon dinlesin" loading="lazy"></div></div></section>
+<section><div class="ic"><h2>Baştan sona dersler</h2><p class="metin">Gitar, piyano, keman, ukulele, bas gitar ve bağlama için adım adım başlangıç dersleri: duruş, akort, ilk notalar, ilk akorlar, ritim ve serbest çalış.</p>
+<ul class="aletler"><li style="background:#FFAFD4"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(32 60 60)" stroke="#102E28" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFB345" d="M56 48C34 36 26 56 36 69 12 89 32 111 59 111 88 111 105 86 82 69 93 50 76 38 64 48Z"/><path fill="#FFE1A3" d="M55 47V20h10v28"/><path fill="#FF987F" d="M53 7h14l-2 15H55Z"/><path d="M50 10h4m-4 6h4m12-6h4m-4 6h4" fill="none"/><path d="M54 29h12m-12 7h12m-12 7h12" stroke-width="1.5"/><circle cx="60" cy="69" r="11" fill="#FFF4DA"/><circle cx="60" cy="69" r="7" fill="#102E28"/><path d="M72 71q15 4 6 15l-9-5Z" fill="#FF987F"/><path d="M48 91h24" stroke-width="5"/><path d="M58 22v69m4-69v69" stroke="#FFF9E7" stroke-width="1"/><path d="M35 86q-3 12 12 16" stroke="#FFF9E7" stroke-width="3.5" fill="none"/></g></svg>Gitar</li><li style="background:#9CE6FF"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-12 60 60)" stroke="#102E28" stroke-width="2.7" stroke-linejoin="round"><path d="M10 42 19 30h92v47l-8 12H10Z" fill="#102E28"/><rect x="10" y="40" width="93" height="48" rx="5" fill="#FF987F"/><rect x="15" y="53" width="83" height="30" rx="2" fill="#FFFDF1"/><path d="M27 54v29m12-29v29m12-29v29m12-29v29m12-29v29m12-29v29" stroke-width="1.8"/><path d="M23 54h7v17h-7zm12 0h7v17h-7zm24 0h7v17h-7zm12 0h7v17h-7zm12 0h7v17h-7z" fill="#102E28" stroke-width="1"/><circle cx="20" cy="47" r="2" fill="#BEF544" stroke-width="1.5"/><path d="M28 47h14m44 0h9" stroke-width="2" stroke-linecap="round"/><path d="M16 36h85" stroke="#FFDA57"/></g></svg>Piyano</li><li style="background:#FFC178"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(23 60 60)" stroke="#102E28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path fill="#FF987F" d="M53 43C31 33 22 57 41 65 33 68 34 74 41 77 17 91 39 111 57 109 76 111 98 91 74 77 81 74 82 68 74 65 93 57 84 33 62 43Z"/><path d="M53 48V18h9v30" fill="#FFDA57"/><path d="M53 18q-8-15 6-14 14 1 3 14Z" fill="#FF987F"/><path d="M49 13h5m7 0h5M50 20h4m8 0h4"/><path d="M52 43h11l-2 26h-7Z" fill="#102E28"/><path d="M48 69q-8 1-4 8m23-8q8 1 4 8" fill="none"/><path d="M48 79h19" stroke="#FFFDF1" stroke-width="4"/><path d="M51 86h13l-5 21h-3Z" fill="#102E28"/><path d="M56 20v78m3-78v78" stroke="#FFFDF1" stroke-width=".9"/><path d="M97 9v98l-5-8V15Z" fill="#FFF4DA"/></g></svg>Keman</li><li style="background:#FFDA57"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(31 60 60)" stroke="#102E28" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFDA57" d="M53 46C31 37 25 60 37 72 16 88 31 109 60 109 89 109 104 88 83 72 95 60 89 37 67 46Z"/><path d="M54 48V28h12v20" fill="#FFAFD4"/><path d="M51 11h18l-3 17H54Z" fill="#FF987F"/><path d="M47 15h5m-4 8h5m15-8h5m-6 8h5M55 35h10m-10 7h10"/><circle cx="60" cy="68" r="12" fill="#FFFDF1"/><circle cx="60" cy="68" r="8" fill="#102E28"/><path d="M49 89h22" stroke-width="5"/><path d="M58 28v61m4-61v61" stroke="#FFFDF1" stroke-width="1.3"/><path d="M34 85q-4 14 15 17" fill="none" stroke="#FFFDF1" stroke-width="3"/></g></svg>Ukulele</li><li style="background:#87E8CB"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(28 60 60)" stroke="#102E28" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path fill="#FF987F" d="M56 52Q42 66 34 47C24 56 35 69 29 77 15 104 44 114 64 108 94 116 104 85 83 74 75 69 91 60 81 49 73 67 65 55 64 51Z"/><path fill="#FFF4DA" d="M53 66c-18 5-18 28 6 34 18 4 19-18 6-20V64Z"/><path fill="#FFDA57" d="M55 67V20h10v47Z"/><path fill="#FFDA57" d="M55 20 52 5h14l-1 15Z"/><path d="M49 7h4m-3 5h4m-3 5h4m10-8h4M55 28h10m-10 8h10m-10 8h10m-10 8h10"/><path d="M50 74h20m-20 7h20m-18 13h16" stroke-width="4"/><circle cx="79" cy="88" r="2" fill="#102E28"/><circle cx="77" cy="95" r="2" fill="#102E28"/><path d="M58 20v73m4-73v73" stroke="#FFF9E7" stroke-width="1"/></g></svg>Bas gitar</li><li style="background:#EAC9FF"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(32 60 60)" stroke="#102E28" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M56 56C49 62 29 74 29 91c0 25 62 25 62 0 0-17-20-29-27-35Z" fill="#FFB345"/><path d="M60 59Q33 76 37 95q6 14 23 14" fill="none" stroke="#FFF1BE" stroke-width="4"/><path d="M56 57 57 15h6l1 42" fill="#FFDA57"/><path d="M56 16V5h8v11" fill="#FF987F"/><path d="M51 8h5m8 3h5m-18 3h5m8 3h5m-18 3h6m6 3h5m-17 3h6"/><path d="M56 31h8m-8 5h8m-8 4h8m-8 5h8m-8 4h8m-8 4h8" stroke-width="1.3"/><path d="M50 95h20" stroke-width="4"/><path d="M59 16v79m3-79v79" stroke="#FFF9E7" stroke-width="1"/><path d="M70 76q12 4 11 13" fill="none" stroke="#FF987F" stroke-width="4"/></g></svg>Bağlama</li></ul></div></section>
+<section class="sari-zemin"><div class="ic iki ters"><div><h2>Dünyanın 130 enstrümanı</h2><p class="metin">Ud, sitar, kalimba, handpan, erhu, djembe, darbuka ve daha fazlası. 11 bölge ve 9 ailede gez, sana uygun olanı 6 soruluk testle bul, canlı hocaya sor.</p></div><div class="telefon"><img src="/site/ekran-kesfet-tr.jpg" width="780" height="1688" alt="Dünyanın 130 enstrümanı" loading="lazy"></div></div></section>
+<section><div class="ic iki"><div><h2>Ücretsiz neler var</h2><p class="metin">Akort, metronom, telefonun dinlediği dersler, tüm enstrüman sayfaları ve bir kez 10 dakika canlı hoca.</p>
+<p class="metin">Daha fazla canlı ders için aylık ya da yıllık plan seçersin. Süren bitince tek seferlik ek dakika alabilirsin.</p></div><div class="telefon"><img src="/site/ekran-akort-tr.jpg" width="780" height="1688" alt="Ücretsiz neler var" loading="lazy"></div></div></section>
+<section style="padding-top:0"><div class="ic"><div class="guven"><h2>Kameran ve sesin nereye gider?</h2>
+<p class="metin">Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.</p>
+<p class="metin">Canlı hoca 18 yaş ve üstü içindir. Telefonun dinlediği alıştırmalar, akort ve metronom açık.</p>
+<div class="baglar"><a href="/gizlilik">Gizlilik politikası</a><a href="/kosullar">Kullanım koşulları</a></div></div></div></section>
+<section class="son"><div class="ic"><h2><span class="cumle">Sen çal.</span> <span class="cumle">Ben dinlerim.</span></h2><div class="magaza"><!--ios--><a class="dugme" href="https://apps.apple.com/app/id6850371817">App Store'dan indir</a><!--/ios--><!--ios-yakinda--><span class="yakinda">App Store'da yakında</span><!--/ios-yakinda--><!--play--><a class="dugme" href="https://play.google.com/store/apps/details?id=com.vardan.enstruman">Google Play'den al</a><!--/play--><!--play-yakinda--><span class="yakinda">Google Play'de yakında</span><!--/play-yakinda--><!--yakinda--><span class="yakinda">Yakında App Store ve Google Play'de</span><!--/yakinda--></div><p class="not">Canlı hocayla ilk 10 dakika ücretsiz. Hesap açmak gerekmez. İlerlemen telefonunda kalır.</p></div></section>
+</main>
+<footer><div class="ic"><div class="baglar"><a href="/destek">Destek</a><a href="mailto:info@vardan.systems">info@vardan.systems</a><a href="/gizlilik">Gizlilik politikası</a><a href="/kosullar">Kullanım koşulları</a></div>
+<p>Vardan Endüstriyel Üretim Yapı ve Enerji Ticaret Limited Şirketi, Konya Teknokent firmasıdır.<br>Selçuk Üniversitesi Teknoloji Geliştirme Bölgesi TGB1 Alanı, Akademi Mah. Gürbulut Sok. No: 67, Konya Teknokent Binası A1 Blok, Ofis No: A-B01/T, Selçuklu / Konya</p></div></footer>
+</body>
+</html>

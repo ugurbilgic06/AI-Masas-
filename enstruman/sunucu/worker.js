@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.6";
+const SURUM = "0.3.7";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -53,6 +53,8 @@ const VARSAYILAN = {
   rc_android: "", // RevenueCat Android genel SDK anahtarı (gizli değil)
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (Mirac 21 Ara 12.23 UTC: en çok 20 USD test)
   rapor_max: 1600, // telefon raporunun en uzun hâli (karakter)
+  yayin_ios: 0, // 1: tanıtım sayfasında App Store düğmesi görünür (uygulama mağazada yayına girince)
+  yayin_android: 0, // 1: tanıtım sayfasında Google Play düğmesi görünür
   yasal_acik: 0, // 1: /gizlilik, /privacy, /kosullar, /terms yayında (yayın Mirac'ın onayıyla, MK-019)
   panel_ip: "178.105.28.169", // /api/panel-ozet'i okuyabilen Vardan paneli adres(ler)i, virgülle
 };
@@ -813,10 +815,12 @@ const ana = {
       }
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if (yol === "/api/ceviri" || yol.startsWith("/api/ceviri/")) return await ceviriVer(env, yol.slice("/api/ceviri/".length));
-      if (yol === "/" || yol === "/index.html") return tanitimSayfasi(!!(await merkez(env).ayarlar()).yasal_acik);
+      if (yol === "/" || yol === "/index.html") return await tanitim(env, sayfaDili(req.headers.get("Accept-Language")), true);
+      if (SAYFA_DILLERI.includes(yol.slice(1).replace(/\/$/, ""))) return await tanitim(env, yol.slice(1, 3));
       if (yol === "/destek" || yol === "/support") return destekSayfasi(yol === "/support", !!(await merkez(env).ayarlar()).yasal_acik);
       if (YASAL[yol]) return await yasalSayfa(env, yol);
-      if (yol === "/robots.txt") return new Response("User-agent: *\nDisallow: /api/\nDisallow: /yonetim\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      if (yol === "/robots.txt") return new Response(`User-agent: *\nDisallow: /api/\nDisallow: /yonetim\nSitemap: ${ALAN}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      if (yol === "/sitemap.xml") return siteHaritasi(!!(await merkez(env).ayarlar()).yasal_acik);
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
       return await statik(env, yol, yerelMi(url));
     } catch (e) {
@@ -870,14 +874,48 @@ async function yolTest(env, ctx, istek) {
 }
 
 // ---------- site ----------
-const SITE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const SITE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+const SITE_BASLIK = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
+// Tanıtım sayfası: web/sayfa/<dil>.html (araclar/site-uret.mjs üretir). "/" tarayıcının diline, "/<dil>" o dile gider.
+const SAYFA_DILLERI = ["tr", "en", "es", "pt", "de", "fr", "it", "ja", "ko", "id"];
+function sayfaDili(tercih) {
+  const sirali = String(tercih || "")
+    .toLowerCase()
+    .split(",")
+    .map((p) => {
+      const [dil, q] = p.trim().split(/\s*;\s*q=/);
+      return { dil: dil.split("-")[0], q: q === undefined ? 1 : Number(q) || 0 };
+    })
+    .sort((a, b) => b.q - a.q);
+  const bulunan = sirali.find((t) => t.q > 0 && SAYFA_DILLERI.includes(t.dil));
+  return bulunan ? bulunan.dil : "en";
+}
+async function tanitim(env, dil, kok = false) {
+  const ayar = await merkez(env).ayarlar();
+  const r = await fetch(`${KAYNAK}/web/sayfa/${dil}.html`, { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
+  if (!r || !r.ok) return tanitimSayfasi(!!ayar.yasal_acik);
+  // Mağaza düğmesi yalnız o mağazada yayındayken; değilse "Yakında".
+  const ios = !!ayar.yayin_ios;
+  const play = !!ayar.yayin_android;
+  const goster = { ios, play, yakinda: !ios && !play, "ios-yakinda": !ios && play, "play-yakinda": ios && !play };
+  const govde = (await r.text()).replace(/<!--([a-z-]+)-->([\s\S]*?)<!--\/\1-->/g, (_, ad, ic) => (goster[ad] ? ic : ""));
+  return new Response(govde, { headers: { ...SITE_BASLIK, "Content-Language": dil, ...(kok ? { Vary: "Accept-Language" } : {}) } });
+}
+function siteHaritasi(yasal) {
+  const yollar = [...SAYFA_DILLERI, "destek", "support", ...(yasal ? Object.keys(YASAL).map((y) => y.slice(1)) : [])];
+  return new Response(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((y) => `<url><loc>${ALAN}/${y}</loc></url>`).join("\n")}\n</urlset>\n`,
+    { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } }
+  );
+}
 function siteSayfasi(baslik, govde, dil = "tr") {
   return new Response(
     `<!doctype html><html lang="${dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${kacis(baslik)}</title>
-<style>body{font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:0 auto;padding:40px 22px;background:#FFFEF9;color:#102E28}h1{font-size:30px;line-height:1.2;margin:0 0 12px}p{margin:0 0 14px}a{color:#216136}.kucuk{color:#596C65;font-size:14px}</style></head><body>${govde}</body></html>`,
-    { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } }
+<style>body{font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:0 auto;padding:40px 22px;background:#FFFEF9;color:#102E28}h1{font-size:30px;line-height:1.2;margin:0 0 12px}p{margin:0 0 14px}a{color:#216136}.kucuk{color:#596C65;font-size:14px}.marka{display:inline-flex;align-items:center;gap:11px;margin-bottom:34px;color:#102E28;font-weight:800;font-size:19px;text-decoration:none}.marka img{border-radius:12px}</style></head><body><a class="marka" href="/"><img src="/simge.svg" alt="" width="42" height="42">${dil === "tr" ? URUN : URUN_EN}</a>${govde}</body></html>`,
+    { headers: SITE_BASLIK }
   );
 }
+// Yedek: tanıtım sayfası dosyası okunamazsa.
 function tanitimSayfasi(yasal) {
   const yasalBag = yasal ? ` · <a href="/gizlilik">Gizlilik</a> · <a href="/kosullar">Kullanım koşulları</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>` : "";
   return siteSayfasi(
@@ -900,10 +938,7 @@ async function yasalSayfa(env, yol) {
   if (!(await merkez(env).ayarlar()).yasal_acik) return new Response("Bulunamadı", { status: 404 });
   const r = await fetch(`${KAYNAK}/web/yasal/${YASAL[yol]}.html`, { cf: { cacheTtl: 60, cacheEverything: true } });
   if (!r.ok) return new Response("Bulunamadı", { status: 404 });
-  return new Response(r.body, {
-    status: 200,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": SITE_CSP, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" },
-  });
+  return new Response(r.body, { status: 200, headers: SITE_BASLIK });
 }
 async function statik(env, yol, yerel = false) {
   if (!/^\/[a-z0-9._\-/]+$/i.test(yol) || yol.includes("..") || (!yerel && !acikMi(yol))) return new Response("Bulunamadı", { status: 404 });
@@ -1004,7 +1039,7 @@ async function panelOzet(req, env, url) {
 
 // "Hocayı bildir": uygulama içinden gelen yapay zekâ içerik bildirimi (Google Play kuralı). 30 gün saklanır.
 async function bildirimAl(req, env) {
-  const g = await req.json().catch(() => ({}));
+  const g = (await req.json().catch(() => null)) || {};
   const cihaz = String(g.cihaz || "");
   if (!cihazMi(cihaz)) return json({ ok: false }, 400);
   const neden = ["uygunsuz", "yanlis", "teknik", "diger"].includes(g.neden) ? g.neden : "diger";
@@ -1018,7 +1053,7 @@ async function bildirimAl(req, env) {
 }
 
 async function verileriSil(req, env) {
-  const g = await req.json().catch(() => ({}));
+  const g = (await req.json().catch(() => null)) || {};
   const cihaz = String(g.cihaz || "");
   if (!cihazMi(cihaz)) return json({ ok: false }, 400);
   // Ücretsiz süreyi sıfırlamaya yol açmaması için kullanım sayısı tutulur; ders kayıtları silinir.
@@ -2573,7 +2608,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
