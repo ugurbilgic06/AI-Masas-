@@ -205,7 +205,13 @@ if (basla && !DAR) {
     dokunDugum((await agacta(BASLA, 5)) ?? basla);
     await agacta(KUTU);
   }
-  const kutular = agac().filter((k) => KUTU(k) && gorunen(k));
+  // Kutular göründükten hemen sonra Android'in kendi "yanıt vermiyor" penceresi ekranı yeniden örtebilir (Android 15'te görüldü).
+  let kutular = [];
+  for (let i = 0; i < 6 && kutular.length !== 2; i++) {
+    if (i) await uyu(1500);
+    sistemiBekle();
+    kutular = agac().filter((k) => KUTU(k) && gorunen(k));
+  }
   sonuc("A: onay ekranı açıldı, iki kutu var", kutular.length === 2, `${kutular.length} kutu`);
   // Kutunun kendisi 1 piksellik gizli öğedir; dokunuş çizilen karenin içine gider.
   for (const k of kutular) { dokun(k.x1 + 11 * yogunluk, k.y1 + 11 * yogunluk); await uyu(500); }
