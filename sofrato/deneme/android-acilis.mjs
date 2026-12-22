@@ -8,6 +8,7 @@
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
 // YALNIZ=dokunus: yalnız A'nın açılışı ve rastgele dokunuşlar, 5 ayrı tohumla (çökme arama, ~5 dk).
+// YALNIZ=izin: A'nın ilk ekranı, yarıda kalan kamera izni, fotoğraf, pano, canlı pişirme, kesinti, uygulamadan çıkış (~5 dk).
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -17,6 +18,7 @@ const SUNUCU = "https://sofrato.vardan.systems";
 const SURUM_KODU = process.env.SURUM_KODU || "5"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
 const KAPI = 9333;
 const YALNIZ = process.env.YALNIZ || "";
+const DAR = YALNIZ === "izin";
 mkdirSync(CIKTI, { recursive: true });
 
 const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -95,6 +97,9 @@ async function agacta(uyar, sn = 25) {
 const dokun = (x, y) => kabuk("input", "tap", String(Math.round(x)), String(Math.round(y)));
 const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
 const geriTusu = () => kabuk("input", "keyevent", "4");
+const anaEkran = () => kabuk("input", "keyevent", "3");
+/** Ana ekrandaki simgeye dokunmanın aynısı (uygulama açıksa öne gelir, üstündeki izin penceresi kapanır). */
+const simge = () => dene(() => kabuk("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
 async function onde(re, sn = 12) {
@@ -172,7 +177,7 @@ const BASLA = /^Let.s start$/;
 const basla = await agacta(BASLA, 45);
 sonuc("A: karşılama ekranı çizildi", !!basla);
 kare("magaza-karsilama");
-if (basla) {
+if (basla && !DAR) {
   // Android 17'de soğuk açılışın ilk anındaki dokunuş kaybolabiliyor (Müzik Hocam denemesi): insan gibi 3 sn sonra dokunulur.
   await uyu(3000);
   dokunDugum(basla);
@@ -247,7 +252,7 @@ async function rastgele(tohum) {
   if (c >= 0) not(`monkey ${tohum}, ${satir.filter((l) => /^:Sending|^\/\/ activityResuming|Allowing start/.test(l)).slice(-3).join(" | ")}\n${satir.slice(c, c + 45).join("\n")}`);
   cokmeDenetle(`A, 450 rastgele dokunuş (${tohum})`);
 }
-await rastgele(7);
+if (!DAR) await rastgele(7);
 if (YALNIZ === "dokunus") {
   for (const tohum of [7, 11, 23, 42]) {
     dene(() => kabuk("am", "force-stop", PAKET));
@@ -284,9 +289,15 @@ class Denetim {
         this.hatalar.push((d.exception?.description || d.text || "").slice(0, 300));
       }
     });
+    // Uygulama çökerse denetim bağlantısı kapanır: bekleyen sorular hemen hata döner.
+    ws.addEventListener("close", () => {
+      for (const b of this.bekleyen.values()) b.kotu(new Error("denetim bağlantısı kapandı (uygulama çöktü mü?)"));
+      this.bekleyen.clear();
+    });
   }
   gonder(method, params = {}) {
     return new Promise((iyi, kotu) => {
+      if (this.ws.readyState !== 1) return kotu(new Error("denetim bağlantısı kapalı (uygulama çöktü mü?)"));
       const id = ++this.no;
       this.bekleyen.set(id, { iyi, kotu });
       setTimeout(() => this.bekleyen.delete(id) && kotu(new Error(`${method}: zaman aşımı`)), 60e3);
@@ -443,6 +454,23 @@ try {
   await bas(`document.querySelector(".gor-kart")`, "Cook what you see");
   await basYazi("/^Dish$/", "Dish");
   await basYazi("/^Take photo$/", "Take photo");
+  // İzin penceresi açıkken ana ekrana çıkılır, uygulama simgesinden açılır: Android yarım kalan isteği boş sonuçla bildirir.
+  // Uygulama bunu izin sanıp kamerayı açmaya kalkmamalı (kalkarsa çöker), düğme de yeniden çalışmalı.
+  const IZIN = /permission_allow_foreground_only_button|permission_allow_button/;
+  const izinPid = surec();
+  if (await agacta(IZIN, 12)) {
+    kare("izin-yarida");
+    anaEkran();
+    await uyu(1500);
+    simge();
+    await uyu(3000);
+    kare("izin-yarida-donus");
+    sonuc("B: kamera izni yarıda kalınca uygulama çökmedi", !!izinPid && surec() === izinPid, ondeki());
+    if (!agac().some((k) => IZIN.test(k.kimlik))) {
+      not("izin penceresi kapanmıştı, Take photo'ya yeniden dokunuldu");
+      await basYazi("/^Take photo$/", "Take photo");
+    }
+  }
   await izinVer("kamera");
   const kamera = await onde(/camera/i, 12);
   await uyu(2500);
@@ -476,6 +504,7 @@ try {
   await uyu(600);
 
   // ---------- paylaşım, pano, bildirim ----------
+  if (!DAR) {
   const yaz = await cagri("Filesystem.writeFile", `${P}.Filesystem.writeFile({ path: "sofrato-deneme.jpg", data: (() => { const c = document.createElement("canvas"); c.width = 300; c.height = 300; const g = c.getContext("2d"); g.fillStyle = "#B93E29"; g.fillRect(0, 0, 300, 300); return c.toDataURL("image/jpeg").split(",")[1]; })(), directory: "CACHE" })`);
   await s.deger(`(async () => { window.__paylas = ""; const { uri } = await ${P}.Filesystem.writeFile({ path: "sofrato-deneme.jpg", data: btoa("deneme"), directory: "CACHE" }); void ${P}.Share.share({ text: "Sofrato", files: [uri], dialogTitle: "Share" }).then((r) => (window.__paylas = "tamam " + JSON.stringify(r ?? null)), (e) => (window.__paylas = "hata " + (e?.message ?? e))); })()`).catch((e) => not(`paylaşım: ${e.message.slice(0, 200)}`));
   const paylas = await onde(/chooser|resolver|intentresolver/i, 12);
@@ -484,8 +513,10 @@ try {
   await uygulamayaDon();
   const paylasYanit = await bekle("window.__paylas", 8);
   sonuc("B: görsel paylaşım menüsü açıldı ve vazgeçilebildi", yaz.startsWith("tamam {") && !!paylas && /cancel/i.test(String(paylasYanit)), `${paylas} ${paylasYanit}`);
+  }
   await cagri("Clipboard.write", `${P}.Clipboard.write({ url: "https://www.youtube.com/watch?v=deneme" })`);
   sonuc("B: panodaki bağlantı okunuyor", /youtube/.test(await cagri("Clipboard.read", `${P}.Clipboard.read()`)));
+  if (!DAR) {
   await s.deger(`(() => { window.__bildirim = ""; void ${P}.LocalNotifications.requestPermissions().then((r) => (window.__bildirim = JSON.stringify(r)), (e) => (window.__bildirim = "hata " + (e?.message ?? e))); })()`);
   if (API >= 33) await izinVer("bildirim");
   not(`bildirim izni: ${await bekle("window.__bildirim", 8)}`);
@@ -500,6 +531,7 @@ try {
   kare("bildirim");
   dene(() => kabuk("cmd", "statusbar", "collapse"));
   sonuc("B: zamanlayıcı bildirimi telefona düştü", !!bildirim);
+  }
   await uyu(800);
 
   // ---------- tarif, hazırlık, gerçek sunucuyla kısa canlı pişirme ----------
@@ -553,6 +585,37 @@ try {
     sonuc("B: dönen şef ilk sözü söyledi", !!(await bekle(`${sesSayisi} > ${oncekiSes} + 4 ? 1 : 0`, 15)));
   }
   kare("kesinti-donus");
+
+  // Uygulamadan çıkış: hemen dönünce şef kendiliğinden sürer. 45 sn'yi aşınca pişirme duraklar, kamera kapanır; Android
+  // uygulamayı bu arada uyutsa da dönüşte şef kendiliğinden bağlanmaz, tek dokunuşla kaldığı yerden sürer.
+  const hazirlar = async () => Number(await s.deger(hazirSayisi));
+  const canliKanal = `(document.querySelector(".canli video")?.srcObject?.getTracks() ?? []).filter((k) => k.readyState === "live").length`;
+  let onceki = await hazirlar();
+  anaEkran();
+  await uyu(10000);
+  simge();
+  sonuc("B: 10 saniye çıkıp dönünce şef kendiliğinden sürdü", !!(await bekle(`${hazirSayisi} > ${onceki} ? 1 : 0`, 25)));
+  await bekle(`${sesSayisi} > 0 && document.querySelector(".canli .durum") ? 1 : 0`, 5);
+  await uyu(3000);
+  onceki = await hazirlar();
+  await s.deger(`(() => { window.__video = document.querySelector(".canli video")?.srcObject; })()`);
+  anaEkran();
+  await uyu(1500);
+  // Android 14 ve sonrasında arka plandaki uygulama birkaç saniyede uyutulur; öykünücüde kesinleşsin diye elle de uyutulur.
+  if (API >= 34) not(`uyutma: ${dene(() => kabuk("am", "freeze", "--sticky", PAKET).trim(), "komut yok") || "tamam"}`);
+  await uyu(52000);
+  if (API >= 34) dene(() => kabuk("am", "unfreeze", "--sticky", PAKET));
+  simge();
+  const duraklatildi = await bekle(`/Cooking paused/.test(document.body.innerText) && !document.querySelector(".canli") ? 1 : 0`, 12);
+  await uyu(3000);
+  sonuc("B: 55 saniye çıkıp dönünce pişirme duraklatılmış, şef kendiliğinden bağlanmadı", !!duraklatildi && (await hazirlar()) === onceki, await s.deger(`document.body.innerText.replace(/\\s+/g, " ").slice(0, 160)`));
+  sonuc("B: duraklatılınca kamera ve mikrofon kapandı", (await s.deger(`(window.__video?.getTracks() ?? [{ readyState: "live" }]).filter((k) => k.readyState === "live").length`)) === 0);
+  kare("uzun-cikis-donus");
+  await basYazi("/^Resume where you left off$/", "Resume where you left off");
+  sonuc("B: tek dokunuşla şef kaldığı yerden sürdü", !!(await bekle(`${hazirSayisi} > ${onceki} ? 1 : 0`, 25)) && !!(await bekle(`${canliKanal} >= 2 ? 1 : 0`, 5)));
+  await uyu(4000);
+  kare("uzun-cikis-devam");
+
   await basYazi("/^Finish cooking$/", "Finish cooking");
   sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1000);

@@ -1,7 +1,9 @@
 // Yerel deneme: kopan ve değişen bağlantı (önce sofrato/deneme/baslat.sh). Telefon tünele girince ya da kablosuzdan
 // hücresele geçince bağlantı açık görünür ama hiçbir şey geçmez, kapanış da gelmez; iOS uygulamadan çıkışı bazen ancak
 // dönüşte haber verir; internet bir süre hiç olmayabilir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü şef
-// söyler, sunucu eski oturumu kapatır ve süresi işlemeye devam etmez. Parçalar aynı anda çalışır (yaklaşık 45 sn).
+// söyler, sunucu eski oturumu kapatır ve süresi işlemeye devam etmez. Uygulamadan 45 sn'den uzun çıkılınca ise pişirme
+// duraklar: telefon uygulamayı uyutup sayaçları durdursa da dönüşte kamera ve şef kendiliğinden açılmaz.
+// Parçalar iki sırada aynı anda çalışır (yaklaşık 70 sn).
 // Kullanım: NODE_PATH=$(npm root -g) node sofrato/deneme/baglanti.mjs
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -100,6 +102,14 @@ async function uygulama(tarayici, ad, kesik = false) {
   });
   const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5 } }, son_tarif: "menemen" };
   await ctx.addInitScript((k) => localStorage.getItem("sofrato") || localStorage.setItem("sofrato", k), JSON.stringify(kayit));
+  // Uyutulan uygulama: sayaçlar işlemeden saat ilerler (__ileri), çıkış istenen anda haber verilir (__gizli).
+  await ctx.addInitScript(() => {
+    const [simdi, ac] = [Date.now.bind(Date), navigator.mediaDevices?.getUserMedia.bind(navigator.mediaDevices)];
+    Object.assign(window, { __ileri: 0, __gizli: false, __kanallar: [] });
+    Date.now = () => simdi() + window.__ileri;
+    Object.defineProperty(document, "hidden", { configurable: true, get: () => window.__gizli });
+    if (ac) navigator.mediaDevices.getUserMedia = async (x) => { const a = await ac(x); window.__kanallar.push(...a.getTracks()); return a; };
+  });
   await s.goto(ADRES);
   await s.waitForFunction(() => window.__sofrato?.ui?.yuklendi, null, { timeout: 30000 });
   await s.evaluate(() => { const x = window.__sofrato; x.git("tarif", x.tarifBul("menemen")); });
@@ -168,12 +178,56 @@ async function kesinti(tarayici) {
   await u.ctx.close();
 }
 
+/** Uygulamadan çıkış ve dönüş. sira "zamaninda": çıkış hemen haber verilir; "gec": iOS ikisini de dönüşte haber verir;
+ *  "sayac": dönüşte önce uygulamanın kendi sayacı işler, haber sonra gelir. */
+async function uzunCikis(tarayici, sira, sn, zamanlayici = false) {
+  const ad = `${sn < 45 ? "kısa" : "uzun"} çıkış (${{ zamaninda: "haberli", gec: "haber dönüşte", sayac: "önce sayaç" }[sira]}, ${sn} sn)`;
+  const u = await uygulama(tarayici, `cikis-${sira}-${sn}`);
+  if (!(await u.gelince(0, "sofrato.hazir", 25))) return sonuc(`${ad}: oturum açıldı`, false);
+  await u.gelince(0, "response.done", 10);
+  const olay = () => document.dispatchEvent(new Event("visibilitychange"));
+  if (sira === "zamaninda") {
+    // Çıkıldıktan sonra, uygulama daha uyutulmadan dolan zamanlayıcı da dönüşte şefe söylenmeli.
+    if (zamanlayici) await u.s.evaluate(() => window.__sofrato.ders.etkin.zamanlayiciKur(0.05, "Pilav", false));
+    await u.s.evaluate(`window.__gizli = true; (${olay})()`);
+    await bekle(zamanlayici ? 4500 : 600);
+    await u.s.evaluate(`window.__ileri += ${sn * 1000}; window.__gizli = false; (${olay})()`);
+  } else if (sira === "gec") {
+    await u.s.evaluate(`window.__ileri += ${sn * 1000}; (${olay})(); (${olay})()`);
+  } else {
+    await u.s.evaluate(`window.__ileri += ${sn * 1000}`);
+    await bekle(1500);
+    await u.s.evaluate(`(${olay})(); (${olay})()`);
+  }
+  if (sn < 45) {
+    const hazir = await u.gelince(1, "sofrato.hazir", 10);
+    const hal = await u.s.evaluate(() => window.__sofrato.ders.etkin?.hal);
+    sonuc(`${ad}: şef kendiliğinden döndü`, !!hazir && hal === "canli" && /[?&]dondu=1/.test(u.baglantilar[1].adres), hal ?? "bitti");
+    return void (await u.ctx.close());
+  }
+  await bekle(2500);
+  const d = await u.s.evaluate(() => ({ hal: window.__sofrato.ders.etkin?.hal, kod: window.__sofrato.ders.sonuc?.kod, dk: window.__sofrato.ders.sonuc?.sureDk, acik: window.__kanallar.filter((k) => k.readyState === "live").length, toplam: window.__kanallar.length }));
+  const yazi = await u.s.getByText("Pişirme duraklatıldı.").count();
+  sonuc(`${ad}: pişirme duraklatıldı, şef kendiliğinden bağlanmadı`, d.kod === "arka_plan" && yazi > 0 && u.baglantilar.length === 1, `${d.hal ?? d.kod}, ${u.baglantilar.length} bağlantı`);
+  sonuc(`${ad}: kamera ve mikrofon kapandı, eski bağlantı bitti`, d.toplam > 0 && d.acik === 0 && u.baglantilar[0].giden.some((g) => g.tip === "bitir"), `${d.acik}/${d.toplam} açık`);
+  sonuc(`${ad}: ara pişirme süresine yazılmadı`, d.dk === 1, `${d.dk} dk`);
+  if (zamanlayici) {
+    await u.s.getByText("Kaldığın yerden devam et").first().click();
+    const hazir = await u.gelince(1, "sofrato.hazir", 15);
+    const adres = u.baglantilar[1]?.adres ?? "";
+    sonuc(`${ad}: tek dokunuşla sürdü, şef arayı ve süresi dolan zamanlayıcıyı biliyor`, !!hazir && /[?&]devam=1/.test(adres) && /[?&]uyandi=Pilav/.test(adres) && +(adres.match(/[?&]dondu=(\d+)/)?.[1] ?? 0) >= Math.floor(sn / 60), adres.match(/[?&]dondu=\d+/)?.[0]);
+  }
+  await u.ctx.close();
+}
+
 // Sahte model her 3. konuşmada bekleme zamanlayıcısı kurmasın.
 await fetch(`${MODEL}/ayar?bekle=0`);
 const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"],
 });
-await Promise.all([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)].map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
+const hepsi = (l) => Promise.all(l.map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
+if (process.env.YALNIZ !== "cikis") await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
+await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
 await tarayici.close();
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan} geçti`);
 process.exit(kalan ? 1 : 0);
