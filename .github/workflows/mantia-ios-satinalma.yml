@@ -57,3 +57,15 @@ jobs:
             git commit -qm "iPhone satın alma denemesi ${{ matrix.ios }} (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:mantia-derleme && break
             sleep $((i * 3))
           done
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal (iş düzeyindeki continue-on-error bunu önlemiyor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash mantia/deneme/mac-bekci.sh bekci ""
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

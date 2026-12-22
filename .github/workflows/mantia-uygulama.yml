@@ -87,7 +87,7 @@ jobs:
   # GitHub boş Mac bulamadığında iş düşüyor ve hata postası gidiyordu: o durumda uyarıyla yeşil biter, derleme hatası kırmızı kalır.
   ios-sonuc:
     needs: ios
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -96,3 +96,15 @@ jobs:
             '') echo "::warning title=iOS derlemesi denenmedi::GitHub boş Mac bulamadı" ;;
             *) echo "iOS derlemesi kaldı"; exit 1 ;;
           esac
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal (iş düzeyindeki continue-on-error bunu önlemiyor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash mantia/deneme/mac-bekci.sh bekci "android|ios"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120
