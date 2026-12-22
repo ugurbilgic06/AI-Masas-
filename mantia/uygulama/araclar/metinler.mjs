@@ -42,7 +42,7 @@ const IPUCU = {
   "It's ready to read": "first choice under 'Your cup': the cup has been drunk, turned over and cooled, so the grounds or leaves can be read",
   "Prepare it with my guide": "second choice under 'Your cup', in the person's own voice: I prepare the cup during the live reading with my guide's help",
   "Your cup photo": "spoken description of the photo of the person's coffee or tea cup",
-  "Hold the cup still, looking right into it": "countdown before the photo: the camera has to look straight into the cup",
+  "Keep the inside of the cup facing the camera": "shown during the 3 second countdown before the photo, so they hold the cup with its opening towards the lens; short",
   "Hold the cup so the camera looks right into it. The photo takes itself, or tap {0}.": "{0} is the name of a button on the screen, not a number; quotation marks around it are fine",
   "Drink up, turn the cup over on its saucer and let it rest. When it's ready, hold it up and tap {0}.": "coffee or tea cup reading; {0} is the name of a button on the screen, not a number; quotation marks around it are fine",
   "Your guide turns the cards over one by one. Cut in whenever you like.": "tarot; 'cut in' means the person may interrupt the guide while they talk",

@@ -1,12 +1,17 @@
 // Mantia ekranları (Playwright, vite dev'deki window.__mantia kancasıyla), iPhone 13 boyutunda (390×844, 2x).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/ekran.mjs [ekranlar=hepsi] [çıktı klasörü]
-// ekranlar virgülle: oku, bugun, harita, gokyuzu, defter, uyum, abonelik, teklif, sen, ilk, canli. EKRAN_ADRES başka sürümü,
+// ekranlar virgülle: oku, bugun, harita, portre, gokyuzu, defter, uyum, abonelik, teklif, sen, ilk, canli (ya da canli-tarot,
+// canli-kahve, canli-el). EKRAN_ADRES başka sürümü,
 // EKRAN_GORUNUM=acik gündüz görünümünü çeker (varsayılan koyu).
 import { createRequire } from "node:module";
 const require = createRequire("/opt/");
 let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = await import("playwright")); }
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+const BURASI = dirname(fileURLToPath(import.meta.url));
 const ADRES = process.env.EKRAN_ADRES || "http://127.0.0.1:5173/";
 // Mağaza görselleri için EKRAN_OLCEK=3 (390×844 → 1170×2532); varsayılan 2.
 const OLCEK = Number(process.env.EKRAN_OLCEK) || 2;
@@ -46,6 +51,21 @@ if (listede("bugun")) { await git("bugun"); await s.waitForTimeout(800); await c
 if (listede("harita")) {
   await git("harita"); await cek("harita-bati");
   for (const [i, ad] of [[1, "vedik"], [2, "cin"], [3, "diger"]]) { await s.locator('[role="tab"]').nth(i).click(); await s.waitForTimeout(400); await cek("harita-" + ad); }
+}
+// Yazılı harita portresi (Harita sekmesi): sahte model gerçek modelin bu profile yazdığı portreyi verir (/ayar?gercek=1).
+if (listede("portre")) {
+  await fetch("http://127.0.0.1:8790/ayar?gercek=1").catch(() => {});
+  try {
+    await git("harita");
+    await s.getByRole("button", { name: /portrait/i }).first().click();
+    await s.locator(".portre h3, .portre .acilis").first().waitFor({ timeout: 30000 });
+    await s.waitForTimeout(900);
+    await s.evaluate(() => document.querySelector(".portre")?.scrollIntoView({ block: "start" }));
+    await s.waitForTimeout(500);
+    await cek("portre", false);
+  } finally {
+    await fetch("http://127.0.0.1:8790/ayar?gercek=0").catch(() => {});
+  }
 }
 if (listede("gokyuzu")) { await git("gokyuzu"); await s.waitForTimeout(1500); await cek("gokyuzu"); }
 if (listede("defter")) { await git("defter"); await cek("defter"); await git("kayit", "m.ui.kayitId='d1'"); await cek("kayit"); }
@@ -114,32 +134,65 @@ if (listede("ilk")) {
 }
 await b.close();
 
-// Canlı okuma (kahve): sahte kamera ve mikrofon, sahte modelin araç sırası (sembol, yakın çekim, bekleyen zamanlayıcı).
-if (listede("canli")) {
+// Canlı okumalar: tarot, kahve ve el falı. Kamera akışında girdi/ altındaki yapay zekâ üretimi fotoğraflar vardır; sahte model
+// /ayar?gercek=1 ile gerçek modelin bu fotoğraflara ve kartlara yazdığı İngilizce okumayı verir (girdi/okumalar.en.json).
+// Her okumadan hazırlık sayfası, rehber bir bölümü anlatırken (bolum) ve okuma sonu çekilir. El falı yerel sunucunun varsayılan
+// konumunda (Teksas) kapalıdır: çekim boyunca açılır, sonunda geri kapatılır.
+const CANLI = {
+  tarot: { bolum: 3, niyet: "Should I take the new job?", ek: { acilim: "uclu", cekilen: [{ kart: "tower", ters: false, pozisyon: "past" }, { kart: "star", ters: false, pozisyon: "present" }, { kart: "two-of-cups", ters: false, pozisyon: "future" }] } },
+  kahve: { bolum: 2, kamera: "fincan", niyet: "Is it time to move to another city?", ek: { fincanHazir: true } },
+  el: { bolum: 2, kamera: "avuc", niyet: "What does my hand say about how I love?", ek: {} },
+};
+if (listede("canli") || Object.keys(CANLI).some((x) => listede(`canli-${x}`))) {
   const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
-  await fetch("http://127.0.0.1:8790/ayar?bekle=1").catch(() => {});
-  const b3 = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"] });
-  const c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, locale: YEREL, timezoneId: "Europe/London", permissions: ["camera", "microphone"] });
-  await c3.addInitScript(([t, dil]) => localStorage.setItem("mantia", JSON.stringify({ cihaz: "ekran-canli-" + t, ayar: { kamera: "environment", kulaklik: false, rehber: "selene", dil }, onay: { t, surum: 1 }, profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } } })), [Date.now(), DIL]);
-  const s3 = await c3.newPage();
-  s3.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
-  const cek3 = async (ad) => { await s3.screenshot({ path: `${CIKTI}/${ad}.png` }); console.log("ok", ad); };
-  const dene = async (ad, secici, sure = 40000) => { try { await s3.locator(secici).first().waitFor({ timeout: sure }); await s3.waitForTimeout(700); await cek3(ad); } catch { console.log("gelmedi:", ad); } };
-  await s3.goto(ADRES); await s3.waitForTimeout(1500);
-  await s3.evaluate(() => window.__mantia.hazirlikAc("kahve")); await s3.waitForTimeout(2600);
-  await cek3("hazirlik");
-  await s3.locator("button.dugme").last().click();
-  await s3.getByRole("button", { name: "Call Selene" }).waitFor({ timeout: 20000 });
-  await s3.waitForTimeout(2600);
-  await cek3("canli-hazirlik");
-  await s3.getByRole("button", { name: "Call Selene" }).click();
-  await s3.locator(".kontroller").waitFor({ timeout: 20000 });
-  await dene("canli-altyazi", ".altyazi");
-  await dene("canli-sembol", ".semboller li");
-  await dene("canli-yakin", ".sayim");
-  await dene("canli-bekleme", ".bekleme-baslik", 60000);
-  await s3.getByRole("button", { name: "End reading" }).first().click();
-  await s3.waitForTimeout(2500);
-  await cek3("okuma-sonu");
-  await b3.close();
+  const SUNUCU = process.env.EKRAN_SUNUCU || "http://127.0.0.1:8787";
+  const MODEL = "http://127.0.0.1:8790";
+  const sinir = (a) => fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(process.env.EKRAN_KOD || "yerel-test-kodu-1234")}`, { method: "POST", body: new URLSearchParams(a), redirect: "manual" });
+  // Chromium'un sahte kamerası: fotoğraf 1080×1440 karelere çevrilir.
+  const kamera = (ad) => {
+    const y = join(D, `${ad}.y4m`);
+    if (!existsSync(y)) execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-loop", "1", "-i", join(BURASI, "girdi", `${ad}.jpg`), "-vf", "scale=1080:1440:force_original_aspect_ratio=increase,crop=1080:1440,format=yuv420p", "-frames:v", "5", "-r", "5", y]);
+    return y;
+  };
+  await sinir({ el_kapali: "-", ip_gunluk_sn: "3600" });
+  await fetch(`${MODEL}/ayar?bekle=0&gercek=1&bakis_ms=1500`);
+  try {
+    for (const [tur, o] of Object.entries(CANLI)) {
+      if (!listede("canli") && !listede(`canli-${tur}`)) continue;
+      const b3 = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${o.kamera ? kamera(o.kamera) : join(D, "kamera.y4m")}`, "--autoplay-policy=no-user-gesture-required"] });
+      try {
+        const c3 = await b3.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OLCEK, isMobile: true, hasTouch: true, locale: YEREL, timezoneId: "Europe/London", permissions: ["camera", "microphone"] });
+        await c3.addInitScript(([t, dil, g, tur]) => localStorage.setItem("mantia", JSON.stringify({ cihaz: `ekran-${tur}-${t}`, elOnay: t, ayar: { kamera: "environment", kulaklik: false, rehber: "selene", dil, gorunum: g }, onay: { t, surum: 1 }, profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } } })), [Date.now(), DIL, process.env.EKRAN_GORUNUM || "koyu", tur]);
+        const s3 = await c3.newPage();
+        s3.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
+        const cek3 = async (ad, tam = false) => { await s3.screenshot({ path: `${CIKTI}/${ad}.png`, fullPage: tam }); console.log("ok", ad); };
+        await s3.goto(ADRES);
+        await s3.waitForFunction(() => window.__mantia, null, { timeout: 30000 });
+        await s3.waitForTimeout(1500);
+        await s3.evaluate((tur) => window.__mantia.hazirlikAc(tur), tur);
+        await s3.waitForTimeout(1200);
+        await cek3(`hazirlik-${tur}`);
+        await s3.evaluate(([tur, o]) => window.__mantia.okumaBaslat(tur, { niyet: o.niyet, ...o.ek }), [tur, o]);
+        await s3.locator(".ana-dugme:not(:disabled)").waitFor({ timeout: 20000 });
+        await s3.waitForTimeout(1200);
+        await cek3(`masa-${tur}`);
+        await s3.evaluate(() => window.__mantia.okuma.etkin.mikrofonDegistir());
+        await s3.locator(".ana-dugme").click();
+        // İlk bakış da bir bölümdür: "bolum: 2" açılıştan sonraki ilk bölümdür. Altyazının tamamı görünsün diye konuşmanın sonuna yakın çekilir.
+        await s3.waitForFunction((n) => window.__mantia.okuma.etkin?.bolumler.length >= n, o.bolum, { timeout: 60000, polling: 50 });
+        await s3.waitForTimeout(1450);
+        await cek3(`canli-${tur}`);
+        await s3.waitForFunction(() => window.__mantia.okuma.etkin?.ozet, null, { timeout: 60000 }).catch(() => console.log("özet gelmedi:", tur));
+        await s3.waitForTimeout(2500);
+        await s3.evaluate(() => window.__mantia.okuma.etkin?.bitir(null, "kullanici"));
+        await s3.waitForTimeout(2000);
+        await cek3(`son-${tur}`, true);
+      } finally {
+        await b3.close();
+      }
+    }
+  } finally {
+    await fetch(`${MODEL}/ayar?bekle=1&gercek=0&bakis_ms=0`).catch(() => {});
+    await sinir({ el_kapali: "US-IL,US-TX,US-WA", ip_gunluk_sn: "900" });
+  }
 }

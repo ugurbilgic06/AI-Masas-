@@ -57,7 +57,7 @@
 <style>
 .kart {
   display: flex;
-  flex: 0 1 6.5rem;
+  flex: 0 1 auto;
   flex-direction: column;
   align-items: center;
   gap: 0.625rem;

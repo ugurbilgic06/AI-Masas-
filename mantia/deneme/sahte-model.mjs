@@ -5,6 +5,7 @@
 // [derin] ilk konuşmada look_deeper, [dur] ilk konuşmada pause_reading, sonrakinde devam, [uzun] sesler 6 sn,
 // [ucu] kendi destesinde üç kart birden, [zaman] kahvede ilk konuşmada bekleyen zamanlayıcı. Fotoğrafın sonuna eklenen
 // "[bulanik]" baytları o fotoğrafı okunmaz yapar.
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
@@ -74,7 +75,7 @@ function metinYaz(req, res) {
     } else if (tur === "uyum") {
       icerik = { baslik: "Fire meets steady earth", metin: "Your Sun and their Moon share an easy trine, so warmth comes naturally between you. Venus and Mars ask for patience: one of you moves fast, the other likes to be sure. Talk plans through before deciding. A growth edge: say what you need out loud rather than hoping it is noticed." };
     } else if (tur === "portre") {
-      icerik = PORTRE(girdi.harita || "");
+      icerik = gercek && OKUMALAR.portre ? structuredClone(OKUMALAR.portre) : PORTRE(girdi.harita || "");
       if (portreEksik > 0) {
         portreEksik--;
         icerik.bolumler.pop();
@@ -103,7 +104,8 @@ function PORTRE(harita) {
 }
 
 // Okuma notları: satır satır akış (SSE). Avuç fotoğrafına bakışta /ayar?bulanik=N sıradaki N fotoğrafı "net değil" yapar,
-// /ayar?bakis_ms=N bakışı geciktirir, /ayar?gercek=1 girdi/avuc.jpg ve girdi/fincan.jpg için gerçek modelin yanıtlarını verir (ekran görüntüleri).
+// /ayar?bakis_ms=N bakışı geciktirir, /ayar?gercek=1 girdi/avuc.jpg ve girdi/fincan.jpg için gerçek modelin
+// yanıtlarını, girdi/okumalar.en.json varsa okumanın kendisini de verir (ekran görüntüleri).
 let bulanik = 0, bakisMs = 0;
 const denenen = new Set();
 const NOTLAR = (ad, soru, g, sistem) => {
@@ -133,6 +135,10 @@ const NOTLAR = (ad, soru, g, sistem) => {
 };
 const BAKIS_SAG = ["CLEAR: yes", "ROOTS: index [395, 610], middle [385, 490], ring [420, 370], little [500, 255], web [590, 700], wrist [900, 520]", "HEART: start [516, 226], middle [489, 384], end [434, 614] | ends between index and middle | gently curved | deep | no forks", "HEAD: start [562, 646], middle [627, 480], end [708, 272] | starts joined to the life line | gently sloping | reaches below the little finger | medium", "LIFE: start [562, 646], widest point [714, 548], end [884, 490] | wide sweep around the thumb | reaches the wrist | deep", "FATE: bottom [850, 446], top [530, 510] | starts at the wrist | ends at the heart line | faint", "FINGERS: long | spread", "THUMB: wide angle | long", "PALM: square | ball of the thumb", "MORE: unclear", "ODD: the thumb stands far out"];
 let gercek = false;
+// Gerçek modelin aynı fotoğraflara, kartlara ve örnek profile yazdığı İngilizce okumalar (mağaza görselleri): okuma → satırlar, portre → JSON.
+const OKUMALAR = (() => {
+  try { return JSON.parse(readFileSync(new URL("./girdi/okumalar.en.json", import.meta.url), "utf8")); } catch { return {}; }
+})();
 const BAKIS = ["CLEAR: yes", "ROOTS: index [410, 400], middle [395, 495], ring [410, 595], little [445, 690], web [540, 315], wrist [835, 470]", "HEART: start [575, 735], middle [550, 630], end [520, 530] | ends between index and middle | gently curved | medium | no forks", "HEAD: start [495, 360], middle [540, 480], end [565, 530] | starts joined to the life line | gently sloping | reaches below the ring finger | deep", "LIFE: start [510, 345], widest point [620, 480], end [780, 510] | narrow sweep around the thumb | stops earlier | unclear", "FATE: NONE", "FINGERS: long | held together | unclear", "THUMB: close to the hand | short", "PALM: long | ball of the thumb", "MORE: unclear", "ODD: the thumb is tucked in"];
 const BAKIS_FINCAN = [
   "CLEAR: yes", "VIEW: inside of the cup | right",
@@ -173,7 +179,7 @@ function notYaz(x, sistem, res) {
       bulanik--;
       satirlar = ["CLEAR: no", "FIX: A little more light, please, and closer."];
     } else satirlar = gercek ? BAKIS_SAG : BAKIS;
-  } else satirlar = NOTLAR(ad, soru, g, sistem);
+  } else satirlar = (gercek && !g.soylenen && OKUMALAR[ad]) || NOTLAR(ad, soru, g, sistem);
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   const yaz = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
   // Satırlar parçalara bölünür (satır sonu parçanın ortasına da düşer); arada bekletme yorumu gelir.

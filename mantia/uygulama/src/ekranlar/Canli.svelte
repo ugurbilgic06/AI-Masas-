@@ -95,7 +95,7 @@
     return t("Ask anything about your chart, a relationship, timing or today's sky.");
   });
 
-  const sayimYazisi = $derived(tur.id === "tarot" ? t("Hold the card closer") : tur.id === "iching" ? t("Hold still over the coins") : tur.id === "el" ? t("Hold your open palm steady") : fincanMi(tur.id) ? t("Hold the cup still, looking right into it") : t("Bring it closer to the camera"));
+  const sayimYazisi = $derived(tur.id === "tarot" ? t("Hold the card closer") : tur.id === "iching" ? t("Hold still over the coins") : tur.id === "el" ? t("Hold your open palm steady") : fincanMi(tur.id) ? t("Keep the inside of the cup facing the camera") : t("Bring it closer to the camera"));
 
   /** Yorum bitince rehber öteki eli ya da tabağı da görebileceğini söyler. */
   const yakinYazisi = $derived(d.ozet && tur.id === "el" ? t("Other hand") : d.ozet && tur.id === "kahve" ? t("Saucer") : t("Closer look"));

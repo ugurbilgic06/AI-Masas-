@@ -15,6 +15,7 @@ sed -e 's#^const KAYNAK = .*#const KAYNAK = "http://127.0.0.1:8788";#' \
 [ "$(grep -c '^const \(KAYNAK\|OR\|RC_API\) = "http://127.0.0.1' "$D/sunucu/worker.js")" = 3 ] || { echo "worker.js'de adres satırları bulunamadı" >&2; exit 1; }
 cp "$BURASI/wrangler.jsonc" "$D/sunucu/"
 cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
+mkdir -p "$D/girdi" && cp "$BURASI"/girdi/*.json "$D/girdi/" 2>/dev/null || true
 [ -f "$D/kayit/rc-durum.json" ] || echo '{}' > "$D/kayit/rc-durum.json"
 [ -d "$D/node_modules/wrangler" ] || (cd "$D" && npm install --no-audit --no-fund --loglevel=error)
 [ -d "$MANTIA/uygulama/node_modules" ] || (cd "$MANTIA/uygulama" && npm ci --no-audit --no-fund --loglevel=error)

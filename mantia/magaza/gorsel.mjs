@@ -1,7 +1,8 @@
 // Mantia mağaza görselleri (İngilizce): App Store 6,7" (1290×2796), Google Play telefon (1080×2160) ve Play öne çıkan
 // görsel (1024×500). Ekranlar yerel deneme düzeninden, 3x ölçekte:
-//   EKRAN_OLCEK=3 MANTIA_DENEME=/tmp/mantia-magaza node mantia/deneme/ekran.mjs oku,bugun,harita,gokyuzu,uyum,canli /tmp/mantia-magaza/ekran
-// Canlı okuma ekranındaki fincan, sahte kamera akışına konan yapay zekâ üretimi bir fotoğraftır (görsellerde not düşülür).
+//   EKRAN_OLCEK=3 node mantia/deneme/ekran.mjs oku,bugun,harita,portre,gokyuzu,uyum,canli /tmp/mantia-magaza/ekran
+// Okuma ekranlarındaki fincan ve avuç, sahte kamera akışına konan yapay zekâ üretimi fotoğraflardır (görsellerde not düşülür);
+// rehberin sözleri gerçek modelin aynı fotoğraflara ve kartlara yazdığı okumadır (deneme/girdi/okumalar.en.json).
 // Çalıştırma: node mantia/magaza/gorsel.mjs [ekran klasörü]
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -20,15 +21,19 @@ mkdirSync(CIKTI, { recursive: true });
 const GECICI = mkdtempSync(join(tmpdir(), "mantia-magaza-"));
 const ekran = (ad) => join(EKRAN, `${ad}.png`);
 
-// Sıra: önce ayırt edici özellik (kamerayla canlı okuma), sonra harita, gökyüzü, günlük, uyum.
+// Sıra: önce canlı okumalar (kart, fincan, avuç), sonra okuma ve rehber seçimi, harita, portre, günlük, gökyüzü. Play en çok 8
+// görsel alır: son iki kare yalnız App Store'da. Avuç okuması üç eyalette kapalı olduğu için notunda yazar.
 const KARELER = [
-  { resim: ekran("canli-altyazi"), etiket: "Live reading", baslik: "Show your cup.<br>Talk it through.", alt: "Your AI guide looks through your camera and reads the shapes with you, out loud.", not: "Cup photo is illustrative. For entertainment and self-reflection, 18+." },
+  { resim: ekran("canli-tarot"), etiket: "Live tarot", baslik: "Draw your cards.<br>Talk them through.", alt: "Your AI guide turns them over one by one and reads them to you, out loud." },
+  { resim: ekran("canli-kahve"), etiket: "Coffee cup", baslik: "Show your cup.<br>See what’s in it.", alt: "Every shape lights up in your photo while your guide tells you about it.", not: "Cup photo is illustrative. For entertainment and self-reflection, 18+." },
+  { resim: ekran("canli-el"), etiket: "Palm reading", baslik: "Your palm,<br>line by line", alt: "Hold up your hand and hear what palm readers have always seen in it.", not: "Palm photo is illustrative. Not offered in Illinois, Texas or Washington. For entertainment, 18+." },
   { resim: ekran("oku"), etiket: "Readings", baslik: "Coffee, tea, tarot<br>and I Ching", alt: "Pick a reading and a guide: warm Selene, grounded Orion or playful Nova." },
+  { resim: ekran("portre"), etiket: "Your chart in words", baslik: "A portrait<br>only you could get", alt: "Written from your birth chart in plain words. No horoscope clichés." },
   { resim: ekran("harita-bati"), etiket: "Birth chart", baslik: "Your chart,<br>three ways", alt: "Western, Vedic and Chinese astrology, calculated on your phone." },
-  { resim: ekran("harita-cin"), etiket: "BaZi · Vedic", baslik: "Four Pillars<br>and nakshatras", alt: "Your Chinese zodiac, elements and Day Master, and your Vedic Moon sign." },
-  { resim: ekran("gokyuzu"), etiket: "Star map", baslik: "The night<br>you were born", alt: "The real sky over your birthplace, ready to save and share." },
   { resim: ekran("bugun"), etiket: "Today", baslik: "Your sky,<br>every day", alt: "Moon phases, retrogrades and a free daily horoscope for every sign." },
-  { resim: ekran("uyum-detay"), etiket: "Compatibility", baslik: "You and<br>your people", alt: "Compare charts with a partner, friends or family." },
+  { resim: ekran("gokyuzu"), etiket: "Star map", baslik: "The night<br>you were born", alt: "The real sky over your birthplace, ready to save and share." },
+  { resim: ekran("uyum-detay"), etiket: "Compatibility", baslik: "You and<br>your people", alt: "Compare charts with a partner, friends or family.", yalniz: "apple" },
+  { resim: ekran("harita-cin"), etiket: "BaZi · Vedic", baslik: "Four Pillars<br>and nakshatras", alt: "Your Chinese zodiac, elements and Day Master, and your Vedic Moon sign.", yalniz: "apple" },
 ];
 const GENEL_NOT = "For entertainment and self-reflection. 18+.";
 const BOYUTLAR = [
@@ -82,7 +87,7 @@ function sayfa(k, W, H) {
 </body></html>`;
 }
 
-// Google Play öne çıkan görsel (1024×500): solda ad ve söz, sağda canlı okuma ekranının üst kısmı.
+// Google Play öne çıkan görsel (1024×500): solda ad ve söz, sağda fincan okumasının üst kısmı.
 function tanitim() {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">${yazilar}
 <style>
@@ -102,7 +107,7 @@ function tanitim() {
   <svg class="gok" width="1024" height="500" viewBox="0 0 1024 500">${yildizlar(1024, 1100, 40)}</svg>
   <div class="sol"><div class="etiket">Live astrology &amp; readings</div><h1>Mantia</h1>
   <p class="alt">Show your cup, cards or coins.<br>Your AI guide talks it through.</p></div>
-  <div class="kare"><img src="${pathToFileURL(ekran("canli-altyazi")).href}" alt=""></div>
+  <div class="kare"><img src="${pathToFileURL(ekran("canli-kahve")).href}" alt=""></div>
 </body></html>`;
 }
 
@@ -111,7 +116,7 @@ const tarayici = await chromium.launch();
 try {
   for (const { ad, W, H } of BOYUTLAR) {
     const sayfaB = await tarayici.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-    for (const [i, k] of KARELER.entries()) {
+    for (const [i, k] of KARELER.filter((k) => !k.yalniz || k.yalniz === ad).entries()) {
       const dosya = join(GECICI, `${ad}-${i}.html`);
       writeFileSync(dosya, sayfa(k, W, H));
       await sayfaB.goto(pathToFileURL(dosya).href);
