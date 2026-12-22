@@ -471,6 +471,15 @@ try {
       await basYazi("/^Take photo$/", "Take photo");
     }
   }
+  // İzin verilmeyince düğme sessiz kalmaz: uygulama nedenini yazar, sonraki dokunuşta izin yeniden sorulur.
+  const verme = await agacta(/permission_deny_button/, 12);
+  if (verme) {
+    dokunDugum(verme);
+    const ileti = await bekle(`document.querySelector(".bildirim")?.innerText || 0`, 5);
+    sonuc("B: kamera izni verilmeyince neden yazıldı", /Camera permission/.test(String(ileti)), String(ileti));
+    await uyu(1500);
+    await basYazi("/^Take photo$/", "Take photo");
+  }
   await izinVer("kamera");
   const kamera = await onde(/camera/i, 12);
   await uyu(2500);
@@ -626,6 +635,12 @@ try {
   const rc = [await cagri("Purchases.configure", `${P}.Purchases.configure({ apiKey: "goog_DenemeAnahtariGecersiz", appUserID: "deneme-ci" })`), await cagri("Purchases.getOfferings", `${P}.Purchases.getOfferings()`), await cagri("Purchases.getCustomerInfo", `${P}.Purchases.getCustomerInfo()`)];
   sonuc("B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor", rc[0].startsWith("tamam") && rc[1].startsWith("hata") && !rc.some((r) => /zaman aşımı|köprü/.test(r)));
 
+  // ---------- diller: Android WebView bazı dillerin gün ve ay adlarını taşımaz ("M12 21, Fri") ----------
+  const DILLER = "tr en de fr es it pt nl pl ro ru uk ar he hi bn ta te mr id ms th vi ja ko zh-Hans zh-Hant sv da nb fi el cs sk hu hr bg sl ca az fil".split(" ");
+  const adsiz = await s.deger(`${JSON.stringify(DILLER)}.filter((d) => /M\\d\\d/.test(new Intl.DateTimeFormat(d, { month: "long", day: "numeric" }).format(new Date(2026, 11, 21))))`);
+  not(`takvim adı eksik diller: ${adsiz.join(", ") || "yok"}`);
+  sonuc("B: takvim adı eksik dillerin hepsi uygulamada karşılanıyor", adsiz.every((d) => d === "az"), adsiz.join(", "));
+
   // ---------- geri tuşu, arka plan ----------
   const pid = surec();
   geriTusu();
@@ -639,6 +654,15 @@ try {
   await uyu(1500);
   sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
   kare("donus");
+  await s.deger(`(() => { const k = JSON.parse(localStorage.getItem("sofrato")); k.ayar.dil = "az"; localStorage.setItem("sofrato", JSON.stringify(k)); })()`);
+  await s.gonder("Page.reload");
+  await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 15);
+  await uyu(1500);
+  await bas(`[...document.querySelectorAll("nav.alt-menu button")][2]`, "alt menü: plan");
+  const gunler = await bekle(`(() => { const g = [...document.querySelectorAll(".gun-adi")].map((e) => (e.innerText + " " + (e.nextElementSibling?.innerText ?? "")).trim()); return g.length > 5 ? g.join(" | ") : 0; })()`, 10);
+  await uyu(600);
+  kare("azerbaycanca-plan");
+  sonuc("B: Azerbaycancada gün ve ay adları doğru", /bazar ertəsi/i.test(String(gunler)) && !/M\d\d/.test(String(gunler)), String(gunler).slice(0, 200));
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
 } catch (e) {
   sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));
