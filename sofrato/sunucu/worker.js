@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.6";
+const SURUM = "0.16.7";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -31,7 +31,7 @@ const VARSAYILAN = {
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa pişirme kapanır, süresi işlemez (hiç yoklamadıysa 4 katı); 0 kapalı
   ses_tut_ms: 4000, // arka plan sesliyken şeften söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
-  ses_kat: 2.5, // kullanıcının sözü, arka planın ortanca düzeyinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
+  ses_kat: 1.5, // kullanıcının sözü, arka planın son 20 saniyedeki en yüksek yerinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
   // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -3671,12 +3671,15 @@ async function ozTest(env, istek) {
 
 // ---------- Mikrofon kapısı: arkada televizyon ya da konuşma varken şef susmasın ----------
 // Gemini Live sözün bittiğine kendi karar verir ve birini konuşurken duydukça susar (OpenRouter'da eşik ayarı yok). Arkadaki
-// konuşma hiç bitmeyince selam vermiyor, istenen yanıtı yarıda bırakıyor, soruyu yanıtlamıyor; davlumbaz ve kızartma sesi bunu
-// yapmıyor (22 Ara 2026, deneme/gurultu.mjs). Kapı yalnız arka plan sesliyken üç yerde araya girer:
+// televizyon hiç susmayınca, kısık bile olsa (0,005 rms), şef soruyu ve "Tencereme bak"ı yanıtsız bırakıyor, yükselince selam da
+// vermiyor; davlumbaz ve kızartma sesi bunu yapmıyor (22 Ara 2026, deneme/gurultu.mjs). Kapı yalnız arka planda konuşma gibi
+// inip çıkan ses varken üç yerde araya girer:
 // 1. Şeften söz beklenirken (uygulama istedi ya da araç sonucu verildi) ses başlayana dek mikrofon bekletilir. Söz gelmezse
 //    biriken ses topluca iletilir: kullanıcının dediği kaybolmaz.
 // 2. Kullanıcının arka plandan belirgin yüksek sözü bitince, şef başlayana dek modele sessizlik gider.
 // 3. Kulaklıkta mikrofon şef konuşurken de açıktır: arkadaki konuşma şefin sözünü kesmesin, kullanıcınınki kessin.
+// Televizyonun sesi kelime aralarında dibe indiği için arka planın ortancasına değil yüksek yerlerine bakılır (0.16.6 ortancaya
+// bakıyor, kısık televizyonu ve şef susar susmaz sorulan soruyu kaçırıyordu; deneme/kapi.mjs).
 const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
 /** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
 function pcmDuzeyi(b64) {
@@ -3689,12 +3692,12 @@ function pcmDuzeyi(b64) {
   return n ? Math.sqrt(t / n) / 32768 : 0;
 }
 const ortanca = (dizi) => [...dizi].sort((a, b) => a - b)[dizi.length >> 1];
-/** tutMs: şeften söz beklerken en uzun bekletme (0 kapalı). kat: kullanıcının sözü arka planın ortancasının en az kaç katı (0 kapalı). */
+/** tutMs: şeften söz beklerken en uzun bekletme (0 kapalı). kat: kullanıcının sözü, arka planın son 20 saniyedeki en yüksek
+ *  yerinin en az kaç katı olmalı (0 kapalı). */
 function mikrofonKapisi(tutMs, kat) {
-  const zemin = []; // arka planın düzeyleri: son 10 sn, kullanıcının belirgin sözü sayılmaz
-  let orta = 0, tepe = Infinity, esik = Infinity; // ortancaları, son 5 saniyenin tepesi, sözün eşiği
-  let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
-  let dalgali = true; // düzeyi konuşma gibi inip çıkıyor mu (davlumbaz düzdür); ilk 3 saniyede bilinmez
+  const zemin = []; // arka planın düzeyleri: son 20 sn, kullanıcının belirgin sözü sayılmaz
+  let ust = 0, tepe = Infinity, esik = Infinity; // onda dokuzunun altında kaldığı düzey, en yükseği, sözün eşiği
+  let sesli = true; // arka planda konuşma gibi inip çıkan ses var mı; ilk 0,8 saniyede bilinmez, var sayılır
   let son = []; // son 0,8 saniyenin düzeyleri
   let aday = []; // eşiği aşan ama henüz söz sayılmayan parçalar: [an, düzey]
   let soz = null, sonSoz = 0; // kullanıcının süren (sessizlik giderken biten) sözü
@@ -3705,16 +3708,18 @@ function mikrofonKapisi(tutMs, kat) {
   let birikim = []; // iletilmeyen son parçalar
   const arkaPlan = (d) => {
     zemin.push(...d);
-    zemin.splice(0, zemin.length - 100);
-    if (zemin.length < 10) return;
+    zemin.splice(0, zemin.length - 200);
+    const n = zemin.length;
+    if (n < 6) return;
     const sirali = [...zemin].sort((a, b) => a - b);
-    orta = sirali[zemin.length >> 1];
-    tepe = Math.max(...zemin.slice(-50));
-    sesli = orta >= 0.008;
-    dalgali = zemin.length < 30 || sirali[Math.floor(zemin.length * 0.9)] > orta * 1.25;
-    esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
+    ust = sirali[Math.floor(n * 0.9)];
+    tepe = sirali[n - 1];
+    // Düz uğultu (davlumbaz, kızartma) şefi susturmaz; onun düzeyi inip çıkmaz. Az dinlenmişse küçük oynama da konuşma sayılır.
+    sesli = ust >= 0.002 && (n < 8 || ust > sirali[n >> 1] * (n < 30 ? 1.1 : 1.25));
+    esik = kat > 0 ? Math.max(0.015, ust * 1.2) : Infinity;
   };
-  const sozSiniri = () => Math.max(soz.esik, soz.tepe * 0.45);
+  // Televizyon yüksekse söz erken bitmiş sayılır; arka plan kısıksa cümlenin alçalan sonu da sözdendir.
+  const sozSiniri = () => soz.sinir || Math.max(soz.esik, Math.min(soz.tepe * 0.45, soz.arka * 1.5));
   /** Kullanıcının sözünü izler; az önce bittiyse true. Televizyonun yükselen sesi söz sayılmasın diye söz, arka plandan
    *  belirgin bir sıçrayışla başlar ve bitince düzey eski yerine döner (ya da söz zaten çok daha yüksektir). */
   const sozBitti = (d, t) => {
@@ -3724,8 +3729,8 @@ function mikrofonKapisi(tutMs, kat) {
       else arkaPlan([d]);
       while (aday.length && t - aday[0][0] >= 1200) arkaPlan([aday.shift()[1]]); // söze dönüşmedi: arka planın tepesi
       const enYuksek = Math.max(0, ...aday.map((a) => a[1]));
-      if (d <= esik || aday.length < 3 || enYuksek < tepe * 1.6) return false;
-      soz = { bas: aday[0][0], son: t, esik, orta, arka: tepe, tepe: enYuksek, d: aday.map((a) => a[1]) };
+      if (d <= esik || aday.length < 3 || enYuksek < tepe * kat) return false;
+      soz = { bas: aday[0][0], son: t, esik, ust, arka: tepe, tepe: enYuksek, d: aday.map((a) => a[1]) };
       aday = [];
       sonSoz = t;
       return false;
@@ -3733,7 +3738,13 @@ function mikrofonKapisi(tutMs, kat) {
     soz.d.push(d);
     soz.tepe = Math.max(soz.tepe, d);
     if (d > sozSiniri()) soz.son = sonSoz = t;
-    if (t - soz.son >= 800 && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.orta * 1.6))) return true;
+    // Arka plan daha tanınmadan başlayan söz: 1,2 saniyedir kendi en yüksek yerlerinin yarısını bulmuyorsa bitmiştir.
+    const yarisi = [...soz.d].sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0) / 6;
+    if (soz.d.length > 12 && Math.max(...soz.d.slice(-12)) < yarisi) {
+      soz.sinir = yarisi;
+      return true;
+    }
+    if (t - soz.son >= 800 && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.ust * 1.2))) return true;
     if (t - soz.son >= 800 || t - soz.bas > 20000) {
       arkaPlan(soz.d);
       soz = null;
@@ -3769,8 +3780,8 @@ function mikrofonKapisi(tutMs, kat) {
       sefSon = 0;
       suruyor = false;
     },
-    /** Arka plan sesli, kullanıcı konuşmuyor. */
-    gurultulu: (t) => kat > 0 && zemin.length >= 10 && orta >= 0.012 && t - sonSoz > 2500,
+    /** Uygulamanın konuşma sandığı kadar yüksek arka plan var, kullanıcı konuşmuyor. */
+    gurultulu: (t) => kat > 0 && zemin.length >= 6 && ust >= 0.018 && t - sonSoz > 2500,
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
@@ -3782,6 +3793,7 @@ function mikrofonKapisi(tutMs, kat) {
           // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
           susT = 0;
           soz.son = sonSoz = t;
+          soz.d.push(...aday.map((a) => a[1]));
           aday = [];
         } else if (t - susT > 5000) yeniden(); // yanıt gelmedi
         else {
@@ -3801,7 +3813,7 @@ function mikrofonKapisi(tutMs, kat) {
       } else if (sesli && bekleT && t - bekleT < tutMs) {
         birikim.push(ses);
         return [];
-      } else if (sesli && dalgali && tutMs > 0 && !soz && t < sefSon + (suruyor ? 2500 : 0)) {
+      } else if (sesli && tutMs > 0 && !soz && t < sefSon + (suruyor ? 2500 : 0)) {
         birikim = [...birikim, ses].slice(-12);
         return [];
       }
