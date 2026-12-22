@@ -432,7 +432,7 @@
   .dakika {
     margin: 5px 0 7px;
     font-family: var(--baslik);
-    font-size: clamp(48px, 13vw, 65px);
+    font-size: clamp(48px, calc(var(--en) * .13), 65px);
     font-weight: 540;
     letter-spacing: -0.055em;
     line-height: 1;
@@ -610,7 +610,7 @@
 
   .secici select {
     min-height: 44px;
-    max-width: 46vw;
+    max-width: calc(var(--en) * .46);
     padding: 8px 34px 8px 14px;
     border: 1px solid var(--cizgi);
     border-radius: 99px;

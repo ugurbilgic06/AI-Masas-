@@ -187,7 +187,7 @@
     margin-block-start: -5px;
     color: var(--murekkep);
     font-family: var(--baslik);
-    font-size: clamp(1.625rem, 6.9vi, 2rem);
+    font-size: clamp(1.625rem, calc(var(--en) * .069), 2rem);
     font-weight: 650;
     line-height: 1.15;
     letter-spacing: -0.024em;

@@ -464,7 +464,7 @@
     padding-bottom: 4px;
     color: var(--murekkep);
     font-family: var(--baslik);
-    font-size: clamp(32px, 9.2vw, 42px);
+    font-size: clamp(32px, calc(var(--en) * .092), 42px);
     font-weight: 630;
     font-optical-sizing: auto;
     line-height: 1;
@@ -649,7 +649,7 @@
 
   .gor-baslik {
     font-family: var(--baslik);
-    font-size: clamp(21px, 5.6vw, 27px);
+    font-size: clamp(21px, calc(var(--en) * .056), 27px);
     font-weight: 560;
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -744,7 +744,7 @@
   }
 
   .kart-yeri {
-    flex: 0 0 clamp(148px, 43.5vw, 222px);
+    flex: 0 0 clamp(148px, calc(var(--en) * .435), 222px);
     min-width: 0;
     scroll-snap-align: start;
   }
@@ -833,7 +833,7 @@
   }
 
   .okul .kart-yeri {
-    flex-basis: clamp(260px, 78vw, 365px);
+    flex-basis: clamp(260px, calc(var(--en) * .78), 365px);
   }
 
   .okul .kart {

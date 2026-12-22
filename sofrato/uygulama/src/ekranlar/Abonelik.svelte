@@ -207,7 +207,7 @@
     display: block;
     margin: 10px 0 8px;
     font-family: var(--baslik);
-    font-size: clamp(52px, 14vw, 72px);
+    font-size: clamp(52px, calc(var(--en) * .14), 72px);
     font-weight: 540;
     line-height: 1;
     letter-spacing: -0.055em;

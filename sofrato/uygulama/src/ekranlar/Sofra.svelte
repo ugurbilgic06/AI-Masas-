@@ -785,7 +785,7 @@
 
   .baslangic-saati {
     display: block;
-    font-size: clamp(34px, 10vw, 44px);
+    font-size: clamp(34px, calc(var(--en) * .1), 44px);
     font-weight: 600;
     line-height: 1.05;
     overflow-wrap: anywhere;

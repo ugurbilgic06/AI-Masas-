@@ -305,7 +305,7 @@
 
   .giris h1 {
     font-family: var(--baslik);
-    font-size: clamp(1.875rem, 7.7vi, 2.375rem);
+    font-size: clamp(1.875rem, calc(var(--en) * .077), 2.375rem);
     font-weight: 650;
     line-height: 1.13;
     letter-spacing: -0.025em;

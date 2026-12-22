@@ -490,7 +490,7 @@
   .kapak {
     position: relative;
     width: 100%;
-    height: clamp(185px, 54vw, 310px);
+    height: clamp(185px, calc(var(--en) * .54), 310px);
     overflow: hidden;
     background: var(--tarif);
   }

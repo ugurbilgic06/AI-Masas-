@@ -656,7 +656,7 @@
   }
 
   .kategori-adi {
-    font-size: clamp(19px, 5vw, 20px);
+    font-size: clamp(19px, calc(var(--en) * .05), 20px);
   }
 
   .kategori-sayi {

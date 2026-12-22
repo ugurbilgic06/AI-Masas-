@@ -53,9 +53,12 @@
      ve yazı yönüyle yer değiştirmez. */
   --sol: env(safe-area-inset-left, 0px);
   --sag: env(safe-area-inset-right, 0px);
+  /* Yandaki şerit dışında kalan en: ekrana göre büyüyen yazı ve boşluklar bunu kullanır. (vi yerine vw: WebView 108'den
+     önce vi yok.) */
+  --en: calc(100vw - var(--sol) - var(--sag));
   /* Ekranın boyu. Eski WebView (108'den önce) dvh birimini bilmez. */
   --ekran: 100vh;
-  --kenar: clamp(18px, 5.1vw, 32px);
+  --kenar: clamp(18px, calc(var(--en) * .051), 32px);
   /* Alt menünün yüksekliği (güvenli alan dahil): sekme ekranları altta bu kadar boşluk bırakır. */
   --menu: calc(64px + var(--alt));
   --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
@@ -356,14 +359,14 @@ hr {
 }
 
 .h1 {
-  font-size: clamp(32px, 8.7vw, 46px);
+  font-size: clamp(32px, calc(var(--en) * .087), 46px);
   font-weight: 550;
   line-height: 1.07;
   letter-spacing: -0.045em;
 }
 
 .h2 {
-  font-size: clamp(25px, 6.8vw, 33px);
+  font-size: clamp(25px, calc(var(--en) * .068), 33px);
   font-weight: 550;
   line-height: 1.13;
   letter-spacing: -0.035em;
@@ -534,6 +537,6 @@ hr {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important; /* süre kısaltmak yetmez: yazı boyu ölçülürken (sigdir) eski değer okunur */
   }
 }

@@ -949,7 +949,7 @@
   .selam {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 4vi, 24px);
+    gap: clamp(14px, calc(var(--en) * .04), 24px);
     margin-block: 20px 16px;
     padding-block: 15px;
     padding-inline: 17px;
@@ -971,7 +971,7 @@
     flex: 1 1 auto;
     min-inline-size: 0;
     font-family: var(--baslik);
-    font-size: clamp(20px, 5.5vi, 26px);
+    font-size: clamp(20px, calc(var(--en) * .055), 26px);
     font-weight: 600;
     line-height: 1.22;
     text-wrap: balance;

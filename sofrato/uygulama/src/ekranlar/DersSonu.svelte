@@ -45,7 +45,7 @@
     if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
-    if (engel) return t("Pişirme durdu.");
+    if (engel || s.kod === "yogun") return t("Pişirme durdu.");
     if (s.tarifBitti) return okulDersi ? t("Dersi bitirdin!") : t("Afiyet olsun!");
     if (acil) return t("Umarım yemeğin kurtuldu.");
     if (s.ilerlenen > 0) return t("{0} adım ilerledin.", s.ilerlenen);
@@ -93,9 +93,9 @@
   const ilkKez = !!okul && !!defterKaydi && okul.dersler.find((d) => d.tarif.id === p?.id)?.bitti === kayitBul(defterKaydi.id)?.zaman;
 
   // Acil şef bitince (kopma, izin ve duraklatma dışında) aynı 3 dakikayı yinelemek yerine şefle serbest pişirmeye geçilir.
-  const acilDevam = acil && !["izin", "baglanti", "arka_plan", "yas_dogrulama"].includes(s.kod);
+  const acilDevam = acil && !["izin", "baglanti", "yogun", "arka_plan", "yas_dogrulama"].includes(s.kod);
   const donusYazi = $derived(
-    s.kod === "izin" || s.kod === "yas_dogrulama" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
+    ["izin", "yas_dogrulama", "yogun"].includes(s.kod) ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
   );
   // Duraklatılan ya da kopan pişirmeye dönüşte şef masa kontrolü beklemeden kaldığı yerden sürdürür.
   function donus() {
@@ -470,7 +470,7 @@
 
   .kutlama .h1 {
     color: var(--vurgu-yazi);
-    font-size: clamp(39px, 10.5vw, 55px);
+    font-size: clamp(39px, calc(var(--en) * .105), 55px);
     font-style: italic;
     line-height: 1.08;
   }
@@ -557,7 +557,7 @@
   .not p {
     margin: 0;
     font-family: var(--baslik);
-    font-size: clamp(19px, 5vw, 22px);
+    font-size: clamp(19px, calc(var(--en) * .05), 22px);
     font-style: italic;
     font-weight: 460;
     letter-spacing: -0.015em;

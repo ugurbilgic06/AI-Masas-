@@ -193,7 +193,7 @@
     justify-self: start;
     color: var(--kamera-zaman);
     font-family: var(--mono);
-    font-size: clamp(27px, 7.3vi, 32px);
+    font-size: clamp(27px, calc(var(--en) * .073), 32px);
     font-weight: 800;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;

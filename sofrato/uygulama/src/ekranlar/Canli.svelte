@@ -8,6 +8,7 @@
   import { saat } from "../cekirdek/yardimci";
   import { sefBul } from "../icerik/sefler";
   import { acilEtiketi } from "../icerik/acil";
+  import { sigdir } from "../tasarim/sigdir";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -576,7 +577,7 @@
         </div>
       </div>
 
-      <div class="kumanda">
+      <div class="kumanda" {@attach sigdir(".kumanda-dugme")}>
         <button
           class={[
             "kumanda-dugme",
@@ -604,12 +605,11 @@
             boyut={29}
             kalinlik={1.9}
           />
-          <span>
-            {konusuyor
-              ? t("Sözünü kes")
-              : d.mikrofonAcik
-                ? t("Dinliyor")
-                : t("Mikrofon kapalı")}
+          <!-- Üç hâlin yazısı da ölçülür: hâl değişince yazıların boyu oynamaz. -->
+          <span class="haller">
+            <span class={{ gizli: !konusuyor }}>{t("Sözünü kes")}</span>
+            <span class={{ gizli: konusuyor || !d.mikrofonAcik }}>{t("Dinliyor")}</span>
+            <span class={{ gizli: konusuyor || d.mikrofonAcik }}>{t("Mikrofon kapalı")}</span>
           </span>
         </button>
 
@@ -702,7 +702,7 @@
     min-inline-size: 0;
     padding-block-start: calc(var(--ust) + 8px);
     padding-block-end: 12px;
-    padding-inline: clamp(12px, 3.4vi, 24px);
+    padding-inline: clamp(12px, calc(var(--en) * .034), 24px);
     background: var(--kamera);
     color: var(--kamera-yazi);
   }
@@ -999,7 +999,7 @@
     min-inline-size: 0;
     max-block-size: 3.96em;
     overflow: hidden;
-    font-size: clamp(19px, 5.1vi, 23px);
+    font-size: clamp(19px, calc(var(--en) * .051), 23px);
     font-weight: 600;
     line-height: 1.32;
   }
@@ -1094,7 +1094,7 @@
   .hazirlik-baslik h1 {
     min-inline-size: 0;
     font-family: var(--baslik);
-    font-size: clamp(28px, 7.7vi, 36px);
+    font-size: clamp(28px, calc(var(--en) * .077), 36px);
     font-weight: 620;
     line-height: 1.12;
     overflow-wrap: anywhere;
@@ -1243,7 +1243,7 @@
 
   .mola h1 {
     font-family: var(--baslik);
-    font-size: clamp(30px, 8vi, 38px);
+    font-size: clamp(30px, calc(var(--en) * .08), 38px);
     font-weight: 620;
     line-height: 1.15;
     overflow-wrap: anywhere;
@@ -1265,7 +1265,7 @@
     margin-block: 12px;
     color: var(--murekkep);
     font-family: var(--mono);
-    font-size: clamp(46px, 15vi, 80px);
+    font-size: clamp(46px, calc(var(--en) * .15), 80px);
     font-weight: 750;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -1314,7 +1314,7 @@
 
   .ders {
     padding-block: 14px 2px;
-    padding-inline: clamp(12px, 3.5vi, 22px);
+    padding-inline: clamp(12px, calc(var(--en) * .035), 22px);
   }
 
   .durum-satir {
@@ -1376,7 +1376,7 @@
     grid-area: 1 / 1;
     min-inline-size: 0;
     padding-block: 15px;
-    padding-inline: clamp(14px, 3.9vi, 22px);
+    padding-inline: clamp(14px, calc(var(--en) * .039), 22px);
     border: 1px solid var(--cizgi);
     border-radius: 22px;
     background: var(--beyaz);
@@ -1423,7 +1423,7 @@
     flex: 1 1 auto;
     min-inline-size: 0;
     font-family: var(--baslik);
-    font-size: clamp(30px, 8.3vi, 38px);
+    font-size: clamp(30px, calc(var(--en) * .083), 38px);
     font-weight: 630;
     line-height: 1.09;
     text-wrap: balance;
@@ -1457,7 +1457,7 @@
   .anlatim,
   .sef-notu p {
     font-family: var(--govde);
-    font-size: clamp(21px, 5.6vi, 25px);
+    font-size: clamp(21px, calc(var(--en) * .056), 25px);
     font-weight: 510;
     line-height: 1.42;
     white-space: pre-line;
@@ -1548,7 +1548,7 @@
     grid-auto-flow: column;
     gap: 9px;
     padding-block: 10px calc(var(--alt) + 12px);
-    padding-inline: clamp(12px, 3.5vi, 22px);
+    padding-inline: clamp(12px, calc(var(--en) * .035), 22px);
   }
 
   .kumanda-dugme {
@@ -1564,11 +1564,25 @@
     border-radius: 19px;
     background: var(--beyaz);
     color: var(--murekkep);
-    font-size: clamp(15px, 4vi, 18px);
+    font-size: clamp(15px, calc(var(--en) * .04), 18px);
     font-weight: 750;
     line-height: 1.15;
     text-align: center;
     overflow-wrap: anywhere;
+  }
+
+  .haller {
+    display: grid;
+  }
+
+  .haller > span {
+    grid-area: 1 / 1;
+  }
+
+  .gizli {
+    block-size: 0;
+    overflow: hidden;
+    visibility: hidden;
   }
 
   .kumanda-dugme.dinliyor {
