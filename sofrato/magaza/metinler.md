@@ -138,15 +138,15 @@ App Privacy'nin tek kaynağı `app-gizlilik.json`: App Store Connect'teki yanıt
 - Aktarımda şifreleme: evet. Silme: uygulamada Account > Delete my data ve https://sofrato.vardan.systems/support sayfasındaki e-posta yolu.
 - "Saklanmıyor" denmez: Sofrato saklamaz, Google kötüye kullanım denetimi için 55 güne kadar tutabilir.
 
-## Test notu (TestFlight ve Play dahili test, 1.0.0 (5))
+## Test notu (TestFlight ve Play dahili test, 1.0.0 (6))
 
 TR:
 
-> Bu sürümde: ek dakika satın alma ekranı, abonelik ekranında yeni metinler, mağazanın yaş denetimi, dolapta daha doğru tarif önerileri. Satış henüz kapalı, satın alma ekranı bu yüzden görünmez. En çok merak ettiğimiz canlı şef: telefonu tezgâha yasla, bir tarif seç, "Şefle pişir"e dokun ve gerçekten bir şey pişir. Tencereyi doğru görüyor mu, sesi net mi, beklerken susuyor mu?
+> Bu sürümde: ek dakika satın alma ekranı, abonelik ekranında yeni metinler, mağazanın yaş denetimi, dolapta daha doğru tarif önerileri. Telefon çalınca, internet kesilince ya da uygulamadan çıkınca pişirme kaldığın yerden sürer. Satış henüz kapalı, satın alma ekranı bu yüzden görünmez. En çok merak ettiğimiz canlı şef: telefonu tezgâha yasla, bir tarif seç, "Şefle pişir"e dokun ve gerçekten bir şey pişir. Tencereyi doğru görüyor mu, sesi net mi, beklerken susuyor mu?
 
 EN:
 
-> In this build: extra-minute packs, updated subscription texts, the store's age check and better recipe matches in Fridge. Sales are still closed, so the purchase screen is hidden. What we most want to hear about is the live chef: prop your phone on the counter, pick a recipe, tap "Cook with the chef" and cook something for real. Does it see the pan correctly, is the voice clear, does it stay quiet while you wait?
+> In this build: extra-minute packs, updated subscription texts, the store's age check and better recipe matches in Fridge. After a call, a lost connection or leaving the app, cooking picks up where you left off. Sales are still closed, so the purchase screen is hidden. What we most want to hear about is the live chef: prop your phone on the counter, pick a recipe, tap "Cook with the chef" and cook something for real. Does it see the pan correctly, is the voice clear, does it stay quiet while you wait?
 
 ## Gönderimden önce (sırayla, her biri ayrı onayla)
 
