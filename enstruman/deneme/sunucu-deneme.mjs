@@ -4,6 +4,7 @@
 import { createRequire } from "node:module";
 const D = process.env.ENSTRUMAN_DENEME || "/tmp/enstruman-deneme";
 const require = createRequire(D + "/package.json");
+const { sesOku } = await import("./ses-araclari.mjs");
 const WebSocket = require("ws");
 const YEREL = "http://127.0.0.1:8787";
 const MODEL = "http://127.0.0.1:8790";
@@ -373,6 +374,57 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
     not("sesli okunan komut", false, e.message);
   }
   d.ws.close();
+}
+
+// 8b3) Bağlantı arka planda yenilenirken öğrenci soru soruyorsa beklenir: soru iki bağlantının arasında kalıp yanıtsız kalmasın
+// (22 Aralık'ta canlı derste görüldü, 0.3.12). Sahte model gerçeği gibi dinler: öğrencinin konuştuğunu ancak o susunca bilir.
+{
+  const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
+  const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const soru = Buffer.concat([1, 2, 4].map((n) => sesOku(`fettah-${n}.wav`))), PARCA = 3200;
+  await fetch(MODEL + "/dinle?acik=1");
+  await ayar({ yenile_sn: "1" }); // yenileme zamanı hep gelmiş: ilk sakin anda yapılır
+  const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil: "tr", gosterim: "1", rehber: "1" });
+  let acik = true;
+  try {
+    await d.acildi;
+    let soz = null; // telefon gibi: her 100 ms'de bir parça, soru yokken oda sessiz
+    (async () => {
+      for (let t = Date.now(); acik; t += 100) {
+        const p = soz && soz.length ? soz.subarray(0, PARCA) : Buffer.alloc(PARCA);
+        if (soz) soz = soz.subarray(PARCA);
+        d.gonder({ type: "ses", d: (p.length < PARCA ? Buffer.concat([p, Buffer.alloc(PARCA - p.length)]) : p).toString("base64") });
+        await bekle(Math.max(0, t + 100 - Date.now()));
+      }
+    })();
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır");
+    await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 10000, "dinle");
+    d.temizle();
+    d.gonder({ type: "rapor", metin: "Hepsi doğru, tempo düzenli." });
+    await d.bekleOlay((x) => x.type === "response.done", 8000, "hocanın sözü");
+    await bekle(2500); // yenilemenin beklediği sessizlik dolmadan söz başlar
+    const g = (await gunluk()).length - 1;
+    d.temizle();
+    soz = soru;
+    await bekle(soru.length / 32 + 300);
+    const arada = (await gunluk()).slice(g).filter((l) => / session\.update /.test(l)).length;
+    const yanit = await d.bekleOlay((x) => x.type === "response.created", 4000, "yanıt").catch(() => null);
+    not("öğrenci konuşurken bağlantı yenilenmez, sorusu yanıtlanır", arada === 0 && !!yanit, `${(soru.length / 32000).toFixed(1)} sn'lik söz, arada ${arada} yeni bağlantı, ${yanit ? "yanıt geldi" : "yanıtsız"}`);
+    let sonra = 0;
+    for (let i = 0; i < 28 && !sonra; i++) {
+      await bekle(500);
+      sonra = (await gunluk()).slice(g).filter((l) => / session\.update /.test(l)).length;
+    }
+    not("söz bitip ders sakinleşince bağlantı yenilenir", sonra > 0, `${sonra} yeni bağlantı`);
+    d.gonder({ type: "bitir" });
+    await bekle(300);
+  } catch (e) {
+    not("yenilemede soru", false, e.message);
+  }
+  acik = false;
+  d.ws.close();
+  await ayar({ yenile_sn: "300" });
+  await fetch(MODEL + "/dinle?acik=0");
 }
 
 // 8c) Telli çalgıda uygulama sap resmini bildirir: hocanın talimatına girer; bildirmeyen eski sürümde girmez.

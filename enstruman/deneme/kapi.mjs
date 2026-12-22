@@ -22,7 +22,7 @@ function kos({ tv = 0, muzik = 0, gurultu = 0.002, soru = 0.1, sorular = [], cal
   for (const s of sorular) SORU.forEach((v, i) => (y[Math.round(s * 16000) + i] += v * soru));
   for (const [s, uz, duzey] of calis) for (let i = 0; i < uz * 16000; i++) y[Math.round(s * 16000) + i] += GITAR[i % GITAR.length] * duzey;
   const k = mikrofonKapisi(tut, kat);
-  const adim = [], giden = [];
+  const adim = [], giden = [], mesgul = [];
   let calan = 0;
   for (let p = 0; p < sure * 10; p++) {
     const t = 1e6 + p * 100; // sunucuda Date.now(): hiç 0 olmaz
@@ -34,6 +34,7 @@ function kos({ tv = 0, muzik = 0, gurultu = 0.002, soru = 0.1, sorular = [], cal
       }
       if (Math.round(bit * 10) === p) k.bitti();
     }
+    mesgul.push(k.konusuyor(t));
     if (t < calan && !kulaklik) {
       adim.push("yok");
       continue;
@@ -44,7 +45,9 @@ function kos({ tv = 0, muzik = 0, gurultu = 0.002, soru = 0.1, sorular = [], cal
     adim.push(!c.length ? "bekler" : c[0] === SESSIZ_PARCA ? "sessiz" : c.length > 1 ? "topluca" + c.length : c[0] === parca ? "geçer" : "?");
   }
   const say = (ne, bas = 0, son = sure) => adim.slice(Math.round(bas * 10), Math.round(son * 10)).filter((a) => a.startsWith(ne)).length;
-  return { adim, giden, say, ilk: (ne, bas = 0) => { const i = adim.findIndex((a, j) => j >= bas * 10 && a.startsWith(ne)); return i < 0 ? null : i / 10; } };
+  /** Kapı saniye aralığının ne kadarında "öğrenci konuşuyor ya da yanıt bekliyor" diyor (0-1). */
+  const mesgulPay = (bas, son) => mesgul.slice(Math.round(bas * 10), Math.round(son * 10)).filter(Boolean).length / Math.round((son - bas) * 10);
+  return { adim, giden, say, mesgulPay, ilk: (ne, bas = 0) => { const i = adim.findIndex((a, j) => j >= bas * 10 && a.startsWith(ne)); return i < 0 ? null : i / 10; } };
 }
 
 let gecti = 0, kaldi = 0;
@@ -143,6 +146,13 @@ if (["gitar", "darbuka"].includes(process.env.CALIS || "gitar") && !ESPEAK) {
   bak("kulaklık: yanıt kapanana dek televizyon gitmez", r.say("bekler", 2, 11) === 90 && r.ilk("topluca", 9) === 11, r.ilk("topluca", 9));
   const s = kos({ tv: 0.05, iste: [0], calar: [[2, 8, 99]], kulaklik: true, sure: 18 });
   bak("kulaklık: yanıt hiç kapanmazsa 2,5 saniye sonra mikrofon açılır", s.ilk("topluca", 9) > 12 && s.ilk("topluca", 9) < 13.2, s.ilk("topluca", 9));
+}
+// Öğrenci konuşurken bağlantı arka planda yenilenmez: kapı sözün sürdüğünü bilir, televizyonu söz sanmaz.
+for (const tv of [0, 0.005, 0.02, 0.045]) {
+  const sorular = [12, 27.3, 41.9, 55.2, 70.6], ders = { tv, iste: [0], calar: [[1, 3]] };
+  const r = kos({ ...ders, sorular, sure: 85 }), bos = kos({ ...ders, sure: 200 }).mesgulPay(10, 200);
+  const pay = Math.min(...sorular.map((s) => r.mesgulPay(s + 0.5, s + SORU_SN + 1)));
+  bak(`${tv ? `televizyon ${tv}` : "sessiz oda"}: öğrencinin sözü sürerken bağlantı yenilenmez`, pay > 0.9 && bos < 0.15, `sözün %${Math.round(pay * 100)}'i, söz yokken %${Math.round(bos * 100)}`);
 }
 // Kapalı ayar
 {

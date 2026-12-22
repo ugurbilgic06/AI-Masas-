@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.11";
+const SURUM = "0.3.12";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -227,6 +227,14 @@ function sozdenArac(once) {
   if (/tek başına|sıra sende|şimdi sen|your turn|on your own|by yourself/.test(once)) return "dinle";
   return /önce ben|ben çal|izle|takip et|dinleyelim|watch|let me play|i'll play|listen first/.test(once) ? "ornek_cal" : "";
 }
+/** Zorunlu alanı eksik ya da yanlış komut çalıştırılmaz: "". */
+function gecerliAd(ad, arg) {
+  if (ad === "vurus_goster") {
+    arg.vurus = sadeAd(arg.vurus).slice(0, 1).toUpperCase();
+    return /^[DTKSH]$/.test(arg.vurus) ? ad : "";
+  }
+  return (ad === "ekrana_yaz" && !arg.metin) || (ad === "hatirla" && !arg.not) || (ad === "metronom" && !("acik" in arg)) ? "" : ad;
+}
 /** Sözün içinde işlev çağrısı gibi yazılmış komutlar: { bas, son, ad ("" tanınmadı), arg, acik (kapanmadı) }. */
 function yaziliCagrilar(t) {
   const liste = [];
@@ -250,23 +258,40 @@ function yaziliCagrilar(t) {
       const { ad: yazdigi, arg } = komutAlanlari(ic);
       let ad = bilinen ? yazilan : yazdigi;
       if (!ad) ad = "vurus" in arg ? "vurus_goster" : "desen" in arg || "notalar" in arg ? sozdenArac(t.slice(0, bas)) || "ornek_cal" : "metin" in arg ? "ekrana_yaz" : "neden" in arg ? "yakin_cekim_iste" : "not" in arg ? "hatirla" : "acik" in arg ? "metronom" : "";
-      if (ad === "vurus_goster") {
-        arg.vurus = sadeAd(arg.vurus).slice(0, 1).toUpperCase();
-        if (!/^[DTKSH]$/.test(arg.vurus)) ad = "";
-      } else if ((ad === "ekrana_yaz" && !arg.metin) || (ad === "hatirla" && !arg.not) || (ad === "metronom" && !("acik" in arg))) ad = "";
-      liste.push({ bas, son, ad, arg, acik: kapanis < 0 });
+      liste.push({ bas, son, ad: gecerliAd(ad, arg), arg, acik: kapanis < 0 });
     }
     i = son - 1;
+  }
+  return liste;
+}
+/** Etiketle yazılmış komutlar: <tool_call name="ornek_cal"><args><desen>DTDT</desen></args></tool_call>,
+ *  <invoke name="vurus_goster"><parameter name="vurus">D</parameter></invoke>, <vurus_goster vurus="D"/>. */
+function etiketliCagrilar(t) {
+  const bas = t.search(/<[A-Za-z_]/);
+  if (bas < 0) return [];
+  const liste = [];
+  for (const p of t.slice(bas).split(/(?<=<\/(?:tool_call|function_call|invoke|function_calls)\s*>|\/>)/i)) {
+    const m = p.match(new RegExp(`<(${ARAC_ADLARI.join("|")})\\b|\\bname\\s*=\\s*["']?(${ARAC_ADLARI.join("|")})\\b|>\\s*(${ARAC_ADLARI.join("|")})\\s*<`, "i"));
+    if (!m) continue;
+    const { arg } = komutAlanlari((p.match(/\{([\s\S]*)\}/) || ["", ""])[1]); // <parameters>{"tempo": 70}</parameters>
+    for (const a of p.matchAll(/\bname\s*=\s*["']?([\p{L}_]+)["']?[^<>]*>([^<]*)<|<([\p{L}_]+)>([^<]*)<\/|([\p{L}_]+)\s*=\s*"([^"<>]*)"/gu)) {
+      const alan = sadeAd(a[1] ?? a[3] ?? a[5]), deger = (a[2] ?? a[4] ?? a[6]).trim();
+      if (ARAC_ALANLARI.includes(alan) && deger) arg[alan] ??= Number.isFinite(+deger) ? +deger : /^(true|false)$/i.test(deger) ? /^t/i.test(deger) : deger;
+    }
+    liste.push({ ad: gecerliAd((m[1] || m[2] || m[3]).toLowerCase(), arg), arg, acik: !/(?:<\/(?:tool_call|function_call|invoke|function_calls)\s*>|\/>)$/i.test(p) });
   }
   return liste;
 }
 /** Komutu sesli okuyan hocaya giden uyarı: gösterimin sonucuna eklenir; hiçbir şey çalıştırılamadıysa kendi başına gider. */
 const KOMUT_UYARI = " Not: bu aracı işlev çağrısıyla çağırmadın, adını ve parametrelerini sesli okudun; öğrenci anlamsız sözler duydu. Araç adını, parametreyi ve ayracı bir daha söyleme; bundan sonraki her aracı yalnız gerçek işlev çağrısıyla çağır. Bu nottan öğrenciye söz etme.";
 const KOMUT_YENIDEN = "[Uygulama] Az önce bir aracı işlev çağrısıyla çağırmak yerine sesli okudun; hiçbir şey çalışmadı, öğrenci anlamsız sözler duydu. Bundan öğrenciye söz etme. O aracı şimdi yalnız gerçek işlev çağrısıyla çağır.";
+const KOMUT_ETIKETI = `(invoke_call|tool_call|function_call|invoke|tool_code|function_calls|${ARAC_ADLARI.join("|")})\\b`;
+const KAPALI_ETIKET = new RegExp(`<${KOMUT_ETIKETI}(?:[^<>]*/>|[^>]*>[\\s\\S]*?</\\1\\s*>)`, "gi"), ACIK_ETIKET = new RegExp(`<${KOMUT_ETIKETI}[\\s\\S]*$`, "i");
 /** Hocanın konuşma metnini ekran ve geçmiş için temizler. Akışta (son=false) kapanmamış yapı tutulur; yanıt bitince atılır. */
 function konusmaTemizle(t, son = false) {
   let x = String(t || "")
-    .replace(/<(invoke_call|tool_call|function_call|invoke|tool_code|function_calls)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(KAPALI_ETIKET, " ")
+    .replace(ACIK_ETIKET, "") // kapanışı gelene kadar etiketin içi de bekler
     .replace(/```[\s\S]*?```/g, " ");
   const komutlar = yaziliCagrilar(x);
   if (komutlar.length) {
@@ -298,6 +323,7 @@ function konusmaTemizle(t, son = false) {
 function yaziliAraclar(t) {
   t = String(t || "");
   let c = yaziliCagrilar(t).filter((x) => x.ad);
+  if (!c.length) c = etiketliCagrilar(t).filter((x) => x.ad);
   // Vuruş gösterilecekse adı rehberde zaten yazar, ekrana yazı gerekmez.
   if (c.some((x) => x.ad === "vurus_goster")) c = c.filter((x) => x.ad !== "ekrana_yaz");
   const gorulen = new Set();
@@ -2076,7 +2102,7 @@ export class Oturum extends DurableObject {
       if (!o.gosterim) return;
       s.sustu = KOMUT_IZI.test(s.simdiki);
       if (!s.sustu || s.yanitArac) return;
-      const k = yaziliCagrilar(s.simdiki);
+      const k = [...yaziliCagrilar(s.simdiki), ...etiketliCagrilar(s.simdiki)];
       const tamam = k.some((x) => CALMA_ARACI.has(x.ad)) && !k.some((x) => x.acik);
       if (!tamam && !s.yanitta) return; // yanıt bitti: bekleyen kapanış yeter
       clearTimeout(s.sonlandirZ);
@@ -2219,6 +2245,8 @@ export class Oturum extends DurableObject {
     const sakin = () => {
       const t = Date.now();
       if (s.yanitta) return false;
+      // Model öğrencinin konuştuğunu ancak o susunca bildiriyor: soru iki bağlantının arasında kalıp yanıtsız kalmasın.
+      if (kapi.konusuyor(t)) return false;
       // Hoca örnek ya da birlikte çalmanın bitmesini bekliyor: araç çağrısı yarım kalmasın. Komutu sesli okuduysa bekleyen çağrı
       // yok, mikrofon da kapalı: bağlantıyı değiştirmenin en sakin anı.
       if (s.bekleyenArac) return ayar.yazili_yenile > 0 && s.ustYazili >= ayar.yazili_yenile && ![s.bekleyenArac, ...s.kuyruk, ...s.tutulan.map((x) => x.c)].some((c) => c.call_id);
@@ -2461,6 +2489,7 @@ function mikrofonKapisi(tutMs, kat) {
   let susT = 0; // öğrencinin sözü bitti, modele sessizlik gidiyor
   let hocaSon = 0; // hocanın iletilen sesi telefonda bu ana dek çalar
   let suruyor = false; // hocanın yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
+  let sozT = 0; // öğrencinin sözü en son bu anda sürüyordu
   let birikim = []; // iletilmeyen son parçalar
   const arkaPlan = (d) => {
     zemin.push(...d);
@@ -2556,9 +2585,14 @@ function mikrofonKapisi(tutMs, kat) {
       hocaSon = 0;
       suruyor = false;
     },
+    /** Öğrenci konuşuyor (ya da çalıyor), yeni sustu ya da sorusuna yanıt bekliyor. */
+    konusuyor(t) {
+      return t - sozT < 5000 || (aday.length > 1 && t - aday.at(-1)[0] < 1200);
+    },
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
+      if (soz || susT) sozT = t;
       if (susT) {
         // Yeni söz, biten sesin (belki bir vuruşun) yüksekliğine göre değil arka plana göre tanınır.
         const y = d > Math.min(sozSiniri(), Math.max(esik, tepe * kat));

@@ -53,6 +53,15 @@ bak("Metronomu açıyorum. metronom(acik=true, tempo=70)", "Metronomu açıyorum
 bak("Kapattım. metronom{acik: false}", "Kapattım.", [{ ad: "metronom", arg: { acik: false } }]);
 bak("Bir daha. vurus_goster(vurus=\"K\"", "Bir daha.", [vurus("K")]);
 bak("{pause} Merhaba, başlayalım.", "Merhaba, başlayalım.", []);
+// Etiketle yazılanlar (ilki 22 Aralık, canlı ders): parametreleri de okunur.
+bak('Şimdi birleştirelim.<function_calls><tool_call name="ornek_cal"><args><baslik>Dum-Tek</baslik><bolum>2</bolum><desen>DTDT</desen></args></tool_call></function_calls>', "Şimdi birleştirelim.", [{ ad: "ornek_cal", arg: { baslik: "Dum-Tek", bolum: 2, desen: "DTDT" } }]);
+bak('Bak:\n<function_calls>\n<invoke name="vurus_goster">\n<parameter name="vurus">D</parameter>\n<parameter name="tekrar">2</parameter>\n</invoke>\n</function_calls>', "Bak:", [vurus("D", { tekrar: 2 })]);
+bak("Bak: <tool_call><name>vurus_goster</name><vurus>T</vurus></tool_call>", "Bak:", [vurus("T")]);
+bak("Bak: <vurus_goster><vurus>K</vurus></vurus_goster>", "Bak:", [vurus("K")]);
+bak('Bak: <vurus_goster vurus="D" tekrar="3"/>', "Bak:", [vurus("D", { tekrar: 3 })]);
+bak('<tool_call name="vurus_goster"><args><vurus>D</vurus></args></tool_call> Bir de tek. <tool_call name="vurus_goster"><args><vurus>T</vurus></args></tool_call>', "Bir de tek.", [vurus("D"), vurus("T")]);
+bak('Bak: <tool_call name="vurus_goster"><args><vurus>X</vurus></args></tool_call>', "Bak:", []);
+bak('Önce ben çalayım.\n<invoke_call>\n  <tool_name>ornek_cal</tool_name>\n  <parameters>\n    {"tempo": 70, "baslik": "Yazılı"}\n  </parameters>\n</invoke_call>', "Önce ben çalayım.", [{ ad: "ornek_cal", arg: { tempo: 70, baslik: "Yazılı" } }]);
 // Olağan söz değişmez.
 for (const t of ["Sağ elinle (ortaya) vur.", "Önce dinle, sonra sen çal.", "Metronom açık, dinle", "Din dersi değil bu (şaka).", "Tempo 60 (yavaş) olsun; 3 = üçlü ölçü.", "İki vuruş (düm ve tek", "Yavaş çal (tempo: 60) olsun.", "Şunu unutma (not: sol el gevşek).", "Önce dinle (dikkatle), sonra çal.", "Maksum'u \"düm\" ile başlat (sağ el)."]) bak(t, t, []);
 console.log(`\n${gecti} geçti, ${kaldi} kaldı`);
