@@ -1,0 +1,31 @@
+name: Mantia arka gürültü denemesi
+# Arkada televizyon, konuşma ya da uğultu varken canlı rehber (mantia/deneme/gurultu.mjs): gerçek sunucu, gerçek model.
+# Tetik: elle; ilk kez de bu dosya değişince. Sonuç işin günlüğündedir, iş her zaman yeşil biter.
+on:
+  push:
+    branches: [claude/project-thread-xc7599]
+    paths: ['.github/workflows/mantia-gurultu.yml']
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: 'Virgülle senaryo adları (boş: hepsi)'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mantia/deneme
+            mantia/sunucu
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node mantia/deneme/gurultu.mjs "$SENARYO"
+        env:
+          SENARYO: ${{ inputs.senaryo }}
