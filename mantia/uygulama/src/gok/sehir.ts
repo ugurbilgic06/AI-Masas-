@@ -36,7 +36,9 @@ export function sehirVerisi(): Promise<Dizin> {
 /** Ülke adı (ekran dilinde); bilinmiyorsa kod. */
 export function ulkeAdi(kod: string, dil = "en"): string {
   try {
-    return new Intl.DisplayNames([dil], { type: "region" }).of(kod) ?? kod;
+    const ad = (d: string) => new Intl.DisplayNames([d], { type: "region" }).of(kod) ?? kod;
+    // Android WebView bazı dillerin ülke adlarını taşımaz, kodu verir ("GB"): o zaman İngilizcesi.
+    return [ad(dil), ad("en")].find((a) => a !== kod) ?? kod;
   } catch {
     return kod;
   }

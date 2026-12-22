@@ -124,6 +124,9 @@ const KARE = { kenar: 720, kalite: 0.72 };
 /** Konuşma izinde en çok bu kadar satır durur; sunucuya giden özet adres boyuyla da sınırlıdır. */
 const IZ_EN_COK = 24;
 const IZ_ADRES_BOYU = 3600;
+/** Ağ değişince bağlantı haber vermeden ölebilir: sunucu bu aralıkla yoklanır, bu kadar susarsa yeniden bağlanılır. */
+const YOKLAMA_MS = 8000;
+const KOPUK_MS = 20_000;
 /** Okuma sürerken devam kaydı en sık bu aralıkla yazılır. */
 const DEVAM_YAZ_MS = 8000;
 
@@ -278,6 +281,12 @@ export class Okuma {
   private gizliZ = 0;
   private sessizUyarildi = false;
   private devamSes = 0;
+  /** Bekleyen rehberi kişi geri çağırdı (bağlantı kurulana dek durur): rehber bir sözle karşılar, sessiz kalmaz. */
+  private cagrildi = false;
+  /** Sunucudan son ileti, son yoklama ve sunucunun yoklamaya yanıt verip vermediği. */
+  private sonGelen = 0;
+  private yoklamaT = 0;
+  private nabizVar = false;
   private bitirildi = false;
   private zamanNo = 0;
   /** Rehberin kurduğu bekleyen zamanlayıcı: rehber sözünü bitirince beklemeye geçilir. */
@@ -404,6 +413,7 @@ export class Okuma {
   devamEt() {
     // Arka plandayken bağlanılmaz (dakikalar işlemesin); uygulama öne gelince sürer.
     if (this.hal !== "bekliyor" || document.hidden) return;
+    this.cagrildi = true;
     this.ses?.uyandir();
     this.bekleme = null;
     this.sonKonusma = Date.now();
@@ -440,6 +450,7 @@ export class Okuma {
     if (devam && !this.b.cekilen?.length && this.kartlar.length) q.set("kartlar", this.kartlar.map((k) => `${k.kart}:${k.ters ? 1 : 0}:${k.pozisyon ?? ""}`).join(","));
     if (this.ozet) q.set("bitti", "1");
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
+    else if (this.cagrildi) q.set("cagri", "1");
     this.uyandiran = null;
     // Yeniden bağlanan ya da devam eden rehber konuşmanın nerede kaldığını bilsin (kısa iz, yalnız rehberin sözleri ve olaylar).
     if (devam) {
@@ -455,8 +466,11 @@ export class Okuma {
     if (zaman) q.set("zaman", zaman);
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
+    this.sonGelen = Date.now();
     ws.onmessage = (e) => {
-      if (this.ws === ws) this.mesaj(e.data);
+      if (this.ws !== ws) return;
+      this.sonGelen = Date.now();
+      this.mesaj(e.data);
     };
     ws.onclose = () => {
       if (this.ws !== ws || this.bitirildi) return;
@@ -492,8 +506,12 @@ export class Okuma {
       case "response.output_audio.delta":
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
         break;
+      case "mantia.nabiz":
+        this.nabizVar = true;
+        break;
       case "mantia.hazir":
         this.hazir = true;
+        this.cagrildi = false;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
@@ -887,6 +905,7 @@ export class Okuma {
   private saniye() {
     this.zamanKontrol();
     if (!document.hidden) void this.kamera.denetle();
+    this.baglantiYokla();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
@@ -931,6 +950,19 @@ export class Okuma {
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
     this.bitir(x.neden ? t(x.neden) : t("Your reading has ended."), kod);
+  }
+
+  private baglantiYokla() {
+    if (!this.ws || (this.hal !== "canli" && this.hal !== "baglaniyor")) return;
+    const simdi = Date.now();
+    // Yoklamaya yanıt vermeyen sunucuda yalnız bağlanma süresi sınırlanır.
+    if (simdi - this.sonGelen > KOPUK_MS && (this.nabizVar || this.hal === "baglaniyor")) {
+      this.kapatKanal(false);
+      this.kopukluk();
+    } else if (simdi - this.yoklamaT >= YOKLAMA_MS) {
+      this.yoklamaT = simdi;
+      this.gonder({ type: "ping" });
+    }
   }
 
   private kopukluk() {

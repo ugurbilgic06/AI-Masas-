@@ -1,7 +1,7 @@
 // Paylaşım kartı: 1080×1920 (Instagram ve TikTok hikâyesi, WhatsApp durumu) gece göğü zemininde okumanın özü.
 // Renkler temel.css'teki --gok-* değişkenlerinden okunur, yazılar Fraunces ve Figtree. Telefonda çizilir, sunucuya gitmez.
 
-import { t } from "../dil/dil";
+import { dil, t, yerel } from "../dil/dil";
 
 export type KartIcerigi = {
   /** Üst etiket (büyük harfle yazılır): okuma türü ve tarih. */
@@ -188,7 +188,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   x.direction = rtl ? "rtl" : "ltr";
   x.textAlign = "center";
   const ORTA = G / 2;
-  const ustYazi = k.ust.toLocaleUpperCase();
+  const ustYazi = dil() === "ka" ? k.ust : k.ust.toLocaleUpperCase(yerel());
   // Söz başlıktan uzundur: daha küçük, italik ve en çok altı satır.
   const baslikYazi = k.soz?.trim() || k.baslik;
   const [boylar, enCok, bicim, sikilik] = k.soz?.trim() ? ([[84, 74, 64, 56], 6, "italic 450", 1.28] as const) : ([[100, 86, 72], 3, "600", 1.12] as const);

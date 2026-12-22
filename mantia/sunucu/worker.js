@@ -21,6 +21,7 @@ const VARSAYILAN = {
   ip_gunluk_sn: 900, // aynı ağdan günlük ücretsiz süre tavanı (abone ve dakika paketi olan takılmaz)
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
+  kopuk_sn: 30, // yoklama gönderen telefon bu kadar susarsa (kapandı, ağdan koptu) okuma kapanır, dakika işlemez; 0 kapalı
   ses: "", // boşsa rehberin kendi sesi (REHBERLER)
   abone_katki_usd: 30, // gelir monitörü: bir abonenin ömür boyu net katkısı (USD); başa baş ölçütü
   yasal_acik: 0, // 1: gizlilik, koşullar, destek ve kaynaklar sayfaları yayında (Mirac'ın yasal metin onayıyla açılır)
@@ -2570,6 +2571,8 @@ export class Oturum extends DurableObject {
       ozet: q.get("devam") === "1" ? kes(q.get("ozet"), 2000) : "",
       // Kaldığı yerden devam: dakika cinsinden ara (60'a kadar kısa mola; daha uzunu defterdeki eski okumaya dönüş, en çok bir yıl).
       dondu: q.get("devam") === "1" && /^\d{1,6}$/.test(q.get("dondu") || "") ? Math.min(525600, Number(q.get("dondu"))) : null,
+      // Bekleyen rehberi kişi geri çağırdı ("Continue" ya da sesiyle); kopan bağlantının yenilenmesinde yoktur.
+      cagri: q.get("devam") === "1" && q.get("cagri") === "1",
       // Rehberin hafızası: telefondaki defterden önceki okumaların kısa özeti (her bağlantıda gelir, saklanmaz).
       hafiza: kes(q.get("hafiza"), 2400),
       bitti: q.get("bitti") === "1",
@@ -2602,7 +2605,7 @@ export class Oturum extends DurableObject {
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım dakika paketlerinden düşer.
     const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, yanit: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false,
-      yanitBasi: 0, calBitis: 0, sonSoz: "",
+      yanitBasi: 0, calBitis: 0, sonSoz: "", sonIleti: Date.now(), yoklayan: false,
       sembol: 0, kart: 0, cizgi: o.heksagram ? 6 : o.cizgiler.length, ozet: false });
     let yukari = null; // etkin yukarı bağlantı
     const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
@@ -2633,7 +2636,8 @@ export class Oturum extends DurableObject {
 
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
-      const simdi = Date.now();
+      // Yoklayan telefon sustuysa süre, son iletisinden 10 sn sonrasına kadar sayılır.
+      const simdi = s.yoklayan ? Math.max(s.sonYazim, Math.min(Date.now(), s.sonIleti + 10000)) : Date.now();
       const ek = Math.round((simdi - s.sonYazim) / 1000);
       s.sonYazim = simdi;
       const sure = Math.round((simdi - s.basla) / 1000);
@@ -3193,6 +3197,9 @@ export class Oturum extends DurableObject {
       else if (o.dondu != null && o.dondu > 60)
         yanitIste(`The person has come back to continue a reading from ${araYazisi(o.dondu)} ago. Welcome them back warmly in one or two sentences as ${R.ad}, their Mantia AI guide, recall one concrete thing from that reading, and ask what has happened since or what they'd like to look at now.`);
       else if (o.dondu != null) yanitIste("The person has come back to continue this reading. Welcome them back in one short sentence without introducing yourself, recall in a few words where you left off, and carry on.");
+      // Geri çağrılan rehberin sırada anlatacağı bölüm yoksa bir sözle karşılar.
+      else if (o.cagri && (o.bitti || z !== "bas"))
+        yanitIste(`The person paused this reading for a moment and has just called you back. In one short sentence, without a greeting or introducing yourself, let them know you're with them again and ${o.bitti ? "that they can ask you about anything in the reading" : "pick up exactly where you left off"}.`);
       // Yarım kalan yorum (kopan bağlantı, kısa mola; harita, sayılar, çekilmiş kartlar, tamam altıgram): söylenenleri
       // yinelemeden kısa bir yorumla sürer.
       if (o.devam && z === "bas" && !o.bitti && !o.uyandi && !(o.dondu > 60))
@@ -3520,6 +3527,8 @@ export class Oturum extends DurableObject {
       }, izinliSn * 1000)
     );
     zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.cihaz); }, 30000));
+    // Telefon kapanır ya da ağ değiştirirse bağlantının öldüğü haber verilmez; yoklayan uygulama susunca okuma kapanır.
+    if (ayar.kopuk_sn > 0) zamanlayicilar.push(setInterval(() => { if (s.yoklayan && Date.now() - s.sonIleti > ayar.kopuk_sn * 1000) bitir("kopuk", null); }, 2000));
     if (ayar.yenile_sn > 0)
       zamanlayicilar.push(
         setInterval(() => {
@@ -3539,6 +3548,7 @@ export class Oturum extends DurableObject {
       if (typeof e.data !== "string" || e.data.length > 920000) return;
       let x;
       try { x = JSON.parse(e.data); } catch { return; }
+      s.sonIleti = Date.now();
       if (!hazir && x.type !== "ping") return;
       switch (x.type) {
         case "ses":
@@ -3654,6 +3664,8 @@ export class Oturum extends DurableObject {
           yon.bosluk = 4000;
           break;
         case "ping":
+          s.yoklayan = true;
+          gonder({ type: "mantia.nabiz" });
           break;
         case "bitir":
           bitir("istemci_bitirdi");
@@ -4398,7 +4410,7 @@ ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
 <h3>Canlı okuma</h3>
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük toplam tavan (sn)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Güvenlik tavanı: günün bütün canlı süresi, ödemeli dahil (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük toplam tavan (sn)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Güvenlik tavanı: günün bütün canlı süresi, ödemeli dahil (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("kopuk_sn", "Yoklayan telefon susunca okumayı kapat (sn, 0 kapalı)")}${alan("ses", "Ses (boş: rehberin sesi, '-' sıfırla)")}
 <h3>Abonelik ve mağaza</h3>
 ${alan("yasal_acik", "Yasal sayfalar (0 yayında değil, 1 yayında)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("plus_dk", "Mantia Plus: aylık dakika")}${alan("pro_dk", "Mantia Pro: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Dakika paketi: ürün = saniye")}${alan("paket_gun", "Dakika paketi geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("abone_katki_usd", "Abonenin net katkısı (USD, başa baş ölçütü)")}${alan("inceleme_kod", "Play inceleme kodunun SHA-256 özeti ('-' kapalı)")}${alan("inceleme_dk", "İnceleme: cihaz başına günlük dakika")}${alan("inceleme_toplam_dk", "İnceleme: bütün cihazlara günlük toplam dakika")}${alan("inceleme_bolge", "İnceleme cihazında açılan yerler (ucretli / hepsi / yok)")}
 <h3>Davet</h3>

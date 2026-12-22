@@ -55,6 +55,7 @@ dialog {
   inset: 0;
   width: 100%;
   max-width: none;
+  height: 100vh;
   height: 100dvh;
   max-height: none;
   margin: 0;
@@ -90,6 +91,7 @@ dialog::backdrop {
   flex-direction: column;
   width: min(100%, 36rem);
   min-width: 0;
+  max-height: min(90vh, calc(100vh - var(--ust) - 0.75rem));
   max-height: min(90dvh, calc(100dvh - var(--ust) - 0.75rem));
   min-height: 0;
   overflow: hidden;
@@ -151,6 +153,7 @@ h2 {
   }
 
   .yaprak {
+    max-height: 85vh;
     max-height: 85dvh;
     border-bottom: 1px solid var(--cizgi);
     border-radius: 1.875rem;

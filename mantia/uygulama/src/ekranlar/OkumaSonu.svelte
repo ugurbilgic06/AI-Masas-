@@ -2,8 +2,9 @@
   // Okuma sonu: rehberin özeti ve anlattığı yorumun yazısı, bulunan semboller, kartlar ya da altıgram; deftere not; süre
   // bittiyse plan teklifi.
   import { t } from "../dil/dil";
+  import { saatDakika } from "../dil/tarih";
   import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
-  import { saatDakika, tarihYaz } from "../cekirdek/yardimci";
+  import { tarihYaz } from "../cekirdek/yardimci";
   import type { Sonuc } from "../okuma/motor.svelte";
   import { rehberBul } from "../okuma/rehberler";
   import { kayit } from "../cekirdek/uygulama.svelte";
@@ -220,6 +221,7 @@
 
 .kare {
   width: 100%;
+  max-height: min(46vh, 24rem);
   max-height: min(46dvh, 24rem);
   margin-top: 1.375rem;
   border: 1px solid var(--cizgi);

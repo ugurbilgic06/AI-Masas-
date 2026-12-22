@@ -1,6 +1,6 @@
 // Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, telefon görüşmesi, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
 // bitişi, Android geri tuşu, iPhone'da satın alma. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
-// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,kesinti,arka,kota,geri,satis]
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -189,6 +189,45 @@ try {
     } catch (e) {
       not("bağlantı kopması akışı", false, e.message.split("\n")[0]);
       await ekran(page, "2-hata");
+    }
+    await ctx.close();
+  }
+
+  // 2d) Ağ değişti: bağlantı açık görünür ama iki yönde de hiçbir şey geçmez. Uygulama sunucunun sustuğunu fark edip
+  //     yeniden bağlanır; rehberin sözü sürer.
+  if (calis("sessiz")) {
+    const { ctx, page } = await sayfa(t, true);
+    const kanallar = [];
+    let olu = false;
+    await page.routeWebSocket(/\/api\/canli/, (ws) => {
+      const no = kanallar.length;
+      const server = ws.connectToServer();
+      const k = { gelen: [], giden: [], t: Date.now() };
+      kanallar.push(k);
+      const oldu = () => olu && no === 0;
+      ws.onMessage((m) => { k.giden.push(String(m).slice(0, 40)); if (!oldu()) server.send(m); });
+      server.onMessage((m) => { if (oldu()) return; k.gelen.push(String(m).slice(0, 40)); ws.send(m); });
+    });
+    try {
+      await page.reload();
+      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
+      await bekle(9500);
+      const ilk = kanallar[0];
+      not("bağlantı 8 sn'de bir yoklanır, sunucu yanıt verir", ilk.giden.some((x) => /"ping"/.test(x)) && ilk.gelen.some((x) => /mantia\.nabiz/.test(x)), JSON.stringify([ilk.giden.filter((x) => /ping/.test(x)).length, ilk.gelen.filter((x) => /nabiz/.test(x)).length]));
+      olu = true;
+      const t0 = Date.now();
+      while (kanallar.length < 2 && Date.now() - t0 < 40000) await bekle(200);
+      const sure = Date.now() - t0;
+      await canliBekle(page, 15000).catch(() => {});
+      not("sessizce ölen bağlantı 20-25 sn'de yenilenir", kanallar.length === 2 && sure > 15000 && sure < 26000 && (await hal(page)) === "canli", `${sure} ms, ${kanallar.length} kanal, ${await hal(page)}`);
+      await page.getByText("Selene is speaking").first().waitFor({ timeout: 25000 });
+      not("yenilenen bağlantıda rehber konuşur", true);
+    } catch (e) {
+      not("sessiz kopma akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "2d-hata");
     }
     await ctx.close();
   }

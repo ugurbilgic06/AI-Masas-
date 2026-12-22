@@ -2,7 +2,8 @@
 // kartını çizer ve kısa bir metin hazırlar (adres hedefePaylas'ta eklenir). Kişinin sorusu (niyet) karta yazılmaz:
 // okumanın kendisi paylaşılır, kişinin özel sorusu değil.
 
-import { t, yerel } from "../dil/dil";
+import { t } from "../dil/dil";
+import { tarih } from "../dil/tarih";
 import type { YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
 import { kartResmi } from "../okuma/deste";
@@ -11,7 +12,7 @@ import { fincanMi } from "../okuma/turler";
 import { hikayeKarti, type KartIcerigi } from "./kart";
 import type { Paylasim } from "./paylas";
 
-const gunAy = (z: number) => new Date(z).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
+const gunAy = (z: number) => tarih(new Date(z), { day: "numeric", month: "long" });
 
 async function hazirla(icerik: KartIcerigi, ad: string, metin: string): Promise<Paylasim> {
   // Kart çizilemezse (eski WebView, bellek) yalnız metin paylaşılır.

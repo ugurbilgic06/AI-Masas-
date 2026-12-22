@@ -1,6 +1,7 @@
 // Küçük, saf yardımcılar (testlerde de kullanılır).
 
-import { dil, t, yerel } from "../dil/dil";
+import { dil, t } from "../dil/dil";
+import { saatDakika, tarih } from "../dil/tarih";
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
@@ -48,7 +49,7 @@ export const dk = (sn: number) => t("{0} min", Math.max(0, Math.floor(sn / 60)))
 
 /** "December 21", "21. Dezember": seçili dilin gün ve ay adı. */
 export function tarihYaz(ms: number): string {
-  return new Date(ms).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
+  return tarih(new Date(ms), { day: "numeric", month: "long" });
 }
 
 /** Kısa zaman etiketi: "today 6:40 PM", "yesterday 6:40 PM", "3 days ago", "December 12". */
@@ -148,12 +149,7 @@ export function gunAdi(z: Date, simdi: Date): string {
   const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
   if (fark === 0) return t("Today");
   if (fark === 1) return t("Tomorrow");
-  return z.toLocaleDateString(yerel(), { weekday: "long" });
-}
-
-/** Saat ve dakika, yerel biçimde ("6:30 PM", "18:30"). */
-export function saatDakika(d: Date): string {
-  return d.toLocaleTimeString(yerel(), { hour: "numeric", minute: "2-digit" });
+  return tarih(z, { weekday: "long" });
 }
 
 /** Resmi en uzun kenarı `enUzun` olacak şekilde küçültür (büyütmez). [genişlik, yükseklik] döner. */

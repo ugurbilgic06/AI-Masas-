@@ -640,6 +640,11 @@ button.ikon-dugme {
   text-transform: uppercase;
 }
 
+/* Gürcüce büyük harfle yazılmaz; büyük biçimleri (Mtavruli) eski telefonların yazı tiplerinde de yoktur. */
+:root:lang(ka) * {
+  text-transform: none !important;
+}
+
 .soluk-yazi {
   color: var(--ikincil);
 }
@@ -768,7 +773,8 @@ button.yuzey:not(:disabled):active {
 .segment {
   display: inline-grid;
   flex: none;
-  grid-auto-columns: minmax(0, 1fr);
+  /* Sütunlar yazının boyuna göre açılır, kalan yer eşit paylaşılır: uzun dillerde sekme adı ortasından bölünmez. */
+  grid-auto-columns: minmax(0, auto);
   grid-auto-flow: column;
   gap: 0.125rem;
   max-width: 100%;
@@ -789,18 +795,18 @@ button.yuzey:not(:disabled):active {
   background: var(--saydam);
   color: var(--ikincil);
   font-size: 0.9375rem;
-  font-weight: 610;
+  font-weight: 660;
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
 }
 
+/* Yazı seçilince kalınlaşmaz: sütunlar yazıya göre açıldığından öteki sekmeler yerinden oynardı. */
 .segment button.sec {
   border-color: var(--vurgu-sinir);
   background: var(--beyaz);
   box-shadow: var(--secim-golge);
   color: var(--vurgu-yazi);
-  font-weight: 730;
 }
 
 .segment button:focus-visible {

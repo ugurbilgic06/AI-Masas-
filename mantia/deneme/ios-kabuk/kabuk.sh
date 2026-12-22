@@ -45,12 +45,13 @@ ac() { # ad, sayfa betiği, en çok saniye
   [[ $BOLUM == *$1* ]] || return 0
   cp -R "$UYG" "$T/$1.app"
   # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" "$KAT" <<'P'
-import sys
-yol, betik, kat = sys.argv[1:]
+  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" "$KAT" "$CIHAZ" "$R" <<'P'
+import re, sys
+yol, betik, kat, cihaz, r = sys.argv[1:]
+ipad = re.search(r"iOS-(\d+)", r)[1] if "iPad" in cihaz else 0
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
-open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
+open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat}; window.__ipad = {ipad};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
 P
   xcrun simctl ui "$U" appearance light
   xcrun simctl install "$U" "$T/$1.app"

@@ -1,7 +1,8 @@
 <script lang="ts">
   // Defter: okumaların ve kişinin notlarının listesi, aya göre gruplu. Hepsi yalnız telefonda durur.
   // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir.
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { tarih } from "../dil/tarih";
   import { defter, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl, type DefterKaydi } from "../cekirdek/depo";
   import { sonZaman } from "../cekirdek/yardimci";
@@ -10,6 +11,7 @@
   import { altigram, type Cizgi } from "../okuma/iching";
   import type { SimgeAdi } from "../tasarim/simgeler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   type Suzgec = "hepsi" | "okuma" | "not";
   let suzgec = $state<Suzgec>("hepsi");
@@ -22,7 +24,7 @@
   const gruplar = $derived.by(() => {
     const g: { ay: string; kayitlar: DefterKaydi[] }[] = [];
     for (const k of liste) {
-      const ay = new Date(k.zaman).toLocaleDateString(yerel(), { month: "long", year: "numeric" });
+      const ay = tarih(new Date(k.zaman), { month: "long", year: "numeric" });
       if (g.at(-1)?.ay !== ay) g.push({ ay, kayitlar: [] });
       g.at(-1)!.kayitlar.push(k);
     }
@@ -56,7 +58,7 @@
     <header class="bas">
       <div>
         <p class="ust-yazi">{!tum.length ? t("Private to this phone") : okumaSayisi === 1 ? t("1 reading") : t("{0} readings", okumaSayisi)}</p>
-        <h1 class="h1">{t("Journal")}</h1>
+        <h1 class="h1" {@attach sigdir()}>{t("Journal")}</h1>
       </div>
       {#if !yaziyor}
         <button class="dugme ince" onclick={() => (yaziyor = true)}><Simge ad="arti" boyut={18} />{t("Note")}</button>

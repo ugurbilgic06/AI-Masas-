@@ -144,6 +144,7 @@
 .ekran {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -176,6 +177,7 @@
   isolation: isolate;
   display: grid;
   place-items: center;
+  min-height: clamp(12.5rem, 27vh, 22rem);
   min-height: clamp(12.5rem, 27dvh, 22rem);
   overflow: hidden;
   padding: calc(var(--ust) + 2rem) calc(var(--kenar) + var(--sag)) 2.25rem calc(var(--kenar) + var(--sol));
@@ -380,6 +382,7 @@
   }
 
   .alt-alan {
+    max-height: 45vh;
     max-height: 45dvh;
     overflow-y: auto;
   }

@@ -2,6 +2,7 @@
   // Alt menü: beş sekme. Etkin sekmeye yeniden dokununca sayfa başa kayar.
   import { t } from "../../dil/dil";
   import { SEKMELER, basaKaydir, git, type Sekme } from "../../cekirdek/uygulama.svelte";
+  import { sigdir } from "../sigdir";
   import Simge from "./Simge.svelte";
 
   let { aktif }: { aktif: Sekme } = $props();
@@ -21,7 +22,7 @@
 </script>
 
 <nav class="alt-menu" aria-label={t("Main menu")}>
-  <div class="menu-icerik">
+  <div class="menu-icerik" {@attach sigdir(".sekme-adi")}>
     {#each SEKMELER as sekme (sekme)}
       <button
         type="button"
@@ -113,7 +114,7 @@
 }
 
 .sekme-adi {
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
   font-size: 0.8125rem;
   font-weight: 580;

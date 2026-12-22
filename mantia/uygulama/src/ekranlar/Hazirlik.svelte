@@ -13,6 +13,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const tur = $derived(ui.tur as TurBilgisi);
   const rehber = $derived(rehberBul(kayit.ayar.rehber));
@@ -67,7 +68,7 @@
     <div class="icerik">
       <header class="giris">
         <span class="tur-simge" aria-hidden="true"><Simge ad={tur.simge} boyut={30} /></span>
-        <h1 class="h1">{tur.ad()}</h1>
+        <h1 class="h1" {@attach sigdir()}>{tur.ad()}</h1>
         <p class="gelenek">{tur.gelenek()}</p>
       </header>
 
@@ -80,11 +81,11 @@
       {#if tur.id === "tarot"}
         <section class="bolum secim">
           <h2 class="h3">{t("Spread")}</h2>
-          <div class="segment genis" role="radiogroup" aria-label={t("Spread")}>
+          <div class="segment genis" role="radiogroup" aria-label={t("Spread")} {@attach sigdir("button")}>
             <button role="radio" aria-checked={acilim === "tek"} class={{ sec: acilim === "tek" }} onclick={() => (acilim = "tek")}>{t("One card")}</button>
             <button role="radio" aria-checked={acilim === "uclu"} class={{ sec: acilim === "uclu" }} onclick={() => (acilim = "uclu")}>{t("Past · Present · Future").replaceAll(" · ", "\u00a0· ")}</button>
           </div>
-          <div class="segment genis" role="radiogroup" aria-label={t("Cards")}>
+          <div class="segment genis" role="radiogroup" aria-label={t("Cards")} {@attach sigdir("button")}>
             <button role="radio" aria-checked={!benimIcin} class={{ sec: !benimIcin }} onclick={() => (benimIcin = false)}>{t("I have a deck")}</button>
             <button role="radio" aria-checked={benimIcin} class={{ sec: benimIcin }} onclick={() => (benimIcin = true)}>{t("Draw for me")}</button>
           </div>
@@ -92,7 +93,7 @@
       {:else if tur.id === "iching"}
         <section class="bolum secim">
           <h2 class="h3">{t("Coins")}</h2>
-          <div class="segment genis" role="radiogroup" aria-label={t("Coins")}>
+          <div class="segment genis" role="radiogroup" aria-label={t("Coins")} {@attach sigdir("button")}>
             <button role="radio" aria-checked={!benimIcin} class={{ sec: !benimIcin }} onclick={() => (benimIcin = false)}>{t("I have coins")}</button>
             <button role="radio" aria-checked={benimIcin} class={{ sec: benimIcin }} onclick={() => (benimIcin = true)}>{t("Throw for me")}</button>
           </div>
@@ -100,7 +101,7 @@
       {:else if fincanMi(tur.id)}
         <section class="bolum secim">
           <h2 class="h3">{t("Your cup")}</h2>
-          <div class="segment genis" role="radiogroup" aria-label={t("Your cup")}>
+          <div class="segment genis" role="radiogroup" aria-label={t("Your cup")} {@attach sigdir("button")}>
             <button role="radio" aria-checked={fincanHazir} class={{ sec: fincanHazir }} onclick={() => (fincanHazir = true)}>{t("It's ready to read")}</button>
             <button role="radio" aria-checked={!fincanHazir} class={{ sec: !fincanHazir }} onclick={() => (fincanHazir = false)}>{t("Prepare it with my guide")}</button>
           </div>
@@ -184,6 +185,7 @@
 .hazirlik {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -380,6 +382,7 @@
 }
 
 .servis {
+  max-height: 20vh;
   max-height: 20dvh;
   overflow: auto;
   padding: 0.75rem 0.875rem;

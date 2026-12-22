@@ -6,6 +6,7 @@
   import { tarihCoz, tzGecerli } from "../gok/zaman";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const eski = kisiler().find((k) => k.id === ui.kisiId) ?? null;
 
@@ -73,7 +74,7 @@
     <input id="ks-ad" class="alan" maxlength="40" autocomplete="off" bind:value={ad} placeholder={t("Their name or a nickname")} />
 
     <span class="alan-etiket">{t("Who are they to you?")}</span>
-    <div class="iliskiler" role="radiogroup" aria-label={t("Relationship")}>
+    <div class="iliskiler" role="radiogroup" aria-label={t("Relationship")} {@attach sigdir("button")}>
       {#each ILISKILER as i (i.id)}
         <button role="radio" aria-checked={iliski === i.id} class={["cip", { sec: iliski === i.id }]} onclick={() => (iliski = i.id)}>{i.ad}</button>
       {/each}
@@ -102,6 +103,7 @@
 .ekran {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -129,7 +131,7 @@
 
 .cip {
   justify-content: center;
-  padding-inline: 0.75rem;
+  padding-inline: 0.5rem;
 }
 
 .cip.sec {

@@ -46,15 +46,16 @@
     d.remove();
     return v;
   };
-  /** Sistemin kapladığı yerde kalan düğmeler: katlanan iPhone'da yandaki şerit (kamera, saat, pil), üstte saat ya da iPad'in
-   *  pencere düğmeleri. Üst çubuk yalnız sayfa başındayken sayılır. */
+  /** Sistemin kapladığı yerde kalan düğmeler: katlanan iPhone'da yandaki şerit (kamera, saat, pil), üstte saat, altta ana
+   *  ekran çizgisi, iPad'de pencere düğmeleri (üstte ve altta). Üst çubuk yalnız sayfa başındayken sayılır. */
   const ortulu = () =>
     hepsi("button, a[href]")
       .filter((e) => {
         const k = e.getBoundingClientRect();
         for (let y = e.parentElement; y; y = y.parentElement) if (y.scrollWidth > y.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(y).overflowX)) return false;
         const ustte = e.closest(".ust-cubuk, .kamera-ust") && !(bul(".ekran")?.scrollTop > 0) && k.top < pay("top") - 1;
-        return k.width && (k.right > innerWidth - pay("right") + 1 || k.left < pay("left") - 1 || ustte);
+        const altta = e.closest(".alt-menu, .alt-alan, .kumanda") && k.bottom > innerHeight - pay("bottom") + 1;
+        return k.width && (k.right > innerWidth - pay("right") + 1 || k.left < pay("left") - 1 || ustte || altta);
       })
       .map((e) => duz(e.getAttribute("aria-label") || e.innerText).slice(0, 24));
   const kenarlar = (ekran) => {
@@ -135,7 +136,7 @@
       this.addEventListener("message", (e) => {
         try {
           const x = JSON.parse(e.data);
-          iletiler.push(x.type + (x.kod ? ":" + x.kod : ""));
+          iletiler.push(x.type + (x.kod ? ":" + x.kod : x.ad === "bitti" ? ":bitti" : ""));
         } catch {}
       });
       this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
@@ -165,12 +166,13 @@
 
       // ---------- ilk açılış ----------
       sonuc("karşılama", await bekle(() => dugme(/^Begin$/), 30));
-      yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}`);
       kenarlar("karşılama");
       await kare("karsilama");
       await bas(() => dugme(/^Begin$/), "Begin");
       await bekle(() => hepsi(".riza input[type=checkbox]").length === 2);
-      yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
+      yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      if (window.__ipad >= 26) sonuc("iPad: pencere düğmelerine yer ayrıldı", pay("top") >= 28 && (window.__ipad < 27 || pay("bottom") >= 76), `üst ${pay("top")}, alt ${pay("bottom")} pt`);
       kenarlar("onay");
       for (const k of hepsi(".riza .kare")) k.click();
       sonuc("iki onay kutusu işaretlendi", await bekle(() => hepsi(".riza input").every((k) => k.checked), 5));
@@ -244,6 +246,7 @@
         // Arka plan ve dönüş: rehber bekler, "Continue" ile kaldığı yerden sürer (deneme aygıtının uğultusu konuşma sayılıp
         // rehberi kendiliğinden de çağırabilir).
         const hazirOnce = say("mantia.hazir");
+        const bitmisti = say("mantia.arac:bitti") > 0;
         izler.length = gorunum.length = 0;
         yaz("arka plan");
         // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur.
@@ -256,7 +259,9 @@
           dugme(/^Continue$/)?.click();
         }
         sonuc("rehber yeniden bağlandı", await bekle(() => say("mantia.hazir") > hazirOnce, 40), sesHali());
-        sonuc("rehberin sesi yeniden çalındı", await bekle(() => calinan - calOnce > 8, 30), `${calinan - calOnce} ses`);
+        const duyuldu = await bekle(() => calinan - calOnce > 8, 30);
+        if (bitmisti && !duyuldu) yaz("yorum bitmişti: 0.6.1'den eski sunucuda geri çağrılan rehber ilk sözü kişiden bekler");
+        else sonuc("rehberin sesi yeniden çalındı", duyuldu, `${calinan - calOnce} ses${bitmisti ? ", yorum bitmişti" : ""}`);
         await saatIlerliyor("dönünce ses saati ilerliyor");
         sonuc("dönünce mikrofon duyuyor", await duyuyor(), `${duyulan()}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");

@@ -10,6 +10,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const duzenleme = profilVar();
   const eski = kayit.profil?.dogum;
@@ -56,7 +57,7 @@
       <Yildizlar adet={120} tohum={k.an.getUTCDate() * 31 + k.an.getUTCMonth()} />
       <div class="sahne-icerik">
         <p class="ust-yazi">{kayit.profil?.ad ? t("{0}, this is your sky", kayit.profil.ad) : t("This is your sky")}</p>
-        <ul class="uclu">
+        <ul class="uclu" {@attach sigdir("b")}>
           <li>
             <span class="isaret buyuk">{ISARET_SEMBOL[uclu.gunes]}</span>
             <b>{isaretAdi(uclu.gunes)}</b>
@@ -158,6 +159,7 @@
 .ekran {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -219,6 +221,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  min-height: clamp(17rem, 39vh, 27rem);
   min-height: clamp(17rem, 39dvh, 27rem);
   margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
   overflow: hidden;

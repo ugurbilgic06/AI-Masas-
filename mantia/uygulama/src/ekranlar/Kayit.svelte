@@ -2,10 +2,11 @@
   // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti ve yorumunun yazısı, kartlar, altıgram, semboller ve
   // kişinin notu.
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { saatDakika, tarih } from "../dil/tarih";
   import { defter, defterdenDevam, defterSil, devamEdilebilir, durum, geri, hazirlikAc, kayitNotu, servisMesaji, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { kareAl, type OkumaTuru } from "../cekirdek/depo";
-  import { saatDakika, sonZaman } from "../cekirdek/yardimci";
+  import { sonZaman } from "../cekirdek/yardimci";
   import { turBul } from "../okuma/turler";
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -29,7 +30,7 @@
     not = k?.not ?? "";
   });
 
-  const zaman = $derived(k ? `${new Date(k.zaman).toLocaleDateString(yerel(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${saatDakika(new Date(k.zaman))}` : "");
+  const zaman = $derived(k ? `${tarih(new Date(k.zaman), { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${saatDakika(new Date(k.zaman))}` : "");
 
   function notuKaydet() {
     if (k && not.trim() !== (k.not ?? "")) kayitNotu(k.id, not);
@@ -187,6 +188,7 @@
 
 .foto {
   width: 100%;
+  max-height: 55vh;
   max-height: 55dvh;
   margin-top: 1rem;
   border: 1px solid var(--cizgi);

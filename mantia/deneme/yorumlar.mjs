@@ -3,7 +3,7 @@
 // kendi destesi ve paraları, araya giren konu, mola, söz kesme, model hatası ve yavaşlığı, yeniden bağlanma, arka plan yenilemesi).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/yorumlar.mjs [parçalar]   (hepsi yaklaşık 1,5 dakika)
 // Parçalar (virgülle): portre, harita, el, tarot, deste, ucu, altigram, para, fincan, cay, sogudu, durt, derin, dur, kesme,
-// hata, asama, devam, devral, sessiz, sure, yavas. Boşsa hepsi.
+// hata, asama, devam, devral, cagri, sessiz, sure, yoklama, yavas. Boşsa hepsi.
 // Sahte model davranışını kişinin sorusundaki işaretlerden seçer ([derin], [dur], [uzun], [hata], [ucu] …; sahte-model.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { D, MODEL, HARITA, KARE, ayarla, bekle, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
@@ -497,8 +497,40 @@ try {
     await c2.kapat();
   });
 
+  birlikte("cagri", async () => {
+    // Bitmiş okumada bekleyen rehber geri çağrılınca bir sözle karşılar; bağlantı kendiliğinden yenilendiyse susar.
+    const p = { tur: "harita", devam: "1", bitti: "1", ozet: "- The reading was saved to the journal." };
+    const [c, y] = await Promise.all([ac("cagri", { ...p, cagri: "1", niyet: "Is the door still open?" }), ac("yenilenen", { ...p, niyet: "Is the window still open?" })]);
+    await Promise.all([c.bekleHazir(), y.bekleHazir()]);
+    const soz = await gunlukte(["response.create", new RegExp((await baglanti("Is the door still open?")) + "\\b")], 5000);
+    kontrol("geri çağrılan rehber sessiz kalmaz", /has just called you back/.test(soz) && /ask you about anything in the reading/.test(soz), soz);
+    await bekle(2000);
+    kontrol("kendiliğinden yenilenen bağlantıda söz istenmez", !y.durdu && !y.soz.length, JSON.stringify(y.soz));
+    await Promise.all([c.kapat(), y.kapat()]);
+  });
+
   // Ayarı okumaya özgü olanlar: ötekiler başladıktan sonra (her okuma ayarını açılışta alır).
   await bekle(2500);
+  birlikte("yoklama", async () => {
+    // Telefon kapandı ya da ağ değiştirdi: bağlantı sunucuda açık görünür ama artık hiçbir şey gelmez.
+    await ayarla({ kopuk_sn: "13" });
+    const bas = Date.now();
+    const [yeni, eski] = await Promise.all([ac("yoklayan", { tur: "harita", niyet: "Did the phone die?" }), ac("yoklamayan", { tur: "harita", niyet: "Is this an old phone?" })]);
+    await Promise.all([yeni.bekleHazir(), eski.bekleHazir()]);
+    await ayarla({ kopuk_sn: "30" });
+    yeni.yolla({ type: "ping" });
+    kontrol("sunucu yoklamaya yanıt verir", !!(await yeni.bekleBir(() => yeni.olaylar.includes("mantia.nabiz"), 2000)));
+    for (const c of [yeni, eski]) [c.zaman, c.kareZ].forEach(clearInterval);
+    const son = Date.now();
+    await yeni.bekleBir(() => false, 20000);
+    const sure = Date.now() - son;
+    kontrol("susan telefonun okuması kapanır", yeni.durdu?.kod === "kopuk" && sure > 12500 && sure < 17500, JSON.stringify([yeni.durdu, sure]));
+    await bekle(800);
+    const kayit = d1(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-yoklayan-${kok}'`)[0];
+    kontrol("süre son iletiden 10 sn sonrasına kadar sayılır", kayit?.kapanis === "kopuk" && Math.abs(kayit.sure_sn - (son - bas) / 1000 - 10) < 1.6, JSON.stringify([kayit, (son - bas) / 1000]));
+    kontrol("yoklamayan eski uygulamanın okuması açık kalır", !eski.durdu && !eski.kapandi, JSON.stringify(eski.durdu));
+    await eski.kapat();
+  });
   birlikte("yavas", async () => {
     await ayarla({ not_bekle_sn: "3" });
     const c = await ac("yavas", { tur: "harita", niyet: "[yavas] Is it me?" });
@@ -536,7 +568,7 @@ try {
   if (kayitlar) kontrol("kayıtta soru ya da yorum metni yok, yalnız ölçüm", kayitlar.length > 0 && !kayitlar.some((x) => /leave early|stubborn|reading about/.test(JSON.stringify(x))) && kayitlar.some((x) => x.ilk_soz_ms > 0 && x.maliyet > 0), JSON.stringify(kayitlar[0]));
 } finally {
   writeFileSync(RC, JSON.stringify(eskiRc));
-  await ayarla({ ...olagan, satis_acik: "0", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000", yenile_sn: "300" }).catch(() => {});
+  await ayarla({ ...olagan, satis_acik: "0", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000", yenile_sn: "300", kopuk_sn: "30" }).catch(() => {});
   await modelAyar("bekle=1&metin_hata=0&bulanik=0&portre_eksik=0&bakis_ms=0").catch(() => {});
 }
 ozet();

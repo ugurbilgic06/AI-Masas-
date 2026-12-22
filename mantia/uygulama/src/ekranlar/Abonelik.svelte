@@ -8,6 +8,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const plusDk = $derived(durum.planlar?.plus_dk ?? 20);
   const proDk = $derived(durum.planlar?.pro_dk ?? 60);
@@ -17,6 +18,7 @@
   const satirlar = $derived([
     { ad: t("Live readings with your guide"), ucretsiz: t("{0} min to try", denemeDk), plus: t("{0} min a month", plusDk), pro: t("{0} min a month", proDk) },
     { ad: t("Daily reading"), ucretsiz: t("By sign"), plus: t("Personal"), pro: t("Personal") },
+    { ad: t("Your chart in words"), ucretsiz: t("Basics"), plus: "✓", pro: "✓" },
     { ad: t("Compatibility"), ucretsiz: t("Basics"), plus: t("Full readings"), pro: t("Full readings") },
     { ad: t("Western, Vedic and Chinese charts"), ucretsiz: "✓", plus: "✓", pro: "✓" },
     { ad: t("Star map and journal"), ucretsiz: "✓", plus: "✓", pro: "✓" },
@@ -56,6 +58,7 @@
     {:else}
       <ul class="faydalar">
         <li><span class="glif" aria-hidden="true"><Simge ad="kamera" boyut={18} /></span><span class="dolgu"><b>{t("Live readings by camera and voice")}</b><small>{t("Your guide reads your cup, cards or coins with you, knowing your chart.")}</small></span></li>
+        <li><span class="glif" aria-hidden="true"><Simge ad="kalem" boyut={18} /></span><span class="dolgu"><b>{t("Your chart in words")}</b><small>{t("The opening is free. Mantia Plus and Pro open all five chapters.")}</small></span></li>
         <li><span class="glif" aria-hidden="true"><Simge ad="bugun" boyut={18} /></span><span class="dolgu"><b>{t("A daily reading written for you")}</b><small>{t("From your own chart and today's transits, not just your Sun sign.")}</small></span></li>
         <li><span class="glif" aria-hidden="true"><Simge ad="uyum" boyut={18} /></span><span class="dolgu"><b>{t("Full compatibility readings")}</b><small>{t("For your partner, a crush, friends and family.")}</small></span></li>
       </ul>
@@ -73,15 +76,16 @@
 
     <section class="bolum" aria-labelledby="karsilastir-baslik">
       <h2 class="ust-yazi karsilastir-baslik" id="karsilastir-baslik">{t("What each plan includes")}</h2>
-      <table class="karsilastir">
+      <table class="karsilastir" {@attach sigdir("td", "thead th")}>
         <thead>
-          <tr><th scope="col"><span class="gizli">{t("Feature")}</span></th><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
+          <tr><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
         </thead>
-        <tbody>
-          {#each satirlar as s (s.ad)}
-            <tr><th scope="row">{s.ad}</th><td>{s.ucretsiz}</td><td>{s.plus}</td><td>{s.pro}</td></tr>
-          {/each}
-        </tbody>
+        {#each satirlar as s (s.ad)}
+          <tbody>
+            <tr class="ozellik"><th scope="rowgroup" colspan="3">{s.ad}</th></tr>
+            <tr><td>{s.ucretsiz}</td><td>{s.plus}</td><td>{s.pro}</td></tr>
+          </tbody>
+        {/each}
       </table>
     </section>
 
@@ -194,52 +198,47 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Özellik adı kendi satırında: üç değer sütunu ekranın üçte birini alır, uzun dillerde sözcük ortasından bölünmez. */
 .karsilastir th,
 .karsilastir td {
-  padding: 0.875rem 0.3125rem;
-  border-bottom: 1px solid var(--cizgi);
-  line-height: 1.4;
+  padding: 0.5rem 0.25rem;
+  line-height: 1.35;
   text-align: center;
   vertical-align: middle;
   overflow-wrap: anywhere;
-  hyphens: auto;
 }
 
 .karsilastir thead th {
+  padding-block: 0.625rem 0.75rem;
   color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 750;
-  letter-spacing: 0.065em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
-.karsilastir thead th:first-child {
-  width: 34%;
-}
-
-.karsilastir tbody th {
-  padding-inline-start: 0;
+.karsilastir .ozellik th {
+  padding: 1.125rem 0 0.5rem;
   font-weight: 640;
   text-align: start;
 }
 
-.karsilastir td:nth-child(3),
-.karsilastir thead th:nth-child(3) {
-  background: var(--vurgu-zemin);
+.karsilastir tbody:first-of-type .ozellik th {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.karsilastir td {
+  color: var(--ikincil);
+}
+
+.karsilastir td:nth-child(2),
+.karsilastir thead th:nth-child(2) {
   color: var(--vurgu-yazi);
   font-weight: 680;
 }
 
-.karsilastir thead th:nth-child(3) {
-  border-radius: 0.875rem 0.875rem 0 0;
-}
-
-.gizli {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.karsilastir td:nth-child(2) {
+  border-radius: 0.75rem;
+  background-color: var(--vurgu-zemin);
 }
 
 .teklif-yer {
@@ -267,14 +266,4 @@
   color: var(--vurgu-yazi);
 }
 
-@media (max-width: 370px) {
-  .karsilastir th,
-  .karsilastir td {
-    padding-inline: 0.1875rem;
-  }
-
-  .karsilastir thead th:first-child {
-    width: 32%;
-  }
-}
 </style>

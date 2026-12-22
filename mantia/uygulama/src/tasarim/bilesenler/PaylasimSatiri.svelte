@@ -5,6 +5,7 @@
   import { bildir } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM } from "../../cekirdek/ortam";
   import { HEDEFLER, hedefePaylas, type Hedef, type Paylasim } from "../../paylasim/paylas";
+  import { sigdir } from "../sigdir";
   import MarkaSimge from "./MarkaSimge.svelte";
   import Simge from "./Simge.svelte";
 
@@ -35,7 +36,7 @@
 
 <section class="paylasim" aria-label={baslik ?? t("Share")}>
   <h2 class="etiket-baslik">{baslik ?? t("Share")}</h2>
-  <div class="hedefler">
+  <div class="hedefler" {@attach sigdir("small")}>
     {#each HEDEFLER as h (h.id)}
       <button class="hedef" onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
         <span class={["daire", h.id, { mesgul: mesgul === h.id }]}>
@@ -124,13 +125,14 @@
 }
 
 small {
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-align: center;
 }
 
 /* Dar telefonda "WhatsApp" kesilmesin. */

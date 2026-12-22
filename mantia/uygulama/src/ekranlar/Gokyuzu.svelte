@@ -3,9 +3,9 @@
   // doğu solda). Kişi kendisi ya da eklediği biri için açabilir; paylaşım görseli tuvalde çizilir (1080x1350).
   // Saat bilinmiyorsa doğum gününün akşamı 22.00 alınır. Veri d3-celestial (BSD-3) ve Hipparcos'tan.
   import { onMount } from "svelte";
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { saatDakika, tarih } from "../dil/tarih";
   import { geri, kartPaylas, kayit, kisiler } from "../cekirdek/uygulama.svelte";
-  import { saatDakika } from "../cekirdek/yardimci";
   import type { Dogum } from "../cekirdek/depo";
   import { gokyuzuHesapla, yildizRengi, yildizYaricapi, type Gokyuzu, type TakimyildizVerisi, type YildizVerisi } from "../gok/gokyuzu";
   import { yereldenUtc } from "../gok/zaman";
@@ -13,6 +13,7 @@
   import { cisimAdi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import type { Paylasim } from "../paylasim/paylas";
 
   type Secenek = { id: string; ad: string; dogum: Dogum };
@@ -40,7 +41,7 @@
   const tarihYazisi = $derived.by(() => {
     if (!kim) return "";
     const [y, a, g] = kim.dogum.tarih.split("-").map(Number);
-    return new Date(y, a - 1, g).toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" });
+    return tarih(new Date(y, a - 1, g), { day: "numeric", month: "long", year: "numeric" });
   });
   const saatYazisi = $derived.by(() => {
     if (!kim) return "";
@@ -188,7 +189,7 @@
 <div class="ekran gece">
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={geri}><Simge ad="geri" /></button>
-    <span class="ust-baslik">{t("Star map")}</span>
+    <span class="ust-baslik" {@attach sigdir()}>{t("Star map")}</span>
     <button class="ikon-dugme" aria-label={t("Share")} onclick={paylas} disabled={!gok || paylasiliyor}><Simge ad="paylas" /></button>
   </header>
 

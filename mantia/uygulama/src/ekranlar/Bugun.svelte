@@ -2,9 +2,10 @@
   // Bugün: Ay, kişiye özel ya da burca göre günlük yorum, transitler, numeroloji, retrolar, yaklaşan gök olayları,
   // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (yoksa telefondaki kısa anlamlardan).
   import { onMount } from "svelte";
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, git, gunlukYorum, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
-  import { saatDakika, tarihYaz } from "../cekirdek/yardimci";
+  import { tarihYaz } from "../cekirdek/yardimci";
   import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type AnaEvre, type Durus, type Giris, type Transit, type Tutulma } from "../gok/gunluk";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
   import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretBul, type Isaret } from "../gok/temel";
@@ -13,6 +14,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
 
   const simdi = new Date();
@@ -23,7 +25,7 @@
   const isaret = $derived(gunesIsareti ?? secilenIsaret);
 
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  const gunVeSaat = (d: Date) => t("{0}, {1}", d.toLocaleDateString(yerel(), { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
+  const gunVeSaat = (d: Date) => t("{0}, {1}", tarih(d, { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
   const gunKaldi = (d: Date) => Math.max(0, Math.ceil((d.getTime() - simdi.getTime()) / 86_400_000));
 
   // Ağır hesaplar ilk çizimden sonra.
@@ -125,7 +127,7 @@
 <div class="ekran sekmeli" {@attach kaydirmaYeri("bugun")}>
   <div class="icerik">
     <header class="bas">
-      <p class="ust-yazi">{simdi.toLocaleDateString(yerel(), { weekday: "long", day: "numeric", month: "long" })}</p>
+      <p class="ust-yazi">{tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</p>
       <h1 class="h1">{t("Today")}</h1>
     </header>
 
@@ -246,7 +248,7 @@
     {#if dongu}
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("Your numbers today")}</h2></div>
-        <div class="sayilar">
+        <div class="sayilar" {@attach sigdir("span")}>
           <div class="yuzey"><span>{t("Personal year")}</span><b>{dongu.yil}</b></div>
           <div class="yuzey"><span>{t("Month")}</span><b>{dongu.ay}</b></div>
           <div class="yuzey altin-kutu"><span>{t("Day")}</span><b>{dongu.gun}</b></div>

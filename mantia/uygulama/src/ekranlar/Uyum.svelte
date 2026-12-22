@@ -11,6 +11,7 @@
   import { sayiAnlami } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import { uyumPaylasimi } from "../paylasim/icerik";
 
   const ben = $derived(benimHaritam());
@@ -237,7 +238,7 @@
       {#key `${secili.id}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your match")} />{/key}
       <p class="eglence-notu">{t("For reflection and fun. No chart decides a relationship; the two of you do.")}</p>
     {:else}
-      <h1 class="h1 baslik">{t("Compatibility")}</h1>
+      <h1 class="h1 baslik" {@attach sigdir()}>{t("Compatibility")}</h1>
       <p class="tanitim">{t("Add your partner, a crush, friends or family to see how your charts meet.")}</p>
       {#if liste.length}
         <ul class="kisiler">

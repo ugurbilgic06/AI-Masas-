@@ -3,6 +3,7 @@
 //     işaretleri metin biçiminde, U+FE0E ile); yazı ailesi yalnız --baslik, --govde ve --mono.
 //   · Hata: renk, gradyan ve bulanık gölge yalnız temel.css değişkeni olarak tanımlanır (iki görünüm için);
 //     bileşen stili var(--...) kullanır. Betik blokları (tuval çizimi, veri) bu üç kurala girmez.
+//   · Hata: dvh birimini 108'den eski Android WebView tanımaz; her dvh satırının üstünde aynı satırın vh hâli durur.
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -30,6 +31,10 @@ const uyarilar = new Map();
 for (const f of dosyalar) {
   const satirlar = readFileSync(f, "utf8").split("\n");
   let betik = false;
+  const yaz = (i, ad) => {
+    hata++;
+    console.log(`${relative(kok, f)}:${i + 1}  ${ad}\n    ${satirlar[i].trim()}`);
+  };
   satirlar.forEach((s, i) => {
     if (/<script[\s>]/.test(s)) betik = true;
     const betikSatiri = betik;
@@ -42,9 +47,9 @@ for (const f of dosyalar) {
         uyarilar.set(k.ad, (uyarilar.get(k.ad) ?? 0) + 1);
         continue;
       }
-      hata++;
-      console.log(`${relative(kok, f)}:${i + 1}  ${k.ad}\n    ${s.trim()}`);
+      yaz(i, k.ad);
     }
+    if (/\ddvh/.test(s) && satirlar[i - 1]?.replace(/(\d)vh/g, "$1dvh") !== s) yaz(i, "üstünde aynı satırın vh hâli olmalı");
   });
 }
 for (const [ad, n] of uyarilar) console.log(`uyarı: ${n} satır, ${ad}`);

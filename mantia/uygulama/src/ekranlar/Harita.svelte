@@ -3,9 +3,9 @@
   // Vedik (Ay burcu, nakşatra, lagna, daşalar), Çin (yıl burcu, BaZi dört sütun, gün ustası, element dengesi,
   // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { saatDakika, tarih } from "../dil/tarih";
   import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
-  import { saatDakika } from "../cekirdek/yardimci";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
   import { CISIM_SEMBOL, CISIMLER, ELEMENT, GEZEGENLER, ISARET_SEMBOL, NITELIK, dereceDakika, isaretBul, type Cisim, type Element, type Isaret, type Nitelik } from "../gok/temel";
   import { dasalar, yildizsal } from "../gok/vedik";
@@ -21,6 +21,7 @@
   import HaritaCarki from "../tasarim/bilesenler/HaritaCarki.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import Portre from "../tasarim/bilesenler/Portre.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import { haritaPaylasimi } from "../paylasim/icerik";
 
   type Bolum = "bati" | "vedik" | "cin" | "diger";
@@ -42,9 +43,9 @@
     const y = yerelDogum(dogum);
     if (!y) return "";
     const [yil, ay, gun] = dogum.tarih.split("-").map(Number);
-    const tarih = new Date(yil, ay - 1, gun).toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" });
+    const gunYazisi = tarih(new Date(yil, ay - 1, gun), { day: "numeric", month: "long", year: "numeric" });
     const saat = dogum.saat ? saatDakika(new Date(2000, 0, 1, +dogum.saat.slice(0, 2), +dogum.saat.slice(3, 5))) : t("time unknown");
-    return [tarih, saat, dogum.yer.ad].join(" · ");
+    return [gunYazisi, saat, dogum.yer.ad].join(" · ");
   });
 
   const derece = (boylam: number) => {
@@ -129,7 +130,7 @@
         <button class="dugme" onclick={() => git("kurulum")}>{t("Add birth details")}</button>
       </section>
     {:else}
-      <div class="segment bolumler" role="tablist" aria-label={t("Chart systems")}>
+      <div class="segment bolumler" role="tablist" aria-label={t("Chart systems")} {@attach sigdir("button")}>
         {#each BOLUMLER as b (b.id)}
           <button role="tab" aria-selected={bolum === b.id} class={{ sec: bolum === b.id }} onclick={() => (bolum = b.id)}>{b.ad}</button>
         {/each}
@@ -148,7 +149,7 @@
 
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Your Big Three")}</h2></div>
-          <div class="uclu">
+          <div class="uclu" {@attach sigdir("b")}>
             {#each [{ ad: t("Sun"), i: uclu.gunes, rol: UCLU_ROL.gunes() }, { ad: t("Moon"), i: uclu.ay, rol: UCLU_ROL.ay() }, { ad: t("Rising"), i: uclu.yukselen, rol: UCLU_ROL.yukselen() }] as u (u.ad)}
               <div class="yuzey uclu-kart">
                 <span class="ust-yazi">{u.ad}</span>
@@ -233,7 +234,7 @@
       {:else if bolum === "vedik"}
         {const v = $derived(k.vedik)}
         <p class="tanitim">{t("Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.", Math.round(v.ayanamsa))}</p>
-        <div class="kutular">
+        <div class="kutular" {@attach sigdir("b", ".ust-yazi")}>
           <div class="yuzey kutu vurgulu">
             <span class="ust-yazi">{t("Moon sign (Rashi)")}</span>
             <b><span class="isaret">{ISARET_SEMBOL[v.ay.isaret]}</span> {isaretAdi(v.ay.isaret)}</b>
@@ -532,6 +533,7 @@
 }
 
 .cip.geri {
+  flex: none;
   min-height: 1.75rem;
   padding: 0.25rem 0.5625rem;
   background: var(--uyari-zemin);
@@ -552,7 +554,7 @@
 
 .cubuk-satir {
   display: grid;
-  grid-template-columns: minmax(4.25rem, 24%) minmax(0, 1fr) 1.75rem;
+  grid-template-columns: minmax(4.75rem, 25%) minmax(0, 1fr) 1.75rem;
   align-items: center;
   gap: 0.75rem;
   font-size: 1rem;
@@ -784,6 +786,10 @@
 }
 
 @media (max-width: 420px) {
+  .kutu {
+    padding-inline: 0.5rem;
+  }
+
   .uclu {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -815,10 +821,6 @@
 }
 
 @media (max-width: 370px) {
-  .kutu {
-    padding-inline: 0.5rem;
-  }
-
   .bolumler button {
     font-size: 0.8125rem;
   }
