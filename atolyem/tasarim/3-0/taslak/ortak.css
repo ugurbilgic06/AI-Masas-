@@ -6,6 +6,8 @@
 @import url(node_modules/@fontsource-variable/jost/index.css);
 @import url(node_modules/@fontsource-variable/hanken-grotesk/index.css);
 @import url(node_modules/@fontsource-variable/onest/index.css);
+@font-face{font-family:"Bodoni Moda Opsz";font-weight:400 900;src:url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-ext-standard-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Bodoni Moda Opsz";font-weight:400 900;src:url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#777}
 body{display:flex;gap:40px;padding:20px;-webkit-font-smoothing:antialiased}

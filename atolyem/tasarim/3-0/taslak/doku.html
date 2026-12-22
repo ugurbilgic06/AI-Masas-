@@ -50,6 +50,11 @@ function yaz(soz){const s=Array(7).fill("");[...soz].forEach((h,i)=>H[h].forEach
  y.forEach(z=>{const l=dolu();[...z].forEach((c,i)=>c==="1"&&(l[pad+i]="b"));m.push(l)});
  m.push(dolu());m.push(dolu());ust.forEach(z=>m.push(z));m.push(dolu());
  orgu("bant",m,{k:"#b8272f",b:"#fbf3e4",s:"#f1c9b8"},780/SUT*1.5,12.6*1.5)}
+// Kısa bant: durum çubuğu payı + ATÖLYEM, süs sırası yok
+{const y=yaz("ATÖLYEM"),g=y[0].length,SUT=g+6,pad=3;const m=[];const dolu=()=>Array(SUT).fill("k");
+ for(let i=0;i<6;i++)m.push(dolu());{const n=dolu(),o=pad+2*6;n[o+1]="b";n[o+3]="b";m.push(n);m.push(dolu())}
+ y.forEach(z=>{const l=dolu();[...z].forEach((c,i)=>c==="1"&&(l[pad+i]="b"));m.push(l)});m.push(dolu());m.push(dolu());
+ orgu("bant2",m,{k:"#b8272f",b:"#fbf3e4"},780/SUT*1.5,12.6*1.5)}
 // Örgü yaması: kuzey yıldızı
 {const d=["...............",".......b.......","......bbb......",".b....bbb....b.",".bb..b.b.b..bb.","..bbbb.b.bbbb..","...bb.bbb.bb...",".bbb.bb.bb.bbb.","bbbbbb...bbbbbb",".bbb.bb.bb.bbb.","...bb.bbb.bb...","..bbbb.b.bbbb..",".bb..b.b.b..bb.",".b....bbb....b.","......bbb......",".......b.......","..............."].map(s=>("."+s+".").replace(/\./g,"k").split(""));
  orgu("yamaorgu",d,{k:"#b8272f",b:"#fbf3e4"},22,18.5)}
