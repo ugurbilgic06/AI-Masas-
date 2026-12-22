@@ -459,6 +459,10 @@
   font-size: 1rem;
 }
 
+.yorum .tekrar {
+  margin-top: 1rem;
+}
+
 .ozel {
   display: flex;
   align-items: flex-start;

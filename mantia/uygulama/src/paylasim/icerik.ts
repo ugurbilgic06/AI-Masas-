@@ -103,7 +103,8 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
 
 /** Günün yorumu: burç ve tarih üstte, yorumun başlığı ve metni, Ay'ın evresi ve burcu etiketlerde. */
 export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: string; kisisel: boolean; evre: string; ay: string }): Promise<Paylasim> {
-  const baslik = o.baslik?.trim() || t("{0} today", o.isaretAd);
+  const bugun = t("{0} today", o.isaretAd);
+  const baslik = o.baslik?.trim() || bugun;
   return hazirla(
     {
       ust: t("{0} · {1}", o.kisisel ? t("My daily reading") : o.isaretAd, gunAy(Date.now())),
@@ -113,7 +114,8 @@ export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: s
       etiketler: [o.evre, o.ay],
     },
     "today",
-    `${t("{0}: {1}", t("{0} today", o.isaretAd), baslik)}\n${t("My daily reading on Mantia.")}`,
+    // Yorum gelmemişse başlık zaten "Taurus today": iki kez yazılmaz.
+    `${baslik === bugun ? bugun : t("{0}: {1}", bugun, baslik)}\n${t("My daily reading on Mantia.")}`,
   );
 }
 
