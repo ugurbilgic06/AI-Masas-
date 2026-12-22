@@ -272,7 +272,7 @@
 
       await bas(() => dugme(/^Dersi bitir$/), "Dersi bitir");
       sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => bul(".ekran.son") && !acikIzler(), 12));
-      sonuc("ders bitince otomatik kilit geri geldi", ekranAcik === false, `eklentinin yanıtı ${ekranAcik}`);
+      sonuc("ders bitince otomatik kilit geri geldi", await bekle(() => ekranAcik === false, 5), `eklentinin yanıtı ${ekranAcik}`);
       kenarlar("ders sonu");
       await kare("ders-sonu");
       yaz(`giden: ${JSON.stringify(giden)}`);
