@@ -141,6 +141,7 @@
  "Bugün menüde: {0}": "Hoy en el menú: {0}",
  "Bugün ne pişirsem?": "¿Qué cocino hoy?",
  "Bugün plan boş": "El plan de hoy está vacío",
+ "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Recibirás una notificación breve en tu teléfono hoy hacia las {0}. Puedes desactivarla cuando quieras desde Cuenta.",
  "Bugün {0} tarif daha okutabilirsin.": {
   "one": "Hoy puedes escanear {0} receta más.",
   "other": "Hoy puedes escanear {0} recetas más."
@@ -591,7 +592,8 @@
  "Tabağının fotoğrafını ekle": "Añade una foto de tu plato",
  "Tamam": "Listo",
  "Tamam, hatırlatma açık.": "Listo, recordatorio activado.",
- "Tamam. {0} hatırlatacağım.": "Listo. Te lo recordaré {0}.",
+ "Tamam. Bugün {0} civarında hatırlatacağım.": "Listo. Te lo recordaré hoy hacia las {0}.",
+ "Tamam. Yarın {0} civarında hatırlatacağım.": "Listo. Te lo recordaré mañana hacia las {0}.",
  "Tamamlandı": "Completada",
  "Tarif": "Receta",
  "Tarif ara": "Buscar recetas",
@@ -694,6 +696,7 @@
  "Yarım kalan tarifi hatırlat": "Recordarme la receta pendiente",
  "Yarın": "Mañana",
  "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.": "Podrás volver a escanear mañana. Puedes seguir cocinando con tus recetas guardadas.",
+ "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Recibirás una notificación breve en tu teléfono mañana hacia las {0}. Puedes desactivarla cuando quieras desde Cuenta.",
  "Yazılar net ve düz olsun, ışık önden gelsin": "Asegúrate de que el texto esté nítido, derecho y bien iluminado",
  "Yağ ve baharat": "Aceite y especias",
  "Yaş aralığın gerekli.": "Se requiere tu rango de edad.",
@@ -901,7 +904,6 @@
  },
  "{0} tarifini yazmaya hazırlanıyor": "Preparándose para escribir la receta de {0}",
  "{0} tarifini yazıyorum": "Escribiendo la receta de {0}",
- "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Recibirás una notificación breve en tu teléfono a las {0}. Puedes desactivarla cuando quieras desde Cuenta.",
  "{0} tutam": {
   "one": "{0} pizca",
   "other": "{0} pizcas"
@@ -933,7 +935,6 @@
  },
  "{0} zamanlayıcısını iptal etmek için tekrar dokun": "Toca de nuevo para cancelar el temporizador de {0}",
  "{0} zaten listende.": "{0} ya está en tu lista.",
- "{0} {1} civarında": "Alrededor del {0} a las {1}",
  "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} recuerda lo que hablaron en el paso {1} y continuará donde lo dejaron.",
  "{0} çay kaşığı": {
   "one": "{0} cdta.",

@@ -141,6 +141,7 @@
  "Bugün menüde: {0}": "On today's menu: {0}",
  "Bugün ne pişirsem?": "What should I cook today?",
  "Bugün plan boş": "Nothing planned for today",
+ "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "You'll get a quick notification on your phone today around {0}. You can turn it off anytime in Account.",
  "Bugün {0} tarif daha okutabilirsin.": {
   "one": "You can scan {0} more recipe today.",
   "other": "You can scan {0} more recipes today."
@@ -582,7 +583,8 @@
  "Tabağının fotoğrafını ekle": "Add a photo of your plate",
  "Tamam": "OK",
  "Tamam, hatırlatma açık.": "Got it, reminder is set.",
- "Tamam. {0} hatırlatacağım.": "Got it. I'll remind you {0}.",
+ "Tamam. Bugün {0} civarında hatırlatacağım.": "Got it. I'll remind you today around {0}.",
+ "Tamam. Yarın {0} civarında hatırlatacağım.": "Got it. I'll remind you tomorrow around {0}.",
  "Tamamlandı": "Completed",
  "Tarif": "Recipe",
  "Tarif ara": "Search recipes",
@@ -685,6 +687,7 @@
  "Yarım kalan tarifi hatırlat": "Remind me of unfinished recipes",
  "Yarın": "Tomorrow",
  "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.": "You can scan again tomorrow. You can keep cooking with your saved recipes.",
+ "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "You'll get a quick notification on your phone tomorrow around {0}. You can turn it off anytime in Account.",
  "Yazılar net ve düz olsun, ışık önden gelsin": "Make sure text is clear and straight, with light coming from the front",
  "Yağ ve baharat": "Oils and spices",
  "Yaş aralığın gerekli.": "Your age range is required.",
@@ -886,7 +889,6 @@
  },
  "{0} tarifini yazmaya hazırlanıyor": "Getting ready to write the recipe for {0}",
  "{0} tarifini yazıyorum": "Writing the recipe for {0}",
- "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "You'll get a quick notification on your phone at {0}. You can turn it off anytime in Account.",
  "{0} tutam": {
   "one": "{0} pinch",
   "other": "{0} pinches"
@@ -921,7 +923,6 @@
  },
  "{0} zamanlayıcısını iptal etmek için tekrar dokun": "Tap again to cancel the {0} timer",
  "{0} zaten listende.": "{0} is already on your list.",
- "{0} {1} civarında": "{0} around {1}",
  "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} remembers what you talked about at step {1} and will pick up where you left off.",
  "{0} çay kaşığı": {
   "one": "{0} tsp",

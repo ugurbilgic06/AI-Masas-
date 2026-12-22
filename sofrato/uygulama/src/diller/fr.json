@@ -138,6 +138,7 @@
  "Bugün menüde: {0}": "Au menu aujourd'hui : {0}",
  "Bugün ne pişirsem?": "Qu'est-ce qu'on cuisine aujourd'hui ?",
  "Bugün plan boş": "Rien de prévu aujourd'hui",
+ "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Aujourd'hui vers {0}, tu recevras une courte notification sur ton téléphone. Désactivable à tout moment dans Compte.",
  "Bugün {0} tarif daha okutabilirsin.": {
   "one": "Tu peux scanner encore {0} recette aujourd'hui.",
   "other": "Tu peux scanner encore {0} recettes aujourd'hui."
@@ -579,7 +580,8 @@
  "Tabağının fotoğrafını ekle": "Ajoute une photo de ton assiette",
  "Tamam": "OK",
  "Tamam, hatırlatma açık.": "C'est noté, rappel activé.",
- "Tamam. {0} hatırlatacağım.": "C'est noté. Je te le rappellerai {0}.",
+ "Tamam. Bugün {0} civarında hatırlatacağım.": "C'est noté. Je te le rappellerai aujourd'hui vers {0}.",
+ "Tamam. Yarın {0} civarında hatırlatacağım.": "C'est noté. Je te le rappellerai demain vers {0}.",
  "Tamamlandı": "Terminé",
  "Tarif": "Recette",
  "Tarif ara": "Chercher une recette",
@@ -682,6 +684,7 @@
  "Yarım kalan tarifi hatırlat": "Rappeler la recette inachevée",
  "Yarın": "Demain",
  "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.": "Tu pourras scanner à nouveau demain. Tu peux continuer à cuisiner avec tes recettes enregistrées.",
+ "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Demain vers {0}, tu recevras une courte notification sur ton téléphone. Désactivable à tout moment dans Compte.",
  "Yazılar net ve düz olsun, ışık önden gelsin": "Le texte doit être net et droit, avec la lumière de face",
  "Yağ ve baharat": "Huiles et épices",
  "Yaş aralığın gerekli.": "Ta tranche d'âge est requise.",
@@ -889,7 +892,6 @@
  },
  "{0} tarifini yazmaya hazırlanıyor": "Prépare la recette de : {0}",
  "{0} tarifini yazıyorum": "J'écris la recette de : {0}",
- "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Tu recevras une courte notification vers {0}. Désactivable à tout moment dans Compte.",
  "{0} tutam": {
   "one": "{0} pincée",
   "other": "{0} pincées"
@@ -924,7 +926,6 @@
  },
  "{0} zamanlayıcısını iptal etmek için tekrar dokun": "Touche à nouveau pour annuler le minuteur {0}",
  "{0} zaten listende.": "{0} est déjà dans ta liste.",
- "{0} {1} civarında": "{0} vers {1}",
  "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} se souvient de ce que vous vous êtes dit à l'étape {1} et reprendra là où vous en étiez.",
  "{0} çay kaşığı": {
   "one": "{0} c. à c.",

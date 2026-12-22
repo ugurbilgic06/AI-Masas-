@@ -141,6 +141,7 @@
  "Bugün menüde: {0}": "Tänään ruokalistalla: {0}",
  "Bugün ne pişirsem?": "Mitä kokkaisin tänään?",
  "Bugün plan boş": "Tälle päivälle ei ole suunnitelmaa",
+ "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Tänään noin klo {0} puhelimeesi tulee lyhyt ilmoitus. Voit poistaa sen käytöstä milloin vain Tili-sivulta.",
  "Bugün {0} tarif daha okutabilirsin.": {
   "one": "Voit lukea tänään vielä {0} reseptin.",
   "other": "Voit lukea tänään vielä {0} reseptiä."
@@ -582,7 +583,8 @@
  "Tabağının fotoğrafını ekle": "Lisää kuva annoksestasi",
  "Tamam": "Valmis",
  "Tamam, hatırlatma açık.": "Selvä, muistutus on päällä.",
- "Tamam. {0} hatırlatacağım.": "Selvä. Muistutan ajankohtana {0}.",
+ "Tamam. Bugün {0} civarında hatırlatacağım.": "Selvä. Muistutan tänään noin klo {0}.",
+ "Tamam. Yarın {0} civarında hatırlatacağım.": "Selvä. Muistutan huomenna noin klo {0}.",
  "Tamamlandı": "Valmis",
  "Tarif": "Resepti",
  "Tarif ara": "Etsi reseptiä",
@@ -685,6 +687,7 @@
  "Yarım kalan tarifi hatırlat": "Muistuta kesken jääneestä reseptistä",
  "Yarın": "Huomenna",
  "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.": "Voit skannata huomenna uudelleen. Voit jatkaa kokkaamista tallentamillasi resepteillä.",
+ "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "Huomenna noin klo {0} puhelimeesi tulee lyhyt ilmoitus. Voit poistaa sen käytöstä milloin vain Tili-sivulta.",
  "Yazılar net ve düz olsun, ışık önden gelsin": "Pidä teksti selkeänä ja suorassa, valon tullessa edestä",
  "Yağ ve baharat": "Öljyt ja mausteet",
  "Yaş aralığın gerekli.": "Ikäryhmäsi vaaditaan.",
@@ -886,7 +889,6 @@
  },
  "{0} tarifini yazmaya hazırlanıyor": "Valmistautuu kirjoittamaan reseptin {0}",
  "{0} tarifini yazıyorum": "Kirjoitan reseptiä {0}",
- "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.": "{0} puhelimeesi tulee lyhyt ilmoitus. Voit poistaa sen käytöstä milloin vain Tili-sivulta.",
  "{0} tutam": {
   "one": "{0} hyppysellinen",
   "other": "{0} hyppysellistä"
@@ -918,7 +920,6 @@
  },
  "{0} zamanlayıcısını iptal etmek için tekrar dokun": "Napauta uudelleen peruuttaaksesi ajastimen {0}",
  "{0} zaten listende.": "{0} on jo listallasi.",
- "{0} {1} civarında": "noin {0} klo {1}",
  "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.": "{0} muistaa askeleen {1} keskustelunne ja jatkaa siitä mihin jäitte.",
  "{0} çay kaşığı": {
   "one": "{0} tl",

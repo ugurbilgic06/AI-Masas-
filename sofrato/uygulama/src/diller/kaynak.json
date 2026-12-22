@@ -542,6 +542,10 @@
    "n": "ekran: ekranlar/Mutfak.svelte"
   },
   {
+   "k": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "n": "{0} = saatDakika(onizleme) · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
    "k": "Bugün {0} tarif daha okutabilirsin.",
    "n": "{0} = hak.kalan ?? 0 · ekran: ekranlar/Desen.svelte"
   },
@@ -2198,8 +2202,12 @@
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
-   "k": "Tamam. {0} hatırlatacağım.",
-   "n": "{0} = zamanYazi(r.zaman) · ekran: ekranlar/DersSonu.svelte"
+   "k": "Tamam. Bugün {0} civarında hatırlatacağım.",
+   "n": "{0} = saatDakika(r.zaman) · ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Tamam. Yarın {0} civarında hatırlatacağım.",
+   "n": "{0} = saatDakika(r.zaman) · ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "Tamamlandı",
@@ -2584,6 +2592,10 @@
   {
    "k": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
    "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "n": "{0} = saatDakika(onizleme) · ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "Yazılar net ve düz olsun, ışık önden gelsin",
@@ -3054,10 +3066,6 @@
    "n": "{0} = yaziyor · ekran: ekranlar/Sor.svelte"
   },
   {
-   "k": "{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
-   "n": "{0} = zamanYazi(onizleme) · ekran: ekranlar/DersSonu.svelte"
-  },
-  {
    "k": "{0} tutam",
    "n": "ekran: icerik/olcu.ts"
   },
@@ -3096,10 +3104,6 @@
   {
    "k": "{0} zaten listende.",
    "n": "{0} = varOlan.ad · ekran: cekirdek/plan.svelte.ts"
-  },
-  {
-   "k": "{0} {1} civarında",
-   "n": "{0} = gunAdi(z, simdi); {1} = saatDakika(z) · ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",

@@ -5,7 +5,7 @@
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
-  import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
+  import { hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { ACIL, adimsizMi, SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
   import { kayitAc, kayitBul, puanVer, rozetBul, unvanDurumu } from "../cekirdek/defter.svelte";
@@ -115,7 +115,9 @@
   const hatirlatSor = !ENGEL.includes(s.kod) && !s.tarifBitti && s.sureDk > 0 && hatirlatmaSor(p);
   const simdi = new Date();
   const onizleme = hatirlatmaZamani(simdi);
-  const zamanYazi = (z: Date) => t("{0} {1} civarında", gunAdi(z, simdi), saatDakika(z));
+  // Hatırlatma ya bugünün sabahında ya yarındır. Gün sözü cümlenin içinde yazılıdır; parçadan kurulunca
+  // İngilizcede "at Tomorrow around 1:55 PM", Almancada "um Morgen gegen 13:55" çıkıyordu.
+  const yarinMi = (z: Date) => z.getDate() !== simdi.getDate();
   let hatirlatCevap = $state<string | null>(null);
   let hatirlatBekle = $state(false);
 
@@ -127,7 +129,9 @@
     hatirlatCevap = !r.izin
       ? t("Bildirim izni kapalı. İstersen telefonun ayarlarından Sofrato'nun bildirimlerini açabilirsin.")
       : r.zaman
-        ? t("Tamam. {0} hatırlatacağım.", zamanYazi(r.zaman))
+        ? yarinMi(r.zaman)
+          ? t("Tamam. Yarın {0} civarında hatırlatacağım.", saatDakika(r.zaman))
+          : t("Tamam. Bugün {0} civarında hatırlatacağım.", saatDakika(r.zaman))
         : t("Tamam, hatırlatma açık.");
   }
 
@@ -258,7 +262,11 @@
           </div>
         {:else}
           <h3 class="h3">{t("Kaldığın yeri hatırlatayım mı?")}</h3>
-          <p>{t("{0} telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.", zamanYazi(onizleme))}</p>
+          <p>
+            {yarinMi(onizleme)
+              ? t("Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.", saatDakika(onizleme))
+              : t("Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.", saatDakika(onizleme))}
+          </p>
           <div class="secim">
             <button class="dugme ikincil" onclick={hatirlat} disabled={hatirlatBekle}>
               <Simge ad="saat" boyut={18} />{t("Hatırlat")} </button>
