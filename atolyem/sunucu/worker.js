@@ -1339,7 +1339,7 @@ function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0
 <h1>Kameranı aç, usta yanında.</h1>
 <p class="giris">${kacis(SITE_ACIKLAMA)}</p>
 <div class="al"><div>${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}${kosul}</div>${masaustu && (ios || android) ? KAREKOD : ""}</div></div>
-<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca tığla örülen çileğe bakıp sıradaki hareketi anlatıyor" width="600" height="1298"></div><figcaption class="etiket">Örnek ekran · fotoğraf yapay zekâyla üretildi</figcaption></figure>
+<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg?v=${SURUM}" alt="Atölyem'de canlı ders: hoca tığla örülen çileğe bakıp sıradaki hareketi anlatıyor" width="600" height="1298"></div><figcaption class="etiket">Örnek ekran · fotoğraf yapay zekâyla üretildi</figcaption></figure>
 </div></section>
 <div class="devam">
 <section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda derse başla</h2></div>
