@@ -12,6 +12,9 @@ on:
       api:
         description: Denenecek Android API düzeyleri (JSON dizisi)
         default: '[35, 36, 37]'
+      yalniz:
+        description: "dokunus: yalnız rastgele dokunuşlar (çökme arama); boş: bütün deneme"
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -75,6 +78,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Öykünücüde aç
+        env:
+          YALNIZ: ${{ inputs.yalniz }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ steps.sec.outputs.platform }}

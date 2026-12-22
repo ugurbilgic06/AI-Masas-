@@ -7,6 +7,7 @@
 //      plana gidip dönme.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
+// YALNIZ=dokunus: yalnız A'nın açılışı ve rastgele dokunuşlar, 5 ayrı tohumla (çökme arama, ~5 dk).
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -15,6 +16,7 @@ const PAKET = "com.vardan.sofrato";
 const SUNUCU = "https://sofrato.vardan.systems";
 const SURUM_KODU = process.env.SURUM_KODU || "5"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
 const KAPI = 9333;
+const YALNIZ = process.env.YALNIZ || "";
 mkdirSync(CIKTI, { recursive: true });
 
 const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -109,13 +111,19 @@ async function onde(re, sn = 12) {
 
 // ---------- çökme ve küçültme hataları ----------
 const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
+/** Çökme kaydında uygulamaya ait ilk bölüm (kayıtta uiautomator gibi başka süreçlerin çökmeleri de olur). */
+const bizimki = (kayit) => {
+  const s = kayit.split("\n");
+  const i = s.findIndex((l) => l.includes(PAKET));
+  return i < 0 ? "" : s.slice(Math.max(0, i - 8), i + 60).map((l) => l.replace(/^\S+ \S+ +\d+ +\d+ /, "")).join("\n");
+};
 function cokmeler() {
   const c = dene(() => adb("logcat", "-d", "-b", "crash"));
   const g = dene(() => adb("logcat", "-d", "-v", "brief"));
   const pid = surec();
   const kendi = g.split("\n").filter((l) => (pid && l.includes(`(${pid.padStart(5)})`)) || l.includes(PAKET));
   return {
-    cokme: c.includes(PAKET) ? c.slice(0, 3000) : "",
+    cokme: bizimki(c),
     anr: g.split("\n").filter((l) => l.includes(`ANR in ${PAKET}`)).join("\n"),
     // R8'in sildiği ya da adını değiştirdiği sınıf ve yöntemler bu hatalarla görünür.
     eksik: kendi.filter((l) => /ClassNotFoundException|NoClassDefFoundError|NoSuchMethod|NoSuchField|VerifyError|AbstractMethodError|PluginLoadException|PluginInvocationException|InvalidPluginMethod/.test(l)).slice(0, 8).join("\n"),
@@ -123,7 +131,7 @@ function cokmeler() {
 }
 function cokmeDenetle(ad) {
   const c = cokmeler();
-  sonuc(`${ad}: çökme yok`, !c.cokme && !c.anr, (c.cokme || c.anr).slice(0, 1500));
+  sonuc(`${ad}: çökme yok`, !c.cokme && !c.anr, (c.cokme || c.anr).slice(0, 6000));
   sonuc(`${ad}: eksik sınıf ya da yöntem yok`, !c.eksik, c.eksik);
 }
 const ucak = (acik) => kabuk("cmd", "connectivity", "airplane-mode", acik ? "enable" : "disable");
@@ -229,9 +237,28 @@ if (basla) {
   }
 }
 cokmeDenetle("A, açılış");
-dene(() => kabuk("monkey", "-p", PAKET, "--pct-syskeys", "0", "--pct-majornav", "0", "--throttle", "110", "-s", "7", "-v", "450"));
-await uyu(1500);
-cokmeDenetle("A, 450 rastgele dokunuş");
+/** Rastgele dokunuş: çökerse monkey durur ve çökmeyi kendisi de yazar. */
+async function rastgele(tohum) {
+  dene(() => adb("logcat", "-b", "crash", "-c"));
+  const m = spawnSync("adb", ["shell", "monkey", "-p", PAKET, "--pct-syskeys", "0", "--pct-majornav", "0", "--throttle", "110", "-s", String(tohum), "-v", "450"], { encoding: "utf8", maxBuffer: 64e6, timeout: 180e3 });
+  await uyu(1500);
+  const satir = (m.stdout + m.stderr).split("\n");
+  const c = satir.findIndex((l) => /\/\/ (CRASH|NOT RESPONDING)/.test(l));
+  if (c >= 0) not(`monkey ${tohum}, ${satir.filter((l) => /^:Sending|^\/\/ activityResuming|Allowing start/.test(l)).slice(-3).join(" | ")}\n${satir.slice(c, c + 45).join("\n")}`);
+  cokmeDenetle(`A, 450 rastgele dokunuş (${tohum})`);
+}
+await rastgele(7);
+if (YALNIZ === "dokunus") {
+  for (const tohum of [7, 11, 23, 42]) {
+    dene(() => kabuk("am", "force-stop", PAKET));
+    await uyu(800);
+    ac();
+    await agacta(/^Explore$/, 40);
+    await rastgele(tohum);
+  }
+  kare("dokunus-sonu");
+  bitir();
+}
 dene(() => kabuk("am", "force-stop", PAKET));
 
 // ==================== B) Aynı kod, WebView denetimi açık ====================
