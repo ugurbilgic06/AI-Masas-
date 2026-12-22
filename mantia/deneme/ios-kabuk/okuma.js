@@ -248,7 +248,6 @@
         // Arka plan ve dönüş: rehber bekler, "Continue" ile kaldığı yerden sürer (deneme aygıtının uğultusu konuşma sayılıp
         // rehberi kendiliğinden de çağırabilir).
         const hazirOnce = say("mantia.hazir");
-        const bitmisti = say("mantia.arac:bitti") > 0;
         izler.length = gorunum.length = 0;
         yaz("arka plan");
         // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur.
@@ -256,6 +255,7 @@
         const devam = await bekle(() => dugme(/^Continue$/) || say("mantia.hazir") > hazirOnce, 15);
         sonuc("dönünce rehber bekliyordu", devam, devam?.click ? "Continue görünüyor" : "sesle kendiliğinden döndü");
         const calOnce = calinan;
+        const bitmisti = say("mantia.arac:bitti") > 0; // yavaş makinede kapanış sözü arka plana geçerken de bitebilir
         if (devam?.click) {
           await kare("bekleme");
           dugme(/^Continue$/)?.click();

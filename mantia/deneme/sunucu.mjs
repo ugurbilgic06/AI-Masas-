@@ -505,7 +505,32 @@ try {
   );
   d1("DELETE FROM acilis_sayac");
   d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'acilis:%'");
+
+  // Model yoğunken: geçici ret 2 ve 4 sn sonra yeniden denenir; olmazsa uygulama "yoğun" der ve dakika işlemez.
+  {
+    const red = (q) => fetch(`${MODEL}/red?${q}`);
+    const kadar = async (kosul, ms) => { for (const t = Date.now(); !kosul() && Date.now() - t < ms; ) await bekle(100); return !!kosul(); };
+    const okumaAc = (ad, ek = {}) => canli({ cihaz: `yogun-${ad}-${kok}-0000000000`, tur: "tarot", rehber: "selene", ...ek });
+    const harcanan = (ad) => d1(`SELECT kullanilan_sn FROM cihaz WHERE id = 'yogun-${ad}-${kok}-0000000000'`)[0]?.kullanilan_sn;
+    await red("durum=429&kac=1");
+    const y1 = await okumaAc("bir");
+    kontrol("yoğunluk: bir kez geri çeviren modele yeniden bağlanır", await kadar(() => y1.hazir, 8000) && !y1.durdu, JSON.stringify(y1.durdu));
+    y1.ws.close();
+    await red("durum=429&kac=9");
+    const [y2, y3] = await Promise.all([okumaAc("yeni"), okumaAc("suren", { devam: "1" })]);
+    await kadar(() => y2.durdu && y3.durdu, 12000);
+    kontrol("yoğunluk: yeni okuma 'yogun' koduyla biter", y2.durdu?.kod === "yogun" && /very busy/.test(y2.durdu.neden), JSON.stringify(y2.durdu));
+    kontrol("yoğunluk: süren okumada telefon denemeyi sürdürür", y3.durdu?.kod === "yukari_429", JSON.stringify(y3.durdu));
+    await red("durum=402&kac=1&govde=openrouter_key_limit");
+    const t4 = Date.now();
+    const y4 = await okumaAc("butce");
+    kontrol("yoğunluk: bütçe bitince beklemeden biter", await kadar(() => y4.durdu, 8000) && y4.durdu.kod === "yogun" && Date.now() - t4 < 1900, `${JSON.stringify(y4.durdu)} ${Date.now() - t4} ms`);
+    await red("kac=0");
+    await bekle(500);
+    kontrol("yoğunluk: bağlanamayan okuma dakika harcamaz", harcanan("yeni") === 0 && harcanan("suren") === 0 && harcanan("butce") === 0, `${harcanan("yeni")} ${harcanan("suren")} ${harcanan("butce")}`);
+  }
 } finally {
+  await fetch(MODEL + "/red?kac=0").catch(() => {});
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
   await ayarla({ satis_acik: "0", not_acik: "1", inceleme_kod: "-", acilis_ag: "100", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});

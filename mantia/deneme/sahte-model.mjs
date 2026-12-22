@@ -20,6 +20,7 @@ const gunluk = [];
 let beklemeAcik = true;
 let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
 let portreEksik = 0; // /ayar?portre_eksik=N: sıradaki N portre bir bölümü eksik gelir
+let red = { kac: 0, durum: 429, govde: "" }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -45,6 +46,12 @@ const srv = http.createServer((req, res) => {
     log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
+  }
+  if (req.url.startsWith("/red")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    red = { kac: Number(q.get("kac")) || 0, durum: Number(q.get("durum")) || 429, govde: q.get("govde") || "" };
+    res.writeHead(200);
+    return res.end("ok");
   }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return metinYaz(req, res);
   res.writeHead(404); res.end();
@@ -205,6 +212,11 @@ const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
   if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
+  if (red.kac > 0) {
+    red.kac--;
+    log("red", red.durum, red.govde);
+    return sock.end(`HTTP/1.1 ${red.durum} Red\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(red.govde)}\r\nConnection: close\r\n\r\n${red.govde}`);
+  }
   wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
 });
 let baglantiNo = 0;

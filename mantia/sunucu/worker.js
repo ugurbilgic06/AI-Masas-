@@ -2691,6 +2691,8 @@ export class Oturum extends DurableObject {
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
+    // Dinleyiciler bağlanmadan (izin beklenirken) kapanan telefonun haberi gelmez: durumuna bakılır, yoksa okuma boşa işler.
+    if (sunucu.readyState > 1) return bitir("istemci_kapatti");
 
     // ---- Konuşma izi: bağlantı arka planda yenilenince rehbere giden kısa özet ----
     // Kullanıcının sesi yazıya dökülmez. Rehberin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
@@ -3500,15 +3502,27 @@ export class Oturum extends DurableObject {
       kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
     };
 
-    const ilkUst = await ustAc();
+    let ilkUst = await ustAc();
+    // Yoğunluk geçicidir (OpenRouter'da hesabın eşzamanlı oturum ve dakikadaki yeni bağlantı sınırı, biten okumanın henüz
+    // geri verilmeyen bakiye payı, ağ hatası): 2 ve 4 sn sonra yeniden denenir.
+    const gecici = (r) => !r.durum || r.durum === 429 || r.durum >= 500 || (r.durum === 402 && /in_flight/.test(r.govde || ""));
+    for (const sn of [2, 4]) {
+      if (ilkUst.ws || s.bitti || !gecici(ilkUst)) break;
+      await uyu(sn * 1000);
+      if (!s.bitti) ilkUst = await ustAc();
+    }
     if (s.bitti) {
       try { ilkUst.ws && ilkUst.ws.close(1000, "bitti"); } catch {}
       return;
     }
+    // Dakikalar rehber bağlanınca işlemeye başlar; bağlanamayan okuma hiç dakika saymaz.
+    s.basla = s.sonYazim = Date.now();
     if (!ilkUst.ws) {
       s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
       await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
-      return bitir("yukari_" + ilkUst.durum, "Your guide can't connect right now. Please try again in a moment.");
+      // Süren okumanın yeniden bağlanmasında telefon denemeyi sürdürür; yeni okumada kişiye hemen yoğunluk söylenir.
+      if (o.devam) return bitir("yukari_" + ilkUst.durum, null);
+      return bitir("yogun", "Live readings are very busy right now. Please try again in a few minutes.");
     }
     yukari = ilkUst.ws;
     s.ustBasla = Date.now();
