@@ -1,0 +1,97 @@
+       Android 13 (API 33), WebView 109.0.5414.123
+GEÇTİ  A: paket 1.0.0 (7), hata ayıklama kapalı  versionCode=7 minSdk=26 targetSdk=37
+GEÇTİ  A: reklam kimliği izni yok
+GEÇTİ  A: internetsiz ilk açılış  ilk ekran 4175 ms
+GEÇTİ  A: karşılama ekranı çizildi
+GEÇTİ  A: onay ekranı açıldı, iki kutu var  2 kutu
+GEÇTİ  A: şef seçimi açıldı
+GEÇTİ  A: mutfak profili açıldı
+GEÇTİ  A: ana ekran açıldı
+GEÇTİ  A: internetsiz Keşfet'te kategoriler var  Homestyle cooking 10 recipes
+GEÇTİ  A: internetsiz kategoride tarifler var  New Turkish red lentil soup Smooth, lemony, restaurant-style classic 40 min Appr
+GEÇTİ  A: tarif açıldı
+GEÇTİ  A: ikinci açılış doğrudan ana ekrana geldi
+GEÇTİ  A, ikinci açılış: durum çubuğundaki saat okunuyor  karşıtlık 5.6
+GEÇTİ  A, karanlık mod: durum çubuğundaki saat okunuyor  karşıtlık 18.6
+GEÇTİ  A, karanlık mod: sayfa yerinden oynamadı  1196,2339 → 1196,2339
+GEÇTİ  A, açık mod: durum çubuğundaki saat okunuyor  karşıtlık 5.6
+GEÇTİ  A, açık mod: sayfa yerinden oynamadı  1196,2339 → 1196,2339
+GEÇTİ  A, açılış: çökme yok
+GEÇTİ  A, açılış: eksik sınıf ya da yöntem yok
+GEÇTİ  A, 450 rastgele dokunuş (7): çökme yok
+GEÇTİ  A, 450 rastgele dokunuş (7): eksik sınıf ya da yöntem yok
+GEÇTİ  B: sunucuya ulaşıldı
+GEÇTİ  B: açılış sayacı engelli
+GEÇTİ  B: bütün eklentiler ve yöntemleri yerinde  App, YasSinyali, Ekran, StatusBar, CubukZemini, SystemBars, LocalNotifications, SplashScreen, Clipboard, Haptics, Purchases, CapacitorCookies, WebView, Filesystem, Share, CapacitorHttp
+       App.getInfo: tamam {"name":"Sofrato","id":"com.vardan.sofrato","build":"7","version":"1.0.0"} (2 ms)
+GEÇTİ  B: App.getInfo
+       Haptics.impact: tamam null (2 ms)
+       StatusBar.setBackgroundColor: tamam null (2 ms)
+GEÇTİ  B: titreşim ve durum çubuğu
+       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (5 ms)
+GEÇTİ  B: yaş sinyali yanıt veriyor
+GEÇTİ  B: karşılama ekranı
+GEÇTİ  B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı  com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+GEÇTİ  B: tarayıcıdan uygulamaya dönüldü
+GEÇTİ  B: iki kutu işaretlendi
+GEÇTİ  B: ana ekran açıldı
+GEÇTİ  B: ana ekranda ekran telefonun süresine bırakıldı  26.2 sn, oynayan video önce dongu svelte-o8r3k0 oynuyor 99x99, sonra yok
+GEÇTİ  B: kamera izni yarıda kalınca uygulama çökmedi  com.vardan.sofrato/.MainActivity
+       izin penceresi kapanmıştı, Take photo'ya yeniden dokunuldu
+GEÇTİ  B: kamera izni verilmeyince neden yazıldı  Camera permission required.
+GEÇTİ  B: kamera izni sistem penceresiyle soruldu  Allow Sofrato to take pictures and record video?
+GEÇTİ  B: Take photo telefonun kamerasını açtı  com.android.camera2/com.android.camera.CaptureActivity
+GEÇTİ  B: çekilen fotoğraf uygulamaya geldi  1392x1856
+GEÇTİ  B: galeri seçicisi açıldı  com.google.android.documentsui/com.android.documentsui.picker.PickActivity
+GEÇTİ  B: seçmeden dönülünce uygulama yerinde
+       Filesystem.writeFile: tamam {"uri":"file:///data/user/0/com.vardan.sofrato/cache/sofrato-deneme.jpg"} (800 ms)
+GEÇTİ  B: görsel paylaşım menüsü açıldı ve vazgeçilebildi  android/com.android.internal.app.ChooserActivity hata Share canceled
+       Clipboard.write: tamam null (7 ms)
+       Clipboard.read: tamam {"value":"https://www.youtube.com/watch?v=deneme","type":"text/plain"} (8 ms)
+GEÇTİ  B: panodaki bağlantı okunuyor
+GEÇTİ  B: bildirim izni sistem penceresiyle soruldu  Allow Sofrato to send you notifications?
+       bildirim izni: {"display":"granted"}
+       LocalNotifications.schedule: tamam {"notifications":[{"id":4999}]} (189 ms)
+GEÇTİ  B: zamanlayıcı bildirimi telefona düştü
+GEÇTİ  B: geri tuşu ana ekrana döndü
+GEÇTİ  B: tarif açıldı, fotoğrafı geldi
+GEÇTİ  B: tarif okunurken ekran açık tutuluyor
+       ekranda bulunamadı: /permission_allow_foreground_only_button|permission_allow_button/; görünenler: Sofrato | Unable to play media. | Step 1 of 6 | Flip camera | Finish cooking | Live chef | Get your counter ready | Serves 2 | Lighting is good | Say something | 0, Microphone volume | Keep your pot and hands in view | Prop your phone up so it can see the pot | Call the chef
+GEÇTİ  B: mikrofon izni sistem penceresiyle soruldu  Allow Sofrato to record audio?
+GEÇTİ  B: kamera görüntüsü açık
+GEÇTİ  B, masa kontrolü: ekran açık tutuluyor
+GEÇTİ  B: canlı şef bağlandı  1 /6 59:59 Ada is looking 400 °F Preheat the oven Chef is showing Preheat the oven Chef's note Preheat oven to 400°F │ Line baking sheet Listening Look closely 
+GEÇTİ  B: şefin sesi geldi ve hoparlöre verildi  14 parça
+GEÇTİ  B, canlı pişirme: durum çubuğundaki saat okunuyor  karşıtlık 21.0
+       canlı ekran: 1 /6 59:49 Ada Take a look at the screen; we're kicking things off by heating your oven to four hundred degrees and lining your tray with parchment Ada is speaking 400 °F Preheat the oven Chef is showing Preheat the oven Chef's note Preheat oven to 400°F │ Lin
+GEÇTİ  B: internet yokken pişirme ekranı açık kaldı  Reconnecting
+GEÇTİ  B: internet dönünce şef kendiliğinden bağlandı  ağ 4.0 sn, şef 14.7 sn
+GEÇTİ  B: dönen şef ilk sözü söyledi
+GEÇTİ  B: 10 saniye çıkıp dönünce şef kendiliğinden sürdü
+GEÇTİ  B: 55 saniye çıkıp dönünce pişirme duraklatılmış, şef kendiliğinden bağlanmadı  Paused · 1:05 PM Cooking paused. 1 min 0/6 steps I paused cooking since you left the app. When you return, the chef will pick up right where you left off. Up ne
+GEÇTİ  B: duraklatılınca kamera ve mikrofon kapandı
+GEÇTİ  B: tek dokunuşla şef kaldığı yerden sürdü
+GEÇTİ  B, canlı pişirme: ekran açık tutuluyor
+GEÇTİ  B: canlı pişirme kapandı, özet ekranı geldi
+GEÇTİ  B: pişirme bitince ekran telefonun süresine bırakıldı  0.6 sn
+       iletiler: {"ac:":8,"al:sofrato.hazir":4,"gon:kare":20,"gon:ses":191,"al:response.created":6,"al:sofrato.iz":4,"al:sofrato.arac":2,"al:response.done":4,"gon:ping":6,"al:sofrato.altyazi":29,"al:response.output_audio.delta":114,"al:sofrato.nabiz":5,"kapandi:1006":5,"gon:bitir":3,"kapandi:1005":3}
+       Purchases.configure: tamam null (47 ms)
+       Purchases.getOfferings: hata 11 There was a credentials issue. Check the underlying error for more details. (144 ms)
+       Purchases.getCustomerInfo: hata 11 There was a credentials issue. Check the underlying error for more details. (99 ms)
+GEÇTİ  B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor
+       takvim adı eksik diller: yok
+GEÇTİ  B: takvim adı eksik dillerin hepsi uygulamada karşılanıyor
+GEÇTİ  B: geri tuşu özetten ana ekrana döndü
+GEÇTİ  B: geri tuşu ana ekranda uygulamayı küçülttü, kapatmadı
+GEÇTİ  B: geri dönünce kaldığı yerde
+GEÇTİ  B: Azerbaycancada gün ve ay adları doğru  Bazar ertəsi 21 dek | Çərşənbə axşamı 22 dek | Çərşənbə 23 dek | Cümə axşamı 24 dek | Cümə 25 dek | Şənbə 26 dek | Bazar 27 dek
+GEÇTİ  B: yemek ararken arama kutusu ve sonuç klavyenin üstünde  klavye açık, sayfa 839, {"kutu":[187,241],"sonuc":[241,319],"gorunen":527,"ust":0}
+GEÇTİ  B: Ara tuşu klavyeyi kapattı
+GEÇTİ  B: Dolap'ta klavyenin "bitti" tuşu tomato malzemesini ekledi  ilk malzeme; tuş: keydown Enter yazım sürüyor
+GEÇTİ  B: Dolap'ta klavyenin "bitti" tuşu onion malzemesini ekledi  ikinci malzeme; tuş: keydown Enter yazım sürüyor
+GEÇTİ  B: Keşfet'te klavyenin "ara" tuşu klavyeyi kapattı  tuş: keydown Enter yazım sürüyor | compositionend
+GEÇTİ  B: sayfada hata yok
+GEÇTİ  B: çökme yok
+GEÇTİ  B: eksik sınıf ya da yöntem yok
+
+bütün denetimler geçti

@@ -1,0 +1,899 @@
+12-22 13:04:40.508 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:40.523 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:40.538 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:40.673 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:40.988 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:40.992 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.049 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.353 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.356 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.413 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.417 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.424 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.562 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.566 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.569 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.573 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): Update for unknown DeviceConfig package com.google.android.gms.phenotype [CONTEXT service_id=204 ]
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): bwix: No package exists for config package: com.google.android.gms.phenotype
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-22 13:04:41.587 W/PhenotypeConfigurationU( 8373): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 13:04:41.628 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.680 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:41.995 W/libc    ( 2793): Access denied finding property "persist.adb.tls_server.enable"
+12-22 13:04:41.995 W/libc    ( 2793): Access denied finding property "service.adb.tls.port"
+12-22 13:04:41.963 W/binder:2793_2( 2793): type=1400 audit(0.0:330): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=269 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 13:04:41.991 W/binder:2793_2( 2793): type=1400 audit(0.0:331): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=61 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 13:04:42.068 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:42.103 W/GmsUrlRequestImpl( 8373): Content-Type header is overwritten.
+12-22 13:04:42.210 W/GLSUser ( 8373): [AppCertManager] Exception while requesting key: 
+12-22 13:04:42.210 W/GLSUser ( 8373): java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 13:04:42.210 W/GLSUser ( 8373): Caused by: avvw: Parse Proto Exception.
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	... 6 more
+12-22 13:04:42.210 W/GLSUser ( 8373): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-22 13:04:42.210 W/GLSUser ( 8373): 	... 9 more
+12-22 13:04:42.999 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:43.118 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:43.613 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:43.697 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:43.703 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:43.707 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:44.321 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:44.514 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:45.009 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:45.235 W/resolv  (  283): SSL_connect write error 0, mark 0xf0067: Try again
+12-22 13:04:45.235 W/resolv  (  283): TLS Handshake failed
+12-22 13:04:45.235 W/resolv  (  283): query failed
+12-22 13:04:45.235 W/resolv  (  283): validateDnsTlsServer returned 0 for 10.0.2.3
+12-22 13:04:45.235 W/resolv  (  283): Validation failed
+12-22 13:04:45.545 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:45.807 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:45.891 W/AppSearchIcing(  484): icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-22 13:04:45.997 W/Looper  (  484): Slow dispatch took 101ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@23a69cc m=0
+12-22 13:04:46.023 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.040 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.081 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.091 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.148 W/A       ( 1775): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-22 13:04:46.173 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.344 W/ActivityTaskManager(  484): Activity top resumed state loss timeout for ActivityRecord{31e727b u0 com.vardan.sofrato/.MainActivity} t11}
+12-22 13:04:46.354 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.361 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.369 W/ContentCaptureService( 1607): handleSendEvents() received empty list of events
+12-22 13:04:46.371 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.375 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.416 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.437 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.451 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.455 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.461 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.466 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.467 W/Looper  (  484): Slow delivery took 285ms android.fg h=android.os.Handler c=com.android.server.power.hint.HintManagerService$UidObserver$$ExternalSyntheticLambda1@b45fd82 m=0
+12-22 13:04:46.471 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.475 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.508 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.565 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.569 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.585 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.594 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.628 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.704 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.729 W/earchbox:search( 1775): Long monitor contention with owner GoogleApiHandler (2115) at boolean com.google.android.gms.common.internal.aj.b(com.google.android.gms.common.internal.af, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(PG:13) waiters=0 in void com.google.android.gms.common.internal.ah.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 266ms
+12-22 13:04:46.737 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:04:46.741 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:04:46.741 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:04:46.810 W/system_server(  484): Long monitor contention with owner android.anim (512) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=0 in void com.android.server.wm.ActivityTaskSupervisor$ActivityTaskSupervisorHandler.handleMessage(android.os.Message) for 159ms
+12-22 13:04:46.842 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.897 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.907 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:46.916 W/Looper  (  484): Drained
+12-22 13:04:47.226 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.280 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.285 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.289 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.296 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.301 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.307 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.314 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.320 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.325 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.353 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.357 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.360 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.361 W/SystemServiceRegistry( 8373): No service published for: persistent_data_block
+12-22 13:04:47.363 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.444 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.601 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.651 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.668 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.672 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.800 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.806 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.809 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.812 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.816 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.850 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.880 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.918 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.943 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.947 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.947 W/AudioFlinger(  323): RecordThread: buffer overflow
+12-22 13:04:47.951 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.957 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.963 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.968 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.972 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.978 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:47.993 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.010 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.026 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.038 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.053 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.058 W/A       ( 1775): GetSuggestions failed
+12-22 13:04:48.058 W/A       ( 1775): com.google.common.util.concurrent.dv: Timed out: h@5433d13[status=PENDING, setFuture=[h@9eefb50[status=PENDING, setFuture=[h@b339149[status=PENDING, info=[inputFuture=[h@2af4a4e[status=PENDING, info=[inputFuture=[kotlinx.coroutines.d.b@39a976f[status=PENDING, delegate=[SettableFuture@1d07c7c[status=PENDING]]]], function=[propagating=[com.google.android.apps.search.googleapp.search.suggest.sources.a.aj@f9af905]]]]], function=[propagating=[com.google.android.apps.search.googleapp.search.suggest.sources.a.be@bb9bd5a]]]]]]]]
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): Unable to get suggestions from AGA
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): io.grpc.StatusRuntimeException: UNKNOWN
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at k2.c.o(Unknown Source:72)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at io.grpc.internal.l.b(Unknown Source:32)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at io.grpc.internal.l.a(Unknown Source:14)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at io.grpc.internal.x.run(Unknown Source:6)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at io.grpc.internal.H1.run(Unknown Source:16)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-22 13:04:48.059 E/OneSearchSuggestProvider( 1027): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 13:04:48.069 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.122 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.128 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.201 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.207 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.210 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.223 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.243 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.342 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.353 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.386 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636c0d0
+12-22 13:04:48.415 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:04:48.528 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:04:48.534 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:04:58.680 W/Settings( 1434): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 13:04:58.691 W/Settings( 1434): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 13:05:05.362 W/ZappDownloader( 8410): No successful module downloads for requested features [vision.ocr].
+12-22 13:05:05.365 W/ChimeraConfigService( 8410): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-22 13:05:05.366 W/Vision  ( 8410): Request for optional module download of ocr failed. Request again.
+12-22 13:05:05.366 W/Vision  ( 8410): Would have logged:
+12-22 13:05:05.366 W/Vision  ( 8410): # dsae@37884fe7
+12-22 13:05:10.538 W/BatteryExternalStatsWorker(  484): error reading Bluetooth stats: 11
+12-22 13:05:20.569 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-22 13:05:31.816 W/CarrierServices( 3108): [40] fzg.a: (Sim): process intent: android.intent.action.SIM_STATE_CHANGED
+12-22 13:05:33.485 E/android.hardware.audio@7.1-impl.ranchu(  292): device/generic/goldfish/audio/stream_in.cpp:updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-22 13:05:33.487 E/AppOps  (  484): Operation not started: uid=10174 pkg=com.vardan.sofrato(null) op=RECORD_AUDIO
+12-22 13:05:39.620 W/OnBackInvokedCallback( 5881): OnBackInvokedCallback is not enabled for the application.
+12-22 13:05:39.620 W/OnBackInvokedCallback( 5881): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-22 13:05:39.679 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163686b0
+12-22 13:05:39.845 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b0b0
+12-22 13:05:39.846 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b0b0
+12-22 13:05:39.846 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:40.069 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16369610
+12-22 13:05:40.069 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16369610
+12-22 13:05:40.069 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163671b0
+12-22 13:05:40.069 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163683b0
+12-22 13:05:40.070 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16369610
+12-22 13:05:40.070 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16369610
+12-22 13:05:40.070 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163683b0
+12-22 13:05:40.070 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163671b0
+12-22 13:05:40.258 W/ziparchive(  484): Unable to open '/data/app/~~b_9UCBeaPLqK1hfBe1_9NA==/com.vardan.sofrato-ZlpSKDnihsvBBXnJzvTjEg==/base.dm': No such file or directory
+12-22 13:05:40.433 W/InputManager-JNI(  484): Input channel object '3554139 SnapshotStartingWindow for taskId=11 (client)' was disposed without first being removed with the input manager!
+12-22 13:05:40.576 W/SearchServiceCore( 1775): Abort, client detached.
+12-22 13:05:40.885 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636ac30
+12-22 13:05:41.078 W/BugleRcsEngine( 3229): [92] bgvu.a: (Sim): process intent: android.intent.action.SIM_STATE_CHANGED
+12-22 13:05:45.466 W/ProcessState(10721): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:05:46.004 W/AudioFlinger(  323): createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-22 13:05:46.145 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:46.146 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:46.146 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:46.146 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:46.157 W/ColorUtils( 5881): expected specified color aspects (2:0:0:0)
+12-22 13:05:46.278 W/Codec2Client( 5881): query -- param skipped: index = 1107298332.
+12-22 13:05:46.278 W/CCodec  ( 5881): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-22 13:05:46.282 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:05:46.282 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:05:46.282 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:05:46.282 W/Codec2Client( 5881): query -- param skipped: index = 2684356609.
+12-22 13:05:46.370 W/ResourceManagerService(  432): Ignoring request to add new resource entry with value <= 0
+12-22 13:05:46.389 W/EmulatedRequestState(  296): InitializeControlDefaults: No available post RAW boost! Setting default!
+12-22 13:05:46.390 W/EmulatedRequestState(  296): InitializeControlDefaults: No available post RAW boost! Setting default!
+12-22 13:05:46.390 W/EmulatedRequestState(  296): InitializeControlDefaults: No available post RAW boost! Setting default!
+12-22 13:05:46.392 E/EmulatedRequestProcessor(  296): onEvent: unexpected event received type: 33
+12-22 13:05:46.392 E/EmulatedRequestProcessor(  296): onEvent: unexpected event received type: 33
+12-22 13:05:46.392 E/EmulatedRequestProcessor(  296): onEvent: unexpected event received type: 33
+12-22 13:05:46.392 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:05:46.392 E/GoldfishH264Helper(  307): error in decodeHeader: 0x200
+12-22 13:05:46.393 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:05:46.393 E/GoldfishH264Helper(  307): error in decodeHeader: 0x882
+12-22 13:05:46.393 E/GoldfishH264Helper(  307): could not decode w/h
+12-22 13:05:46.499 E/SELinux (  126): avc:  denied  { find } for interface=android.hardware.thermal::IThermal sid=u:r:hal_camera_default:s0 pid=296 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_hwservice:s0 tclass=hwservice_manager permissive=0
+12-22 13:05:46.551 E/GCH_AidlCameraDeviceSession(  296): Initialize: Getting thermal failed.
+12-22 13:05:46.551 E/GCH_AidlCameraDeviceSession(  296): RegisterThermalChangedCallback: thermal was not initialized.
+12-22 13:05:46.551 W/GCH_CameraDeviceSession(  296): SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-22 13:05:46.554 W/AudioFlinger(  323): createRecordTrack_l(): mismatch between requested flags (00000005) and input flags (00000001)
+12-22 13:05:46.559 E/cr_VideoCapture( 5881): CameraDevice.StateCallback onOpened
+12-22 13:05:46.563 E/GCH_ZslSnapshotCaptureSession(  296): IsStreamConfigurationSupported: Software denoised not enabled
+12-22 13:05:46.661 E/android.hardware.audio@7.1-impl.ranchu(  292): device/generic/goldfish/audio/stream_in.cpp:updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-22 13:05:46.664 E/android.hardware.audio@7.1-impl.ranchu(  292): device/generic/goldfish/audio/stream_in.cpp:setMicrophoneDirection:428 failure: Result::NOT_SUPPORTED
+12-22 13:05:46.664 E/android.hardware.audio@7.1-impl.ranchu(  292): device/generic/goldfish/audio/stream_in.cpp:setMicrophoneFieldDimension:433 failure: Result::NOT_SUPPORTED
+12-22 13:05:46.669 W/system_server(  484): Long monitor contention with owner AudioDeviceBroker (718) at void com.android.server.audio.AudioDeviceBroker$BrokerHandler.handleMessage(android.os.Message)(AudioDeviceBroker.java:1508) waiters=0 in int com.android.server.audio.AudioService.getMode() for 196ms
+12-22 13:05:46.671 E/chromium( 5881): [ERROR:web_contents_delegate.cc(239)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-22 13:05:46.727 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:46.861 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:46.868 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636caf0
+12-22 13:05:46.887 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:46.968 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.133 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.267 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.294 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.297 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.300 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.304 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.341 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.365 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.371 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.446 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.461 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.476 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.495 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.513 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.600 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.604 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.657 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.762 W/AudioFlinger(  323): createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-22 13:05:47.776 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.804 W/AudioManager( 5881): Use of stream types is deprecated for operations other than volume control
+12-22 13:05:47.804 W/AudioManager( 5881): See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-22 13:05:47.893 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:47.912 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.027 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.032 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.036 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.047 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:05:48.071 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:05:48.127 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.396 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.406 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:48.571 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:49.110 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:49.472 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:49.472 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:49.652 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:49.702 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:49.702 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:49.915 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:50.219 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:50.347 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:50.356 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:50.359 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163670f0
+12-22 13:05:50.359 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:05:50.443 W/A       ( 1775): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-22 13:05:50.826 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:50.907 E/android.hardware.power.stats@1.0-service-mock(  310): Failed to getEnergyData
+12-22 13:05:51.496 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:51.514 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:51.526 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:52.197 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:52.351 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:52.552 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:53.065 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:53.369 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.464 W/ColorUtils( 5881): expected specified color aspects (2:0:0:0)
+12-22 13:05:54.474 W/Codec2Client( 5881): query -- param skipped: index = 1107298332.
+12-22 13:05:54.474 W/CCodec  ( 5881): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-22 13:05:54.475 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:05:54.475 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:05:54.475 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:05:54.475 W/Codec2Client( 5881): query -- param skipped: index = 2684356609.
+12-22 13:05:54.560 W/ResourceManagerService(  432): Ignoring request to add new resource entry with value <= 0
+12-22 13:05:54.585 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:05:54.585 E/GoldfishH264Helper(  307): error in decodeHeader: 0x200
+12-22 13:05:54.602 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:05:54.602 E/GoldfishH264Helper(  307): error in decodeHeader: 0x882
+12-22 13:05:54.602 E/GoldfishH264Helper(  307): could not decode w/h
+12-22 13:05:54.773 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.784 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.851 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.915 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.919 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:54.946 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.164 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.172 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.277 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.351 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.357 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.360 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.366 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.454 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.591 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.646 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.649 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.657 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.666 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.870 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.873 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.877 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.881 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.887 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:55.894 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.536 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.624 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.628 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.631 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.680 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.733 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.740 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.743 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.747 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.750 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.905 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:56.912 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:57.318 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:57.557 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:58.615 W/ProcessState(10775): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:05:58.679 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:58.799 W/Settings( 1434): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 13:05:59.892 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:59.895 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:05:59.913 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:00.315 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:00.315 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:00.315 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:00.442 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:00.555 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:00.661 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:00.676 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:01.098 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:01.487 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:01.654 W/BugleDataModel( 3229): SelfParticipantsData: Failed to update self participants' subscription info. updateCount: 0
+12-22 13:06:01.674 W/BugleDataModel( 3229): SelfParticipantsData: Failed to update self participants' subscription info. updateCount: 0
+12-22 13:06:02.116 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:02.236 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:02.957 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:03.751 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:03.796 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.501 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.508 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.511 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.516 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.914 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.925 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.928 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:04.931 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:04.931 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:04.931 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:04.946 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:05.382 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:06.436 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:06.812 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:07.306 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:07.846 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:08.795 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:09.170 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:09.170 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:09.170 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:09.391 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:09.455 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:09.985 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:09.985 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:10.418 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:10.418 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:10.453 W/ProcessState(10790): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:10.591 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:10.741 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:11.299 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:11.853 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:12.024 W/android.hardware.audio@7.1-impl.ranchu(  292): TinyalsaSource::read:143 pcm_read was late delivering frames, inserting 15000 us of silence
+12-22 13:06:12.046 E/android.hardware.audio@7.1-impl.ranchu(  292): device/generic/goldfish/audio/stream_in.cpp:updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-22 13:06:12.163 W/chromium( 5881): [WARNING:sync_reader.cc(170)] ASR: No room in socket buffer.: Broken pipe (32)
+12-22 13:06:12.209 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:06:12.228 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:06:12.452 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:12.452 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:12.551 W/.vardan.sofrato( 5881): Long monitor contention with owner VideoCaptureCamera2_CameraThread (10741) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1436) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onResultReceived(android.hardware.camera2.impl.CameraMetadataNative, android.hardware.camera2.impl.CaptureResultExtras, android.hardware.camera2.impl.PhysicalCaptureResultInfo[]) for 383ms
+12-22 13:06:13.368 W/ProcessState(10809): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:14.331 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.332 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.333 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:14.333 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@3ba1204
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:14.333 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:14.334 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.369 E/Backup  ( 8410): [BackupAccountManagerService] Security Exception in getBackupAccount
+12-22 13:06:14.369 E/Backup  ( 8410): java.lang.SecurityException: GoogleCertificatesRslt: not allowed: pkg=com.vardan.sofrato, sha256=[90918f806a104030c3ebacede782c9d888befa24d506881d94c38ba9c890d274], atk=true, ver=231818047.true (go/gsrlt)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at aamy.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at aand.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at vlo.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at vip.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at vir.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at vir.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at pgh.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at com.google.android.gms.auth.blockstore.service.BlockstoreApiChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at com.google.android.gms.auth.blockstore.service.BlockstoreApiChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at avsp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at avtn.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at avtq.ge(:com.google.android.gms@231818047@23.18.18 (190800-535401451):77)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at abok.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at android.os.Binder.transact(Binder.java:1164)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at aoey.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at android.os.Binder.transact(Binder.java:1164)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at aumo.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-22 13:06:14.369 E/Backup  ( 8410): 	at android.os.Binder.execTransact(Binder.java:1244)
+12-22 13:06:14.392 W/System  ( 5881): A resource failed to call Surface.release. 
+12-22 13:06:14.440 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/config/app
+12-22 13:06:14.443 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.443 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.448 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/subscribers/deneme-ci/offerings
+12-22 13:06:14.448 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.448 E/[Purchases] - ERROR( 5881): 🤖‼️ Error fetching offerings - PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.448 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.449 E/[Purchases] - ERROR( 5881): 🤖‼️ Error fetching offerings - PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.454 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:14.454 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@eab89d7
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:14.454 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:14.457 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.457 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.502 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/subscribers/deneme-ci
+12-22 13:06:14.502 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.502 E/[Purchases] - ERROR( 5881): Error fetching customer data: PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.').
+12-22 13:06:14.503 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:14.503 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@d8180e2
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:14.503 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:14.503 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.503 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:14.551 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/subscribers/deneme-ci
+12-22 13:06:14.552 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:14.552 E/[Purchases] - ERROR( 5881): Error fetching customer data: PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.').
+12-22 13:06:14.827 W/ColorUtils( 5881): expected specified color aspects (2:0:0:0)
+12-22 13:06:14.834 W/Codec2Client( 5881): query -- param skipped: index = 1107298332.
+12-22 13:06:14.834 W/CCodec  ( 5881): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-22 13:06:14.840 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:14.841 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:14.841 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:14.841 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:14.841 W/Codec2Client( 5881): query -- param skipped: index = 2684356609.
+12-22 13:06:14.846 W/ResourceManagerService(  432): Ignoring request to add new resource entry with value <= 0
+12-22 13:06:14.854 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:14.854 E/GoldfishH264Helper(  307): error in decodeHeader: 0x200
+12-22 13:06:14.885 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:14.885 E/GoldfishH264Helper(  307): error in decodeHeader: 0x882
+12-22 13:06:14.885 E/GoldfishH264Helper(  307): could not decode w/h
+12-22 13:06:15.591 W/ZappDownloader( 8410): No successful module downloads for requested features [vision.ocr].
+12-22 13:06:15.604 W/ChimeraConfigService( 8410): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-22 13:06:15.609 W/Vision  ( 8410): Request for optional module download of ocr failed. Request again.
+12-22 13:06:15.609 W/Vision  ( 8410): Would have logged:
+12-22 13:06:15.609 W/Vision  ( 8410): # dsae@37884fe7
+12-22 13:06:15.721 W/TapAndPay( 8373): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-22 13:06:15.721 W/TapAndPay( 8373): java.lang.NullPointerException: NfcAdapter is null
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:154)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 13:06:15.721 W/TapAndPay( 8373): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 13:06:15.781 W/ProcessState(10866): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:16.235 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:16.377 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:16.378 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:16.526 W/AppSearchIcing(  484): icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-22 13:06:17.009 W/A       ( 1775): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): Invalid input from icing corpus JSON flag.
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at dagger.a.e.b(PG:1)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 13:06:17.291 W/CorpusConfigHelper( 1775): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 13:06:17.325 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:06:17.387 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16365dd0
+12-22 13:06:17.471 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:06:17.636 W/SystemServiceRegistry( 8373): No service published for: persistent_data_block
+12-22 13:06:18.165 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:18.165 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@90c96c7
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:18.165 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:18.168 W/OnBackInvokedCallback( 5881): OnBackInvokedCallback is not enabled for the application.
+12-22 13:06:18.168 W/OnBackInvokedCallback( 5881): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-22 13:06:18.219 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:18.219 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@929fe8c
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:18.219 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:18.320 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/subscribers/deneme-ci/offerings
+12-22 13:06:18.340 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:18.340 E/[Purchases] - ERROR( 5881): 🤖‼️ Error fetching offerings - PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:18.340 W/BillingClient( 5881): There was an exception while unbinding service!
+12-22 13:06:18.340 W/BillingClient( 5881): java.lang.IllegalArgumentException: Service not registered: l82@5cdb5ea
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1991)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2076)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:889)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at pe.M(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:13)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at pe.L(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:73)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at pe.j(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:2)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at of.run(r8-map-id-cf59b16380421c2b85524d25d4dca83fb720e2277fd5b1c668f43de1c53aec2a:622)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:18.340 W/BillingClient( 5881): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 13:06:18.453 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.469 W/ziparchive(  484): Unable to open '/data/app/~~b_9UCBeaPLqK1hfBe1_9NA==/com.vardan.sofrato-ZlpSKDnihsvBBXnJzvTjEg==/base.dm': No such file or directory
+12-22 13:06:18.474 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.474 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.480 E/[Purchases] - ERROR( 5881): Error connecting to billing client to display in-app messages: PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.481 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.481 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=PurchaseNotAllowedError, underlyingErrorMessage=Billing is not available in this device. DebugMessage: Billing service unavailable on device.. ErrorCode: BILLING_UNAVAILABLE. SubResponseCode: NO_APPLICABLE_SUB_RESPONSE_CODE., message='The device or user is not allowed to make the purchase.')
+12-22 13:06:18.541 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/subscribers/deneme-ci
+12-22 13:06:18.542 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:18.542 E/[Purchases] - ERROR( 5881): Error fetching customer data: PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.').
+12-22 13:06:18.651 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16365d10
+12-22 13:06:18.655 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368410
+12-22 13:06:18.655 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16365d10
+12-22 13:06:18.655 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16365d10
+12-22 13:06:18.655 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16365d10
+12-22 13:06:18.804 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.804 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c16368050
+12-22 13:06:18.805 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636b050
+12-22 13:06:18.873 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636a330
+12-22 13:06:18.873 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636a1b0
+12-22 13:06:18.873 W/TransactionTracing(  326): Could not find layer handle 0x7d6c1636a1b0
+12-22 13:06:18.887 W/SearchServiceCore( 1775): Abort, client detached.
+12-22 13:06:19.151 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:20.570 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-22 13:06:20.556 W/ProcessState(10898): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:21.465 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:22.382 W/ColorUtils( 5881): expected specified color aspects (2:0:0:0)
+12-22 13:06:22.389 W/Codec2Client( 5881): query -- param skipped: index = 1107298332.
+12-22 13:06:22.389 W/CCodec  ( 5881): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-22 13:06:22.393 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:22.393 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:22.393 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:22.393 W/Codec2Client( 5881): query -- param skipped: index = 2684356609.
+12-22 13:06:22.415 W/ResourceManagerService(  432): Ignoring request to add new resource entry with value <= 0
+12-22 13:06:22.421 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:22.421 E/GoldfishH264Helper(  307): error in decodeHeader: 0x200
+12-22 13:06:22.423 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:22.423 E/GoldfishH264Helper(  307): error in decodeHeader: 0x882
+12-22 13:06:22.423 E/GoldfishH264Helper(  307): could not decode w/h
+12-22 13:06:23.734 W/[Purchases] - WARN( 5881): ⚠️ Unable to start a network connection due to a network configuration issue: https://api.revenuecat.com/v1/product_entitlement_mapping
+12-22 13:06:23.739 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:23.740 E/[Purchases] - ERROR( 5881): Error updating product entitlement mappings. Error: PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.').
+12-22 13:06:23.740 E/[Purchases] - ERROR( 5881): 🤖‼️ PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.')
+12-22 13:06:23.740 E/[Purchases] - ERROR( 5881): Error updating product entitlement mappings. Error: PurchasesError(code=InvalidCredentialsError, underlyingErrorMessage=Invalid API Key., message='There was a credentials issue. Check the underlying error for more details.').
+12-22 13:06:24.059 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:06:24.097 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:06:25.126 W/ProcessState(10917): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:26.161 W/TimedProcessReaper( 1434): Memory state is: 400
+12-22 13:06:26.161 W/TimedProcessReaper( 1434): Killing process to refresh configuration
+12-22 13:06:27.032 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:27.034 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:27.061 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module erj is not available
+12-22 13:06:27.083 W/MetricsManager( 1485): MetricsManager.addProcessorImpl():614 Processor dzr@660135a already exists.
+12-22 13:06:27.271 W/FDL     ( 1485): FDL logging failed. Add a dependency for Firebase Analytics to your app to enable logging of Dynamic Link events.
+12-22 13:06:27.354 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:27.379 E/native  ( 1485): E0000 00:00:1797944787.378812    2103 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+12-22 13:06:27.379 E/native  ( 1485): E0000 00:00:1797944787.379883    2103 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list: No such file or directory [2]
+12-22 13:06:27.379 E/native  ( 1485): E0000 00:00:1797944787.379915    2103 android-decoder-jni.cc:476] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+12-22 13:06:27.379 W/Delight5Decoder( 1485): Delight5DecoderWrapper.loadLanguageModel():697 Failed to load dynamic LM 7.en
+12-22 13:06:27.381 W/native  ( 1485): W0000 00:00:1797944787.381200    2103 dynamic-lm.cc:768] Cannot load dynamic lm from /data/user/0/com.google.android.inputmethod.latin/files/personal/userhistory/UserHistory.en_US.dict, openBuffer failed.
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[4]
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[4]
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[8]
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[4]
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[8]
+12-22 13:06:27.442 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[4]
+12-22 13:06:27.533 W/ServiceManager(  326): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10134 pid=0
+12-22 13:06:27.533 W/ServiceManager(  326): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10134 pid=1485
+12-22 13:06:27.533 W/ServiceManager(  326): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10134 pid=0
+12-22 13:06:27.533 W/ServiceManager(  326): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10134 pid=0
+12-22 13:06:27.533 W/ServiceManager(  326): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10134 pid=1485
+12-22 13:06:27.638 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:27.642 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:27.643 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setUseSessionTickets(Z)V (max-target-q, reflection, denied)
+12-22 13:06:27.644 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:27.644 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:27.644 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setHostname(Ljava/lang/String;)V (max-target-q, reflection, denied)
+12-22 13:06:27.644 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setAlpnProtocols([B)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:27.645 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setAlpnProtocols([B)V (max-target-q, reflection, denied)
+12-22 13:06:27.705 W/OpenGLRenderer( 1485): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-22 13:06:27.722 W/Gralloc4( 1485): allocator 4.x is not supported
+12-22 13:06:27.816 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-22 13:06:27.853 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-22 13:06:27.910 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-22 13:06:27.928 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-22 13:06:27.928 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-22 13:06:27.928 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[8]
+12-22 13:06:27.928 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[8]
+12-22 13:06:27.928 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[12]
+12-22 13:06:27.967 W/OpenGLRenderer( 1485): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-22 13:06:28.145 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->getAlpnSelectedProtocol()[B (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:28.146 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->getAlpnSelectedProtocol()[B (max-target-q, reflection, denied)
+12-22 13:06:28.850 W/JobInfoUtil( 1485): JobInfoUtil.setJobInfo():56 The max execution delay will be ignored for periodic task: daily_ping_task
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setUseSessionTickets(Z)V (max-target-q, reflection, denied)
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:29.609 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setHostname(Ljava/lang/String;)V (max-target-q, reflection, denied)
+12-22 13:06:29.610 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setAlpnProtocols([B)V (max-target-q,core-platform-api, reflection, denied)
+12-22 13:06:29.610 W/putmethod.latin( 1485): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setAlpnProtocols([B)V (max-target-q, reflection, denied)
+12-22 13:06:29.610 W/putmethod.latin( 1485): Reached maximum number of hidden api access warnings.
+12-22 13:06:29.901 W/InputConnectionWrapper( 1485): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 160 ms
+12-22 13:06:30.340 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): InputConnectionWrapper.waitForInputConnectionFutureInternal():1530 Failed to get the input connection call's result.
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 126867 nanoseconds delay) for muo@ac5e793[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], huw@18493d0]]]
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at mrp.get(PG:46)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvf.h(PG:1)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvf.w(PG:5)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at pgk.n(PG:6)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvo.z(PG:1)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvo.m(PG:1)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvo.p(PG:5)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at hvf.b(PG:14)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at dfg.onUpdateSelection(PG:5)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.inputmethodservice.InputMethodService$InputMethodSessionImpl.updateSelection(InputMethodService.java:1185)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.inputmethodservice.IInputMethodSessionWrapper.executeMessage(IInputMethodSessionWrapper.java:107)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.os.Looper.loop(Looper.java:288)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at java.lang.reflect.Method.invoke(Native Method)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-22 13:06:30.421 E/InputConnectionWrapper( 1485): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-22 13:06:30.421 W/InputConnectionWrapper( 1485): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 509 ms
+12-22 13:06:30.581 W/InputConnectionWrapper( 1485): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_TEXT_BEFORE_CURSOR took 154 ms
+12-22 13:06:30.657 W/JobScheduler(  484): Job didn't exist in JobStore: c59a5c3 #u0a134/8 com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+12-22 13:06:30.660 W/InputContextProxyV4( 1485): InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 5<6, inputStateId=4, lastInputStateId=5
+12-22 13:06:31.226 W/ProcessState(10994): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:31.537 W/LatinCommonCountersMetricsProcessor( 1485): LatinCommonCountersMetricsProcessor.processSuperpacksForegroundDownload():1082 processSuperpacksForegroundDownload(): undesired kc_tflite_model
+12-22 13:06:31.581 W/TooltipLifecycleManager( 1485): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-22 13:06:31.585 E/native  ( 1485): E0000 00:00:1797944791.585069    1485 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+12-22 13:06:31.591 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module jjj is not available
+12-22 13:06:31.665 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:31.854 W/Looper  (  768): Slow delivery took 61ms wmshell.main h=android.os.Handler c=com.android.wm.shell.ShellTaskOrganizer$$ExternalSyntheticLambda2@bcb30ad m=0
+12-22 13:06:31.879 W/Looper  (  768): Drained
+12-22 13:06:31.885 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163646f0
+12-22 13:06:32.050 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:32.092 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[3]
+12-22 13:06:32.092 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[3]
+12-22 13:06:32.297 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:33.189 W/ProcessState(11020): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:33.566 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:33.644 W/ColorUtils( 5881): expected specified color aspects (2:0:0:0)
+12-22 13:06:33.653 W/Codec2Client( 5881): query -- param skipped: index = 1107298332.
+12-22 13:06:33.653 W/CCodec  ( 5881): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-22 13:06:33.654 W/Codec2Client( 5881): query -- param skipped: index = 1342179345.
+12-22 13:06:33.654 W/Codec2Client( 5881): query -- param skipped: index = 2415921170.
+12-22 13:06:33.654 W/Codec2Client( 5881): query -- param skipped: index = 1610614798.
+12-22 13:06:33.654 W/Codec2Client( 5881): query -- param skipped: index = 2684356609.
+12-22 13:06:33.659 W/ResourceManagerService(  432): Ignoring request to add new resource entry with value <= 0
+12-22 13:06:33.666 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:33.666 E/GoldfishH264Helper(  307): error in decodeHeader: 0x200
+12-22 13:06:33.668 E/GoldfishH264Helper(  307): failed to call decoder function for header
+12-22 13:06:33.668 E/GoldfishH264Helper(  307): error in decodeHeader: 0x882
+12-22 13:06:33.668 E/GoldfishH264Helper(  307): could not decode w/h
+12-22 13:06:34.918 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:34.918 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:34.918 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:34.918 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:34.918 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:36.763 W/cr_MediaCodecBridge( 5881): Releasing: c2.goldfish.h264.decoder
+12-22 13:06:36.773 W/cr_MediaCodecBridge( 5881): Codec released
+12-22 13:06:37.364 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:37.374 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:37.382 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module erj is not available
+12-22 13:06:37.524 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:37.567 E/native  ( 1485): E0000 00:00:1797944797.561590    2103 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+12-22 13:06:37.695 W/Delight5Decoder( 1485): Delight5DecoderWrapper.getTimerTypeForLoadLanguageModule():800 Cannot find timer type for loading language model 29
+12-22 13:06:37.830 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:37.831 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:37.831 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[5]
+12-22 13:06:37.831 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[5]
+12-22 13:06:37.870 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:37.870 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:37.871 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:38.005 W/A       ( 1775): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-22 13:06:38.168 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: 2023012316_en[7]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+12-22 13:06:38.559 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[12]
+12-22 13:06:38.560 W/SP      ( 1485): File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[12]
+12-22 13:06:38.718 W/InputContextProxyV4( 1485): InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 17<19, inputStateId=5, lastInputStateId=5
+12-22 13:06:39.641 W/ProcessState(11068): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:40.445 W/ProcessState(11084): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:41.891 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:42.073 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:42.350 W/InputContextProxyV4( 1485): InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 28<31, inputStateId=0, lastInputStateId=14
+12-22 13:06:42.447 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:42.806 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:42.806 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.186 W/ProcessState(11112): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.538 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:43.751 W/ProcessState(11128): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:44.976 W/TooltipLifecycleManager( 1485): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-22 13:06:44.980 E/native  ( 1485): E0000 00:00:1797944804.980767    1485 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+12-22 13:06:44.982 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module jjj is not available
+12-22 13:06:44.987 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:45.001 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:45.001 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:45.271 W/Looper  (  768): Slow delivery took 85ms wmshell.main h=android.os.Handler c=com.android.wm.shell.ShellTaskOrganizer$$ExternalSyntheticLambda2@bcb30ad m=0
+12-22 13:06:45.277 W/Looper  (  768): Drained
+12-22 13:06:45.299 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163693d0
+12-22 13:06:46.805 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:46.822 W/AutofillChimeraService( 8373): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-22 13:06:46.829 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module erj is not available
+12-22 13:06:47.022 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:47.461 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:48.102 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:48.102 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:48.148 W/InputContextProxyV4( 1485): InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 41<43, inputStateId=25, lastInputStateId=25
+12-22 13:06:48.959 W/ProcessState(11167): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-22 13:06:49.298 W/TooltipLifecycleManager( 1485): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-22 13:06:49.302 E/native  ( 1485): E0000 00:00:1797944809.302724    1485 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+12-22 13:06:49.305 W/ModuleManager( 1485): ModuleManager.loadModule():450 Module jjj is not available
+12-22 13:06:49.314 W/SessionManager( 1485): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 13:06:49.519 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:49.563 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:49.563 W/TransactionTracing(  326): Could not find layer id -1
+12-22 13:06:49.565 W/Looper  (  768): Slow delivery took 55ms wmshell.main h=android.os.Handler c=com.android.wm.shell.ShellTaskOrganizer$$ExternalSyntheticLambda2@bcb30ad m=0
+12-22 13:06:49.880 W/Looper  (  768): Drained
+12-22 13:06:49.895 W/TransactionTracing(  326): Could not find layer handle 0x7d6c163693d0
+12-22 13:06:49.944 W/PlayCore( 1485): UID: [10134]  PID: [1485] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-22 13:06:50.120 W/ProcessState(11193): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
