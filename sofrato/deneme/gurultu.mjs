@@ -11,7 +11,7 @@ const HZ = 16000, PARCA = 1600; // 100 ms
 
 /** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi. soru: kullanıcının sorusunun,
  *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
- *  kulaklik: şef konuşurken de mikrofon gider. */
+ *  kulaklik: şef konuşurken de mikrofon gider; kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
 const SENARYO = {
   sessiz: { gurultu: 0, soru: [16], sure: 34 },
   davlumbaz3: { gurultu: 0.03, soru: [16], sure: 40 },
@@ -29,6 +29,8 @@ const SENARYO = {
   kapitv5: { tv: 0.05, soru: [16], bak: [30], sure: 42, kapi: true },
   kapitv5b: { tv: 0.05, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
   kapitv10: { tv: 0.1, soru: [16], bak: [30], sure: 42, kapi: true },
+  kapidavlumbaz6b: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
+  kapikes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kapi: true, kulaklik: true },
 };
 
 // ---------- ses ----------
@@ -94,7 +96,7 @@ function ders(ad, s) {
       SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
       soruSonu.push(sn * 1000 + (SORU.length / HZ) * 1000);
     }
-    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, durdu = null, sesli = 0;
+    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
     const kapi = s.kapi ? mikrofonKapisi(4000, 2.2) : null;
     const baklar = [...(s.bak || [])];
     const an = () => ((Date.now() - t0) / 1000).toFixed(1);
@@ -126,8 +128,12 @@ function ders(ad, s) {
             else taban = taban * 0.97 + r * 0.03;
             if (t - sonKare >= (t - sonKonusma < 2500 ? 1000 : 4000) || !sonKare) {
               sonKare = t || 1;
-              gonder({ type: "kare", d: KARE });
               sayac.kare = (sayac.kare || 0) + 1;
+              if (!(kapi?.gurultulu(Date.now()) && Date.now() - giden < 3500)) {
+                giden = Date.now();
+                gonder({ type: "kare", d: KARE });
+                sayac.giden = (sayac.giden || 0) + 1;
+              }
             }
             if (baklar.length && t >= baklar[0] * 1000) {
               baklar.shift();
@@ -147,7 +153,7 @@ function ders(ad, s) {
         const sn = (x.delta.length * 0.75) / 48000;
         sesli += sn;
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
-        kapi?.basladi();
+        kapi?.calar(sn * 1000, Date.now());
         if (ilkSes) yaz("ses");
         ilkSes = false;
       } else if (x.type === "sofrato.altyazi") altyazi += x.d;
@@ -159,7 +165,11 @@ function ders(ad, s) {
         kapi?.iste(Date.now()); // sunucu aracın sonucunu verdi: sözün devamı bekleniyor
         yaz(`araç ${x.ad}`);
       }
-      else if (x.type === "speech_started") yaz("söz başladı");
+      else if (x.type === "speech_started") {
+        yaz("söz başladı");
+        kapi?.kesildi();
+        if (s.kulaklik) calmaBitis = 0; // uygulama kulaklıkta şefi susturur
+      }
       else if (x.type === "sofrato.durdu") (durdu = x.kod), yaz(`durdu ${x.kod}`);
       else if (x.type === "sofrato.hata" || x.type === "error") yaz(`hata ${JSON.stringify(x).slice(0, 160)}`);
     };
@@ -176,6 +186,6 @@ for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(li
 for (const r of sonuclar) {
   const soru = r.soruSonu.map((t) => (t / 1000).toFixed(1)).join(", ");
   console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
-  console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
+  console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
   for (const c of r.cizelge) console.log("   " + c);
 }

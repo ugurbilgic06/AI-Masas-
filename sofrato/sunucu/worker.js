@@ -2921,7 +2921,7 @@ export class Oturum extends DurableObject {
     };
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
     const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null, ucretsiz: false,
-      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, sonGelen: Date.now(), yokluyor: false });
+      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, sonGelen: Date.now(), yokluyor: false, sonKare: 0 });
     let yukari = null; // etkin yukarı bağlantı
     const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
     let zamanlayicilar = [];
@@ -3138,7 +3138,8 @@ export class Oturum extends DurableObject {
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
         if (etkin) {
           s.cikisBayt += d.length;
-          kapi.basladi();
+          const a = d.indexOf('"delta":"') + 9;
+          kapi.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
           gonder(d);
         }
         return;
@@ -3159,7 +3160,7 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
-          kapi.basladi();
+          kapi.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
           gonder(d);
           break;
         case "response.created":
@@ -3181,6 +3182,7 @@ export class Oturum extends DurableObject {
         case "input_audio_buffer.speech_started":
           s.konusuyor = true;
           s.sonKonusma = Date.now();
+          kapi.kesildi();
           gonder({ type: "speech_started" });
           break;
         case "input_audio_buffer.speech_stopped":
@@ -3458,6 +3460,10 @@ export class Oturum extends DurableObject {
           break;
         case "kare":
           if (typeof x.d === "string" && x.d.length < 300000) {
+            // Uygulama (1.0.0) sürekli yüksek sesi konuşma sanıp saniyede bir kare yollar; konuşan yoksa olağan aralık beklenir.
+            const t = Date.now();
+            if (kapi.gurultulu(t) && t - s.sonKare < ayar.kare_ms - 500) break;
+            s.sonKare = t;
             s.kare++;
             yukariGonder({ type: "input_video_buffer.append", video: x.d });
           }
@@ -3665,10 +3671,11 @@ async function ozTest(env, istek) {
 // ---------- Mikrofon kapısı: arkada televizyon ya da konuşma varken şef susmasın ----------
 // Gemini Live sözün bittiğine kendi karar verir ve birini konuşurken duydukça susar (OpenRouter'da eşik ayarı yok). Arkadaki
 // konuşma hiç bitmeyince selam vermiyor, istenen yanıtı yarıda bırakıyor, soruyu yanıtlamıyor; davlumbaz ve kızartma sesi bunu
-// yapmıyor (22 Ara 2026, deneme/gurultu.mjs). Kapı yalnız arka plan sesliyken iki yerde araya girer:
+// yapmıyor (22 Ara 2026, deneme/gurultu.mjs). Kapı yalnız arka plan sesliyken üç yerde araya girer:
 // 1. Şeften söz beklenirken (uygulama istedi ya da araç sonucu verildi) ses başlayana dek mikrofon bekletilir. Söz gelmezse
 //    biriken ses topluca iletilir: kullanıcının dediği kaybolmaz.
 // 2. Kullanıcının arka plandan belirgin yüksek sözü bitince, şef başlayana dek modele sessizlik gider.
+// 3. Kulaklıkta mikrofon şef konuşurken de açıktır: arkadaki konuşma şefin sözünü kesmesin, kullanıcınınki kessin.
 const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
 /** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
 function pcmDuzeyi(b64) {
@@ -3683,10 +3690,14 @@ function pcmDuzeyi(b64) {
 /** tutMs: şeften söz beklerken en uzun bekletme (0 kapalı). kat: kullanıcının sesi arka planın ortancasının kaç katı (0 kapalı). */
 function mikrofonKapisi(tutMs, kat) {
   const zemin = []; // arka planın düzeyleri: son 10 sn, kullanıcının belirgin sözü sayılmaz
+  let orta = 0; // ortancaları
   let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
+  let dalgali = true; // düzeyi konuşma gibi inip çıkıyor mu (davlumbaz düzdür); ilk 3 saniyede bilinmez
   let esik = Infinity;
-  let bekleT = 0, birikim = [];
-  let yuksek = [], sozBas = 0, sozSon = 0, susT = 0;
+  let bekleT = 0; // şeften söz isteniyor
+  let sefSon = 0; // şefin iletilen sesi telefonda bu ana dek çalar
+  let birikim = []; // iletilmeyen son parçalar
+  let yuksek = [], sozBas = 0, sozSon = 0, sonSoz = 0, susT = 0;
   const sifirla = () => {
     yuksek = [];
     bekleT = sozBas = sozSon = susT = 0;
@@ -3697,46 +3708,67 @@ function mikrofonKapisi(tutMs, kat) {
       sifirla();
       if (tutMs > 0) bekleT = t;
     },
-    /** Şefin sesi başladı: bekletilen ses atılır (uygulama da şef konuşurken mikrofonu göndermez). */
-    basladi() {
-      sifirla();
-      birikim = [];
+    /** Şefin ms uzunluğunda sesi geldi. Söz yeni başlıyorsa bekletilen ses atılır. */
+    calar(ms, t) {
+      if (bekleT || susT || t >= sefSon) {
+        sifirla();
+        birikim = [];
+        sefSon = t + 300; // telefon çalmaya biraz geç başlar
+      }
+      sefSon += ms;
     },
+    /** Kullanıcı şefin sözünü kesti: kulaklıkta uygulama sesi durdurur. */
+    kesildi() {
+      sefSon = 0;
+    },
+    /** Arka plan sesli, kullanıcı konuşmuyor. */
+    gurultulu: (t) => kat > 0 && zemin.length >= 10 && orta >= 0.012 && t - sonSoz > 2500,
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
       const y = d > esik;
       if (y) {
         yuksek = [...yuksek.filter((x) => t - x < 1200), t];
-        if (yuksek.length >= 4) (sozSon = t), (sozBas ||= t);
+        if (yuksek.length >= 4) (sozSon = sonSoz = t), (sozBas ||= t);
       }
       // 10 saniyeyi aşan yüksek ses söz değil, yükselen arka plandır.
       if (!y || (sozBas && t - sozBas > 10000)) {
         zemin.push(d);
         if (zemin.length > 100) zemin.shift();
         if (zemin.length >= 10) {
-          const orta = [...zemin].sort((a, b) => a - b)[zemin.length >> 1];
+          const sirali = [...zemin].sort((a, b) => a - b);
+          orta = sirali[zemin.length >> 1];
           sesli = orta >= 0.008;
+          dalgali = zemin.length < 30 || sirali[Math.floor(zemin.length * 0.9)] > orta * 1.25;
           esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
         }
-      }
-      if (bekleT) {
-        if (sesli && t - bekleT < tutMs) {
-          birikim.push(ses);
-          return [];
-        }
-        const hepsi = [...birikim, ses];
-        birikim = [];
-        bekleT = 0;
-        return hepsi;
       }
       if (sozSon && t - sozSon >= 800) {
         if (sesli) susT = t;
         sozBas = sozSon = 0;
         yuksek = [];
       }
-      if (susT && (yuksek.length > 1 || t - susT > 3000)) susT = 0; // kullanıcı sürdürüyor ya da yanıt gelmedi
-      return [susT ? SESSIZ_PARCA : ses];
+      if (susT) {
+        if (yuksek.length > 1) {
+          // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
+          susT = 0;
+          sozBas = sozSon = sonSoz = t;
+        } else if (t - susT > 3000) susT = 0; // yanıt gelmedi
+        else {
+          birikim = [...birikim, ses].slice(-3);
+          return [SESSIZ_PARCA];
+        }
+      } else if (sesli && bekleT && t - bekleT < tutMs) {
+        birikim.push(ses);
+        return [];
+      } else if (sesli && dalgali && tutMs > 0 && !sozBas && t < sefSon) {
+        birikim = [...birikim, ses].slice(-12);
+        return [];
+      }
+      const cikan = [...birikim, ses];
+      birikim = [];
+      bekleT = 0;
+      return cikan;
     },
   };
 }

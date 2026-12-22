@@ -1,0 +1,120 @@
+// Mikrofon kapısı (sunucu/worker.js mikrofonKapisi) modelsiz ve ağsız denenir: arkada televizyon, davlumbaz ya da sessizlik
+// varken 100 ms'lik parçalardan hangisi modele gider, hangisinin yerine sessizlik konur, hangisi bekletilir?
+//   node sofrato/deneme/kapi.mjs
+import { readFileSync } from "node:fs";
+
+const yol = (ad) => new URL(ad, import.meta.url);
+const kod = readFileSync(yol("../sunucu/worker.js"), "utf8");
+const { mikrofonKapisi, SESSIZ_PARCA, pcmDuzeyi } = new Function(
+  kod.slice(kod.indexOf("const SESSIZ_PARCA"), kod.indexOf("// ---------- Uzun pişirme denemesi")) + "return { mikrofonKapisi, SESSIZ_PARCA, pcmDuzeyi };"
+)();
+
+const oku = (ad) => {
+  const b = readFileSync(yol("sesler/" + ad));
+  return Float32Array.from(new Int16Array(b.buffer, b.byteOffset, b.byteLength >> 1), (v) => v / 32768);
+};
+const rms = (x) => Math.sqrt(x.reduce((t, v) => t + v * v, 0) / x.length);
+const duzeyle = (x) => {
+  const k = 1 / rms(x);
+  return x.map((v) => v * k);
+};
+const TV = duzeyle(oku("haber-tr.pcm")), SORU = duzeyle(oku("soru-tr.pcm"));
+const SORU_SN = SORU.length / 16000;
+const b64 = (x) => {
+  const b = Buffer.alloc(x.length * 2);
+  x.forEach((v, i) => b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), i * 2));
+  return b.toString("base64");
+};
+
+/** Bir ders: her 100 ms için kapının ne yaptığı. iste ve calar saniye; calar [başlangıç, uzunluk]. */
+function kos({ tv = 0, gurultu = 0.002, soru = 0.1, sorular = [], sure = 30, iste = [], calar = [], kulaklik = false, tut = 4000, kat = 2.2 }) {
+  const y = new Float32Array(sure * 16000);
+  for (let i = 0; i < y.length; i++) y[i] = TV[i % TV.length] * tv + (Math.random() * 2 - 1) * gurultu * Math.sqrt(3);
+  for (const s of sorular) SORU.forEach((v, i) => (y[Math.round(s * 16000) + i] += v * soru));
+  const k = mikrofonKapisi(tut, kat);
+  const adim = [], giden = [];
+  let calan = 0, seyrek = 0;
+  for (let p = 0; p < sure * 10; p++) {
+    const t = 1e6 + p * 100; // sunucuda Date.now(): hiç 0 olmaz
+    if (iste.some((s) => Math.round(s * 10) === p)) k.iste(t);
+    for (const [s, uz] of calar)
+      if (p >= s * 10 && p < s * 10 + (uz * 10) / 4) {
+        k.calar(400, t); // model sesi çalındığından dört kat hızlı yollar
+        calan = Math.max(calan, t) + 400;
+      }
+    if (k.gurultulu(t)) seyrek++;
+    if (t < calan && !kulaklik) {
+      adim.push("yok");
+      continue;
+    }
+    const parca = b64(y.subarray(p * 1600, (p + 1) * 1600));
+    const c = k.parca(parca, t);
+    giden.push(...c.map((x) => (x === SESSIZ_PARCA ? "sessiz" : x)));
+    adim.push(!c.length ? "bekler" : c[0] === SESSIZ_PARCA ? "sessiz" : c.length > 1 ? "topluca" + c.length : c[0] === parca ? "geçer" : "?");
+  }
+  const say = (ne, bas = 0, son = sure) => adim.slice(Math.round(bas * 10), Math.round(son * 10)).filter((a) => a.startsWith(ne)).length;
+  return { adim, giden, say, seyrek, ilk: (ne, bas = 0) => { const i = adim.findIndex((a, j) => j >= bas * 10 && a.startsWith(ne)); return i < 0 ? null : i / 10; } };
+}
+
+let gecti = 0, kaldi = 0;
+const bak = (ad, kosul, bilgi = "") => {
+  kosul ? gecti++ : kaldi++;
+  console.log(`${kosul ? "GEÇTİ" : "KALDI"}  ${ad}${bilgi !== "" ? `  (${bilgi})` : ""}`);
+};
+
+// Sessiz mutfak: ilk saniyenin dışında hiçbir şey değişmez.
+{
+  const r = kos({ sorular: [8, 18], iste: [0, 14], calar: [[2, 5]] });
+  bak("sessiz mutfak: ilk saniyeden sonra her parça olduğu gibi gider", r.say("geçer", 1.2) + r.say("yok", 1.2) + r.say("topluca", 1.2) === 288 && r.say("sessiz") === 0 && r.say("bekler", 1.2) === 0);
+  bak("sessiz mutfak: ilk saniyede bekletilen de topluca gider", r.giden.length === 300 - r.say("yok"), r.giden.length);
+  bak("sessiz mutfakta kare seyreltilmez", r.seyrek === 0);
+}
+// Davlumbaz (düz uğultu)
+for (const kulaklik of [false, true]) {
+  const r = kos({ gurultu: 0.06, sorular: [], iste: [0], calar: [[2, 6], [14, 6]], kulaklik });
+  bak(`davlumbaz${kulaklik ? ", kulaklık" : ""}: şefin ilk sözünden sonra mikrofon hep açık`, r.say("bekler", 10) === 0 && r.say("sessiz") === 0, r.say("bekler"));
+}
+// Televizyon
+for (const tv of [0.02, 0.03, 0.05]) {
+  const r = kos({ tv, sorular: [12], iste: [0], calar: [[2, 6]], sure: 24 });
+  const son = 12 + SORU_SN, s = r.ilk("sessiz", 12);
+  bak(`televizyon ${tv}: soru bitince sessizlik gider`, r.say("sessiz", son, son + 1.6) >= 4, `soru ${son.toFixed(1)}. saniyede bitti, sessizlik ${s}`);
+  const ara = r.adim.slice(120, Math.round(son * 10)).filter((a) => a === "sessiz").length;
+  bak(`televizyon ${tv}: sorunun en çok beşte biri yutulur`, ara <= SORU_SN * 2, ara);
+  bak(`televizyon ${tv}: selam bekleyen mikrofon tutulur`, r.say("bekler", 0, 2) === 20 && r.say("geçer", 0, 2) === 0);
+  bak(`televizyon ${tv}: konuşan yokken kare seyreltilir`, r.seyrek > 100, r.seyrek);
+}
+{
+  const r = kos({ tv: 0.04, sure: 60 });
+  bak("televizyon, soran yok: hiç araya girmez", r.say("geçer") === 600, r.say("geçer"));
+}
+{
+  // Şef konuşmazsa 4 saniye sonra bekletilen ses eksiksiz gider.
+  const r = kos({ tv: 0.05, sure: 20, iste: [8] });
+  bak("söz gelmezse bekletilen ses topluca gider", r.say("bekler", 8, 12) === 40 && r.adim[120] === "topluca41" && r.giden.length === 200, r.adim[120]);
+}
+// Kulaklık ve televizyon: arkadaki konuşma şefi kesmez, kullanıcı keser.
+{
+  const r = kos({ tv: 0.05, iste: [0], calar: [[2, 8]], kulaklik: true, sure: 16 });
+  bak("kulaklık: televizyon şefin sözüne karışmaz", r.say("bekler", 2, 10) === 80, r.say("bekler", 2, 10));
+  bak("kulaklık: şef susunca mikrofon açılır", r.ilk("topluca", 9) <= 10.5, r.ilk("topluca", 9));
+}
+{
+  const r = kos({ tv: 0.03, iste: [0], calar: [[2, 12]], sorular: [6], kulaklik: true, sure: 20 });
+  const a = r.ilk("topluca", 6);
+  bak("kulaklık: kullanıcı araya girince sözü başıyla iletilir", a !== null && a <= 7.2 && +r.adim[Math.round(a * 10)].slice(7) >= 10, `${a}. saniyede ${r.adim[Math.round((a ?? 0) * 10)]}`);
+}
+// Kapalı ayar
+{
+  const r = kos({ tv: 0.05, sorular: [12], iste: [0], calar: [[2, 6]], kulaklik: true, tut: 0, kat: 0 });
+  bak("ayarlar 0 iken kapı yok: her parça olduğu gibi gider", r.say("geçer") === 300 && r.seyrek === 0);
+}
+bak("bozuk veri düşürmez", pcmDuzeyi("%%%") === 0 && pcmDuzeyi("") === 0 && mikrofonKapisi(4000, 2.2).parca("", 0).length <= 1);
+{
+  const k = mikrofonKapisi(4000, 2.2), z = b64(TV.subarray(0, 1600).map((v) => v * 0.05)), t = performance.now();
+  for (let i = 0; i < 3000; i++) k.parca(z, i * 100);
+  const ms = (performance.now() - t) / 3000;
+  bak("parça başına süre 0,5 ms'den az", ms < 0.5, ms.toFixed(3) + " ms");
+}
+console.log(`\n${gecti} geçti, ${kaldi} kaldı`);
+process.exitCode = kaldi ? 1 : 0;
