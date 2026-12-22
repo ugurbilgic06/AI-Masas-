@@ -90,7 +90,6 @@
     width: 100%;
     min-height: 112px;
     margin: 11px 0 16px;
-    scroll-margin-bottom: 74px; /* klavye açıkken altındaki "Gönder" de görünsün */
     padding: 13px;
     appearance: none;
     -webkit-appearance: none;

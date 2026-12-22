@@ -8,12 +8,16 @@
 
   let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
 
-  /** Klavye açılınca sayfa, onunla yaprak kısalır: yazılan alan görünür kalsın. Pencerenin resize olayı buna yetmez, iOS
-   *  27'de sayfanın boyu (dvh) ondan sonra değişir. */
+  /** Klavye açılınca sayfa, onunla yaprak kısalır: yazılan alan ve düğmesi görünür kalsın. Pencerenin resize olayı buna
+   *  yetmez, iOS 27'de sayfanın boyu (dvh) ondan sonra değişir. */
   function yazilanGorunsun(govde: HTMLElement) {
     const goz = new ResizeObserver(() => {
       const alan = document.activeElement;
-      if (alan?.matches("input, textarea")) alan.scrollIntoView({ block: "nearest" });
+      if (!alan?.matches("input, textarea")) return;
+      // Önce düğme, sonra alan: ikisi birden sığmazsa alan kalır. (Düğmenin payını scroll-margin ile vermek eski WebView'da
+      // işlemiyor: 109 ve 133'te ölçüldü.)
+      alan.nextElementSibling?.scrollIntoView({ block: "nearest" });
+      alan.scrollIntoView({ block: "nearest" });
     });
     goz.observe(govde);
     return () => goz.disconnect();
