@@ -15,9 +15,11 @@ const SOZ_DUZEYI = 0.1; // kullanıcının sesi (rms)
 const BEKLE_SN = 20; // koçtan söz en çok bu kadar beklenir
 
 /** tv: arkada hiç susmayan konuşmanın düzeyi (rms). ugultu: düz sesin düzeyi. soz: kullanıcının söylediği (sesler/).
+ *  karne: sonunda karne istenir (yanıtları da kaydedilir).
  *  kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için). */
 const SENARYO = {
   sessiz: { soz: "yanit" },
+  karneli: { soz: "yanit", karne: true },
   ugultu6: { ugultu: 0.06, soz: "yanit" },
   tv05: { tv: 0.005, soz: "yanit" },
   tv1: { tv: 0.01, soz: "yanit" },
@@ -87,11 +89,11 @@ function prova(ad, s) {
       platform: "oztest", surum: "oztest", devam: "0", izin: "3",
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
-    const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null, sesli: 0, ipucu: 0 }, soz = SOZ[s.soz];
+    const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null, karne: null, sesli: 0, ipucu: 0 }, soz = SOZ[s.soz];
     const kapi = s.kapi ? mikrofonKapisi(4000, 0.45) : null;
     let t0 = 0, z = 0, n = 0, sonKare = -1e9, calmaBitis = 0, yanitVar = false, sesVar = false, altyazi = "", bitti = false;
     let yanitNo = 0, parcalar = [], yazilar = [], sesMs = 0;
-    let asama = "selam", asamaT = 0, sozBas = 0; // asama: selam, soz, yanit, kontrol
+    let asama = "selam", asamaT = 0, sozBas = 0; // asama: selam, soz, yanit, kontrol, karne
     const an = () => ((Date.now() - t0) / 1000).toFixed(1);
     const yaz = (x) => cizelge.push(`${an()} ${x}`);
     const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
@@ -130,7 +132,7 @@ function prova(ad, s) {
       } else if (t - asamaT > BEKLE_SN * 1000 && ozet[asama] == null) {
         yaz(`koç ${BEKLE_SN} saniyede konuşmadı`);
         ozet[asama] = "yok";
-      } else if (ozet[asama] != null && !yanitVar && t > calmaBitis + 2000) {
+      } else if (ozet[asama] != null && !yanitVar && t > calmaBitis + (asama === "karne" ? 6000 : 2000)) {
         if (asama === "selam") {
           sozBas = t;
           yaz("kullanıcı konuşuyor");
@@ -140,6 +142,10 @@ function prova(ad, s) {
           kapi?.iste(t);
           gonder({ type: "kontrol" });
           gec("kontrol");
+        } else if (asama === "kontrol" && s.karne) {
+          yaz("karne istendi");
+          gonder({ type: "karne" });
+          gec("karne");
         } else return bit();
       }
       if (t - sonKare >= 2000) {
@@ -189,14 +195,17 @@ function prova(ad, s) {
         yanitVar = false;
         kapi?.bitti();
         if (altyazi.trim()) yaz(`"${altyazi.trim()}"`);
-        altyazi = "";
+        else yaz(sesVar ? `altyazısız ses (${(sesMs / 1000).toFixed(1)} sn)` : "sessiz yanıt");
         if (SES && parcalar.length) sesYaz(`${ad}-${String(++yanitNo).padStart(2, "0")}`, parcalar, yazilar);
+        altyazi = "";
         parcalar = [];
         if (x.status !== "completed") yaz(`yanıt ${x.status}`);
       } else if (x.type === "speech_started") yaz("model: söz başladı");
       else if (x.type === "io.not") {
         ozet.ipucu++;
         yaz(`ekran: ${x.metin}`);
+      } else if (x.type === "io.karne") {
+        yaz(`karne: ${JSON.stringify(x.karne)}`);
       } else if (x.type === "io.durdu" || x.type === "io.hata") {
         yaz(`${x.type} ${x.kod}`);
         if (x.type === "io.durdu") bit();
@@ -221,6 +230,6 @@ for (const r of sonuclar) {
   console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : r.ugultu ? `uğultu ${r.ugultu}` : "sessiz oda"}, ${r.soz}${r.kapi ? ", mikrofon kapısı" : ""})`);
   for (const c of r.cizelge) console.log("   " + c);
 }
-// Yanıt sayısı üçten çoksa koç istenmeden konuşmuştur (ya da sözü bölünmüştür).
-console.log("\nSENARYO        SELAM      SÖZE GİRME  CEVAPTAN SONRA  NASIL GÖRÜNÜYORUM  SESLİ YANIT (3 OLMALI)  İPUCU");
-for (const { ad, ozet: o } of sonuclar) console.log(`${ad.padEnd(14)} ${sn(o.selam).padEnd(10)} ${String(o.araya).padEnd(11)} ${sn(o.yanit).padEnd(15)} ${sn(o.kontrol).padEnd(18)} ${String(o.sesli).padEnd(23)} ${o.ipucu}`);
+// Sesli yanıt beklenenden çoksa koç istenmeden konuşmuştur (ya da sözü bölünmüştür).
+console.log("\nSENARYO        SELAM      SÖZE GİRME  CEVAPTAN SONRA  NASIL GÖRÜNÜYORUM  SESLİ YANIT / BEKLENEN  İPUCU");
+for (const { ad, ozet: o, karne } of sonuclar) console.log(`${ad.padEnd(14)} ${sn(o.selam).padEnd(10)} ${String(o.araya).padEnd(11)} ${sn(o.yanit).padEnd(15)} ${sn(o.kontrol).padEnd(18)} ${`${o.sesli} / ${karne ? 4 : 3}`.padEnd(23)} ${o.ipucu}`);

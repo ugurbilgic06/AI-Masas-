@@ -17,14 +17,15 @@ def oku(yol):
 
 isaretli = 0
 for yol in sorted(glob.glob(sys.argv[1] + "/*.wav")):
-    parcalar, _ = model.transcribe(oku(yol), language="tr", word_timestamps=True, beam_size=2, condition_on_previous_text=False)
+    dalga = oku(yol)
+    parcalar, _ = model.transcribe(dalga, language="tr", word_timestamps=True, beam_size=2, condition_on_previous_text=False)
     sozler = [w for p in parcalar for w in p.words]
     ses = "".join(w.word for w in sozler).strip()
     yazilar = json.load(open(yol[:-4] + ".json", encoding="utf8"))
     altyazi = "".join(d for _, d in yazilar).strip()
     iz = IZ.search(ses)
     isaretli += bool(iz)
-    print(f"{'!!' if iz else '  '} {yol.split('/')[-1][:-4]}  ses {sozler[-1].end if sozler else 0:.1f} sn")
+    print(f"{'!!' if iz else '  '} {yol.split('/')[-1][:-4]}  ses {len(dalga) / 16000:.1f} sn, düzey {np.sqrt(np.mean(dalga**2)):.4f} rms")
     print("      ses:     " + ses)
     print("      altyazı: " + altyazi)
     print("      altyazı parçaları (o ana dek gelen ses sn): " + " | ".join(f"{ms / 1000:.1f} {d.strip()[:24]}" for ms, d in yazilar[-6:]))
