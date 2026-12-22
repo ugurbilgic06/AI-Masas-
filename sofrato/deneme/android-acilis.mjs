@@ -390,9 +390,9 @@ const KANCA = `(() => {
     }
     send(d) { try { const x = JSON.parse(d); w.__ws.push({ y: "gon", t: performance.now(), tip: x.type }); } catch {} return super.send(d); }
   };
-  // Sistemden gelen dokunuşların sayfaya ulaşıp ulaşmadığı.
+  // Sistemden gelen dokunuşlar neye ulaştı.
   w.__dok = [];
-  for (const t of ["pointerdown", "pointercancel", "click"]) addEventListener(t, (e) => w.__dok.push(t + " " + (e.target.closest?.("button")?.getAttribute("aria-label") || e.target.className || e.target.tagName) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY)), true);
+  for (const t of ["pointerdown", "pointercancel", "click"]) addEventListener(t, (e) => w.__dok.push(t + " " + (e.target.closest?.("button")?.getAttribute("aria-label") || (e.target.closest?.("dialog[data-foto-pencere]") ? "fotoğraf penceresi" : e.target.tagName)) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY)), true);
   const b = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) { w.__calinan++; return b.apply(this, a); };
 })()`;
@@ -730,16 +730,17 @@ try {
 
   kare("bitirmeden");
   await s.deger("(window.__dok = []).length");
-  await basYazi("/^Finish cooking$/", "Finish cooking");
   const bitti = `!document.querySelector(".canli") ? 1 : 0`;
-  const kapandi = await bekle(bitti, 12);
-  const gelen = `${await s.deger(`window.__dok.join(" | ") || "sayfaya dokunuş gelmedi"`)}; öndeki pencere ${dene(() => kabuk("dumpsys", "window")).match(/mCurrentFocus=([^\n]*)/)?.[1] ?? "?"}`;
-  sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!kapandi, kapandi ? "" : gelen);
-  if (!kapandi) {
-    kare("bitirme-dokunusu");
+  const dokunus = () => s.deger(`window.__dok.join(" | ") || "sayfaya dokunuş gelmedi"`);
+  await basYazi("/^Finish cooking$/", "Finish cooking");
+  let kapandi = await bekle(bitti, 6);
+  // Şef o sırada adımın fotoğrafını açmışsa ilk dokunuş onu kapatır.
+  if (!kapandi && /fotoğraf penceresi/.test(await dokunus())) {
+    not("ilk dokunuş şefin açtığı fotoğrafı kapattı");
     await basYazi("/^Finish cooking$/", "Finish cooking");
-    not(`ikinci dokunuşta ${(await bekle(bitti, 6)) ? "kapandı" : "kapanmadı"}: ${await s.deger(`window.__dok.join(" | ")`)}`);
+    kapandi = await bekle(bitti, 6);
   }
+  sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!kapandi, kapandi ? "" : await dokunus());
   await uyu(1000);
   kare("ozet");
   const ozetEkrani = await s.ekran(false, 45);
