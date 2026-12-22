@@ -9,7 +9,7 @@ import { gunAnahtari } from "../icerik/defter";
 import { sofraUi } from "./sofra.svelte";
 import { EN_COK_GUNLUK, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, type PlanGunleri } from "../icerik/plan";
 import { alisverisListesi, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
-import { malzemeAdi, malzemeKalemi } from "../icerik/malzemeler";
+import { alisverisUrunleri, anahtarAdlari, malzemeAdi, malzemeKalemi } from "../icerik/malzemeler";
 import { sadelestir } from "../icerik/kesfet";
 import { aramaAdi } from "../icerik/market";
 import type { Tarif } from "../icerik/tipler";
@@ -142,6 +142,12 @@ export function isaretle(anahtar: string) {
   titres("hafif");
 }
 
+/** Yazılan malzeme bir yemek için zaten listedeyse o satır ("tuz ve karabiber" yazıldıysa ikisi de listede olmalı). */
+function listedeki(ad: string, satirlar: ListeSatiri[]): ListeSatiri | null {
+  const bulunan = alisverisUrunleri(ad).map((u) => satirlar.find((k) => !k.elle && k.anahtar === u.anahtar));
+  return bulunan.length && bulunan.every(Boolean) ? (bulunan[0] ?? null) : null;
+}
+
 /** Elle kalem ekler ("çöp poşeti", "2 limon"). Varsa eklemez. */
 export function elleEkle(yazi: string): boolean {
   const ad = yazi.replace(/\s+/g, " ").trim().slice(0, 40);
@@ -150,8 +156,7 @@ export function elleEkle(yazi: string): boolean {
   const a = alisveris();
   if (a.elle.some((k) => k.anahtar === anahtar)) return false;
   // Menüdeki bir yemek için zaten listedeyse ikinci kez eklenmez.
-  const sozluk = malzemeKalemi(ad)?.anahtar ?? sadelestir(ad);
-  const varOlan = liste().find((k) => !k.elle && k.anahtar === sozluk);
+  const varOlan = listedeki(ad, liste());
   if (varOlan) {
     bildir(t("{0} zaten listende.", varOlan.ad));
     return true;
@@ -164,13 +169,14 @@ export function elleEkle(yazi: string): boolean {
 /** Birden çok kalemi sessizce ekler (listede olanlar atlanır); eklenen sayısını döndürür. */
 export function elleEkleToplu(yazilar: string[]): number {
   const a = alisveris();
-  const var_ = new Set([...a.elle.map((k) => k.anahtar), ...liste().filter((k) => !k.elle).map((k) => k.anahtar)]);
+  const var_ = new Set(a.elle.map((k) => k.anahtar));
+  const satirlar = liste();
   let n = 0;
   for (const yazi of yazilar) {
     const ad = yazi.replace(/\s+/g, " ").trim().slice(0, 40);
     if (!ad) continue;
     const anahtar = "elle:" + sadelestir(ad);
-    if (var_.has(anahtar) || var_.has(malzemeKalemi(ad)?.anahtar ?? sadelestir(ad))) continue;
+    if (var_.has(anahtar) || listedeki(ad, satirlar)) continue;
     var_.add(anahtar);
     a.elle = [...a.elle, { anahtar, ad } satisfies ElleKalem];
     n++;
@@ -194,8 +200,8 @@ export function alinanlariDolabaKoy(): number {
   const satirlar = liste().filter((k) => k.alindi);
   let n = 0;
   for (const k of satirlar) {
-    const ad = malzemeKalemi(k.ad)?.ad ?? malzemeAdi(k.ad);
-    if (ad && malzemeEkle(ad)) n++;
+    const adlar = k.elle ? [malzemeKalemi(k.ad)?.ad ?? ""].filter(Boolean) : anahtarAdlari(k.anahtar);
+    for (const ad of adlar.length ? adlar : [malzemeAdi(k.ad)]) if (ad && malzemeEkle(ad)) n++;
   }
   const a = alisveris();
   const alinan = new Set(satirlar.map((k) => k.anahtar));

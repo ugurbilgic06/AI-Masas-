@@ -23,6 +23,48 @@ export const GRUP_ADLARI: Record<Grup, string> = {
 /** Sözlük kalemi: ad ekranda görünür; kelimeler tarif yazısında aranır (Türkçe harfler sade yazılabilir). */
 type KalemTanimi = { ad: string; grup: Grup; kelimeler?: string[]; haric?: string[]; temel?: boolean };
 
+/** Dolapta kalemin kendisi sayılan ama markette ayrı ürün olan çeşitler: alışveriş listesinde kendi satırında durur
+ *  ("domates salçası" ile "biber salçası" tek satırda toplanmaz). Bir satırdaki yazılar aynı çeşittir. */
+const CESITLER: Record<string, string[][]> = {
+  domates: [["konserve"], ["çeri domates", "kiraz domates", "cherry domates"], ["kurutulmuş domates", "kuru domates"]],
+  biber: [["kapya"], ["dolmalık biber"]],
+  soğan: [["taze soğan", "yeşil soğan"], ["kırmızı soğan", "mor soğan"], ["arpacık"], ["frenk soğanı"]],
+  patates: [["tatlı patates"]],
+  lahana: [["kırmızı lahana", "mor lahana"], ["kara lahana", "karalahana"]],
+  "dana eti": [["antrikot"], ["bonfile"], ["biftek"], ["kuşbaşı"], ["kontrfile"]],
+  tavuk: [["göğüs", "göğsü"], ["baget"], ["but", "budu"], ["kanat"], ["bütün"]],
+  balık: [["balık sosu"], ["palamut"], ["levrek"], ["çipura"], ["hamsi"], ["istavrit"], ["somon"], ["uskumru"], ["lüfer"], ["mezgit"], ["alabalık"], ["ton balığı"]],
+  "füme et": [["pancetta", "guanciale"], ["bacon"], ["jambon"]],
+  süt: [["hindistan cevizi sütü"], ["badem sütü"], ["yoğunlaştırılmış süt"], ["süt tozu"]],
+  yoğurt: [["süzme yoğurt"]],
+  krema: [["ekşi krema"]],
+  "beyaz peynir": [["lor"], ["tulum"]],
+  kaşar: [["mozzarella"], ["cheddar"], ["gravyer"]],
+  pirinç: [["erişte"], ["risotto", "arborio"], ["yasemin", "basmati"]],
+  bulgur: [["köftelik", "ince bulgur"]],
+  makarna: [["spagetti"], ["penne"], ["fettuccine"], ["linguine"], ["tagliatelle"], ["erişte"], ["burgu"]],
+  mercimek: [["yeşil mercimek"]],
+  "kuru fasulye": [["barbunya"]],
+  ekmek: [["galeta"]],
+  nişasta: [["pirinç unu"]],
+  bisküvi: [["kedi dili"], ["petibör"]],
+  "et suyu": [["tavuk suyu"], ["sebze suyu"]],
+  "kuru maya": [["yaş maya"]],
+  köri: [["garam masala"]],
+  çikolata: [["beyaz çikolata"], ["sütlü çikolata"]],
+  "kuş üzümü": [["kuru üzüm"]],
+  "pul biber": [["toz biber", "toz kırmızı biber"]],
+  "sıvı yağ": [["susam yağı"], ["hindistan cevizi yağı"]],
+  "toz şeker": [["esmer şeker"]],
+  un: [["tam buğday unu"]],
+  salça: [["biber salçası"]],
+  sirke: [["elma sirkesi"], ["şarap sirkesi"], ["pirinç sirkesi"], ["balzamik"]],
+};
+/** Kaleminden başka reyonda duran çeşitler. */
+const CESIT_REYONU: Record<string, Grup> = { konserve: "kiler", "kurutulmuş domates": "kiler", "balık sosu": "kiler", "hindistan cevizi sütü": "kiler", "yoğunlaştırılmış süt": "kiler", "süt tozu": "kiler" };
+/** Dolap sözlüğünde olmayan baharatlar: birkaç ürünlü yazıda ("tarçın, yenibahar, karabiber") kaybolmamaları için. */
+const SOZLUKSUZ = ["yenibahar", "sumak", "muskat", "kişniş", "defne", "safran", "rezene", "anason"];
+
 const TANIMLAR: KalemTanimi[] = [
   // sebze
   { ad: "domates", grup: "sebze", haric: ["domates salçası", "domates suyu"] },
@@ -157,13 +199,16 @@ type Kalem = {
   /** Kelimelerin sade biçimi ve ekranda yazılışı (aynı sırada). */
   kelimeler: string[];
   yazilis: string[];
+  cesitler: { anahtar: string; grup: Grup; desen: RegExp }[];
 };
 
 const KALEMLER: Kalem[] = TANIMLAR.map((t) => {
   const yazilis = t.kelimeler ?? [t.ad];
   const kelimeler = yazilis.map(sadelestir);
-  return { ad: t.ad, anahtar: sadelestir(t.ad), grup: t.grup, temel: !!t.temel, desen: kelimeDeseni(yazilis), haric: t.haric ? kelimeDeseni(t.haric) : null, kelimeler, yazilis };
+  const cesitler = (CESITLER[t.ad] ?? []).map((c) => ({ anahtar: `${sadelestir(t.ad)}:${sadelestir(c[0])}`, grup: CESIT_REYONU[c[0]] ?? t.grup, desen: kelimeDeseni(c) }));
+  return { ad: t.ad, anahtar: sadelestir(t.ad), grup: t.grup, temel: !!t.temel, desen: kelimeDeseni(yazilis), haric: t.haric ? kelimeDeseni(t.haric) : null, kelimeler, yazilis, cesitler };
 });
+const SOZLUKSUZ_DESEN = kelimeDeseni(SOZLUKSUZ);
 const KALEM_AD = new Map(KALEMLER.map((k) => [k.anahtar, k]));
 const tekKelime = (k: string) => new RegExp(`^${kacis(k)}${EK}$`);
 
@@ -181,7 +226,7 @@ function kalemleriBul(sade: string): Kalem[] {
   });
 }
 
-/** Tarif malzemesinin sözlükteki kalemi (ilk seçeneğe göre): alışveriş listesinde birleştirme ve reyon için. */
+/** Tarif malzemesinin sözlükteki kalemi (ilk seçeneğe göre): reyon için. */
 export function malzemeKalemi(ad: string): { anahtar: string; ad: string; grup: Grup; temel: boolean } | null {
   const sade = sadelestir(ad);
   if (!sade) return null;
@@ -189,12 +234,53 @@ export function malzemeKalemi(ad: string): { anahtar: string; ad: string; grup: 
   return k ? { anahtar: k.anahtar, ad: k.ad, grup: k.grup, temel: k.temel } : null;
 }
 
+/** Bir malzemenin alışveriş listesindeki satırı. */
+export type AlisverisUrunu = {
+  /** Aynı anahtarla gelen malzemeler tek satırda toplanır. */
+  anahtar: string;
+  grup: Grup | null;
+  temel: boolean;
+  /** Sözlükteki genel ad: farklı yazılışlar ("olgun domates", "domates") birleşince görünür. Çeşitte null, ilk yazılış kalır. */
+  genelAd: string | null;
+  /** Birkaç ürünlü yazının ("tuz, karabiber, maydanoz") bir ürünü: genel adıyla görünür. */
+  parca: boolean;
+};
+
+/** Malzemenin alışveriş satırları (ilk seçeneğe göre). Çoğu malzeme tek satırdır; "roka ve kırmızı soğan" gibi bir
+ *  yazı içindeki her ürün için bir satır verir. İçinde sözlükte olmayan baharat varsa yazı olduğu gibi tek satırdır. */
+export function alisverisUrunleri(ad: string): AlisverisUrunu[] {
+  const sade = sadelestir(ad);
+  if (!sade) return [];
+  const ilk = secenekler(sade)[0] ?? sade;
+  const kalemler = kalemleriBul(ilk);
+  const [k] = kalemler;
+  if (!k) return [{ anahtar: sade, grup: null, temel: false, genelAd: null, parca: false }];
+  if (/,|\sve\s/i.test(ad.split(SECENEK_ARASI)[0])) {
+    if (ilk.search(SOZLUKSUZ_DESEN) >= 0) return [{ anahtar: sade, grup: k.grup, temel: false, genelAd: null, parca: false }];
+    if (kalemler.length > 1) return kalemler.map((x) => ({ anahtar: x.anahtar, grup: x.grup, temel: x.temel, genelAd: x.ad, parca: true }));
+  }
+  const cesit = k.cesitler.find((c) => ilk.search(c.desen) >= 0);
+  return [{ anahtar: (cesit ?? k).anahtar, grup: (cesit ?? k).grup, temel: k.temel, genelAd: cesit ? null : k.ad, parca: false }];
+}
+
+/** Alışveriş satırının dolaptaki karşılığı: sözlük adları (çeşit kendi kalemine döner; sözlükte yoksa boş). Satırın
+ *  ekrandaki adı başka dilde olabilir, anahtar her dilde Türkçe sözlükten gelir. */
+export function anahtarAdlari(anahtar: string): string[] {
+  const k = KALEM_AD.get(anahtar.split(":")[0]);
+  return k ? [k.ad] : kalemleriBul(secenekler(anahtar)[0] ?? anahtar).map((x) => x.ad);
+}
+
+/** Dolapta olan sözlük kalemlerinin anahtarları. */
+export const eldekiler = (elde: string[]): Set<string> => new Set(elde.map(sadelestir).filter(Boolean).flatMap((s) => eldeKalemleri(s).map((k) => k.anahtar)));
+
 /** Kullanıcının yazdığı malzemenin kaydedilecek adı. Yazı tek bir sözlük kelimesiyse (ekiyle) o kelimenin düzgün
  *  yazılışı ("Domatesler" → "domates", "somon" → "somon"); değilse yazdığı, küçük harfle ve kısaltılmış. */
 export function malzemeAdi(yazi: string): string {
   const sade = sadelestir(yazi);
   if (!sade) return "";
-  const dilde = dilAra.find((x) => x.sade === sade);
+  // Önce işaretleriyle aynı yazılış: Vietnamcada "bơ" tereyağı, "bò" dana etidir; işaretsiz ikisi de "bo".
+  const tam = tamYazi(yazi);
+  const dilde = dilAra.find((x) => x.tam === tam) ?? dilAra.find((x) => x.sade === sade);
   if (dilde) return dilde.tr;
   for (const k of KALEMLER) {
     const i = k.kelimeler.findIndex((w) => tekKelime(w).test(sade));
@@ -238,6 +324,7 @@ function eldeKalemleri(sade: string): Kalem[] {
 
 // "domates ya da biber salçası" = "domates salçası ya da biber salçası": baş ad öndeki tek kelimelere de eklenir.
 const BAS_AD = new Set(["salcasi", "yagi", "unu", "peyniri", "sekeri", "suyu", "sirkesi"]);
+const SECENEK_ARASI = /\s+(?:ya da|veya)\s+/i;
 function secenekler(sade: string): string[] {
   const s = sade.split(/ (?:ya da|veya) /).map((x) => x.trim()).filter(Boolean);
   if (s.length > 1) {
@@ -248,6 +335,16 @@ function secenekler(sade: string): string[] {
     }
   }
   return s;
+}
+
+/** İlk seçeneğin markette aranacak tam adı: "domates ya da biber salçası" → "domates salçası". `eksik`: baş ad
+ *  sonradan eklendi, yani yazıdaki ilk seçenek tek başına başka bir ürünü anlatıyor ("domates"). */
+export function ilkSecenek(ad: string): { ad: string; eksik: boolean } {
+  const s = ad.split(SECENEK_ARASI).map((x) => x.trim());
+  const son = s[s.length - 1].split(/\s+/);
+  const bas = son[son.length - 1];
+  const eksik = s.length > 1 && son.length >= 2 && BAS_AD.has(sadelestir(bas)) && s.slice(0, -1).every((x) => !/\s/.test(x));
+  return { ad: eksik ? `${s[0]} ${bas}` : s[0], eksik };
 }
 
 export type Eslesme = {
@@ -318,7 +415,8 @@ export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, enCo
  *  Dolapta adlar Türkçe saklanır (tarif eşleştirmesi ve şef isteği Türkçe sözlükle çalışır); ekranda çevrilir. */
 export type DilSozlugu = Record<string, { ad: string; es?: string[] }>;
 let dilAd = new Map<string, string>();
-let dilAra: { tr: string; sade: string }[] = [];
+let dilAra: { tr: string; sade: string; tam: string }[] = [];
+const tamYazi = (s: string) => s.replace(/\s+/g, " ").trim().toLocaleLowerCase(yerel()).normalize("NFC");
 
 export function malzemeSozluguKur(s: DilSozlugu | null): void {
   dilAd = new Map();
@@ -329,7 +427,7 @@ export function malzemeSozluguKur(s: DilSozlugu | null): void {
     dilAd.set(tr, v.ad);
     for (const w of [v.ad, ...(Array.isArray(v.es) ? v.es : [])]) {
       const sd = typeof w === "string" ? sadelestir(w) : "";
-      if (sd) dilAra.push({ tr, sade: sd });
+      if (sd) dilAra.push({ tr, sade: sd, tam: tamYazi(w) });
     }
   }
 }

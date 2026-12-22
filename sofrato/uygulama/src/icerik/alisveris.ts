@@ -1,8 +1,7 @@
 // Alışveriş listesi: haftalık menüdeki tariflerin dolapta olmayan malzemeleri, reyonlara göre. Saf işlevler.
 
 import { t } from "../dil/dil";
-import { GRUP_ADLARI, malzemeGoster, malzemeKalemi, tarifEslestir, type Grup } from "./malzemeler";
-import { sadelestir } from "./kesfet";
+import { GRUP_ADLARI, alisverisUrunleri, eldekiler, ilkSecenek, malzemeGoster, tarifEslestir, type Grup } from "./malzemeler";
 import { miktarYaz, yuvarla } from "./olcu";
 import { malzemeOku, type Tarif } from "./tipler";
 import { aramaAdi } from "./market";
@@ -10,7 +9,7 @@ import { aramaAdi } from "./market";
 export type Reyon = Grup | "diger";
 
 export type AlisverisKalemi = {
-  /** Birleştirme anahtarı (sözlük kalemi ya da sade yazı); işaretler bununla saklanır. */
+  /** Birleştirme anahtarı (sözlük kalemi, çeşidi ya da sade yazı); işaretler bununla saklanır. */
   anahtar: string;
   ad: string;
   /** Toplam miktar ("3 adet + 1 su bardağı"); miktarsız malzemede boş. */
@@ -30,11 +29,17 @@ export type AlisverisKalemi = {
 export const REYON_SIRASI: Reyon[] = ["sebze", "yesil", "et", "sut", "kiler", "tatli", "temel", "diger"];
 export const reyonAdi = (r: Reyon): string => (r === "diger" ? t("Diğer") : GRUP_ADLARI[r]);
 
-type Toplam = { ad: string; ad_tr: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; kalemAdi: string | null; ara: string; ara_tr: string };
+type Toplam = { ad: string; ad_tr: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; genelAd: string | null; ara: string; ara_tr: string };
+
+/** Musluk suyu alınmaz: "Temel malzemeler var" kapalıyken de listeye yazılmaz. */
+const SU = "su";
+/** Tarifteki hâl ("eritilmiş tereyağı", "ılık süt") markette aranmaz. */
+const HAL = /^(?:soğuk|sıcak|ılık|eritilmiş|rendelenmiş|olgun|demli)\s+/i;
 
 /** girdi: planlanan tarifler ve porsiyon oranı (r = istenen kişi / tarifin kişi sayısı). */
 export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: string[], temel: boolean): AlisverisKalemi[] {
   const toplam = new Map<string, Toplam>();
+  const evde = eldekiler(elde);
   for (const { tarif: p, r } of girdi) {
     const e = tarifEslestir(p, elde, temel);
     const eksik = new Set(e.eksik);
@@ -43,23 +48,30 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       const mz = malzemeOku(ham);
       const ana = eksik.has(mz.ad);
       if (!ana && !yanEksik.has(mz.ad)) continue;
-      const kalem = malzemeKalemi(mz.ad_tr ?? mz.ad);
-      const anahtar = kalem?.anahtar ?? sadelestir(mz.ad_tr ?? mz.ad);
-      if (!anahtar) continue;
-      let x = toplam.get(anahtar);
-      if (!x) {
-        x = { ad: mz.ad, ad_tr: mz.ad_tr ?? mz.ad, reyon: kalem?.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), kalemAdi: kalem?.ad ?? null, ara: aramaAdi(mz.ad), ara_tr: aramaAdi(mz.ad_tr ?? mz.ad) };
-        toplam.set(anahtar, x);
-      } else if (x.ad !== mz.ad && x.kalemAdi) {
-        // Farklı yazılışlar (olgun domates, domates) tek kalemde: sözlükteki ad görünür.
-        x.ad = malzemeGoster(x.kalemAdi);
-      }
-      if (ana) x.yan = false;
-      x.tarifler.add(p.baslik);
-      if (mz.miktar != null) {
-        const b = (mz.birim ?? "").trim();
-        const v = mz.olcekleme === false ? mz.miktar : mz.miktar * r;
-        x.birimler.set(b, (x.birimler.get(b) ?? 0) + v);
+      const yaziTr = mz.ad_tr ?? mz.ad;
+      for (const u of alisverisUrunleri(yaziTr)) {
+        if (u.anahtar === SU || (u.parca && (evde.has(u.anahtar) || (temel && u.temel)))) continue;
+        const ad_tr = u.parca && u.genelAd ? u.genelAd : yaziTr;
+        const ad = u.parca && u.genelAd ? malzemeGoster(u.genelAd) : mz.ad;
+        let x = toplam.get(u.anahtar);
+        if (!x) {
+          const ilk = ilkSecenek(ad_tr);
+          const ara_tr = aramaAdi(ilk.ad.replace(HAL, ""));
+          // "tomato or pepper paste" ekranda da ilk seçeneği yarım bırakır: markette sözlükteki ad aranır.
+          const ara = !mz.ad_tr ? ara_tr : ilk.eksik && u.genelAd ? malzemeGoster(u.genelAd) : aramaAdi(ad);
+          x = { ad, ad_tr, reyon: u.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), genelAd: u.genelAd, ara, ara_tr };
+          toplam.set(u.anahtar, x);
+        } else if (x.ad !== ad && x.genelAd) {
+          // Farklı yazılışlar (olgun domates, domates) tek satırda: sözlükteki ad görünür.
+          x.ad = malzemeGoster(x.genelAd);
+        }
+        if (ana) x.yan = false;
+        x.tarifler.add(p.baslik);
+        if (mz.miktar != null) {
+          const b = (mz.birim ?? "").trim();
+          const v = mz.olcekleme === false ? mz.miktar : mz.miktar * r;
+          x.birimler.set(b, (x.birimler.get(b) ?? 0) + v);
+        }
       }
     }
   }

@@ -200,7 +200,7 @@
    "renk": "#D9822B",
    "eklendi": "2026-12-20",
    "ekipman": [
-    "Lonce od 3 litre",
+    "Lonac od 3 litre",
     "Štapni mikser",
     "Cjedilo",
     "Zaimača"
@@ -1310,7 +1310,7 @@
     },
     {
      "baslik": "Pokaži rezultat",
-     "anlatim": "Približi narezani luk kameri kako bi kuhar mogao provjeriti veličinu kockica.",
+     "anlatim": "Približi narezani luk kameri kako bi chef mogao provjeriti veličinu kockica.",
      "kontrol": "Jesu li komadići jednake veličine?",
      "bak": true,
      "foto": true
@@ -2461,7 +2461,7 @@
    "ekipman": [
     "Širok i dubok lonac",
     "Male zdjelice",
-    "Pjenjača ili šupljikava žlica",
+    "Šupljikava žlica",
     "Mala tava"
    ],
    "alerjen": [
@@ -5877,7 +5877,7 @@
      "ad_tr": "havuç"
     },
     {
-     "ad": "crveni luk",
+     "ad": "ljubičasti luk",
      "miktar": 1,
      "birim": "adet",
      "ad_tr": "kırmızı soğan"
@@ -6298,7 +6298,7 @@
   {
    "id": "ic-pilav",
    "baslik": "İç pilav",
-   "alt": "Svečani pilav s ribizlom i pinjolima",
+   "alt": "Svečani pilav s grožđicama i pinjolima",
    "raf": "ozel",
    "raflar": [
     "turk"
@@ -6336,7 +6336,7 @@
      "ad_tr": "dolmalık fıstık"
     },
     {
-     "ad": "crni ribiz (sušeni)",
+     "ad": "korintske grožđice (sitne)",
      "miktar": 2,
      "birim": "yemek kaşığı",
      "ad_tr": "kuş üzümü"
@@ -6393,7 +6393,7 @@
    "adimlar": [
     {
      "baslik": "Namoči rižu",
-     "anlatim": "Rižu ostavi u mlakoj posoljenoj vodi 20 minuta, a zatim je ispiri dok voda ne postane bistra pa ocijedi. U međuvremenu stavi sušeni ribiz u mlaku vodu.",
+     "anlatim": "Rižu ostavi u mlakoj posoljenoj vodi 20 minuta, a zatim je ispiri dok voda ne postane bistra pa ocijedi. U međuvremenu stavi grožđice u mlaku vodu.",
      "kontrol": "Je li voda od ispiranja postala bistra?",
      "hedef": "20 min",
      "bekle_dk": 20,
@@ -6423,7 +6423,7 @@
     },
     {
      "baslik": "Dodaj začine i vodu",
-     "anlatim": "Dodaj ocijeđeni ribiz, začine, šećer i sol te ulij vruću vodu. Kad zakipi, smanji vatru na najmanje i poklopi. Kuhaj 15 minuta dok ne upije svu vodu; nemoj miješati.",
+     "anlatim": "Dodaj ocijeđene grožđice, začine, šećer i sol te ulij vruću vodu. Kad zakipi, smanji vatru na najmanje i poklopi. Kuhaj 15 minuta dok ne upije svu vodu; nemoj miješati.",
      "kontrol": "Je li vatra smanjena na minimum i je li lonac poklopljen?",
      "hedef": "15 min",
      "bekle_dk": 15,
@@ -6446,7 +6446,7 @@
   {
    "id": "zeytinyagli-yaprak-sarma",
    "baslik": "Zeytinyağlı yaprak sarma",
-   "alt": "Tanko motana sarmica s ribizlom, limunom i maslinovim uljem",
+   "alt": "Tanko motana sarmica s grožđicama, limunom i maslinovim uljem",
    "raf": "ozel",
    "raflar": [
     "turk",
@@ -6506,7 +6506,7 @@
      "ad_tr": "dolmalık fıstık"
     },
     {
-     "ad": "crni ribiz (sušeni)",
+     "ad": "korintske grožđice (sitne)",
      "miktar": 2,
      "birim": "yemek kaşığı",
      "ad_tr": "kuş üzümü"
@@ -6564,7 +6564,7 @@
     },
     {
      "baslik": "Pripremi nadjev",
-     "anlatim": "Na polovici maslinova ulja prži pinjole 1 minutu, zatim dodaj sitno sjeckani luk i pirjaj 8-10 minuta dok ne omekša. Dodaj opranu rižu i miješaj 3 minute. Dodaj ribiz, začine, šećer, sol i 1 čašu vruće vode; kuhaj na laganoj vatri 8-10 minuta dok ne upije vodu. Makni s vatre, umiješaj svježe začinsko bilje i pusti da se prohladi.",
+     "anlatim": "Na polovici maslinova ulja prži pinjole 1 minutu, zatim dodaj sitno sjeckani luk i pirjaj 8-10 minuta dok ne omekša. Dodaj opranu rižu i miješaj 3 minute. Dodaj grožđice, začine, šećer, sol i 1 čašu vruće vode; kuhaj na laganoj vatri 8-10 minuta dok ne upije vodu. Makni s vatre, umiješaj svježe začinsko bilje i pusti da se prohladi.",
      "kontrol": "Je li riža upila vodu i ostala polukuhana?",
      "hedef": "polukuhano",
      "bak": true,
@@ -7805,7 +7805,7 @@
   {
    "id": "serbest",
    "baslik": "Tvoje jelo",
-   "alt": "Reci što kuhaš i kuhar će biti uz tebe",
+   "alt": "Reci što kuhaš i chef će biti uz tebe",
    "raf": "",
    "raflar": [],
    "seviye": "Her seviye",
@@ -7816,12 +7816,12 @@
    "adimlar": [
     {
      "baslik": "Opiši svoje jelo",
-     "anlatim": "Ispričaj kuharu što kuhaš, koje sastojke imaš i gdje ti je zapelo. Pokaži radnu plohu ili lonac kameri.",
+     "anlatim": "Ispričaj chefu što kuhaš, koje sastojke imaš i gdje ti je zapelo. Pokaži radnu plohu ili lonac kameri.",
      "kontrol": "Shvati što korisnik priprema i u čemu je problem. Ako treba, zatraži krupni plan lonca ili sastojaka."
     },
     {
      "baslik": "Kuhajte zajedno",
-     "anlatim": "Kuhar te vodi korak po korak. Kad želiš da nešto pogleda, približi kameru ili pritisni gumb Pogledaj.",
+     "anlatim": "Chef te vodi korak po korak. Kad želiš da nešto pogleda, približi kameru ili pritisni gumb Pogledaj.",
      "kontrol": "Prati korisnika korak po korak. Gdje je potrebno čekanje, pokreni štopericu."
     }
    ]

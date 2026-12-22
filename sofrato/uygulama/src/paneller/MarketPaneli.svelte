@@ -168,8 +168,9 @@
     display: flex;
     width: 100%;
     min-height: 60px;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 6px 12px;
     padding: 9px 8px;
     border-radius: 14px;
     color: var(--murekkep);
@@ -205,10 +206,11 @@
     color: var(--ters);
   }
 
+  /* Uzun sözcük dar ekranda bölünmez, "Ara" düğmesi alt satıra iner. */
   .metin {
     display: flex;
-    min-width: 0;
-    flex: 1;
+    width: min-content;
+    flex: 999 1 auto;
     flex-direction: column;
     gap: 2px;
   }
@@ -216,7 +218,7 @@
   .ad {
     font-size: 16px;
     font-weight: 650;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .acik .ad {
@@ -234,6 +236,7 @@
     flex: none;
     align-items: center;
     gap: 5px;
+    margin-inline-start: auto;
     min-height: 34px;
     padding: 0 12px;
     border: 1px solid var(--cizgi);

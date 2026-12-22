@@ -1,0 +1,134 @@
+// Çeviri ekranla tutarlı kalsın: sayının yeri kaybolmasın (Vietnamcada "{0} kalem" yalnız "{" kalmıştı), yönlendirmede
+// geçen ad ekrandaki düğmenin adıyla aynı olsun, şefin süresi mutfak zamanlayıcısı gibi okunmasın, plan adı mağazadaki
+// adla aynı olsun, bir dilde sen ve siz karışmasın.
+import { expect, it } from "vitest";
+import { malzemeAdi, malzemeSozluguKur, type DilSozlugu } from "../src/icerik/malzemeler";
+
+type Ceviri = string | Record<string, string>;
+
+const sozlukler = Object.entries(
+  import.meta.glob<Record<string, Ceviri>>("../src/diller/*.json", { eager: true, import: "default" }),
+)
+  .map(([yol, s]) => ({ dil: yol.match(/diller\/([a-zA-Z-]+)\.json/)![1], s }))
+  .filter((x) => x.dil !== "kaynak");
+
+const bul = (s: Record<string, Ceviri>, bas: string) => {
+  const v = s[bas] ?? s[Object.keys(s).find((k) => k.startsWith(bas)) ?? ""];
+  return (typeof v === "string" ? v : Object.values(v ?? {}).join(" ")).toLowerCase();
+};
+
+const CIKTIN = "Uygulamadan çıktığın için şefi beklemeye aldım";
+const BASLAR = "Süren şef bağlanınca işlemeye başlar";
+
+it("çeviride sayının yeri kaybolmuyor", () => {
+  const yerler = (x: string) => [...new Set(x.match(/\{\d\}/g) ?? [])].sort().join(" ");
+  const eksik: string[] = [];
+  for (const { dil, s } of sozlukler) {
+    const kural = new Intl.PluralRules(dil);
+    const adet: Record<string, number> = {};
+    for (let i = 0; i <= 200; i++) adet[kural.select(i)] = (adet[kural.select(i)] ?? 0) + 1;
+    for (const [k, v] of Object.entries(s))
+      for (const [bicim, x] of typeof v === "string" ? [["", v]] : Object.entries(v)) {
+        // Tek bir sayıya karşılık gelen biçim onu sözcükle yazabilir ("une minute"); ötekiler sayıyı göstermek zorunda.
+        if (bicim && (adet[bicim] ?? 0) <= 1) continue;
+        if (yerler(x) !== yerler(k)) eksik.push(`${dil}: ${k} → ${x}`);
+      }
+  }
+  expect(eksik).toEqual([]);
+});
+
+it("yönlendirmede geçen ad düğmenin adıyla aynı", () => {
+  const ciftler = [
+    ["Devam et", "Bir süredir sessizdin, şefi beklemeye aldım"],
+    ["Devam et", CIKTIN],
+    ["Satın alımları geri yükle", "Ödemen alındı, abonelik birkaç dakika içinde görünür"],
+    ["Favorilere ekle", 'Beğendiğin bir tarifte "Favorilere ekle"ye dokun'],
+  ];
+  const farkli: string[] = [];
+  for (const { dil, s } of sozlukler)
+    for (const [dugme, metin] of ciftler)
+      if (!bul(s, metin).includes(bul(s, dugme))) farkli.push(`${dil}: ${bul(s, dugme)} → ${bul(s, metin)}`);
+  expect(farkli).toEqual([]);
+});
+
+it("şefin süresi mutfak zamanlayıcısı gibi okunmuyor", () => {
+  const karisan: string[] = [];
+  for (const { dil, s } of sozlukler)
+    for (const metin of [CIKTIN, BASLAR])
+      if (bul(s, metin).includes(bul(s, "zamanlayıcı"))) karisan.push(`${dil}: ${bul(s, metin)}`);
+  expect(karisan).toEqual([]);
+});
+
+it("plan adları mağazadaki adlarla aynı", () => {
+  // Mağazada abonelikler Türkçe dışında her dilde "Chef" ve "Head Chef".
+  const farkli: string[] = [];
+  for (const { dil, s } of sozlukler) {
+    if (s["Şef"] !== "Chef" || s["Baş Şef"] !== "Head Chef") farkli.push(`${dil}: ${s["Şef"]}, ${s["Baş Şef"]}`);
+    for (const metin of ["Baş Şef planında", "Şef ve Baş Şef planlarında"])
+      if (!/Head[ -]Chef/.test(String(s[metin]))) farkli.push(`${dil}: ${metin} → ${s[metin]}`);
+  }
+  expect(farkli).toEqual([]);
+});
+
+it("Bengalce, Tamilce, Telugu ve Marathi hep siz diyor", () => {
+  // Çeviri bu dört dilde ekrandan ekrana sen ve siz arasında gidip geliyordu.
+  const SEN: Record<string, string> = {
+    bn: "তুমি|তুমিও|তোমার|তোমারই|তোমাকে|তোমাদের|তোমরা|করো|দাও|রাখো|দেখো|বলো|যাও",
+    ta: "நீ|உன்|உனக்கு|உன்னை|உன்னிடம்|உன்னுடைய",
+    te: "నువ్వు|నీవు|నీ|నీకు|నిన్ను|నీతో|నీలో",
+    mr: "तू|तुला|तुझा|तुझी|तुझे|तुझ्या|तुझं",
+  };
+  // Rıza ve gizlilik metinleri onaylandığı gibi durur.
+  const ONAYLI = /açık rıza|yurt dışı|<b>kaydetmez<\/b>|birkaç saniyede bir kare/;
+  const tarifler = import.meta.glob("../../web/diller/{bn,ta,te,mr}/tarifler.json", { eager: true, import: "default" });
+  const yazilar = (x: unknown): string[] =>
+    typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(yazilar) : [];
+  const kalan: string[] = [];
+  for (const [dil, sozcukler] of Object.entries(SEN)) {
+    const sen = new RegExp(`(^|[^\\p{L}\\p{M}])(${sozcukler})(?![\\p{L}\\p{M}])`, "u");
+    const s = sozlukler.find((x) => x.dil === dil)!.s;
+    for (const [k, v] of Object.entries(s)) if (!ONAYLI.test(k)) for (const x of yazilar(v)) if (sen.test(x)) kalan.push(`${dil}: ${x}`);
+    for (const x of yazilar(tarifler[`../../web/diller/${dil}/tarifler.json`])) if (sen.test(x)) kalan.push(`${dil} tarif: ${x}`);
+  }
+  expect(kalan).toEqual([]);
+});
+
+it("tariflerdeki şef uygulamadaki şefle aynı sözcük", () => {
+  // Aynı sözcüğün ikinci yazılışı: uygulama Teluguca "షెఫ్", Hintçe noktalı "शेफ़", Almanca "Chef" der.
+  const IKINCI: Record<string, RegExp> = { te: /చెఫ్/, hi: /शेफ(?!\u093c)/, de: /Chefkoch/ };
+  const metinler = import.meta.glob("../../web/diller/{te,hi,de}/tarifler.json", { eager: true, query: "?raw", import: "default" });
+  for (const [dil, ikinci] of Object.entries(IKINCI)) {
+    expect(metinler[`../../web/diller/${dil}/tarifler.json`], dil).not.toMatch(ikinci);
+    expect(JSON.stringify(sozlukler.find((x) => x.dil === dil)!.s), dil).not.toMatch(ikinci);
+  }
+});
+
+// ---------- dolap sözlüğü ----------
+const dolaplar = Object.entries(
+  import.meta.glob<DilSozlugu>("../../web/diller/*/malzemeler.json", { eager: true, import: "default" }),
+)
+  .map(([yol, s]) => ({ dil: yol.match(/diller\/([a-zA-Z-]+)\/malzemeler/)![1], s }))
+  .filter((x) => x.dil !== "kaynak");
+
+it("dolapta bir sözcük iki ayrı malzemeyi göstermiyor", () => {
+  // Taze ve kuru nane, taze ve pul biber, pastırma ve füme et birçok dilde aynı sözcükle söylenir.
+  const ayniSayilan = [["taze nane", "nane"], ["biber", "pul biber"], ["pastırma", "füme et"]];
+  const karisan: string[] = [];
+  for (const { dil, s } of dolaplar) {
+    const yer = new Map<string, string>();
+    for (const [kalem, v] of Object.entries(s))
+      for (const w of [v.ad, ...(v.es ?? [])].map((x) => x.toLowerCase().normalize("NFC"))) {
+        const onceki = yer.get(w);
+        if (onceki && onceki !== kalem && !ayniSayilan.some((c) => c.includes(onceki) && c.includes(kalem))) karisan.push(`${dil}: ${w} = ${onceki} / ${kalem}`);
+        if (!onceki) yer.set(w, kalem);
+      }
+  }
+  expect(karisan).toEqual([]);
+});
+
+it("yazılan malzemede önce işaretleriyle aynı sözcük aranır", () => {
+  malzemeSozluguKur(dolaplar.find((x) => x.dil === "vi")!.s);
+  expect(malzemeAdi("Bơ")).toBe("tereyağı");
+  expect(malzemeAdi("thịt bò")).toBe("dana eti");
+  malzemeSozluguKur(null);
+});

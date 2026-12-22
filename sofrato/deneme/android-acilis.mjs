@@ -392,7 +392,7 @@ const KANCA = `(() => {
   };
   // Sistemden gelen dokunuşlar neye ulaştı.
   w.__dok = [];
-  for (const t of ["pointerdown", "pointercancel", "click"]) addEventListener(t, (e) => w.__dok.push(t + " " + (e.target.closest?.("button")?.getAttribute("aria-label") || (e.target.closest?.("dialog[data-foto-pencere]") ? "fotoğraf penceresi" : e.target.tagName)) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY)), true);
+  for (const t of ["pointerdown", "pointercancel", "click"]) addEventListener(t, (e) => w.__dok.push(Math.round(performance.now()) + " " + t + " " + (e.target.closest?.("button")?.getAttribute("aria-label") || (e.target.closest?.("dialog[data-foto-pencere]") ? "fotoğraf penceresi" : e.target.tagName)) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY)), true);
   const b = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) { w.__calinan++; return b.apply(this, a); };
 })()`;
@@ -438,13 +438,15 @@ try {
     return true;
   };
   const basYazi = (re, ad) => bas(DUGME(re), ad);
-  // Yeni çizilen ekrana gelen dokunuş kaybolabiliyor (Android 13): sonraki ekran gelmezse bir kez daha dokunulur.
-  const gec = async (re, ad, sonra) => {
-    if (!(await basYazi(re, ad)) || (await bekle(sonra, 6)) || !(await s.deger(`!!(${DUGME(re)})`))) return;
-    not(`"${ad}" dokunuşu işlenmedi, ikinci kez dokunuldu`);
-    await basYazi(re, ad);
+  // Yeni çizilen ekrana gelen dokunuş kaybolabiliyor (Android 13, 17): sonraki ekran gelmezse bir kez daha dokunulur.
+  const gecYer = async (ifade, ad, sonra) => {
+    if (!(await bas(ifade, ad)) || (await bekle(sonra, 6)) || !(await s.deger(`!!(${ifade})`))) return;
+    const odak = dene(() => kabuk("dumpsys", "window")).match(/mCurrentFocus=[^\n]*/)?.[0] ?? "";
+    not(`"${ad}" dokunuşu işlenmedi, ikinci kez dokunuldu (sayfanın gördüğü: ${await s.deger(`Math.round(performance.now()) + " ms: " + (window.__dok.slice(-6).join(" | ") || "yok")`)}; ${odak.trim()})`);
+    await bas(ifade, ad);
     await bekle(sonra, 8);
   };
+  const gec = (re, ad, sonra) => gecYer(DUGME(re), ad, sonra);
   const uygulamayaDon = async () => {
     if (ondeki().startsWith(PAKET)) return true;
     geriTusu();
@@ -608,12 +610,12 @@ try {
   geriTusu();
   }
   sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
-  await bas(`document.querySelector(".mutfak .kart")`, "ilk tarif kartı");
+  await gecYer(`document.querySelector(".mutfak .kart")`, "ilk tarif kartı", `document.querySelector(".pisir") ? 1 : 0`);
   sonuc("B: tarif açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".pisir") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
   await uyu(1000);
   kare("tarif");
   sonuc("B: tarif okunurken ekran açık tutuluyor", (await s.ekran(true)).oldu);
-  await bas(`document.querySelector(".pisir")`, "Cook with the chef");
+  await gecYer(`document.querySelector(".pisir")`, "Cook with the chef", `document.querySelector(".dugme.basla") ? 1 : 0`);
   await bas(`document.querySelector(".dugme.basla")`, "Start cooking");
   await izinVer("mikrofon", 2);
   sonuc("B: kamera görüntüsü açık", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));

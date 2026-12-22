@@ -3,6 +3,7 @@ import veri from "../../web/tarifler.json";
 import { aylaraBol, defterOzeti, defterTemizle, gunAnahtari, rozetDurumlari, unvan, yeniRozetler, type DefterKaydi } from "../src/icerik/defter";
 import { anaYemekMi, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, plandaMi } from "../src/icerik/plan";
 import { alisverisListesi, listeMetni } from "../src/icerik/alisveris";
+import { anahtarAdlari } from "../src/icerik/malzemeler";
 import { olcuKur } from "../src/icerik/olcu";
 import type { Tarif } from "../src/icerik/tipler";
 
@@ -133,5 +134,54 @@ describe("alışveriş listesi", () => {
     const metin = listeMetni(liste, "Alışveriş listesi");
     expect(metin.split("\n")[0]).toBe("Alışveriş listesi");
     expect(metin).toContain("• ");
+  });
+
+  const satirlar = (idler: string[], elde: string[] = [], temel = true) => alisverisListesi(idler.map((id) => ({ tarif: tarif(id), r: 1 })), elde, temel);
+  const bul = (liste: ReturnType<typeof satirlar>, anahtar: string) => liste.find((k) => k.anahtar === anahtar);
+
+  it("markette ayrı satılan ürünleri tek satırda toplamaz", () => {
+    olcuKur("tr");
+    const fasulye = satirlar(["kuru-fasulye"], [], false);
+    expect(bul(fasulye, "salca")?.ad).toBe("domates salçası");
+    expect(bul(fasulye, "salca:biber salcasi")?.ad).toBe("biber salçası");
+    const sote = satirlar(["tavuk-sote"]);
+    expect(bul(sote, "biber")?.ad).toBe("sivri biber");
+    expect(bul(sote, "biber:kapya")?.ad).toBe("kapya biber");
+    const tavuklar = satirlar(["tavuk-sote", "firinda-tavuk-patates", "firinda-butun-tavuk"]).filter((k) => k.anahtar.startsWith("tavuk"));
+    expect(tavuklar.map((k) => k.ad).sort()).toEqual(["bütün piliç", "tavuk baget", "tavuk göğsü"]);
+  });
+
+  it("aynı ürünün farklı yazılışlarını sözlükteki adla birleştirir", () => {
+    olcuKur("tr");
+    const sut = satirlar(["irmik-helvasi", "besamel-sos", "magnolia"]).filter((k) => k.anahtar.startsWith("sut"));
+    expect(sut.map((k) => k.ad)).toEqual(["süt"]);
+  });
+
+  it("birkaç ürünlü yazıda hiçbir ürünü kaybetmez, evde olanı yazmaz", () => {
+    olcuKur("tr");
+    const palamut = satirlar(["firinda-palamut", "kuru-fasulye"]);
+    expect(bul(palamut, "roka")?.ad).toBe("roka");
+    expect(bul(palamut, "sogan")?.tarifler).toHaveLength(2);
+    const sarma = satirlar(["zeytinyagli-yaprak-sarma"], ["dereotu"]);
+    expect(bul(sarma, "maydanoz")?.miktar).toBe("½ demet");
+    expect(bul(sarma, "dereotu")).toBeUndefined();
+    expect(sarma.some((k) => k.ad.includes("yenibahar"))).toBe(true);
+    // Temel malzemeler yokken "tuz, karabiber, kimyon" üç satırdır; musluk suyu alınmaz.
+    const corba = satirlar(["mercimek-corbasi"], [], false).map((k) => k.anahtar);
+    expect(corba).toEqual(expect.arrayContaining(["tuz", "karabiber", "kimyon"]));
+    expect(corba).not.toContain("su");
+  });
+
+  it("markette ilk seçeneğin tam adını arar", () => {
+    olcuKur("tr");
+    expect(bul(satirlar(["mercimek-corbasi"], [], false), "salca")?.ara_tr).toBe("domates salçası");
+    expect(bul(satirlar(["ordek-gogsu"], [], false), "sirke:elma sirkesi")?.ara_tr).toBe("elma sirkesi");
+    expect(satirlar(["menemen"]).find((k) => k.anahtar === "domates")?.ara_tr).toBe("domates");
+  });
+
+  it("alınan satır hangi dilde yazarsa yazsın dolaba sözlükteki adla girer", () => {
+    expect(anahtarAdlari("sogan:taze sogan")).toEqual(["soğan"]);
+    expect(anahtarAdlari("tarcin yenibahar karabiber")).toEqual(["tarçın", "karabiber"]);
+    expect(anahtarAdlari("taze kisnis ya da maydanoz")).toEqual([]);
   });
 });
