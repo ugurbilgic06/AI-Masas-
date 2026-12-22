@@ -39,6 +39,8 @@ const VARSAYILAN = {
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa ders kapanır, süresi işlemez; 0 kapalı
+  ses_tut_ms: 4000, // arka plan sesliyken hocadan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
+  ses_kat: 2.5, // öğrencinin sözü, arka planın ortanca düzeyinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
   ses: "", // boşsa modelin varsayılan sesi
   usd_tl: 51.3,
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
@@ -1712,12 +1714,14 @@ export class Oturum extends DurableObject {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
+    const kapi = mikrofonKapisi(+ayar.ses_tut_ms || 0, +ayar.ses_kat || 0);
     // Uygulama olayları hocaya öğrenci mesajı olarak değil, "[Uygulama]" etiketli metin olarak gider; ardından yanıt istenir.
     // (response.create'e talimat yazılmaz: hocanın oturum talimatı her yanıtta geçerli kalsın.)
     const uygulamaMesaji = (metin, yanit = true) => {
       yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: metin }] } });
       if (yanit) {
         s.istekT = Date.now();
+        kapi.iste(s.istekT);
         yukariGonder({ type: "response.create" });
       }
     };
@@ -1831,7 +1835,10 @@ export class Oturum extends DurableObject {
           cikti = { durum: "kaydedildi", mesaj: "Not öğrencinin telefonuna kaydedildi. Ayrıca söyleme; derse devam et." };
         }
       } else cikti = { durum: "bilinmiyor" };
-      if (x.call_id) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+      if (x.call_id) {
+        kapi.iste(Date.now());
+        yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
+      }
     };
     // Çalma araçları (göster, birlikte çal, dinle) uygulamada sırayla çalınır. Çıktılar sıra boşalınca birlikte gider:
     // Gemini her çıktıdan sonra kendiliğinden konuşur; çalma sürerken konuşmasın.
@@ -1897,6 +1904,7 @@ export class Oturum extends DurableObject {
         if (i < hepsi.length - 1 && (x.cikti.durum === "calindi" || x.cikti.durum === "bitti" || x.cikti.durum === "gosterildi")) x.cikti = { ...x.cikti, mesaj: x.cikti.durum === "calindi" ? "Örnek çalındı." : x.cikti.durum === "gosterildi" ? "Vuruş resimle gösterildi." : "Birlikte çalındı; telefon bu turda ölçmedi." };
       });
       const gercek = hepsi.filter((x) => x.c.call_id), yazili = hepsi.filter((x) => !x.c.call_id);
+      if (gercek.length) kapi.iste(Date.now());
       for (const x of gercek) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.c.call_id, output: JSON.stringify(x.cikti) } });
       // Yazıyla "çağrılmış" araç: sonucu uygulama mesajı olarak gider (gerçek çıktı da varsa Gemini zaten sürer).
       if (yazili.length) uygulamaMesaji(`[Uygulama] ${yazili.map((x) => `${x.cikti.rapor ? `${x.cikti.rapor} ` : ""}${x.cikti.mesaj || ""}`.trim()).join(" ")}`, !gercek.length);
@@ -1936,6 +1944,8 @@ export class Oturum extends DurableObject {
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
         if (etkin) {
           s.cikisBayt += d.length;
+          const a = d.indexOf('"delta":"') + 9;
+          kapi.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
           gonder(d);
         }
         return;
@@ -1955,6 +1965,7 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
+          kapi.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
           gonder(d);
           break;
         case "response.created":
@@ -1967,6 +1978,7 @@ export class Oturum extends DurableObject {
         case "response.done": {
           s.yanitta = false;
           s.sonYanit = Date.now();
+          kapi.bitti();
           s.tur++;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
@@ -1979,6 +1991,7 @@ export class Oturum extends DurableObject {
         case "input_audio_buffer.speech_started":
           s.konusuyor = true;
           s.sonKonusma = Date.now();
+          kapi.kesildi();
           gonder({ type: "speech_started" });
           break;
         case "input_audio_buffer.speech_stopped":
@@ -2152,7 +2165,7 @@ export class Oturum extends DurableObject {
         case "ses":
           if (typeof x.d === "string" && x.d.length < 80000) {
             s.sesBayt += x.d.length * 0.75;
-            yukariGonder({ type: "input_audio_buffer.append", audio: x.d });
+            for (const ses of kapi.parca(x.d, Date.now())) yukariGonder({ type: "input_audio_buffer.append", audio: ses });
           }
           break;
         case "kare":
@@ -2238,6 +2251,144 @@ export class Oturum extends DurableObject {
       }
     });
   }
+}
+
+// ---------- mikrofon kapısı: arkada hiç susmayan konuşma (televizyon) varken hoca susmasın ----------
+// Gemini Live, arkada konuşma sürdükçe öğrencinin sözünün bittiğini anlamıyor: selam vermiyor, soruya yanıt vermiyor (OpenRouter'da
+// eşik ayarı yok). Arka plan sesliyken hocadan söz beklenirken mikrofon tutulur, öğrencinin sözü bitince modele sessizlik gider.
+// Sessiz odada hiçbir parça değişmez. Kaynak: sofrato/sunucu/worker.js (dal claude/project-thread-mihzwy); deneme: deneme/kapi.mjs.
+const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
+/** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
+function pcmDuzeyi(b64) {
+  let b = "", t = 0, n = 0;
+  try { b = atob(b64); } catch {}
+  for (let i = 0; i + 1 < b.length; i += 8, n++) {
+    const v = ((b.charCodeAt(i) | (b.charCodeAt(i + 1) << 8)) << 16) >> 16;
+    t += v * v;
+  }
+  return n ? Math.sqrt(t / n) / 32768 : 0;
+}
+const ortanca = (dizi) => [...dizi].sort((a, b) => a - b)[dizi.length >> 1];
+/** tutMs: hocadan söz beklerken en uzun bekletme (0 kapalı). kat: öğrencinin sözü arka planın ortancasının en az kaç katı (0 kapalı). */
+function mikrofonKapisi(tutMs, kat) {
+  const zemin = []; // arka planın düzeyleri: son 10 sn, öğrencinin belirgin sözü (ya da kısa çalışı) sayılmaz
+  let orta = 0, tepe = Infinity, esik = Infinity; // ortancaları, son 5 saniyenin tepesi, sözün eşiği
+  let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
+  let dalgali = true; // düzeyi konuşma gibi inip çıkıyor mu (vantilatör düzdür); ilk 3 saniyede bilinmez
+  let son = []; // son 0,8 saniyenin düzeyleri
+  let aday = []; // eşiği aşan ama henüz söz sayılmayan parçalar: [an, düzey]
+  let soz = null, sonSoz = 0; // öğrencinin süren (sessizlik giderken biten) sözü
+  let bekleT = 0; // hocadan söz isteniyor
+  let susT = 0; // öğrencinin sözü bitti, modele sessizlik gidiyor
+  let hocaSon = 0; // hocanın iletilen sesi telefonda bu ana dek çalar
+  let suruyor = false; // hocanın yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
+  let birikim = []; // iletilmeyen son parçalar
+  const arkaPlan = (d) => {
+    zemin.push(...d);
+    zemin.splice(0, zemin.length - 100);
+    if (zemin.length < 10) return;
+    const sirali = [...zemin].sort((a, b) => a - b);
+    orta = sirali[zemin.length >> 1];
+    tepe = Math.max(...zemin.slice(-50));
+    sesli = orta >= 0.008;
+    dalgali = zemin.length < 30 || sirali[Math.floor(zemin.length * 0.9)] > orta * 1.25;
+    esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
+  };
+  const sozSiniri = () => Math.max(soz.esik, soz.tepe * 0.45);
+  /** Öğrencinin sözünü izler; az önce bittiyse true. Televizyonun yükselen sesi söz sayılmasın diye söz, arka plandan
+   *  belirgin bir sıçrayışla başlar ve bitince düzey eski yerine döner (ya da söz zaten çok daha yüksektir). */
+  const sozBitti = (d, t) => {
+    son = [...son, d].slice(-8);
+    if (!soz) {
+      if (d > esik) aday.push([t, d]);
+      else arkaPlan([d]);
+      while (aday.length && t - aday[0][0] >= 1200) arkaPlan([aday.shift()[1]]); // söze dönüşmedi: arka planın tepesi
+      const enYuksek = Math.max(0, ...aday.map((a) => a[1]));
+      if (d <= esik || aday.length < 3 || enYuksek < tepe * 1.6) return false;
+      soz = { bas: aday[0][0], son: t, esik, orta, arka: tepe, tepe: enYuksek, d: aday.map((a) => a[1]) };
+      aday = [];
+      sonSoz = t;
+      return false;
+    }
+    soz.d.push(d);
+    soz.tepe = Math.max(soz.tepe, d);
+    if (d > sozSiniri()) soz.son = sonSoz = t;
+    if (t - soz.son >= 800 && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.orta * 1.6))) return true;
+    if (t - soz.son >= 800 || t - soz.bas > 20000) {
+      arkaPlan(soz.d);
+      soz = null;
+    }
+    return false;
+  };
+  const yeniden = () => {
+    soz = null;
+    aday = [];
+    bekleT = susT = 0;
+  };
+  return {
+    /** Hocadan söz bekleniyor. */
+    iste(t) {
+      yeniden();
+      if (tutMs > 0) bekleT = t;
+    },
+    /** Hocanın ms uzunluğunda sesi geldi. Söz yeni başlıyorsa bekletilen ses atılır. */
+    calar(ms, t) {
+      if (bekleT || susT || t >= hocaSon) {
+        yeniden();
+        birikim = [];
+      }
+      hocaSon = Math.max(hocaSon, t + 300) + ms; // telefon çalmaya biraz geç başlar; önceki sözü sürüyorsa ardına eklenir
+      suruyor = true;
+    },
+    /** Hocanın yanıtı bitti (sesi telefonda sürüyor olabilir). */
+    bitti() {
+      suruyor = false;
+    },
+    /** Öğrenci hocanın sözünü kesti: kulaklıkta uygulama sesi durdurur. */
+    kesildi() {
+      hocaSon = 0;
+      suruyor = false;
+    },
+    /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
+    parca(ses, t) {
+      const d = pcmDuzeyi(ses);
+      if (susT) {
+        const y = d > sozSiniri();
+        if (y) aday.push([t, d]);
+        else arkaPlan([d]);
+        if (y && aday.length > 1 && t - aday.at(-2)[0] < 1200) {
+          // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
+          susT = 0;
+          soz.son = sonSoz = t;
+          aday = [];
+        } else if (t - susT > 5000) yeniden(); // yanıt gelmedi
+        else {
+          birikim = [...birikim, ses].slice(-3);
+          return [SESSIZ_PARCA];
+        }
+      } else if (sozBitti(d, t)) {
+        if (sesli) {
+          // Söz, hocadan yanıt beklenirken söylendiyse bekletilmişti: önce o gider.
+          const cikan = [...birikim, SESSIZ_PARCA];
+          birikim = [];
+          bekleT = 0;
+          susT = t;
+          return cikan;
+        }
+        soz = null;
+      } else if (sesli && bekleT && t - bekleT < tutMs) {
+        birikim.push(ses);
+        return [];
+      } else if (sesli && dalgali && tutMs > 0 && !soz && t < hocaSon + (suruyor ? 2500 : 0)) {
+        birikim = [...birikim, ses].slice(-12);
+        return [];
+      }
+      const cikan = [...birikim, ses];
+      birikim = [];
+      bekleT = 0;
+      return cikan;
+    },
+  };
 }
 
 // ---------- öz test: sunucu içinden gerçek modelle kısa bir ders anı ----------

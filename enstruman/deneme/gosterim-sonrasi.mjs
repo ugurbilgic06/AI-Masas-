@@ -10,19 +10,24 @@
  * Kullanım: node gosterim-sonrasi.mjs
  *   ADRES  wss://enstruman.vardan.systems (varsayılan) ya da ws://127.0.0.1:8787
  *   ERKEN=1, UGULTU=1 (tam sessizlik yerine hafif oda gürültüsü), SAYI=8 (kaç soru), AD=etiket
+ *   TV=0.03     arkada hiç susmayan konuşma (televizyon), düzeyi rms olarak 0-1 (soru yaklaşık 0,13)
+ *   MUZIK=0.03  arkada hiç susmayan gitar (başkası çalıyor ya da kayıt açık)
+ *   CALGI=0.1   öğrenci her sorudan önce 5 sn çalar, hemen ardından sorar
+ *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için)
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
  * Çıkış kodu her durumda 0: karar "SONUÇ:" satırındadır, GitHub hata postası gitmez.
  */
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
+import { dalga, duzeyle, gitar, kapiKodu, sesOku } from "./ses-araclari.mjs";
 
-const BURASI = dirname(fileURLToPath(import.meta.url));
 const ADRES = process.env.ADRES || "wss://enstruman.vardan.systems";
 const ERKEN = process.env.ERKEN === "1";
 const UGULTU = process.env.UGULTU === "1";
+const TV = Number(process.env.TV) || 0;
+const MUZIK = Number(process.env.MUZIK) || 0;
+const CALGI = Number(process.env.CALGI) || 0;
+const KAPI = process.env.KAPI === "1";
 const RAPOR = process.env.RAPOR || "Öğrenci çalışı başlatmadı ya da durdurdu; telefon değerlendirmedi.";
 const AD = process.env.AD || (ERKEN ? "erken" : "uygulama");
 const PARCA = 3200; // 100 ms, 16 kHz PCM16
@@ -37,18 +42,28 @@ const SORULAR = [
   { no: 7, goster: true, metin: "Düm vuruşunu bir daha gösterir misin?" },
   { no: 8, metin: "Günde kaç dakika çalışmalıyım?" },
 ].slice(0, Number(process.env.SAYI) || 8);
-for (const s of SORULAR) s.pcm = wavVerisi(readFileSync(join(BURASI, "sorular", `gosterim-${s.no}.wav`)));
+for (const s of SORULAR) s.pcm = sesOku(`gosterim-${s.no}.wav`);
 
-function wavVerisi(b) {
-  let i = 12;
-  while (b.toString("latin1", i, i + 4) !== "data") i += 8 + b.readUInt32LE(i + 4);
-  return b.subarray(i + 8, i + 8 + b.readUInt32LE(i + 4));
-}
-/** Mikrofonun 100 ms'lik sessizliği; UGULTU ile yaklaşık -60 dBFS oda gürültüsü. */
-function sessizlik() {
+const TV_SES = TV ? duzeyle(dalga(sesOku("haber-tr.pcm"))) : null;
+const GITAR = MUZIK || CALGI ? gitar(32) : null;
+let parcaNo = 0; // gerçek zamanda akan 100 ms'lik parça: arkadaki ses mikrofon kapalıyken de sürer
+/** Mikrofonun 100 ms'liği: öğrencinin sözü (ya da çaldığı) ile arkadaki sesler. UGULTU ile yaklaşık -60 dBFS oda gürültüsü. */
+function mikrofon(soz, calan) {
   const b = Buffer.alloc(PARCA);
-  if (UGULTU) for (let i = 0; i < PARCA; i += 2) b.writeInt16LE(Math.round((Math.random() - 0.5) * 110), i);
+  for (let i = 0; i < PARCA / 2; i++) {
+    let v = soz && i * 2 + 1 < soz.length ? soz.readInt16LE(i * 2) / 32768 : 0;
+    if (UGULTU) v += (Math.random() - 0.5) * 0.0034;
+    if (TV) v += TV_SES[(parcaNo * 1600 + i) % TV_SES.length] * TV;
+    if (MUZIK) v += GITAR[(parcaNo * 1600 + i) % GITAR.length] * MUZIK;
+    if (calan) v += GITAR[(parcaNo * 1600 + i) % GITAR.length] * CALGI;
+    b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), i * 2);
+  }
   return b;
+}
+const kapi = KAPI ? kapiKodu().mikrofonKapisi(4000, 2.5) : null;
+function sesGonder(b) {
+  const d = b.toString("base64");
+  for (const p of kapi ? kapi.parca(d, Date.now()) : [d]) gonder({ type: "ses", d: p });
 }
 const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
 
@@ -65,6 +80,9 @@ let sonucT = 0; // son arac_bitti; hocanın ardından konuşması beklenir
 let sonucSonrasi = true; // o sonuçtan sonra hoca konuştu mu
 let oncekiGosterim = false; // sıradaki sorudan önce hoca bir şey gösterdi mi
 let konusan = null, bekleyen = null, sira = 0;
+let calis = null; // öğrenci sorudan önce çalıyor: { kalan, kesildi }; kesildi: hoca o sırada söze girdi
+const calislar = [];
+let selam = 0, kendi = 0; // hocanın ilk sesi; soru, araç sonucu ya da selam olmadan başlayan yanıtlar (arkadaki sese yanıt)
 const iz = [], sorular = [], gosterimler = [], hatalar = [], olay = {};
 const sn = (t = Date.now()) => ((t - basla) / 1000).toFixed(1);
 const izle = (m) => iz.push(`${sn()} ${m}`);
@@ -90,6 +108,7 @@ async function goster(x) {
   await bekle(sure * 1000);
   g.sonucYanitSurerken = yanitVar || caliyor();
   g.sonuc = sn();
+  kapi?.iste(Date.now());
   gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, sure, ozet: x.ad === "vurus" ? `${x.vurus} vuruşu resimli rehberde gösterildi ve ${x.tekrar || 3} kez çalındı` : "Örnek çalındı" });
   izle(`${x.ad} bitti, sonuç gitti${g.sonucYanitSurerken ? " (HOCA KONUŞURKEN)" : ""}`);
   gosterim = false;
@@ -102,6 +121,7 @@ async function dinle() {
   await hocaSussun();
   await bekle(6000);
   dinleme = false;
+  kapi?.iste(Date.now());
   gonder({ type: "rapor", metin: RAPOR });
   izle("rapor gitti");
   sonucT = Date.now();
@@ -123,14 +143,19 @@ ws.addEventListener("message", (e) => {
     case "hoca.hazir":
       hazir = true;
       basla = Date.now();
+      kapi?.iste(basla);
       break;
     case "response.created":
       yanitVar = true;
       soz = "";
+      if (selam && sonucSonrasi && !bekleyen && !konusan) kendi++;
       izle("yanıt+");
       break;
     case "response.output_audio.delta":
       if (!caliyor()) izle("ses+");
+      if (!selam) selam = Date.now();
+      if (calis && !calis.kesildi) calis.kesildi = true;
+      kapi?.calar((x.delta.length * 0.75) / 48, Date.now());
       motorBitis = Math.max(motorBitis, Date.now()) + ((x.delta.length * 0.75) / 48000) * 1000;
       if (gosterim && gosterimler.length) gosterimler.at(-1).devamSesi++;
       sonucSonrasi = true;
@@ -142,11 +167,13 @@ ws.addEventListener("message", (e) => {
     case "response.done":
       yanitVar = false;
       yanitBitti = Date.now();
+      kapi?.bitti();
       izle(`yanıt- ${x.status || ""} (ses ${Math.max(0, (motorBitis - Date.now()) / 1000).toFixed(1)} sn daha) ${soz.trim().slice(0, 160)}`);
       if (sorular.length && !sorular.at(-1).soz) sorular.at(-1).soz = soz.trim().slice(0, 160);
       break;
     case "speech_started":
       izle("duydu (VAD)");
+      kapi?.kesildi();
       if (konusan) konusan.duydu = true;
       else if (bekleyen) bekleyen.duydu = true;
       break;
@@ -174,11 +201,12 @@ if (hazir) {
   const son = Date.now() + 420_000;
   while (Date.now() < son && !durdu && !kapandi) {
     const t0 = Date.now();
+    parcaNo++;
     // Uygulama gibi: hoca konuşurken (sesi bittikten 350 ms, yanıt açıksa 2,5 sn sonrasına kadar), gösterimde ve çalışta ses gitmez.
     const kapali = gosterim || dinleme || t0 < motorBitis + (yanitVar ? 2500 : 350);
     if (konusan) {
       // Soru sürerken hoca söze girerse kalan ses telefonda da gitmez.
-      if (!kapali) gonder({ type: "ses", d: konusan.pcm.subarray(konusan.i, konusan.i + PARCA).toString("base64") });
+      if (!kapali) sesGonder(mikrofon(konusan.pcm.subarray(konusan.i, konusan.i + PARCA)));
       konusan.i += PARCA;
       if (konusan.i >= konusan.pcm.length) {
         bekleyen = konusan;
@@ -186,7 +214,14 @@ if (hazir) {
         konusan = null;
         izle("soru bitti");
       }
-    } else if (!kapali) gonder({ type: "ses", d: sessizlik().toString("base64") });
+    } else if (calis && calis.kalan) {
+      if (!kapali) sesGonder(mikrofon(null, true));
+      calis.kalan = calis.kesildi ? 0 : calis.kalan - 1;
+      if (!calis.kalan) {
+        calis.bitti = Date.now();
+        izle(calis.kesildi ? "öğrenci sustu (hoca söze girdi)" : "öğrenci çalmayı bitirdi");
+      }
+    } else if (!kapali) sesGonder(mikrofon());
 
     const bos = !yanitVar && !gosterim && !dinleme && !caliyor();
     if (bekleyen && ((bekleyen.yanit && bos && t0 - Math.max(yanitBitti, motorBitis) > 1000) || (!bekleyen.yanit && t0 - bekleyen.bitti > YANIT_BEKLE))) {
@@ -194,12 +229,21 @@ if (hazir) {
       bekleyen = null;
     }
     // Sıradaki soru: hoca susalı 2 sn (tek sayılı soruda) ya da 4 sn olduysa; gösterimin sonucundan sonra hocanın sözü 7 sn beklenir.
-    if (!konusan && !bekleyen && bos && yanitBitti) {
+    // Hoca 12 saniyede selam vermediyse öğrenci yine de sorar.
+    if (!konusan && !bekleyen && !(calis && calis.kalan) && bos && (yanitBitti || t0 - basla > 12000)) {
       if (sira >= SORULAR.length) break;
       const s = SORULAR[sira];
       const sessizMs = t0 - Math.max(yanitBitti, motorBitis, sonucT);
-      if ((sonucSonrasi || t0 - sonucT > 7000) && sessizMs > (s.no % 2 ? 4000 : 2000)) {
+      const sakin = (sonucSonrasi || t0 - sonucT > 7000) && sessizMs > (s.no % 2 ? 4000 : 2000);
+      if (CALGI && !calis) {
+        if (sakin) {
+          calis = { kalan: 50, kesildi: false, basladi: sn() };
+          calislar.push(calis);
+          izle("öğrenci çalıyor");
+        }
+      } else if (CALGI ? t0 - Math.max(calis.bitti, motorBitis) > 300 : sakin) {
         sira++;
+        calis = null;
         konusan = { ...s, i: 0, duydu: false, yanit: null, ms: null, soz: "", gosterimdenSonra: oncekiGosterim, sonucSozsuz: !sonucSonrasi, erkenSonuc: oncekiGosterim && !!gosterimler.at(-1)?.sonucYanitSurerken, basladi: sn() };
         sorular.push(konusan);
         oncekiGosterim = false;
@@ -218,6 +262,7 @@ const gs = sorular.filter((s) => s.gosterimdenSonra), ot = sorular.filter((s) =>
 const yok = (l) => l.filter((s) => !s.yanit).length;
 const sonuc = [
   `${AD}: ${sorular.length} soru, ${gosterimler.length} gösterim (${gosterimler.filter((g) => g.sonucYanitSurerken).length} sonuç hoca konuşurken gitti)${durdu ? `, durdu: ${durdu.kod}` : ""}${hazir ? "" : ", BAĞLANMADI"}`,
+  `selam ${selam ? `${((selam - basla) / 1000).toFixed(1)}. saniyede` : "GELMEDİ"}, kendiliğinden söz ${kendi}${CALGI ? `, öğrenci ${calislar.length} kez çaldı, ${calislar.filter((c) => c.kesildi).length} kez hoca söze girdi` : ""}`,
   ...sorular.map(satir),
   ...hatalar.slice(0, 4).map((h) => `hata: ${h}`),
   `SONUÇ: gösterimden sonra ${gs.length} sorunun ${yok(gs)} tanesi yanıtsız, öbür ${ot.length} sorunun ${yok(ot)} tanesi yanıtsız`,
