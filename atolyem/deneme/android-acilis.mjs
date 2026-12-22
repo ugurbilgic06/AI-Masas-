@@ -106,6 +106,15 @@ const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
 const geriTusu = () => kabuk("input", "keyevent", "4");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
+async function ekranAcik(istenen) {
+  for (let i = 0; i < 10; i++) {
+    const g = dene(() => kabuk("dumpsys", "power")) || "";
+    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
+    await uyu(500);
+  }
+  return false;
+}
 async function onde(re, sn = 12) {
   const son = Date.now() + sn * 1000;
   let o = "";
@@ -435,12 +444,13 @@ try {
   // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
   const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
   const GEREK = {
-    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"],
+    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], Ekran: ["acikTut"],
     YasSinyali: ["kontrol"], Filesystem: ["writeFile"], Share: ["share"], LocalNotifications: ["checkPermissions", "requestPermissions", "schedule", "cancel"],
     Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"],
   };
   const eksik = Object.entries(GEREK).flatMap(([p, y]) => y.filter((m) => !eklentiler?.[p]?.includes(m)).map((m) => `${p}.${m}`));
   sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
+  sonuc("B: Keşfet'te ekran telefonun süresine bırakıldı", await ekranAcik(false));
   const cagri = (ad, ifade) => s.deger(`(async () => { const t = performance.now(); const ek = () => " (" + Math.round(performance.now() - t) + " ms)"; return Promise.race([${ifade}, new Promise((_, h) => setTimeout(() => h(new Error("zaman aşımı")), 25000))]).then((r) => "tamam " + JSON.stringify(r ?? null).slice(0, 220) + ek(), (e) => "hata " + (e?.code ?? "") + " " + String(e?.message ?? e).slice(0, 220) + ek()); })()`).catch((e) => `köprü hatası ${e.message.slice(0, 200)}`).then((r) => (not(`${ad}: ${r}`), r));
   const P = "window.Capacitor.Plugins";
   sonuc("B: App.getInfo", new RegExp(`"build":"${SURUM_KODU}"`).test(await cagri("App.getInfo", `${P}.App.getInfo()`)));
@@ -558,6 +568,7 @@ try {
   await bas(`document.querySelector(".ekran.kesfet .kart .eylem .dugme")`, "Make it with your teacher");
   sonuc("B: proje açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".ekran.proje") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
   await uyu(1000);
+  sonuc("B: proje adımları okunurken ekran açık tutuluyor", await ekranAcik(true));
   kare("proje");
   await basYazi("/^Start lesson$/", "Start lesson");
   await izinVer("mikrofon", 2);
@@ -570,6 +581,7 @@ try {
     sonuc(`B, ${ad}: sayfa saatin altında kalmıyor`, p.pay >= 20 || p.ekran - p.sayfa >= 40, `üst pay ${p.pay}, sayfa ${p.sayfa} / ekran ${p.ekran}`);
   };
   await payVar("masa kontrolü");
+  sonuc("B, masa kontrolü: ekran açık tutuluyor", await ekranAcik(true));
   // WebView 140'tan önce çubuğun arkasında uygulamanın boyadığı zemin vardır; sonra kamera görüntüsü (karşıtlık görüntüye bağlı).
   if (parseInt(WEBVIEW, 10) < 140) await saatOkunuyor("B, masa kontrolü");
   else not(`masa kontrolünde saatin karşıtlığı ${saatKarsitligi().toFixed(1)} (arkası kamera görüntüsü)`);
@@ -618,12 +630,15 @@ try {
     const acikIz = await s.deger(`window.__iz.filter((t) => t.readyState === "live").length`);
     sonuc("B: dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı", !acikIz && (await s.deger(HAZIR)) === hazirOnce, `${acikIz} açık iz, ${(await s.deger(HAZIR)) - hazirOnce} yeni bağlantı`);
     kare("duraklatildi");
+    const kapaliydi = await ekranAcik(false);
     await basYazi("/^Continue where you left off$/", "Continue where you left off");
+    sonuc("B: duraklatılan derste ekran telefonun süresine bırakıldı", kapaliydi);
     sonuc("B: devam edince masa kontrolüne dönüldü", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
     await uyu(800);
   }
   await basYazi("/^End lesson$/", "End lesson");
   sonuc("B: ders kapandı, özet ekranı geldi", !!(await bekle(`document.querySelector(".ekran.son") && !document.querySelector(".canli") ? 1 : 0`, 12)));
+  sonuc("B: ders bitince ekran telefonun süresine bırakıldı", await ekranAcik(false));
   sonuc("B: ders bitince kamera ve mikrofon kapandı", !!(await bekle(`!window.__iz.some((t) => t.readyState === "live")`, 5)));
   await uyu(1000);
   kare("ozet");
