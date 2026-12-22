@@ -1,5 +1,13 @@
 import SwiftUI
+import Combine
 import Capacitor
+
+/// Sayfanın rengi (theme-color). iOS 26'dan beri klavyenin köşeleri yuvarlak, üstündeki düğmelerin arası boştur: arkalarından
+/// pencerenin zemini görünür. Aynı renk olmazsa sayfayla klavye arasında beyaz bir şerit kalır.
+final class Zemin: ObservableObject {
+    static let ortak = Zemin()
+    @Published var renk = Color(red: 16 / 255, green: 20 / 255, blue: 33 / 255) // açılış ekranı
+}
 
 public struct CapacitorView: UIViewControllerRepresentable {
     public func makeUIViewController(context: Context) -> CAPBridgeViewController {
@@ -14,6 +22,8 @@ public struct CapacitorView: UIViewControllerRepresentable {
 /// iki yuvarlak düğme (dik iPad'de yan yana, alttan 68 pt'ye kadar; yatay iPad'de üst üste, 133 pt'ye kadar). Geri düğmesi ve
 /// sekmeler altlarında kalmasın diye paylar tamamlanır.
 class MantiaViewController: CAPBridgeViewController {
+    private var renkGozu: AnyCancellable?
+
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
         bridge?.registerPluginInstance(EkranPlugin())
@@ -24,6 +34,9 @@ class MantiaViewController: CAPBridgeViewController {
         for haber in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillHideNotification,
                       UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification] {
             NotificationCenter.default.removeObserver(webView, name: haber, object: nil)
+        }
+        renkGozu = webView.publisher(for: \.themeColor).sink { renk in
+            if let renk { Zemin.ortak.renk = Color(uiColor: renk) }
         }
     }
 

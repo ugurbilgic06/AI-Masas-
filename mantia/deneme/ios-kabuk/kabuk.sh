@@ -54,6 +54,8 @@ else:
     sys.exit("uygun benzetici yok: " + str([[x["version"], [d["name"] for d in x["supportedDeviceTypes"]]] for x in r]))' "$SURUM" "$AYGIT")"
 [ -n "$R" ] || exit 1
 U=$(xcrun simctl create mantia-kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
+# Benzetici Mac'in dilini devralır; deneme İngilizce düğmeleri arar.
+xcrun simctl spawn "$U" defaults write -g AppleLanguages -array en-US && xcrun simctl spawn "$U" defaults write -g AppleLocale en_US
 echo "== $R ${CIHAZ##*.}, derleme $SDK" | tee "$CIKTI/sonuc.txt"
 # Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
 EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)

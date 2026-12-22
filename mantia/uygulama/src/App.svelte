@@ -31,10 +31,14 @@
 
   onMount(() => void baslat());
 
-  /** iPhone'da klavye açılınca pencere kısalır (App.swift): yazılan alan görünür kalsın. Android bunu kendisi yapar. */
-  function alaniGoster() {
-    const alan = document.activeElement;
-    if (alan?.matches("input.alan, textarea.alan")) alan.scrollIntoView({ block: "nearest" });
+  /** Klavye açılınca ekran kısalır (iPhone'da App.swift): yazılan alan görünür kalsın. Pencerenin resize olayı buna yetmez,
+   *  iOS 27'de ekranın boyu (dvh) ondan sonra değişir: alanı içeren kutuların boyu izlenir. */
+  const kutuGozu = new ResizeObserver(() => document.activeElement?.scrollIntoView({ block: "nearest" }));
+  function yaziliyor(e: FocusEvent) {
+    kutuGozu.disconnect();
+    const alan = e.target as Element;
+    if (e.type === "focusin" && alan.matches("input.alan, textarea.alan"))
+      for (let k = alan.parentElement; k; k = k.parentElement) kutuGozu.observe(k);
   }
 
   const gece = $derived(geceMi());
@@ -60,7 +64,7 @@
   });
 </script>
 
-<svelte:window onresize={alaniGoster} />
+<svelte:window onfocusin={yaziliyor} onfocusout={yaziliyor} />
 
 <div class="kok">
   {#if ekran === "onay"}

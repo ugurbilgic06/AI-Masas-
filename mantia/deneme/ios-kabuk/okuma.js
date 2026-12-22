@@ -41,13 +41,14 @@
 
   /** Alana dokunulmuş gibi klavyeyi açar: sayfa klavyenin üstünde kalan yere sığmalı, yazılan alan görünmeli. */
   const klavyeAc = async (ad, e) => {
-    const boy = innerHeight;
+    const boy = innerHeight, bas = Date.now(), iz = [];
     e.focus();
-    const acildi = await bekle(() => innerHeight < boy - 150, 12);
-    await uyu(700);
+    const acildi = await bekle(() => innerHeight < boy - 150, 60); // yeni açılan benzetici ilk klavyeyi 40 saniyede getirebiliyor
+    const sn = ((Date.now() - bas) / 1000).toFixed(1);
+    for (let i = 0; i < 7; i++) await uyu(iz.push(Math.round(e.getBoundingClientRect().bottom)) && 100);
     const k = e.getBoundingClientRect();
     sonuc(`${ad}: klavye açılınca sayfa kısaldı, alan görünüyor`, acildi && k.top >= pay("top") && k.bottom <= innerHeight && visualViewport.offsetTop < 1,
-      `sayfa ${boy} → ${innerHeight} pt, alan ${Math.round(k.top)}-${Math.round(k.bottom)}, görünen ${Math.round(visualViewport.height)}, kayma ${Math.round(visualViewport.offsetTop)}`);
+      `${sn} sn, sayfa ${boy} → ${innerHeight} pt, alan ${Math.round(k.top)}-${Math.round(k.bottom)}, görünen ${Math.round(visualViewport.height)}, kayma ${Math.round(visualViewport.offsetTop)}, alanın altı 0,1 sn arayla ${iz.join(" ")}`);
     return async () => {
       document.activeElement?.blur();
       sonuc(`${ad}: klavye kapanınca sayfa eski boyuna döndü`, await bekle(() => innerHeight === boy, 12), `${innerHeight} pt`);
