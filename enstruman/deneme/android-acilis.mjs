@@ -132,13 +132,19 @@ function ucak(acik) {
 const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 
 const API = +kabuk("getprop", "ro.build.version.sdk").trim();
+const webview = () => dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0]);
 if (process.env.WEBVIEW) {
+  const once = webview();
   for (const a of readdirSync(process.env.WEBVIEW).sort()) console.log(`${a}: ${dene(() => adb("install", "-r", "-d", `${process.env.WEBVIEW}/${a}`).trim(), "KURULAMADI")}`);
   console.log(dene(() => kabuk("cmd", "webviewupdate", "set-webview-implementation", "com.google.android.webview").trim()));
+  // Sistem yeni WebView'a biraz sonra geçer ve o sırada onu kullanan uygulamaları kapatır: geçiş beklenir.
+  for (let i = 0; i < 40 && webview() === once; i++) await uyu(500);
 }
+// Yavaş öykünücüde takılan sistem ana ekranının uyarısı uygulamanın üstüne açılmasın (ayar, görünüm değişince geçerli olur).
+dene(() => { kabuk("settings", "put", "global", "hide_error_dialogs", "1"); kabuk("cmd", "uimode", "night", "yes"); kabuk("cmd", "uimode", "night", "no"); });
 
 // ==================== A) Play'e giden paketin kendisi ====================
-console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
+console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${webview()}`);
 dene(() => adb("uninstall", PAKET));
 
 if (process.env.UYARI === "1") {
@@ -302,7 +308,7 @@ try {
   ucak(false);
   let sunucu = null;
   for (let i = 0; i < 40 && !sunucu; i++) {
-    sunucu = await s.deger(`fetch("https://enstruman.vardan.systems/api/saglik", { mode: "no-cors", signal: AbortSignal.timeout(4000) }).then(() => 1).catch(() => null)`).catch(() => null);
+    sunucu = await s.deger(`(() => { const k = new AbortController(); setTimeout(() => k.abort(), 4000); return fetch("https://enstruman.vardan.systems/api/saglik", { mode: "no-cors", signal: k.signal }).then(() => 1).catch(() => null); })()`).catch(() => null);
     if (!sunucu) await uyu(1000);
   }
   sonuc("B: sunucuya ulaşıldı", !!sunucu);
@@ -323,10 +329,18 @@ try {
   let yer = null;
   const DUGME = (re) => `[...document.querySelectorAll("button,a,[role=button]")].find((e) => ${re}.test((e.getAttribute("aria-label") || e.innerText).replace(/\\s+/g, " ").trim()) && e.getBoundingClientRect().width)`;
   const bas = async (ifade, ad) => {
-    const k = await bekle(`(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, o: devicePixelRatio }; })()`, 15);
+    const olc = `(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, o: devicePixelRatio }; })()`;
+    let k = await bekle(olc, 15);
     if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
     yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
-    await uyu(250);
+    // Ekran geçişi ya da sonradan gelen veri düğmeyi kaydırırken dokunulmasın: yeri iki ölçümde aynı olmalı.
+    for (let i = 0; i < 20; i++) {
+      await uyu(250);
+      const y = await s.deger(olc).catch(() => null);
+      const durdu = y && Math.abs(y.x - k.x) + Math.abs(y.y - k.y) < 1;
+      k = y ?? k;
+      if (durdu) break;
+    }
     dokun(yer.x1 + k.x * k.o, yer.y1 + k.y * k.o);
     return true;
   };
