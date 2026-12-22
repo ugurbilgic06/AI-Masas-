@@ -1,4 +1,4 @@
-# Atölyem 2.0.3 Android (kod 59): Google Play metinleri ve form yanıtları (22 Ara 2026)
+# Atölyem 2.0.3 Android: Google Play metinleri ve form yanıtları (22 Ara 2026)
 
 Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, ana dil tr-TR). Yükleme, incelemeye gönderim, satış ve yayın Mirac'ın kart onayıyla yapılır (MK-012). Uzunluklar `node atolyem/magaza/metin-denetle-2.0.mjs` ile denetlenir.
 
@@ -14,8 +14,8 @@ Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, ana di
 
 1. AAB'yi yükleme anahtarıyla imzala, iç teste yükle (iç test incelemesizdir).
 2. Beş ürünü aç, fiyatları gir, etkinleştir; RevenueCat'te ürünlerin göründüğünü denetle.
-3. Formlar: hedef yaş, içerik derecesi, Data safety, uygulama erişimi.
-4. Mağaza sayfası: Türkçe güncelle, İngilizce (en-US) ekle, görselleri değiştir.
+3. Formlar: hedef yaş, içerik derecesi, uygulama erişimi; Data safety taslağı kayıtlı (22 Ara 05.07 UTC), Preview adımında "Save".
+4. Mağaza sayfası: TR ve en-US metinleri ile 14 görsel taslak olarak kayıtlı (22 Ara 05.04 UTC). "Next" > "Label assets as created or edited using AI" > iki tanıtım görseli ve on iki ekran > "Label assets and submit". Sonra varsayılan dil en-US yapılır (Manage languages > Change default language): yoksa öteki ülkeler Türkçe sayfa görür.
 5. Üretim: 1.0.0'ı incelemeden çek, 2.0.3'ü koy, ülkeleri aç, kapalı testi de 2.0.3'e taşı, hepsini birlikte gönder.
 6. Onaylanınca "Publish"; sunucuda `magaza_android` 1, sitede Google Play düğmesi (ayrıntı /mnt/project-files/site-uygulama-karti/atolyem/OKU.md).
 
