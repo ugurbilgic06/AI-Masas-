@@ -21,7 +21,22 @@ concurrency:
   group: mantia-ios-kabuk-${{ inputs.aygitlar && github.run_id || 'hepsi' }}
   cancel-in-progress: true
 jobs:
+  # Mağazaya giden paket Xcode 27 ile derlenir: burada da bir kez o SDK'yla derlenir, bütün aygıtlarda aynı paket açılır.
+  derle:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: bash mantia/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" derle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kabuk-uygulama
+          path: ${{ runner.temp }}/cikti/App.tar.gz
+          if-no-files-found: error
   kabuk:
+    needs: derle
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
     strategy:
@@ -38,12 +53,13 @@ jobs:
           ]') }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: kabuk-uygulama, path: '${{ runner.temp }}' }
       - run: bash mantia/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
         env:
           AYGIT: ${{ matrix.aygit }}
           KAT: ${{ matrix.kat }}
+          HAZIR: ${{ runner.temp }}/App.tar.gz
       - name: Ekranları küçült
         if: always()
         run: cd "$RUNNER_TEMP/cikti" && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la

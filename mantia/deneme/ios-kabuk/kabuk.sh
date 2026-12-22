@@ -3,7 +3,9 @@
 #   satin  plan ekranında "Subscribe": seçilen plan gerçek RevenueCat eklentisine ulaşıyor mu (satin-alma.js)
 #   okuma  karşılama, doğum haritası, sekmeler, gerçek sunucuyla kısa canlı tarot, kesilen mikrofon, arka plan, kamera (okuma.js)
 # Kullanım: kabuk.sh çıktı-klasörü iOS-sürümü (ör. 18.6 ya da 26)
-# Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak denemeler).
+#           kabuk.sh çıktı-klasörü derle   yalnız derler: çıktı-klasörü/App.tar.gz
+# Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak denemeler),
+#        HAZIR (önceden derlenmiş App.tar.gz: mağaza paketinin SDK'sıyla derlenen uygulama eski iOS'ta böyle denenir).
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
 KOK=$(cd "$BURASI/../.." && pwd)
@@ -16,12 +18,26 @@ BOLUM=${BOLUM:-satin okuma}
 PAKET=com.vardan.mantia
 T=$(mktemp -d)
 
-cd "$KOK/store-kit" || exit 1
-npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
-xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
-UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+if [ -n "${HAZIR:-}" ]; then
+  mkdir "$T/hazir" && tar -xzf "$HAZIR" -C "$T/hazir" || exit 1
+  UYG="$T/hazir/App.app"
+else
+  cd "$KOK/store-kit" || exit 1
+  npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
+  xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
+  UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+fi
 [ -d "$UYG/public" ] || { echo "web klasörü yok"; ls "$UYG"; exit 1; }
+SDK=$(plutil -extract DTSDKName raw "$UYG/Info.plist")
+if [ "$SURUM" = derle ]; then
+  echo "derlendi: $SDK"
+  # Yaş sinyalinin çerçevesi iOS 26'dan eski telefonda yok: zayıf bağlanmazsa uygulama orada açılışta kapanır.
+  otool -L "$UYG/App" "$UYG"/*.dylib | grep -E 'DeclaredAgeRange|StoreKit' | tee "$T/bag.txt"
+  grep DeclaredAgeRange "$T/bag.txt" | grep -qv weak && { echo "KALDI  DeclaredAgeRange zayıf bağlı değil"; exit 1; }
+  tar -czf "$CIKTI/App.tar.gz" -C "$(dirname "$UYG")" App.app
+  exit
+fi
 
 read -r R CIHAZ <<< "$(xcrun simctl list runtimes -j | python3 -c '
 import json, re, sys
@@ -37,7 +53,7 @@ else:
     sys.exit("uygun benzetici yok: " + str([[x["version"], [d["name"] for d in x["supportedDeviceTypes"]]] for x in r]))' "$SURUM" "$AYGIT")"
 [ -n "$R" ] || exit 1
 U=$(xcrun simctl create mantia-kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
-echo "== $R ${CIHAZ##*.}" | tee "$CIKTI/sonuc.txt"
+echo "== $R ${CIHAZ##*.}, derleme $SDK" | tee "$CIKTI/sonuc.txt"
 # Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
 EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 
