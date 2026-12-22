@@ -31,10 +31,21 @@ function musteri(id) {
   }
   return { request_date: zaman(), request_date_ms: Date.now(), subscriber };
 }
-/** Makbuzun (JWS) içeriği: ürün ve işlem numarası. Alım yokken gönderilen uygulama makbuzunda ikisi de yoktur. */
-const makbuz = (jws = "") => {
+/** Bir işlemin (JWS) içeriği: ürün ve işlem numarası. */
+const islem = (jws) => {
   try { return JSON.parse(Buffer.from(jws.split(".")[1], "base64url")); } catch { return {}; }
 };
+/**
+ * Telefonun gönderdiği makbuzdaki işlemler. Eklenti gerçek mağazada tek işlemin JWS'ini, Xcode'un sahte mağazasında ise bütün
+ * işlemlerin JWS listesini taşıyan base64 kodlu bir JSON gönderir (purchases-ios, StoreKit2Receipt); alım yokken liste boştur.
+ */
+function makbuz(token = "") {
+  let liste = [token];
+  if (!token.includes(".")) {
+    try { liste = JSON.parse(Buffer.from(token, "base64")).transactions ?? []; } catch { liste = []; }
+  }
+  return liste.map(islem).map((m) => ({ urun: m.productId, no: m.originalTransactionId ?? m.transactionId })).filter((m) => m.urun && m.no != null);
+}
 
 createServer((istek, yanit) => {
   let govde = "";
@@ -46,10 +57,9 @@ createServer((istek, yanit) => {
     let ek = "";
     const kisi = yol.match(/^\/v1\/subscribers\/([^/]+)(\/offerings)?$/);
     if (yol === "/v1/receipts") {
-      const m = makbuz(g.fetch_token);
-      const no = m.originalTransactionId ?? m.transactionId;
-      if (m.productId && no) alimlar.set(String(no), { zaman: Date.now(), ...alimlar.get(String(no)), urun: m.productId, sahip: g.app_user_id });
-      ek = ` ürün ${m.productId ?? "yok"}, işlem ${no ?? "-"}, müşteri ${g.app_user_id}, geri yükleme ${!!g.is_restore}, fiyat ${g.price ?? "-"} ${g.currency ?? ""}`;
+      const gelen = makbuz(g.fetch_token);
+      for (const { urun, no } of gelen) alimlar.set(String(no), { zaman: Date.now(), ...alimlar.get(String(no)), urun, sahip: g.app_user_id });
+      ek = ` ürün ${gelen.map((m) => `${m.urun} (işlem ${m.no})`).join(", ") || "yok"}, müşteri ${g.app_user_id}, geri yükleme ${!!g.is_restore}, fiyat ${g.price ?? "-"} ${g.currency ?? ""}`;
       v = musteri(g.app_user_id);
     } else if (kisi?.[2]) {
       v = { current_offering_id: "default", offerings: Object.entries(TEKLIFLER).map(([ad, p]) => ({ identifier: ad, description: ad, packages: Object.entries(p).map(([k, u]) => ({ identifier: k, platform_product_identifier: u })) })) };
