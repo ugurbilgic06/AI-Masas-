@@ -85,6 +85,9 @@ try {
   const yorumKayit = d1(`SELECT tur, COUNT(*) AS n FROM yorum WHERE cihaz = '${abone}' GROUP BY tur ORDER BY tur`);
   kontrol("yorumlar cihaz başına saklandı", JSON.stringify(yorumKayit) === JSON.stringify([{ tur: "gun", n: 1 }, { tur: "uyum", n: 1 }]), JSON.stringify(yorumKayit));
 
+  // Buradan numerolojiye kadar yorumu yazılmayan düzen: rehber araçlarla kendi okur (not_acik 0; model yazamayınca da böyle
+  // sürer). Yorumu yazılıp anlatılan düzenin denemeleri yorumlar.mjs'te.
+  await ayarla({ not_acik: "0" });
   console.log("Canlı okuma: kahve");
   const kc = `deneme-kahve-${kok}`;
   const k = await canli({ cihaz: kc, tur: "kahve", rehber: "orion", niyet: "Will I find my way at work?", baglam: HARITA + "\nToday's transits: Venus conjunct Midheaven\nSky now: Moon in Taurus" });
@@ -208,6 +211,7 @@ try {
   kontrol("7 haneli ara yok sayılır (uzun dönüş notu yok)", yilNot === udNot, yilNot);
   await yil.kapat();
 
+  await ayarla({ not_acik: "1" });
   console.log("Sesli numeroloji (Mirac 21 Ara)");
   const sy = await canli({ cihaz: `deneme-sayi-${kok}`, tur: "sayi", rehber: "orion", baglam: "Numbers (calculated by the app):\nLife Path 7, Birthday 3. Name numbers: missing, the full birth name isn't saved.\nPersonal year 9 (2026), personal month 3, personal day 5 (today)." });
   kontrol("numeroloji okuması açıldı", !!(await sy.bekleHazir()));
@@ -489,7 +493,7 @@ try {
   d1("DELETE FROM metin_sayac WHERE anahtar LIKE 'acilis:%'");
 } finally {
   writeFileSync(`${D}/kayit/rc-durum.json`, JSON.stringify(eskiRc));
-  await ayarla({ satis_acik: "0", inceleme_kod: "-", acilis_ag: "100", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
+  await ayarla({ satis_acik: "0", not_acik: "1", inceleme_kod: "-", acilis_ag: "100", ucretsiz_sn: "180", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await fetch(MODEL + "/ayar?bekle=1&metin_hata=0").catch(() => {});
 }
 ozet();

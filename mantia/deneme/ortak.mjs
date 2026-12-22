@@ -56,7 +56,7 @@ export const HARITA = "Natal chart of Ava: Sun 28°10' Leo in house 12; Moon 3°
 export const HARITA2 = "Natal chart of Sam: Sun 12°05' Pisces in house 5; Moon 20°44' Scorpio in house 1; Ascendant 9°12' Scorpio; Venus 2° Aries; Mars 18° Capricorn. Life Path 3. Chinese year: Water Monkey.";
 
 /** Canlı okuma istemcisi (uygulama gibi): kare her 1 sn, mikrofon 100 ms'de bir; "konus()" 1,5 sn yüksek ses gönderir.
- *  foto verilirse yakın çekim istekleri uygulamadaki gibi kendiliğinden yanıtlanır. */
+ *  foto verilirse yakın çekim istekleri uygulamadaki gibi kendiliğinden yanıtlanır (işlevse kaçıncı çekim olduğunu alır). */
 export async function canli(parametre, { foto = "", fotoMs = 600 } = {}) {
   const q = new URLSearchParams({ platform: "deneme", surum: "1.0.0", dil: "en", ...parametre });
   const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${q}`);
@@ -64,7 +64,8 @@ export async function canli(parametre, { foto = "", fotoMs = 600 } = {}) {
   const c = { ws, olaylar: [], arac: [], yorum: [], soz: [], durdu: null, hazir: null, kapandi: false, yanit: 0, altyazi: "" };
   const yolla = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   c.yolla = yolla;
-  c.cek = (ek = {}) => yolla({ type: "yakin", d: foto || KARE, ...ek });
+  let cekim = 0;
+  c.cek = (ek = {}) => yolla({ type: "yakin", d: (typeof foto === "function" ? foto(cekim++) : foto) || KARE, ...ek });
   ws.onmessage = (e) => {
     let x;
     try { x = JSON.parse(e.data); } catch { return; }

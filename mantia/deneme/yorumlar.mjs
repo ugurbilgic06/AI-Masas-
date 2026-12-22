@@ -1,16 +1,19 @@
 // Yorumların denemesi: Harita ekranındaki yazılı portre (/api/portre) ve canlı okumada rehberin parça parça anlattığı
-// yorum (yönetmen: bölüm sırası, sorular, el falında iki adım, net olmayan fotoğraf, araya giren konu, mola, söz kesme,
-// model hatası ve yavaşlığı, yeniden bağlanma, arka plan yenilemesi).
+// yorum (yönetmen: bölüm sırası, sorular, el falında ve fincanda iki adım, net olmayan fotoğraf, çekilen kartlar, kişinin
+// kendi destesi ve paraları, araya giren konu, mola, söz kesme, model hatası ve yavaşlığı, yeniden bağlanma, arka plan yenilemesi).
 // Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/yorumlar.mjs [parçalar]   (hepsi yaklaşık 1,5 dakika)
-// Parçalar (virgülle): portre, harita, el, derin, dur, kesme, hata, devam, devral, sessiz, sure, yavas. Boşsa hepsi.
-// Sahte model davranışını kişinin sorusundaki işaretlerden seçer ([derin], [dur], [uzun], [hata] …; sahte-model.mjs).
+// Parçalar (virgülle): portre, harita, el, tarot, deste, ucu, altigram, para, fincan, cay, sogudu, durt, derin, dur, kesme,
+// hata, devam, devral, sessiz, sure, yavas. Boşsa hepsi.
+// Sahte model davranışını kişinin sorusundaki işaretlerden seçer ([derin], [dur], [uzun], [hata], [ucu] …; sahte-model.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
-import { D, MODEL, HARITA, ayarla, bekle, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
+import { D, MODEL, HARITA, KARE, ayarla, bekle, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
 
 const secilen = (process.argv[2] || "").split(",").filter(Boolean);
 const calisir = (ad) => !secilen.length || secilen.includes(ad);
 const RC = `${D}/kayit/rc-durum.json`;
 const eskiRc = (() => { try { return JSON.parse(readFileSync(RC, "utf8")); } catch { return {}; } })();
+// Sahte modelin okuyamadığı fincan fotoğrafı.
+const BULANIK = Buffer.concat([Buffer.from(KARE, "base64"), Buffer.from("[bulanik]")]).toString("base64");
 const AVUC = readFileSync(new URL("./girdi/avuc.jpg", import.meta.url)).toString("base64");
 const modelAyar = (q) => fetch(MODEL + "/ayar?" + q);
 /** Sahte modelin günlüğünde, bu noktadan sonra gelen satırlar. */
@@ -190,6 +193,172 @@ try {
     const yazi2 = (await g(["not el", "Am I stubborn?"]))[1] || "";
     kontrol("el: ikinci el ilkiyle karşılaştırılır, kısa ve yinelemeden", !!ikinciEl && /kisa=true/.test(yazi2) && /onceki_el=true/.test(yazi2) && !/soylenen=0kr/.test(yazi2), yazi2.slice(0, 260));
     await modelAyar("bakis_ms=0");
+    await c.kapat();
+  });
+
+  // Kart, fincan ve altıgram yorumuna haritanın yalnız doğum satırları gider.
+  const DOGUM = "Name: Ava\nWestern: Sun 28° Leo house 12; Moon 3° Pisces house 7";
+  const baglam = DOGUM + "\nToday's transits: Venus conjunct Midheaven\nYear ahead: Saturn square Sun in March";
+  const dogumKr = `notlar=${DOGUM.length}kr`;
+  const sira = (c) => c.bolumler().map((x) => x.tip + (x.i ?? "")).join(",");
+  const parcalar = (c) => c.bolumler().filter((x) => x.tip === "parca");
+  const sonu = (c, ms = 60000) => c.bekleBir(() => c.bolumler().find((x) => x.tip === "son"), ms);
+
+  birlikte("tarot", async () => {
+    const niyet = "Should I start my own thing?";
+    const c = await ac("tarot", { tur: "tarot", niyet, baglam, cekilen: "tower:0:past,two-of-cups:1:present,hermit:0:future" });
+    kontrol("tarot: açıldı", !!(await c.bekleHazir()), JSON.stringify(c.durdu));
+    await sonu(c);
+    kontrol("tarot: ilk söz, her kart, hepsi birlikte, kapanış", sira(c) === "ilk,parca0,parca1,parca2,parca3,son", sira(c));
+    kontrol("tarot: bölüm anlattığı kartı söyler (uygulama onu çevirir)", parcalar(c).map((x) => x.kart).join(",") === "tower,two-of-cups,hermit,hepsi", JSON.stringify(parcalar(c).map((x) => [x.yer, x.kart])));
+    const istek = (await g(["not tarot", niyet]))[0] || "";
+    kontrol("tarot: yazan modele kartlar, yerleri, ters kart ve yalnız doğum satırları gider", /kartlar="past: The Tower; present: Two of Cups \(reversed\); future: The Hermit" yeni="" kapali=false/.test(istek) && istek.includes(dogumKr) && /sahne=0 acilis=false/.test(istek), istek);
+    const selam = (await g(["response.create", await baglanti(niyet)]))[0] || "";
+    kontrol("tarot: selamda kartlar kapalı durur, adları geçmez", /cards are lying face down/.test(selam) && !/Tower|Hermit/.test(selam), selam);
+    kontrol("tarot: özet deftere", /^This tarot reading about Should I start my own thing\?/.test((await c.bekleArac("bitti", 3000))?.metin || ""), JSON.stringify(c.arac));
+    await c.kapat();
+  });
+
+  birlikte("deste", async () => {
+    const niyet = "What now with the band?";
+    const c = await ac("deste", { tur: "tarot", niyet, baglam });
+    await c.bekleHazir();
+    await c.bekleYanit(1);
+    const bag = await baglanti(niyet);
+    const yonerge = (metin, ms) => gunlukte(["response.create", metin, bag], ms);
+    /** Kişi bir kart çevirir (sahte rehber konuşma duyunca save_card çağırır); n. bölümü bekler. */
+    const cevir = async (n) => { await bekle(1500); c.konus(10); return c.bekleBir(() => parcalar(c)[n], 20000); };
+    const p0 = await cevir(0);
+    const ilkIstek = (await g(["not tarot", niyet]))[0] || "";
+    kontrol("kendi destesi: çevrilen kartın yorumu gelir, ötekiler beklenir", p0?.kart === "tower" && /yeni="past: The Tower" kapali=true/.test(ilkIstek) && c.arac.find((x) => x.ad === "kart")?.kart === "tower", JSON.stringify([p0, ilkIstek]).slice(0, 400));
+    kontrol("kendi destesi: sonra sıradaki kart istenir, okuma bitmez", !!(await yonerge("turn over the next card")) && !c.arac.some((x) => x.ad === "bitti"), sira(c));
+    await bekle(1800);
+    const p1 = await cevir(1);
+    kontrol("kendi destesi: ikinci kart, önceki söylenenlerle", p1?.kart === "two-of-cups" && /yeni="present: Two of Cups \(reversed\)" kapali=true/.test((await g(["not tarot", niyet]))[1] || "") && !/soylenen=0kr/.test((await g(["not tarot", niyet]))[1]), JSON.stringify([p1, (await g(["not tarot", niyet]))[1]]).slice(0, 400));
+    await bekle(3600);
+    await cevir(2);
+    await sonu(c, 30000);
+    kontrol("kendi destesi: son kartta hepsi birleşir ve okuma kapanır", parcalar(c).map((x) => x.kart).join(",") === "tower,two-of-cups,hermit,hepsi" && /yeni="future: The Hermit" kapali=false/.test((await g(["not tarot", niyet]))[2] || "") && !!(await c.bekleArac("bitti", 3000)), JSON.stringify([sira(c), (await g(["not tarot", niyet]))[2]]).slice(0, 400));
+    await bekle(3000);
+    const ek = await cevir(4);
+    kontrol("kendi destesi: sonradan açılan kart da okunur, okuma yeniden kapanmaz", ek?.kart === "world" && !!(await yonerge("what else they'd like to look at", 8000)) && c.arac.filter((x) => x.ad === "bitti").length === 1, JSON.stringify([ek, sira(c)]));
+    await c.kapat();
+  });
+
+  birlikte("ucu", async () => {
+    const niyet = "[ucu] Is it time?", tekNiyet = "Just one card";
+    const [c, tek] = await Promise.all([ac("ucu", { tur: "tarot", niyet, baglam: "" }), ac("tek", { tur: "tarot", acilim: "tek", niyet: tekNiyet, baglam: "" })]);
+    await Promise.all([c.bekleHazir(), tek.bekleHazir()]);
+    await Promise.all([c.bekleYanit(1), tek.bekleYanit(1)]);
+    c.konus(10);
+    tek.konus(10);
+    await Promise.all([sonu(c), sonu(tek)]);
+    const istek = await g(["not tarot", niyet]);
+    kontrol("üç kart birden açılınca tek yorum yazılır", istek.length === 1 && /yeni="past: The Tower; present: Two of Cups \(reversed\); future: The Hermit" kapali=false/.test(istek[0]) && parcalar(c).map((x) => x.kart).join(",") === "tower,two-of-cups,hermit,hepsi", JSON.stringify([istek.length, istek[0], sira(c)]).slice(0, 400));
+    kontrol("tek kartlık açılım: iki bölüm ve kapanış", sira(tek) === "parca0,parca1,son" && parcalar(tek).every((x) => x.kart === "tower") && tek.arac.some((x) => x.ad === "bitti"), JSON.stringify([sira(tek), parcalar(tek).map((x) => x.kart)]));
+    await Promise.all([c.kapat(), tek.kapat()]);
+  });
+
+  const ALTIGRAM = "Hexagram 39 Obstruction, Water over Mountain; changing line 3 → Hexagram 8 Holding Together, Water over Earth";
+  birlikte("altigram", async () => {
+    const niyet = "Do I stay?";
+    const c = await ac("altigram", { tur: "iching", niyet, baglam, cizgiler: "889787", heksagram: ALTIGRAM });
+    await c.bekleHazir();
+    await sonu(c);
+    kontrol("I Ching: bölümler altıgramı, çizgiyi ve ikincisini söyler", sira(c) === "ilk,parca0,parca1,parca2,parca3,son" && parcalar(c).map((x) => x.yer).join(",") === "HEXAGRAM,HEXAGRAM,LINE 3,SECOND", JSON.stringify([sira(c), parcalar(c).map((x) => x.yer)]));
+    const istek = (await g(["not iching", niyet]))[0] || "";
+    kontrol("I Ching: yazan modele altıgram ve doğum satırları gider", istek.includes(`altigram=${JSON.stringify(ALTIGRAM)}`) && istek.includes(dogumKr), istek);
+    await c.kapat();
+  });
+
+  birlikte("para", async () => {
+    const niyet = "My own coins";
+    const c = await ac("para", { tur: "iching", niyet, baglam: "", cizgiler: "88978" });
+    await c.bekleHazir();
+    await c.bekleYanit(1);
+    kontrol("kendi paraları: altıgram tamamlanmadan yorum yazılmaz", !(await g(["not iching", niyet])).length && !c.yorum.length);
+    c.konus(10);
+    await c.bekleArac("cizgi");
+    c.yolla({ type: "heksagram", metin: ALTIGRAM });
+    const p0 = await c.bekleBir(() => bolum(c, 0), 20000);
+    kontrol("kendi paraları: altıgram gelince adı söylenir, yorumu yazılır", p0?.yer === "HEXAGRAM" && (await g(["response.create", "Say its name in their language", await baglanti(niyet)])).length === 1, JSON.stringify(p0));
+    c.yolla({ type: "cizgi_sil", n: 5 });
+    const n = c.bolumler().length;
+    await bekle(9000);
+    kontrol("son çizgi silinince yorum bırakılır", c.bolumler().length === n && !c.durdu, sira(c));
+    await c.kapat();
+  });
+
+  birlikte("fincan", async () => {
+    const niyet = "Does my sister call?";
+    const c = await ac("fincan", { tur: "kahve", fincan: "hazir", niyet, baglam }, { foto: (i) => (i ? KARE : BULANIK) });
+    kontrol("fincan: açıldı", !!(await c.bekleHazir()), JSON.stringify(c.durdu));
+    const ilkCekim = await c.bekleArac("yakin", 9000);
+    const selam = (await g(["response.create", await baglanti(niyet)]))[0] || "";
+    kontrol("hazır fincan: selamda nasıl tutulacağı söylenir, fotoğraf kendiliğinden istenir", !!ilkCekim && /hold the cup so that the camera looks right into it/.test(selam), selam);
+    const uyari = await c.bekleBir(() => sozde(c, "Tilt the cup towards the lamp, please."), 12000);
+    kontrol("fincan: okunamayan fotoğrafta ne değişmeli söylenir, yeniden çekilir", !!uyari && !!(await c.bekleBir(() => c.arac.filter((x) => x.ad === "yakin")[1], 12000)), c.soz.map((x) => x.metin.slice(0, 50)).join(" | "));
+    await sonu(c);
+    const istek = (await g(["not kahve", niyet]))[0] || "";
+    kontrol(
+      "fincan: görülen şekiller numarayla, telve ve göze çarpan şey yazan modele gider",
+      /fincan="view: inside of the cup, right; 1\. a dog looking back \(near the rim; opposite the handle; two ears and a tail\); 2\. a ladder \(on the side; between; five rungs\); 3\. a small sail \(at the bottom; a clean triangle\); grounds: thick on the left side, a clean band under the rim, a long line from the handle to the bottom; odd: the dog stands on the ladder"/.test(istek) && /gorsel=yok/.test(istek) && istek.includes(dogumKr),
+      istek,
+    );
+    const p = parcalar(c);
+    kontrol("fincan: bölümde şekil, anlamı ve fotoğraftaki yeri", p[0]?.baslik === "Dog" && p[0].anlam === "A friend who stays" && JSON.stringify(p.map((x) => x.kutu || null)) === "[[420,180,560,340],[300,420,380,640],null,[420,180,560,340]]", JSON.stringify(p));
+    kontrol("fincan: şekiller deftere (eski uygulama da görür)", c.arac.filter((x) => x.ad === "sembol").map((x) => x.metin).join(",") === "Dog,Ladder,Sail,Dog again", JSON.stringify(c.arac.filter((x) => x.ad === "sembol")));
+    const n = c.bolumler().length;
+    c.cek(); // tabak
+    const ikinci = await c.bekleBir(() => c.bolumler()[n], 15000);
+    const istek2 = (await g(["not kahve", niyet]))[1] || "";
+    kontrol("fincan: ikinci fotoğraf (tabak) ilkiyle birlikte, kısa ve yinelemeden okunur", ikinci?.tip === "ilk" && /kisa=true/.test(istek2) && /onceki_fincan=true/.test(istek2) && !/soylenen=0kr/.test(istek2), istek2.slice(0, 300));
+    await c.kapat();
+  });
+
+  birlikte("cay", async () => {
+    const niyet = "Leaves for today";
+    const c = await ac("cay", { tur: "cay", niyet, baglam: "" }, { foto: KARE });
+    await c.bekleHazir();
+    await c.bekleYanit(1);
+    await bekle(6000);
+    kontrol("çay: hazır olduğu bilinmiyorsa fotoğraf kendiliğinden istenmez", !c.arac.some((x) => x.ad === "yakin"), JSON.stringify(c.arac));
+    c.konus(10); // rehber ask_for_closeup çağırır
+    const p0 = await c.bekleBir(() => bolum(c, 0), 25000);
+    kontrol("çay: rehber isteyince fotoğraf gelir, yorum ondan yazılır", !!(await g(["not cay", niyet])).length && p0?.yer === "figure 1" && p0.kutu?.length === 4, JSON.stringify(p0));
+    await c.kapat();
+    // Kopan bağlantı: uygulama aynı fotoğrafı yeniden gönderir, yorum kaldığı yerden kısa sürer.
+    const d = await ac("cay2", { tur: "cay", niyet: "Leaves again", baglam: "", devam: "1", ozet: '- Guide: "There is a dog under the rim."' });
+    await d.bekleHazir();
+    d.yolla({ type: "yakin", d: KARE, devam: true });
+    const ilk = await d.bekleBir(() => d.bolumler()[0], 15000);
+    const istek = (await g(["not cay", "Leaves again"]))[0] || "";
+    kontrol("fincan: kopan okuma aynı fotoğrafla selamsız ve kısa sürer", !!ilk && /kisa=true/.test(istek) && !/soylenen=0kr/.test(istek) && !(await g(["response.create", "has just arrived", await baglanti("Leaves again")])).length, istek);
+    await d.kapat();
+  });
+
+  birlikte("sogudu", async () => {
+    const niyet = "[zaman] It is still warm";
+    const c = await ac("sogudu", { tur: "kahve", niyet, baglam: "" }, { foto: KARE });
+    await c.bekleHazir();
+    await c.bekleYanit(1);
+    c.konus(10);
+    const zaman = await c.bekleArac("zamanlayici");
+    c.yolla({ type: "zaman", etiket: zaman?.etiket });
+    const cekim = await c.bekleArac("yakin", 12000);
+    kontrol("kahve: süre dolunca fincanı kaldırması istenir, fotoğraf kendiliğinden çekilir", zaman?.bekle === true && !!cekim && (await g(["response.create", "timer just ended", "a sharp photo takes itself", await baglanti(niyet)])).length === 1, JSON.stringify(c.arac));
+    await c.kapat();
+  });
+
+  birlikte("durt", async () => {
+    const niyet = "[derin] And love?";
+    const c = await ac("durt", { tur: "tarot", niyet, baglam: "" });
+    await c.bekleHazir();
+    await c.bekleYanit(1);
+    c.konus(10); // look_deeper, masada kart yok
+    const bag = await baglanti(niyet);
+    kontrol("kendi destesi: kart yokken başka konuya bakılmaz", !!(await gunlukte(["arac_cikti", "not_available", "No card is on the table yet", bag], 8000)));
+    kontrol("kişi susarsa rehber son görüntüye bakar", !!(await gunlukte(["response.create", "It has been quiet for a moment", bag], 32000)));
     await c.kapat();
   });
 

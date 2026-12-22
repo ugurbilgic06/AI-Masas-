@@ -3494,6 +3494,10 @@ export class Oturum extends DurableObject {
           o.cizgiler = o.cizgiler.slice(0, n);
           o.heksagram = "";
           yon.durtN = 0;
+          // Altıgram bozuldu: yazılan ya da anlatılan yorumu da bırakılır, yenisi altıncı çizgiyle yazılır.
+          notDurdur();
+          yon.not = yon.kalan = yon.kesilen = yon.bekleyen = null;
+          yon.yaziliyor = false;
           gecmisEkle("uyg", `The person removed the last line; ${n} line${n === 1 ? "" : "s"} saved now.`);
           yanitIste(`The person removed the last saved line, so ${n} line${n === 1 ? " is" : "s are"} saved now. Say "no problem" briefly and ask them to throw again for line ${n + 1}.`);
           break;

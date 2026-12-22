@@ -1,8 +1,10 @@
 // Gemini Live benzeri sahte model: Mantia aktarıcısını ve uygulamayı ağsız denemek için. Ayrıca yazılı yorumlar
-// (günlük burç, kişisel yorum, uyum), okuma notları (akışla: avuç fotoğrafına bakış, el, harita ve sayı yorumu) ve
+// (günlük burç, kişisel yorum, uyum), okuma notları (akışla: avuç ve fincan fotoğrafına bakış, bütün okumaların yorumu) ve
 // OpenRouter anahtar bilgisi. Okuma notlarında davranış, kişinin sorusundaki işaretle seçilir (aynı anda birden çok
 // okuma denenebilsin): [hata] ilk istek 500, [hep-hata] hepsi 500, [yavas] 6 sn sonra başlar; canlı modelde
-// [derin] ilk konuşmada look_deeper, [dur] ilk konuşmada pause_reading, sonrakinde devam, [uzun] sesler 6 sn.
+// [derin] ilk konuşmada look_deeper, [dur] ilk konuşmada pause_reading, sonrakinde devam, [uzun] sesler 6 sn,
+// [ucu] kendi destesinde üç kart birden, [zaman] kahvede ilk konuşmada bekleyen zamanlayıcı. Fotoğrafın sonuna eklenen
+// "[bulanik]" baytları o fotoğrafı okunmaz yapar.
 import http from "node:http";
 import { WebSocketServer } from "ws";
 const PORT = 8790;
@@ -104,12 +106,22 @@ function PORTRE(harita) {
 // /ayar?bakis_ms=N bakışı geciktirir, /ayar?sag=1 girdi/avuc.jpg'deki sağ elin gerçek çizgi noktalarını verir (ekran görüntüleri).
 let bulanik = 0, bakisMs = 0;
 const denenen = new Set();
-const NOTLAR = (ad, soru, kisa) => {
+const NOTLAR = (ad, soru, g, sistem) => {
+  const kisa = !!g.kisa;
   const konu = soru ? ` about ${soru.replace(/\[[^\]]*\]/g, "").trim() || "their question"}` : "";
-  const alan = { el: ["Heart line | Shows it first | HEART | ", "Head line | Dreams in detail | HEAD | ", "Thumb | Keeps the change | THUMB | ", "Fate line | Found it later | FATE | "], harita: ["Midnight drafts | Moon, Saturn | ", "The polite exit | Venus, Uranus | ", "Two desks | Sun, Midheaven | ", "March | Jupiter, Moon | "], sayi: ["The quiet road | Life Path 7 | ", "The loud heart | Soul Urge 3 | ", "First glance | Personality 5 | ", "This year | Personal Year 4 | "] }[ad];
+  const kartlar = (x) => String(x || "").split("; ").filter(Boolean).map((k) => k.replace(/^\w+: /, "").replace(/ \(reversed\)$/, ""));
+  const acilan = kartlar(g.yeni); // kendi destesi: yalnız yeni açılan kartlar
+  const kapaliVar = /other cards are still face down/.test(sistem);
+  const alan = { el: ["Heart line | Shows it first | HEART | ", "Head line | Dreams in detail | HEAD | ", "Thumb | Keeps the change | THUMB | ", "Fate line | Found it later | FATE | "], harita: ["Midnight drafts | Moon, Saturn | ", "The polite exit | Venus, Uranus | ", "Two desks | Sun, Midheaven | ", "March | Jupiter, Moon | "], sayi: ["The quiet road | Life Path 7 | ", "The loud heart | Soul Urge 3 | ", "First glance | Personality 5 | ", "This year | Personal Year 4 | "],
+    tarot: acilan.length ? [...acilan.map((k) => `On ${k} | ${k} | `), ...(kapaliVar ? [] : [kartlar(g.kartlar).length > 1 ? "One day | ALL | " : `Again | ${acilan[0]} | `])] : [...kartlar(g.kartlar).map((k) => `On ${k} | ${k} | `), "One day | ALL | "],
+    iching: ["The view | HEXAGRAM | ", "The old book | HEXAGRAM | ", "Third step | LINE 3 | ", "Where it leans | SECOND | "],
+    kahve: ["Dog | A friend who stays | 1 | ", "Ladder | One step at a time | 2 | ", "Sail | Getting across | 3 | ", "Dog again | Still there | 1 | "],
+    cay: ["Dog | A friend who stays | figure 1 | ", "Ladder | One step at a time | 2 | ", "Sail | Getting across | 3 | ", "Leaves | A full head | none | "] }[ad];
+  const bolumler = alan.slice(0, kisa ? 2 : 4).map((x, i) => `BEAT: ${x}Part ${i + 1} of the ${ad} reading${konu}. You type the message, you read it twice. Then you delete it and put the kettle on.`);
+  if (acilan.length && kapaliVar) return bolumler;
   return [
-    `FIRST: First words of the ${ad} reading${konu}. You read the menu to the last page and order the usual.`,
-    ...alan.slice(0, kisa ? 2 : 4).map((x, i) => `BEAT: ${x}Part ${i + 1} of the ${ad} reading${konu}. You type the message, you read it twice. Then you delete it and put the kettle on.`),
+    ...(acilan.length ? [] : [`FIRST: First words of the ${ad} reading${konu}. You read the menu to the last page and order the usual.`]),
+    ...bolumler,
     "ASK: Which drawer in your kitchen may nobody else open?",
     "ASK: Who still has the book you lent in spring?",
     "EXTRA: You label leftovers with a date.",
@@ -122,31 +134,41 @@ const NOTLAR = (ad, soru, kisa) => {
 const BAKIS_SAG = ["CLEAR: yes", "ROOTS: index [395, 610], middle [385, 490], ring [420, 370], little [500, 255], web [590, 700], wrist [900, 520]", "HEART: start [516, 226], middle [489, 384], end [434, 614] | ends between index and middle | gently curved | deep | no forks", "HEAD: start [562, 646], middle [627, 480], end [708, 272] | starts joined to the life line | gently sloping | reaches below the little finger | medium", "LIFE: start [562, 646], widest point [714, 548], end [884, 490] | wide sweep around the thumb | reaches the wrist | deep", "FATE: bottom [850, 446], top [530, 510] | starts at the wrist | ends at the heart line | faint", "FINGERS: long | spread", "THUMB: wide angle | long", "PALM: square | ball of the thumb", "MORE: unclear", "ODD: the thumb stands far out"];
 let sagEl = false;
 const BAKIS = ["CLEAR: yes", "ROOTS: index [410, 400], middle [395, 495], ring [410, 595], little [445, 690], web [540, 315], wrist [835, 470]", "HEART: start [575, 735], middle [550, 630], end [520, 530] | ends between index and middle | gently curved | medium | no forks", "HEAD: start [495, 360], middle [540, 480], end [565, 530] | starts joined to the life line | gently sloping | reaches below the ring finger | deep", "LIFE: start [510, 345], widest point [620, 480], end [780, 510] | narrow sweep around the thumb | stops earlier | unclear", "FATE: NONE", "FINGERS: long | held together | unclear", "THUMB: close to the hand | short", "PALM: long | ball of the thumb", "MORE: unclear", "ODD: the thumb is tucked in"];
+const BAKIS_FINCAN = [
+  "CLEAR: yes", "VIEW: inside of the cup | right",
+  "SHAPE: a dog looking back | near the rim; opposite the handle | [180,420,340,560] | two ears and a tail",
+  "SHAPE: a ladder | on the side; between | [420,300,640,380] | five rungs",
+  "SHAPE: a small sail | at the bottom | a clean triangle",
+  "GROUNDS: thick on the left side | a clean band under the rim | a long line from the handle to the bottom",
+  "ODD: the dog stands on the ladder",
+];
 function notYaz(x, sistem, res) {
   const icerik = (x.messages || [])[1]?.content;
-  const ad = /You look at hands/.test(sistem) ? "bakis" : /prepare palm readings/.test(sistem) ? "el" : /prepare birth chart readings/.test(sistem) ? "harita" : /prepare numerology readings/.test(sistem) ? "sayi" : "bilinmiyor";
+  const ad = /You look at hands/.test(sistem) ? "bakis" : /You look into cups/.test(sistem) ? "bakis-fincan" : /prepare tarot readings/.test(sistem) ? "tarot" : /prepare I Ching readings/.test(sistem) ? "iching" : /prepare coffee cup readings/.test(sistem) ? "kahve" : /prepare tea leaf readings/.test(sistem) ? "cay" : /prepare palm readings/.test(sistem) ? "el" : /prepare birth chart readings/.test(sistem) ? "harita" : /prepare numerology readings/.test(sistem) ? "sayi" : "bilinmiyor";
   const gorsel = Array.isArray(icerik) ? icerik.find((c) => c.type === "image_url")?.image_url?.url || "" : "";
   let g = {};
   if (typeof icerik === "string") try { g = JSON.parse(icerik); } catch {}
   const soru = String(g.soru || "");
   const dil = (sistem.match(/ in ([A-Z][^.,(]*?)(?: \(|\.| saying)/) || [])[1] || "?";
-  log("not", ad, "model=" + x.model, "efor=" + x.reasoning?.effort, "dil=" + dil, "gorsel=" + (gorsel ? Math.round(gorsel.length * 0.75 / 1024) + "KB" : "yok"), "soru=" + JSON.stringify(soru), "kisa=" + !!g.kisa, "soylenen=" + String(g.soylenen || "").length + "kr", "onceki_el=" + !!g.onceki_el, "sahne=" + (g.sahne || []).length, "acilis=" + !!g.acilis, "hitap=" + ((sistem.match(/Address the person as "([^"]+)"/) || [])[1] || "-"), "el=" + JSON.stringify(g.el || ""), "notlar=" + String(g.notlar || "").length + "kr");
+  log("not", ad, "model=" + x.model, "efor=" + x.reasoning?.effort, "dil=" + dil, "gorsel=" + (gorsel ? Math.round(gorsel.length * 0.75 / 1024) + "KB" : "yok"), "soru=" + JSON.stringify(soru), "kisa=" + !!g.kisa, "soylenen=" + String(g.soylenen || "").length + "kr", "onceki_el=" + !!g.onceki_el, "sahne=" + (g.sahne || []).length, "acilis=" + !!g.acilis, "hitap=" + ((sistem.match(/Address the person as "([^"]+)"/) || [])[1] || "-"), "el=" + JSON.stringify(g.el || ""), "notlar=" + String(g.notlar || "").length + "kr",
+    ...(g.fincan != null ? ["fincan=" + JSON.stringify(g.fincan), "onceki_fincan=" + !!g.onceki_fincan] : []), ...(g.kartlar != null ? ["kartlar=" + JSON.stringify(g.kartlar), "yeni=" + JSON.stringify(g.yeni || ""), "kapali=" + /other cards are still face down/.test(sistem)] : []), ...(g.altigram != null ? ["altigram=" + JSON.stringify(g.altigram)] : []));
   if (/\[hep-hata\]/.test(soru) || (/\[hata\]/.test(soru) && !denenen.has(soru))) {
     denenen.add(soru);
     res.writeHead(503, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ error: { message: "sahte yoğunluk" } }));
   }
   let satirlar;
-  if (ad === "bakis") {
+  if (ad === "bakis-fincan") satirlar = Buffer.from(gorsel.slice(-24).replace(/^[^,]*,/, ""), "base64").toString("latin1").includes("bulanik]") ? ["CLEAR: no", "FIX: Tilt the cup towards the lamp, please."] : BAKIS_FINCAN;
+  else if (ad === "bakis") {
     if (bulanik > 0) {
       bulanik--;
       satirlar = ["CLEAR: no", "FIX: A little more light, please, and closer."];
     } else satirlar = sagEl ? BAKIS_SAG : BAKIS;
-  } else satirlar = NOTLAR(ad, soru, g.kisa);
+  } else satirlar = NOTLAR(ad, soru, g, sistem);
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   const yaz = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
   // Satırlar parçalara bölünür (satır sonu parçanın ortasına da düşer); arada bekletme yorumu gelir.
-  const parcalar = (satirlar.join("\n") + (ad === "bakis" ? "" : "\n")).match(/[\s\S]{1,37}/g);
+  const parcalar = (satirlar.join("\n") + (/^bakis/.test(ad) ? "" : "\n")).match(/[\s\S]{1,37}/g);
   let i = 0;
   setTimeout(function tur() {
     if (res.destroyed) return log("not kesildi", ad, JSON.stringify(soru));
@@ -155,9 +177,9 @@ function notYaz(x, sistem, res) {
       yaz({ id: "gen-n", choices: [{ delta: { role: "assistant", content: parcalar[i++] } }] });
       return setTimeout(tur, 12);
     }
-    yaz({ id: "gen-n", choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 2300, completion_tokens: 850, cost: ad === "bakis" ? 0.003 : 0.01 } });
+    yaz({ id: "gen-n", choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 2300, completion_tokens: 850, cost: /^bakis/.test(ad) ? 0.003 : 0.01 } });
     res.end("data: [DONE]\n\n");
-  }, /\[yavas\]/.test(soru) ? 6000 : ad === "bakis" && bakisMs ? bakisMs : 250);
+  }, /\[yavas\]/.test(soru) ? 6000 : /^bakis/.test(ad) && bakisMs ? bakisMs : 250);
 }
 
 const wss = new WebSocketServer({ noServer: true });
@@ -168,7 +190,7 @@ srv.on("upgrade", (req, sock, head) => {
 });
 let baglantiNo = 0;
 function baglanti(ws) {
-  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, kesildi = false, bekleyen = null;
+  let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, deste = false, kesildi = false, bekleyen = null;
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = [], soz = "") {
@@ -213,10 +235,19 @@ function baglanti(ws) {
   // Okuma türüne göre araç sırası (konuşma başına bir adım).
   const sira = () => {
     const n = konusmaSay++ - 1; // ilk konuşma sıranın başı
-    if (okuma === "tarot") return [[{ ad: "save_card", arg: { card: "star", reversed: false, position: "present" } }, { ad: "show_on_screen", arg: { text: "The Star · present" } }], [{ ad: "ask_for_closeup", arg: { reason: "I'd like to read the card's title" } }], [{ ad: "finish_reading", arg: { summary: "The Star sits at the heart of your spread: hope returning after a hard stretch. Notice what feels ready to begin again." } }]][n % 3];
     if (/\[derin\]/.test(niyet) && n === 0) return [{ ad: "look_deeper", arg: { topic: "money this spring" } }];
     if (/\[dur\]/.test(niyet)) return n === 0 ? [{ ad: "pause_reading", arg: {} }] : n === 1 ? [{ ad: "pause_reading", arg: { resume: true } }] : [];
-    if (okuma === "harita" || okuma === "sayi" || notlu) return []; // harita sohbeti, numeroloji ve yorumu yazılmış okumalar: araçsız konuşma
+    // Yorumu yazılan okumalar: kişinin kendi kartları, paraları ve henüz görülmemiş fincanı; ötekilerde araçsız konuşma.
+    if (notlu) {
+      const kart = (k, i) => ({ ad: "save_card", arg: { card: k, reversed: k === "two-of-cups", position: ["past", "present", "future"][i] || "guidance" } });
+      const desten = ["tower", "two-of-cups", "hermit", "world"];
+      if (okuma === "tarot" && deste) return /\[ucu\]/.test(niyet) ? (n ? [] : desten.slice(0, 3).map(kart)) : desten[n] ? [kart(desten[n], n)] : [];
+      if (okuma === "iching" && deste) return n < 6 ? [{ ad: "save_line", arg: { value: 7 } }] : [];
+      if (okuma === "kahve" || okuma === "cay") return n ? [] : /\[zaman\]/.test(niyet) ? [{ ad: "set_timer", arg: { minutes: 5, label: "Cup cooling", wait: beklemeAcik } }] : [{ ad: "ask_for_closeup", arg: { reason: "the inside of the cup" } }];
+      return [];
+    }
+    if (okuma === "tarot") return [[{ ad: "save_card", arg: { card: "star", reversed: false, position: "present" } }, { ad: "show_on_screen", arg: { text: "The Star · present" } }], [{ ad: "ask_for_closeup", arg: { reason: "I'd like to read the card's title" } }], [{ ad: "finish_reading", arg: { summary: "The Star sits at the heart of your spread: hope returning after a hard stretch. Notice what feels ready to begin again." } }]][n % 3];
+    if (okuma === "harita" || okuma === "sayi") return []; // araçsız konuşma
     if (okuma === "iching") return [[{ ad: "save_line", arg: { value: 7 } }], [{ ad: "save_line", arg: { value: 8 } }], [{ ad: "save_line", arg: { value: 9 } }]][n % 3];
     return [
       [{ ad: "show_on_screen", arg: { text: "Bird near the rim" } }, { ad: "save_symbol", arg: { name: "Bird near the rim", meaning: "News is on its way" } }],
@@ -236,6 +267,7 @@ function baglanti(ws) {
       const rehber = (t.match(/You are (\w+),/) || [])[1] || "?";
       niyet = (t.match(/Their question or intention: "([^"]*)"/) || [])[1] || "";
       notlu = /How this reading works:/.test(t);
+      deste = /the person's own deck/.test(t) || /throw all three coins/.test(t);
       if (notlu) log("notlu", "baglanti=" + no, "okuma=" + okuma, "arac=" + (x.session.tools || []).some((a) => a.name === "look_deeper"), "anlatilan=" + /Already told, don't repeat:/.test(t), "sirada=" + /Still to come, handed to you in turn/.test(t), "hitap=" + ((t.match(/address the person as "([^"]+)"/) || [])[1] || "-"), "niyet=" + JSON.stringify(niyet));
       log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t), "avuc=" + /Don't read palms/.test(t));
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
@@ -251,7 +283,7 @@ function baglanti(ws) {
     switch (x.type) {
       case "response.create": {
         const y = (x.response && x.response.instructions) || "";
-        log("response.create", JSON.stringify(y).slice(0, 120), "baglanti=" + no, "hitap=" + ((y.match(/addressing them as "([^"]+)"/) || [])[1] || "-"));
+        log("response.create", JSON.stringify(y).slice(0, 320), "baglanti=" + no, "hitap=" + ((y.match(/addressing them as "([^"]+)"/) || [])[1] || "-"));
         const sozler = [...y.matchAll(/«([^»]*)»/g)].map((m) => m[1]);
         if (sozler.length) log("anlat", "baglanti=" + no, /cut off in the middle/.test(y) ? "kalan" : /Close this part/.test(y) ? "kapanis" : "bolum", JSON.stringify(sozler.join(" / ")), /going back to where you were/.test(y) ? "donus" : "");
         yanit("istek", [], sozler.join(" "));
