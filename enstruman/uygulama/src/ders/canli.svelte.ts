@@ -234,6 +234,9 @@ export class CanliHoca {
 
   private baglan(devam: boolean) {
     if (this.bitirildi) return;
+    // Bağlantı hocanın sözü sürerken koptuysa yeni bağlantıda da ilk sözü hoca alır.
+    if (devam && this.yanitVar) this.dondu ??= 0;
+    this.yanitVar = this.susturuldu = false;
     this.hal = "baglaniyor";
     this.hazir = false;
     this.kapatKanal(false);
@@ -667,6 +670,7 @@ export class CanliHoca {
   beklemeyeAl(mola: "sessiz" | "arka_plan" | "elle") {
     if (this.hal !== "canli") return;
     this.mola = mola;
+    this.araT = Date.now();
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;
@@ -679,11 +683,8 @@ export class CanliHoca {
     if (this.hal !== "bekliyor") return;
     // Beklerken iz bitmiş olabilir (iOS): mikrofon gerekirse yeniden açılır.
     void sesMotoru().mikrofonAc().catch(() => {});
-    if (this.mola === "arka_plan" && this.araT) {
-      const dk = Math.round((Date.now() - this.araT) / 60000);
-      if (dk >= 1) this.dondu = dk;
-    }
-    this.araT = 0;
+    // Dönüşte ilk sözü hoca söyler: öğrencinin dönerken söylediği duyulmamış, hocanın sözü yarıda kalmış olabilir.
+    this.dondu = Math.round((Date.now() - this.araT) / 60000);
     this.mola = null;
     this.sonKonusma = Date.now();
     this.deneme = 0;
@@ -740,7 +741,6 @@ export class CanliHoca {
 
   private arkaPlanMolasi() {
     if (this.hal !== "canli") return;
-    this.araT = Date.now();
     this.beklemeyeAl("arka_plan");
   }
 

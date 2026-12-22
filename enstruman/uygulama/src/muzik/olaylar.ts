@@ -2,7 +2,7 @@
 // hizalama (dinamik programlama). Hepsi saf işlev: test/olaylar.test.ts sentez seslerle sınar.
 
 import { frekMidi } from "./nota";
-import type { Kareler } from "./ozellik";
+import { EN_AZ, type Kareler } from "./ozellik";
 
 /** Dizinin yüzdelik değeri (0-1). */
 export function yuzdelik(x: ArrayLike<number>, n: number, p: number): number {
@@ -18,15 +18,27 @@ export function ortanca(a: number[]): number {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
-/**
- * Akı tepeleri (kare sırası). Uyarlamalı eşik: yerel ortalama + delta·(akının %98'lik değeri).
- * enAzAraKare: iki vuruş arası en az kare (16 ms'lik). enerji verilirse tepede enerji en az %25 (≈2 dB) artmalı:
- * süren bir notanın içindeki tını dalgalanması vuruş sayılmaz.
- */
-export function tepeler(x: Float32Array, n: number, bas = 0, bit = n, delta = 0.12, enAzAraKare = 5, enerji?: Float32Array): number[] {
+export type TepeAyar = {
+  /** Eşik payı: yerel ortalama + delta · (akının %98'lik değeri). */
+  delta?: number;
+  /** İki vuruş arası en az kare (16 ms'lik). */
+  enAzAraKare?: number;
+  /** Kare enerjisi (RMS). Verilirse tepede enerji en az %25 (≈2 dB) artmalı: süren notanın tını dalgalanması vuruş sayılmaz. */
+  enerji?: Float32Array;
+  /** Vuruş sayılan en düşük enerji: boştaki hışırtı vuruş sayılmaz. */
+  enAzEnerji?: number;
+  /**
+   * Tınlamanın üstüne gelen yumuşak vuruşta enerji artmaz. Akısı kaydın olağan vuruşunun bu katını aşan tepe enerji
+   * artmasa da vuruştur (telli ve klavyelide; yayda ses dalgalandığı için kapalı).
+   */
+  gucluPay?: number;
+};
+
+/** Akı tepeleri (kare sırası), uyarlamalı eşikle. */
+export function tepeler(x: Float32Array, bas: number, bit: number, a: TepeAyar = {}): number[] {
+  const { delta = 0.12, enAzAraKare = 5, enerji, enAzEnerji = 0, gucluPay = 0 } = a;
   const olcek = Math.max(1e-6, yuzdelik(x.subarray(bas, bit), bit - bas, 0.98));
-  const sonuc: number[] = [];
-  let son = -1e9;
+  const aday: { i: number; artti: boolean }[] = [];
   for (let i = Math.max(bas, 1); i < bit; i++) {
     const v = x[i];
     if (v < olcek * 0.18) continue;
@@ -44,16 +56,28 @@ export function tepeler(x: Float32Array, n: number, bas = 0, bit = n, delta = 0.
       say++;
     }
     if (v < top / say + delta * olcek) continue;
-    if (i - son < enAzAraKare) continue;
+    let artti = true;
     if (enerji) {
       let once = Infinity;
       for (let j = Math.max(bas, i - 4); j < i; j++) once = Math.min(once, enerji[j]);
       let sonra = 0;
       for (let j = i; j <= Math.min(bit - 1, i + 3); j++) sonra = Math.max(sonra, enerji[j]);
-      if (once !== Infinity && sonra < once * 1.25) continue;
+      if (sonra < enAzEnerji) continue;
+      artti = once === Infinity || sonra >= once * 1.25;
+    }
+    aday.push({ i, artti });
+  }
+  const guclu = gucluPay > 0 ? gucluPay * ortanca(aday.filter((y) => y.artti).map((y) => x[y.i])) : 0;
+  const sonuc: number[] = [];
+  for (const { i, artti } of aday) {
+    if (!artti && !(guclu > 0 && x[i] >= guclu)) continue;
+    const son = sonuc.length ? sonuc[sonuc.length - 1] : -1e9;
+    if (i - son < enAzAraKare) {
+      // Vuruştan az önceki zayıf tepe (hışırtı, tele değen parmak) asıl vuruşu yutmasın: üç kat güçlüyse onun yerini alır.
+      if (x[i] < 3 * x[son]) continue;
+      sonuc.pop();
     }
     sonuc.push(i);
-    son = i;
   }
   return sonuc;
 }
@@ -88,7 +112,7 @@ export type ParcaAyar = {
 export function parcalar(k: Kareler, a: ParcaAyar, bas = 0, bit = k.n): NotaParcasi[] {
   const sesli = new Uint8Array(k.n);
   const m = new Float32Array(k.n);
-  const enAzRms = Math.max(0.0025, a.gurultu * 3);
+  const enAzRms = Math.max(EN_AZ.nota, a.gurultu * 3);
   for (let i = bas; i < bit; i++) {
     if (k.f0[i] > 0 && k.guven[i] >= a.guvenEsik && k.rms[i] >= enAzRms) {
       sesli[i] = 1;

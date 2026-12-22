@@ -8,7 +8,7 @@ import type { Adim, Enstruman, Katalog } from "../icerik/tipler";
 import { akorKarari, kromaHesapla, notaVarligi } from "./kroma";
 import { adCevir, akorCoz, notaAdi, notaMidi, notalar as notaListesi, sureler as sureListesi, type Adlandirma } from "./nota";
 import { dogru, hizala, ortanca, parcalar, tepeler, yuzdelik, type Beklenen, type NotaParcasi } from "./olaylar";
-import { SR, type Kareler } from "./ozellik";
+import { EN_AZ, SR, type Kareler } from "./ozellik";
 import { genlikSpektrumu } from "./fft";
 import { bolmeAdi, desenCoz, desenVurusu, olcuVurusu, vurusAdi } from "./vurmali";
 
@@ -198,13 +198,22 @@ function oktavsizMi(enst?: Enstruman) {
   return !!enst?.akortlar?.[0]?.oktavsiz;
 }
 const piyanoMu = (enst?: Enstruman) => enst?.aile === "klavyeli";
+/** tepeler'in gucluPay ayarı (gerçek gitar ve bas kayıtlarında ölçüldü): tel tınlarken gelen vuruş da duyulur. */
+const GUCLU = 0.4;
+const gucluPay = (enst?: Enstruman) => (enst?.aile === "telli" || enst?.aile === "klavyeli" ? GUCLU : 0);
 
-/** Gürültü tabanı: sayım boyunca (çalmaya başlamadan önce) enerjinin %20'lik değeri. */
-function gurultuTabani(k: Kareler, t0: number): number {
+/**
+ * Kaydın sessizlik ölçüleri (RMS). gurultu: çalmaya başlamadan önceki enerjinin %20'lik değeri; calis: çalış sayılan en düşük
+ * düzey. Sayımda öğrenci daha çalmaz, o sıradaki en yüksek düzey metronom tıkının alçak banda sızanıdır: tık mikrofona
+ * güçlü giriyorsa ölçüler yükselir (en çok 0,0008 ve 0,004), kaçan vuruşun yerini tık doldurmasın.
+ */
+function sessizlik(k: Kareler, t0: number, sayimli = true): { gurultu: number; calis: number } {
   let n = 0;
-  while (n < k.n && k.t[n] < t0 - 0.15) n++;
+  let tepe = 0;
+  for (; n < k.n && k.t[n] < t0 - 0.15; n++) if (sayimli) tepe = Math.max(tepe, k.rms[n]);
   const v = n >= 10 ? yuzdelik(k.rms, n, 0.2) : yuzdelik(k.rms, k.n, 0.05);
-  return Math.max(0.0008, v);
+  const gurultu = Math.max(0.0002, v, Math.min(0.0008, 0.4 * tepe));
+  return { gurultu, calis: Math.max(EN_AZ.calis, 4 * gurultu, Math.min(0.004, 1.2 * tepe)) };
 }
 
 /** Cihaz gecikmesi: sayım tıklarının mikrofona dönüşü (hoparlörden çalıyorsa). */
@@ -214,7 +223,7 @@ export function gecikmeBul(k: Kareler, tiklar: number[]): number | null {
   if (bas < 0) return null;
   let bit = bas;
   while (bit < k.n && k.t[bit] < tiklar[tiklar.length - 1] + 0.5) bit++;
-  const tp = tepeler(k.tik, k.n, bas, bit, 0.2, 8).map((i) => k.t[i]);
+  const tp = tepeler(k.tik, bas, bit, { delta: 0.2, enAzAraKare: 8 }).map((i) => k.t[i]);
   const farklar: number[] = [];
   for (const c of tiklar) {
     const aday = tp.filter((x) => x >= c - 0.01 && x <= c + 0.4).sort((a, b) => a - b)[0];
@@ -254,13 +263,13 @@ export function degerlendir(p: Plan, kayit: Kayit, b: Baglam): Sonuc {
   return serbestDegerlendir(p, kayit, b);
 }
 
-function sessizMi(k: Kareler, gurultu: number, bas: number, bit: number): boolean {
+function sessizMi(k: Kareler, esik: number, bas: number, bit: number): boolean {
   let say = 0;
   let top = 0;
   for (let i = 0; i < k.n; i++)
     if (k.t[i] >= bas && k.t[i] <= bit) {
       top++;
-      if (k.rms[i] > Math.max(0.004, gurultu * 4)) say++;
+      if (k.rms[i] > esik) say++;
     }
   return top > 0 && say / top < 0.04;
 }
@@ -279,21 +288,24 @@ function notaDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const { kareler: k } = kayit;
   const { dil, ad, enst } = ba;
   const b = 60 / p.tempo;
-  const gurultu = gurultuTabani(k, kayit.t0);
+  const { gurultu, calis } = sessizlik(k, kayit.t0);
   const bitis = kayit.t0 + (p.vurusSayisi + 1.4) * b;
-  if (sessizMi(k, gurultu, kayit.t0 - 0.2, bitis)) return sessizSonuc(dil, p.baslik);
+  if (sessizMi(k, calis, kayit.t0 - 0.2, bitis)) return sessizSonuc(dil, p.baslik);
   const gecikme = gecikmeBul(k, kayit.tiklar) ?? kayit.gecikme;
   const L = gecikme ?? 0.08;
   const i0 = Math.max(0, k.t.findIndex((x) => x >= kayit.t0 - b * 0.5));
   let i1 = i0;
   while (i1 < k.n && k.t[i1] <= bitis) i1++;
-  const vur = tepeler(k.aki, k.n, i0, i1, 0.12, Math.max(4, Math.round((b * 0.3) / 0.016)), k.rms);
+  const vur = tepeler(k.aki, i0, i1, { enAzAraKare: Math.max(4, Math.round((b * 0.3) / 0.016)), enerji: k.rms, enAzEnerji: gurultu * 2.5, gucluPay: gucluPay(enst) });
   const piyano = piyanoMu(enst);
   const duyulan = parcalar(k, { guvenEsik: piyano ? 0.6 : 0.78, gurultu, vuruslar: vur, oktavKatla: !piyano }, i0, i1);
-  // Parçanın başını en yakın vuruş anına çek (YIN perdeyi ~30-60 ms geç bulur).
+  // Parçanın başını en yakın vuruş anına çek: YIN perdeyi 30-60 ms, piyanoda çekicin sesi yüzünden 250 ms'ye kadar geç bulur.
+  let onceki = -Infinity;
   for (const d of duyulan) {
-    const v = vur.map((i) => k.t[i]).filter((x) => x >= d.bas - 0.12 && x <= d.bas + 0.03).pop();
+    const enErken = Math.max(d.bas - (piyano ? 0.28 : 0.12), onceki + 0.05);
+    const v = vur.map((i) => k.t[i]).filter((x) => x >= enErken && x <= d.bas + 0.03).pop();
     if (v != null) d.bas = v;
+    onceki = d.bas;
   }
   const beklenen = p.notalar.filter((x) => x.midi != null).map((x) => ({ ...x, t: kayit.t0 + L + x.t * b, sure: x.sure * b }));
   const oktavsiz = oktavsizMi(enst);
@@ -418,9 +430,7 @@ function vuruslariEsle(p: Plan, kayit: Kayit, gurultu: number): { beklenenT: num
   const bitis = kayit.t0 + (p.vurusSayisi + 0.8) * b;
   while (i1 < k.n && k.t[i1] <= bitis) i1++;
   const enAz = Math.max(4, Math.round((Math.min(b, ...aralik(p.vuruslar).map((x) => x * b)) * 0.45) / 0.016));
-  const tp = tepeler(k.aki, k.n, i0, i1, 0.12, enAz, k.rms)
-    .filter((i) => k.rms[i] > gurultu * 2.5)
-    .map((i) => k.t[i]);
+  const tp = tepeler(k.aki, i0, i1, { enAzAraKare: enAz, enerji: k.rms, enAzEnerji: gurultu * 2.5, gucluPay: GUCLU }).map((i) => k.t[i]);
   const beklenenT = p.vuruslar.map((v) => kayit.t0 + L + v.vurus * b);
   // Sırayla eşle; kayma (öğrencinin hızlanması ya da yavaşlaması) izlenir, pencere tahmin edilen anın çevresidir.
   const kullanildi = new Set<number>();
@@ -461,8 +471,8 @@ function ritimDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const { dil, enst } = ba;
   const k = kayit.kareler;
   const b = 60 / p.tempo;
-  const gurultu = gurultuTabani(k, kayit.t0);
-  if (sessizMi(k, gurultu, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
+  const { gurultu, calis } = sessizlik(k, kayit.t0);
+  if (sessizMi(k, calis, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
   const e = vuruslariEsle(p, kayit, gurultu);
   const idx = e.duyulanT.map((x, i) => (x != null ? i : -1)).filter((i) => i >= 0);
   const z = zamanlama(
@@ -550,8 +560,8 @@ function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const { dil, enst } = ba;
   const k = kayit.kareler;
   const b = 60 / p.tempo;
-  const gurultu = gurultuTabani(k, kayit.t0);
-  if (sessizMi(k, gurultu, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
+  const { gurultu, calis } = sessizlik(k, kayit.t0);
+  if (sessizMi(k, calis, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
   const e = vuruslariEsle(p, kayit, gurultu);
   const idx = e.duyulanT.map((x, i) => (x != null ? i : -1)).filter((i) => i >= 0);
   const z = zamanlama(
@@ -657,8 +667,8 @@ function akorDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const { dil, ad, enst } = ba;
   const k = kayit.kareler;
   const b = 60 / p.tempo;
-  const gurultu = gurultuTabani(k, kayit.t0);
-  if (sessizMi(k, gurultu, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
+  const { gurultu, calis } = sessizlik(k, kayit.t0);
+  if (sessizMi(k, calis, kayit.t0 - 0.2, kayit.t0 + (p.vurusSayisi + 0.8) * b)) return sessizSonuc(dil, p.baslik);
   const e = vuruslariEsle(p, kayit, gurultu);
   const L = e.gecikme ?? 0.08;
   const isaretler: ("dogru" | "yakin" | "yanlis" | "sessiz")[] = [];
@@ -670,7 +680,7 @@ function akorDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
     const bit = kayit.t0 + L + (a.bas + a.sure) * b - 0.04;
     const s0 = Math.max(0, Math.round((bas - kayit.sesT0) * SR));
     const s1 = Math.min(kayit.sesN, Math.round((bit - kayit.sesT0) * SR));
-    if (s1 - s0 < 1600 || sessizMi(k, gurultu, bas, bit)) {
+    if (s1 - s0 < 1600 || sessizMi(k, calis, bas, bit)) {
       isaretler.push("sessiz");
       continue;
     }
@@ -745,18 +755,18 @@ function akorDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
 function serbestDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const { dil, ad, enst } = ba;
   const k = kayit.kareler;
-  const gurultu = gurultuTabani(k, k.n ? k.t[0] + 1 : 0);
+  const { gurultu, calis } = sessizlik(k, k.n ? k.t[0] + 1 : 0, false);
   const bas = k.n ? k.t[0] : 0;
   const bit = k.n ? k.t[k.n - 1] : 0;
-  if (sessizMi(k, gurultu, bas, bit)) return sessizSonuc(dil, p.baslik);
-  const vur = tepeler(k.aki, k.n, 0, k.n, 0.12, 6, k.rms);
+  if (sessizMi(k, calis, bas, bit)) return sessizSonuc(dil, p.baslik);
+  const vur = tepeler(k.aki, 0, k.n, { enAzAraKare: 6, enerji: k.rms, enAzEnerji: gurultu * 2.5, gucluPay: gucluPay(enst) });
   const piyano = piyanoMu(enst);
   const d = parcalar(k, { guvenEsik: piyano ? 0.6 : 0.78, gurultu, vuruslar: vur, oktavKatla: !piyano });
   let aktif = 0;
   let enUzunSessiz = 0;
   let sessizBas = bas;
   for (let i = 0; i < k.n; i++) {
-    if (k.rms[i] > Math.max(0.004, gurultu * 4)) {
+    if (k.rms[i] > calis) {
       aktif++;
       enUzunSessiz = Math.max(enUzunSessiz, k.t[i] - sessizBas);
       sessizBas = k.t[i];

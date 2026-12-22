@@ -456,7 +456,7 @@ const DURUSLAR: Record<string, () => Durus> = {
 export const DURUS_ADLARI = Object.keys(DURUSLAR);
 
 /** Adı bilinen duruşun resmi; bilinmeyen adda resim gösterilmez (yeni içerik, eski uygulama). */
-export const durusResmi = (ad: string | undefined): Durus | null => (ad && Object.hasOwn(DURUSLAR, ad) ? DURUSLAR[ad]!() : null);
+export const durusResmi = (ad: string | undefined): Durus | null => (ad && DURUS_ADLARI.includes(ad) ? DURUSLAR[ad]!() : null);
 
 /** Bu resim solakta aynalanır mı? (Piyano ve keman solakta da aynı çalınır.) */
 export const durusAynali = (ad: string | undefined): boolean => {

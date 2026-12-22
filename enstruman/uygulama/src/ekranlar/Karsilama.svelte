@@ -106,6 +106,7 @@
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
+    height: min(100%, calc(var(--ust) + min(118vw, 58vh, 600px)));
     height: min(100%, calc(var(--ust) + min(118vw, 58svh, 600px)));
   }
 

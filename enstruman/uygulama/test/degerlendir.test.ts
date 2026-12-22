@@ -24,8 +24,11 @@ const GECIKME = 0.12; // hoparlör + mikrofon gecikmesi
 
 type Olay = { vurus: number; ses: Float32Array; sapma?: number };
 
-/** Kayıt kurar: sayım tıkları, alıştırma boyunca metronom, olaylar (vuruş zamanında + gecikme + sapma), gürültü. */
-function kayitKur(p: Plan, olaylar: Olay[], tikAcik = true, gurultu = 0.002) {
+/**
+ * Kayıt kurar: sayım tıkları, alıştırma boyunca metronom, olaylar (vuruş zamanında + gecikme + sapma), gürültü.
+ * kazanc < 1: uzaktaki çalgı ya da duyarlılığı düşük mikrofon (her şey birlikte kısılır, mikrofonun kendi hışırtısı kalır).
+ */
+function kayitKur(p: Plan, olaylar: Olay[], tikAcik = true, kazanc = 1, gurultu = 0.002) {
   const b = 60 / p.tempo;
   const t0 = T_BAS + 1.0 + p.sayim * b; // ilk vuruşun saati
   const sure = 1.0 + (p.sayim + p.vurusSayisi) * b + 2.0;
@@ -39,13 +42,14 @@ function kayitKur(p: Plan, olaylar: Olay[], tikAcik = true, gurultu = 0.002) {
   let tohum = 99;
   for (let i = 0; i < y.length; i++) {
     tohum = (tohum * 1664525 + 1013904223) >>> 0;
-    y[i] += gurultu * ((tohum / 0xffffffff) * 2 - 1);
+    const r = (tohum / 0xffffffff) * 2 - 1;
+    y[i] = kazanc * (y[i] + gurultu * r) + (kazanc < 1 ? 0.00017 * r : 0);
   }
   return { y, t0, tiklar };
 }
 
-function calistir(p: Plan, enst: Enstruman, olaylar: Olay[], tikAcik = true) {
-  const { y, t0, tiklar } = kayitKur(p, olaylar, tikAcik);
+function calistir(p: Plan, enst: Enstruman, olaylar: Olay[], tikAcik = true, kazanc = 1) {
+  const { y, t0, tiklar } = kayitKur(p, olaylar, tikAcik, kazanc);
   const alt = Math.min(...(enst.akortlar?.[0]?.teller.map((x) => notaMidi(x)!) ?? [48]));
   const c = new Cozumleyici(enstrumanAyari(Math.min(alt, 48), 90));
   c.kayitBaslat();
@@ -130,5 +134,30 @@ describe("ritim ve akor", () => {
     const kotu = calistir(p, GITAR, olay((ad) => (ad === "Am" ? C : sekil(ad))));
     expect(kotu.akorIsaretleri).toEqual(["dogru", "yanlis", "dogru", "yanlis"]);
     expect(kotu.rapor).toMatch(/Am yerine C gibi/);
+  });
+});
+
+describe("kısık ses: uzaktaki çalgı, duyarlılığı düşük mikrofon (30 dB aşağıda)", () => {
+  const KISIK = 0.03;
+  const nota = planKur(adim({ hedef: { notalar: "E2 A2 D3 G3 B3 E4", tempo: 60 } }), GITAR, KATALOG)!;
+  const ritim = planKur(adim({ tur: "ritim", hedef: { vurus: "A A A A", tempo: 60, olcu: 4 } }), GITAR, KATALOG)!;
+  const vuruslar = (yok: number[] = []) =>
+    ritim.vuruslar.map((v, i) => ({ vurus: v.vurus, ses: notaSesi(40, 0.8, SR, "telli", 0.5, 5 + i) })).filter((_, i) => !yok.includes(i));
+  it("notalar duyulur", () => {
+    const s = calistir(nota, GITAR, notaOlaylari(nota, "telli"), true, KISIK);
+    expect(s.rapor).toContain("Doğru: 6/6");
+  });
+  it("vuruşlar duyulur; kaçan vuruşun yerini metronom tıkı doldurmaz", () => {
+    expect(calistir(ritim, GITAR, vuruslar(), true, KISIK).basarili).toBe(true);
+    for (const kazanc of [1, KISIK]) expect(calistir(ritim, GITAR, vuruslar([2, 5, 7]), true, kazanc).rapor, String(kazanc)).toMatch(/3 vuruş duyulmadı/);
+  });
+  it("akorlar tanınır", () => {
+    const p = planKur(adim({ tur: "akor", hedef: { akorlar: "Em Am", olcu: 4, vurus: "A A A A", tempo: 60, tekrar: 2 } }), GITAR, KATALOG)!;
+    const o = p.vuruslar.map((v, i) => ({ vurus: v.vurus, ses: akorSesi(p.akorlar[Math.floor(v.vurus / 4)].notalar, 0.95, SR, "telli", v.tur, 0.5, 14, 3 + i) }));
+    expect(calistir(p, GITAR, o, true, KISIK).akorIsaretleri).toEqual(["dogru", "dogru", "dogru", "dogru"]);
+  });
+  it("çalınmayan kayıtta metronom tıkı çalış sayılmaz", () => {
+    const p = planKur(adim({ hedef: { notalar: "E2 A2 D3 G3 B3 E4 E2 A2 D3 G3 B3 E4", tempo: 140 } }), GITAR, KATALOG)!;
+    for (const kazanc of [1, 0.3, KISIK]) expect(calistir(p, GITAR, [], true, kazanc).rapor, String(kazanc)).toMatch(/neredeyse hiç ses/);
   });
 });

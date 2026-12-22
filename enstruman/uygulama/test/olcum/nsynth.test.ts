@@ -9,7 +9,7 @@ import { kromaHesapla, akorKarari, notaVarligi } from "../../src/muzik/kroma";
 import { frekMidi, akorCoz, notaMidi } from "../../src/muzik/nota";
 import { GEVSEK_PAY, OktavKilidi, telBul } from "../../src/muzik/akort";
 import { ortanca } from "../../src/muzik/olaylar";
-import { ADIM, Cozumleyici, enstrumanAyari } from "../../src/muzik/ozellik";
+import { ADIM, Cozumleyici, EN_AZ, enstrumanAyari } from "../../src/muzik/ozellik";
 
 const VERI = process.env.NSYNTH || "/home/user/muzik-test/veri/nsynth-test";
 const calis = process.env.OLCUM === "1" && existsSync(join(VERI, "examples.json"));
@@ -101,7 +101,7 @@ describe.skipIf(!calis)("NSynth ölçümü", () => {
         for (let i = 0; i + ADIM <= y.length; i += ADIM) {
           c.ekle(y.subarray(i, i + ADIM), i / SR);
           const { f0, guven, rms } = c.canli;
-          if (!(f0 > 0 && guven >= 0.8 && rms > 0.0035)) continue;
+          if (!(f0 > 0 && guven >= 0.8 && rms > EN_AZ.nota)) continue;
           son.push(kilit.ekle(frekMidi(f0), rms));
           if (son.length > 5) son.shift();
           const r = telBul(ortanca(son), teller)!;

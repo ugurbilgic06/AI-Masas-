@@ -11,18 +11,40 @@
 <div id="uygulama"></div>
 <script>
   // Güncellenmemiş Android WebView uygulamanın kodunu açamaz ve ekran boş kalır; ne yapılacağı söylenir. (Eski sözdizimi bilerek.)
-  setTimeout(function () {
-    var kok = document.getElementById("uygulama");
-    if (kok.firstChild || !/Android/.test(navigator.userAgent)) return;
-    var tr = /^tr/i.test(navigator.language || "");
-    var p = document.createElement("p");
-    p.id = "acilamadi";
-    p.style.cssText = "margin:0;padding:40vh 28px 0;font:600 17px/1.5 sans-serif;text-align:center;color:#0f2f26";
-    p.textContent = tr
-      ? "Uygulama açılamadı. Google Play'de Android System WebView ve Chrome uygulamalarını güncelleyip yeniden dene."
-      : "The app couldn't start. Update Android System WebView and Chrome in Google Play, then try again.";
-    document.body.appendChild(p);
-  }, 15000);
+  (function () {
+    if (!/Android/.test(navigator.userAgent)) return;
+    var YAZI = {
+      tr: ["Uygulama açılamadı. Google Play'de Android System WebView ve Chrome uygulamalarını güncelleyip yeniden dene.", "Google Play'de güncelle"],
+      en: ["The app couldn't start. Update Android System WebView and Chrome in Google Play, then try again.", "Update in Google Play"],
+      es: ["La app no se pudo abrir. Actualiza Android System WebView y Chrome en Google Play e inténtalo de nuevo.", "Actualizar en Google Play"],
+      pt: ["Não foi possível abrir o app. Atualize o Android System WebView e o Chrome no Google Play e tente de novo.", "Atualizar no Google Play"],
+      de: ["Die App konnte nicht starten. Aktualisiere Android System WebView und Chrome bei Google Play und versuche es noch einmal.", "Bei Google Play aktualisieren"],
+      fr: ["L'application n'a pas pu s'ouvrir. Mets à jour Android System WebView et Chrome sur Google Play, puis réessaie.", "Mettre à jour sur Google Play"],
+      it: ["Impossibile aprire l'app. Aggiorna Android System WebView e Chrome su Google Play, poi riprova.", "Aggiorna su Google Play"],
+      id: ["Aplikasi tidak dapat dibuka. Perbarui Android System WebView dan Chrome di Google Play, lalu coba lagi.", "Perbarui di Google Play"],
+      ja: ["アプリを開けませんでした。Google Play で Android System WebView と Chrome を更新してから、もう一度お試しください。", "Google Play で更新"],
+      ko: ["앱을 열 수 없습니다. Google Play에서 Android System WebView와 Chrome을 업데이트한 후 다시 시도해 주세요.", "Google Play에서 업데이트"]
+    };
+    function uyar() {
+      if (document.getElementById("uygulama").firstChild || document.getElementById("acilamadi")) return;
+      var y = YAZI[(navigator.language || "").slice(0, 2).toLowerCase()] || YAZI.en;
+      var k = document.createElement("div");
+      k.id = "acilamadi";
+      k.style.cssText = "position:fixed;z-index:9;top:28%;left:28px;right:28px;font:600 17px/1.5 sans-serif;text-align:center;color:#0f2f26";
+      var a = document.createElement("a");
+      a.href = "https://play.google.com/store/apps/details?id=com.google.android.webview";
+      a.style.cssText = "display:inline-block;margin-top:22px;padding:14px 24px;border-radius:14px;background:#0f2f26;color:#fffef9;text-decoration:none";
+      a.textContent = y[1];
+      k.appendChild(document.createTextNode(y[0]));
+      k.appendChild(document.createElement("br"));
+      k.appendChild(a);
+      document.body.appendChild(k);
+    }
+    window.addEventListener("error", function (e) {
+      if (/SyntaxError/.test(e.message || "")) setTimeout(uyar, 1200);
+    });
+    setTimeout(uyar, 15000);
+  })();
 </script>
 <script type="module" src="/src/main.ts"></script>
 </body>

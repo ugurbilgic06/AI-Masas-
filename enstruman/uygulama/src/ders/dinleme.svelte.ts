@@ -3,7 +3,7 @@
 
 import { OktavKilidi } from "../muzik/akort";
 import { ortanca } from "../muzik/olaylar";
-import { Cozumleyici, enstrumanAyari } from "../muzik/ozellik";
+import { Cozumleyici, EN_AZ, enstrumanAyari } from "../muzik/ozellik";
 import { frekMidi } from "../muzik/nota";
 import { sesMotoru } from "./ses";
 
@@ -60,7 +60,7 @@ export class Dinleme {
     this.duzey = Math.min(1, Math.sqrt(rms) * 4);
     // Gürültü tabanı yavaşça izlenir (sessizken düşer, sesli karelerde çok az yükselir).
     this.gurultu = rms < this.gurultu ? 0.9 * this.gurultu + 0.1 * rms : this.gurultu * 1.0015;
-    const sesli = f0 > 0 && guven >= this.guvenEsik && rms > Math.max(0.0035, 2.5 * this.gurultu);
+    const sesli = f0 > 0 && guven >= this.guvenEsik && rms > Math.max(EN_AZ.nota, 2.5 * this.gurultu);
     if (sesli) {
       this.sessiz = 0;
       const okunan = frekMidi(f0);

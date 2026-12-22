@@ -114,6 +114,7 @@ await s.screenshot({ path: `${CIKTI}/4-duraklat.png` });
 const tDevam = await s.evaluate(() => performance.now());
 await s.locator(".sahne").getByRole("button", { name: "Devam" }).click();
 sonuc("devam: hoca yeniden hazır", !!(await bekle("devam: hoca yeniden hazır", (k) => k.y === "al" && k.tip === "hoca.hazir" && k.t > tDevam, 20)));
+sonuc("devam: ilk sözü hoca söyledi", !!(await bekle("devam: ilk sözü hoca söyledi", (k) => k.y === "al" && k.tip === "response.output_audio.delta" && k.t > tDevam, 10)));
 
 // Dersi bitir: bağlantı kapanır, süre düşer.
 await s.getByRole("button", { name: "Canlı hocayı bitir" }).click();

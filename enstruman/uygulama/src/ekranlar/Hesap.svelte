@@ -130,7 +130,7 @@
       <h2 class="h2 bas">{t("Görünüm ve dil")}</h2>
       <div class="grup">
         <DilDugmesi genis />
-        <div class="satir">
+        <div class="satir secenekli">
           <Simge ad="gunes" />
           <span class="dolgu">{t("Görünüm")}</span>
           <div class="segment" role="radiogroup" aria-label={t("Görünüm")}>
@@ -144,14 +144,14 @@
     <section class="bolum">
       <h2 class="h2 bas">{t("Çalışma")}</h2>
       <div class="grup">
-        <div class="satir">
+        <div class="satir secenekli">
           <span class="dolgu">{t("Nota adları")}</span>
           <div class="segment">
             <button type="button" class={{ sec: ui.adlandirma === "solfej" }} aria-pressed={ui.adlandirma === "solfej"} onclick={() => degistir("ad", "solfej")}>Do Re Mi</button>
             <button type="button" class={{ sec: ui.adlandirma === "harf" }} aria-pressed={ui.adlandirma === "harf"} onclick={() => degistir("ad", "harf")}>C D E</button>
           </div>
         </div>
-        <div class="satir">
+        <div class="satir secenekli">
           <span class="dolgu">{t("Çaldığın el")}<small>{t("Solaksan akor şekilleri aynalanır.")}</small></span>
           <div class="segment">
             <button type="button" class={{ sec: ayar.el !== "sol" }} aria-pressed={ayar.el !== "sol"} onclick={() => degistir("el", "sag")}>{t("Sağ")}</button>
@@ -365,11 +365,11 @@
 
   /* Çok dar ekranda (yakınlaştırılmış iPhone SE) seçenekler yazının altına iner. */
   @media (max-width: 345px) {
-    .satir:has(.segment) {
+    .secenekli {
       flex-wrap: wrap;
     }
 
-    .satir:has(.segment) .dolgu {
+    .secenekli .dolgu {
       flex-basis: 70%;
     }
 

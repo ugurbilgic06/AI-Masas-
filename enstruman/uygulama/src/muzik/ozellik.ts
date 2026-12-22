@@ -8,6 +8,12 @@ import { yin } from "./yin";
 export const SR = 16000;
 /** Adım: 256 örnek = 16 ms. */
 export const ADIM = 256;
+/**
+ * En düşük düzeyler (RMS). Mikrofonun duyarlılığı telefondan telefona 20-30 dB oynar ve kısık çalan çalgı, uzak duran
+ * telefon da vardır: ses sayılmanın asıl ölçüsü o kaydın gürültü tabanıdır. Bunlar yalnız mikrofonun kendi hışırtısının
+ * üstünde kalmak içindir.
+ */
+export const EN_AZ = { perde: 0.0003, nota: 0.0007, calis: 0.0012 };
 const AKI_N = 512;
 
 export type Kareler = {
@@ -184,7 +190,7 @@ export class Cozumleyici {
     let e = 0;
     for (let i = a0; i < bitis; i++) e += this.suzulmus[i] * this.suzulmus[i];
     const r = Math.sqrt(e / AKI_N);
-    const p = r > 0.0015 ? yin(this.pencereBuf, SR, this.ayar.fmin, this.ayar.fmax, this.ayar.pay, this.yinCalisma) : { f0: 0, guven: 0 };
+    const p = r > EN_AZ.perde ? yin(this.pencereBuf, SR, this.ayar.fmin, this.ayar.fmax, this.ayar.pay, this.yinCalisma) : { f0: 0, guven: 0 };
     genlikSpektrumu(this.son, a0, AKI_N, this.sp, this.re, this.im);
     let aki = 0;
     let tik = 0;
