@@ -108,6 +108,15 @@ function bitir() {
 }
 
 const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
+async function ekranAcik(istenen) {
+  for (let i = 0; i < 10; i++) {
+    const g = dene(() => kabuk("dumpsys", "power"));
+    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
+    await uyu(500);
+  }
+  return false;
+}
 function cokmeler() {
   const c = dene(() => adb("logcat", "-d", "-b", "crash"));
   const g = dene(() => adb("logcat", "-d", "-v", "brief"));
@@ -366,7 +375,7 @@ try {
 
   // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
   const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
-  const GEREK = { App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], YasSinyali: ["kontrol"], Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"] };
+  const GEREK = { App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], Ekran: ["acikTut"], YasSinyali: ["kontrol"], Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"] };
   const eksik = Object.entries(GEREK).flatMap(([p, y]) => y.filter((m) => !eklentiler?.[p]?.includes(m)).map((m) => `${p}.${m}`));
   sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
   const cagri = (ad, ifade) => s.deger(`Promise.race([${ifade}, new Promise((_, h) => setTimeout(() => h(new Error("zaman aşımı")), 25000))]).then((r) => "tamam " + JSON.stringify(r ?? null).slice(0, 220), (e) => "hata " + (e?.code ?? "") + " " + String(e?.message ?? e).slice(0, 220))`).catch((e) => `köprü hatası ${e.message.slice(0, 200)}`).then((r) => (not(`${ad}: ${r}`), r));
@@ -377,10 +386,12 @@ try {
 
   // ---------- karşılama, ilk ders, mikrofon ----------
   sonuc("B: karşılama ekranı", !!(await bekle(DUGME("/^Start$/") + " ? 1 : 0")));
+  sonuc("B: karşılamada ekranın kapanması telefona bırakıldı", await ekranAcik(false));
   await bas(DUGME("/^Start$/"), "Start");
   await bas(DUGME("/^Guitar/"), "Guitar");
   await bas(`document.querySelector(".devam-dugme")`, "ilk ders");
   sonuc("B: ders açıldı, oturuş resmi çizildi", !!(await bekle(`document.querySelector("svg.durus")?.getBoundingClientRect().height > 100`)));
+  sonuc("B: derste ekran açık tutuluyor", await ekranAcik(true));
   await bas(`document.querySelectorAll(".adim-nokta")[3]`, "4. alıştırma");
   await bekle(`document.querySelectorAll(".yol-adim").length === 3`);
   await bas(`document.querySelectorAll(".yol-adim")[0]`, "Listen");
@@ -479,6 +490,7 @@ try {
   const pid = surec();
   kabuk("input", "keyevent", "4");
   sonuc("B: geri tuşu dersten çalışma ekranına döndü", !!(await bekle(`document.querySelector(".devam-dugme") ? 1 : 0`, 8)));
+  sonuc("B: dersten çıkınca ekranın kapanması telefona bırakıldı", await ekranAcik(false));
   kare("geri-calis");
   kabuk("input", "keyevent", "4");
   await uyu(1500);
