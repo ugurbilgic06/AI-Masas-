@@ -9,6 +9,13 @@ class AtolyemViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
         bridge?.registerPluginInstance(EkranPlugin())
+        // Klavyeye yeri bu görünümün kısalması açar (App.swift). Web görünümü aynı payı bir de kendisi bırakıp sayfayı
+        // kaydırmasın diye klavye haberleri kesilir (Capacitor'ın Keyboard eklentisi de böyle yapar).
+        guard let webView else { return }
+        for haber in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillHideNotification,
+                      UIResponder.keyboardWillChangeFrameNotification, UIResponder.keyboardDidChangeFrameNotification] {
+            NotificationCenter.default.removeObserver(webView, name: haber, object: nil)
+        }
     }
 
     override func viewSafeAreaInsetsDidChange() {
@@ -26,12 +33,14 @@ class AtolyemViewController: CAPBridgeViewController {
     /// - iPadOS 26: güvenli pay 0, sol üstteki üç nokta ilk 28 pt'nin içinde. Üst pay 28 pt'ye tamamlanır.
     /// - iPadOS 27: üst pay 32 (üç noktayı SceneDelegate oraya alır). Sağ altta iki yuvarlak düğme (büyüt, döndür) durur:
     ///   iPad dikken yan yana, alttan 68 pt'ye kadar (pencere 410 x 1180); yatıkken üst üste, 133 pt'ye kadar (410 x 820).
-    ///   Sekmeler üstlerinde kalsın diye alt pay 76 ya da 140 pt'ye tamamlanır.
+    ///   Sekmeler üstlerinde kalsın diye alt pay 76 ya da 140 pt'ye tamamlanır. Klavye açıkken görünüm onun üstünde biter,
+    ///   düğmeler altında kalır: ek pay gerekmez.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
         var ek = UIEdgeInsets.zero
         ek.top = max(0, 28 - pencere.safeAreaInsets.top)
-        if #available(iOS 27.0, *) {
+        let dipte = view.convert(view.bounds, to: pencere).maxY > pencere.bounds.height - 1
+        if #available(iOS 27.0, *), dipte {
             let alt: CGFloat = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76
             ek.bottom = max(0, alt - pencere.safeAreaInsets.bottom)
         }

@@ -7,6 +7,17 @@
   import Simge from "./Simge.svelte";
 
   let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
+
+  /** Klavye açılınca sayfa, onunla yaprak kısalır: yazılan alan görünür kalsın. Pencerenin resize olayı buna yetmez, iOS
+   *  27'de sayfanın boyu (dvh) ondan sonra değişir. */
+  function yazilanGorunsun(govde: HTMLElement) {
+    const goz = new ResizeObserver(() => {
+      const alan = document.activeElement;
+      if (alan?.matches("input, textarea")) alan.scrollIntoView({ block: "nearest" });
+    });
+    goz.observe(govde);
+    return () => goz.disconnect();
+  }
 </script>
 
 <div class="perde" transition:fade={{ duration: 160 }} onclick={kapat} role="presentation"></div>
@@ -15,7 +26,7 @@
     <h2>{baslik}</h2>
     <button class="ikon-dugme" onclick={kapat} aria-label={t("Kapat")}><Simge ad="kapat" /></button>
   </header>
-  <div class="govde">
+  <div class="govde" {@attach yazilanGorunsun}>
     {@render children()}
   </div>
 </div>
