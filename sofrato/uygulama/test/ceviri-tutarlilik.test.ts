@@ -2,7 +2,9 @@
 // geçen ad ekrandaki düğmenin adıyla aynı olsun, şefin süresi mutfak zamanlayıcısı gibi okunmasın, plan adı mağazadaki
 // adla aynı olsun, bir dilde sen ve siz karışmasın.
 import { expect, it } from "vitest";
-import { malzemeAdi, malzemeSozluguKur, type DilSozlugu } from "../src/icerik/malzemeler";
+import { alisverisUrunleri, anahtarAdlari, malzemeAdi, malzemeSozluguKur, tarifEslestir, type DilSozlugu } from "../src/icerik/malzemeler";
+import { aramaAdi } from "../src/icerik/market";
+import { malzemeOku, type Tarif } from "../src/icerik/tipler";
 
 type Ceviri = string | Record<string, string>;
 
@@ -109,6 +111,9 @@ const dolaplar = Object.entries(
 )
   .map(([yol, s]) => ({ dil: yol.match(/diller\/([a-zA-Z-]+)\/malzemeler/)![1], s }))
   .filter((x) => x.dil !== "kaynak");
+const kataloglar = Object.fromEntries(
+  Object.entries(import.meta.glob<{ tarifler: Tarif[] }>("../../web/diller/*/tarifler.json", { eager: true, import: "default" })).map(([yol, k]) => [yol.match(/diller\/([a-zA-Z-]+)\/tarifler/)![1], k.tarifler]),
+);
 
 it("dolapta bir sözcük iki ayrı malzemeyi göstermiyor", () => {
   // Taze ve kuru nane, taze ve pul biber, pastırma ve füme et birçok dilde aynı sözcükle söylenir.
@@ -124,6 +129,66 @@ it("dolapta bir sözcük iki ayrı malzemeyi göstermiyor", () => {
       }
   }
   expect(karisan).toEqual([]);
+});
+
+it("dolaba yazılan başka ürün benzer genel ada dönmez (biber salçası domates salçası olmaz)", () => {
+  const donen: string[] = [];
+  for (const { dil, s } of dolaplar) {
+    malzemeSozluguKur(s);
+    for (const ham of kataloglar[dil].flatMap((p) => p.malzemeler)) {
+      const m = malzemeOku(ham);
+      const anahtar = alisverisUrunleri(m.ad_tr ?? m.ad)[0]?.anahtar ?? "";
+      if (!anahtar.includes(":") || anahtarAdlari(anahtar).length) continue;
+      const ad = malzemeAdi(aramaAdi(m.ad));
+      if (s[ad]) donen.push(`${dil}: ${m.ad} → ${ad}`);
+    }
+  }
+  malzemeSozluguKur(null);
+  expect(donen).toEqual([]);
+});
+
+it("dolaba tarifteki adıyla yazılan malzemeyi tarif tanıyor (her dilde)", () => {
+  const taninmayan: string[] = [];
+  for (const { dil, s } of dolaplar) {
+    malzemeSozluguKur(s);
+    for (const p of kataloglar[dil])
+      for (const m of p.malzemeler.map(malzemeOku)) {
+        // Birkaç ürünlü ("roka ve kırmızı soğan") ve seçenekli yazıda tek ad bütün satırı karşılamayabilir.
+        if (/,|\s(?:ve|ya da)\s/.test(m.ad_tr ?? m.ad)) continue;
+        const e = tarifEslestir({ ...p, malzemeler: [m] }, [malzemeAdi(aramaAdi(m.ad))], false);
+        if (e.eksik.length || e.yanEksik.length) taninmayan.push(`${dil}: ${m.ad}`);
+      }
+  }
+  malzemeSozluguKur(null);
+  expect(taninmayan).toEqual([]);
+});
+
+it("yazılan adın tekili ve çoğulu aynı malzeme, benzer başka ürün değil", () => {
+  const ingilizce = kataloglar.en;
+  malzemeSozluguKur(dolaplar.find((x) => x.dil === "en")!.s);
+  const eksikMi = (id: string, tr: string, yazilan: string) => {
+    const p = ingilizce.find((x) => x.id === id)!;
+    const e = tarifEslestir({ ...p, malzemeler: p.malzemeler.filter((m) => malzemeOku(m).ad_tr === tr) }, [malzemeAdi(yazilan)], false);
+    return e.eksik.length + e.yanEksik.length > 0;
+  };
+  expect(eksikMi("tavuklu-pad-thai", "taze soğan", "Scallion")).toBe(false);
+  expect(eksikMi("menemen", "sivri biber", "green pepper")).toBe(false);
+  expect(eksikMi("tavuklu-pad-thai", "balık sosu ya da soya sosu", "fish")).toBe(true);
+  expect(eksikMi("firinda-palamut", "roka ve kırmızı soğan", "arugula")).toBe(true);
+  malzemeSozluguKur(null);
+});
+
+it("acısız sivri biber hiçbir dilde acı biber diye geçmiyor", () => {
+  const ACI: Record<string, RegExp> = {
+    ar: /(?<!غير )حار/, az: /acı/, bg: /(?<!не)лют/, cs: /(?<!ne)páliv|chilli/, da: /chili/, de: /peperoni|chili|scharf/, fi: /chili/, he: /(?<!לא )חריף/, hr: /ljut|čili/,
+    hu: /erős|csíp|chili/, it: /peperoncin/, ja: /青唐辛子/, nb: /chili|fefferoni/, nl: /peper(?!oni)|chili/, pl: /ostr|chili/, pt: /pimenta/, ro: /iut|chili/, ru: /(?<!не)остр/,
+    sv: /chili/, th: /พริกชี้ฟ้า|พริกขี้หนู/, uk: /(?<!не)гостр/, "zh-Hant": /辣椒/, zh: /辣椒/,
+  };
+  const aci: string[] = [];
+  for (const [dil, desen] of Object.entries(ACI))
+    for (const m of kataloglar[dil].flatMap((p) => p.malzemeler).map(malzemeOku))
+      if (["sivri biber", "yeşil biber"].includes(m.ad_tr ?? "") && desen.test(m.ad.toLowerCase())) aci.push(`${dil}: ${m.ad}`);
+  expect(aci).toEqual([]);
 });
 
 it("yazılan malzemede önce işaretleriyle aynı sözcük aranır", () => {

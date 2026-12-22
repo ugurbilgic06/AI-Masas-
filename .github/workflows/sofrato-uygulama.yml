@@ -1,8 +1,7 @@
 name: Sofrato · uygulama derlemesi (dal)
 # Yalnız claude/project-thread-mihzwy dalında çalışır, main'de çalışmaz.
-# 1) Android: imzasız yayın paketi (.aab) ve telefona kurulabilir deneme APK'sı üretir, sofrato-derleme dalına koyar.
-#    Yayın paketi CI dışında yükleme anahtarıyla imzalanır (CI'da imza gizlisi yok).
-# 2) iOS: imzasız derleme ile Xcode projesinin derlendiğini doğrular (mağaza yüklemesi Mac'te yapılır).
+# İmzasız yayın paketi (.aab) ve telefona kurulabilir deneme APK'sı üretir, sofrato-derleme dalına koyar. Yayın paketi
+# CI dışında yükleme anahtarıyla imzalanır (CI'da imza gizlisi yok). iPhone derlemesinin denetimi: sofrato-ios.yml.
 on:
   push:
     branches: [claude/project-thread-mihzwy]
@@ -50,21 +49,3 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Sofrato Android 1.0.0 (${{ github.run_number }}) — ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sofrato-derleme
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 40
-    defaults:
-      run:
-        working-directory: sofrato/store-kit
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm ci
-      - run: npm run web && npx cap sync ios
-      - name: İmzasız iOS derlemesi (derleniyor mu?)
-        working-directory: sofrato/store-kit/ios/App
-        run: |
-          xcodebuild -version
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.0 build | tail -25

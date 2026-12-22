@@ -25,23 +25,36 @@ const veri = () => (kayit.dolap ??= { malzemeler: [], temel: true });
 const imza = () => JSON.stringify([malzemeler().map(sadelestir).sort(), temelVar(), tercih(), profilGonder(profil())]);
 
 export const malzemeler = (): string[] => kayit.dolap?.malzemeler ?? [];
+/** Alışveriş listesinden alınıp giren malzemenin alınan satırları (sade ad → satır anahtarları). Listeden giren "tavuk"
+ *  yalnız alınan satırı karşılar (göğüs alındı, baget alınmadı); elle eklenen malzeme bütün çeşitlerini. */
+export const alinanSatirlar = (): Record<string, string[]> => kayit.dolap?.satirlar ?? {};
 export const temelVar = (): boolean => kayit.dolap?.temel ?? true;
 export const tercih = (): string => kayit.dolap?.tercih ?? "";
 
-/** Malzemeyi ekler (sözlükteki yazılışıyla). Boşsa, zaten varsa ya da liste doluysa false. */
-export function malzemeEkle(yazi: string): boolean {
-  const ad = malzemeAdi(yazi);
+/** Malzemeyi ekler (sözlükteki yazılışıyla). Boşsa, zaten varsa ya da liste doluysa false. satir: alışveriş listesinden
+ *  alındıysa listedeki satırı, ad olduğu gibi girer; listeden girmiş malzemenin yeni bir satırı da eklenmiş sayılır
+ *  (bk. alinanSatirlar). */
+export function malzemeEkle(yazi: string, satir?: string): boolean {
+  const ad = satir ? yazi : malzemeAdi(yazi);
   if (!ad) return false;
   const d = veri();
-  if (d.malzemeler.some((m) => sadelestir(m) === sadelestir(ad))) return false;
-  if (d.malzemeler.length >= EN_COK_MALZEME) {
+  const k = sadelestir(ad);
+  const vardi = d.malzemeler.some((m) => sadelestir(m) === k);
+  if (!vardi && d.malzemeler.length >= EN_COK_MALZEME) {
     dolap.hata = t("Dolapta en çok {0} malzeme olabilir.", EN_COK_MALZEME);
     return false;
   }
-  d.malzemeler = [...d.malzemeler, ad];
-  dolap.hata = "";
+  const { [k]: onceki, ...obur } = d.satirlar ?? {};
+  const yeniSatir = !!satir && !!onceki && !onceki.includes(satir);
+  if (!satir) {
+    if (onceki) d.satirlar = obur;
+  } else if (!vardi || yeniSatir) d.satirlar = { ...obur, [k]: [...(onceki ?? []), satir] };
+  if (!vardi) {
+    d.malzemeler = [...d.malzemeler, ad];
+    dolap.hata = "";
+  }
   kaydet();
-  return true;
+  return !vardi || yeniSatir;
 }
 
 /**
@@ -96,6 +109,7 @@ export function oneriKaldir(ad: string) {
 export function malzemeCikar(ad: string) {
   const d = veri();
   d.malzemeler = d.malzemeler.filter((m) => m !== ad);
+  if (d.satirlar) delete d.satirlar[sadelestir(ad)];
   kaydet();
 }
 
@@ -103,6 +117,7 @@ export function malzemeCikar(ad: string) {
 export function dolapBosalt() {
   const d = veri();
   d.malzemeler = [];
+  delete d.satirlar;
   delete d.oneriler;
   delete d.imza;
   dolap.hata = "";
@@ -122,7 +137,7 @@ export function tercihSec(t: string) {
 
 /** Katalogdan dolabınla yapılabilecek tarifler (az eksik önde). */
 /** Dolaptakilerle yapılabilecek katalog tarifleri; mutfak profiline uymayanlar listeye girmez. */
-export const eslesenler = (): Eslesme[] => eslestir(icerik.tarifler.filter(profileUyar), malzemeler(), temelVar());
+export const eslesenler = (): Eslesme[] => eslestir(icerik.tarifler.filter(profileUyar), malzemeler(), temelVar(), alinanSatirlar());
 
 /** Şefin önerileri açık mı (sunucu ayarı). Kapalıyken yalnız katalog eşleşmeleri görünür. */
 export const sefOnerisiAcik = (): boolean => durum.dolap?.acik !== false;

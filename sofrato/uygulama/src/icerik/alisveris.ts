@@ -1,7 +1,8 @@
 // Alışveriş listesi: haftalık menüdeki tariflerin dolapta olmayan malzemeleri, reyonlara göre. Saf işlevler.
 
 import { t } from "../dil/dil";
-import { GRUP_ADLARI, alisverisUrunleri, eldekiler, ilkSecenek, malzemeGoster, tarifEslestir, type Grup } from "./malzemeler";
+import { GRUP_ADLARI, alisverisUrunleri, anahtarAdlari, cesitliMi, eldekiler, ilkSecenek, malzemeAdi, malzemeGoster, satirlarKarsilar, serbestAd, tarifEslestir, type Grup } from "./malzemeler";
+import { sadelestir } from "./kesfet";
 import { miktarYaz, yuvarla } from "./olcu";
 import { malzemeOku, type Tarif } from "./tipler";
 import { aramaAdi } from "./market";
@@ -36,12 +37,15 @@ const SU = "su";
 /** Tarifteki hâl ("eritilmiş tereyağı", "ılık süt") markette aranmaz. */
 const HAL = /^(?:soğuk|sıcak|ılık|eritilmiş|rendelenmiş|olgun|demli)\s+/i;
 
-/** girdi: planlanan tarifler ve porsiyon oranı (r = istenen kişi / tarifin kişi sayısı). */
-export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: string[], temel: boolean): AlisverisKalemi[] {
+/** girdi: planlanan tarifler ve porsiyon oranı (r = istenen kişi / tarifin kişi sayısı). alinan: dolaba listeden giren
+ *  malzemelerin satırları (sade ad → satır anahtarları); böyle bir malzeme yalnız o satırları karşılar. */
+export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: string[], temel: boolean, alinan: Record<string, string[]> = {}): AlisverisKalemi[] {
   const toplam = new Map<string, Toplam>();
-  const evde = eldekiler(elde);
+  const butun = elde.filter((ad) => !alinan[sadelestir(ad)]);
+  const evde = eldekiler(butun);
+  const alinmis = new Set(elde.flatMap((ad) => alinan[sadelestir(ad)] ?? []));
   for (const { tarif: p, r } of girdi) {
-    const e = tarifEslestir(p, elde, temel);
+    const e = tarifEslestir(p, butun, temel);
     const eksik = new Set(e.eksik);
     const yanEksik = new Set(e.yanEksik);
     for (const ham of p.malzemeler) {
@@ -49,8 +53,9 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       const ana = eksik.has(mz.ad);
       if (!ana && !yanEksik.has(mz.ad)) continue;
       const yaziTr = mz.ad_tr ?? mz.ad;
+      if (satirlarKarsilar(yaziTr, alinmis)) continue;
       for (const u of alisverisUrunleri(yaziTr)) {
-        if (u.anahtar === SU || (u.parca && (evde.has(u.anahtar) || (temel && u.temel)))) continue;
+        if (u.anahtar === SU || alinmis.has(u.anahtar) || (u.parca && (evde.has(u.anahtar) || (temel && u.temel)))) continue;
         const ad_tr = u.parca && u.genelAd ? u.genelAd : yaziTr;
         const ad = u.parca && u.genelAd ? malzemeGoster(u.genelAd) : mz.ad;
         let x = toplam.get(u.anahtar);
@@ -94,8 +99,21 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
     .sort((a, b) => sira(a.reyon) - sira(b.reyon) || Number(a.yan) - Number(b.yan) || a.ad.localeCompare(b.ad));
 }
 
-/** Elle eklenen kalem. */
-export type ElleKalem = { anahtar: string; ad: string };
+/** Elle eklenen kalem. Bir tarifin eksiği olarak eklendiyse tarif o tarifin kimliği, satir listedeki satırıdır: adı hangi
+ *  dilde olursa olsun dolaba doğru girer, miktarı ve market araması kaybolmaz. */
+export type ElleKalem = { anahtar: string; ad: string; tarif?: string; satir?: Omit<AlisverisKalemi, "ad" | "yan"> };
+
+/** Alınan satırın dolaba girecek malzemeleri, sözlükteki adıyla. satir yoksa (elle yazılan kalem) yazısından bulunur;
+ *  sözlükte adı olmayan malzeme tarifteki kısa adıyla ("balık sosu"), elle yazılan yazıldığı gibi girer. Dönen satir,
+ *  malzemenin listede yalnız o satırı karşıladığını söyler (tavuk göğsü alındı, baget alınmadı). */
+export function dolabaGirecekler(k: { ad: string; ara: string; satir?: string }): { ad: string; satir?: string }[] {
+  const satirlar = k.satir ? [k.satir] : alisverisUrunleri(k.ad).map((u) => u.anahtar);
+  const girenler = satirlar.flatMap((satir) => anahtarAdlari(satir).map((ad) => (cesitliMi(ad) ? { ad, satir } : { ad })));
+  if (girenler.length) return girenler;
+  if (!k.satir) return [{ ad: malzemeAdi(k.ad) }];
+  // Çeşit başka bir ürünse sözlükteki benzer ada dönmez.
+  return [{ ad: k.satir.includes(":") ? serbestAd(k.ara) : malzemeAdi(k.ara), satir: k.satir }];
+}
 
 /** Paylaşılacak düz yazı (reyon başlıklı madde listesi). Alınanlar yazılmaz. */
 export function listeMetni(kalemler: { ad: string; miktar: string; reyon: Reyon }[], baslik: string): string {

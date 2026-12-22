@@ -3,7 +3,7 @@
 // malzemeleridir. "Şefle sofrayı yönet" bütün yemeklerin adımlarını plan sırasıyla tek canlı oturumda açar.
 
 import { bildir, dersBaslat, favoriTarifler, git, icerik, kaydet, kayit, panelAc, profileUyar, tarifBul, ui } from "./uygulama.svelte";
-import { malzemeler, temelVar } from "./dolap.svelte";
+import { alinanSatirlar, malzemeler, temelVar } from "./dolap.svelte";
 import { metinPaylas, titres } from "./platform";
 import { saatDakika } from "./yardimci";
 import { alisverisListesi, listeMetni, type Reyon } from "../icerik/alisveris";
@@ -199,6 +199,7 @@ function sofraListesiHam() {
     sofraTarifleri().map((p) => ({ tarif: p, r: p.kisi ? n / p.kisi : 1 })),
     malzemeler(),
     temelVar(),
+    alinanSatirlar(),
   );
 }
 

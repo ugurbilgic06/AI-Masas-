@@ -1,5 +1,6 @@
 // Sofrato tek dokunuşla alışveriş: menü listesinde ve sofrada market düğmesi, "Markette al" paneli (market seçimi,
 // malzeme malzeme arama, sıradaki, açılanları alındı sayma), tarifte "Eksikleri al" ve alışveriş listesine ekleme,
+// alınanların dolaba girmesi (Türkçe ve İngilizce; alınmayan çeşit listede kalır, tarif menüye girince satır yinelenmez),
 // ABD'de Instacart (anahtarsız tek tek arama; yönetimden anahtar girilince bütün liste tek sayfada, aynı liste için
 // saklanan bağlantı, geçersiz anahtar, silme), marketi olmayan ülke, koyu tema ve Arapça (sağdan sola) taşma.
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/market.mjs <çıktı>
@@ -196,6 +197,79 @@ console.log("Tarif: eksikleri al");
   kontrol("ikinci kez eklenmez", ((await kayitli(page)).alisveris?.elle ?? []).length === n);
   await listeyeGit(page);
   kontrol("eklenenler menü listesinde", (await page.locator(".liste .kalem").count()) >= n);
+  kontrol("sayfa hatası yok", hatalar.length === 0, hatalar.join(" | "));
+  await ctx.close();
+}
+
+// ---------- 2b. Alınanlar dolaba ----------
+console.log("Alınanlar dolaba");
+const kalemAdlari = (page) => page.locator(".liste .kalem .kalem-adi").evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim().toLocaleLowerCase()));
+async function alVeKoy(page, adlar) {
+  for (const ad of adlar) await page.locator(".liste .kalem", { has: page.locator(".kalem-adi", { hasText: new RegExp(`^${ad}`, "i") }) }).locator(".isaret").first().click();
+  await page.locator(".liste-eylemleri .dugme", { hasText: /dolaba koy|to fridge/ }).click();
+  await bekle(350);
+}
+{
+  const { ctx, page, hatalar } = await sayfaAc({ plan: { [bugun]: ["tavuk-sote", "firinda-tavuk-patates"] }, dolap: { malzemeler: [], temel: true } });
+  await listeyeGit(page);
+  const once = await kalemAdlari(page);
+  const varMi = (l, ad) => l.some((x) => x.includes(ad));
+  kontrol("çeşitler ayrı satırda", ["tavuk göğsü", "tavuk baget", "kapya biber", "sivri biber"].every((x) => varMi(once, x)), once.join(", "));
+  await alVeKoy(page, ["tavuk göğsü", "kapya biber"]);
+  const sonra = await kalemAdlari(page);
+  kontrol("alınanlar gitti, alınmayan çeşitler listede", !varMi(sonra, "tavuk göğsü") && !varMi(sonra, "kapya") && varMi(sonra, "tavuk baget") && varMi(sonra, "sivri biber") && sonra.length === once.length - 2, sonra.join(", "));
+  const k = await kayitli(page);
+  kontrol("dolapta genel adları var", ["tavuk", "biber"].every((x) => k.dolap.malzemeler.includes(x)), JSON.stringify(k.dolap));
+  await cek(page, "alinan-dolapta");
+  await alVeKoy(page, ["tavuk baget"]);
+  kontrol("ikinci çeşit de alınınca düştü", !varMi(await kalemAdlari(page), "tavuk") && (await kayitli(page)).dolap.malzemeler.filter((x) => x.includes("tavuk")).length === 1);
+  await page.evaluate(() => window.__sofrato.git("dolap", null));
+  await page.locator(".ekran.dolap").waitFor();
+  await bekle(300);
+  await cek(page, "dolap");
+  kontrol("sayfa hatası yok", hatalar.length === 0, hatalar.join(" | "));
+  await ctx.close();
+}
+{
+  const { ctx, page, hatalar } = await sayfaAc({ yerel: "en-GB", dil: "en", plan: {}, dolap: { malzemeler: [], temel: true } });
+  const tarif = "tavuklu-pad-thai";
+  const eksikEkle = async () => {
+    await page.evaluate((id) => window.__sofrato.git("tarif", window.__sofrato.tarifBul(id)), tarif);
+    await page.locator(".eksik-al").click();
+    const n = await page.locator("dialog .kalemler .kalem").count();
+    await page.locator("dialog .eylemler .dugme").first().click();
+    await bekle(400);
+    return n;
+  };
+  const n = await eksikEkle();
+  const elle = async () => (await kayitli(page)).alisveris?.elle ?? [];
+  await listeyeGit(page);
+  const once = await kalemAdlari(page);
+  kontrol("İngilizce eksikler listede: adı, miktarı ayrı, tarifin adıyla", n > 5 && once.length === n && !once.some((x) => /\(\d/.test(x)) && (await page.locator(".liste .kalem small", { hasText: "Pad Thai" }).count()) === n, once.join(", "));
+  await cek(page, "ingilizce-eksikler");
+  await alVeKoy(page, ["fish sauce", "flat rice noodles", "chicken"]);
+  const k = await kayitli(page);
+  kontrol("dolaba doğru adla girdi (balık sosu balık, erişte pirinç olmadı)", [...k.dolap.malzemeler].sort().join() === "fish sauce,flat rice noodles,tavuk", JSON.stringify(k.dolap));
+  kontrol("alınmayanlar listede", (await kalemAdlari(page)).length === n - 3);
+  kontrol("tarif alınanları artık istemiyor", (await eksikEkle()) === n - 3 && (await elle()).length === n - 3, String((await elle()).length));
+  await page.evaluate(() => window.__sofrato.git("dolap", null));
+  await page.locator(".ekran.dolap").waitFor();
+  await bekle(300);
+  const dolapYazisi = (await page.locator(".ekran.dolap").innerText()).toLowerCase();
+  kontrol("Dolap'ta İngilizce adlar", ["chicken", "fish sauce", "flat rice noodles"].every((x) => dolapYazisi.includes(x)));
+  await cek(page, "ingilizce-dolap");
+  // Tarif menüye girince malzemeleri menüden gelir.
+  await page.evaluate(([g, id]) => {
+    const k = JSON.parse(localStorage.getItem("sofrato"));
+    k.plan = { [g]: [id] };
+    localStorage.setItem("sofrato", JSON.stringify(k));
+  }, [bugun, tarif]);
+  await durumYenile(page);
+  await listeyeGit(page);
+  const menude = await kalemAdlari(page);
+  kontrol("tarif menüye girince malzemeler iki kez yazılmıyor", new Set(menude).size === menude.length && menude.length >= n - 3 && (await page.locator(".liste .kalem .ikon-dugme").count()) === 0, menude.join(", "));
+  await alVeKoy(page, menude.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  kontrol("hepsi alınınca liste ve elle eklenenler boşaldı", (await page.locator(".liste .kalem").count()) === 0 && (await elle()).length === 0, JSON.stringify(await elle()).slice(0, 200));
   kontrol("sayfa hatası yok", hatalar.length === 0, hatalar.join(" | "));
   await ctx.close();
 }

@@ -138,10 +138,19 @@ describe("dolap eşleştirmesi", () => {
     for (const id of ["yumurta-haslama", "fransiz-omleti", "pirinc-pilavi"]) expect(l).toContain(id);
   });
 
+  it("adı benzeyen başka ürün yetmez: pirinç erişte, balık balık sosu değildir", () => {
+    const eksik = (id: string, elde: string[]) => tarifEslestir(bul(id), elde, true).eksik;
+    const padThai = ["pirinç", "balık", "tavuk", "yumurta", "demirhindi", "fasulye filizi", "yer fıstığı", "soğan", "limon"];
+    expect(eksik("tavuklu-pad-thai", padThai)).toEqual(expect.arrayContaining(["yassı pirinç eriştesi", "balık sosu ya da soya sosu", "esmer şeker"]));
+    const tamam = eksik("tavuklu-pad-thai", [...padThai, "pirinç eriştesi", "soya sosu", "esmer şeker"]);
+    for (const ad of ["yassı pirinç eriştesi", "balık sosu ya da soya sosu", "esmer şeker"]) expect(tamam).not.toContain(ad);
+  });
+
   it("katalogdaki her malzeme okunabiliyor: tam dolapla her tarif tamamlanır", () => {
-    const hepsi = GRUPLAR.flatMap((g) => g.kalemler);
+    // Hızlı düğmelerde olmayanlar yazılarak ya da alışveriş listesinden girer.
+    const hepsi = [...GRUPLAR.flatMap((g) => g.kalemler), "meyve", "biber salçası", "esmer şeker", "susam yağı", "beyaz şarap sirkesi", "pirinç eriştesi"];
     for (const p of tarifler.filter((x) => x.id !== SERBEST)) {
-      const e = tarifEslestir(p, [...hepsi, "meyve"], true);
+      const e = tarifEslestir(p, hepsi, true);
       expect(e.eksik, p.id).toEqual([]);
       expect(e.yanEksik, p.id).toEqual([]);
     }

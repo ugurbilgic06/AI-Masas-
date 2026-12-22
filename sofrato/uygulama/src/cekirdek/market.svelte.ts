@@ -5,10 +5,10 @@ import { bildir, durum, kaydet, kayit, kisiOku, panelAc, tarifBul, ui } from "./
 import { disAc, titres } from "./platform";
 import { cihazBolgesi } from "./cihazYereli";
 import { sepetIste } from "./api";
-import { elleEkleToplu, isaretle, liste } from "./plan.svelte";
+import { eksikleriEkle, isaretle, liste } from "./plan.svelte";
 import { sofraIsaretle, sofraListesi } from "./sofra.svelte";
-import { malzemeler, temelVar } from "./dolap.svelte";
-import { alisverisListesi } from "../icerik/alisveris";
+import { alinanSatirlar, malzemeler, temelVar } from "./dolap.svelte";
+import { alisverisListesi, type AlisverisKalemi } from "../icerik/alisveris";
 import { etiketUlkesi, marketSorgusu, sepetKalemi, ulkeMarketleri, type Market, type MarketKimligi } from "../icerik/market";
 import type { Tarif } from "../icerik/tipler";
 import { t } from "../dil/dil";
@@ -50,9 +50,9 @@ export function marketSec(id: MarketKimligi) {
 /** Bütün listeyi tek sayfada açabilir mi (sunucuda anahtarı var mı). */
 export const listeSayfasiVar = (m: Market | null): boolean => !!m?.liste && !!durum.sepet?.includes(m.id);
 
-function tarifEksikleri(p: Tarif): MarketKalemi[] {
+function tarifEksikleri(p: Tarif): AlisverisKalemi[] {
   const r = p.kisi ? kisiOku(p) / p.kisi : 1;
-  return alisverisListesi([{ tarif: p, r }], malzemeler(), temelVar()).filter((k) => !k.yan);
+  return alisverisListesi([{ tarif: p, r }], malzemeler(), temelVar(), alinanSatirlar()).filter((k) => !k.yan);
 }
 
 /** Panelin kalemleri: kaynağa göre alınmamışlar. */
@@ -110,8 +110,11 @@ export function acilanlariIsle(): number {
   return kalemler.length;
 }
 
-/** Tarifin eksiklerini alışveriş listesine elle kalem olarak ekler (listede olanlar atlanır). */
-export const eksikleriListeyeEkle = (): number => elleEkleToplu(marketKalemleri().map((k) => (k.miktar ? `${k.ad} (${k.miktar})` : k.ad)));
+/** Paneldeki tarifin eksiklerini alışveriş listesine ekler (listede olanlar atlanır). */
+export function eksikleriListeyeEkle(): number {
+  const p = marketUi.tarif ? tarifBul(marketUi.tarif) : null;
+  return p ? eksikleriEkle(p, tarifEksikleri(p)) : 0;
+}
 
 export const marketPaneliAcik = () => ui.panel === "market";
 

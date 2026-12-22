@@ -1,15 +1,15 @@
 // Haftalık menü, alışveriş listesi ve "bugün ne pişirsem?" bildirimi. Hepsi telefonda durur.
 
 import { bildir, defter, git, icerik, kaydet, kayit, kisiOku, panelAc, profil, tarifBul } from "./uygulama.svelte";
-import { malzemeEkle, malzemeler, temelVar } from "./dolap.svelte";
+import { alinanSatirlar, malzemeEkle, malzemeler, temelVar } from "./dolap.svelte";
 import { bildirimIzni, bildirimVar, metinPaylas, planBildirimleriIptal, planBildirimleriKur, titres, type PlanBildirimi } from "./platform";
 import { saatDakika } from "./yardimci";
 import { cihazIlkGunu } from "./cihazYereli";
 import { gunAnahtari } from "../icerik/defter";
 import { sofraUi } from "./sofra.svelte";
 import { EN_COK_GUNLUK, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, type PlanGunleri } from "../icerik/plan";
-import { alisverisListesi, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
-import { alisverisUrunleri, anahtarAdlari, malzemeAdi, malzemeKalemi } from "../icerik/malzemeler";
+import { alisverisListesi, dolabaGirecekler, listeMetni, type AlisverisKalemi, type ElleKalem } from "../icerik/alisveris";
+import { alisverisUrunleri, malzemeAdi } from "../icerik/malzemeler";
 import { sadelestir } from "../icerik/kesfet";
 import { aramaAdi } from "../icerik/market";
 import type { Tarif } from "../icerik/tipler";
@@ -73,7 +73,7 @@ export function haftayiDoldurEylem(): number {
   const kalan = gunler().filter((g) => gunAnahtari(g) >= bugunAnahtari);
   const sinir = Date.now() - 10 * 86400e3;
   const son = new Set(defter().filter((k) => k.zaman > sinir).map((k) => k.tarif));
-  const yeni = haftayiDoldur(icerik.tarifler, kalan, planGunleri(), { profil: profil(), elde: malzemeler(), temel: temelVar(), son });
+  const yeni = haftayiDoldur(icerik.tarifler, kalan, planGunleri(), { profil: profil(), elde: malzemeler(), temel: temelVar(), alinan: alinanSatirlar(), son });
   const n = Object.keys(yeni).length;
   if (n) {
     yaz({ ...planGunleri(), ...yeni });
@@ -105,28 +105,38 @@ export function listeTarifleri(): { gun: string; tarif: Tarif }[] {
 
 const oran = (p: Tarif) => (p.kisi ? kisiOku(p) / p.kisi : 1);
 
-export type ListeSatiri = AlisverisKalemi & { alindi: boolean; elle: boolean };
+/** satir: tariften gelen kalemin liste satırı (elle yazılanda yok). */
+export type ListeSatiri = AlisverisKalemi & { alindi: boolean; elle: boolean; satir?: string };
+
+const menudeMi = (k: ElleKalem, menude: Tarif[]) => menude.some((p) => p.id === k.tarif);
 
 export function liste(): ListeSatiri[] {
   const alinan = new Set(kayit.alisveris?.alinan ?? []);
+  const menude = listeTarifleri().map((x) => x.tarif);
   const tarifli = alisverisListesi(
-    listeTarifleri().map((x) => ({ tarif: x.tarif, r: oran(x.tarif) })),
+    menude.map((tarif) => ({ tarif, r: oran(tarif) })),
     malzemeler(),
     temelVar(),
-  ).map((k) => ({ ...k, alindi: alinan.has(k.anahtar), elle: false }));
-  const elle = (kayit.alisveris?.elle ?? []).map((k) => ({
-    anahtar: k.anahtar,
-    ad: k.ad,
-    miktar: "",
-    tarifler: [],
-    reyon: malzemeKalemi(k.ad)?.grup ?? ("diger" as const),
-    yan: false,
-    alindi: alinan.has(k.anahtar),
-    elle: true,
-    ara: aramaAdi(k.ad),
-    ara_tr: aramaAdi(k.ad),
-    olculer: [],
-  }));
+    alinanSatirlar(),
+  ).map((k) => ({ ...k, alindi: alinan.has(k.anahtar), elle: false, satir: k.anahtar }));
+  // Eksikleri eklenen tarif sonradan menüye girdiyse malzemeleri menüden gelir, iki kez yazılmaz.
+  const elle = (kayit.alisveris?.elle ?? [])
+    .filter((k) => !menudeMi(k, menude))
+    .map(({ anahtar, ad, satir }) => ({
+      miktar: "",
+      tarifler: [],
+      reyon: alisverisUrunleri(ad)[0]?.grup ?? ("diger" as const),
+      ara: aramaAdi(ad),
+      ara_tr: aramaAdi(ad),
+      olculer: [],
+      ...satir,
+      satir: satir?.anahtar,
+      anahtar,
+      ad,
+      yan: false,
+      alindi: alinan.has(anahtar),
+      elle: true,
+    }));
   return [...tarifli, ...elle];
 }
 
@@ -142,10 +152,17 @@ export function isaretle(anahtar: string) {
   titres("hafif");
 }
 
-/** Yazılan malzeme bir yemek için zaten listedeyse o satır ("tuz ve karabiber" yazıldıysa ikisi de listede olmalı). */
+/** Yazılan malzeme bir yemek için zaten listedeyse o satır ("tuz ve karabiber" yazıldıysa ikisi de listede olmalı).
+ *  Başka dilde yazılan ad, satırın ekrandaki adıyla ya da dolap sözlüğüyle tanınır. */
 function listedeki(ad: string, satirlar: ListeSatiri[]): ListeSatiri | null {
-  const bulunan = alisverisUrunleri(ad).map((u) => satirlar.find((k) => !k.elle && k.anahtar === u.anahtar));
-  return bulunan.length && bulunan.every(Boolean) ? (bulunan[0] ?? null) : null;
+  const tariften = satirlar.filter((k) => k.satir);
+  const ayni = tariften.find((k) => sadelestir(k.ad) === sadelestir(ad));
+  if (ayni) return ayni;
+  for (const yazi of [ad, malzemeAdi(ad)]) {
+    const bulunan = alisverisUrunleri(yazi).map((u) => tariften.find((k) => k.satir === u.anahtar));
+    if (bulunan.length && bulunan.every(Boolean)) return bulunan[0] ?? null;
+  }
+  return null;
 }
 
 /** Elle kalem ekler ("çöp poşeti", "2 limon"). Varsa eklemez. */
@@ -166,26 +183,22 @@ export function elleEkle(yazi: string): boolean {
   return true;
 }
 
-/** Birden çok kalemi sessizce ekler (listede olanlar atlanır); eklenen sayısını döndürür. */
-export function elleEkleToplu(yazilar: string[]): number {
+/** Tarifin eksiklerini listeye ekler; menüden gelenler ve aynı miktarla eklenmiş olanlar atlanır. Eklenen sayısını döndürür. */
+export function eksikleriEkle(tarif: Tarif, eksikler: AlisverisKalemi[]): number {
   const a = alisveris();
-  const var_ = new Set(a.elle.map((k) => k.anahtar));
-  const satirlar = liste();
-  let n = 0;
-  for (const yazi of yazilar) {
-    const ad = yazi.replace(/\s+/g, " ").trim().slice(0, 40);
-    if (!ad) continue;
-    const anahtar = "elle:" + sadelestir(ad);
-    if (var_.has(anahtar) || listedeki(ad, satirlar)) continue;
-    var_.add(anahtar);
-    a.elle = [...a.elle, { anahtar, ad } satisfies ElleKalem];
-    n++;
-  }
-  if (n) {
-    a.elle = a.elle.slice(-60);
+  const menuden = new Set(liste().filter((k) => !k.elle).map((k) => k.anahtar));
+  const miktar = new Map(a.elle.map((k) => [k.anahtar, k.satir?.miktar]));
+  const yeni = eksikler
+    .filter((k) => !menuden.has(k.anahtar))
+    .map(({ ad, yan: _, ...satir }): ElleKalem => ({ anahtar: `elle:${tarif.id}:${satir.anahtar}`, ad, tarif: tarif.id, satir }))
+    .filter((k) => !miktar.has(k.anahtar) || miktar.get(k.anahtar) !== k.satir?.miktar);
+  if (yeni.length) {
+    const yeniler = new Set(yeni.map((k) => k.anahtar));
+    a.elle = [...a.elle.filter((k) => !yeniler.has(k.anahtar)), ...yeni].slice(-60);
+    a.alinan = a.alinan.filter((x) => !yeniler.has(x));
     kaydet();
   }
-  return n;
+  return yeni.length;
 }
 
 export function elleSil(anahtar: string) {
@@ -199,13 +212,11 @@ export function elleSil(anahtar: string) {
 export function alinanlariDolabaKoy(): number {
   const satirlar = liste().filter((k) => k.alindi);
   let n = 0;
-  for (const k of satirlar) {
-    const adlar = k.elle ? [malzemeKalemi(k.ad)?.ad ?? ""].filter(Boolean) : anahtarAdlari(k.anahtar);
-    for (const ad of adlar.length ? adlar : [malzemeAdi(k.ad)]) if (ad && malzemeEkle(ad)) n++;
-  }
+  for (const k of satirlar) for (const x of dolabaGirecekler(k)) if (malzemeEkle(x.ad, x.satir)) n++;
   const a = alisveris();
   const alinan = new Set(satirlar.map((k) => k.anahtar));
-  a.elle = a.elle.filter((k) => !alinan.has(k.anahtar));
+  const menude = listeTarifleri().map((x) => x.tarif);
+  a.elle = a.elle.filter((k) => !alinan.has(k.anahtar) && !(k.satir && menudeMi(k, menude) && alinan.has(k.satir.anahtar)));
   a.alinan = [];
   kaydet();
   if (n) bildir(t("{0} malzeme dolabına eklendi.", n));

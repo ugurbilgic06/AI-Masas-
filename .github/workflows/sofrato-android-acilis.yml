@@ -1,12 +1,10 @@
 name: Sofrato · mağaza paketi açılış denemesi (dal)
-# Yalnız claude/project-thread-mihzwy dalında çalışır. Play'e giden yayın paketini (.aab, sofrato-derleme dalı) Android
+# Yalnız elle başlatılır (dal: claude/project-thread-mihzwy). Play'e giden yayın paketini (.aab, sofrato-derleme dalı) Android
 # öykünücüsünde açar: yayın yapısı küçültüldüğü (R8) için hata ayıklama APK'sından farklıdır ve yalnız burada denenir.
 # Paket yeniden derlenmez; geçici bir anahtarla imzalanıp kurulur. Sonuç ve ekranlar sofrato-derleme dalında acilis/
 # (bir sonraki uygulama derlemesi o dalı baştan yazar, sonuçlar o zaman silinir).
+# Deneme olduğu için kalan denetim işi kırmızı yapmaz (hata postası gitmesin diye): sonuç işin özetindedir, oradan okunur.
 on:
-  push:
-    branches: [claude/project-thread-mihzwy]
-    paths: ['.github/workflows/sofrato-android-acilis.yml', 'sofrato/deneme/android-acilis.mjs']
   workflow_dispatch:
     inputs:
       api:
@@ -78,6 +76,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Öykünücüde aç
+        continue-on-error: true
         env:
           YALNIZ: ${{ inputs.yalniz }}
         uses: reactivecircus/android-emulator-runner@v2
@@ -91,6 +90,17 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: false
           script: node sofrato/deneme/android-acilis.mjs "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/paket/denetim.apk" "$RUNNER_TEMP/cikti"
+      - name: Sonucu özete yaz
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; SON=$(tail -n 1 "$S" 2>/dev/null || true)
+          if [ "$SON" = "bütün denetimler geçti" ]; then
+            echo "### API ${{ matrix.api }}: geçti ($(grep -c '^GEÇTİ' "$S") denetim)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### API ${{ matrix.api }}: GEÇMEDİ, ${SON:-deneme sonuna varmadı}" >> "$GITHUB_STEP_SUMMARY"
+            grep '^KALDI' "$S" 2>/dev/null | cut -c1-200 | sed 's/^KALDI */- /' >> "$GITHUB_STEP_SUMMARY" || true
+            echo "::warning title=API ${{ matrix.api }} geçmedi::${SON:-deneme sonuna varmadı}"
+          fi
       - name: Ekranları küçült
         if: always()
         run: |

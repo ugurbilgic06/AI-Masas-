@@ -46,6 +46,8 @@ export type DoldurSecenek = {
   profil?: Profil | null;
   elde: string[];
   temel: boolean;
+  /** Dolaba alışveriş listesinden girenlerin satırları (bk. dolap.svelte.ts alinanSatirlar). */
+  alinan?: Record<string, string[]>;
   /** Son günlerde pişirilenler (tekrar önerilmez). */
   son: Set<string>;
   /** 0-1 arası rastgele sayı (denemede sabitlenir). */
@@ -60,7 +62,7 @@ export function haftayiDoldur(tarifler: Tarif[], gunler: Date[], plan: PlanGunle
   const rnd = s.rastgele ?? Math.random;
   const yeni: PlanGunleri = {};
   const adaylar = tarifler.filter((p) => anaYemekMi(p) && uyuyorMu(p, s.profil));
-  const oran = new Map(adaylar.map((p) => [p.id, s.elde.length ? tarifEslestir(p, s.elde, s.temel).oran : 0]));
+  const oran = new Map(adaylar.map((p) => [p.id, s.elde.length ? tarifEslestir(p, s.elde, s.temel, s.alinan).oran : 0]));
   const kullanilan = new Set<string>(gunler.flatMap((g) => plan[gunAnahtari(g)] ?? []));
   const rafSayisi = new Map<string, number>();
   for (const id of kullanilan) {

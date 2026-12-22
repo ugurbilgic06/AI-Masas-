@@ -62,6 +62,12 @@ const CESITLER: Record<string, string[][]> = {
 };
 /** Kaleminden başka reyonda duran çeşitler. */
 const CESIT_REYONU: Record<string, Grup> = { konserve: "kiler", "kurutulmuş domates": "kiler", "balık sosu": "kiler", "hindistan cevizi sütü": "kiler", "yoğunlaştırılmış süt": "kiler", "süt tozu": "kiler" };
+/** Temel malzemenin temel sayılan çeşitleri. Ötekiler (susam yağı, esmer şeker, biber salçası) "Temel malzemeler evimde
+ *  var" açıkken de eksik sayılır ve listeye yazılır. */
+const TEMEL_CESITLER = new Set(["toz biber", "elma sirkesi"]);
+/** Adı kalemden gelse de başka bir ürün olan çeşitler: tarif balık sosu isteyince balık yetmez, alınınca dolaba "balık"
+ *  değil kendi adıyla girer. Temel malzemenin temel sayılmayan çeşitleri de böyledir. */
+const BASKA_URUN = new Set(["kurutulmuş domates", "frenk soğanı", "tatlı patates", "balık sosu", "hindistan cevizi sütü", "badem sütü", "yoğunlaştırılmış süt", "süt tozu", "ekşi krema", "pirinç:erişte", "galeta", "pirinç unu"]);
 /** Dolap sözlüğünde olmayan baharatlar: birkaç ürünlü yazıda ("tarçın, yenibahar, karabiber") kaybolmamaları için. */
 const SOZLUKSUZ = ["yenibahar", "sumak", "muskat", "kişniş", "defne", "safran", "rezene", "anason"];
 
@@ -114,7 +120,7 @@ const TANIMLAR: KalemTanimi[] = [
   // kiler
   { ad: "pirinç", grup: "kiler", haric: ["pirinç unu", "pirinç sirkesi"] },
   { ad: "bulgur", grup: "kiler" },
-  { ad: "makarna", grup: "kiler", kelimeler: ["makarna", "spagetti", "penne", "fettuccine", "linguine", "tagliatelle", "erişte", "burgu"] },
+  { ad: "makarna", grup: "kiler", kelimeler: ["makarna", "spagetti", "penne", "fettuccine", "linguine", "tagliatelle", "erişte", "burgu"], haric: ["pirinç eriştesi"] },
   { ad: "mercimek", grup: "kiler" },
   { ad: "nohut", grup: "kiler" },
   { ad: "kuru fasulye", grup: "kiler", kelimeler: ["kuru fasulye", "barbunya"] },
@@ -199,13 +205,17 @@ type Kalem = {
   /** Kelimelerin sade biçimi ve ekranda yazılışı (aynı sırada). */
   kelimeler: string[];
   yazilis: string[];
-  cesitler: { anahtar: string; grup: Grup; desen: RegExp }[];
+  cesitler: { anahtar: string; grup: Grup; temel: boolean; baska: boolean; desen: RegExp }[];
 };
 
 const KALEMLER: Kalem[] = TANIMLAR.map((t) => {
   const yazilis = t.kelimeler ?? [t.ad];
   const kelimeler = yazilis.map(sadelestir);
-  const cesitler = (CESITLER[t.ad] ?? []).map((c) => ({ anahtar: `${sadelestir(t.ad)}:${sadelestir(c[0])}`, grup: CESIT_REYONU[c[0]] ?? t.grup, desen: kelimeDeseni(c) }));
+  const cesitler = (CESITLER[t.ad] ?? []).map((c) => {
+    const temel = !!t.temel && TEMEL_CESITLER.has(c[0]);
+    const baska = t.temel ? !temel : BASKA_URUN.has(c[0]) || BASKA_URUN.has(`${t.ad}:${c[0]}`);
+    return { anahtar: `${sadelestir(t.ad)}:${sadelestir(c[0])}`, grup: CESIT_REYONU[c[0]] ?? t.grup, temel, baska, desen: kelimeDeseni(c) };
+  });
   return { ad: t.ad, anahtar: sadelestir(t.ad), grup: t.grup, temel: !!t.temel, desen: kelimeDeseni(yazilis), haric: t.haric ? kelimeDeseni(t.haric) : null, kelimeler, yazilis, cesitler };
 });
 const SOZLUKSUZ_DESEN = kelimeDeseni(SOZLUKSUZ);
@@ -226,12 +236,13 @@ function kalemleriBul(sade: string): Kalem[] {
   });
 }
 
-/** Tarif malzemesinin sözlükteki kalemi (ilk seçeneğe göre): reyon için. */
-export function malzemeKalemi(ad: string): { anahtar: string; ad: string; grup: Grup; temel: boolean } | null {
-  const sade = sadelestir(ad);
-  if (!sade) return null;
-  const k = kalemleriBul(secenekler(sade)[0] ?? sade)[0];
-  return k ? { anahtar: k.anahtar, ad: k.ad, grup: k.grup, temel: k.temel } : null;
+/** Yazının anlattığı çeşit ("tavuk göğsü" → tavuğun göğsü), yoksa undefined. */
+const cesidi = (k: Kalem, sade: string) => k.cesitler.find((c) => sade.search(c.desen) >= 0);
+
+/** Yazının anlattığı ürün: çeşit başka bir ürünse (balık sosu) çeşidin, değilse kalemin anahtarı. */
+function urunu(k: Kalem, sade: string): { anahtar: string; temel: boolean; baska: boolean } {
+  const c = cesidi(k, sade);
+  return c?.baska ? c : { anahtar: k.anahtar, temel: (c ?? k).temel, baska: false };
 }
 
 /** Bir malzemenin alışveriş listesindeki satırı. */
@@ -246,32 +257,45 @@ export type AlisverisUrunu = {
   parca: boolean;
 };
 
+/** Bir seçeneğin alışveriş satırları. sade: seçeneğin sade yazısı, ham: tarifteki yazısı (virgülü ve "ve"si durur). */
+function secenekUrunleri(sade: string, ham: string): AlisverisUrunu[] {
+  const kalemler = kalemleriBul(sade);
+  const [k] = kalemler;
+  if (!k) return [{ anahtar: sade, grup: null, temel: false, genelAd: null, parca: false }];
+  if (COK_URUN.test(ham)) {
+    if (sade.search(SOZLUKSUZ_DESEN) >= 0) return [{ anahtar: sade, grup: k.grup, temel: false, genelAd: null, parca: false }];
+    if (kalemler.length > 1) return kalemler.map((x) => ({ anahtar: x.anahtar, grup: x.grup, temel: x.temel, genelAd: x.ad, parca: true }));
+  }
+  const cesit = cesidi(k, sade);
+  return [{ anahtar: (cesit ?? k).anahtar, grup: (cesit ?? k).grup, temel: (cesit ?? k).temel, genelAd: cesit ? null : k.ad, parca: false }];
+}
+
 /** Malzemenin alışveriş satırları (ilk seçeneğe göre). Çoğu malzeme tek satırdır; "roka ve kırmızı soğan" gibi bir
  *  yazı içindeki her ürün için bir satır verir. İçinde sözlükte olmayan baharat varsa yazı olduğu gibi tek satırdır. */
 export function alisverisUrunleri(ad: string): AlisverisUrunu[] {
   const sade = sadelestir(ad);
-  if (!sade) return [];
-  const ilk = secenekler(sade)[0] ?? sade;
-  const kalemler = kalemleriBul(ilk);
-  const [k] = kalemler;
-  if (!k) return [{ anahtar: sade, grup: null, temel: false, genelAd: null, parca: false }];
-  if (/,|\sve\s/i.test(ad.split(SECENEK_ARASI)[0])) {
-    if (ilk.search(SOZLUKSUZ_DESEN) >= 0) return [{ anahtar: sade, grup: k.grup, temel: false, genelAd: null, parca: false }];
-    if (kalemler.length > 1) return kalemler.map((x) => ({ anahtar: x.anahtar, grup: x.grup, temel: x.temel, genelAd: x.ad, parca: true }));
-  }
-  const cesit = k.cesitler.find((c) => ilk.search(c.desen) >= 0);
-  return [{ anahtar: (cesit ?? k).anahtar, grup: (cesit ?? k).grup, temel: k.temel, genelAd: cesit ? null : k.ad, parca: false }];
+  return sade ? secenekUrunleri(secenekler(sade)[0] ?? sade, ad.split(SECENEK_ARASI)[0]) : [];
 }
 
-/** Alışveriş satırının dolaptaki karşılığı: sözlük adları (çeşit kendi kalemine döner; sözlükte yoksa boş). Satırın
- *  ekrandaki adı başka dilde olabilir, anahtar her dilde Türkçe sözlükten gelir. */
+/** Malzemenin seçeneklerinden biri bu satırlarla karşılanıyor mu ("tatlı patates ya da patates": patates alındıysa evet). */
+export function satirlarKarsilar(ad: string, satirlar: ReadonlySet<string>): boolean {
+  const ham = ad.split(SECENEK_ARASI);
+  return satirlar.size > 0 && secenekler(sadelestir(ad)).some((s, i) => secenekUrunleri(s, ham[i] ?? "").every((u) => satirlar.has(u.anahtar)));
+}
+
+/** Markette ayrı ürün olan çeşitleri bulunan kalem mi (tavuk: göğüs, baget, but). */
+export const cesitliMi = (ad: string): boolean => !!KALEM_AD.get(sadelestir(ad))?.cesitler.length;
+
+/** Alışveriş satırının dolaptaki karşılığı: sözlük adları (çeşit kendi kalemine döner; sözlükte yoksa ya da başka bir
+ *  ürünse boş). Satırın ekrandaki adı başka dilde olabilir, anahtar her dilde Türkçe sözlükten gelir. */
 export function anahtarAdlari(anahtar: string): string[] {
   const k = KALEM_AD.get(anahtar.split(":")[0]);
-  return k ? [k.ad] : kalemleriBul(secenekler(anahtar)[0] ?? anahtar).map((x) => x.ad);
+  if (!k) return kalemleriBul(secenekler(anahtar)[0] ?? anahtar).map((x) => x.ad);
+  return k.cesitler.some((c) => c.baska && c.anahtar === anahtar) ? [] : [k.ad];
 }
 
 /** Dolapta olan sözlük kalemlerinin anahtarları. */
-export const eldekiler = (elde: string[]): Set<string> => new Set(elde.map(sadelestir).filter(Boolean).flatMap((s) => eldeKalemleri(s).map((k) => k.anahtar)));
+export const eldekiler = (elde: string[]): Set<string> => new Set(elde.map(sadelestir).filter(Boolean).flatMap((s) => eldeKalemleri(s).map((k) => urunu(k, s).anahtar)));
 
 /** Kullanıcının yazdığı malzemenin kaydedilecek adı. Yazı tek bir sözlük kelimesiyse (ekiyle) o kelimenin düzgün
  *  yazılışı ("Domatesler" → "domates", "somon" → "somon"); değilse yazdığı, küçük harfle ve kısaltılmış. */
@@ -286,7 +310,14 @@ export function malzemeAdi(yazi: string): string {
     const i = k.kelimeler.findIndex((w) => tekKelime(w).test(sade));
     if (i >= 0) return k.yazilis[i];
   }
-  return yazi.replace(/\s+/g, " ").trim().toLocaleLowerCase(yerel()).slice(0, 32);
+  return serbestAd(yazi);
+}
+
+/** Sözlüğe bakmadan kaydedilecek ad: yazıldığı gibi, küçük harfle, en çok 40 harf (sunucu da o kadar okur). Uzunsa
+ *  sözcüğün ortasından değil sonundan kesilir: kesik sözcük tarifte bulunmaz. */
+export function serbestAd(yazi: string): string {
+  const s = yazi.replace(/\s+/g, " ").trim().toLocaleLowerCase(yerel());
+  return s.length > 40 ? s.slice(0, 41).replace(/\s\S*$/, "").slice(0, 40) : s;
 }
 
 /** Yazarken öneriler: sorguyla başlayan sözlük adları ve kelimeleri (eklenmiş olanlar hariç). */
@@ -359,14 +390,30 @@ export type Eslesme = {
   oran: number;
 };
 
-/** Bir tarifin dolapla eşleşmesi. elde: malzemeAdi ile kaydedilmiş adlar. */
-export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme {
+// Bir yazıda birkaç ürün: "roka ve kırmızı soğan", "tuz, karabiber".
+const COK_URUN = /,|\sve\s/i;
+
+/** Dolaba yazılan ad ("scallion") yazıda geçiyor mu ("fresh scallions"): sözcükler sırayla aynı, sonda iki harfe kadar
+ *  ek olabilir (çoğul). */
+const ayniSozcuk = (a: string, b: string) => a === b || (Math.min(a.length, b.length) > 3 && Math.abs(a.length - b.length) < 3 && (a.startsWith(b) || b.startsWith(a)));
+function yazidaGecer(yazi: string[], aranan: string): boolean {
+  const kelimeler = aranan.split(" ");
+  return yazi.some((_, i) => kelimeler.every((w, j) => i + j < yazi.length && ayniSozcuk(yazi[i + j], w)));
+}
+
+/** Bir tarifin dolapla eşleşmesi. elde: malzemeAdi ile kaydedilmiş adlar. alinan: alışveriş listesinden girenlerin
+ *  satırları (sade ad → satır anahtarları). */
+export function tarifEslestir(p: Tarif, elde: string[], temel: boolean, alinan: Record<string, string[]> = {}): Eslesme {
   const eldeKalem = new Set<string>();
   const serbest: string[] = [];
   for (const s of elde.map(sadelestir).filter(Boolean)) {
+    // Listeden kendi adıyla giren malzeme (balık sosu, taze kişniş) o adla her dilde ve her tarifte tanınır.
+    alinan[s]?.forEach((x) => eldeKalem.add(x));
     const k = eldeKalemleri(s);
-    if (k.length) k.forEach((x) => eldeKalem.add(x.anahtar));
-    else serbest.push(s);
+    k.forEach((x) => eldeKalem.add(urunu(x, s).anahtar));
+    // Başka dilde yazılan ad Türkçe bir sözcüğe benzeyebilir (Malaycada "garam kasar" iri tuzdur, kaşar değil): sözlük
+    // adı değilse tarifte kendi yazısıyla da aranır.
+    if (!KALEM_AD.has(s)) serbest.push(s);
   }
   const kullanilan = new Set<string>();
   const eksik: string[] = [];
@@ -380,16 +427,24 @@ export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme
     const agirlik = yan ? 0.35 : 1;
     toplam += agirlik;
     let karsilandi = false;
-    const dilAdi = m.ad_tr ? " " + sadelestir(m.ad) + " " : "";
-    for (const secenek of secenekler(sadelestir(m.ad_tr ?? m.ad))) {
-      const kalemler = kalemleriBul(secenek);
-      const ok = kalemler.length
-        ? kalemler.every((k) => eldeKalem.has(k.anahtar) || (temel && k.temel))
-        : serbest.some((s) => (" " + secenek + " ").includes(" " + s + " ") || (" " + s + " ").includes(" " + secenek + " ") || (!!dilAdi && dilAdi.includes(" " + s + " ")));
-      if (ok) {
+    // Dolaba başka dilde yazılan ad ("fish sauce", "scallions") tarifin o dildeki yazısında aranır.
+    const dilAdi = m.ad_tr ? sadelestir(m.ad).split(" ") : [];
+    const dildeVar = serbest.some((s) => yazidaGecer(dilAdi, s));
+    const hamlar = (m.ad_tr ?? m.ad).split(SECENEK_ARASI);
+    for (const [i, secenek] of secenekler(sadelestir(m.ad_tr ?? m.ad)).entries()) {
+      const kalemler = kalemleriBul(secenek).map((k) => ({ k, u: urunu(k, secenek) }));
+      const sozlukten = kalemler.length > 0 && kalemler.every(({ u }) => eldeKalem.has(u.anahtar) || (temel && u.temel) || (u.baska && dildeVar));
+      // Birkaç ürünlü yazıda dolaptaki adın hangisi olduğu bilinmez.
+      const adiyla = !sozlukten && dildeVar && !(kalemler.length && COK_URUN.test(hamlar[i] ?? ""));
+      const sozluksuz = !kalemler.length && (eldeKalem.has(secenek) || serbest.some((s) => (" " + secenek + " ").includes(" " + s + " ") || (" " + s + " ").includes(" " + secenek + " ")));
+      if (sozlukten || adiyla || sozluksuz) {
         karsilandi = true;
-        for (const k of kalemler) if (eldeKalem.has(k.anahtar) && !k.temel) kullanilan.add(k.ad);
-        if (!kalemler.length) kullanilan.add(m.ad);
+        if (sozlukten)
+          for (const { k, u } of kalemler) {
+            if (u.baska) kullanilan.add(m.ad);
+            else if (eldeKalem.has(u.anahtar) && !k.temel) kullanilan.add(k.ad);
+          }
+        else kullanilan.add(m.ad);
         break;
       }
     }
@@ -401,11 +456,11 @@ export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme
 
 /** Dolaptaki malzemelerle yapılabilecek tarifler: en az bir malzemen kullanılıyor ve en çok `enCokEksik` ana
  *  malzeme eksik. Sıra: az eksik, çok kullanılan, yüksek oran. */
-export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, enCokEksik = 3): Eslesme[] {
+export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, alinan: Record<string, string[]> = {}, enCokEksik = 3): Eslesme[] {
   if (!elde.length) return [];
   return tarifler
     .filter((p) => p.id !== SERBEST && p.malzemeler.length > 0 && !teknikDersMi(p))
-    .map((p) => tarifEslestir(p, elde, temel))
+    .map((p) => tarifEslestir(p, elde, temel, alinan))
     .filter((e) => e.kullanilan.length > 0 && e.eksik.length <= enCokEksik)
     .sort((a, b) => a.eksik.length - b.eksik.length || b.kullanilan.length - a.kullanilan.length || b.oran - a.oran);
 }

@@ -61,7 +61,7 @@ export type Kayit = {
   desenler?: Tarif[];
   /** Dolap: elindeki malzemeler, "temel malzemeler var" anahtarı, tercih ve şefin son önerileri. imza: önerilerin
    *  hangi malzemelerle istendiği (malzemeler değişince öneriler "eski" görünür). */
-  dolap?: { malzemeler: string[]; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
+  dolap?: { malzemeler: string[]; satirlar?: Record<string, string[]>; temel: boolean; tercih?: string; oneriler?: DolapOneri[]; imza?: string };
   /** Mutfak profili: diyet, kaçınılan malzemeler, seviye. Yalnız bu telefonda durur; şefe istekle birlikte gider. */
   profil?: Profil;
   /** Pişirme defteri (en yenisi başta). Fotoğraflar ayrı durur (fotolar.ts). */

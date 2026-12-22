@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import veri from "../../web/tarifler.json";
 import { aylaraBol, defterOzeti, defterTemizle, gunAnahtari, rozetDurumlari, unvan, yeniRozetler, type DefterKaydi } from "../src/icerik/defter";
 import { anaYemekMi, haftaGunleri, haftaninIlkGunu, haftayiDoldur, planTemizle, plandaMi } from "../src/icerik/plan";
-import { alisverisListesi, listeMetni } from "../src/icerik/alisveris";
-import { anahtarAdlari } from "../src/icerik/malzemeler";
+import { alisverisListesi, dolabaGirecekler, listeMetni } from "../src/icerik/alisveris";
+import { alisverisUrunleri, anahtarAdlari, malzemeAdi, malzemeSozluguKur, tarifEslestir, type DilSozlugu } from "../src/icerik/malzemeler";
+import { sadelestir } from "../src/icerik/kesfet";
+import { aramaAdi } from "../src/icerik/market";
 import { olcuKur } from "../src/icerik/olcu";
-import type { Tarif } from "../src/icerik/tipler";
+import { malzemeOku, type Tarif } from "../src/icerik/tipler";
 
 const tarifler = veri.tarifler as unknown as Tarif[];
 const tarif = (id: string) => tarifler.find((p) => p.id === id)!;
@@ -136,8 +138,20 @@ describe("alışveriş listesi", () => {
     expect(metin).toContain("• ");
   });
 
-  const satirlar = (idler: string[], elde: string[] = [], temel = true) => alisverisListesi(idler.map((id) => ({ tarif: tarif(id), r: 1 })), elde, temel);
+  const satirlar = (idler: string[], elde: string[] = [], temel = true, alinan: Record<string, string[]> = {}) =>
+    alisverisListesi(idler.map((id) => ({ tarif: tarif(id), r: 1 })), elde, temel, alinan);
   const bul = (liste: ReturnType<typeof satirlar>, anahtar: string) => liste.find((k) => k.anahtar === anahtar);
+  /** Alınan satırlardan sonraki dolap ("Alınanları dolaba koy"). */
+  const dolabaKoy = (alinanlar: { ad: string; ara: string; anahtar: string }[]) => {
+    const elde = new Set<string>();
+    const alinan: Record<string, string[]> = {};
+    for (const k of alinanlar)
+      for (const x of dolabaGirecekler({ ...k, satir: k.anahtar })) {
+        elde.add(malzemeAdi(x.ad));
+        if (x.satir) (alinan[sadelestir(x.ad)] ??= []).push(x.satir);
+      }
+    return { elde: [...elde], alinan };
+  };
 
   it("markette ayrı satılan ürünleri tek satırda toplamaz", () => {
     olcuKur("tr");
@@ -183,5 +197,60 @@ describe("alışveriş listesi", () => {
     expect(anahtarAdlari("sogan:taze sogan")).toEqual(["soğan"]);
     expect(anahtarAdlari("tarcin yenibahar karabiber")).toEqual(["tarçın", "karabiber"]);
     expect(anahtarAdlari("taze kisnis ya da maydanoz")).toEqual([]);
+    const giren = (ad: string, satir?: string) => dolabaGirecekler({ ad, ara: aramaAdi(ad), satir });
+    expect(giren("chicken breast", "tavuk:gogus")).toEqual([{ ad: "tavuk", satir: "tavuk:gogus" }]);
+    expect(giren("tavuk göğsü (500 g)")).toEqual([{ ad: "tavuk", satir: "tavuk:gogus" }]);
+    expect(giren("2 limon")).toEqual([{ ad: "limon" }]);
+    expect(giren("Çöp poşeti")).toEqual([{ ad: "çöp poşeti" }]);
+    expect(giren("pilav ya da erişte", "pilav")).toEqual([{ ad: "pilav", satir: "pilav" }]);
+    // Adı benzese de başka bir ürün: dolapta "balık" ya da "sıvı yağ" olmaz.
+    expect(giren("fish sauce or soy sauce", "balik:balik sosu")).toEqual([{ ad: "fish sauce", satir: "balik:balik sosu" }]);
+    expect(giren("susam yağı", "sivi yag:susam yagi")).toEqual([{ ad: "susam yağı", satir: "sivi yag:susam yagi" }]);
+  });
+
+  it("temel sayılmayan çeşidi (susam yağı, esmer şeker, biber salçası) temel malzemeler evdeyken de yazar", () => {
+    olcuKur("tr");
+    expect(bul(satirlar(["salatalik-salatasi"]), "sivi yag:susam yagi")?.ad).toBe("susam yağı");
+    expect(satirlar(["kuru-fasulye"]).map((k) => k.anahtar)).toContain("salca:biber salcasi");
+    expect(bul(satirlar(["kuru-fasulye"]), "salca")).toBeUndefined();
+  });
+
+  it("alınan satır, alınmayan çeşitleri listeden düşürmez", () => {
+    olcuKur("tr");
+    const idler = tarifler.map((p) => p.id);
+    const hepsi = satirlar(idler);
+    const kok = (anahtar: string) => anahtar.split(":")[0];
+    const dusen = hepsi.flatMap((k) => {
+      const { elde, alinan } = dolabaKoy([k]);
+      const kalan = new Set(satirlar(idler, elde, true, alinan).map((x) => x.anahtar));
+      expect(kalan.has(k.anahtar), k.ad).toBe(false);
+      return hepsi.filter((x) => x !== k && kok(x.anahtar) === kok(k.anahtar) && !kalan.has(x.anahtar)).map((x) => `${k.ad} → ${x.ad}`);
+    });
+    // Yalnız birbirinin yerine geçen seçenekler düşer.
+    expect(dusen).toEqual(["patates → tatlı patates ya da patates", "mısır nişastası → pirinç unu ya da nişasta"]);
+    // Elle ya da fotoğrafla eklenen malzemenin çeşidi bilinmez: bütün çeşitleri karşılar.
+    expect(satirlar(idler, ["tavuk"]).some((k) => kok(k.anahtar) === "tavuk")).toBe(false);
+  });
+
+  it("hepsi alınıp dolaba konunca liste boşalır, dolap tarifi tamam sayar (her dilde)", () => {
+    const kataloglar = import.meta.glob<{ tarifler: Tarif[] }>("../../web/diller/{de,fi,sk,ja}/tarifler.json", { eager: true, import: "default" });
+    const sozlukler = import.meta.glob<DilSozlugu>("../../web/diller/{de,fi,sk,ja}/malzemeler.json", { eager: true, import: "default" });
+    const diller = Object.entries(kataloglar).map(([yol, k]) => ({ tarifler: k.tarifler, sozluk: sozlukler[yol.replace("tarifler.json", "malzemeler.json")] }));
+    expect(diller).toHaveLength(4);
+    try {
+      for (const d of [{ tarifler, sozluk: null }, ...diller]) {
+        malzemeSozluguKur(d.sozluk);
+        for (const p of d.tarifler) {
+          const girdi = [{ tarif: p, r: 1 }];
+          const { elde, alinan } = dolabaKoy(alisverisListesi(girdi, [], false));
+          expect(alisverisListesi(girdi, elde, false, alinan).map((k) => k.ad), p.baslik).toEqual([]);
+          const e = tarifEslestir(p, elde, false, alinan);
+          const su = new Set(p.malzemeler.map(malzemeOku).filter((m) => alisverisUrunleri(m.ad_tr ?? m.ad)[0]?.anahtar === "su").map((m) => m.ad));
+          expect([...e.eksik, ...e.yanEksik].filter((ad) => !su.has(ad)), p.baslik).toEqual([]);
+        }
+      }
+    } finally {
+      malzemeSozluguKur(null);
+    }
   });
 });

@@ -25,6 +25,12 @@ export const SEVIYELER = [m("Çırak"), m("Kalfa"), m("Usta")] as const;
 /** Tariflerin diyet alanındaki değerler (ekranda etiketAdi ile yazılır). */
 export const DIYETLER = [m("vejetaryen"), m("vegan")] as const;
 
+// Latin, Yunan, Kiril, Arap ve İbrani yazısında yazılmadan da okunan işaretler. Hint, Tay ve Japon yazısındaki işaretler
+// harfin parçasıdır, silinmez: Hintçede "चीनी" şeker, "चना" nohut.
+const YAZILMAYAN_ISARET = /[\u0300-\u036f\u0591-\u05c7\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u200c\u200d]+/g;
+// İşareti ayrılamayan harflerin klavyede yazılan karşılığı ("œuf" ve "oeuf", "masło" ve "maslo").
+const SADE_HARF: Record<string, string> = { ı: "i", đ: "d", ł: "l", ø: "o", ß: "ss", æ: "ae", œ: "oe" };
+
 /**
  * Aramada karşılaştırma biçimi: seçili dilde küçük harf, aksanlar sade ("Çorba" ve "corba", "Crème" ve "creme" aynı).
  * Harf ve rakam dışı her şey boşluk olur; Latin dışı yazılar (Kiril, Arap, Çin...) korunur.
@@ -33,9 +39,9 @@ export function sadelestir(s: string): string {
   return s
     .toLocaleLowerCase(yerel())
     .normalize("NFD")
-    .replace(/\p{M}+/gu, "")
-    .replace(/ı/g, "i")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(YAZILMAYAN_ISARET, "")
+    .replace(/[ıđłøßæœ]/g, (h) => SADE_HARF[h])
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim();
 }
 
