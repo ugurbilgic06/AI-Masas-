@@ -11,8 +11,9 @@ mkdir -p "$D/sunucu" "$D/kayit"
 sed -e 's#^const KAYNAK = .*#const KAYNAK = "http://127.0.0.1:8788";#' \
     -e 's#^const OR = .*#const OR = "http://127.0.0.1:8790/api";#' \
     -e 's#^const RC_API = .*#const RC_API = "http://127.0.0.1:8791/v1/subscribers/";#' \
+    -e 's#^const PLAY = .*#const PLAY = "http://127.0.0.1:8791/play?id=";#' \
     "$KOK/sunucu/worker.js" > "$D/sunucu/worker.js"
-[ "$(grep -c '^const \(KAYNAK\|OR\|RC_API\) = "http://127.0.0.1' "$D/sunucu/worker.js")" = 3 ] || { echo "worker.js'de adres satırları bulunamadı" >&2; exit 1; }
+[ "$(grep -c '^const \(KAYNAK\|OR\|RC_API\|PLAY\) = "http://127.0.0.1' "$D/sunucu/worker.js")" = 4 ] || { echo "worker.js'de adres satırları bulunamadı" >&2; exit 1; }
 cp "$BURASI/wrangler.jsonc" "$D/sunucu/"
 cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
 [ -f "$D/kayit/rc-durum.json" ] || echo '{}' > "$D/kayit/rc-durum.json"

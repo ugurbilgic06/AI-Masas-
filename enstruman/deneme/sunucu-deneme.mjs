@@ -453,6 +453,54 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   await ayar({ satis_acik: "0", ...once, inceleme_bitis: GECMIS });
 }
 
+// 11b) Bir mağazada yayında, ötekinde inceleme sürüyor (0.3.8): inceleme süresi yalnız yayındaki mağazadan gelenlerde biter.
+//      Google onaylayınca uygulama kendiliğinden yayına girer; sunucu Play sayfasını her onluğun 6. dakikasında yoklar ve
+//      yayin_android'i kendisi yazar (Android satışı kapalıyken yoklamaz).
+{
+  const fs = await import("node:fs");
+  const PLAY = D + "/kayit/play-yayin.txt";
+  const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const oku = async (ad) => ((await al(`/yonetim?kod=${KOD}`)).metin.match(new RegExp(`name="${ad}" value="([^"]*)"`)) || [])[1];
+  const hak = async (koken) => (await fetch(`${YEREL}/api/durum?cihaz=${rastgeleCihaz()}`, koken ? { headers: { Origin: koken } } : {}).then((r) => r.json())).hak_sn;
+  const haklar = async () => [await hak("capacitor://localhost"), await hak("https://localhost"), await hak("")].join(" / ");
+  const canli = async (platform) => {
+    const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform, dil: "tr" });
+    await d.acildi;
+    const x = await d.bekleOlay((x) => x.type === "hoca.hazir" || x.type === "hoca.durdu", 10000, "giriş").catch(() => ({ type: "yok" }));
+    d.gonder({ type: "bitir" });
+    await bekle(300);
+    d.ws.close();
+    return x.kalan_sn ?? x.kod ?? x.type;
+  };
+  const once = Object.fromEntries(await Promise.all(["ip_gunluk_sn", "ucretsiz_sn", "satis_acik", "satis_android"].map(async (k) => [k, await oku(k)])));
+  await ayar({ ip_gunluk_sn: "14400", ucretsiz_sn: "600", yayin_ios: "0", yayin_android: "0", satis_acik: "1", satis_android: "0", inceleme_bitis: new Date(Date.now() + 86400e3).toISOString() });
+  const h0 = await haklar();
+  not("inceleme, hiçbir mağazada yayında değil: herkese 60 dk", h0 === "3600 / 3600 / 3600", h0);
+  await ayar({ yayin_android: "1" });
+  const h1 = await haklar(), c1 = [await canli("ios"), await canli("android")];
+  not("Play'de yayında: Android 10 dk, iPhone incelemecisi 60 dk", h1 === "3600 / 600 / 600" && c1[0] === 3600 && c1[1] === 600, `${h1}, canlı ders ${c1.join(" / ")}`);
+  await ayar({ yayin_android: "0", yayin_ios: "1" });
+  const h2 = await haklar();
+  not("App Store'da yayında: iPhone 10 dk, Android incelemecisi 60 dk", h2 === "600 / 3600 / 600", h2);
+  await ayar({ yayin_ios: "0" });
+
+  const yokla = async () => {
+    await fetch(`${YEREL}/cdn-cgi/handler/scheduled?cron=*+*+*+*+*&time=${Math.floor(Date.now() / 600e3) * 600e3 + 360e3}`);
+    await bekle(1200);
+    return oku("yayin_android");
+  };
+  fs.writeFileSync(PLAY, "com.vardan.enstruman");
+  const y1 = await yokla(); // sayfa açık ama Android satışı kapalı
+  await ayar({ satis_android: "1" });
+  fs.rmSync(PLAY);
+  const y2 = await yokla(); // satış açık, sayfa henüz yok
+  fs.writeFileSync(PLAY, "com.vardan.enstruman");
+  const y3 = await yokla(), h3 = await haklar();
+  fs.rmSync(PLAY);
+  not("Play yayını kendiliğinden görülür, Android'de inceleme süresi biter", y1 === "0" && y2 === "0" && y3 === "1" && h3 === "3600 / 600 / 600", `${[y1, y2, y3].join(", ")}; ${h3}`);
+  await ayar({ yayin_ios: "0", yayin_android: "0", ...once, inceleme_bitis: "2026-01-01" });
+}
+
 // 12) Tanıtım sayfası (0.3.7): "/" tarayıcının dilinde, "/<dil>" o dilde açılır; mağaza düğmesi yalnız uygulama o mağazada
 //     yayındayken görünür, değilse "Yakında". Boş gövdeli veri silme ve bildirim isteği sunucuyu düşürmez.
 {

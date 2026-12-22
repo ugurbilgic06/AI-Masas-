@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.7";
+const SURUM = "0.3.8";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -31,7 +31,8 @@ const VARSAYILAN = {
   odemeli_tavan_sn: 180000, // abone ve ek dakika alanlar için güvenlik tavanı: günün toplam canlı süresi (3000 dk)
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
   // Mağaza incelemesi: bu ana kadar (ISO tarih; boş ya da geçmişse kapalı) ücretsiz süre ve ağ tavanı yükselir ki incelemeci
-  // canlı hocayı kod ya da ödeme olmadan rahatça denesin (Play "App access"). Süresi dolunca kendiliğinden eski hâline döner.
+  // canlı hocayı kod ya da ödeme olmadan rahatça denesin (Play "App access"). Süresi dolunca kendiliğinden eski hâline döner;
+  // uygulama bir mağazada yayına girince (yayin_ios, yayin_android) oradan gelenler için o anda biter.
   inceleme_bitis: "",
   inceleme_sn: 3600, // inceleme sürerken cihaz başına ücretsiz süre
   inceleme_ip_sn: 14400, // inceleme sürerken aynı ağdan günlük ücretsiz süre (günlük toplam tavan yine geçerli)
@@ -56,8 +57,8 @@ const VARSAYILAN = {
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (Mirac 21 Ara 12.23 UTC: en çok 20 USD test)
   butce_pay_usd: 5, // anahtarda bu kadardan az kalınca ücretsiz denemeler durur, kalan parası ödenmiş dakikalara ayrılır
   rapor_max: 1600, // telefon raporunun en uzun hâli (karakter)
-  yayin_ios: 0, // 1: tanıtım sayfasında App Store düğmesi görünür (uygulama mağazada yayına girince)
-  yayin_android: 0, // 1: tanıtım sayfasında Google Play düğmesi görünür
+  yayin_ios: 0, // 1: App Store'da yayında; tanıtım sayfasında düğmesi görünür (uygulama yayına girince elle)
+  yayin_android: 0, // 1: Google Play'de yayında; Android satışı açıkken sunucu Play sayfasını izler ve kendisi yazar (playYayini)
   yasal_acik: 0, // 1: /gizlilik, /privacy, /kosullar, /terms yayında (yayın Mirac'ın onayıyla, MK-019)
   panel_ip: "178.105.28.169", // /api/panel-ozet'i okuyabilen Vardan paneli adres(ler)i, virgülle
 };
@@ -869,6 +870,8 @@ const ana = {
     }
     // Anahtarda kalan bütçe: ücretsiz denemelerin durması ve Vardan paneli bunu okur.
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {}));
+    // Google onaylayınca uygulama kendiliğinden yayına girer.
+    if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 6) ctx.waitUntil(playYayini(env).catch((e) => console.log("play", String(e))));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (öz test, uzun test, ayar).
     const r = await env.DB.prepare("SELECT rowid, veri FROM kayit WHERE tur = 'iste' AND zaman > ? ORDER BY zaman LIMIT 3").bind(Date.now() - 3600e3).all();
     for (const satir of r.results || []) {
@@ -883,6 +886,7 @@ const ana = {
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
       if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
+      if (istek.is === "play_test" && /^[\w.]{3,80}$/.test(istek.paket || "")) ctx.waitUntil(playSayfasi(istek.paket).catch(hata).then((s) => kaydet(env, "play_test", { paket: istek.paket, ...s })));
       // Sitenin kendi yollarını içeriden dener (dışarıdan erişilemeyen ortamda doğrulama için); yönetim yolları hariç.
       if (istek.is === "yol_test" && /^\/[\w\/.?=&%-]*$/.test(istek.yol || "") && !String(istek.yol).startsWith("/yonetim")) ctx.waitUntil(yolTest(env, ctx, istek).then((s) => kaydet(env, "yol_test", s)));
     }
@@ -894,6 +898,22 @@ async function yolTest(env, ctx, istek) {
   const r = await ana.fetch(new Request(ALAN + istek.yol), env, ctx);
   const govde = r.status === 200 ? await r.text() : "";
   return { yol: istek.yol, durum: r.status, baslik: (govde.match(/<title>([^<]*)/) || [])[1] || null, boyut: govde.length, icerir: istek.ara ? govde.includes(String(istek.ara)) : null };
+}
+
+// ---------- mağaza yayını ----------
+const PLAY = "https://play.google.com/store/apps/details?id=";
+const PLAY_PAKET = "com.vardan.enstruman";
+/** Google Play sayfası açık mı: yayındaki uygulamada 200, yayında olmayanda 404 döner. */
+async function playSayfasi(paket) {
+  const r = await fetch(PLAY + encodeURIComponent(paket), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  return { durum: r.status, acik: r.status === 200 && (await r.text()).includes(paket) };
+}
+/** Android satışı açıldı ama uygulama Play'de henüz görünmüyorsa sayfasına bakar; açıldıysa site Play'e bağlanır ve Android'den gelenler için inceleme süresi biter (hakAyarlari). */
+async function playYayini(env) {
+  const a = await merkez(env).ayarlar();
+  if (!a.satis_acik || !a.satis_android || a.yayin_android || !(await playSayfasi(PLAY_PAKET)).acik) return;
+  await merkez(env).ayarKaydet({ yayin_android: 1 });
+  await kaydet(env, "yayin", { android: "yayında" });
 }
 
 // ---------- site ----------
@@ -985,7 +1005,7 @@ async function durum(req, env, url, ctx) {
   if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
-  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "");
+  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "", magazaPlatformu(req));
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   return json({ ok: true, surum: SURUM, ...d });
 }
@@ -1294,6 +1314,8 @@ async function revenuecatAl(req, env, ctx) {
 // Uygulamanın kökenleri (Capacitor: iOS capacitor://localhost, Android https://localhost). Başka bir kökenden gelen
 // canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama katmanından ya da betikten gelir.
 const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
+/** Uygulamanın hangi mağazadan geldiği, kökeninden: "ios", "android" ya da bilinmiyorsa "". */
+const magazaPlatformu = (req) => ({ "capacitor://localhost": "ios", "https://localhost": "android" })[req.headers.get("Origin")] || "";
 function uygulamadanMi(req, url) {
   const o = req.headers.get("Origin");
   return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
@@ -1318,10 +1340,15 @@ export class Merkez extends DurableObject {
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
   }
-  /** Dakika hesabında geçerli ayarlar: mağaza incelemesi sürerken ücretsiz süre ve ağ tavanı yüksektir. Saklanmaz. */
-  async hakAyarlari() {
+  /**
+   * Dakika hesabında geçerli ayarlar: mağaza incelemesi sürerken ücretsiz süre ve ağ tavanı yüksektir. Saklanmaz. Uygulama bir
+   * mağazada yayına girince oradan gelenler için inceleme biter, ötekinin incelemecisi süresini korur; nereden geldiği
+   * bilinmeyen için ilk yayınla biter.
+   */
+  async hakAyarlari(platform = "") {
     const a = await this.ayarlar();
-    if (Date.parse(a.inceleme_bitis) > Date.now()) {
+    const yayinda = platform === "ios" ? a.yayin_ios : platform === "android" ? a.yayin_android : a.yayin_ios || a.yayin_android;
+    if (!yayinda && Date.parse(a.inceleme_bitis) > Date.now()) {
       a.ucretsiz_sn = Math.max(a.ucretsiz_sn, a.inceleme_sn);
       a.ip_gunluk_sn = Math.max(a.ip_gunluk_sn, a.inceleme_ip_sn);
       a.butce_pay_usd = 0; // incelemeci ücretsiz kullanıcıdır, ona da kapanmasın
@@ -1414,8 +1441,8 @@ export class Merkez extends DurableObject {
   tavanDoldu(a, g, odemeli) {
     return odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn;
   }
-  async cihazDurumu(cihaz, ulke = "") {
-    const a = await this.hakAyarlari();
+  async cihazDurumu(cihaz, ulke = "", platform = "") {
+    const a = await this.hakAyarlari(platform);
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
     const simdi = Date.now();
     const pk = await paketBakiye(this.env, cihaz, simdi);
@@ -1457,8 +1484,8 @@ export class Merkez extends DurableObject {
     if (this.tavanDoldu(a, g, odemeli) || (!odemeli && (await this.butceAz(a)))) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
-  async oturumBasla(cihaz, ip, oturum, ulke = "") {
-    const a = await this.hakAyarlari();
+  async oturumBasla(cihaz, ip, oturum, ulke = "", platform = "") {
+    const a = await this.hakAyarlari(platform);
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
     // Telefon ağ değiştirince ya da iOS uygulamayı dondurunca eski bağlantının kapandığı haber verilmez: yeni bağlantı
@@ -1468,7 +1495,7 @@ export class Merkez extends DurableObject {
       this.aktif.delete(cihaz);
       await Promise.race([this.env.OTURUM.get(this.env.OTURUM.idFromString(eski)).kapat().catch(() => {}), uyu(3000)]);
     }
-    const d = await this.cihazDurumu(cihaz, ulke);
+    const d = await this.cihazDurumu(cihaz, ulke, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
     if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && ip !== "oztest" && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
@@ -1607,7 +1634,7 @@ export class Oturum extends DurableObject {
     };
 
     o.ad = adlandirmaKodu(o.dil, o.adl);
-    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.ulke);
+    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.ulke, o.platform);
     if (!izin.ok) {
       gonder({ type: "hoca.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
