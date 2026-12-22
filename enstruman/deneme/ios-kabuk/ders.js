@@ -124,6 +124,8 @@
       }
     };
   }
+  /** Canlı hoca bağlantılarının ne zaman açılıp kapandığı. */
+  const baglantilar = [];
   const WS = window.WebSocket;
   window.WebSocket = class extends WS {
     constructor(u, p) {
@@ -135,6 +137,10 @@
         } catch {}
       });
       this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
+      const bas = Date.now();
+      const an = (ne) => baglantilar.push(`${saat()} ${ne} ${((Date.now() - bas) / 1000).toFixed(1)} sn`);
+      this.addEventListener("open", () => an("açıldı"));
+      this.addEventListener("close", (e) => an(`kapandı ${e.code}`));
     }
     send(d) {
       try {
@@ -163,6 +169,12 @@
   };
   const ekranDenetimi = async (ad, istenen) => sonuc(ad, await bekle(() => ekranAcik === istenen, 5), `eklentinin yanıtı ${ekranAcik}`);
   const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind).sort().join();
+  /** WebSocket açılmıyorsa hattın tamamı mı ölü: düz HTTP isteği yanıt alıyor mu. */
+  const agHali = async () => {
+    const t = Date.now();
+    const y = await Promise.race([fetch("https://enstruman.vardan.systems/api/saglik", { mode: "no-cors", cache: "no-store" }).then(() => "HTTP yanıt verdi", (e) => "HTTP hatası " + e.message), uyu(10000).then(() => "HTTP yanıtsız")]);
+    return `${y} (${Date.now() - t} ms), onLine ${navigator.onLine}, bağlantılar: ${baglantilar.slice(-6).join(" | ")}, ekranda: ${duz(bul(".sahne, .bilgi-kart")?.innerText).slice(0, 160)}`;
+  };
   const say = (ad) => iletiler.filter((x) => x === ad).length;
   const sesHali = () => (ses ? `${ses.state}, ${ses.sampleRate} Hz` : "ses motoru yok");
 
@@ -273,7 +285,9 @@
         if (!bul(".sahne")) {
           await bas(() => bul(".hocaya-sor"), "Ask your live teacher");
           await bas(() => dugme(/^Call the teacher$/), "Call the teacher", 25);
-          sonuc("uzun çıkıştan sonra dokununca hoca yeniden bağlandı", await bekle(() => say("hoca.hazir") > hazirUzun, 40));
+          const baglandi = await bekle(() => say("hoca.hazir") > hazirUzun, 40);
+          sonuc("uzun çıkıştan sonra dokununca hoca yeniden bağlandı", baglandi, baglandi ? "" : await agHali());
+          if (!baglandi) yaz(`sonraki 60 saniyede ${(await bekle(() => say("hoca.hazir") > hazirUzun, 60)) ? "bağlandı" : "de bağlanmadı"}; ${await agHali()}`);
           await uyu(2000);
         }
         const kapanan = iletiler.length;
