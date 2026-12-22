@@ -77,6 +77,13 @@ for (const tv of [0.005, 0.01, 0.02, 0.03, 0.05]) {
   const hSon = 8.6 + SORU_SN;
   bak(`televizyon ${tv}: hocadan 0,6 sn sonra sorulan soru bitince de sessizlik gider`, h.say("sessiz", hSon, hSon + 1.6) >= 4, `soru ${hSon.toFixed(1)}. saniyede bitti, sessizlik ${h.ilk("sessiz", 8.6)}`);
 }
+for (const tv of [0.005, 0.03]) {
+  // Öğrenci duraklayıp sürdürüyor: sessizlik giderken yeniden konuşunca sözü yine iletilir, bitince yine sessizlik gider.
+  const r = kos({ tv, sorular: [12, 12 + SORU_SN + 1.6], iste: [0], calar: [[2, 6]], sure: 28 });
+  const bas = 12 + SORU_SN + 1.6, son = bas + SORU_SN;
+  bak(`televizyon ${tv}: duraklayıp sürdürülen sözün en çok beşte biri yutulur`, r.say("sessiz", bas, son - 0.3) <= SORU_SN * 2, `${r.say("sessiz", bas, son - 0.3)} sessiz, ${r.say("bekler", bas, son)} bekleyen`);
+  bak(`televizyon ${tv}: sürdürülen söz bitince de sessizlik gider`, r.say("sessiz", son, son + 1.6) >= 4, r.say("sessiz", son, son + 1.6));
+}
 {
   const r = kos({ tv: 0.04, sure: 60 });
   bak("televizyon, soran yok: hiç araya girmez", r.say("geçer") === 600, r.say("geçer"));

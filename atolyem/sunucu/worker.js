@@ -3386,6 +3386,7 @@ function mikrofonKapisi(tutMs, kat) {
           // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
           susT = 0;
           soz.son = sonSoz = t;
+          soz.d.push(...aday.map((a) => a[1]));
           aday = [];
         } else if (t - susT > 5000) yeniden(); // yanıt gelmedi
         else {
