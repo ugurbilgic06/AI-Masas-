@@ -73,6 +73,8 @@ export type DersBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+/** Telefon sesi bu kadar kesik kalırsa (görüşme sürüyordur) şef beklemeye alınır, süre işlemez. */
+const SES_BEKLE_MS = 20_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
 const KOPUK_MS = 20_000;
@@ -152,7 +154,7 @@ export class Ders {
   /** Geri sayımlar için saniyede bir güncellenen zaman. */
   simdi = $state(Date.now());
   /** Şef zamanlayıcı beklemiyorken neden bekliyor: sessizlik ya da uygulamadan çıkılması. */
-  mola = $state<"sessiz" | "arka_plan" | null>(null);
+  mola = $state<"sessiz" | "arka_plan" | "ses" | null>(null);
   /** Bu tarifte yakın zamanda şefle konuşuldu: şef kaldığı yerden sürdürür. */
   kaldigiYer = $state(false);
   /** Şefin az önce aldığı not (kısa süre gösterilir). */
@@ -282,6 +284,7 @@ export class Ders {
       this.sesiAc();
       this.ses!.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
       this.ses!.onCalma = (c) => this.calma(c);
+      this.ses!.mikrofonAc = () => this.kamera.mikrofonYenile();
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
       this.bitir(t("Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene."), "izin");
@@ -294,6 +297,7 @@ export class Ders {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
       }, 500),
       window.setInterval(() => this.saniye(), 1000),
+      window.setInterval(() => this.sesBekcisi(), 2000),
     );
     // Duraklatılan pişirmeye dönüşte masa kontrolü beklenmez: şef hemen kaldığı yerden sürdürür.
     if (this.b.hemen && !document.hidden) void this.sefiCagir();
@@ -316,9 +320,9 @@ export class Ders {
   devamEt() {
     if (this.hal !== "bekliyor") return;
     this.ses?.uyandir();
-    // Uygulamadan bir dakikadan uzun çıkıldıysa şef "tekrar hoş geldin" der ve nerede kalındığını hatırlatır;
+    // Uygulamadan bir dakikadan uzun çıkıldıysa (ya da görüşme sürdüyse) şef "tekrar hoş geldin" der, nerede kalındığını hatırlatır;
     // kısa arada sessizce kaldığı yerden sürer.
-    if (this.mola === "arka_plan" && this.araT) {
+    if ((this.mola === "arka_plan" || this.mola === "ses") && this.araT) {
       const dk = Math.round((Date.now() - this.araT) / 60000);
       if (dk >= 1) this.dondu = dk;
     }
@@ -753,12 +757,23 @@ export class Ders {
     }
   }
 
+  /** Arama, Siri ya da uygulama değişimi sesi durdurabilir: 2 saniyede bir ve ekrana dönünce bakılır. Ses 20 saniyede
+   *  açılmadıysa şef bekler; ses hattı beklerken de toparlanır, konuşunca şef geri gelir. */
+  private sesBekcisi() {
+    void this.ses?.toparla();
+    const kesik = this.ses?.bozukMs ?? 0;
+    if (document.hidden || this.hal !== "canli" || kesik <= SES_BEKLE_MS) return;
+    this.araT = Date.now() - kesik;
+    this.beklemeyeAl(null, "ses");
+  }
+
   private saniye() {
     const an = Date.now();
     const onceki = this.saniyeT;
     this.saniyeT = an;
     // Sayaç 45 sn'den uzun durduysa telefon uygulamayı uyutmuştur; çıkış henüz haber verilmemiş olsa da pişirme duraklar.
     if (an - onceki > ARKA_PLAN_MS) return this.duraklat(onceki);
+    if (!document.hidden) void this.kamera.denetle();
     this.zamanKontrol();
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > KOPUK_MS) {
       this.sustu(Math.round((an - this.sonGelen) / 60000));
@@ -784,9 +799,9 @@ export class Ders {
 
   /**
    * Şef bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
-   * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik molasıdır.
+   * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik, uygulamadan çıkış ya da ses kesintisi molasıdır.
    */
-  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, mola: "sessiz" | "arka_plan" = "sessiz") {
+  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, mola: "sessiz" | "arka_plan" | "ses" = "sessiz") {
     if (this.hal !== "canli") return;
     this.bekleme = bekleme;
     this.mola = bekleme ? null : mola;
@@ -884,6 +899,7 @@ export class Ders {
     // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
     if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
+    this.sesBekcisi();
   }
 
   /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). */
