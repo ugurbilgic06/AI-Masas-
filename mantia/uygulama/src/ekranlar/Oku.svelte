@@ -10,6 +10,7 @@
   import { CISIM_SEMBOL } from "../gok/temel";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const simdi = new Date();
   const ay = ayDurumu(simdi);
@@ -63,7 +64,7 @@
 
     <button class="gok-seridi" onclick={() => git("bugun")}>
       <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={52} />
-      <span class="dolgu">
+      <span class="dolgu" {@attach sigdir("b")}>
         <b>{t("Moon in {0}", isaretAdi(ay.isaret))}</b>
         <small>{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</small>
         {#if geri.length}
@@ -82,7 +83,7 @@
       <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
         <button class="devam-dugme" onclick={okumayaDevam}>
           <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={devam.tur.simge} boyut={22} /></span>
-          <span class="dolgu">
+          <span class="dolgu" {@attach sigdir("b")}>
             <b>{t("Continue your reading")}</b>
             <small>{t("{0} · {1}", devam.tur.ad(), devam.once)}</small>
           </span>
@@ -95,7 +96,7 @@
       <div class="devam yuzey" style:--tur-yazi={renk.yazi} style:--tur-zemin={renk.zemin}>
         <button class="devam-dugme" onclick={() => defterdenDevam(son.id)}>
           <span class="tur-simge kucuk" aria-hidden="true"><Simge ad={son.tur.simge} boyut={22} /></span>
-          <span class="dolgu">
+          <span class="dolgu" {@attach sigdir("b")}>
             <b>{t("Pick up your last reading")}</b>
             <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
           </span>
@@ -126,7 +127,7 @@
         <p class="servis" role="status"><Simge ad="bilgi" boyut={18} />{mesaj}</p>
       {/if}
 
-      <ul class="turler">
+      <ul class="turler" {@attach sigdir("b")}>
         {#each sirali as tur (tur.id)}
           {const renk = $derived(vurguRenkleri(tur.renk, gece))}
           <li>

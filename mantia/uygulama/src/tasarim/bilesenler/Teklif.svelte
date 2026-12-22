@@ -3,6 +3,7 @@
   // FTC dersleri: fiyat ve yenilenme düğmenin hemen yanında, iptal tek dokunuşla mağaza ayarlarında.
   import { t } from "../../dil/dil";
   import { onMount } from "svelte";
+  import { sigdir } from "../sigdir";
   import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
   import { durum, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
@@ -92,7 +93,7 @@
     <button class="dugme ikincil tekrar" onclick={yukle}>{t("Try again")}</button>
   {:else}
     {#if ikiDonem}
-      <div class="donem" role="radiogroup" aria-label={t("Billing period")}>
+      <div class="donem" role="radiogroup" aria-label={t("Billing period")} {@attach sigdir("span")}>
         {#each [false, true] as yillik (yillik)}
           <label class={{ sec: yillikGoster === yillik }}>
             <input type="radio" name={`${grup}-donem`} checked={yillikGoster === yillik} onchange={() => donemSec(yillik)} />
@@ -452,7 +453,7 @@ p.yasal {
   }
 }
 
-@container (max-width: 17.5rem) {
+@container (max-width: 18rem) {
   .plan {
     grid-template-columns: 1.375rem minmax(0, 1fr);
     grid-template-areas: "yuv ad" ". fiyat" ". ayrinti";

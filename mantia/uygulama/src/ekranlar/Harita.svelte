@@ -237,18 +237,20 @@
       {:else if bolum === "vedik"}
         {const v = $derived(k.vedik)}
         <p class="tanitim">{t("Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.", Math.round(v.ayanamsa))}</p>
-        <div class="kutular" {@attach sigdir("b", ".ust-yazi")}>
-          <div class="yuzey kutu vurgulu">
-            <span class="ust-yazi">{t("Moon sign (Rashi)")}</span>
-            <b><span class="isaret">{ISARET_SEMBOL[v.ay.isaret]}</span> {isaretAdi(v.ay.isaret)}</b>
-          </div>
-          <div class="yuzey kutu">
-            <span class="ust-yazi">{t("Ascendant (Lagna)")}</span>
-            {#if v.lagna}<b><span class="isaret">{ISARET_SEMBOL[v.lagna.isaret]}</span> {isaretAdi(v.lagna.isaret)}</b>{:else}<b class="soluk-yazi">?</b>{/if}
-          </div>
-          <div class="yuzey kutu">
-            <span class="ust-yazi">{t("Sun")}</span>
-            <b><span class="isaret">{ISARET_SEMBOL[v.gunes.isaret]}</span> {isaretAdi(v.gunes.isaret)}</b>
+        <div class="kutular-kap">
+          <div class="kutular" {@attach sigdir("b", ".ust-yazi")}>
+            <div class="yuzey kutu vurgulu">
+              <span class="ust-yazi">{t("Moon sign (Rashi)")}</span>
+              <b><span class="isaret">{ISARET_SEMBOL[v.ay.isaret]}</span> {isaretAdi(v.ay.isaret)}</b>
+            </div>
+            <div class="yuzey kutu">
+              <span class="ust-yazi">{t("Ascendant (Lagna)")}</span>
+              {#if v.lagna}<b><span class="isaret">{ISARET_SEMBOL[v.lagna.isaret]}</span> {isaretAdi(v.lagna.isaret)}</b>{:else}<b class="soluk-yazi">?</b>{/if}
+            </div>
+            <div class="yuzey kutu">
+              <span class="ust-yazi">{t("Sun")}</span>
+              <b><span class="isaret">{ISARET_SEMBOL[v.gunes.isaret]}</span> {isaretAdi(v.gunes.isaret)}</b>
+            </div>
           </div>
         </div>
 
@@ -296,7 +298,7 @@
 
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Four Pillars (BaZi)")}</h2></div>
-          <div class="sutunlar">
+          <div class="sutunlar" {@attach sigdir(".sutun-ad", "small")}>
             {#each sutunlar as s (s.ad)}
               <div class={["yuzey", "sutun", { usta: s.usta }]}>
                 <span class="sutun-ad">{s.ad}</span>
@@ -656,8 +658,9 @@
   text-wrap: pretty;
 }
 
-.kutular {
+.kutular-kap {
   margin-top: 1rem;
+  container-type: inline-size;
 }
 
 .vurgulu,
@@ -837,6 +840,30 @@
 
   .sutunlar {
     gap: 0.3125rem;
+  }
+}
+
+/* Dar ekranda ve büyük yazıda Vedik kutular alt alta: etiket solda, işaret ve burç adı sağda. */
+@container (max-width: 18.5rem) {
+  .kutular {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kutu {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .kutu b {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .kutu b .isaret {
+    margin-bottom: 0;
   }
 }
 </style>

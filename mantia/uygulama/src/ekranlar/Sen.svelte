@@ -14,6 +14,7 @@
   import { rehberBul } from "../okuma/rehberler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
+  import { sigdir } from "../tasarim/sigdir";
 
   const k = $derived(benimHaritam());
   const uclu = $derived(k ? buyukUclu(k) : null);
@@ -66,7 +67,7 @@
 
     <button class="profil yuzey" onclick={() => git("kurulum")}>
       {#if uclu}
-        <span class="uclu">
+        <span class="uclu" {@attach sigdir("small")}>
           <span><span class="isaret">{ISARET_SEMBOL[uclu.gunes]}</span><small>{isaretAdi(uclu.gunes)}</small></span>
           <span><span class="isaret">{ISARET_SEMBOL[uclu.ay]}</span><small>{isaretAdi(uclu.ay)}</small></span>
           <span><span class="isaret">{uclu.yukselen ? ISARET_SEMBOL[uclu.yukselen] : "?"}</span><small>{uclu.yukselen ? isaretAdi(uclu.yukselen) : t("Rising")}</small></span>
@@ -182,7 +183,7 @@
 
     <section class="bolum">
       <h2 class="grup-baslik">{t("Help and legal")}</h2>
-      <div class="grup">
+      <div class="grup" {@attach sigdir(".dolgu")}>
         <button class="satir ic" onclick={() => panelAc("bildir")}><span class="glif" aria-hidden="true"><Simge ad="bayrak" boyut={16} /></span><span class="dolgu">{t("Report a problem")}</span><Simge ad="sag" boyut={18} /></button>
         <button class="satir ic" onclick={() => disAc(yasalAdres("destek", dil()))}><span class="glif" aria-hidden="true"><Simge ad="sohbet" boyut={16} /></span><span class="dolgu">{t("Help and contact")}</span><Simge ad="disari" boyut={17} /></button>
         <button class="satir ic" onclick={() => disAc(yasalAdres("kosullar", dil()))}><span class="glif" aria-hidden="true"><Simge ad="defter" boyut={16} /></span><span class="dolgu">{t("Terms of use")}</span><Simge ad="disari" boyut={17} /></button>
@@ -258,7 +259,7 @@
 }
 
 .uclu small {
-  max-width: 100%;
+  width: 100%;
   color: var(--gok-ikincil);
   font-size: 0.875rem;
   font-weight: 590;

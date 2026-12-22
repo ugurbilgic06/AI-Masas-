@@ -135,7 +135,7 @@
 <div class="ekran">
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={geriDon}><Simge ad="geri" /></button>
-    <span class="ust-baslik">{secili ? secili.ad : t("Compatibility")}</span>
+    <span class="ust-baslik" {@attach sigdir()}>{secili ? secili.ad : t("Compatibility")}</span>
     {#if secili}
       <button class="ikon-dugme" aria-label={t("Edit")} onclick={() => git("kisi")}><Simge ad="kalem" /></button>
     {:else}

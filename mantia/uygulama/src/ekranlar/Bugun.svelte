@@ -141,7 +141,7 @@
         <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} />
         <div>
           <p class="ust-yazi">{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</p>
-          <h2>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
+          <h2 {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
         </div>
       </div>
       <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
@@ -157,7 +157,7 @@
 
     <section class="bolum">
       <div class="bolum-baslik">
-        <h2>{yorum?.kisisel ? t("Your reading") : t("{0} today", isaretAdi(isaret))}</h2>
+        <h2 {@attach sigdir()}>{yorum?.kisisel ? t("Your reading") : t("{0} today", isaretAdi(isaret))}</h2>
         {#if yorum?.kisisel}<span class="cip altin">{t("Personal")}</span>{/if}
       </div>
 

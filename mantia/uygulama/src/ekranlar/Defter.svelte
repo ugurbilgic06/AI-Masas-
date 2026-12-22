@@ -78,7 +78,7 @@
     {/if}
 
     {#if tum.length}
-      <div class="segment suzgec" role="radiogroup" aria-label={t("Show")}>
+      <div class="segment suzgec" role="radiogroup" aria-label={t("Show")} {@attach sigdir("button")}>
         <button role="radio" aria-checked={suzgec === "hepsi"} class={{ sec: suzgec === "hepsi" }} onclick={() => (suzgec = "hepsi")}>{t("All")}</button>
         <button role="radio" aria-checked={suzgec === "okuma"} class={{ sec: suzgec === "okuma" }} onclick={() => (suzgec = "okuma")}>{t("Readings")}</button>
         <button role="radio" aria-checked={suzgec === "not"} class={{ sec: suzgec === "not" }} onclick={() => (suzgec = "not")}>{t("Notes")}</button>

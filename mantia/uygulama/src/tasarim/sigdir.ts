@@ -5,10 +5,13 @@ export function sigdir(...seciciler: string[]) {
   return (kap: HTMLElement) => {
     let en = -1;
 
-    /** Yazıya kalan en. clientWidth tam sayıya yuvarlanır, yarım nokta pay bırakılır. */
+    /** Yazıya kalan en; satır içi öğede (düz `b`) onu taşıyan kutununki. clientWidth tam sayıya yuvarlanır, yarım
+     *  nokta pay bırakılır. */
     const yer = (e: HTMLElement) => {
-      const s = getComputedStyle(e);
-      return e.clientWidth - 0.5 - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      let kutu = e;
+      while (kutu !== kap && getComputedStyle(kutu).display === "inline") kutu = kutu.parentElement!;
+      const s = getComputedStyle(kutu);
+      return kutu.clientWidth - 0.5 - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
     };
 
     /** Öğedeki en geniş sözcük; tek satıra yazılan yerde satırın tamamı. */
@@ -35,15 +38,22 @@ export function sigdir(...seciciler: string[]) {
         for (const e of esler) e.style.fontSize = "";
         // Yer, sözcükler bölünebilirken ölçülür: bölünmeyen sözcük ızgara sütununu ve tablo hücresini kendisi genişletir.
         const yerler = esler.map(yer);
+        const boylar = esler.map((e) => parseFloat(getComputedStyle(e).fontSize));
         for (const e of esler) {
           e.style.overflowWrap = "normal";
           e.style.hyphens = "manual";
         }
-        const o = Math.max(0, ...esler.map((e, i) => (yerler[i] > 0 ? sozcuk(e) / yerler[i] : 0)));
+        // Başlık yazısının harfleri küçük boyda genişler (optik boy): sığana dek en çok üç kez ölçülür.
+        let oran = 1;
+        for (let n = 0; n < 3 && oran > 0.67; n++) {
+          const o = Math.max(0, ...esler.map((e, i) => (yerler[i] > 0 ? sozcuk(e) / yerler[i] : 0)));
+          if (o <= 1) break;
+          oran = Math.max(0.67, (oran * 0.985) / o);
+          for (const [i, e] of esler.entries()) e.style.fontSize = `${(boylar[i] * oran).toFixed(2)}px`;
+        }
         for (const e of esler) {
           e.style.overflowWrap = "";
           e.style.hyphens = "";
-          if (o > 1) e.style.fontSize = `${(parseFloat(getComputedStyle(e).fontSize) * Math.max(0.67, 0.985 / o)).toFixed(2)}px`;
         }
       }
     };

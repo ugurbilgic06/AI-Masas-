@@ -128,6 +128,12 @@
   font-weight: 730;
 }
 
+@media (max-width: 340px) {
+  .sekme {
+    padding-inline: 0;
+  }
+}
+
 .sekme:not(:disabled):active {
   transform: scale(0.95);
   opacity: 1;

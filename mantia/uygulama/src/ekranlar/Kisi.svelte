@@ -65,7 +65,7 @@
 <div class="ekran">
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={geri}><Simge ad="geri" /></button>
-    <span class="ust-baslik">{eski ? t("Edit {0}", eski.ad) : t("Add someone")}</span>
+    <span class="ust-baslik" {@attach sigdir()}>{eski ? t("Edit {0}", eski.ad) : t("Add someone")}</span>
     <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
