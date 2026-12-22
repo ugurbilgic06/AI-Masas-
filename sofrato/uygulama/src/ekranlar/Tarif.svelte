@@ -155,7 +155,7 @@
         {#if dersNo}
           <p class="ders-etiketi mono">{t("Şef okulu · Ders {0}", String(dersNo).padStart(2, "0"))}</p>
         {/if}
-        <h1 class="h1">{p.baslik}</h1>
+        <h1 class="h1 uzun-ad">{p.baslik}</h1>
         {#if p.alt}
           <p>{p.alt}</p>
         {/if}

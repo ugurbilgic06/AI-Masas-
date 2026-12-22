@@ -75,7 +75,7 @@
 
   .menu-icerik {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
     width: 100%;
     max-width: 560px;
     height: 100%;

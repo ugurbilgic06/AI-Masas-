@@ -78,12 +78,28 @@
   let dakika = $derived.by(() => {
     const kalan = durum.kalan_sn;
     if (kalan === null) return null;
-    if (kalan < 15 && !abone) return t("Deneme bitti");
     const dk = kalan < 15 ? 0 : Math.ceil(kalan / 60);
+    const kisa = t("{0} dk", dk);
+    if (kalan < 15 && !abone) return { uzun: t("Deneme bitti"), kisa };
     // Satın alınmış ek dakika varsa süre ne yalnız bu ayın ne de denemenin.
-    if ((durum.paket_sn ?? 0) > 0) return t("{0} dk", dk);
-    return abone ? t("{0} dk bu ay", dk) : t("{0} dk deneme", dk);
+    if ((durum.paket_sn ?? 0) > 0) return { uzun: kisa, kisa };
+    return { uzun: abone ? t("{0} dk bu ay", dk) : t("{0} dk deneme", dk), kisa };
   });
+
+  // Uzun yazı başlığa sığmıyorsa düğmede yalnız dakika yazar ("45 min"); tam yazı erişilebilir adda kalır.
+  let sureKisa = $state(false);
+  function sureSigdir(el: HTMLElement) {
+    const cubuk = el.closest("header")!;
+    const [marka, hesap, yazi, olcu] = [".marka", ".hesap", ".sure", ".sure-olcusu"].map((x) => cubuk.querySelector<HTMLElement>(x)!);
+    const izle = new ResizeObserver(() => {
+      const b = getComputedStyle(cubuk);
+      const bosluk = [b.paddingLeft, b.paddingRight, b.columnGap].reduce((a, x) => a + (parseFloat(x) || 0), 0);
+      const kalan = cubuk.clientWidth - bosluk - marka.offsetWidth - hesap.offsetWidth;
+      sureKisa = olcu.offsetWidth - yazi.offsetWidth > kalan;
+    });
+    for (const x of [cubuk, marka, olcu]) izle.observe(x);
+    return () => izle.disconnect();
+  }
 
   let devam = $derived.by(() => {
     const p = tarifBul(kayit.son_tarif);
@@ -182,7 +198,7 @@
             {#if okul}
               <span class="ders-no mono"> {t("Ders {0}", String(dersSirasi(p.id) || i + 1).padStart(2, "0"))} </span>
             {/if}
-            <span class="kart-isim">{p.baslik}</span>
+            <span class="kart-isim uzun-ad">{p.baslik}</span>
             {#if bilgi(p)}
               <span class="kart-bilgi mono">
                 {#if p.sure_dk}
@@ -213,10 +229,13 @@
       {#if dakika !== null}
         <button
           class={["dakika", { bitti: (durum.kalan_sn ?? 0) < 15 }]}
+          aria-label={dakika.uzun}
+          {@attach sureSigdir}
           onclick={dakikaAc}
         >
           <Simge ad="saat" boyut={16} kalinlik={2} />
-          <span class="mono">{dakika}</span>
+          <span class="mono sure">{sureKisa ? dakika.kisa : dakika.uzun}</span>
+          <span class="mono sure-olcusu" aria-hidden="true">{dakika.uzun}</span>
         </button>
       {/if}
     </div>
@@ -390,7 +409,7 @@
                 <span class="kategori-resim" style:--tarif={k.kapak?.renk || "var(--vurgu)"}>
                   {#if k.kapak}<TarifGorsel tarif={k.kapak} />{/if}
                 </span>
-                <span class="kategori-ad">{k.raf.ad}</span>
+                <span class="kategori-ad uzun-ad">{k.raf.ad}</span>
                 <span class="kategori-sayi">{t("{0} tarif", k.sayi)}</span>
               </button>
             </li>
@@ -498,6 +517,11 @@
   .dakika :global(svg),
   .dakika span {
     position: relative;
+  }
+
+  .dakika .sure-olcusu {
+    position: absolute;
+    visibility: hidden;
   }
 
   .dakika.bitti {

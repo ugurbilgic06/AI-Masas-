@@ -350,12 +350,13 @@ async function malzemeSozluguYukle() {
 }
 
 /** ABD ölçüsünde tarif yazılarındaki °C'ler °F olur (miktarlar ekranda miktarYaz ile çevrilir). */
-function katalogHazirla(k: Katalog): Katalog {
-  if (olcuSistemi() !== "abd") return k;
+export function olcuyeUyar(p: Tarif): Tarif {
+  if (olcuSistemi() !== "abd") return p;
   const cevir = (x: unknown): unknown =>
     typeof x === "string" ? sicaklikCevir(x) : Array.isArray(x) ? x.map(cevir) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([a, v]) => [a, a === "id" ? v : cevir(v)])) : x;
-  return { ...k, tarifler: k.tarifler.map((p) => cevir(p) as Tarif) };
+  return cevir(p) as Tarif;
 }
+const katalogHazirla = (k: Katalog): Katalog => ({ ...k, tarifler: k.tarifler.map(olcuyeUyar) });
 
 async function yerelKatalog(): Promise<Katalog> {
   const d = dil();
@@ -463,7 +464,8 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
 function okunanKaydet(r: DesenSonucu, kapak: string | null): DesenOkuma {
   if (r.hak) durum.desen = r.hak;
   if (!r.ok || !r.tarif) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ? t(r.neden) : t("Tarif okunamadı. Bir daha dener misin?") };
-  const p: Tarif = { ...r.tarif, desen: true };
+  // Sunucu okuduğu tarifi hep °C ile yazar.
+  const p: Tarif = { ...olcuyeUyar(r.tarif), desen: true };
   kayit.desenler = [p, ...desenler().filter((x) => x.id !== p.id)];
   kaydet();
   if (kapak) kareYaz(p.id, kapak);

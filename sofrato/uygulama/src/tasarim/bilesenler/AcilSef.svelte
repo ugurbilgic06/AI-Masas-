@@ -34,7 +34,7 @@
 
   <div class="sorunlar">
     {#each sorunlar as sorun (sorun.id)}
-      <button type="button" class={["sorun", sorun.id === "diger" && "sorun-diger"]} onclick={() => baslat(sorun.id)}>
+      <button type="button" class={["sorun uzun-ad", sorun.id === "diger" && "sorun-diger"]} onclick={() => baslat(sorun.id)}>
         {sorun.ad}
       </button>
     {/each}

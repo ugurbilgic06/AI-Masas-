@@ -125,7 +125,7 @@
     </span>
 
     <span class="tarif-metin">
-      <span class="tarif-adi">{p.baslik}</span>
+      <span class="tarif-adi uzun-ad">{p.baslik}</span>
 
       {#if p.alt}
         <span class="tarif-alt">{p.alt}</span>
@@ -320,11 +320,11 @@
                   </span>
 
                   <span class="kategori-metin">
-                    <span class="kategori-adi">{ozet.raf.ad}</span>
+                    <span class="kategori-adi uzun-ad">{ozet.raf.ad}</span>
                     <span class="kategori-sayi mono"> {t("{0} tarif", ozet.sayi)} </span>
                   </span>
                 {:else}
-                  <span class="kategori-adi">{ozet.raf.ad}</span>
+                  <span class="kategori-adi uzun-ad">{ozet.raf.ad}</span>
                   <span class="yakinda">{t("Yakında")}</span>
                 {/if}
               </button>

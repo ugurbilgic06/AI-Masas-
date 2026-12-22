@@ -3,7 +3,7 @@
 
 import { dolapFotoOkut, dolapIste, type DolapOneri } from "./api";
 import { jpegHazirla } from "./gorsel";
-import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit, profil, profileUyar } from "./uygulama.svelte";
+import { desenKaldir, desenler, durum, git, icerik, kaydet, kayit, olcuyeUyar, profil, profileUyar } from "./uygulama.svelte";
 import { titres } from "./platform";
 import { sadelestir } from "../icerik/kesfet";
 import { eslestir, malzemeAdi, type Eslesme } from "../icerik/malzemeler";
@@ -168,7 +168,7 @@ export async function oneriyiPisir(i: number): Promise<void> {
     dolap.hata = r.neden ? t(r.neden) : t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
     return;
   }
-  const p: Tarif = { ...r.tarif, desen: true, dolap: true };
+  const p: Tarif = { ...olcuyeUyar(r.tarif), desen: true, dolap: true };
   tarifiSakla(p);
   o.tarif_id = p.id;
   kaydet();
@@ -187,7 +187,7 @@ function tarifiSakla(p: Tarif) {
 export async function sohbetTarifi(baslik: string, alt: string): Promise<{ ok: boolean; neden?: string; tarif?: Tarif }> {
   const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik, alt }, profil: profilGonder(profil()) ?? undefined, kaynak: "sor" });
   if (!r.ok || !r.tarif) return { ok: false, neden: r.neden ? t(r.neden) : t("Tarif şu an hazırlanamadı. Bir daha dener misin?") };
-  const p: Tarif = { ...r.tarif, desen: true, dolap: true };
+  const p: Tarif = { ...olcuyeUyar(r.tarif), desen: true, dolap: true };
   tarifiSakla(p);
   kaydet();
   return { ok: true, tarif: p };

@@ -23,7 +23,7 @@
       <TarifGorsel {tarif} {kare} />
     </span>
     <span class="metin">
-      <span class="ad">{tarif.baslik}</span>
+      <span class="ad uzun-ad">{tarif.baslik}</span>
       {#if bilgi}
         {@render bilgi()}
       {:else if meta}

@@ -105,4 +105,45 @@ describe("ölçü", () => {
     expect(olcuCevir(4, "adet", "abd")).toBe("4");
     expect(sicaklikCevir("Fırını 200 °C'ye ısıt; içi 74 °C olsun.")).toBe("Fırını 400 °F'ye ısıt; içi 165 °F olsun.");
   });
+
+  it("ABD ölçüsünde iki birimli yazıyı ve aralığı doğru çevirir", async () => {
+    const { sicaklikCevir } = await import("../src/icerik/olcu");
+    const beklenen: [string, string][] = [
+      ["Heat the oven to 400 °F (200 °C), or 375 °F (190 °C) if convection.", "Heat the oven to 400 °F, or 375 °F if convection."],
+      ["Bake at 425°F (220°C) for 25 minutes.", "Bake at 425°F for 25 minutes."],
+      ["Bake at 170 °C (340 °F) for 25-30 minutes.", "Bake at 340 °F for 25-30 minutes."],
+      ["Medium-rare is 52-55 °C (125-130 °F), medium is 57-60 °C (135-140 °F).", "Medium-rare is 125-130 °F, medium is 135-140 °F."],
+      ["its highest setting (480–525 °F / 250–275 °C) and", "its highest setting (480–525 °F) and"],
+      ["its highest setting (250-275 °C / 480-525 °F) and", "its highest setting (480-525 °F) and"],
+      ["250–275 °C, 20–30 min", "475–525 °F, 20–30 min"],
+      ["Keep it at 18-22 °C for 10-15 days.", "Keep it at 65-70 °F for 10-15 days."],
+      ["Yağı 170-180 °C'ye getir.", "Yağı 340-355 °F'ye getir."],
+      ["Buzdolabı 0-4 °C, dondurucu -18 °C.", "Buzdolabı 30-40 °F, dondurucu 0 °F."],
+      ["170℃のオーブンで焼きます。", "350 °Fのオーブンで焼きます。"],
+      ["steak: desired °C", "steak: desired °F"],
+      ["তাপমাত্রা অন্তত ৬৩ °C হতে হবে।", "তাপমাত্রা অন্তত ৬৩ °C হতে হবে।"],
+      ["Oda 36,5 °C olmasın.", "Oda 36,5 °C olmasın."],
+      ["C vitamini, 3 °Celsius", "C vitamini, 3 °Celsius"],
+    ];
+    for (const [yazi, sonuc] of beklenen) {
+      expect(sicaklikCevir(yazi)).toBe(sonuc);
+      // Çevrilmiş yazı yeniden çevrilince değişmez.
+      expect(sicaklikCevir(sonuc)).toBe(sonuc);
+    }
+  });
+
+  it("ABD ölçüsünde hiçbir çeviride iki birim ya da çevrilmemiş derece kalmaz", async () => {
+    const { sicaklikCevir } = await import("../src/icerik/olcu");
+    const kalan: string[] = [];
+    for (const [yol, k] of Object.entries(import.meta.glob("../../web/diller/*/tarifler.json", { eager: true, import: "default" }))) {
+      JSON.stringify(k, (ad, x) => {
+        if (typeof x === "string" && ad !== "ad_tr") {
+          const y = sicaklikCevir(x);
+          if (/\d\s?(?:°\s?C(?![a-zA-Z])|℃)|(\d+)\s?°F\s?\(\1|(?!\d)\p{Nd}\s?°F/u.test(y)) kalan.push(`${yol}: ${y}`);
+        }
+        return x;
+      });
+    }
+    expect(kalan).toEqual([]);
+  });
 });

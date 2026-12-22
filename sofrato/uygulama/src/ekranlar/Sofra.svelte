@@ -696,19 +696,22 @@
     border-block-start: 1px solid var(--cizgi);
   }
 
+  /* Taban genişlik en uzun sözcük kadardır: sayaçla yan yana sığmazsa sayaç alt satıra iner, sözcük bölünmez. */
   .ayar-basligi {
     display: inline-flex;
-    flex: 1 1 7rem;
+    flex: 1 1 auto;
     align-items: center;
     gap: 9px;
+    inline-size: min-content;
     min-inline-size: 0;
     font-size: 15px;
     font-weight: 550;
     line-height: 1.35;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .ayar-simgesi {
+    flex: none;
     color: var(--ikincil);
   }
 
@@ -1144,12 +1147,12 @@
       gap: 12px;
     }
 
-    .ayar-basligi,
-    .adimlayici {
-      flex-basis: auto;
+    .ayar-basligi {
+      inline-size: auto;
     }
 
     .adimlayici {
+      flex-basis: auto;
       max-inline-size: none;
       margin-inline-start: 0;
     }

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.0";
+const SURUM = "0.16.1";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -192,7 +192,9 @@ async function dilKatalogu(env, dil) {
   dilOnbellek.set(dil, { t: Date.now(), v });
   return v;
 }
-function dilUygula(x, y) {
+// "Ters giderse" notları liste hâlindedir. Çevirisi yoksa ekrana Türkçesi gitmez, not o dilde görünmez; şefin
+// talimatında (sef) Türkçesi kalır.
+function dilUygula(x, y, sef = false) {
   if (!y || (y.adimlar || []).length !== (x.adimlar || []).length || (y.malzemeler || []).length !== (x.malzemeler || []).length) return x;
   const yazi = (v) => typeof v === "string" && v.trim().length > 0;
   const z = { ...x };
@@ -208,6 +210,11 @@ function dilUygula(x, y) {
     const b = y.adimlar[i] || {};
     const yeni = { ...a };
     for (const k of ADIM_METIN) if (yazi(a[k]) && yazi(b[k])) yeni[k] = b[k];
+    if (a.kurtarma?.length) {
+      const c = b.kurtarma;
+      if (Array.isArray(c) && c.length === a.kurtarma.length && c.every((v, j) => yazi(v) && v !== a.kurtarma[j])) yeni.kurtarma = c;
+      else if (!sef) delete yeni.kurtarma;
+    }
     return yeni;
   });
   return z;
@@ -567,7 +574,7 @@ async function sofraTarifi(env, liste, o) {
   for (const x of o.sofra) {
     if (yemekler.has(x.tarif)) continue;
     const p = liste.find((q) => q.id === x.tarif);
-    if (p && p.id !== "serbest" && p.adimlar?.length) yemekler.set(x.tarif, k ? dilUygula(p, k.tarifler.get(p.id)) : p);
+    if (p && p.id !== "serbest" && p.adimlar?.length) yemekler.set(x.tarif, k ? dilUygula(p, k.tarifler.get(p.id), true) : p);
   }
   const plan = o.sofra.filter((x) => yemekler.get(x.tarif)?.adimlar[x.adim]);
   if (new Set(plan.map((x) => x.tarif)).size < 2) return null;
@@ -2938,7 +2945,7 @@ export class Oturum extends DurableObject {
     else if (o.tarif === SOFRA) tarif = (await sofraTarifi(env, liste, o)) || liste.find((p) => p.id === "serbest") || liste[0];
     else tarif = liste.find((p) => p.id === o.tarif) || liste.find((p) => p.id === "serbest") || liste[0];
     // Kullanıcının dilinde tarif: şef çevrilmiş adımları ve malzemeleri okur (çevirisi yoksa Türkçe tarif kalır).
-    if (!tarif.desen && !tarif.sor && !tarif.acil && !tarif.sofra && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id));
+    if (!tarif.desen && !tarif.sor && !tarif.acil && !tarif.sofra && o.dil !== "tr") tarif = dilUygula(tarif, (await dilKatalogu(env, o.dil).catch(() => null))?.tarifler.get(tarif.id), true);
     o.adim = Math.min(o.adim, Math.max(0, tarif.adimlar.length - 1));
 
     // İstemci kapanırsa her şeyi kapat.
@@ -3766,7 +3773,7 @@ const DILLER = {
 const CEVIRI_MODEL = "google/gemini-3.8-flash";
 const CEVIRI_ORTAK =
   "Register: the warm, concise voice of a popular consumer cooking app in that language (informal 'you' where natural: German du, French tu, Spanish tú, Dutch je; Japanese polite です/ます; Korean 해요체). " +
-  "Return ONLY one JSON object. Never add, drop or merge information. Keep numbers, times, temperatures, placeholders like {0} and line breaks exactly.";
+  "Return ONLY one JSON object. Translate every text: never return a sentence in Turkish. Never add, drop or merge information. Keep numbers, times, temperatures, placeholders like {0} and line breaks exactly.";
 const CEVIRI_TALIMAT = {
   tarif: (dil) =>
     `You are a professional culinary translator localizing the Turkish cooking app Sofrato into ${dil}. ` +
@@ -3780,8 +3787,8 @@ const CEVIRI_TALIMAT = {
     'Output: {"<Turkish source exactly as given>": <translation>} for every item. Keep UI strings about as short as the source; keep capitalization style (sentence case). ' +
     "If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
     '(English {"one":"{0} recipe","other":"{0} recipes"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
-    "Glossary: Sofrato stays Sofrato; plan names Şef = Chef, Baş Şef = Head Chef; levels Çırak / Kalfa / Usta = beginner / intermediate / master level cook titles (Apprentice / Cook / Master in English); " +
-    "'şef' in sentences is the live AI chef the user talks to. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = dessert spoon, çay kaşığı = teaspoon, " +
+    "Glossary: Sofrato stays Sofrato; plan names Şef = Chef, Baş Şef = Head Chef; levels Çırak / Kalfa / Usta = beginner / intermediate / master level cook titles (Apprentice / Cook / Master in English, the target language's own words elsewhere, the same ones in every string); " +
+    "'şef' in sentences is the live AI chef the user talks to: use the target language's everyday word for a chef, the same one in every string, and never leave the Turkish word 'şef' in a translation. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = dessert spoon, çay kaşığı = teaspoon, " +
     "diş = clove, dal = sprig, demet = bunch, avuç = handful, tutam = pinch, adet/tane = piece; give the short abbreviation people write in recipes when there is one (tbsp, tsp). " +
     CEVIRI_ORTAK,
   malzeme: (dil) =>
@@ -3807,7 +3814,7 @@ async function ceviriKaynak(tur) {
 const TARIF_METIN = ["baslik", "alt"];
 // Yazı listeleri: aynı uzunlukta çevrilirse alınır.
 const LISTE_METIN = ["guvenlik", "ekipman"];
-const ADIM_METIN = ["baslik", "anlatim", "kontrol", "bak", "hedef", "kurtarma"];
+const ADIM_METIN = ["baslik", "anlatim", "kontrol", "bak", "hedef"];
 // Model iç içe yapıyı sık bozuyor (malzemeleri düz yazıya çeviriyor ya da null bırakıyor); bu yüzden her metin
 // "id|alan|sıra|alt" biçiminde tek düz anahtarla gider, geri gelince yerine konur.
 const dolu = (v) => typeof v === "string" && v.trim().length > 0;
@@ -3820,17 +3827,22 @@ function tarifMetni(t) {
     if (dolu(ad)) x[`${t.id}|m|${i}|ad`] = ad;
     if (m && typeof m === "object" && dolu(m.not)) x[`${t.id}|m|${i}|not`] = m.not;
   });
-  (t.adimlar || []).forEach((a, i) => ADIM_METIN.forEach((k) => dolu(a[k]) && (x[`${t.id}|a|${i}|${k}`] = a[k])));
+  (t.adimlar || []).forEach((a, i) => {
+    for (const k of ADIM_METIN) if (dolu(a[k])) x[`${t.id}|a|${i}|${k}`] = a[k];
+    (a.kurtarma || []).forEach((v, j) => dolu(v) && (x[`${t.id}|a|${i}|kurtarma|${j}`] = v));
+  });
   return x;
 }
 // Çeviri haritasından (düz anahtarlar) tarifi kurar. Anahtarların en az %90'ı geldiyse uygular (eksik kalan
-// birkaç metin Türkçe kalır ve listelenir); daha azsa tarif bütünüyle Türkçe kalır.
+// birkaç metin Türkçe kalır ve listelenir); daha azsa tarif bütünüyle Türkçe kalır. "Ters giderse" notları orana
+// girmez: çevirisi eksik olan adımın notları dosyaya yazılmaz.
 function tarifUygula(t, c) {
   const kaynak = tarifMetni(t);
   const anahtarlar = Object.keys(kaynak);
-  const gelen = anahtarlar.filter((k) => dolu(c[k]));
+  const eksik = anahtarlar.filter((k) => !dolu(c[k]));
+  const asil = (liste) => liste.filter((k) => !k.includes("|kurtarma|")).length;
   if (!anahtarlar.length) return { tamam: true, eksik: [] };
-  if (gelen.length < anahtarlar.length * 0.9) return { tamam: false, eksik: anahtarlar };
+  if (asil(eksik) > asil(anahtarlar) * 0.1) return { tamam: false, eksik: anahtarlar };
   const al = (k, v) => (dolu(c[k]) ? c[k] : v);
   for (const k of TARIF_METIN) if (dolu(t[k])) t[k] = al(`${t.id}|${k}`, t[k]);
   for (const k of LISTE_METIN) if (Array.isArray(t[k])) t[k] = t[k].map((v, i) => al(`${t.id}|${k}|${i}`, v));
@@ -3843,21 +3855,30 @@ function tarifUygula(t, c) {
   t.adimlar = (t.adimlar || []).map((a, i) => {
     const yeni = { ...a };
     for (const k of ADIM_METIN) if (dolu(a[k])) yeni[k] = al(`${t.id}|a|${i}|${k}`, a[k]);
+    if (a.kurtarma?.length) {
+      const notlar = a.kurtarma.map((_, j) => c[`${t.id}|a|${i}|kurtarma|${j}`]);
+      if (notlar.every(dolu)) yeni.kurtarma = notlar;
+      else delete yeni.kurtarma;
+    }
     return yeni;
   });
-  return { tamam: gelen.length === anahtarlar.length, eksik: anahtarlar.filter((k) => !dolu(c[k])) };
+  return { tamam: !eksik.length, eksik };
+}
+
+function rafMetni(kaynak) {
+  const raf = {};
+  for (const r of kaynak.raflar || []) {
+    if (dolu(r.ad)) raf[`raf|${r.id}|ad`] = r.ad;
+    if (dolu(r.alt)) raf[`raf|${r.id}|alt`] = r.alt;
+  }
+  return raf;
 }
 
 function ceviriParcalari(tur, kaynak) {
   const n = CEVIRI_PARCA[tur];
   const parcalar = [];
   if (tur === "tarif") {
-    const raf = {};
-    for (const r of kaynak.raflar || []) {
-      if (dolu(r.ad)) raf[`raf|${r.id}|ad`] = r.ad;
-      if (dolu(r.alt)) raf[`raf|${r.id}|alt`] = r.alt;
-    }
-    parcalar.push({ metinler: raf });
+    parcalar.push({ metinler: rafMetni(kaynak) });
     const t = kaynak.tarifler || [];
     for (let i = 0; i < t.length; i += n) parcalar.push({ metinler: Object.assign({}, ...t.slice(i, i + n).map(tarifMetni)) });
   } else if (tur === "arayuz") {
@@ -3911,7 +3932,7 @@ async function ceviriBaslat(env, istek) {
   const istekler = [];
   for (const dil of diller) {
     let liste = parcalar;
-    if (tur === "arayuz" && !istek.hepsi) {
+    if (tur === "arayuz") {
       const r = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
       const var_ = r.ok ? await r.json().catch(() => ({})) : {};
       const eksik = (kaynak.metinler || []).filter((m) => !(m.k in var_));
@@ -4039,7 +4060,7 @@ const yanitMetni = (govde) =>
 
 // Cron: bekleyen toplu istekleri yoklar; biteni indirir, parçaları saklar, dillerin dosyalarını kurar.
 async function ceviriTakip(env) {
-  const r = await env.DB.prepare("SELECT id, tur, diller FROM ceviri_is WHERE durum NOT IN ('bitti', 'failed', 'expired', 'cancelled') ORDER BY zaman LIMIT 1").all();
+  const r = await env.DB.prepare("SELECT id, tur, diller, zaman FROM ceviri_is WHERE durum NOT IN ('bitti', 'failed', 'expired', 'cancelled') ORDER BY zaman LIMIT 1").all();
   const is = (r.results || [])[0];
   if (!is) {
     // Süren toplu istek yoksa sıradaki dil grubunu gönderir.
@@ -4084,18 +4105,26 @@ async function ceviriTakip(env) {
     imlec = sj.next_cursor || null;
     if (!imlec || !satirlar.length) break;
   }
-  const kur = await ceviriKur(env, is.tur, is.diller.split(","));
+  const kur = await ceviriKur(env, is.tur, is.diller.split(","), { bas: is.zaman });
   await env.DB.prepare("UPDATE ceviri_is SET durum = 'bitti', bitis = ?, maliyet = ?, sayac = ? WHERE id = ?")
     .bind(Date.now(), j.usage?.cost ?? null, JSON.stringify({ alinan, hatali, eksik: kur.eksik.length }), is.id).run();
   return { id: is.id, durum: "bitti", alinan, hatali, maliyet: j.usage?.cost ?? null, eksik: kur.eksik.slice(0, 40) };
 }
 
-// Saklanan parçalardan dillerin dosyalarını kurar. Eksik ya da biçimi tutmayan parça Türkçe kalır ve listelenir.
-async function ceviriKur(env, tur, diller) {
+// Model bazen parçayı bütünüyle Türkçe geri veriyor ya da "şef" sözcüğünü olduğu gibi bırakıyor: böyle yazı çevrilmemiş
+// sayılır. Azerice Türkçeyle aynı olabilir; tek sözcükler (Plan, vegan) ve marka satırı da aynı kalabilir.
+const cokKelime = (v) => (v.match(/\p{L}{2,}/gu) || []).length > 1;
+const turkceKaldi = (dil, k, v) => dil !== "az" && (/şef/i.test(v) || (v === k && !k.startsWith("Sofrato ") && cokKelime(k)));
+const CUMLE = /\|(anlatim|kontrol|bak|hedef|kurtarma\|\d+)$/;
+
+// Dillerin dosyalarını kurar: depodaki dosya esastır, saklanan parçalar yalnız onda olmayan yazıyı doldurur (elle
+// düzeltilen yazı eski parçayla geri alınmaz). Depodakinin yerine geçenler: bas'tan sonra gelen tarif parçaları (seçilip
+// yeniden çevrilen tarifler) ve ustun (elle yinelenen istek). Eksik ya da biçimi tutmayan yazı Türkçe kalır ve listelenir.
+async function ceviriKur(env, tur, diller, { bas = Infinity, ustun = {} } = {}) {
   const kaynak = await ceviriKaynak(tur);
   const eksik = [];
   for (const dil of diller) {
-    const r = await env.DB.prepare("SELECT anahtar, veri FROM ceviri_parca WHERE anahtar LIKE ? ORDER BY zaman").bind(`${tur}|${dil}|%`).all();
+    const r = await env.DB.prepare("SELECT anahtar, veri, zaman FROM ceviri_parca WHERE anahtar LIKE ? ORDER BY zaman").bind(`${tur}|${dil}|%`).all();
     const parca = new Map((r.results || []).map((x) => [Number(x.anahtar.split("|")[2]), JSON.parse(x.veri)]));
     let yol;
     let veri;
@@ -4103,7 +4132,17 @@ async function ceviriKur(env, tur, diller) {
       const k = JSON.parse(JSON.stringify(kaynak));
       // Eski biçimdeki (iç içe) parçalar yok sayılır: yalnız "a|b" biçimli anahtarlardaki yazılar alınır.
       const c = {};
-      for (const p of parca.values()) for (const [a, v] of Object.entries(p || {})) if (a.includes("|") && dolu(v)) c[a] = v;
+      const asil = Object.assign(rafMetni(k), ...k.tarifler.map(tarifMetni));
+      const al = (o) => { for (const [a, v] of Object.entries(o || {})) if (a.includes("|") && dolu(v) && !(dil !== "az" && v === asil[a] && CUMLE.test(a) && cokKelime(v))) c[a] = v; };
+      const o = await fetch(`${KAYNAK}/web/diller/${dil}/tarifler.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
+      const depo = o.ok ? await o.json().catch(() => ({})) : {};
+      // Depoda hiç çevrilmemiş tarif bütünüyle Türkçe durur: öylesi parçaların çevirdiğini geri almaz.
+      const cevrili = (m) => Object.entries(m).some(([a, v]) => (CUMLE.test(a) || a.startsWith("raf|")) && v !== asil[a]);
+      const satirlar = (r.results || []).map((x) => ({ veri: JSON.parse(x.veri), yeni: x.zaman >= bas }));
+      for (const x of satirlar) if (!x.yeni) al(x.veri);
+      for (const m of [rafMetni(depo), ...(depo.tarifler || []).map(tarifMetni)]) if (cevrili(m)) al(m);
+      for (const x of satirlar) if (x.yeni) al(x.veri);
+      al(ustun);
       k.raflar = (k.raflar || []).map((x) => ({ ...x, ad: dolu(c[`raf|${x.id}|ad`]) ? c[`raf|${x.id}|ad`] : x.ad, alt: dolu(c[`raf|${x.id}|alt`]) ? c[`raf|${x.id}|alt`] : x.alt }));
       if ((kaynak.raflar || []).some((x) => dolu(x.ad) && !dolu(c[`raf|${x.id}|ad`]))) eksik.push(`${dil}|raflar`);
       k.tarifler.forEach((t) => {
@@ -4117,9 +4156,11 @@ async function ceviriKur(env, tur, diller) {
       const o = await fetch(`${KAYNAK}/uygulama/src/diller/${dil}.json`, { cf: { cacheTtl: 30, cacheEverything: true } });
       const sozluk = o.ok ? await o.json().catch(() => ({})) : {};
       const kume = new Set((kaynak.metinler || []).map((m) => m.k));
-      for (const p of [...parca.keys()].sort((a, b) => a - b))
-        for (const [k, v] of Object.entries(parca.get(p) || {}))
-          if (kume.has(k) && (typeof v === "string" ? v.trim() : v && typeof v === "object" && typeof v.other === "string")) sozluk[k] = v;
+      const uygun = (k, v) => (typeof v === "string" ? v.trim() && !turkceKaldi(dil, k, v) : v && typeof v === "object" && typeof v.other === "string" && !Object.values(v).some((x) => turkceKaldi(dil, k, x)));
+      const yeni = {};
+      for (const p of parca.values()) for (const [k, v] of Object.entries(p || {})) if (kume.has(k) && !(k in sozluk) && uygun(k, v)) yeni[k] = v;
+      for (const [k, v] of Object.entries(ustun)) if (kume.has(k) && uygun(k, v)) yeni[k] = v;
+      Object.assign(sozluk, yeni);
       for (const m of kaynak.metinler || []) if (!(m.k in sozluk)) eksik.push(`${dil}|${m.k.slice(0, 40)}`);
       yol = `uygulama/src/diller/${dil}.json`;
       veri = Object.fromEntries(Object.entries(sozluk).filter(([k]) => kume.has(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -4181,7 +4222,7 @@ async function ceviriTekrar(env, istek) {
     } catch {}
     await env.DB.prepare("INSERT OR REPLACE INTO ceviri_parca (anahtar, veri, zaman) VALUES (?, ?, ?)").bind(anahtarAdi, JSON.stringify({ ...onceki, ...icerik }), Date.now()).run();
   }
-  const kur = await ceviriKur(env, tur, [dil]);
+  const kur = await ceviriKur(env, tur, [dil], { ustun: Object.assign({}, ...gelen.values()) });
   return { ok: true, tur, dil, sonuc, eksik: kur.eksik.slice(0, 40) };
 }
 

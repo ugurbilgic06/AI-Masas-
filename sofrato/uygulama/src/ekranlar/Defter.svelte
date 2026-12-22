@@ -94,7 +94,7 @@
                 <button class="kayit" onclick={() => kayitAc(k.id)}>
                   <span class="foto"><DefterFoto kayit={k} /></span>
                   <span class="metin">
-                    <span class="ad">{k.baslik}</span>
+                    <span class="ad uzun-ad">{k.baslik}</span>
                     <span class="meta">
                       {gunBicim.format(new Date(k.zaman))}{#if k.dk} · {t("şefle {0} dk", k.dk)}{/if}
                       {#if k.puan}
@@ -182,19 +182,23 @@
     line-height: 1.4;
   }
 
+  /* Dört eşit kutu; uzun sözcük kendi kutusunu genişletir, dördü yan yana sığmazsa ikinci satıra iner. */
   .sayilar {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
     margin-top: 8px;
   }
 
   .sayilar div {
     display: flex;
+    flex: 1 1 20%;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     gap: 2px;
-    padding: 10px 8px;
+    min-width: min-content;
+    padding: 10px 6px;
     border-radius: 14px;
     background: var(--beyaz);
     text-align: center;
@@ -205,7 +209,7 @@
     font-size: 12px;
     font-weight: 620;
     line-height: 1.25;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .sayilar dd {

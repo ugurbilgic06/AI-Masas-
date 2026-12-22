@@ -436,6 +436,15 @@ hr {
   line-height: 1.4;
 }
 
+/* Tarif, kategori ve sorun adları. Bileşik sözcüklü dillerde satıra sığmayan uzun ad ortasından değil heceden bölünür. */
+.uzun-ad:is(:lang(de), :lang(nl), :lang(da), :lang(sv), :lang(nb), :lang(fi), :lang(hu)) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+  hyphenate-limit-chars: 13 5 5;
+}
+
 .segment {
   display: inline-grid;
   flex: none;

@@ -128,12 +128,13 @@ App Privacy'nin tek kaynağı `app-gizlilik.json`: App Store Connect'teki yanıt
 | Photos or Videos | Photos and videos: Photos | App functionality | Canlı pişirmede kamera kareleri; tarif, yemek ve dolap fotoğrafları |
 | Other User Content | App activity: Other user-generated content | App functionality, Personalization | Dolap malzemeleri, mutfak profili, şefin notları, okunan tarif, bildirim notu |
 | Purchase History | Financial info: Purchase history | App functionality, Analytics | Abonelik ve ek dakika (RevenueCat) |
+| Coarse Location | Location: Approximate location | App functionality, Analytics | Yalnız ülke: RevenueCat, uygulama ona doğrudan bağlandığı için IP adresinden belirler; konum izni istenmez |
 | Device ID | Device or other IDs | App functionality, Analytics | Uygulamanın ürettiği rastgele kimlik |
 | Product Interaction | App activity: App interactions | App functionality, Analytics | Pişirme kayıtları; kimliksiz günlük açılış sayacı |
 
-- App Store: altısı da "linked to the user", hiçbiri izleme için değil.
+- App Store: yedisi de "linked to the user", hiçbiri izleme için değil.
 - Play'de iki türe bir amaç daha eklenir: "Device or other IDs" ve "Purchase history" için "Fraud prevention, security, and compliance" (ücretsiz sürenin yeniden başlamaması; satın alma kayıtlarının vergi ve tüketici mevzuatı için saklanması). Apple bunu App Functionality içinde sayar.
-- Play: altısı "collected"; "shared" değil (Google, OpenRouter ve RevenueCat adımıza işleyen hizmet sağlayıcı). Ses ve fotoğraf "processed ephemerally" işaretlenmez: Google 55 güne kadar tutabilir. Ses, fotoğraf, satın alma ve kullanıcı içeriği isteğe bağlı (kullanıcı şefi çağırmazsa gitmez); cihaz kimliği ve uygulama etkileşimi zorunlu.
+- Play: yedisi "collected"; "shared" değil (Google, OpenRouter ve RevenueCat adımıza işleyen hizmet sağlayıcı). Ses ve fotoğraf "processed ephemerally" işaretlenmez: Google 55 güne kadar tutabilir. Ses, fotoğraf ve kullanıcı içeriği isteğe bağlı (kullanıcı şefi çağırmazsa gitmez); cihaz kimliği, uygulama etkileşimi, satın alma geçmişi ve yaklaşık konum zorunlu (son ikisini RevenueCat bütün müşterilerinden ister, kapatılamaz: revenuecat.com/docs, Google Play Data Safety ve Apple App Privacy sayfaları).
 - Aktarımda şifreleme: evet. Silme: uygulamada Account > Delete my data ve https://sofrato.vardan.systems/support sayfasındaki e-posta yolu.
 - "Saklanmıyor" denmez: Sofrato saklamaz, Google kötüye kullanım denetimi için 55 güne kadar tutabilir.
 
@@ -151,7 +152,7 @@ EN:
 
 1. Mirac RevenueCat'e App Store .p8 anahtarını ve Play hizmet hesabı JSON'unu yükler; denetim validate-app-credentials ile.
 2. Yasal sayfaların satış metni (yenileme, iptal, ek dakika, RevenueCat) Mirac'ın onayıyla yayınlanır.
-3. Sunucu 0.16.0 yayınlanır: inceleme süresi (cihaz başına 60 dk) ve RevenueCat genel anahtarları. İnceleme notundaki "60 while the app is in review" ancak bundan sonra doğrudur; o güne kadar gönderilmez.
+3. Sunucu 0.16.1 yayınlanır: inceleme süresi (cihaz başına 60 dk) ve RevenueCat genel anahtarları. İnceleme notundaki "60 while the app is in review" ancak bundan sonra doğrudur; o güne kadar gönderilmez.
 4. Test ayarları geri alınır: ucretsiz_sn 600, ip_gunluk_sn 2400, desen_deneme 3, desen_cihaz_gunluk 10, desen_ag_gunluk 6.
 5. Canlı şefin OpenRouter anahtarının 50 $ toplam sınırı yükseltilir.
 6. App Privacy yayını, beş ürünün sürüm sayfasında seçilmesi, incelemeye gönderim. Google Play'de yönetilen yayın ilk yayından önce açılamaz: doğrudan üretim gönderimi, Google onaylayınca kendiliğinden yayına girer; seçenek önce kapalı test.

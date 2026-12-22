@@ -147,7 +147,7 @@
     {const p = $derived(sonuc.tarif)}
     <section class="bas">
       <span class="etiket">{t("Okundu · {0} adım", p.adimlar.length)}{#if p.seviye}{" · "}{t(p.seviye)}{/if}</span>
-      <h1 class="h1">{p.baslik}</h1>
+      <h1 class="h1 uzun-ad">{p.baslik}</h1>
       {#if p.alt}<p>{p.alt}</p>{/if}
     </section>
 

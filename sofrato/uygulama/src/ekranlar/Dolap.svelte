@@ -524,7 +524,7 @@
                   </span>
 
                   <span class="tarif-metin">
-                    <span class="tarif-adi">{e.tarif.baslik}</span>
+                    <span class="tarif-adi uzun-ad">{e.tarif.baslik}</span>
 
                     {@render tarifBilgisi(e.tarif.sure_dk, e.tarif.seviye)}
 
@@ -693,7 +693,7 @@
                   </span>
 
                   <span class="tarif-metin">
-                    <span class="tarif-adi">{p.baslik}</span>
+                    <span class="tarif-adi uzun-ad">{p.baslik}</span>
                     {@render tarifBilgisi(p.sure_dk, p.seviye)}
                   </span>
                 </button>

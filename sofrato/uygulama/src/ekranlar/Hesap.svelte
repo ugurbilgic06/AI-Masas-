@@ -188,7 +188,7 @@
   <section class="bolum">
     <h3 class="h3 baslik">{t("Dil ve görünüm")}</h3>
     <div class="grup">
-      <label class="satir dil-satiri">
+      <label class="satir secimli dil-satiri">
         <span class="dolgu">{t("Uygulama dili")} <small>{t("Şef de bu dilde konuşur.")}</small></span>
         <span class="secici">
           <select value={dil()} aria-label={t("Uygulama dili")} onchange={(e) => dilDegistir(e.currentTarget.value)}>
@@ -213,7 +213,7 @@
         <span class={["anahtar", { acik: hareketAyari() }]} aria-hidden="true"><i></i></span>
       </button>
       {#if !turkceMi()}
-        <div class="satir">
+        <div class="satir secimli">
           <span class="dolgu">{t("Ölçüler")} <small>{olcuSistemi() === "abd" ? t("Bardak (cup), ons ve °F") : t("Gram, mililitre ve °C")}</small></span>
           <span class="segment" role="radiogroup" aria-label={t("Ölçüler")}>
             <button role="radio" aria-checked={olcuSistemi() === "metrik"} class={{ sec: olcuSistemi() === "metrik" }} onclick={() => olcuDegistir("metrik")}>{t("Metrik")}</button>
@@ -232,7 +232,7 @@
         <span class="dolgu">{t("Şefin")} <small>{sef.ad} · {sef.unvan()}</small></span>
         <Simge ad="sag" boyut={18} />
       </button>
-      <div class="satir kamera">
+      <div class="satir secimli kamera">
         <span class="dolgu">{t("Başlangıç kamerası")}</span>
         <span class="segment" role="radiogroup" aria-label={t("Başlangıç kamerası")}>
           <button
@@ -666,6 +666,22 @@
     font-weight: 720;
   }
 
+  /* Etiketin en uzun sözcüğü seçiciyle yan yana sığmıyorsa seçici alt satıra iner; sözcük ortasından bölünmez. */
+  .satir.secimli {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .secimli .dolgu {
+    flex: 999 1 auto;
+    width: min-content;
+    overflow-wrap: break-word;
+  }
+
+  .secimli .segment {
+    flex: 1 0 auto;
+  }
+
   /* Mutfak profili: etiket üstte, seçimler tam genişlikte altta. */
   .satir.dikey {
     flex-direction: column;
@@ -677,13 +693,17 @@
     border-top: 1px solid var(--cizgi);
   }
 
+  /* Üç eşit sütun; uzun sözcük kendi sütununu genişletir, üçü birden sığmazsa sonuncusu alt satıra iner. */
   .segment.uclu {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 25px;
   }
 
   .segment.uclu button {
-    min-width: 0;
+    flex: 1 1 20%;
+    min-width: max-content;
+    max-width: 100%;
     padding-inline: 6px;
   }
 

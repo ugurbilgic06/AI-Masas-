@@ -129,10 +129,38 @@ export function olcuCevir(x: number, birim: string, s: "metrik" | "abd"): string
   return anahtar ? yaz(anahtar, x) : `${sayiDil(x)} ${birim}`;
 }
 
-/** Yazıdaki Celsius sıcaklıklarını Fahrenheit'a çevirir (ABD ölçüsü): fırın derecesi 25'e, iç sıcaklık 5'e yuvarlanır. */
+// Yazıdaki sıcaklıklar: "200 °C", "200°C", "200℃", aralık "52-55 °C".
+const ARALIK = "\\s?[-–—~〜～]\\s?";
+const CELSIUS = "(?:°\\s?C(?![a-zA-Z])|℃)";
+const FAHRENHEIT = "(?:°\\s?F(?![a-zA-Z])|℉)";
+const derece = (birim: string) => `\\d{1,3}(?:${ARALIK}\\d{1,3})?\\s?${birim}`;
+/** İki ölçüyle yazılmış sıcaklık: "400 °F (200 °C)", "170 °C (340 °F)", "480–525 °F / 250–275 °C". */
+const CIFT = new RegExp(
+  `(${derece(FAHRENHEIT)})\\s?(?:\\(${derece(CELSIUS)}\\)|/\\s?${derece(CELSIUS)})|${derece(CELSIUS)}\\s?(?:\\((${derece(FAHRENHEIT)})\\)|/\\s?(${derece(FAHRENHEIT)}))`,
+  "g",
+);
+const TEK = new RegExp(`(^|[^\\d.,])([-−–]?\\d{1,3})(?:(${ARALIK})(\\d{1,3}))?\\s?${CELSIUS}`, "g");
+/** Sayısız yazılan birim: "istenen °C". Başka rakamlarla yazılmış derece ("৬৩ °C") çevrilmeden °C kalır. */
+const YALIN = new RegExp(`(^|[^\\p{Nd}\\s])(\\s?)${CELSIUS}`, "gu");
+
+/**
+ * Yazıdaki Celsius sıcaklıklarını Fahrenheit'a çevirir (ABD ölçüsü): fırın derecesi 25'e, iç sıcaklık 5'e yuvarlanır.
+ * Çeviride iki ölçü birden yazılıysa yalnız Fahrenheit kalır; aralığın iki ucu da çevrilir.
+ */
 export function sicaklikCevir(yazi: string): string {
-  return yazi.replace(/(\d{2,3})\s?°\s?C\b/g, (_, c) => {
-    const f = (Number(c) * 9) / 5 + 32;
-    return `${Number(c) >= 120 ? Math.round(f / 25) * 25 : Math.round(f / 5) * 5} °F`;
-  });
+  const fahrenheit = (c: string, adim: number) => {
+    const f = (Number(c.replace(/[−–]/, "-")) * 9) / 5 + 32;
+    return Math.round(f / adim) * adim;
+  };
+  const adim = (c: string) => (Number(c) >= 120 ? 25 : 5);
+  return yazi
+    .replace(CIFT, (_, a, b, c) => a ?? b ?? c)
+    .replace(TEK, (_, on, alt, cizgi, ust) => {
+      const bas = fahrenheit(alt, adim(alt));
+      if (!ust) return `${on}${bas} °F`;
+      const son = fahrenheit(ust, adim(ust));
+      // Dar aralık 25'e yuvarlanınca tek sayıya düşüyorsa 5'e yuvarlanır ("170-180 °C" → "340-355 °F").
+      return bas < son ? `${on}${bas}${cizgi}${son} °F` : `${on}${fahrenheit(alt, 5)}${cizgi}${fahrenheit(ust, 5)} °F`;
+    })
+    .replace(YALIN, "$1$2°F");
 }
