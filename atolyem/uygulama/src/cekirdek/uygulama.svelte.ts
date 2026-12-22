@@ -425,11 +425,16 @@ export async function durumYenile(yokla = false) {
     delete kayit.ilk_acilis;
     kaydet();
   }
+  if (aboneMi() && !kayit.abone_oldu) {
+    kayit.abone_oldu = true;
+    kaydet();
+  }
 }
 
-/** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. */
+/** Mağazada etkin abonelik var ama sunucu bilmiyorsa (yenilenme bildirimi gecikti) yeniden okutur. Yalnız daha önce abone
+ *  olunmuş telefonda: hiç abone olmayanın kimliği, abonelik ekranını açmadıkça RevenueCat'e gitmez. */
 async function abonelikTazele() {
-  if (aboneMi() || !satisMumkun()) return;
+  if (aboneMi() || !kayit.abone_oldu || !satisMumkun()) return;
   if (!(await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz))) return;
   if (await magaza.magazadaEtkin()) await durumYenile(true);
 }

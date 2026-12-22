@@ -31,6 +31,8 @@ export type Kayit = {
   /** 2.0.2: bu kurulumun ilk açılışı sunucuya henüz bildirilmedi. Vardan panelindeki yeni kullanıcı sayısı için
    *  /api/durum'a ilk=1 gider (kimlik değil, yalnız evet/hayır); ilk başarılı yanıttan sonra silinir. */
   ilk_acilis?: boolean;
+  /** 2.0.3: bu telefonda en az bir kez abonelik görüldü. Açılışta RevenueCat'e yalnız bu varken bağlanılır. */
+  abone_oldu?: boolean;
 };
 
 const ANAHTAR = "atolyem";

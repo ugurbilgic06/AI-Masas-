@@ -44,7 +44,7 @@ const tarayici = await chromium.launch({
 });
 
 // Mağaza uygulaması taklidi: iOS, RevenueCat eklentisi (planlar + ek_dakika teklifi), satın alma sahte RevenueCat'e yazılır.
-async function sayfaAc(cihaz, abone) {
+async function sayfaAc(cihaz, abone, ekKayit = {}) {
   const ctx = await tarayici.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 }, locale: "tr-TR", timezoneId: "Europe/Istanbul", permissions: ["camera", "microphone"] });
   await ctx.exposeFunction("__satinAl", (urun) => {
     const rc = rcOku();
@@ -61,14 +61,14 @@ async function sayfaAc(cihaz, abone) {
     return true;
   });
   await ctx.addInitScript(
-    ({ cihaz, abone }) => {
+    ({ cihaz, abone, ekKayit }) => {
       document.addEventListener("DOMContentLoaded", () => {
         const s = document.createElement("style");
         s.textContent = ":root{--ust:47px !important;--alt:34px !important}";
         document.head.appendChild(s);
       });
       if (!localStorage.getItem("atolyem")) {
-        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 4 } }));
+        localStorage.setItem("atolyem", JSON.stringify({ cihaz, ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 4 }, ...ekKayit }));
       }
       const urun = (identifier, priceString, price, ek = {}) => ({ identifier, priceString, price, currencyCode: "TRY", ...ek });
       const paket = (identifier, packageType, product) => ({ identifier, packageType, product, presentedOfferingContext: { offeringIdentifier: "default", placementIdentifier: null, targetingContext: null } });
@@ -87,7 +87,9 @@ async function sayfaAc(cihaz, abone) {
         getPlatform: () => "ios",
         Plugins: {
           Purchases: {
-            configure: kopru(async () => {}),
+            configure: kopru(async () => {
+              window.__magazaAcilis = (window.__magazaAcilis || 0) + 1;
+            }),
             getOfferings: kopru(async () => {
               const current = {
                 availablePackages: [
@@ -112,7 +114,7 @@ async function sayfaAc(cihaz, abone) {
         },
       };
     },
-    { cihaz, abone },
+    { cihaz, abone, ekKayit },
   );
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log("  SAYFA HATASI:", e.message));
@@ -142,9 +144,13 @@ try {
     try {
       await page.goto(ADRES);
       await page.getByText("İLK DERS İÇİN").waitFor();
+      await bekle(2500);
+      const acilis = await page.evaluate(() => window.__magazaAcilis || 0);
       await sureyiBitir(page);
       await page.getByText("Deneme süren bitti.").waitFor();
       await page.getByRole("radiogroup", { name: "Abonelik planları" }).waitFor();
+      const teklifte = await page.evaluate(() => window.__magazaAcilis || 0);
+      not("RevenueCat açılışta değil, abonelik teklifi görününce başlıyor", acilis === 0 && teklifte === 1, `${acilis} → ${teklifte}`);
       const ikincil = page.getByRole("button", { name: "Ya da tek seferlik ek dakika al" });
       not("planların altında ikinci yol", await ikincil.isVisible());
       await ikincil.click();
@@ -228,7 +234,33 @@ try {
     await ctx.close();
   }
 
-  // 3) Deneme süresi bitmiş cihaz abone olur: satın alma yerel tarafa ulaşır, sunucu planı açar
+  // 3) Eski abonenin yenilenmesini sunucu duymamış: uygulama açılışta mağazaya sorar, plan kendiliğinden açılır
+  {
+    const D = uuid();
+    await ayar({ hoca_dk: "45" });
+    const rc = rcOku();
+    rc[D] = {
+      entitlements: { hoca: { expires_date: new Date(Date.now() + 29 * 86400e3).toISOString(), purchase_date: new Date(Date.now() - 86400e3).toISOString(), product_identifier: "atolyem_hoca_aylik" } },
+      subscriptions: { atolyem_hoca_aylik: { is_sandbox: true } },
+      non_subscriptions: {},
+    };
+    rcYaz(rc);
+    const d0 = await durum(D);
+    const { ctx, page } = await sayfaAc(D, true, { abone_oldu: true });
+    try {
+      await page.goto(ADRES);
+      await page.getByText("İLK DERS İÇİN").waitFor();
+      await page.getByRole("button", { name: /45 dk/ }).waitFor({ timeout: 15000 });
+      const d1 = await durum(D);
+      not("eski abonenin yenilenmesi açılışta tanınıyor", d0.plan !== "hoca" && d1.plan === "hoca", JSON.stringify({ once: d0.plan, sonra: d1.plan }));
+    } catch (e) {
+      not("eski abone akışı", false, e.message.split("\n")[0]);
+      await cek(page, "hata-4").catch(() => {});
+    }
+    await ctx.close();
+  }
+
+  // 4) Deneme süresi bitmiş cihaz abone olur: satın alma yerel tarafa ulaşır, sunucu planı açar
   {
     const C = uuid();
     await ayar({ hoca_dk: "45" });
@@ -242,6 +274,7 @@ try {
       await page.getByText(/Hoca aboneliğin etkin/).waitFor({ timeout: 45000 });
       const d1 = await durum(C);
       not("abone olunca plan açılıyor", d1.plan === "hoca" && d1.kalan_sn === 45 * 60, JSON.stringify({ plan: d1.plan, kalan: d1.kalan_sn }));
+      not("abone olunduğu telefonda not ediliyor", await page.evaluate(() => JSON.parse(localStorage.getItem("atolyem")).abone_oldu === true));
       await cek(page, "6-abone-oldu");
     } catch (e) {
       not("abone olma akışı", false, e.message.split("\n")[0]);

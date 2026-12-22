@@ -1,8 +1,10 @@
 # Atölyem 2.0.3 (iOS yapı 11) mağaza metinleri
 
-2.0.2'den (yapı 10, satın alma düzeltmesi) sonraki sürüm. İçerik: canlı ders arama, Siri ya da uygulama değişiminden sonra kendini toparlar (`48728160`, `14f444e3`); ağ değişince ya da sessizce gidince uygulama 13 saniyede anlayıp derse yeniden bağlanır, beklemeden sesle dönenin söylediği hocaya gider (sunucu 0.13.9 ile); katlanan iPhone Duo ve iPad penceresinde düğmeler sistemin kapladığı kenarların altında kalmaz, enine geniş pencerede kamera ile anlatım yan yana durur; ilmek şeması küçük ekranda tek satıra sığar; üç teknik çiziminde numara ve ok yerleri düzeltildi; ABD'de ilk açılışta İngiliz yazımı görünmez. Ad, alt başlık, anahtar sözcükler, açıklamalar ve görseller 2.0.2 ile aynı.
+2.0.2'den (yapı 10, satın alma düzeltmesi) sonraki sürüm. İçerik: canlı ders arama, Siri ya da uygulama değişiminden sonra kendini toparlar (`48728160`, `14f444e3`); ağ değişince ya da sessizce gidince uygulama 13 saniyede anlayıp derse yeniden bağlanır, beklemeden sesle dönenin söylediği hocaya gider (sunucu 0.13.9 ile); katlanan iPhone Duo ve iPad penceresinde düğmeler sistemin kapladığı kenarların altında kalmaz, enine geniş pencerede kamera ile anlatım yan yana durur; ilmek şeması küçük ekranda tek satıra sığar; üç teknik çiziminde numara ve ok yerleri düzeltildi; ABD'de ilk açılışta İngiliz yazımı görünmez; hiç abone olmamış telefon açılışta RevenueCat'e bağlanmaz (abonelik ekranı açılınca bağlanır), iOS gizlilik bildirimi (PrivacyInfo.xcprivacy) yedi veri türünün hepsini yazar. Ad, alt başlık, anahtar sözcükler, açıklamalar ve görseller 2.0.2 ile aynı.
 
 Yükleme ve gönderim Mirac'ın onayını bekliyor.
+
+App Privacy (App Store Connect) bu sürümle güncellenmeli, yayını da karta yazılır: "Coarse Location" eklenir (App Functionality, Analytics; izleme yok). RevenueCat bağlanan telefonun IP adresinden ülkeyi belirliyor ve bunu zorunlu tür olarak yazıyor (revenuecat.com/docs, Apple App Privacy). Uygulama konum izni istemez. Kardeş uygulamalar (Sofrato, Müzik Hocam) yedi türü de "linked to the user" yazdı; Atölyem'de 1.0.0'dan beri "not linked" duruyor, ikisi aynı olsun diye kartta sorulur.
 
 ## App Store, Türkçe
 
