@@ -103,6 +103,8 @@ export type OkumaBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+/** Kişi rehberi bekletip kalktıysa okuma bu kadar sonra kapanır: ekran, kamera ve mikrofon saatlerce açık kalmasın. */
+const MOLA_SON_MS = 600_000;
 /** Rehber zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
 const BEKLET_EN_GEC_MS = 15_000;
 /** Zamanlayıcı beklemesinde sesle uyandırmak için gereken net konuşma. */
@@ -284,6 +286,11 @@ export class Okuma {
   private altyaziZ = 0;
   private kuyrukZ = 0;
   private gizliZ = 0;
+  /** Saniye sayacının son işlediği an. Telefon arka plandaki uygulamayı uyutunca sayaçlar durur: çıkışın gerçek anı budur. */
+  private saniyeT = 0;
+  private cikisT = 0;
+  /** Rehberin beklemeye geçtiği an. */
+  private molaT = 0;
   private sessizUyarildi = false;
   private devamSes = 0;
   /** Bekleyen rehberi kişi geri çağırdı (bağlantı kurulana dek durur): rehber bir sözle karşılar, sessiz kalmaz. */
@@ -338,8 +345,10 @@ export class Okuma {
         .slice(0, 3)
         .map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis, sn: Math.round((z.bitis - simdi) / 1000), bekle: false }));
       this.zamanNo = Math.max(0, ...d.zaman.map((z) => z.id));
+      // Ara sırasında dolan zamanlayıcıyı (kahvenin soğuması gibi) dönen rehber bilir.
+      if (!d.ozet) this.uyandiran = d.zaman.filter((z) => z.bitis <= simdi + 3000).at(-1)?.etiket ?? null;
     }
-    this.fincanHazir = fincanMi(tur.id) && (!!b.fincanHazir || this.bolumler.length > 0);
+    this.fincanHazir = fincanMi(tur.id) && (!!b.fincanHazir || this.bolumler.length > 0 || (tur.id === "kahve" && !!this.uyandiran));
   }
 
   /** Bu okumanın rehberi. */
@@ -390,6 +399,7 @@ export class Okuma {
       return;
     }
     void this.uyanik.iste();
+    this.saniyeT = Date.now();
     this.araliklar.push(
       window.setInterval(() => {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
@@ -915,6 +925,11 @@ export class Okuma {
   }
 
   private saniye() {
+    const simdi = Date.now();
+    const son = this.saniyeT;
+    this.saniyeT = simdi;
+    if (simdi - son > ARKA_PLAN_MS) return this.uzunCikis(son);
+    if (this.hal === "bekliyor" && !this.bekleme && simdi - this.molaT > MOLA_SON_MS) return this.uzunCikis(this.molaT);
     this.zamanKontrol();
     if (!document.hidden) void this.kamera.denetle();
     this.baglantiYokla();
@@ -943,6 +958,7 @@ export class Okuma {
     this.hazir = false;
     this.kapatKanal(true);
     this.hal = "bekliyor";
+    this.molaT = Date.now();
     this.uyari = null;
     this.sessizUyarildi = false;
     this.devamSes = 0;
@@ -1011,13 +1027,14 @@ export class Okuma {
     if (gizli) {
       // Rehber hemen bekler: bağlantı kapanır, dakikalar durur. 45 sn içinde dönülmezse kamera ve mikrofon da
       // kapanır, okuma kaydedilir ve 30 dk boyunca kaldığı yerden sürdürülebilir.
+      this.cikisT = this.saniyeT || Date.now();
       if (this.hal === "canli") this.beklemeyeAl(null, "arka_plan");
       this.devamYazSimdi(false);
-      this.gizliZ = window.setTimeout(
-        () => this.bitir(t("You were away, so I saved your reading and stopped your minutes. You can pick up where you left off for the next 30 minutes."), "arka_plan"),
-        ARKA_PLAN_MS,
-      );
+      this.gizliZ = window.setTimeout(() => this.uzunCikis(this.cikisT), ARKA_PLAN_MS);
     } else {
+      const cikis = this.cikisT;
+      this.cikisT = 0;
+      if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.uzunCikis(cikis);
       void this.uyanik.iste();
       void this.ses?.toparla();
       // Arka plandayken biten zamanlayıcının rehberi şimdi gelir.
@@ -1025,7 +1042,14 @@ export class Okuma {
     }
   }
 
-  bitir(neden: string | null, kod: string) {
+  /** Kişi uzun süre yok: okuma kaydedilir, kamera ve mikrofon kapanır, isterse kendisi sürdürür. Telefon uyurken `gizliZ`
+   *  de durduğu için süreye dönüşte ve saniye sayacında da bakılır; yoksa saatler sonra kamera ve rehber kendiliğinden açılırdı. */
+  private uzunCikis(son: number) {
+    this.bitir(t("You were away, so I saved your reading and stopped your minutes. You can pick up where you left off for the next 30 minutes."), "arka_plan", son);
+  }
+
+  /** son: okumanın gerçekten bittiği an (uzun çıkışta uygulamadan çıkılan an). */
+  bitir(neden: string | null, kod: string, son = Date.now()) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     this.foto = null;
@@ -1035,7 +1059,7 @@ export class Okuma {
     // Konuşurken bitirildiyse yarım yanıt da ize girer.
     if (!this.yeniYanit && this.tamAltyazi) this.rehberSozu(this.tamAltyazi);
     this.yeniYanit = true;
-    this.devamYazSimdi(true);
+    this.devamYazSimdi(true, son);
     // Zamanlayıcı bildirimleri silinmez: okuma bitse de süre dolunca telefon haber verir.
     this.bekleme = null;
     this.kapatKanal(true);
@@ -1047,7 +1071,7 @@ export class Okuma {
     this.b.bitti({
       kod,
       neden,
-      sureDk: this.baslaT ? Math.max(1, Math.round(this.toplamDk())) : 0,
+      sureDk: this.baslaT ? Math.max(1, Math.round(this.toplamDk(son))) : 0,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
       ozet: this.ozet,
@@ -1071,8 +1095,8 @@ export class Okuma {
   // ---------- konuşma izi ve devam kaydı ----------
 
   /** Okumanın toplam süresi (dk): devamda öncekiyle birlikte. */
-  private toplamDk() {
-    return this.oncekiDk + (this.baslaT ? (Date.now() - this.baslaT) / 60000 : 0);
+  private toplamDk(son = Date.now()) {
+    return this.oncekiDk + (this.baslaT ? Math.max(0, son - this.baslaT) / 60000 : 0);
   }
 
   private izEkle(satir: string) {
@@ -1113,7 +1137,7 @@ export class Okuma {
   }
 
   /** Rehber hiç katılmadıysa yazılmaz: sürdürülecek bir şey yoktur (varsa önceki yarım okumanın kaydı kalır). */
-  private devamYazSimdi(bitti: boolean) {
+  private devamYazSimdi(bitti: boolean, son = Date.now()) {
     clearTimeout(this.devamZ);
     this.devamZ = 0;
     if (!this.b.devamYaz || !this.baslaT) return;
@@ -1125,7 +1149,7 @@ export class Okuma {
       ...(this.bolumler.length ? { bolumler: $state.snapshot(this.bolumler) as YorumBolumu[] } : {}),
       ozet: this.ozet,
       zaman: this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
-      dk: Math.round(this.toplamDk() * 10) / 10,
+      dk: Math.round(this.toplamDk(son) * 10) / 10,
       bitti,
     });
   }

@@ -1,6 +1,6 @@
 // Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, telefon görüşmesi, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
 // bitişi, Android geri tuşu, iPhone'da satın alma, mağazanın yaş sinyali. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
-// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,uyku,kota,geri,satis,yas]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -375,6 +375,64 @@ try {
     } catch (e) {
       not("arka plan ve devam akışı", false, e.message.split("\n")[0]);
       await ekran(page, "5-hata");
+    }
+    await ctx.close();
+  }
+
+  // 4b) Telefon uygulamayı uyutunca sayaçlar işlemez, yalnız saat ilerler: 45 sn kuralına dönüşte ve saniye sayacında da
+  // bakılır. Kimse dokunmadan kamera ve rehber açılmaz, ara okuma süresine yazılmaz. Rehberi bekletip kalkan kişinin
+  // okuması 10 dk sonra kapanır.
+  if (calis("uyku")) {
+    const { ctx, page } = await sayfa(t, true);
+    const uyut = (sn) => page.evaluate((sn) => { const g = (window.__saat ??= Date.now.bind(Date)); window.__ileri = (window.__ileri || 0) + sn * 1000; Date.now = () => g() + window.__ileri; }, sn);
+    const olay = (gizli) => page.evaluate((gizli) => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => gizli });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, gizli);
+    const durum = () => page.evaluate(() => {
+      const m = window.__mantia;
+      return { ekran: m.ui.ekran, kod: m.okuma.sonuc?.kod, dk: m.okuma.sonuc?.sureDk, izler: window.__izler?.filter((x) => x.readyState === "live").length };
+    });
+    try {
+      await page.evaluate(() => {
+        const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        window.__izler = [];
+        navigator.mediaDevices.getUserMedia = async (k) => { const a = await g(k); window.__izler.push(...a.getTracks()); return a; };
+      });
+      const basla = async (devam) => {
+        if (devam) {
+          await page.locator(".eylemler").getByRole("button", { name: "Back to readings" }).click();
+          await page.getByRole("button", { name: /Continue your reading/ }).click();
+          await page.getByRole("button", { name: "Continue with Selene" }).click({ timeout: 20000 });
+        } else {
+          await okumayaGir(page);
+          await rehberiCagir(page);
+        }
+        await canliBekle(page, 20000);
+        await bekle(2500);
+      };
+      const bitti = async (ad) => {
+        await page.waitForFunction(() => window.__mantia?.ui?.ekran === "son", null, { timeout: 5000 }).catch(() => {});
+        await bekle(400);
+        const d = await durum();
+        not(ad, d.ekran === "son" && d.kod === "arka_plan" && d.dk <= 2 && d.izler === 0, JSON.stringify(d));
+      };
+      await basla(false);
+      await olay(true);
+      await uyut(180);
+      await olay(false);
+      await bitti("uyuyan telefon: dönüşte okuma kapalı, kamera ve mikrofon kapalı, ara süreye yazılmaz");
+      await basla(true);
+      await uyut(180);
+      await bitti("çıkış haberi hiç gelmezse saniye sayacı fark eder");
+      await basla(true);
+      await page.evaluate(() => window.__mantia.okuma.etkin.beklemeyeAl());
+      await bekle(1200);
+      for (let i = 0; i < 16; i++) { await uyut(40); await bekle(1050); if ((await durum()).ekran === "son") break; if (i === 12) not("9 dakikalık mola okumayı kapatmaz", (await hal(page)) === "bekliyor", await hal(page)); }
+      await bitti("bekletilip bırakılan okuma 10 dakika sonra kapanır");
+    } catch (e) {
+      not("uyuyan telefon akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "5f-hata");
     }
     await ctx.close();
   }

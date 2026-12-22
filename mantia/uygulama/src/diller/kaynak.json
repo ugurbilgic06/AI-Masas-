@@ -5230,12 +5230,20 @@
    "n": "{0} = bas(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "{0} challenges your {1}",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
    "k": "{0} days ago",
    "n": "{0} = fark · ekran: cekirdek/yardimci.ts"
   },
   {
    "k": "{0} enters {1}",
    "n": "{0} = cisimAdi(g.cisim); {1} = isaretAdi(g.isaret) · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "{0} flows easily with your {1}",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
    "k": "{0} free min",
@@ -5314,6 +5322,10 @@
    "n": "{0} = t(bas(x.cesit)) · ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "{0} meets your {1}",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
+  },
+  {
    "k": "{0} min",
    "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
   },
@@ -5351,7 +5363,11 @@
   },
   {
    "k": "{0} of {1}",
-   "n": "{0} = t(DERECE_AD[m[1]] ?? m[1]); {1} = t(TAKIM_AD[m[2]] ?? m[2]) · ekran: okuma/tarot.ts"
+   "n": "{0} = t(DERECE_AD[m[1]] ?? m[1]); {1} = t(TAKIM_AD[m[2]] ?? m[2]) | sabit değer · ekran: okuma/tarot.ts"
+  },
+  {
+   "k": "{0} opens a door for your {1}",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
    "k": "{0} people",
@@ -5360,6 +5376,10 @@
   {
    "k": "{0} period",
    "n": "{0} = dasaAdi(v.dasa.efendi) · ekran: ekranlar/Harita.svelte"
+  },
+  {
+   "k": "{0} pulls against your {1}",
+   "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
   {
    "k": "{0} readings",

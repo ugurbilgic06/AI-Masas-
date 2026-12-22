@@ -14,7 +14,7 @@
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
   import {
     aciSozu, cinElementAnlami, dasaAdi, dasaAnlami, dokuzYildizAnlami, elementAnlami, evAlani, gezegenAlani, gezegenSozu,
-    gunUstasiAnlami, hayvanAnlami, keltAnlami, mayaAnlami, naksatraAnlami, nitelikAnlami, sayiAnlami, tayAnlami, ucluRolu, ucluSozu,
+    gunUstasiAnlami, hayvanAnlami, keltAnlami, mayaAnlami, naksatraAnlami, nitelikAnlami, sayiAnlami, sayiTipi, tayAnlami, ucluRolu, ucluSozu,
   } from "../icerik/harita-anlamlari";
   import { rehberBul } from "../okuma/rehberler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -52,6 +52,9 @@
     const d = dereceDakika(boylam);
     return `${d.derece}°${String(d.dakika).padStart(2, "0")}′`;
   };
+
+  /** Aynı sayı yeniden çıkınca sözü yinelenmez, yalnız adı yazılır. */
+  const sayiSozu = (n: number, oncekiler: number[]) => (oncekiler.includes(n) ? sayiTipi(n) : sayiAnlami(n));
 
   const ACI_SEMBOL = { conjunction: "☌", sextile: "⚹", square: "□", trine: "△", opposition: "☍" } as const;
 
@@ -354,12 +357,12 @@
           <ul class="satirlar yuzey">
             <li>
               <span class="glif">{s.dogumGunu}</span>
-              <span class="dolgu"><b>{t("Birthday number")}</b><small>{sayiAnlami(s.dogumGunu)}</small></span>
+              <span class="dolgu"><b>{t("Birthday number")}</b><small>{sayiSozu(s.dogumGunu, [s.yasamYolu])}</small></span>
             </li>
             {#if s.ad}
-              <li><span class="glif">{s.ad.ifade}</span><span class="dolgu"><b>{t("Expression")}</b><small>{sayiAnlami(s.ad.ifade)}</small></span></li>
-              <li><span class="glif">{s.ad.ruh}</span><span class="dolgu"><b>{t("Soul Urge")}</b><small>{sayiAnlami(s.ad.ruh)}</small></span></li>
-              <li><span class="glif">{s.ad.kisilik}</span><span class="dolgu"><b>{t("Personality")}</b><small>{sayiAnlami(s.ad.kisilik)}</small></span></li>
+              <li><span class="glif">{s.ad.ifade}</span><span class="dolgu"><b>{t("Expression")}</b><small>{sayiSozu(s.ad.ifade, [s.yasamYolu, s.dogumGunu])}</small></span></li>
+              <li><span class="glif">{s.ad.ruh}</span><span class="dolgu"><b>{t("Soul Urge")}</b><small>{sayiSozu(s.ad.ruh, [s.yasamYolu, s.dogumGunu, s.ad.ifade])}</small></span></li>
+              <li><span class="glif">{s.ad.kisilik}</span><span class="dolgu"><b>{t("Personality")}</b><small>{sayiSozu(s.ad.kisilik, [s.yasamYolu, s.dogumGunu, s.ad.ifade, s.ad.ruh])}</small></span></li>
             {:else}
               <li>
                 <span class="glif"><Simge ad="kalem" boyut={16} /></span>

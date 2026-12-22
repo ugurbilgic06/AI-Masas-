@@ -1,5 +1,7 @@
 // Kamera ve mikrofon akışı, rehbere gidecek kareler ve masa kontrolü için ışık ölçümü.
 
+import { bekle } from "../cekirdek/yardimci";
+
 export type Yon = "user" | "environment";
 
 const IZ_G = 32;
@@ -8,6 +10,16 @@ const IZ_Y = 18;
 const SES = { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 };
 
 const goruntu = (yon: Yon, net: boolean) => ({ facingMode: yon, width: { ideal: net ? 1920 : 1280 }, height: { ideal: net ? 1080 : 720 } });
+
+/** Okuma sürerken kamerayı ya da mikrofonu yeniden açar. Telefon görüşmesi sürerken iOS isteği yanıtsız bırakabiliyor:
+ *  8 saniyede gelmezse vazgeçilir (sonra yeniden denenir), geç gelen akış kapatılır. */
+async function yenidenAc(k: MediaStreamConstraints): Promise<MediaStream> {
+  const istek = navigator.mediaDevices.getUserMedia(k);
+  const akis = await Promise.race([istek, bekle(8000)]);
+  if (akis) return akis;
+  istek.then((a) => a.getTracks().forEach((t) => t.stop()), () => {});
+  throw new Error("medya yanıt vermedi");
+}
 
 export class Kamera {
   akis: MediaStream | null = null;
@@ -78,7 +90,7 @@ export class Kamera {
   /** Biten ya da susan mikrofon izinin yerine yenisi (iOS'ta telefon görüşmesi, Siri). Görüntü izi aynı kalır. */
   async sesYenile(): Promise<MediaStream> {
     this.akis?.getAudioTracks().forEach((t) => t.stop());
-    const ses = await navigator.mediaDevices.getUserMedia({ audio: SES });
+    const ses = await yenidenAc({ audio: SES });
     // Beklerken okuma kapandıysa mikrofon açık kalmaz.
     if (!this.akis) {
       ses.getTracks().forEach((t) => t.stop());
@@ -104,7 +116,7 @@ export class Kamera {
     this.yenileniyor = true;
     try {
       eski.forEach((t) => t.stop());
-      const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(this.yon, this.net) });
+      const vid = await yenidenAc({ video: goruntu(this.yon, this.net) });
       // Beklerken okuma kapandıysa ya da kamera çevrildiyse yeni görüntü kullanılmaz.
       if (this.akis?.getVideoTracks()[0] !== eski[0]) vid.getTracks().forEach((t) => t.stop());
       else {

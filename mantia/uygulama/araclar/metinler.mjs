@@ -205,7 +205,7 @@ function anahtarlar() {
   }
   // Sabit değer listeleri: src/icerik altındaki .ts dosyaları ve ilk satırında "// metinler: değerler" yazan
   // dosyalar (tarot ve I Ching adları). Ekran bunları t(DEGER[x]) diye çevirir; anahtar ya da içe aktarma
-  // yolu olmayan, harfle başlayan ve boşluk ya da büyük harf içeren her düz yazı alınır.
+  // yolu olmayan, harfle (ya da "{0} " ile) başlayan ve boşluk ya da büyük harf içeren her düz yazı alınır.
   const listeAdi = (n) => {
     let p = n;
     while (p && !ts.isVariableDeclaration(p)) p = p.parent;
@@ -224,7 +224,7 @@ function anahtarlar() {
         const tipMi = p && ts.isLiteralTypeNode(p);
         const elemanMi = p && ts.isElementAccessExpression(p) && p.argumentExpression === n;
         const s = n.text;
-        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}“]/u.test(s) && /[ A-Z']/.test(s) && !/^(?:[a-z-]+|AC|MC)$/.test(s)) ekle(s, (yer === "icerik/sozler.ts" && SOZ_NOTU[listeAdi(n)]) || "sabit değer", yer);
+        if (!anahtarMi && !tipMi && !elemanMi && /^(?:\{0\} )?[\p{L}“]/u.test(s) && /[ A-Z']/.test(s) && !/^(?:[a-z-]+|AC|MC)$/.test(s)) ekle(s, (yer === "icerik/sozler.ts" && SOZ_NOTU[listeAdi(n)]) || "sabit değer", yer);
       }
       ts.forEachChild(n, gez);
     };
