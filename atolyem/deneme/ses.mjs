@@ -22,6 +22,13 @@ export const b64 = (x) => {
 export const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
 export const SORU = duzeyle(pcm("../test/uzun/s01.pcm"), 0.1);
 
+/** Aynı anda konuşan altı kişi: aynı kayıt, ayrı yerlerden ve ayrı hızlarda. */
+export const KALABALIK = duzeyle(TV.map((_, i) => {
+  let t = 0;
+  for (let k = 0; k < 6; k++) t += TV[Math.floor(i * (0.88 + 0.05 * k) + k * 3.7 * HZ) % TV.length] * (1 - k * 0.1);
+  return t;
+}), 0.1);
+
 /** Tekrarlanabilir rastgele sayı (mulberry32): iki denemede aynı gürültü. */
 const rastgele = (t) => () => {
   t = (t + 0x6d2b79f5) | 0;

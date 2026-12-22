@@ -6,28 +6,29 @@
 //   SUNUCU=ws://127.0.0.1:8787 node atolyem/deneme/gurultu.mjs   yerel sunucu
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { HZ, PARCA, SORU, TV, b64, gurultu, kapiKodu, rms, yol } from "./ses.mjs";
+import { HZ, KALABALIK, PARCA, SORU, TV, b64, gurultu, kapiKodu, rms, yol } from "./ses.mjs";
 
 const SUNUCU = process.env.SUNUCU || "wss://atolyem.vardan.systems";
 
-/** Senaryolar. tv: arkada hiç susmayan konuşmanın düzeyi (rms, 0-1). tur, gur: atölye sesi ve düzeyi. soru: öğrencinin sorusunun,
- *  bak: "İşime bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
- *  kulaklik: hoca konuşurken de mikrofon gider; kapikes'te kullanıcı 6. saniyede hocanın sözünü keser. */
+/** Senaryolar. tv: arkada hiç susmayan konuşmanın düzeyi (rms, 0-1). kalabalik: aynı anda konuşan altı kişi. tur, gur: atölye
+ *  sesi ve düzeyi. soru: öğrencinin sorusunun en erken saniyesi (hoca susunca sorar), bak: ondan sonra "İşime bak" düğmesi.
+ *  kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için). kulaklik: hoca konuşurken de mikrofon gider.
+ *  kes: ilk soru hoca konuşurken, tam o saniyede sorulur. */
+const DERS = { soru: [12] };
 export const SENARYO = {
-  sessiz: { soru: [18], bak: [31], sure: 43 },
-  tv2: { tv: 0.02, soru: [18], bak: [31], sure: 43 },
-  tv5: { tv: 0.05, soru: [18], bak: [31], sure: 43 },
-  tv5b: { tv: 0.05, soru: [18], bak: [31], sure: 43, kulaklik: true },
-  dikis: { tur: "dikis", gur: 0.06, soru: [18], bak: [31], sure: 43 },
-  cekic: { tur: "cekic", gur: 0.06, soru: [18], bak: [31], sure: 43 },
-  zimpara: { tur: "zimpara", gur: 0.06, soru: [18], bak: [31], sure: 43 },
-  kapisessiz: { soru: [18], bak: [31], sure: 43, kapi: true },
-  kapitv2: { tv: 0.02, soru: [18], bak: [31], sure: 43, kapi: true },
-  kapitv5: { tv: 0.05, soru: [18], bak: [31], sure: 43, kapi: true },
-  kapitv5b: { tv: 0.05, soru: [18], bak: [31], sure: 43, kapi: true, kulaklik: true },
-  kapikes: { tv: 0.03, soru: [6, 22], bak: [34], sure: 46, kapi: true, kulaklik: true },
-  kapidikis: { tur: "dikis", gur: 0.06, soru: [18], bak: [31], sure: 43, kapi: true },
+  sessiz: DERS,
+  tv05: { ...DERS, tv: 0.005 },
+  tv1: { ...DERS, tv: 0.01 },
+  tv2: { ...DERS, tv: 0.02 },
+  tv5: { ...DERS, tv: 0.05 },
+  tv5b: { ...DERS, tv: 0.05, kulaklik: true },
+  kalabalik: { ...DERS, kalabalik: 0.04 },
+  dikis: { ...DERS, tur: "dikis", gur: 0.06 },
+  cekic: { ...DERS, tur: "cekic", gur: 0.06 },
+  zimpara: { ...DERS, tur: "zimpara", gur: 0.06 },
+  kes: { soru: [6, 18], kes: true, tv: 0.03, kulaklik: true },
 };
+for (const [ad, s] of Object.entries(SENARYO)) SENARYO["kapi" + ad] = { ...s, kapi: true };
 const KARE = readFileSync(yol("../test/uzun/k03.jpg")).toString("base64");
 const { mikrofonKapisi } = kapiKodu();
 
@@ -40,15 +41,14 @@ export function ders(ad, s) {
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
     const cizelge = [], olay = [], sayac = {}, soruSonu = [];
-    const ses = gurultu(s.tur || "oda", s.sure + 2, s.gur || 1e-6);
-    if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += TV[i % TV.length] * (s.tv / 0.1);
-    for (const sn of s.soru) {
-      SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
-      soruSonu.push(sn + SORU.length / HZ);
-    }
+    const EN_COK = 60;
+    const ses = gurultu(s.tur || "oda", EN_COK + 2, s.gur || 1e-6);
+    const arka = s.kalabalik ? KALABALIK : TV, duzey = s.kalabalik || s.tv || 0;
+    if (duzey) for (let i = 0; i < ses.length; i++) ses[i] += arka[i % arka.length] * (duzey / 0.1);
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, yanitVar = false, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, kareMs = 4000, giden = 0, durdu = null, sesli = 0;
     const kapi = s.kapi ? mikrofonKapisi(4000, 2.5) : null;
-    const baklar = [...(s.bak || [])];
+    const sorular = [...s.soru];
+    let bak = 0, bitis = EN_COK * 1000;
     const yaz = (tur, ek = "") => {
       const t = +((Date.now() - t0) / 1000).toFixed(1);
       olay.push({ t, tur });
@@ -74,12 +74,25 @@ export function ders(ad, s) {
         z = setInterval(() => {
           // Zamanlayıcı kayarsa geride kalan parçalar da gider: ses gerçek zamanlı akar.
           while (n * 100 <= Date.now() - t0) {
-            if (n * 100 >= s.sure * 1000) {
+            if (n * 100 >= bitis) {
               gonder({ type: "bitir" });
               ws.close();
               return bit();
             }
-            const p = ses.subarray(n * PARCA, (n + 1) * PARCA), r = rms(p), t = n * 100;
+            const t = n * 100, sustu = !yanitVar && Date.now() > calmaBitis + 1500, sonSoru = (soruSonu.at(-1) ?? 0) * 1000;
+            if (sorular.length && t >= sorular[0] * 1000 && t > sonSoru + 6000 && (sustu || (s.kes && !soruSonu.length) || t > sorular[0] * 1000 + 10000)) {
+              sorular.shift();
+              SORU.forEach((v, i) => (ses[n * PARCA + i] += v));
+              soruSonu.push(t / 1000 + SORU.length / HZ);
+              yaz("soru");
+            } else if (!sorular.length && !bak && t > sonSoru + 6000 && (sustu || t > sonSoru + 16000)) {
+              bak = t;
+              bitis = Math.min(bitis, t + 9000);
+              yaz("bak");
+              gonder({ type: "kontrol" });
+              kapi?.iste(Date.now());
+            }
+            const p = ses.subarray(n * PARCA, (n + 1) * PARCA), r = rms(p);
             n++;
             if (r > Math.max(0.018, taban * 3)) sonKonusma = t;
             else taban = taban * 0.97 + r * 0.03;
@@ -91,12 +104,6 @@ export function ders(ad, s) {
                 gonder({ type: "kare", d: KARE });
                 sayac.giden = (sayac.giden || 0) + 1;
               }
-            }
-            if (baklar.length && t >= baklar[0] * 1000) {
-              baklar.shift();
-              yaz("bak");
-              gonder({ type: "kontrol" });
-              kapi?.iste(Date.now());
             }
             if (calmaBitis && Date.now() < calmaBitis + (yanitVar ? 2500 : 350) && !s.kulaklik) continue;
             for (const d of kapi ? kapi.parca(b64(p), Date.now()) : [b64(p)]) gonder({ type: "ses", d });
@@ -161,7 +168,8 @@ if (dogrudan) {
   const sonuclar = [];
   for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map((ad) => ders(ad, SENARYO[ad])))));
   for (const r of sonuclar) {
-    console.log(`\n== ${r.ad} (${[r.tv ? `televizyon ${r.tv}` : r.tur ? `${r.tur} ${r.gur}` : "sessiz oda", r.kapi && "mikrofon kapısı", r.kulaklik && "kulaklık"].filter(Boolean).join(", ")}; soru ${r.soruSonu.map((t) => t.toFixed(1)).join(", ")}. saniyede bitti)`);
+    const ortam = r.tv ? `televizyon ${r.tv}` : r.kalabalik ? `kalabalık ${r.kalabalik}` : r.tur ? `${r.tur} ${r.gur}` : "sessiz oda";
+    console.log(`\n== ${r.ad} (${[ortam, r.kapi && "mikrofon kapısı", r.kulaklik && "kulaklık"].filter(Boolean).join(", ")}; soru ${r.soruSonu.map((t) => t.toFixed(1)).join(", ")}. saniyede bitti)`);
     console.log(`   hoca ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
     for (const c of r.cizelge) console.log("   " + c);
   }
@@ -169,6 +177,6 @@ if (dogrudan) {
   const v = (x) => (x === null ? "yok" : String(x)).padEnd(6);
   for (const r of sonuclar) {
     const o = oku(r);
-    console.log(`   ${r.ad.padEnd(12)} selam ${v(o.selam)} soruya yanıt ${o.yanitlar.map(v).join(" ")} işime bak ${v(o.bak)} yarıda kesilen ${o.kesik}`);
+    console.log(`   ${r.ad.padEnd(14)} selam ${v(o.selam)} soruya yanıt ${o.yanitlar.map(v).join(" ")} işime bak ${v(o.bak)} yarıda kesilen ${o.kesik}`);
   }
 }

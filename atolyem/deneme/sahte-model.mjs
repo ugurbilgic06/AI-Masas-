@@ -23,6 +23,9 @@ function tonPcm(ms, hz = 220) {
 }
 // /sagir/1: kullanıcının sesi modele gelir ama söz sanılmaz (donus.mjs); /sagir/0: eski hâli.
 let sagir = false;
+// /dinle/1: Gemini gibi dinler: birini konuşurken duydukça söze başlamaz, sözü kesilir; konuşma 0,7 sn susunca yanıtlar
+// (arka-ses.mjs); /dinle/0: eski hâli.
+let dinle = false;
 // /ret/3/402/openrouter_credits: sıradaki 3 bağlantı bu durum kodu ve nedenle geri çevrilir (429: eşzamanlı ders sınırı; 402:
 // openrouter_in_flight_budget geçici, openrouter_credits bakiye bitti; 403: openrouter_key_limit).
 let ret = { kac: 0, durum: 429 };
@@ -31,6 +34,7 @@ let kalan = 39.58;
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/ret/")) { const [, , kac, durum, kaynak] = req.url.split("/"); ret = { kac: +kac, durum: +durum || 429, kaynak }; res.writeHead(200); return res.end(JSON.stringify(ret)); }
   if (req.url.startsWith("/butce/")) { kalan = +req.url.split("/")[2]; res.writeHead(200); return res.end(String(kalan)); }
+  if (req.url.startsWith("/dinle/")) { dinle = req.url.endsWith("1"); res.writeHead(200); return res.end(String(dinle)); }
   if (req.url.startsWith("/sagir/")) { sagir = req.url.endsWith("1"); res.writeHead(200); return res.end(String(sagir)); }
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -118,19 +122,29 @@ function baglanti(ws) {
   // 2.0.1 teknik gösterimi: talimattaki ya da son istekteki "Bu adımın gösterimi: <id>"; kullanıcı gösterimi açınca
   // hoca goster aracını bu teknik ve 2. kareyle çağırır.
   let adimGos = null;
+  let sozBas = 0, sonSes = 0, kes = false; // dinle kipi: gelen konuşma
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
     if (yanitta) return;
-    yanitta = true; tur++;
+    yanitta = true; kes = false; tur++;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
     gonder({ type: "response.created", response: { id: rid } });
+    const kesildi = () => {
+      log("kesildi", neden);
+      gonder({ type: "input_audio_buffer.speech_started" });
+      gonder({ type: "response.done", response: { id: rid, status: "cancelled" } });
+      yanitta = false; sonCevap = Date.now();
+    };
+    if (dinle) await new Promise((c) => setTimeout(c, 800)); // gerçek model de söze 0,5-2 sn'de başlar
+    if (dinle && kes) return kesildi();
     const ses = tonPcm(1600, 200 + 40 * (tur % 5));
     const liste = ingilizce ? SENTENCES : CUMLELER;
     const kelimeler = liste[tur % liste.length].match(/\S+\s*/g);
     const parca = Math.ceil(ses.length / 4800);
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
+      if (dinle && kes) return kesildi();
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
       const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
       if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
@@ -197,6 +211,19 @@ function baglanti(ws) {
         let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
         const rms = Math.sqrt(t / (b.length / 2));
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
+        if (dinle) {
+          const simdi = Date.now();
+          if (rms > 250) {
+            if (simdi - sonSes > 700) sozBas = simdi;
+            sonSes = simdi;
+            if (yanitta && simdi - sozBas > 200) kes = true;
+          } else if (sozBas && simdi - sonSes > 700) {
+            const uzun = sonSes - sozBas > 400;
+            sozBas = 0;
+            if (uzun) { log("söz bitti"); yanit("konusma"); }
+          }
+          break;
+        }
         if (rms > 250 && !sagir && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {
