@@ -24,7 +24,9 @@ bak("Bak, böyle yapılıyor.\n\n (vurus=D)", "Bak, böyle yapılıyor.", [vurus
 bak("*(vurus=\"D\", tekrar=2)* Dinle.", "Dinle.", [vurus("D", { tekrar: "2" })]);
 bak("Şöyle:\n\nadi_araci(vurus='T')", "Şöyle:", [vurus("T")]);
 bak("Şöyle:\n```tool_code\nprint(default_api.vurus_goster(vurus='D'))\n```", "Şöyle:", [vurus("D")]);
-bak("{vurus:D} Bir de tek. {\"vurus\":\"T\",\"tekrar\":3}", "Bir de tek.", [vurus("D"), vurus("T", { tekrar: 3 })]);
+bak("{vurus:D} Bir de tek. {\"vurus\":\"T\",\"tekrar\":3}", "Bir de tek.", [vurus("D"), vurus("T", { tekrar: "3" })]);
+bak("{vurus:D} Bir de tek vuruşuna bak. *(vurus=\"T\")*", "Bir de tek vuruşuna bak.", [vurus("D"), vurus("T")]);
+bak("{metin:Düm vuruşu} {vurus:D}", "", [vurus("D")]);
 bak("Ekrandan takip et.\n\nornek_cal(desen=\"DTDT\", baslik=\"Dum-Tek\")", "Ekrandan takip et.", [{ ad: "ornek_cal", arg: { desen: "DTDT", baslik: "Dum-Tek" } }]);
 bak("Watch the screen.\n\nornek_cal(notalar='E2 A2 D3 G3 B3 E4', tempo=60)", "Watch the screen.", [{ ad: "ornek_cal", arg: { notalar: "E2 A2 D3 G3 B3 E4", tempo: "60" } }]);
 bak("Şimdi tek başına.\n\ndinle(baslik=\"Dum-Tek\",desen=\"DTDT\")", "Şimdi tek başına.", [{ ad: "dinle", arg: { baslik: "Dum-Tek", desen: "DTDT" } }]);

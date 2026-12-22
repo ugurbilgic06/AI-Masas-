@@ -210,13 +210,13 @@ function yaziliAraclar(t) {
   const cagrilar = [...t.matchAll(YAZILI_CAGRI)].map((m) => {
     const arg = Object.fromEntries([...m[2].matchAll(/(\w+)"?\s*[:=]\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^,]*))/g)].map((a) => [a[1].toLowerCase(), (a[2] ?? a[3] ?? a[4]).trim()]));
     const ad = String(m[1] || "").toLowerCase();
-    return { ad: ["ornek_cal", "birlikte_cal", "dinle"].includes(ad) ? ad : arg.vurus ? "vurus_goster" : arg.metin ? "ekrana_yaz" : "", arg };
-  }).filter((c) => c.ad && (c.ad !== "vurus_goster" || /^[DTKSH]/i.test(c.arg.vurus)));
-  if (cagrilar.length) return cagrilar.slice(0, 3);
+    return { yer: m.index, ad: ["ornek_cal", "birlikte_cal", "dinle"].includes(ad) ? ad : arg.vurus ? "vurus_goster" : arg.metin ? "ekrana_yaz" : "", arg };
+  });
   // Yalnız parametre yazılmış: araç alan adından belli. Vuruş gösterilecekse adı rehberde zaten yazar, metin gerekmez.
   const alan = (ad) => [...t.matchAll(new RegExp(`\\{\\s*"?${ad}"?\\s*:\\s*"?([^{}",]{1,80})"?[^{}]*\\}`, "gi"))];
-  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].trim().toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
-  if (vuruslar.length) return vuruslar.slice(0, 3).map((v) => ({ ad: "vurus_goster", arg: { vurus: v.harf, ...(v.tekrar ? { tekrar: +v.tekrar } : {}) } }));
+  for (const m of alan("vurus")) cagrilar.push({ yer: m.index, ad: "vurus_goster", arg: { vurus: m[1].trim(), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] } });
+  const gecerli = cagrilar.filter((c) => c.ad && (c.ad !== "vurus_goster" || /^[DTKSH]/i.test(c.arg.vurus))).sort((a, b) => a.yer - b.yer);
+  if (gecerli.length) return gecerli.slice(0, 3).map(({ ad, arg }) => ({ ad, arg }));
   const calma = yaziliCalma(t);
   if (calma) return [calma];
   const metin = alan("metin")[0];
