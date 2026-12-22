@@ -1,7 +1,7 @@
 // metinler: değerler
 // Tarot destesi: 22 büyük ve 56 küçük arkana. Kimlikler İngilizce (sunucudaki kart_kaydet aracıyla aynı);
-// ekranda görünen adlar t() ile çevrilir. Kart resmi gösterilmez: kullanıcı kendi destesini kameraya gösterir
-// ya da uygulama kart çeker (yüzünde sayısı ve takımı).
+// ekranda görünen adlar t() ile çevrilir. Kişi kendi destesini kameraya gösterir ya da uygulama kart çeker; kartların
+// Mantia'ya özel resimleri deste.ts'te.
 
 import { t } from "../dil/dil";
 

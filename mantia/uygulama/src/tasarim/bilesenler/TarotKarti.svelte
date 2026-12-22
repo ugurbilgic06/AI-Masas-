@@ -1,10 +1,10 @@
 <script lang="ts">
-  // Tarot kartı: numara ve takım işareti, altında konumu, adı ve ters duruşu. Kartın resmi yoktur: rehber resmi anlatır,
-  // kendi destesini gösteren kişi zaten görür. Uygulamanın çektiği kart kapalı başlar, rehber anlatınca döner.
+  // Tarot kartı: Mantia'nın kendi destesinden resmi ve sayısı, altında konumu, adı ve ters duruşu. Uygulamanın çektiği kart
+  // kapalı başlar, rehber anlatınca döner.
   import { t } from "../../dil/dil";
-  import { kartAdi, type TAKIMLAR } from "../../okuma/tarot";
+  import { kartNo, kartResmi } from "../../okuma/deste";
   import type { Kart } from "../../okuma/motor.svelte";
-  import { kartYuzu } from "../../okuma/yuz";
+  import { kartAdi } from "../../okuma/tarot";
 
   let {
     kart,
@@ -20,14 +20,8 @@
     hal?: "parlak" | "sonuk" | null;
   } = $props();
 
-  /** Takım işaretleri, 24×24 çizgi: asa, kupa, kılıç, tılsım. */
-  const TAKIM: Record<(typeof TAKIMLAR)[number], string> = {
-    wands: "M12 21.5V6.8M12 6.8c-.2-2.2.9-3.9 3-4.6.5 2.3-.7 4.1-3 4.6ZM12 11.6c-2 .1-3.5-1.1-3.9-3.2 2.1-.4 3.8.9 3.9 3.2ZM12 15.6c2 .1 3.5-1.1 3.9-3.2-2.1-.4-3.8.9-3.9 3.2Z",
-    cups: "M6.2 3.5h11.6c0 5.3-2.1 8.8-5.8 8.8S6.2 8.8 6.2 3.5ZM12 12.3v5.4M8 20.5c0-1.8 1.7-2.8 4-2.8s4 1 4 2.8H8Z",
-    swords: "M12 2.5l1.7 2.4v10.6h-3.4V4.9L12 2.5ZM7.2 15.5h9.6M12 15.5v4.2M12 5.5v7.2M12 19.7a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z",
-    pentacles: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 5.9l1.6 3.8 4.1.3-3.1 2.7 1 4L12 14.5l-3.6 2.2 1-4L6.3 10l4.1-.3L12 5.9Z",
-  };
-  const yuz = $derived(kartYuzu(kart.kart));
+  const resim = $derived(kartResmi(kart.kart));
+  const no = $derived(kartNo(kart.kart));
   const konum = $derived(
     kart.pozisyon === "past" ? t("Past") : kart.pozisyon === "present" ? t("Present") : kart.pozisyon === "future" ? t("Future") : kart.pozisyon === "guidance" ? t("Guidance") : kart.pozisyon ?? "",
   );
@@ -36,9 +30,9 @@
 <figure class={["kart", boyut, hal, { ters: kart.ters, kapali }]}>
   <div class="govde" role="img" aria-hidden={!kapali} aria-label={kapali ? t("Face-down card") : undefined}>
     <div class="yuz">
+      {#if resim}<img src={resim} alt="" draggable="false" />{/if}
       <span class="cerceve"></span>
-      {#if yuz.no}<span class="no">{yuz.no}</span>{/if}
-      {#if yuz.takim}<svg viewBox="0 0 24 24" class={["takim", { tek: !yuz.no }]}><path d={TAKIM[yuz.takim]} /></svg>{/if}
+      {#if no}<span class="no"><b>{no}</b></span>{/if}
     </div>
     <div class="sirt">
       <span class="cerceve"></span>
@@ -68,6 +62,11 @@
   transition:
     opacity 0.5s ease,
     transform 0.6s var(--egri);
+}
+
+/* Yanında başka kart yoksa resmi görülsün diye büyür. */
+.kart.orta:only-child {
+  width: min(10rem, 60%);
 }
 
 .kart.kucuk {
@@ -114,11 +113,6 @@
 .sirt {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8%;
   overflow: hidden;
   border-radius: 0.75rem;
   background: var(--tarot-zemin);
@@ -129,41 +123,55 @@
 }
 
 .sirt {
+  display: grid;
+  place-items: center;
   background: var(--tarot-sirt);
   transform: rotateY(180deg);
 }
 
-.parlak .yuz {
+.yuz img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Kartın kenar çizgisi gölgenin içe dönük kısmıdır: resmin altında kalmasın diye üstünde yinelenir. */
+.yuz::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--tarot-golge);
+  content: "";
+}
+
+.parlak .yuz,
+.parlak .yuz::after {
   box-shadow: var(--tarot-parlak);
 }
 
-.yuz::before,
 .sirt::before {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 74%;
+  width: 58%;
   aspect-ratio: 1;
-  border: 1px solid var(--gok-ince);
+  border: 1px solid var(--gok-parlak);
   border-radius: 50%;
   content: "";
   transform: translate(-50%, -50%);
 }
 
-.sirt::before {
-  width: 58%;
-  border-color: var(--gok-parlak);
-}
-
 .cerceve {
   position: absolute;
-  inset: 0.375rem;
+  inset: 0.3125rem;
   border: 1px solid var(--gok-parlak);
-  border-radius: 0.4375rem;
+  border-radius: 0.5rem;
 }
 
-.cerceve::before,
-.cerceve::after {
+.sirt .cerceve::before,
+.sirt .cerceve::after {
   position: absolute;
   left: 50%;
   width: 0.375rem;
@@ -174,75 +182,62 @@
   transform: translateX(-50%) rotate(45deg);
 }
 
-.cerceve::before {
+.sirt .cerceve::before {
   top: 0.5rem;
 }
 
-.cerceve::after {
+.sirt .cerceve::after {
   bottom: 0.5rem;
 }
 
-/* Üstteki süs dolu: resimsiz kartın da başı belli olur. */
-.yuz .cerceve::before {
-  background: var(--gok-altin);
-}
-
-.no,
-.takim,
 .ay {
   position: relative;
-}
-
-.no {
-  font-family: var(--baslik);
-  font-size: clamp(1.125rem, 6vw, 1.625rem);
-  font-weight: 530;
-  line-height: 1;
-  letter-spacing: -0.015em;
-}
-
-.takim,
-.ay {
-  width: 27%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.takim.tek {
-  width: 42%;
-}
-
-.ay {
   width: 30%;
   fill: currentColor;
-  stroke: none;
   transform: rotate(-22deg);
 }
 
-.kucuk .no {
-  font-size: 1.0625rem;
+/* Sayı, çerçevenin üst kenarından sarkan küçük bir etikettedir. */
+.no {
+  position: absolute;
+  top: 0.3125rem;
+  left: 50%;
+  padding: 0.2em 0.6em 0.3em;
+  border: 1px solid var(--gok-parlak);
+  border-top: 0;
+  border-radius: 0 0 0.5em 0.5em;
+  background: var(--gok-derin);
+  font-family: var(--baslik);
+  font-size: 0.75rem;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.no b {
+  display: block;
+  font-weight: 600;
+}
+
+.orta:only-child .no {
+  font-size: 1rem;
 }
 
 .sahne .no {
-  font-size: calc(var(--kart-en) * 0.25);
+  font-size: max(0.6875rem, calc(var(--kart-en) * 0.095));
 }
 
 .kucuk .cerceve {
-  inset: 0.25rem;
+  inset: 0.1875rem;
 }
 
-.kucuk .cerceve::before,
-.kucuk .cerceve::after {
-  width: 0.25rem;
-  height: 0.25rem;
+.kucuk .no {
+  top: 0.1875rem;
+  font-size: 0.625rem;
 }
 
 /* Ters kart baş aşağı durur; sayısı düz kalır, yoksa IX ile XI, IV ile VI birbirine karışır. */
 .ters .yuz,
-.ters .no {
+.ters .no b {
   transform: rotate(180deg);
 }
 

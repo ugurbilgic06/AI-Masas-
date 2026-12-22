@@ -1,6 +1,6 @@
 // Küçük, saf yardımcılar (testlerde de kullanılır).
 
-import { t, yerel } from "../dil/dil";
+import { dil, t, yerel } from "../dil/dil";
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
@@ -28,6 +28,13 @@ export function b64Bayt(s: string): Uint8Array {
   const u = new Uint8Array(b.length);
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return u;
+}
+
+/** Rehberin yazdığı başlık büyük harfle başlar ("a small ring" → "A small ring", Türkçede "iki kuş" → "İki kuş").
+ *  Gürcücenin büyük harfleri yalnız baştan sona büyük yazılan metindedir, orada başlık olduğu gibi kalır. */
+export function ilkBuyuk(m: string): string {
+  const [ilk = ""] = m;
+  return dil() === "ka" ? m : ilk.toLocaleUpperCase(dil()) + m.slice(ilk.length);
 }
 
 /** 125 sn → "2:05" */

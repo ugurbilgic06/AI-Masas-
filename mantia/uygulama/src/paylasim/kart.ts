@@ -20,6 +20,8 @@ export type KartIcerigi = {
   foto?: string | null;
   /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste; başlığın üstüne çizilir. */
   cizgiler?: number[];
+  /** Tarot: kartların resimleri; fotoğraf yoksa başlığın üstüne yan yana çizilir, ters kart baş aşağı. */
+  kartlar?: { resim: string; ters: boolean }[];
 };
 
 const G = 1080;
@@ -112,6 +114,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
     ]);
   } catch {}
   const foto = k.foto ? await resimYukle(k.foto) : null;
+  const kartlar = foto ? [] : (await Promise.all((k.kartlar ?? []).map(async (c) => ({ ters: c.ters, resim: await resimYukle(c.resim) })))).filter((c) => c.resim);
 
   const c = document.createElement("canvas");
   c.width = G;
@@ -221,19 +224,22 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   // Metin uzunsa fotoğraf ve altıgram biraz küçülür; yine sığmazsa metin üç noktayla kesilir.
   let fotoBoyu = 0;
   let cizgiBoyu = 0;
+  let kartBoyu = 0;
   let sabit = 0;
   let metinYeri = 0;
   for (const oran of [1, 0.86, 0.74, 0.64]) {
     fotoBoyu = foto ? Math.round(600 * oran) : 0;
     cizgiBoyu = !foto && k.cizgiler?.length === 6 ? Math.round(300 * oran) : 0;
+    kartBoyu = kartlar.length ? Math.round((kartlar.length === 1 ? 580 : 460) * oran) : 0;
     sabit =
       (fotoBoyu ? fotoBoyu + 70 : 0) +
       (cizgiBoyu ? cizgiBoyu + 50 : 0) +
+      (kartBoyu ? kartBoyu + 60 : 0) +
       baslikSatir.length * baslikSatirAraligi +
       (altSatir.length ? 26 + altSatir.length * 64 : 0) +
       (k.metin ? 90 : 0);
     metinYeri = Math.max(0, ALT_SINIR - UST_SINIR - 120 - sabit);
-    if ((!fotoBoyu && !cizgiBoyu) || Math.floor(metinYeri / METIN_ARALIK) >= tumMetin.length) break;
+    if ((!fotoBoyu && !cizgiBoyu && !kartBoyu) || Math.floor(metinYeri / METIN_ARALIK) >= tumMetin.length) break;
   }
   const metinSatir = tumMetin.length ? kirp(x, tumMetin, Math.max(2, Math.floor(metinYeri / METIN_ARALIK)), GENIS) : [];
   const toplam = 120 + sabit + metinSatir.length * METIN_ARALIK;
@@ -283,6 +289,27 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
       }
     });
     y += cizgiBoyu + 50;
+  } else if (kartBoyu) {
+    // Tarot kartları: uygulamadaki gibi yuvarlak köşeli, ince altın kenarlı (TarotKarti.svelte).
+    const ARA = 36;
+    const w = Math.min(kartBoyu * 0.61, (GENIS - ARA * (kartlar.length - 1)) / kartlar.length);
+    const h = w / 0.61;
+    kartlar.forEach((c, i) => {
+      const sira = rtl ? kartlar.length - 1 - i : i;
+      x.save();
+      x.translate(ORTA + (sira - (kartlar.length - 1) / 2) * (w + ARA), y + kartBoyu / 2);
+      if (c.ters) x.rotate(Math.PI);
+      yuvarlak(x, -w / 2, -h / 2, w, h, 24);
+      x.save();
+      x.clip();
+      x.drawImage(c.resim!, -w / 2, -h / 2, w, h);
+      x.restore();
+      x.strokeStyle = altin;
+      x.lineWidth = 3;
+      x.stroke();
+      x.restore();
+    });
+    y += kartBoyu + 60;
   }
 
   // Başlık.

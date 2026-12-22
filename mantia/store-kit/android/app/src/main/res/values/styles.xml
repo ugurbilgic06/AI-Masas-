@@ -13,6 +13,9 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Açılış ekranı kapanınca sistem saat ve simge rengini buradan okur: açık zeminde koyu yazı. -->
+        <item name="android:windowLightStatusBar">@bool/acik_cubuk</item>
+        <item name="android:windowLightNavigationBar">@bool/acik_cubuk</item>
     </style>
 
 

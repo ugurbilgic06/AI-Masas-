@@ -48,7 +48,8 @@
     const canli = ekran === "okuma";
     // Yıldız haritası ve gök sahnesiyle başlayan ekranlar gündüz temasında da karanlık: çubuk krem kalırsa üstte şerit olur.
     const gok = ekran === "gokyuzu" || ui.koyuUst === ekran;
-    durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
+    const sayfa = gece ? GECE_ZEMIN : GUNDUZ_ZEMIN;
+    durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : sayfa, ekran === "gokyuzu" ? GOK_CUBUK : sayfa);
   });
 </script>
 

@@ -14,7 +14,7 @@
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar } from "../cekirdek/depo";
-import { b64, bekle } from "../cekirdek/yardimci";
+import { b64, bekle, ilkBuyuk } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
@@ -688,7 +688,7 @@ export class Okuma {
       const kisa = (y: string | undefined, n: number) => y?.replace(/\s+/g, " ").trim().slice(0, n) || undefined;
       const b: YorumBolumu = { tip, metin: x.metin.trim().slice(0, 1500) };
       const [baslik, anlam, yer] = [kisa(x.baslik, 60), kisa(x.anlam, 100), kisa(x.yer, 100)];
-      if (baslik) b.baslik = baslik;
+      if (baslik) b.baslik = ilkBuyuk(baslik);
       if (anlam) b.anlam = anlam;
       if (yer) b.yer = yer;
       if (x.kart === "hepsi" || (x.kart && DESTE.includes(x.kart))) b.kart = x.kart;
@@ -712,7 +712,7 @@ export class Okuma {
   private arac(x: Olay) {
     if (x.ad === "yaz") {
       // Bölümün başlığı ekranda zaten duruyor (sunucu onu eski sürümler için ayrıca yazdırır).
-      if (this.yorumHali === "anlatiyor" && x.metin && x.metin === this.bolumler.at(-1)?.baslik) return;
+      if (this.yorumHali === "anlatiyor" && x.metin && ilkBuyuk(x.metin) === this.bolumler.at(-1)?.baslik) return;
       this.notGoster(x.metin || "");
       if (x.metin) this.izEkle(`- Shown on screen: "${x.metin.slice(0, 120)}"`);
     } else if (x.ad === "yakin") void this.yakindanBak();
@@ -731,7 +731,7 @@ export class Okuma {
   }
 
   private sembolEkle(ad: string, anlam?: string) {
-    const a = ad.trim().slice(0, 40);
+    const a = ilkBuyuk(ad.trim().slice(0, 40));
     if (!a || this.semboller.some((s) => s.ad.toLowerCase() === a.toLowerCase())) return;
     this.semboller = [...this.semboller, { ad: a, ...(anlam ? { anlam: anlam.slice(0, 160) } : {}) }].slice(-12);
     this.izEkle(`- Symbol saved: ${a}${anlam ? ` (${anlam.slice(0, 100)})` : ""}.`);

@@ -25,7 +25,7 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceSc
 const simdi = Date.now();
 await ctx.addInitScript(([t, g, dil]) => {
   localStorage.setItem("mantia", JSON.stringify({
-    cihaz: "deneme-cihaz-0001",
+    cihaz: `ekran-${t}`, // her çekimde başka: sunucu cihazın yazılı portresini 30 gün saklar
     ayar: { kamera: "environment", kulaklik: false, rehber: "selene", gorunum: g, dil },
     onay: { t, surum: 1 },
     profil: { ad: "Ava", dogumAdi: "Ava Marie Collins", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } },
@@ -57,6 +57,7 @@ if (listede("portre")) {
   await fetch("http://127.0.0.1:8790/ayar?gercek=1").catch(() => {});
   try {
     await git("harita");
+    await s.locator('[role="tab"]').first().click(); // önceki çekim başka sekmede bırakmış olabilir
     await s.getByRole("button", { name: /portrait/i }).first().click();
     await s.locator(".portre h3, .portre .acilis").first().waitFor({ timeout: 30000 });
     await s.waitForTimeout(900);
@@ -141,7 +142,7 @@ await b.close();
 const CANLI = {
   tarot: { bolum: 3, niyet: "Should I take the new job?", ek: { acilim: "uclu", cekilen: [{ kart: "tower", ters: false, pozisyon: "past" }, { kart: "star", ters: false, pozisyon: "present" }, { kart: "two-of-cups", ters: false, pozisyon: "future" }] } },
   kahve: { bolum: 2, kamera: "fincan", niyet: "Is it time to move to another city?", ek: { fincanHazir: true } },
-  el: { bolum: 2, kamera: "avuc", niyet: "", ek: {} },
+  el: { bolum: 3, kamera: "avuc", niyet: "", ek: {} }, // ilk bölüm başparmak, ikincisi akıl çizgisi: fotoğrafta yeri aydınlanır
 };
 if (listede("canli") || Object.keys(CANLI).some((x) => listede(`canli-${x}`))) {
   const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
@@ -172,7 +173,7 @@ if (listede("canli") || Object.keys(CANLI).some((x) => listede(`canli-${x}`))) {
         await s3.evaluate((tur) => window.__mantia.hazirlikAc(tur), tur);
         await s3.waitForTimeout(1200);
         await cek3(`hazirlik-${tur}`);
-        await s3.evaluate(([tur, o]) => window.__mantia.okumaBaslat(tur, { niyet: o.niyet, ...o.ek }), [tur, o]);
+        await s3.evaluate((o) => { const m = window.__mantia; m.okumaBaslat(m.ui.tur, { niyet: o.niyet, ...o.ek }); }, o);
         await s3.locator(".ana-dugme:not(:disabled)").waitFor({ timeout: 20000 });
         await s3.waitForTimeout(1200);
         await cek3(`masa-${tur}`);

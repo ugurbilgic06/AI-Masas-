@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { bolumEtiketleri } from "../src/icerik/dayanaklar";
 import type { YorumBolumu } from "../src/okuma/dayanak";
 import { altigram, altigramNo, altigramOzeti, altigramSimgesi, donusenCizgiler, paraAt } from "../src/okuma/iching";
+import { kartNo, kartResmi } from "../src/okuma/deste";
 import { DESTE, kartAdiEn, kartCek } from "../src/okuma/tarot";
-import { kartYuzu } from "../src/okuma/yuz";
 
 describe("I Ching", () => {
   it("bilinen altıgramlar", () => {
@@ -53,13 +53,15 @@ describe("tarot", () => {
     expect(kartAdiEn("king-of-pentacles")).toBe("King of Pentacles");
   });
 
-  it("kartın yüzü: sayı ve takım", () => {
-    expect(kartYuzu("fool")).toEqual({ no: "0", takim: null });
-    expect(kartYuzu("wheel-of-fortune")).toEqual({ no: "X", takim: null });
-    expect(kartYuzu("world")).toEqual({ no: "XXI", takim: null });
-    expect(kartYuzu("ace-of-wands")).toEqual({ no: "I", takim: "wands" });
-    expect(kartYuzu("ten-of-swords")).toEqual({ no: "X", takim: "swords" });
-    expect(kartYuzu("queen-of-pentacles")).toEqual({ no: "", takim: "pentacles" });
+  it("kartın üstündeki sayı", () => {
+    expect(["fool", "wheel-of-fortune", "world", "ace-of-wands", "ten-of-swords"].map(kartNo)).toEqual(["0", "X", "XXI", "I", "X"]);
+    expect(["page-of-cups", "queen-of-pentacles"].map(kartNo)).toEqual(["", ""]);
+  });
+
+  it("her kartın kendi resmi var", () => {
+    expect(new Set(DESTE.map(kartResmi)).size).toBe(78);
+    expect(DESTE.filter((k) => !kartResmi(k)?.includes(k))).toEqual([]);
+    expect(kartResmi("joker")).toBeUndefined();
   });
 
   it("çekilen kartlar tekrarsız", () => {

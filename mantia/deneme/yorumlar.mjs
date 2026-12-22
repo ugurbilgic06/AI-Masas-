@@ -401,7 +401,9 @@ try {
     const c = await ac("uzun", { tur: "harita", niyet: "[uzun] Tell me more" });
     await c.bekleHazir();
     await c.bekleBir(() => bolum(c, 0), 25000);
-    await bekle(4500); // bölümün sesi 6 sn; ikinci cümlesinde konuşulur
+    // Bölümün sesi 6 sn. İkinci cümlesinde (3,3. saniyeden sonra) ve son 1,5 saniyesinden önce konuşulur: sunucu sonunda
+    // kesilen bölümü anlatılmış sayar.
+    await bekle(3750);
     c.konus(10);
     const kesik = await c.bekleBir(() => (c.olaylar.includes("speech_started") ? true : null), 4000);
     const kalan = await gunlukte(["anlat", (await baglanti("[uzun] Tell me more")) + " kalan "], 20000);

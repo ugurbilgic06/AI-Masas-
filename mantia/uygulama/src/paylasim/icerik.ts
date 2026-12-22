@@ -5,6 +5,7 @@
 import { t, yerel } from "../dil/dil";
 import type { YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
+import { kartResmi } from "../okuma/deste";
 import { kartAdi } from "../okuma/tarot";
 import { fincanMi } from "../okuma/turler";
 import { hikayeKarti, type KartIcerigi } from "./kart";
@@ -36,25 +37,31 @@ export type OkumaOzu = {
 /**
  * Okuma kartı: kartlar, altıgram ya da sembollerin adı başlıkta, rehberin özeti gövdede. Bölüm bölüm anlatılan yorumda
  * başlığın yerinde rehberin kapanış sözü, altında kartların ya da altıgramın adı, etiketlerde bölümlerin başlıkları durur
- * (kişinin okuma sırasında sordukları girmez); fincanın fotoğrafı varsa özetin yerini alır.
+ * (kişinin okuma sırasında sordukları girmez); fincanın fotoğrafı ya da tarot kartlarının resimleri özetin yerini alır.
  */
 export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
   const ag = o.cizgiler?.length === 6 ? altigram(o.cizgiler as Cizgi[]) : null;
   const kartlar = (o.kartlar ?? []).map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : ""));
+  const resimler = (o.kartlar ?? []).flatMap((c) => {
+    const resim = kartResmi(c.kart);
+    return resim ? [{ resim, ters: c.ters }] : [];
+  });
   const asil = (o.bolumler ?? []).filter((b) => !b.konu);
   const soz = asil.filter((b) => b.tip === "son").at(-1)?.metin;
   if (asil.length) {
     const foto = soz && fincanMi(o.tur) ? o.foto : null;
+    const gorselli = soz && (foto || resimler.length);
     return hazirla(
       {
         ust: t("{0} · {1}", o.turAd, gunAy(o.zaman)),
         baslik: o.turAd,
         soz,
         alt: kartlar.length ? kartlar.join(" · ") : ag ? `${ag.no}. ${t(ag.ad)}` : undefined,
-        metin: (foto ? "" : (o.ozet ?? (soz ? "" : asil[0].metin))).trim() || undefined,
+        metin: (gorselli ? "" : (o.ozet ?? (soz ? "" : asil[0].metin))).trim() || undefined,
         etiketler: asil.flatMap((b) => (b.tip === "parca" && b.baslik ? [b.baslik] : [])).slice(-5),
         foto,
         cizgiler: ag ? o.cizgiler : undefined,
+        kartlar: resimler,
       },
       o.tur,
       `${soz ? t("{0}: {1}", o.turAd, soz) : o.turAd}\n${t("Read live with my AI guide on Mantia.")}`,
@@ -86,6 +93,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
       // Altıgramda çizgiler fotoğraftan (paralar) daha çok şey söyler.
       foto: ag ? null : o.foto,
       cizgiler: ag ? o.cizgiler : undefined,
+      kartlar: resimler,
     },
     o.tur,
     `${ilk}\n${t("Read live with my AI guide on Mantia.")}`,
