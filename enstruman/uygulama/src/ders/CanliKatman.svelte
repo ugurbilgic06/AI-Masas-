@@ -109,6 +109,8 @@
 
 <style>
   .sahne {
+    /* Dar düzen ekranın değil şeridin enine bakar: katlanan iPhone'da ekran geniş, uygulamaya kalan yer dardır. */
+    container-type: inline-size;
     position: sticky;
     z-index: 20;
     top: var(--ust);
@@ -201,7 +203,7 @@
     margin-inline: -4px;
   }
 
-  @media (max-width: 420px) {
+  @container (max-width: 372px) {
     .durum-hap {
       gap: 6px;
       padding-inline: 10px;
@@ -428,7 +430,7 @@
   }
 
   /* Telefonda iki yazılı düğme de (çoğu dilde) kaydırmadan görünsün. */
-  @media (max-width: 460px) {
+  @container (max-width: 412px) {
     .kucuk-dugme {
       padding-inline: 11px;
       font-size: 13.5px;

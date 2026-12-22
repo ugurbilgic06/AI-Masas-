@@ -30,7 +30,7 @@
     z-index: 40;
     inset: auto 0 0;
     height: var(--menu);
-    padding-bottom: var(--alt);
+    padding: 0 var(--sag) var(--alt) var(--sol);
     border-top: 1px solid var(--cizgi);
     background: var(--beyaz);
   }

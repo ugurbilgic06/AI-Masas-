@@ -32,6 +32,29 @@
     return !!d;
   };
 
+  /** Sistemin kapladığı kenar (pt), CSS'in gördüğü güvenli alan payı. */
+  const pay = (kenar) => {
+    const d = document.createElement("i");
+    d.style.cssText = `position:fixed;padding-top:env(safe-area-inset-${kenar},0px)`;
+    document.body.append(d);
+    const v = parseFloat(getComputedStyle(d).paddingTop);
+    d.remove();
+    return v;
+  };
+  /** Sistemin yan şeridinin (katlanan iPhone'da kamera, saat, pil) altında kalan düğmeler. */
+  const seritAltinda = () =>
+    [...document.querySelectorAll("button, a[href]")]
+      .filter((e) => {
+        const k = e.getBoundingClientRect();
+        for (let y = e.parentElement; y; y = y.parentElement) if (y.scrollWidth > y.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(y).overflowX)) return false;
+        return k.width && (k.right > innerWidth - pay("right") + 1 || k.left < pay("left") - 1);
+      })
+      .map((e) => duz(e.getAttribute("aria-label") || e.innerText).slice(0, 24));
+  const kenarlar = (ekran) => {
+    const a = seritAltinda();
+    sonuc(`${ekran}: hiçbir düğme sistem şeridinin altında değil`, !a.length, a.slice(0, 5).join(", "));
+  };
+
   const hatalar = [];
   addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
   addEventListener("unhandledrejection", (e) => hatalar.push("söz: " + String(e.reason?.message ?? e.reason)));
@@ -132,6 +155,9 @@
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, güvenli bağlam ${isSecureContext}, getUserMedia ${!!md?.getUserMedia}`);
       sonuc("karşılama", await bekle(() => dugme(/^Start$/), 30));
+      yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      kenarlar("karşılama");
+      await kare("karsilama");
       await bas(() => dugme(/^Start$/), "Start");
       await bas(() => dugme(/^Guitar/), "Guitar");
       sonuc("çalışma ekranı", await bekle(() => bul(".devam-dugme")));
@@ -154,6 +180,9 @@
       await bas(() => dugme(/^Practice$/), "Practice");
       await bas(() => bul(".devam-dugme"), "ilk ders");
       sonuc("ders açıldı, oturuş resmi çizildi", await bekle(() => bul("svg.durus")?.getBoundingClientRect().height > 100));
+      yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
+      kenarlar("ders");
+      await kare("ders-basi");
       await bas(() => document.querySelectorAll(".adim-nokta")[3], "4. alıştırma");
       await bekle(() => document.querySelectorAll(".yol-adim").length === 3);
       const once = calinan;
@@ -183,6 +212,7 @@
         sonuc("ses saati ilerliyor", ses.currentTime - t0 > 2, `${(ses.currentTime - t0).toFixed(2)} sn`);
         yaz(`canlı ekran: ${duz(bul(".sahne")?.innerText).slice(0, 220)}`);
         yaz(`kamera: ${bul(".sahne video")?.videoWidth || 0}×${bul(".sahne video")?.videoHeight || 0}`);
+        kenarlar("canlı ders");
         await kare("canli");
         sonuc("mikrofon duyuyor", await duyuyor(), duyulan());
         sonuc("kamera karesi hocaya gidiyor", await kareGidiyor());
@@ -212,7 +242,8 @@
         const kapanan = iletiler.length;
         await bas(() => dugme(/^End live teacher$/), "End live teacher");
         sonuc("canlı ders kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)), 12));
-        sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 5), `ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
+        // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler, mikrofon sonra kapanır.
+        sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 25), `ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
       } else yaz(`ekranda: ${duz(bul(".sahne, .bilgi-kart")?.innerText).slice(0, 220)}`);
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);

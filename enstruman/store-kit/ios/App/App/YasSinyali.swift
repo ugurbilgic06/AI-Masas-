@@ -8,6 +8,21 @@ import DeclaredAgeRange
 class UygulamaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
+        pencereDugmeleriPayi()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        pencereDugmeleriPayi()
+    }
+
+    /// iPhone uygulaması iPad'de bir pencerede açılır. iPadOS 26'dan beri pencere düğmeleri (sol üstte üç nokta) sayfanın
+    /// üstüne çizilir ama güvenli alana katılmaz; geri düğmesi altlarında kalmasın diye üstte en az 28 pt boş bırakılır.
+    private func pencereDugmeleriPayi() {
+        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad") else { return }
+        let sistem = view.safeAreaInsets.top - additionalSafeAreaInsets.top
+        let ek = max(0, 28 - sistem)
+        if additionalSafeAreaInsets.top != ek { additionalSafeAreaInsets.top = ek }
     }
 }
 

@@ -47,6 +47,8 @@ else:
 [ -n "$R" ] || exit 1
 U=$(xcrun simctl create kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
 echo "== $R ${CIHAZ##*.}" | tee "$CIKTI/sonuc.txt"
+# Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
+EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 
 ac() { # ad, sayfa betiği, en çok saniye
   [[ $BOLUM == *$1* ]] || return 0
@@ -72,7 +74,7 @@ P
     istenen=$(grep -ac 'KOPRU kare ' "$CIKTI/$1-konsol.txt")
     if [ "$istenen" -gt "$alinan" ]; then
       alinan=$((alinan + 1))
-      xcrun simctl io "$U" screenshot "$CIKTI/$1-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$CIKTI/$1-konsol.txt" | sed -n "${alinan}p" | cut -d' ' -f3).png" > /dev/null 2>&1
+      xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$CIKTI/$1-konsol.txt" | sed -n "${alinan}p" | cut -d' ' -f3).png" > /dev/null 2>&1
       continue
     fi
     if [ -z "$gitti" ] && grep -aq 'KOPRU arka plan' "$CIKTI/$1-konsol.txt"; then
@@ -84,7 +86,7 @@ P
     grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" && break
     sleep 0.5
   done
-  xcrun simctl io "$U" screenshot "$CIKTI/$1-son.png" > /dev/null 2>&1
+  xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-son.png" > /dev/null 2>&1
   kill "$surec" 2>/dev/null
   { echo "-- $1"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
   xcrun simctl uninstall "$U" $PAKET

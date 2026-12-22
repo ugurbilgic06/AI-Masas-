@@ -1,7 +1,8 @@
 name: Enstrüman · gerçek iOS kabuğunda deneme (dal)
 # Yalnız claude/project-thread-ehulwo dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır: gerçek
 # RevenueCat eklentisiyle satın alma çağrısı (1.0.0 (1) içeriği ve bu dal), akort aleti, örnek çalma, dinleme ve gerçek
-# sunucuyla kısa canlı ders. Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir: aynı deneme bir iPad'de de yapılır.
+# sunucuyla kısa canlı ders. Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir: aynı deneme bir iPad'de ve kapalı
+# hâliyle katlanan iPhone Duo'da da yapılır (iOS 27.1 SDK'sıyla derlenen uygulama orada kamera şeridinin altına da çizilir).
 # iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve ekranlar enstruman-derleme dalında acilis/ios-kabuk-<ad>/.
 on:
   push:
@@ -24,6 +25,7 @@ jobs:
           - { ad: '26.5', makine: macos-26, ios: '26.5', bolum: eski yeni ders }
           - { ad: '26.5-ipad', makine: macos-26, ios: '26.5', bolum: yeni ders, aygit: '^iPad Air 11' }
           - { ad: '27', makine: xcode-27, ios: '27', bolum: yeni ders, kat: 4 }
+          - { ad: '27-duo', makine: xcode-27, ios: '27', bolum: yeni ders, kat: 4, aygit: '^iPhone Duo' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

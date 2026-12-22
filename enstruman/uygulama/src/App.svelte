@@ -86,9 +86,9 @@
   .bildirim {
     position: fixed;
     z-index: 80;
-    left: 50%;
+    left: calc(50% + (var(--sol) - var(--sag)) / 2);
     bottom: calc(var(--menu) + 16px);
-    max-width: min(92vw, 480px);
+    max-width: min(92vw - var(--sol) - var(--sag), 480px);
     padding: 12px 18px;
     border-radius: 14px;
     background: var(--murekkep);

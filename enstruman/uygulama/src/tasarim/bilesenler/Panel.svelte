@@ -31,7 +31,7 @@
   .panel {
     position: fixed;
     z-index: 61;
-    inset: auto 0 0;
+    inset: auto var(--sag) 0 var(--sol);
     display: flex;
     flex-direction: column;
     max-width: 640px;

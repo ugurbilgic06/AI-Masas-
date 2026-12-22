@@ -76,6 +76,9 @@
 
   --ust: env(safe-area-inset-top, 0px);
   --alt: env(safe-area-inset-bottom, 0px);
+  /* Katlanan iPhone'da kamera, saat ve pil yandaki şerittedir (kapalıyken sağda 84 pt); iki yan eşit değildir. */
+  --sol: env(safe-area-inset-left, 0px);
+  --sag: env(safe-area-inset-right, 0px);
   --kenar: clamp(16px, calc(11.43vw - 24px), 24px);
   --menu: calc(66px + var(--alt));
   --egri: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -276,7 +279,7 @@ hr {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding-top: var(--ust);
+  padding: var(--ust) var(--sag) 0 var(--sol);
   background: var(--kagit);
   color: var(--murekkep);
   overscroll-behavior-y: contain;

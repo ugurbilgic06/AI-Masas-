@@ -105,7 +105,7 @@
   .afis {
     position: absolute;
     z-index: -1;
-    inset: 0 0 auto;
+    inset: 0 calc(-1 * var(--sag)) auto calc(-1 * var(--sol));
     height: min(100%, calc(var(--ust) + min(118vw, 58vh, 600px)));
     height: min(100%, calc(var(--ust) + min(118vw, 58svh, 600px)));
   }
@@ -122,8 +122,9 @@
     height: 100%;
   }
 
-  .afis-resim {
-    inset-block-end: 0;
+  .afis > .afis-resim {
+    inset: auto var(--sag) 0 var(--sol);
+    width: calc(100% - var(--sol) - var(--sag));
     height: calc(100% - var(--ust));
   }
 
