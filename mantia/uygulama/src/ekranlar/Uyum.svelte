@@ -8,7 +8,7 @@
   import { ISARET_SEMBOL, ELEMENT, type Cisim, type Isaret } from "../gok/temel";
   import { caprazAcilar, cinIliskisi, elementIliskisi, uyumTonu, type CaprazAci } from "../gok/uyum";
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
-  import { sayiAnlami } from "../icerik/harita-anlamlari";
+  import { sayiTipi } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import { sigdir } from "../tasarim/sigdir";
@@ -192,7 +192,7 @@
           </li>
           <li>
             <span class="glif kucuk-yazi" aria-hidden="true">{ben.sayilar.yasamYolu}·{o.sayilar.yasamYolu}</span>
-            <span class="dolgu"><b>{t("Life Paths {0} and {1}", ben.sayilar.yasamYolu, o.sayilar.yasamYolu)}</b><small>{sayiAnlami(ben.sayilar.yasamYolu).split(":")[0]} · {sayiAnlami(o.sayilar.yasamYolu).split(":")[0]}</small></span>
+            <span class="dolgu"><b>{t("Life Paths {0} and {1}", ben.sayilar.yasamYolu, o.sayilar.yasamYolu)}</b><small>{sayiTipi(ben.sayilar.yasamYolu)} · {sayiTipi(o.sayilar.yasamYolu)}</small></span>
           </li>
         </ul>
       </section>

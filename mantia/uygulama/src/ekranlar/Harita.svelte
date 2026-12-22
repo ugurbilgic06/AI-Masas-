@@ -13,8 +13,8 @@
   import { TAY_RENK } from "../gok/sayi";
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
   import {
-    UCLU_ROL, cinElementAnlami, dasaAdi, dasaAnlami, dokuzYildizAnlami, elementAnlami, evAlani, gezegenAlani, gunUstasiAnlami,
-    hayvanAnlami, isaretAnahtari, keltAnlami, mayaAnlami, naksatraAnlami, nitelikAnlami, sayiAnlami, tayAnlami,
+    aciSozu, cinElementAnlami, dasaAdi, dasaAnlami, dokuzYildizAnlami, elementAnlami, evAlani, gezegenAlani, gezegenSozu,
+    gunUstasiAnlami, hayvanAnlami, keltAnlami, mayaAnlami, naksatraAnlami, nitelikAnlami, sayiAnlami, tayAnlami, ucluRolu, ucluSozu,
   } from "../icerik/harita-anlamlari";
   import { rehberBul } from "../okuma/rehberler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -150,17 +150,15 @@
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Your Big Three")}</h2></div>
           <div class="uclu" {@attach sigdir("b")}>
-            {#each [{ ad: t("Sun"), i: uclu.gunes, rol: UCLU_ROL.gunes() }, { ad: t("Moon"), i: uclu.ay, rol: UCLU_ROL.ay() }, { ad: t("Rising"), i: uclu.yukselen, rol: UCLU_ROL.yukselen() }] as u (u.ad)}
+            {#each [{ ad: t("Sun"), i: uclu.gunes, y: "gunes" as const }, { ad: t("Moon"), i: uclu.ay, y: "ay" as const }, { ad: t("Rising"), i: uclu.yukselen, y: "yukselen" as const }] as u (u.y)}
               <div class="yuzey uclu-kart">
-                <span class="ust-yazi">{u.ad}</span>
-                {#if u.i}
-                  <b><span class="isaret">{ISARET_SEMBOL[u.i]}</span> {isaretAdi(u.i)}</b>
-                  <small>{u.rol}</small>
-                  <small class="anahtar-sozler">{isaretAnahtari(u.i)}</small>
-                {:else}
-                  <b class="soluk-yazi">?</b>
-                  <small>{t("Needs your birth time.")}</small>
-                {/if}
+                <span class={["isaret", "uclu-glif", { "soluk-yazi": !u.i }]} aria-hidden="true">{u.i ? ISARET_SEMBOL[u.i] : "?"}</span>
+                <div class="uclu-ad">
+                  <span class="ust-yazi">{u.ad}</span>
+                  {#if u.i}<b>{isaretAdi(u.i)}</b>{/if}
+                  <small>{u.i ? ucluRolu(u.y) : t("Needs your birth time.")}</small>
+                </div>
+                {#if u.i}<p>{ucluSozu(u.y, u.i)}</p>{/if}
               </div>
             {/each}
           </div>
@@ -179,6 +177,7 @@
                 <span class="dolgu">
                   <b>{cisimAdi(c)} <span class="yer">{t("in {0}", isaretAdi(x.isaret))} <span class="isaret">{ISARET_SEMBOL[x.isaret]}</span> {derece(x.boylam)}</span></b>
                   <small>{gezegenAlani(c)}{#if x.ev}{" · "}{t("House {0}: {1}", x.ev, evAlani(x.ev))}{/if}</small>
+                  {#if gezegenSozu(c, x.isaret)}<span class="soz">{gezegenSozu(c, x.isaret)}</span>{/if}
                 </span>
                 {#if x.geri}<span class="cip geri" title={t("Retrograde")}>{t("R")}</span>{/if}
               </li>
@@ -190,7 +189,7 @@
                   <span class="glif eksen" aria-hidden="true">{e.id === "asc" ? "AC" : "MC"}</span>
                   <span class="dolgu">
                     <b>{cisimAdi(e.id)} <span class="yer">{t("in {0}", isaretAdi(i))} <span class="isaret">{ISARET_SEMBOL[i]}</span> {derece(e.b)}</span></b>
-                    <small>{e.id === "asc" ? UCLU_ROL.yukselen() : t("Your public image and direction in life.")}</small>
+                    <small>{e.id === "asc" ? ucluRolu("yukselen") : t("Your public image and direction in life.")}</small>
                   </span>
                 </li>
               {/each}
@@ -208,7 +207,7 @@
                   <span class={["glif", "isaret", "aci", { uyumlu, gergin: a.tur === "square" || a.tur === "opposition" }]} aria-hidden="true">{ACI_SEMBOL[a.tur]}</span>
                   <span class="dolgu">
                     <b>{t("{0} {1} {2}", cisimAdi(a.a), aciAdi(a.tur).toLowerCase(), cisimAdi(a.b))}</b>
-                    <small>{a.tur === "conjunction" ? t("Blended energies") : uyumlu ? t("Flowing, supportive") : t("Tension that drives growth")} · {t("orb {0}°", a.orb.toFixed(1))}</small>
+                    <small>{aciSozu(a.tur)} · {t("orb {0}°", a.orb.toFixed(1))}</small>
                   </span>
                 </li>
               {/each}
@@ -282,6 +281,7 @@
       {:else if bolum === "cin"}
         {const yilSutunu = $derived(k.cin.sutun)}
         {const usta = $derived(gunUstasiAnlami(k.bazi.gunUstasi.gok))}
+        {const yildiz = $derived(dokuzYildizAnlami(k.dokuzYildiz.yil))}
         <section class="cin-kahraman yuzey">
           <span class="hanzi-buyuk" aria-hidden="true">{yilSutunu.hanzi}</span>
           <span class="ust-yazi">{t("Chinese zodiac · {0}", k.cin.yil)}</span>
@@ -334,8 +334,8 @@
           <div class="bolum-baslik"><h2>{t("Nine Star Ki")}</h2></div>
           <div class="yuzey ozel-kart">
             <span class="ust-yazi">{DOKUZ_YILDIZ_KANJI[k.dokuzYildiz.yil]} · {t("Month star {0}", k.dokuzYildiz.ay)}</span>
-            <h3 class="h3">{dokuzYildizAnlami(k.dokuzYildiz.yil).split(":")[0]}</h3>
-            <p>{dokuzYildizAnlami(k.dokuzYildiz.yil).split(":").slice(1).join(":").trim()}</p>
+            <h3 class="h3">{yildiz.ad}</h3>
+            <p>{yildiz.soz}</p>
             <small>{t("A Japanese system built on the magic square of the I Ching. Your year star is your core nature.")}</small>
           </div>
         </section>
@@ -469,14 +469,45 @@
   text-align: center;
 }
 
-.uclu,
+.uclu {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.uclu-kart {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 0.875rem;
+  padding: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.uclu-glif {
+  color: var(--vurgu-yazi);
+  font-size: 2.125rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.uclu-ad {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.uclu-kart p {
+  grid-column: 1 / -1;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 .kutular {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5625rem;
 }
 
-.uclu-kart,
 .kutu {
   display: grid;
   align-content: start;
@@ -507,7 +538,10 @@
   letter-spacing: -0.015em;
 }
 
-.uclu-kart b .isaret,
+.uclu-kart b {
+  font-size: 1.25rem;
+}
+
 .kutu b .isaret {
   display: block;
   margin-bottom: 0.375rem;
@@ -521,10 +555,11 @@
   line-height: 1.4;
 }
 
-.uclu-kart .anahtar-sozler {
-  padding-top: 0.625rem;
-  border-top: 1px solid var(--cizgi);
-  color: var(--murekkep);
+.satirlar .soz {
+  display: block;
+  margin-top: 0.375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .yer {
@@ -788,35 +823,6 @@
 @media (max-width: 420px) {
   .kutu {
     padding-inline: 0.5rem;
-  }
-
-  .uclu {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .uclu-kart {
-    grid-template-columns: minmax(5.75rem, 35%) minmax(0, 1fr);
-    gap: 0.375rem 0.875rem;
-    padding: 1rem;
-  }
-
-  .uclu-kart .ust-yazi {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .uclu-kart b {
-    grid-column: 1;
-    grid-row: 2 / 4;
-  }
-
-  .uclu-kart small {
-    grid-column: 2;
-  }
-
-  .uclu-kart .anahtar-sozler {
-    padding-top: 0.375rem;
   }
 }
 

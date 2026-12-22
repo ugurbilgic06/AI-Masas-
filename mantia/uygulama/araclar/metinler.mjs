@@ -53,6 +53,27 @@ const IPUCU = {
   "{0} is working through your numbers": "status line while the guide ({0} is a name) looks closely at the numerology numbers",
   ...Object.fromEntries(["red", "yellow", "pink", "green", "grey", "orange", "purple"].map((x) => [x, "a colour (the lucky colour of the day of birth)"])),
 };
+/** src/icerik/sozler.ts'teki sözlerin üslubu ve listelerin ne olduğu: çevirmene giden not, listenin adına göre. */
+const USLUP = "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise";
+const SOZ_NOTU = {
+  UCLU: USLUP,
+  GEZEGEN_BURC: USLUP,
+  NAKSATRA: `${USLUP}. The words before the colon are the title of a lunar mansion`,
+  SAYI: `${USLUP}. The words before the colon name a numerology type`,
+  HAYVAN: `${USLUP}. About people born in this Chinese zodiac year`,
+  GUN_USTASI: `${USLUP}. A short title with 'The …' is the image of a BaZi day master, just translate it`,
+  DOKUZ_YILDIZ: `${USLUP}. A two-word title such as 'White Water' is the name of a Nine Star Ki star, just translate it`,
+  MAYA: USLUP,
+  KELT: USLUP,
+  GUN: `${USLUP}. About the reader's day today`,
+  EVRE: "witty, concrete remark about what the Moon phase in the sky feels like for everyone; not advice. Say it the way a funny native speaker would",
+  AY_BURCU: "witty, concrete remark about how everybody behaves while the Moon is in this sign; not advice. Say it the way a funny native speaker would",
+  GERI: "witty, concrete remark about what happens to everybody while this planet is retrograde; not advice. Say it the way a funny native speaker would",
+  ACI_SOZU: "they = two planets in the reader's birth chart that form an aspect; warm and short, no full stop",
+  UCLU_ROL: "short label under the zodiac sign: what the Sun, Moon or rising sign stands for in the reader (what drives them / what calms them / what others notice first); no full stop",
+  CIN_ELEMENT: "completes the sentence '{element} adds …', e.g. 'Fire adds volume, jokes and too many candles.'; witty, lower case, no full stop",
+  SAYI_TIPI: "name of a numerology type; a person, gender-neutral if the language allows it",
+};
 const sade = (s) => s.replace(/\s+/g, " ").trim();
 const ifade = (kod, n) => kod.slice(n.expression.start, n.expression.end);
 
@@ -183,6 +204,11 @@ function anahtarlar() {
   // Sabit değer listeleri: src/icerik altındaki .ts dosyaları ve ilk satırında "// metinler: değerler" yazan
   // dosyalar (tarot ve I Ching adları). Ekran bunları t(DEGER[x]) diye çevirir; anahtar ya da içe aktarma
   // yolu olmayan, harfle başlayan ve boşluk ya da büyük harf içeren her düz yazı alınır.
+  const listeAdi = (n) => {
+    let p = n;
+    while (p && !ts.isVariableDeclaration(p)) p = p.parent;
+    return p?.name.getText() ?? "";
+  };
   for (const f of dosyalar(SRC, [".ts"])) {
     const kod = readFileSync(f, "utf8");
     if (!f.includes(`${"/"}icerik${"/"}`) && !kod.startsWith("// metinler: değerler")) continue;
@@ -196,7 +222,7 @@ function anahtarlar() {
         const tipMi = p && ts.isLiteralTypeNode(p);
         const elemanMi = p && ts.isElementAccessExpression(p) && p.argumentExpression === n;
         const s = n.text;
-        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}]/u.test(s) && /[ A-Z']/.test(s) && !/^(?:[a-z-]+|AC|MC)$/.test(s)) ekle(s, "sabit değer", yer);
+        if (!anahtarMi && !tipMi && !elemanMi && /^[\p{L}“]/u.test(s) && /[ A-Z']/.test(s) && !/^(?:[a-z-]+|AC|MC)$/.test(s)) ekle(s, (yer === "icerik/sozler.ts" && SOZ_NOTU[listeAdi(n)]) || "sabit değer", yer);
       }
       ts.forEachChild(n, gez);
     };
