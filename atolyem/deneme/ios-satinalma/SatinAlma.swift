@@ -97,21 +97,24 @@ final class Pencere: SatinAlmaTemel {
     @MainActor func testPencere() async throws {
         let (magaza, web) = try await abonelikEkrani(pencereli: true)
         yaz("pencere: Hoca düğmesi \(await js(web, "window.__bas('.teklif > .dugme', 'Hoca ile devam et')"))")
-        try await bekle(14)
-        yaz("pencere: 14 sn sonra \(await js(web, "window.__durumOku()"))")
+        try await bekle(40)
+        yaz("pencere: 40 sn sonra \(await js(web, "window.__durumOku()"))")
         yaz("pencere: işlem \(islemler(magaza))")
     }
 }
 
-/// Pencere onaylanmış sayılarak abonelik ve ek dakika alınır.
+/// Pencere onaylanmış sayılarak abonelik ve ek dakika alınır; alımın mağazaya düşmesi en çok 40 sn beklenir.
 final class Alim: SatinAlmaTemel {
     @MainActor func testAlim() async throws {
         let (magaza, web) = try await abonelikEkrani(pencereli: false)
         for (ad, dugme) in [("abonelik", "Hoca ile devam et"), ("ek dakika", "10 dakika al")] {
+            let once = magaza.allTransactions().count
+            let bas = Date()
             yaz("\(ad): düğme \(await js(web, "window.__bas('.teklif > .dugme', '\(dugme)')"))")
-            try await bekle(12)
-            yaz("\(ad): 12 sn sonra \(await js(web, "window.__durumOku()"))")
-            yaz("\(ad): StoreKit işlemleri \(islemler(magaza))")
+            while magaza.allTransactions().count == once, Date().timeIntervalSince(bas) < 40 { try await bekle(0.5) }
+            yaz("\(ad): \(Int(Date().timeIntervalSince(bas))) sn, StoreKit işlemleri \(islemler(magaza))")
+            try await bekle(5)
+            yaz("\(ad): ekran \(await js(web, "window.__durumOku()"))")
         }
         yaz("SONUÇ \(magaza.allTransactions().count) işlem")
     }

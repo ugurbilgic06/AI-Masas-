@@ -20,8 +20,10 @@ jobs:
       matrix:
         kaynak: [yeni, eski]
         makine:
-          - { ad: macos-26, ios: '26.5' }
-          - { ad: macos-15, ios: '18.6 26.1' }
+          - { ad: xcode-27, xcode: '27.2', ios: '27.2' }
+          - { ad: macos-15, xcode: '26', ios: '18.6 26.1' }
+        exclude: # 22 Ara 2026'da ölçüldü (çalışma 50948751149): iOS 18.6 ve 26.1'de 0 alım
+          - { kaynak: eski, makine: { ad: macos-15 } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -30,8 +32,8 @@ jobs:
           ref: ${{ matrix.kaynak == 'eski' && 'bfe962e428a803363d9871494cd59e892fff1dad' || github.sha }}
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - name: Xcode 26
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Xcode ${{ matrix.makine.xcode }}
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_${{ matrix.makine.xcode }}*.app | sort -V | tail -1)"
       - name: Satın almayı dene
         run: bash atolyem/deneme/ios-satinalma/calistir.sh kaynak "$RUNNER_TEMP/cikti" "${{ matrix.makine.ios }}"
       - name: Yeni pakette iki alım da mağazaya ulaşmalı

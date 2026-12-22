@@ -2,6 +2,8 @@
 # Atölyem'in kendisini iPhone benzeticisinde kurar ve satın almayı sahte mağazayla (Xcode StoreKit testi) dener.
 # Uygulamanın arayüz paketi, köprüsü ve RevenueCat eklentisi mağazaya gidenle aynıdır; yalnız index.html'e deneme.js
 # eklenir. Kullanım (macOS): calistir.sh <depo kopyası> <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1"
+# iOS 26.3-26.5 benzeticisinde komut satırından başlatılan test sahte mağazaya bağlanmıyor (Apple FB22237318): alım
+# gerçek App Store'a gider ve "Sign in to Apple Account" penceresi açılır. O sürümlerde yalnız bu pencereye bakılır.
 # DİKKAT: verilen depo kopyasının Xcode projesi değişir; geçici bir kopya ver.
 set -euo pipefail
 BURASI=$(cd "$(dirname "$0")" && pwd)
@@ -60,9 +62,11 @@ for r in json.load(sys.stdin)["runtimes"]:
     P=$!
     while kill -0 "$P" 2>/dev/null; do
       if [ "$SINIF" = Pencere ] && grep -qs "pencere: Hoca düğmesi" "$SATIRLAR"; then
-        sleep 9
-        xcrun simctl io "$U" screenshot "$D/$S.png" > /dev/null 2>&1 &&
-          sips -Z 1100 -s format jpeg -s formatOptions 60 "$D/$S.png" --out "$CIKTI/ios-$S.jpg" > /dev/null || true
+        for SN in 9 33; do # düğmeden 9 ve 33 sn sonra (iOS 18'de ilk alım yavaş açılıyor)
+          sleep $((SN == 9 ? 9 : 24))
+          xcrun simctl io "$U" screenshot "$D/$S.png" > /dev/null 2>&1 &&
+            sips -Z 1100 -s format jpeg -s formatOptions 60 "$D/$S.png" --out "$CIKTI/ios-$S-${SN}sn.jpg" > /dev/null || true
+        done
         break
       fi
       sleep 1
