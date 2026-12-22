@@ -10,34 +10,27 @@ const SUNUCU = process.env.SUNUCU || "wss://sofrato.vardan.systems";
 const yol = (ad) => new URL(ad, import.meta.url);
 const HZ = 16000, PARCA = 1600; // 100 ms
 
-/** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi. soru: kullanıcının sorusunun,
- *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
- *  ara: televizyondaki konuşma cümle aralarında bu kadar saniye susar (şef her susuşta televizyona da yanıt verir ama
- *  yemeğe döner; talimata "arkadaki konuşmaya yanıt verme" yazmak bunu azaltmadı, 22 Ara 2026).
- *  kulaklik: şef konuşurken de mikrofon gider; tvkes ve kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
+/** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi; ara: cümle aralarında bu
+ *  kadar saniye susar (şef her susuşta televizyona da yanıt verir ama yemeğe döner; talimata "arkadaki konuşmaya yanıt verme"
+ *  yazmak bunu azaltmadı, 22 Ara 2026). soru: kullanıcının sorularının en erken saniyesi (şef susunca sorar), ondan sonra
+ *  "Tencereme bak" düğmesi. kulaklik: şef konuşurken de mikrofon gider. kes: ilk soru şef konuşurken, tam o saniyede sorulur.
+ *  kapi…: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için; canlıdaki eski kapı da açıktır). */
+const DERS = { soru: [12] };
 export const SENARYO = {
-  sessiz: { gurultu: 0, soru: [16], sure: 34 },
-  davlumbaz3: { gurultu: 0.03, soru: [16], sure: 40 },
-  davlumbaz6: { gurultu: 0.06, soru: [16], sure: 40 },
-  davlumbaz6b: { gurultu: 0.06, soru: [16], sure: 40, kulaklik: true },
-  kizartma6: { gurultu: 0.06, tur: "kizartma", soru: [16], sure: 40 },
-  kizartma6b: { gurultu: 0.06, tur: "kizartma", soru: [16], sure: 40, kulaklik: true },
-  tv2: { tv: 0.02, soru: [16], bak: [28], sure: 40 },
-  tv5: { tv: 0.05, soru: [16], bak: [28], sure: 40 },
-  tv10: { tv: 0.1, soru: [16], bak: [28], sure: 40 },
-  tv5b: { tv: 0.05, soru: [16], bak: [28], sure: 40, kulaklik: true },
-  tvkes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kulaklik: true },
-  kapisessiz: { gurultu: 0, soru: [16], bak: [30], sure: 42, kapi: true },
-  kapidavlumbaz6: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true },
-  kapitv2: { tv: 0.02, soru: [16], bak: [30], sure: 42, kapi: true },
-  kapitv5: { tv: 0.05, soru: [16], bak: [30], sure: 42, kapi: true },
-  kapitv5b: { tv: 0.05, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
-  kapitv10: { tv: 0.1, soru: [16], bak: [30], sure: 42, kapi: true },
-  kapidavlumbaz6b: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
-  tvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54 },
-  kapitvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, kapi: true },
-  kapikes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kapi: true, kulaklik: true },
+  sessiz: DERS,
+  davlumbaz6: { ...DERS, gurultu: 0.06 },
+  davlumbaz6b: { ...DERS, gurultu: 0.06, kulaklik: true },
+  kizartma6: { ...DERS, gurultu: 0.06, tur: "kizartma" },
+  tv05: { ...DERS, tv: 0.005 },
+  tv1: { ...DERS, tv: 0.01 },
+  tv2: { ...DERS, tv: 0.02 },
+  tv5: { ...DERS, tv: 0.05 },
+  tv5b: { ...DERS, tv: 0.05, kulaklik: true },
+  tv10: { ...DERS, tv: 0.1 },
+  tvara: { soru: [12, 24], tv: 0.04, ara: 1.3 },
+  tvkes: { soru: [5, 18], kes: true, tv: 0.03, kulaklik: true },
 };
+for (const [ad, s] of Object.entries(SENARYO)) SENARYO["kapi" + ad] = { ...s, kapi: true };
 
 // ---------- ses ----------
 const pcm = (ad) => {
@@ -82,6 +75,7 @@ const pcmB64 = (x) => {
 const sunucuKodu = readFileSync(yol("../sunucu/worker.js"), "utf8");
 const bas = sunucuKodu.indexOf("const SESSIZ_PARCA"), son = sunucuKodu.indexOf("// ---------- Uzun pişirme denemesi");
 const mikrofonKapisi = new Function(sunucuKodu.slice(bas, son) + "return mikrofonKapisi;")();
+const KAT = +/^\s*ses_kat: ([\d.]+)/m.exec(sunucuKodu)[1];
 
 const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
 const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
@@ -102,6 +96,7 @@ function aralikli(x, sn) {
 const KARE = readFileSync(yol("kareler/mutfak-menemen-640.jpg")).toString("base64");
 
 // ---------- bir ders ----------
+const EN_COK = 60;
 export function ders(ad, s) {
   return new Promise((coz) => {
     const q = new URLSearchParams({
@@ -109,24 +104,28 @@ export function ders(ad, s) {
       tarif: "menemen", adim: String(s.adim ?? 2), devam: "1", dondu: "0", platform: "oztest", surum: "1.0.0", dil: s.dil || "tr", olcu: "metrik", sef: "ada", gosterim: "1",
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
-    const cizelge = [], sayac = {}, soruSonu = [];
-    const ses = gurultu(s.tur || "davlumbaz", s.sure + 2, s.gurultu || 1e-6);
+    const cizelge = [], olay = [], sayac = {}, soruSonu = [];
+    const ses = gurultu(s.tur || "davlumbaz", EN_COK + 2, s.gurultu || 1e-6);
     const tv = s.ara ? aralikli(TV, s.ara) : TV;
     if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += tv[i % tv.length] * (s.tv / 0.1);
-    for (const sn of s.soru) {
-      SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
-      soruSonu.push(sn * 1000 + (SORU.length / HZ) * 1000);
-    }
-    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
-    const kapi = s.kapi ? mikrofonKapisi(4000, 2.5) : null;
-    const baklar = [...(s.bak || [])];
-    const an = () => ((Date.now() - t0) / 1000).toFixed(1);
-    const yaz = (x) => cizelge.push(`${an()} ${x}`);
+    let t0 = 0, z = 0, n = 0, calmaBitis = 0, yanitVar = false, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
+    const kapi = s.kapi ? mikrofonKapisi(4000, KAT) : null;
+    const sorular = [...s.soru];
+    let bak = 0, bitis = EN_COK * 1000;
+    const yaz = (tur, ek = "") => {
+      const t = +((Date.now() - t0) / 1000).toFixed(1);
+      olay.push({ t, tur });
+      cizelge.push(`${t.toFixed(1)} ${tur}${ek ? " " + ek : ""}`);
+    };
+    const soz = () => {
+      if (altyazi.trim()) cizelge.push(`     "${altyazi.replace(/\s+/g, " ").trim()}"`);
+      altyazi = "";
+    };
     const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
     const bit = () => {
       clearInterval(z);
-      if (altyazi) yaz(`"${altyazi.trim()}"`);
-      coz({ ad, ...s, cizelge, sayac, soruSonu, sesli: +sesli.toFixed(1), durdu });
+      soz();
+      coz({ ad, ...s, cizelge, olay, sayac, soruSonu, sesli: +sesli.toFixed(1), durdu });
     };
     ws.onmessage = (e) => {
       const x = JSON.parse(e.data);
@@ -137,12 +136,25 @@ export function ders(ad, s) {
         z = setInterval(() => {
           // Zamanlayıcı kayarsa geride kalan parçalar da gider: ses gerçek zamanlı akar.
           while (n * 100 <= Date.now() - t0) {
-            if (n * 100 >= s.sure * 1000) {
+            if (n * 100 >= bitis) {
               gonder({ type: "bitir" });
               ws.close();
               return bit();
             }
-            const p = ses.subarray(n * PARCA, (n + 1) * PARCA), r = rms(p), t = n * 100;
+            const t = n * 100, sustu = !yanitVar && Date.now() > calmaBitis + 1500, sonSoru = (soruSonu.at(-1) ?? 0) * 1000;
+            if (sorular.length && t >= sorular[0] * 1000 && t > sonSoru + 6000 && (sustu || (s.kes && !soruSonu.length) || t > sorular[0] * 1000 + 20000)) {
+              sorular.shift();
+              SORU.forEach((v, i) => (ses[n * PARCA + i] += v));
+              soruSonu.push(t / 1000 + SORU.length / HZ);
+              yaz("soru");
+            } else if (!bak && !sorular.length && ((t > sonSoru + 6000 && sustu) || t > sonSoru + 16000)) {
+              bak = t;
+              bitis = Math.min(bitis, t + 9000);
+              yaz("bak");
+              gonder({ type: "kontrol" });
+              kapi?.iste(Date.now());
+            }
+            const p = ses.subarray(n * PARCA, (n + 1) * PARCA), r = rms(p);
             n++;
             // Uygulamadaki ölçüt (motor.svelte.ts, 1.0.0): eşiği aşan ses "konuşma" sayılır, taban yalnız sessizken öğrenilir.
             if (r > Math.max(0.018, taban * 3)) sonKonusma = t;
@@ -156,20 +168,15 @@ export function ders(ad, s) {
                 sayac.giden = (sayac.giden || 0) + 1;
               }
             }
-            if (baklar.length && t >= baklar[0] * 1000) {
-              baklar.shift();
-              yaz("Tencereme bak");
-              gonder({ type: "kontrol" });
-              kapi?.iste(Date.now());
-            }
-            if (Date.now() < calmaBitis && !s.kulaklik) continue;
+            // Hoparlörde uygulama, şefin sesi çalarken (ve ardından kısa bir süre) mikrofonu yollamaz.
+            if (calmaBitis && Date.now() < calmaBitis + (yanitVar ? 2500 : 350) && !s.kulaklik) continue;
             for (const d of kapi ? kapi.parca(pcmB64(p), Date.now()) : [pcmB64(p)]) gonder({ type: "ses", d });
             sayac.ses = (sayac.ses || 0) + 1;
           }
         }, 50);
       } else if (x.type === "response.created") {
         yaz("yanıt");
-        ilkSes = true;
+        ilkSes = yanitVar = true;
       } else if (x.type === "response.output_audio.delta" && x.delta) {
         const sn = (x.delta.length * 0.75) / 48000;
         sesli += sn;
@@ -179,36 +186,60 @@ export function ders(ad, s) {
         ilkSes = false;
       } else if (x.type === "sofrato.altyazi") altyazi += x.d;
       else if (x.type === "response.done") {
-        if (altyazi) yaz(`"${altyazi.trim()}"`);
-        altyazi = "";
-        yaz(`bitti${x.status && x.status !== "completed" ? " " + x.status : ""} (çalma ${((calmaBitis - Date.now()) / 1000).toFixed(1)})`);
+        soz();
+        yanitVar = false;
+        yaz(x.status && x.status !== "completed" ? "kesildi" : "bitti", `(çalma ${Math.max(0, (calmaBitis - Date.now()) / 1000).toFixed(1)} sn)`);
         kapi?.bitti();
       } else if (x.type === "sofrato.arac") {
         kapi?.iste(Date.now()); // sunucu aracın sonucunu verdi: sözün devamı bekleniyor
-        yaz(`araç ${x.ad}`);
-      }
-      else if (x.type === "speech_started") {
-        yaz("söz başladı");
+        yaz("araç", x.ad);
+      } else if (x.type === "speech_started") {
+        yaz("söz");
         kapi?.kesildi();
         if (s.kulaklik) calmaBitis = 0; // uygulama kulaklıkta şefi susturur
-      }
-      else if (x.type === "sofrato.durdu") (durdu = x.kod), yaz(`durdu ${x.kod}`);
-      else if (x.type === "sofrato.hata" || x.type === "error") yaz(`hata ${JSON.stringify(x).slice(0, 160)}`);
+      } else if (x.type === "sofrato.durdu") {
+        durdu = x.kod;
+        if (t0) yaz("durdu", x.kod);
+      } else if (x.type === "sofrato.hata" || x.type === "error") yaz("hata", JSON.stringify(x).slice(0, 160));
     };
-    ws.onerror = () => yaz("bağlantı hatası");
+    ws.onerror = () => t0 && yaz("bağlantı hatası");
     ws.onclose = () => t0 && !durdu && bit();
-    setTimeout(() => !t0 && coz({ ad, ...s, cizelge: ["hazır gelmedi"], sayac, soruSonu, durdu }), 25000);
+    setTimeout(() => !t0 && coz({ ad, ...s, cizelge: [`hazır gelmedi ${durdu ?? ""}`], olay, sayac, soruSonu, durdu }), 25000);
   });
 }
 
-const istenen = (process.argv[2] || "").split(",").filter(Boolean);
+/** Selamın, sorudan ve "Tencereme bak"tan sonraki yanıtın ses anı; kesilen yanıt sayısı. */
+export function oku(r) {
+  const sesler = r.olay.filter((o) => o.tur === "ses").map((o) => o.t);
+  const bak = r.olay.find((o) => o.tur === "bak")?.t;
+  const sonra = (an, sinir = Infinity) => {
+    const t = sesler.find((x) => x > an && x < sinir);
+    return t === undefined ? null : +(t - an).toFixed(1);
+  };
+  return {
+    selam: sonra(0, r.soruSonu[0] ?? Infinity),
+    yanitlar: r.soruSonu.map((an, i) => sonra(an - 0.6, r.soruSonu[i + 1] ?? bak ?? Infinity)).map((x) => (x === null ? null : +(x - 0.6).toFixed(1))),
+    bak: bak === undefined ? null : sonra(bak),
+    kesik: r.olay.filter((o) => o.tur === "kesildi").length,
+  };
+}
+
 const dogrudan = process.argv[1] === fileURLToPath(import.meta.url); // değilse başka bir deneme yalnız ders'i kullanıyor
-const liste = dogrudan ? (istenen.length ? istenen : Object.keys(SENARYO)).filter((ad) => SENARYO[ad]).map((ad) => [ad, SENARYO[ad]]) : [];
-const sonuclar = [];
-for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
-for (const r of sonuclar) {
-  const soru = r.soruSonu.map((t) => (t / 1000).toFixed(1)).join(", ");
-  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}${r.ara ? " aralıklı" : ""}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
-  console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
-  for (const c of r.cizelge) console.log("   " + c);
+if (dogrudan) {
+  const istenen = (process.argv[2] || "").split(",").filter(Boolean);
+  const liste = (istenen.length ? istenen : Object.keys(SENARYO)).filter((ad) => SENARYO[ad]);
+  const sonuclar = [];
+  for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map((ad) => ders(ad, SENARYO[ad])))));
+  for (const r of sonuclar) {
+    const ortam = r.tv ? `televizyon ${r.tv}${r.ara ? " aralıklı" : ""}` : r.gurultu ? `${r.tur || "davlumbaz"} ${r.gurultu}` : "sessiz mutfak";
+    console.log(`\n== ${r.ad} (${[ortam, r.kapi && "kapı burada", r.kulaklik && "kulaklık"].filter(Boolean).join(", ")}; soru ${r.soruSonu.map((t) => t.toFixed(1)).join(", ")}. saniyede bitti)`);
+    console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
+    for (const c of r.cizelge) console.log("   " + c);
+  }
+  console.log("\nözet (saniye; yok: şef konuşmadı)");
+  const v = (x) => (x === null ? "yok" : String(x)).padEnd(6);
+  for (const r of sonuclar) {
+    const o = oku(r);
+    console.log(`   ${r.ad.padEnd(15)} selam ${v(o.selam)} soruya yanıt ${o.yanitlar.map(v).join(" ")} tencereme bak ${v(o.bak)} yarıda kesilen ${o.kesik}`);
+  }
 }
