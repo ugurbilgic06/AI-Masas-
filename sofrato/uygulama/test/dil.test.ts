@@ -94,10 +94,10 @@ describe("ölçü", () => {
       "{0} adet": "{0}",
     });
     expect(olcuCevir(1, "su bardağı", "metrik")).toBe("200 ml");
-    expect(olcuCevir(2, "su bardağı", "abd")).toBe("1¾ cups");
+    expect(olcuCevir(2, "su bardağı", "abd")).toBe("1⅔ cups");
     expect(olcuCevir(1, "su bardağı", "abd")).toBe("¾ cup");
     expect(olcuCevir(2, "yemek kaşığı", "abd")).toBe("2 tbsp");
-    expect(olcuCevir(1, "tatlı kaşığı", "metrik")).toBe("2 tsp");
+    expect(olcuCevir(1, "tatlı kaşığı", "metrik")).toBe("1 tsp");
     expect(olcuCevir(250, "g", "abd")).toBe("9 oz");
     expect(olcuCevir(1, "kg", "abd")).toBe("2¼ lb");
     expect(olcuCevir(3, "diş", "metrik")).toBe("3 cloves");

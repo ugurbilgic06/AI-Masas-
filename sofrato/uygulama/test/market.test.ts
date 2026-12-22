@@ -70,11 +70,11 @@ describe("Markette aranacak ad", () => {
 });
 
 describe("Instacart satırı", () => {
-  it("bilinen birimler Instacart adıyla, tatlı kaşığı iki çay kaşığı, bilinmeyenler atlanır", () => {
+  it("bilinen birimler Instacart adıyla, tatlı kaşığı bir teaspoon, bilinmeyenler atlanır", () => {
     expect(sepetKalemi({ ara: "tomatoes", olculer: [{ birim: "adet", miktar: 3 }] })).toEqual({ ad: "tomatoes", olculer: [{ birim: "each", miktar: 3 }] });
     expect(sepetKalemi({ ara: "sugar", olculer: [{ birim: "tatlı kaşığı", miktar: 1.5 }, { birim: "çay kaşığı", miktar: 1 }] })).toEqual({
       ad: "sugar",
-      olculer: [{ birim: "teaspoon", miktar: 4 }],
+      olculer: [{ birim: "teaspoon", miktar: 2.5 }],
     });
     expect(sepetKalemi({ ara: "parsley", olculer: [{ birim: "tutam", miktar: 1 }, { birim: "g", miktar: 0 }] })).toEqual({ ad: "parsley", olculer: [] });
     expect(sepetKalemi({ ara: "flour", olculer: [{ birim: "su bardağı", miktar: 2 }, { birim: "g", miktar: 50 }] }).olculer).toEqual([

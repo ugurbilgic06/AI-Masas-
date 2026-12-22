@@ -17,7 +17,7 @@
     ui
   } from "../cekirdek/uygulama.svelte";
   import { titres } from "../cekirdek/platform";
-  import { miktarYaz, oran } from "../icerik/olcu";
+  import { malzemeNotu, miktarYaz, oran } from "../icerik/olcu";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -127,6 +127,7 @@
             {#each p.malzemeler as m, i}
               {const tamam = $derived(isaretli.m.includes(i))}
               {const miktar = $derived(miktarYaz(m, olcek))}
+              {const not = $derived(malzemeNotu(m, olcek))}
               <li class={{ tamam }}>
                 <button
                   class="isaret"
@@ -146,8 +147,8 @@
                       {/if}
                     </span>
 
-                    {#if m.not}
-                      <small>{m.not}</small>
+                    {#if not}
+                      <small>{not}</small>
                     {/if}
                   </span>
                 </button>

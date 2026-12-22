@@ -31,6 +31,7 @@
   import {
     KISI_EN_AZ,
     KISI_EN_COK,
+    malzemeNotu,
     miktarYaz,
     oran
   } from "../icerik/olcu";
@@ -232,6 +233,7 @@
           <ul class="malzeme-listesi">
             {#each p.malzemeler as m}
               {const miktar = $derived(miktarYaz(m, olcek))}
+              {const not = $derived(malzemeNotu(m, olcek))}
               <li>
                 <div class="malzeme-satir">
                   <span class="malzeme-ad">{m.ad}</span>
@@ -240,8 +242,8 @@
                     <span class="miktar mono">{miktar}</span>
                   {/if}
                 </div>
-                {#if m.not}
-                  <span class="malzeme-not">{m.not}</span>
+                {#if not}
+                  <span class="malzeme-not">{not}</span>
                 {/if}
               </li>
             {/each}

@@ -30,7 +30,7 @@ export type AlisverisKalemi = {
 export const REYON_SIRASI: Reyon[] = ["sebze", "yesil", "et", "sut", "kiler", "tatli", "temel", "diger"];
 export const reyonAdi = (r: Reyon): string => (r === "diger" ? t("Diğer") : GRUP_ADLARI[r]);
 
-type Toplam = { ad: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; kalemAdi: string | null; ara: string; ara_tr: string };
+type Toplam = { ad: string; ad_tr: string; reyon: Reyon; yan: boolean; tarifler: Set<string>; birimler: Map<string, number>; kalemAdi: string | null; ara: string; ara_tr: string };
 
 /** girdi: planlanan tarifler ve porsiyon oranı (r = istenen kişi / tarifin kişi sayısı). */
 export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: string[], temel: boolean): AlisverisKalemi[] {
@@ -48,7 +48,7 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       if (!anahtar) continue;
       let x = toplam.get(anahtar);
       if (!x) {
-        x = { ad: mz.ad, reyon: kalem?.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), kalemAdi: kalem?.ad ?? null, ara: aramaAdi(mz.ad), ara_tr: aramaAdi(mz.ad_tr ?? mz.ad) };
+        x = { ad: mz.ad, ad_tr: mz.ad_tr ?? mz.ad, reyon: kalem?.grup ?? "diger", yan: !ana, tarifler: new Set(), birimler: new Map(), kalemAdi: kalem?.ad ?? null, ara: aramaAdi(mz.ad), ara_tr: aramaAdi(mz.ad_tr ?? mz.ad) };
         toplam.set(anahtar, x);
       } else if (x.ad !== mz.ad && x.kalemAdi) {
         // Farklı yazılışlar (olgun domates, domates) tek kalemde: sözlükteki ad görünür.
@@ -69,7 +69,7 @@ export function alisverisListesi(girdi: { tarif: Tarif; r: number }[], elde: str
       anahtar,
       ad: x.ad,
       miktar: [...x.birimler.entries()]
-        .map(([b, v]) => miktarYaz({ ad: "", miktar: yuvarla(v, b), ...(b ? { birim: b } : {}) }, 1))
+        .map(([b, v]) => miktarYaz({ ad: x.ad_tr, miktar: yuvarla(v, b), ...(b ? { birim: b } : {}) }, 1))
         .filter(Boolean)
         .join(" + "),
       tarifler: [...x.tarifler],

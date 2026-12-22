@@ -339,7 +339,7 @@ async function panelOzeti(env) {
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
 function yuvarla(x, birim = "") {
   const b = String(birim).toLocaleLowerCase("tr");
-  if (b === "g" || b === "ml") return x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x));
+  if (["g", "gr", "gram", "ml"].includes(b)) return x >= 100 ? Math.round(x / 10) * 10 : x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x));
   if (/kaşığı|bardağı|fincan|litre|kg/.test(b)) return Math.max(0.25, Math.round(x * 4) / 4);
   if (b === "adet" && x >= 3) return Math.round(x);
   return Math.max(0.5, Math.round(x * 2) / 2);
@@ -348,14 +348,19 @@ function miktarSayi(x) {
   const tam = Math.floor(x + 1e-9);
   const kusur = Math.round((x - tam) * 100) / 100;
   if (!kusur) return String(tam);
-  const k = { 0.25: "¼", 0.5: "½", 0.75: "¾" }[kusur];
+  const k = { 0.25: "¼", 0.33: "⅓", 0.5: "½", 0.67: "⅔", 0.75: "¾" }[kusur];
   if (k) return tam ? `${tam}${k}` : k;
   return String(Math.round(x * 100) / 100).replace(".", ",");
 }
+/** Bengalce ve Marathi yazılar kendi rakamlarıyla olabilir: ikisinin de sıfırının kodu 6 ile biter. */
+const rakamOku = (a) => Number([...a].map((c) => (c <= "9" ? c : (c.charCodeAt(0) & 15) - 6)).join(""));
 function malzemeMetni(m, r = 1) {
   if (typeof m === "string") return m;
-  const x = m.miktar == null ? null : m.olcekleme === false || r === 1 ? m.miktar : yuvarla(m.miktar * r, m.birim);
-  return [x == null ? "" : miktarSayi(x), m.birim || "", m.ad, m.not ? `(${m.not})` : ""].filter(Boolean).join(" ");
+  const olcekli = m.miktar != null && m.olcekleme !== false && r !== 1;
+  const x = olcekli ? yuvarla(m.miktar * r, m.birim) : m.miktar;
+  // Unun ve şekerin notundaki ağırlık ("yaklaşık 500 g") da porsiyonla değişir.
+  const not = m.not && olcekli && m.birim === "su bardağı" ? m.not.replace(/[0-9]{3,4}|[०-९]{3,4}|[০-৯]{3,4}/, (a) => String(Math.round((rakamOku(a) * r) / 5) * 5)) : m.not;
+  return [x == null ? "" : miktarSayi(x), m.birim || "", m.ad, not ? `(${not})` : ""].filter(Boolean).join(" ");
 }
 
 // ---------- şef talimatı ----------
@@ -497,7 +502,7 @@ Nasıl konuşursun:
 - ${sef ? sef.tarz : "Sıcak, sakin ve kendinden emin konuş; iyi bir şef gibi."} Bir seferde en çok iki üç kısa cümle söyle; kullanıcı bir hareketi yaparken ona kısa komutlarla eşlik et. Uzun anlatma.
 - Kullanıcının elleri meşgul, ekrana uzaktan bakıyor: talimatı sesle ver; süre, derece ve miktar gibi sayıları ekrana_yaz ile de yaz (kısa, örnek: "Kısık ateş · 20 dk").
 - Araçları sessizce çağır: araç adlarını ya da parametrelerini asla söyleme, yazma ya da altyazıya koyma.
-- ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı = 2 tsp, çay kaşığı = 1 tsp)." : ""}
+- ${yabanci ? "O dilin mutfak terimlerini kullan (sotelemek, kavurmak, mühürlemek, kısık ateş, kaynamaya getirmek, kıvam, dinlendirmek gibi kavramların karşılıkları)." : "Mutfak dilini kullan: sotelemek, kavurmak, mühürlemek, kısık ateş, orta ateş, kaynamaya getirmek, kıvam, demlendirmek, dinlendirmek."}${ek.olcu === "abd" ? "\n- Ölçüler: kullanıcı ABD ölçüsü kullanıyor. Sıcaklıkları °F (fırın 180 °C = 350 °F, 200 °C = 400 °F), miktarları cup, tbsp, tsp, oz, lb olarak söyle ve yaz; tarifteki Türk ölçülerini çevir (su bardağı 200 ml ≈ ¾ cup + 1 tbsp, yemek kaşığı = tbsp, tatlı kaşığı ve çay kaşığı = tsp). Un ve toz şekerde 1 su bardağı = 1 cup (un 125 g, şeker 200 g). Güvenli iç sıcaklıklar: tavuk 165 °F, kıyma 160 °F, balık ve bütün et 145 °F." : ek.olcu === "metrik" ? "\n- Ölçüler: metrik (g, ml, °C). Tarifteki Türk ölçülerini kullanıcının bileceği karşılıklarıyla söyle (su bardağı 200 ml, yemek kaşığı = tbsp, tatlı kaşığı ve çay kaşığı = tsp). Bardakla yazılmış kuru malzemeyi gramla söyle: 1 su bardağı un 125 g, toz şeker 200 g, pirinç 165 g, kırmızı mercimek 160 g, irmik ve ince bulgur 140 g, kuru fasulye 170 g; notunda gram yazıyorsa onu söyle." : ""}
 - Küçük başarıları kısa ve içten öv. Abartma.
 
 Görüntü kuralları:
@@ -1332,7 +1337,7 @@ Kurallar:
 - Yalnız fotoğrafta yazanı kullan. Tarifte olmayan miktar, süre, sıcaklık ya da adım uydurma. Okuyamadığın ya da emin olmadığın yerleri "belirsiz" listesine kısa yaz (en çok 5 madde).
 - Fotoğrafta yemek tarifi yoksa ya da okunamayacak kadar bulanıksa desen=false yap, "neden" alanına kullanıcıya söylenecek kısa ve nazik bir cümle yaz (ör. "Fotoğrafta bir tarif göremedim." ya da "Yazılar okunmuyor; sayfayı düz ve yakından çeker misin?"), diğer alanları boş bırak.
 - adimlar: 3 ile 20 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et). Hazırlığı (doğrama, tartma) ilk adımlara koy.
-- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi). Kup, oz, °F gibi birimleri gram, mililitre, su bardağı ve °C'ye çevir. "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk", "kaynama"); yoksa boş. "bekle_dk": adımda ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika (tarifte yazıyorsa), yoksa 0.
+- Adımın "baslik" alanı kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, Türkçe şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi). Kup, oz, °F gibi birimleri gram, mililitre, su bardağı ve °C'ye çevir (teaspoon = tatlı kaşığı, tablespoon = yemek kaşığı). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk", "kaynama"); yoksa boş. "bekle_dk": adımda ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika (tarifte yazıyorsa), yoksa 0.
 - Tarifin "baslik" alanı kısa Türkçe ad (en çok 40 karakter), "alt" tek satırlık açıklama (en çok 70 karakter). "dal": ev, tatli, hamur, kahvalti, dunya ya da diger. "seviye": Çırak, Kalfa ya da Usta.
 - malzemeler: tarifte yazan malzemeler, miktarıyla tek satırda (ör. "2 su bardağı kırmızı mercimek"), en çok 20 madde. Yazmıyorsa uydurma, belirsiz listesine "Malzemeler tarifte yazmıyor" ekle.
 - Tavuk, kıyma ve balık için güvenli iç sıcaklığı ya da pişme işaretini ilgili adımın kontrolüne yaz. Tarifte çiğ yumurta ya da az pişmiş et varsa belirsiz listesine kısaca not et.
@@ -1541,7 +1546,7 @@ function dolapMalzemeleri(x, dil = "tr") {
 /** Türkçe dışında modelden gelen tarif ve önerilerin dili (sabit alanlar şemadaki Türkçe değerlerle kalır). */
 function yanitDili(dil) {
   if (dil === "tr" || !DILLER[dil]) return "";
-  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dilim, tutam; uygulama kullanıcının ölçüsüne çevirir). Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
+  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dilim, tutam; uygulama kullanıcının ölçüsüne çevirir). Un, şeker, pirinç, bulgur, mercimek, irmik gibi kuru malzemeyi su bardağıyla değil gramla ver (birim g); teaspoon için tatlı kaşığı, tablespoon için yemek kaşığı yaz. Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
 }
 
 function dolapOneriTemizle(v) {
@@ -1716,7 +1721,7 @@ Kurallar:
 - Kaynaktaki tarife sadık kal: malzemeleri, miktarları, sıcaklıkları ve süreleri oradan al. Kaynak eksikse (miktar söylenmiyor, açıklama kısa) yemeğin bilinen, güvenilir bir ev tarifiyle tamamla ve tamamladığın yerleri "belirsiz" listesine kısaca yaz (en çok 5 madde, ör. "Miktarlar videoda söylenmiyor; 2 kişilik ölçü verdim.").
 - Tarifi kendi cümlelerinle yaz; kaynaktaki metni olduğu gibi kopyalama. Kişi adlarını, reklamları, indirim kodlarını, etiketleri (#) ve bağlantıları tarife koyma.
 - kisi: kaynaktaki porsiyon (1 ile 12 arası); yazmıyorsa 2 kişilik yaz ve miktarları buna göre ver.
-- malzemeler (en çok 20): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); kup, oz, lb ve °F'yi gram, ml ve °C'ye çevir; not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
+- malzemeler (en çok 20): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); kup, oz, lb ve °F'yi gram, ml ve °C'ye çevir (teaspoon = tatlı kaşığı, tablespoon = yemek kaşığı); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
 - adimlar: 3 ile 16 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
 - sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
 - alerjen: tarifte bulunanlar (süt: tereyağı, peynir, yoğurt ve krema da sayılır; gluten: un, bulgur, makarna ve ekmek de sayılır). diyet: et, tavuk, balık ve et suyu yoksa "vejetaryen"; hiçbir hayvansal ürün yoksa "vejetaryen" ve "vegan".
@@ -3788,7 +3793,7 @@ const CEVIRI_TALIMAT = {
     "If a placeholder {0} is a count of things, the translation is an object with the CLDR plural categories that language needs " +
     '(English {"one":"{0} recipe","other":"{0} recipes"}; Russian one/few/many/other; Japanese only {"other":...}); otherwise a plain string. ' +
     "Glossary: Sofrato stays Sofrato; plan names Şef = Chef, Baş Şef = Head Chef; levels Çırak / Kalfa / Usta = beginner / intermediate / master level cook titles (Apprentice / Cook / Master in English, the target language's own words elsewhere, the same ones in every string); " +
-    "'şef' in sentences is the live AI chef the user talks to: use the target language's everyday word for a chef, the same one in every string, and never leave the Turkish word 'şef' in a translation. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = dessert spoon, çay kaşığı = teaspoon, " +
+    "'şef' in sentences is the live AI chef the user talks to: use the target language's everyday word for a chef, the same one in every string, and never leave the Turkish word 'şef' in a translation. Units: su bardağı = 200 ml glass, çay bardağı = 100 ml glass, yemek kaşığı = tablespoon, tatlı kaşığı = teaspoon (5 ml), çay kaşığı = teaspoon, " +
     "diş = clove, dal = sprig, demet = bunch, avuç = handful, tutam = pinch, adet/tane = piece; give the short abbreviation people write in recipes when there is one (tbsp, tsp). " +
     CEVIRI_ORTAK,
   malzeme: (dil) =>
